@@ -278,3 +278,7 @@
 - Spelaren får själv välja att använda sina tomtepengar till fördelar för sig själv eller nackdelar för andra genom spelets köp- och budgivningsmekanismer.
 - Detta ändrar inte regeln om att en uttryckligen utlovad köpt mekanisk effekt ska fungera enligt beskrivningen.
 - Före budgivningen får spelarna endast en ledtråd om den kommande tävlingen, inte hela tävlingsupplägget.
+
+## 2026-12-16 – Visuell designriktning och gemensam spelpanel
+- Den visade konceptbilden för nisseauktionen godkänns som visuell riktning: varm, färgstark, tecknad julmiljö med tydligt gemensamt TV-gränssnitt.
+- TV-vyn ska innehålla en gemensam spelpanel. Exakt innehåll och placering återstår att besluta. Privata speluppgifter visas fortsatt endast på den berörda spelarens egen enhet.
