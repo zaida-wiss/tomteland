@@ -29,3 +29,5 @@
 - Vid återinträde berättar medspelarna vad som hänt och vilka gemensamma ledtrådar som missats. Ingen automatisk sammanfattning ges. Missade individuella belöningar är fortfarande en öppen fråga.
 
 - Om gruppen har fortsatt spela får återansluten spelare vänta tills pågående tävling är avslutad innan aktivt återinträde.
+
+- Återansluten spelare får följa pågående tävling som åskådare utan att delta eller påverka tävlingen, fram till aktivt återinträde.
