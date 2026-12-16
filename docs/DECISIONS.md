@@ -208,3 +208,4 @@
 - Mätaren ska ge incitament att försvara sig, argumentera och försöka rikta andras uppmärksamhet mot andra misstänkta genom social interaktion.
 - Enskilda spelares bedömningar visas inte direkt; i små grupper kan de ändå vara möjliga att härleda. Exakt beräkning, uppdateringstidpunkt och eventuell ersättning av gemensam anklagelse återstår att besluta.
 - Misstankemätaren uppdateras direkt i realtid när någon annan spelare höjer eller sänker den egna nissens placering på sin privata misstankeskala. Ingen väntan till nästa huvudrunda. Tidpunkten kan därför ge indirekta ledtrådar om vem som ändrade sin bedömning.
+- Spelaren ser endast sin egen sammanvägda misstankegrad från medspelarna och har ingen skyldighet att avslöja den för någon. Övriga spelares sammanvägda misstankegrader visas inte.
