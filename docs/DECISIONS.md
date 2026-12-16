@@ -151,3 +151,4 @@
 - Spelaren ska kunna dra nissarnas profilbilder längs en privat misstankeskala från utesluten till starkt misstänkt.
 - Flera nissar får placeras på samma nivå samtidigt. Markeringarna uttrycker spelarens egen bedömning.
 - Exakt antal nivåer och alternativ till draggesten återstår att fastställa.
+- Alla nissar börjar på en neutral nivå i varje spelares privata misstankeskala, där spelaren ännu inte tagit ställning.
