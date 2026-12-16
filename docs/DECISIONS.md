@@ -296,3 +296,8 @@
 - TV och mobil ska dela ett visuellt designsystem med återanvändbara knappar, ramar, typsnitt, färger, ikoner, tomtepengar och spelpaneler.
 - Karaktärer och föremål ska vara direkt igenkännbara mellan exempelvis auktion, detektivbok och minispel.
 - Skärmar ska komponeras av gemensamma grafiska delar, inte genereras individuellt från grunden. Ett gemensamt bildbibliotek och DESIGN_SYSTEM.md ska etableras i designfasen. Inga teknikval låses genom detta beslut.
+
+## 2026-12-16 – Godkänd visuell huvudreferens och färgpalett
+- Nisseauktionens senaste konceptbild är visuell huvudreferens för hela Tomteland.
+- Godkänd gemensam grundpalett för TV och mobil: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3 och vinternatt #142C50.
+- Exakta användningsregler och tillgängliga kontraster fastställs i designfasen.
