@@ -213,3 +213,9 @@
 
 ## 2026-12-16 – Ingen gemensam anklagelse
 - Den tidigare formella gemensamma anklagelsen med majoritetsomröstning tas bort. Privata misstankeskalor, personlig misstankemätare och fria sociala diskussioner ersätter den. Mysteriet avgörs genom individuella gissningar enligt tidigare beslut.
+
+## 2026-12-16 – Personlighetsbaserade observationsledtrådar
+- Före själva mysteriet besvarar spelarna ett lekfullt personlighetstest med situationsfrågor där de väljer hur de själva skulle agera. Svaren formar nissekaraktärens fiktiva personlighet och utgör underlag för ledtrådar.
+- Ledtrådar får innehålla diskreta beteendebaserade antydningar för den observante, som kan öka eller minska misstankar utan att ensamma bevisa skuld. Kopplingen ska inte vara uppenbar.
+- En personlighetsbaserad antydan får inte peka ut en unik spelare genom ett svar som endast den personen valt. Flera spelare ska ha valt samma relevanta svar för att det ska kunna användas på detta sätt.
+- Om ett svar inte delas av flera spelare behöver den ledtråden väljas bort eller ersättas med ett logiskt giltigt alternativ. Exakt urvalsmekanism och hantering av små grupper återstår att fastställa. Detta är inte ett psykologiskt test eller bevis om verkliga personers egenskaper.
