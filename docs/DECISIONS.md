@@ -277,3 +277,4 @@
 - Vinnaren av en tävling belönas med tomtepengar, inte med en automatiskt tilldelad spelmekanisk fördel.
 - Spelaren får själv välja att använda sina tomtepengar till fördelar för sig själv eller nackdelar för andra genom spelets köp- och budgivningsmekanismer.
 - Detta ändrar inte regeln om att en uttryckligen utlovad köpt mekanisk effekt ska fungera enligt beskrivningen.
+- Före budgivningen får spelarna endast en ledtråd om den kommande tävlingen, inte hela tävlingsupplägget.
