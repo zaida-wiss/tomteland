@@ -23,3 +23,4 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Återinträde | När en frånkopplad spelare återgår till aktivt deltagande. |
 | Detektivbok | Spelarens privata samling av tidigare ledtrådar, egna anteckningar och personliga misstankemarkeringar under spelsessionen. |
 | Misstankegrad | Spelarens egen bedömning av hur misstänkt en person är, inte ett besked om mysteriets sanning. |
+| Misstankemätare | Personlig indikator på hur misstänkt den egna nissen framstår enligt medspelarnas bedömningar, inte ett bevis om den låsta lösningen. |
