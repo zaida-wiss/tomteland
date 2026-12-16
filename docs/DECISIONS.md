@@ -309,3 +309,10 @@
 - Båda typerna delar samma visuella stil och kan förekomma tillsammans i samma miljö.
 - Endast fiktiva exempelansikten i utvecklingsläget. Riktiga spelarfoton får inte läggas i det publika repot.
 - Inga teknikval låses av detta designbeslut.
+
+## 2026-12-16 – Tolv unika spelarnissar och spelarantal i MVP
+- Exakt 12 färdigdesignade visuellt unika spelarnissar med egna frisyrer, mössor, kläder och färgkombinationer.
+- Nissarna tilldelas slumpmässigt utan dubbletter inom spelsessionen. Spelaren behöver endast lägga till sitt fotograferade ansikte; ingen manuell kläd- eller frisyranpassning krävs.
+- Tilldelad nisse behåller sitt utseende under hela spelsessionen. Ingen AI-generering i spelläget.
+- MVP stödjer och testas för 2–4 spelare. Designen förbereds för framtida stöd för 2–12 spelare, men stöd för 5–12 ingår inte i MVP.
+- Detta ersätter tidigare förslag om valbara eller slumpmässigt sammansatta individuella kläd- och frisyrdelar. Inga teknikval låses.
