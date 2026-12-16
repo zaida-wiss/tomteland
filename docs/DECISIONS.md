@@ -190,3 +190,4 @@
 - Exakt lika saldo och hur vinnaren utses om ingen lämnar en helt rätt gissning återstår att förtydliga.
 - Om ingen spelare gissar hela lösningen korrekt utses ingen vinnare, oavsett antal rätta delar eller saldo av tomtepengar. Detta förtydligar regeln om en individuell vinnare: högst en vinnare, inte en garanterad vinnare.
 - Om flera spelare lämnar helt rätt slutgissning och har exakt lika högst saldo av tomtepengar avgörs vinsten genom ett utslagsminispel mellan dessa spelare, i stället för delad vinst. Exakt minispel och hantering av oavgjort i utslagsminispelet återstår att besluta.
+- Om samtliga spelare förbrukar sina båda gissningsförsök innan femte huvudrundan spelar gruppen ändå klart den femte rundan och får därefter mysteriets avslöjande utan vinnare.
