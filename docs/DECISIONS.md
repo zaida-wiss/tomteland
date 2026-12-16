@@ -180,3 +180,7 @@
 - Alla spelare får veta när någon har gissat fel och får samma respons från spelet som den gissande spelaren: antalet rätta delar, inte vilka delar som är rätt. Detta ersätter tidigare beslut om privat gissningsrespons.
 - Det återstår att avgöra om själva inlämnade kombinationen också ska visas eller hållas privat.
 - Spelarens inlämnade kombination visas aldrig för övriga deltagare vid en felgissning. Endast antalet korrekta delar offentliggörs.
+
+## 2026-12-16 – Samtidig slutgissning
+- Om ingen har löst mysteriet efter femte huvudrundan får alla spelare som har gissningsförsök kvar lämna varsin hemlig slutgissning samtidigt. Resultaten behandlas gemensamt när inlämningen är avslutad.
+- Ingen extra gissning tilldelas den som redan förbrukat båda försöken. Hur flera rätta slutgissningar och en final utan korrekt gissning avgörs återstår att besluta.
