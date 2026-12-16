@@ -338,3 +338,12 @@
 - Befintlig färgpalett behålls, med variation i nyanser och detaljer.
 - Permanenta interna ID och namn; spelarens eget namn visas i spelet.
 - Karaktärsspecifikation för alla 30 finns i [docs/design/CHARACTERS.md](design/CHARACTERS.md). Individuella detaljer är designutkast; bilder återstår.
+
+## 2026-12-17 – Gemensam komponentstil
+- Primärknappar: julröda med guldkant. Sekundärknappar: grangröna med guldkant.
+- Spelpaneler: mörkt trä med rundade hörn. Ledtrådskort: åldrat pergament.
+- Tomtepengar: guldmynt med präglad tomteluva. Ikoner: sagolika 3D-illustrationer.
+- Rubriker: sagolik serifstil. Brödtext: tydlig sans-serif.
+- Samma komponenter på TV och mobil, med responsiv storlek och placering.
+- NPF-vänlig utformning prioriterar tydlighet, stora tryckytor och begränsade animationer.
+- Exakta typsnitt, mått, kontraster och grafiska resurser återstår att fastställa.
