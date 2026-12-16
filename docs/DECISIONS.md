@@ -188,3 +188,4 @@
 ## 2026-12-16 – En individuell vinnare
 - Spelet ska ha exakt en vinnare. En helt rätt gissning har företräde. Om flera spelare lämnar helt rätt slutgissning avgör högsta kvarvarande saldo av tomtepengar vem som vinner.
 - Exakt lika saldo och hur vinnaren utses om ingen lämnar en helt rätt gissning återstår att förtydliga.
+- Om ingen spelare gissar hela lösningen korrekt utses ingen vinnare, oavsett antal rätta delar eller saldo av tomtepengar. Detta förtydligar regeln om en individuell vinnare: högst en vinnare, inte en garanterad vinnare.
