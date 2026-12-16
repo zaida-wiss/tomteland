@@ -197,3 +197,8 @@
 - Ledtrådarnas urval och placering ska varieras genom slumpmässigt urval mellan spelsessioner, även när samma mysterietyp återkommer, så att tidigare spelare inte på förhand vet var ledtrådarna finns.
 - Slumpen måste begränsas av mysteriets logik, rättvis fördelning, tillgänglighet och ledtrådsprogression. Ledtrådar får inte bli motsägelsefulla eller göra mysteriet olösbart.
 - Eftersom ingen permanent historik sparas kan identiska slumputfall inte garanterat uteslutas. Exakt variationsmodell återstår att besluta.
+
+## 2026-12-16 – Begränsad ledtrådsvariation i grundversionen
+- Prioritera en färdig spelupplevelse och låg utvecklingsinsats framför stor variation mellan spelsessioner.
+- Behåll regelstyrt slumpade mysterielösningar men återanvänd ledtrådarnas presentationsmallar och struktur. Samma presentationsmoment och placeringar får återkomma; särskilda alternativa presentationer eller mekanismer mot upprepning är inte krav i grundversionen.
+- Detta förenklar tidigare krav på varierat ledtrådsurval och placering. Ledtrådarnas innehåll måste fortfarande stämma med den aktuella lösningen, fördelas rättvist och följa den beslutade progressionen.
