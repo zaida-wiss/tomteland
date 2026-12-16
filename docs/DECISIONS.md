@@ -191,3 +191,9 @@
 - Om ingen spelare gissar hela lösningen korrekt utses ingen vinnare, oavsett antal rätta delar eller saldo av tomtepengar. Detta förtydligar regeln om en individuell vinnare: högst en vinnare, inte en garanterad vinnare.
 - Om flera spelare lämnar helt rätt slutgissning och har exakt lika högst saldo av tomtepengar avgörs vinsten genom ett utslagsminispel mellan dessa spelare, i stället för delad vinst. Exakt minispel och hantering av oavgjort i utslagsminispelet återstår att besluta.
 - Om samtliga spelare förbrukar sina båda gissningsförsök innan femte huvudrundan spelar gruppen ändå klart den femte rundan och får därefter mysteriets avslöjande utan vinnare.
+
+## 2026-12-16 – Förklarande avslöjande och varierade ledtrådar
+- Finalen ska förklara hur ledtrådarna i den aktuella spelsessionen hänger ihop med mysteriets låsta lösning.
+- Ledtrådarnas urval och placering ska varieras genom slumpmässigt urval mellan spelsessioner, även när samma mysterietyp återkommer, så att tidigare spelare inte på förhand vet var ledtrådarna finns.
+- Slumpen måste begränsas av mysteriets logik, rättvis fördelning, tillgänglighet och ledtrådsprogression. Ledtrådar får inte bli motsägelsefulla eller göra mysteriet olösbart.
+- Eftersom ingen permanent historik sparas kan identiska slumputfall inte garanterat uteslutas. Exakt variationsmodell återstår att besluta.
