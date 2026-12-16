@@ -331,3 +331,10 @@
 - Permanenta individuella utseenden med gemensamma kroppsproportioner, perspektiv, ljussättning och ansiktsplacering.
 - Tre gemensamma karaktärsblad med tio nissar vardera ska fungera som visuella referenser för framtida spelgrafik.
 - Detta ersätter tidigare plan om endast 12 färdiga nissar i MVP. Framtida spelargräns 30 och MVP-gräns 2–4 kvarstår.
+
+## 2026-12-16 – Gemensamma karaktärsregler
+- Korta rundade proportioner, stora huvuden och enhetlig ansiktsplacering.
+- Alla spelarnissar bär klassisk spetsig tomteluva; skor får variera.
+- Befintlig färgpalett behålls, med variation i nyanser och detaljer.
+- Permanenta interna ID och namn; spelarens eget namn visas i spelet.
+- Karaktärsspecifikation för alla 30 finns i [docs/design/CHARACTERS.md](design/CHARACTERS.md). Individuella detaljer är designutkast; bilder återstår.
