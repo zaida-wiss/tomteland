@@ -34,3 +34,8 @@
 
 ## 2026-12-16 – Manuell paus
 - Hela spelet ska kunna pausas manuellt och återupptas flera timmar senare med bevarat speltillstånd. Behörighet att initiera paus och återupptagning återstår att besluta.
+
+## 2026-12-16 – Naturliga pauspunkter och flexibelt återinträde
+- Spelets naturliga val mellan moment fungerar som beredskapssignaler; exempelvis val av fördel. En separat fortsätt-knapp behövs inte nödvändigtvis. Spelet kan vila medan spelarna inte gör sina val.
+- Tidigare regel om återinträde efter avslutad tävling gäller som grundregel. Undantag tillåts för minispel där återinträde mitt i spelet fungerar utan att spelaren behöver ha följt tidigare moment och utan orättvisa. Varje minispel behöver definiera sin återinträdespolicy.
+- Exakta regler för inaktivitet, väntetid och när gruppen får gå vidare återstår.
