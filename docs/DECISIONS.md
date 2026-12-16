@@ -140,3 +140,4 @@
 - Varje spelare har en egen privat detektivbok där spelaren kan gå tillbaka och granska sina tidigare ledtrådar.
 - Spelet är socialt: spelarna får prata, viska och dela information muntligt med varandra, med undantag för moment som enligt sina regler är tysta.
 - Spelarna får inte visa sin egen skärm för andra deltagare.
+- Spelare får ljuga om, undanhålla eller förvränga den information de delar muntligt. Mottagaren får själv bedöma trovärdigheten; spelet garanterar inte sanningshalten i andra spelares muntliga uppgifter.
