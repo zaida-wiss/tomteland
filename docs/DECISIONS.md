@@ -1,0 +1,11 @@
+# Beslutslogg
+
+## 2026-12-16 – Godkända arbetsflödesbeslut
+- Repot förblir offentligt. Inga hemligheter eller privata uppgifter i repot.
+- Codex som huvudagent, med Matt Pococks arbetsflöde anpassat för mobil och röst.
+- Ingen implementation innan planeringen är godkänd.
+- Under implementation ska projektägaren kunna öppna en webbaserad förhandsvisning på telefonen utan installation. Automatiska förhandsvisningar av nya funktioner ska möjliggöra test och godkännande före sammanslagning till huvudversionen.
+
+## Öppet
+- Val av hosting och preview-tjänst (Vercel är ett förslag, inte ett låst teknikval).
+- Konfiguration och verifiering av automatiska förhandsvisningar återstår inför implementation.
