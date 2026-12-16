@@ -152,3 +152,8 @@
 - Flera nissar får placeras på samma nivå samtidigt. Markeringarna uttrycker spelarens egen bedömning.
 - Exakt antal nivåer och alternativ till draggesten återstår att fastställa.
 - Alla nissar börjar på en neutral nivå i varje spelares privata misstankeskala, där spelaren ännu inte tagit ställning.
+
+## 2026-12-16 – Två gissningsförsök och ekonomisk insats
+- Varje spelare har högst två individuella gissningsförsök under mysteriet.
+- Det första gissningsförsöket innebär att spelaren förlorar alla sina tomtepengar.
+- Exakt när gissningar får göras, om kostnaden gäller även vid rätt gissning och vilka konsekvenser ett andra försök har återstår att förtydliga.
