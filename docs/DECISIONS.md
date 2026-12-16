@@ -141,3 +141,8 @@
 - Spelet är socialt: spelarna får prata, viska och dela information muntligt med varandra, med undantag för moment som enligt sina regler är tysta.
 - Spelarna får inte visa sin egen skärm för andra deltagare.
 - Spelare får ljuga om, undanhålla eller förvränga den information de delar muntligt. Mottagaren får själv bedöma trovärdigheten; spelet garanterar inte sanningshalten i andra spelares muntliga uppgifter.
+
+## 2026-12-16 – Egna anteckningar och misstankegrad
+- Detektivboken ska även stödja egna privata anteckningar och enkla, snabba markeringar av misstänkta personer.
+- Spelaren ska kunna stryka personer som spelaren bedömer vara oskyldiga och markera graden av misstanke, exempelvis på tre nivåer. Markeringar är spelarens egna bedömningar, inte bekräftelser från spelmotorn.
+- Gränssnittet ska göra dessa åtgärder så enkla som möjligt; exakt visuell utformning återstår att besluta.
