@@ -371,3 +371,9 @@
 - Miljöerna får permanenta visuella identiteter och återanvänds i berättelser, minispel och mysterier.
 - En gemensam karta över Tomteland ska fastställa byggnadernas inbördes placering och fungera som referens för framtida grafik.
 - Exakt kartlayout och vilka miljöer som behöver färdigställas för MVP beslutas senare.
+
+## 2026-12-17 – Kartan som aktiv spelyta
+- TV visar aktuell berättelseplats och spelarnissarnas förflyttningar mellan byggnader. Aktuella byggnader markeras med varmt magiskt sken.
+- Mobilen erbjuder en översiktskarta. Upptäckta platser markeras successivt.
+- Kartan kan innehålla visuella ledtrådar enligt befintliga regler för barn- och vuxenläge samt rättvis ledtrådsfördelning.
+- Exakt interaktion, kartlayout och implementation beslutas senare.
