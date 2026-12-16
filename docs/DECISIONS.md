@@ -64,3 +64,6 @@
 ## 2026-12-16 – Ingen permanent historik (ersätter lokal mysterikhistorik)
 - Ingen historik över tidigare spelade mysterier sparas, vare sig centralt eller lokalt. Upprepningar kan därför inte garanterat undvikas.
 - Undvik databas om den inte behövs och minimera lokal lagring/cache. Kravet på återupptagbar gemensam session i 72 timmar kvarstår; välj enklast möjliga hållbara lagring för detta.
+
+## 2026-12-16 – Kontofritt spel
+- Spelet ska fungera helt utan användarkonton och inloggning. Tillfällig sessionsidentitet ska möjliggöra återanslutning utan permanent användarprofil. Exakt mekanism återstår att besluta.
