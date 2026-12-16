@@ -43,4 +43,8 @@
 ## 2026-12-16 – Tidsgränser och återställning av skärmar
 - Vanliga spelval saknar tidsgräns; tidsgränser används endast i tävlingar.
 - Spelsessionen ska bevaras när TV:n stängs av eller när en spelare tillfälligt använder telefonen till annat. Både gemensam skärm och spelarenheter ska enkelt kunna återansluta till samma session med bevarat tillstånd.
-- Exakt återanslutningsmekanism och lagringstid återstår att fastställa.
+- Exakt återanslutningsmekanism återstår att fastställa.
+
+## 2026-12-16 – Sparad session i 72 timmar
+- Hela speltillståndet ska kunna sparas i 72 timmar, även när samtliga enheter är avstängda, så att gruppen kan återuppta spelet utan förlorade framsteg.
+- Startpunkt för 72-timmarsperioden och hantering efter utgång återstår att fastställa.
