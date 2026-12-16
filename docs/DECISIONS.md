@@ -301,3 +301,11 @@
 - Nisseauktionens senaste konceptbild är visuell huvudreferens för hela Tomteland.
 - Godkänd gemensam grundpalett för TV och mobil: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3 och vinternatt #142C50.
 - Exakta användningsregler och tillgängliga kontraster fastställs i designfasen.
+
+## 2026-12-16 – Godkänd 3D-sagostil och två typer av nissar
+- Gemensam varm, sagolik 3D-stil med mjuka former, trädetaljer, snö och varmt ljus.
+- Spelarnissar: återanvändbara illustrerade nissekroppar med spelarens fotograferade ansikte monterat vid spelstart utan AI-generering. Visas i spelpanel, minispel och andra relevanta vyer.
+- Bynissar (NPC): färdiga fiktiva karaktärer med egna ansikten, namn, personligheter och roller i berättelsen.
+- Båda typerna delar samma visuella stil och kan förekomma tillsammans i samma miljö.
+- Endast fiktiva exempelansikten i utvecklingsläget. Riktiga spelarfoton får inte läggas i det publika repot.
+- Inga teknikval låses av detta designbeslut.
