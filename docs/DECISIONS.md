@@ -39,3 +39,8 @@
 - Spelets naturliga val mellan moment fungerar som beredskapssignaler; exempelvis val av fördel. En separat fortsätt-knapp behövs inte nödvändigtvis. Spelet kan vila medan spelarna inte gör sina val.
 - Tidigare regel om återinträde efter avslutad tävling gäller som grundregel. Undantag tillåts för minispel där återinträde mitt i spelet fungerar utan att spelaren behöver ha följt tidigare moment och utan orättvisa. Varje minispel behöver definiera sin återinträdespolicy.
 - Exakta regler för inaktivitet, väntetid och när gruppen får gå vidare återstår.
+
+## 2026-12-16 – Tidsgränser och återställning av skärmar
+- Vanliga spelval saknar tidsgräns; tidsgränser används endast i tävlingar.
+- Spelsessionen ska bevaras när TV:n stängs av eller när en spelare tillfälligt använder telefonen till annat. Både gemensam skärm och spelarenheter ska enkelt kunna återansluta till samma session med bevarat tillstånd.
+- Exakt återanslutningsmekanism och lagringstid återstår att fastställa.
