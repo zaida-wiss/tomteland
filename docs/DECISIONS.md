@@ -232,3 +232,8 @@
 - Spelarens fullständiga nissepersonlighet hålls dold även för spelaren själv fram till finalens gemensamma avslöjande. Spelaren kan under spelet endast ana profilen genom sina egna svar och de indirekta antydningar som spelet ger.
 - Spelarna får från början känna till den egna nissens yrke, hem och relationer för att kunna leva sig in i rollen. Den här informationen är skild från den hemliga spelpersonlighetsprofilen.
 - Alla nissar presenteras gemensamt på TV:n i början av spelet. Presentationen får inte avslöja den hemliga spelpersonlighetsprofilen eller mysteriets lösning.
+
+## 2026-12-16 – Relationskarta i detektivboken
+- Detektivboken ska innehålla en relationskarta (nätverksgraf) med nissarnas profilbilder och linjer mellan karaktärer som har relationer.
+- Relationstyper ska särskiljas visuellt med olika färger på linjerna. Exakta färger och färgnyckel bestäms i designfasen; relationstypen ska även kunna förstås utan färgseende.
+- Vilka relationer som visas från början och vilka som blir synliga under berättelsen återstår att besluta.
