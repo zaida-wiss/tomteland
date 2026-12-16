@@ -135,3 +135,8 @@
 
 ## 2026-12-16 – Ledtrådarnas progression
 - Lösningen ska kunna anas omkring tredje huvudrundan, men först femte huvudrundan ska ge tillräcklig information för entydig härledning. Detta ska kontrolleras vid mysterievalidering.
+
+## 2026-12-16 – Personlig detektivbok och socialt spel
+- Varje spelare har en egen privat detektivbok där spelaren kan gå tillbaka och granska sina tidigare ledtrådar.
+- Spelet är socialt: spelarna får prata, viska och dela information muntligt med varandra, med undantag för moment som enligt sina regler är tysta.
+- Spelarna får inte visa sin egen skärm för andra deltagare.
