@@ -230,3 +230,4 @@
 - Fullständiga spelpersonlighetsprofiler visas först i finalen. Det återstår att besluta om profilerna visas privat eller gemensamt; enskilda testsvar ska fortfarande inte automatiskt avslöjas.
 - I finalen visas samtliga deltagares fullständiga fiktiva spelpersonlighetsprofiler gemensamt på TV:n, inte på enskilda mobiler. Individuella testsvar behöver inte visas.
 - Spelarens fullständiga nissepersonlighet hålls dold även för spelaren själv fram till finalens gemensamma avslöjande. Spelaren kan under spelet endast ana profilen genom sina egna svar och de indirekta antydningar som spelet ger.
+- Spelarna får från början känna till den egna nissens yrke, hem och relationer för att kunna leva sig in i rollen. Den här informationen är skild från den hemliga spelpersonlighetsprofilen.
