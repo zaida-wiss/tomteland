@@ -24,6 +24,8 @@
 - Majoriteten avgör om spelet fortsätter utan spelaren. Lika röstetal, uteblivna röster och villkor för återinträde efter fortsatt spel är öppna frågor.
 
 ## 2026-12-16 – Återinträde
-- En frånkopplad spelare får återvända även efter att gruppen har spelat vidare. Hantering av missade ledtrådar, belöningar och tidpunkt för återinträde återstår att besluta.
+- En frånkopplad spelare får återvända även efter att gruppen har spelat vidare. Hantering av missade individuella belöningar återstår att besluta.
 
-- Vid återinträde berättar medspelarna vad som hänt och vilka gemensamma ledtrådar som missats. Ingen automatisk sammanfattning ges. Missade individuella belöningar och tidpunkt för återinträde är fortfarande öppna frågor.
+- Vid återinträde berättar medspelarna vad som hänt och vilka gemensamma ledtrådar som missats. Ingen automatisk sammanfattning ges. Missade individuella belöningar är fortfarande en öppen fråga.
+
+- Om gruppen har fortsatt spela får återansluten spelare vänta tills pågående tävling är avslutad innan aktivt återinträde.
