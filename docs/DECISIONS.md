@@ -13,3 +13,7 @@
 ## 2026-12-16 – Äldre mobiler
 - Spelet ska fungera även på äldre iPhones och enklare Android-telefoner, inklusive ungefär fem år gamla modeller.
 - Exakta minimiversioner och testmatris återstår att fastställa.
+
+## 2026-12-16 – Återanslutning
+- Spelare ska automatiskt kunna återansluta efter tillfälligt nätavbrott eller stängd webbläsare utan att förlora sparade framsteg eller sin spelidentitet.
+- Hantering av pågående tidsbegränsade utmaningar vid avbrott återstår att besluta.
