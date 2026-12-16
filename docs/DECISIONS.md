@@ -101,3 +101,7 @@
 - Grundstrukturen är fem huvudrundor utöver introduktion och final.
 - Spelets fyra övergripande nyckelord är mys, humor, intresse och glädje. Humor ska ha en särskilt framträdande roll.
 - Nyckelorden ska vägleda berättelse, karaktärer, dialog, visuellt uttryck, ljud och minispel genom hela upplevelsen.
+
+## 2026-12-16 – Detektivkänsla och upplevelsemål
+- Utöver mys, humor, intresse och glädje ska spelet förmedla en tydlig detektivkänsla.
+- Spelet ska roa, stimulera och underhålla. Spelarna ska få undersöka, upptäcka samband och dra egna slutsatser. Mysteriet och underhållningen ska förstärka varandra.
