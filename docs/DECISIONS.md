@@ -202,3 +202,8 @@
 - Prioritera en färdig spelupplevelse och låg utvecklingsinsats framför stor variation mellan spelsessioner.
 - Behåll regelstyrt slumpade mysterielösningar men återanvänd ledtrådarnas presentationsmallar och struktur. Samma presentationsmoment och placeringar får återkomma; särskilda alternativa presentationer eller mekanismer mot upprepning är inte krav i grundversionen.
 - Detta förenklar tidigare krav på varierat ledtrådsurval och placering. Ledtrådarnas innehåll måste fortfarande stämma med den aktuella lösningen, fördelas rättvist och följa den beslutade progressionen.
+
+## 2026-12-16 – Personlig misstankemätare och socialt försvar
+- Spelaren ska på sin egen mobil få en indikation på hur misstänkt den egna nissen är, baserat på övriga spelares placeringar i sina privata misstankeskalor.
+- Mätaren ska ge incitament att försvara sig, argumentera och försöka rikta andras uppmärksamhet mot andra misstänkta genom social interaktion.
+- Enskilda spelares bedömningar visas inte direkt; i små grupper kan de ändå vara möjliga att härleda. Exakt beräkning, uppdateringstidpunkt och eventuell ersättning av gemensam anklagelse återstår att besluta.
