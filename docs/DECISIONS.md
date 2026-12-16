@@ -282,3 +282,5 @@
 ## 2026-12-16 – Visuell designriktning och gemensam spelpanel
 - Den visade konceptbilden för nisseauktionen godkänns som visuell riktning: varm, färgstark, tecknad julmiljö med tydligt gemensamt TV-gränssnitt.
 - TV-vyn ska innehålla en gemensam spelpanel. Exakt innehåll och placering återstår att besluta. Privata speluppgifter visas fortsatt endast på den berörda spelarens egen enhet.
+- Spelade nissar ska ha ett utklippt ansikte baserat på ett foto av den aktuella spelaren, taget som en del av spelstartens inställningar. Ansiktet kombineras med nissens illustrerade kropp och visas i den gemensamma spelpanelen och andra relevanta karaktärsvyer.
+- Exakt fotoinsamling, beskärning, frivillighet, alternativ för den som inte vill använda foto samt tillfällig lagring och radering måste förtydligas före implementation. Inga verkliga spelarfoton ska läggas i det offentliga repot.
