@@ -83,3 +83,7 @@
 
 ## 2026-12-16 – Mobilljud som tillval
 - Berättarröst på mobilen är avstängd som standard. Varje spelare kan själv aktivera den vid behov för att undvika eko i gemensamma rum.
+
+## 2026-12-16 – Jargong och svårighetsgrad
+- Gruppen väljer jargong före spelstart: barnvänligt, traditionellt eller busigt.
+- Jargongen påverkar berättande, dialog, humor och utmaningar. Barnvänligt ska även ha något enklare mysterier. Exakt svårighetsanpassning återstår.
