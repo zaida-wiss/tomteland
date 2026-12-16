@@ -359,3 +359,9 @@
 - Separata volymkontroller för musik, ljudeffekter och berättarröst.
 - TV ansvarar för gemensamma ljud så att mobiler inte spelar samma ljud samtidigt.
 - Exakta ljud, musikstycken, licenser och teknisk implementation fastställs senare.
+
+## 2026-12-17 – Berättarröst och tal
+- Förinspelad varm, sagolik huvudberättare och individuella röster för viktiga bynissar.
+- Upplästa spelinstruktioner och berättelsemoment, textning av allt tal och möjlighet att repetera instruktioner.
+- Repetition av instruktioner ska inte ge tillgång till tidigare tillfälliga ledtrådar i vuxenläget i strid med befintliga spelregler.
+- Röster produceras i förväg utan AI-generering under spelet. Exakta röster, ljudfiler och licenser väljs senare.
