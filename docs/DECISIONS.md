@@ -31,3 +31,6 @@
 - Om gruppen har fortsatt spela får återansluten spelare vänta tills pågående tävling är avslutad innan aktivt återinträde.
 
 - Återansluten spelare får följa pågående tävling som åskådare utan att delta eller påverka tävlingen, fram till aktivt återinträde.
+
+## 2026-12-16 – Manuell paus
+- Hela spelet ska kunna pausas manuellt och återupptas flera timmar senare med bevarat speltillstånd. Behörighet att initiera paus och återupptagning återstår att besluta.
