@@ -119,3 +119,6 @@
 
 ## 2026-12-16 – Egen återkommande julsång
 - Spelet ska ha en egen traditionellt klingande julsång med möjlighet till diskreta ledtrådar i texten. Använd eget material med säkerställda rättigheter.
+
+## 2026-12-16 – Minispel i varje huvudrunda
+- Varje huvudrunda ska innehålla minst ett minispel. Ledtrådar kan förekomma även i minispelen.
