@@ -290,3 +290,9 @@
 - Den godkända visuella riktningen ska kunna uppnås utan AI-generering under själva spelsessionen. Spelarens foto kombineras med förberedda illustrerade nissekroppar.
 - Exakt metod för ansiktsbeskärning och bildkomposition utreds i teknikfasen; ingen teknik låses här.
 - Designkoncept ska även omfatta mobilvyer för spelstart och profilinställning samt den gemensamma TV-vyn med spelpanel. Konceptbilderna är referenser, inte färdig implementation.
+
+## 2026-12-16 – Visuell konsekvens och återanvändbart designsystem
+- Samma karaktärer, nissekroppar, kläder, miljöer, byggnader och föremål ska ha konsekvent utseende i alla spelvyer och konceptbilder.
+- TV och mobil ska dela ett visuellt designsystem med återanvändbara knappar, ramar, typsnitt, färger, ikoner, tomtepengar och spelpaneler.
+- Karaktärer och föremål ska vara direkt igenkännbara mellan exempelvis auktion, detektivbok och minispel.
+- Skärmar ska komponeras av gemensamma grafiska delar, inte genereras individuellt från grunden. Ett gemensamt bildbibliotek och DESIGN_SYSTEM.md ska etableras i designfasen. Inga teknikval låses genom detta beslut.
