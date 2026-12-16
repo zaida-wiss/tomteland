@@ -245,3 +245,4 @@
 - Spelmotorn måste skilja verifierbara fakta från rykten och säkerställa att falska uppgifter inte gör den låsta lösningen omöjlig att härleda. När samtal eller samtalsuppgifter visas och bybornas exakta trovärdighetsregler återstår att besluta.
 - När en bybo ringer ska det endast ringa på den avsedda spelarens enhet, inte på TV:n eller på andra spelares mobiler.
 - Mottagaren väljer själv om samtalets information spelas upp så att andra kan höra via högtalare, eller avlyssnas privat, exempelvis med telefonen mot örat. Exakt stöd för ljudutgång i mobilwebbläsare behöver verifieras i teknikfasen; den privata lyssningsupplevelsen ska bevaras även om en alternativ metod behövs.
+- Spelaren får lyssna på varje telefonsamtal totalt två gånger, inklusive första uppspelningen. Exakt hantering av avbruten uppspelning återstår att besluta.
