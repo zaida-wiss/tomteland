@@ -210,3 +210,6 @@
 - Misstankemätaren uppdateras direkt i realtid när någon annan spelare höjer eller sänker den egna nissens placering på sin privata misstankeskala. Ingen väntan till nästa huvudrunda. Tidpunkten kan därför ge indirekta ledtrådar om vem som ändrade sin bedömning.
 - Spelaren ser endast sin egen sammanvägda misstankegrad från medspelarna och har ingen skyldighet att avslöja den för någon. Övriga spelares sammanvägda misstankegrader visas inte.
 - Misstankemätaren har enbart social funktion. Hög eller låg misstankegrad ger inga automatiska spelmekaniska fördelar, nackdelar, straff eller belöningar.
+
+## 2026-12-16 – Ingen gemensam anklagelse
+- Den tidigare formella gemensamma anklagelsen med majoritetsomröstning tas bort. Privata misstankeskalor, personlig misstankemätare och fria sociala diskussioner ersätter den. Mysteriet avgörs genom individuella gissningar enligt tidigare beslut.
