@@ -169,3 +169,4 @@
 - En helt korrekt individuell gissning avslutar spelet i förtid och spelaren vinner. Detta ersätter det tidigare beslutet om att vinnaren fortsätter spela i hemlighet.
 - Tidig vinst öppnas genom en korrekt kombination även om ledtrådarna ännu inte räcker för entydig härledning; mysteriets planerade ledtrådsprogression kvarstår.
 - Hur avslöjandet presenteras och när andra försöket får göras återstår att besluta.
+- Efter en felaktig första gissning låses spelarens andra försök upp först när nästa huvudrunda är avslutad. Hantering av en första felgissning efter sista huvudrundan återstår att besluta.
