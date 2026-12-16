@@ -324,3 +324,10 @@
 - Mobilvyn fokuserar på den egna spelarens nisse, ledtrådar, poäng och spelkontroller.
 - Storgruppsversionen kräver totalt minst 30 unika färdigdesignade spelarnissar för tilldelning utan dubbletter samt anpassning och testning av minispel för större grupper.
 - Detta ersätter tidigare långsiktigt maxantal på 12 spelare. Inga teknikval låses.
+
+## 2026-12-16 – Trettio spelarnissar redan i MVP
+- Alla 30 unika spelarnissar designas från början och finns tillgängliga för slumpmässig tilldelning utan dubbletter redan i MVP (fortsatt 2–4 spelare).
+- Klassisk varm 3D-sagostil med busiga detaljer, ungefär 70 procent sagolik och 30 procent humoristisk som visuell riktlinje.
+- Permanenta individuella utseenden med gemensamma kroppsproportioner, perspektiv, ljussättning och ansiktsplacering.
+- Tre gemensamma karaktärsblad med tio nissar vardera ska fungera som visuella referenser för framtida spelgrafik.
+- Detta ersätter tidigare plan om endast 12 färdiga nissar i MVP. Framtida spelargräns 30 och MVP-gräns 2–4 kvarstår.
