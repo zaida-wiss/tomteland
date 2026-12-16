@@ -209,3 +209,4 @@
 - Enskilda spelares bedömningar visas inte direkt; i små grupper kan de ändå vara möjliga att härleda. Exakt beräkning, uppdateringstidpunkt och eventuell ersättning av gemensam anklagelse återstår att besluta.
 - Misstankemätaren uppdateras direkt i realtid när någon annan spelare höjer eller sänker den egna nissens placering på sin privata misstankeskala. Ingen väntan till nästa huvudrunda. Tidpunkten kan därför ge indirekta ledtrådar om vem som ändrade sin bedömning.
 - Spelaren ser endast sin egen sammanvägda misstankegrad från medspelarna och har ingen skyldighet att avslöja den för någon. Övriga spelares sammanvägda misstankegrader visas inte.
+- Misstankemätaren har enbart social funktion. Hög eller låg misstankegrad ger inga automatiska spelmekaniska fördelar, nackdelar, straff eller belöningar.
