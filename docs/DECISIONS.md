@@ -221,3 +221,8 @@
 - Om ett svar inte delas av flera spelare behöver den ledtråden väljas bort eller ersättas med ett logiskt giltigt alternativ. Exakt urvalsmekanism och hantering av små grupper återstår att fastställa. Detta är inte ett psykologiskt test eller bevis om verkliga personers egenskaper.
 - Personlighetsbaserade observationsledtrådar kan även tala emot misstankar om en grupp nissar som delar ett svar, exempelvis ungefär hälften av spelarna. Syftet är både att stärka och att minska misstankar hos flera möjliga personer, utan att för tidigt göra lösningen entydig.
 - Spelarens individuella svar på personlighetstestet är privata under spelet. Endast spelaren själv får se sina svar; andra deltagare får inte se dem via spelets gränssnitt. Spelmotorn får använda svaren för de beslutade ledtrådsmekanismerna.
+
+## 2026-12-16 – Profilbaserade par i minispel
+- I vissa deltävlingar får spelmotorn para ihop spelare utifrån mönster i det lekfulla personlighetstestet, exempelvis likhet, olikhet eller tänkt kompatibilitet mellan spelprofilerna.
+- Deltagarna får veta varför de har parats ihop på en övergripande nivå, utan att enskilda testsvar avslöjas.
+- Syftet är att gradvis ge spelarna en känsla för övriga deltagares spelprofiler, inte att tillskriva verkliga personer psykologiska egenskaper. Exakta matchningsregler och presentationsform återstår.
