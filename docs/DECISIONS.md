@@ -87,3 +87,6 @@
 ## 2026-12-16 – Jargong och svårighetsgrad
 - Gruppen väljer jargong före spelstart: barnvänligt, traditionellt eller busigt.
 - Jargongen påverkar berättande, dialog, humor och utmaningar. Barnvänligt ska även ha något enklare mysterier. Exakt svårighetsanpassning återstår.
+
+## 2026-12-16 – Jargonganpassade minispel
+- Vald jargong styr även urvalet av minispel. Barnvänligt innehåller enklare ordgåtor och mindre komplicerade tävlingar.
