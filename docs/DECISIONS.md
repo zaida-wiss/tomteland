@@ -67,3 +67,6 @@
 
 ## 2026-12-16 – Kontofritt spel
 - Spelet ska fungera helt utan användarkonton och inloggning. Tillfällig sessionsidentitet ska möjliggöra återanslutning utan permanent användarprofil. Exakt mekanism återstår att besluta.
+
+## 2026-12-16 – Öppen spelstart
+- Vem som helst ska kunna starta ett nytt spel direkt via webbadressen utan konto och bjuda in övriga deltagare via QR-kod.
