@@ -60,3 +60,7 @@
 ## 2026-12-16 – Lokal mysterikhistorik
 - Om tidigare spelade mysterier sparas ska historiken lagras lokalt på användarens telefon, inte som permanent central användarhistorik. Detta är skilt från den tillfälliga gemensamma spelsessionen.
 - Vilka spelares historik som styr urvalet och hur lokal historik hanteras återstår att besluta.
+
+## 2026-12-16 – Ingen permanent historik (ersätter lokal mysterikhistorik)
+- Ingen historik över tidigare spelade mysterier sparas, vare sig centralt eller lokalt. Upprepningar kan därför inte garanterat undvikas.
+- Undvik databas om den inte behövs och minimera lokal lagring/cache. Kravet på återupptagbar gemensam session i 72 timmar kvarstår; välj enklast möjliga hållbara lagring för detta.
