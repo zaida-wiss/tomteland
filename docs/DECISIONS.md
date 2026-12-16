@@ -127,3 +127,8 @@
 - Vissa minispel får vara rena nöjesmoment utan direkt koppling till mysteriets handling.
 - Ledtrådar kan dyka upp diskret på skärmen under ett minispel och upptäckas av uppmärksamma spelare. Detta är inte en ledtråd som delas ut som tävlingspris.
 - Tidigare krav på att nödvändig information inte permanent förloras genom tävlingsresultat kvarstår.
+
+## 2026-12-16 – Rättvis och stegvis ledtrådsfördelning
+- Diskreta observationsledtrådar får även visas individuellt på mobiltelefonerna. Antalet individuella ledtrådsmöjligheter ska fördelas rättvist mellan spelarna.
+- Ledtrådarnas mängd och informationsvärde ska styras över rundorna så att mysteriet inte kan härledas entydigt för tidigt, även om spelarna delar all tillgänglig information.
+- Exakt fördelning och tidigaste avsedda lösningspunkt återstår att besluta. Mysterievalideringen ska kontrollera ledtrådarnas progression.
