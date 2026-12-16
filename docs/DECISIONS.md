@@ -93,3 +93,6 @@
 
 ## 2026-12-16 – Naturlig speltid
 - Ingen valbar speltid före start. Spelet får ta den tid som berättelsen, rundorna och deltagarnas tempo kräver.
+
+## 2026-12-16 – Jämförbart antal rundor
+- Alla mysterier ska ha ungefär samma antal rundor. Exakt antal och tillåten variation återstår att besluta.
