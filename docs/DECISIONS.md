@@ -174,3 +174,4 @@
 ## 2026-12-16 – Fortsatt deltagande efter två felgissningar
 - En spelare som har förbrukat båda gissningsförsöken utan att lösa mysteriet får fortsätta delta i minispelen men kan inte längre vinna mysteriet individuellt.
 - Detta innebär inte att spelaren slås ut ur hela spelet. Äldre förslag om byte till bybo och övriga möjligheter till fortsatt påverkan behöver fortfarande samordnas med den nya regeln.
+- Spelare som har förbrukat båda gissningsförsöken får fortfarande tjäna tomtepengar samt köpa och använda fördelar och sabotage enligt ordinarie regler.
