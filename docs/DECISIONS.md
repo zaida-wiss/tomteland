@@ -243,3 +243,5 @@
 - Bybor kan ringa en spelad nisse med information som kan vara sann eller falsk. Spelaren behöver själv bedöma trovärdigheten, bland annat genom relationerna mellan karaktärerna.
 - Att ett samtal har ägt rum mellan en bybo och en spelad nisse kan i sig förekomma som ledtråd, även utan att samtalets innehåll avslöjas.
 - Spelmotorn måste skilja verifierbara fakta från rykten och säkerställa att falska uppgifter inte gör den låsta lösningen omöjlig att härleda. När samtal eller samtalsuppgifter visas och bybornas exakta trovärdighetsregler återstår att besluta.
+- När en bybo ringer ska det endast ringa på den avsedda spelarens enhet, inte på TV:n eller på andra spelares mobiler.
+- Mottagaren väljer själv om samtalets information spelas upp så att andra kan höra via högtalare, eller avlyssnas privat, exempelvis med telefonen mot örat. Exakt stöd för ljudutgång i mobilwebbläsare behöver verifieras i teknikfasen; den privata lyssningsupplevelsen ska bevaras även om en alternativ metod behövs.
