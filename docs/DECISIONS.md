@@ -246,3 +246,4 @@
 - När en bybo ringer ska det endast ringa på den avsedda spelarens enhet, inte på TV:n eller på andra spelares mobiler.
 - Mottagaren väljer själv om samtalets information spelas upp så att andra kan höra via högtalare, eller avlyssnas privat, exempelvis med telefonen mot örat. Exakt stöd för ljudutgång i mobilwebbläsare behöver verifieras i teknikfasen; den privata lyssningsupplevelsen ska bevaras även om en alternativ metod behövs.
 - Spelaren får lyssna på varje telefonsamtal totalt två gånger, inklusive första uppspelningen. Exakt hantering av avbruten uppspelning återstår att besluta.
+- Ett avvisat eller missat inkommande samtal förbrukar den första lyssningsmöjligheten. Spelaren har då endast en möjlighet att lyssna på det i efterhand.
