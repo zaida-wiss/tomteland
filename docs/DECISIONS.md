@@ -257,3 +257,5 @@
 
 ## 2026-12-16 – Gemensam styrning från spelartelefoner
 - Spelarna ska kunna styra den gemensamma skärmens övergång till nästa steg från sina egna telefoner, utan en särskild permanent TV-operatör. Exakt villkor för när den först agerande spelaren får gå vidare återstår att bekräfta.
+- Övergången till nästa steg aktiveras först när alla deltagare som ska slutföra det aktuella momentet har gjort det. Därefter räcker det att den första spelaren trycker på nästa steg för att föra den gemensamma skärmen vidare.
+- Privat spelinformation visas enbart på den berörda spelarens egen enhet, inte på den gemensamma skärmen.
