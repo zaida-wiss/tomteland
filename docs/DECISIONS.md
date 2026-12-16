@@ -146,3 +146,8 @@
 - Detektivboken ska även stödja egna privata anteckningar och enkla, snabba markeringar av misstänkta personer.
 - Spelaren ska kunna stryka personer som spelaren bedömer vara oskyldiga och markera graden av misstanke, exempelvis på tre nivåer. Markeringar är spelarens egna bedömningar, inte bekräftelser från spelmotorn.
 - Gränssnittet ska göra dessa åtgärder så enkla som möjligt; exakt visuell utformning återstår att besluta.
+
+## 2026-12-16 – Visuell misstankeskala
+- Spelaren ska kunna dra nissarnas profilbilder längs en privat misstankeskala från utesluten till starkt misstänkt.
+- Flera nissar får placeras på samma nivå samtidigt. Markeringarna uttrycker spelarens egen bedömning.
+- Exakt antal nivåer och alternativ till draggesten återstår att fastställa.
