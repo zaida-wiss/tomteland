@@ -22,3 +22,6 @@
 - Spelargränssnittet ska även fungera på iPad och andra surfplattor.
 - Om en spelare tappar anslutningen mitt i en tävling pausas spelet för alla. Anslutna spelare får på sina enheter välja mellan att vänta på medspelaren och att fortsätta utan denne.
 - Majoriteten avgör om spelet fortsätter utan spelaren. Lika röstetal, uteblivna röster och villkor för återinträde efter fortsatt spel är öppna frågor.
+
+## 2026-12-16 – Återinträde
+- En frånkopplad spelare får återvända även efter att gruppen har spelat vidare. Hantering av missade ledtrådar, belöningar och tidpunkt för återinträde återstår att besluta.
