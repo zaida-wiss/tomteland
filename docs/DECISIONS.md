@@ -17,3 +17,8 @@
 ## 2026-12-16 – Återanslutning
 - Spelare ska automatiskt kunna återansluta efter tillfälligt nätavbrott eller stängd webbläsare utan att förlora sparade framsteg eller sin spelidentitet.
 - Hantering av pågående tidsbegränsade utmaningar vid avbrott återstår att besluta.
+
+## 2026-12-16 – Surfplattor och avbrott i tävling
+- Spelargränssnittet ska även fungera på iPad och andra surfplattor.
+- Om en spelare tappar anslutningen mitt i en tävling pausas spelet för alla. Anslutna spelare får på sina enheter välja mellan att vänta på medspelaren och att fortsätta utan denne.
+- Beslutsregel vid olika röster och villkor för återinträde efter fortsatt spel är öppna frågor.
