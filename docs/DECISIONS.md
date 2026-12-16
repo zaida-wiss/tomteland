@@ -347,3 +347,8 @@
 - Samma komponenter på TV och mobil, med responsiv storlek och placering.
 - NPF-vänlig utformning prioriterar tydlighet, stora tryckytor och begränsade animationer.
 - Exakta typsnitt, mått, kontraster och grafiska resurser återstår att fastställa.
+
+## 2026-12-17 – Animationer och visuella effekter
+- Mjukt fallande snö, glitter vid upptäckta ledtrådar, animerade tomtemynt vid vinster, nissar som vinkar, hoppar och firar samt mjuka övergångar mellan spelmoment.
+- Effekterna ska förstärka julmagin utan att distrahera från spelet.
+- Möjlighet att minska animationer för en lugnare spelupplevelse. Exakta animationer och teknisk implementation beslutas senare.
