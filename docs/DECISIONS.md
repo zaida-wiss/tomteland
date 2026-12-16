@@ -70,3 +70,6 @@
 
 ## 2026-12-16 – Öppen spelstart
 - Vem som helst ska kunna starta ett nytt spel direkt via webbadressen utan konto och bjuda in övriga deltagare via QR-kod.
+
+## 2026-12-16 – Inbjudningsalternativ
+- Deltagare ansluter via QR-kod eller delbar sessionslänk. Kort manuell spelkod ingår inte i grundversionen.
