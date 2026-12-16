@@ -163,3 +163,9 @@
 - Vid helt rätt gissning förlorar spelaren inte sina tomtepengar. Att spelaren har vunnit avslöjas inte för övriga deltagare; spelaren fortsätter att delta som vanligt.
 - Vid felaktig eller delvis korrekt första gissning förloras samtliga tomtepengar. Detta förtydligar den tidigare regeln om insats.
 - Tidpunkt för upplåsning, respons på andra gissningen och hantering av flera vinnare återstår att besluta.
+
+## 2026-12-16 – Upplåsning efter tredje rundan och tidig vinst
+- Individuella gissningsförsök låses upp efter avslutad tredje huvudrunda.
+- En helt korrekt individuell gissning avslutar spelet i förtid och spelaren vinner. Detta ersätter det tidigare beslutet om att vinnaren fortsätter spela i hemlighet.
+- Tidig vinst öppnas genom en korrekt kombination även om ledtrådarna ännu inte räcker för entydig härledning; mysteriets planerade ledtrådsprogression kvarstår.
+- Hur avslöjandet presenteras och när andra försöket får göras återstår att besluta.
