@@ -112,3 +112,7 @@
 
 ## 2026-12-16 – Julcharader
 - Rita-och-gissa och charader med jultema ska ingå i minispelsutbudet. Charader kan gestaltas fysiskt inför övriga spelare.
+
+## 2026-12-16 – Musik som ledtråd
+- Julmusikquiz ingår inte. Traditionellt klingande julmusik i bakgrunden kan uppmuntra observans och bära ledtrådar till mysteriet.
+- Musikval och rättigheter måste säkerställas; ledtrådar ska även vara tillgängliga för spelare som inte hör musiken.
