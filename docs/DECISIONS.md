@@ -96,3 +96,8 @@
 
 ## 2026-12-16 – Jämförbart antal rundor
 - Alla mysterier ska ha ungefär samma antal rundor. Exakt antal och tillåten variation återstår att besluta.
+
+## 2026-12-16 – Fem huvudrundor och känslomässiga designmål
+- Grundstrukturen är fem huvudrundor utöver introduktion och final.
+- Spelets fyra övergripande nyckelord är mys, humor, intresse och glädje. Humor ska ha en särskilt framträdande roll.
+- Nyckelorden ska vägleda berättelse, karaktärer, dialog, visuellt uttryck, ljud och minispel genom hela upplevelsen.
