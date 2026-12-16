@@ -48,3 +48,7 @@
 ## 2026-12-16 – Sparad session i 72 timmar
 - Hela speltillståndet ska kunna sparas i 72 timmar, även när samtliga enheter är avstängda, så att gruppen kan återuppta spelet utan förlorade framsteg.
 - Startpunkt för 72-timmarsperioden och hantering efter utgång återstår att fastställa.
+
+## 2026-12-16 – Kostnadskrav
+- Spelet ska kunna utvecklas och driftsättas utan kostnad. Teknikval, lagring, hosting och eventuella AI-tjänster måste utvärderas mot detta krav. Inga betaltjänster förutsätts.
+- Gratisnivåernas kapacitetsgränser och långsiktiga hållbarhet behöver verifieras innan teknikval låses.
