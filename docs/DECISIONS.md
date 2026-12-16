@@ -116,3 +116,6 @@
 ## 2026-12-16 – Musik som ledtråd
 - Julmusikquiz ingår inte. Traditionellt klingande julmusik i bakgrunden kan uppmuntra observans och bära ledtrådar till mysteriet.
 - Musikval och rättigheter måste säkerställas; ledtrådar ska även vara tillgängliga för spelare som inte hör musiken.
+
+## 2026-12-16 – Egen återkommande julsång
+- Spelet ska ha en egen traditionellt klingande julsång med möjlighet till diskreta ledtrådar i texten. Använd eget material med säkerställda rättigheter.
