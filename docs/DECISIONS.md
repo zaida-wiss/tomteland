@@ -90,3 +90,6 @@
 
 ## 2026-12-16 – Jargonganpassade minispel
 - Vald jargong styr även urvalet av minispel. Barnvänligt innehåller enklare ordgåtor och mindre komplicerade tävlingar.
+
+## 2026-12-16 – Naturlig speltid
+- Ingen valbar speltid före start. Spelet får ta den tid som berättelsen, rundorna och deltagarnas tempo kräver.
