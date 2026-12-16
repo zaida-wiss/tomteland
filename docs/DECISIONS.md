@@ -73,3 +73,7 @@
 
 ## 2026-12-16 – Inbjudningsalternativ
 - Deltagare ansluter via QR-kod eller delbar sessionslänk. Kort manuell spelkod ingår inte i grundversionen.
+
+## 2026-12-16 – Fysiskt sällskap och rörelsefrihet
+- Grundversionen är avsedd för deltagare i samma rum eller hus, inte särskilt distansspel.
+- En spelare ska kunna lämna rummet tillfälligt med sin telefon utan att detta i sig avbryter spelet. Fysisk förflyttning ska inte likställas med frånkoppling. Tidigare regler för faktisk nätverksfrånkoppling kvarstår tills annat beslutas.
