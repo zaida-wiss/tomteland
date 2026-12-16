@@ -237,3 +237,4 @@
 - Detektivboken ska innehålla en relationskarta (nätverksgraf) med nissarnas profilbilder och linjer mellan karaktärer som har relationer.
 - Relationstyper ska särskiljas visuellt med olika färger på linjerna. Exakta färger och färgnyckel bestäms i designfasen; relationstypen ska även kunna förstås utan färgseende.
 - Vilka relationer som visas från början och vilka som blir synliga under berättelsen återstår att besluta.
+- Varje spelad nisse ska ha minst en relation till en bybo (spelstyrd karaktär). Byborna och dessa relationer ska också kunna visas på relationskartan.
