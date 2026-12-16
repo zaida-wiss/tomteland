@@ -175,3 +175,7 @@
 - En spelare som har förbrukat båda gissningsförsöken utan att lösa mysteriet får fortsätta delta i minispelen men kan inte längre vinna mysteriet individuellt.
 - Detta innebär inte att spelaren slås ut ur hela spelet. Äldre förslag om byte till bybo och övriga möjligheter till fortsatt påverkan behöver fortfarande samordnas med den nya regeln.
 - Spelare som har förbrukat båda gissningsförsöken får fortfarande tjäna tomtepengar samt köpa och använda fördelar och sabotage enligt ordinarie regler.
+
+## 2026-12-16 – Gemensam respons på felgissningar
+- Alla spelare får veta när någon har gissat fel och får samma respons från spelet som den gissande spelaren: antalet rätta delar, inte vilka delar som är rätt. Detta ersätter tidigare beslut om privat gissningsrespons.
+- Det återstår att avgöra om själva inlämnade kombinationen också ska visas eller hållas privat.
