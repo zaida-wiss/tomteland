@@ -52,3 +52,7 @@
 ## 2026-12-16 – Kostnadskrav
 - Spelet ska kunna utvecklas och driftsättas utan kostnad. Teknikval, lagring, hosting och eventuella AI-tjänster måste utvärderas mot detta krav. Inga betaltjänster förutsätts.
 - Gratisnivåernas kapacitetsgränser och långsiktiga hållbarhet behöver verifieras innan teknikval låses.
+
+## 2026-12-16 – Kostnadsfri mysteriegenerering
+- Nya mysterier ska kunna skapas utan betalda AI-anrop. Spelmotorn får inte vara beroende av en betald AI-tjänst för att skapa eller genomföra mysterier.
+- Regelstyrd kombination av förberedda berättelseelement och validering är en föreslagen lösning; detaljer fastställs senare.
