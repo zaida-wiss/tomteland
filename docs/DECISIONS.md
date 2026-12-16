@@ -105,3 +105,7 @@
 ## 2026-12-16 – Detektivkänsla och upplevelsemål
 - Utöver mys, humor, intresse och glädje ska spelet förmedla en tydlig detektivkänsla.
 - Spelet ska roa, stimulera och underhålla. Spelarna ska få undersöka, upptäcka samband och dra egna slutsatser. Mysteriet och underhållningen ska förstärka varandra.
+
+## 2026-12-16 – Kvalitetskriterier och rita-gissa
+- De fem ledorden används som kvalitetskriterier för spelets innehåll och mekanik.
+- Pictionary-inspirerade rita-och-gissa-moment ska ingå bland minispelen och knytas till mysteriet. Exakt ritgränssnitt och tävlingsregler återstår att besluta.
