@@ -132,3 +132,6 @@
 - Diskreta observationsledtrådar får även visas individuellt på mobiltelefonerna. Antalet individuella ledtrådsmöjligheter ska fördelas rättvist mellan spelarna.
 - Ledtrådarnas mängd och informationsvärde ska styras över rundorna så att mysteriet inte kan härledas entydigt för tidigt, även om spelarna delar all tillgänglig information.
 - Exakt fördelning och tidigaste avsedda lösningspunkt återstår att besluta. Mysterievalideringen ska kontrollera ledtrådarnas progression.
+
+## 2026-12-16 – Ledtrådarnas progression
+- Lösningen ska kunna anas omkring tredje huvudrundan, men först femte huvudrundan ska ge tillräcklig information för entydig härledning. Detta ska kontrolleras vid mysterievalidering.
