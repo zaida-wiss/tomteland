@@ -184,3 +184,7 @@
 ## 2026-12-16 – Samtidig slutgissning
 - Om ingen har löst mysteriet efter femte huvudrundan får alla spelare som har gissningsförsök kvar lämna varsin hemlig slutgissning samtidigt. Resultaten behandlas gemensamt när inlämningen är avslutad.
 - Ingen extra gissning tilldelas den som redan förbrukat båda försöken. Hur flera rätta slutgissningar och en final utan korrekt gissning avgörs återstår att besluta.
+
+## 2026-12-16 – En individuell vinnare
+- Spelet ska ha exakt en vinnare. En helt rätt gissning har företräde. Om flera spelare lämnar helt rätt slutgissning avgör högsta kvarvarande saldo av tomtepengar vem som vinner.
+- Exakt lika saldo och hur vinnaren utses om ingen lämnar en helt rätt gissning återstår att förtydliga.
