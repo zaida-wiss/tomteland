@@ -316,3 +316,11 @@
 - Tilldelad nisse behåller sitt utseende under hela spelsessionen. Ingen AI-generering i spelläget.
 - MVP stödjer och testas för 2–4 spelare. Designen förbereds för framtida stöd för 2–12 spelare, men stöd för 5–12 ingår inte i MVP.
 - Detta ersätter tidigare förslag om valbara eller slumpmässigt sammansatta individuella kläd- och frisyrdelar. Inga teknikval låses.
+
+## 2026-12-16 – Skalbarhet upp till 30 spelare
+- MVP kvarstår med 2–4 spelare och 12 färdigdesignade spelarnissar. Utökad version planeras för 2–12 spelare och en framtida storgruppsversion för 2–30 spelare.
+- Arkitektur och gränssnitt ska planeras för upp till 30 spelare utan att implementation eller testning av större grupper ingår i MVP.
+- TV-vyn ska kunna anpassa spelpanelen dynamiskt efter spelarantal. För större grupper kan gruppering, växlande paneler, topplistor och fokus på aktiva spelare användas; exakt layout beslutas senare.
+- Mobilvyn fokuserar på den egna spelarens nisse, ledtrådar, poäng och spelkontroller.
+- Storgruppsversionen kräver totalt minst 30 unika färdigdesignade spelarnissar för tilldelning utan dubbletter samt anpassning och testning av minispel för större grupper.
+- Detta ersätter tidigare långsiktigt maxantal på 12 spelare. Inga teknikval låses.
