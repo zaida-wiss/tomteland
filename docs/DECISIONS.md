@@ -272,3 +272,8 @@
 - Spelarna får använda sina tomtepengar för att bjuda på olika föremål som nissarna kan använda i kommande tävlingar.
 - Föremålen ska ge utrymme för taktiska värderingar: spelaren kan ana att ett föremål är mer användbart än ett annat i en viss tävling.
 - Exakt auktionsformat, priser, tidpunkt för information om föremålens effekter och regler vid lika bud återstår att besluta.
+
+## 2026-12-16 – Tävlingsvinster i tomtepengar
+- Vinnaren av en tävling belönas med tomtepengar, inte med en automatiskt tilldelad spelmekanisk fördel.
+- Spelaren får själv välja att använda sina tomtepengar till fördelar för sig själv eller nackdelar för andra genom spelets köp- och budgivningsmekanismer.
+- Detta ändrar inte regeln om att en uttryckligen utlovad köpt mekanisk effekt ska fungera enligt beskrivningen.
