@@ -266,3 +266,9 @@
 - Vilseledande information är en tillåten risk vid köp, men en oförutsedd extra kostnad i tomtepengar ska inte vara en sådan risk.
 - Vilseledning ska kunna bedömas genom att spelaren jämför uppgiften med andra ledtrådar, relationer och händelser. Den ska inte bestå av godtyckliga falska uppgifter vars trovärdighet inte går att resonera sig fram till.
 - Exakt vilka köp som kan ge vilseledande information återstår att besluta.
+- Spelmekaniska fördelar och nackdelar ska alltid fungera enligt vad som utlovats; vilseledning får inte göra deras utlovade mekaniska effekt falsk.
+
+## 2026-12-16 – Budgivning om tävlingsföremål
+- Spelarna får använda sina tomtepengar för att bjuda på olika föremål som nissarna kan använda i kommande tävlingar.
+- Föremålen ska ge utrymme för taktiska värderingar: spelaren kan ana att ett föremål är mer användbart än ett annat i en viss tävling.
+- Exakt auktionsformat, priser, tidpunkt för information om föremålens effekter och regler vid lika bud återstår att besluta.
