@@ -25,3 +25,5 @@
 
 ## 2026-12-16 – Återinträde
 - En frånkopplad spelare får återvända även efter att gruppen har spelat vidare. Hantering av missade ledtrådar, belöningar och tidpunkt för återinträde återstår att besluta.
+
+- Vid återinträde berättar medspelarna vad som hänt och vilka gemensamma ledtrådar som missats. Ingen automatisk sammanfattning ges. Missade individuella belöningar och tidpunkt för återinträde är fortfarande öppna frågor.
