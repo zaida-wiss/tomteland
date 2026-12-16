@@ -365,3 +365,9 @@
 - Upplästa spelinstruktioner och berättelsemoment, textning av allt tal och möjlighet att repetera instruktioner.
 - Repetition av instruktioner ska inte ge tillgång till tidigare tillfälliga ledtrådar i vuxenläget i strid med befintliga spelregler.
 - Röster produceras i förväg utan AI-generering under spelet. Exakta röster, ljudfiler och licenser väljs senare.
+
+## 2026-12-17 – Spelvärld och gemensam karta
+- Återkommande miljöer: Tomtebyns torg (samlingsplats), Tomtens verkstad, nissarnas bostäder, julmarknaden, pepparkaksbageriet, renstallet, den magiska vinterskogen, Tomtens kontor och julklappslagret.
+- Miljöerna får permanenta visuella identiteter och återanvänds i berättelser, minispel och mysterier.
+- En gemensam karta över Tomteland ska fastställa byggnadernas inbördes placering och fungera som referens för framtida grafik.
+- Exakt kartlayout och vilka miljöer som behöver färdigställas för MVP beslutas senare.
