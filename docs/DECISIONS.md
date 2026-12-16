@@ -80,3 +80,6 @@
 
 ## 2026-12-16 – Berättarröst på mobilen
 - Spelaren ska kunna lyssna på berättarrösten i sin egen telefon när spelaren tillfälligt befinner sig i ett annat rum. Exakt ljudstyrning och synkronisering återstår att besluta.
+
+## 2026-12-16 – Mobilljud som tillval
+- Berättarröst på mobilen är avstängd som standard. Varje spelare kan själv aktivera den vid behov för att undvika eko i gemensamma rum.
