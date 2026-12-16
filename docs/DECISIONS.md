@@ -122,3 +122,8 @@
 
 ## 2026-12-16 – Minispel i varje huvudrunda
 - Varje huvudrunda ska innehålla minst ett minispel. Ledtrådar kan förekomma även i minispelen.
+
+## 2026-12-16 – Nöjesmoment och observation under minispel
+- Vissa minispel får vara rena nöjesmoment utan direkt koppling till mysteriets handling.
+- Ledtrådar kan dyka upp diskret på skärmen under ett minispel och upptäckas av uppmärksamma spelare. Detta är inte en ledtråd som delas ut som tävlingspris.
+- Tidigare krav på att nödvändig information inte permanent förloras genom tävlingsresultat kvarstår.
