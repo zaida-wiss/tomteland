@@ -249,3 +249,11 @@
 - Ett avvisat eller missat inkommande samtal förbrukar den första lyssningsmöjligheten. Spelaren har då endast en möjlighet att lyssna på det i efterhand.
 - Den andra lyssningsmöjligheten finns kvar som ett aktivt, valbart samtal som spelaren själv kan trycka på när det passar under spelsessionen. Inget nytt inkommande samtal krävs för att lyssna andra gången.
 - Spelaren kan frivilligt lägga in uppgifter om ett mottaget telefonsamtal, exempelvis vem som ringde, i sin egen privata detektivbok. Uppgifterna delas inte automatiskt med övriga spelare. Sparandet ger ingen ytterligare uppspelning utöver de två beslutade lyssningsmöjligheterna.
+
+## 2026-12-16 – Köpt samtal till bybo
+- En spelare ska kunna köpa ett utgående samtal till en bybo med tomtepengar, begränsat till ett tillfälle per spel och spelare. Kostnad och exakt tillgänglig tidpunkt återstår.
+- Informationen kan vara sann, falsk eller kryptisk och behöver värderas med hjälp av relationskartan och andra ledtrådar. Köpta samtal får inte bryta ledtrådsprogressionen eller möjliggöra entydig lösning för tidigt.
+- Varje bybo har en igenkännbar, konsekvent pratstil.
+
+## 2026-12-16 – Gemensam styrning från spelartelefoner
+- Spelarna ska kunna styra den gemensamma skärmens övergång till nästa steg från sina egna telefoner, utan en särskild permanent TV-operatör. Exakt villkor för när den först agerande spelaren får gå vidare återstår att bekräfta.
