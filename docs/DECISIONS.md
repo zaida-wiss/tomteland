@@ -56,3 +56,7 @@
 ## 2026-12-16 – Kostnadsfri mysteriegenerering
 - Nya mysterier ska kunna skapas utan betalda AI-anrop. Spelmotorn får inte vara beroende av en betald AI-tjänst för att skapa eller genomföra mysterier.
 - Regelstyrd kombination av förberedda berättelseelement och validering är en föreslagen lösning; detaljer fastställs senare.
+
+## 2026-12-16 – Lokal mysterikhistorik
+- Om tidigare spelade mysterier sparas ska historiken lagras lokalt på användarens telefon, inte som permanent central användarhistorik. Detta är skilt från den tillfälliga gemensamma spelsessionen.
+- Vilka spelares historik som styr urvalet och hur lokal historik hanteras återstår att besluta.
