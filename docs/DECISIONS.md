@@ -219,3 +219,4 @@
 - Ledtrådar får innehålla diskreta beteendebaserade antydningar för den observante, som kan öka eller minska misstankar utan att ensamma bevisa skuld. Kopplingen ska inte vara uppenbar.
 - En personlighetsbaserad antydan får inte peka ut en unik spelare genom ett svar som endast den personen valt. Flera spelare ska ha valt samma relevanta svar för att det ska kunna användas på detta sätt.
 - Om ett svar inte delas av flera spelare behöver den ledtråden väljas bort eller ersättas med ett logiskt giltigt alternativ. Exakt urvalsmekanism och hantering av små grupper återstår att fastställa. Detta är inte ett psykologiskt test eller bevis om verkliga personers egenskaper.
+- Personlighetsbaserade observationsledtrådar kan även tala emot misstankar om en grupp nissar som delar ett svar, exempelvis ungefär hälften av spelarna. Syftet är både att stärka och att minska misstankar hos flera möjliga personer, utan att för tidigt göra lösningen entydig.
