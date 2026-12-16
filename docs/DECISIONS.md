@@ -226,3 +226,5 @@
 - I vissa deltävlingar får spelmotorn para ihop spelare utifrån mönster i det lekfulla personlighetstestet, exempelvis likhet, olikhet eller tänkt kompatibilitet mellan spelprofilerna.
 - Deltagarna får veta varför de har parats ihop på en övergripande nivå, utan att enskilda testsvar avslöjas.
 - Syftet är att gradvis ge spelarna en känsla för övriga deltagares spelprofiler, inte att tillskriva verkliga personer psykologiska egenskaper. Exakta matchningsregler och presentationsform återstår.
+- Ihopparningar får presenteras med lekfulla nissebeskrivningar, exempelvis att två kaosiga nissar har parats ihop.
+- Fullständiga spelpersonlighetsprofiler visas först i finalen. Det återstår att besluta om profilerna visas privat eller gemensamt; enskilda testsvar ska fortfarande inte automatiskt avslöjas.
