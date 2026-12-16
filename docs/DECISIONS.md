@@ -170,3 +170,7 @@
 - Tidig vinst öppnas genom en korrekt kombination även om ledtrådarna ännu inte räcker för entydig härledning; mysteriets planerade ledtrådsprogression kvarstår.
 - Hur avslöjandet presenteras och när andra försöket får göras återstår att besluta.
 - Efter en felaktig första gissning låses spelarens andra försök upp först när nästa huvudrunda är avslutad. Hantering av en första felgissning efter sista huvudrundan återstår att besluta.
+
+## 2026-12-16 – Fortsatt deltagande efter två felgissningar
+- En spelare som har förbrukat båda gissningsförsöken utan att lösa mysteriet får fortsätta delta i minispelen men kan inte längre vinna mysteriet individuellt.
+- Detta innebär inte att spelaren slås ut ur hela spelet. Äldre förslag om byte till bybo och övriga möjligheter till fortsatt påverkan behöver fortfarande samordnas med den nya regeln.
