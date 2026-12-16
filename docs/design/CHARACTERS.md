@@ -1,0 +1,45 @@
+# Spelarnissar – karaktärsspecifikation
+
+Status: designutkast. Individuella namn och detaljer är förslag att granska visuellt.
+
+## Gemensamma regler
+- 30 unika färdiga karaktärer, slumpas utan dubbletter även i MVP (2–4 spelare).
+- Korta rundade sagoproportioner, stora huvuden, samma ansiktsplacering, skala, frontperspektiv, neutral pose och ljussättning.
+- Alla har klassisk spetsig tomteluva; färg, böjning, längd och dekoration får variera. Skor får variera.
+- Palett: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3, vinternatt #142C50. Nyanser tillåtna, inga nya huvudfärger.
+- Varm 3D-sagostil med busiga detaljer. Interna namn visas inte som spelarnamn.
+- Spelarens ansikte monteras vid spelstart utan AI. Inga riktiga spelarfoton i repot.
+- Tre karaktärsblad: N01–N10, N11–N20, N21–N30. Grafik återstår.
+
+| ID | Internt namn | Klädsel | Frisyr | Tomteluva | Skor |
+|---|---|---|---|---|---|
+| N01 | Kanel | Julröd rock | Lockig | Klassisk röd | Spetsskor |
+| N02 | Gran | Grön väst | Kort spretig | Grön stickad | Läderkängor |
+| N03 | Knäck | Guldbrun rock | Sidbena | Guld med bjällra | Bruna stövlar |
+| N04 | Snö | Pergamentjacka med blå kant | Flätor | Pergament med pälskant | Pälsstövlar |
+| N05 | Lingon | Vinröd tunika | Två tofsar | Sned röd | Spetsskor |
+| N06 | Peppar | Brun snickarväst | Rufsig | Rutig brun | Kängor |
+| N07 | Stjärna | Gyllene väst | Vågig | Guld med stjärna | Spetsskor |
+| N08 | Frost | Mörkblå rock | Bakåtkammad | Blå med tofs | Vinterstövlar |
+| N09 | Mistel | Grön tunika | Lång fläta | Grön med löv | Läderskor |
+| N10 | Kotte | Brun overall | Krullig | Brunrandig | Kängor |
+| N11 | Glögg | Röd väst med guldkant | Kort lockig | Röd med guldtofs | Stövlar |
+| N12 | Björk | Pergamentrock | Rak page | Pergament med grön kant | Kängor |
+| N13 | Tistel | Grön jacka med bruna lappar | Spetsig lugg | Grön böjd | Spetsskor |
+| N14 | Mandel | Guldtröja med brun väst | Sidofläta | Guld med brun kant | Läderskor |
+| N15 | Natt | Blå tunika med stjärnor | Kort vågig | Blå lång | Spetsskor |
+| N16 | Kardemumma | Brun rock med röd krage | Hög knut | Brun med röd tofs | Stövlar |
+| N17 | Polka | Röd och pergamentrandig tunika | Kort page | Rödrandig | Spetsskor |
+| N18 | Enris | Grön overall | Två flätor | Grön med guldband | Kängor |
+| N19 | Ljus | Pergamentväst med guldknappar | Mjuk lugg | Pergament med guldtofs | Läderskor |
+| N20 | Skymning | Blå väst över brun skjorta | Lång vågig | Blå med brun kant | Stövlar |
+| N21 | Krydda | Röd jacka med bruna fickor | Asymmetrisk lugg | Röd med brun kant | Kängor |
+| N22 | Mossa | Grön rock med pergamentkrage | Rund lockig | Grön med pergamenttofs | Pälsstövlar |
+| N23 | Kola | Brun tunika med guldbälte | Två knutar | Brun med guldband | Spetsskor |
+| N24 | Måne | Blå rock med guldmåne | Sidokammad vågig | Blå med måndekor | Läderskor |
+| N25 | Pärla | Pergamenttunika med rött bälte | Kort rak | Pergament med röd kant | Spetsskor |
+| N26 | Järnek | Grön väst med röd krage | Lång rak | Grön med röda bär | Stövlar |
+| N27 | Saffran | Guldrock med blå kant | Kort krullig | Guld med blå tofs | Kängor |
+| N28 | Glitter | Blå jacka med pergamentknappar | Hästsvans | Blå med guldprickar | Spetsskor |
+| N29 | Halm | Pergamentoverall med bruna fickor | Flätad knut | Pergament med brun kant | Kängor |
+| N30 | Julros | Röd rock med gröna detaljer | Lång lockig | Röd med grön tofs | Pälsstövlar |
