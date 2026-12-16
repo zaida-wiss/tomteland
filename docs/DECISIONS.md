@@ -9,3 +9,7 @@
 ## Öppet
 - Val av hosting och preview-tjänst (Vercel är ett förslag, inte ett låst teknikval).
 - Konfiguration och verifiering av automatiska förhandsvisningar återstår inför implementation.
+
+## 2026-12-16 – Äldre mobiler
+- Spelet ska fungera även på äldre iPhones och enklare Android-telefoner, inklusive ungefär fem år gamla modeller.
+- Exakta minimiversioner och testmatris återstår att fastställa.
