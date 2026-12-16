@@ -248,3 +248,4 @@
 - Spelaren får lyssna på varje telefonsamtal totalt två gånger, inklusive första uppspelningen. Exakt hantering av avbruten uppspelning återstår att besluta.
 - Ett avvisat eller missat inkommande samtal förbrukar den första lyssningsmöjligheten. Spelaren har då endast en möjlighet att lyssna på det i efterhand.
 - Den andra lyssningsmöjligheten finns kvar som ett aktivt, valbart samtal som spelaren själv kan trycka på när det passar under spelsessionen. Inget nytt inkommande samtal krävs för att lyssna andra gången.
+- Spelaren kan frivilligt lägga in uppgifter om ett mottaget telefonsamtal, exempelvis vem som ringde, i sin egen privata detektivbok. Uppgifterna delas inte automatiskt med övriga spelare. Sparandet ger ingen ytterligare uppspelning utöver de två beslutade lyssningsmöjligheterna.
