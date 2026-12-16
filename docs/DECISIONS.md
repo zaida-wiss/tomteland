@@ -285,3 +285,8 @@
 - Spelade nissar ska ha ett utklippt ansikte baserat på ett foto av den aktuella spelaren, taget som en del av spelstartens inställningar. Ansiktet kombineras med nissens illustrerade kropp och visas i den gemensamma spelpanelen och andra relevanta karaktärsvyer.
 - Exakt fotoinsamling, beskärning, frivillighet, alternativ för den som inte vill använda foto samt tillfällig lagring och radering måste förtydligas före implementation. Inga verkliga spelarfoton ska läggas i det offentliga repot.
 - Verkliga spelarfoton ska inte ingå i utvecklingsläget eller projektets källkod. Fotot tas först vid uppstart av en faktisk spelsession. Utvecklingsläget använder neutrala eller fiktiva platshållare.
+
+## 2026-12-16 – Nissebilder utan AI i spelläget
+- Den godkända visuella riktningen ska kunna uppnås utan AI-generering under själva spelsessionen. Spelarens foto kombineras med förberedda illustrerade nissekroppar.
+- Exakt metod för ansiktsbeskärning och bildkomposition utreds i teknikfasen; ingen teknik låses här.
+- Designkoncept ska även omfatta mobilvyer för spelstart och profilinställning samt den gemensamma TV-vyn med spelpanel. Konceptbilderna är referenser, inte färdig implementation.
