@@ -238,3 +238,8 @@
 - Relationstyper ska särskiljas visuellt med olika färger på linjerna. Exakta färger och färgnyckel bestäms i designfasen; relationstypen ska även kunna förstås utan färgseende.
 - Vilka relationer som visas från början och vilka som blir synliga under berättelsen återstår att besluta.
 - Varje spelad nisse ska ha minst en relation till en bybo (spelstyrd karaktär). Byborna och dessa relationer ska också kunna visas på relationskartan.
+
+## 2026-12-16 – Telefonsamtal och relationer som ledtrådar
+- Bybor kan ringa en spelad nisse med information som kan vara sann eller falsk. Spelaren behöver själv bedöma trovärdigheten, bland annat genom relationerna mellan karaktärerna.
+- Att ett samtal har ägt rum mellan en bybo och en spelad nisse kan i sig förekomma som ledtråd, även utan att samtalets innehåll avslöjas.
+- Spelmotorn måste skilja verifierbara fakta från rykten och säkerställa att falska uppgifter inte gör den låsta lösningen omöjlig att härleda. När samtal eller samtalsuppgifter visas och bybornas exakta trovärdighetsregler återstår att besluta.
