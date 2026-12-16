@@ -228,3 +228,4 @@
 - Syftet är att gradvis ge spelarna en känsla för övriga deltagares spelprofiler, inte att tillskriva verkliga personer psykologiska egenskaper. Exakta matchningsregler och presentationsform återstår.
 - Ihopparningar får presenteras med lekfulla nissebeskrivningar, exempelvis att två kaosiga nissar har parats ihop.
 - Fullständiga spelpersonlighetsprofiler visas först i finalen. Det återstår att besluta om profilerna visas privat eller gemensamt; enskilda testsvar ska fortfarande inte automatiskt avslöjas.
+- I finalen visas samtliga deltagares fullständiga fiktiva spelpersonlighetsprofiler gemensamt på TV:n, inte på enskilda mobiler. Individuella testsvar behöver inte visas.
