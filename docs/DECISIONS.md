@@ -157,3 +157,9 @@
 - Varje spelare har högst två individuella gissningsförsök under mysteriet.
 - Det första gissningsförsöket innebär att spelaren förlorar alla sina tomtepengar.
 - Exakt när gissningar får göras, om kostnaden gäller även vid rätt gissning och vilka konsekvenser ett andra försök har återstår att förtydliga.
+
+## 2026-12-16 – Respons på första gissningen och hemlig vinst
+- Efter sin första individuella gissning får spelaren privat veta hur många av de inlämnade delarna som är rätt, men inte vilka delar.
+- Vid helt rätt gissning förlorar spelaren inte sina tomtepengar. Att spelaren har vunnit avslöjas inte för övriga deltagare; spelaren fortsätter att delta som vanligt.
+- Vid felaktig eller delvis korrekt första gissning förloras samtliga tomtepengar. Detta förtydligar den tidigare regeln om insats.
+- Tidpunkt för upplåsning, respons på andra gissningen och hantering av flera vinnare återstår att besluta.
