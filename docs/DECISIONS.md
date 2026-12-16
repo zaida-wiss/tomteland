@@ -259,3 +259,10 @@
 - Spelarna ska kunna styra den gemensamma skärmens övergång till nästa steg från sina egna telefoner, utan en särskild permanent TV-operatör. Exakt villkor för när den först agerande spelaren får gå vidare återstår att bekräfta.
 - Övergången till nästa steg aktiveras först när alla deltagare som ska slutföra det aktuella momentet har gjort det. Därefter räcker det att den första spelaren trycker på nästa steg för att föra den gemensamma skärmen vidare.
 - Privat spelinformation visas enbart på den berörda spelarens egen enhet, inte på den gemensamma skärmen.
+
+## 2026-12-16 – Intjäning, köp och bedömbar vilseledning
+- Tomtepengar tjänas genom prestationer i spel och samarbeten, inte genom att agera i enlighet med den tilldelade nissens personlighetsdrag.
+- Tomtepengar kan användas till fördelar, nackdelar/sabotage och tidigare beslutade bybosamtal.
+- Vilseledande information är en tillåten risk vid köp, men en oförutsedd extra kostnad i tomtepengar ska inte vara en sådan risk.
+- Vilseledning ska kunna bedömas genom att spelaren jämför uppgiften med andra ledtrådar, relationer och händelser. Den ska inte bestå av godtyckliga falska uppgifter vars trovärdighet inte går att resonera sig fram till.
+- Exakt vilka köp som kan ge vilseledande information återstår att besluta.
