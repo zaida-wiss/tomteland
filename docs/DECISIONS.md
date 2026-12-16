@@ -352,3 +352,10 @@
 - Mjukt fallande snö, glitter vid upptäckta ledtrådar, animerade tomtemynt vid vinster, nissar som vinkar, hoppar och firar samt mjuka övergångar mellan spelmoment.
 - Effekterna ska förstärka julmagin utan att distrahera från spelet.
 - Möjlighet att minska animationer för en lugnare spelupplevelse. Exakta animationer och teknisk implementation beslutas senare.
+
+## 2026-12-17 – Ljuddesign
+- Stämningsfull instrumental julmusik, unika ljud för vinster, ledtrådar och tomtepengar samt diskreta miljöljud som sprakande eld och bjällror.
+- Musik anpassas efter aktuellt spelmoment.
+- Separata volymkontroller för musik, ljudeffekter och berättarröst.
+- TV ansvarar för gemensamma ljud så att mobiler inte spelar samma ljud samtidigt.
+- Exakta ljud, musikstycken, licenser och teknisk implementation fastställs senare.
