@@ -21,3 +21,4 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |
 | Återinträde | När en frånkopplad spelare återgår till aktivt deltagande. |
+| Detektivbok | Spelarens privata samling av tidigare ledtrådar som går att granska under spelsessionen. |
