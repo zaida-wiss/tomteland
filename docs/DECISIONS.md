@@ -383,3 +383,9 @@
 - Varje spelare har en personlig, bläddringsbar detektivbok i mobilen med lättillgängliga sidor för geografisk karta, relationskarta, karaktärer, bevismaterial, ledtrådar och egna anteckningar.
 - Geografisk karta och relationskarta är separata vyer. Gemensam information kan även presenteras på TV när berättelsen kräver det, men detaljer ska kunna granskas i mobilen. Privata uppgifter visas endast för behörig spelare.
 - Detta förtydligar tidigare kart- och spelpanelsbeslut. Exakt sidindelning, navigering och layout återstår; inga teknikval låses.
+
+## 2026-12-17 – Motiv och återspelbarhet
+- Varje grundberättelse har förskrivna, utbytbara berättelseblock och kompatibla motiv. Spelmotorn väljer en logiskt sammanhängande kombination av skyldig, motiv, föremål och plats vid sessionsstart. Lösningen låses därefter.
+- Även vilseledande motiv och sidoberättelser kan variera. Ledtrådar och berättelse måste stämma med den valda lösningen. Ingen AI behövs under spelet.
+- Berättelsen klarnar successivt. Motivalternativen blir synliga i detektivbokens flik Mysteriet först efter runda tre, när gissningar öppnas. Tidigare berättelsemoment kan ge antydningar. Tidigare beslut om att en unik lösning inte ska kunna härledas före runda fem kvarstår.
+- Kartfliken i MVP visar upptäckta platser och gruppens aktuella position, utan fria anteckningar. Övrig flikindelning och navigering återstår.
