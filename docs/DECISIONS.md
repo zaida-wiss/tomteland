@@ -425,3 +425,6 @@
 - Mysteriets huvudhändelse avslöjas i slutet av första huvudrundan.
 
 - En bybo upptäcker huvudhändelsen och larmar hela Tomteland i slutet av första rundan. Bybon väljs slumpmässigt bland berättelsens kompatibla bybor för att skapa variation mellan spelsessioner.
+
+## 2026-12-17 – Neutral berättarröst mellan rundorna
+- En neutral, julstämningsfull berättarröst binder ihop rundorna och berättelsens övergångar, utöver bybornas individuella röster.
