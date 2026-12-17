@@ -424,4 +424,4 @@
 - Diskreta ledtrådar kan förekomma innan spelarna känner till huvudhändelsen och få betydelse i efterhand.
 - Mysteriets huvudhändelse avslöjas i slutet av första huvudrundan.
 
-- En bybo upptäcker huvudhändelsen och larmar hela Tomteland i slutet av första rundan.
+- En bybo upptäcker huvudhändelsen och larmar hela Tomteland i slutet av första rundan. Bybon väljs slumpmässigt bland berättelsens kompatibla bybor för att skapa variation mellan spelsessioner.
