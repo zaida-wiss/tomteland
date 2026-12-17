@@ -418,3 +418,8 @@
 - Alla mysterietyper börjar med samma vardagliga, juliga upptakt i Tomteland, innan huvudhändelsen avslöjas.
 - Spelarnissarna presenteras med sina ansikten och roller under introduktionen, utan att avslöja hemliga personlighetsprofiler eller lösningen.
 - Om introduktionen utspelar sig på morgonen eller kvällen återstår att besluta.
+
+## 2026-12-17 – Första rundan och mysteriets avslöjande
+- Första huvudrundan presenterar byn, byborna och relationerna samt innehåller minst ett minispel.
+- Diskreta ledtrådar kan förekomma innan spelarna känner till huvudhändelsen och få betydelse i efterhand.
+- Mysteriets huvudhändelse avslöjas i slutet av första huvudrundan.
