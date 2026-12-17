@@ -389,3 +389,10 @@
 - Även vilseledande motiv och sidoberättelser kan variera. Ledtrådar och berättelse måste stämma med den valda lösningen. Ingen AI behövs under spelet.
 - Berättelsen klarnar successivt. Motivalternativen blir synliga i detektivbokens flik Mysteriet först efter runda tre, när gissningar öppnas. Tidigare berättelsemoment kan ge antydningar. Tidigare beslut om att en unik lösning inte ska kunna härledas före runda fem kvarstår.
 - Kartfliken i MVP visar upptäckta platser och gruppens aktuella position, utan fria anteckningar. Övrig flikindelning och navigering återstår.
+
+## 2026-12-17 – Mysteriet, Opinionskollen och finalbudgivning
+- Spelare kan stryka alternativ och aktivt markera misstankar i sin privata detektivbok för nissar, föremål, platser och upplåsta motiv.
+- Opinionskollen är en köpbar fördel som sammanställer aktiva misstankemarkeringar per kategori, inte strykningar. Den visar ledande alternativ utan namn eller besked om rätt svar; ingen tydlig majoritet kan också vara resultatet.
+- Efter runda fem, innan budgivningen annonseras, fryses underlaget. Senare ändringar påverkar inte sammanställningen.
+- Sluten budgivning med tomtepengar inför finalen: alla spelare får delta, högsta bud vinner fördelen. Flera olika fördelar kan erbjudas så att spelare kan prioritera olika även vid två deltagare. Ingen särskild uteslutning för två spelare; full anonymitet kan då inte garanteras.
+- Exakta priser, övriga fördelar, lika bud och regler för samtidiga bud återstår.
