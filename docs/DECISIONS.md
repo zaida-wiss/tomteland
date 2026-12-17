@@ -406,3 +406,10 @@
 - Rörelsesensorernas stöd på iPhone och Android behöver testas.
 
 - Spelaren som använder ett sabotage väljer själv vilken motspelare som drabbas; målet slumpas inte.
+
+- Den drabbade spelaren får veta vem som använde sabotaget.
+
+## 2026-12-17 – Slumpad huvudhändelse
+- Mysteriets huvudhändelse slumpas vid sessionsstart bland mordmysterium, försvinnande, stöld och kidnappning. Berättelse och ledtrådar ska vara förenliga med den valda händelsen och den låsta lösningen.
+- Sabotage är en separat spelmekanik som endast hör till minispelen, inte en typ av huvudhändelse i berättelsen.
+- Exakt berättelseinnehåll och urval per jargong återstår att besluta.
