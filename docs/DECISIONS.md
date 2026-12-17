@@ -396,3 +396,6 @@
 - Efter runda fem, innan budgivningen annonseras, fryses underlaget. Senare ändringar påverkar inte sammanställningen.
 - Sluten budgivning med tomtepengar inför finalen: alla spelare får delta, högsta bud vinner fördelen. Flera olika fördelar kan erbjudas så att spelare kan prioritera olika även vid två deltagare. Ingen särskild uteslutning för två spelare; full anonymitet kan då inte garanteras.
 - Exakta priser, övriga fördelar, lika bud och regler för samtidiga bud återstår.
+
+## 2026-12-17 – Chansningar
+- Opinionskollen är en fördel. Extra samtal med bybo tillhör i stället den separata kategorin Chansning: spelaren vet inte i förväg om samtalet hjälper eller vilseleder.
