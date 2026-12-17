@@ -377,3 +377,9 @@
 - Mobilen erbjuder en översiktskarta. Upptäckta platser markeras successivt.
 - Kartan kan innehålla visuella ledtrådar enligt befintliga regler för barn- och vuxenläge samt rättvis ledtrådsfördelning.
 - Exakt interaktion, kartlayout och implementation beslutas senare.
+
+## 2026-12-17 – Gemensam spelpanel och personlig detektivbok
+- TV:n visar den gemensamma spelpanelen med spelets progression, aktuell plats och gemensamma spelmoment. Gruppen förflyttas gemensamt mellan platserna.
+- Varje spelare har en personlig, bläddringsbar detektivbok i mobilen med lättillgängliga sidor för geografisk karta, relationskarta, karaktärer, bevismaterial, ledtrådar och egna anteckningar.
+- Geografisk karta och relationskarta är separata vyer. Gemensam information kan även presenteras på TV när berättelsen kräver det, men detaljer ska kunna granskas i mobilen. Privata uppgifter visas endast för behörig spelare.
+- Detta förtydligar tidigare kart- och spelpanelsbeslut. Exakt sidindelning, navigering och layout återstår; inga teknikval låses.
