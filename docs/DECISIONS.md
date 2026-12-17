@@ -413,3 +413,8 @@
 - Mysteriets huvudhändelse slumpas vid sessionsstart bland mordmysterium, försvinnande, stöld och kidnappning. Berättelse och ledtrådar ska vara förenliga med den valda händelsen och den låsta lösningen.
 - Sabotage är en separat spelmekanik som endast hör till minispelen, inte en typ av huvudhändelse i berättelsen.
 - Exakt berättelseinnehåll och urval per jargong återstår att besluta.
+
+## 2026-12-17 – Gemensam berättelseintroduktion
+- Alla mysterietyper börjar med samma vardagliga, juliga upptakt i Tomteland, innan huvudhändelsen avslöjas.
+- Spelarnissarna presenteras med sina ansikten och roller under introduktionen, utan att avslöja hemliga personlighetsprofiler eller lösningen.
+- Om introduktionen utspelar sig på morgonen eller kvällen återstår att besluta.
