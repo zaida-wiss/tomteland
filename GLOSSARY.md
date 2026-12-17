@@ -21,7 +21,15 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |
 | Återinträde | När en frånkopplad spelare återgår till aktivt deltagande. |
-| Detektivbok | Spelarens privata samling av tidigare ledtrådar, egna anteckningar och personliga misstankemarkeringar under spelsessionen. |
+| Detektivbok | Spelarens privata, bläddringsbara vy i mobilen med kartor, karaktärer, bevismaterial, tidigare ledtrådar, egna anteckningar och misstankemarkeringar. |
 | Misstankegrad | Spelarens egen bedömning av hur misstänkt en person är, inte ett besked om mysteriets sanning. |
 | Misstankemätare | Personlig indikator på hur misstänkt den egna nissen framstår enligt medspelarnas bedömningar, inte ett bevis om den låsta lösningen. |
 | Relationskarta | Visuell nätverksgraf i detektivboken där nissarnas profilbilder länkas med linjer som visar kända relationer. |
+| Spelpanel | Gemensam TV-vy som visar spelets progression, aktuell plats och pågående spelmoment. |
+| Geografisk karta | Översikt över spelvärldens platser och byggnader, skild från relationskartan. |
+| Bevismaterial | Material som spelaren kan granska för att bedöma ledtrådar och möjliga lösningar. |
+| Spelarnisse | Färdigdesignad nisse som tilldelas en spelare och kombineras med spelarens ansikte. |
+| Bynisse (NPC) | Fiktiv nisse som styrs av spelet och inte av en deltagare. |
+| Karaktärsblad | Gemensam visuell referens för flera nissars permanenta utseenden. |
+| Designsystem | Gemensamma visuella regler och återanvändbara grafiska komponenter för TV och mobil. |
+| MVP | Första spelbara versionen, avgränsad till 2–4 spelare. |
