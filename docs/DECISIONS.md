@@ -399,3 +399,8 @@
 
 ## 2026-12-17 – Chansningar
 - Opinionskollen är en fördel. Extra samtal med bybo tillhör i stället den separata kategorin Chansning: spelaren vet inte i förväg om samtalet hjälper eller vilseleder.
+
+## 2026-12-17 – Rörelsestyrda minispel och sabotage
+- MVP ska innehålla rörelsestyrt minispel, exempelvis Nisseracet på skridskor, med mobilen som kontroll och gemensam spelvy på TV.
+- Slajm och snöstorm är godkända sabotage i minispel. Sabotage får endast påverka minispel, aldrig insamlade bevis eller mysteriets lösning.
+- Rörelsesensorernas stöd på iPhone och Android behöver testas.
