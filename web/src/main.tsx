@@ -7,7 +7,21 @@ import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
-const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false })
+function deviceToken() {
+  const name = 'tomteland:' + location.pathname
+  const bytes = crypto.getRandomValues(new Uint8Array(18))
+  const fresh = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+  try {
+    const saved = localStorage.getItem(name)
+    if (saved) return saved
+    localStorage.setItem(name, fresh)
+  } catch {
+    // Storage may be disabled. Keep this identity until the tab reloads.
+  }
+  return fresh
+}
+
+const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token: deviceToken() } })
 const tv = location.pathname === '/'
 const roomId = location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
 
