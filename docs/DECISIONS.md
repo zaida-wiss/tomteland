@@ -584,3 +584,6 @@ Förslag:
 Konflikter och risker som kräver beslut:
 - Punkt 5 ändrar besluten "CI/CD och förhandsvisning" och "Förhandsmiljö före merge": provspel på mobil sker då först i `dev`, efter merge.
 - Kostnad: Renders gratisnivå har en gemensam timkvot per arbetsyta. Två tjänster kan överskrida den om båda hålls vakna. Gratisvillkoren måste verifieras före beslut. Inga betaltjänster utan nytt beslut.
+
+## 2026-12-18 – Ta bort förhandsmiljön, provspel i dev (ersätter "Förhandsmiljö före merge")
+Godkänt: förhandsmiljön `preview` tas bort, och bara `dev` används som utvecklingsmiljö. Provspel på mobil sker i `dev` efter merge. Ett ärende räknas som klart när det fungerar i `dev`. Fel rättas med en ny liten ändring. PR-kontrollen mot förhandsmiljön tas bort och ersätts av kontrollen mot dev-adresserna efter merge. Obligatoriska automatiska kontroller före merge gäller som tidigare. Övriga delar av förslaget om miljöer, bland annat produktion på `main` och kostnad, väntar fortfarande på beslut.
