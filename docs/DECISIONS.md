@@ -443,3 +443,7 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
+
+
+## 2026-12-18 – Lika röster vid nätverksavbrott
+Vid lika antal röster för att vänta respektive fortsätta förblir spelet pausat och väntar på den frånkopplade spelaren. Endast denna situation är avgjord; uteblivna röster och eventuell ny omröstning är fortfarande öppna frågor.
