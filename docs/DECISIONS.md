@@ -530,3 +530,7 @@ Godkänt: Vitest för enhets- och integrationstester, Playwright för automatise
 
 ## 2026-12-18 – CI/CD och förhandsvisning
 Godkänt: GitHub Actions kör automatiska tester vid varje pull request. Webbaserad förhandsvisning för praktiskt provspel direkt från mobil före ägarens godkännande och merge. Kostnadsfri preview-hosting återstår att verifiera.
+
+
+## 2026-12-18 – GitHub Projects
+Krav: utvecklingsärenden ska skapas som GitHub Issues och läggas på projektets GitHub Projects-board. Kortens statuskolumn ska uppdateras när arbetet går vidare. Befintlig board, kolumnnamn, statusövergångar och behörigheter verifieras före automatisering.
