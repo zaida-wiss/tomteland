@@ -498,3 +498,7 @@ Godkänt: gemensam webbapp för TV och mobiler utan installation, med central se
 
 ## 2026-12-18 – Frontend
 Godkänt: React med TypeScript och Vite, med återanvändbara komponenter för TV- och mobilvyer. Backend, realtidsprotokoll och hosting väljs separat.
+
+
+## 2026-12-18 – Backend och realtid
+Godkänt: Node.js med TypeScript och Socket.IO. Praktiska kompatibilitetstester på Apple- och Android-enheter, inklusive äldre mobiler, surfplattor och TV-visning, innan vidare implementation. TV-webbläsare och alternativ via skärmspegling eller ansluten dator behöver verifieras. Kostnadsfri hosting med stöd för vald realtidslösning återstår att verifiera.
