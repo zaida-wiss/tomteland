@@ -563,4 +563,4 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
 Godkänt 2026-12-18: spelnumret har minst 6 tecken och slumpas så att det inte går att gissa.
 Godkänt 2026-12-18: högst 5 felaktiga försök att ange spelnummer per enhet och minut.
-Förslag som inte är beslutade: att numret bara ger nya platser tills TV:n startat spelet.
+Godkänt 2026-12-18: spelnumret ger bara nya platser tills TV:n startat spelet. Därefter kan endast de som redan är med återansluta.
