@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -35,28 +35,35 @@ jobs:
     env:
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --include=dev
       - run: npx playwright install --with-deps chromium
-      - name: Kontrollera HTTPS och väck Render
-        run: curl --fail --silent --show-error --retry 4 --max-time 90 https://tomteland-dev.onrender.com/health
-      - name: Vänta på automatisk dev-driftsättning
-        if: github.event_name == 'push'
+      - name: Kontrollera HTTPS och invänta samma revision på båda tjänsterna
+        env:
+          FRONTEND: ${{ github.event_name == 'pull_request' && 'https://tomteland-preview-zw.vercel.app' || 'https://tomteland-dev.vercel.app' }}
+          BACKEND: ${{ github.event_name == 'pull_request' && 'https://tomteland-preview-zw.onrender.com' || 'https://tomteland-dev.onrender.com' }}
         run: |
+          curl -fsS --retry 4 --max-time 90 "$BACKEND/health"
           for attempt in {1..30}; do
-            if [[ "$(curl -fsS --max-time 10 "https://tomteland-dev.vercel.app/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" &&
-                  "$(curl -fsS --max-time 10 "https://tomteland-dev.onrender.com/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" ]]; then
+            if [[ "$(curl -fsS --max-time 10 "$FRONTEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" &&
+                  "$(curl -fsS --max-time 10 "$BACKEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" ]]; then
               exit 0
             fi
             sleep 10
           done
+          echo "::error::Båda tjänsterna måste köra $EXPECTED_SHA"
           exit 1
-      - run: npm run e2e
+      - name: Verifiera PR i förhandsmiljön
+        if: github.event_name == 'pull_request'
+        run: npx playwright test -c preview/playwright.config.ts
+      - name: Verifiera driftsatt dev
+        if: github.event_name == 'push'
+        run: npm run e2e
         env:
           TEST_DEV: '1'

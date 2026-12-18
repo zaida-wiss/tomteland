@@ -33,3 +33,14 @@ Efter `npm ci --include=dev` och `npx playwright install chromium` körs
 `EXPECTED_SHA=$(git rev-parse HEAD) TEST_DEV=1 npm run e2e` testar de publicerade adresserna utan lokala servrar.
 Kontrollera även att båda tjänsterna har driftsatt aktuell revision.
 Ett grönt test mot en äldre dev-version verifierar inte PR-koden.
+
+### Förhandsmiljö före merge
+
+Vercel och Render har separata projekt för den gemensamma grenen
+`preview`. Publicera den granskade PR-grenens senaste commit med
+`git push origin HEAD:refs/heads/preview`. Publicera bara betrodd kod.
+Samordna en PR i taget. Kontrollera att föregående PR är klar före byte.
+Om Vercel inte automatiskt publicerar preview-grenen, driftsätt samma
+commit i projektet tomteland-preview-zw. GitHub Actions kontrollerar
+revisionerna och kör Playwright mot förhandsmiljön. Efter merge körs
+hela drifttestet igen på dev-adresserna med merge-commitens SHA.
