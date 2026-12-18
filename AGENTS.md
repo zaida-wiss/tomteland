@@ -17,3 +17,21 @@ Godkänt: Backlog, Ready, In Progress, Testing, Done. Testing ersätter Review. 
 
 ## Autonom agentorkestrering – godkänt 2026-12-18
 Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och infrastruktur. Välj oblockerade tickets automatiskt, isolera arbete i grenar/worktrees, samordna kontrakt och beroenden, kör tester, rätta fel, merga efter obligatoriska kontroller och uppdatera boarden. Fortsätt utan rutinmässiga frågor inom godkänd plan. Eskalera större designbeslut, kostnader, behörigheter och olösliga blockerare. Verifiera faktisk agentkapacitet före drift; inga påståenden om startade agenter utan bekräftelse.
+
+## Vad ”implementera” innebär i Tomteland
+Följ alltid Matt Pococks metoder och relevanta [skills](https://github.com/mattpocock/skills) vid implementation och felrättning. Läs ordlistan, besluten och berörda krav. Följ [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) för varje beteende.
+
+1. Dokumentera vilket överenskommet publikt gränssnitt som testas och vad testet täcker. Förankra nya testgränser innan testet skrivs.
+2. Skriv ett beteendetest med förväntat resultat från kraven. Kör det och verifiera att det fallerar av rätt skäl.
+3. Skriv minsta kod som uppfyller kravet. Kör samma test igen. Rätta implementationen tills det passerar. Ändra, försvaga eller hoppa inte över befintliga tester. Lyft verkliga kravkonflikter.
+4. Fortsätt med ett beteende i taget. Skriv aldrig test och implementation för samma beteende parallellt. Refaktorera vid granskning med gröna tester och kör hela sviten igen.
+
+## Vägledning genom hela Matt Pococks arbetsflöde
+Tolka ägarens vanliga svenska och röstkommandon. Identifiera var arbetet står, rekommendera nästa relevanta skill och förklara kort varför. Läs aktuell SKILL.md i [Matt Pococks repo](https://github.com/mattpocock/skills/tree/main/skills) före användning. Återanvänd godkända beslut och färdiga underlag. Fortsätt självständigt inom godkänd plan.
+
+- **Grilla** → productivity/grilling eller grill-me för att pröva en idé och reda ut vägval. Läs först vad projektet redan besvarar. Ställ en fråga i taget med rekommenderat svar.
+- **Grilla med dokumentation** → engineering/grill-with-docs när samtalet ska uppdatera ordlista och arkitekturbeslut (ADR). Skilj förslag från beslut.
+- **To spec** → engineering/to-spec för att sammanställa en förankrad diskussion till en specifikation i ärendehanteraren. Rekommendera grillning om viktiga vägval återstår.
+- **To ticket** eller **to tickets** → engineering/to-tickets för små, vertikala, verifierbara GitHub-ärenden med uttryckliga blockerande beroenden. Kontrollera befintliga ärenden för att undvika dubbletter.
+- **Implementera** → engineering/implement eller implement-spec utifrån underlaget, med engineering/tdd enligt ovan.
+- **Granska** → engineering/code-review mot både projektets standarder och ursprungliga krav före merge.
