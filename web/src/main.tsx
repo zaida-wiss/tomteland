@@ -5,7 +5,9 @@ import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import './style.css'
 
-const socket: Socket<ServerEvents, ClientEvents> = io({ autoConnect: false })
+const endpoint = import.meta.env.VITE_SOCKET_URL ||
+  (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
+const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false })
 const tv = location.pathname === '/'
 const roomId = location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
 

@@ -19,10 +19,26 @@ function publish(room: Room) {
 
 export function createServer() {
   const http = createHttpServer((request, response) => {
-    if (request.url === '/health') response.writeHead(200).end('ok')
+    if (request.url?.split('?')[0] === '/revision.txt') {
+      response.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' })
+        .end(process.env.RENDER_GIT_COMMIT ?? 'local')
+    } else if (request.url === '/health') response.writeHead(200).end('ok')
     else response.writeHead(404).end()
   })
-  const io = new Server<ClientEvents, ServerEvents>(http)
+  const frontend = process.env.FRONTEND_ORIGIN ?? 'https://tomteland-dev.vercel.app'
+  const url = new URL(frontend)
+  if (url.origin !== frontend || url.protocol !== 'https:') {
+    throw new Error('FRONTEND_ORIGIN måste vara ett HTTPS-ursprung utan sökväg')
+  }
+  function allowed(origin: string | undefined) {
+    if (!origin || origin === frontend) return true
+    return !process.env.RENDER && process.env.NODE_ENV !== 'production' &&
+      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(4173|5173)$/.test(origin)
+  }
+  const io = new Server<ClientEvents, ServerEvents>(http, {
+    cors: { origin: (origin, done) => done(null, allowed(origin)) },
+    allowRequest: (request, done) => done(null, allowed(request.headers.origin))
+  })
   const rooms = new Map<string, Room>()
 
   io.on('connection', socket => {
