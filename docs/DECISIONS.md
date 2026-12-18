@@ -506,3 +506,7 @@ Godkänt: Node.js med TypeScript och Socket.IO. Praktiska kompatibilitetstester 
 
 ## 2026-12-18 – Äldre enheter
 Godkänt: webbenheter från 2015, inklusive iPad och Android-surfplattor, är kompatibilitetsmål. Stöd garanteras först efter praktisk verifiering. Testa tidigt JavaScript-bygge, realtid, kamera, ljud och rörelsesensorer; fastställ lägsta fungerande OS- och webbläsarversioner genom test. Anpassa byggkonfiguration och teknikversioner vid behov.
+
+
+## 2026-12-18 – Beständig sessionslagring
+Godkänt: liten databas för sessionsdata som överlever serveromstart, med automatisk rensning av utgångna sessioner. Inga permanenta användarkonton eller spelhistorik. Sessionens giltighet är 72 timmar från senaste spelaktivitet. Databasprodukt väljs efter verifiering av kompatibel kostnadsfri hosting.
