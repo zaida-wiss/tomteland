@@ -1,0 +1,7 @@
+# Minispel
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Minst ett per huvudrunda. Rita-gissa, julcharader och rörelsestyrt Nisserace på skridskor ingår. Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Sabotage: tomtegröt och snöstorm; välj motspelare, mottagaren vet avsändaren. Påverkar endast minispel, aldrig bevis eller lösning. Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
+## Acceptans
+Testa 2–4 spelare, resultat, belöning, sabotageisolering, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
+## Öppet
+Detaljerade tävlingsregler, styrning, belopp, lika resultat och sensorfallback.
