@@ -1,25 +1,22 @@
 # Session och synkronisering
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR eller länk, ingen manuell kod i MVP. TV och 2–4 mobiler/surfplattor; framtida 30. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
-Vid nätavbrott under tävling pausas alla, anslutna röstar om att vänta eller fortsätta, majoritet avgör. Återvändare följer som åskådare tills tävlingen slutar, med rättvisa undantag per minispel. Medspelare berättar missad gemensam information. Fysisk förflyttning är inte frånkoppling. TV kan återansluta.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR eller länk, ingen manuell kod i MVP. TV och 2–4 mobiler/surfplattor; framtida 30. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar från senaste spelaktivitet även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
+Vid nätavbrott under tävling pausas alla, återstart kräver att en strikt majoritet av samtliga kvarvarande spelare väljer Starta, inklusive frånkopplade i totalen. Återvändare följer som åskådare tills tävlingen slutar, med rättvisa undantag per minispel. Medspelare berättar missad gemensam information. Fysisk förflyttning är inte frånkoppling. TV kan återansluta.
 ## Acceptans
 Testa avbrott, omladdning, återanslutning, identitet, privat dataisolering, samtidiga kommandon, sparad session och paus. Äldre iOS/Android och surfplattor. Kostnadsfri drift, mobilpreview före merge.
 ## Öppet
-Hosting, lagring, identitetsmekanism, 72h startpunkt, utgång, pausbehörighet, lika röster, uteblivna röster, missade belöningar och testmatris. Teknik ej låst.
-
-## 2026-12-18 – Lika röster vid nätverksavbrott
-Vid lika antal röster för att vänta respektive fortsätta förblir spelet pausat och väntar på den frånkopplade spelaren. Endast denna situation är avgjord; uteblivna röster och eventuell ny omröstning är fortfarande öppna frågor.
+Hosting, lagring, identitetsmekanism, 72h aktivitetsdefinition, utgång, missade belöningar och testmatris. Teknik ej låst.
 
 
 ## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
-Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. Permanent frånvaro är en öppen fråga.
+Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. 
 
 
 ## 2026-12-18 – Frivilligt permanent utträde
-Endast spelaren själv får välja Lämna spelet för att permanent lämna sessionen. Övriga får inte avlägsna spelaren. Efter frivilligt utträde räknas majoriteten på kvarvarande spelare. Nätverksavbrott räknas inte som utträde. Hantering av spelarens roll och mysteriets fortsättning efter utträde är ännu öppen.
+Endast spelaren själv får välja Lämna spelet för att permanent lämna sessionen. Övriga får inte avlägsna spelaren. Efter frivilligt utträde räknas majoriteten på kvarvarande spelare. Nätverksavbrott räknas inte som utträde. 
 
 
 ## 2026-12-18 – Nisse kvar vid permanent utträde
-När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, anteckningar, tomtepengar och fördelar ur det aktiva spelet. Nissekaraktären finns kvar i berättelsen och som misstänkt, med oförändrad roll och relationer. Mysteriets handling och låsta lösning får inte ändras. Validator ska beakta att utträde inte får göra mysteriet olösbart; hur nödvändig information säkras utan att återföra försvunna privata ledtrådar är ännu öppet.
+När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, anteckningar, tomtepengar och fördelar ur det aktiva spelet. Nissekaraktären finns kvar i berättelsen och som misstänkt, med oförändrad roll och relationer. Mysteriets handling och låsta lösning får inte ändras. Validator ska beakta att utträde inte får göra mysteriet olösbart; avgörande information ska kunna upptäckas gemensamt.
 
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
