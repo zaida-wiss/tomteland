@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { dirname } from 'node:path'
 import { mkdirSync } from 'node:fs'
 import { MongoClient } from 'mongodb'
+import type { Game } from './engine.js'
 
 export type Session = {
   _id: string
@@ -10,6 +11,7 @@ export type Session = {
   members: Record<string, string>
   expires: Date
   version: number
+  game?: Game
 }
 
 export interface Store {

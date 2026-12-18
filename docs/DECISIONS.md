@@ -551,3 +551,10 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 Ägaren har beslutat att ”implementera” alltid innebär Matt Pococks arbetssätt. Verifiera ett fallerande beteendetest före varje kodändring för ett nytt beteende. Behåll befintliga tester oförändrade och rätta implementationen. Se AGENTS.md för arbetsgången.
 
 Ägaren har utökat beslutet till hela arbetsflödet, inklusive grillning med och utan dokumentation, specifikation, tickets och granskning. Codex ska proaktivt rekommendera nästa lämpliga metod och kort motivera valet.
+
+## Förslag 2026-12-18 – Håll skärmen tänd under spel (väntar på godkännande, inget beslut)
+Ägarens önskemål: skärmsläckaren ska inte slå till under spel, så att spelet inte pausas eller tappar anslutning för att en skärm släcks. Förslaget implementeras inte förrän ägaren godkänt det.
+- Förslag: TV och mobiler begär Screen Wake Lock när spelet har startat, begär det igen när sidan blir synlig och släpper det när spelet är slut eller spelaren har lämnat.
+- Underlag: stöds i Chrome för Android från version 84 och i Safari från 16.4. Hemskärmsappar på iOS fungerar först från 18.4 (Safari 18.4 release notes). Enheter från 2015 saknar ofta stöd. Där behövs en reservlösning eller en uppmaning om att stänga av automatiskt skärmlås, vilket behöver verifieras på fysiska enheter.
+- Begränsning: en webbsida kan inte hindra att spelaren byter app. Skärmlåset släpps när sidan döljs. Mobilens anslutning kan då brytas och återanslutas automatiskt.
+- Öppen fråga: ska ett kort appbyte under minispel räknas som nätverksavbrott och pausa automatiskt, eller ska det finnas en kort respittid?

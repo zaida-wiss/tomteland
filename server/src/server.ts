@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
+import { newGame, play, view, type Command } from './engine.js'
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
@@ -43,6 +44,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
       client?.emit('state', state)
     }
+    const game = room.session.game ?? newGame()
+    room.tv?.emit('game', view(game))
+    for (const [member, client] of room.players) client.emit('game', view(game, member))
   }
 
   const deadline = () => new Date(now() + 72 * 3600000)
@@ -100,7 +104,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       let secret = session.members[memberKey]
       const active = target ?? { session, players: new Map<string, Client>() }
       if (!secret) {
-        if (!target?.tv || Object.keys(session.members).length >= 4) return reject()
+        const started = session.game && session.game.phase !== 'lobby'
+        if (!target?.tv || started || Object.keys(session.members).length >= 4) return reject()
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         await db.save(updated)
@@ -124,6 +129,27 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       room.session = updated
       publish(room)
     }))
+
+    // Every accepted game command counts as game activity for the 72 hours.
+    function command(build: () => Command | undefined) {
+      enqueue(async () => {
+        if (!room || rooms.get(room.session._id) !== room) return reject()
+        const order = build()
+        const session = room.session
+        const game = order && play(session.game ?? newGame(), order)
+        if (!game) return reject()
+        const updated = { ...session, game, expires: deadline(), version: session.version + 1 }
+        await db.save(updated)
+        room.session = updated
+        publish(room)
+      })
+    }
+    socket.on('start', () => command(() => room?.tv === socket
+      ? { type: 'start', players: Object.keys(room.session.members) } : undefined))
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
+      socket.on(type, () => command(() => room?.players.get(memberKey) === socket
+        ? { type, player: memberKey } : undefined))
+    }
 
     socket.on('disconnect', () => {
       if (!room || rooms.get(room.session._id) !== room) return

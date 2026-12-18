@@ -82,3 +82,7 @@ button {
 button:active { transform: translateY(3px); box-shadow: none }
 button:disabled { opacity: .6; cursor: wait }
 code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
+
+.game { margin-top: 1.5rem; display: grid; gap: .75rem; }
+.game .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.game .leave { background: transparent; color: inherit; border: 2px solid currentColor; }
