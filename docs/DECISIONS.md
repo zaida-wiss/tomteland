@@ -455,3 +455,7 @@ Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel 
 
 ## 2026-12-18 – Frivilligt permanent utträde
 Endast spelaren själv får välja Lämna spelet för att permanent lämna sessionen. Övriga får inte avlägsna spelaren. Efter frivilligt utträde räknas majoriteten på kvarvarande spelare. Nätverksavbrott räknas inte som utträde. Hantering av spelarens roll och mysteriets fortsättning efter utträde är ännu öppen.
+
+
+## 2026-12-18 – Nisse kvar vid permanent utträde
+När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, anteckningar, tomtepengar och fördelar ur det aktiva spelet. Nissekaraktären finns kvar i berättelsen och som misstänkt, med oförändrad roll och relationer. Mysteriets handling och låsta lösning får inte ändras. Validator ska beakta att utträde inte får göra mysteriet olösbart; hur nödvändig information säkras utan att återföra försvunna privata ledtrådar är ännu öppet.
