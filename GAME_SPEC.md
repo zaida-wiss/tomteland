@@ -49,3 +49,7 @@ Granska specifikationen mot beslutsloggen, godkänn planeringen och bryt ned i s
 
 ## 2026-12-18 – Utslagsminispel
 Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mellan de kvarvarande förstaplacerade spelarna. Upprepa tills en ensam vinnare återstår.
+
+
+## 2026-12-18 – Kort utslagsomspel
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig en hel ordinarie spelomgång eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
