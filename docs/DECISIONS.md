@@ -514,3 +514,7 @@ Godkänt: liten databas för sessionsdata som överlever serveromstart, med auto
 
 ## 2026-12-18 – Hosting och sessionsdokument
 Render är förstahandskandidat; praktisk verifiering återstår. Godkänt lagringsupplägg: ett logiskt sessionsdokument i beständig extern databas, inte en lokal fil på servern. Keep-alive får användas upp till 72 timmar från senaste faktiska spelaktivitet medan minst en klient är ansluten, endast om kostnadsfritt och tillåtet. Automatiska pingar förlänger inte giltigheten. Databasprodukt och hostingvillkor återstår att verifiera.
+
+
+## 2026-12-18 – Databasval
+Godkänt förstahandsval: MongoDB Atlas för beständiga sessionsdokument med TTL-index för automatisk rensning. Kontrollera gratisvillkor, anslutning från Render, lagringsgränser och radering av tillhörande foton. Praktisk verifiering återstår; inga betaltjänster utan nytt beslut.
