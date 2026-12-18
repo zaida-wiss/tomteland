@@ -25,3 +25,13 @@ Följ alltid Matt Pococks metoder och relevanta [skills](https://github.com/matt
 2. Skriv ett beteendetest med förväntat resultat från kraven. Kör det och verifiera att det fallerar av rätt skäl.
 3. Skriv minsta kod som uppfyller kravet. Kör samma test igen. Rätta implementationen tills det passerar. Ändra, försvaga eller hoppa inte över befintliga tester. Lyft verkliga kravkonflikter.
 4. Fortsätt med ett beteende i taget. Skriv aldrig test och implementation för samma beteende parallellt. Refaktorera vid granskning med gröna tester och kör hela sviten igen.
+
+## Vägledning genom hela Matt Pococks arbetsflöde
+Tolka ägarens vanliga svenska och röstkommandon. Identifiera var arbetet står, rekommendera nästa relevanta skill och förklara kort varför. Läs aktuell SKILL.md i [Matt Pococks repo](https://github.com/mattpocock/skills/tree/main/skills) före användning. Återanvänd godkända beslut och färdiga underlag. Fortsätt självständigt inom godkänd plan.
+
+- **Grilla** → productivity/grilling eller grill-me för att pröva en idé och reda ut vägval. Läs först vad projektet redan besvarar. Ställ en fråga i taget med rekommenderat svar.
+- **Grilla med dokumentation** → engineering/grill-with-docs när samtalet ska uppdatera ordlista och arkitekturbeslut (ADR). Skilj förslag från beslut.
+- **To spec** → engineering/to-spec för att sammanställa en förankrad diskussion till en specifikation i ärendehanteraren. Rekommendera grillning om viktiga vägval återstår.
+- **To ticket** eller **to tickets** → engineering/to-tickets för små, vertikala, verifierbara GitHub-ärenden med uttryckliga blockerande beroenden. Kontrollera befintliga ärenden för att undvika dubbletter.
+- **Implementera** → engineering/implement eller implement-spec utifrån underlaget, med engineering/tdd enligt ovan.
+- **Granska** → engineering/code-review mot både projektets standarder och ursprungliga krav före merge.

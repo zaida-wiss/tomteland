@@ -549,3 +549,5 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 
 ## 2026-12-18 – Implementation enligt Matt Pocock
 Ägaren har beslutat att ”implementera” alltid innebär Matt Pococks arbetssätt. Verifiera ett fallerande beteendetest före varje kodändring för ett nytt beteende. Behåll befintliga tester oförändrade och rätta implementationen. Se AGENTS.md för arbetsgången.
+
+Ägaren har utökat beslutet till hela arbetsflödet, inklusive grillning med och utan dokumentation, specifikation, tickets och granskning. Codex ska proaktivt rekommendera nästa lämpliga metod och kort motivera valet.
