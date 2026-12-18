@@ -5,3 +5,5 @@ Källa: GAME_SPEC.md, docs/DECISIONS.md, GLOSSARY.md och docs/design/CHARACTERS.
 Testa mobil, surfplatta och TV, privat dataisolering, responsiv spelpanel, tillgänglighet, foto utan AI i spelläge och mobilpreview.
 ## Öppet
 Fotoalternativ, samtycke, beskärning, radering, exakta flikar, kartlayout, kontraster, typsnitt, ljudutgång och grafiska resurser. DESIGN_SYSTEM.md och bildbibliotek tas fram separat.
+
+Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
