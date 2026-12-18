@@ -490,3 +490,7 @@ Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet,
 
 ## 2026-12-18 – Frivilligt foto och radering
 Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endast under den aktuella spelsessionen och raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda. Teknisk lagring och rensning specificeras i TECH_SPEC.
+
+
+## 2026-12-18 – Teknisk grundarkitektur
+Godkänt: gemensam webbapp för TV och mobiler utan installation, med central server som ansvarar för spelets tillstånd och realtidssynkronisering. Ramverk, protokoll, lagring och hosting är ännu inte valda.
