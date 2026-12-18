@@ -494,3 +494,7 @@ Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endas
 
 ## 2026-12-18 – Teknisk grundarkitektur
 Godkänt: gemensam webbapp för TV och mobiler utan installation, med central server som ansvarar för spelets tillstånd och realtidssynkronisering. Ramverk, protokoll, lagring och hosting är ännu inte valda.
+
+
+## 2026-12-18 – Frontend
+Godkänt: React med TypeScript och Vite, med återanvändbara komponenter för TV- och mobilvyer. Backend, realtidsprotokoll och hosting väljs separat.
