@@ -30,6 +30,6 @@ Vercel-adress får därför inte ansluta till dev-servern.
 
 Efter `npm ci --include=dev` och `npx playwright install chromium` körs
 `npm run lint && npm run build && npm test && npm run e2e` lokalt.
-`TEST_DEV=1 npm run e2e` testar de publicerade adresserna utan lokala servrar.
+`EXPECTED_SHA=$(git rev-parse HEAD) TEST_DEV=1 npm run e2e` testar de publicerade adresserna utan lokala servrar.
 Kontrollera även att båda tjänsterna har driftsatt aktuell revision.
 Ett grönt test mot en äldre dev-version verifierar inte PR-koden.

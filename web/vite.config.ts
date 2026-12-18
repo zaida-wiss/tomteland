@@ -10,6 +10,13 @@ if (process.env.VERCEL || endpoint) {
 }
 
 export default defineConfig({
+  plugins: [{
+    name: 'deployment-revision',
+    generateBundle() {
+      const revision = process.env.VERCEL_GIT_COMMIT_SHA ?? 'local'
+      this.emitFile({ type: 'asset', fileName: 'revision.txt', source: revision })
+    }
+  }],
   server: {
     proxy: {
       '/socket.io': { target: 'http://127.0.0.1:3000', ws: true }

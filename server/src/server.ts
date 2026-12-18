@@ -19,7 +19,10 @@ function publish(room: Room) {
 
 export function createServer() {
   const http = createHttpServer((request, response) => {
-    if (request.url === '/health') response.writeHead(200).end('ok')
+    if (request.url?.split('?')[0] === '/revision.txt') {
+      response.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' })
+        .end(process.env.RENDER_GIT_COMMIT ?? 'local')
+    } else if (request.url === '/health') response.writeHead(200).end('ok')
     else response.writeHead(404).end()
   })
   const frontend = process.env.FRONTEND_ORIGIN ?? 'https://tomteland-dev.vercel.app'
