@@ -1,0 +1,25 @@
+{
+  "name": "tomteland",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run check && tsc -p server && vite build web",
+    "check": "tsc --noEmit -p web && tsc --noEmit -p server && tsc --noEmit -p e2e",
+    "test": "vitest run server/src",
+    "e2e": "playwright test",
+    "start": "node server/dist/index.js",
+    "dev": "vite web"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24",
+    "@playwright/test": "^1.56",
+    "vitest": "^4",
+    "vite": "^7.2"
+  }
+}

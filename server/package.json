@@ -1,0 +1,12 @@
+{
+  "name": "@tomteland/server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tomteland/shared": "*",
+    "socket.io": "^4.8"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8"
+  }
+}
