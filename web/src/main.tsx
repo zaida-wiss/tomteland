@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
-import type { ClientEvents, ServerEvents } from '@tomteland/shared'
+import type { ClientEvents, GameView, Phase, ServerEvents } from '@tomteland/shared'
 import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
@@ -23,6 +23,54 @@ function deviceToken() {
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
 }
 
+const PHASES: Record<Phase, string> = {
+  lobby: 'Väntar på spelare', intro: 'Introduktion', 'round-1': 'Runda 1', 'round-2': 'Runda 2',
+  'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
+}
+
+function send(event: 'start' | 'done' | 'next' | 'pause' | 'resume' | 'leave') {
+  if (socket.connected) socket.emit(event)
+}
+
+function Game({ game, players }: { game: GameView, players: number }) {
+  const me = game.me
+  if (game.phase === 'lobby') {
+    return tv ? (
+      <button disabled={players < 2 || players > 4} onClick={() => send('start')}>Starta spelet</button>
+    ) : <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
+  }
+  if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
+  const everyone = game.done >= game.players
+  return (
+    <div className="game">
+      <h2 data-testid="phase">{PHASES[game.phase]}</h2>
+      {game.paused ? (
+        <div role="status">
+          <p>Pausat</p>
+          <p data-testid="starters">{game.starters} av {game.needed} har valt Starta</p>
+          {me && <button disabled={me.started} onClick={() => send('resume')}>Starta</button>}
+        </div>
+      ) : (
+        <>
+          <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>
+          {me && game.phase !== 'final' && (
+            <div className="actions">
+              <button disabled={me.done} onClick={() => send('done')}>Klar</button>
+              <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
+            </div>
+          )}
+          {me && <button onClick={() => send('pause')}>Pausa</button>}
+        </>
+      )}
+      {me && (
+        <button className="leave" onClick={() => {
+          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
+        }}>Lämna spelet</button>
+      )}
+    </div>
+  )
+}
+
 const token = deviceToken()
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
 
@@ -30,6 +78,7 @@ function App() {
   const [invite, setInvite] = useState('')
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
+  const [game, setGame] = useState<GameView>()
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
 
@@ -53,10 +102,12 @@ function App() {
       }
     })
     socket.on('state', setState)
+    socket.on('game', setGame)
     socket.on('rejected', () => setRejected(true))
     socket.on('disconnect', reason => {
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
+      setGame(undefined)
       setInvite('')
       setPersonal('')
     })
@@ -82,7 +133,7 @@ function App() {
           <p role="status">Ansluter till Tomteland …</p>
         ) : (
           <>
-            {tv && invite && (
+            {tv && invite && (!game || game.phase === 'lobby') && (
               <div className="invite">
                 <h2>Skanna med mobilen</h2>
                 <QRCodeSVG value={invite} size={256} marginSize={4}
@@ -105,6 +156,7 @@ function App() {
                   <code data-testid="private">{personal}</code>
                 </>
               )}
+              {game && <Game game={game} players={state.players} />}
             </div>
           </>
         )}
