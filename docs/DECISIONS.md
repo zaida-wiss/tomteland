@@ -564,3 +564,23 @@ Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen
 Godkänt 2026-12-18: spelnumret har minst 6 tecken och slumpas så att det inte går att gissa.
 Godkänt 2026-12-18: högst 5 felaktiga försök att ange spelnummer per enhet och minut.
 Godkänt 2026-12-18: spelnumret ger bara nya platser tills TV:n startat spelet. Därefter kan endast de som redan är med återansluta.
+
+## Förslag 2026-12-18 – Miljöer: main som produktion, dev som utvecklingsmiljö (väntar på godkännande, inget beslut)
+Ägarens önskemål: varje ticket byggs på en egen gren enligt Matt Pococks arbetsflöde och mergas till `dev`. `dev` är utvecklingsmiljön, som ska gå att se i Vercel. När den ser bra ut mergas `dev` till `main`, som är produktion.
+
+Nuläge, verifierat 2026-12-18:
+- Vercel `tomteland-dev` bygger commits på `dev`, men huvudadressen kör fortfarande c725747. Production följer troligen inte `dev`.
+- Render `tomteland-dev` svarar 502.
+- Vercel `tomteland-preview-zw` följer tillfälligt grenen `preview`. Dess Preview-miljö är avstängd.
+- Render `tomteland-preview-zw` fungerar och kör 523d259.
+
+Förslag:
+1. Grenar: `feature/<ärendenummer>-<namn>` per ticket. PR till `dev` där lint, build, enhetstester och e2e måste vara gröna före merge. PR från `dev` till `main` för release.
+2. Utvecklingsmiljö: Vercel `tomteland-dev` får Production Branch `dev`. Render `tomteland-dev` får Auto-Deploy från `dev`. Kontrollen mot dev-adresserna körs efter varje merge till `dev`, som i dag.
+3. Produktion: ett nytt Vercel-projekt och en ny Render-tjänst som följer `main`, med egen MongoDB-databas och egen användare.
+4. Varje frontend pekar på sin egen server (`VITE_SOCKET_URL`), och varje server tillåter bara sin egen frontend (`FRONTEND_ORIGIN`).
+5. Förhandsmiljön `preview` tas bort när ovanstående fungerar. PR-kontrollen mot förhandsmiljön ersätts av kontrollen mot `dev` efter merge.
+
+Konflikter och risker som kräver beslut:
+- Punkt 5 ändrar besluten "CI/CD och förhandsvisning" och "Förhandsmiljö före merge": provspel på mobil sker då först i `dev`, efter merge.
+- Kostnad: Renders gratisnivå har en gemensam timkvot per arbetsyta. Två tjänster kan överskrida den om båda hålls vakna. Gratisvillkoren måste verifieras före beslut. Inga betaltjänster utan nytt beslut.
