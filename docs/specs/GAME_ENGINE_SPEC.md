@@ -7,3 +7,6 @@ Högst två gissningar; första fel kostar hela saldot, korrekt avslutar spelet 
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.
 ## Öppet
 Priser, budregler, lika bud, andra försökets kostnad, första fel efter sista rundan, utslagsminispel och exakta moment i rundorna. Inga nya regler beslutade.
+
+## 2026-12-18 – Utslagsminispel
+Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mellan de kvarvarande förstaplacerade spelarna. Upprepa tills en ensam vinnare återstår.
