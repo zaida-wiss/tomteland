@@ -502,3 +502,7 @@ Godkänt: React med TypeScript och Vite, med återanvändbara komponenter för T
 
 ## 2026-12-18 – Backend och realtid
 Godkänt: Node.js med TypeScript och Socket.IO. Praktiska kompatibilitetstester på Apple- och Android-enheter, inklusive äldre mobiler, surfplattor och TV-visning, innan vidare implementation. TV-webbläsare och alternativ via skärmspegling eller ansluten dator behöver verifieras. Kostnadsfri hosting med stöd för vald realtidslösning återstår att verifiera.
+
+
+## 2026-12-18 – Äldre enheter
+Godkänt: webbenheter från 2015, inklusive iPad och Android-surfplattor, är kompatibilitetsmål. Stöd garanteras först efter praktisk verifiering. Testa tidigt JavaScript-bygge, realtid, kamera, ljud och rörelsesensorer; fastställ lägsta fungerande OS- och webbläsarversioner genom test. Anpassa byggkonfiguration och teknikversioner vid behov.
