@@ -41,3 +41,7 @@ Hosting, gratisnivåer, preview, sessionsidentitet, 72h startpunkt/utgång, paus
 
 ## Nästa steg
 Granska specifikationen mot beslutsloggen, godkänn planeringen och bryt ned i små vertikala GitHub-ärenden. Inga teknikval låsta. Ingen spelkod i denna ändring.
+
+
+## 2026-12-18 – Gissningsrespons och ledtrådsprogression
+- Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före femte rundan. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter tredje rundan får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
