@@ -17,3 +17,11 @@ Godkänt: Backlog, Ready, In Progress, Testing, Done. Testing ersätter Review. 
 
 ## Autonom agentorkestrering – godkänt 2026-12-18
 Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och infrastruktur. Välj oblockerade tickets automatiskt, isolera arbete i grenar/worktrees, samordna kontrakt och beroenden, kör tester, rätta fel, merga efter obligatoriska kontroller och uppdatera boarden. Fortsätt utan rutinmässiga frågor inom godkänd plan. Eskalera större designbeslut, kostnader, behörigheter och olösliga blockerare. Verifiera faktisk agentkapacitet före drift; inga påståenden om startade agenter utan bekräftelse.
+
+## Vad ”implementera” innebär i Tomteland
+Följ alltid Matt Pococks metoder och relevanta [skills](https://github.com/mattpocock/skills) vid implementation och felrättning. Läs ordlistan, besluten och berörda krav. Följ [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) för varje beteende.
+
+1. Dokumentera vilket överenskommet publikt gränssnitt som testas och vad testet täcker. Förankra nya testgränser innan testet skrivs.
+2. Skriv ett beteendetest med förväntat resultat från kraven. Kör det och verifiera att det fallerar av rätt skäl.
+3. Skriv minsta kod som uppfyller kravet. Kör samma test igen. Rätta implementationen tills det passerar. Ändra, försvaga eller hoppa inte över befintliga tester. Lyft verkliga kravkonflikter.
+4. Fortsätt med ett beteende i taget. Skriv aldrig test och implementation för samma beteende parallellt. Refaktorera vid granskning med gröna tester och kör hela sviten igen.

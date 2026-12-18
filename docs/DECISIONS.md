@@ -546,3 +546,6 @@ Godkänt: Backlog, Ready, In Progress, Testing, Done. Testing ersätter Review. 
 
 ## Autonom agentorkestrering – godkänt 2026-12-18
 Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och infrastruktur. Välj oblockerade tickets automatiskt, isolera arbete i grenar/worktrees, samordna kontrakt och beroenden, kör tester, rätta fel, merga efter obligatoriska kontroller och uppdatera boarden. Fortsätt utan rutinmässiga frågor inom godkänd plan. Eskalera större designbeslut, kostnader, behörigheter och olösliga blockerare. Verifiera faktisk agentkapacitet före drift; inga påståenden om startade agenter utan bekräftelse.
+
+## 2026-12-18 – Implementation enligt Matt Pocock
+Ägaren har beslutat att ”implementera” alltid innebär Matt Pococks arbetssätt. Verifiera ett fallerande beteendetest före varje kodändring för ett nytt beteende. Behåll befintliga tester oförändrade och rätta implementationen. Se AGENTS.md för arbetsgången.
