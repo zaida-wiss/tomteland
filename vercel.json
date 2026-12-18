@@ -2,5 +2,6 @@
   "installCommand": "npm ci --include=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "web/dist",
+  "trailingSlash": false,
   "rewrites": [{ "source": "/join/:id", "destination": "/index.html" }]
 }
