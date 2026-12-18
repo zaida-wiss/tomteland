@@ -526,3 +526,7 @@ Godkänt: monorepo i befintligt GitHub-repository med frontend, backend och geme
 
 ## 2026-12-18 – Teststrategi
 Godkänt: Vitest för enhets- och integrationstester, Playwright för automatiserade flerspelartester med separata klienter och TV-vy. Komplettera med praktiska kompatibilitetstester på äldre Apple- och Android-enheter med 2015 som mål. Automatiska tester ersätter inte fysisk verifiering. TDD enligt projektets arbetsflöde.
+
+
+## 2026-12-18 – CI/CD och förhandsvisning
+Godkänt: GitHub Actions kör automatiska tester vid varje pull request. Webbaserad förhandsvisning för praktiskt provspel direkt från mobil före ägarens godkännande och merge. Kostnadsfri preview-hosting återstår att verifiera.
