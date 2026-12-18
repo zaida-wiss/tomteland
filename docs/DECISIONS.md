@@ -558,3 +558,7 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 - Underlag: stöds i Chrome för Android från version 84 och i Safari från 16.4. Hemskärmsappar på iOS fungerar först från 18.4 (Safari 18.4 release notes). Enheter från 2015 saknar ofta stöd. Där behövs en reservlösning eller en uppmaning om att stänga av automatiskt skärmlås, vilket behöver verifieras på fysiska enheter.
 - Begränsning: en webbsida kan inte hindra att spelaren byter app. Skärmlåset släpps när sidan döljs. Mobilens anslutning kan då brytas och återanslutas automatiskt.
 - Öppen fråga: ska ett kort appbyte under minispel räknas som nätverksavbrott och pausa automatiskt, eller ska det finnas en kort respittid?
+
+## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
+Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
+Förslag som inte är beslutade: minst 6 tecken som inte går att gissa, en gräns för felaktiga försök per enhet, och att numret bara ger nya platser tills TV:n startat spelet.

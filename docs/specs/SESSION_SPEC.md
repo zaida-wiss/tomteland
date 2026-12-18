@@ -28,3 +28,7 @@ Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet,
 
 ## 2026-12-18 – Frivilligt foto och radering
 Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endast under den aktuella spelsessionen och raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda. Teknisk lagring och rensning specificeras i TECH_SPEC.
+
+
+## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
+TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Längd, försöksgräns och giltighetstid är förslag som inte är beslutade; se docs/DECISIONS.md.
