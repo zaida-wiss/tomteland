@@ -486,3 +486,7 @@ Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomte
 
 ## 2026-12-18 – Sessionens livslängd
 Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet, även om samtliga enheter stängts av. Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
+
+
+## 2026-12-18 – Frivilligt foto och radering
+Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endast under den aktuella spelsessionen och raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda. Teknisk lagring och rensning specificeras i TECH_SPEC.
