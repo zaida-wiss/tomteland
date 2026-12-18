@@ -1,0 +1,6 @@
+{
+  "name": "@tomteland/shared",
+  "private": true,
+  "type": "module",
+  "types": "./index.d.ts"
+}

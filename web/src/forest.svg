@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <g id="fir">
+      <path fill="#113332" d="M0 0 -42 84 -26 81 -62 150 -40 143 -87 226 Q0 251 87 226 L40 143 62 150 26 81 42 84Z"/>
+      <path fill="#b9dbe5" d="M0 0 -42 84 Q-16 84 0 59 Q21 86 42 84Z M-26 81 -62 150 Q-31 147 -11 116 L0 111 Q-24 110 -26 81 M40 143 87 226 Q49 219 21 181 Q40 180 40 143"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#fir" transform="translate(40 14) scale(1.2)"/>
+      <use xlink:href="#fir" transform="translate(145 85) scale(.8)"/>
+      <use xlink:href="#fir" transform="translate(222 164) scale(.5)"/>
+    </g>
+  </defs>
+  <path fill="#93baca" d="M0 175 Q210 171 480 258 T1440 155 V300 H0Z"/>
+  <use xlink:href="#grove"/>
+  <use xlink:href="#grove" transform="translate(1440) scale(-1 1)"/>
+  <path fill="#dbeef2" d="M0 225 Q720 330 1440 218 V300 H0Z"/>
+</svg>
