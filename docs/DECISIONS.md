@@ -478,3 +478,7 @@ I finalen efter femte rundan får varje spelare använda samtliga återstående 
 
 ## 2026-12-18 – Gissningskostnad och förhandsinformation
 Första gissningen kostar alla tomtepengar om den är fel, även i finalen. Andra gissningen är riskfri. Vid två förseglade finalgissningar gäller denna ordning utan återkoppling mellan dem. Spelarna informeras i förväg om kostnaden, att gissningar öppnas efter runda tre, att tidigare felgissning ger antal rätt men att finalen saknar sådan återkoppling före avgörandet. Reglerna ska göra det tydligt att en tidigare gissning kan ge taktisk information. Påminn inför finalen om kvarvarande försök och kostnad.
+
+
+## 2026-12-18 – Reviderad gissningskostnad (ersätter tidigare kostnadsregler)
+Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomtepengar, inte hela saldot. Alla återstående gissningar i finalen är kostnadsfria. Tidiga gissningar ger möjlighet till taktisk återkoppling enligt tidigare regler; finalen är förseglad utan återkoppling före avgörandet. Spelarna informeras om kostnader och skillnaden i förväg. Exakt belopp, hantering av otillräckligt saldo och när avgiften dras fastställs vid balansering av spelekonomin.
