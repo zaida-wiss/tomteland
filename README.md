@@ -17,3 +17,19 @@ i senare ärenden.
 Kör `npm test` för Socket.IO-testerna. Kör `npx playwright install chromium`
 en gång eller sätt CHROMIUM_PATH till en installerad Chromium.
 Kör sedan `npm run build && npm run e2e` med portarna 3000 och 4173 lediga.
+
+## Driftsättning från dev (#5)
+
+Vercel bygger från repots rot med Node 24.x och publicerar web/dist.
+VITE_SOCKET_URL sätts i byggmiljön till https://tomteland-dev.onrender.com.
+Render använder Node enligt .nvmrc, bygger med
+`npm ci --include=dev && npm run build` och kör `npm start`.
+FRONTEND_ORIGIN är https://tomteland-dev.vercel.app utan avslutande snedstreck.
+Render tillåter det ursprunget för både polling och WebSocket. En tillfällig
+Vercel-adress får därför inte ansluta till dev-servern.
+
+Efter `npm ci --include=dev` och `npx playwright install chromium` körs
+`npm run lint && npm run build && npm test && npm run e2e` lokalt.
+`TEST_DEV=1 npm run e2e` testar de publicerade adresserna utan lokala servrar.
+Kontrollera även att båda tjänsterna har driftsatt aktuell revision.
+Ett grönt test mot en äldre dev-version verifierar inte PR-koden.

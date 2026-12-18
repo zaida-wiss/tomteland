@@ -1,5 +1,14 @@
 import { defineConfig } from 'vite'
 
+const endpoint = process.env.VITE_SOCKET_URL
+if (process.env.VERCEL || endpoint) {
+  const url = new URL(endpoint ?? "")
+  if (url.origin !== endpoint || (url.protocol !== "https:" &&
+    (process.env.VERCEL || endpoint !== "http://127.0.0.1:3000"))) {
+    throw new Error("Ogiltig VITE_SOCKET_URL")
+  }
+}
+
 export default defineConfig({
   server: {
     proxy: {
