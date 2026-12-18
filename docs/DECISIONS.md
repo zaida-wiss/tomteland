@@ -522,3 +522,7 @@ Godkänt förstahandsval: MongoDB Atlas för beständiga sessionsdokument med TT
 
 ## 2026-12-18 – Projektstruktur
 Godkänt: monorepo i befintligt GitHub-repository med frontend, backend och gemensamma TypeScript-typer. Exakt katalogstruktur och workspace-verktyg specificeras senare.
+
+
+## 2026-12-18 – Teststrategi
+Godkänt: Vitest för enhets- och integrationstester, Playwright för automatiserade flerspelartester med separata klienter och TV-vy. Komplettera med praktiska kompatibilitetstester på äldre Apple- och Android-enheter med 2015 som mål. Automatiska tester ersätter inte fysisk verifiering. TDD enligt projektets arbetsflöde.
