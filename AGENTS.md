@@ -9,3 +9,7 @@ Projektet är i planeringsfas. Ingen spelkod eller tekniklåsning innan ägaren 
 
 ## Mobil och röst
 Ge korta statusrapporter på svenska: vad som gjorts, vad som återstår och vilken fråga ägaren behöver besvara. Hantera filändringar och ärenden åt ägaren när behörighet finns. Begär godkännande vid viktiga beslut; påstå inte att tester eller ändringar lyckats utan verifiering. Repot är offentligt: lägg aldrig in privata uppgifter, autentiseringsuppgifter eller hemligheter.
+
+
+## 2026-12-18 – Automatiserad merge och Testing
+Godkänt: Backlog, Ready, In Progress, Testing, Done. Testing ersätter Review. Manuellt godkännande inför merge krävs inte; Codex får merga först när samtliga obligatoriska automatiska tester och kodkontroller passerat. Misslyckade kontroller blockerar merge. Done först efter lyckad merge. Mobilpreview behålls utan obligatoriskt manuellt godkännande. Detta ersätter tidigare krav på manuellt mergegodkännande, inte godkännande av planering eller viktiga designbeslut. Board och CI-konfiguration återstår att implementera och verifiera.
