@@ -61,3 +61,22 @@ Om Vercel inte automatiskt publicerar preview-grenen, driftsätt samma
 commit i projektet tomteland-preview-zw. GitHub Actions kontrollerar
 revisionerna och kör Playwright mot förhandsmiljön. Efter merge körs
 hela drifttestet igen på dev-adresserna med merge-commitens SHA.
+
+### Beständig lagring och verifiering
+
+På Render behöver varje tjänst en hemlig `MONGODB_URI` med databasnamn.
+Använd separata databaser och användare för preview och dev, med
+`readWrite` enbart i respektive databas. Tillåt tjänsternas verifierade
+utgående IP-intervall i Atlas. Lägg aldrig anslutningssträngar i Git.
+Servern skapar index för unik ägare och automatisk rensning vid utgång.
+Den vägrar starta på Render utan databasanslutning.
+
+Lokalt används SQLite om `MONGODB_URI` saknas. Både SQLite och MongoDB
+avvisar föråldrade uppdateringar via `Store.save`. Testet i
+`server/src/store.test.ts` verifierar att den senast sparade versionen
+går att läsa via `Store.find` efter en avvisad skrivning.
+
+Kör `npm run build` före `TEST_MONGO=1 npm test` med en isolerad
+MongoDB 8 på 127.0.0.1 port 27027. Då ingår även kontroll av Render-start
+och återställning efter processbyte. Se [testmatrisen](docs/TEST_MATRIX.md)
+för kompletterande enhetstester på mobil och TV.

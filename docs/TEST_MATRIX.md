@@ -9,8 +9,8 @@ Kör Playwright med tre isolerade webbläsarkontexter för TV, mobil A och mobil
 | Fall | Gör så här | Förväntat resultat |
 | --- | --- | --- |
 | P1 | Starta på TV. Anslut A via QR och B via länk. | Båda kommer in utan konto eller kod. Alla tre ser samma deltagare. |
-| P2 | Ändra ett gemensamt värde. Spara sedan en unik privat testtext på A. | Alla ser ändringen. Bara A får testtexten. Kontrollera även HTTP-svar och realtidsmeddelanden till B och TV. |
-| P3 | Bryt A:s nät. Ändra gemensamt läge via B. Återställ nätet och ladda om TV och A. | A återfår sin identitet och privata text utan dubblett. Alla ser senaste gemensamma läget. |
+| P2 | Ring i klockan från TV:n. Läs av den privata koden på A. | Alla ser ändringen. Bara A får sin kod. Kontrollera även HTTP-svar och realtidsmeddelanden till B och TV. |
+| P3 | Bryt A:s nät. Ring från TV:n. Återställ nätet och ladda om TV och A. | A återfår sin identitet och privata kod utan dubblett. Alla ser senaste gemensamma läget. |
 | P4 | Öppna en andra session i nya kontexter. Upprepa P2 där. | Inga uppdateringar eller privata värden går mellan sessionerna. |
 
 ## När respektive funktion finns

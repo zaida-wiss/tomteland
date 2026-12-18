@@ -36,8 +36,16 @@ export function localStore(path: string): Store {
       return { ...data, expires: new Date(data.expires) }
     },
     async save(session) {
-      db.prepare('INSERT OR REPLACE INTO sessions VALUES (?,?,?,?)')
-        .run(session._id, session.owner, session.expires.getTime(), JSON.stringify(session))
+      const data = JSON.stringify(session)
+      if (session.version === 0) {
+        db.prepare('INSERT INTO sessions VALUES (?,?,?,?)')
+          .run(session._id, session.owner, session.expires.getTime(), data)
+        return
+      }
+      const result = db.prepare(`UPDATE sessions SET expires=?, data=?
+        WHERE id=? AND owner=? AND json_extract(data, '$.version')=?`)
+        .run(session.expires.getTime(), data, session._id, session.owner, session.version - 1)
+      if (!result.changes) throw new Error('Sessionen har ändrats')
     },
     close: () => db.close()
   }
