@@ -31,4 +31,4 @@ Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endas
 
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
-TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Längd, försöksgräns och giltighetstid är förslag som inte är beslutade; se docs/DECISIONS.md.
+TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Försöksgräns och giltighetstid är förslag som inte är beslutade; se docs/DECISIONS.md.

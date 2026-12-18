@@ -561,4 +561,5 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
-Förslag som inte är beslutade: minst 6 tecken som inte går att gissa, en gräns för felaktiga försök per enhet, och att numret bara ger nya platser tills TV:n startat spelet.
+Godkänt 2026-12-18: spelnumret har minst 6 tecken och slumpas så att det inte går att gissa.
+Förslag som inte är beslutade: en gräns för felaktiga försök per enhet, och att numret bara ger nya platser tills TV:n startat spelet.
