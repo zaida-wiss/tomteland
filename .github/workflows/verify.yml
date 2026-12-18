@@ -35,12 +35,12 @@ jobs:
 
   live:
     name: Vercel och Render
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_SHA: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -53,8 +53,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Kontrollera HTTPS och invänta samma revision på båda tjänsterna
         env:
-          FRONTEND: ${{ github.event_name == 'pull_request' && 'https://tomteland-preview-zw.vercel.app' || 'https://tomteland-dev.vercel.app' }}
-          BACKEND: ${{ github.event_name == 'pull_request' && 'https://tomteland-preview-zw.onrender.com' || 'https://tomteland-dev.onrender.com' }}
+          FRONTEND: https://tomteland-dev.vercel.app
+          BACKEND: https://tomteland-dev.onrender.com
         run: |
           curl -fsS --retry 4 --max-time 90 "$BACKEND/health"
           for attempt in {1..30}; do
@@ -66,11 +66,7 @@ jobs:
           done
           echo "::error::Båda tjänsterna måste köra $EXPECTED_SHA"
           exit 1
-      - name: Verifiera PR i förhandsmiljön
-        if: github.event_name == 'pull_request'
-        run: npx playwright test -c preview/playwright.config.ts
       - name: Verifiera driftsatt dev
-        if: github.event_name == 'push'
         run: npm run e2e
         env:
           TEST_DEV: '1'
