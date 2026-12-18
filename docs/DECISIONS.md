@@ -518,3 +518,7 @@ Render är förstahandskandidat; praktisk verifiering återstår. Godkänt lagri
 
 ## 2026-12-18 – Databasval
 Godkänt förstahandsval: MongoDB Atlas för beständiga sessionsdokument med TTL-index för automatisk rensning. Kontrollera gratisvillkor, anslutning från Render, lagringsgränser och radering av tillhörande foton. Praktisk verifiering återstår; inga betaltjänster utan nytt beslut.
+
+
+## 2026-12-18 – Projektstruktur
+Godkänt: monorepo i befintligt GitHub-repository med frontend, backend och gemensamma TypeScript-typer. Exakt katalogstruktur och workspace-verktyg specificeras senare.
