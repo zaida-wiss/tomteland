@@ -538,3 +538,7 @@ Krav: utvecklingsärenden ska skapas som GitHub Issues och läggas på projektet
 
 ## 2026-12-18 – Projektboardens statusflöde
 Godkänt: skapa en ny GitHub Projects-board för Tomteland med statuskolumner Backlog, Ready, In Progress, Review och Done. Alla tickets läggs på boarden; ändring av Status ska flytta kortet till motsvarande kolumn. Skapande och verifiering av automation är en tidig uppsättningsuppgift. Direkt boardåtkomst saknas i nuvarande anslutning.
+
+
+## 2026-12-18 – Automatiserad merge och Testing
+Godkänt: Backlog, Ready, In Progress, Testing, Done. Testing ersätter Review. Manuellt godkännande inför merge krävs inte; Codex får merga först när samtliga obligatoriska automatiska tester och kodkontroller passerat. Misslyckade kontroller blockerar merge. Done först efter lyckad merge. Mobilpreview behålls utan obligatoriskt manuellt godkännande. Detta ersätter tidigare krav på manuellt mergegodkännande, inte godkännande av planering eller viktiga designbeslut. Board och CI-konfiguration återstår att implementera och verifiera.
