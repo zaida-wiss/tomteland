@@ -32,7 +32,9 @@ function next<T = unknown>(socket: Socket, event: string) {
 
 async function create(tv: Socket) {
   const room = next<string>(tv, 'room')
+  const ready = next(tv, 'state')
   tv.emit('create')
+  await ready
   return room
 }
 
@@ -46,11 +48,15 @@ it('synkar enbart TV:ns signal inom rummet och skiljer privata uppgifter åt', a
   const leaked = [] as string[]
   for (const socket of [tv, other, a]) socket.on('private', value => leaked.push(value))
   const first = next<string>(a, 'private')
+  const one = next(tv, 'state')
   a.emit('join', room)
+  await one
   const secret = await first
   const second = next<string>(b, 'private')
   const joined = next(tv, 'state')
+  const synced = next(b, 'state')
   b.emit('join', room)
+  await synced
   expect(await second).not.toEqual(secret)
   expect(await joined).toEqual({ players: 2, rings: 0 })
   const rejected = next(a, 'rejected')
