@@ -534,3 +534,7 @@ Godkänt: GitHub Actions kör automatiska tester vid varje pull request. Webbase
 
 ## 2026-12-18 – GitHub Projects
 Krav: utvecklingsärenden ska skapas som GitHub Issues och läggas på projektets GitHub Projects-board. Kortens statuskolumn ska uppdateras när arbetet går vidare. Befintlig board, kolumnnamn, statusövergångar och behörigheter verifieras före automatisering.
+
+
+## 2026-12-18 – Projektboardens statusflöde
+Godkänt: skapa en ny GitHub Projects-board för Tomteland med statuskolumner Backlog, Ready, In Progress, Review och Done. Alla tickets läggs på boarden; ändring av Status ska flytta kortet till motsvarande kolumn. Skapande och verifiering av automation är en tidig uppsättningsuppgift. Direkt boardåtkomst saknas i nuvarande anslutning.
