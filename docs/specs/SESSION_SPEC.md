@@ -5,3 +5,6 @@ Vid nätavbrott under tävling pausas alla, anslutna röstar om att vänta eller
 Testa avbrott, omladdning, återanslutning, identitet, privat dataisolering, samtidiga kommandon, sparad session och paus. Äldre iOS/Android och surfplattor. Kostnadsfri drift, mobilpreview före merge.
 ## Öppet
 Hosting, lagring, identitetsmekanism, 72h startpunkt, utgång, pausbehörighet, lika röster, uteblivna röster, missade belöningar och testmatris. Teknik ej låst.
+
+## 2026-12-18 – Lika röster vid nätverksavbrott
+Vid lika antal röster för att vänta respektive fortsätta förblir spelet pausat och väntar på den frånkopplade spelaren. Endast denna situation är avgjord; uteblivna röster och eventuell ny omröstning är fortfarande öppna frågor.
