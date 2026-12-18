@@ -17,3 +17,7 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
+
+
+## 2026-12-18 – En slutgissning per behörig spelare
+I finalen får varje spelare med minst en oanvänd gissning lämna exakt en slutgissning, även om båda försöken återstår. Spelare utan återstående försök får inte slutgissa. Slutgissningarna lämnas hemligt och avgörs samtidigt; ingen ytterligare gissningsomgång ges.
