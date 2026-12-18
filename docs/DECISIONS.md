@@ -428,3 +428,7 @@
 
 ## 2026-12-17 – Neutral berättarröst mellan rundorna
 - En neutral, julstämningsfull berättarröst binder ihop rundorna och berättelsens övergångar, utöver bybornas individuella röster.
+
+
+## 2026-12-18 – Gissningsrespons och ledtrådsprogression
+- Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före femte rundan. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter tredje rundan får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
