@@ -474,3 +474,7 @@ I finalen får varje spelare med minst en oanvänd gissning lämna exakt en slut
 
 ## 2026-12-18 – Finalgissningar (ersätter tidigare begränsning till en slutgissning)
 I finalen efter femte rundan får varje spelare använda samtliga återstående gissningar (0–2). Alla slutgissningar lämnas hemligt före gemensam bedömning. Ingen återkoppling om antal rätt ges mellan gissningarna eller till övriga spelare under finalgissningen. Tidigare regler om vinst och utslag gäller.
+
+
+## 2026-12-18 – Gissningskostnad och förhandsinformation
+Första gissningen kostar alla tomtepengar om den är fel, även i finalen. Andra gissningen är riskfri. Vid två förseglade finalgissningar gäller denna ordning utan återkoppling mellan dem. Spelarna informeras i förväg om kostnaden, att gissningar öppnas efter runda tre, att tidigare felgissning ger antal rätt men att finalen saknar sådan återkoppling före avgörandet. Reglerna ska göra det tydligt att en tidigare gissning kan ge taktisk information. Påminn inför finalen om kvarvarande försök och kostnad.
