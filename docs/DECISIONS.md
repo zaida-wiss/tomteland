@@ -466,3 +466,7 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 
 ## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
 Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet senast i runda fem utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
+
+
+## 2026-12-18 – En slutgissning per behörig spelare
+I finalen får varje spelare med minst en oanvänd gissning lämna exakt en slutgissning, även om båda försöken återstår. Spelare utan återstående försök får inte slutgissa. Slutgissningarna lämnas hemligt och avgörs samtidigt; ingen ytterligare gissningsomgång ges.
