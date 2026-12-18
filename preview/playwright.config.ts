@@ -7,6 +7,6 @@ export default defineConfig({
   timeout: 90000,
   expect: { timeout: 30000 },
   testDir: '..',
-  testMatch: ['**/preview/live.spec.ts', '**/e2e/room.spec.ts'],
+  testMatch: ['**/preview/live.spec.ts', '**/e2e/room.spec.ts', '**/e2e/reconnect.spec.ts'],
   webServer: undefined
 })

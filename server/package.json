@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@tomteland/shared": "*",
+    "mongodb": "^7.10.1",
     "socket.io": "^4.8"
   },
   "devDependencies": {

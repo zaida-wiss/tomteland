@@ -1,4 +1,5 @@
 export interface ServerEvents {
+  lifetime: (remaining: number) => void
   room: (id: string) => void
   private: (value: string) => void
   state: (state: { players: number, rings: number }) => void
