@@ -8,3 +8,7 @@ Hosting, lagring, identitetsmekanism, 72h startpunkt, utgång, pausbehörighet, 
 
 ## 2026-12-18 – Lika röster vid nätverksavbrott
 Vid lika antal röster för att vänta respektive fortsätta förblir spelet pausat och väntar på den frånkopplade spelaren. Endast denna situation är avgjord; uteblivna röster och eventuell ny omröstning är fortfarande öppna frågor.
+
+
+## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
+Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. Permanent frånvaro är en öppen fråga.
