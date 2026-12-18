@@ -11,4 +11,8 @@ Indata: genererat mysterium, katalog, sessionskonfiguration och ledtrådsplan. U
 ## Acceptans
 Tester ska underkänna motsägelse, saknad referens, för tidig entydighet, flera slutlösningar, oåtkomlig nödvändig ledtråd och orättvis fördelning. Godkänn giltiga fall för 2–4 spelare. Testa även vilseledande rykten och personlighetssvar utan delade mönster.
 ## Öppet
-Exakt representation av fakta och logiska villkor, hur informationsvärde och rättvisa mäts, hantering av gissningsfeedback i progressionen, valideringsalgoritm och prestanda. Inga teknikval låsta.
+Exakt representation av fakta och logiska villkor, hur informationsvärde och rättvisa mäts, valideringsalgoritm och prestanda. Inga teknikval låsta.
+
+
+## 2026-12-18 – Gissningsrespons och ledtrådsprogression
+- Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före femte rundan. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter tredje rundan får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
