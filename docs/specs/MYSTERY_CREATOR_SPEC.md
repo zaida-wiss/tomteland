@@ -12,3 +12,7 @@ Indata: innehållskatalog, sessionskonfiguration och relevanta spelprofiler. Utd
 Nytt innehåll kan läggas till utan ändring av motor. Samma katalog kan ge olika giltiga kombinationer. Lösningen ändras aldrig under spel. Inga AI-anrop eller permanent historik. Testa 2–4 spelare och samtliga jargonger.
 ## Öppet
 Exakt filformat, schema, urvalsalgoritm, felhantering och berättelseinnehåll. Konkreta historier och dialoger produceras senare. Föreslagen datastruktur ska granskas före implementation.
+
+
+## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
+Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet senast i runda fem utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
