@@ -7,3 +7,7 @@ Testa mobil, surfplatta och TV, privat dataisolering, responsiv spelpanel, tillg
 Fotoalternativ, samtycke, beskärning, radering, exakta flikar, kartlayout, kontraster, typsnitt, ljudutgång och grafiska resurser. DESIGN_SYSTEM.md och bildbibliotek tas fram separat.
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
+
+
+## 2026-12-18 – Gissningskostnad och förhandsinformation
+Första gissningen kostar alla tomtepengar om den är fel, även i finalen. Andra gissningen är riskfri. Vid två förseglade finalgissningar gäller denna ordning utan återkoppling mellan dem. Spelarna informeras i förväg om kostnaden, att gissningar öppnas efter runda tre, att tidigare felgissning ger antal rätt men att finalen saknar sådan återkoppling före avgörandet. Reglerna ska göra det tydligt att en tidigare gissning kan ge taktisk information. Påminn inför finalen om kvarvarande försök och kostnad.
