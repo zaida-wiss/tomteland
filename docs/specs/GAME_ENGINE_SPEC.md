@@ -21,3 +21,7 @@ Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment s
 
 ## 2026-12-18 – En slutgissning per behörig spelare
 I finalen får varje spelare med minst en oanvänd gissning lämna exakt en slutgissning, även om båda försöken återstår. Spelare utan återstående försök får inte slutgissa. Slutgissningarna lämnas hemligt och avgörs samtidigt; ingen ytterligare gissningsomgång ges.
+
+
+## 2026-12-18 – Finalgissningar (ersätter tidigare begränsning till en slutgissning)
+I finalen efter femte rundan får varje spelare använda samtliga återstående gissningar (0–2). Alla slutgissningar lämnas hemligt före gemensam bedömning. Ingen återkoppling om antal rätt ges mellan gissningarna eller till övriga spelare under finalgissningen. Tidigare regler om vinst och utslag gäller.
