@@ -510,3 +510,7 @@ Godkänt: webbenheter från 2015, inklusive iPad och Android-surfplattor, är ko
 
 ## 2026-12-18 – Beständig sessionslagring
 Godkänt: liten databas för sessionsdata som överlever serveromstart, med automatisk rensning av utgångna sessioner. Inga permanenta användarkonton eller spelhistorik. Sessionens giltighet är 72 timmar från senaste spelaktivitet. Databasprodukt väljs efter verifiering av kompatibel kostnadsfri hosting.
+
+
+## 2026-12-18 – Hosting och sessionsdokument
+Render är förstahandskandidat; praktisk verifiering återstår. Godkänt lagringsupplägg: ett logiskt sessionsdokument i beständig extern databas, inte en lokal fil på servern. Keep-alive får användas upp till 72 timmar från senaste faktiska spelaktivitet medan minst en klient är ansluten, endast om kostnadsfritt och tillåtet. Automatiska pingar förlänger inte giltigheten. Databasprodukt och hostingvillkor återstår att verifiera.
