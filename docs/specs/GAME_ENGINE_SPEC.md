@@ -2,7 +2,7 @@
 Källa: GAME_SPEC.md och docs/DECISIONS.md. Fem huvudrundor, introduktion och final. Minst ett minispel per runda. Motiven och gissningar öppnas efter tredje rundan. Gemensam övergång först när alla erforderliga spelare är klara; första tryck går vidare. Vanliga val saknar tidsgräns.
 ## Regler
 Tomtepengar startar på noll, tjänas genom prestation och samarbete. Köp och budgivning får inte ge oväntad extra kostnad. Mekaniska effekter fungerar som utlovat. Chansningar kan vilseleda. Opinionskollen sammanställer aktiva markeringar anonymt per kategori; underlag fryses efter runda fem före slutna finalbud.
-Högst två gissningar; första fel kostar hela saldot, korrekt avslutar spelet utan kostnad. Felrespons gemensam: antal rätt, inte kombination. Andra försök efter nästa avslutade runda. Två fel utesluter inte deltagande i tävlingar. Samtidig hemlig slutgissning efter femte rundan för berättigade spelare. Korrekt lösning vinner, vid flera korrekta högsta saldo, vid lika utslagsminispel. Ingen korrekt innebär ingen vinnare. Alla förbrukade försök innebär ändå avslut av runda fem.
+Högst två gissningar; tidiga gissningar kostar en låg fast summa, korrekt tidig gissning avslutar spelet; finalgissningar är gratis. Felrespons gemensam: antal rätt, inte kombination. Andra försök efter nästa avslutade runda. Två fel utesluter inte deltagande i tävlingar. Efter femte rundan lämnas samtliga återstående gissningar (0–2) hemligt före samtidig bedömning. Korrekt lösning vinner, vid flera korrekta högsta saldo, vid lika utslagsminispel. Ingen korrekt innebär ingen vinnare. Alla förbrukade försök innebär ändå avslut av runda fem.
 ## Acceptans
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.
 ## Öppet
@@ -19,16 +19,10 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
 
 
-## 2026-12-18 – En slutgissning per behörig spelare
-I finalen får varje spelare med minst en oanvänd gissning lämna exakt en slutgissning, även om båda försöken återstår. Spelare utan återstående försök får inte slutgissa. Slutgissningarna lämnas hemligt och avgörs samtidigt; ingen ytterligare gissningsomgång ges.
-
 
 ## 2026-12-18 – Finalgissningar (ersätter tidigare begränsning till en slutgissning)
 I finalen efter femte rundan får varje spelare använda samtliga återstående gissningar (0–2). Alla slutgissningar lämnas hemligt före gemensam bedömning. Ingen återkoppling om antal rätt ges mellan gissningarna eller till övriga spelare under finalgissningen. Tidigare regler om vinst och utslag gäller.
 
-
-## 2026-12-18 – Gissningskostnad och förhandsinformation
-Första gissningen kostar alla tomtepengar om den är fel, även i finalen. Andra gissningen är riskfri. Vid två förseglade finalgissningar gäller denna ordning utan återkoppling mellan dem. Spelarna informeras i förväg om kostnaden, att gissningar öppnas efter runda tre, att tidigare felgissning ger antal rätt men att finalen saknar sådan återkoppling före avgörandet. Reglerna ska göra det tydligt att en tidigare gissning kan ge taktisk information. Påminn inför finalen om kvarvarande försök och kostnad.
 
 
 ## 2026-12-18 – Reviderad gissningskostnad (ersätter tidigare kostnadsregler)
