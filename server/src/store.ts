@@ -1,0 +1,69 @@
+import { DatabaseSync } from 'node:sqlite'
+import { dirname } from 'node:path'
+import { mkdirSync } from 'node:fs'
+import { MongoClient } from 'mongodb'
+
+export type Session = {
+  _id: string
+  owner: string
+  rings: number
+  members: Record<string, string>
+  expires: Date
+  version: number
+}
+
+export interface Store {
+  find(filter: { owner: string } | { _id: string }, now: Date): Promise<Session | undefined>
+  save(session: Session): Promise<void>
+  close(): void
+}
+
+export function localStore(path: string): Store {
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
+  const db = new DatabaseSync(path)
+  db.exec(`CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY, owner TEXT UNIQUE, expires INTEGER, data TEXT);
+    CREATE INDEX IF NOT EXISTS expiry ON sessions(expires)`)
+  const remove = db.prepare('DELETE FROM sessions WHERE expires <= ?')
+  return {
+    async find(filter, now) {
+      remove.run(now.getTime())
+      const row = 'owner' in filter
+        ? db.prepare('SELECT data FROM sessions WHERE owner=?').get(filter.owner)
+        : db.prepare('SELECT data FROM sessions WHERE id=?').get(filter._id)
+      if (!row) return
+      const data = JSON.parse(String(row.data))
+      return { ...data, expires: new Date(data.expires) }
+    },
+    async save(session) {
+      db.prepare('INSERT OR REPLACE INTO sessions VALUES (?,?,?,?)')
+        .run(session._id, session.owner, session.expires.getTime(), JSON.stringify(session))
+    },
+    close: () => db.close()
+  }
+}
+
+export async function mongoStore(uri: string): Promise<Store> {
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
+  const sessions = client.db().collection<Session>('sessions')
+  await sessions.createIndex({ owner: 1 }, { unique: true })
+  await sessions.createIndex({ expires: 1 }, { expireAfterSeconds: 0 })
+  return {
+    async find(filter, now) {
+      // TTL cleanup is asynchronous. Never return an expired session.
+      const doc = await sessions.findOne(filter)
+      if (doc && doc.expires > now) return doc
+      if (doc) await sessions.deleteOne({ _id: doc._id, expires: { $lte: now } })
+    },
+    async save(session) {
+      if (!session.version) {
+        await sessions.insertOne(session)
+        return
+      }
+      const result = await sessions.replaceOne(
+        { _id: session._id, version: session.version - 1 }, session)
+      if (!result.matchedCount) throw new Error('Sessionen har ändrats')
+    },
+    close: () => { void client.close() }
+  }
+}

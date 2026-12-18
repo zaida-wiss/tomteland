@@ -7,41 +7,55 @@ import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
-function deviceToken() {
-  const name = 'tomteland:' + location.pathname
-  const bytes = crypto.getRandomValues(new Uint8Array(18))
-  const fresh = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
-  try {
-    const saved = localStorage.getItem(name)
-    if (saved) return saved
-    localStorage.setItem(name, fresh)
-  } catch {
-    // Storage may be disabled. Keep this identity until the tab reloads.
-  }
-  return fresh
-}
-
-const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token: deviceToken() } })
 const tv = location.pathname === '/'
 const roomId = location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
+const storageKey = tv ? 'tomteland:tv' : 'tomteland:mobile'
+
+function deviceToken() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
+    if (saved?.until > Date.now() && /^[a-f0-9]{36}$/.test(saved.token)) return String(saved.token)
+    localStorage.removeItem(storageKey)
+  } catch {
+    // A tab can still play with storage disabled.
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(18))
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+}
+
+const token = deviceToken()
+const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
 
 function App() {
   const [invite, setInvite] = useState('')
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [rejected, setRejected] = useState(false)
+  const [replaced, setReplaced] = useState(false)
 
   useEffect(() => {
     socket.on('connect', () => {
+      setRejected(false)
+      setReplaced(false)
       if (tv) socket.emit('create')
       else if (roomId) socket.emit('join', roomId)
       else setRejected(true)
     })
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('private', setPersonal)
+    socket.on('lifetime', remaining => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
+        const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
+        localStorage.setItem(storageKey, JSON.stringify({ token, until }))
+      } catch {
+        // Keep the in-memory token for automatic network reconnection.
+      }
+    })
     socket.on('state', setState)
     socket.on('rejected', () => setRejected(true))
-    socket.on('disconnect', () => {
+    socket.on('disconnect', reason => {
+      setReplaced(reason === 'io server disconnect')
       setState(undefined)
       setInvite('')
       setPersonal('')
@@ -60,7 +74,9 @@ function App() {
         <p>{tv ? 'TV • Testa klockan med två mobiler' : 'Mobil • Din privata vy'}</p>
       </header>
       <section>
-        {rejected ? (
+        {replaced ? (
+          <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
+        ) : rejected ? (
           <p role="alert">Det gick inte att ansluta. Kontrollera att det finns plats och skanna koden på TV:n igen.</p>
         ) : !state ? (
           <p role="status">Ansluter till Tomteland …</p>

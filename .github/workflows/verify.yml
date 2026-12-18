@@ -11,6 +11,11 @@ jobs:
     name: Tomteland tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27027:27017
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,6 +28,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+        env:
+          TEST_MONGO: '1'
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
 

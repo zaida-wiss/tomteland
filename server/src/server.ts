@@ -1,6 +1,4 @@
-import { DatabaseSync } from 'node:sqlite'
-import { dirname } from 'node:path'
-import { mkdirSync } from 'node:fs'
+import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
@@ -8,26 +6,13 @@ import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
-  id: string
+  session: Session
   tv?: Client
   players: Map<string, Client>
-  rings: number
 }
 
-function publish(room: Room) {
-  const state = { players: room.players.size, rings: room.rings }
-  room.tv?.emit('state', state)
-  for (const player of room.players.values()) player.emit('state', state)
-}
-
-export function createServer(path = ':memory:', now = Date.now) {
-  mkdirSync(dirname(path), {recursive: true, mode: 0o700})
-  const db = new DatabaseSync(path)
-  db.exec('CREATE TABLE IF NOT EXISTS rooms (id TEXT PRIMARY KEY, owner TEXT UNIQUE, rings INTEGER, expires INTEGER)')
-
-  db.exec(`CREATE TABLE IF NOT EXISTS members (
-    room TEXT REFERENCES rooms(id) ON DELETE CASCADE,
-    identity TEXT, secret TEXT, PRIMARY KEY(room, identity))`)
+export function createServer(source: string | Store = ':memory:', now = Date.now) {
+  const db = typeof source === 'string' ? localStore(source) : source
   const http = createHttpServer((request, response) => {
     if (request.url?.split('?')[0] === '/revision.txt') {
       response.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' })
@@ -52,92 +37,105 @@ export function createServer(path = ':memory:', now = Date.now) {
   http.once('close', () => db.close())
   const rooms = new Map<string, Room>()
 
-  const deadline = () => now() + 72 * 3600000
-  db.exec('CREATE INDEX IF NOT EXISTS expiration ON rooms(expires)')
-  function expire() {
-    for (const {id} of db.prepare('DELETE FROM rooms WHERE expires <= ? RETURNING id').all(now())) {
-      const room = rooms.get(String(id))
-      if (!room) continue
-      rooms.delete(room.id)
-      room.tv?.emit('rejected')
-      for (const player of room.players.values()) player.emit('rejected')
-      room.players.clear()
+  function publish(room: Room) {
+    const state = { players: room.players.size, rings: room.session.rings }
+    for (const client of [room.tv, ...room.players.values()]) {
+      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
+      client?.emit('state', state)
     }
   }
-  expire()
+
+  const deadline = () => new Date(now() + 72 * 3600000)
+  function expire() {
+    for (const [id, room] of rooms) {
+      if (room.session.expires.getTime() > now()) continue
+      rooms.delete(id)
+      room.tv?.emit('rejected')
+      for (const player of room.players.values()) player.emit('rejected')
+    }
+  }
   const cleanup = setInterval(expire, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
+  // One authoritative process. Serialize admission and writes before publishing.
+  let pending = Promise.resolve()
   io.on('connection', socket => {
     const token = socket.handshake.auth.token
     const persistent = typeof token === 'string' && /^[a-f0-9-]{36}$/i.test(token)
     const key = persistent ? createHash('sha256').update(token).digest('hex') : randomUUID()
     let room: Room | undefined
-    socket.on('create', () => {
-      if (room) return socket.emit('rejected')
-      expire()
-      const saved = db.prepare('SELECT * FROM rooms WHERE owner=?').get(key)
-      const id = saved ? String(saved.id) : randomUUID()
-      const existing = rooms.get(id)
-      if (existing?.tv) return socket.emit('rejected')
-      if (!saved) db.prepare('INSERT INTO rooms VALUES (?,?,0,?)').run(id,key,deadline())
-      room = existing ?? { id, players: new Map(), rings: Number(saved?.rings ?? 0) }
+    let memberKey = ''
+    function enqueue(command: () => Promise<void>) {
+      pending = pending.then(async () => {
+        expire()
+        if (socket.connected) await command()
+      }).catch(() => { socket.emit('rejected') })
+    }
+    function reject() { socket.emit('rejected') }
+
+    socket.on('create', () => enqueue(async () => {
+      if (room) return reject()
+      let session = await db.find({ owner: key }, new Date(now()))
+      if (!session) {
+        session = { _id: randomUUID(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        await db.save(session)
+      }
+      const existing = rooms.get(session._id)
+      if (!socket.connected) return
+      room = existing ?? { session, players: new Map() }
+      const previous = room.tv
       room.tv = socket
-      rooms.set(room.id, room)
-      socket.emit('room', room.id)
+      previous?.disconnect(true)
+      rooms.set(session._id, room)
+      socket.emit('room', session._id)
       publish(room)
-    })
+    }))
 
-    socket.on('join', id => {
-      expire()
-      if (typeof id !== 'string') return socket.emit('rejected')
-      let target = rooms.get(id)
-      if (!target) {
-        const saved = db.prepare('SELECT rings FROM rooms WHERE id=?').get(id)
-        const known = db.prepare('SELECT 1 FROM members WHERE room=? AND identity=?').get(id,key)
-        if (saved && known) {
-          target = {id, players: new Map(), rings: Number(saved.rings)}
-          rooms.set(id, target)
-        }
+    socket.on('join', id => enqueue(async () => {
+      if (room || typeof id !== 'string' || id.length !== 36) return reject()
+      memberKey = createHash('sha256').update(id + key).digest('hex')
+      const target = rooms.get(id)
+      const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
+      if (!session) return reject()
+      let secret = session.members[memberKey]
+      const active = target ?? { session, players: new Map<string, Client>() }
+      if (!secret) {
+        if (!target?.tv || Object.keys(session.members).length >= 4) return reject()
+        secret = randomUUID()
+        const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
+        await db.save(updated)
+        active.session = updated
       }
-      if (room || !target || target.players.size >= 4) return socket.emit('rejected')
-      if (target.players.has(key)) return socket.emit('rejected')
-      const member = db.prepare('SELECT secret FROM members WHERE room=? AND identity=?').get(id,key)
-      const secret = member ? String(member.secret) : randomUUID()
-      if (!member) {
-        const count = db.prepare('SELECT COUNT(*) AS n FROM members WHERE room=?').get(id)
-        if (Number(count?.n) >= 4) return socket.emit('rejected')
-        db.prepare('INSERT INTO members VALUES (?,?,?)').run(id,key,secret)
-      }
-      room = target
-      room.players.set(key, socket)
+      if (!socket.connected) return
+      room = active
+      rooms.set(id, active)
+      const previous = active.players.get(memberKey)
+      active.players.set(memberKey, socket)
+      previous?.disconnect(true)
       socket.emit('private', secret)
-      publish(room)
-    })
+      publish(active)
+    }))
 
-    socket.on('ring', () => {
-      expire()
-      if (room?.tv !== socket || !rooms.has(room.id)) return
-      db.prepare('UPDATE rooms SET rings=rings+1, expires=? WHERE id=?').run(deadline(),room.id)
-      room.rings++
+    socket.on('ring', () => enqueue(async () => {
+      if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
+      const session = room.session
+      const updated = { ...session, rings: session.rings + 1, expires: deadline(), version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
       publish(room)
-    })
+    }))
 
     socket.on('disconnect', () => {
-      if (!room) return
+      if (!room || rooms.get(room.session._id) !== room) return
       if (room.tv === socket) {
-        if (persistent) {
-          room.tv = undefined
-          if (!room.players.size) rooms.delete(room.id)
+        room.tv = undefined
+        if (!persistent) {
+          rooms.delete(room.session._id)
+          for (const player of room.players.values()) player.emit('rejected')
           return
         }
-        rooms.delete(room.id)
-        for (const player of room.players.values()) player.emit('rejected')
-        room.players.clear()
-      } else if (room.players.delete(key)) {
-        if (!room.tv && !room.players.size) rooms.delete(room.id)
-        publish(room)
-      }
+      } else if (room.players.get(memberKey) === socket && room.players.delete(memberKey)) publish(room)
+      if (!room.tv && !room.players.size) rooms.delete(room.session._id)
     })
   })
 
