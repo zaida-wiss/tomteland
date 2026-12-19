@@ -721,3 +721,6 @@ Godkänt av ägaren (muntligt): de påhittade nissenamnen ska alla sluta på ”
 Godkänt av ägaren (muntligt): spelaren ser först sitt lottade nissenamn och kan sedan, om spelaren vill, välja ett annat. Det lottade namnet gäller om spelaren inte väljer något.
 
 Öppet: om ”välja ett annat” innebär att välja bland de 30 namnen, skriva ett eget spelnamn, eller båda. Avgörs när namnvalet byggs (#56).
+
+## 2026-12-19 – Texten ”Lyft luren mot örat” vid uppläsning
+Godkänt av ägaren (muntligt): när uppläsningen spelas visas texten ”Lyft luren mot örat”. Ingen nedräkning, bara en text. Spelaren kan trycka på uppläsningsknappen så många gånger som behövs. Texten ersätter tipset om hörlurar medan klippet spelas. Tipset visas i övrigt kvar före uppläsningen.

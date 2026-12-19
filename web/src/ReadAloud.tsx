@@ -37,7 +37,9 @@ export function ReadAloud({ clips }: Props) {
 
   return (
     <div className="read-aloud">
-      <small>Använd hörlurar eller håll telefonen mot örat så att ingen annan hör.</small>
+      {playing
+        ? <strong role="status">Lyft luren mot örat</strong>
+        : <small>Använd hörlurar eller håll telefonen mot örat så att ingen annan hör.</small>}
       {playing
         ? <button onClick={stop}>Stoppa uppläsning</button>
         : <button onClick={() => play()}>🔊 Läs upp</button>}
