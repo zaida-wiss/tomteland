@@ -60,8 +60,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }
     const game = room.session.game ?? newGame()
     const timestamp = now()
-    room.tv?.emit('game', view(game, undefined, timestamp))
-    for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp))
+    // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
+    const names = Object.entries(room.session.profiles ?? {}).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
+    room.tv?.emit('game', view(game, undefined, timestamp, names))
+    for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp, names))
   }
 
   const deadline = () => new Date(now() + 72 * 3600000)

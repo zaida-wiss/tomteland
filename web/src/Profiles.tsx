@@ -4,8 +4,8 @@ import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
 
-function Profile({ elf, shared }: { elf: ElfProfile, shared: boolean }) {
-  const name = 'Nisse ' + elf.seat
+function Profile({ elf }: { elf: ElfProfile }) {
+  const name = elf.name
   const portrait = elf.face ? 'exempelbild' : 'standardprofil'
   return (
     <div className="elf">
@@ -13,8 +13,10 @@ function Profile({ elf, shared }: { elf: ElfProfile, shared: boolean }) {
         <ElfPortrait id={elf.id} face={elf.face} />
       </div>
       <div className="elf-info">
-        <strong>{name}</strong>
-        {shared && <span className={'presence ' + elf.status}>{connection[elf.status]}</span>}
+        <strong>
+          <span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
+          {name}
+        </strong>
         {elf.status !== 'left' && <span className="balance">{elf.coins} {elf.coins === 1 ? 'tomtepeng' : 'tomtepengar'}</span>}
       </div>
     </div>
@@ -35,7 +37,7 @@ export function Profiles({ shared, profiles, game, choose }: {
         <div aria-live="polite">
           {profiles.length === 0 && <p>Samla 2–4 nissar för att börja.</p>}
           <div className="elves">
-            {profiles.map(elf => <Profile key={elf.seat} elf={elf} shared />)}
+            {profiles.map(elf => <Profile key={elf.seat} elf={elf} />)}
           </div>
         </div>
       </div>
@@ -45,7 +47,7 @@ export function Profiles({ shared, profiles, game, choose }: {
   if (!mine) return null
   return (
     <div role="region" aria-label="Din nisse" className="roster own">
-      <Profile elf={mine} shared={false} />
+      <Profile elf={mine} />
       {lobby && (
         <>
           <p>Din nisse syns på TV:n. Exempelbilden är fiktiv.</p>

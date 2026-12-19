@@ -29,16 +29,17 @@ function useReading(reading: number) {
   return !done
 }
 
-type Props = { round: MinigameView, award: (winner: number) => void }
+type Props = { round: MinigameView, names?: string[], award: (winner: number) => void }
 
-export function Charades({ round, award }: Props) {
+export function Charades({ round, names, award }: Props) {
+  const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const reading = useReading(round.reading)
   return (
     <div className="charade">
       <h3>Julcharader</h3>
       {round.finished ? (
         <strong aria-live="polite">{round.winner
-          ? `Nisse ${round.winner} vinner ${round.reward} tomtepeng!`
+          ? `${nisse(round.winner)} vinner ${round.reward} tomtepeng!`
           : 'Charaden är slut. Ingen fick pris den här gången.'}</strong>
       ) : (
         <>
@@ -50,13 +51,13 @@ export function Charades({ round, award }: Props) {
               <strong data-testid="charade-prompt">{round.prompt}</strong>
               <p>Vem gissade rätt först?</p>
               {round.guessers?.map(seat => (
-                <button key={seat} onClick={() => award(seat)}>Nisse {seat} gissade rätt</button>
+                <button key={seat} onClick={() => award(seat)}>{nisse(seat)} gissade rätt</button>
               ))}
             </>
           ) : (
             <>
-              {round.seat && <p>Du är Nisse {round.seat}.</p>}
-              <p>Nisse {round.actor} visar en charad.</p>
+              {round.seat && <p>Du är {nisse(round.seat)}.</p>}
+              <p>{nisse(round.actor)} visar en charad.</p>
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 : <p>Gissa högt! Första rätta svaret ger {round.reward} tomtepeng.</p>}
             </>

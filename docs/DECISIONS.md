@@ -746,3 +746,9 @@ Godkänt av ägaren (muntligt):
 
 ## 2026-12-19 – Charadernas gissningstid är 2 minuter
 Godkänt av ägaren (muntligt), ersätter ”en timer på 1 minut” i ”Charadernas tid och val av vinnare”: efter 10 sekunders läsning går timern på 2 minuter. Totalt 2 minuter och 10 sekunder. En vinnare kan utses redan före att de 2 minuterna är slut. Den som visade charaden avgör, som tidigare beslutat, och protest gäller även då.
+
+## 2026-12-19 – Namn och statuscirkel i stället för text
+Godkänt av ägaren (muntligt): nissens namn visas i stället för ”Nisse” och nummer. Framför namnet visas en cirkel, grön när nissen är ansluten och röd när den inte är det, i stället för texten ”Ansluten”. Appen ska ha minimalt med text och arbeta mer med symboler och färger. Cirkeln har en dold beskrivning (”Ansluten”, ”Frånkopplad”, ”Har lämnat”) för skärmläsare. Namnen är öppna för alla spelare i samma spel.
+
+## 2026-12-19 – Storskärmen behöver avsluta, börja om och pausa
+Önskat av ägaren (muntligt) under provspel: TV:n saknar knappar för att avsluta spelet, börja om spelet och pausa spelet. Frågor som återstår att avgöra innan det byggs: vad ”börja om” betyder (nytt spel med samma spelare, eller helt nytt rum), vad ”avsluta” gör med spelet och bilderna, och om det krävs bekräftelse för att undvika misstag.
