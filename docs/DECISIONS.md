@@ -897,3 +897,9 @@ Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna �
 - Godkänt (ägaren): Det ska finnas 32 unika nissebilder (ersätter målet 60). 20 finns nu (N01–N20) och ersätter alla tidigare platshållarnissar; 12 återstår.
 - Godkänt: Bilderna lagras som helkroppsbilder och spelet visar dem ofta i helkropp (till exempel lobbyn). I TV-marginalen under spelet zoomas alla nissar in på ansiktet: från axlarna upp till luvan.
 - Godkänt: Inga dubletter; slumpen delar ut varje nisse högst en gång per spel.
+
+## 2026-12-19 – Fyra berättar-alvar, nissarna är unisex
+Godkänt av ägaren (muntligt):
+- Det finns 4 alvar som berättare: 2 kvinnliga och 2 manliga. Spelet slumpar fram en alv som berättare. Kvinnliga alvar har kvinnlig röst, manliga manlig. Alla har en ganska ljus stämma.
+- Rösten ska tala långsamt och tydligt. Den nuvarande rösten är för ond och svår att uppfatta, så det höjda, busiga tonläget tas bort. Tempo, tonläge och licens för varje röst provas och kontrolleras före användning (se #52 och rösten Piper/KBLab).
+- Nissarna är unisex. Ingen nisse är tjej eller kille och spelaren behöver inte ange kön. Spelaren kan slumpa fram en ny nisse (utan val av kön). Detta ersätter det tidigare förslaget att slumpa fram tjej eller kille, och de 12 återstående nissarna (mål 32) behöver inte delas efter kön.
