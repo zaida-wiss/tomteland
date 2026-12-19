@@ -71,6 +71,6 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
       { after: 5, block: pack.finale }
     ]
   }
-  const validation = validateMystery(mystery, candidates)
+  const validation = validateMystery(mystery, candidates, { hints: pack.hints, profiles })
   return validation.ok ? { ok: true, mystery } : validation
 }
