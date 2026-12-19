@@ -674,3 +674,14 @@ Fortfarande öppet: vad som räknas som att klara uppdraget och hur den parkerad
 Potten är 50 tomtepengar per spelare. Alla andelar ger heltal. Delad placering delar lika på de upptagna placeringarnas andelar, enligt ”Slutlig fördelning av vinstsumman”. Exempel: två spelare som delar första plats får 50 % var, och tre spelare där B och C delar andra plats ger 50, 25 och 25 %. Tre eller fler som delar första plats ger omtävling på ny bana. Detta ersätter att resten försvinner vid färre än fyra spelare.
 
 Öppet: vad som räknas som att klara uppdraget och den parkerade idén om att inte få något om man inte avslutar minispelet. Båda avgörs per minispel, eftersom varje minispel definierar sina egna regler och sitt resultat.
+
+## 2026-12-19 – Ljudknapp för uppläsning på mobilen
+Godkänt av ägaren (muntligt, via röstsamtal):
+- Varje spelare kan när som helst trycka på en ljudknapp i mobilen och få innehållet på den egna skärmen uppläst, särskilt under minispel.
+- Uppläsningen är privat. Det som läses upp är bara vad den egna skärmen visar, och det får inte avslöja något för de andra spelarna.
+- Före spelstart finns en inställning med ett tips till spelaren om att ställa in telefonen så att ljudet inte kommer ur högtalaren, till exempel genom hörlurar eller telefonen mot örat.
+- Webbläsaren kan inte tvinga ljudet till hörlurar. Knappen blockerar därför aldrig. Om spelaren själv har telefonen inställd på högtalare är det spelarens eget val. Ljudet startar bara vid tryck, har låg standardvolym och en stoppknapp som alltid syns. Texten på skärmen finns alltid kvar.
+- Rösten är förinspelad och ligger i spelet, inte enhetens talsyntes. Den ska låta som en busig och tokig nisse. Detta följer beslutet ”Berättarröst och tal” (2026-12-17) om förinspelade röster utan AI under spelet.
+- Start: bara fast text läses upp (instruktioner, frågor, svarsalternativ). Namn och siffror hoppas över. Att spela in namn, siffror och korta fraser och sätta ihop dem avgörs efter provspel.
+
+Öppet: vilka exakta inspelningar, röstskådespelare och licenser som används, och om ljudet ska kunna delas upp i flera nissröster.
