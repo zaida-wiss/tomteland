@@ -635,7 +635,7 @@ Godkänt: spelare som delar en placering får var och en hela procenten för den
 
 Öppet: vilken placering nästa spelare får efter en delad placering (till exempel om två delar etta: får nästa spelare 2:a eller 3:a?).
 
-## 2026-12-19 – Lika placeringar och potten (ersätter posten ovan)
+## 2026-12-19 – Lika placeringar och potten (ersätter posten ovan; delvis ersatt av ”Alla som klarar uppdraget får något”)
 Godkänt: utdelningen i ett minispel får aldrig vara större än potten.
 - Två spelare delar första plats: 50 % av potten var, och ingen annan får något.
 - Tre eller fler delar första plats: omtävling på en ny bana i samma minispel.
@@ -645,3 +645,12 @@ Godkänt: utdelningen i ett minispel får aldrig vara större än potten.
 Detta ersätter den tidigare posten om att båda får hela procenten och att potten växer. Placeringsandelarna 50, 30, 12 och 8 % gäller oförändrade när ingen delar placering.
 
 Förslag, inte beslut: en generell regel att spelare som delar placering delar lika på det som återstår av potten efter placeringarna ovanför, och att ingen nedanför får något. Det stämmer med de två fall som ägaren avgjort. Öppet: tre som delar andra plats, två som delar tredje plats och vad en parkerad idé om att den som inte avslutar minispelet inte får något ska betyda.
+
+## 2026-12-19 – Alla som klarar uppdraget får något
+Godkänt: alla som klarar uppdraget i ett minispel måste få något. Det finns inga poäng i spelet, bara tomtepengar. Utdelningen får fortfarande aldrig överstiga potten.
+- Spelare som delar en placering delar lika på andelarna för de placeringar de upptar. Decimaler avrundas nedåt. Nästa spelare får därefter nästa placerings andel. Exempel: fyra spelare, pott 200, A etta och B och C delar andra plats: 100, 42, 42 och 16, alltså hela potten.
+- Detta ersätter ”ingen under dem får något” vid delad andra plats i posten ovan.
+
+Konflikt som ägaren behöver avgöra: posten ovan säger att två delade ettor får 50 % var och att ingen annan får något. Det strider mot att alla som klarar uppdraget får något. Med regeln ovan skulle två delade ettor få 40 % var (80 av 200), trean 12 % och fyran 8 %. Tills ägaren har avgjort det gäller konflikten som öppen fråga. Tre eller fler delade ettor ger fortfarande omtävling på ny bana, och lika placering visas som ett eget ögonblick på TV:n.
+
+Fortfarande öppet: vad som räknas som att klara uppdraget och hur den parkerade idén om att inte få något om man inte avslutar minispelet hänger ihop med det.
