@@ -892,3 +892,8 @@ Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna �
 Önskat av ägaren (muntligt): nissarna ska **inte ha tomteskägg**, och det gäller även killarna. **Undantag:** de nuvarande skäggiga nissarna (de två testbilderna med långt vitt skägg) får finnas kvar. Alla **nya** bildtexter ska ange tjej eller kille, och killarna ska vara utan skägg.
 - Bildkrav för varje nisse: PNG med äkta genomskinlighet (bakgrunden och hålet), samma avlånga hål för ansiktet på alla, inget skägg, spetsig luva med pälskant, spetsiga öron, stil som på referensbilderna. Se `docs/design/NISSE_BILDKRAV.md`.
 - De nuvarande testbilderna ligger inte i repot (JPEG utan genomskinlighet, och villkoren för Leonardos gratisbilder är inte genomlästa av ägaren). Genomskinlig PNG krävs även för de skäggiga om de ska användas.
+
+## 2026-12-19 – 32 unika nissar, helkropp och ansiktszoom
+- Godkänt (ägaren): Det ska finnas 32 unika nissebilder (ersätter målet 60). 20 finns nu (N01–N20) och ersätter alla tidigare platshållarnissar; 12 återstår.
+- Godkänt: Bilderna lagras som helkroppsbilder och spelet visar dem ofta i helkropp (till exempel lobbyn). I TV-marginalen under spelet zoomas alla nissar in på ansiktet: från axlarna upp till luvan.
+- Godkänt: Inga dubletter; slumpen delar ut varje nisse högst en gång per spel.
