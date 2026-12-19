@@ -56,7 +56,13 @@ Ett grönt test mot en äldre dev-version verifierar inte PR-koden.
 Det finns ingen separat förhandsmiljö. Varje ärende byggs på en egen gren
 och mergas till `dev` när lint, build, enhetstester och e2e är gröna.
 Vercel-projektet `tomteland-dev` följer grenen `dev` som Production, och
-Render-tjänsten `tomteland-dev` bygger automatiskt från `dev`. Efter merge
+Render-tjänsten `tomteland-dev` är inställd på **On Commit** för `dev`.
+Render-appen på GitHub behöver åtkomst till just `zaida-wiss/tomteland`.
+Kontrollera att en ny driftsättning startar för rätt commit i Render innan
+du startar en manuell driftsättning. En manuell start kan ge gröna tester
+även när automatiken inte fungerar.
+
+Efter merge
 kontrollerar GitHub Actions att båda tjänsterna kör merge-commiten och kör
 Playwright mot dev-adresserna. Provspel på mobil sker därefter på
 https://tomteland-dev.vercel.app.
