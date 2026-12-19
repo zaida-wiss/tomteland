@@ -697,3 +697,6 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 - Manus för julcharader finns i `charadeManuscript()` (server/src/charades.ts). Uppläsningen innehåller aldrig tomtepengar, poäng eller ställning.
 
 Öppet: vilken gratis röstlösning som används, och var skriptet körs.
+
+## 2026-12-19 – Röstlösning: Piper med KBLabs svenska NST-röst
+Ägaren krävde kommersiellt bruk och gratis. Piper med rösten `sv_SE-nst-medium` (KBLab) valdes som förslag och byggs i #52. Licensen är kontrollerad mot källorna: NST-datan är CC Zero (Språkbanken), modellkortet anger CC0 och KBLabs modell anger `cc0-1.0`, vilket tillåter kommersiellt bruk. Skriptet körs lokalt hos ägaren (`npm run voice`, se `scripts/README.md`). Rösten är inte provlyssnad, och om den blir busig och tokig nog genom högre tonläge och annat tempo återstår att prova.
