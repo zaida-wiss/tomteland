@@ -628,4 +628,9 @@ Fortfarande öppet: procentandelar för övriga placeringar, om hela summan allt
 ## 2026-12-19 – Fördelning av vinstsumman efter placering
 Godkänt: i ett minispel med placeringar fördelas vinstsumman så här: 1:a 50 %, 2:a 30 %, 3:a 12 %, 4:a 8 %. Med 4 spelare (pott 200) blir det 100, 60, 24 och 16. Andelarna går upp i heltal för alla spelarantal. Med färre än fyra spelare delas inte hela potten ut, och resten försvinner. Syftet är att vinnaren tydligt tjänar mest men att även sista plats har råd att gissa och bjuda, så att alla har en rimlig chans att lösa mysteriet.
 
-Fortfarande öppet: lika placeringar i ett minispel, vilka minispel som har placeringar och provvärdet 1 tomtepeng i Julcharader.
+Fortfarande öppet: vilka minispel som har placeringar och provvärdet 1 tomtepeng i Julcharader. Lika placeringar avgjordes 2026-12-19, se nedan.
+
+## 2026-12-19 – Lika placeringar i ett minispel
+Godkänt: spelare som delar en placering får var och en hela procenten för den placeringen. Två delade ettor får alltså 50 % var, och potten kan därmed bli större än vinstsumman. Den fasta summan ger här vika för att en delad placering inte ska straffas.
+
+Öppet: vilken placering nästa spelare får efter en delad placering (till exempel om två delar etta: får nästa spelare 2:a eller 3:a?).
