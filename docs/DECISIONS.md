@@ -573,7 +573,8 @@ Godkänt: ett appbyte under minispel pausar inte spelet. Spelaren kastas inte ut
 Godkänt som princip: innan ett minispel börjar ska spelet säkerställa att alla är med. Alla ska först få en signal om att det snart är dags, så att de hinner samla sig och öppna appen. Mellan minispelen är spelarna fria att klura på egen hand och göra annat.
 
 ## 2026-12-19 – Redo före minispel
-Godkänt: när ett minispel närmar sig vibrerar och/eller plingar alla mobiler, och TV:n visar ”Snart minispel”. Varje spelare trycker på Redo i appen. Minispelet startar först när alla är redo, och TV:n visar vem som saknas. Öppen fråga: vad som händer om någon aldrig trycker Redo.
+Godkänt: när ett minispel närmar sig vibrerar och/eller plingar alla mobiler, och TV:n visar ”Snart minispel”. Varje spelare trycker på Redo i appen. Minispelet startar först när alla är redo, och TV:n visar vem som saknas.
+Godkänt 2026-12-19: om någon inte trycker Redo kan en majoritet av spelarna starta minispelet ändå. Öppen fråga: om ”majoritet” ska betyda samma sak som vid återstart efter paus, alltså strikt majoritet av samtliga spelare inklusive frånkopplade.
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
