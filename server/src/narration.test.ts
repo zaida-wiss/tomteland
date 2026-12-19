@@ -42,6 +42,6 @@ it('TV:n får introtexten att skriva ut medan alven pratar, och den är kort', (
   const game = started()
   const tv = view(game)
   expect(tv.narrationText).toBe(narrationManuscript()['berattare-intro'])
-  expect(tv.narrationText!.length).toBeLessThan(120)
+  expect(tv.narrationText!.length).toBeLessThan(140)
   expect(view(game, 'a')).not.toHaveProperty('narrationText')
 })

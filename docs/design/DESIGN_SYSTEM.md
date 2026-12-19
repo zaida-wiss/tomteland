@@ -101,3 +101,6 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 
 ## Genomförande
 Delas upp i små ärenden, se ärende #49.
+
+## Frostat glas (beslut 2026-12-19)
+Paneler är frostat glas: `rgba(13, 32, 62, .28–.46)`, `backdrop-filter: blur(14–18px)`, tunn ljus kant (`#ffffff38`), ingen tjock ram. Text är ljus (`#fff7db`), rubriker guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.

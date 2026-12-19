@@ -19,6 +19,7 @@ export type Mystery = Readonly<{
     { after: 3, motives: string[] },
     { after: 5, block: string }
   ]
+  villagers: string[]
   reporter: string
   side: string
   solution: Readonly<Solution>
@@ -61,7 +62,7 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   const side = pick(sharedHints.length ? sharedHints : pack.sides)
   const mystery: Mystery = {
     tone, packId: pack.id, event: pack.event,
-    reporter, side, solution, clues,
+    villagers: [...pack.villagers], reporter, side, solution, clues,
     relations: profiles.map(({ player }) => ({ player, villager: pick(pack.villagers), role: pick(pack.roles) })),
     plan: [
       { at: 'intro', block: catalogue.intro },

@@ -15,16 +15,22 @@ async function start(browser: Browser, tv: Page) {
   return phones
 }
 
-test('alvens snurrfilm spelas när spelet startar, utan ljud och utan att hindra TV:ns knappar', async ({ browser, page: tv }) => {
+test('ingen film när spelet startar, för då presenterar alven själv', async ({ browser, page: tv }) => {
   await start(browser, tv)
-  await expect(tv.locator('video.overgang')).toHaveCount(0)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
+  await expect(tv.locator('video.overgang')).toHaveCount(0)
+})
+
+test('alvens vandringsfilm spelas när första rundan börjar, utan ljud och utan att hindra TV:ns knappar', async ({ browser, page: tv }) => {
+  await start(browser, tv)
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const film = tv.locator('video.overgang')
   await expect(film).toHaveCount(1)
-  await expect(film.locator('source').first()).toHaveAttribute('src', '/overgang/alv-snurr.webm')
+  await expect(film.locator('source').first()).toHaveAttribute('src', '/overgang/alv-vandring.webm')
   expect(await film.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true)
   await expect(film).toHaveCSS('pointer-events', 'none')
-  await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
 })
 
 test('ingen film vid första visningen när TV:n laddas om mitt i spelet', async ({ browser, page: tv }) => {
