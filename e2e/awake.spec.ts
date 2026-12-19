@@ -158,3 +158,41 @@ test('uppmanar spelaren att stänga av skärmlåset när inget annat håller sk�
   for (const screen of [tv, ...phones]) await expect(screen.getByText(hint)).toBeVisible()
   for (const phone of phones) await phone.close()
 })
+
+test('mobilen begär skärmlåset igen om webbläsaren släpper det av sig själv', async ({ browser, page: tv }) => {
+  const phones = await startGame(browser, tv, fakeWakeLock)
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect.poll(() => heldLocks(phones[0])).toBe(1)
+
+  // Släpps utan appbyte, till exempel av batterisparläge. Sidan är hela tiden synlig.
+  await phones[0].evaluate(() => (window as unknown as { wake: Wake }).wake.hide())
+  await expect.poll(() => heldLocks(phones[0])).toBe(1)
+  for (const phone of phones) await phone.close()
+})
+
+test('mobilen försöker skärmlåset igen vid nästa tryck om det nekades', async ({ browser, page: tv }) => {
+  const phones = await startGame(browser, tv, () => {
+    let refuse = true
+    const held: { released: boolean }[] = []
+    Object.assign(window, { allowWake: () => { refuse = false }, heldNow: () => held.filter(s => !s.released).length })
+    Object.defineProperty(navigator, 'wakeLock', {
+      configurable: true,
+      value: {
+        request: async () => {
+          if (refuse) throw new DOMException('Nekad', 'NotAllowedError')
+          const sentinel = Object.assign(new EventTarget(), { released: false, release: async () => { sentinel.released = true } })
+          held.push(sentinel)
+          return sentinel
+        }
+      }
+    })
+  })
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
+  const heldNow = () => phones[0].evaluate(() => (window as unknown as { heldNow: () => number }).heldNow())
+  expect(await heldNow()).toBe(0)
+  await phones[0].evaluate(() => (window as unknown as { allowWake: () => void }).allowWake())
+  await phones[0].getByTestId('phase').click()
+  await expect.poll(heldNow).toBe(1)
+  for (const phone of phones) await phone.close()
+})
