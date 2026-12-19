@@ -871,3 +871,9 @@ Godkänt av ägaren (muntligt): (1) efter merge till `dev` tas grenen bort; (2) 
 - Beslut (ägaren, muntligt): fotot får **inte vara bredare än att det ryms mellan öronen**. Bredden begränsas alltså av avståndet mellan nissens öron, medan fotot får sticka ut nedåt över kragen.
 - Fråga kvar till ägaren: vem som tecknar de 60 (hör ihop med #85, målade tillgångar).
 - Inga teknikval låses av detta beslut.
+
+## 2026-12-19 – Ansiktet anpassas till ett hål i nissen (ersätter lagerbeslutet)
+Önskat av ägaren (muntligt): man struntar i lagren. Varje nisse är **en färdig bild med ett hål för ansiktet**, och spelarens foto anpassas till det hålet. Hålet får gärna vara **avlångt** (oval) så att ansiktet ryms bra.
+- Detta ersätter lagerordningen, kravet att fotot får sticka ut över kragen och kravet att luvan ritas över fotot i beslutet ovan ("60 unika nissar"). Det som gäller kvar: 60 unika nissar (30 tjejer, 30 killar), slump som standard med frivillig omslumpning av tjej eller kille, och att nissarna följer stilen i referensbilderna.
+- Följd: fotot syns bara genom hålet, så det kan aldrig hamna över luva, öron eller krage och är aldrig bredare än hålet. Varje nisse behöver en definierad hålform och ett läge för hålet.
+- Förslag, inte beslut (frågor till ägaren): om bilderna på nissarna får skapas i förväg med en AI-bildtjänst. Beslutet 2016-12-16 "Nissebilder utan AI i spelläget" gäller bara under själva spelsessionen; att skapa tillgångarna i förväg är inte uttryckligen beslutat. Inga teknikval låses av detta beslut.
