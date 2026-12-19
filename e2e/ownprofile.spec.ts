@@ -25,14 +25,14 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns
   await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.png', mimeType: 'image/png', buffer: png })
   await phone.getByLabel('Zooma').fill('2')
   await phone.getByLabel('Vrid').fill('20')
-  await expect(phone.locator('.photo-stage .elf-portrait image, .photo-stage image')).toHaveCount(1)
+  await expect(phone.locator('.photo-stage image[href^="data:"]')).toHaveCount(1)
   await expect(phone.getByRole('button', { name: /Kamera/ })).toHaveCount(0)
   await phone.getByRole('button', { name: /Använd/ }).click()
-  await expect(tv.locator('.elf-portrait image')).toHaveAttribute('href', /^data:image\/jpeg;base64,/)
-  await expect(phone.locator('.elf-portrait image')).toHaveCount(1)
+  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveAttribute('href', /^data:image\/jpeg;base64,/)
+  await expect(phone.locator('.elf-portrait image[href^="data:"]')).toHaveCount(1)
 
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
-  await expect(tv.locator('.elf-portrait image')).toHaveCount(0)
+  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveCount(0)
   await phone.close()
 })
 

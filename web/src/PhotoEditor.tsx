@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
-import { holeFor, photoFrame, portraitBox } from './elfHole'
+import { holeFor, photoFrame, viewBoxFor } from './elfHole'
 
 const width = 240
 
@@ -11,7 +11,7 @@ export function PhotoEditor({ id, face, save, cancel }: {
   const frame = photoFrame(holeFor(id))
   // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
   const height = Math.round(width * frame.height / frame.width)
-  const faceShare = frame.width / portraitBox.width
+  const faceShare = frame.width / viewBoxFor(id, 'face').width
   const [source, setSource] = useState<HTMLImageElement>()
   const [preview, setPreview] = useState<string>()
   const [problem, setProblem] = useState('')

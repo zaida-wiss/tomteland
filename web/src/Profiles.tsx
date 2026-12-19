@@ -1,18 +1,19 @@
 import type { ElfProfile, GameView, ClientEvents } from '@tomteland/shared'
 import { useEffect, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
+import type { View } from './elfHole'
 import { PhotoEditor } from './PhotoEditor'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
 
-function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => void }) {
+function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: number) => void, view: View }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
   return (
     <div className="elf">
-      <div role="img" aria-label={name + ' med ' + portrait} className="elf-portrait">
-        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
+      <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
+        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={view} />
       </div>
       <div className="elf-info">
         <strong>
@@ -51,7 +52,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
         <div aria-live="polite">
           {profiles.length === 0 && <p>Samla 2–4 nissar för att börja.</p>}
           <div className="elves" style={{ '--name-size': nameSize(profiles) } as React.CSSProperties}>
-            {profiles.map(elf => <Profile key={elf.seat} elf={elf} remove={remove} />)}
+            {profiles.map(elf => <Profile key={elf.seat} elf={elf} remove={remove} view={lobby ? 'full' : 'face'} />)}
           </div>
         </div>
       </div>
@@ -61,7 +62,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   if (!mine) return null
   return (
     <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} />
+      <Profile elf={mine} view={lobby ? 'full' : 'face'} />
       {lobby && (
         <>
           <NameField name={mine.name} rename={rename} />

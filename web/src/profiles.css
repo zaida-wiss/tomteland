@@ -31,6 +31,7 @@ main.tv { width: min(100%, 80rem) }
   margin: 0 auto;
   background: radial-gradient(ellipse at 50% 65%, #d4a64a66, #d4a64a00 66%);
 }
+.elf-portrait.full { width: min(100%, 7rem) }
 .elf-portrait svg { display: block; filter: drop-shadow(0 3px 2px #1e0e0a99) }
 .elf-info { display: grid; justify-items: center; gap: .15rem; font-size: 1rem }
 .elf-info strong { font: bold var(--name-size, 1.45rem) Georgia, serif; overflow-wrap: anywhere; text-wrap: balance }
@@ -50,6 +51,7 @@ main.tv { width: min(100%, 80rem) }
 .balance { color: #ffe294; font-weight: 650 }
 .own .elf { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; max-width: none }
 .own .elf-portrait { width: min(48%, 9rem); margin: 0 }
+.own .elf-portrait.full { width: min(40%, 6rem) }
 .own p { margin: .5rem 0; font-size: .95rem }
 .own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
 .own button:focus-visible { outline: 3px solid white; outline-offset: 3px }
