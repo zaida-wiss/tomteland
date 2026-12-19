@@ -4,6 +4,7 @@ import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
+import { alvFor } from './alvar'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
@@ -286,7 +287,7 @@ function App() {
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} />}
       {tv && !ended && state && game && <HostBar game={game} />}
-      {tv && !ended && state && game && game.phase !== 'lobby' && <Narrator clip={game.narration} />}
+      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -296,7 +297,7 @@ function App() {
         {ended ? (
           <div role="status">
             <p>Spelet är slut. Tack för att ni spelade!</p>
-            {tv && <Narrator clip="berattare-slut" />}
+            {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} />}
             {tv && <button onClick={() => location.assign('/')}>Nytt spel</button>}
           </div>
         ) : replaced ? (
