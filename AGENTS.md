@@ -2,6 +2,11 @@
 
 Codex är huvudagent. Arbeta på svenska i dialog med projektägaren, främst via mobil och röst. Ställ en fråga i taget, erbjud tydliga alternativ vid behov och dokumentera uttryckligen godkända beslut. Senaste uttryckliga beslut gäller. Gissa inte vid konflikter.
 
+## Läs först
+Alla AI-verktyg ska läsa denna fil först. `CLAUDE.md`, `GEMINI.md` och `.github/copilot-instructions.md` pekar hit och får inte innehålla egna regler. Codex, Cursor och andra verktyg som läser `AGENTS.md` behöver ingen egen fil. Ändra regler bara här.
+
+Innan något nytt byggs: grilla först. Läs vad projektet redan har beslutat (`docs/DECISIONS.md`), ställ en fråga i taget med rekommenderat svar, dokumentera godkända beslut och skapa ärende, och bygg därefter med TDD. Bygg inte på antaganden som ägaren inte uttryckligen godkänt.
+
 ## Arbetsflöde
 Utgå från GAME_SPEC.md när den finns. Läs befintliga dokument före ändringar. Använd Matt Pococks arbetsflöde: kravdialog (grill-me), domänordlista och ADR, specifikation, små vertikala GitHub-ärenden, implementation med TDD och granskning. Kontrollera tillgängliga skills och deras kompatibilitet innan installation. Använd specialiserade underagenter när miljön stöder det.
 
