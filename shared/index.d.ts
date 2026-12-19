@@ -35,6 +35,8 @@ export interface GameView {
   paused: boolean
   players: number
   done: number
+  /** Anslutna nissar som spelet väntar på. Frånkopplade räknas inte. */
+  present?: number
   starters: number
   needed: number
   me?: { done: boolean, started: boolean, left: boolean }

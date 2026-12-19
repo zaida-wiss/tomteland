@@ -153,7 +153,8 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   }
   if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
   const playing = game.minigame && !game.minigame.finished
-  const everyone = game.done >= game.players
+  const waiting = game.present ?? game.players
+  const everyone = game.done >= waiting
   return (
     <div className="game">
       <small>{tones[game.tone ?? 'traditional']}</small>
@@ -185,7 +186,7 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}
+          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && me && game.phase !== 'final' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, type Command, type Game } from './engine.js'
+import { newGame, play, view, type Command, type Game } from './engine.js'
 
 function run(game: Game | undefined, ...commands: Command[]) {
   for (const command of commands) {
@@ -95,5 +95,28 @@ describe('frivilligt utträde', () => {
     expect(fewer.paused).toBe(true)
     expect(run(newGame(), { type: 'start', players: ['a', 'b', 'c', 'd'] }, { type: 'pause', player: 'a' },
       { type: 'resume', player: 'a' }, { type: 'resume', player: 'b' }, { type: 'leave', player: 'c' })?.paused).toBe(false)
+  })
+})
+
+describe('frånvarande nissar stoppar inte spelet', () => {
+  const online = { now: 0, online: ['a', 'b'] }
+
+  it('går vidare utan en frånkopplad nisse som inte har lämnat spelet', () => {
+    let game = play(started(), { type: 'done', player: 'a' }, online)!
+    game = play(game, { type: 'done', player: 'b' }, online)!
+    const next = play(game, { type: 'next', player: 'a' }, online)
+    expect(next?.phase).toBe('round-1')
+  })
+
+  it('väntar fortfarande på anslutna nissar som inte är klara', () => {
+    const game = play(started(), { type: 'done', player: 'a' }, online)!
+    expect(play(game, { type: 'next', player: 'a' }, online)).toBeUndefined()
+  })
+
+  it('visar bara anslutna nissar i räknaren över klara', () => {
+    const game = run(started(), { type: 'done', player: 'a' }, { type: 'done', player: 'c' })!
+    const seen = view(game, undefined, 0, undefined, ['a', 'b'])
+    expect(seen.present).toBe(2)
+    expect(seen.done).toBe(1)
   })
 })

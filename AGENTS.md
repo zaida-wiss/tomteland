@@ -13,6 +13,14 @@ Flera agenter (till exempel Claude och ChatGPT/Codex) kan arbeta samtidigt. Det 
 2. Är det ledigt: lägg etiketten `upptagen` på ärendet och skriv en kommentar i formen `🔒 Upptaget: <agent> (<verktyg och session>) har tagit det här ärendet <datum>. Gren: <grennamn>.` Alla agenter kan dela samma GitHub-konto, så tilldelad person räcker inte; kommentaren visar vem.
 3. Kontrollera direkt efter att ingen annan hann före: kommentaren från den som var först gäller. Är du inte först, ta bort din etikett och ta ett annat ärende.
 4. När ärendet är klart eller släpps: ta bort `upptagen` och skriv en kort kommentar (”Klart i PR #N” eller ”Släppt”). Lämnar du ärendet halvfärdigt, skriv var arbetet står.
+5. Tilldela dig ärendet (assignee) när du tar det, så att andra agenter och ägaren ser att det är påbörjat. Alla agenter delar GitHub-konto, så kommentaren i steg 2 visar vilken agent det är.
+
+## Status, beroenden och städning – godkänt 2026-12-19
+Projekttavlan heter Tomteland och har kolumnerna, i ordning: `blockers`, `backlog`, `in progress`, `PR`, `fail`, `done`. Tavlan ligger på ägarens konto och kan inte flyttas av agenter, så statusen hålls också som etiketter på ärendet i repot (`status: blockers`, `status: backlog`, `status: in progress`, `status: PR`, `status: fail`). `done` är ett stängt ärende. Flytta ärendet så här: tas det → `in progress` (och `upptagen`); öppen PR → `PR`; fallerande CI → `fail`; väntar på beslut eller annat ärende → `blockers`; inte redo → `backlog`. Ett ärende får bara en statusetikett åt gången. Se `docs/PROJECT_BOARD.md`.
+- **Klart:** när testerna har passerat och uppgiften är utförd är ärendet `done` (stängt), med en kommentar ”Klart i PR #N”. Statusetikett och `upptagen` tas bort.
+- **Ta bort grenen:** efter merge till `dev` raderas grenen som användes för arbetet (både på GitHub och lokalt).
+- **Beroenden:** skriv `Blockeras av #N` i ärendet och sätt dem som beroenden i GitHub. Ett ärende vars blockerare inte är klara ligger i `blockers`. Föreslå ordning utifrån beroendena. Lista över beroenden och rekommenderad ordning står i `docs/PROJECT_BOARD.md`.
+- **Städa:** håll ärendenas status i takt med verkligheten. Är det klart är det `done`, pågår det är det `in progress`, osv.
 
 ## Design är bindande – godkänt 2026-12-19
 `docs/design/DESIGN_SYSTEM.md` är designspecen: stil, minimalism, informationsnivåer, färgroller, symboler och tillgänglighet. TV och mobil har var sin design i den. Alla ändringar som syns på TV eller mobil ska följa den. Läs den före arbetet, kryssa `docs/design/CHECKLIST.md` i PR-beskrivningen och låt de automatiska kontrollerna (`e2e/a11y.spec.ts`, `e2e/tvframe.spec.ts`) passera före merge. Vill en ändring avvika från specen krävs först ett beslut i `docs/DECISIONS.md`, och specen uppdateras. Gissa inte färg, symbol eller placering: slå upp den.
