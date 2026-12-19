@@ -5,9 +5,13 @@ import type { Session } from './store.js'
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
-const silly = ['Pepparkaksisse', 'Gröttisse', 'Lussekattisse', 'Snöbollsisse', 'Kanelisse', 'Tomtebråkisse',
-  'Glitterisse', 'Skorstensisse', 'Julskinkisse', 'Pulkaisse', 'Knäckisse', 'Glöggisse', 'Tomteblossisse',
-  'Nosisse', 'Granbarrisse', 'Ljusisse', 'Mjölkmustaschisse', 'Slädisse', 'Fnattisse', 'Risgrynsisse']
+const silly = [
+  'Kaos-Nisse', 'Busnisse', 'Pyjamas-Nisse', 'Pepparkaksnisse', 'Gröttnisse', 'Lussekattsnisse',
+  'Snöbollsnisse', 'Kanelnisse', 'Glitternisse', 'Skorstensnisse', 'Julskinksnisse', 'Pulkanisse',
+  'Knäcknisse', 'Glöggnisse', 'Tomtebloss-Nisse', 'Granbarrsnisse', 'Ljusnisse', 'Mjölkmustaschnisse',
+  'Slädnisse', 'Fnattnisse', 'Risgrynsnisse', 'Prutt-Nisse', 'Fniss-Nisse', 'Rabalder-Nisse',
+  'Hoppsan-Nisse', 'Plums-Nisse', 'Bråknisse', 'Sockernisse', 'Tjosan-Nisse', 'Snurrnisse'
+]
 
 function sillyName(taken: string[]) {
   const free = silly.filter(name => !taken.includes(name))
