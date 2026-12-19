@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, GameView, Phase, ServerEvents } from '@tomteland/shared'
+import { keepAwake } from './awake'
 import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
@@ -137,6 +138,11 @@ function App() {
   const [game, setGame] = useState<GameView>()
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
+  const playing = !!game && game.phase !== 'lobby' && !game.me?.left
+
+  const [sleepy, setSleepy] = useState(false)
+
+  useEffect(() => keepAwake(playing, setSleepy), [playing])
 
   useEffect(() => {
     socket.on('connect', () => {
@@ -230,6 +236,9 @@ function App() {
                 </>
               )}
               {game && <Game game={game} players={state.players} />}
+              {sleepy && playing && (
+                <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
+              )}
             </div>
           </>
         )}
