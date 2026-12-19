@@ -687,3 +687,13 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 - Start: bara fast speltext läses upp. Texter som kommer ur en känd uppsättning, till exempel charadernas ord, spelas in i förväg. Namn och siffror hoppas över. Att spela in namn, siffror och korta fraser och sätta ihop dem avgörs efter provspel.
 
 Öppet: vilka exakta inspelningar, röstskådespelare och licenser som används, och om ljudet ska kunna delas upp i flera nissröster.
+
+## 2026-12-19 – Rösterna skapas i förväg med AI, gratis
+Godkänt av ägaren (muntligt, via röstsamtal):
+- Alla minispel och spelmoment som läses upp ska ha sina röstklipp. Varje nytt minispel ska ange sina klipp i ett manus (klipp-id och text), och rösten ingår alltid.
+- Ett skript skickar manustexterna till en röstgenerering med AI och sparar ljudfilerna i spelet (`web/public/audio/`). Allt sköts av AI i förväg. Ingen AI körs under själva spelet, vilket förtydligar ”Berättarröst och tal” (2026-12-17): förinspelat får skapas i förväg med AI.
+- Det ska vara gratis, i linje med ”Kostnadsfri drift”. Ingen betaltjänst förutsätts.
+- Tjänst eller verktyg, licens för röstanvändning i spel, svenska röstkvalitet och nyckelhantering är inte valda. Repot är offentligt, så inga nycklar får ligga i repot.
+- Manus för julcharader finns i `charadeManuscript()` (server/src/charades.ts). Uppläsningen innehåller aldrig tomtepengar, poäng eller ställning.
+
+Öppet: vilken gratis röstlösning som används, och var skriptet körs.
