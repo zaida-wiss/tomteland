@@ -221,7 +221,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'ready' || order?.type === 'override') return publish(room)
+          if (order?.type === 'award' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
           return reject()
         }
       })
@@ -230,6 +230,21 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const tone = selected ?? 'traditional'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
       return { type: 'start', tone, players: Object.keys(room.session.members) }
+    }))
+    // Avsluta: spelet och spelarnas profiler (inklusive bilder) tas bort och rummet stängs.
+    socket.on('end', () => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room) return reject()
+      if (room.tv !== socket) return reject()
+      const current = room
+      const session = current.session
+      await db.save({ ...session, game: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
+      rooms.delete(session._id)
+      for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
+    }))
+    // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
+    socket.on('host', (action, seat) => command(() => {
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove'].includes(action)) return
+      return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
     }))
     for (const type of ['ready', 'override'] as const) {
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket

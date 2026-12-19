@@ -224,3 +224,56 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   phones[0].close()
   expect((await disconnected).preparation?.missing).toEqual([1, 2])
 })
+
+async function hostedGame() {
+  await start()
+  const tv = connect(randomUUID())
+  const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
+  const phones = [connect(), connect(), connect()]
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  const intro = view(tv, game => game.phase === 'intro')
+  tv.emit('start')
+  await intro
+  return { tv, phones, id }
+}
+
+it('bara TV:n kan pausa, fortsätta, börja om och ta bort spelare, och dubbla tryck kastar ingen ur spelet', async () => {
+  const { tv, phones } = await hostedGame()
+  const blocked = rejected(phones[0])
+  phones[0].emit('host', 'pause')
+  await blocked
+
+  const paused = view(phones[1], game => game.paused)
+  tv.emit('host', 'pause')
+  tv.emit('host', 'pause')
+  expect((await paused).paused).toBe(true)
+  const resumed = view(phones[1], game => !game.paused)
+  tv.emit('host', 'resume')
+  expect((await resumed).paused).toBe(false)
+
+  const removed = view(phones[0], game => game.players === 2)
+  tv.emit('host', 'remove', 3)
+  expect((await removed).players).toBe(2)
+
+  const lobby = view(phones[0], game => game.phase === 'lobby')
+  tv.emit('host', 'restart')
+  expect((await lobby).phase).toBe('lobby')
+  expect(tv.connected).toBe(true)
+})
+
+it('TV:n kan avsluta hela spelet så att telefonerna får besked och ingen kan gå med igen', async () => {
+  const { tv, phones, id } = await hostedGame()
+  const notEnded = rejected(phones[0])
+  phones[0].emit('end')
+  await notEnded
+
+  const told = phones.map(phone => new Promise(resolve => phone.once('ended', resolve)))
+  const tvTold = new Promise(resolve => tv.once('ended', resolve))
+  tv.emit('end')
+  await Promise.all([...told, tvTold])
+
+  const late = connect()
+  const refused = rejected(late)
+  late.emit('join', id)
+  await refused
+})
