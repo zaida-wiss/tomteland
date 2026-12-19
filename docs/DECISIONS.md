@@ -661,6 +661,16 @@ Fortfarande öppet: vad som räknas som att klara uppdraget och hur den parkerad
 - Delad placering: de som delar delar lika på andelarna för de placeringar de upptar, och decimaler avrundas nedåt. Nästa spelare får nästa placerings andel. Exempel (pott 200): A etta, B och C delar andra: 80, 50, 50 och 20. Två delade ettor: 70 var, därefter 40 och 20. Det ersätter regeln att två delade ettor får 50 % var och att ingen annan får något.
 - Tre eller fler som delar första plats: omtävling på en ny bana i samma minispel.
 - Före minispelet visas vilken pott som står på spel. När det är slut visas vilka som klarade uppdraget och hur de delar på potten. Lika placering visas som ett eget, överraskande ögonblick på TV:n.
-- Med färre än fyra spelare delas inte hela potten ut, och resten försvinner, som tidigare beslutat.
+- Med färre än fyra spelare delas inte hela potten ut, och resten försvinner, som tidigare beslutat. (Ersatt av ”Andelar per antal spelare” nedan.)
 
 Öppet: med två spelare blir skillnaden bara 40 mot 30 %, och om hela potten ska delas ut vid färre spelare (till exempel egna andelar för två och tre spelare), vad som räknas som att klara uppdraget och den parkerade idén om att inte få något om man inte avslutar minispelet.
+
+## 2026-12-19 – Andelar per antal spelare
+Ägaren överlät valet (”ta det du tror blir bäst, så länge det följer det jag har sagt”). Hela potten delas alltid ut, och aldrig mer än potten, så att inget försvinner:
+- 2 spelare: 1:a 60 %, 2:a 40 %.
+- 3 spelare: 1:a 50 %, 2:a 30 %, 3:a 20 %.
+- 4 spelare: 1:a 40 %, 2:a 30 %, 3:a 20 %, 4:a 10 %.
+
+Potten är 50 tomtepengar per spelare. Alla andelar ger heltal. Delad placering delar lika på de upptagna placeringarnas andelar, enligt ”Slutlig fördelning av vinstsumman”. Exempel: två spelare som delar första plats får 50 % var, och tre spelare där B och C delar andra plats ger 50, 25 och 25 %. Tre eller fler som delar första plats ger omtävling på ny bana. Detta ersätter att resten försvinner vid färre än fyra spelare.
+
+Öppet: vad som räknas som att klara uppdraget och den parkerade idén om att inte få något om man inte avslutar minispelet. Båda avgörs per minispel, eftersom varje minispel definierar sina egna regler och sitt resultat.
