@@ -59,7 +59,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
       {lobby && (
         <>
           <NameField name={mine.name} rename={rename} />
-          <PhotoControls photo={mine.photo} setPhoto={setPhoto} />
+          <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} />
           {!mine.photo && (
             <button onClick={() => choose(mine.face ? 'standard' : 'smile')}>
               {mine.face ? 'Använd standardprofil' : 'Prova exempelbild'}
@@ -88,9 +88,9 @@ function NameField({ name, rename }: { name: string, rename?: (name: string, ack
   )
 }
 
-function PhotoControls({ photo, setPhoto }: { photo?: string, setPhoto?: (photo: string | null) => void }) {
+function PhotoControls({ id, face, photo, setPhoto }: { id: string, face?: 'smile', photo?: string, setPhoto?: (photo: string | null) => void }) {
   const [editing, setEditing] = useState(false)
-  if (editing) return <PhotoEditor cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
+  if (editing) return <PhotoEditor id={id} face={face} cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
   return (
     <div className="photo-controls">
       <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>

@@ -61,7 +61,7 @@ main.tv { width: min(100%, 80rem) }
 .name-field input { font: inherit; padding: .3rem .5rem; max-width: 12rem; }
 .photo-controls { display: flex; gap: .4rem; justify-content: center; margin: .4rem 0; }
 .photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
-.photo-editor video { width: 100%; max-width: 16rem; border-radius: 50%; transform: scaleX(-1); }
+.photo-stage { width: 14rem; touch-action: none; cursor: grab; }
+.photo-editor label { display: flex; flex-direction: column; align-items: center; }
 .photo-choices { display: flex; gap: .5rem; }
-.photo-canvas { width: 14rem; height: auto; border-radius: 50%; touch-action: none; cursor: grab; border: 3px solid currentColor; }
 label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }

@@ -808,3 +808,9 @@ Godkänt av ägaren (muntligt). Gäller egna och lottade namn, oavsett stora ell
 
 ## 2026-12-19 – Konststil: tecknat på ett verklighetstroget sätt, rakt genom spelet
 Godkänt av ägaren (muntligt): spelet ska vara tecknat på ett verklighetstroget sätt, som i referensbilderna (`docs/design/referens/`), och stilen ska gälla rakt genom hela spelet: TV, mobiler, nissar, bakgrunder, skyltar och minispel. Ingen blandning med en annan stil. Underlag till designplanen i ärende #49. Inte byggt än.
+
+## 2026-12-19 – Egen bild: bara ”välj bild”, och vrida/zooma direkt på ansiktet
+Godkänt av ägaren (muntligt): ingen separat ”ta bild”-knapp, bara ”välj bild” (på mobilen går det att ta bilden med kameran därifrån). Bilden ska gå att flytta, zooma och vrida, och man ska se den ovanpå nissens ansikte där den hamnar, inte i en separat ruta nedanför. Ersätter kameraknappen i ”Spelnamn och egen bild”.
+
+## 2026-12-19 – Mer symboler, minimal text och ren spelplan
+Godkänt av ägaren (muntligt): arbeta mycket mer med symboler, också för tillgänglighet, så att till exempel en pausknapp förstås som en symbol. Det mesta ska vara minimalt, med en ren spelplan. Symboler ska ha tillgängliga namn för skärmläsare (aria-label), och synlig text ska vara kort. Gäller hela spelet. Ska planeras i designärendet #49. Inte byggt än (TV:ns val och namncirklarna följer redan idén delvis).

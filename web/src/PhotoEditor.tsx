@@ -1,120 +1,99 @@
 import { useEffect, useRef, useState } from 'react'
+import { ElfPortrait } from './ElfPortrait'
 
 const width = 240
 const height = 216
+// Bilden i nissens ansikte täcker 68 av 120 enheter av porträttets bredd.
+const faceShare = 68 / 120
 
-// Kamera eller filval -> flytta och zooma i en oval -> liten jpeg. Bilden skickas bara till spelets server.
-export function PhotoEditor({ save, cancel }: { save: (photo: string) => void, cancel: () => void }) {
-  const [source, setSource] = useState<HTMLCanvasElement | HTMLImageElement>()
-  const [camera, setCamera] = useState(false)
+// Välj bild (på mobilen kan man också ta den med kameran) -> flytta, zooma och vrid direkt på nissens ansikte.
+export function PhotoEditor({ id, face, save, cancel }: {
+  id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void
+}) {
+  const [source, setSource] = useState<HTMLImageElement>()
+  const [preview, setPreview] = useState<string>()
   const [problem, setProblem] = useState('')
   const [zoom, setZoom] = useState(1)
+  const [turn, setTurn] = useState(0)
   const [shift, setShift] = useState({ x: 0, y: 0 })
-  const video = useRef<HTMLVideoElement>(null)
-  const stream = useRef<MediaStream | undefined>(undefined)
-  const canvas = useRef<HTMLCanvasElement>(null)
   const drag = useRef<{ x: number, y: number } | undefined>(undefined)
-
-  const stopCamera = () => {
-    stream.current?.getTracks().forEach(track => track.stop())
-    stream.current = undefined
-    setCamera(false)
-  }
-  useEffect(() => stopCamera, [])
-
-  async function openCamera() {
-    setProblem('')
-    try {
-      stream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
-      setCamera(true)
-      setTimeout(() => {
-        if (video.current && stream.current) { video.current.srcObject = stream.current; void video.current.play() }
-      })
-    } catch {
-      setProblem('Kameran gick inte att använda. Välj en bild i stället.')
-    }
-  }
-
-  function snapshot() {
-    const v = video.current
-    if (!v?.videoWidth) return
-    const shot = document.createElement('canvas')
-    shot.width = v.videoWidth
-    shot.height = v.videoHeight
-    shot.getContext('2d')!.drawImage(v, 0, 0)
-    stopCamera()
-    start(shot)
-  }
 
   function choose(file?: File) {
     if (!file) return
     const url = URL.createObjectURL(file)
     const image = new Image()
-    image.onload = () => { URL.revokeObjectURL(url); start(image) }
+    image.onload = () => {
+      URL.revokeObjectURL(url)
+      setSource(image)
+      setZoom(1)
+      setTurn(0)
+      setShift({ x: 0, y: 0 })
+      setProblem('')
+    }
     image.onerror = () => { URL.revokeObjectURL(url); setProblem('Bilden gick inte att läsa.') }
     image.src = url
   }
 
-  function start(next: HTMLCanvasElement | HTMLImageElement) {
-    setSource(next)
-    setZoom(1)
-    setShift({ x: 0, y: 0 })
-  }
-
-  function paint(target: HTMLCanvasElement) {
+  function render() {
     if (!source) return
-    const w = source instanceof HTMLImageElement ? source.naturalWidth : source.width
-    const h = source instanceof HTMLImageElement ? source.naturalHeight : source.height
-    const scale = Math.max(width / w, height / h) * zoom
-    const ctx = target.getContext('2d')!
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext('2d')!
     ctx.fillStyle = '#f7b981'
     ctx.fillRect(0, 0, width, height)
-    ctx.drawImage(source, (width - w * scale) / 2 + shift.x, (height - h * scale) / 2 + shift.y, w * scale, h * scale)
+    const scale = Math.max(width / source.naturalWidth, height / source.naturalHeight) * zoom
+    ctx.translate(width / 2 + shift.x, height / 2 + shift.y)
+    ctx.rotate(turn * Math.PI / 180)
+    ctx.drawImage(source, -source.naturalWidth * scale / 2, -source.naturalHeight * scale / 2,
+      source.naturalWidth * scale, source.naturalHeight * scale)
+    return canvas.toDataURL('image/jpeg', 0.8)
   }
-  useEffect(() => { if (canvas.current) paint(canvas.current) })
+
+  useEffect(() => { setPreview(render()) }, [source, zoom, turn, shift])
 
   return (
     <div className="photo-editor" role="dialog" aria-label="Egen bild">
-      {camera && (
-        <>
-          <video ref={video} playsInline muted aria-label="Kameran" />
-          <button onClick={snapshot}>📸 Ta bilden</button>
-        </>
+      {!source && (
+        <label className="button">
+          🖼 Välj bild
+          <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
+        </label>
       )}
-      {!camera && !source && (
-        <div className="photo-choices">
-          <button onClick={openCamera}>📷 Kamera</button>
-          <label className="button">
-            🖼 Välj bild
-            <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
-          </label>
-        </div>
-      )}
+      <div className="photo-stage" aria-label={source ? 'Flytta bilden på nissens ansikte' : undefined}
+        onPointerDown={event => { if (source) { drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId) } }}
+        onPointerMove={event => {
+          if (!drag.current) return
+          const k = width / (event.currentTarget.getBoundingClientRect().width * faceShare)
+          const dx = (event.clientX - drag.current.x) * k
+          const dy = (event.clientY - drag.current.y) * k
+          drag.current = { x: event.clientX, y: event.clientY }
+          setShift(s => ({ x: s.x + dx, y: s.y + dy }))
+        }}
+        onPointerUp={() => { drag.current = undefined }}>
+        <ElfPortrait id={id} face={face} photo={preview} />
+      </div>
       {source && (
         <>
-          <canvas ref={canvas} width={width} height={height} className="photo-canvas" aria-label="Flytta bilden så att ansiktet syns"
-            onPointerDown={event => { drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId) }}
-            onPointerMove={event => {
-              if (!drag.current) return
-              const dx = event.clientX - drag.current.x
-              const dy = event.clientY - drag.current.y
-              drag.current = { x: event.clientX, y: event.clientY }
-              setShift(s => ({ x: s.x + dx, y: s.y + dy }))
-            }}
-            onPointerUp={() => { drag.current = undefined }} />
-          <input type="range" min="1" max="3" step="0.05" value={zoom} aria-label="Zooma"
-            onChange={event => setZoom(Number(event.target.value))} />
-          <button onClick={() => {
-            const out = document.createElement('canvas')
-            out.width = width
-            out.height = height
-            paint(out)
-            save(out.toDataURL('image/jpeg', 0.8))
-          }}>✔ Använd</button>
+          <label>Zooma
+            <input type="range" min="1" max="3" step="0.05" value={zoom} aria-label="Zooma"
+              onChange={event => setZoom(Number(event.target.value))} />
+          </label>
+          <label>Vrid
+            <input type="range" min="-180" max="180" step="1" value={turn} aria-label="Vrid"
+              onChange={event => setTurn(Number(event.target.value))} />
+          </label>
+          <div className="photo-choices">
+            <button onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
+            <label className="button">
+              🖼 Byt bild
+              <input type="file" accept="image/*" aria-label="Välj ny bild" onChange={event => choose(event.target.files?.[0])} hidden />
+            </label>
+          </div>
         </>
       )}
       {problem && <p role="alert">{problem}</p>}
-      <button onClick={() => { stopCamera(); cancel() }}>✕</button>
+      <button aria-label="Avbryt" onClick={cancel}>✕</button>
     </div>
   )
 }
