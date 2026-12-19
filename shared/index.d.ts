@@ -17,6 +17,7 @@ export interface MinigameView {
 }
 
 export interface GameView {
+  names?: string[]
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }

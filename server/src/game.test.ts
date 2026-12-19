@@ -65,6 +65,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const intro = view(phones[1], game => game.phase === 'intro')
   tv.emit('start')
   expect(await intro).toEqual({ phase: 'intro', paused: false, players: 3, done: 0, starters: 0, needed: 2,
+    names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
     me: { done: false, started: false, left: false } })
   const late = connect()
   const full = rejected(late)

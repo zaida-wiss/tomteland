@@ -138,7 +138,7 @@ function Game({ game, players }: { game: GameView, players: number }) {
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.minigame && <Charades round={game.minigame} award={winner => {
+          {game.minigame && <Charades round={game.minigame} names={game.names} award={winner => {
             if (socket.connected) socket.emit('award', game.phase, winner)
           }} />}
           {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}

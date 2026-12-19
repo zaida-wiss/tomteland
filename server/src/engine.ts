@@ -122,12 +122,13 @@ function settle(game: Game): Game {
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
 
 /** Public view without player identities; `me` only for that player. */
-export function view(game: Game, player?: string, now = Date.now()): GameView {
+export function view(game: Game, player?: string, now = Date.now(), names?: string[]): GameView {
   const remaining = game.players.length - game.left.length
   const own = player !== undefined && game.players.includes(player)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
-    ...player === undefined && { story: presentation(game) },
+    ...names && { names },
+    ...player === undefined && { story: presentation(game, names) },
     phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {
