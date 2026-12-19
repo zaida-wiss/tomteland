@@ -26,8 +26,8 @@ const tempo = Number(process.env.TEMPO ?? 0.95)
 const volume = Number(process.env.VOLUME ?? 0.5)
 // Telefonljud: smalt band som i ett vanligt samtal (300–3400 Hz, mono). PHONE=0 stänger av.
 const phone = process.env.PHONE !== '0'
-const narratorPitch = Number(process.env.NARRATOR_PITCH ?? 0.82)
-const narratorTempo = Number(process.env.NARRATOR_TEMPO ?? 0.85)
+const narratorPitch = Number(process.env.NARRATOR_PITCH ?? 1.12)
+const narratorTempo = Number(process.env.NARRATOR_TEMPO ?? 0.82)
 const narratorVolume = Number(process.env.NARRATOR_VOLUME ?? 0.9)
 const outDir = process.env.AUDIO_DIR ?? 'web/public/audio'
 if (!model || !existsSync(model)) {
@@ -46,7 +46,7 @@ try {
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
     const filter = id in narrator
-      ? `asetrate=22050*${narratorPitch},aresample=44100,atempo=${(narratorTempo / narratorPitch).toFixed(4)},aecho=0.8:0.55:70|140:0.22|0.12,volume=${narratorVolume}`
+      ? `asetrate=22050*${narratorPitch},aresample=44100,atempo=${(narratorTempo / narratorPitch).toFixed(4)},highpass=f=140,equalizer=f=3500:t=q:w=1:g=4,volume=${narratorVolume}`
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)
