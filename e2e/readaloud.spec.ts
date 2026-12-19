@@ -8,15 +8,24 @@ test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ b
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    // Ersätter ljuduppspelning: räknar klipp och låter dem ta slut efter en kort stund.
+    // Ersätter ljudobjektet helt, så testet inte beror på webbläsarens mp3-stöd. Räknar klipp och låter dem ta slut.
     await phone.addInitScript(() => {
       const played: string[] = []
       ;(window as unknown as { played: string[] }).played = played
-      HTMLMediaElement.prototype.play = function () {
-        played.push(this.src)
-        setTimeout(() => this.dispatchEvent(new Event('ended')), 100)
-        return Promise.resolve()
+      class FakeAudio {
+        src = ''
+        volume = 1
+        currentTime = 0
+        onended: (() => void) | null = null
+        onerror: (() => void) | null = null
+        play() {
+          played.push(this.src)
+          setTimeout(() => this.onended?.(), 100)
+          return Promise.resolve()
+        }
+        pause() {}
       }
+      ;(window as unknown as { Audio: unknown }).Audio = FakeAudio
     })
     await phone.goto(url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
