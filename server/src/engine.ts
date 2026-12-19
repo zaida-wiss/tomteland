@@ -1,9 +1,12 @@
-import type { GameView, Phase, Tone } from '@tomteland/shared'
+import { presentation } from './presentation.js'
+import { sampleCatalogue } from './story-blocks.js'
+import { createMystery, type Mystery, type Tone } from './mystery.js'
+import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
 
 export type Game = {
-  tone?: Tone
+  mystery?: Mystery
   phase: Phase
   players: string[]
   left: string[]
@@ -13,7 +16,7 @@ export type Game = {
 }
 
 export type Command =
-  | { type: 'start', tone?: Tone, players: string[] }
+  | { type: 'start', players: string[], tone?: Tone }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
 
 export function newGame(): Game {
@@ -24,7 +27,13 @@ export function play(game: Game, command: Command): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
-    return { ...newGame(), tone: command.tone, phase: 'intro', players: [...new Set(command.players)] }
+    const players = [...new Set(command.players)]
+    const result = createMystery(sampleCatalogue, {
+      tone: command.tone ?? 'traditional', profiles: players.map(player => ({ player }))
+    })
+    if (!result.ok) return
+    const { mystery } = result
+    return { ...newGame(), phase: 'intro', players, mystery }
   }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
@@ -66,7 +75,9 @@ export function view(game: Game, player?: string): GameView {
   const remaining = game.players.length - game.left.length
   const own = player !== undefined && game.players.includes(player)
   return {
-    tone: game.tone, phase: game.phase, paused: game.paused, players: remaining,
+    tone: game.mystery?.tone,
+    ...player === undefined && { story: presentation(game) },
+    phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

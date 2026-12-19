@@ -2,6 +2,7 @@ export type Tone = 'family' | 'traditional' | 'playful'
 export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
 
 export interface GameView {
+  story?: { relations: string[] } | { alarm: string }
   tone?: Tone
   phase: Phase
   paused: boolean
