@@ -254,7 +254,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
           return reject()
         }
       })
@@ -283,6 +283,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
     }
+    socket.on('vote', (phase, agree) => command(() => room?.players.get(memberKey) === socket && typeof agree === 'boolean'
+      ? { type: 'vote', phase, player: memberKey, agree } : undefined))
     socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
       ? { type: 'protest', phase, player: memberKey } : undefined))
     socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket

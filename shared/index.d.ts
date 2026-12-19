@@ -11,6 +11,8 @@ export interface MinigameView {
   pick?: number
   pickRemaining?: number
   protest?: boolean
+  voting?: boolean
+  canVote?: boolean
   winner?: number
   reward: number
   balance?: number
@@ -64,6 +66,7 @@ export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
   award: (phase: Phase, winner: number) => void
   protest: (phase: Phase) => void
+  vote: (phase: Phase, agree: boolean) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string) => void
   photo: (value: string | null) => void

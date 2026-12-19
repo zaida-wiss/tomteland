@@ -38,12 +38,12 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   for (const phone of phones) await phone.close()
 })
 
-test('Protest ger valet tillbaka till den som visade charaden, vars nya val är slutgiltigt', async ({ browser, page: tv }) => {
+test('Protest startar en omröstning och underkänt val går tillbaka till den som visade, vars nya val är slutgiltigt', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
-  for (const count of [1, 2]) {
+  for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await phone.goto(url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
@@ -55,14 +55,14 @@ test('Protest ger valet tillbaka till den som visade charaden, vars nya val är 
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
   await phones[1].getByRole('button', { name: 'Protest' }).click()
+  await expect(phones[2].getByText('Stämmer valet?')).toBeVisible()
+  await expect(phones[1].getByText('Stämmer valet?')).toHaveCount(0)
+  await expect(phones[0].getByText(/röstar om/)).toBeVisible()
+  await phones[2].getByRole('button', { name: 'Stämmer inte' }).click()
   await expect(phones[0].getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible()
-  await expect(phones[1].getByRole('button', { name: 'Protest' })).toHaveCount(0)
-  const again = phones[0].getByRole('button', { name: /gissade rätt$/ }).first()
-  const winner = (await again.innerText()).trim()
-  await again.click()
+  await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByText(/vinner 1 tomtepeng!/)).toBeVisible()
   }
-  void winner
   for (const phone of phones) await phone.close()
 })

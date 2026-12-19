@@ -794,5 +794,5 @@ Byggt enligt godkända önskemål. Öppen fråga om namn avgjord med förslag so
 - Egen bild: kamera (spelaren tillåter kameran) eller vald bild, flyttas och zoomas i en oval i nissens ansikte, sparas som liten jpeg. Saknas bild visas standardbilden.
 - Bilden lagras bara i spelomgångens session på servern, visas för TV och spelare i samma spel, och raderas när spelet avslutas eller rummet löper ut. Ändring av namn/bild bara i lobbyn. Inga bilder i repot.
 
-## 2026-12-19 – Protest ger röstning (nytt, ännu inte byggt)
-Godkänt av ägaren (muntligt, 15:5x): vid protest blir det röstning. Ersätter ”valet går tillbaka till den som visade”. Öppet: vilka som röstar (alla utom den som visade?), vad det röstas om (valet stämmer / stämmer inte), majoritet och oavgjort, och vad som händer om valet underkänns.
+## 2026-12-19 – Protest ger röstning
+Godkänt av ägaren (muntligt, 15:5x): vid protest blir det röstning. Ersätter ”valet går tillbaka till den som visade”. Byggt, och följande detaljer godkändes av ägaren (muntligt): alla utom den som visade röstar ”stämmer” eller ”stämmer inte” (protesten räknas som första rösten mot, 10 sekunder). Enkel majoritet avgör, oavgjort låter valet stå. Underkänns valet väljer den som visade igen, och det andra valet är slutgiltigt. Omröstningen avslutas direkt när alla röstat, annars efter 10 sekunder (de som inte röstar räknas inte). Fryses vid paus.
