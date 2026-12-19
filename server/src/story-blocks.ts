@@ -1,4 +1,5 @@
-export type Tone = 'family' | 'traditional' | 'playful'
+import type { Tone } from '@tomteland/shared'
+export type { Tone }
 type Event = 'murder' | 'disappearance' | 'theft' | 'kidnapping'
 
 export type Solution = { culprit: string, item: string, place: string, motive: string }

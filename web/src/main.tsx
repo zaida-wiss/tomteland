@@ -108,8 +108,20 @@ function Game({ game, players }: { game: GameView, players: number }) {
   const everyone = game.done >= game.players
   return (
     <div className="game">
-      {game.tone && <small>{tones[game.tone]}</small>}
+      <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
+      {game.story && !game.paused && !playing && (
+        <div className="story">
+          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : (
+            <>
+              <h3>Tomtebyns torg</h3>
+              {game.phase === 'intro' && <p>Det doftar kanel från bageriet. På torget hänger nissarna upp den sista ljusslingan. Nu är det dags för julens första lek!</p>}
+              {game.story.relations.map(line => <p key={line}>{line}</p>)}
+            </>
+          )}
+        </div>
+      )}
+      {me && game.phase === 'intro' && <p>Läs berättelsen på TV:n. Tryck på Klar när du är färdig.</p>}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -218,7 +230,7 @@ function App() {
   }, [])
 
   return (
-    <main className={tv ? 'tv' : undefined}>
+    <main className={tv ? 'tv' : undefined} data-playing={playing}>
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -261,6 +273,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }} />}
+              {!playing && <>
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
                 <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>
@@ -275,6 +288,7 @@ function App() {
                   <code data-testid="private">{personal}</code>
                 </>
               )}
+              </>}
               {game && <Game game={game} players={state.players} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>

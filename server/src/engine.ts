@@ -31,13 +31,18 @@ export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
 }
 
+// Readiness is valid only for a connected seat in the current room.
+export function connectedVotes(game: Game, online: string[]) {
+  const ready = (game.ready ?? []).filter(p => !game.left.includes(p) && online.includes(p))
+  return { ready, overrides: (game.overrides ?? []).filter(p => ready.includes(p)) }
+}
+
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   const updated = apply(game, command, context)
   if (!updated || !context) return updated
   if (updated.ready && !updated.paused) {
     const active = updated.players.filter(p => !updated.left.includes(p))
-    const ready = active.filter(p => updated.ready!.includes(p) && context.online.includes(p))
-    const overrides = (updated.overrides ?? []).filter(p => ready.includes(p))
+    const { ready, overrides } = connectedVotes(updated, context.online)
     if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
       return { ...updated, ready, overrides }
     }
@@ -121,7 +126,7 @@ export function view(game: Game, player?: string, now = Date.now()): GameView {
   const remaining = game.players.length - game.left.length
   const own = player !== undefined && game.players.includes(player)
   return {
-    tone: game.mystery?.tone,
+    ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...player === undefined && { story: presentation(game) },
     phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,

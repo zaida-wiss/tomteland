@@ -12,6 +12,8 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByText('Tomtebyns torg')).toBeVisible()
+  await expect(tv.getByText(/^Nisse 1 (är granne med|hjälper till hos)/)).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
   await phones[1].getByRole('button', { name: 'Nästa' }).click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

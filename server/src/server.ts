@@ -4,7 +4,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
-import { newGame, play, view, type Command } from './engine.js'
+import { connectedVotes, newGame, play, view, type Command } from './engine.js'
 
 function gameCode() {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -44,6 +44,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   http.once('close', () => db.close())
   const rooms = new Map<string, Room>()
 
+  function restoreRoom(session: Session): Room {
+    const game = session.game
+    if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
+    return { session, players: new Map() }
+  }
+
   function publish(room: Room) {
     room.tv?.emit('roster', roster(room.session, room.players))
     for (const [member, client] of room.players) client.emit('roster', roster(room.session, room.players, member))
@@ -74,7 +80,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   let pending = Promise.resolve()
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
-    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()], tone: session.game?.mystery?.tone })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
     if (!game) return false
     const updated = { ...session, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
@@ -126,7 +132,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (existing) existing.session = session
       }
       if (!socket.connected) return
-      room = existing ?? { session, players: new Map() }
+      room = existing ?? restoreRoom(session)
       const previous = room.tv
       room.tv = socket
       previous?.disconnect(true)
@@ -160,7 +166,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
       if (!session) return false
       let secret = session.members[memberKey]
-      const active = target ?? { session, players: new Map<string, Client>() }
+      const active = target ?? restoreRoom(session)
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
         if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
@@ -188,6 +194,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const profile = session.profiles?.[memberKey]
       if (!profile || (session.game && session.game.phase !== 'lobby')) return
       if (face !== 'smile' && face !== 'standard') return
+      if (face === (profile.face ?? 'standard')) return
       const updatedProfile = face === 'smile' ? { ...profile, face } : { id: profile.id, seat: profile.seat }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
       const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
@@ -217,9 +224,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
       })
     }
-    socket.on('start', (tone = 'traditional') => command(() => room?.tv === socket &&
-      ['family', 'traditional', 'playful'].includes(tone)
-      ? { type: 'start', tone, players: Object.keys(room.session.members) } : undefined))
+    socket.on('start', selected => command(() => {
+      const tone = selected ?? 'traditional'
+      if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
+      return { type: 'start', tone, players: Object.keys(room.session.members) }
+    }))
     for (const type of ['ready', 'override'] as const) {
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
@@ -256,7 +265,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
+        if (!tvLeft && game?.ready?.includes(memberKey)) {
+          const session = current.session
+          const updated = {
+            ...session, version: session.version + 1,
+            game: { ...game, ...connectedVotes(game, [...current.players.keys()]) }
+          }
+          await db.save(updated)
+          current.session = updated
+          publish(current)
+        } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
           await applyCommand(current, { type: 'pause', player: round.actor }, false)
         } else publish(current)
         if (!current.tv && !current.players.size) rooms.delete(current.session._id)

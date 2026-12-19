@@ -5,7 +5,6 @@ import type { Game } from './engine.js'
 export type RoundContext = {
   now: number
   online: string[]
-  tone?: 'traditional' | 'family' | 'playful'
 }
 
 export type Charade = {
@@ -30,12 +29,14 @@ const prompts = {
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
-  const turn = Number(game.phase.slice(-1)) - 1
+  const offset = game.minigame ? game.players.indexOf(game.minigame.actor) + 1 : 0
+  const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
+  const actor = order.find(p => participants.includes(p))!
   const played = game.minigame?.played ?? []
-  const deck = prompts[context.tone ?? 'traditional'].filter(prompt => !played.includes(prompt))
+  const deck = prompts[game.mystery?.tone ?? 'traditional'].filter(prompt => !played.includes(prompt))
   const prompt = deck[randomInt(deck.length)]
   return {
-    actor: participants[turn % participants.length], participants,
+    actor, participants,
     prompt, played: [...played, prompt], deadline: context.now + 45000, finished: false
   }
 }

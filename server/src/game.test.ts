@@ -200,3 +200,26 @@ it('servern avslutar en julcharad även utan spelarkommandon', async () => {
   now += 45000
   expect((await result).minigame).toMatchObject({ finished: true, remaining: 0 })
 })
+
+it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async () => {
+  await start()
+  const tv = connect()
+  const id = await new Promise<string>(resolve => tv.once('room', resolve).emit('create'))
+  const phones = [connect(), connect()]
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  const intro = view(tv, game => game.phase === 'intro')
+  tv.emit('start')
+  await intro
+  const done = view(tv, game => game.done === 2)
+  for (const phone of phones) phone.emit('done')
+  await done
+  const waiting = view(tv, game => !!game.preparation)
+  phones[0].emit('next')
+  await waiting
+  const one = view(tv)
+  phones[0].emit('ready', 'round-1')
+  expect((await one).preparation?.missing).toEqual([2])
+  const disconnected = view(tv)
+  phones[0].close()
+  expect((await disconnected).preparation?.missing).toEqual([1, 2])
+})

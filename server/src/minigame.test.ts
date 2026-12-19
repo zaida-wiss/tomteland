@@ -97,8 +97,8 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
   const online = ['a', 'b', 'c']
   const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
-    const context = { now: 1000, online, tone }
-    let game = play(newGame(), { type: 'start', players: online })!
+    const context = { now: 1000, online }
+    let game = play(newGame(), { type: 'start', players: online, tone })!
     for (let turn = 0; turn < 5; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
@@ -111,4 +111,18 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
     }
   }
   expect(prompts.size).toBe(15)
+})
+
+it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
+  const online = ['a', 'b', 'c']
+  let game = firstRound(online)
+  for (const turn of [2,3]) {
+    const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 46000 }
+    game = play(game, { type: 'timeout' }, context)!
+    if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
+    for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
+    game = play(game, { type: 'next', player: 'b' }, context)!
+    for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
+    expect(view(game).minigame?.actor).toBe(turn)
+  }
 })

@@ -213,3 +213,36 @@ it('varje nisse får sitt sparade saldo vid återinträde efter ett minispel', a
   ]])
   expect(await once(connect(tokens[1]).emit('join', id), 'roster')).toMatchObject([[{ seat: 2, coins: 7 }]])
 })
+
+it('kräver färska Redo-svar när ett rum hämtas efter processbyte', async () => {
+  await start()
+  const owner = randomUUID()
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  for (let i = 0; i < 3; i++) await once(connect(randomUUID()).emit('join', id), 'roster')
+  await server.io.close()
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const session = await store.find({ _id: String(id) }, new Date(now))
+  if (!session) throw new Error('Sessionen saknas')
+  const players = Object.keys(session.members)
+  const game = { ...newGame(), players, phase: 'round-1' as const, ready: [players[0]], overrides: [players[0]] }
+  await store.save({ ...session, game, version: session.version + 1 })
+  store.close()
+  await start()
+  expect(await once(connect(owner).emit('create'), 'game')).toMatchObject([{
+    preparation: { missing: [1, 2, 3], votes: 0 }
+  }])
+})
+
+it('förlänger inte rummet när samma standardprofil väljs igen', async () => {
+  await start()
+  const owner = randomUUID()
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  const phone = connect(randomUUID())
+  await once(phone.emit('join', id), 'roster')
+  now += 3600000
+  phone.emit('portrait', 'standard')
+  // An extra create on this occupied socket is rejected after the profile request.
+  await once(phone.emit('create'), 'rejected')
+  now += 71 * 3600000
+  expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
+})
