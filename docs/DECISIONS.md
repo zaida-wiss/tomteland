@@ -724,3 +724,14 @@ Godkänt av ägaren (muntligt): spelaren ser först sitt lottade nissenamn och k
 
 ## 2026-12-19 – Texten ”Lyft luren mot örat” vid uppläsning
 Godkänt av ägaren (muntligt): när uppläsningen spelas visas texten ”Lyft luren mot örat”. Ingen nedräkning, bara en text. Spelaren kan trycka på uppläsningsknappen så många gånger som behövs. Texten ersätter tipset om hörlurar medan klippet spelas. Tipset visas i övrigt kvar före uppläsningen.
+
+## 2026-12-19 – Charadernas tid och val av vinnare
+Godkänt av ägaren (muntligt), ersätter ”högst 45 sekunder” i ”Julcharader” (2026-12-18) för tiden:
+- Först får den som visar läsa uppdraget i 10 sekunder. Därefter startar en timer på 1 minut. Totalt 1 minut och 10 sekunder. Ingen nedräkning visas under läsningen, bara en text.
+- Efter att tiden är slut hinner spelarna trycka på den nisse som gissade rätt innan spelet går vidare. Man trycker på nissens bild.
+- Uppläsningsknappen kan tryckas så många gånger som behövs.
+
+- Den som visade charaden avgör vem som gissade rätt, genom att trycka på den nissens bild. Medspelarna kan protestera inom 10 sekunder om de tycker att beslutet är fel.
+- Uppläsningen börjar 2 sekunder efter knapptryck, så att spelaren hinner lyfta telefonen mot örat. Under de 2 sekunderna visas bara texten ”Lyft luren mot örat”, ingen nedräkning. Varje tryck börjar om uppläsningen.
+
+Öppet, avgörs innan det byggs: vad som händer när någon protesterar (vem avgör då, och räknas flera protester), vad som händer om den som visade inte trycker, och vad som händer om ingen gissade rätt.
