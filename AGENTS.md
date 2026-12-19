@@ -14,6 +14,9 @@ Flera agenter (till exempel Claude och ChatGPT/Codex) kan arbeta samtidigt. Det 
 3. Kontrollera direkt efter att ingen annan hann före: kommentaren från den som var först gäller. Är du inte först, ta bort din etikett och ta ett annat ärende.
 4. När ärendet är klart eller släpps: ta bort `upptagen` och skriv en kort kommentar (”Klart i PR #N” eller ”Släppt”). Lämnar du ärendet halvfärdigt, skriv var arbetet står.
 
+## Design är bindande – godkänt 2026-12-19
+`docs/design/DESIGN_SYSTEM.md` är designspecen: stil, minimalism, informationsnivåer, färgroller, symboler och tillgänglighet. TV och mobil har var sin design i den. Alla ändringar som syns på TV eller mobil ska följa den. Läs den före arbetet, kryssa `docs/design/CHECKLIST.md` i PR-beskrivningen och låt de automatiska kontrollerna (`e2e/a11y.spec.ts`, `e2e/tvframe.spec.ts`) passera före merge. Vill en ändring avvika från specen krävs först ett beslut i `docs/DECISIONS.md`, och specen uppdateras. Gissa inte färg, symbol eller placering: slå upp den.
+
 ## Arbetsflöde
 Utgå från GAME_SPEC.md när den finns. Läs befintliga dokument före ändringar. Använd Matt Pococks arbetsflöde: kravdialog (grill-me), domänordlista och ADR, specifikation, små vertikala GitHub-ärenden, implementation med TDD och granskning. Kontrollera tillgängliga skills och deras kompatibilitet innan installation. Använd specialiserade underagenter när miljön stöder det.
 

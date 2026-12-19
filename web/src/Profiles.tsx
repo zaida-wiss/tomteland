@@ -28,6 +28,12 @@ function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => 
   )
 }
 
+// Alla namn får samma storlek: längsta namnet avgör, så att inget kapas och alla följs åt.
+function nameSize(profiles: ElfProfile[]) {
+  const longest = Math.max(0, ...profiles.map(p => p.name.length))
+  return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
+}
+
 export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto }: {
   remove?: (seat: number) => void
   rename?: (name: string, acknowledge?: (ok: boolean) => void) => void
@@ -44,7 +50,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
         <h2>{lobby ? 'Väntar på spelare' : 'Nisselandet'}</h2>
         <div aria-live="polite">
           {profiles.length === 0 && <p>Samla 2–4 nissar för att börja.</p>}
-          <div className="elves">
+          <div className="elves" style={{ '--name-size': nameSize(profiles) } as React.CSSProperties}>
             {profiles.map(elf => <Profile key={elf.seat} elf={elf} remove={remove} />)}
           </div>
         </div>
@@ -54,7 +60,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   const mine = profiles[0]
   if (!mine) return null
   return (
-    <div role="region" aria-label="Din nisse" className="roster own">
+    <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
       <Profile elf={mine} />
       {lobby && (
         <>
@@ -96,5 +102,27 @@ function PhotoControls({ id, face, photo, setPhoto }: { id: string, face?: 'smil
       <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>
       {photo && <button onClick={() => setPhoto?.(null)} aria-label="Ta bort egen bild">🗑</button>}
     </div>
+  )
+}
+
+// Spelarna i TV:ns ram: samma plats genom hela spelet. Symboler före text: prick för anslutning, mynt för tomtepengar.
+export function PlayerBar({ profiles }: { profiles: ElfProfile[] }) {
+  return (
+    <ul className="player-bar" aria-label="Spelare">
+      {profiles.map(elf => (
+        <li key={elf.seat} className={elf.status === 'left' ? 'gone' : undefined}>
+          <span className="mini-portrait" aria-hidden="true"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} /></span>
+          <span className="mini-name">{elf.name}</span>
+          <span role="img" aria-label={connection[elf.status]} title={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
+          <span className="coins" title={elf.coins + ' tomtepengar'}>
+            <svg role="img" aria-label={elf.coins + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">
+              <circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" strokeWidth="2" />
+              <circle cx="12" cy="12" r="6" fill="none" stroke="#c28f1f" strokeWidth="1.5" />
+            </svg>
+            <b aria-hidden="true">{elf.coins}</b>
+          </span>
+        </li>
+      ))}
+    </ul>
   )
 }

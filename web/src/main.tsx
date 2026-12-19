@@ -9,7 +9,7 @@ import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, ElfProfile, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
-import { Profiles } from './Profiles'
+import { Profiles, PlayerBar } from './Profiles'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -108,17 +108,18 @@ function HostBar({ game }: { game: GameView }) {
   return (
     <div className="host-bar" role="group" aria-label="TV:ns val">
       <button aria-pressed={sound} aria-label={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
+        title={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
         onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
         {sound ? '🔊' : '🔇'}
       </button>
       {game.phase !== 'lobby' && (game.paused
-        ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet">▶ <span>Fortsätt</span></button>
-        : <button onClick={() => host('pause')} aria-label="Pausa spelet">⏸ <span>Pausa</span></button>)}
+        ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
+        : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
-        <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet">⏭ <span>Hoppa över</span></button>
+        <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
       )}
-      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet">↻ <span>Börja om</span></button>}
-      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', () => { if (socket.connected) socket.emit('end') })} aria-label="Avsluta spelet">⏹ <span>Avsluta</span></button>
+      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet">↻</button>}
+      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', () => { if (socket.connected) socket.emit('end') })} aria-label="Avsluta spelet" title="Avsluta spelet">⏹</button>
     </div>
   )
 }
@@ -142,10 +143,7 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <>
-        <HostControls players={players} />
-        <HostBar game={game} />
-      </>
+      <HostControls players={players} />
     ) : (
       <>
         <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
@@ -158,8 +156,6 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   const everyone = game.done >= game.players
   return (
     <div className="game">
-      {tv && <HostBar game={game} />}
-      {tv && <Narrator clip={game.narration} />}
       <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {game.story && !game.paused && !playing && (
@@ -291,6 +287,9 @@ function App() {
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
+      {tv && !ended && state && <PlayerBar profiles={profiles} />}
+      {tv && !ended && state && game && <HostBar game={game} />}
+      {tv && !ended && state && game && game.phase !== 'lobby' && <Narrator clip={game.narration} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -325,17 +324,6 @@ function App() {
           <p role="status">Ansluter till Tomteland …</p>
         ) : (
           <>
-            {tv && invite && (!game || game.phase === 'lobby') && (
-              <div className="invite">
-                <h2>Skanna med mobilen</h2>
-                <QRCodeSVG value={invite} size={256} marginSize={4}
-                  fgColor="#142c50" title="QR-kod för att gå med" />
-                <p>Spelnummer</p>
-                <strong className="number" data-testid="number">{number}</strong>
-                <p>{location.host}</p>
-                <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
-              </div>
-            )}
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
@@ -366,6 +354,17 @@ function App() {
           </>
         )}
       </section>
+    {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
+      <div className="invite">
+        <h2>Skanna med mobilen</h2>
+        <QRCodeSVG value={invite} size={256} marginSize={4}
+          fgColor="#142c50" title="QR-kod för att gå med" />
+        <p>Spelnummer</p>
+        <strong className="number" data-testid="number">{number}</strong>
+        <p>{location.host}</p>
+        <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
+      </div>
+    )}
     </main>
   )
 }

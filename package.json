@@ -18,6 +18,7 @@
     "voice": "node scripts/voice.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.56",
     "@types/node": "^24",
     "eslint": "^9.39.5",
