@@ -5,6 +5,7 @@ import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
+import { Profiles } from './Profiles'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -151,6 +152,7 @@ function App() {
   const [entering, setEntering] = useState(manual)
   const [number, setNumber] = useState('')
   const [invite, setInvite] = useState('')
+  const [profiles, setProfiles] = useState<Parameters<ServerEvents['roster']>[0]>([])
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -183,6 +185,7 @@ function App() {
       setRejected(false)
       setEntering(false)
     })
+    socket.on('roster', setProfiles)
     socket.on('private', setPersonal)
     socket.on('lifetime', rememberDevice)
     socket.on('state', setState)
@@ -193,6 +196,7 @@ function App() {
       setState(undefined)
       setGame(undefined)
       setInvite('')
+      setProfiles([])
       setPersonal('')
     })
     socket.connect()
@@ -204,7 +208,7 @@ function App() {
   }, [])
 
   return (
-    <main>
+    <main className={tv ? 'tv' : undefined}>
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -245,6 +249,8 @@ function App() {
               </div>
             )}
             <div className="panel">
+              {game && <Profiles shared={tv} profiles={profiles} game={game}
+                choose={face => { if (socket.connected) socket.emit('portrait', face) }} />}
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
                 <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>
