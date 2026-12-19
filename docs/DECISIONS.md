@@ -714,5 +714,13 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 
 Status: tokiga namn tilldelas nu på servern (#56). Visning i appen, namnfält, bild och val av vinnare med bild återstår.
 
+## 2026-12-19 – Nissenamn slutar på ”nisse”
+Godkänt av ägaren (muntligt): de påhittade nissenamnen ska alla sluta på ”nisse”, till exempel Kaos-Nisse, Busnisse och Pyjamas-Nisse. Det finns 30 olika namn, ett för varje nisse. Gäller namn som lottas fram när spelaren inte skrivit något eget namn. Ersätter ett tidigare missförstått förslag om ”isse”.
+
+## 2026-12-19 – Se det lottade namnet först, välj ett annat vid behov
+Godkänt av ägaren (muntligt): spelaren ser först sitt lottade nissenamn och kan sedan, om spelaren vill, välja ett annat. Det lottade namnet gäller om spelaren inte väljer något.
+
+Öppet: om ”välja ett annat” innebär att välja bland de 30 namnen, skriva ett eget spelnamn, eller båda. Avgörs när namnvalet byggs (#56).
+
 ## 2026-12-19 – Texten ”Lyft luren mot örat” vid uppläsning
-Godkänt av ägaren (muntligt): när uppläsningen spelas visas texten ”Lyft luren mot örat”. Ingen nedräkning behövs. Texten ersätter tipset om hörlurar medan klippet spelas. Tipset visas i övrigt kvar före uppläsningen.
+Godkänt av ägaren (muntligt): när uppläsningen spelas visas texten ”Lyft luren mot örat”. Ingen nedräkning, bara en text. Spelaren kan trycka på uppläsningsknappen så många gånger som behövs. Texten ersätter tipset om hörlurar medan klippet spelas. Tipset visas i övrigt kvar före uppläsningen.

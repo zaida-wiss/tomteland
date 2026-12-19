@@ -5,13 +5,17 @@ import type { Session } from './store.js'
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
-const silly = ['Pepparkaksprutt', 'Gröttrissel', 'Lussekatt-Lasse', 'Snöbollsbus', 'Kanelkvast', 'Tomtebråk',
-  'Glittergnäll', 'Skorstensskratt', 'Julskinksnurr', 'Pulkaplums', 'Knäckknorr', 'Glöggglim', 'Tomtebloss',
-  'Nissenosa', 'Granbarrsgnägg', 'Ljuslykt-Lotta', 'Mjölkmustasch', 'Slädskrammel', 'Fnattfnissen', 'Risgrynsrull']
+const silly = [
+  'Kaos-Nisse', 'Busnisse', 'Pyjamas-Nisse', 'Pepparkaksnisse', 'Gröttnisse', 'Lussekattsnisse',
+  'Snöbollsnisse', 'Kanelnisse', 'Glitternisse', 'Skorstensnisse', 'Julskinksnisse', 'Pulkanisse',
+  'Knäcknisse', 'Glöggnisse', 'Tomtebloss-Nisse', 'Granbarrsnisse', 'Ljusnisse', 'Mjölkmustaschnisse',
+  'Slädnisse', 'Fnattnisse', 'Risgrynsnisse', 'Prutt-Nisse', 'Fniss-Nisse', 'Rabalder-Nisse',
+  'Hoppsan-Nisse', 'Plums-Nisse', 'Bråknisse', 'Sockernisse', 'Tjosan-Nisse', 'Snurrnisse'
+]
 
 function sillyName(taken: string[]) {
   const free = silly.filter(name => !taken.includes(name))
-  return free.length ? free[randomInt(free.length)] : `${silly[randomInt(silly.length)]} ${taken.length + 1}`
+  return free.length ? free[randomInt(free.length)] : `Stora ${silly[randomInt(silly.length)]}`
 }
 
 /** Allocate once per seat. Joining order and outfit survive a restart in the session document. */
