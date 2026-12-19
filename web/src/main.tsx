@@ -30,6 +30,26 @@ function randomId() {
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
 }
 
+function prepareCatalogue() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith('tomteland:tv:') && key !== 'tomteland:tv') continue
+      const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
+      if (!(saved?.until > Date.now())) localStorage.removeItem(key)
+      else if (key === 'tomteland:tv' && /^[a-f0-9]{36}$/.test(saved.token)) {
+        const id = randomId()
+        localStorage.setItem('tomteland:tv:' + id, JSON.stringify(saved))
+        if (!localStorage.getItem('tomteland:latest')) localStorage.setItem('tomteland:latest', id)
+        localStorage.removeItem(key)
+      }
+    }
+  } catch {
+    // A new game is still available without storage.
+  }
+}
+
+if (home) prepareCatalogue()
+
 function latestGame() {
   try {
     const id = localStorage.getItem('tomteland:latest')
@@ -115,6 +135,7 @@ function rememberDevice(remaining: number) {
 }
 
 function App() {
+  const [entering, setEntering] = useState(manual)
   const [number, setNumber] = useState('')
   const [invite, setInvite] = useState('')
   const [personal, setPersonal] = useState('')
@@ -134,7 +155,11 @@ function App() {
     })
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('code', setNumber)
-    socket.on('joined', id => history.replaceState(null, '', '/join/' + id))
+    socket.on('joined', id => {
+      history.replaceState(null, '', '/join/' + id)
+      setRejected(false)
+      setEntering(false)
+    })
     socket.on('private', setPersonal)
     socket.on('lifetime', rememberDevice)
     socket.on('state', setState)
@@ -157,14 +182,14 @@ function App() {
   return (
     <main>
       <header>
-        <h1>{home && !currentRoom() ? 'Välj spel' : 'Tomteland'}</h1>
-        <p>{home && !currentRoom() ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
+        <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
+        <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
       </header>
       <section>
-        {home && !currentRoom() && <Catalogue />}
+        {home && entering && <Catalogue />}
         {replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
-        ) : manual && !currentRoom() ? (
+        ) : entering ? (
           <form onSubmit={event => {
             event.preventDefault()
             rememberDevice(60000)
