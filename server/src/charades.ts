@@ -43,7 +43,8 @@ function speech(round: Charade, player: string | undefined): string[] | undefine
   return ['charad-visa', `charad-uppdrag-${allPrompts.indexOf(round.prompt) + 1}`]
 }
 
-// 10 sekunders läsning, sedan en timer på 2 minuter.
+// Nedräkning 3-2-1, sedan 10 sekunders läsning och en timer på 2 minuter.
+const countdownTime = 3000
 const readingTime = 10000
 const playTime = 120000
 
@@ -58,7 +59,7 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const prompt = deck[randomInt(deck.length)]
   return {
     actor, participants,
-    prompt, played: [...played, prompt], deadline: context.now + readingTime + playTime, finished: false
+    prompt, played: [...played, prompt], deadline: context.now + countdownTime + readingTime + playTime, finished: false
   }
 }
 
@@ -97,9 +98,11 @@ export function award(game: Game, player: string, seat: number, context: RoundCo
 
 export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
   const total = round.finished ? 0 : round.frozen ?? Math.max(0, round.deadline - now)
+  const visible = !game.paused && !round.finished
   return {
     actor: game.players.indexOf(round.actor) + 1,
-    reading: Math.max(0, total - playTime),
+    countdown: Math.max(0, total - playTime - readingTime),
+    reading: Math.min(readingTime, Math.max(0, total - playTime)),
     remaining: Math.min(total, playTime),
     ...player && { spectator: !round.participants.includes(player) },
     finished: round.finished,
@@ -109,8 +112,8 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
       balance: game.coins?.[player] ?? 0,
       seat: game.players.indexOf(player) + 1
     },
-    ...!game.paused && !round.finished && speech(round, player) && { speech: speech(round, player) },
-    ...player === round.actor && !game.paused && !round.finished && {
+    ...visible && speech(round, player) && { speech: speech(round, player) },
+    ...player === round.actor && visible && {
       prompt: round.prompt,
       guessers: round.participants.filter(p => p !== player).map(p => game.players.indexOf(p) + 1)
     }

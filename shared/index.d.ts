@@ -3,6 +3,7 @@ export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'rou
 
 export interface MinigameView {
   actor: number
+  countdown: number
   reading: number
   remaining: number
   finished: boolean

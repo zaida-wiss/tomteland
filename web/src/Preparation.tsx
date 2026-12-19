@@ -1,31 +1,12 @@
 import { useEffect } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { beep, enableBell } from './sound'
 
-let audio: AudioContext | undefined
-
-// Mobile browsers require the first resume to run in a tap handler.
-export function enableBell() {
-  try {
-    audio ??= new AudioContext()
-    void audio.resume().catch(() => {})
-  } catch {
-    // The visible invitation also works without audio or vibration.
-  }
-}
+export { enableBell }
 
 function callPlayers() {
   if (navigator.vibrate?.([140, 80, 140])) return
-  if (!audio || audio.state !== 'running') return
-  const sound = audio.createOscillator()
-  const volume = audio.createGain()
-  const time = audio.currentTime
-  sound.frequency.setValueAtTime(660, time)
-  sound.frequency.setValueAtTime(880, time + 0.18)
-  volume.gain.setValueAtTime(0.1, time)
-  volume.gain.exponentialRampToValueAtTime(0.001, time + 0.8)
-  sound.connect(volume).connect(audio.destination)
-  sound.start()
-  sound.stop(time + 0.8)
+  beep([660, 880], 0.26)
 }
 
 export function Preparation({ game, choose }: { game: GameView, choose: (action: 'ready' | 'override') => void }) {
