@@ -884,3 +884,6 @@ Godkänt av ägaren (muntligt): de 60 nissebilderna får skapas i förväg med e
 - Aldrig något verkligt foto till en AI-tjänst: bara fiktiva nissar. Repot är offentligt.
 - Kontrollerat 2026-12-19 (sökning, inte provkörning): Leonardo.ai – gratis 150 tokens per dag, kommersiell användning tillåten även på gratisplanen enligt deras hjälpsida, men Leonardo äger gratisbilderna och de är offentliga. Scenario – gratis 50 krediter per dag, men gratisbilder får inte användas kommersiellt. Ludo.ai – kvot och villkor oklara. Ideogram och Pincel – uppgifter om kommersiell användning bara från tredje part.
 - Nästa steg: ägaren gör ett gratiskonto och provar en nisse; resultatet avgör om vi går vidare med alla 60. Villkoren kontrolleras i tjänstens egna villkor innan bilderna läggs i repot.
+
+## 2026-12-19 – Nissar för spelarna, en alv som berättare
+Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna är **nissar** (de 60), och det finns **en alv**, berättaren, som har berättarröst. Berättaren som alv och berättarrösten finns redan i tidigare beslut (”Berättaren är en alv som står utanför Tomtebyn”, ärende #73); inget nytt byggs av detta.
