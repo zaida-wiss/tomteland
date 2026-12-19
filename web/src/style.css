@@ -17,6 +17,27 @@ body {
     radial-gradient(circle, #fff5 1px, transparent 2px) 17px 20px / 103px 61px,
     linear-gradient(#0d203e, #234575 60%, #92c1d9);
 }
+
+/* Miljöbakgrund per fas (web/src/scenes.ts). En mörk toning ligger över bilden så att texten förblir läsbar. */
+#root { --scene: url(/bakgrunder/by.webp) }
+html[data-scene=by] #root { --scene: url(/bakgrunder/by.webp) }
+@media (orientation: portrait) { html[data-scene=by] #root { --scene: url(/bakgrunder/by-m.webp) } }
+html[data-scene=biblioteket] #root { --scene: url(/bakgrunder/biblioteket.webp) }
+@media (orientation: portrait) { html[data-scene=biblioteket] #root { --scene: url(/bakgrunder/biblioteket-m.webp) } }
+html[data-scene=skogsstigen] #root { --scene: url(/bakgrunder/skogsstigen.webp) }
+@media (orientation: portrait) { html[data-scene=skogsstigen] #root { --scene: url(/bakgrunder/skogsstigen-m.webp) } }
+html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstaden.webp) }
+@media (orientation: portrait) { html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstaden-m.webp) } }
+html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon.webp) }
+@media (orientation: portrait) { html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon-m.webp) } }
+html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
+@media (orientation: portrait) { html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan-m.webp) } }
+#root {
+  background:
+    linear-gradient(#0d203eb3, #0d203e80 45%, #0d203eb3),
+    var(--scene) center / cover no-repeat fixed,
+    #142c50;
+}
 main { width: min(100%, 46rem); min-width: 0 }
 h1, h2, p { margin: 0 }
 h1 {
@@ -236,6 +257,9 @@ video.awake {
   background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
 }
+.tv .invite { background: rgba(13, 32, 62, .9) }
+.tv .invite .number { color: #fff7db; background: transparent }
+.tv .invite a { color: #ffe294 }
 .tv .invite svg { width: 9rem; height: 9rem; border-radius: .6rem }
 .tv .invite h2 { display: none }
 .tv .invite p { margin: 0; font-size: .85rem }
