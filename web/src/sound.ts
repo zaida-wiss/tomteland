@@ -2,7 +2,9 @@ let audio: AudioContext | undefined
 let muted = false
 
 // Ljud av/på (används på TV:n). Av betyder att inga pip spelas.
-export function setMuted(value: boolean) { muted = value }
+const listeners = new Set<() => void>()
+export function setMuted(value: boolean) { muted = value; listeners.forEach(listener => listener()) }
+export function onMuteChange(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener) } }
 export function isMuted() { return muted }
 
 // Mobile browsers require the first resume to run in a tap handler.

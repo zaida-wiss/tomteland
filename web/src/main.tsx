@@ -1,4 +1,5 @@
 import { Preparation } from './Preparation'
+import { Narrator } from './Narrator'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
@@ -148,6 +149,7 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   return (
     <div className="game">
       {tv && <HostBar game={game} />}
+      {tv && <Narrator clip={game.narration} />}
       <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {game.story && !game.paused && !playing && (
@@ -286,6 +288,7 @@ function App() {
         {ended ? (
           <div role="status">
             <p>Spelet är slut. Tack för att ni spelade!</p>
+            {tv && <Narrator clip="berattare-slut" />}
             {tv && <button onClick={() => location.assign('/')}>Nytt spel</button>}
           </div>
         ) : replaced ? (
