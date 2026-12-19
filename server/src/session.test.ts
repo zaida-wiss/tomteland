@@ -247,18 +247,28 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
   expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
 })
 
+
+// Följer TV:ns senaste lista och väntar på nästa ändring, så att sena meddelanden från tidigare händelser inte förväxlas.
+function watch(tv: Socket) {
+  let latest = ''
+  let current: unknown[] = []
+  tv.on('roster', (players: unknown[]) => { current = players; latest = JSON.stringify(players) })
+  return async function change(client: Socket, event: string, ...value: unknown[]) {
+    const before = latest
+    client.emit(event, ...value)
+    for (let i = 0; i < 100 && latest === before; i++) await new Promise(resolve => setTimeout(resolve, 20))
+    await new Promise(resolve => setTimeout(resolve, 30))
+    return current as { name: string, photo?: string }[]
+  }
+}
+
 it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och som tas bort vid slut', async () => {
   await start()
   const tv = connect(randomUUID())
   const [id] = await once(tv.emit('create'), 'room')
   const phone = connect(randomUUID())
   const other = connect(randomUUID())
-  async function change(client: Socket, event: string, ...value: unknown[]) {
-    const next = once(tv, 'roster')
-    client.emit(event, ...value)
-    const [players] = await next
-    return players as { name: string, photo?: string }[]
-  }
+  const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
   const first = (await change(phone, 'nickname', '')).map(p => p.name)
@@ -297,12 +307,7 @@ it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', 
   const [id] = await once(tv.emit('create'), 'room')
   const phone = connect(randomUUID())
   const other = connect(randomUUID())
-  async function change(client: Socket, event: string, ...value: unknown[]) {
-    const next = once(tv, 'roster')
-    client.emit(event, ...value)
-    const [players] = await next
-    return players as { name: string }[]
-  }
+  const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
   await change(phone, 'nickname', 'Pelle')
