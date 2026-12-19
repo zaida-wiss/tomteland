@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { assignProfiles, cleanName, validPhoto, roster } from './profiles.js'
+import { assignProfiles, cleanName, validPhoto, roster, withoutPhotos } from './profiles.js'
 import type { Session } from './store.js'
 
 function session(members: string[]): Session {
@@ -56,4 +56,15 @@ it('visar bilden i listan bara när spelaren har lagt in en', () => {
   const [a, b] = roster(full, new Map())
   expect(a.photo).toBe('data:image/jpeg;base64,AAAA')
   expect(b).not.toHaveProperty('photo')
+})
+
+it('raderar alla egna bilder men behåller namn och nissar när spelet är slut', () => {
+  const full = session(['a', 'b'])
+  full.profiles = assignProfiles(full)
+  full.profiles.a = { ...full.profiles.a, photo: 'data:image/jpeg;base64,AAAA' }
+  const cleared = withoutPhotos(full.profiles)!
+  expect(cleared.a).not.toHaveProperty('photo')
+  expect(cleared.a).toMatchObject({ id: full.profiles.a.id, seat: 1, name: full.profiles.a.name })
+  expect(cleared.b).toEqual(full.profiles.b)
+  expect(withoutPhotos(undefined)).toBeUndefined()
 })

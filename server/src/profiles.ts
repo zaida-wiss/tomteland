@@ -62,3 +62,13 @@ export function validPhoto(raw: unknown): raw is string {
   return typeof raw === 'string' && raw.length <= maxPhoto &&
     /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw)
 }
+
+/** Tar bort alla egna bilder (namn och nissar behålls). Anropas när spelet är slut. */
+export function withoutPhotos(profiles: Session['profiles']): Session['profiles'] {
+  if (!profiles) return profiles
+  return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
+    const { photo, ...rest } = profile
+    void photo
+    return [member, rest]
+  }))
+}
