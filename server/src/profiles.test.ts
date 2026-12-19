@@ -18,5 +18,6 @@ it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nu
   for (const name of names) {
     expect(name).toBeTruthy()
     expect(name).not.toMatch(/^Nisse \d*$/)
+    expect(name).toMatch(/isse$/)
   }
 })

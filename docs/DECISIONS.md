@@ -713,3 +713,6 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 Öppet: bildens storlek och beskärning, hur placeringen i ansiktet går till på mobilen, och om spelnamn får vara fritt eller filtreras för olämpliga ord.
 
 Status: tokiga namn tilldelas nu på servern (#56). Visning i appen, namnfält, bild och val av vinnare med bild återstår.
+
+## 2026-12-19 – Nissenamn slutar på ”isse”
+Godkänt av ägaren (muntligt): de påhittade nissenamnen ska alla sluta på ”isse”, till exempel Pepparkaksisse och Gröttisse. Gäller namn som lottas fram när spelaren inte skrivit något eget namn.
