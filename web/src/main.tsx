@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
-import type { ClientEvents, ElfProfile, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
+import type { ClientEvents, ElfProfile, GameView, Phase, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
 import { Profiles, PlayerBar } from './Profiles'
@@ -76,19 +76,11 @@ const PHASES: Record<Phase, string> = {
   'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
 }
 
-const tones: Record<Tone, string> = { family: 'Barnvänligt', traditional: 'Traditionellt', playful: 'Busigt' }
-
 function HostControls({ players }: { players: number }) {
-  const [tone, setTone] = useState<Tone>('traditional')
   return (
     <div className="game">
-      <label>Jargong
-        <select value={tone} onChange={event => setTone(event.target.value as Tone)}>
-          {Object.entries(tones).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-        </select>
-      </label>
       <button disabled={players < 2 || players > 4}
-        onClick={() => { if (socket.connected) socket.emit('start', tone) }}>Starta spelet</button>
+        onClick={() => { if (socket.connected) socket.emit('start') }}>Starta spelet</button>
     </div>
   )
 }
@@ -157,7 +149,6 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   const everyone = game.done >= waiting
   return (
     <div className="game">
-      <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {game.story && !game.paused && !playing && (
         <div className="story">
