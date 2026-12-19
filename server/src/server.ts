@@ -1,4 +1,4 @@
-import { assignProfiles, cleanName, roster, sillyName, validPhoto } from './profiles.js'
+import { assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -91,7 +91,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = room.session
     const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
     if (!game) return false
-    const updated = { ...session, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    // Egna bilder raderas när spelet är slut.
+    const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
+    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     publish(room)

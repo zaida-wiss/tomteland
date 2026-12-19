@@ -814,3 +814,15 @@ Godkänt av ägaren (muntligt): ingen separat ”ta bild”-knapp, bara ”välj
 
 ## 2026-12-19 – Mer symboler, minimal text och ren spelplan
 Godkänt av ägaren (muntligt): arbeta mycket mer med symboler, också för tillgänglighet, så att till exempel en pausknapp förstås som en symbol. Det mesta ska vara minimalt, med en ren spelplan. Symboler ska ha tillgängliga namn för skärmläsare (aria-label), och synlig text ska vara kort. Gäller hela spelet. Ska planeras i designärendet #49. Inte byggt än (TV:ns val och namncirklarna följer redan idén delvis).
+
+## 2026-12-19 – Berättarrösten läser allt spelarna behöver veta (svar på första frågan)
+Godkänt av ägaren (muntligt): berättaren läser upp allt som spelarna behöver känna till för att förstå vad de ska göra. Poäng, tomtepengar och ställning räknas inte upp. Rösten startar av sig själv när en ny vy visas på TV:n (ingen knapp), och följer TV:ns ljudknapp.
+
+## 2026-12-19 – Inga foton av riktiga människor, och spelarens bilder ska stanna på spelarens telefon
+Uttryckligt krav från ägaren (muntligt, upprepat): inga foton av riktiga människor får läggas i det publika repot, aldrig, heller inte som exempel eller i tester. Spelarens bilder ska stanna på spelarens telefon. Bildsökvägen i ”Spelnamn och egen bild” (#56) skickar i dag bilden till spelets server (och därifrån till TV:n och medspelarna) under spelomgången. Det kan strida mot kravet och är därför **ifrågasatt och ska avgöras av ägaren** innan mer byggs på bilder. Se öppen fråga i ärende #56. Kontroll 2026-12-19: repot innehåller inga foton, bara de tre tecknade TV-referensbilderna och ett tomt videoklipp för skärmlås.
+
+## 2026-12-19 – Ljud i örat: alternativ a, med telefonljud (svar på #66)
+Godkänt av ägaren (muntligt): alternativ a (lägre volym och ett tips, inget mikrofontillstånd, inga hörlurskrav). Ägaren vill att det ska låta som ett vanligt telefonsamtal som kommer in, med telefonens ljudfrekvenser, och spelas upp från samma ställe som i ett samtal (örat). Byggt: nissrösterna filtreras till telefonband (cirka 300–3400 Hz, mono) så att de låter som i en telefon. Att tvinga ljudet ur örongluggen i stället för högtalaren går inte att garantera i en webbläsare, och det är inte byggt. Det går att prova Safaris `navigator.audioSession` (`play-and-record`) i ett separat test på riktig iPhone, men det är oprövat och kan ändra hur ljudet beter sig.
+
+## 2026-12-19 – Bilder raderas när spelet slutar (tolkat svar, att bekräfta)
+Ägaren sa (muntligt): ”Det ska raderas när spelet slutar.” Tolkat som svar på frågan om spelarens bilder: alternativ 2, bilden får gå via spelets server till TV:n och medspelarna under spelomgången och raderas när spelet slutar. Byggt: bilderna raderas när spelet når slutet (”final”), när TV:n trycker Avsluta, och när rummet löper ut (72 timmar utan aktivitet, då raderas hela sessionen). Bilder sparas aldrig i repot. Om ägaren i stället menade att bilden aldrig får lämna telefonen (alternativ 1) ändras det; ärende #56 är öppet för beskedet.
