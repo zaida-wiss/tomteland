@@ -43,6 +43,10 @@ function speech(round: Charade, player: string | undefined): string[] | undefine
   return ['charad-visa', `charad-uppdrag-${allPrompts.indexOf(round.prompt) + 1}`]
 }
 
+// 10 sekunders läsning, sedan en timer på 2 minuter.
+const readingTime = 10000
+const playTime = 120000
+
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
@@ -54,7 +58,7 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const prompt = deck[randomInt(deck.length)]
   return {
     actor, participants,
-    prompt, played: [...played, prompt], deadline: context.now + 45000, finished: false
+    prompt, played: [...played, prompt], deadline: context.now + readingTime + playTime, finished: false
   }
 }
 
@@ -92,9 +96,11 @@ export function award(game: Game, player: string, seat: number, context: RoundCo
 }
 
 export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
+  const total = round.finished ? 0 : round.frozen ?? Math.max(0, round.deadline - now)
   return {
     actor: game.players.indexOf(round.actor) + 1,
-    remaining: round.finished ? 0 : round.frozen ?? Math.max(0, round.deadline - now),
+    reading: Math.max(0, total - playTime),
+    remaining: Math.min(total, playTime),
     ...player && { spectator: !round.participants.includes(player) },
     finished: round.finished,
     reward,

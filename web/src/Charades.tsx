@@ -17,9 +17,22 @@ function Clock({ remaining }: { remaining: number }) {
   return <span role="timer">{seconds} s kvar</span>
 }
 
+// Läsningen räknas lokalt. Texten visas utan nedräkning tills de första 10 sekunderna gått.
+function useReading(reading: number) {
+  const [done, setDone] = useState(reading <= 0)
+  useEffect(() => {
+    setDone(reading <= 0)
+    if (reading <= 0) return
+    const timer = window.setTimeout(() => setDone(true), reading)
+    return () => window.clearTimeout(timer)
+  }, [reading])
+  return !done
+}
+
 type Props = { round: MinigameView, award: (winner: number) => void }
 
 export function Charades({ round, award }: Props) {
+  const reading = useReading(round.reading)
   return (
     <div className="charade">
       <h3>Julcharader</h3>
@@ -29,7 +42,7 @@ export function Charades({ round, award }: Props) {
           : 'Charaden är slut. Ingen fick pris den här gången.'}</strong>
       ) : (
         <>
-          <Clock remaining={round.remaining} />
+          {reading ? <span role="status">Läs uppdraget. Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
           {round.speech && <ReadAloud clips={round.speech} />}
           {round.prompt ? (
             <>
