@@ -1,5 +1,7 @@
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
+import { Spelbok } from './Spelbok'
+import { spelbok } from './spelbok'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
@@ -191,12 +193,17 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
+          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} />}
           {me && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
       {me && (
         <button className="leave" onClick={() => {
-          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
+          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
+            const room = currentRoom()
+            if (room) spelbok(localStorage, room).rensa()
+            send('leave')
+          }
         }}>Lämna spelet</button>
       )}
     </div>

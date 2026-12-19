@@ -918,6 +918,11 @@ Godkänt av ägaren (muntligt):
 - Charad: den som gissar får en mening om att någon annan visar och att hen ska gissa. Den som visar får "det är din tur" utan att prata, sedan 3 sekunders paus och därefter läses uppdraget upp. Uppläsningen startar av sig själv (knappen finns kvar om webbläsaren kräver tryck).
 - När den som visat tryckt på namnet visas vinnaren på alla skärmar, och därefter (efter ca 2 sekunder) får medspelarna knappen "Överklaga" (tidigare "Protest"). Omröstningen är oförändrad.
 
+## 2026-12-19 – Spelbok med privata anteckningar mellan rundorna (ägaren, första delen av #12)
+- Mellan varje spelrunda kan spelaren skriva ledtrådar i sin spelbok. Anteckningarna är endast för privat bruk och sparas bara i den egna telefonen (webbläsarens lagring, per rum). De skickas aldrig till servern, TV:n eller andra spelare. Ett e2e-test kontrollerar att texten inte går över nätverket.
+- Spelboken visas inte i introt och inte under pågående minispel. Anteckningarna rensas när spelaren lämnar spelet (stämmer med tidigare beslut att privata anteckningar försvinner då).
+- Första versionen är en enda fri textruta. Misstänkta, markeringar och misstankeskala ur #12 återstår. Fritext är mitt förslag och väntar på ägarens godkännande.
+
 ## 2026-12-19 – Presentation av alla nissar och bybor, frostat glas och minimalism (godkänt av ägaren)
 - Efter alvens inledning presenteras alla spelade nissar (med bybo och relation) och alla byns bybor, en i taget, på TV:n innan spelet går vidare i mobilerna. Byborna visas som enkla ritade figurer med namn tills riktiga bilder finns (ägarens val). Presentationen röjer inget om lösningen eller vem som larmar.
 - Alvens snurrfilm spelas inte längre när spelet startar (alven pratar då själv). Den spelas när finalen börjar. Vandringen spelas som förut när en runda börjar. (Mitt förslag, väntar på ägarens godkännande.)
