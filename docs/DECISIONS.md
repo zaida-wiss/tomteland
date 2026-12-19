@@ -752,3 +752,8 @@ Godkänt av ägaren (muntligt): nissens namn visas i stället för ”Nisse” o
 
 ## 2026-12-19 – Storskärmen behöver avsluta, börja om och pausa
 Önskat av ägaren (muntligt) under provspel: TV:n saknar knappar för att avsluta spelet, börja om spelet och pausa spelet. Frågor som återstår att avgöra innan det byggs: vad ”börja om” betyder (nytt spel med samma spelare, eller helt nytt rum), vad ”avsluta” gör med spelet och bilderna, och om det krävs bekräftelse för att undvika misstag.
+
+## 2026-12-19 – Diskret påminnelse och upprepad uppläsning
+Godkänt av ägaren (muntligt), ersätter ”Texten ’Lyft luren mot örat’ vid uppläsning”: texten ”Lyft luren mot örat” ska bara stå där, lite i bakgrunden, som en påminnelse utan att ta fokus. Den läses inte upp. Uppläsningen börjar 2 sekunder efter tryck och kan startas om så många gånger spelaren behöver. Ägaren rapporterade från provspel att rösten hördes första gången men att nytt tryck inte läste upp igen.
+
+Åtgärd: ett enda ljudobjekt återanvänds och låses upp i trycket (en kort tyst fil), eftersom mobilwebbläsare ofta blockerar ljud som inte startas direkt av ett tryck. Orsaken är inte bekräftad på en riktig telefon: felet gick inte att återskapa i Chromium, där både det gamla och det nya sättet fungerar.

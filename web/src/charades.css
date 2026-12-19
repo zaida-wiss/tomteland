@@ -18,3 +18,5 @@
   font-size: 1.25rem;
 }
 .charade button { border-color: #fff7db }
+.read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: .5rem 0 }
+.read-aloud .hint { opacity: .65; font-size: .8rem }
