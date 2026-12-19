@@ -624,3 +624,8 @@ Godkänt: vinstsumman i ett minispel är 50 tomtepengar per spelare som deltar. 
 Parkerad idé från ägaren, inte beslutad: den som inte avslutar spelet (minispelet) får ingenting. Det behöver förtydligas innan det införs.
 
 Fortfarande öppet: procentandelar för övriga placeringar, om hela summan alltid delas ut, vilka minispel som har placeringar, lika placeringar och provvärdet 1 tomtepeng i Julcharader.
+
+## 2026-12-19 – Fördelning av vinstsumman efter placering
+Godkänt: i ett minispel med placeringar fördelas vinstsumman så här: 1:a 50 %, 2:a 30 %, 3:a 12 %, 4:a 8 %. Med 4 spelare (pott 200) blir det 100, 60, 24 och 16. Andelarna går upp i heltal för alla spelarantal. Med färre än fyra spelare delas inte hela potten ut, och resten försvinner. Syftet är att vinnaren tydligt tjänar mest men att även sista plats har råd att gissa och bjuda, så att alla har en rimlig chans att lösa mysteriet.
+
+Fortfarande öppet: lika placeringar i ett minispel, vilka minispel som har placeringar och provvärdet 1 tomtepeng i Julcharader.
