@@ -17,7 +17,8 @@ export type Charade = {
   finished: boolean
   winner?: number
   // Vald vinnare som medspelare kan protestera mot tills `until`.
-  pick?: { seat: number, until: number, remaining?: number }
+  // Efter protest blir det en omröstning: `votes` har alla röster (protesten räknas som en röst mot).
+  pick?: { seat: number, until: number, remaining?: number, votes?: Record<string, boolean> }
   // Efter protest: den som visade väljer igen före `retry`, och valet är slutgiltigt.
   retry?: number
 }
@@ -90,7 +91,7 @@ export function syncCharade(game: Game, context: RoundContext): Game {
       ...game,
       minigame: {
         ...rest, participants, deadline: context.now + frozen,
-        ...pick && { pick: { seat: pick.seat, until: context.now + (pick.remaining ?? 0) } }
+        ...pick && { pick: { seat: pick.seat, until: context.now + (pick.remaining ?? 0), votes: pick.votes } }
       }
     }
   }
@@ -106,9 +107,21 @@ export function closesAt(round: Charade): number {
   return round.pick?.until ?? round.retry ?? round.deadline + chooseTime
 }
 
-function finalize(game: Game, round: Charade): Game {
-  const winner = round.pick && game.players[round.pick.seat - 1]
+function voters(round: Charade) {
+  return round.participants.filter(p => p !== round.actor)
+}
+
+function rejected(votes: Record<string, boolean>) {
+  const all = Object.values(votes)
+  return all.filter(v => !v).length > all.filter(v => v).length
+}
+
+function finalize(game: Game, round: Charade, context: RoundContext): Game {
   const rest = { ...round, pick: undefined, retry: undefined }
+  const winner = round.pick && game.players[round.pick.seat - 1]
+  if (round.pick?.votes && rejected(round.pick.votes)) {
+    return { ...game, minigame: { ...round, pick: undefined, retry: context.now + chooseTime } }
+  }
   if (!winner) return { ...game, minigame: { ...rest, finished: true } }
   return {
     ...game,
@@ -120,14 +133,25 @@ function finalize(game: Game, round: Charade): Game {
 export function timeout(game: Game, context: RoundContext): Game | undefined {
   const round = game.minigame
   if (!round || round.finished || game.paused || closesAt(round) > context.now) return
-  return finalize(game, round)
+  return finalize(game, round, context)
 }
 
+// En protest startar en omröstning. Alla utom den som visade röstar, och protesten är första rösten mot.
 export function protest(game: Game, player: string, context: RoundContext): Game | undefined {
   const round = game.minigame
-  if (!round || round.finished || !round.pick || round.pick.until <= context.now ||
-      player === round.actor || !round.participants.includes(player)) return
-  return { ...game, minigame: { ...round, pick: undefined, retry: context.now + chooseTime } }
+  if (!round || round.finished || !round.pick || round.pick.votes || round.pick.until <= context.now ||
+      !voters(round).includes(player)) return
+  const pick = { ...round.pick, until: context.now + protestTime, votes: { [player]: false } }
+  return { ...game, minigame: { ...round, pick } }
+}
+
+export function vote(game: Game, player: string, agree: boolean, context: RoundContext): Game | undefined {
+  const round = game.minigame
+  if (!round || round.finished || game.paused || !round.pick?.votes || round.pick.until <= context.now ||
+      !voters(round).includes(player) || player in round.pick.votes) return
+  const votes = { ...round.pick.votes, [player]: agree }
+  const next = { ...game, minigame: { ...round, pick: { ...round.pick, votes } } }
+  return voters(round).every(p => p in votes) ? finalize(next, next.minigame, context) : next
 }
 
 export function award(game: Game, player: string, seat: number, context: RoundContext): Game | undefined {
@@ -137,7 +161,7 @@ export function award(game: Game, player: string, seat: number, context: RoundCo
   const winner = game.players[seat - 1]
   if (!winner || player === winner || !round.participants.includes(winner) ||
       !context.online.includes(winner) || game.left.includes(winner)) return
-  if (round.retry !== undefined) return finalize(game, { ...round, pick: { seat, until: 0 } })
+  if (round.retry !== undefined) return finalize(game, { ...round, pick: { seat, until: 0 } }, context)
   return { ...game, minigame: { ...round, pick: { seat, until: context.now + protestTime } } }
 }
 
@@ -156,7 +180,9 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
     ...round.pick && !round.finished && {
       pick: round.pick.seat,
       pickRemaining: round.pick.remaining ?? Math.max(0, round.pick.until - now),
-      ...player && player !== round.actor && round.participants.includes(player) && { protest: true }
+      ...round.pick.votes && { voting: true },
+      ...player && voters(round).includes(player) && (round.pick.votes
+        ? !(player in round.pick.votes) && { canVote: true } : { protest: true })
     },
     reward,
     ...round.winner && { winner: round.winner },

@@ -162,7 +162,8 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
           }} />}
           {game.minigame && <Charades round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
-            protest={() => { if (socket.connected) socket.emit('protest', game.phase) }} />}
+            protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
+            vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
           {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}
           {!playing && !game.preparation && me && game.phase !== 'final' && (
             <div className="actions">

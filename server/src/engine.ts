@@ -1,7 +1,7 @@
 import { presentation } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { syncCharade, award, protest, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -26,6 +26,7 @@ export type Command =
   | { type: 'timeout' }
   | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'protest', phase: Phase, player: string }
+  | { type: 'vote', phase: Phase, player: string, agree: boolean }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number }
 
@@ -89,6 +90,10 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'protest') {
     if (!context || game.paused || command.phase !== game.phase) return
     return protest(game, player, context)
+  }
+  if (command.type === 'vote') {
+    if (!context || game.paused || command.phase !== game.phase) return
+    return vote(game, player, command.agree, context)
   }
   if (game.paused || (game.minigame && !game.minigame.finished)) return
   if (command.type === 'ready') {

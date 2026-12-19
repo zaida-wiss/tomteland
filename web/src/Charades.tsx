@@ -66,10 +66,10 @@ function useEndSound(round: MinigameView, phone: boolean) {
 
 type Props = {
   round: MinigameView, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
-  award: (winner: number) => void, protest: () => void
+  award: (winner: number) => void, protest: () => void, vote: (agree: boolean) => void
 }
 
-export function Charades({ round, names, profiles, award, protest }: Props) {
+export function Charades({ round, names, profiles, award, protest, vote }: Props) {
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const phone = round.seat !== undefined
   const step = useCountdown(round.countdown, phone)
@@ -92,7 +92,7 @@ export function Charades({ round, names, profiles, award, protest }: Props) {
             <>
               <p>Visa detta utan ord. Håll mobilen hemlig!</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
-              {round.pick ? <p role="status">Du valde {nisse(round.pick)}. Väntar på protester …</p> : (
+              {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : `Du valde ${nisse(round.pick)}. Väntar på protester …`}</p> : (
                 <>
                   <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
                   <div className="guessers">
@@ -116,6 +116,14 @@ export function Charades({ round, names, profiles, award, protest }: Props) {
               <p>{nisse(round.actor)} visar en charad.</p>
               {round.pick && <p role="status">{nisse(round.actor)} valde {nisse(round.pick)}.</p>}
               {round.protest && <button className="protest" onClick={protest}>Protest</button>}
+              {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
+              {round.canVote && (
+                <div className="vote" role="group" aria-label={'Stämmer valet av ' + nisse(round.pick!) + '?'}>
+                  <span>Stämmer valet?</span>
+                  <button onClick={() => vote(true)} aria-label="Stämmer">👍</button>
+                  <button onClick={() => vote(false)} aria-label="Stämmer inte">👎</button>
+                </div>
+              )}
               {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 : <p>Gissa högt! Första rätta svaret ger {round.reward} tomtepeng.</p>}
