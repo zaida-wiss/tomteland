@@ -735,3 +735,11 @@ Godkänt av ägaren (muntligt), ersätter ”högst 45 sekunder” i ”Julchara
 - Uppläsningen börjar 2 sekunder efter knapptryck, så att spelaren hinner lyfta telefonen mot örat. Under de 2 sekunderna visas bara texten ”Lyft luren mot örat”, ingen nedräkning. Varje tryck börjar om uppläsningen.
 
 Öppet, avgörs innan det byggs: vad som händer när någon protesterar (vem avgör då, och räknas flera protester), vad som händer om den som visade inte trycker, och vad som händer om ingen gissade rätt.
+
+## 2026-12-19 – Protest vid val av charadvinnare
+Godkänt av ägaren (muntligt):
+- Bara den som gjorde charaden hinner trycka på den nisse som vann.
+- De andra har en liten, diskret protestknapp under de 10 sekunderna. Den ska inte synas mer än nödvändigt på skärmen.
+- Om protestknappen trycks kommer valet tillbaka till den som gjorde charaden, som väljer vilken nisse som vann igen.
+
+Öppet: om fler protester är möjliga efter det andra valet, om en eller flera protester krävs, vad som händer om den som visade inte väljer inom tiden, och vad som händer om ingen gissade rätt.
