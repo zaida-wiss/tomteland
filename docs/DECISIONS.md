@@ -802,3 +802,6 @@ TV:n spelar nu även nedräkningens pip och slutljudet (utöver telefonerna), me
 
 ## 2026-12-19 – Berättarröst för det som visas på TV:n (önskat, inte byggt, ska grillas)
 Önskat av ägaren (muntligt): det som visas på TV:n ska ha en berättarröst. Rösten ska vara mysig, mörk och stadig, och ge spänning. (Ägaren sa först ”en mysig juli”; tolkat som mysig jul/tomte, att bekräfta.) Berättaren är en manlig röst (ägaren rättade ”hon” till ”han”) som guidar spelarna genom spelet och berättar vad som ska göras (instruktioner och nästa steg). Gäller TV:n, alltså inte det privata på mobilerna. Samma regler som för nissrösten: förinspelad i spelet, gratis, kommersiellt bruk tillåtet, ingen AI under spelet. Öppet: vilka TV-texter som ska läsas (berättelsen, rubriker, minispelens inledning), om den ska kunna stängas av med TV:ns ljudknapp, och vilken röst (en mörk, lugn svensk mansröst i stället för den busiga nissrösten; vilken gratis röst som finns och duger måste undersökas, licensen kontrolleras som för nissrösten).
+
+## 2026-12-19 – Två nissar får inte heta samma sak
+Godkänt av ägaren (muntligt). Gäller egna och lottade namn, oavsett stora eller små bokstäver. Försöker en spelare ta ett namn som redan används visas ”Namnet är upptaget” och det gamla namnet behålls.

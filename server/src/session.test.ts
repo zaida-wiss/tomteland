@@ -290,3 +290,28 @@ it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och 
   const back = connect(randomUUID())
   await once(back.emit('join', id), 'rejected')
 })
+
+it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', async () => {
+  await start()
+  const tv = connect(randomUUID())
+  const [id] = await once(tv.emit('create'), 'room')
+  const phone = connect(randomUUID())
+  const other = connect(randomUUID())
+  async function change(client: Socket, event: string, ...value: unknown[]) {
+    const next = once(tv, 'roster')
+    client.emit(event, ...value)
+    const [players] = await next
+    return players as { name: string }[]
+  }
+  await change(phone, 'join', id)
+  await change(other, 'join', id)
+  await change(phone, 'nickname', 'Pelle')
+  const answer = (client: Socket, name: string) =>
+    new Promise<boolean>(resolve => client.emit('nickname', name, resolve))
+  expect(await answer(other, 'pelle')).toBe(false)
+  expect(await answer(other, ' PELLE ')).toBe(false)
+  expect(await answer(other, 'Pelle')).toBe(false)
+  const roster = await change(other, 'nickname', 'Kalle')
+  expect(roster.map(p => p.name)).toEqual(['Pelle', 'Kalle'])
+  expect(await answer(phone, 'Pelle')).toBe(true)
+})
