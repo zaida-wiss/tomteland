@@ -552,12 +552,20 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 
 Ägaren har utökat beslutet till hela arbetsflödet, inklusive grillning med och utan dokumentation, specifikation, tickets och granskning. Codex ska proaktivt rekommendera nästa lämpliga metod och kort motivera valet.
 
-## Förslag 2026-12-18 – Håll skärmen tänd under spel (väntar på godkännande, inget beslut)
+## Förslag 2026-12-18 – Håll skärmen tänd under spel (godkänt 2026-12-19, se nedan)
 Ägarens önskemål: skärmsläckaren ska inte slå till under spel, så att spelet inte pausas eller tappar anslutning för att en skärm släcks. Förslaget implementeras inte förrän ägaren godkänt det.
 - Förslag: TV och mobiler begär Screen Wake Lock när spelet har startat, begär det igen när sidan blir synlig och släpper det när spelet är slut eller spelaren har lämnat.
 - Underlag: stöds i Chrome för Android från version 84 och i Safari från 16.4. Hemskärmsappar på iOS fungerar först från 18.4 (Safari 18.4 release notes). Enheter från 2015 saknar ofta stöd. Där behövs en reservlösning eller en uppmaning om att stänga av automatiskt skärmlås, vilket behöver verifieras på fysiska enheter.
 - Begränsning: en webbsida kan inte hindra att spelaren byter app. Skärmlåset släpps när sidan döljs. Mobilens anslutning kan då brytas och återanslutas automatiskt.
 - Öppen fråga: ska ett kort appbyte under minispel räknas som nätverksavbrott och pausa automatiskt, eller ska det finnas en kort respittid?
+
+## 2026-12-19 – Ingen skärm får slockna under spel (ersätter förslaget ovan, utom den öppna frågan om appbyte)
+Godkänt: varken TV:n eller någon mobil får slockna under spel. Lösningen väljs per enhet:
+1. Enheter med stöd för Screen Wake Lock använder det, enligt förslaget ovan.
+2. Äldre enheter utan sådant stöd får en reservlösning: en dold, ljudlös video som spelas i en loop.
+3. Fungerar inte heller den på en enhet visas en uppmaning om att stänga av automatiskt skärmlås.
+
+Reservlösningens effekt är inte verifierad. Den testas på fysiska äldre enheter inom #4. Frågan om vad ett kort appbyte ska leda till är fortfarande öppen.
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
