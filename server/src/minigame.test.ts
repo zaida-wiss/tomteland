@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { charadeManuscript } from './charades.js'
 import { newGame, play, view } from './engine.js'
 
 function firstRound(players: string[]) {
@@ -138,4 +139,17 @@ it('ger bara den visande ett uppläsningsbart uppdrag och håller det borta frå
     expect(view(game, player, 1000).minigame?.speech).toEqual(['charad-gissa'])
   }
   expect(view(game, undefined, 1000).minigame).not.toHaveProperty('speech')
+})
+
+it('har ett manus för varje uppläsningsbart klipp, med uppdragets exakta text', () => {
+  const players = ['a', 'b', 'c']
+  const game = firstRound(players)
+  const manuscript = charadeManuscript()
+  const actor = view(game, 'a', 1000).minigame!
+  for (const id of [...actor.speech!, ...view(game, 'b', 1000).minigame!.speech!]) {
+    expect(manuscript[id]).toBeTruthy()
+  }
+  expect(manuscript[actor.speech![1]]).toBe(actor.prompt)
+  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(15)
+  for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng/i)
 })
