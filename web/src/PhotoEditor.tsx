@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
+import { holeFor, photoFrame, portraitBox } from './elfHole'
 
 const width = 240
-const height = 216
-// Bilden i nissens ansikte täcker 68 av 120 enheter av porträttets bredd.
-const faceShare = 68 / 120
 
 // Välj bild (på mobilen kan man också ta den med kameran) -> flytta, zooma och vrid direkt på nissens ansikte.
 export function PhotoEditor({ id, face, save, cancel }: {
   id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void
 }) {
+  const frame = photoFrame(holeFor(id))
+  // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
+  const height = Math.round(width * frame.height / frame.width)
+  const faceShare = frame.width / portraitBox.width
   const [source, setSource] = useState<HTMLImageElement>()
   const [preview, setPreview] = useState<string>()
   const [problem, setProblem] = useState('')

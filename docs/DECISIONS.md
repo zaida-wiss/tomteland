@@ -889,6 +889,6 @@ Godkänt av ägaren (muntligt): de 60 nissebilderna får skapas i förväg med e
 Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna är **nissar** (de 60), och det finns **en alv**, berättaren, som har berättarröst. Berättaren som alv och berättarrösten finns redan i tidigare beslut (”Berättaren är en alv som står utanför Tomtebyn”, ärende #73); inget nytt byggs av detta.
 
 ## 2026-12-19 – Inga tomteskägg: nissebilderna görs om
-Önskat av ägaren (muntligt): nissarna ska **inte ha tomteskägg**. De tre första testbilderna från Leonardo (två med långt vitt skägg, en flicka med hår) ska därför göras om. Gäller alla 60 nissar, både tjejer och killar.
+Önskat av ägaren (muntligt): nissarna ska **inte ha tomteskägg**, och det gäller även killarna. **Undantag:** de nuvarande skäggiga nissarna (de två testbilderna med långt vitt skägg) får finnas kvar. Alla **nya** bildtexter ska ange tjej eller kille, och killarna ska vara utan skägg.
 - Bildkrav för varje nisse: PNG med äkta genomskinlighet (bakgrunden och hålet), samma avlånga hål för ansiktet på alla, inget skägg, spetsig luva med pälskant, spetsiga öron, stil som på referensbilderna. Se `docs/design/NISSE_BILDKRAV.md`.
-- De första testbilderna ligger inte i repot (JPEG utan genomskinlighet, och villkoren för Leonardos gratisbilder är inte genomlästa av ägaren).
+- De nuvarande testbilderna ligger inte i repot (JPEG utan genomskinlighet, och villkoren för Leonardos gratisbilder är inte genomlästa av ägaren). Genomskinlig PNG krävs även för de skäggiga om de ska användas.
