@@ -131,3 +131,61 @@ it('en spelare som lämnar räknas inte längre och kan inte agera', async () =>
   phones[0].emit('next')
   await round
 })
+
+async function charade(tokens: string[]) {
+  await start()
+  const tv = connect()
+  const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
+  const phones = tokens.map(token => connect(token))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  const intro = view(tv, game => game.phase === 'intro')
+  tv.emit('start')
+  await intro
+  const ready = view(tv, game => game.done === phones.length)
+  for (const phone of phones) phone.emit('done')
+  await ready
+  const first = [tv, ...phones].map(client => view(client, game => game.phase === 'round-1'))
+  phones[0].emit('next')
+  return { tv, phones, id, first: await Promise.all(first) }
+}
+
+it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
+  const { tv, phones, first } = await charade([randomUUID(), randomUUID()])
+  expect(first[0].minigame).toMatchObject({ actor: 1 })
+  expect(first[1].minigame?.prompt).toBeTruthy()
+  expect(first[2].minigame).not.toHaveProperty('prompt')
+  const outcome = [tv, ...phones].map(client => view(client))
+  phones[0].emit('award', 'round-1', 2)
+  const results = await Promise.all(outcome)
+  for (const result of results) expect(result.minigame).toMatchObject({ winner: 2, finished: true })
+  expect(results[2].minigame?.balance).toBe(1)
+})
+
+it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdrag', async () => {
+  const tokens = [randomUUID(), randomUUID(), randomUUID()]
+  const { tv, phones, first, id } = await charade(tokens)
+  const paused = view(tv)
+  phones[0].close()
+  expect(await paused).toMatchObject({ paused: true })
+  const actor = connect(tokens[0])
+  const returned = view(actor)
+  actor.emit('join', id)
+  expect((await returned).minigame).not.toHaveProperty('prompt')
+  const resumed = view(actor, g => !g.paused)
+  actor.emit('resume')
+  phones[1].emit('resume')
+  expect((await resumed).minigame?.prompt).toBe(first[1].minigame?.prompt)
+})
+
+it('fortsätter en julcharad under appbyte och låter spelaren komma tillbaka direkt', async () => {
+  const tokens = [randomUUID(), randomUUID()]
+  const { tv, phones, id } = await charade(tokens)
+  await new Promise<void>(resolve => phones[1].emit('visibility', true, resolve))
+  const changed = view(tv)
+  phones[1].close()
+  expect(await changed).toMatchObject({ paused: false })
+  const guest = connect(tokens[1])
+  const returned = view(guest)
+  guest.emit('join', id)
+  expect((await returned).minigame).toMatchObject({ spectator: false, finished: false })
+})
