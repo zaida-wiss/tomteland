@@ -1,4 +1,9 @@
 let audio: AudioContext | undefined
+let muted = false
+
+// Ljud av/på (används på TV:n). Av betyder att inga pip spelas.
+export function setMuted(value: boolean) { muted = value }
+export function isMuted() { return muted }
 
 // Mobile browsers require the first resume to run in a tap handler.
 export function enableBell() {
@@ -12,6 +17,7 @@ export function enableBell() {
 
 // Short beep (pip) in the phone. Silently does nothing if sound is not unlocked.
 export function beep(frequencies: number[], seconds = 0.25) {
+  if (muted) return
   navigator.vibrate?.(frequencies.length > 1 ? [200, 80, 200] : 120)
   if (!audio || audio.state !== 'running') return
   const sound = audio.createOscillator()

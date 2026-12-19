@@ -1,4 +1,5 @@
-import { Preparation, enableBell } from './Preparation'
+import { Preparation } from './Preparation'
+import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -95,8 +96,20 @@ function HostControls({ players }: { players: number }) {
 function HostBar({ game }: { game: GameView }) {
   const host = (action: Parameters<ClientEvents['host']>[0]) => { if (socket.connected) socket.emit('host', action) }
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
+  const [sound, setSound] = useState(!isMuted())
+  // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
+  useEffect(() => {
+    const unlock = () => enableBell()
+    document.addEventListener('pointerdown', unlock, { once: true })
+    document.addEventListener('keydown', unlock, { once: true })
+    return () => { document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock) }
+  }, [])
   return (
     <div className="host-bar" role="group" aria-label="TV:ns val">
+      <button aria-pressed={sound} aria-label={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
+        onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
+        {sound ? '🔊' : '🔇'}
+      </button>
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet">▶ <span>Fortsätt</span></button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet">⏸ <span>Pausa</span></button>)}
