@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { assignProfiles, roster } from './profiles.js'
+import { assignProfiles, cleanName, validPhoto, roster } from './profiles.js'
 import type { Session } from './store.js'
 
 function session(members: string[]): Session {
@@ -29,4 +29,31 @@ it('har 30 olika tokiga nissenamn, ett för varje nisse', () => {
   const names = roster(full, new Map()).map(profile => profile.name)
   expect(new Set(names).size).toBe(30)
   for (const name of names) expect(name).toMatch(/nisse$/i)
+})
+
+it('rensar ett eget namn: trimmar, tar bort styrtecken och begränsar längden', () => {
+  expect(cleanName('  Pelle   Svanslös ')).toBe('Pelle Svanslös')
+  expect(cleanName('Kalle\u0000\n')).toBe('Kalle')
+  expect(cleanName('x'.repeat(40))).toBe('x'.repeat(20))
+  expect(cleanName('   ')).toBeUndefined()
+  expect(cleanName(42)).toBeUndefined()
+})
+
+it('godtar bara en liten jpeg-bild som data-adress', () => {
+  const ok = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
+  expect(validPhoto(ok)).toBe(true)
+  expect(validPhoto('data:image/png;base64,iVBOR')).toBe(false)
+  expect(validPhoto('data:image/jpeg;base64,<script>')).toBe(false)
+  expect(validPhoto('https://example.com/a.jpg')).toBe(false)
+  expect(validPhoto(ok + 'A'.repeat(100000))).toBe(false)
+  expect(validPhoto(5)).toBe(false)
+})
+
+it('visar bilden i listan bara när spelaren har lagt in en', () => {
+  const full = session(['a', 'b'])
+  full.profiles = assignProfiles(full)
+  full.profiles.a = { ...full.profiles.a, photo: 'data:image/jpeg;base64,AAAA' }
+  const [a, b] = roster(full, new Map())
+  expect(a.photo).toBe('data:image/jpeg;base64,AAAA')
+  expect(b).not.toHaveProperty('photo')
 })

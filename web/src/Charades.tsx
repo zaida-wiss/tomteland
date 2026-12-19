@@ -65,7 +65,7 @@ function useEndSound(round: MinigameView, phone: boolean) {
 }
 
 type Props = {
-  round: MinigameView, names?: string[], profiles?: ElfProfile[]
+  round: MinigameView, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
   award: (winner: number) => void, protest: () => void
 }
 
@@ -101,7 +101,7 @@ export function Charades({ round, names, profiles, award, protest }: Props) {
                       return (
                         <button key={seat} className="guesser" aria-label={nisse(seat) + ' gissade rätt'}
                           onClick={() => award(seat)}>
-                          {elf && <ElfPortrait id={elf.id} face={elf.face} />}
+                          {elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />}
                           <span>{nisse(seat)}</span>
                         </button>
                       )

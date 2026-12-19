@@ -1,16 +1,18 @@
 import type { ElfProfile, GameView, ClientEvents } from '@tomteland/shared'
+import { useEffect, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
+import { PhotoEditor } from './PhotoEditor'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
 
 function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => void }) {
   const name = elf.name
-  const portrait = elf.face ? 'exempelbild' : 'standardprofil'
+  const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
   return (
     <div className="elf">
       <div role="img" aria-label={name + ' med ' + portrait} className="elf-portrait">
-        <ElfPortrait id={elf.id} face={elf.face} />
+        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
       </div>
       <div className="elf-info">
         <strong>
@@ -26,8 +28,10 @@ function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => 
   )
 }
 
-export function Profiles({ shared, profiles, game, choose, remove }: {
+export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto }: {
   remove?: (seat: number) => void
+  rename?: ClientEvents['nickname']
+  setPhoto?: ClientEvents['photo']
   shared: boolean
   profiles: ElfProfile[]
   game: GameView
@@ -54,12 +58,39 @@ export function Profiles({ shared, profiles, game, choose, remove }: {
       <Profile elf={mine} />
       {lobby && (
         <>
-          <p>Din nisse syns på TV:n. Exempelbilden är fiktiv.</p>
-          <button onClick={() => choose(mine.face ? 'standard' : 'smile')}>
-            {mine.face ? 'Använd standardprofil' : 'Prova exempelbild'}
-          </button>
+          <NameField name={mine.name} rename={rename} />
+          <PhotoControls photo={mine.photo} setPhoto={setPhoto} />
+          {!mine.photo && (
+            <button onClick={() => choose(mine.face ? 'standard' : 'smile')}>
+              {mine.face ? 'Använd standardprofil' : 'Prova exempelbild'}
+            </button>
+          )}
         </>
       )}
+    </div>
+  )
+}
+
+function NameField({ name, rename }: { name: string, rename?: (name: string) => void }) {
+  const [text, setText] = useState(name)
+  useEffect(() => setText(name), [name])
+  const commit = () => { if (text.trim() && text !== name) rename?.(text) }
+  return (
+    <div className="name-field">
+      <input value={text} maxLength={20} aria-label="Ditt nissenamn" onChange={event => setText(event.target.value)}
+        onBlur={commit} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
+      <button aria-label="Slumpa nytt nissenamn" onClick={() => rename?.('')}>🎲</button>
+    </div>
+  )
+}
+
+function PhotoControls({ photo, setPhoto }: { photo?: string, setPhoto?: (photo: string | null) => void }) {
+  const [editing, setEditing] = useState(false)
+  if (editing) return <PhotoEditor cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
+  return (
+    <div className="photo-controls">
+      <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>
+      {photo && <button onClick={() => setPhoto?.(null)} aria-label="Ta bort egen bild">🗑</button>}
     </div>
   )
 }

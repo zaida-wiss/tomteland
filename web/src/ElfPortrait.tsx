@@ -15,7 +15,7 @@ const wardrobe = [
   [pine,red], [gold,night], [night,snow], [snow,wood], [red,pine]
 ]
 
-export function ElfPortrait({ id, face }: { id: string, face?: 'smile' }) {
+export function ElfPortrait({ id, face, photo }: { id: string, face?: 'smile', photo?: string }) {
   const uid = useId()
   const n = Number(id.slice(1))
   const [cap, trim] = wardrobe[n - 1] ?? wardrobe[0]
@@ -57,6 +57,12 @@ export function ElfPortrait({ id, face }: { id: string, face?: 'smile' }) {
       ))}
       <ellipse cx="60" cy="72" rx="36" ry="32" fill={glow('skin')}/>
       <path d="M24 72Q23 40 60 43Q98 43 96 73Q83 68 78 54Q72 64 48 62L53 56Q33 67 24 72" fill={hair} transform={mirror}/>
+      {photo ? (
+        <g>
+          <clipPath id={uid+'photo'}><ellipse cx="60" cy="72" rx="34" ry="30"/></clipPath>
+          <image href={photo} x="26" y="42" width="68" height="61" preserveAspectRatio="xMidYMid slice" clipPath={glow('photo')}/>
+        </g>
+      ) : <>
       {[43,77].map(x => (
         <g key={x}>
           <circle cx={x < 60 ? 36 : 84} cy="84" r="7" fill="#ce443b" opacity=".34"/>
@@ -68,6 +74,7 @@ export function ElfPortrait({ id, face }: { id: string, face?: 'smile' }) {
       <path d={face ? 'M48 89Q60 108 72 89Z' : 'M53 91Q60 97 67 91'} fill={face ? '#832035' : 'none'} stroke="#6c2c26" strokeWidth="2.4" strokeLinecap="round"/>
       <ellipse cx="60" cy="84" rx="7" ry="5" fill="#cc6949"/>
       <ellipse cx="58" cy="82" rx="3" ry="1.4" fill="#ffc297"/>
+      </>}
       <g transform={mirror}>
         <path d="M22 51Q36 -10 85 10Q98 16 104 36L83 25Q93 32 98 52Z" fill={glow('cap')}/>
         <path d="M38 31Q56 8 79 15" stroke="#fff1bc" opacity=".25" strokeWidth="5" strokeLinecap="round" fill="none"/>
