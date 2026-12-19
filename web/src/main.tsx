@@ -1,3 +1,4 @@
+import { Preparation, enableBell } from './Preparation'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
@@ -90,6 +91,7 @@ function HostControls({ players }: { players: number }) {
 }
 
 function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
+  if (event === 'done') enableBell()
   if (socket.connected) socket.emit(event)
 }
 
@@ -114,8 +116,11 @@ function Game({ game, players }: { game: GameView, players: number }) {
         </div>
       ) : (
         <>
-          <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>
-          {me && game.phase !== 'final' && (
+          {game.preparation && <Preparation game={game} choose={action => {
+            if (socket.connected) socket.emit(action, game.phase)
+          }} />}
+          {!game.preparation && <p data-testid="ready"  aria-live="polite">{game.done} av {game.players} klara</p>}
+          {!game.preparation && me && game.phase !== 'final' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>

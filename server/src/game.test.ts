@@ -20,7 +20,7 @@ async function start() {
   await nodeOnce(server.http, 'listening')
 }
 
-function connect(token = randomUUID()) {
+function connect(token: string = randomUUID()) {
   const { port } = server.http.address() as AddressInfo
   const socket = io('http://127.0.0.1:' + port, { auth: { token }, reconnection: false })
   clients.push(socket)

@@ -17,7 +17,7 @@ export function assignProfiles(session: Session) {
 }
 
 export function roster(session: Session, online: ReadonlyMap<string, unknown>, only?: string): ElfProfile[] {
-  const game: (Session['game'] & { coins?: Record<string, number> }) | undefined = session.game
+  const game = session.game
   return Object.entries(session.profiles ?? {})
     .filter(([member]) => !only || only === member)
     .map(([member, profile]) => ({
