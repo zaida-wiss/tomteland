@@ -198,7 +198,7 @@ it('servern avslutar en julcharad även utan spelarkommandon', async () => {
   let now = Date.now()
   const { tv } = await charade([randomUUID(), randomUUID()], () => now)
   const result = view(tv)
-  now += 130000
+  now += 133000
   expect((await result).minigame).toMatchObject({ finished: true, remaining: 0 })
 })
 

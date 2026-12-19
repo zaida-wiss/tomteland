@@ -18,6 +18,8 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   await phones[1].getByRole('button', { name: 'Nästa' }).click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
+  for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
+  await expect(prompt).toHaveCount(0)
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
