@@ -862,3 +862,33 @@ Godkänt av ägaren (muntligt): (1) efter merge till `dev` tas grenen bort; (2) 
 
 ## 2026-12-19 – Grenen stage ligger före dev
 Önskat av ägaren (muntligt, med svaret ”före dev”): en gren `stage` skapas och ligger före `dev`. Ägaren bekräftade flödet: features går in i `stage`, `stage` mergas till `dev`, och `dev` mergas till `main`. Beslut, byggt: funktionsgrenar mergas via PR till `stage`. När `stage` är grön och samlar färdigt arbete mergas `stage` till `dev` via en PR, och `dev` är det enda som publiceras på Vercel och Render. `stage` publiceras inte (`vercel.json`). CI (`verify.yml`) körs på PR till och push på `stage`, `dev` och `main`. Syftet är färre publiceringar mot Vercels gräns (se föregående beslut). Detta ersätter ”mergas till `dev`” i tidigare beslut om grenar; ”provspel i dev” gäller oförändrat. Att bekräfta: om en PR till `dev` ska kräva att den kommer från `stage`.
+
+## 2026-12-19 – 60 unika nissar (30 tjejer, 30 killar), byggda i lager
+Önskat av ägaren (muntligt): (1) det ska finnas **60 unika spelarnissar, 30 tjejer och 30 killar**, så att spelaren kan välja om den spelar som tjej eller kille; (2) nissarna ska tänkas i **flera lager, även i bilderna** (till exempel kropp, kläder, ansiktsfoto, luva), inte som en enda bild; (3) alla 60 nissar ska **stämma överens med stilen på bilderna**, den nya mer verklighetstrogna teckningen i `docs/design/referens/startsida-tv.png` och `lobby-tv-nissar.png` (samma ansiktsform, spetsiga öron, luva med pälskant, kläder med mönster som matchar luvan); (4) spelarens foto ska kunna sticka ut **nedanför tomtens hakkant**, men **luvan ligger alltid överst**: fotot kan aldrig hamna ovanpå luvan.
+- Detta ersätter 30 nissar i `docs/design/CHARACTERS.md` och de tolv i beslutet 2026-12-16. Specen och ordlistan ska uppdateras i det ärende som skapas.
+- Beslut (ägaren, muntligt): nissen **slumpas**, utan dubbletter inom spelsessionen. Spelaren behöver **inte** fylla i om den är tjej eller kille: nissen slumpas som standard bland alla 60. Därefter kan spelaren slumpa fram en ny, antingen en tjej eller en kille (frivilligt). Att välja en bestämd av de 60 är inte med nu.
+- Beslut (ägaren, muntligt): fotot ligger **över** halsduk och krage, så hakan får sticka ut lite över kragen. Lagerordning underifrån: kropp och kläder (med halsduk/krage), ansiktsfoto, luva överst.
+- Beslut (ägaren, muntligt): fotot får **inte vara bredare än att det ryms mellan öronen**. Bredden begränsas alltså av avståndet mellan nissens öron, medan fotot får sticka ut nedåt över kragen.
+- Fråga kvar till ägaren: vem som tecknar de 60 (hör ihop med #85, målade tillgångar).
+- Inga teknikval låses av detta beslut.
+
+## 2026-12-19 – Ansiktet anpassas till ett hål i nissen (ersätter lagerbeslutet)
+Önskat av ägaren (muntligt): man struntar i lagren. Varje nisse är **en färdig bild med ett hål för ansiktet**, och spelarens foto anpassas till det hålet. Hålet får gärna vara **avlångt** (oval) så att ansiktet ryms bra.
+- Detta ersätter lagerordningen, kravet att fotot får sticka ut över kragen och kravet att luvan ritas över fotot i beslutet ovan ("60 unika nissar"). Det som gäller kvar: 60 unika nissar (30 tjejer, 30 killar), slump som standard med frivillig omslumpning av tjej eller kille, och att nissarna följer stilen i referensbilderna.
+- Följd: fotot syns bara genom hålet, så det kan aldrig hamna över luva, öron eller krage och är aldrig bredare än hålet. Varje nisse behöver en definierad hålform och ett läge för hålet.
+- Förslag, inte beslut (frågor till ägaren): om bilderna på nissarna får skapas i förväg med en AI-bildtjänst. Beslutet 2026-12-16 "Nissebilder utan AI i spelläget" gäller bara under själva spelsessionen; att skapa tillgångarna i förväg är inte uttryckligen beslutat. Inga teknikval låses av detta beslut.
+
+## 2026-12-19 – Nissebilderna skapas i förväg med en gratis AI-bildtjänst (test med en nisse)
+Godkänt av ägaren (muntligt): de 60 nissebilderna får skapas i förväg med en AI-bildtjänst, men tjänsten måste vara **gratis**. Vi börjar med **en** nisse som test (stil, spetsiga öron, luva, hål för ansiktet). Beslutet 2026-12-16 ”Nissebilder utan AI i spelläget” gäller oförändrat: ingen AI under själva spelsessionen.
+- Krav på tjänsten: gratis (inga betalningar), genomskinlig bakgrund eller möjlighet att göra ett genomskinligt hål, och rätt att använda bilderna i spelet.
+- Aldrig något verkligt foto till en AI-tjänst: bara fiktiva nissar. Repot är offentligt.
+- Kontrollerat 2026-12-19 (sökning, inte provkörning): Leonardo.ai – gratis 150 tokens per dag, kommersiell användning tillåten även på gratisplanen enligt deras hjälpsida, men Leonardo äger gratisbilderna och de är offentliga. Scenario – gratis 50 krediter per dag, men gratisbilder får inte användas kommersiellt. Ludo.ai – kvot och villkor oklara. Ideogram och Pincel – uppgifter om kommersiell användning bara från tredje part.
+- Nästa steg: ägaren gör ett gratiskonto och provar en nisse; resultatet avgör om vi går vidare med alla 60. Villkoren kontrolleras i tjänstens egna villkor innan bilderna läggs i repot.
+
+## 2026-12-19 – Nissar för spelarna, en alv som berättare
+Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna är **nissar** (de 60), och det finns **en alv**, berättaren, som har berättarröst. Berättaren som alv och berättarrösten finns redan i tidigare beslut (”Berättaren är en alv som står utanför Tomtebyn”, ärende #73); inget nytt byggs av detta.
+
+## 2026-12-19 – Inga tomteskägg: nissebilderna görs om
+Önskat av ägaren (muntligt): nissarna ska **inte ha tomteskägg**, och det gäller även killarna. **Undantag:** de nuvarande skäggiga nissarna (de två testbilderna med långt vitt skägg) får finnas kvar. Alla **nya** bildtexter ska ange tjej eller kille, och killarna ska vara utan skägg.
+- Bildkrav för varje nisse: PNG med äkta genomskinlighet (bakgrunden och hålet), samma avlånga hål för ansiktet på alla, inget skägg, spetsig luva med pälskant, spetsiga öron, stil som på referensbilderna. Se `docs/design/NISSE_BILDKRAV.md`.
+- De nuvarande testbilderna ligger inte i repot (JPEG utan genomskinlighet, och villkoren för Leonardos gratisbilder är inte genomlästa av ägaren). Genomskinlig PNG krävs även för de skäggiga om de ska användas.
