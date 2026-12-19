@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
-import type { ClientEvents, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
+import type { ClientEvents, ElfProfile, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
 import { Profiles } from './Profiles'
@@ -114,7 +114,7 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
-function Game({ game, players }: { game: GameView, players: number }) {
+function Game({ game, players, profiles }: { game: GameView, players: number, profiles: ElfProfile[] }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -160,9 +160,9 @@ function Game({ game, players }: { game: GameView, players: number }) {
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.minigame && <Charades round={game.minigame} names={game.names} award={winner => {
-            if (socket.connected) socket.emit('award', game.phase, winner)
-          }} />}
+          {game.minigame && <Charades round={game.minigame} names={game.names} profiles={profiles}
+            award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
+            protest={() => { if (socket.connected) socket.emit('protest', game.phase) }} />}
           {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}
           {!playing && !game.preparation && me && game.phase !== 'final' && (
             <div className="actions">
@@ -324,7 +324,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} />}
+              {game && <Game game={game} players={state.players} profiles={profiles} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

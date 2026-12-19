@@ -34,8 +34,10 @@ it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en
   expect(play(game, { ...award, player: 'c' }, context)).toBeUndefined()
   expect(play(game, { ...award, phase: 'round-2' }, context)).toBeUndefined()
   for (const winner of [1, 0, 4, 2.5]) expect(play(game, { ...award, winner }, context)).toBeUndefined()
-  const result = play(game, award, context)!
-  expect(result).toBeDefined()
+  const picked = play(game, award, context)!
+  expect(view(picked).minigame).toMatchObject({ finished: false, pick: 2 })
+  expect(view(picked, 'b').minigame?.balance).toBe(0)
+  const result = play(picked, { type: 'timeout' }, { now: 2100 + 10000, online })!
   expect(view(result).minigame).toMatchObject({ finished: true, winner: 2, reward: 1 })
   expect(view(result, 'b').minigame?.balance).toBe(1)
   expect(view(result, 'a').minigame?.balance).toBe(0)
@@ -56,13 +58,50 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   expect(view(resumed, 'c', 90500).minigame).toMatchObject({ spectator: true, countdown: 500, reading: 10000, remaining: 120000 })
   const award = { type: 'award', phase: resumed.phase, player: 'a', winner: 3 } as const
   expect(play(resumed, award, { now: 90500, online })).toBeUndefined()
-  expect(play(resumed, { ...award, winner: 2 }, context)?.coins).toEqual({ b: 1 })
+  const picked = play(resumed, { ...award, winner: 2 }, context)!
+  expect(play(picked, { type: 'timeout' }, { now: 100500, online: ['a', 'b'] })?.coins).toEqual({ b: 1 })
+})
+
+const picked = () => {
+  const online = ['a', 'b', 'c']
+  const game = firstRound(online)
+  const context = { now: 20000, online }
+  const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
+  return { online, game, context, award, picked: play(game, award, context)! }
+}
+
+it('medspelare kan protestera inom 10 sekunder och då väljer den som visade igen, med slutgiltigt val', () => {
+  const { online, picked: p, award } = picked()
+  const protest = { type: 'protest', phase: p.phase } as const
+  expect(view(p, 'c', 20000).minigame).toMatchObject({ pick: 2, protest: true, pickRemaining: 10000 })
+  expect(view(p, 'a', 20000).minigame).not.toHaveProperty('protest')
+  expect(view(p, undefined, 20000).minigame).not.toHaveProperty('protest')
+  expect(play(p, { ...protest, player: 'a' }, { now: 21000, online })).toBeUndefined()
+  expect(play(p, { ...protest, player: 'c' }, { now: 30000, online })).toBeUndefined()
+  const back = play(p, { ...protest, player: 'c' }, { now: 25000, online })!
+  expect(view(back, 'a', 25000).minigame).toMatchObject({ finished: false, choosing: true })
+  expect(view(back, 'a', 25000).minigame).not.toHaveProperty('pick')
+  expect(view(back, 'c', 25000).minigame).not.toHaveProperty('protest')
+  expect(play(back, { ...protest, player: 'b' }, { now: 25000, online })).toBeUndefined()
+  const second = play(back, { ...award, winner: 3 }, { now: 26000, online })!
+  expect(view(second).minigame).toMatchObject({ finished: true, winner: 3 })
+  expect(second.coins).toEqual({ c: 1 })
+})
+
+it('efter timern får den som visade tid att välja innan spelet går vidare och utan val får ingen pris', () => {
+  const { online, game, award } = picked()
+  expect(play(game, { type: 'timeout' }, { now: 1000 + 133000, online })).toBeUndefined()
+  const late = { now: 1000 + 133000 + 5000, online }
+  expect(view(game, 'a', late.now).minigame).toMatchObject({ choosing: true, remaining: 0 })
+  expect(play(game, award, late)).toBeDefined()
+  expect(play(game, { type: 'timeout' }, { now: 1000 + 133000 + 20000, online })?.minigame?.winner).toBeUndefined()
+  expect(play(game, award, { now: 1000 + 133000 + 20000, online })).toBeUndefined()
 })
 
 it('stänger charaden utan pris vid tidsgränsen, även om resultat och timer kommer samtidigt', () => {
   const online = ['a', 'b']
   const game = firstRound(online)
-  const context = { now: 134000, online }
+  const context = { now: 149000, online }
   const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
   expect(play(game, award, context)).toBeUndefined()
   expect(play(game, { type: 'timeout' }, { ...context, now: 45999 })).toBeUndefined()
@@ -108,7 +147,7 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
       const prompt = view(game, actor, 1000).minigame?.prompt
       expect(prompt).toBeTruthy()
       prompts.add(prompt!)
-      game = play(game, { type: 'timeout' }, { ...context, now: 134000 })!
+      game = play(game, { type: 'timeout' }, { ...context, now: 149000 })!
     }
   }
   expect(prompts.size).toBe(15)
@@ -118,7 +157,7 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
   const online = ['a', 'b', 'c']
   let game = firstRound(online)
   for (const turn of [2,3]) {
-    const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 134000 }
+    const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 149000 }
     game = play(game, { type: 'timeout' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
@@ -167,4 +206,16 @@ it('räknar ner 3, 2, 1 före läsningen; klienten visar uppdraget först efter 
   expect(at(13000)).toMatchObject({ countdown: 0, reading: 0, remaining: 120000 })
   expect(at(43000)).toMatchObject({ reading: 0, remaining: 90000 })
   expect(at(133000)).toMatchObject({ countdown: 0, reading: 0, remaining: 0 })
+})
+
+it('fryser protesttiden vid paus och fortsätter med resten efter omstart', () => {
+  const { online, picked: p } = picked()
+  const paused = play(p, { type: 'pause', player: 'b' }, { now: 24000, online })!
+  expect(view(paused, 'c', 90000).minigame).toMatchObject({ pick: 2, pickRemaining: 6000 })
+  const context = { now: 90000, online }
+  const vote = play(paused, { type: 'resume', player: 'a' }, context)!
+  const resumed = play(vote, { type: 'resume', player: 'b' }, context)!
+  expect(view(resumed, 'c', 93000).minigame).toMatchObject({ pick: 2, pickRemaining: 3000, protest: true })
+  expect(play(resumed, { type: 'timeout' }, { now: 95999, online })).toBeUndefined()
+  expect(play(resumed, { type: 'timeout' }, { now: 96000, online })?.coins).toEqual({ b: 1 })
 })

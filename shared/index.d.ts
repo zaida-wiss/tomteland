@@ -7,6 +7,10 @@ export interface MinigameView {
   reading: number
   remaining: number
   finished: boolean
+  choosing?: boolean
+  pick?: number
+  pickRemaining?: number
+  protest?: boolean
   winner?: number
   reward: number
   balance?: number
@@ -57,6 +61,7 @@ export interface ServerEvents {
 export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
   award: (phase: Phase, winner: number) => void
+  protest: (phase: Phase) => void
   portrait: (value: 'smile' | 'standard') => void
   create: () => void
   join: (id: string) => void

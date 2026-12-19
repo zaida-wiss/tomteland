@@ -1,7 +1,7 @@
 import { presentation } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { syncCharade, award, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -25,6 +25,7 @@ export type Command =
   | { type: 'ready' | 'override', phase: Phase, player: string }
   | { type: 'timeout' }
   | { type: 'award', phase: Phase, player: string, winner: number }
+  | { type: 'protest', phase: Phase, player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number }
 
@@ -66,9 +67,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     return { ...newGame(), phase: 'intro', players, mystery }
   }
   if (command.type === 'timeout') {
-    const round = game.minigame
-    if (!context || !round || round.finished || game.paused || round.deadline > context.now) return
-    return { ...game, minigame: { ...round, finished: true } }
+    return context && timeout(game, context)
   }
   if (command.type === 'host') return hostAction(game, command)
   const { player } = command
@@ -86,6 +85,10 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'award') {
     if (!context || game.paused || command.phase !== game.phase) return
     return award(game, player, command.winner, context)
+  }
+  if (command.type === 'protest') {
+    if (!context || game.paused || command.phase !== game.phase) return
+    return protest(game, player, context)
   }
   if (game.paused || (game.minigame && !game.minigame.finished)) return
   if (command.type === 'ready') {
