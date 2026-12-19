@@ -15,6 +15,15 @@ Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ären
 ## Buggar och saker att fixa
 Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.
 
+## Automatiska etiketter i repot
+`.github/workflows/status-labels.yml` håller statusetiketten i takt med verkligheten (ett ärende får en statusetikett åt gången):
+- Nytt eller återöppnat ärende → `status: backlog`.
+- Stängt ärende → alla statusetiketter och `upptagen` tas bort (done).
+- PR mergad till `stage` (eller `dev`/`main`) som skriver `Closes #N` (eller `Klart #N`) i titel eller beskrivning → ärendet stängs med kommentaren ”Klart i PR #N” och blir done. Nämner PR:en bara `#N` utan det ordet (en del av ett större ärende) stängs det inte.
+- Öppen PR som nämner ärendet (`#N` eller gren `feature/N-...`) → `status: PR`.
+- Verify-körning på PR:en fallerar → `status: fail`; grön → tillbaka till `status: PR`.
+Att flytta in ett ärende i `in progress` eller `blockers` görs fortfarande av agenten när den tar ärendet (se `AGENTS.md`). Korten på tavlan flyttas bara av tavlans egna regler nedan.
+
 ## Automatiska regler att lägga in på tavlan (ägaren, en gång)
 Tavlans **Workflows** (⋯ → Workflows) kan flytta kort av sig själva. Rekommenderat:
 1. *Item closed* → sätt Status = `done`.
@@ -37,7 +46,7 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #84 Mobilens utseende | #81, #82 |
 
 ## Rekommenderad ordning
-1. #90 Frånvarande nisse stoppar spelet (fel, i PR).
+1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
 2. #81 → #82 → #83 och #84 (design, bygger på varandra).
 3. #1 (ägaren: tavlans regler) → #5 → #6.
 4. Spelinnehåll som inte hänger ihop och kan tas parallellt: #11, #12, #13, #16, #17, #15.
