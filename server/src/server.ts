@@ -195,7 +195,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!profile || (session.game && session.game.phase !== 'lobby')) return
       if (face !== 'smile' && face !== 'standard') return
       if (face === (profile.face ?? 'standard')) return
-      const updatedProfile = face === 'smile' ? { ...profile, face } : { id: profile.id, seat: profile.seat }
+      const updatedProfile = face === 'smile' ? { ...profile, face } : { id: profile.id, seat: profile.seat, name: profile.name }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
       const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
       await db.save(updated)

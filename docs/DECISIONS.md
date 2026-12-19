@@ -700,3 +700,16 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 
 ## 2026-12-19 – Röstlösning: Piper med KBLabs svenska NST-röst
 Ägaren krävde kommersiellt bruk och gratis. Piper med rösten `sv_SE-nst-medium` (KBLab) valdes som förslag och byggs i #52. Licensen är kontrollerad mot källorna: NST-datan är CC Zero (Språkbanken), modellkortet anger CC0 och KBLabs modell anger `cc0-1.0`, vilket tillåter kommersiellt bruk. Skriptet körs lokalt hos ägaren (`npm run voice`, se `scripts/README.md`). Rösten är inte provlyssnad, och om den blir busig och tokig nog genom högre tonläge och annat tempo återstår att prova.
+
+## 2026-12-19 – Spelnamn, bild i ansiktet och val av vinnare med bild
+Godkänt av ägaren (muntligt, via röstsamtal):
+- Spelaren kan skriva in ett spelnamn.
+- Spelaren kan lägga in en bild som passar i nissens ansikte, placera den själv och tillåta kameraåtkomst. Bilden är frivillig.
+- Saknas bild används en standardbild. Saknas namn lottas ett påhittat, tokigt nissenamn fram (till exempel Pepparkaksprutt). Nissenamnen är unika inom spelet och är aldrig bara "Nisse" med nummer.
+- Vid val av vinnare, till exempel i charader, trycker man på bilden på den som klarade det först, i stället för på en knapp med nummer.
+- Bilderna ligger bara tillfälligt hos servern under spelomgången, visas bara för spelarna i samma spel och tas bort när spelet slutar eller sessionen löper ut. De sparas aldrig permanent. Det följer ”Frivilligt foto och radering” (2026-12-18).
+- Inga riktiga spelarfoton får läggas i det publika repot.
+
+Öppet: bildens storlek och beskärning, hur placeringen i ansiktet går till på mobilen, och om spelnamn får vara fritt eller filtreras för olämpliga ord.
+
+Status: tokiga namn tilldelas nu på servern (#56). Visning i appen, namnfält, bild och val av vinnare med bild återstår.

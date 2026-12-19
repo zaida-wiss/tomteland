@@ -123,7 +123,7 @@ it('fyra unika nissar på TV, en egen nisse per mobil även efter serveromstart'
     const [mine] = await once(phone.emit('join', id), 'roster')
     expect(mine).toEqual([{
       id: expect.stringMatching(/^N(0[1-9]|[12][0-9]|30)$/),
-      seat: elves.length + 1, coins: 0, status: 'online'
+      seat: elves.length + 1, name: expect.stringMatching(/^(?!Nisse \d*$).+/), coins: 0, status: 'online'
     }])
     elves.push((mine as unknown[])[0])
     expect(await updated).toEqual([elves])
