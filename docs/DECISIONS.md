@@ -892,3 +892,18 @@ Bekräftat av ägaren (muntligt, svar på fråga om de 60 figurerna): spelarna �
 Önskat av ägaren (muntligt): nissarna ska **inte ha tomteskägg**, och det gäller även killarna. **Undantag:** de nuvarande skäggiga nissarna (de två testbilderna med långt vitt skägg) får finnas kvar. Alla **nya** bildtexter ska ange tjej eller kille, och killarna ska vara utan skägg.
 - Bildkrav för varje nisse: PNG med äkta genomskinlighet (bakgrunden och hålet), samma avlånga hål för ansiktet på alla, inget skägg, spetsig luva med pälskant, spetsiga öron, stil som på referensbilderna. Se `docs/design/NISSE_BILDKRAV.md`.
 - De nuvarande testbilderna ligger inte i repot (JPEG utan genomskinlighet, och villkoren för Leonardos gratisbilder är inte genomlästa av ägaren). Genomskinlig PNG krävs även för de skäggiga om de ska användas.
+
+## 2026-12-19 – 32 unika nissar, helkropp och ansiktszoom
+- Godkänt (ägaren): Det ska finnas 32 unika nissebilder (ersätter målet 60). 20 finns nu (N01–N20) och ersätter alla tidigare platshållarnissar; 12 återstår.
+- Godkänt: Bilderna lagras som helkroppsbilder och spelet visar dem ofta i helkropp (till exempel lobbyn). I TV-marginalen under spelet zoomas alla nissar in på ansiktet: från axlarna upp till luvan.
+- Godkänt: Inga dubletter; slumpen delar ut varje nisse högst en gång per spel.
+
+## 2026-12-19 – Fyra berättar-alvar, nissarna är unisex
+Godkänt av ägaren (muntligt):
+- Det finns 4 alvar som berättare: 2 kvinnliga och 2 manliga. Spelet slumpar fram en alv som berättare. Kvinnliga alvar har kvinnlig röst, manliga manlig. Alla har en ganska ljus stämma.
+- Rösten ska tala långsamt och tydligt. Den nuvarande rösten är för ond och svår att uppfatta, så det höjda, busiga tonläget tas bort. Tempo, tonläge och licens för varje röst provas och kontrolleras före användning (se #52 och rösten Piper/KBLab).
+- Nissarna är unisex. Ingen nisse är tjej eller kille och spelaren behöver inte ange kön. Spelaren kan slumpa fram en ny nisse (utan val av kön). Detta ersätter det tidigare förslaget att slumpa fram tjej eller kille, och de 12 återstående nissarna (mål 32) behöver inte delas efter kön.
+
+## 2026-12-19 – Bakgrundsbilder per miljö (förslag för rundornas platser)
+- Beslut (ägaren levererade bilderna): sex miljöbilder i samma stil (byn, biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan) används som bakgrund på TV och mobil. WebP, se `docs/design/BAKGRUNDER.md`.
+- Förslag, inte beslut: vilken miljö som hör till vilken runda. Nu är det en platshållare (`web/src/scenes.ts`) tills mysteriets platser är definierade.

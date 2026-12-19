@@ -22,12 +22,12 @@ it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nu
   }
 })
 
-it('har 30 olika tokiga nissenamn, ett för varje nisse', () => {
-  const members = Array.from({ length: 30 }, (_, i) => 'm' + i)
+it('har 20 olika tokiga nissenamn, ett för varje nisse', () => {
+  const members = Array.from({ length: 20 }, (_, i) => 'm' + i)
   const full = session(members)
   full.profiles = assignProfiles(full)
   const names = roster(full, new Map()).map(profile => profile.name)
-  expect(new Set(names).size).toBe(30)
+  expect(new Set(names).size).toBe(20)
   for (const name of names) expect(name).toMatch(/^[^-]+-Nisse$/)
 })
 

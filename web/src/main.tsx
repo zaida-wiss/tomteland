@@ -3,6 +3,7 @@ import { Narrator } from './Narrator'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
+import { sceneFor } from './scenes'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
@@ -228,6 +229,10 @@ function App() {
   const [sleepy, setSleepy] = useState(false)
 
   useEffect(() => keepAwake(playing, setSleepy), [playing])
+
+  // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
+  const scene = sceneFor(game?.phase)
+  useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
     const reportVisibility = () => {
