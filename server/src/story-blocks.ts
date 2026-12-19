@@ -31,11 +31,12 @@ export type Pack = {
 export type Catalogue = { intro: string, packs: Pack[] }
 
 // Development content only. Authored, reviewed story packages follow in #11.
-const events: Event[] = ['murder', 'disappearance', 'theft', 'kidnapping']
+const familyEvents: Event[] = ['disappearance', 'theft']
+const events: Event[] = [...familyEvents, 'murder', 'kidnapping']
 const tones: Tone[] = ['family', 'traditional', 'playful']
 export const sampleCatalogue: Catalogue = {
   intro: 'julbestyr',
-  packs: tones.flatMap(tone => events.map<Pack>(event => ({
+  packs: tones.flatMap(tone => (tone === 'family' ? familyEvents : events).map<Pack>(event => ({
     id: tone + '-' + event, tone, event,
     clues: [
       { id: 'mummel', round: 1, kind: 'rumour', field: 'place', audience: 'shared' },

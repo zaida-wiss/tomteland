@@ -20,3 +20,8 @@ Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmomen
 ## Testgränser för #9
 - Serverns `play(game, command)` skapar ett privat mysterium när TV:n startar. `view(game, player?)` ska hålla lösningen borta från samtliga klienter. De testerna täcker spelregler och vyer, inte transporten.
 - `createMystery(catalogue, config)` tar emot innehåll, jargong och spelarprofiler och ger ett godkänt mysterium eller en underkänd kontroll. Testa kompatibilitet, variation, ledtrådsvägar och byborelationer med fiktiva data. Ingen verklig lösning finns i repot.
+
+## Provkatalog och avgränsning
+I `server/src/story-blocks.ts` beskriver varje paket en grupp kompatibla alternativ som går att kombinera fritt inom paketet. Nya villkor kan uttryckas genom separata paket. Provmaterialet begränsar den barnvänliga jargongen till försvinnande och stöld och ger färre motivalternativ. Detta är testvärden i väntan på det redaktionella urvalet i #11.
+
+Spelstart sparar valda block, relationer, ledtrådar och lösning i sessionsdokumentet. Individuella mallar ger alla samma antal observationer. En profil kan ange ett block-ID som antydan, aldrig råa quizsvar. Saknas en match mellan minst två olika spelare väljs ett neutralt sidoblock. Den första kontrollen i `mystery-validation.ts` gäller direkta fakta om oberoende alternativ. Rykten saknar bevisvärde. Före runda fem måste minst ett val fortfarande vara öppet även om alla delar information. Gemensamma fakta måste därefter räcka för att bestämma alla val. Den bredare Validator-uppgiften #10 omfattar även framtida innehåll och alternativa utfall.

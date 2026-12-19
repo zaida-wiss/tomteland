@@ -128,3 +128,8 @@ it('ersätter en ensam personlighetsantydning med ett neutralt block och sparar 
   }, () => 0)
   expect(shared).toMatchObject({ ok: true, mystery: { side: hint } })
 })
+
+it('provkatalogen håller familjeläget till försvinnande och stöld', () => {
+  const events = sampleCatalogue.packs.filter(p => p.tone === 'family').map(p => p.event)
+  expect(new Set(events)).toEqual(new Set(['disappearance', 'theft']))
+})
