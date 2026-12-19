@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
-import type { ClientEvents, GameView, Phase, ServerEvents } from '@tomteland/shared'
+import type { ClientEvents, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
 import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
@@ -70,7 +70,24 @@ const PHASES: Record<Phase, string> = {
   'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
 }
 
-function send(event: 'start' | 'done' | 'next' | 'pause' | 'resume' | 'leave') {
+const tones: Record<Tone, string> = { family: 'Barnvänligt', traditional: 'Traditionellt', playful: 'Busigt' }
+
+function HostControls({ players }: { players: number }) {
+  const [tone, setTone] = useState<Tone>('traditional')
+  return (
+    <div className="game">
+      <label>Jargong
+        <select value={tone} onChange={event => setTone(event.target.value as Tone)}>
+          {Object.entries(tones).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      <button disabled={players < 2 || players > 4}
+        onClick={() => { if (socket.connected) socket.emit('start', tone) }}>Starta spelet</button>
+    </div>
+  )
+}
+
+function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
@@ -78,13 +95,14 @@ function Game({ game, players }: { game: GameView, players: number }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <button disabled={players < 2 || players > 4} onClick={() => send('start')}>Starta spelet</button>
+      <HostControls players={players} />
     ) : <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
   }
   if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
   const everyone = game.done >= game.players
   return (
     <div className="game">
+      {game.tone && <small>{tones[game.tone]}</small>}
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {game.paused ? (
         <div role="status">

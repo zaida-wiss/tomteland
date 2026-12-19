@@ -1,8 +1,9 @@
-import type { GameView, Phase } from '@tomteland/shared'
+import type { GameView, Phase, Tone } from '@tomteland/shared'
 
 export type { Phase }
 
 export type Game = {
+  tone?: Tone
   phase: Phase
   players: string[]
   left: string[]
@@ -12,7 +13,7 @@ export type Game = {
 }
 
 export type Command =
-  | { type: 'start', players: string[] }
+  | { type: 'start', tone?: Tone, players: string[] }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
 
 export function newGame(): Game {
@@ -23,7 +24,7 @@ export function play(game: Game, command: Command): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
-    return { ...newGame(), phase: 'intro', players: [...new Set(command.players)] }
+    return { ...newGame(), tone: command.tone, phase: 'intro', players: [...new Set(command.players)] }
   }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
@@ -65,7 +66,7 @@ export function view(game: Game, player?: string): GameView {
   const remaining = game.players.length - game.left.length
   const own = player !== undefined && game.players.includes(player)
   return {
-    phase: game.phase, paused: game.paused, players: remaining,
+    tone: game.tone, phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

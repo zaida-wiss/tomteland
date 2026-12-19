@@ -1,6 +1,8 @@
+export type Tone = 'family' | 'traditional' | 'playful'
 export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
 
 export interface GameView {
+  tone?: Tone
   phase: Phase
   paused: boolean
   players: number
@@ -26,7 +28,7 @@ export interface ClientEvents {
   join: (id: string) => void
   joinCode: (code: string) => void
   ring: () => void
-  start: () => void
+  start: (tone?: Tone) => void
   done: () => void
   next: () => void
   pause: () => void

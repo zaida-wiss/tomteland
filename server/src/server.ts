@@ -173,8 +173,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         publish(room)
       })
     }
-    socket.on('start', () => command(() => room?.tv === socket
-      ? { type: 'start', players: Object.keys(room.session.members) } : undefined))
+    socket.on('start', (tone = 'traditional') => command(() => room?.tv === socket &&
+      ['family', 'traditional', 'playful'].includes(tone)
+      ? { type: 'start', tone, players: Object.keys(room.session.members) } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
