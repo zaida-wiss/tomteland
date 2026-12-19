@@ -1,0 +1,135 @@
+import { expect, it } from 'vitest'
+import { newGame, play, view, type Phase } from './engine.js'
+import { createMystery } from './mystery.js'
+import { sampleCatalogue } from './story-blocks.js'
+
+it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', () => {
+  const players = ['first', 'second']
+  const game = play(newGame(), { type: 'start', players })!
+  expect(game.mystery?.solution).toBeDefined()
+  expect(players).toContain(game.mystery!.solution.culprit)
+  // The host and the phones may see public story beats, never the truth
+  // or the unreleased clue plan. Compare each view across private changes.
+  const mystery = game.mystery!
+  const changed = {
+    ...mystery, clues: [],
+    solution: { culprit: 'alternative', item: 'other', place: 'somewhere', motive: 'secret' }
+  }
+  const phases: Phase[] = ['intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5']
+  for (const phase of phases) {
+    for (const recipient of [undefined, ...players]) {
+      expect(view({ ...game, phase }, recipient)).toEqual(view({ ...game, phase, mystery: changed }, recipient))
+    }
+  }
+  const saved = JSON.parse(JSON.stringify(game))
+  const after = play(saved, { type: 'leave', player: mystery.solution.culprit })
+  expect(after?.mystery).toEqual(mystery)
+})
+
+const profiles = ['a', 'b', 'c', 'd'].map(player => ({ player }))
+
+it('kombinerar endast block för rätt jargong och händelse och kan variera inom samma katalog', () => {
+  const tailored = {
+    ...sampleCatalogue.packs[0], id: 'example', tone: 'playful' as const,
+    event: 'theft' as const, villagers: ['V1', 'V2'],
+    items: ['I1', 'I2'], places: ['P1', 'P2'], motives: ['M1', 'M2'],
+    sides: ['S1', 'S2']
+  }
+  const catalogue = { ...sampleCatalogue, packs: [tailored, { ...tailored, tone: 'family' as const, id: 'other' }] }
+  const config = { profiles, tone: 'playful' as const }
+  const first = createMystery(catalogue, config, () => 0)
+  const last = createMystery(catalogue, config, size => size - 1)
+  expect(first).toMatchObject({ ok: true, mystery: {
+    tone: 'playful', packId: 'example', event: 'theft', reporter: 'V1', side: 'S1',
+    solution: { item: 'I1', place: 'P1', motive: 'M1', culprit: 'a' }
+  } })
+  expect(last).toMatchObject({ ok: true, mystery: {
+    packId: 'example', reporter: 'V2', side: 'S2',
+    solution: { item: 'I2', place: 'P2', motive: 'M2', culprit: 'd' }
+  } })
+})
+
+it.each(['family', 'traditional', 'playful'] as const)('planerar introduktion, larm och byborelationer för %s', tone => {
+  for (const count of [2, 3, 4]) {
+    const group = profiles.slice(0, count)
+    const result = createMystery(sampleCatalogue, { tone, profiles: group })
+    if (!result.ok) throw new Error(result.rule)
+    const { mystery } = result
+    const pack = sampleCatalogue.packs.find(p => p.id === mystery.packId)!
+    expect(mystery.tone).toBe(tone)
+    expect(mystery.relations.map(r => r.player)).toEqual(group.map(p => p.player))
+    for (const relation of mystery.relations) {
+      expect(pack.villagers).toContain(relation.villager)
+      expect(relation.role).toBeTruthy()
+    }
+    expect(mystery.plan).toEqual([
+      { at: 'intro', block: sampleCatalogue.intro },
+      { at: 'round-1', block: mystery.side },
+      { after: 1, block: pack.alarm, speaker: mystery.reporter },
+      { after: 3, motives: pack.motives },
+      { after: 5, block: pack.finale }
+    ])
+  }
+})
+
+it('ger varje spelare ett privat försprång och en gemensam väg till samma fakta senast i runda fem', () => {
+  const result = createMystery(sampleCatalogue, { tone: 'family', profiles })
+  if (!result.ok) throw new Error(result.rule)
+  const { clues, solution } = result.mystery
+  const shared = clues.filter(clue => !clue.recipient && clue.kind === 'fact')
+  for (const [field, value] of Object.entries(solution)) {
+    expect(shared).toContainEqual(expect.objectContaining({ field, value }))
+  }
+  expect(shared.find(clue => clue.field === 'culprit')?.round).toBe(5)
+  for (const { player } of profiles) {
+    const own = clues.filter(clue => clue.recipient === player)
+    expect(own).toHaveLength(1)
+    expect(shared.some(clue => clue.field === own[0].field && clue.value === own[0].value &&
+      clue.round > own[0].round)).toBe(true)
+  }
+  expect(clues.some(clue => clue.kind === 'rumour' && clue.round === 1)).toBe(true)
+})
+
+it('underkänner saknade block, dubbla ID:n och ogiltiga spelargrupper innan någon lösning används', () => {
+  const base = sampleCatalogue.packs[0]
+  const config = { tone: base.tone, profiles }
+  for (const packs of [[], [base, base], [{ ...base, villagers: [] }], [{ ...base, items: [''] }],
+    [{ ...base, clues: [...base.clues, base.clues[0]] }], [{ ...base, alarm: '' }]]) {
+    expect(createMystery({ ...sampleCatalogue, packs }, config)).toMatchObject({ ok: false })
+  }
+  for (const bad of [[profiles[0]], [profiles[0], profiles[0]], [...profiles, { player: 'e' }]]) {
+    expect(createMystery(sampleCatalogue, { tone: 'family', profiles: bad })).toMatchObject({ ok: false })
+  }
+})
+
+it('stoppar tidig entydighet även när privata fakta delas och kräver en offentlig lösning utan rykten', () => {
+  const base = sampleCatalogue.packs[0]
+  const final = base.clues.find(c => c.round === 5)!
+  const earlier = base.clues.filter(c => c !== final)
+  for (const clues of [
+    [...base.clues, { ...final, id: 'early', round: 4 as const, audience: 'individual' as const }],
+    [...earlier, { ...final, kind: 'rumour' as const }],
+    [...earlier, { ...final, audience: 'individual' as const }]
+  ]) {
+    const created = createMystery({ ...sampleCatalogue, packs: [{ ...base, clues }] }, { tone: base.tone, profiles })
+    expect(created.ok).toBe(false)
+    expect(created).not.toHaveProperty('mystery')
+  }
+})
+
+it('ersätter en ensam personlighetsantydning med ett neutralt block och sparar inga enskilda svar', () => {
+  const hint = 'delad-ledtråd'
+  const group = [{ player: 'a', hint }, { player: 'b', hint: 'ensamt-svar' }]
+  const unique = createMystery(sampleCatalogue, { tone: 'traditional', profiles: group }, () => 0)
+  expect(unique).toMatchObject({ ok: true, mystery: { side: 'kakbak' } })
+  expect(JSON.stringify(unique)).not.toContain('ensamt-svar')
+  const shared = createMystery(sampleCatalogue, {
+    tone: 'traditional', profiles: [...group, { player: 'c', hint }]
+  }, () => 0)
+  expect(shared).toMatchObject({ ok: true, mystery: { side: hint } })
+})
+
+it('provkatalogen håller familjeläget till försvinnande och stöld', () => {
+  const events = sampleCatalogue.packs.filter(p => p.tone === 'family').map(p => p.event)
+  expect(new Set(events)).toEqual(new Set(['disappearance', 'theft']))
+})

@@ -1,0 +1,30 @@
+import { randomInt } from 'node:crypto'
+import type { ElfProfile } from '@tomteland/shared'
+import type { Session } from './store.js'
+
+const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
+
+/** Allocate once per seat. Joining order and outfit survive a restart in the session document. */
+export function assignProfiles(session: Session) {
+  const profiles = { ...session.profiles }
+  const available = outfits.filter(id => !Object.values(profiles).some(profile => profile.id === id))
+  for (const [index, member] of Object.keys(session.members).entries()) {
+    if (profiles[member]) continue
+    const [id] = available.splice(randomInt(available.length), 1)
+    profiles[member] = { id, seat: index + 1 }
+  }
+  return profiles
+}
+
+export function roster(session: Session, online: ReadonlyMap<string, unknown>, only?: string): ElfProfile[] {
+  const game = session.game
+  return Object.entries(session.profiles ?? {})
+    .filter(([member]) => !only || only === member)
+    .map(([member, profile]) => ({
+      id: profile.id,
+      seat: profile.seat,
+      ...(profile.face && { face: profile.face }),
+      coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
+      status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
+    }))
+}

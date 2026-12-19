@@ -7,6 +7,8 @@ import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import { createServer } from './server.js'
+import { localStore } from './store.js'
+import { newGame } from './engine.js'
 
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
@@ -103,4 +105,144 @@ it('behåller spelnummer och återstående spärrtid över serveromstart', async
   expect(await result).toEqual([])
   now += 60000
   expect(await once(back.emit('joinCode', code), 'private')).toHaveLength(1)
+})
+
+// #15 – publika Socket.IO-vyer. Mobilen ska bara få den egna nissen.
+it('fyra unika nissar på TV, en egen nisse per mobil även efter serveromstart', async () => {
+  await start()
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const ready = once(tv, 'roster')
+  const [id] = await once(tv.emit('create'), 'room')
+  await ready
+  const tokens = Array.from({ length: 4 }, () => randomUUID())
+  const elves: unknown[] = []
+  for (const token of tokens) {
+    const phone = connect(token)
+    const updated = once(tv, 'roster')
+    const [mine] = await once(phone.emit('join', id), 'roster')
+    expect(mine).toEqual([{
+      id: expect.stringMatching(/^N(0[1-9]|[12][0-9]|30)$/),
+      seat: elves.length + 1, coins: 0, status: 'online'
+    }])
+    elves.push((mine as unknown[])[0])
+    expect(await updated).toEqual([elves])
+  }
+  expect(new Set(elves.map(elf => (elf as { id: string }).id)).size).toBe(4)
+  expect(await once(tv.emit('ring'), 'roster')).toEqual([elves])
+  await server.io.close()
+  await start()
+  const returning = connect(tokens[1])
+  expect(await once(returning.emit('join', id), 'roster')).toEqual([[elves[1]]])
+})
+
+it('TV särskiljer tillfälligt avbrott och utträde men visar nissarna i båda fallen', async () => {
+  await start()
+  const tv = connect(randomUUID())
+  const ready = once(tv, 'roster')
+  const [id] = await once(tv.emit('create'), 'room')
+  await ready
+  const first = connect(randomUUID())
+  const second = connect(randomUUID())
+  await Promise.all([once(tv, 'roster'), once(first.emit('join', id), 'roster')])
+  await Promise.all([once(tv, 'roster'), once(second.emit('join', id), 'roster')])
+  const [original] = await once(tv.emit('start'), 'roster') as [{ id: string }[]]
+  const offline = once(tv, 'roster')
+  first.close()
+  expect(await offline).toMatchObject([[
+    { id: original[0].id, status: 'offline' }, { id: original[1].id, status: 'online' }
+  ]])
+  const left = once(tv, 'roster')
+  second.emit('leave')
+  expect(await left).toMatchObject([[
+    { id: original[0].id, status: 'offline' }, { id: original[1].id, status: 'left', coins: 0 }
+  ]])
+})
+
+it('frivilligt exempelansikte följer bara den egna nissen, kan tas bort och löper ut med rummet', async () => {
+  await start()
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const ready = once(tv, 'roster')
+  const [id] = await once(tv.emit('create'), 'room')
+  await ready
+  const phone = connect(randomUUID())
+  const other = connect(randomUUID())
+  async function change(client: Socket, event: string, value?: unknown) {
+    const next = once(tv, 'roster')
+    client.emit(event, value)
+    const [players] = await next
+    return players as unknown[]
+  }
+  await change(phone, 'join', id)
+  await change(other, 'join', id)
+  const changed = await change(phone, 'portrait', 'smile')
+  expect(changed[0]).toMatchObject({ seat: 1, face: 'smile' })
+  expect(changed[1]).not.toHaveProperty('face')
+  const reset = await change(phone, 'portrait', 'standard')
+  expect(reset[0]).not.toHaveProperty('face')
+  await change(phone, 'portrait', 'smile')
+  await change(tv, 'start')
+  const paused = await change(other, 'pause')
+  expect(paused[0]).toMatchObject({ face: 'smile' })
+  now += 72 * 3600000
+  await once(connect(randomUUID()).emit('join', id), 'rejected')
+  expect(await once(connect(owner).emit('create'), 'roster')).toEqual([[]])
+})
+
+it('varje nisse får sitt sparade saldo vid återinträde efter ett minispel', async () => {
+  await start()
+  const owner = randomUUID()
+  const tokens = [randomUUID(), randomUUID()]
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  for (const token of tokens) await once(connect(token).emit('join', id), 'roster')
+  await server.io.close()
+
+  // Resume a session already awarded two different balances by the game engine.
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const session = await store.find({ _id: String(id) }, new Date(now))
+  if (!session) throw new Error('Sessionen saknas')
+  const players = Object.keys(session.members)
+  const game = { ...newGame(), players, coins: { [players[0]]: 3, [players[1]]: 7 } }
+  await store.save({ ...session, game, version: session.version + 1 })
+  store.close()
+
+  await start()
+  expect(await once(connect(owner).emit('create'), 'roster')).toMatchObject([[
+    { seat: 1, coins: 3 }, { seat: 2, coins: 7 }
+  ]])
+  expect(await once(connect(tokens[1]).emit('join', id), 'roster')).toMatchObject([[{ seat: 2, coins: 7 }]])
+})
+
+it('kräver färska Redo-svar när ett rum hämtas efter processbyte', async () => {
+  await start()
+  const owner = randomUUID()
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  for (let i = 0; i < 3; i++) await once(connect(randomUUID()).emit('join', id), 'roster')
+  await server.io.close()
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const session = await store.find({ _id: String(id) }, new Date(now))
+  if (!session) throw new Error('Sessionen saknas')
+  const players = Object.keys(session.members)
+  const game = { ...newGame(), players, phase: 'round-1' as const, ready: [players[0]], overrides: [players[0]] }
+  await store.save({ ...session, game, version: session.version + 1 })
+  store.close()
+  await start()
+  expect(await once(connect(owner).emit('create'), 'game')).toMatchObject([{
+    preparation: { missing: [1, 2, 3], votes: 0 }
+  }])
+})
+
+it('förlänger inte rummet när samma standardprofil väljs igen', async () => {
+  await start()
+  const owner = randomUUID()
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  const phone = connect(randomUUID())
+  await once(phone.emit('join', id), 'roster')
+  now += 3600000
+  phone.emit('portrait', 'standard')
+  // An extra create on this occupied socket is rejected after the profile request.
+  await once(phone.emit('create'), 'rejected')
+  now += 71 * 3600000
+  expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
 })

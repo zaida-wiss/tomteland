@@ -1,10 +1,13 @@
+import { Preparation, enableBell } from './Preparation'
+import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
-import type { ClientEvents, GameView, Phase, ServerEvents } from '@tomteland/shared'
+import type { ClientEvents, GameView, Phase, Tone, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
+import { Profiles } from './Profiles'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -71,7 +74,25 @@ const PHASES: Record<Phase, string> = {
   'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
 }
 
-function send(event: 'start' | 'done' | 'next' | 'pause' | 'resume' | 'leave') {
+const tones: Record<Tone, string> = { family: 'Barnvänligt', traditional: 'Traditionellt', playful: 'Busigt' }
+
+function HostControls({ players }: { players: number }) {
+  const [tone, setTone] = useState<Tone>('traditional')
+  return (
+    <div className="game">
+      <label>Jargong
+        <select value={tone} onChange={event => setTone(event.target.value as Tone)}>
+          {Object.entries(tones).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      <button disabled={players < 2 || players > 4}
+        onClick={() => { if (socket.connected) socket.emit('start', tone) }}>Starta spelet</button>
+    </div>
+  )
+}
+
+function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
+  if (event === 'done') enableBell()
   if (socket.connected) socket.emit(event)
 }
 
@@ -79,14 +100,28 @@ function Game({ game, players }: { game: GameView, players: number }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <button disabled={players < 2 || players > 4} onClick={() => send('start')}>Starta spelet</button>
+      <HostControls players={players} />
     ) : <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
   }
   if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
+  const playing = game.minigame && !game.minigame.finished
   const everyone = game.done >= game.players
   return (
     <div className="game">
+      <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
+      {game.story && !game.paused && !playing && (
+        <div className="story">
+          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : (
+            <>
+              <h3>Tomtebyns torg</h3>
+              {game.phase === 'intro' && <p>Det doftar kanel från bageriet. På torget hänger nissarna upp den sista ljusslingan. Nu är det dags för julens första lek!</p>}
+              {game.story.relations.map(line => <p key={line}>{line}</p>)}
+            </>
+          )}
+        </div>
+      )}
+      {me && game.phase === 'intro' && <p>Läs berättelsen på TV:n. Tryck på Klar när du är färdig.</p>}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -95,8 +130,14 @@ function Game({ game, players }: { game: GameView, players: number }) {
         </div>
       ) : (
         <>
-          <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>
-          {me && game.phase !== 'final' && (
+          {game.preparation && <Preparation game={game} choose={action => {
+            if (socket.connected) socket.emit(action, game.phase)
+          }} />}
+          {game.minigame && <Charades round={game.minigame} award={winner => {
+            if (socket.connected) socket.emit('award', game.phase, winner)
+          }} />}
+          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}
+          {!playing && !game.preparation && me && game.phase !== 'final' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -133,6 +174,7 @@ function App() {
   const [entering, setEntering] = useState(manual)
   const [number, setNumber] = useState('')
   const [invite, setInvite] = useState('')
+  const [profiles, setProfiles] = useState<Parameters<ServerEvents['roster']>[0]>([])
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -145,7 +187,12 @@ function App() {
   useEffect(() => keepAwake(playing, setSleepy), [playing])
 
   useEffect(() => {
+    const reportVisibility = () => {
+      if (socket.connected) socket.emit('visibility', document.hidden)
+    }
+    document.addEventListener('visibilitychange', reportVisibility)
     socket.on('connect', () => {
+      reportVisibility()
       setRejected(false)
       setReplaced(false)
       const roomId = currentRoom()
@@ -160,6 +207,7 @@ function App() {
       setRejected(false)
       setEntering(false)
     })
+    socket.on('roster', setProfiles)
     socket.on('private', setPersonal)
     socket.on('lifetime', rememberDevice)
     socket.on('state', setState)
@@ -170,17 +218,19 @@ function App() {
       setState(undefined)
       setGame(undefined)
       setInvite('')
+      setProfiles([])
       setPersonal('')
     })
     socket.connect()
     return () => {
+      document.removeEventListener('visibilitychange', reportVisibility)
       socket.removeAllListeners()
       socket.disconnect()
     }
   }, [])
 
   return (
-    <main>
+    <main className={tv ? 'tv' : undefined} data-playing={playing}>
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -221,6 +271,9 @@ function App() {
               </div>
             )}
             <div className="panel">
+              {game && <Profiles shared={tv} profiles={profiles} game={game}
+                choose={face => { if (socket.connected) socket.emit('portrait', face) }} />}
+              {!playing && <>
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
                 <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>
@@ -235,6 +288,7 @@ function App() {
                   <code data-testid="private">{personal}</code>
                 </>
               )}
+              </>}
               {game && <Game game={game} players={state.players} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>

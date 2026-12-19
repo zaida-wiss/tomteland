@@ -1,0 +1,128 @@
+import { expect, it } from 'vitest'
+import { newGame, play, view } from './engine.js'
+
+function firstRound(players: string[]) {
+  let game = play(newGame(), { type: 'start', players })!
+  for (const player of players) game = play(game, { type: 'done', player })!
+  const context = { now: 1000, online: players }
+  game = play(game, { type: 'next', player: players[0] }, context)!
+  for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
+  return game
+}
+
+it.each([2, 3, 4])('startar samma julcharad för %i spelare men bara en ser uppdraget', count => {
+  const players = ['a', 'b', 'c', 'd'].slice(0, count)
+  const game = firstRound(players)
+  const tv = view(game, undefined, 1000).minigame
+  expect(tv).toMatchObject({ actor: 1, remaining: 45000, finished: false })
+  expect(tv).not.toHaveProperty('prompt')
+  expect(view(game, 'a', 1000).minigame?.prompt).toBeTruthy()
+  for (const player of players.slice(1)) {
+    const phone = view(game, player, 1000).minigame
+    expect(phone).toMatchObject({ actor: 1, remaining: 45000, finished: false })
+    expect(phone).not.toHaveProperty('prompt')
+  }
+  expect(play(game, { type: 'done', player: 'a' })).toBeUndefined()
+})
+
+it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en gång', () => {
+  const online = ['a', 'b', 'c']
+  const context = { now: 2100, online }
+  const game = firstRound(online)
+  const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
+  expect(play(game, { ...award, player: 'c' }, context)).toBeUndefined()
+  expect(play(game, { ...award, phase: 'round-2' }, context)).toBeUndefined()
+  for (const winner of [1, 0, 4, 2.5]) expect(play(game, { ...award, winner }, context)).toBeUndefined()
+  const result = play(game, award, context)!
+  expect(result).toBeDefined()
+  expect(view(result).minigame).toMatchObject({ finished: true, winner: 2, reward: 1 })
+  expect(view(result, 'b').minigame?.balance).toBe(1)
+  expect(view(result, 'a').minigame?.balance).toBe(0)
+  expect(view(result).minigame).not.toHaveProperty('balance')
+  expect(play(result, award, context)).toBeUndefined()
+  expect(play(result, { type: 'done', player: 'c' }, context)?.done).toEqual(['c'])
+  const left = play(result, { type: 'leave', player: 'b' }, context)!
+  expect(left.coins?.b).toBeUndefined()
+})
+
+it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare efter omstart', () => {
+  const online = ['a', 'b', 'c']
+  const paused = play(firstRound(online), { type: 'pause', player: 'b' }, { now: 3000, online })!
+  const context = { now: 90000, online: ['a', 'b'] }
+  expect(view(paused, 'a', 90000).minigame?.remaining).toBe(43000)
+  const vote = play(paused, { type: 'resume', player: 'a' }, context)!
+  const resumed = play(vote, { type: 'resume', player: 'b' }, context)!
+  expect(view(resumed, 'c', 90500).minigame).toMatchObject({ spectator: true, remaining: 42500 })
+  const award = { type: 'award', phase: resumed.phase, player: 'a', winner: 3 } as const
+  expect(play(resumed, award, { now: 90500, online })).toBeUndefined()
+  expect(play(resumed, { ...award, winner: 2 }, context)?.coins).toEqual({ b: 1 })
+})
+
+it('stänger charaden utan pris vid tidsgränsen, även om resultat och timer kommer samtidigt', () => {
+  const online = ['a', 'b']
+  const game = firstRound(online)
+  const context = { now: 46000, online }
+  const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
+  expect(play(game, award, context)).toBeUndefined()
+  expect(play(game, { type: 'timeout' }, { ...context, now: 45999 })).toBeUndefined()
+  const expired = play(game, { type: 'timeout' }, context)!
+  expect(view(expired, 'b').minigame).toMatchObject({ finished: true, remaining: 0, balance: 0 })
+  expect(play(expired, award, context)).toBeUndefined()
+  expect(play(expired, { type: 'done', player: 'a' }, context)?.done).toEqual(['a'])
+})
+
+it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
+  for (const player of ['a', 'b']) {
+    const online = ['a', 'b']
+    const game = firstRound(online)
+    const context = { now: 2100, online }
+    const result = play(game, { type: 'leave', player }, context)!
+    expect(view(result).minigame).toMatchObject({ finished: true })
+    expect(view(result).minigame?.winner).toBeUndefined()
+    const other = player === 'a' ? 'b' : 'a'
+    expect(play(result, { type: 'done', player: other }, context)?.done).toEqual([other])
+  }
+})
+
+it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', () => {
+  const online = ['a', 'b', 'c', 'd']
+  const game = play(firstRound(online), { type: 'leave', player: 'b' }, { now: 2100, online })!
+  expect(view(game, 'a', 2100).minigame).toMatchObject({ seat: 1, guessers: [3, 4] })
+  expect(view(game, 'd', 2100).minigame).toMatchObject({ seat: 4 })
+  expect(view(game, 'd', 2100).minigame).not.toHaveProperty('guessers')
+  expect(view(game).minigame).not.toHaveProperty('seat')
+})
+
+it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () => {
+  const online = ['a', 'b', 'c']
+  const prompts = new Set<string>()
+  for (const tone of ['family', 'traditional', 'playful'] as const) {
+    const context = { now: 1000, online }
+    let game = play(newGame(), { type: 'start', players: online, tone })!
+    for (let turn = 0; turn < 5; turn++) {
+      for (const player of online) game = play(game, { type: 'done', player }, context)!
+      game = play(game, { type: 'next', player: 'a' }, context)!
+      for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
+      const actor = online[turn % online.length]
+      const prompt = view(game, actor, 1000).minigame?.prompt
+      expect(prompt).toBeTruthy()
+      prompts.add(prompt!)
+      game = play(game, { type: 'timeout' }, { ...context, now: 46000 })!
+    }
+  }
+  expect(prompts.size).toBe(15)
+})
+
+it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
+  const online = ['a', 'b', 'c']
+  let game = firstRound(online)
+  for (const turn of [2,3]) {
+    const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 46000 }
+    game = play(game, { type: 'timeout' }, context)!
+    if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
+    for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
+    game = play(game, { type: 'next', player: 'b' }, context)!
+    for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
+    expect(view(game).minigame?.actor).toBe(turn)
+  }
+})

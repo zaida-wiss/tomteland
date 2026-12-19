@@ -607,3 +607,6 @@ Godkänt: förhandsmiljön `preview` tas bort, och bara `dev` används som utvec
 
 ## Spelval och eget rum per spelomgång
 Startsidan visar de spel som är klara att välja. Till en början visas bara Tomteland. Värden väljer Starta spel på spelets kort. Först då skapas ett nytt rum med eget spelnummer för sällskapet. Spelarna ansluter med numret på startsidan, QR-koden eller länken. Att återansluta till ett rum är skilt från att starta ett nytt spel.
+
+## 2026-12-19 – Första provspelet med Julcharader
+Godkänt för provspel. En spelare ser en hemlig julfras och gestaltar den i högst 45 sekunder. Övriga gissar högt. Den som gestaltar väljer den första rätta gissaren på mobilen. Vinnaren får en tomtepeng.

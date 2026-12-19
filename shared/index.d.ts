@@ -1,6 +1,24 @@
+export type Tone = 'family' | 'traditional' | 'playful'
 export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
 
+export interface MinigameView {
+  actor: number
+  remaining: number
+  finished: boolean
+  winner?: number
+  reward: number
+  balance?: number
+  spectator?: boolean
+  seat?: number
+  guessers?: number[]
+  prompt?: string
+}
+
 export interface GameView {
+  story?: { relations: string[] } | { alarm: string }
+  tone?: Tone
+  preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
+  minigame?: MinigameView
   phase: Phase
   paused: boolean
   players: number
@@ -10,7 +28,16 @@ export interface GameView {
   me?: { done: boolean, started: boolean, left: boolean }
 }
 
+export interface ElfProfile {
+  id: string
+  seat: number
+  face?: 'smile'
+  status: 'online' | 'offline' | 'left'
+  coins: number
+}
+
 export interface ServerEvents {
+  roster: (profiles: ElfProfile[]) => void
   lifetime: (remaining: number) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -22,11 +49,16 @@ export interface ServerEvents {
 }
 
 export interface ClientEvents {
+  visibility: (hidden: boolean, acknowledge?: () => void) => void
+  award: (phase: Phase, winner: number) => void
+  portrait: (value: 'smile' | 'standard') => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void
   ring: () => void
-  start: () => void
+  start: (tone?: Tone) => void
+  override: (phase: Phase) => void
+  ready: (phase: Phase) => void
   done: () => void
   next: () => void
   pause: () => void

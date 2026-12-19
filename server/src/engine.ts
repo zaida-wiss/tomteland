@@ -1,36 +1,82 @@
+import { presentation } from './presentation.js'
+import { sampleCatalogue } from './story-blocks.js'
+import { createMystery, type Mystery, type Tone } from './mystery.js'
+import { syncCharade, award, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
 
 export type Game = {
+  mystery?: Mystery
   phase: Phase
   players: string[]
   left: string[]
   done: string[]
   paused: boolean
   starters: string[]
+  ready?: string[]
+  overrides?: string[]
+  minigame?: Charade
+  coins?: Record<string, number>
 }
 
 export type Command =
-  | { type: 'start', players: string[] }
+  | { type: 'start', players: string[], tone?: Tone }
+  | { type: 'ready' | 'override', phase: Phase, player: string }
+  | { type: 'timeout' }
+  | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
 }
 
-export function play(game: Game, command: Command): Game | undefined {
+// Readiness is valid only for a connected seat in the current room.
+export function connectedVotes(game: Game, online: string[]) {
+  const ready = (game.ready ?? []).filter(p => !game.left.includes(p) && online.includes(p))
+  return { ready, overrides: (game.overrides ?? []).filter(p => ready.includes(p)) }
+}
+
+export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
+  const updated = apply(game, command, context)
+  if (!updated || !context) return updated
+  if (updated.ready && !updated.paused) {
+    const active = updated.players.filter(p => !updated.left.includes(p))
+    const { ready, overrides } = connectedVotes(updated, context.online)
+    if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
+      return { ...updated, ready, overrides }
+    }
+    const minigame = startCharade(updated, { ...context, online: ready })
+    return { ...updated, ready: undefined, overrides: undefined, minigame }
+  }
+  return syncCharade(updated, context)
+}
+
+function apply(game: Game, command: Command, context?: RoundContext): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
-    return { ...newGame(), phase: 'intro', players: [...new Set(command.players)] }
+    const players = [...new Set(command.players)]
+    const result = createMystery(sampleCatalogue, {
+      tone: command.tone ?? 'traditional', profiles: players.map(player => ({ player }))
+    })
+    if (!result.ok) return
+    const { mystery } = result
+    return { ...newGame(), phase: 'intro', players, mystery }
+  }
+  if (command.type === 'timeout') {
+    const round = game.minigame
+    if (!context || !round || round.finished || game.paused || round.deadline > context.now) return
+    return { ...game, minigame: { ...round, finished: true } }
   }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))
   if (command.type === 'leave') {
     const without = (list: string[]) => list.filter(p => p !== player)
-    return settle({ ...game, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+    const coins = { ...game.coins }
+    delete coins[player]
+    return settle({ ...game, coins, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
   }
   if (command.type === 'pause') {
     if (game.paused) return
@@ -40,14 +86,29 @@ export function play(game: Game, command: Command): Game | undefined {
     if (!game.paused || game.starters.includes(player)) return
     return settle({ ...game, starters: [...game.starters, player] })
   }
-  if (game.paused) return
+  if (command.type === 'award') {
+    if (!context || game.paused || command.phase !== game.phase) return
+    return award(game, player, command.winner, context)
+  }
+  if (game.paused || (game.minigame && !game.minigame.finished)) return
+  if (command.type === 'ready') {
+    if (!context || !game.ready || game.phase !== command.phase || game.ready.includes(player)) return
+    return { ...game, ready: [...game.ready, player] }
+  }
+  if (command.type === 'override') {
+    if (!context || game.phase !== command.phase || !game.ready?.includes(player) || game.overrides?.includes(player)) return
+    return { ...game, overrides: [...game.overrides ?? [], player] }
+  }
+  if (game.ready) return
   if (command.type === 'done') {
     if (game.done.includes(player)) return
     return { ...game, done: [...game.done, player] }
   }
   if (command.type === 'next') {
     if (game.phase === 'final' || !active.every(p => game.done.includes(p))) return
-    return { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
+    const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
+    if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
+    return { ...next, minigame: undefined }
   }
 }
 
@@ -61,12 +122,21 @@ function settle(game: Game): Game {
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
 
 /** Public view without player identities; `me` only for that player. */
-export function view(game: Game, player?: string): GameView {
+export function view(game: Game, player?: string, now = Date.now()): GameView {
   const remaining = game.players.length - game.left.length
   const own = player !== undefined && game.players.includes(player)
   return {
+    ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
+    ...player === undefined && { story: presentation(game) },
     phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
+    ...game.ready && { preparation: {
+      missing: game.players.flatMap((p, index) => !game.left.includes(p) && !game.ready!.includes(p) ? [index + 1] : []),
+      votes: game.overrides?.length ?? 0,
+      voted: own && !!game.overrides?.includes(player),
+      ready: own && game.ready.includes(player)
+    } },
+    ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }
