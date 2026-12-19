@@ -1,7 +1,7 @@
 import { presentation } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { narration } from './narration.js'
+import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
@@ -29,7 +29,7 @@ export type Command =
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
@@ -71,7 +71,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'timeout') {
     return context && timeout(game, context)
   }
-  if (command.type === 'host') return hostAction(game, command)
+  if (command.type === 'host') return hostAction(game, command, context)
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))
@@ -114,10 +114,15 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
     if (game.phase === 'final' || !waitFor.every(p => game.done.includes(p))) return
-    const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
-    if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
-    return { ...next, minigame: undefined }
+    return advance(game, context)
   }
+}
+
+function advance(game: Game, context?: RoundContext): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
+  if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
+  return { ...next, minigame: undefined }
 }
 
 function removePlayer(game: Game, player: string): Game {
@@ -128,8 +133,10 @@ function removePlayer(game: Game, player: string): Game {
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
-function hostAction(game: Game, command: Extract<Command, { type: 'host' }>): Game | undefined {
+function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, context?: RoundContext): Game | undefined {
   if (game.phase === 'lobby') return
+  // Alven har pratat klart: alla går vidare till första rundan utan att trycka Klar.
+  if (command.action === 'introdone') return game.phase === 'intro' && !game.paused ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
   if (command.action === 'restart') return newGame()
@@ -161,7 +168,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
-    ...player === undefined && { story: presentation(game, names), ...narration(game, now) && { narration: narration(game, now) } },
+    ...player === undefined && { story: presentation(game, names), ...narration(game, now) && { narration: narration(game, now), narrationText: narrationManuscript()[narration(game, now)!] } },
     phase: game.phase, paused: game.paused, players: remaining,
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {

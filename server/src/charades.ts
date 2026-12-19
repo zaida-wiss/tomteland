@@ -36,8 +36,8 @@ const allPrompts = Object.values(prompts).flat()
 // Manus för förinspelade nissröster. Bara speltext som krävs för uppdraget, aldrig status.
 export function charadeManuscript(): Record<string, string> {
   return {
-    'charad-visa': 'Visa detta utan ord. Håll mobilen hemlig!',
-    'charad-gissa': 'Gissa högt! Första rätta svaret vinner.',
+    'charad-visa': 'Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.',
+    'charad-gissa': 'Nu är det någon annans tur att göra charader. Försök gissa vad som händer.',
     ...Object.fromEntries(allPrompts.map((text, index) => [`charad-uppdrag-${index + 1}`, text]))
   }
 }

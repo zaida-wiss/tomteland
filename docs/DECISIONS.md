@@ -911,3 +911,9 @@ Godkänt av ägaren (muntligt):
 ## 2026-12-19 – Ljusare berättarröst och övergångsfilmer (förslag, ägaren bad om ljusare röst)
 - Berättarrösten var för mörk och murrig (tonläge 0,82, eko). Ny standard: tonläge 1,12, tempo 0,82, inget eko, basen dämpad och diskanten lyft. Uppmätt tyngdpunkt i spektrum för samma mening: 882 Hz → 1460 Hz. Det är en mätning, inte en provlyssning: ägaren bör lyssna och säga till om det ska justeras. Kvinnliga alvar får fortfarande samma röst tills en kvinnlig svensk röst med fri licens har hittats (ärende #105).
 - Övergångsfilmerna `alv-snurr` (spelstart och slutscen) och `alv-vandring` (start av varje runda) spelas på TV:n, utan ljud, och hoppas över vid minskad rörelse. Vilka tillfällen som passar är mitt förslag och väntar på ägarens godkännande.
+
+## 2026-12-19 – Kort intro, automatisk start och tydlig vinnare (godkänt av ägaren, ärende #115)
+- Introt är minimalt: alven presenterar på TV:n med röst och texten skrivs ut medan alven pratar (som en textning). Introtexten är en kort mening. Berättelsens relationsrader visas inte längre i introt utan i runda 1.
+- Spelet startar i mobilerna av sig självt när alven pratat klart. Ingen Klar-knapp i introt. TV:n har knappen "Hoppa över introt". Är ljudet av eller blockerat går tiden ändå utifrån textens längd.
+- Charad: den som gissar får en mening om att någon annan visar och att hen ska gissa. Den som visar får "det är din tur" utan att prata, sedan 3 sekunders paus och därefter läses uppdraget upp. Uppläsningen startar av sig själv (knappen finns kvar om webbläsaren kräver tryck).
+- När den som visat tryckt på namnet visas vinnaren på alla skärmar, och därefter (efter ca 2 sekunder) får medspelarna knappen "Överklaga" (tidigare "Protest"). Omröstningen är oförändrad.
