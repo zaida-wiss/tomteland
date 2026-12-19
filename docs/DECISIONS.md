@@ -617,3 +617,10 @@ Godkänt: varje minispel har en vinstsumma i tomtepengar.
 - Har minispelet placeringar fördelas vinstsumman med en viss procentandel per placering. Vinnaren får 50 %.
 
 Öppet: vinstsummans storlek, procentandelar för övriga placeringar (och om hela summan alltid ska delas ut), vilka minispel som har placeringar, och hantering av lika placeringar. Värdet 1 tomtepeng per vinst i Julcharader är ett provvärde för utveckling och inget beslut. Priser, budregler och lika bud behandlas därefter i #17.
+
+## 2026-12-19 – Vinstsummans storlek
+Godkänt: vinstsumman i ett minispel är 50 tomtepengar per spelare som deltar. Potten växer alltså med antalet spelare (till exempel 200 tomtepengar med fyra spelare, där vinnaren vid placeringar får 50 %, alltså 100). Det ersätter ”vinstsummans storlek” som öppen fråga i beslutet ovan.
+
+Parkerad idé från ägaren, inte beslutad: den som inte avslutar spelet (minispelet) får ingenting. Det behöver förtydligas innan det införs.
+
+Fortfarande öppet: procentandelar för övriga placeringar, om hela summan alltid delas ut, vilka minispel som har placeringar, lika placeringar och provvärdet 1 tomtepeng i Julcharader.
