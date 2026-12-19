@@ -682,6 +682,7 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 - Före spelstart finns en inställning med ett tips till spelaren om att ställa in telefonen så att ljudet inte kommer ur högtalaren, till exempel genom hörlurar eller telefonen mot örat.
 - Webbläsaren kan inte tvinga ljudet till hörlurar. Knappen blockerar därför aldrig. Om spelaren själv har telefonen inställd på högtalare är det spelarens eget val. Ljudet startar bara vid tryck, har låg standardvolym och en stoppknapp som alltid syns. Texten på skärmen finns alltid kvar.
 - Rösten är förinspelad och ligger i spelet, inte enhetens talsyntes. Den ska låta som en busig och tokig nisse. Detta följer beslutet ”Berättarröst och tal” (2026-12-17) om förinspelade röster utan AI under spelet.
-- Start: bara fast text läses upp (instruktioner, frågor, svarsalternativ). Namn och siffror hoppas över. Att spela in namn, siffror och korta fraser och sätta ihop dem avgörs efter provspel.
+- Uppläsningen gäller speltext, alltså sådan text spelaren behöver kunna läsa för att förstå spelet: instruktioner, frågor, svarsalternativ och privata uppdrag. Exempel: i julcharader är det särskilt viktigt att barn får uppdraget uppläst i örat. Eftersom uppdraget är privat är ljudet privat enligt ovan.
+- Start: bara fast speltext läses upp. Texter som kommer ur en känd uppsättning, till exempel charadernas ord, spelas in i förväg. Namn och siffror hoppas över. Att spela in namn, siffror och korta fraser och sätta ihop dem avgörs efter provspel.
 
 Öppet: vilka exakta inspelningar, röstskådespelare och licenser som används, och om ljudet ska kunna delas upp i flera nissröster.
