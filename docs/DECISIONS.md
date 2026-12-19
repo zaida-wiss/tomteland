@@ -630,7 +630,18 @@ Godkänt: i ett minispel med placeringar fördelas vinstsumman så här: 1:a 50 
 
 Fortfarande öppet: vilka minispel som har placeringar och provvärdet 1 tomtepeng i Julcharader. Lika placeringar avgjordes 2026-12-19, se nedan.
 
-## 2026-12-19 – Lika placeringar i ett minispel
+## 2026-12-19 – Lika placeringar i ett minispel (ersatt av posten ”Lika placeringar och potten” nedan)
 Godkänt: spelare som delar en placering får var och en hela procenten för den placeringen. Två delade ettor får alltså 50 % var, och potten kan därmed bli större än vinstsumman. Den fasta summan ger här vika för att en delad placering inte ska straffas.
 
 Öppet: vilken placering nästa spelare får efter en delad placering (till exempel om två delar etta: får nästa spelare 2:a eller 3:a?).
+
+## 2026-12-19 – Lika placeringar och potten (ersätter posten ovan)
+Godkänt: utdelningen i ett minispel får aldrig vara större än potten.
+- Två spelare delar första plats: 50 % av potten var, och ingen annan får något.
+- Tre eller fler delar första plats: omtävling på en ny bana i samma minispel.
+- Två spelare delar andra plats (fyra spelare, en vinnare): vinnaren får 50 % och de två andra 25 % var. Potten är då helt utdelad och ingen under dem får något. Med pott 200 blir det 100, 50, 50 och 0.
+- Lika placering ska synas tydligt för alla som ett eget, överraskande ögonblick på TV:n, så att det känns rättvist.
+
+Detta ersätter den tidigare posten om att båda får hela procenten och att potten växer. Placeringsandelarna 50, 30, 12 och 8 % gäller oförändrade när ingen delar placering.
+
+Förslag, inte beslut: en generell regel att spelare som delar placering delar lika på det som återstår av potten efter placeringarna ovanför, och att ingen nedanför får något. Det stämmer med de två fall som ägaren avgjort. Öppet: tre som delar andra plats, två som delar tredje plats och vad en parkerad idé om att den som inte avslutar minispelet inte får något ska betyda.
