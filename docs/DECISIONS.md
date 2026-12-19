@@ -917,3 +917,8 @@ Godkänt av ägaren (muntligt):
 - Spelet startar i mobilerna av sig självt när alven pratat klart. Ingen Klar-knapp i introt. TV:n har knappen "Hoppa över introt". Är ljudet av eller blockerat går tiden ändå utifrån textens längd.
 - Charad: den som gissar får en mening om att någon annan visar och att hen ska gissa. Den som visar får "det är din tur" utan att prata, sedan 3 sekunders paus och därefter läses uppdraget upp. Uppläsningen startar av sig själv (knappen finns kvar om webbläsaren kräver tryck).
 - När den som visat tryckt på namnet visas vinnaren på alla skärmar, och därefter (efter ca 2 sekunder) får medspelarna knappen "Överklaga" (tidigare "Protest"). Omröstningen är oförändrad.
+
+## 2026-12-19 – Spelbok med privata anteckningar mellan rundorna (ägaren, första delen av #12)
+- Mellan varje spelrunda kan spelaren skriva ledtrådar i sin spelbok. Anteckningarna är endast för privat bruk och sparas bara i den egna telefonen (webbläsarens lagring, per rum). De skickas aldrig till servern, TV:n eller andra spelare. Ett e2e-test kontrollerar att texten inte går över nätverket.
+- Spelboken visas inte i introt och inte under pågående minispel. Anteckningarna rensas när spelaren lämnar spelet (stämmer med tidigare beslut att privata anteckningar försvinner då).
+- Första versionen är en enda fri textruta. Misstänkta, markeringar och misstankeskala ur #12 återstår. Fritext är mitt förslag och väntar på ägarens godkännande.
