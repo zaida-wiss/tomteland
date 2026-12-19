@@ -33,3 +33,6 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Karaktärsblad | Gemensam visuell referens för flera nissars permanenta utseenden. |
 | Designsystem | Gemensamma visuella regler och återanvändbara grafiska komponenter för TV och mobil. |
 | MVP | Första spelbara versionen, avgränsad till 2–4 spelare. |
+| Redo | Spelarens knapptryck som visar att hen är med inför ett minispel. Minispelet startar när alla är redo (beslut 2026-12-19). |
+| Starta ändå | Aktivt val där en strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, startar ett minispel trots att inte alla är redo. Startar aldrig automatiskt. |
+| Skärmlås (Wake Lock) | Webbläsarens funktion som hindrar skärmen från att slockna. Reservlösning på äldre enheter är en osynlig ljudlös video, därefter en uppmaning att stänga av automatiskt skärmlås. |
