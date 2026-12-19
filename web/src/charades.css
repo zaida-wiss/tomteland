@@ -24,5 +24,11 @@
 .guessers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .guesser { display: flex; flex-direction: column; align-items: center; width: 6rem; padding: .4rem; }
 .guesser svg { width: 4rem; height: 4rem; }
-.protest { font-size: .75rem; opacity: .6; padding: .2rem .6rem; background: transparent; }
+.protest { font-size: 1rem; opacity: .9; padding: .2rem .6rem; background: transparent; }
 .vote { display: flex; gap: .5rem; align-items: center; justify-content: center; }
+
+.winner { display: grid; justify-items: center; gap: .4rem; margin: .5rem 0 }
+.winner svg { width: 5rem; height: auto }
+.tv .winner svg { width: 9rem }
+.winner strong { font-size: 1.3rem }
+.tv .winner strong { font-size: 2.4rem }

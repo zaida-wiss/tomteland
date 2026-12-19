@@ -14,11 +14,8 @@ test('två mobiler spelar från introduktion till runda 1, pausar och startar ig
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Introduktion')
   await expect(tv.getByRole('link', { name: 'Gå med' })).toBeHidden()
 
-  await phones[0].getByRole('button', { name: 'Klar' }).click()
-  await expect(tv.getByTestId('ready')).toHaveText('1 av 2 klara')
-  await expect(phones[0].getByRole('button', { name: 'Nästa' })).toBeDisabled()
-  await phones[1].getByRole('button', { name: 'Klar' }).click()
-  await phones[1].getByRole('button', { name: 'Nästa' }).click()
+  await expect(phones[0].getByRole('button', { name: 'Klar' })).toHaveCount(0)
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
 
   await phones[0].getByRole('button', { name: 'Pausa' }).click()

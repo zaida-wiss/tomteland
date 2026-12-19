@@ -26,6 +26,8 @@ export interface MinigameView {
 export interface GameView {
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
+  /** Samma text som berättaren säger, så att TV:n kan skriva ut den medan klippet spelas. */
+  narrationText?: string
   names?: string[]
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
@@ -86,6 +88,6 @@ export interface ClientEvents {
   pause: () => void
   resume: () => void
   leave: () => void
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
   end: () => void
 }

@@ -13,8 +13,7 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
-  await phones[0].getByRole('button', { name: 'Nästa' }).click()
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByText(/^Väntar på .+nisse$/i)).toBeVisible()

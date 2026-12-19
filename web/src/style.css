@@ -266,3 +266,6 @@ video.awake {
 .tv .invite .number { font-size: 1.4rem }
 .tv:has(.invite) { padding-bottom: 15rem }
 .tv .invite a { font-size: .8rem }
+
+/* Alvens tal skrivs ut medan klippet spelas. Minimal text, stor och lugn. */
+.tv .transcript { font: 2.4rem/1.4 Georgia, serif; min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }

@@ -60,3 +60,16 @@ it('TV:n kan ta bort en spelare så att spelet går vidare utan hens poäng', ()
   }
   expect(play(removed, { type: 'host', action: 'remove', seat: 2 }, context)).toBeUndefined()
 })
+
+it('TV:n går vidare från introt när alven pratat klart, utan att spelarna trycker Klar', () => {
+  const players = ['a', 'b']
+  const context = { now: 1000, online: players }
+  const intro = play(newGame(), { type: 'start', players })!
+  const next = play(intro, { type: 'host', action: 'introdone' }, context)!
+  expect(view(next).phase).toBe('round-1')
+  expect(view(next, 'a').preparation).toBeDefined()
+  // Gäller bara i introt, och inte när spelet är pausat.
+  expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+  expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+  expect(play(newGame(), { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+})

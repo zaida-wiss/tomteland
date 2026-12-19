@@ -64,6 +64,17 @@ function useEndSound(round: MinigameView, loud: boolean) {
   }, [loud, round.finished, round.countdown, round.reading, round.remaining])
 }
 
+// Knappen kommer en stund efter att vinnaren visats, så att alla hinner se vem det blev först.
+function useAfter(ms: number, key: unknown) {
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    setShown(false)
+    const timer = window.setTimeout(() => setShown(true), ms)
+    return () => window.clearTimeout(timer)
+  }, [ms, key])
+  return shown
+}
+
 type Props = {
   round: MinigameView, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
   award: (winner: number) => void, protest: () => void, vote: (agree: boolean) => void
@@ -75,6 +86,7 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
   const step = useCountdown(round.countdown, true)
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
+  const canAppeal = useAfter(2000, round.pick)
   useEndSound(round, true)
   return (
     <div className="charade">
@@ -85,14 +97,23 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
           : 'Charaden är slut. Ingen fick pris den här gången.'}</strong>
       ) : (
         <>
+          {round.pick && !round.voting && (
+            <div className="winner" role="status">
+              {(() => {
+                const elf = profiles?.find(p => p.seat === round.pick)
+                return elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
+              })()}
+              <strong>{nisse(round.pick)} gissade rätt först!</strong>
+            </div>
+          )}
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
           {counting ? null : reading ? <span role="status">Läs uppdraget. Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
           {!counting && round.speech && <ReadAloud clips={round.speech} />}
           {counting ? null : round.prompt ? (
             <>
-              <p>Visa detta utan ord. Håll mobilen hemlig!</p>
+              <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
-              {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : `Du valde ${nisse(round.pick)}. Väntar på protester …`}</p> : (
+              {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : 'Väntar på om någon överklagar …'}</p> : (
                 <>
                   <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
                   <div className="guessers">
@@ -113,9 +134,8 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
           ) : (
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
-              <p>{nisse(round.actor)} visar en charad.</p>
-              {round.pick && <p role="status">{nisse(round.actor)} valde {nisse(round.pick)}.</p>}
-              {round.protest && <button className="protest" onClick={protest}>Protest</button>}
+              <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>
+              {round.protest && canAppeal && <button className="protest" onClick={protest}>Överklaga</button>}
               {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
               {round.canVote && (
                 <div className="vote" role="group" aria-label={'Stämmer valet av ' + nisse(round.pick!) + '?'}>
@@ -126,7 +146,7 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
               )}
               {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
-                : <p>Gissa högt! Första rätta svaret ger {round.reward} tomtepeng.</p>}
+                : <p>Första rätta svaret ger {round.reward} tomtepeng.</p>}
             </>
           )}
         </>

@@ -1,5 +1,5 @@
 import { Preparation } from './Preparation'
-import { Narrator } from './Narrator'
+import { Narrator, Transcript } from './Narrator'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
@@ -110,6 +110,9 @@ function HostBar({ game }: { game: GameView }) {
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
+      {game.phase === 'intro' && !game.paused && (
+        <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
+      )}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
       )}
@@ -134,7 +137,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, profiles }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[] }) {
+function Game({ game, players, profiles, introProgress }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -153,18 +156,15 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.story && !game.paused && !playing && (
+      {game.phase === 'intro' && game.narrationText && !game.paused && (
+        <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
+      )}
+      {game.story && game.phase !== 'intro' && !game.paused && !playing && (
         <div className="story">
-          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : (
-            <>
-              <h3>Tomtebyns torg</h3>
-              {game.phase === 'intro' && <p>Det doftar kanel från bageriet. På torget hänger nissarna upp den sista ljusslingan. Nu är det dags för julens första lek!</p>}
-              {game.story.relations.map(line => <p key={line}>{line}</p>)}
-            </>
-          )}
+          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
       )}
-      {me && game.phase === 'intro' && <p>Läs berättelsen på TV:n. Tryck på Klar när du är färdig.</p>}
+      {me && game.phase === 'intro' && !game.paused && <p>Titta på TV:n. Alven berättar.</p>}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -180,8 +180,8 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && me && game.phase !== 'final' && (
+          {!playing && !game.preparation && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -226,6 +226,7 @@ function App() {
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState(false)
+  const [introProgress, setIntroProgress] = useState(0)
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -289,7 +290,10 @@ function App() {
       {tv && !ended && state && <PlayerBar profiles={profiles} />}
       {tv && !ended && state && game && <HostBar game={game} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
-      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)} />}
+      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
+        fallbackMs={(game.narrationText?.length ?? 80) * 65}
+        onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
+        onEnd={game.phase === 'intro' ? () => { if (socket.connected) socket.emit('host', 'introdone') } : undefined} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -346,7 +350,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} />}
+              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

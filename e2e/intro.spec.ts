@@ -1,0 +1,46 @@
+import { test, expect } from '@playwright/test'
+
+// Fejkad Audio: klippet "spelas" i en sekund och tar sedan slut, som när alven pratat klart.
+const fake = () => {
+  const w = window as unknown as { Audio: unknown }
+  w.Audio = class {
+    src = ''
+    duration = 1
+    currentTime = 0
+    onplaying: (() => void) | null = null
+    onended: (() => void) | null = null
+    onpause: (() => void) | null = null
+    ontimeupdate: (() => void) | null = null
+    constructor(src = '') { this.src = src }
+    play() {
+      setTimeout(() => this.onplaying?.(), 0)
+      setTimeout(() => { this.currentTime = 0.5; this.ontimeupdate?.() }, 300)
+      if (this.src.includes('berattare-intro')) setTimeout(() => this.onended?.(), 1200)
+      return Promise.resolve()
+    }
+    pause() { this.onpause?.() }
+  }
+}
+
+test('introt: texten skrivs ut medan alven pratar och spelet startar i mobilerna när alven är klar', async ({ browser, page: tv }) => {
+  await tv.addInitScript(fake)
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
+  for (const phone of phones) {
+    await expect(phone.getByText('Titta på TV:n. Alven berättar.')).toBeVisible()
+    await expect(phone.getByRole('button', { name: 'Klar' })).toHaveCount(0)
+  }
+  // Alven pratar klart: alla mobiler går vidare utan tryck.
+  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
+  for (const phone of phones) await phone.close()
+})
