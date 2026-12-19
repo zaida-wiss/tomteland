@@ -32,6 +32,7 @@ export interface GameView {
 export interface ElfProfile {
   id: string
   seat: number
+  name: string
   face?: 'smile'
   status: 'online' | 'offline' | 'left'
   coins: number
