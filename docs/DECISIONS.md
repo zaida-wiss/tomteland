@@ -574,7 +574,7 @@ Godkänt som princip: innan ett minispel börjar ska spelet säkerställa att al
 
 ## 2026-12-19 – Redo före minispel
 Godkänt: när ett minispel närmar sig vibrerar och/eller plingar alla mobiler, och TV:n visar ”Snart minispel”. Varje spelare trycker på Redo i appen. Minispelet startar först när alla är redo, och TV:n visar vem som saknas.
-Godkänt 2026-12-19: om någon inte trycker Redo kan en majoritet av spelarna starta minispelet ändå. Öppen fråga: om ”majoritet” ska betyda samma sak som vid återstart efter paus, alltså strikt majoritet av samtliga spelare inklusive frånkopplade.
+Godkänt 2026-12-19: om någon inte trycker Redo kan en majoritet av spelarna starta minispelet ändå. Det ska vara ett aktivt val: majoriteten väljer ”Starta ändå”. Minispelet startar aldrig automatiskt bara för att en majoritet är redo. Öppen fråga: om ”majoritet” ska betyda samma sak som vid återstart efter paus, alltså strikt majoritet av samtliga spelare inklusive frånkopplade.
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
