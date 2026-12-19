@@ -43,9 +43,9 @@ function speech(round: Charade, player: string | undefined): string[] | undefine
   return ['charad-visa', `charad-uppdrag-${allPrompts.indexOf(round.prompt) + 1}`]
 }
 
-// 10 sekunders läsning, sedan en minuts timer.
+// 10 sekunders läsning, sedan en timer på 2 minuter.
 const readingTime = 10000
-const playTime = 60000
+const playTime = 120000
 
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))

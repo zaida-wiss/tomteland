@@ -24,7 +24,7 @@ it('väntar in alla före tidtagning och visar saknade platser utan spelaridenti
   expect(play(game, { type: 'ready', phase: 'round-2', player: 'd' }, context)).toBeUndefined()
   game = play(game, { type: 'ready', phase: 'round-1', player: 'd' }, context)!
   expect(view(game).preparation).toBeUndefined()
-  expect(view(game, 'a', 1000).minigame?.remaining).toBe(60000)
+  expect(view(game, 'a', 1000).minigame?.remaining).toBe(120000)
 })
 
 it('kräver en aktiv strikt majoritet även om en mobil saknas och startar bara med redo spelare', () => {

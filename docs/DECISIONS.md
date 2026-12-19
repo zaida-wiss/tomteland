@@ -743,3 +743,6 @@ Godkänt av ägaren (muntligt):
 - Om protestknappen trycks kommer valet tillbaka till den som gjorde charaden, som väljer vilken nisse som vann igen.
 
 Öppet: om fler protester är möjliga efter det andra valet, om en eller flera protester krävs, vad som händer om den som visade inte väljer inom tiden, och vad som händer om ingen gissade rätt.
+
+## 2026-12-19 – Charadernas gissningstid är 2 minuter
+Godkänt av ägaren (muntligt), ersätter ”en timer på 1 minut” i ”Charadernas tid och val av vinnare”: efter 10 sekunders läsning går timern på 2 minuter. Totalt 2 minuter och 10 sekunder. En vinnare kan utses redan före att de 2 minuterna är slut. Den som visade charaden avgör, som tidigare beslutat, och protest gäller även då.
