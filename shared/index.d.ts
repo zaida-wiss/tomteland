@@ -50,6 +50,7 @@ export interface ServerEvents {
   state: (state: { players: number, rings: number }) => void
   game: (game: GameView) => void
   rejected: () => void
+  ended: () => void
 }
 
 export interface ClientEvents {
@@ -68,4 +69,6 @@ export interface ClientEvents {
   pause: () => void
   resume: () => void
   leave: () => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number) => void
+  end: () => void
 }

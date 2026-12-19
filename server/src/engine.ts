@@ -26,6 +26,7 @@ export type Command =
   | { type: 'timeout' }
   | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number }
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
@@ -69,15 +70,11 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (!context || !round || round.finished || game.paused || round.deadline > context.now) return
     return { ...game, minigame: { ...round, finished: true } }
   }
+  if (command.type === 'host') return hostAction(game, command)
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))
-  if (command.type === 'leave') {
-    const without = (list: string[]) => list.filter(p => p !== player)
-    const coins = { ...game.coins }
-    delete coins[player]
-    return settle({ ...game, coins, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
-  }
+  if (command.type === 'leave') return removePlayer(game, player)
   if (command.type === 'pause') {
     if (game.paused) return
     return { ...game, paused: true, starters: [] }
@@ -109,6 +106,30 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
     if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
     return { ...next, minigame: undefined }
+  }
+}
+
+function removePlayer(game: Game, player: string): Game {
+  const without = (list: string[]) => list.filter(p => p !== player)
+  const coins = { ...game.coins }
+  delete coins[player]
+  return settle({ ...game, coins, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+}
+
+// TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
+function hostAction(game: Game, command: Extract<Command, { type: 'host' }>): Game | undefined {
+  if (game.phase === 'lobby') return
+  if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
+  if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
+  if (command.action === 'restart') return newGame()
+  if (command.action === 'remove') {
+    const { seat } = command
+    const player = Number.isInteger(seat) ? game.players[seat! - 1] : undefined
+    return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
+  }
+  if (command.action === 'skip') {
+    const round = game.minigame
+    return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
 }
 

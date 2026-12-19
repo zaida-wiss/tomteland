@@ -763,3 +763,18 @@ Godkänt av ägaren (muntligt), ersätter ”Texten ’Lyft luren mot örat’ v
 - Skärmen slocknade och spelaren fick låsa upp igen när hen lämnat skärmen för att göra charader. Önskat: skärmen ska vara som den var när man kommer tillbaka. Åtgärd: sidan begär skärmlåset igen om webbläsaren släpper det av sig själv och vid nästa tryck om det nekats. Orsaken på telefonen är inte fastställd. En webbsida kan inte hindra att spelaren själv låser telefonen eller byter app.
 - Uppläsningen kom till en iPhone XR men inte till en iPhone 13. Den tidigare åtgärden (ett återanvänt ljudobjekt) kan ha rättat det, men det är inte bekräftat.
 - Rösten var mycket hög och inte diskret. Önskat: som ett vanligt telefonsamtal i örat, ungefär halv volym, aldrig i högtalaren. Åtgärd: klippen är gjorda hälften så starka (halverad amplitud, cirka 6 dB lägre), eftersom iPhone ignorerar webbens volymreglage. Att tvinga ljudet till örat är inte möjligt på ett pålitligt sätt i en webbläsare, se ärende #66.
+
+## 2026-12-19 – TV:ns val: pausa, fortsätt, börja om, hoppa över, ta bort spelare, avsluta
+Godkänt av ägaren (muntligt, ”bygg alla de här sakerna du kan bygga”): TV:n får alla val som kan behövas, och jag fick lägga till fler.
+- Pausa och Fortsätt gäller hela spelet och kräver ingen omröstning bland spelarna.
+- Börja om återställer spelet till lobbyn med samma rum och samma spelare. Poäng och minispel nollställs. Bekräftelse krävs.
+- Hoppa över avslutar pågående minispel utan vinnare och utan belöning. Bekräftelse krävs.
+- Ta bort en spelare (✕ vid nissen) tar bort hen ur spelet så att det går vidare, till exempel om någon tappat anslutningen. Bekräftelse krävs.
+- Avsluta tar bort spelet och spelarnas profiler (inklusive bilder), stänger rummet och ger alla besked. Bekräftelse krävs. Det går inte att ångra.
+- Bara TV:n kan göra dessa val. Telefonerna har dem inte. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
+- Knapparna har få ord och tydliga symboler (▶ ⏸ ⏭ ↻ ⏹ ✕).
+
+Inte byggt: ljud av och på på TV:n, och att visa QR-koden igen under spelet (spelnumret och QR-koden visas redan på TV:n i lobbyn).
+
+## 2026-12-19 – Ljud på alla telefoner vid charadernas start och slut
+Önskat av ägaren (muntligt): ett ljud spelas upp i alla telefoner när charadetiden är slut. Innan charaden börjar visas ska det räknas ner 3, 2, 1 och sedan ska det pipa i allas telefoner. Det ersätter det äldre beslutet (”Ljuddesign”, 2026-12-17) att bara TV:n spelar gemensamma ljud, för just dessa två ögonblick. Inte byggt än.

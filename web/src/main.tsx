@@ -91,6 +91,24 @@ function HostControls({ players }: { players: number }) {
   )
 }
 
+// TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
+function HostBar({ game }: { game: GameView }) {
+  const host = (action: Parameters<ClientEvents['host']>[0]) => { if (socket.connected) socket.emit('host', action) }
+  const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
+  return (
+    <div className="host-bar" role="group" aria-label="TV:ns val">
+      {game.phase !== 'lobby' && (game.paused
+        ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet">▶ <span>Fortsätt</span></button>
+        : <button onClick={() => host('pause')} aria-label="Pausa spelet">⏸ <span>Pausa</span></button>)}
+      {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
+        <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet">⏭ <span>Hoppa över</span></button>
+      )}
+      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet">↻ <span>Börja om</span></button>}
+      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', () => { if (socket.connected) socket.emit('end') })} aria-label="Avsluta spelet">⏹ <span>Avsluta</span></button>
+    </div>
+  )
+}
+
 function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (event === 'done') enableBell()
   if (socket.connected) socket.emit(event)
@@ -100,7 +118,10 @@ function Game({ game, players }: { game: GameView, players: number }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <HostControls players={players} />
+      <>
+        <HostControls players={players} />
+        <HostBar game={game} />
+      </>
     ) : (
       <>
         <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
@@ -113,6 +134,7 @@ function Game({ game, players }: { game: GameView, players: number }) {
   const everyone = game.done >= game.players
   return (
     <div className="game">
+      {tv && <HostBar game={game} />}
       <small>{tones[game.tone ?? 'traditional']}</small>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {game.story && !game.paused && !playing && (
@@ -185,6 +207,7 @@ function App() {
   const [game, setGame] = useState<GameView>()
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
+  const [ended, setEnded] = useState(false)
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -218,6 +241,7 @@ function App() {
     socket.on('state', setState)
     socket.on('game', setGame)
     socket.on('rejected', () => setRejected(true))
+    socket.on('ended', () => { setEnded(true); setGame(undefined); setProfiles([]) })
     socket.on('disconnect', reason => {
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
@@ -242,7 +266,12 @@ function App() {
       </header>
       <section>
         {home && entering && <Catalogue />}
-        {replaced ? (
+        {ended ? (
+          <div role="status">
+            <p>Spelet är slut. Tack för att ni spelade!</p>
+            {tv && <button onClick={() => location.assign('/')}>Nytt spel</button>}
+          </div>
+        ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
         ) : entering ? (
           <form onSubmit={event => {
@@ -277,7 +306,8 @@ function App() {
             )}
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
-                choose={face => { if (socket.connected) socket.emit('portrait', face) }} />}
+                choose={face => { if (socket.connected) socket.emit('portrait', face) }}
+                remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>

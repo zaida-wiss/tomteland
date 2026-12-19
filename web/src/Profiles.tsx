@@ -4,7 +4,7 @@ import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
 
-function Profile({ elf }: { elf: ElfProfile }) {
+function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => void }) {
   const name = elf.name
   const portrait = elf.face ? 'exempelbild' : 'standardprofil'
   return (
@@ -17,13 +17,17 @@ function Profile({ elf }: { elf: ElfProfile }) {
           <span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
           {name}
         </strong>
+        {remove && elf.status !== 'left' && (
+          <button className="remove" aria-label={'Ta bort ' + name} onClick={() => remove(elf.seat)}>✕</button>
+        )}
         {elf.status !== 'left' && <span className="balance">{elf.coins} {elf.coins === 1 ? 'tomtepeng' : 'tomtepengar'}</span>}
       </div>
     </div>
   )
 }
 
-export function Profiles({ shared, profiles, game, choose }: {
+export function Profiles({ shared, profiles, game, choose, remove }: {
+  remove?: (seat: number) => void
   shared: boolean
   profiles: ElfProfile[]
   game: GameView
@@ -37,7 +41,7 @@ export function Profiles({ shared, profiles, game, choose }: {
         <div aria-live="polite">
           {profiles.length === 0 && <p>Samla 2–4 nissar för att börja.</p>}
           <div className="elves">
-            {profiles.map(elf => <Profile key={elf.seat} elf={elf} />)}
+            {profiles.map(elf => <Profile key={elf.seat} elf={elf} remove={remove} />)}
           </div>
         </div>
       </div>
