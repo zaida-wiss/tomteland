@@ -853,3 +853,6 @@ Godkänt av ägaren (muntligt): när en agent tar ett ärende ska det stå vem s
 
 ## 2026-12-19 – Status, tilldelning, beroenden och grenstädning
 Godkänt av ägaren (muntligt): (1) efter merge till `dev` tas grenen bort; (2) när testerna har passerat och uppgiften är utförd är ärendet `done`; (3) den som tar ett ärende tilldelar sig det, så att andra AI-agenter ser vad som är påbörjat; (4) tavlan har kolumnerna blockers, backlog, in progress, PR, fail, done (i den ordningen); (5) beroenden mellan ärenden ska synas, så att en ordning kan föreslås; (6) befintliga ärenden städas så att varje får rätt status. Tavlan kan inte ändras av agenter, så statusen hålls som etiketter i repot. Regler i `AGENTS.md`, instruktion i `docs/PROJECT_BOARD.md`.
+
+## 2026-12-19 – Jargongvalet tas bort från förstasidan och sparas till senare
+Önskat av ägaren (muntligt, och förtydligat vid fråga: ”på förstasidan när man ställer in spelet”): jargongvalet (Barnvänligt, Traditionellt, Busigt) tas bort från skärmen där spelet ställs in och sparas som idé till senare i `docs/SENARE.md`. Beslut, byggt: TV:n visar inget val och ingen tonetikett, och spelet startar med den traditionella tonen. Stödet för tonerna finns kvar i server och spelmotor. Beslutet ”Jargong och svårighetsgrad” från 2026-12-16 är pausat i gränssnittet tills ägaren tar tillbaka det.
