@@ -12,6 +12,9 @@ Här ligger ägarens exempelbilder som spelets utseende ska följa. Se ärendet 
 - `nisseauktionen-tv.png` – TV, runda 3 av 5, ”Nisseauktionen”. Skylt i trä med titel och gul pergamentremsa för instruktionen. Tomtefar med klubba i mitten, tre föremål på podier med namnskylt, det valda föremålet lyser. ”Högsta bud: 30 tomtepengar” på en röd skylt. Fyra nissar längst ned i runda guldramar med namnskyltar. Runda i en liten röd skylt uppe till vänster.
 - `lar-kanna-nissarna-tv.png` – TV, introduktion. Stor porträttram med nissen, titel och roll (”Paketmästare”) och en miljöbild. Spelarpanel till höger med en rad per nisse: runt porträtt, namn och status (grön ”✓ Redo”, orange ”⌛ Väntar”).
 - `lar-kanna-nissarna-tv-berattare.png` – TV, samma vy med berättaren (tomtefar) till vänster som visar och berättar, med en pergamentlapp som säger vad som ska göras. Nissen står i en bågformad port i mitten. Spelarpanelen till höger.
+- `startsida-tv.png` – TV, startsida (ägaren 2026-12-19). Stor tecknad titel ”Tomteland” med snö på bokstäverna och järnek, knapparna ”Starta spel” (röd) och ”Så spelar ni” (grön) med guldkant, texten ”2–4 spelare”, kugghjul uppe till höger. Nattblå by med norrsken, lyktor, julgran, bageri, förstoringsglas och kuvert med sigill och fotspår i snön.
+- `lobby-tv-nissar.png` – TV, väntrum (ägaren 2026-12-19). Träskylt med ”Skanna med mobilen” och QR-kod till vänster, ”3 av 4 spelare”, tre nissar (Maja, Sam, Lo) med namnskyltar och ”Starta spel” nederst. **Nissarna är mer verklighetstrogna än tidigare:** spetsig luva med pälskant som ligger överst, spetsiga öron, ansikte från pannan under luvan till hakan, halsduk eller krage under hakan, kappa med mönster som matchar luvan.
+
 
 Gemensamt: mörk nattblå vinterkväll med snö och varma lyktor, trä, guld och julgrönt/rött, pergamentskyltar, runda guldramar runt nissarna, stora tydliga svenska texter och få ord. Statusar som färgade piller. Berättarrollen är en tomtefar.
 
