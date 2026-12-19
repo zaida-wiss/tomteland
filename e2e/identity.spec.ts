@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('samma inbjudan med avslutande snedstreck återanvänder spelarens plats', async ({page: tv, browser}) => {
   await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', {name:'Gå med'}).getAttribute('href')
   const phone = await browser.newPage()
   await phone.goto(url!)

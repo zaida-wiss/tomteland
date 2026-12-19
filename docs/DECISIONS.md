@@ -587,3 +587,6 @@ Konflikter och risker som kräver beslut:
 
 ## 2026-12-18 – Ta bort förhandsmiljön, provspel i dev (ersätter "Förhandsmiljö före merge")
 Godkänt: förhandsmiljön `preview` tas bort, och bara `dev` används som utvecklingsmiljö. Provspel på mobil sker i `dev` efter merge. Ett ärende räknas som klart när det fungerar i `dev`. Fel rättas med en ny liten ändring. PR-kontrollen mot förhandsmiljön tas bort och ersätts av kontrollen mot dev-adresserna efter merge. Obligatoriska automatiska kontroller före merge gäller som tidigare. Övriga delar av förslaget om miljöer, bland annat produktion på `main` och kostnad, väntar fortfarande på beslut.
+
+## Spelval och eget rum per spelomgång
+Startsidan visar de spel som är klara att välja. Till en början visas bara Tomteland. Värden väljer Starta spel på spelets kort. Först då skapas ett nytt rum med eget spelnummer för sällskapet. Spelarna ansluter med numret på startsidan, QR-koden eller länken. Att återansluta till ett rum är skilt från att starta ett nytt spel.

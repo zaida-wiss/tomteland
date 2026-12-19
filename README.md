@@ -6,7 +6,7 @@ spela med dina vänner
 Använd Node enligt .nvmrc och kör `npm ci` följt av `npm run build`.
 Starta backend med `npm start` på port 3000 och kör
 `npm run dev -- --host 0.0.0.0` i en annan terminal på ett betrott nätverk.
-Öppna Vites nätverksadress på TV:n så att QR-koden pekar på en adress som
+Öppna Vites nätverksadress på TV:n och välj Starta spel på kortet för Tomteland så att QR-koden pekar på en adress som
 mobilerna når. Skanna med två mobiler och tryck på Ring i klockan på TV:n.
 Antal klockslag ska ändras på alla tre skärmar. Varje mobil får en egen testkod.
 

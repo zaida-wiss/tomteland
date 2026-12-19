@@ -6,6 +6,7 @@ import type { Game } from './engine.js'
 
 export type Session = {
   _id: string
+  code?: string
   owner: string
   rings: number
   members: Record<string, string>
@@ -15,8 +16,10 @@ export type Session = {
 }
 
 export interface Store {
-  find(filter: { owner: string } | { _id: string }, now: Date): Promise<Session | undefined>
+  find(filter: { owner: string } | { _id: string } | { code: string }, now: Date): Promise<Session | undefined>
   save(session: Session): Promise<void>
+  countFailures(device: string, now: Date): Promise<number>
+  recordFailure(device: string, expires: Date): Promise<void>
   close(): void
 }
 
@@ -25,12 +28,17 @@ export function localStore(path: string): Store {
   const db = new DatabaseSync(path)
   db.exec(`CREATE TABLE IF NOT EXISTS sessions (
     id TEXT PRIMARY KEY, owner TEXT UNIQUE, expires INTEGER, data TEXT);
-    CREATE INDEX IF NOT EXISTS expiry ON sessions(expires)`)
+    CREATE TABLE IF NOT EXISTS failures (device TEXT, expires INTEGER);
+    CREATE INDEX IF NOT EXISTS failure_expiry ON failures(expires);
+    CREATE INDEX IF NOT EXISTS expiry ON sessions(expires);
+    CREATE UNIQUE INDEX IF NOT EXISTS game_code ON sessions(json_extract(data, '$.code'))`)
   const remove = db.prepare('DELETE FROM sessions WHERE expires <= ?')
   return {
     async find(filter, now) {
       remove.run(now.getTime())
-      const row = 'owner' in filter
+      const row = 'code' in filter
+        ? db.prepare("SELECT data FROM sessions WHERE json_extract(data, '$.code')=?").get(filter.code)
+        : 'owner' in filter
         ? db.prepare('SELECT data FROM sessions WHERE owner=?').get(filter.owner)
         : db.prepare('SELECT data FROM sessions WHERE id=?').get(filter._id)
       if (!row) return
@@ -49,13 +57,24 @@ export function localStore(path: string): Store {
         .run(session.expires.getTime(), data, session._id, session.owner, session.version - 1)
       if (!result.changes) throw new Error('Sessionen har ändrats')
     },
+    async countFailures(device, now) {
+      db.prepare('DELETE FROM failures WHERE expires <= ?').run(now.getTime())
+      return Number(db.prepare('SELECT count(*) AS n FROM failures WHERE device=?').get(device)?.n)
+    },
+    async recordFailure(device, expires) {
+      db.prepare('INSERT INTO failures VALUES (?,?)').run(device, expires.getTime())
+    },
     close: () => db.close()
   }
 }
 
 export async function mongoStore(uri: string): Promise<Store> {
   const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
+  const failures = client.db().collection('joinFailures')
+  await failures.createIndex({ expires: 1 }, { expireAfterSeconds: 0 })
+  await failures.createIndex({ device: 1 })
   const sessions = client.db().collection<Session>('sessions')
+  await sessions.createIndex({ code: 1 }, { unique: true, sparse: true })
   await sessions.createIndex({ owner: 1 }, { unique: true })
   await sessions.createIndex({ expires: 1 }, { expireAfterSeconds: 0 })
   return {
@@ -73,6 +92,10 @@ export async function mongoStore(uri: string): Promise<Store> {
       const result = await sessions.replaceOne(
         { _id: session._id, version: session.version - 1 }, session)
       if (!result.matchedCount) throw new Error('Sessionen har ändrats')
+    },
+    countFailures: (device, now) => failures.countDocuments({ device, expires: { $gt: now } }),
+    async recordFailure(device, expires) {
+      await failures.insertOne({ device, expires })
     },
     close: () => { void client.close() }
   }

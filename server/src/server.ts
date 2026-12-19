@@ -1,9 +1,14 @@
 import { localStore, type Store, type Session } from './store.js'
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { newGame, play, view, type Command } from './engine.js'
+
+function gameCode() {
+  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+  return Array.from(randomBytes(10), byte => alphabet[byte % 32]).join('')
+}
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
@@ -81,10 +86,15 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
+      if (!session.code) {
+        session = { ...session, code: gameCode(), version: session.version + 1 }
+        await db.save(session)
+        if (existing) existing.session = session
+      }
       if (!socket.connected) return
       room = existing ?? { session, players: new Map() }
       const previous = room.tv
@@ -92,20 +102,38 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       previous?.disconnect(true)
       rooms.set(session._id, room)
       socket.emit('room', session._id)
+      socket.emit('code', session.code!)
       publish(room)
     }))
 
     socket.on('join', id => enqueue(async () => {
-      if (room || typeof id !== 'string' || id.length !== 36) return reject()
+      if (!await join(id)) reject()
+    }))
+    socket.on('joinCode', code => enqueue(async () => {
+      if (room) return
+      if (!persistent || await db.countFailures(key, new Date(now())) >= 5) return reject()
+      if (typeof code === 'string' && /^[A-Z2-9]{10}$/.test(code)) {
+        const session = await db.find({ code }, new Date(now()))
+        if (session && await join(session._id)) {
+          socket.emit('joined', session._id)
+          return
+        }
+      }
+      await db.recordFailure(key, new Date(now() + 60000))
+      reject()
+    }))
+
+    async function join(id: string) {
+      if (room || typeof id !== 'string' || id.length !== 36) return false
       memberKey = createHash('sha256').update(id + key).digest('hex')
       const target = rooms.get(id)
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
-      if (!session) return reject()
+      if (!session) return false
       let secret = session.members[memberKey]
       const active = target ?? { session, players: new Map<string, Client>() }
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= 4) return reject()
+        if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         await db.save(updated)
@@ -119,7 +147,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       previous?.disconnect(true)
       socket.emit('private', secret)
       publish(active)
-    }))
+      return true
+    }
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return

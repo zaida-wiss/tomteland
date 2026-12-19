@@ -86,3 +86,38 @@ code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
 .game { margin-top: 1.5rem; display: grid; gap: .75rem; }
 .game .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 .game .leave { background: transparent; color: inherit; border: 2px solid currentColor; }
+.number, form input {
+  display: block;
+  margin: .4rem auto;
+  font: bold clamp(1.25rem, 5vw, 1.65rem) monospace;
+  letter-spacing: .08em;
+  color: #142c50;
+}
+form input {
+  text-align: center;
+  text-transform: uppercase;
+  width: min(100%, 14ch);
+  padding: .5rem;
+  border: 2px solid #8b632f;
+  border-radius: .5rem;
+}
+.invite a { display: block }
+.game-card, form {
+  flex: 1 1 15rem;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .75rem;
+}
+.game-card {
+  background: url(./forest.svg) bottom center / auto 33% no-repeat,
+    radial-gradient(circle at 75% 19%, #fff1bd 0 1rem, transparent 1.05rem),
+    linear-gradient(#142c50, #497398);
+  padding: 3.75rem .6rem 4.5rem;
+  border-radius: 1rem;
+  color: #fff7db;
+}
+.game-card h2 { color: inherit; font-size: 2.45rem }
+.game-card a { color: inherit; text-decoration-thickness: 2px }
+.invite p { overflow-wrap: anywhere }

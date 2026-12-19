@@ -7,6 +7,7 @@ test('TV öppnar Socket.IO direkt mot rätt backend', async ({page, baseURL}) =>
   const sockets: string[] = []
   page.on('websocket', socket => sockets.push(new URL(socket.url()).origin))
   await page.goto('/')
+  await page.getByRole('button', { name: 'Starta spel', exact: true }).click()
   await expect(page.getByRole('link', {name:'Gå med'})).toBeVisible()
   await expect.poll(() => sockets).toContain(backend)
 })
