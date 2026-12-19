@@ -78,6 +78,9 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 
 Ram: tecknat trä med guldkant, snö på kanterna, lyktor i hörnen, pergamentskyltar för text, runda guldramar runt nissarna.
 
+### Ramens placering (TV)
+Uppe till vänster: rundmärket. Uppe i mitten: spelarna (porträtt, namn, anslutningsprick, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. Längst ner i mitten i lobbyn: QR-kod med rumsnummer och webbadress under. Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
+
 ## Mobil
 Samma stil, men ingen fast spelarpanel. Titelskylt uppe, bakåtpil uppe till vänster, stora gröna knappar med ikon, en tydlig huvudknapp längst ned (till exempel ”Jag är redo”). Egen nisse visas stor. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
 

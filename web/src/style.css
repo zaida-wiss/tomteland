@@ -38,7 +38,9 @@ section {
   padding: clamp(1.2rem, 4vw, 2.5rem);
   border-radius: 2rem;
   color: #442819;
-  background: linear-gradient(120deg, #fff8df, #f3deb3);
+  background: linear-gradient(120deg, #fff8dfee, #f3deb3ee);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
   box-shadow: inset 0 0 0 4px #fff3cd, inset 0 0 0 6px #d4a64a,
     0 7px #59351f, 0 20px 50px #06192d80;
 }
@@ -178,7 +180,7 @@ video.awake {
   pointer-events: none;
   z-index: 3;
   border: 14px solid #59351f;
-  border-image: linear-gradient(135deg, #8b5a2b, #59351f 40%, #3b2314) 1;
+  border-radius: 2rem;
   box-shadow: inset 0 0 0 3px #d4a64a, inset 0 0 0 6px #59351f, inset 0 0 60px #06192d99;
 }
 .frame i {
@@ -209,3 +211,34 @@ video.awake {
 }
 .tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .4rem; }
 @media (prefers-reduced-motion: reduce) { .frame i { animation: none } }
+
+/* Spelarna i TV:ns ram: uppe i mitten, samma plats hela spelet. */
+.player-bar:empty { display: none }
+.player-bar {
+  position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
+  display: flex; gap: .6rem; margin: 0; padding: .3rem .6rem; list-style: none;
+  max-width: calc(100vw - 30rem);
+  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
+}
+.player-bar li { display: flex; align-items: center; gap: .4rem; color: #fff7db; font-size: .95rem; min-width: 0 }
+.player-bar li.gone { opacity: .5 }
+.player-bar .mini-portrait { width: 2rem; height: 2rem; border-radius: 50%; overflow: hidden; flex: none; background: #fff7db }
+.player-bar .mini-portrait svg, .player-bar .mini-portrait img { width: 100%; height: 100% }
+.player-bar .mini-name { max-width: 9rem; overflow-wrap: anywhere; line-height: 1.1 }
+.player-bar .coins { display: inline-flex; align-items: center; gap: .15rem }
+.tv[data-playing=true] .roster { display: none }
+/* QR-koden längst ner i mitten, med rumsnummer och adress under. */
+.tv .invite {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .1rem;
+  padding: .6rem 1rem; max-width: 20rem;
+  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
+}
+.tv .invite svg { width: 9rem; height: 9rem; border-radius: .6rem }
+.tv .invite h2 { display: none }
+.tv .invite p { margin: 0; font-size: .85rem }
+.tv .invite .number { font-size: 1.4rem }
+.tv:has(.invite) { padding-bottom: 15rem }
+.tv .invite a { font-size: .8rem }

@@ -6,11 +6,11 @@ const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStar
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
 const silly = [
-  'Kaos-Nisse', 'Busnisse', 'Pyjamas-Nisse', 'Pepparkaksnisse', 'Gröttnisse', 'Lussekattsnisse',
-  'Snöbollsnisse', 'Kanelnisse', 'Glitternisse', 'Skorstensnisse', 'Julskinksnisse', 'Pulkanisse',
-  'Knäcknisse', 'Glöggnisse', 'Tomtebloss-Nisse', 'Granbarrsnisse', 'Ljusnisse', 'Mjölkmustaschnisse',
-  'Slädnisse', 'Fnattnisse', 'Risgrynsnisse', 'Prutt-Nisse', 'Fniss-Nisse', 'Rabalder-Nisse',
-  'Hoppsan-Nisse', 'Plums-Nisse', 'Bråknisse', 'Sockernisse', 'Tjosan-Nisse', 'Snurrnisse'
+  'Kaos-Nisse', 'Bus-Nisse', 'Pyjamas-Nisse', 'Pepparkaks-Nisse', 'Gröt-Nisse', 'Lussekatts-Nisse',
+  'Snöbolls-Nisse', 'Kanel-Nisse', 'Glitter-Nisse', 'Skorstens-Nisse', 'Julskinks-Nisse', 'Pulka-Nisse',
+  'Knäck-Nisse', 'Glögg-Nisse', 'Tomtebloss-Nisse', 'Granbarrs-Nisse', 'Ljus-Nisse', 'Mjölkmustasch-Nisse',
+  'Släd-Nisse', 'Fnatt-Nisse', 'Risgryns-Nisse', 'Prutt-Nisse', 'Fniss-Nisse', 'Rabalder-Nisse',
+  'Hoppsan-Nisse', 'Plums-Nisse', 'Bråk-Nisse', 'Socker-Nisse', 'Tjosan-Nisse', 'Snurr-Nisse'
 ]
 
 export function sillyName(taken: string[]) {

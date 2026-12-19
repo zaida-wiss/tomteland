@@ -34,6 +34,6 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await expect(phones[0].getByRole('button', { name: 'Prova exempelbild' })).toHaveCount(0)
   await phones[1].close()
-  await expect(panel.getByRole('img', { name: 'Frånkopplad' })).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Frånkopplad' })).toBeVisible()
   await phones[0].close()
 })

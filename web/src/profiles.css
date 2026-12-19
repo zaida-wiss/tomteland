@@ -13,8 +13,11 @@ main.tv { width: min(100%, 80rem) }
 .panel > h2 { font-size: 1.15rem }
 .panel > code { font-size: .9rem; margin-bottom: .8rem }
 .roster {
-  background: linear-gradient(160deg, #643923, #412519 78%);
-  box-shadow: inset 0 0 0 3px #442819, inset 0 0 0 5px #d4a64a;
+  background: linear-gradient(160deg, #643923d9, #412519d9 78%);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid #ffffff2e;
+  box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 3px #442819, inset 0 0 0 5px #d4a64a;
   border-radius: 1.5rem;
   padding: 1rem;
   color: #fff7db;
@@ -30,7 +33,7 @@ main.tv { width: min(100%, 80rem) }
 }
 .elf-portrait svg { display: block; filter: drop-shadow(0 3px 2px #1e0e0a99) }
 .elf-info { display: grid; justify-items: center; gap: .15rem; font-size: 1rem }
-.elf-info strong { font: bold 1.45rem Georgia, serif }
+.elf-info strong { font: bold var(--name-size, 1.45rem) Georgia, serif; overflow-wrap: anywhere; text-wrap: balance }
 .presence::before {
   content: '';
   display: inline-block;

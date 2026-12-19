@@ -18,7 +18,7 @@ it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nu
   for (const name of names) {
     expect(name).toBeTruthy()
     expect(name).not.toMatch(/^Nisse \d*$/)
-    expect(name).toMatch(/nisse$/i)
+    expect(name).toMatch(/-Nisse$/)
   }
 })
 
@@ -28,7 +28,7 @@ it('har 30 olika tokiga nissenamn, ett för varje nisse', () => {
   full.profiles = assignProfiles(full)
   const names = roster(full, new Map()).map(profile => profile.name)
   expect(new Set(names).size).toBe(30)
-  for (const name of names) expect(name).toMatch(/nisse$/i)
+  for (const name of names) expect(name).toMatch(/^[^-]+-Nisse$/)
 })
 
 it('rensar ett eget namn: trimmar, tar bort styrtecken och begränsar längden', () => {

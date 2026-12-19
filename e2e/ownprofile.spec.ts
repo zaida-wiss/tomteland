@@ -11,11 +11,11 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns
   const field = phone.getByLabel('Ditt nissenamn')
   const lotted = await field.inputValue()
   expect(lotted).toMatch(/nisse$/i)
-  await expect(tv.getByText(lotted)).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText(lotted)).toBeVisible()
 
   await field.fill('Pelle')
   await field.press('Enter')
-  await expect(tv.getByText('Pelle', { exact: true })).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
 
   await phone.getByRole('button', { name: 'Slumpa nytt nissenamn' }).click()
   await expect(field).not.toHaveValue('Pelle')
@@ -44,7 +44,7 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await first.goto(url!)
   await first.getByLabel('Ditt nissenamn').fill('Pelle')
   await first.getByLabel('Ditt nissenamn').press('Enter')
-  await expect(tv.getByText('Pelle', { exact: true })).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await second.goto(url!)
   const field = second.getByLabel('Ditt nissenamn')
