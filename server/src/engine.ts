@@ -1,6 +1,7 @@
 import { presentation } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
+import { narration } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
@@ -157,7 +158,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
-    ...player === undefined && { story: presentation(game, names) },
+    ...player === undefined && { story: presentation(game, names), ...narration(game, now) && { narration: narration(game, now) } },
     phase: game.phase, paused: game.paused, players: remaining,
     done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {

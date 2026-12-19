@@ -24,6 +24,8 @@ export interface MinigameView {
 }
 
 export interface GameView {
+  /** Klipp-id för berättarrösten. Bara TV:n får det. */
+  narration?: string
   names?: string[]
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
