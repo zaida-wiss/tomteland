@@ -7,7 +7,7 @@
 2. Hämta den svenska rösten `sv_SE-nst-medium.onnx` och `sv_SE-nst-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium och lägg dem i samma mapp.
 3. Kör `npm run build` och sedan `VOICE_MODEL=/sökväg/sv_SE-nst-medium.onnx npm run voice`.
 
-Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. `PITCH` (standard 1.25) och `TEMPO` (standard 0.95) ändrar hur busig rösten låter. Provlyssna och justera.
+Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. `PITCH` (standard 1.25) och `TEMPO` (standard 0.95) ändrar hur busig rösten låter. `VOLUME` (standard 0.5) styr hur starkt klippen är. iPhone ignorerar webbsidans volymreglage, så nivån sätts i själva filerna. Provlyssna och justera.
 
 `npm run voice -- --lista` skriver manuset som en lista (klipp-id och text) om du hellre läser in klippen själv. Spara då filerna som `<klipp-id>.mp3`.
 

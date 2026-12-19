@@ -757,3 +757,9 @@ Godkänt av ägaren (muntligt): nissens namn visas i stället för ”Nisse” o
 Godkänt av ägaren (muntligt), ersätter ”Texten ’Lyft luren mot örat’ vid uppläsning”: texten ”Lyft luren mot örat” ska bara stå där, lite i bakgrunden, som en påminnelse utan att ta fokus. Den läses inte upp. Uppläsningen börjar 2 sekunder efter tryck och kan startas om så många gånger spelaren behöver. Ägaren rapporterade från provspel att rösten hördes första gången men att nytt tryck inte läste upp igen.
 
 Åtgärd: ett enda ljudobjekt återanvänds och låses upp i trycket (en kort tyst fil), eftersom mobilwebbläsare ofta blockerar ljud som inte startas direkt av ett tryck. Orsaken är inte bekräftad på en riktig telefon: felet gick inte att återskapa i Chromium, där både det gamla och det nya sättet fungerar.
+
+## 2026-12-19 – Provspelsfynd: skärmlås, uppläsning och volym
+Ägarens provspel med två iPhone (muntligt):
+- Skärmen slocknade och spelaren fick låsa upp igen när hen lämnat skärmen för att göra charader. Önskat: skärmen ska vara som den var när man kommer tillbaka. Åtgärd: sidan begär skärmlåset igen om webbläsaren släpper det av sig själv och vid nästa tryck om det nekats. Orsaken på telefonen är inte fastställd. En webbsida kan inte hindra att spelaren själv låser telefonen eller byter app.
+- Uppläsningen kom till en iPhone XR men inte till en iPhone 13. Den tidigare åtgärden (ett återanvänt ljudobjekt) kan ha rättat det, men det är inte bekräftat.
+- Rösten var mycket hög och inte diskret. Önskat: som ett vanligt telefonsamtal i örat, ungefär halv volym, aldrig i högtalaren. Åtgärd: klippen är gjorda hälften så starka (halverad amplitud, cirka 6 dB lägre), eftersom iPhone ignorerar webbens volymreglage. Att tvinga ljudet till örat är inte möjligt på ett pålitligt sätt i en webbläsare, se ärende #66.

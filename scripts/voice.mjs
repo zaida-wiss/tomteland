@@ -2,7 +2,7 @@
 // Kör: npm run build && npm run voice            (skapar saknade klipp i web/public/audio)
 //      npm run voice -- --lista                  (skriver manuset som en lista att läsa in själv)
 // Miljövariabler: PIPER (kommando, standard piper), VOICE_MODEL (sökväg till .onnx), PITCH (standard 1.25),
-// TEMPO (standard 0.95), AUDIO_DIR. Inga nycklar behövs.
+// TEMPO (standard 0.95), VOLUME (standard 0.5, hälften så starkt, eftersom iPhone ignorerar webbens volymreglage), AUDIO_DIR. Inga nycklar behövs.
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -19,6 +19,7 @@ const piper = process.env.PIPER ?? 'piper'
 const model = process.env.VOICE_MODEL
 const pitch = Number(process.env.PITCH ?? 1.25)
 const tempo = Number(process.env.TEMPO ?? 0.95)
+const volume = Number(process.env.VOLUME ?? 0.5)
 const outDir = process.env.AUDIO_DIR ?? 'web/public/audio'
 if (!model || !existsSync(model)) {
   console.error('Sätt VOICE_MODEL till sökvägen till sv_SE-nst-medium.onnx (se scripts/README.md).')
@@ -35,7 +36,7 @@ try {
     const speak = spawnSync(piper, ['-m', model, '-f', wav], { input: text, encoding: 'utf8' })
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
-    const filter = `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}`
+    const filter = `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)
     made++

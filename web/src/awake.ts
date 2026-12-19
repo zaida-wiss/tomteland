@@ -13,6 +13,7 @@ let report: (failed: boolean) => void = () => {}
 
 async function acquire() {
   if (!wanted || busy || lock || document.visibilityState !== 'visible') return
+  if (video && !video.paused && !('wakeLock' in navigator)) return
   busy = true
   try {
     if (!(await requestLock())) await playVideo()
@@ -26,7 +27,12 @@ async function requestLock() {
   try {
     const sentinel = await navigator.wakeLock.request('screen')
     // Webbläsaren släpper låset när sidan döljs, till exempel vid appbyte.
-    sentinel.addEventListener('release', () => { if (lock === sentinel) lock = undefined })
+    sentinel.addEventListener('release', () => {
+      if (lock !== sentinel) return
+      lock = undefined
+      // Släpps låset av webbläsaren medan sidan är synlig, till exempel i batterisparläge, begär vi det igen strax.
+      window.setTimeout(() => void acquire(), 500)
+    })
     lock = sentinel
     if (!wanted) void sentinel.release()
     return true
@@ -65,6 +71,8 @@ function createVideo() {
 }
 
 document.addEventListener('visibilitychange', () => void acquire())
+// Ett tryck räknas som användaråtgärd. Webbläsare som nekat låset eller videon tidigare kan då tillåta det.
+document.addEventListener('pointerdown', () => void acquire(), { passive: true })
 
 export function keepAwake(active: boolean, onFailed: (failed: boolean) => void) {
   wanted = active
