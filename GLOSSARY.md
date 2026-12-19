@@ -30,6 +30,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Bevismaterial | Material som spelaren kan granska för att bedöma ledtrådar och möjliga lösningar. |
 | Spelarnisse | Färdigdesignad nisse som tilldelas en spelare och kombineras med spelarens ansikte. |
 | Bynisse (NPC) | Fiktiv nisse som styrs av spelet och inte av en deltagare. |
+| Hål (nissens ansiktshål) | Avlångt (oval) hål i den färdiga nissebilden. Spelarens foto syns bara genom hålet. Varje nisse har en egen hålform och ett eget läge (`web/src/elfHole.ts`). Beslut 2026-12-19. |
 | Karaktärsblad | Gemensam visuell referens för flera nissars permanenta utseenden. |
 | Designsystem | Gemensamma visuella regler och återanvändbara grafiska komponenter för TV och mobil. |
 | MVP | Första spelbara versionen, avgränsad till 2–4 spelare. |

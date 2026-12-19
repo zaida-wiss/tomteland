@@ -2,6 +2,13 @@
 
 Status: designutkast. Individuella namn och detaljer är förslag att granska visuellt.
 
+## Hål för ansiktet (beslut 2026-12-19)
+Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens foto fyller hålets omslutande ruta och klipps till hålets form, så det syns bara genom hålet och aldrig hamnar över luva, öron eller krage.
+- Hålet är data per nisse i `web/src/elfHole.ts`: `{ shape: 'ellipse', cx, cy, rx, ry }` i porträttets koordinater (120 × 132). Avlångt betyder `ry > rx`.
+- Platshållarnissen (SVG) har hålet `cx 60, cy 80, rx 20, ry 23`. Målade bilder lägger till en post per nisse; ingen annan kod behöver ändras.
+- Testat i `web/src/elfHole.test.ts` (hålets form och läge) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet, även för bred och hög bild).
+- Status: bara platshållarnissen finns. De 60 målade nissarna (30 + 30) återstår, och tabellen nedan (30 st) ska utökas till 60.
+
 ## Gemensamma regler
 - 30 unika färdiga karaktärer, slumpas utan dubbletter även i MVP (2–4 spelare).
 - Korta rundade sagoproportioner, stora huvuden, samma ansiktsplacering, skala, frontperspektiv, neutral pose och ljussättning.
