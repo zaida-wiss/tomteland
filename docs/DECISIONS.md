@@ -838,3 +838,6 @@ Godkänt av ägaren (muntligt): berättaren är en alv som inte bor i Tomtebyn u
 
 ## 2026-12-19 – Ta ett ärende först, så att agenter inte dubbelarbetar
 Godkänt av ägaren (muntligt): när en agent tar ett ärende ska det stå vem som har tagit det, och ärendet är då upptaget. Ägaren kör både ChatGPT och Claude med agentiskt arbetsflöde samtidigt, så det första varje agent gör är att skriva upp sig på ärendet. Byggt som etiketten `upptagen` plus en kommentar med agent, session, datum och gren. Reglerna står i `AGENTS.md`.
+
+## 2026-12-19 – Minimalistisk design med informationsnivåer och färgroller
+Önskat av ägaren (muntligt): skärmen ska vara minimalistisk, med stora fina ytor för spelet och minimalt med knappar och information. Vad som visas med vilken färg ska väljas: det diskreta ska vara diskret och det som kräver uppmärksamhet ska märkas. Bygg på god UX och tillgänglighet. Utkast med tre informationsnivåer, färgroller med uträknad kontrast och tillgänglighetskrav (WCAG 2.2, TV på avstånd) står i `docs/design/DESIGN_SYSTEM.md`. Det är mitt förslag och ska bekräftas av ägaren.

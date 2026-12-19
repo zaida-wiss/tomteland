@@ -8,6 +8,57 @@ Utkast, 2026-12-19. Bygger på ägarens referensbilder (`docs/design/referens/`)
 - **Ren spelplan.** Få element, stora tydliga ytor, mycket luft. (Beslut.)
 - Reducerad rörelse respekteras (`prefers-reduced-motion`).
 
+## Minimalism och informationsnivåer
+Ägarens önskan (2026-12-19): skärmen ska vara minimalistisk. Stora fina ytor går till spelet, med minimalt med knappar och information. Det som kan vara diskret ska vara diskret, och det som kräver uppmärksamhet ska märkas.
+
+Tre nivåer, och varje nivå får sitt eget sätt att synas. Det är samma sak på TV och mobil:
+
+| Nivå | Vad | Så syns det | Exempel |
+|---|---|---|---|
+| 1. Kräver uppmärksamhet nu | Det spelaren måste göra eller märka | Stor, ljus guld/vit mot mörk bakgrund, ibland rörelse och ljud, aldrig mer än ett i taget | Nedräkning, ”Din tur”, vinnarvalet, huvudknappen |
+| 2. Behövs för att följa spelet | Stöd för att hänga med | Normal storlek, pergament eller vit på trä/natt, i ramen på fasta platser | Rundmärke, spelarpanel, titelskylt |
+| 3. Diskret | Sällan behövt | Liten, dämpad, utan egen skylt, syns först när man söker det | TV:ns val, protestknappen, ”Byt bild”, version |
+
+Regler:
+- **Ett fokus per skärm.** Mer än en nivå-1-sak samtidigt är för mycket.
+- **Mitten är för spelet.** Ramen tar högst cirka en femtedel av ytan. Allt som inte behövs för att spela göms eller blir nivå 3.
+- **Färre knappar.** En huvudknapp per skärm. Övriga val är symboler utan text (se Symboler).
+- **Stora ytor, stora mål.** Hellre få stora ytor än många små.
+- **Färg betyder något, och bara en sak.** Se färgroller nedan. Färg är aldrig ensam bärare av information: lägg alltid till form eller symbol (✓, ⌛, ⛔), eftersom ungefär var tolfte man har nedsatt färgseende (sekundär uppgift, ej verifierad mot primärkälla).
+
+## Färgroller
+Paletten nedan används med fasta roller. Kontrast är uträknad (WCAG-relativ luminans) mot de bakgrunder de används på.
+
+| Roll | Färg | Används för | Mäts mot | Kontrast |
+|---|---|---|---|---|
+| Uppmärksamhet | guld `#FFD36B` (ljus) | Nedräkning, ”din tur”, vald vinnare, huvudknapp | natt `#142C50` | 9,8:1 |
+| Brödtext på mörkt | varm vit `#FFF7DB` | Text på natt, trä och röd | natt / trä / röd | 13,0 / 10,0 / 8,5:1 |
+| Text på skylt | trä `#59351F` | Text på pergament | pergament `#F3DEB3` | 8,1:1 |
+| Rubrik på skylt | julröd `#8B1E20` | Rubriker på pergament | pergament | 6,9:1 |
+| Ok / klar / ansluten | ljusgrön `#6FD07F` + ✓ | Redo, ansluten | natt | 7,3:1 |
+| Varning / frånkopplad | korallröd `#FF6B5E` + symbol | Frånkopplad, upptaget namn | natt | 5,0:1 |
+| Väntar | orange `#FFB347` + ⌛ | Väntar på spelare | natt | 7,8:1 |
+| Diskret | dämpad pergament, 60 % | Nivå 3 | natt | minst 4,5:1 (kontrolleras vid bygge) |
+
+Att undvika (uträknat): guld `#D4A64A` på pergament är bara 1,7:1 och får inte användas för text eller ikoner där. Den gamla statusgrönen `#2E7D32` på natt är bara 2,7:1 och ersätts av ljusgrönt. Guld på röd är 4,1:1: bara stor text och symboler (3:1 räcker för icke-text).
+
+## Tillgänglighet och UX (krav)
+Källor: [WCAG 2.2 – vad är nytt](https://w3.org/WAI/standards-guidelines/wcag/new-in-22/), [WCAG 1.4.3 Kontrast](https://w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), [WebAIM om kontrast](https://webaim.org/articles/contrast/).
+- **Text:** minst 4,5:1; stor text (24 px eller 18,66 px fet) minst 3:1. Ingen avrundning uppåt.
+- **Ikoner, ramar och knappkanter:** minst 3:1 mot angränsande färg (1.4.11).
+- **Tryckytor:** minst 24×24 CSS-pixlar (WCAG 2.2, 2.5.8). Målet i spelet är mycket större: minst 48 px på mobil och stora ytor på TV.
+- **Färg ensam:** aldrig. Alltid symbol eller form.
+- **Symboler:** alla har tillgängligt namn (`aria-label`). Synlig text är kort.
+- **Rörelse:** respektera `prefers-reduced-motion`. Blinkande eller rörligt får inte vara enda signalen.
+- **Fokus:** synligt fokus på alla knappar (för tangentbord och skärmläsare).
+- **Ljud:** allt som sägs finns också som text. Berättaren och pipen är tillägg, inte enda källa.
+
+TV på avstånd ([Amazons riktlinjer för TV-gränssnitt](https://developer.amazon.com/docs/fire-tv/design-and-user-experience-guidelines.html), [Android för TV](https://developer.android.com/design/ui/tv/guides/foundations/design-for-tv)):
+- Låg informationstäthet och stor, kraftig text. Källorna anger olika exakta mått, så värdena nedan är mitt förslag att provas på riktig TV.
+- **Säker yta:** viktiga delar och text inom innersta 90 % av skärmen (överskanning varierar mellan TV-apparater). Ramen får gärna gå ut mot kanten, men rundmärke och knappar ska ligga inom säker yta.
+- **Textstorlek på TV:** brödtext minst cirka 28 px vid 1080p, rubriker minst cirka 48 px. (Förslag, att prova.)
+- **Läsbart på håll:** kort text, hög kontrast, ett tydligt fokus per vy.
+
 ## Färger
 Paletten i `docs/specs/UI_SPEC.md` behålls, den passar referensbilderna: julröd `#8B1E20`, grangrön `#234B35`, guld `#D4A64A`, trä `#59351F`, pergament `#F3DEB3`, vinternatt `#142C50`. Bakgrund: nattblå vinterkväll med snö och varma lyktor.
 
@@ -39,6 +90,8 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 - **Berättaren**: en alv som inte bor i Tomtebyn och bara berättar om vad som händer där. Tills vidare en enkel tecknad alv (SVG) som syns nere till vänster. Målad, rörlig version tas fram av ägaren eller en tecknare och läggs in som bildfiler eller loopad film.
 
 ## Att bekräfta
+- Att nivåerna och färgrollerna ovan är rätt (mitt förslag utifrån ägarens önskan om minimalism).
+- Att TV-textstorlekar och säker yta prövas på en riktig TV.
 - Vilka minispel och vyer som får egna titelskyltar och bakgrundsbilder.
 - Typsnitt: referensbilderna har en kraftig serif med skuggad guldtext. Förslag: Georgia/serif tills ett fritt typsnitt valts.
 - Om tomtepengar ska visas i spelarpanelen under hela spelet eller bara mellan rundorna.
