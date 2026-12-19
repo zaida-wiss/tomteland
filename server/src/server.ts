@@ -1,3 +1,4 @@
+import { assignProfiles, roster } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -44,6 +45,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const rooms = new Map<string, Room>()
 
   function publish(room: Room) {
+    room.tv?.emit('roster', roster(room.session, room.players))
+    for (const [member, client] of room.players) client.emit('roster', roster(room.session, room.players, member))
     const state = { players: room.players.size, rings: room.session.rings }
     for (const client of [room.tv, ...room.players.values()]) {
       client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
@@ -90,8 +93,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         await db.save(session)
       }
       const existing = rooms.get(session._id)
-      if (!session.code) {
-        session = { ...session, code: gameCode(), version: session.version + 1 }
+      if (!session.code || (!session.profiles && Object.keys(session.members).length)) {
+        session = { ...session, code: session.code ?? gameCode(), profiles: assignProfiles(session), version: session.version + 1 }
         await db.save(session)
         if (existing) existing.session = session
       }
@@ -136,6 +139,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
+        updated.profiles = assignProfiles(updated)
         await db.save(updated)
         active.session = updated
       }
@@ -149,6 +153,21 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(active)
       return true
     }
+
+    // Development accepts a fictional face selector only, never uploaded images.
+    socket.on('portrait', face => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+      const session = room.session
+      const profile = session.profiles?.[memberKey]
+      if (!profile || (session.game && session.game.phase !== 'lobby')) return
+      if (face !== 'smile' && face !== 'standard') return
+      const updatedProfile = face === 'smile' ? { ...profile, face } : { id: profile.id, seat: profile.seat }
+      const profiles = { ...session.profiles, [memberKey]: updatedProfile }
+      const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
+      publish(room)
+    }))
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
