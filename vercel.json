@@ -18,7 +18,8 @@
       "feature/*": false,
       "fix/*": false,
       "docs/*": false,
-      "claude/*": false
+      "claude/*": false,
+      "stage": false
     }
   }
 }
