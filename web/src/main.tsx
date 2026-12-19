@@ -2,9 +2,10 @@ import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { spelbok } from './spelbok'
+import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
 import { alvFor } from './alvar'
 import { Overgang } from './Overgang'
@@ -139,7 +140,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, profiles, introProgress }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number }) {
+function Game({ game, players, profiles, introProgress, castStage, introDone }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number, castStage: boolean, introDone: () => void }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -158,8 +159,11 @@ function Game({ game, players, profiles, introProgress }: { game: GameView, play
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.phase === 'intro' && game.narrationText && !game.paused && (
+      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && (
         <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
+      )}
+      {game.phase === 'intro' && game.cast && !game.paused && castStage && (
+        <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
       {game.story && game.phase !== 'intro' && !game.paused && !playing && (
         <div className="story">
@@ -234,6 +238,10 @@ function App() {
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState(false)
   const [introProgress, setIntroProgress] = useState(0)
+  const [castStage, setCastStage] = useState(false)
+  const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
+  // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
+  useEffect(() => { if (game?.phase !== 'intro') setCastStage(false) }, [game?.phase])
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -300,7 +308,7 @@ function App() {
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
-        onEnd={game.phase === 'intro' ? () => { if (socket.connected) socket.emit('host', 'introdone') } : undefined} />}
+        onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -357,7 +365,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} />}
+              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

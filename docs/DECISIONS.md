@@ -922,3 +922,8 @@ Godkänt av ägaren (muntligt):
 - Mellan varje spelrunda kan spelaren skriva ledtrådar i sin spelbok. Anteckningarna är endast för privat bruk och sparas bara i den egna telefonen (webbläsarens lagring, per rum). De skickas aldrig till servern, TV:n eller andra spelare. Ett e2e-test kontrollerar att texten inte går över nätverket.
 - Spelboken visas inte i introt och inte under pågående minispel. Anteckningarna rensas när spelaren lämnar spelet (stämmer med tidigare beslut att privata anteckningar försvinner då).
 - Första versionen är en enda fri textruta. Misstänkta, markeringar och misstankeskala ur #12 återstår. Fritext är mitt förslag och väntar på ägarens godkännande.
+
+## 2026-12-19 – Presentation av alla nissar och bybor, frostat glas och minimalism (godkänt av ägaren)
+- Efter alvens inledning presenteras alla spelade nissar (med bybo och relation) och alla byns bybor, en i taget, på TV:n innan spelet går vidare i mobilerna. Byborna visas som enkla ritade figurer med namn tills riktiga bilder finns (ägarens val). Presentationen röjer inget om lösningen eller vem som larmar.
+- Alvens snurrfilm spelas inte längre när spelet startar (alven pratar då själv). Den spelas när finalen börjar. Vandringen spelas som förut när en runda börjar. (Mitt förslag, väntar på ägarens godkännande.)
+- Stil: mer frostat glas, delvis genomskinligt, så att bakgrundsbilderna syns (ägaren). Paneler har mörk, halvgenomskinlig ton med suddad bakgrund och tunn ljus kant i stället för pergament och tjocka ramar. Fasens rubrik är liten och diskret. Bara det som kräver spelarens fokus är stort och starkt. Gäller `docs/design/DESIGN_SYSTEM.md` informationsnivå 1–2.
