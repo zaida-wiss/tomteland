@@ -570,7 +570,10 @@ Reservlösningens effekt är inte verifierad. Den testas på fysiska äldre enhe
 ## 2026-12-19 – Appbyte under minispel pausar inte spelet
 Godkänt: ett appbyte under minispel pausar inte spelet. Spelaren kastas inte ut, missar bara den tiden i minispelet och ansluter igen automatiskt. Motivering från ägaren: ett appbyte får inte förstöra kvällens spelupplevelse i onödan. Ett riktigt nätverksavbrott pausar fortfarande spelet enligt "Gemensam paus och återstart". Hur appbyte ska skiljas från nätverksavbrott tekniskt återstår att bestämma i #14.
 
-Godkänt som princip: innan ett minispel börjar ska spelet säkerställa att alla är med. Alla ska först få en signal om att det snart är dags, så att de hinner samla sig och öppna appen. Hur det går till är ännu öppet.
+Godkänt som princip: innan ett minispel börjar ska spelet säkerställa att alla är med. Alla ska först få en signal om att det snart är dags, så att de hinner samla sig och öppna appen. Mellan minispelen är spelarna fria att klura på egen hand och göra annat.
+
+## 2026-12-19 – Redo före minispel
+Godkänt: när ett minispel närmar sig vibrerar och/eller plingar alla mobiler, och TV:n visar ”Snart minispel”. Varje spelare trycker på Redo i appen. Minispelet startar först när alla är redo, och TV:n visar vem som saknas. Öppen fråga: vad som händer om någon aldrig trycker Redo.
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
