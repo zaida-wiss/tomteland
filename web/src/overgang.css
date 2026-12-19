@@ -1,0 +1,6 @@
+.overgang {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover;
+  z-index: 8; pointer-events: none; background: #2d5d3a;
+  animation: overgang-in .5s ease-out both;
+}
+@keyframes overgang-in { from { opacity: 0 } to { opacity: 1 } }

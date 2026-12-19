@@ -1,0 +1,28 @@
+import { describe, expect, test } from 'vitest'
+import { overgangFor } from './overgang'
+
+// Publikt gränssnitt som testas: overgangFor(förra fasen, nya fasen) -> vilken av alvens övergångsfilmer som spelas på TV:n,
+// eller undefined när ingen film ska spelas.
+//   'snurr'    = alven snurrar och blinkar (spelet startar, finalen börjar)
+//   'vandring' = alven går förbi med lyktan (mellan rundorna)
+// Aldrig vid första visningen (till exempel när sidan laddas om mitt i spelet).
+describe('overgangFor', () => {
+  test('snurr när spelet startar och när finalen börjar', () => {
+    expect(overgangFor('lobby', 'intro')).toBe('snurr')
+    expect(overgangFor('round-5', 'final')).toBe('snurr')
+  })
+
+  test('vandring när en runda börjar', () => {
+    expect(overgangFor('intro', 'round-1')).toBe('vandring')
+    expect(overgangFor('round-1', 'round-2')).toBe('vandring')
+    expect(overgangFor('round-4', 'round-5')).toBe('vandring')
+  })
+
+  test('ingen film vid första visningen, utan fasändring eller vid okänd fas', () => {
+    expect(overgangFor(undefined, 'intro')).toBeUndefined()
+    expect(overgangFor(undefined, 'final')).toBeUndefined()
+    expect(overgangFor('intro', 'intro')).toBeUndefined()
+    expect(overgangFor('lobby', undefined)).toBeUndefined()
+    expect(overgangFor('final', 'lobby')).toBeUndefined()
+  })
+})

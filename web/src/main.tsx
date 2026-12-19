@@ -5,6 +5,7 @@ import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
 import { alvFor } from './alvar'
+import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
@@ -287,6 +288,7 @@ function App() {
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} />}
       {tv && !ended && state && game && <HostBar game={game} />}
+      {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>

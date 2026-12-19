@@ -3,7 +3,7 @@ import type { Game } from './engine.js'
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
 // Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
-// Ton: mörk, mysig och stadig mansröst, mystisk, lite hånfull men kärleksfull. Manuset ska läsas långsamt.
+// Ton: ljus, tydlig och vänlig, lugnt tempo, busig men aldrig skrämmande. Manuset ska läsas långsamt.
 export function narrationManuscript(): Record<string, string> {
   return {
     'berattare-intro':

@@ -108,7 +108,7 @@ test('enheter utan skärmlås spelar en dold ljudlös video i en loop', async ({
   for (const screen of [tv, ...phones]) {
     await expect.poll(() => fallbackVideo(screen)).toBe(1)
     // Osynlig för spelaren men kvar i sidan, så att webbläsaren räknar den som uppspelad video.
-    const box = await screen.locator('video').evaluate(video => {
+    const box = await screen.locator('video:not(.overgang)').evaluate(video => {
       const { width, height } = video.getBoundingClientRect()
       return { width, height, opacity: getComputedStyle(video).opacity }
     })

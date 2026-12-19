@@ -907,3 +907,7 @@ Godkänt av ägaren (muntligt):
 ## 2026-12-19 – Bakgrundsbilder per miljö (förslag för rundornas platser)
 - Beslut (ägaren levererade bilderna): sex miljöbilder i samma stil (byn, biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan) används som bakgrund på TV och mobil. WebP, se `docs/design/BAKGRUNDER.md`.
 - Förslag, inte beslut: vilken miljö som hör till vilken runda. Nu är det en platshållare (`web/src/scenes.ts`) tills mysteriets platser är definierade.
+
+## 2026-12-19 – Ljusare berättarröst och övergångsfilmer (förslag, ägaren bad om ljusare röst)
+- Berättarrösten var för mörk och murrig (tonläge 0,82, eko). Ny standard: tonläge 1,12, tempo 0,82, inget eko, basen dämpad och diskanten lyft. Uppmätt tyngdpunkt i spektrum för samma mening: 882 Hz → 1460 Hz. Det är en mätning, inte en provlyssning: ägaren bör lyssna och säga till om det ska justeras. Kvinnliga alvar får fortfarande samma röst tills en kvinnlig svensk röst med fri licens har hittats (ärende #105).
+- Övergångsfilmerna `alv-snurr` (spelstart och slutscen) och `alv-vandring` (start av varje runda) spelas på TV:n, utan ljud, och hoppas över vid minskad rörelse. Vilka tillfällen som passar är mitt förslag och väntar på ägarens godkännande.
