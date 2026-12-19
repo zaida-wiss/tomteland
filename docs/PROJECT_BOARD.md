@@ -15,6 +15,14 @@ Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ären
 ## Buggar och saker att fixa
 Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.
 
+## Automatiska etiketter i repot
+`.github/workflows/status-labels.yml` håller statusetiketten i takt med verkligheten (ett ärende får en statusetikett åt gången):
+- Nytt eller återöppnat ärende → `status: backlog`.
+- Stängt ärende → alla statusetiketter och `upptagen` tas bort (done).
+- Öppen PR som nämner ärendet (`#N` eller gren `feature/N-...`) → `status: PR`.
+- Verify-körning på PR:en fallerar → `status: fail`; grön → tillbaka till `status: PR`.
+Att flytta in ett ärende i `in progress` eller `blockers` görs fortfarande av agenten när den tar ärendet (se `AGENTS.md`). Korten på tavlan flyttas bara av tavlans egna regler nedan.
+
 ## Automatiska regler att lägga in på tavlan (ägaren, en gång)
 Tavlans **Workflows** (⋯ → Workflows) kan flytta kort av sig själva. Rekommenderat:
 1. *Item closed* → sätt Status = `done`.

@@ -1,0 +1,97 @@
+name: Status-etiketter
+# Håller ärendenas statusetikett i takt med verkligheten (se AGENTS.md och
+# docs/PROJECT_BOARD.md). Flyttar inte korten på tavlan: det kräver ägarens
+# tavelregler (Workflows). Ett ärende får bara en statusetikett åt gången.
+on:
+  issues:
+    types: [opened, reopened, closed]
+  pull_request:
+    types: [opened, reopened, ready_for_review, closed]
+  workflow_run:
+    workflows: [Verify]
+    types: [completed]
+permissions:
+  issues: write
+  pull-requests: read
+  actions: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const STATUS = ['status: blockers', 'status: backlog', 'status: in progress', 'status: PR', 'status: fail'];
+
+            const labelsOf = async (n) =>
+              (await github.paginate(github.rest.issues.listLabelsOnIssue, { owner, repo, issue_number: n, per_page: 100 })).map((l) => l.name);
+
+            // Sätt exakt en statusetikett (eller ingen) och rör inga andra etiketter.
+            async function setStatus(n, wanted, { dropClaim = false } = {}) {
+              const current = await labelsOf(n);
+              for (const name of current) {
+                const drop = (STATUS.includes(name) && name !== wanted) || (dropClaim && name === 'upptagen');
+                if (drop) await github.rest.issues.removeLabel({ owner, repo, issue_number: n, name });
+              }
+              if (wanted && !current.includes(wanted)) {
+                await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: [wanted] });
+              }
+            }
+
+            // Ärenden som en PR hör till: "#N" i titel, beskrivning eller grennamn (feature/46-...).
+            const linkedIssues = (pr) => {
+              const text = `${pr.title}\n${pr.body || ''}`;
+              const nums = new Set([...text.matchAll(/#(\d+)/g)].map((m) => Number(m[1])));
+              const branch = /^(?:feature|fix)\/(\d+)-/.exec(pr.head.ref);
+              if (branch) nums.add(Number(branch[1]));
+              nums.delete(pr.number);
+              return [...nums];
+            };
+
+            const isOpenIssue = async (n) => {
+              try {
+                const { data } = await github.rest.issues.get({ owner, repo, issue_number: n });
+                return !data.pull_request && data.state === 'open' ? data : null;
+              } catch { return null; }
+            };
+
+            const ev = context.eventName;
+            const p = context.payload;
+
+            if (ev === 'issues') {
+              if (p.issue.pull_request) return;
+              const n = p.issue.number;
+              if (p.action === 'closed') {
+                // Stängt = done: ingen statusetikett och inget upptaget.
+                await setStatus(n, null, { dropClaim: true });
+              } else {
+                const has = (await labelsOf(n)).some((l) => STATUS.includes(l));
+                if (!has || p.action === 'reopened') await setStatus(n, 'status: backlog');
+              }
+              return;
+            }
+
+            if (ev === 'pull_request') {
+              const pr = p.pull_request;
+              // Utkast och stängda PR:er rörs inte. Ärendet stängs av "Closes #N" vid merge,
+              // och då tar issues-händelsen bort etiketterna.
+              if (pr.draft || p.action === 'closed') return;
+              for (const n of linkedIssues(pr)) {
+                if (await isOpenIssue(n)) await setStatus(n, 'status: PR');
+              }
+              return;
+            }
+
+            if (ev === 'workflow_run') {
+              const run = p.workflow_run;
+              if (!['success', 'failure'].includes(run.conclusion)) return;
+              for (const { number } of run.pull_requests || []) {
+                const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+                if (pr.state !== 'open') continue;
+                const wanted = run.conclusion === 'failure' ? 'status: fail' : 'status: PR';
+                for (const n of linkedIssues(pr)) {
+                  if (await isOpenIssue(n)) await setStatus(n, wanted);
+                }
+              }
+            }
