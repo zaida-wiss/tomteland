@@ -835,3 +835,6 @@ Godkänt av ägaren (muntligt): berättaren är en alv som inte bor i Tomtebyn u
 
 ## 2026-12-19 – Ram runt spelplanen på TV:n, på samma ställe genom hela spelet
 Önskat av ägaren (muntligt): en ram runt TV-bilden där man kan se hur det går i spelet och följa spelet, precis som på referensbilderna (rundindikator uppe till vänster, spelarpanel, tydlig titelskylt). Ramen ska sitta på samma ställe genom hela spelets gång. Ägaren sa också ”Jag gör det” om de rörliga bilderna på alven, tolkat som att ägaren själv tar fram dem; den tecknade SVG-alven är en tillfällig version tills dess. Inte byggt: ramen hör till designplanen (#49). Öppet: om ”på samma ställe” gäller ramen, berättaren eller båda (berättaren står redan på samma plats nere till höger), och vad ramen ska visa utöver runda och spelare.
+
+## 2026-12-19 – Ta ett ärende först, så att agenter inte dubbelarbetar
+Godkänt av ägaren (muntligt): när en agent tar ett ärende ska det stå vem som har tagit det, och ärendet är då upptaget. Ägaren kör både ChatGPT och Claude med agentiskt arbetsflöde samtidigt, så det första varje agent gör är att skriva upp sig på ärendet. Byggt som etiketten `upptagen` plus en kommentar med agent, session, datum och gren. Reglerna står i `AGENTS.md`.

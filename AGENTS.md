@@ -7,6 +7,13 @@ Alla AI-verktyg ska läsa denna fil först. `CLAUDE.md`, `GEMINI.md` och `.githu
 
 Innan något nytt byggs: grilla först. Läs vad projektet redan har beslutat (`docs/DECISIONS.md`), ställ en fråga i taget med rekommenderat svar, dokumentera godkända beslut och skapa ärende, och bygg därefter med TDD. Bygg inte på antaganden som ägaren inte uttryckligen godkänt.
 
+## Ta ett ärende först – godkänt 2026-12-19
+Flera agenter (till exempel Claude och ChatGPT/Codex) kan arbeta samtidigt. Det första en agent gör, före all kod, är att ta ärendet så att ingen annan gör samma sak:
+1. Läs ärendet. Har det etiketten `upptagen`, eller en kommentar som börjar med `🔒 Upptaget`, är det taget. Ta ett annat ärende. Gissa inte och ta inte över.
+2. Är det ledigt: lägg etiketten `upptagen` på ärendet och skriv en kommentar i formen `🔒 Upptaget: <agent> (<verktyg och session>) har tagit det här ärendet <datum>. Gren: <grennamn>.` Alla agenter kan dela samma GitHub-konto, så tilldelad person räcker inte; kommentaren visar vem.
+3. Kontrollera direkt efter att ingen annan hann före: kommentaren från den som var först gäller. Är du inte först, ta bort din etikett och ta ett annat ärende.
+4. När ärendet är klart eller släpps: ta bort `upptagen` och skriv en kort kommentar (”Klart i PR #N” eller ”Släppt”). Lämnar du ärendet halvfärdigt, skriv var arbetet står.
+
 ## Arbetsflöde
 Utgå från GAME_SPEC.md när den finns. Läs befintliga dokument före ändringar. Använd Matt Pococks arbetsflöde: kravdialog (grill-me), domänordlista och ADR, specifikation, små vertikala GitHub-ärenden, implementation med TDD och granskning. Kontrollera tillgängliga skills och deras kompatibilitet innan installation. Använd specialiserade underagenter när miljön stöder det.
 
