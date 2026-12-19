@@ -610,3 +610,10 @@ Startsidan visar de spel som är klara att välja. Till en början visas bara To
 
 ## 2026-12-19 – Första provspelet med Julcharader
 Godkänt för provspel. En spelare ser en hemlig julfras och gestaltar den i högst 45 sekunder. Övriga gissar högt. Den som gestaltar väljer den första rätta gissaren på mobilen. Vinnaren får en tomtepeng.
+
+## 2026-12-19 – Belöning efter minispel (ersätter förslaget "alla får något, 100 och 20")
+Godkänt: varje minispel har en vinstsumma i tomtepengar.
+- Har minispelet bara en vinnare får vinnaren vinstsumman och ingen annan får något.
+- Har minispelet placeringar fördelas vinstsumman med en viss procentandel per placering. Vinnaren får 50 %.
+
+Öppet: vinstsummans storlek, procentandelar för övriga placeringar (och om hela summan alltid ska delas ut), vilka minispel som har placeringar, och hantering av lika placeringar. Värdet 1 tomtepeng per vinst i Julcharader är ett provvärde för utveckling och inget beslut. Priser, budregler och lika bud behandlas därefter i #17.
