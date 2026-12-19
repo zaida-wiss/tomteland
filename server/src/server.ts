@@ -82,6 +82,22 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     publish(room)
     return true
   }
+  // Expiry uses the same serialized commands as a tap arriving at the deadline.
+  const tick = setInterval(() => {
+    for (const [id, current] of rooms) {
+      const game = current.session.game
+      const round = game?.minigame
+      if (!round || round.finished || game?.paused || round.deadline > now()) continue
+      pending = pending.then(async () => {
+        expire()
+        if (rooms.get(id) === current && current.session.game === game) {
+          await applyCommand(current, { type: 'timeout' }, false)
+        }
+      }).catch(() => { /* Keep the expired deadline for the next retry. */ })
+    }
+  }, 250).unref()
+  http.once('close', () => clearInterval(tick))
+
   io.on('connection', socket => {
     const token = socket.handshake.auth.token
     const persistent = typeof token === 'string' && /^[a-f0-9-]{36}$/i.test(token)

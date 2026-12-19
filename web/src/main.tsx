@@ -1,4 +1,5 @@
 import { Preparation, enableBell } from './Preparation'
+import { Charades } from './Charades'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
@@ -103,6 +104,7 @@ function Game({ game, players }: { game: GameView, players: number }) {
     ) : <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
   }
   if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
+  const playing = game.minigame && !game.minigame.finished
   const everyone = game.done >= game.players
   return (
     <div className="game">
@@ -119,8 +121,11 @@ function Game({ game, players }: { game: GameView, players: number }) {
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {!game.preparation && <p data-testid="ready"  aria-live="polite">{game.done} av {game.players} klara</p>}
-          {!game.preparation && me && game.phase !== 'final' && (
+          {game.minigame && <Charades round={game.minigame} award={winner => {
+            if (socket.connected) socket.emit('award', game.phase, winner)
+          }} />}
+          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {game.players} klara</p>}
+          {!playing && !game.preparation && me && game.phase !== 'final' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>

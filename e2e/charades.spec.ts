@@ -1,0 +1,29 @@
+import { test, expect } from '@playwright/test'
+
+test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
+  await phones[1].getByRole('button', { name: 'Nästa' }).click()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  const prompt = phones[0].getByTestId('charade-prompt')
+  await expect(prompt).toBeVisible()
+  for (const other of [tv, phones[1]]) {
+    await expect(other.getByText('Julcharader')).toBeVisible()
+    await expect(other.locator('body')).not.toContainText(await prompt.innerText())
+  }
+  await phones[0].getByRole('button', { name: 'Nisse 2 gissade rätt' }).click()
+  for (const screen of [tv, ...phones]) {
+    await expect(screen.getByText('Nisse 2 vinner 1 tomtepeng!')).toBeVisible()
+  }
+  for (const phone of phones) await phone.close()
+})

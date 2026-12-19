@@ -13,9 +13,9 @@ const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
 let directory: string
 
-async function start() {
+async function start(now = Date.now) {
   directory ??= mkdtempSync(join(tmpdir(), 'tomteland-game-'))
-  server = createServer(join(directory, 'sessions.sqlite'))
+  server = createServer(join(directory, 'sessions.sqlite'), now)
   server.http.listen(0, '127.0.0.1')
   await nodeOnce(server.http, 'listening')
 }
@@ -132,8 +132,8 @@ it('en spelare som lämnar räknas inte längre och kan inte agera', async () =>
   await round
 })
 
-async function charade(tokens: string[]) {
-  await start()
+async function charade(tokens: string[], now = Date.now) {
+  await start(now)
   const tv = connect()
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = tokens.map(token => connect(token))
@@ -191,4 +191,12 @@ it('fortsätter en julcharad under appbyte och låter spelaren komma tillbaka di
   const returned = view(guest)
   guest.emit('join', id)
   expect((await returned).minigame).toMatchObject({ spectator: false, finished: false })
+})
+
+it('servern avslutar en julcharad även utan spelarkommandon', async () => {
+  let now = Date.now()
+  const { tv } = await charade([randomUUID(), randomUUID()], () => now)
+  const result = view(tv)
+  now += 45000
+  expect((await result).minigame).toMatchObject({ finished: true, remaining: 0 })
 })
