@@ -16,3 +16,13 @@ export function presentation(game: Game, names: string[] = []): GameView['story'
     return { alarm: name + ' slår larm! ' + mystery.plan[2].block }
   }
 }
+
+// Rollbesättningen i introt: varje nisse med sin bybo och alla byns bybor. Inget om lösningen eller vem som larmar.
+export function cast(game: Game): GameView['cast'] {
+  const { mystery, phase } = game
+  if (!mystery || phase !== 'intro') return
+  return {
+    nissar: mystery.relations.map(({ player, role, villager }) => ({ seat: game.players.indexOf(player) + 1, relation: `${role} ${villager}` })),
+    byborna: [...mystery.villagers]
+  }
+}

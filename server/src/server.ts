@@ -285,7 +285,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, seat) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove'].includes(action)) return
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
       return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
     }))
     for (const type of ['ready', 'override'] as const) {

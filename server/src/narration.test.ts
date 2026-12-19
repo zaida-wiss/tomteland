@@ -37,3 +37,11 @@ it('manuset har ett klipp för varje id, i berättarens ton, och räknar aldrig 
   }
   for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng|ställning|\d+ (st|tomte)/i)
 })
+
+it('TV:n får introtexten att skriva ut medan alven pratar, och den är kort', () => {
+  const game = started()
+  const tv = view(game)
+  expect(tv.narrationText).toBe(narrationManuscript()['berattare-intro'])
+  expect(tv.narrationText!.length).toBeLessThan(140)
+  expect(view(game, 'a')).not.toHaveProperty('narrationText')
+})

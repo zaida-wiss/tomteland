@@ -3,12 +3,11 @@ import type { Game } from './engine.js'
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
 // Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
-// Ton: mörk, mysig och stadig mansröst, mystisk, lite hånfull men kärleksfull. Manuset ska läsas långsamt.
+// Ton: ljus, tydlig och vänlig, lugnt tempo, busig men aldrig skrämmande. Manuset ska läsas långsamt.
 export function narrationManuscript(): Record<string, string> {
   return {
     'berattare-intro':
-      'Välkomna till Tomteland. Kom närmare, mina små nissar. Det doftar kanel, och någon i byn gömmer en hemlighet. ' +
-      'Läs berättelsen på skärmen i lugn och ro. Tryck på Klar på mobilen när ni är färdiga. Det är inte svårt. Nästan.',
+      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar högt. ' +
       'Titta på mobilen, och tryck på Redo när ni är beredda. Jag väntar. Jag har ju all tid i världen.',

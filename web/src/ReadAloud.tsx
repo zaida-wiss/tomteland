@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 type Props = { clips: string[] }
 
 const delay = 2000
+// Paus efter att den som visar fått veta att det är hens tur, innan uppdraget läses upp.
+const gap = 3000
 
 // Förinspelade nissröster ligger i spelet (web/public/audio). Texten på skärmen finns alltid kvar.
 // Ett enda ljudobjekt återanvänds. Trycket låser upp det (tystnad), så mobilwebbläsare tillåter att
@@ -32,11 +34,15 @@ export function ReadAloud({ clips }: Props) {
 
   function playClip(sound: HTMLAudioElement, index: number) {
     if (index >= clips.length) return stop()
-    sound.onended = () => playClip(sound, index + 1)
+    sound.onended = () => {
+      if (index + 1 >= clips.length) return stop()
+      timer.current = window.setTimeout(() => playClip(sound, index + 1), gap)
+    }
     sound.onerror = fail
     sound.src = `/audio/${clips[index]}.mp3`
     sound.currentTime = 0
-    sound.play().catch(fail)
+    // Blockerar webbläsaren ljudet (inget tryck än) står knappen kvar. Annat fel betyder att klippet saknas.
+    sound.play().catch(error => error?.name === 'NotAllowedError' ? stop() : fail())
   }
 
   function start() {
@@ -53,7 +59,8 @@ export function ReadAloud({ clips }: Props) {
     timer.current = window.setTimeout(() => playClip(sound, 0), delay)
   }
 
-  useEffect(() => stop, [key])
+  // Uppläsningen startar av sig själv. Webbläsare som kräver tryck först lämnar knappen kvar.
+  useEffect(() => { start(); return stop }, [key])
 
   return (
     <div className="read-aloud">
