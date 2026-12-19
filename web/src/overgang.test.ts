@@ -3,12 +3,12 @@ import { overgangFor } from './overgang'
 
 // Publikt gränssnitt som testas: overgangFor(förra fasen, nya fasen) -> vilken av alvens övergångsfilmer som spelas på TV:n,
 // eller undefined när ingen film ska spelas.
-//   'snurr'    = alven snurrar och blinkar (spelet startar, finalen börjar)
+//   'snurr'    = alven snurrar och blinkar (finalen börjar; i introt pratar alven själv)
 //   'vandring' = alven går förbi med lyktan (mellan rundorna)
 // Aldrig vid första visningen (till exempel när sidan laddas om mitt i spelet).
 describe('overgangFor', () => {
-  test('snurr när spelet startar och när finalen börjar', () => {
-    expect(overgangFor('lobby', 'intro')).toBe('snurr')
+  test('snurr när finalen börjar, men ingen film när introt börjar eftersom alven då pratar själv', () => {
+    expect(overgangFor('lobby', 'intro')).toBeUndefined()
     expect(overgangFor('round-5', 'final')).toBe('snurr')
   })
 

@@ -29,6 +29,8 @@ export interface GameView {
   /** Samma text som berättaren säger, så att TV:n kan skriva ut den medan klippet spelas. */
   narrationText?: string
   names?: string[]
+  /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
+  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }

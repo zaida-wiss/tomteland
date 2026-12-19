@@ -1,0 +1,7 @@
+.cast { display: grid; justify-items: center; gap: .5rem; text-align: center }
+.cast small { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase }
+.cast figure { margin: 0; display: grid; justify-items: center; gap: .6rem; animation: cast-in .5s ease-out }
+.cast svg { height: 18rem; width: auto }
+.cast figcaption { font: 2.2rem/1.3 Georgia, serif }
+@keyframes cast-in { from { opacity: 0; transform: translateY(.6rem) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .cast figure { animation: none } }
