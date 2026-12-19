@@ -713,3 +713,6 @@ Godkänt av ägaren (muntligt, via röstsamtal):
 Öppet: bildens storlek och beskärning, hur placeringen i ansiktet går till på mobilen, och om spelnamn får vara fritt eller filtreras för olämpliga ord.
 
 Status: tokiga namn tilldelas nu på servern (#56). Visning i appen, namnfält, bild och val av vinnare med bild återstår.
+
+## 2026-12-19 – Texten ”Lyft luren mot örat” vid uppläsning
+Godkänt av ägaren (muntligt): när uppläsningen spelas visas texten ”Lyft luren mot örat”. Ingen nedräkning behövs. Texten ersätter tipset om hörlurar medan klippet spelas. Tipset visas i övrigt kvar före uppläsningen.
