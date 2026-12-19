@@ -37,7 +37,7 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #84 Mobilens utseende | #81, #82 |
 
 ## Rekommenderad ordning
-1. #90 Frånvarande nisse stoppar spelet (fel, i PR).
+1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
 2. #81 → #82 → #83 och #84 (design, bygger på varandra).
 3. #1 (ägaren: tavlans regler) → #5 → #6.
 4. Spelinnehåll som inte hänger ihop och kan tas parallellt: #11, #12, #13, #16, #17, #15.
