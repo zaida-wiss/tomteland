@@ -4,7 +4,7 @@ Utkast, 2026-12-19. Bygger på ägarens referensbilder (`docs/design/referens/`)
 
 ## Stil
 - **Tecknad på ett verklighetstroget sätt**, genom hela spelet: TV, mobiler, nissar, bakgrunder, skyltar och minispel. Ingen blandning med annan stil. (Beslut.)
-- **Symboler före text.** Synlig text är kort. Varje symbol har ett tillgängligt namn (`aria-label`) och går att förstå utan färg. (Beslut.)
+- **Hellre symboler än text** (ägaren, 2026-12-19). Synlig text är kort och används bara när en symbol inte räcker. Varje symbol har ett tillgängligt namn (`aria-label`) och går att förstå utan färg. (Beslut.)
 - **Ren spelplan.** Få element, stora tydliga ytor, mycket luft. (Beslut.)
 - Reducerad rörelse respekteras (`prefers-reduced-motion`).
 

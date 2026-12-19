@@ -841,3 +841,6 @@ Godkänt av ägaren (muntligt): när en agent tar ett ärende ska det stå vem s
 
 ## 2026-12-19 – Minimalistisk design med informationsnivåer och färgroller
 Önskat av ägaren (muntligt): skärmen ska vara minimalistisk, med stora fina ytor för spelet och minimalt med knappar och information. Vad som visas med vilken färg ska väljas: det diskreta ska vara diskret och det som kräver uppmärksamhet ska märkas. Bygg på god UX och tillgänglighet. Utkast med tre informationsnivåer, färgroller med uträknad kontrast och tillgänglighetskrav (WCAG 2.2, TV på avstånd) står i `docs/design/DESIGN_SYSTEM.md`. Det är mitt förslag och ska bekräftas av ägaren.
+
+## 2026-12-19 – Designspecen är bindande och kontrolleras före merge
+Önskat av ägaren (muntligt): det som implementeras ska gås igenom designregler, och det ska finnas en designspec som bestämmer reglerna. Beslut (förslag, att bekräfta): `docs/design/DESIGN_SYSTEM.md` är bindande. `docs/design/CHECKLIST.md` kryssas i varje PR som rör TV eller mobil. Automatiska kontroller i CI (tillgänglighet med axe-core, ramens placering) måste passera före merge. Avvikelser kräver ett beslut och en uppdaterad spec. Regeln står i `AGENTS.md`.
