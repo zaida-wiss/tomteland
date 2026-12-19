@@ -131,6 +131,7 @@ it('spelnummer och länk leder till samma rum, även vid återanslutning efter s
   tv.emit('start')
   expect(await started).toMatchObject({ phase: 'intro' })
   const stranger = client()
+  stranger.auth = { token: 'c'.repeat(36) }
   stranger.emit('joinCode', number)
   await next(stranger, 'rejected')
   phone.close()

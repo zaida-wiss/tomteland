@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('två mobiler spelar från introduktion till runda 1, pausar och startar igen', async ({ browser, page: tv }) => {
   await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const link = tv.getByRole('link', { name: 'Gå med' })
   await expect(link).toBeVisible()
   const url = new URL((await link.getAttribute('href'))!, tv.url()).href

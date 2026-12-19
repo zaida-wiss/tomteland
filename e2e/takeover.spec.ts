@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('den tidigare fliken visar att en ny flik tagit över utan att behålla privat kod', async ({page: tv, browser}) => {
   await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', {name:'Gå med'}).getAttribute('href')
   const context = await browser.newContext()
   const phone = await context.newPage()

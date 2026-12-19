@@ -7,10 +7,12 @@ import './style.css'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
-const tv = location.pathname === '/'
-const manual = /^\/join\/?$/.test(location.pathname)
+const hostId = new URLSearchParams(location.search).get('tv')
+const tv = location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId)
+const home = location.pathname === '/' && !tv
+const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
-const storageKey = tv ? 'tomteland:tv' : 'tomteland:mobile'
+const storageKey = tv ? 'tomteland:tv:' + hostId : 'tomteland:mobile'
 
 function deviceToken() {
   try {
@@ -20,8 +22,33 @@ function deviceToken() {
   } catch {
     // A tab can still play with storage disabled.
   }
+  return randomId()
+}
+
+function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(18))
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+}
+
+function latestGame() {
+  try {
+    const id = localStorage.getItem('tomteland:latest')
+    if (id && JSON.parse(localStorage.getItem('tomteland:tv:' + id) ?? 'null')?.until > Date.now()) return id
+  } catch {
+    // Storage is optional.
+  }
+}
+
+function Catalogue() {
+  const latest = latestGame()
+  return (
+    <article className="game-card">
+      <h2>Tomteland</h2>
+      <p>Julmysterium · 2–4 spelare</p>
+      <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+      {latest && <a href={'/?tv=' + latest}>Fortsätt spelet</a>}
+    </article>
+  )
 }
 
 const PHASES: Record<Phase, string> = {
@@ -73,6 +100,7 @@ function Game({ game, players }: { game: GameView, players: number }) {
 }
 
 const token = deviceToken()
+if (manual) rememberDevice(60000)
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
 
 function rememberDevice(remaining: number) {
@@ -80,6 +108,7 @@ function rememberDevice(remaining: number) {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
     const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
     localStorage.setItem(storageKey, JSON.stringify({ token, until }))
+    if (tv && hostId) localStorage.setItem('tomteland:latest', hostId)
   } catch {
     // Keep the in-memory token for automatic network reconnection.
   }
@@ -128,10 +157,11 @@ function App() {
   return (
     <main>
       <header>
-        <h1>Tomteland</h1>
-        <p>{tv ? 'TV • Testa klockan med två mobiler' : 'Mobil • Din privata vy'}</p>
+        <h1>{home && !currentRoom() ? 'Välj spel' : 'Tomteland'}</h1>
+        <p>{home && !currentRoom() ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
       </header>
       <section>
+        {home && !currentRoom() && <Catalogue />}
         {replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
         ) : manual && !currentRoom() ? (
@@ -141,6 +171,7 @@ function App() {
             setRejected(false)
             socket.emit('joinCode', number.trim().toUpperCase())
           }}>
+            <h2>Har du ett rum?</h2>
             <label htmlFor="number">Spelnummer</label>
             <input id="number" value={number} autoComplete="off" autoCapitalize="characters"
               maxLength={16} required onChange={event => setNumber(event.target.value)} />
@@ -160,7 +191,7 @@ function App() {
                   fgColor="#142c50" title="QR-kod för att gå med" />
                 <p>Spelnummer</p>
                 <strong className="number" data-testid="number">{number}</strong>
-                <a href="/join">Ange spelnummer</a>
+                <p>{location.host}</p>
                 <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
               </div>
             )}

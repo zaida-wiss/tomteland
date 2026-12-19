@@ -86,3 +86,21 @@ it('72 timmar räknas från klocksignalen, inte från återanslutning', async ()
 function once(socket: Socket, event: string) {
   return new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
 }
+
+it('behåller spelnummer och återstående spärrtid över serveromstart', async () => {
+  await start()
+  const owner = randomUUID()
+  const player = randomUUID()
+  const [code] = await once(connect(owner).emit('create'), 'code')
+  const phone = connect(player)
+  for (let i = 0; i < 5; i++) await once(phone.emit('joinCode', '?'), 'rejected')
+  await server.io.close()
+  await start()
+  expect(await once(connect(owner).emit('create'), 'code')).toEqual([code])
+  const back = connect(player)
+  const result = Promise.race([once(back, 'rejected'), once(back, 'private')])
+  back.emit('joinCode', code)
+  expect(await result).toEqual([])
+  now += 60000
+  expect(await once(back.emit('joinCode', code), 'private')).toHaveLength(1)
+})

@@ -55,11 +55,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
 
   const deadline = () => new Date(now() + 72 * 3600000)
-  const failures = new Map<string, number[]>()
   function expire() {
-    for (const [device, attempts] of failures) {
-      if (attempts[attempts.length - 1] <= now() - 60000) failures.delete(device)
-    }
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
       rooms.delete(id)
@@ -110,32 +106,34 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
 
-    socket.on('join', id => enqueue(() => join(id)))
+    socket.on('join', id => enqueue(async () => {
+      if (!await join(id)) reject()
+    }))
     socket.on('joinCode', code => enqueue(async () => {
-      if (!persistent || room) return reject()
-      const attempts = (failures.get(key) ?? []).filter(time => time > now() - 60000)
-      if (attempts.length >= 5) return reject()
-      function failed() {
-        failures.set(key, [...attempts, now()])
-        reject()
+      if (room) return
+      if (!persistent || await db.countFailures(key, new Date(now())) >= 5) return reject()
+      if (typeof code === 'string' && /^[A-Z2-9]{10}$/.test(code)) {
+        const session = await db.find({ code }, new Date(now()))
+        if (session && await join(session._id)) {
+          socket.emit('joined', session._id)
+          return
+        }
       }
-      if (typeof code !== 'string' || !/^[A-Z2-9]{10}$/.test(code)) return failed()
-      const session = await db.find({ code }, new Date(now()))
-      if (!session) return failed()
-      await join(session._id, failed)
+      await db.recordFailure(key, new Date(now() + 60000))
+      reject()
     }))
 
-    async function join(id: string, deny = reject) {
-      if (room || typeof id !== 'string' || id.length !== 36) return deny()
+    async function join(id: string) {
+      if (room || typeof id !== 'string' || id.length !== 36) return false
       memberKey = createHash('sha256').update(id + key).digest('hex')
       const target = rooms.get(id)
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
-      if (!session) return deny()
+      if (!session) return false
       let secret = session.members[memberKey]
       const active = target ?? { session, players: new Map<string, Client>() }
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= 4) return deny()
+        if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         await db.save(updated)
@@ -147,9 +145,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const previous = active.players.get(memberKey)
       active.players.set(memberKey, socket)
       previous?.disconnect(true)
-      if (deny !== reject) socket.emit('joined', id)
       socket.emit('private', secret)
       publish(active)
+      return true
     }
 
     socket.on('ring', () => enqueue(async () => {

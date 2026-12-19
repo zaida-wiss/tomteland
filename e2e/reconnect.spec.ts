@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', async ({page: tv, browser}) => {
   await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const link = tv.getByRole('link', {name:'Gå med'})
   await expect(link).toBeVisible()
   const url = (await link.getAttribute('href'))!
