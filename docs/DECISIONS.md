@@ -788,3 +788,11 @@ Byggt enligt godkända beslut ovan. De öppna frågorna är lösta med följande
 - Protesttiden fryses vid paus.
 - Protestknappen är liten och syns bara för medspelare under protesttiden (inte TV, inte den som visade).
 - Bilden är nissens standardbild tills egen bild (#56) finns.
+
+## 2026-12-19 – Spelnamn och egen bild (#56): byggt med standardval (att bekräfta)
+Byggt enligt godkända önskemål. Öppen fråga om namn avgjord med förslag som ägaren inte uttryckligen godkänt: spelaren ser sitt lottade nissenamn först och kan skriva ett eget (högst 20 tecken) och/eller slumpa ett nytt bland de 30 (🎲).
+- Egen bild: kamera (spelaren tillåter kameran) eller vald bild, flyttas och zoomas i en oval i nissens ansikte, sparas som liten jpeg. Saknas bild visas standardbilden.
+- Bilden lagras bara i spelomgångens session på servern, visas för TV och spelare i samma spel, och raderas när spelet avslutas eller rummet löper ut. Ändring av namn/bild bara i lobbyn. Inga bilder i repot.
+
+## 2026-12-19 – Protest ger röstning (nytt, ännu inte byggt)
+Godkänt av ägaren (muntligt, 15:5x): vid protest blir det röstning. Ersätter ”valet går tillbaka till den som visade”. Öppet: vilka som röstar (alla utom den som visade?), vad det röstas om (valet stämmer / stämmer inte), majoritet och oavgjort, och vad som händer om valet underkänns.

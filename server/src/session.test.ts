@@ -246,3 +246,47 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
   now += 71 * 3600000
   expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
 })
+
+it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och som tas bort vid slut', async () => {
+  await start()
+  const tv = connect(randomUUID())
+  const [id] = await once(tv.emit('create'), 'room')
+  const phone = connect(randomUUID())
+  const other = connect(randomUUID())
+  async function change(client: Socket, event: string, ...value: unknown[]) {
+    const next = once(tv, 'roster')
+    client.emit(event, ...value)
+    const [players] = await next
+    return players as { name: string, photo?: string }[]
+  }
+  await change(phone, 'join', id)
+  await change(other, 'join', id)
+  const first = (await change(phone, 'nickname', '')).map(p => p.name)
+  expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
+  expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
+  expect((await change(phone, 'nickname', '   ')).map(p => p.name)[0]).toMatch(/nisse$/i)
+  const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
+  const withPhoto = await change(phone, 'photo', photo)
+  expect(withPhoto[0].photo).toBe(photo)
+  expect(withPhoto[1]).not.toHaveProperty('photo')
+  const peers = new Promise<{ seat: number, photo?: string }[]>(resolve => {
+    other.on('peers', (list: { seat: number, photo?: string }[]) => {
+      if (list.find(p => p.seat === 1)?.photo?.endsWith('Rh==')) resolve(list)
+    })
+  })
+  await change(phone, 'photo', photo.replace('Rg==', 'Rh=='))
+  expect((await peers).find(p => p.seat === 1)?.photo).toContain('Rh==')
+  phone.emit('photo', 'https://example.com/a.jpg')
+  phone.emit('photo', 'data:image/png;base64,AA==')
+  expect((await change(phone, 'nickname', 'Pia'))[0]).toMatchObject({ name: 'Pia', photo: expect.stringContaining('Rh==') })
+  expect((await change(phone, 'photo', null))[0]).not.toHaveProperty('photo')
+  await change(phone, 'photo', photo)
+  await change(tv, 'start')
+  phone.emit('photo', null)
+  expect((await change(other, 'pause'))[0].photo).toBe(photo)
+  const ended = once(phone, 'ended')
+  tv.emit('end')
+  await ended
+  const back = connect(randomUUID())
+  await once(back.emit('join', id), 'rejected')
+})

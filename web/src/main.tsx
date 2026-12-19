@@ -114,7 +114,7 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
-function Game({ game, players, profiles }: { game: GameView, players: number, profiles: ElfProfile[] }) {
+function Game({ game, players, profiles }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[] }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -202,6 +202,7 @@ function App() {
   const [number, setNumber] = useState('')
   const [invite, setInvite] = useState('')
   const [profiles, setProfiles] = useState<Parameters<ServerEvents['roster']>[0]>([])
+  const [peers, setPeers] = useState<Parameters<ServerEvents['peers']>[0]>([])
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -236,18 +237,20 @@ function App() {
       setEntering(false)
     })
     socket.on('roster', setProfiles)
+    socket.on('peers', setPeers)
     socket.on('private', setPersonal)
     socket.on('lifetime', rememberDevice)
     socket.on('state', setState)
     socket.on('game', setGame)
     socket.on('rejected', () => setRejected(true))
-    socket.on('ended', () => { setEnded(true); setGame(undefined); setProfiles([]) })
+    socket.on('ended', () => { setEnded(true); setGame(undefined); setProfiles([]); setPeers([]) })
     socket.on('disconnect', reason => {
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
       setGame(undefined)
       setInvite('')
       setProfiles([])
+      setPeers([])
       setPersonal('')
     })
     socket.connect()
@@ -307,6 +310,8 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
+                rename={name => { if (socket.connected) socket.emit('nickname', name) }}
+                setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               <dl aria-live="polite">
@@ -324,7 +329,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} profiles={profiles} />}
+              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

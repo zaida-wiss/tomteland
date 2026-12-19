@@ -41,12 +41,14 @@ export interface ElfProfile {
   seat: number
   name: string
   face?: 'smile'
+  photo?: string
   status: 'online' | 'offline' | 'left'
   coins: number
 }
 
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
   lifetime: (remaining: number) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -63,6 +65,8 @@ export interface ClientEvents {
   award: (phase: Phase, winner: number) => void
   protest: (phase: Phase) => void
   portrait: (value: 'smile' | 'standard') => void
+  nickname: (value: string) => void
+  photo: (value: string | null) => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void

@@ -1,4 +1,4 @@
-import { assignProfiles, roster } from './profiles.js'
+import { assignProfiles, cleanName, roster, sillyName, validPhoto } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -53,7 +53,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   function publish(room: Room) {
     room.tv?.emit('roster', roster(room.session, room.players))
-    for (const [member, client] of room.players) client.emit('roster', roster(room.session, room.players, member))
+    const peers = roster(room.session, room.players).map(({ seat, id, name, face, photo }) => ({
+      seat, id, name, ...face && { face }, ...photo && { photo }
+    }))
+    for (const [member, client] of room.players) {
+      client.emit('roster', roster(room.session, room.players, member))
+      client.emit('peers', peers)
+    }
     const state = { players: room.players.size, rings: room.session.rings }
     for (const client of [room.tv, ...room.players.values()]) {
       client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
@@ -198,12 +204,38 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!profile || (session.game && session.game.phase !== 'lobby')) return
       if (face !== 'smile' && face !== 'standard') return
       if (face === (profile.face ?? 'standard')) return
-      const updatedProfile = face === 'smile' ? { ...profile, face } : { id: profile.id, seat: profile.seat, name: profile.name }
+      const updatedProfile = face === 'smile' ? { ...profile, face } : { ...profile, face: undefined }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
       const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
+    }))
+
+    // Eget namn och egen bild ändras bara i lobbyn. Bilden lever bara i spelomgångens session.
+    function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined) {
+      return enqueue(async () => {
+        if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+        const session = room.session
+        const profile = session.profiles?.[memberKey]
+        if (!profile || (session.game && session.game.phase !== 'lobby')) return
+        const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.name)
+        const next = change(profile, taken)
+        if (!next) return
+        const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
+        const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+        await db.save(updated)
+        room.session = updated
+        publish(room)
+      })
+    }
+    socket.on('nickname', value => void changeProfile((profile, taken) => {
+      const name = value === '' ? sillyName(taken) : cleanName(value) ?? sillyName(taken)
+      return name === profile.name ? undefined : { name }
+    }))
+    socket.on('photo', value => void changeProfile(profile => {
+      if (value === null) return profile.photo ? { photo: undefined } : undefined
+      return validPhoto(value) ? { photo: value } : undefined
     }))
 
     socket.on('ring', () => enqueue(async () => {

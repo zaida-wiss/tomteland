@@ -13,7 +13,7 @@ const silly = [
   'Hoppsan-Nisse', 'Plums-Nisse', 'Bråknisse', 'Sockernisse', 'Tjosan-Nisse', 'Snurrnisse'
 ]
 
-function sillyName(taken: string[]) {
+export function sillyName(taken: string[]) {
   const free = silly.filter(name => !taken.includes(name))
   return free.length ? free[randomInt(free.length)] : `Stora ${silly[randomInt(silly.length)]}`
 }
@@ -42,7 +42,23 @@ export function roster(session: Session, online: ReadonlyMap<string, unknown>, o
       seat: profile.seat,
       name: profile.name,
       ...(profile.face && { face: profile.face }),
+      ...(profile.photo && { photo: profile.photo }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
       status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
     }))
+}
+
+/** Eget spelnamn: trimmat, utan styrtecken, högst 20 tecken. */
+export function cleanName(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return
+  const name = raw.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 20).trim()
+  return name || undefined
+}
+
+const maxPhoto = 100000
+
+/** Egen bild: bara en liten jpeg som data-adress, aldrig någon annan adress eller filtyp. */
+export function validPhoto(raw: unknown): raw is string {
+  return typeof raw === 'string' && raw.length <= maxPhoto &&
+    /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw)
 }
