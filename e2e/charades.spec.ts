@@ -28,8 +28,41 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   const guess = phones[0].getByRole('button', { name: /gissade rätt$/ }).first()
   const winner = (await guess.innerText()).replace(/ gissade rätt$/, '')
   await guess.click()
+  await expect(phones[0].getByText('Du valde ' + winner)).toBeVisible()
+  await expect(phones[1].getByRole('button', { name: 'Protest' })).toBeVisible()
+  await expect(phones[0].getByRole('button', { name: 'Protest' })).toHaveCount(0)
+  await expect(tv.getByRole('button', { name: 'Protest' })).toHaveCount(0)
   for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible()
+    await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible({ timeout: 15000 })
   }
+  for (const phone of phones) await phone.close()
+})
+
+test('Protest ger valet tillbaka till den som visade charaden, vars nya val är slutgiltigt', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
+  await phones[1].getByRole('button', { name: 'Nästa' }).click()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
+  await phones[1].getByRole('button', { name: 'Protest' }).click()
+  await expect(phones[0].getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible()
+  await expect(phones[1].getByRole('button', { name: 'Protest' })).toHaveCount(0)
+  const again = phones[0].getByRole('button', { name: /gissade rätt$/ }).first()
+  const winner = (await again.innerText()).trim()
+  await again.click()
+  for (const screen of [tv, ...phones]) {
+    await expect(screen.getByText(/vinner 1 tomtepeng!/)).toBeVisible()
+  }
+  void winner
   for (const phone of phones) await phone.close()
 })

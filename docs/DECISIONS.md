@@ -778,3 +778,13 @@ Inte byggt: ljud av och på på TV:n, och att visa QR-koden igen under spelet (s
 
 ## 2026-12-19 – Ljud på alla telefoner vid charadernas start och slut
 Önskat av ägaren (muntligt): ett ljud spelas upp i alla telefoner när charadetiden är slut. Innan charaden börjar visas ska det räknas ner 3, 2, 1 och sedan ska det pipa i allas telefoner. Det ersätter det äldre beslutet (”Ljuddesign”, 2026-12-17) att bara TV:n spelar gemensamma ljud, för just dessa två ögonblick. Inte byggt än.
+
+## 2026-12-19 – Val av charadvinnare: byggt med standardval (att bekräfta)
+Byggt enligt godkända beslut ovan. De öppna frågorna är lösta med följande **förslag som ägaren inte uttryckligen godkänt** och som kan ändras:
+- Den som visade trycker på nissens bild. Valet gäller först när 10 sekunder gått utan protest; då ges tomtepengen.
+- En protest räcker (valfri medspelare). Valet återgår till den som visade. Det andra valet är slutgiltigt och kan inte protesteras mot.
+- Efter att timern gått ut finns 15 sekunder att välja. Väljer den som visade inte alls får ingen pris.
+- Ingen gissade rätt: den som visade väljer inget, och charaden slutar utan pris.
+- Protesttiden fryses vid paus.
+- Protestknappen är liten och syns bara för medspelare under protesttiden (inte TV, inte den som visade).
+- Bilden är nissens standardbild tills egen bild (#56) finns.

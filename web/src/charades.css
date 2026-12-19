@@ -21,3 +21,7 @@
 .read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: .5rem 0 }
 .read-aloud .hint { opacity: .65; font-size: .8rem }
 .countdown { font-size: 5rem; text-align: center; display: block; }
+.guessers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.guesser { display: flex; flex-direction: column; align-items: center; width: 6rem; padding: .4rem; }
+.guesser svg { width: 4rem; height: 4rem; }
+.protest { font-size: .75rem; opacity: .6; padding: .2rem .6rem; background: transparent; }

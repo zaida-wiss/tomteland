@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { MinigameView } from '@tomteland/shared'
+import type { ElfProfile } from '@tomteland/shared'
+import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import { beep } from './sound'
 import './charades.css'
@@ -62,9 +64,12 @@ function useEndSound(round: MinigameView, phone: boolean) {
   }, [phone, round.finished, round.countdown, round.reading, round.remaining])
 }
 
-type Props = { round: MinigameView, names?: string[], award: (winner: number) => void }
+type Props = {
+  round: MinigameView, names?: string[], profiles?: ElfProfile[]
+  award: (winner: number) => void, protest: () => void
+}
 
-export function Charades({ round, names, award }: Props) {
+export function Charades({ round, names, profiles, award, protest }: Props) {
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const phone = round.seat !== undefined
   const step = useCountdown(round.countdown, phone)
@@ -87,15 +92,31 @@ export function Charades({ round, names, award }: Props) {
             <>
               <p>Visa detta utan ord. Håll mobilen hemlig!</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
-              <p>Vem gissade rätt först?</p>
-              {round.guessers?.map(seat => (
-                <button key={seat} onClick={() => award(seat)}>{nisse(seat)} gissade rätt</button>
-              ))}
+              {round.pick ? <p role="status">Du valde {nisse(round.pick)}. Väntar på protester …</p> : (
+                <>
+                  <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
+                  <div className="guessers">
+                    {round.guessers?.map(seat => {
+                      const elf = profiles?.find(p => p.seat === seat)
+                      return (
+                        <button key={seat} className="guesser" aria-label={nisse(seat) + ' gissade rätt'}
+                          onClick={() => award(seat)}>
+                          {elf && <ElfPortrait id={elf.id} face={elf.face} />}
+                          <span>{nisse(seat)}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </>
+              )}
             </>
           ) : (
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
               <p>{nisse(round.actor)} visar en charad.</p>
+              {round.pick && <p role="status">{nisse(round.actor)} valde {nisse(round.pick)}.</p>}
+              {round.protest && <button className="protest" onClick={protest}>Protest</button>}
+              {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 : <p>Gissa högt! Första rätta svaret ger {round.reward} tomtepeng.</p>}
             </>

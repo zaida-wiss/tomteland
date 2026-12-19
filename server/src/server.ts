@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
+import { closesAt } from './charades.js'
 import { connectedVotes, newGame, play, view, type Command } from './engine.js'
 
 function gameCode() {
@@ -95,7 +96,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [id, current] of rooms) {
       const game = current.session.game
       const round = game?.minigame
-      if (!round || round.finished || game?.paused || round.deadline > now()) continue
+      if (!round || round.finished || game?.paused || closesAt(round) > now()) continue
       pending = pending.then(async () => {
         expire()
         if (rooms.get(id) === current && current.session.game === game) {
@@ -221,7 +222,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
           return reject()
         }
       })
@@ -250,6 +251,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
     }
+    socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'protest', phase, player: memberKey } : undefined))
     socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
       ? { type: 'award', phase, player: memberKey, winner } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {

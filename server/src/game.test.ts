@@ -154,12 +154,16 @@ async function charade(tokens: string[], now = Date.now) {
 }
 
 it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
-  const { tv, phones, first } = await charade([randomUUID(), randomUUID()])
+  let now = Date.now()
+  const { tv, phones, first } = await charade([randomUUID(), randomUUID()], () => now)
   expect(first[0].minigame).toMatchObject({ actor: 1 })
   expect(first[1].minigame?.prompt).toBeTruthy()
   expect(first[2].minigame).not.toHaveProperty('prompt')
-  const outcome = [tv, ...phones].map(client => view(client))
+  const picked = [tv, ...phones].map(client => view(client, game => game.minigame?.pick === 2))
   phones[0].emit('award', 'round-1', 2)
+  await Promise.all(picked)
+  const outcome = [tv, ...phones].map(client => view(client, game => !!game.minigame?.finished))
+  now += 10000
   const results = await Promise.all(outcome)
   for (const result of results) expect(result.minigame).toMatchObject({ winner: 2, finished: true })
   expect(results[2].minigame?.balance).toBe(1)
@@ -198,7 +202,7 @@ it('servern avslutar en julcharad även utan spelarkommandon', async () => {
   let now = Date.now()
   const { tv } = await charade([randomUUID(), randomUUID()], () => now)
   const result = view(tv)
-  now += 133000
+  now += 149000
   expect((await result).minigame).toMatchObject({ finished: true, remaining: 0 })
 })
 
