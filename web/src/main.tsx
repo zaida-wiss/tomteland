@@ -33,15 +33,9 @@ function randomId() {
 function prepareCatalogue() {
   try {
     for (const key of Object.keys(localStorage)) {
-      if (!key.startsWith('tomteland:tv:') && key !== 'tomteland:tv') continue
+      if (!key.startsWith('tomteland:tv:')) continue
       const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
       if (!(saved?.until > Date.now())) localStorage.removeItem(key)
-      else if (key === 'tomteland:tv' && /^[a-f0-9]{36}$/.test(saved.token)) {
-        const id = randomId()
-        localStorage.setItem('tomteland:tv:' + id, JSON.stringify(saved))
-        if (!localStorage.getItem('tomteland:latest')) localStorage.setItem('tomteland:latest', id)
-        localStorage.removeItem(key)
-      }
     }
   } catch {
     // A new game is still available without storage.

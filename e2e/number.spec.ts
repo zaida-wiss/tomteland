@@ -61,14 +61,10 @@ test('startsidan skapar bara rum på begäran och varje nytt spel får eget numm
   expect(await number.innerText()).not.toBe(first)
 })
 
-test('en TV med giltig identitet från tiden före spelvalet kan fortsätta', async ({ page }) => {
+test('en ny besökare ser bara Tomteland och inget pågående spel', async ({ page }) => {
   await page.goto('/')
-  await page.evaluate(() => localStorage.setItem('tomteland:tv', JSON.stringify({
-    token: crypto.randomUUID().replaceAll('-', '') + '1234', until: Date.now() + 60000
-  })))
-  await page.reload()
-  const resume = page.getByRole('link', { name: 'Fortsätt spelet' })
-  await expect(resume).toBeVisible()
-  await resume.click()
-  await expect(page.getByTestId('number')).toBeVisible()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article').getByRole('heading')).toHaveText('Tomteland')
+  await expect(page.getByRole('link', { name: 'Fortsätt spelet' })).toHaveCount(0)
+  await expect(page.getByTestId('number')).toHaveCount(0)
 })
