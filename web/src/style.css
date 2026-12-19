@@ -170,3 +170,42 @@ video.awake {
   }
   .tv[data-playing=true] .elf-portrait { max-width: 7rem }
 }
+
+/* TV: fast ram som sitter på samma ställe hela spelet. Bara innehållet i mitten byts. */
+.frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border: 14px solid #59351f;
+  border-image: linear-gradient(135deg, #8b5a2b, #59351f 40%, #3b2314) 1;
+  box-shadow: inset 0 0 0 3px #d4a64a, inset 0 0 0 6px #59351f, inset 0 0 60px #06192d99;
+}
+.frame i {
+  position: absolute;
+  width: 2.2rem;
+  height: 3rem;
+  background: radial-gradient(circle at 50% 55%, #ffd36b 0 28%, #d4a64a 30% 55%, transparent 58%);
+  filter: drop-shadow(0 0 .6rem #ffcf6b);
+  animation: lantern 3s ease-in-out infinite;
+}
+.frame i:nth-child(1) { top: .3rem; left: .3rem }
+.frame i:nth-child(2) { top: .3rem; right: .3rem }
+.frame i:nth-child(3) { bottom: .3rem; left: .3rem }
+.frame i:nth-child(4) { bottom: .3rem; right: .3rem }
+@keyframes lantern { 50% { opacity: .75 } }
+.frame-badge {
+  position: fixed;
+  top: 1.6rem;
+  left: 2rem;
+  z-index: 4;
+  padding: .35rem 1rem;
+  color: #fff7db;
+  font: bold 1.1rem Georgia, serif;
+  background: linear-gradient(#a62a2c, #7d1a1c);
+  border: 2px solid #d4a64a;
+  border-radius: .6rem;
+  box-shadow: 0 3px #3b0d0e;
+}
+.tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .4rem; }
+@media (prefers-reduced-motion: reduce) { .frame i { animation: none } }

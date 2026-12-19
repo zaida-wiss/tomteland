@@ -128,6 +128,16 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
+const ROUND_TOTAL = 5
+
+// Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
+function RoundBadge({ game }: { game: GameView | undefined }) {
+  const round = game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
+  const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
+    : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
+  return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+}
+
 function Game({ game, players, profiles }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[] }) {
   const me = game.me
   if (game.phase === 'lobby') {
@@ -279,6 +289,8 @@ function App() {
 
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
+      {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
+      {tv && !ended && state && <RoundBadge game={game} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
