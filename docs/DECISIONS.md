@@ -868,5 +868,6 @@ Godkänt av ägaren (muntligt): (1) efter merge till `dev` tas grenen bort; (2) 
 - Detta ersätter 30 nissar i `docs/design/CHARACTERS.md` och de tolv i beslutet 2026-12-16. Specen och ordlistan ska uppdateras i det ärende som skapas.
 - Beslut (ägaren, muntligt): nissen **slumpas**, utan dubbletter inom spelsessionen. Spelaren behöver **inte** fylla i om den är tjej eller kille: nissen slumpas som standard bland alla 60. Därefter kan spelaren slumpa fram en ny, antingen en tjej eller en kille (frivilligt). Att välja en bestämd av de 60 är inte med nu.
 - Beslut (ägaren, muntligt): fotot ligger **över** halsduk och krage, så hakan får sticka ut lite över kragen. Lagerordning underifrån: kropp och kläder (med halsduk/krage), ansiktsfoto, luva överst.
+- Beslut (ägaren, muntligt): fotot får **inte vara bredare än att det ryms mellan öronen**. Bredden begränsas alltså av avståndet mellan nissens öron, medan fotot får sticka ut nedåt över kragen.
 - Fråga kvar till ägaren: vem som tecknar de 60 (hör ihop med #85, målade tillgångar).
 - Inga teknikval låses av detta beslut.
