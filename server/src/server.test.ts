@@ -98,3 +98,72 @@ it('avvisar okända, fulla och avslutade rum', async () => {
   outsider.emit('join', room)
   await gone
 })
+
+// Publikt Socket.IO-flöde för #26. Två samtidiga TV-apparater ska visa olika spelnummer.
+it('delar ut olika spelnummer till samtidiga rum', async () => {
+  const tvs = [client(), client()]
+  const codes: string[] = []
+  for (const tv of tvs) tv.on('code', value => codes.push(value))
+  await Promise.all(tvs.map(create))
+  expect(codes).toHaveLength(2)
+  for (const code of codes) expect(code).toMatch(/^[A-Z0-9]{6,}$/)
+  expect(codes[0]).not.toBe(codes[1])
+})
+
+it('spelnummer och länk leder till samma rum, även vid återanslutning efter start', async () => {
+  const tv = client()
+  const other = client()
+  const code = next<string>(tv, 'code')
+  const [id] = await Promise.all([create(tv), create(other)])
+  const phone = client()
+  phone.auth = { token: 'a'.repeat(36) }
+  const number = await code
+  const secret = next(phone, 'private')
+  const first = next(tv, 'state')
+  phone.emit('joinCode', number)
+  const original = await secret
+  await first
+  const second = client()
+  const both = next(tv, 'state')
+  second.emit('join', id)
+  expect(await both).toMatchObject({ players: 2 })
+  const started = next(tv, 'game')
+  tv.emit('start')
+  expect(await started).toMatchObject({ phase: 'intro' })
+  const stranger = client()
+  stranger.emit('joinCode', number)
+  await next(stranger, 'rejected')
+  phone.close()
+  const back = client()
+  back.auth = phone.auth
+  back.emit('joinCode', number)
+  expect(await next(back, 'private')).toBe(original)
+})
+
+it('spärrar spelnummer efter fem fel i en minut även efter ny anslutning', async () => {
+  await server.io.close()
+  let time = Date.now()
+  server = createServer(':memory:', () => time)
+  server.http.listen(0, '127.0.0.1')
+  await once(server.http, 'listening')
+  url = 'http://127.0.0.1:' + (server.http.address() as AddressInfo).port
+  const tv = client()
+  const code = next<string>(tv, 'code')
+  await create(tv)
+  const phone = client()
+  phone.auth = { token: 'b'.repeat(36) }
+  for (const wrong of ['', '12', 'AAAAAAAAAA', '!', 'xyz']) {
+    phone.emit('joinCode', wrong)
+    expect(await next(phone, 'rejected')).toBeUndefined()
+  }
+  phone.close()
+  const back = client()
+  back.auth = phone.auth
+  time += 59999
+  const result = Promise.race([next(back, 'rejected'), next(back, 'private')])
+  back.emit('joinCode', await code)
+  expect(await result).toBeUndefined()
+  time++
+  back.emit('joinCode', await code)
+  expect(await next(back, 'private')).toBeTruthy()
+})

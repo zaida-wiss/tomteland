@@ -8,7 +8,8 @@ import './style.css'
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
 const tv = location.pathname === '/'
-const roomId = location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
+const manual = /^\/join\/?$/.test(location.pathname)
+const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
 const storageKey = tv ? 'tomteland:tv' : 'tomteland:mobile'
 
 function deviceToken() {
@@ -74,7 +75,18 @@ function Game({ game, players }: { game: GameView, players: number }) {
 const token = deviceToken()
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
 
+function rememberDevice(remaining: number) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
+    const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
+    localStorage.setItem(storageKey, JSON.stringify({ token, until }))
+  } catch {
+    // Keep the in-memory token for automatic network reconnection.
+  }
+}
+
 function App() {
+  const [number, setNumber] = useState('')
   const [invite, setInvite] = useState('')
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
@@ -86,21 +98,16 @@ function App() {
     socket.on('connect', () => {
       setRejected(false)
       setReplaced(false)
+      const roomId = currentRoom()
       if (tv) socket.emit('create')
       else if (roomId) socket.emit('join', roomId)
-      else setRejected(true)
+      else if (!manual) setRejected(true)
     })
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
+    socket.on('code', setNumber)
+    socket.on('joined', id => history.replaceState(null, '', '/join/' + id))
     socket.on('private', setPersonal)
-    socket.on('lifetime', remaining => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-        const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
-        localStorage.setItem(storageKey, JSON.stringify({ token, until }))
-      } catch {
-        // Keep the in-memory token for automatic network reconnection.
-      }
-    })
+    socket.on('lifetime', rememberDevice)
     socket.on('state', setState)
     socket.on('game', setGame)
     socket.on('rejected', () => setRejected(true))
@@ -127,6 +134,19 @@ function App() {
       <section>
         {replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
+        ) : manual && !currentRoom() ? (
+          <form onSubmit={event => {
+            event.preventDefault()
+            rememberDevice(60000)
+            setRejected(false)
+            socket.emit('joinCode', number.trim().toUpperCase())
+          }}>
+            <label htmlFor="number">Spelnummer</label>
+            <input id="number" value={number} autoComplete="off" autoCapitalize="characters"
+              maxLength={16} required onChange={event => setNumber(event.target.value)} />
+            <button>Gå med</button>
+            {rejected && <p role="alert">Det gick inte att ansluta. Kontrollera numret eller vänta en minut och försök igen.</p>}
+          </form>
         ) : rejected ? (
           <p role="alert">Det gick inte att ansluta. Kontrollera att det finns plats och skanna koden på TV:n igen.</p>
         ) : !state ? (
@@ -138,6 +158,9 @@ function App() {
                 <h2>Skanna med mobilen</h2>
                 <QRCodeSVG value={invite} size={256} marginSize={4}
                   fgColor="#142c50" title="QR-kod för att gå med" />
+                <p>Spelnummer</p>
+                <strong className="number" data-testid="number">{number}</strong>
+                <a href="/join">Ange spelnummer</a>
                 <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
               </div>
             )}

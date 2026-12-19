@@ -86,3 +86,19 @@ code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
 .game { margin-top: 1.5rem; display: grid; gap: .75rem; }
 .game .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 .game .leave { background: transparent; color: inherit; border: 2px solid currentColor; }
+.number, form input {
+  display: block;
+  margin: .4rem auto;
+  font: bold clamp(1.25rem, 5vw, 1.65rem) monospace;
+  letter-spacing: .08em;
+  color: #142c50;
+}
+form input {
+  text-align: center;
+  text-transform: uppercase;
+  width: min(100%, 14ch);
+  padding: .5rem;
+  border: 2px solid #8b632f;
+  border-radius: .5rem;
+}
+.invite a { display: block }

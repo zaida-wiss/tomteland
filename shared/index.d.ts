@@ -13,6 +13,8 @@ export interface GameView {
 export interface ServerEvents {
   lifetime: (remaining: number) => void
   room: (id: string) => void
+  code: (value: string) => void
+  joined: (id: string) => void
   private: (value: string) => void
   state: (state: { players: number, rings: number }) => void
   game: (game: GameView) => void
@@ -22,6 +24,7 @@ export interface ServerEvents {
 export interface ClientEvents {
   create: () => void
   join: (id: string) => void
+  joinCode: (code: string) => void
   ring: () => void
   start: () => void
   done: () => void

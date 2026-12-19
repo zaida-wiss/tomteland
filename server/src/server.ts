@@ -1,9 +1,14 @@
 import { localStore, type Store, type Session } from './store.js'
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { newGame, play, view, type Command } from './engine.js'
+
+function gameCode() {
+  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+  return Array.from(randomBytes(10), byte => alphabet[byte % 32]).join('')
+}
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
@@ -50,7 +55,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
 
   const deadline = () => new Date(now() + 72 * 3600000)
+  const failures = new Map<string, number[]>()
   function expire() {
+    for (const [device, attempts] of failures) {
+      if (attempts[attempts.length - 1] <= now() - 60000) failures.delete(device)
+    }
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
       rooms.delete(id)
@@ -81,10 +90,15 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
+      if (!session.code) {
+        session = { ...session, code: gameCode(), version: session.version + 1 }
+        await db.save(session)
+        if (existing) existing.session = session
+      }
       if (!socket.connected) return
       room = existing ?? { session, players: new Map() }
       const previous = room.tv
@@ -92,20 +106,36 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       previous?.disconnect(true)
       rooms.set(session._id, room)
       socket.emit('room', session._id)
+      socket.emit('code', session.code!)
       publish(room)
     }))
 
-    socket.on('join', id => enqueue(async () => {
-      if (room || typeof id !== 'string' || id.length !== 36) return reject()
+    socket.on('join', id => enqueue(() => join(id)))
+    socket.on('joinCode', code => enqueue(async () => {
+      if (!persistent || room) return reject()
+      const attempts = (failures.get(key) ?? []).filter(time => time > now() - 60000)
+      if (attempts.length >= 5) return reject()
+      function failed() {
+        failures.set(key, [...attempts, now()])
+        reject()
+      }
+      if (typeof code !== 'string' || !/^[A-Z2-9]{10}$/.test(code)) return failed()
+      const session = await db.find({ code }, new Date(now()))
+      if (!session) return failed()
+      await join(session._id, failed)
+    }))
+
+    async function join(id: string, deny = reject) {
+      if (room || typeof id !== 'string' || id.length !== 36) return deny()
       memberKey = createHash('sha256').update(id + key).digest('hex')
       const target = rooms.get(id)
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
-      if (!session) return reject()
+      if (!session) return deny()
       let secret = session.members[memberKey]
       const active = target ?? { session, players: new Map<string, Client>() }
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= 4) return reject()
+        if (!target?.tv || started || Object.keys(session.members).length >= 4) return deny()
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         await db.save(updated)
@@ -117,9 +147,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const previous = active.players.get(memberKey)
       active.players.set(memberKey, socket)
       previous?.disconnect(true)
+      if (deny !== reject) socket.emit('joined', id)
       socket.emit('private', secret)
       publish(active)
-    }))
+    }
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
