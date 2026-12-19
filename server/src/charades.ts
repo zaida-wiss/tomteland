@@ -26,6 +26,14 @@ const prompts = {
     'En nisse trasslar in sig i julgransglitter', 'Bada i en skål med gröt']
 }
 
+const allPrompts = Object.values(prompts).flat()
+
+function speech(round: Charade, player: string | undefined): string[] | undefined {
+  if (!player || !round.participants.includes(player)) return
+  if (player !== round.actor) return ['charad-gissa']
+  return ['charad-visa', `charad-uppdrag-${allPrompts.indexOf(round.prompt) + 1}`]
+}
+
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
@@ -86,6 +94,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
       balance: game.coins?.[player] ?? 0,
       seat: game.players.indexOf(player) + 1
     },
+    ...!game.paused && !round.finished && speech(round, player) && { speech: speech(round, player) },
     ...player === round.actor && !game.paused && !round.finished && {
       prompt: round.prompt,
       guessers: round.participants.filter(p => p !== player).map(p => game.players.indexOf(p) + 1)

@@ -101,7 +101,12 @@ function Game({ game, players }: { game: GameView, players: number }) {
   if (game.phase === 'lobby') {
     return tv ? (
       <HostControls players={players} />
-    ) : <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
+    ) : (
+      <>
+        <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
+        <p>Tips: Under spelet kan du trycka på 🔊 för att få texten uppläst. Ställ in telefonen så att ljudet inte kommer ur högtalaren, till exempel med hörlurar, så att ingen annan hör ditt uppdrag.</p>
+      </>
+    )
   }
   if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
   const playing = game.minigame && !game.minigame.finished
