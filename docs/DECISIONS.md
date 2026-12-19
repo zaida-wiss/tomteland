@@ -552,12 +552,29 @@ Codex samordnar parallella agenter för spelmotor, mysterier, UI, minispel och i
 
 Ägaren har utökat beslutet till hela arbetsflödet, inklusive grillning med och utan dokumentation, specifikation, tickets och granskning. Codex ska proaktivt rekommendera nästa lämpliga metod och kort motivera valet.
 
-## Förslag 2026-12-18 – Håll skärmen tänd under spel (väntar på godkännande, inget beslut)
+## Förslag 2026-12-18 – Håll skärmen tänd under spel (godkänt 2026-12-19, se nedan)
 Ägarens önskemål: skärmsläckaren ska inte slå till under spel, så att spelet inte pausas eller tappar anslutning för att en skärm släcks. Förslaget implementeras inte förrän ägaren godkänt det.
 - Förslag: TV och mobiler begär Screen Wake Lock när spelet har startat, begär det igen när sidan blir synlig och släpper det när spelet är slut eller spelaren har lämnat.
 - Underlag: stöds i Chrome för Android från version 84 och i Safari från 16.4. Hemskärmsappar på iOS fungerar först från 18.4 (Safari 18.4 release notes). Enheter från 2015 saknar ofta stöd. Där behövs en reservlösning eller en uppmaning om att stänga av automatiskt skärmlås, vilket behöver verifieras på fysiska enheter.
 - Begränsning: en webbsida kan inte hindra att spelaren byter app. Skärmlåset släpps när sidan döljs. Mobilens anslutning kan då brytas och återanslutas automatiskt.
 - Öppen fråga: ska ett kort appbyte under minispel räknas som nätverksavbrott och pausa automatiskt, eller ska det finnas en kort respittid?
+
+## 2026-12-19 – Ingen skärm får slockna under spel (ersätter förslaget ovan, utom den öppna frågan om appbyte)
+Godkänt: varken TV:n eller någon mobil får slockna under spel. Lösningen väljs per enhet:
+1. Enheter med stöd för Screen Wake Lock använder det, enligt förslaget ovan.
+2. Äldre enheter utan sådant stöd får en reservlösning: en dold, ljudlös video som spelas i en loop.
+3. Fungerar inte heller den på en enhet visas en uppmaning om att stänga av automatiskt skärmlås.
+
+Reservlösningens effekt är inte verifierad. Den testas på fysiska äldre enheter inom #4. Frågan om appbyte avgörs i beslutet nedan.
+
+## 2026-12-19 – Appbyte under minispel pausar inte spelet
+Godkänt: ett appbyte under minispel pausar inte spelet. Spelaren kastas inte ut, missar bara den tiden i minispelet och ansluter igen automatiskt. Motivering från ägaren: ett appbyte får inte förstöra kvällens spelupplevelse i onödan. Ett riktigt nätverksavbrott pausar fortfarande spelet enligt "Gemensam paus och återstart". Hur appbyte ska skiljas från nätverksavbrott tekniskt återstår att bestämma i #14.
+
+Godkänt som princip: innan ett minispel börjar ska spelet säkerställa att alla är med. Alla ska först få en signal om att det snart är dags, så att de hinner samla sig och öppna appen. Mellan minispelen är spelarna fria att klura på egen hand och göra annat.
+
+## 2026-12-19 – Redo före minispel
+Godkänt: när ett minispel närmar sig vibrerar och/eller plingar alla mobiler, och TV:n visar ”Snart minispel”. Varje spelare trycker på Redo i appen. Minispelet startar först när alla är redo, och TV:n visar vem som saknas.
+Godkänt 2026-12-19: om någon inte trycker Redo kan en majoritet av spelarna starta minispelet ändå. Det ska vara ett aktivt val: majoriteten väljer ”Starta ändå”. Minispelet startar aldrig automatiskt bara för att en majoritet är redo. Godkänt 2026-12-19: ”majoritet” betyder samma sak som vid återstart efter paus, alltså strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade (med 5 spelare krävs 3).
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 Godkänt: TV:n visar ett spelnummer som är unikt bland pågående spel. Mobilen kan gå med genom att ange numret, som komplement till QR-kod och länk. Spel som startas samtidigt av olika gäng får aldrig blandas.
