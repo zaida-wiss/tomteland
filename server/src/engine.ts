@@ -1,8 +1,11 @@
+import { sampleCatalogue } from './story-blocks.js'
+import { createMystery, type Mystery, type Tone } from './mystery.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
 
 export type Game = {
+  mystery?: Mystery
   phase: Phase
   players: string[]
   left: string[]
@@ -12,7 +15,7 @@ export type Game = {
 }
 
 export type Command =
-  | { type: 'start', players: string[] }
+  | { type: 'start', players: string[], tone?: Tone }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
 
 export function newGame(): Game {
@@ -23,7 +26,13 @@ export function play(game: Game, command: Command): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
-    return { ...newGame(), phase: 'intro', players: [...new Set(command.players)] }
+    const players = [...new Set(command.players)]
+    const result = createMystery(sampleCatalogue, {
+      tone: command.tone ?? 'traditional', profiles: players.map(player => ({ player }))
+    })
+    if (!result.ok) return
+    const { mystery } = result
+    return { ...newGame(), phase: 'intro', players, mystery }
   }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return

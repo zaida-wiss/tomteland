@@ -16,3 +16,7 @@ Exakt filformat, schema, urvalsalgoritm, felhantering och berättelseinnehåll. 
 
 ## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
 Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet senast i runda fem utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
+
+## Testgränser för #9
+- Serverns `play(game, command)` skapar ett privat mysterium när TV:n startar. `view(game, player?)` ska hålla lösningen borta från samtliga klienter. De testerna täcker spelregler och vyer, inte transporten.
+- `createMystery(catalogue, config)` tar emot innehåll, jargong och spelarprofiler och ger ett godkänt mysterium eller en underkänd kontroll. Testa kompatibilitet, variation, ledtrådsvägar och byborelationer med fiktiva data. Ingen verklig lösning finns i repot.
