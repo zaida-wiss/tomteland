@@ -805,3 +805,6 @@ TV:n spelar nu även nedräkningens pip och slutljudet (utöver telefonerna), me
 
 ## 2026-12-19 – Två nissar får inte heta samma sak
 Godkänt av ägaren (muntligt). Gäller egna och lottade namn, oavsett stora eller små bokstäver. Försöker en spelare ta ett namn som redan används visas ”Namnet är upptaget” och det gamla namnet behålls.
+
+## 2026-12-19 – Konststil: tecknat på ett verklighetstroget sätt, rakt genom spelet
+Godkänt av ägaren (muntligt): spelet ska vara tecknat på ett verklighetstroget sätt, som i referensbilderna (`docs/design/referens/`), och stilen ska gälla rakt genom hela spelet: TV, mobiler, nissar, bakgrunder, skyltar och minispel. Ingen blandning med en annan stil. Underlag till designplanen i ärende #49. Inte byggt än.
