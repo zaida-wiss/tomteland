@@ -20,6 +20,7 @@ Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlo
 - Nytt eller återöppnat ärende → `status: backlog`.
 - Stängt ärende → alla statusetiketter och `upptagen` tas bort (done).
 - PR mergad till `stage` (eller `dev`/`main`) som skriver `Closes #N` (eller `Klart #N`) i titel eller beskrivning → ärendet stängs med kommentaren ”Klart i PR #N” och blir done. Nämner PR:en bara `#N` utan det ordet (en del av ett större ärende) stängs det inte.
+- Grenen raderas på GitHub när PR:en mergats (inte `main`, `dev`, `stage` eller grenar från forkar).
 - Öppen PR som nämner ärendet (`#N` eller gren `feature/N-...`) → `status: PR`.
 - Verify-körning på PR:en fallerar → `status: fail`; grön → tillbaka till `status: PR`.
 Att flytta in ett ärende i `in progress` eller `blockers` görs fortfarande av agenten när den tar ärendet (se `AGENTS.md`). Korten på tavlan flyttas bara av tavlans egna regler nedan.

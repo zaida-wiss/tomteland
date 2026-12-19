@@ -14,6 +14,7 @@ permissions:
   issues: write
   pull-requests: read
   actions: read
+  contents: write # bara för att radera mergade grenar
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -63,6 +64,13 @@ jobs:
               if (p.issue.pull_request) return;
               const n = p.issue.number;
               if (p.action === 'closed') {
+                // Radera grenen efter merge (AGENTS.md). Aldrig skyddade grenar eller grenar från forkar.
+                if (pr.merged && pr.head.repo && pr.head.repo.full_name === `${owner}/${repo}`
+                    && !['main', 'dev', 'stage'].includes(pr.head.ref)) {
+                  try {
+                    await github.rest.git.deleteRef({ owner, repo, ref: `heads/${pr.head.ref}` });
+                  } catch (e) { core.warning(`Kunde inte radera ${pr.head.ref}: ${e.message}`); }
+                }
                 // Stängt = done: ingen statusetikett och inget upptaget.
                 await setStatus(n, null, { dropClaim: true });
               } else {
