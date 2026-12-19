@@ -903,3 +903,7 @@ Godkänt av ägaren (muntligt):
 - Det finns 4 alvar som berättare: 2 kvinnliga och 2 manliga. Spelet slumpar fram en alv som berättare. Kvinnliga alvar har kvinnlig röst, manliga manlig. Alla har en ganska ljus stämma.
 - Rösten ska tala långsamt och tydligt. Den nuvarande rösten är för ond och svår att uppfatta, så det höjda, busiga tonläget tas bort. Tempo, tonläge och licens för varje röst provas och kontrolleras före användning (se #52 och rösten Piper/KBLab).
 - Nissarna är unisex. Ingen nisse är tjej eller kille och spelaren behöver inte ange kön. Spelaren kan slumpa fram en ny nisse (utan val av kön). Detta ersätter det tidigare förslaget att slumpa fram tjej eller kille, och de 12 återstående nissarna (mål 32) behöver inte delas efter kön.
+
+## 2026-12-19 – Bakgrundsbilder per miljö (förslag för rundornas platser)
+- Beslut (ägaren levererade bilderna): sex miljöbilder i samma stil (byn, biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan) används som bakgrund på TV och mobil. WebP, se `docs/design/BAKGRUNDER.md`.
+- Förslag, inte beslut: vilken miljö som hör till vilken runda. Nu är det en platshållare (`web/src/scenes.ts`) tills mysteriets platser är definierade.
