@@ -163,7 +163,12 @@ function App() {
   useEffect(() => keepAwake(playing, setSleepy), [playing])
 
   useEffect(() => {
+    const reportVisibility = () => {
+      if (socket.connected) socket.emit('visibility', document.hidden)
+    }
+    document.addEventListener('visibilitychange', reportVisibility)
     socket.on('connect', () => {
+      reportVisibility()
       setRejected(false)
       setReplaced(false)
       const roomId = currentRoom()
@@ -192,6 +197,7 @@ function App() {
     })
     socket.connect()
     return () => {
+      document.removeEventListener('visibilitychange', reportVisibility)
       socket.removeAllListeners()
       socket.disconnect()
     }

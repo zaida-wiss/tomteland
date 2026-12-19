@@ -1,0 +1,93 @@
+import { randomInt } from 'node:crypto'
+import type { MinigameView } from '@tomteland/shared'
+import type { Game } from './engine.js'
+
+export type RoundContext = {
+  now: number
+  online: string[]
+  tone?: 'traditional' | 'family' | 'playful'
+}
+
+export type Charade = {
+  actor: string
+  participants: string[]
+  prompt: string
+  played: string[]
+  deadline: number
+  frozen?: number
+  finished: boolean
+  winner?: number
+}
+
+const prompts = {
+  family: ['Kasta en snöboll', 'Klä en julgran', 'Åka pulka', 'Öppna ett paket', 'Bygga en snögubbe'],
+  traditional: ['En ren drar en tung släde', 'Hänga en stjärna i grantoppen', 'Doppa en pepparkaka i mjölk',
+    'Sätta en morotsnäsa på en snögubbe', 'Tomten klättrar upp ur skorstenen'],
+  playful: ['Halka på en pepparkaka', 'Fånga en flygande julskinka', 'En ren nyser i tomtens skägg',
+    'En nisse trasslar in sig i julgransglitter', 'Bada i en skål med gröt']
+}
+
+export function startCharade(game: Game, context: RoundContext): Charade | undefined {
+  const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
+  if (!game.phase.startsWith('round-') || participants.length < 2) return
+  const turn = Number(game.phase.slice(-1)) - 1
+  const played = game.minigame?.played ?? []
+  const deck = prompts[context.tone ?? 'traditional'].filter(prompt => !played.includes(prompt))
+  const prompt = deck[randomInt(deck.length)]
+  return {
+    actor: participants[turn % participants.length], participants,
+    prompt, played: [...played, prompt], deadline: context.now + 45000, finished: false
+  }
+}
+
+export function syncCharade(game: Game, context: RoundContext): Game {
+  const round = game.minigame
+  if (!round || round.finished) return game
+  const participants = round.participants.filter(p => !game.left.includes(p) &&
+    (game.paused || round.frozen === undefined || context.online.includes(p)))
+  if (!participants.includes(round.actor) || participants.length < 2) {
+    return { ...game, minigame: { ...round, participants, finished: true } }
+  }
+  if (game.paused && round.frozen === undefined) {
+    return { ...game, minigame: { ...round, frozen: Math.max(0, round.deadline - context.now) } }
+  }
+  if (!game.paused && round.frozen !== undefined) {
+    const { frozen, ...rest } = round
+    return { ...game, minigame: { ...rest, participants, deadline: context.now + frozen } }
+  }
+  return participants.length === round.participants.length ? game : { ...game, minigame: { ...round, participants } }
+}
+
+const reward = 1
+
+export function award(game: Game, player: string, seat: number, context: RoundContext): Game | undefined {
+  const round = game.minigame
+  if (!round || round.finished || round.deadline <= context.now || round.actor !== player || !Number.isInteger(seat)) return
+  const winner = game.players[seat - 1]
+  if (!winner || player === winner || !round.participants.includes(winner) ||
+      !context.online.includes(winner) || game.left.includes(winner)) return
+  return {
+    ...game,
+    minigame: { ...round, finished: true, winner: seat },
+    coins: { ...game.coins, [winner]: (game.coins?.[winner] ?? 0) + reward }
+  }
+}
+
+export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
+  return {
+    actor: game.players.indexOf(round.actor) + 1,
+    remaining: round.finished ? 0 : round.frozen ?? Math.max(0, round.deadline - now),
+    ...player && { spectator: !round.participants.includes(player) },
+    finished: round.finished,
+    reward,
+    ...round.winner && { winner: round.winner },
+    ...player && !game.left.includes(player) && {
+      balance: game.coins?.[player] ?? 0,
+      seat: game.players.indexOf(player) + 1
+    },
+    ...player === round.actor && !game.paused && !round.finished && {
+      prompt: round.prompt,
+      guessers: round.participants.filter(p => p !== player).map(p => game.players.indexOf(p) + 1)
+    }
+  }
+}

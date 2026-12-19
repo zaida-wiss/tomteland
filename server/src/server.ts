@@ -50,8 +50,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       client?.emit('state', state)
     }
     const game = room.session.game ?? newGame()
-    room.tv?.emit('game', view(game))
-    for (const [member, client] of room.players) client.emit('game', view(game, member))
+    const timestamp = now()
+    room.tv?.emit('game', view(game, undefined, timestamp))
+    for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp))
   }
 
   const deadline = () => new Date(now() + 72 * 3600000)
@@ -68,6 +69,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   // One authoritative process. Serialize admission and writes before publishing.
   let pending = Promise.resolve()
+  async function applyCommand(room: Room, order: Command, activity = true) {
+    const session = room.session
+    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
+    if (!game) return false
+    const updated = { ...session, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    await db.save(updated)
+    room.session = updated
+    publish(room)
+    return true
+  }
   io.on('connection', socket => {
     const token = socket.handshake.auth.token
     const persistent = typeof token === 'string' && /^[a-f0-9-]{36}$/i.test(token)
@@ -164,34 +175,53 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room) return reject()
         const order = build()
-        const session = room.session
-        const game = order && play(session.game ?? newGame(), order)
-        if (!game) return reject()
-        const updated = { ...session, game, expires: deadline(), version: session.version + 1 }
-        await db.save(updated)
-        room.session = updated
-        publish(room)
+        if (!order || !await applyCommand(room, order)) {
+          // A second tap or expired timer does not disconnect a valid player.
+          if (order?.type === 'award') return publish(room)
+          return reject()
+        }
       })
     }
     socket.on('start', (tone = 'traditional') => command(() => room?.tv === socket &&
       ['family', 'traditional', 'playful'].includes(tone)
       ? { type: 'start', tone, players: Object.keys(room.session.members) } : undefined))
+    socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'award', phase, player: memberKey, winner } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
 
+    let hidden = false
+    socket.on('visibility', (background, acknowledge) => {
+      hidden = background === true
+      if (typeof acknowledge === 'function') acknowledge()
+    })
+
     socket.on('disconnect', () => {
-      if (!room || rooms.get(room.session._id) !== room) return
-      if (room.tv === socket) {
-        room.tv = undefined
-        if (!persistent) {
-          rooms.delete(room.session._id)
-          for (const player of room.players.values()) player.emit('rejected')
-          return
+      const current = room
+      if (!current) return
+      pending = pending.then(async () => {
+        if (rooms.get(current.session._id) !== current) return
+        const tvLeft = current.tv === socket
+        if (tvLeft) {
+          current.tv = undefined
+          if (!persistent) {
+            rooms.delete(current.session._id)
+            for (const player of current.players.values()) player.emit('rejected')
+            return
+          }
+        } else {
+          if (current.players.get(memberKey) !== socket) return
+          current.players.delete(memberKey)
         }
-      } else if (room.players.get(memberKey) === socket && room.players.delete(memberKey)) publish(room)
-      if (!room.tv && !room.players.size) rooms.delete(room.session._id)
+        const game = current.session.game
+        const round = game?.minigame
+        if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
+          await applyCommand(current, { type: 'pause', player: round.actor }, false)
+        } else publish(current)
+        if (!current.tv && !current.players.size) rooms.delete(current.session._id)
+      }).catch(() => { publish(current) })
     })
   })
 
