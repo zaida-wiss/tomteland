@@ -324,7 +324,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
-                rename={name => { if (socket.connected) socket.emit('nickname', name) }}
+                rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>

@@ -30,7 +30,7 @@ function Profile({ elf, remove }: { elf: ElfProfile, remove?: (seat: number) => 
 
 export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto }: {
   remove?: (seat: number) => void
-  rename?: ClientEvents['nickname']
+  rename?: (name: string, acknowledge?: (ok: boolean) => void) => void
   setPhoto?: ClientEvents['photo']
   shared: boolean
   profiles: ElfProfile[]
@@ -71,15 +71,19 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   )
 }
 
-function NameField({ name, rename }: { name: string, rename?: (name: string) => void }) {
+function NameField({ name, rename }: { name: string, rename?: (name: string, acknowledge?: (ok: boolean) => void) => void }) {
   const [text, setText] = useState(name)
-  useEffect(() => setText(name), [name])
-  const commit = () => { if (text.trim() && text !== name) rename?.(text) }
+  const [taken, setTaken] = useState(false)
+  useEffect(() => { setText(name); setTaken(false) }, [name])
+  const commit = () => {
+    if (text.trim() && text !== name) rename?.(text, ok => { setTaken(!ok); if (!ok) setText(name) })
+  }
   return (
     <div className="name-field">
       <input value={text} maxLength={20} aria-label="Ditt nissenamn" onChange={event => setText(event.target.value)}
         onBlur={commit} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur() }} />
       <button aria-label="Slumpa nytt nissenamn" onClick={() => rename?.('')}>🎲</button>
+      {taken && <span role="alert">⛔ Namnet är upptaget</span>}
     </div>
   )
 }

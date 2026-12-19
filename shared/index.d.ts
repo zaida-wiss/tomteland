@@ -68,7 +68,7 @@ export interface ClientEvents {
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
   portrait: (value: 'smile' | 'standard') => void
-  nickname: (value: string) => void
+  nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   photo: (value: string | null) => void
   create: () => void
   join: (id: string) => void

@@ -213,7 +213,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
 
     // Eget namn och egen bild ändras bara i lobbyn. Bilden lever bara i spelomgångens session.
-    function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined) {
+    function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
+      acknowledge?: (ok: boolean) => void) {
       return enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
         const session = room.session
@@ -221,6 +222,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!profile || (session.game && session.game.phase !== 'lobby')) return
         const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.name)
         const next = change(profile, taken)
+        if (typeof acknowledge === 'function') acknowledge(next !== false)
         if (!next) return
         const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
         const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
@@ -229,12 +231,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         publish(room)
       })
     }
-    socket.on('nickname', value => void changeProfile((profile, taken) => {
+    socket.on('nickname', (value, acknowledge) => void changeProfile((profile, taken) => {
       // Slumpen ger aldrig samma namn som nu, så att 🎲 alltid byter.
       const fresh = () => sillyName([...taken, profile.name])
       const name = value === '' ? fresh() : cleanName(value) ?? fresh()
+      // Två nissar får inte heta samma sak (skiftlägesokänsligt).
+      if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
       return name === profile.name ? undefined : { name }
-    }))
+    }, acknowledge))
     socket.on('photo', value => void changeProfile(profile => {
       if (value === null) return profile.photo ? { photo: undefined } : undefined
       return validPhoto(value) ? { photo: value } : undefined
