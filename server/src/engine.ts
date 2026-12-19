@@ -111,7 +111,9 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     return { ...game, done: [...game.done, player] }
   }
   if (command.type === 'next') {
-    if (game.phase === 'final' || !active.every(p => game.done.includes(p))) return
+    // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
+    const waitFor = context ? active.filter(p => context.online.includes(p)) : active
+    if (game.phase === 'final' || !waitFor.every(p => game.done.includes(p))) return
     const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
     if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
     return { ...next, minigame: undefined }
@@ -152,15 +154,16 @@ function settle(game: Game): Game {
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
 
 /** Public view without player identities; `me` only for that player. */
-export function view(game: Game, player?: string, now = Date.now(), names?: string[]): GameView {
+export function view(game: Game, player?: string, now = Date.now(), names?: string[], online?: string[]): GameView {
   const remaining = game.players.length - game.left.length
+  const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
     ...player === undefined && { story: presentation(game, names), ...narration(game, now) && { narration: narration(game, now) } },
     phase: game.phase, paused: game.paused, players: remaining,
-    done: game.done.length, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
+    done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {
       missing: game.players.flatMap((p, index) => !game.left.includes(p) && !game.ready!.includes(p) ? [index + 1] : []),
       votes: game.overrides?.length ?? 0,

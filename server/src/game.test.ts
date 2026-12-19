@@ -64,7 +64,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   await lobbyStart
   const intro = view(phones[1], game => game.phase === 'intro')
   tv.emit('start')
-  expect(await intro).toEqual({ phase: 'intro', paused: false, players: 3, done: 0, starters: 0, needed: 2,
+  expect(await intro).toEqual({ phase: 'intro', paused: false, players: 3, present: 3, done: 0, starters: 0, needed: 2,
     names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
     me: { done: false, started: false, left: false } })
   const late = connect()
@@ -72,16 +72,18 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   late.emit('join', id)
   await full
 
-  // A disconnected player is still required before the shared transition.
+  // En frånkopplad nisse som inte har lämnat spelet stoppar aldrig övergången,
+  // men anslutna nissar som inte är klara väntas det fortfarande på.
   phones[2].close()
-  for (const phone of phones.slice(0, 2)) {
-    const marked = view(phone, game => game.me?.done === true)
-    phone.emit('done')
-    await marked
-  }
+  const firstDone = view(phones[0], game => game.me?.done === true)
+  phones[0].emit('done')
+  await firstDone
   const blocked = rejected(phones[0])
   phones[0].emit('next')
   await blocked
+  const second = view(phones[1], game => game.me?.done === true)
+  phones[1].emit('done')
+  await second
 
   await server.io.close()
   await start()
@@ -90,7 +92,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const returning = connect(tokens[2])
   const resumedView = view(returning)
   returning.emit('join', id)
-  expect(await resumedView).toMatchObject({ phase: 'intro', done: 2, me: { done: false } })
+  expect(await resumedView).toMatchObject({ phase: 'intro', done: 0, present: 1, me: { done: false } })
   const round = view(tvAgain, game => game.phase === 'round-1')
   returning.emit('done')
   returning.emit('next')
