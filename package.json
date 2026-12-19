@@ -14,7 +14,8 @@
     "e2e": "playwright test",
     "start": "node server/dist/index.js",
     "dev": "vite web",
-    "lint": "eslint . --max-warnings=0"
+    "lint": "eslint . --max-warnings=0",
+    "voice": "node scripts/voice.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56",
