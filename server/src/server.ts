@@ -71,7 +71,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   let pending = Promise.resolve()
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
-    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()], tone: session.game?.mystery?.tone })
     if (!game) return false
     const updated = { ...session, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
@@ -177,7 +177,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award') return publish(room)
+          if (order?.type === 'award' || order?.type === 'ready' || order?.type === 'override') return publish(room)
           return reject()
         }
       })
@@ -185,6 +185,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('start', (tone = 'traditional') => command(() => room?.tv === socket &&
       ['family', 'traditional', 'playful'].includes(tone)
       ? { type: 'start', tone, players: Object.keys(room.session.members) } : undefined))
+    for (const type of ['ready', 'override'] as const) {
+      socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
+        ? { type, phase, player: memberKey } : undefined))
+    }
     socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
       ? { type: 'award', phase, player: memberKey, winner } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {

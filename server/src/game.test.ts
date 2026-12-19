@@ -144,8 +144,11 @@ async function charade(tokens: string[]) {
   const ready = view(tv, game => game.done === phones.length)
   for (const phone of phones) phone.emit('done')
   await ready
-  const first = [tv, ...phones].map(client => view(client, game => game.phase === 'round-1'))
+  const waiting = view(tv, game => !!game.preparation)
   phones[0].emit('next')
+  await waiting
+  const first = [tv, ...phones].map(client => view(client, game => !!game.minigame))
+  for (const phone of phones) phone.emit('ready', 'round-1')
   return { tv, phones, id, first: await Promise.all(first) }
 }
 

@@ -4,7 +4,10 @@ import { newGame, play, view } from './engine.js'
 function firstRound(players: string[]) {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
-  return play(game, { type: 'next', player: players[0] }, { now: 1000, online: players })!
+  const context = { now: 1000, online: players }
+  game = play(game, { type: 'next', player: players[0] }, context)!
+  for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
+  return game
 }
 
 it.each([2, 3, 4])('startar samma julcharad för %i spelare men bara en ser uppdraget', count => {
@@ -99,6 +102,7 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
     for (let turn = 0; turn < 5; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
+      for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt
       expect(prompt).toBeTruthy()

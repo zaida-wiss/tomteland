@@ -17,6 +17,7 @@ export interface MinigameView {
 export interface GameView {
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
+  preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   phase: Phase
   paused: boolean
@@ -46,6 +47,8 @@ export interface ClientEvents {
   joinCode: (code: string) => void
   ring: () => void
   start: (tone?: Tone) => void
+  override: (phase: Phase) => void
+  ready: (phase: Phase) => void
   done: () => void
   next: () => void
   pause: () => void
