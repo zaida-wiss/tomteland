@@ -12,6 +12,7 @@ export interface MinigameView {
   seat?: number
   guessers?: number[]
   prompt?: string
+  speech?: string[]
 }
 
 export interface GameView {

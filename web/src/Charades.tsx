@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { MinigameView } from '@tomteland/shared'
+import { ReadAloud } from './ReadAloud'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -29,6 +30,7 @@ export function Charades({ round, award }: Props) {
       ) : (
         <>
           <Clock remaining={round.remaining} />
+          {round.speech && <ReadAloud clips={round.speech} />}
           {round.prompt ? (
             <>
               <p>Visa detta utan ord. Håll mobilen hemlig!</p>

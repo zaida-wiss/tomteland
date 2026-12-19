@@ -126,3 +126,16 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     expect(view(game).minigame?.actor).toBe(turn)
   }
 })
+
+it('ger bara den visande ett uppläsningsbart uppdrag och håller det borta från andra och TV:n', () => {
+  const players = ['a', 'b', 'c']
+  const game = firstRound(players)
+  const actor = view(game, 'a', 1000).minigame!
+  expect(actor.speech).toHaveLength(2)
+  expect(actor.speech![0]).toBe('charad-visa')
+  expect(actor.speech![1]).toMatch(/^charad-uppdrag-\d+$/)
+  for (const player of ['b', 'c']) {
+    expect(view(game, player, 1000).minigame?.speech).toEqual(['charad-gissa'])
+  }
+  expect(view(game, undefined, 1000).minigame).not.toHaveProperty('speech')
+})
