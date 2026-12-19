@@ -230,7 +230,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       })
     }
     socket.on('nickname', value => void changeProfile((profile, taken) => {
-      const name = value === '' ? sillyName(taken) : cleanName(value) ?? sillyName(taken)
+      // Slumpen ger aldrig samma namn som nu, så att 🎲 alltid byter.
+      const fresh = () => sillyName([...taken, profile.name])
+      const name = value === '' ? fresh() : cleanName(value) ?? fresh()
       return name === profile.name ? undefined : { name }
     }))
     socket.on('photo', value => void changeProfile(profile => {

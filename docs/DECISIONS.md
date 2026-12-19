@@ -796,3 +796,9 @@ Byggt enligt godkända önskemål. Öppen fråga om namn avgjord med förslag so
 
 ## 2026-12-19 – Protest ger röstning
 Godkänt av ägaren (muntligt, 15:5x): vid protest blir det röstning. Ersätter ”valet går tillbaka till den som visade”. Byggt, och följande detaljer godkändes av ägaren (muntligt): alla utom den som visade röstar ”stämmer” eller ”stämmer inte” (protesten räknas som första rösten mot, 10 sekunder). Enkel majoritet avgör, oavgjort låter valet stå. Underkänns valet väljer den som visade igen, och det andra valet är slutgiltigt. Omröstningen avslutas direkt när alla röstat, annars efter 10 sekunder (de som inte röstar räknas inte). Fryses vid paus.
+
+## 2026-12-19 – Ljud av/på på TV:n (byggt, att bekräfta)
+TV:n spelar nu även nedräkningens pip och slutljudet (utöver telefonerna), med en ljudknapp 🔊/🔇 i TV:ns val. Ljudet är på som standard och släpps fram vid första tryck på TV:n. Detta är ett förslag som ägaren inte uttryckligen godkänt; det ändrar det äldre beslutet att bara TV:n spelar gemensamma ljud.
+
+## 2026-12-19 – Berättarröst för det som visas på TV:n (önskat, inte byggt, ska grillas)
+Önskat av ägaren (muntligt): det som visas på TV:n ska ha en berättarröst. Rösten ska vara mysig, mörk och stadig, och ge spänning. (Ägaren sa först ”en mysig juli”; tolkat som mysig jul/tomte, att bekräfta.) Berättaren är en manlig röst (ägaren rättade ”hon” till ”han”) som guidar spelarna genom spelet och berättar vad som ska göras (instruktioner och nästa steg). Gäller TV:n, alltså inte det privata på mobilerna. Samma regler som för nissrösten: förinspelad i spelet, gratis, kommersiellt bruk tillåtet, ingen AI under spelet. Öppet: vilka TV-texter som ska läsas (berättelsen, rubriker, minispelens inledning), om den ska kunna stängas av med TV:ns ljudknapp, och vilken röst (en mörk, lugn svensk mansröst i stället för den busiga nissrösten; vilken gratis röst som finns och duger måste undersökas, licensen kontrolleras som för nissrösten).

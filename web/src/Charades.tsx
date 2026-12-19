@@ -34,7 +34,7 @@ function useReading(countdown: number, reading: number) {
 }
 
 // 3-2-1 före charaden: ett pip per siffra i alla telefoner och ett högre pip när det är dags.
-function useCountdown(countdown: number, phone: boolean) {
+function useCountdown(countdown: number, loud: boolean) {
   const [step, setStep] = useState(Math.ceil(countdown / 1000))
   useEffect(() => {
     const end = Date.now() + countdown
@@ -44,24 +44,24 @@ function useCountdown(countdown: number, phone: boolean) {
       setStep(next)
       if (next === last) return
       last = next
-      if (phone && countdown > 0) beep(next > 0 ? [520] : [880], next > 0 ? 0.15 : 0.35)
+      if (loud && countdown > 0) beep(next > 0 ? [520] : [880], next > 0 ? 0.15 : 0.35)
     }
     update()
     if (countdown <= 0) return
     const timer = window.setInterval(update, 100)
     return () => window.clearInterval(timer)
-  }, [countdown, phone])
+  }, [countdown, loud])
   return step
 }
 
 // Ljud i alla telefoner när charadetiden är slut.
-function useEndSound(round: MinigameView, phone: boolean) {
+function useEndSound(round: MinigameView, loud: boolean) {
   useEffect(() => {
-    if (!phone || round.finished || round.remaining <= 0) return
+    if (!loud || round.finished || round.remaining <= 0) return
     const timer = window.setTimeout(
       () => beep([880, 660, 440], 0.3), round.countdown + round.reading + round.remaining)
     return () => window.clearTimeout(timer)
-  }, [phone, round.finished, round.countdown, round.reading, round.remaining])
+  }, [loud, round.finished, round.countdown, round.reading, round.remaining])
 }
 
 type Props = {
@@ -71,11 +71,11 @@ type Props = {
 
 export function Charades({ round, names, profiles, award, protest, vote }: Props) {
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
-  const phone = round.seat !== undefined
-  const step = useCountdown(round.countdown, phone)
+  // Pip och slutljud spelas i alla telefoner och på TV:n (TV:n kan stängas av med ljudknappen).
+  const step = useCountdown(round.countdown, true)
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
-  useEndSound(round, phone)
+  useEndSound(round, true)
   return (
     <div className="charade">
       <h3>Julcharader</h3>
