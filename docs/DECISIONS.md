@@ -1150,3 +1150,6 @@ Lagen slumpas fortfarande, men fördelas så att varje lag får lite olikheter: 
 ## 2026-12-20 – Olikheter mäts med "Would you rather" i början (godkänt av ägaren, preciserar posten ovan)
 Olikheterna som lagen blandas efter mäts med "Would you rather"-spelet som spelas i början av spelet. Samma svar används för att blanda lagen och för att välja vem som gör vilken uppgift.
 - Öppet: exakt hur svaren omsätts till olikhet (till exempel en enkel poängskala per fråga), och hur många frågor testet har.
+
+## 2026-12-20 – Julcharader: högst 8 omgångar (godkänt av ägaren, avgör fråga 20)
+Julcharader har högst 8 omgångar oavsett antal spelare, och kan ha färre: i snitt ungefär 2 omgångar per lag. Det är bara laget som gissar, och en slumpad lagmedlem (valt enligt svaren i "Would you rather", se posten ovan) försöker berätta vad nissen gör eller ska säga. Detta ersätter "obekräftat" i posten om slumpad rollfördelning.
