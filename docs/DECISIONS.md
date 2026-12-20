@@ -1339,3 +1339,10 @@ Idé från ägaren ("kanske"): ledtrådar om föremålet kan beskriva dess **ege
 - Passar målet om en chansning på cirka 10 % efter tredje rundan: egenskaper snävar in men avgör inte.
 - Att avgöra: vilka egenskaper som finns (hård/mjuk/kantig, fler?), att varje föremål har tydliga egenskaper så att listan går att härleda, att Validatorn räknar kvarvarande föremål efter egenskapsledtrådar, och hur det samspelar med den fördel att få utesluta saker.
 - Fortfarande förslag, inte beslut. Föremålslistorna är också förslag.
+
+## 2026-12-20 – Alla kategorier ska kunna delas in i egenskapsgrupper med flera alternativ (ägarens krav på innehållet)
+En egenskapsledtråd (till exempel "hårt", "mjukt", "kantigt") ska **passa in på flera alternativ**, inte peka ut ett enda. Därför måste **allt innehåll i alla fyra kategorierna** (skyldig, föremål, plats, motiv) kunna **delas in i egenskapsgrupper där flera alternativ ingår i varje grupp**.
+- Gäller Mystery Creator och Validator: varje alternativ ska ha egenskaper, och varje egenskap ska delas av minst två alternativ i kategorin. Annars pekar ledtråden ut ett alternativ och bryter målet om en chansning på cirka 10 %.
+- Exempel (förslag): föremål hårt, mjukt, kantigt; plats inomhus eller utomhus, varmt eller kallt; motiv snällt eller självisk, planerat eller spontant; skyldig egenskaper som alibi (se alibibeslutet).
+- Egenskaperna kan överlappa (ett föremål kan vara både hårt och kantigt).
+- Öppet: vilka egenskaper som finns per kategori, hur många alternativ som minst får dela en egenskap (förslag: minst två och högst hälften av kategorin), och att Validatorn kontrollerar detta. Egenskapsledtrådarna är fortfarande ett förslag; kravet på innehållets struktur är det som gäller om de används.
