@@ -990,3 +990,7 @@ Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placerin
 ## 2026-12-20 – Pausa och Lämna på den tomma mobilen (godkänt av ägaren, ersätter öppen punkt i posten ovan)
 Pausa och Lämna finns kvar även när mobilen är tom, men som pyttesmå symbolikoner. Före Lämna visas en bekräftelseruta med en kontrollfråga som spelaren måste godkänna. Designspecen är uppdaterad.
 - Öppet: om Pausa också ska ha en bekräftelseruta, och själva texten i kontrollfrågan.
+
+## 2026-12-20 – Ingen paus mitt i ett minispel (godkänt av ägaren)
+Det går inte att pausa medan ett minispel pågår. Då finns bara Lämna (som pyttesmå ikon, med bekräftelseruta). Pausa finns i övriga ögonblick enligt posten ovan. Designspecen är uppdaterad.
+- Öppet: om Pausa utanför minispel ska ha bekräftelse, och hur nätavbrott i minispel hanteras (där pausas redan alla enligt GAME_SPEC.md).
