@@ -1505,3 +1505,10 @@ Vid en rätt gissning får **både den som gissade rätt och den som blev rätt 
 - Full pott: 400 som gissare och 400 som gissad, alltså högst 800 per spelare från första minispelet. Det är avsiktligt mycket pengar inför auktionen.
 - Åtta frågor ger underlag för lagblandning och rollfördelning (svaren används i de nio följande minispelen).
 - Öppet: att frågorna är skrivna (åtta frågor med fyra alternativ vardera), om frågorna är samma i alla mysterier, och hur lång första spelet blir (förslag: cirka 10–15 minuter).
+
+## 2026-12-20 – Platsernas ordning slumpas; första platsen är fast (godkänt av ägaren, avgör ordningen)
+Ordningen på de tio platserna och minispelen **slumpas i varje spel**. **Första platsen är fast** och har "Would you rather". Platserna efter den slumpas.
+- Det ger variation mellan spelomgångar utöver lösning, ledtrådar och spelarnas val.
+- Kravet på rättvis ledtrådsprogression kvarstår: Validatorn ska kontrollera att ledtrådarna efter slumpad ordning fortfarande leder till exakt en lösning efter tionde minispelet, och att målet på cirka 10 % träffchans gäller efter sjätte, oavsett ordning.
+- Ledtrådar hör till platsen och spelet, så ordningen avgör när varje ledtråd kommer. Kontrollera att ingen ordning gör lösningen tydlig före sjätte minispelet.
+- Öppet: hur ledtrådar fördelas på platser så att varje slumpad ordning är rättvis (förslag: varje plats har en ledtrådsuppsättning, och Validatorn kontrollerar de tio platsernas alla möjliga ordningar eller ett stickprov), och att tio olika minispel finns att para ihop med platserna (slumpas också, eller fast per plats).
