@@ -1184,3 +1184,9 @@ Gissningen sker direkt efter att man placerat sig, i samma fråga, och inte i et
 ## 2026-12-20 – Would you rather: tomtepengar för rätt gissning, per fråga (godkänt av ägaren, avgör öppen punkt i posten ovan)
 För varje fråga i "Would you rather" får man tomtepengar för en rätt gissning, alltså när den slumpade nissen du placerade står i den ruta den spelaren faktiskt valde. Det är en prestation, inte ett personlighetsdrag, så det följer tidigare beslut om hur tomtepengar tjänas.
 - Öppet: hur många tomtepengar en rätt gissning ger, om det passar in i potten på 50 per spelare eller är ett eget belopp, och om man får något för att själv placera sig (förslag: nej, bara för gissningen).
+
+## 2026-12-20 – Would you rather: ingen grå mall, alla visas vid avslöjandet (godkänt av ägaren, ersätter posterna om grå nissemallar och "först antal")
+Den grå nissemallen behövs inte. Varje spelare placerar i stället **sin egen nisse** i det svarsalternativ som stämmer med hen, och placerar också **en nissekompis** (den slumpade, unika nissen) i den ruta hen tror att kompisen väljer för sig själv. Efter det **ser alla var alla ställde sig**.
+- Svaren är hemliga tills avslöjandet (beslutet "alla nissar placeras samtidigt"). Vid avslöjandet visas nissarna i sina rutor, så vem som valde vad syns då, vilket återställer posten "man ser vems nisse som valde vad" men först efter att alla har placerat och gissat.
+- Tomtepengar för rätt gissning per fråga gäller fortfarande.
+- Öppet: om själva gissningarna också visas vid avslöjandet (vem gissade vad om vem) eller bara vilka som hade rätt, och de öppna punkterna om belopp och få spelare i posterna ovan. Frågan om anonymitet med få spelare faller bort, eftersom svaren nu avslöjas för alla.
