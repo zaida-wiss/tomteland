@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // #46 – uppläsningen ska kunna startas om så många gånger spelaren behöver.
 test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ browser, page: tv }) => {
@@ -35,7 +36,7 @@ test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ b
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const actor = phones[0]
   await expect(actor.getByTestId('charade-prompt')).toBeVisible()

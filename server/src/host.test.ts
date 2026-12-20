@@ -7,6 +7,8 @@ function firstRound(players: string[]) {
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
+  // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -65,7 +67,11 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   const players = ['a', 'b']
   const context = { now: 1000, online: players }
   const intro = play(newGame(), { type: 'start', players })!
-  const next = play(intro, { type: 'host', action: 'introdone' }, context)!
+  const wyr = play(intro, { type: 'host', action: 'introdone' }, context)!
+  // Efter introt spelas Would you rather, som TV:n kan hoppa över.
+  expect(view(wyr).phase).toBe('intro')
+  expect(view(wyr).wyr).toBeDefined()
+  const next = play(wyr, { type: 'host', action: 'skip' }, context)!
   expect(view(next).phase).toBe('round-1')
   expect(view(next, 'a').preparation).toBeDefined()
   // Gäller bara i introt, och inte när spelet är pausat.
