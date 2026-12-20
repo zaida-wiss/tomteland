@@ -1089,3 +1089,7 @@ I poängställningen på TV:n ska alla kunna se om en spelare har gissat och hur
 ## 2026-12-20 – Gissningar kvar ritas som symbol med siffra (godkänt av ägaren, avgör fråga 16)
 Antal gissningar kvar visas på spelarkortet som en symbol med siffran i mitten (0–2). Har spelaren inga gissningar kvar är symbolen grånad (släckt). Designspecen är uppdaterad.
 - Öppet: själva symbolen (emoji är tillfälliga ikoner enligt tidigare beslut) och kontrast på den grånade symbolen enligt tillgänglighetskraven.
+
+## 2026-12-20 – Lagspel vid udda antal spelare (godkänt av ägaren)
+Spelet slumpar lagen så lika stora som möjligt. Vid udda antal spelare blir något lag en spelare större. Potten är oförändrat 50 tomtepengar per spelare i spelet och delas lika mellan alla i vinnarlaget, så ett större vinnarlag får lite mindre per person. Detta gäller för alla antal lag.
+- Öppet: vad som gäller för en lagmedlem som lämnar eller kopplar från under ett minispel, och oavgjort mellan lag.
