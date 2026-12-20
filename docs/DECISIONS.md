@@ -1592,3 +1592,11 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Att avgöra: hur det samordnas med uppläsningen vid charader (samma röst och samma sätt att lyssna), text som alternativ för den som inte vill eller kan lyssna (tillgänglighet), och att uppläsning inte hörs av andra i rummet (hörlur, lågt ljud).
 - Tolkningen av "miljö" (ett samtal per plats) är fortfarande obekräftad.
 - Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Förslag, tillägg: samtal och ledtrådar delas ut jämnt, med poäng för värdet (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren: samtalen och ledtrådarna **måste delas ut jämnt (rättvist) mellan spelarna**.
+- **Bedöm hur bra en ledtråd är** och sätt ett **poängvärde** på den.
+- **Fördela ledtrådar och samtal** så att alla spelare i slutändan får **lika många poäng** av motsvarande slag.
+- Tolkning, **inte bekräftad**: poängen är ett internt värde för att jämna ut, inte tomtepengar eller en synlig poäng för spelaren. Rykten, uppdrag och riktiga ledtrådar kan vägas var för sig.
+- Att avgöra: vem eller vad som sätter poängen (mysteriets skapare och validatorn, eller en regel i motorn), vad ett poängvärde mäter (hur mycket ledtråden avslöjar), hur det jämnas ut när spelarantalet eller antalet ledtrådar inte går jämnt upp (2–30 spelare), om falska rykten ska ha poäng, hur det hänger ihop med beslutet att alla ska kunna lösa mysteriet och att ingen lösning eller hemlighet exponeras, och att jämn fördelning inte avslöjar något om sanningen.
+- Fortfarande förslag. Hör till ärende #155 (och rör mysteriets ledtrådar i `MYSTERY_VALIDATOR_SPEC.md`).
