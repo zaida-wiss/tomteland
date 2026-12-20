@@ -49,7 +49,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
