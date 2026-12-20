@@ -1,0 +1,9 @@
+.spelbok { display: grid; gap: .5rem; width: 100%; justify-items: center }
+.spelbok-knapp { background: rgba(255, 255, 255, .12); border: 1px solid #ffffff38; box-shadow: none; color: #fff7db }
+.spelbok label { display: grid; gap: .25rem; width: 100%; text-align: left }
+.spelbok textarea {
+  width: 100%; font: inherit; color: #fff7db; resize: vertical;
+  background: rgba(13, 32, 62, .35); border: 1px solid #ffffff38; border-radius: 1rem; padding: .75rem;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.spelbok textarea::placeholder { color: #fff7dbb3 }

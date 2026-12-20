@@ -1,0 +1,275 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #fff7db;
+  background: #142c50;
+  text-align: center;
+  font: 1.15rem/1.45 system-ui, sans-serif;
+}
+#root {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem 5rem;
+  background:
+    url(./forest.svg) bottom center / 100% auto no-repeat,
+    radial-gradient(circle, #fff8 1px, transparent 2px) 0 0 / 73px 87px,
+    radial-gradient(circle, #fff5 1px, transparent 2px) 17px 20px / 103px 61px,
+    linear-gradient(#0d203e, #234575 60%, #92c1d9);
+}
+
+/* Miljöbakgrund per fas (web/src/scenes.ts). En mörk toning ligger över bilden så att texten förblir läsbar. */
+#root { --scene: url(/bakgrunder/by.webp) }
+html[data-scene=by] #root { --scene: url(/bakgrunder/by.webp) }
+@media (orientation: portrait) { html[data-scene=by] #root { --scene: url(/bakgrunder/by-m.webp) } }
+html[data-scene=biblioteket] #root { --scene: url(/bakgrunder/biblioteket.webp) }
+@media (orientation: portrait) { html[data-scene=biblioteket] #root { --scene: url(/bakgrunder/biblioteket-m.webp) } }
+html[data-scene=skogsstigen] #root { --scene: url(/bakgrunder/skogsstigen.webp) }
+@media (orientation: portrait) { html[data-scene=skogsstigen] #root { --scene: url(/bakgrunder/skogsstigen-m.webp) } }
+html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstaden.webp) }
+@media (orientation: portrait) { html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstaden-m.webp) } }
+html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon.webp) }
+@media (orientation: portrait) { html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon-m.webp) } }
+html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
+@media (orientation: portrait) { html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan-m.webp) } }
+#root {
+  background:
+    linear-gradient(#0d203eb3, #0d203e80 45%, #0d203eb3),
+    var(--scene) center / cover no-repeat fixed,
+    #142c50;
+}
+main { width: min(100%, 46rem); min-width: 0 }
+h1, h2, p { margin: 0 }
+h1 {
+  font: bold clamp(3rem, 11vw, 6rem)/1 Georgia, serif;
+  letter-spacing: -.04em;
+  text-shadow: 0 4px #59351f, 0 6px 12px #0d203e;
+}
+header p {
+  margin: 1rem auto 1.7rem;
+  font-weight: 600;
+  text-shadow: 0 2px 6px #0d203e;
+}
+/* Frostat glas: delvis genomskinligt så att bakgrundsbilden syns, med mjuk kant. Ingen tung ram. */
+section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  border-radius: 1.75rem;
+  color: #fff7db;
+  background: rgba(13, 32, 62, .46);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, .26);
+  box-shadow: 0 10px 40px rgba(6, 25, 45, .35);
+}
+h2 { color: #ffd98a; font: bold 1.75rem/1.2 Georgia, serif }
+.invite svg {
+  display: block;
+  width: min(14rem, 65vw);
+  height: auto;
+  margin: 1rem auto .3rem;
+  border-radius: .75rem;
+}
+a {
+  display: inline-block;
+  padding: .6rem 1rem;
+  color: #234b35;
+  font-weight: bold;
+}
+.panel { flex: 1 1 18rem; min-width: 0 }
+dl {
+  display: flex;
+  justify-content: space-evenly;
+  gap: .75rem;
+  margin: 1rem 0 1.5rem;
+}
+dd {
+  margin: 0;
+  color: #ffd98a;
+  font: bold 3.5rem/1.2 Georgia, serif;
+}
+button {
+  background: linear-gradient(#ae3032, #8b1e20);
+  color: #fff8df;
+  border: 2px solid #8b1e20;
+  box-shadow: 0 4px #531215;
+  border-radius: 2rem;
+  padding: .8rem 1.2rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:active { transform: translateY(3px); box-shadow: none }
+button:disabled { opacity: .6; cursor: wait }
+code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
+
+.game { margin-top: 1.5rem; display: grid; gap: .75rem; }
+.game .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.game .leave { background: transparent; color: inherit; border: 2px solid currentColor; }
+.number, form input {
+  display: block;
+  margin: .4rem auto;
+  font: bold clamp(1.25rem, 5vw, 1.65rem) monospace;
+  letter-spacing: .08em;
+  color: #142c50;
+}
+form input {
+  text-align: center;
+  text-transform: uppercase;
+  width: min(100%, 14ch);
+  padding: .5rem;
+  border: 2px solid #8b632f;
+  border-radius: .5rem;
+}
+.invite a { display: block }
+.game-card, form {
+  flex: 1 1 15rem;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .75rem;
+}
+.game-card {
+  background: url(./forest.svg) bottom center / auto 33% no-repeat,
+    radial-gradient(circle at 75% 19%, #fff1bd 0 1rem, transparent 1.05rem),
+    linear-gradient(#142c50, #497398);
+  padding: 3.75rem .6rem 4.5rem;
+  border-radius: 1rem;
+  color: #fff7db;
+}
+.game-card h2 { color: inherit; font-size: 2.45rem }
+.game-card a { color: inherit; text-decoration-thickness: 2px }
+.invite p { overflow-wrap: anywhere }
+.game select {
+  display: block;
+  margin: .35rem auto;
+  padding: .6rem 1rem;
+  font: inherit;
+  color: #142c50;
+  background: #fff8df;
+  border: 2px solid #8b632f;
+  border-radius: .75rem;
+  max-width: 100%;
+}
+
+video.awake {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.gather {
+  display: grid;
+  gap: .75rem;
+  justify-items: center;
+  background: rgba(255, 255, 255, .12);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.gather p[aria-live] { font-weight: bold; color: #fff7db }
+.gather button { min-width: 10rem }
+.story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
+.story h3 { margin: 0 0 .45rem; color: #ffd98a; font: bold 1.5rem Georgia, serif }
+.story p:first-of-type { margin-bottom: .6rem }
+[data-playing=true] header p { display: none }
+[data-playing=true] header h1 { font-size: 2rem; margin-bottom: .65rem }
+[data-playing=true] .elf-portrait { max-width: 5rem }
+[data-playing=true] .roster { padding: .8rem }
+[data-playing=true] .game { margin-top: .75rem; gap: .55rem }
+[data-playing=true] .actions { justify-content: center }
+@media (min-width: 850px) {
+  .tv[data-playing=true] .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .tv[data-playing=true] .elf-portrait { max-width: 7rem }
+}
+
+/* TV: fast ram som sitter på samma ställe hela spelet. Bara innehållet i mitten byts. */
+.frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border: 14px solid #59351f;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 0 3px #d4a64a, inset 0 0 0 6px #59351f, inset 0 0 60px #06192d99;
+}
+.frame i {
+  position: absolute;
+  width: 2.2rem;
+  height: 3rem;
+  background: radial-gradient(circle at 50% 55%, #ffd36b 0 28%, #d4a64a 30% 55%, transparent 58%);
+  filter: drop-shadow(0 0 .6rem #ffcf6b);
+  animation: lantern 3s ease-in-out infinite;
+}
+.frame i:nth-child(1) { top: .3rem; left: .3rem }
+.frame i:nth-child(2) { top: .3rem; right: .3rem }
+.frame i:nth-child(3) { bottom: .3rem; left: .3rem }
+.frame i:nth-child(4) { bottom: .3rem; right: .3rem }
+@keyframes lantern { 50% { opacity: .75 } }
+.frame-badge {
+  position: fixed;
+  top: 1.6rem;
+  left: 2rem;
+  z-index: 4;
+  padding: .35rem 1rem;
+  color: #fff7db;
+  font: bold 1.1rem Georgia, serif;
+  background: linear-gradient(#a62a2c, #7d1a1c);
+  border: 2px solid #d4a64a;
+  border-radius: .6rem;
+  box-shadow: 0 3px #3b0d0e;
+}
+.tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .4rem; }
+@media (prefers-reduced-motion: reduce) { .frame i { animation: none } }
+
+/* Spelarna i TV:ns ram: uppe i mitten, samma plats hela spelet. */
+.player-bar:empty { display: none }
+.player-bar {
+  position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
+  display: flex; gap: .6rem; margin: 0; padding: .3rem .6rem; list-style: none;
+  max-width: calc(100vw - 30rem);
+  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
+}
+.player-bar li { display: flex; align-items: center; gap: .4rem; color: #fff7db; font-size: .95rem; min-width: 0 }
+.player-bar li.gone { opacity: .5 }
+.player-bar .mini-portrait { width: 2rem; height: 2rem; border-radius: 50%; overflow: hidden; flex: none; background: #fff7db }
+.player-bar .mini-portrait svg, .player-bar .mini-portrait img { width: 100%; height: 100% }
+.player-bar .mini-name { max-width: 9rem; overflow-wrap: anywhere; line-height: 1.1 }
+.player-bar .coins { display: inline-flex; align-items: center; gap: .15rem }
+.tv[data-playing=true] .roster { display: none }
+/* QR-koden längst ner i mitten, med rumsnummer och adress under. */
+.tv .invite {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .1rem;
+  padding: .6rem 1rem; max-width: 20rem;
+  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
+}
+.tv .invite { background: rgba(13, 32, 62, .55) }
+.tv .invite .number { color: #fff7db; background: transparent }
+.tv .invite a { color: #ffe294 }
+.tv .invite svg { width: 9rem; height: 9rem; border-radius: .6rem }
+.tv .invite h2 { display: none }
+.tv .invite p { margin: 0; font-size: .85rem }
+.tv .invite .number { font-size: 1.4rem }
+.tv:has(.invite) { padding-bottom: 15rem }
+.tv .invite a { font-size: .8rem }
+
+/* Alvens tal skrivs ut medan klippet spelas. Minimal text, stor och lugn. */
+.tv .transcript { font: 2.4rem/1.4 Georgia, serif; min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }
+
+/* Minimalt: fasens rubrik är stöd, inte fokus. Bara det som kräver spelarens uppmärksamhet är stort och starkt. */
+[data-testid=phase] { font: 600 1rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }

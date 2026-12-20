@@ -1,0 +1,70 @@
+import { expect, it } from 'vitest'
+import { assignProfiles, cleanName, validPhoto, roster, withoutPhotos } from './profiles.js'
+import type { Session } from './store.js'
+
+function session(members: string[]): Session {
+  return {
+    _id: 's', owner: 'o', rings: 0, version: 1, expires: new Date(),
+    members: Object.fromEntries(members.map(member => [member, 'hash']))
+  }
+}
+
+it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nummer', () => {
+  const members = ['a', 'b', 'c', 'd']
+  const full = session(members)
+  full.profiles = assignProfiles(full)
+  const names = roster(full, new Map()).map(profile => profile.name)
+  expect(new Set(names).size).toBe(4)
+  for (const name of names) {
+    expect(name).toBeTruthy()
+    expect(name).not.toMatch(/^Nisse \d*$/)
+    expect(name).toMatch(/-Nisse$/)
+  }
+})
+
+it('har 20 olika tokiga nissenamn, ett för varje nisse', () => {
+  const members = Array.from({ length: 20 }, (_, i) => 'm' + i)
+  const full = session(members)
+  full.profiles = assignProfiles(full)
+  const names = roster(full, new Map()).map(profile => profile.name)
+  expect(new Set(names).size).toBe(20)
+  for (const name of names) expect(name).toMatch(/^[^-]+-Nisse$/)
+})
+
+it('rensar ett eget namn: trimmar, tar bort styrtecken och begränsar längden', () => {
+  expect(cleanName('  Pelle   Svanslös ')).toBe('Pelle Svanslös')
+  expect(cleanName('Kalle\u0000\n')).toBe('Kalle')
+  expect(cleanName('x'.repeat(40))).toBe('x'.repeat(20))
+  expect(cleanName('   ')).toBeUndefined()
+  expect(cleanName(42)).toBeUndefined()
+})
+
+it('godtar bara en liten jpeg-bild som data-adress', () => {
+  const ok = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
+  expect(validPhoto(ok)).toBe(true)
+  expect(validPhoto('data:image/png;base64,iVBOR')).toBe(false)
+  expect(validPhoto('data:image/jpeg;base64,<script>')).toBe(false)
+  expect(validPhoto('https://example.com/a.jpg')).toBe(false)
+  expect(validPhoto(ok + 'A'.repeat(100000))).toBe(false)
+  expect(validPhoto(5)).toBe(false)
+})
+
+it('visar bilden i listan bara när spelaren har lagt in en', () => {
+  const full = session(['a', 'b'])
+  full.profiles = assignProfiles(full)
+  full.profiles.a = { ...full.profiles.a, photo: 'data:image/jpeg;base64,AAAA' }
+  const [a, b] = roster(full, new Map())
+  expect(a.photo).toBe('data:image/jpeg;base64,AAAA')
+  expect(b).not.toHaveProperty('photo')
+})
+
+it('raderar alla egna bilder men behåller namn och nissar när spelet är slut', () => {
+  const full = session(['a', 'b'])
+  full.profiles = assignProfiles(full)
+  full.profiles.a = { ...full.profiles.a, photo: 'data:image/jpeg;base64,AAAA' }
+  const cleared = withoutPhotos(full.profiles)!
+  expect(cleared.a).not.toHaveProperty('photo')
+  expect(cleared.a).toMatchObject({ id: full.profiles.a.id, seat: 1, name: full.profiles.a.name })
+  expect(cleared.b).toEqual(full.profiles.b)
+  expect(withoutPhotos(undefined)).toBeUndefined()
+})

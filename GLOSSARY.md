@@ -30,6 +30,10 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Bevismaterial | Material som spelaren kan granska för att bedöma ledtrådar och möjliga lösningar. |
 | Spelarnisse | Färdigdesignad nisse som tilldelas en spelare och kombineras med spelarens ansikte. |
 | Bynisse (NPC) | Fiktiv nisse som styrs av spelet och inte av en deltagare. |
+| Hål (nissens ansiktshål) | Avlångt (oval) hål i den färdiga nissebilden. Spelarens foto syns bara genom hålet. Varje nisse har en egen hålform och ett eget läge (`web/src/elfHole.ts`). Beslut 2026-12-19. |
 | Karaktärsblad | Gemensam visuell referens för flera nissars permanenta utseenden. |
 | Designsystem | Gemensamma visuella regler och återanvändbara grafiska komponenter för TV och mobil. |
 | MVP | Första spelbara versionen, avgränsad till 2–4 spelare. |
+| Redo | Spelarens knapptryck som visar att hen är med inför ett minispel. Minispelet startar när alla är redo (beslut 2026-12-19). |
+| Starta ändå | Aktivt val där en strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, startar ett minispel trots att inte alla är redo. Startar aldrig automatiskt. |
+| Skärmlås (Wake Lock) | Webbläsarens funktion som hindrar skärmen från att slockna. Reservlösning på äldre enheter är en osynlig ljudlös video, därefter en uppmaning att stänga av automatiskt skärmlås. |

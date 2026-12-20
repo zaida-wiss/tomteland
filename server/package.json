@@ -1,0 +1,13 @@
+{
+  "name": "@tomteland/server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tomteland/shared": "*",
+    "mongodb": "^7.10.1",
+    "socket.io": "^4.8"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8"
+  }
+}

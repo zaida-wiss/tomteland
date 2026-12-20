@@ -1,0 +1,71 @@
+main.tv { width: min(100%, 80rem) }
+.tv h1 { font-size: clamp(2.5rem, 5vw, 4.5rem) }
+.tv header p { margin: .5rem 0 1rem }
+.tv section { padding: clamp(1.25rem, 2.2vw, 2rem) }
+.tv .panel { flex-basis: 30rem }
+.tv .invite { flex: 0 1 17rem; min-width: 0; overflow-wrap: anywhere }
+.tv .invite svg { width: min(100%, 16rem) }
+.tv .number { font-size: clamp(1.2rem, 5vw, 1.8rem) }
+.panel dl { margin: .8rem 0; gap: .6rem; font-size: 1rem; flex-wrap: wrap }
+.panel dl > div { display: flex; align-items: baseline; gap: .4rem }
+.panel dd { font-size: 1.55rem }
+.panel > button { margin: .3rem }
+.panel > h2 { font-size: 1.15rem }
+.panel > code { font-size: .9rem; margin-bottom: .8rem }
+.roster {
+  background: rgba(13, 32, 62, .28);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid #ffffff38;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  color: #fff7db;
+  container-type: inline-size;
+}
+.roster h2 { color: #fff7db; margin-bottom: .5rem; font-size: clamp(1.35rem, 2vw, 2rem) }
+.elves { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem }
+.elf { min-width: 0; flex: 1 1 9rem; max-width: 13rem }
+.elf-portrait {
+  width: min(100%, 10rem);
+  margin: 0 auto;
+  background: radial-gradient(ellipse at 50% 65%, #d4a64a66, #d4a64a00 66%);
+}
+.elf-portrait.full { width: min(100%, 7rem) }
+.elf-portrait svg { display: block; filter: drop-shadow(0 3px 2px #1e0e0a99) }
+.elf-info { display: grid; justify-items: center; gap: .15rem; font-size: 1rem }
+.elf-info strong { font: bold var(--name-size, 1.45rem) Georgia, serif; overflow-wrap: anywhere; text-wrap: balance }
+.presence::before {
+  content: '';
+  display: inline-block;
+  vertical-align: .05em;
+  width: .55rem;
+  height: .55rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  margin-right: .4rem;
+}
+.dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .45rem; vertical-align: .05em }
+.dot.on { background: #3ecf6e }
+.dot.off { background: #e0463c }
+.balance { color: #ffe294; font-weight: 650 }
+.own .elf { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; max-width: none }
+.own .elf-portrait { width: min(48%, 9rem); margin: 0 }
+.own .elf-portrait.full { width: min(40%, 6rem) }
+.own p { margin: .5rem 0; font-size: .95rem }
+.own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
+.own button:focus-visible { outline: 3px solid white; outline-offset: 3px }
+@container (min-width: 20rem) and (max-width: 38rem) {
+  .elves .elf { flex-basis: 45% }
+}
+.remove { margin: .2rem 0 0; padding: .1rem .6rem; font-size: .95rem; background: transparent; border: 1px solid #e0463c; color: #ffb3ad }
+.host-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: .8rem }
+.host-bar button { font-size: 1.1rem; margin: 0 }
+.host-bar .end { border-color: #e0463c }
+.name-field { display: flex; gap: .4rem; justify-content: center; margin: .5rem 0; }
+.name-field input { font: inherit; padding: .3rem .5rem; max-width: 12rem; }
+.photo-controls { display: flex; gap: .4rem; justify-content: center; margin: .4rem 0; }
+.photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
+.photo-stage { width: 14rem; touch-action: none; cursor: grab; }
+.photo-editor label { display: flex; flex-direction: column; align-items: center; }
+.photo-choices { display: flex; gap: .5rem; }
+label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }

@@ -1,0 +1,74 @@
+import { describe, expect, test } from 'vitest'
+import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains } from './elfHole'
+
+// Publikt gränssnitt som testas (beslutet 2026-12-19, "Ansiktet anpassas till ett hål i nissen"):
+//   nisseIds           -> alla nissebilder, unika (inga dubletter)
+//   holeFor(id)        -> hålet i helkroppsbildens pixlar: { shape: 'ellipse', cx, cy, rx, ry }
+//   viewBoxFor(id, v)  -> vad som visas: 'full' = hela nissen, 'face' = från axlarna upp till luvspetsen
+//   photoFrame(hole)   -> rutan som spelarens foto fyller (hålets omslutande ruta)
+//   holeContains(h,x,y)-> om en punkt ligger i hålet
+// Bilderna är data: fler nissar läggs till utan kodändring.
+
+describe('nisseIds', () => {
+  test('alla nissar är unika och har id N01, N02, …', () => {
+    expect(new Set(nisseIds).size).toBe(nisseIds.length)
+    expect(nisseIds.length).toBeGreaterThanOrEqual(20)
+    expect(nisseIds[0]).toBe('N01')
+  })
+})
+
+describe('holeFor', () => {
+  test('hålet ligger inom bilden för varje nisse', () => {
+    for (const id of nisseIds) {
+      const hole = holeFor(id)
+      expect(hole.shape).toBe('ellipse')
+      expect(hole.cx - hole.rx).toBeGreaterThanOrEqual(0)
+      expect(hole.cx + hole.rx).toBeLessThanOrEqual(imageWidth)
+      expect(hole.cy - hole.ry).toBeGreaterThanOrEqual(0)
+      expect(hole.cy + hole.ry).toBeLessThanOrEqual(imageHeight(id))
+    }
+  })
+
+  test('okänt id ger första nissen i stället för att krascha', () => {
+    expect(holeFor('okänd')).toEqual(holeFor('N01'))
+    expect(holeFor('N99')).toEqual(holeFor('N01'))
+  })
+})
+
+describe('viewBoxFor', () => {
+  test('helkroppen visar hela bilden', () => {
+    for (const id of nisseIds) {
+      expect(viewBoxFor(id, 'full')).toEqual({ x: 0, y: 0, width: imageWidth, height: imageHeight(id) })
+    }
+  })
+
+  test('ansiktsvyn börjar vid luvspetsen och slutar under hålet vid axlarna, med hela hålet synligt', () => {
+    for (const id of nisseIds) {
+      const hole = holeFor(id)
+      const box = viewBoxFor(id, 'face')
+      expect(box.y).toBe(0)
+      expect(box.height).toBeGreaterThan(hole.cy + hole.ry)
+      expect(box.height).toBeLessThan(imageHeight(id) * 0.6)
+      expect(box.width).toBe(imageWidth)
+    }
+  })
+})
+
+describe('photoFrame', () => {
+  test('fotots ruta är hålets omslutande ruta', () => {
+    const hole = holeFor('N07')
+    const frame = photoFrame(hole)
+    expect(frame.width).toBe(2 * hole.rx)
+    expect(frame.height).toBe(2 * hole.ry)
+    expect(frame.x).toBe(hole.cx - hole.rx)
+    expect(frame.y).toBe(hole.cy - hole.ry)
+  })
+})
+
+describe('holeContains', () => {
+  test('mitten ligger i hålet, hörnen av den omslutande rutan gör det inte', () => {
+    const hole = holeFor('N01')
+    expect(holeContains(hole, hole.cx, hole.cy)).toBe(true)
+    expect(holeContains(hole, hole.cx - hole.rx, hole.cy - hole.ry)).toBe(false)
+  })
+})

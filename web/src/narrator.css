@@ -1,0 +1,14 @@
+.narrator { position: fixed; left: 1.2rem; bottom: 1.2rem; width: clamp(8rem, 13vw, 14rem); pointer-events: none; z-index: 5; }
+.narrator-elf { width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.narrator-elf .sway { transform-origin: 60px 148px; animation: narrator-sway 5s ease-in-out infinite; }
+.narrator-elf .eye { transform-origin: center; transform-box: fill-box; animation: narrator-blink 4.5s infinite; }
+.narrator-elf .glow { animation: narrator-glow 2.4s ease-in-out infinite; }
+.narrator-elf .mouth { transform-origin: 60px 92px; transform-box: fill-box; }
+.narrator-elf.speaking .mouth { animation: narrator-talk .32s ease-in-out infinite alternate; }
+@keyframes narrator-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes narrator-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes narrator-glow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes narrator-talk { from { transform: scaleY(1); } to { transform: scaleY(3.6) scaleX(.85); } }
+@media (prefers-reduced-motion: reduce) {
+  .narrator-elf .sway, .narrator-elf .eye, .narrator-elf .glow, .narrator-elf.speaking .mouth { animation: none; }
+}

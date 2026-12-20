@@ -2,8 +2,15 @@
 
 Status: designutkast. Individuella namn och detaljer är förslag att granska visuellt.
 
+## Hål för ansiktet (beslut 2026-12-19)
+Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens foto fyller hålets omslutande ruta och klipps till hålets form, så det syns bara genom hålet och aldrig hamnar över luva, öron eller krage.
+- Varje nisse är en helkroppsbild (transparent WebP, 600 px bred) i `web/public/nissar/N01.webp` …. Hålet är data per nisse i `web/src/elfHole.ts`: `{ shape: 'ellipse', cx, cy, rx, ry }` i bildens pixlar. Fler nissar läggs till med en bildfil och en rad i tabellen; ingen annan kod ändras.
+- Två vyer: `full` (hela nissen, ofta i spelet, till exempel lobbyn) och `face` (från axlarna upp till luvspetsen, i TV-marginalen under spelet och i listor). Alla nissar zoomas på samma sätt.
+- Testat i `web/src/elfHole.test.ts` (unika id, hålets läge, vyerna) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet).
+- Status: 20 nissar finns (N01–N20, bilder från Leonardo.ai, tomtar utan skägg; kön per bild ej angivet än). Målet är 32 unika nissar (beslut 2026-12-19, ersätter 60), så 12 återstår.
+
 ## Gemensamma regler
-- 30 unika färdiga karaktärer, slumpas utan dubbletter även i MVP (2–4 spelare).
+- 32 unika färdiga karaktärer (20 klara), slumpas utan dubbletter även i MVP (2–4 spelare).
 - Korta rundade sagoproportioner, stora huvuden, samma ansiktsplacering, skala, frontperspektiv, neutral pose och ljussättning.
 - Alla har klassisk spetsig tomteluva; färg, böjning, längd och dekoration får variera. Skor får variera.
 - Palett: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3, vinternatt #142C50. Nyanser tillåtna, inga nya huvudfärger.

@@ -1,0 +1,47 @@
+import { expect, it } from 'vitest'
+import { narration, narrationManuscript } from './narration.js'
+import { newGame, play, view } from './engine.js'
+
+function started(players = ['a', 'b']) {
+  return play(newGame(), { type: 'start', players })!
+}
+const context = (online = ['a', 'b']) => ({ now: 1000, online })
+
+it('berättarrösten hörs bara på TV:n och aldrig på mobilerna', () => {
+  const game = started()
+  expect(view(game).narration).toBe('berattare-intro')
+  expect(view(game, 'a')).not.toHaveProperty('narration')
+})
+
+it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () => {
+  let game = started()
+  expect(narration(game)).toBe('berattare-intro')
+  for (const player of ['a', 'b']) game = play(game, { type: 'done', player })!
+  game = play(game, { type: 'next', player: 'a' }, context())!
+  expect(narration(game)).toBe('berattare-minispel')
+  for (const player of ['a', 'b']) game = play(game, { type: 'ready', phase: game.phase, player }, context())!
+  expect(narration(game, 1500)).toBe('berattare-charad')
+  expect(narration({ ...game, paused: true }, 1500)).toBe('berattare-pausat')
+  const round = game.minigame!
+  expect(narration({ ...game, minigame: { ...round, pick: { seat: 2, until: 1 } } }, 1500)).toBe('berattare-charad')
+  const choosing = view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration
+  expect(choosing).toBe('berattare-charad-val')
+  const finished = { ...game, minigame: { ...round, finished: true } }
+  expect(narration(finished, 1500)).toBeUndefined()
+})
+
+it('manuset har ett klipp för varje id, i berättarens ton, och räknar aldrig upp poäng eller pengar', () => {
+  const manuscript = narrationManuscript()
+  for (const id of ['berattare-intro', 'berattare-minispel', 'berattare-charad', 'berattare-charad-val', 'berattare-pausat', 'berattare-slut']) {
+    expect(manuscript[id], id).toBeTruthy()
+  }
+  for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng|ställning|\d+ (st|tomte)/i)
+})
+
+it('TV:n får introtexten att skriva ut medan alven pratar, och den är kort', () => {
+  const game = started()
+  const tv = view(game)
+  expect(tv.narrationText).toBe(narrationManuscript()['berattare-intro'])
+  expect(tv.narrationText!.length).toBeLessThan(140)
+  expect(view(game, 'a')).not.toHaveProperty('narrationText')
+})

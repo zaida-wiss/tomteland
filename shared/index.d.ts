@@ -1,0 +1,95 @@
+export type Tone = 'family' | 'traditional' | 'playful'
+export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
+
+export interface MinigameView {
+  actor: number
+  countdown: number
+  reading: number
+  remaining: number
+  finished: boolean
+  choosing?: boolean
+  pick?: number
+  pickRemaining?: number
+  protest?: boolean
+  voting?: boolean
+  canVote?: boolean
+  winner?: number
+  reward: number
+  balance?: number
+  spectator?: boolean
+  seat?: number
+  guessers?: number[]
+  prompt?: string
+  speech?: string[]
+}
+
+export interface GameView {
+  /** Klipp-id för berättarrösten. Bara TV:n får det. */
+  narration?: string
+  /** Samma text som berättaren säger, så att TV:n kan skriva ut den medan klippet spelas. */
+  narrationText?: string
+  names?: string[]
+  /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
+  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
+  story?: { relations: string[] } | { alarm: string }
+  tone?: Tone
+  preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
+  minigame?: MinigameView
+  phase: Phase
+  paused: boolean
+  players: number
+  done: number
+  /** Anslutna nissar som spelet väntar på. Frånkopplade räknas inte. */
+  present?: number
+  starters: number
+  needed: number
+  me?: { done: boolean, started: boolean, left: boolean }
+}
+
+export interface ElfProfile {
+  id: string
+  seat: number
+  name: string
+  face?: 'smile'
+  photo?: string
+  status: 'online' | 'offline' | 'left'
+  coins: number
+}
+
+export interface ServerEvents {
+  roster: (profiles: ElfProfile[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
+  lifetime: (remaining: number) => void
+  room: (id: string) => void
+  code: (value: string) => void
+  joined: (id: string) => void
+  private: (value: string) => void
+  state: (state: { players: number, rings: number }) => void
+  game: (game: GameView) => void
+  rejected: () => void
+  ended: () => void
+}
+
+export interface ClientEvents {
+  visibility: (hidden: boolean, acknowledge?: () => void) => void
+  award: (phase: Phase, winner: number) => void
+  protest: (phase: Phase) => void
+  vote: (phase: Phase, agree: boolean) => void
+  portrait: (value: 'smile' | 'standard') => void
+  nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
+  photo: (value: string | null) => void
+  create: () => void
+  join: (id: string) => void
+  joinCode: (code: string) => void
+  ring: () => void
+  start: (tone?: Tone) => void
+  override: (phase: Phase) => void
+  ready: (phase: Phase) => void
+  done: () => void
+  next: () => void
+  pause: () => void
+  resume: () => void
+  leave: () => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
+  end: () => void
+}

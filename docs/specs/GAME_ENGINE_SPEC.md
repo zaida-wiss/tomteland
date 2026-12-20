@@ -27,3 +27,15 @@ I finalen efter femte rundan får varje spelare använda samtliga återstående 
 
 ## 2026-12-18 – Reviderad gissningskostnad (ersätter tidigare kostnadsregler)
 Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomtepengar, inte hela saldot. Alla återstående gissningar i finalen är kostnadsfria. Tidiga gissningar ger möjlighet till taktisk återkoppling enligt tidigare regler; finalen är förseglad utan återkoppling före avgörandet. Spelarna informeras om kostnader och skillnaden i förväg. Exakt belopp, hantering av otillräckligt saldo och när avgiften dras fastställs vid balansering av spelekonomin.
+
+## Implementation av #8 – testgränser och antaganden (förslag, inga nya spelregler)
+Publikt gränssnitt som testas: `play(game, command)` i `server/src/engine.ts`. Funktionen tar emot ett speltillstånd och ett kommando och returnerar nytt tillstånd, eller `undefined` om kommandot avvisas. Kommandon: `start` med spelarlistan, samt `done`, `next`, `pause`, `resume` och `leave` för en spelare. Servern kopplar kommandona till Socket.IO, sparar tillståndet i sessionsdokumentet och sänder en offentlig vy utan spelaridentiteter i händelsen `game`. Ett integrationstest via Socket.IO täcker kopplingen och att tillståndet överlever omstart.
+
+Testerna täcker: ordningen introduktion, runda 1–5, final; att nästa moment kräver att alla kvarvarande spelare är klara och att första tryck därefter går vidare; omedelbar paus för alla; återstart med strikt majoritet av kvarvarande spelare, frånkopplade inräknade; samt frivilligt utträde som räknar om krav och majoritet.
+
+Antaganden som ägaren kan ändra:
+- TV:n startar spelet när 2–4 spelare har anslutit. Därefter tas inga nya platser, men anslutna spelare kan återansluta.
+- Varje moment har tills vidare bara en Klar-knapp. Minispel och berättelse fyller momenten i senare ärenden.
+- Starta-markeringar nollställs när spelet återupptas. Om ett utträde gör att de kvarvarande markeringarna räcker till majoritet återupptas spelet direkt.
+- Automatisk paus vid nätavbrott under minispel ingår i minispelsärendet (#14), eftersom minispel saknas ännu.
+- Alla spelkommandon räknas som spelaktivitet och förlänger sessionens 72 timmar.

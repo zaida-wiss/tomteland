@@ -1,5 +1,5 @@
 # Session och synkronisering
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR eller länk, ingen manuell kod i MVP. TV och 2–4 mobiler/surfplattor; framtida 30. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar från senaste spelaktivitet även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR, länk eller spelnummer. TV och 2–4 mobiler/surfplattor; framtida 30. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar från senaste spelaktivitet även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
 Vid nätavbrott under tävling pausas alla, återstart kräver att en strikt majoritet av samtliga kvarvarande spelare väljer Starta, inklusive frånkopplade i totalen. Återvändare följer som åskådare tills tävlingen slutar, med rättvisa undantag per minispel. Medspelare berättar missad gemensam information. Fysisk förflyttning är inte frånkoppling. TV kan återansluta.
 ## Acceptans
 Testa avbrott, omladdning, återanslutning, identitet, privat dataisolering, samtidiga kommandon, sparad session och paus. Äldre iOS/Android och surfplattor. Kostnadsfri drift, mobilpreview före merge.
@@ -28,3 +28,7 @@ Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet,
 
 ## 2026-12-18 – Frivilligt foto och radering
 Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endast under den aktuella spelsessionen och raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda. Teknisk lagring och rensning specificeras i TECH_SPEC.
+
+
+## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
+TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.

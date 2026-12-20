@@ -1,0 +1,72 @@
+name: Verify
+on:
+  pull_request:
+    branches: [stage, dev, main]
+  push:
+    branches: ['feature/**', stage, dev]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Tomteland tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27027:27017
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test
+        env:
+          TEST_MONGO: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+
+  live:
+    name: Vercel och Render
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npx playwright install --with-deps chromium
+      - name: Kontrollera HTTPS och invänta samma revision på båda tjänsterna
+        env:
+          FRONTEND: https://tomteland-dev.vercel.app
+          BACKEND: https://tomteland-dev.onrender.com
+        run: |
+          curl -fsS --retry 4 --max-time 90 "$BACKEND/health"
+          for attempt in {1..30}; do
+            if [[ "$(curl -fsS --max-time 10 "$FRONTEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" &&
+                  "$(curl -fsS --max-time 10 "$BACKEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Båda tjänsterna måste köra $EXPECTED_SHA"
+          exit 1
+      - name: Verifiera driftsatt dev
+        run: npm run e2e
+        env:
+          TEST_DEV: '1'

@@ -1,0 +1,30 @@
+{
+  "name": "tomteland",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run check && tsc -p server && vite build web",
+    "check": "tsc --noEmit -p web && tsc --noEmit -p server && tsc --noEmit -p e2e",
+    "test": "vitest run server/src web/src",
+    "e2e": "playwright test",
+    "start": "node server/dist/index.js",
+    "dev": "vite web",
+    "lint": "eslint . --max-warnings=0",
+    "voice": "node scripts/voice.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.56",
+    "@types/node": "^24",
+    "eslint": "^9.39.5",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^7.2",
+    "vitest": "^4"
+  }
+}

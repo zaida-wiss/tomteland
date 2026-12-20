@@ -1,0 +1,57 @@
+# Projekttavlan Tomteland
+
+Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ärendets status hålls också som etikett i repot. Reglerna står i `AGENTS.md`.
+
+## Kolumner (i ordning)
+| Kolumn | Betyder | Etikett i repot |
+|---|---|---|
+| blockers | väntar på beslut, svar eller ett annat ärende | `status: blockers` |
+| backlog | inte påbörjat eller inte redo | `status: backlog` |
+| in progress | en agent arbetar på det (tilldelat, `upptagen`) | `status: in progress` |
+| PR | öppen pull request, CI körs | `status: PR` |
+| fail | bara en PR där CI har fallerat (aldrig en vanlig bugg) | `status: fail` |
+| done | testerna har passerat och uppgiften är utförd | ärendet är stängt |
+
+## Buggar och saker att fixa
+Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.
+
+## Automatiska etiketter i repot
+`.github/workflows/status-labels.yml` håller statusetiketten i takt med verkligheten (ett ärende får en statusetikett åt gången):
+- Nytt eller återöppnat ärende → `status: backlog`.
+- Stängt ärende → alla statusetiketter och `upptagen` tas bort (done).
+- PR mergad till `stage` (eller `dev`/`main`) som skriver `Closes #N` (eller `Klart #N`) i titel eller beskrivning → ärendet stängs med kommentaren ”Klart i PR #N” och blir done. Nämner PR:en bara `#N` utan det ordet (en del av ett större ärende) stängs det inte.
+- Grenen raderas på GitHub när PR:en mergats (inte `main`, `dev`, `stage` eller grenar från forkar).
+- Öppen PR som arbetar med ärendet (gren `feature/N-...`, eller `Closes/Fixes/Klart/Delar av #N` i titel eller beskrivning) → `status: PR`. Vanliga omnämnanden som ”Blockeras av #N” räknas inte.
+- PR mergad eller stängd utan att slutföra ärendet (`Delar av #N`) → tillbaka till `status: in progress`.
+- Verify-körning på PR:en fallerar → `status: fail`; grön → tillbaka till `status: PR`.
+Att flytta in ett ärende i `in progress` eller `blockers` görs fortfarande av agenten när den tar ärendet (se `AGENTS.md`). Korten på tavlan flyttas bara av tavlans egna regler nedan.
+
+## Automatiska regler att lägga in på tavlan (ägaren, en gång)
+Tavlans **Workflows** (⋯ → Workflows) kan flytta kort av sig själva. Rekommenderat:
+1. *Item closed* → sätt Status = `done`.
+2. *Pull request merged* → sätt Status = `done`.
+3. *Item added to project* → sätt Status = `backlog`.
+4. *Item reopened* → sätt Status = `backlog`.
+Etiketter flyttar inte kort av sig själva i GitHub Projects. Be agenten flytta resten, eller flytta dem för hand utifrån etiketten.
+
+## Beroenden
+Satta i GitHub (”blockeras av”) och visas på varje ärende.
+
+| Ärende | Blockeras av |
+|---|---|
+| #5 CI-automation | #1 tavlan |
+| #6 Orkestrering | #1, #5 |
+| #18 Bybosamtal | #11 berättelsepaket, #12 anteckningsbok |
+| #19 Komplett MVP | #11, #12, #13, #15, #16, #17, #18 |
+| #82 Symboler | #81 ram |
+| #83 Tecknad stil TV | #81, #82 |
+| #84 Mobilens utseende | #81, #82 |
+
+## Rekommenderad ordning
+1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
+2. #81 → #82 → #83 och #84 (design, bygger på varandra).
+3. #1 (ägaren: tavlans regler) → #5 → #6.
+4. Spelinnehåll som inte hänger ihop och kan tas parallellt: #11, #12, #13, #16, #17, #15.
+5. #18 när #11 och #12 är klara.
+6. #19 sist.
+7. Vilar hos ägaren: #4 (riktiga enheter), #52 (lyssna på rösten), #56 (bekräfta bildfrågan), #85 (målade tillgångar).

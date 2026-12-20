@@ -1,0 +1,349 @@
+import { assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
+import { localStore, type Store, type Session } from './store.js'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
+import { createServer as createHttpServer } from 'node:http'
+import { Server, type Socket } from 'socket.io'
+import type { ClientEvents, ServerEvents } from '@tomteland/shared'
+import { closesAt } from './charades.js'
+import { connectedVotes, newGame, play, view, type Command } from './engine.js'
+
+function gameCode() {
+  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+  return Array.from(randomBytes(10), byte => alphabet[byte % 32]).join('')
+}
+
+type Client = Socket<ClientEvents, ServerEvents>
+type Room = {
+  session: Session
+  tv?: Client
+  players: Map<string, Client>
+}
+
+export function createServer(source: string | Store = ':memory:', now = Date.now) {
+  const db = typeof source === 'string' ? localStore(source) : source
+  const http = createHttpServer((request, response) => {
+    if (request.url?.split('?')[0] === '/revision.txt') {
+      response.writeHead(200, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' })
+        .end(process.env.RENDER_GIT_COMMIT ?? 'local')
+    } else if (request.url === '/health') response.writeHead(200).end('ok')
+    else response.writeHead(404).end()
+  })
+  const frontend = process.env.FRONTEND_ORIGIN ?? 'https://tomteland-dev.vercel.app'
+  const url = new URL(frontend)
+  if (url.origin !== frontend || url.protocol !== 'https:') {
+    throw new Error('FRONTEND_ORIGIN måste vara ett HTTPS-ursprung utan sökväg')
+  }
+  function allowed(origin: string | undefined) {
+    if (!origin || origin === frontend) return true
+    return !process.env.RENDER && process.env.NODE_ENV !== 'production' &&
+      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(4173|5173)$/.test(origin)
+  }
+  const io = new Server<ClientEvents, ServerEvents>(http, {
+    cors: { origin: (origin, done) => done(null, allowed(origin)) },
+    allowRequest: (request, done) => done(null, allowed(request.headers.origin))
+  })
+  http.once('close', () => db.close())
+  const rooms = new Map<string, Room>()
+
+  function restoreRoom(session: Session): Room {
+    const game = session.game
+    if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
+    return { session, players: new Map() }
+  }
+
+  function publish(room: Room) {
+    room.tv?.emit('roster', roster(room.session, room.players))
+    const peers = roster(room.session, room.players).map(({ seat, id, name, face, photo }) => ({
+      seat, id, name, ...face && { face }, ...photo && { photo }
+    }))
+    for (const [member, client] of room.players) {
+      client.emit('roster', roster(room.session, room.players, member))
+      client.emit('peers', peers)
+    }
+    const state = { players: room.players.size, rings: room.session.rings }
+    for (const client of [room.tv, ...room.players.values()]) {
+      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
+      client?.emit('state', state)
+    }
+    const game = room.session.game ?? newGame()
+    const timestamp = now()
+    const online = [...room.players.keys()]
+    // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
+    const names = Object.entries(room.session.profiles ?? {}).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
+    room.tv?.emit('game', view(game, undefined, timestamp, names, online))
+    for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp, names, online))
+  }
+
+  const deadline = () => new Date(now() + 72 * 3600000)
+  function expire() {
+    for (const [id, room] of rooms) {
+      if (room.session.expires.getTime() > now()) continue
+      rooms.delete(id)
+      room.tv?.emit('rejected')
+      for (const player of room.players.values()) player.emit('rejected')
+    }
+  }
+  const cleanup = setInterval(expire, 60000).unref()
+  http.once('close', () => clearInterval(cleanup))
+
+  // One authoritative process. Serialize admission and writes before publishing.
+  let pending = Promise.resolve()
+  async function applyCommand(room: Room, order: Command, activity = true) {
+    const session = room.session
+    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
+    if (!game) return false
+    // Egna bilder raderas när spelet är slut.
+    const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
+    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    await db.save(updated)
+    room.session = updated
+    publish(room)
+    return true
+  }
+  // Expiry uses the same serialized commands as a tap arriving at the deadline.
+  const tick = setInterval(() => {
+    for (const [id, current] of rooms) {
+      const game = current.session.game
+      const round = game?.minigame
+      if (!round || round.finished || game?.paused || closesAt(round) > now()) continue
+      pending = pending.then(async () => {
+        expire()
+        if (rooms.get(id) === current && current.session.game === game) {
+          await applyCommand(current, { type: 'timeout' }, false)
+        }
+      }).catch(() => { /* Keep the expired deadline for the next retry. */ })
+    }
+  }, 250).unref()
+  http.once('close', () => clearInterval(tick))
+
+  io.on('connection', socket => {
+    const token = socket.handshake.auth.token
+    const persistent = typeof token === 'string' && /^[a-f0-9-]{36}$/i.test(token)
+    const key = persistent ? createHash('sha256').update(token).digest('hex') : randomUUID()
+    let room: Room | undefined
+    let memberKey = ''
+    function enqueue(command: () => Promise<void>) {
+      pending = pending.then(async () => {
+        expire()
+        if (socket.connected) await command()
+      }).catch(() => { socket.emit('rejected') })
+    }
+    function reject() { socket.emit('rejected') }
+
+    socket.on('create', () => enqueue(async () => {
+      if (room) return reject()
+      let session = await db.find({ owner: key }, new Date(now()))
+      if (!session) {
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        await db.save(session)
+      }
+      const existing = rooms.get(session._id)
+      if (!session.code || (!session.profiles && Object.keys(session.members).length)) {
+        session = { ...session, code: session.code ?? gameCode(), profiles: assignProfiles(session), version: session.version + 1 }
+        await db.save(session)
+        if (existing) existing.session = session
+      }
+      if (!socket.connected) return
+      room = existing ?? restoreRoom(session)
+      const previous = room.tv
+      room.tv = socket
+      previous?.disconnect(true)
+      rooms.set(session._id, room)
+      socket.emit('room', session._id)
+      socket.emit('code', session.code!)
+      publish(room)
+    }))
+
+    socket.on('join', id => enqueue(async () => {
+      if (!await join(id)) reject()
+    }))
+    socket.on('joinCode', code => enqueue(async () => {
+      if (room) return
+      if (!persistent || await db.countFailures(key, new Date(now())) >= 5) return reject()
+      if (typeof code === 'string' && /^[A-Z2-9]{10}$/.test(code)) {
+        const session = await db.find({ code }, new Date(now()))
+        if (session && await join(session._id)) {
+          socket.emit('joined', session._id)
+          return
+        }
+      }
+      await db.recordFailure(key, new Date(now() + 60000))
+      reject()
+    }))
+
+    async function join(id: string) {
+      if (room || typeof id !== 'string' || id.length !== 36) return false
+      memberKey = createHash('sha256').update(id + key).digest('hex')
+      const target = rooms.get(id)
+      const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
+      if (!session) return false
+      let secret = session.members[memberKey]
+      const active = target ?? restoreRoom(session)
+      if (!secret) {
+        const started = session.game && session.game.phase !== 'lobby'
+        if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
+        secret = randomUUID()
+        const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
+        updated.profiles = assignProfiles(updated)
+        await db.save(updated)
+        active.session = updated
+      }
+      if (!socket.connected) return
+      room = active
+      rooms.set(id, active)
+      const previous = active.players.get(memberKey)
+      active.players.set(memberKey, socket)
+      previous?.disconnect(true)
+      socket.emit('private', secret)
+      publish(active)
+      return true
+    }
+
+    // Development accepts a fictional face selector only, never uploaded images.
+    socket.on('portrait', face => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+      const session = room.session
+      const profile = session.profiles?.[memberKey]
+      if (!profile || (session.game && session.game.phase !== 'lobby')) return
+      if (face !== 'smile' && face !== 'standard') return
+      if (face === (profile.face ?? 'standard')) return
+      const updatedProfile = face === 'smile' ? { ...profile, face } : { ...profile, face: undefined }
+      const profiles = { ...session.profiles, [memberKey]: updatedProfile }
+      const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
+      publish(room)
+    }))
+
+    // Eget namn och egen bild ändras bara i lobbyn. Bilden lever bara i spelomgångens session.
+    function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
+      acknowledge?: (ok: boolean) => void) {
+      return enqueue(async () => {
+        if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+        const session = room.session
+        const profile = session.profiles?.[memberKey]
+        if (!profile || (session.game && session.game.phase !== 'lobby')) return
+        const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.name)
+        const next = change(profile, taken)
+        if (typeof acknowledge === 'function') acknowledge(next !== false)
+        if (!next) return
+        const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
+        const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+        await db.save(updated)
+        room.session = updated
+        publish(room)
+      })
+    }
+    socket.on('nickname', (value, acknowledge) => void changeProfile((profile, taken) => {
+      // Slumpen ger aldrig samma namn som nu, så att 🎲 alltid byter.
+      const fresh = () => sillyName([...taken, profile.name])
+      const name = value === '' ? fresh() : cleanName(value) ?? fresh()
+      // Två nissar får inte heta samma sak (skiftlägesokänsligt).
+      if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
+      return name === profile.name ? undefined : { name }
+    }, acknowledge))
+    socket.on('photo', value => void changeProfile(profile => {
+      if (value === null) return profile.photo ? { photo: undefined } : undefined
+      return validPhoto(value) ? { photo: value } : undefined
+    }))
+
+    socket.on('ring', () => enqueue(async () => {
+      if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
+      const session = room.session
+      const updated = { ...session, rings: session.rings + 1, expires: deadline(), version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
+      publish(room)
+    }))
+
+    // Every accepted game command counts as game activity for the 72 hours.
+    function command(build: () => Command | undefined) {
+      enqueue(async () => {
+        if (!room || rooms.get(room.session._id) !== room) return reject()
+        const order = build()
+        if (!order || !await applyCommand(room, order)) {
+          // A second tap or expired timer does not disconnect a valid player.
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
+          return reject()
+        }
+      })
+    }
+    socket.on('start', selected => command(() => {
+      const tone = selected ?? 'traditional'
+      if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
+      return { type: 'start', tone, players: Object.keys(room.session.members) }
+    }))
+    // Avsluta: spelet och spelarnas profiler (inklusive bilder) tas bort och rummet stängs.
+    socket.on('end', () => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room) return reject()
+      if (room.tv !== socket) return reject()
+      const current = room
+      const session = current.session
+      await db.save({ ...session, game: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
+      rooms.delete(session._id)
+      for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
+    }))
+    // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
+    socket.on('host', (action, seat) => command(() => {
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
+      return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
+    }))
+    for (const type of ['ready', 'override'] as const) {
+      socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
+        ? { type, phase, player: memberKey } : undefined))
+    }
+    socket.on('vote', (phase, agree) => command(() => room?.players.get(memberKey) === socket && typeof agree === 'boolean'
+      ? { type: 'vote', phase, player: memberKey, agree } : undefined))
+    socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'protest', phase, player: memberKey } : undefined))
+    socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'award', phase, player: memberKey, winner } : undefined))
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
+      socket.on(type, () => command(() => room?.players.get(memberKey) === socket
+        ? { type, player: memberKey } : undefined))
+    }
+
+    let hidden = false
+    socket.on('visibility', (background, acknowledge) => {
+      hidden = background === true
+      if (typeof acknowledge === 'function') acknowledge()
+    })
+
+    socket.on('disconnect', () => {
+      const current = room
+      if (!current) return
+      pending = pending.then(async () => {
+        if (rooms.get(current.session._id) !== current) return
+        const tvLeft = current.tv === socket
+        if (tvLeft) {
+          current.tv = undefined
+          if (!persistent) {
+            rooms.delete(current.session._id)
+            for (const player of current.players.values()) player.emit('rejected')
+            return
+          }
+        } else {
+          if (current.players.get(memberKey) !== socket) return
+          current.players.delete(memberKey)
+        }
+        const game = current.session.game
+        const round = game?.minigame
+        if (!tvLeft && game?.ready?.includes(memberKey)) {
+          const session = current.session
+          const updated = {
+            ...session, version: session.version + 1,
+            game: { ...game, ...connectedVotes(game, [...current.players.keys()]) }
+          }
+          await db.save(updated)
+          current.session = updated
+          publish(current)
+        } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
+          await applyCommand(current, { type: 'pause', player: round.actor }, false)
+        } else publish(current)
+        if (!current.tv && !current.players.size) rooms.delete(current.session._id)
+      }).catch(() => { publish(current) })
+    })
+  })
+
+  return { http, io }
+}

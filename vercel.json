@@ -1,0 +1,25 @@
+{
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "web/dist",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/join",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/join/:id",
+      "destination": "/index.html"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/*": false,
+      "fix/*": false,
+      "docs/*": false,
+      "claude/*": false,
+      "stage": false
+    }
+  }
+}

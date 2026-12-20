@@ -1,0 +1,34 @@
+.charade {
+  display: grid;
+  gap: .75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: #fff7db;
+  background: #234b35;
+  border: 3px double #d4a64a;
+}
+.charade h3 { margin: 0; font: bold 1.65rem Georgia, serif }
+.charade [role="timer"] { font-weight: bold; font-variant-numeric: tabular-nums }
+.charade strong {
+  overflow-wrap: anywhere;
+  color: #142c50;
+  background: #fff7db;
+  border-radius: .6rem;
+  padding: .8rem;
+  font-size: 1.25rem;
+}
+.charade button { border-color: #fff7db }
+.read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: .5rem 0 }
+.read-aloud .hint { opacity: .65; font-size: .8rem }
+.countdown { font-size: 5rem; text-align: center; display: block; }
+.guessers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.guesser { display: flex; flex-direction: column; align-items: center; width: 6rem; padding: .4rem; }
+.guesser svg { width: 4rem; height: 4rem; }
+.protest { font-size: 1rem; opacity: .9; padding: .2rem .6rem; background: transparent; }
+.vote { display: flex; gap: .5rem; align-items: center; justify-content: center; }
+
+.winner { display: grid; justify-items: center; gap: .4rem; margin: .5rem 0 }
+.winner svg { width: 5rem; height: auto }
+.tv .winner svg { width: 9rem }
+.winner strong { font-size: 1.3rem }
+.tv .winner strong { font-size: 2.4rem }

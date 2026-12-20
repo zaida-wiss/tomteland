@@ -24,3 +24,10 @@ När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, ant
 
 ## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
 Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet senast i runda fem utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
+
+## Testgränser för #10
+- Publikt gränssnitt: `validateMystery(mystery, choices, context?)` i `server/src/mystery-validation.ts`. Det tar ett genererat mysterium, de möjliga valen per fält och valfritt `context` med personlighetsantydningar och spelarprofiler. Det ger `{ ok: true }` eller `{ ok: false, rule, round?, block? }`. `createMystery` får aldrig lämna ut ett mysterium som Validator underkänner. Testerna täcker spelregler, inte transport.
+- Diagnostiken innehåller regel, runda och block-ID, aldrig lösningens värden. Det testas direkt.
+- Regler som tillkommer i #10: `solution` (lösningen måste vara ett av de möjliga valen), `unfair-distribution` (alla deltagare får samma individuella observationer) och `personality-unique` (en personlighetsantydning måste delas av minst två spelare). Befintliga regler `reference`, `contradiction`, `early-solution` och `missing-shared-fact` testas nu direkt.
+- Frivilligt utträde: Validator räknar bara gemensamma fakta, så ett utträde kan inte göra mysteriet olösbart. Det testas genom att alla privata ledtrådar tas bort.
+- Utanför #10: att mäta informationsvärde och att anpassa svårighet runt runda tre, som specen lämnar öppet, samt ljudledtrådar som inte finns än.

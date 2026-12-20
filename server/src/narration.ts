@@ -1,0 +1,40 @@
+import { charadeView } from './charades.js'
+import type { Game } from './engine.js'
+
+// Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
+// Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
+// Ton: ljus, tydlig och vänlig, lugnt tempo, busig men aldrig skrämmande. Manuset ska läsas långsamt.
+export function narrationManuscript(): Record<string, string> {
+  return {
+    'berattare-intro':
+      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
+    'berattare-minispel':
+      'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar högt. ' +
+      'Titta på mobilen, och tryck på Redo när ni är beredda. Jag väntar. Jag har ju all tid i världen.',
+    'berattare-charad':
+      'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
+      'Ni andra gissar högt, och den som gissar rätt först vinner. Ni har två minuter. Tiden går, mina vänner.',
+    'berattare-charad-val':
+      'Tiden är slut. Den som visade väljer nu vem som gissade rätt, genom att trycka på nissens bild. ' +
+      'Tycker ni att valet är fel kan ni protestera, och sedan röstar ni. Demokrati i nissebyn. Så rörande.',
+    'berattare-larm':
+      'Hör ni det? Någon slår larm. Läs vad som har hänt på skärmen, och håll huvudet kallt. Eller varmt. Det beror på nissen.',
+    'berattare-pausat':
+      'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
+    'berattare-slut':
+      'Och så är sagan slut. Tack för att ni spelade. Ni var, ska jag säga, rätt underhållande. Ses nästa jul.'
+  }
+}
+
+export function narration(game: Game, now = Date.now()): string | undefined {
+  if (game.phase === 'lobby') return
+  if (game.paused) return 'berattare-pausat'
+  if (game.phase === 'final') return 'berattare-slut'
+  if (game.ready) return 'berattare-minispel'
+  const round = game.minigame
+  if (round && !round.finished) {
+    return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'
+  }
+  if (game.phase === 'intro') return 'berattare-intro'
+  if (game.phase === 'round-2' && game.mystery) return 'berattare-larm'
+}
