@@ -28,6 +28,9 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
   for (let question = 1; question <= 8; question++) {
     await expect(tv.getByText(`fråga ${question} av 8`)).toBeVisible()
     await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
+    const text = await tv.locator('.wyr-question').innerText()
+    if (question === 3) await phones[0].reload()
+    for (const phone of phones) await expect(phone.locator('.wyr-question')).toHaveText(text)
     // Klar går inte att trycka innan både eget val och gissning är gjorda.
     if (question === 1) for (const screen of [tv, phones[0]]) expect(await violations(screen)).toEqual([])
     const klar = phones[0].getByRole('button', { name: 'Klar', exact: true })
