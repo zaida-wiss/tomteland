@@ -1713,3 +1713,7 @@ Ersätter tidigare regel om ett föremål åt gången och förbud mot samtidiga 
 
 ## 2026-12-20 – Presentationsmusik för tvåminutersspelet (godkänt)
 Stilla natt används som presentationsmusik när tävlingen presenteras. Inspelningen ska vara egen eller ha en licens som tillåter användning och distribution enligt befintlig ljudspec. Exakt inspelning och tidpunkt för uttoning är öppna; uttoning före nedräkningen föreslås för att inte ge en tidsledtråd.
+
+
+## 2026-12-20 – Tio fasta platser (godkänt av ägaren)
+Den fullständiga platsuppsättningen är: byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan, bastun, pepparkaksbageriet, renstallet och julpostkontoret. Torget ingår i byn och är inte en separat plats. Detta preciserar tidigare beslut om sex befintliga miljöer och tio platser per spel. Tidigare beslut om ett minispel per plats och slumpad ordning med fast första plats kvarstår. Nya miljöer behöver motsvarande visuella och upplästa presentationer enligt gällande design- och tillgänglighetskrav.
