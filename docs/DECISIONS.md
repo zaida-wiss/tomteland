@@ -1093,3 +1093,7 @@ Antal gissningar kvar visas på spelarkortet som en symbol med siffran i mitten 
 ## 2026-12-20 – Lagspel vid udda antal spelare (godkänt av ägaren)
 Spelet slumpar lagen så lika stora som möjligt. Vid udda antal spelare blir något lag en spelare större. Potten är oförändrat 50 tomtepengar per spelare i spelet och delas lika mellan alla i vinnarlaget, så ett större vinnarlag får lite mindre per person. Detta gäller för alla antal lag.
 - Öppet: vad som gäller för en lagmedlem som lämnar eller kopplar från under ett minispel, och oavgjort mellan lag.
+
+## 2026-12-20 – Lagmedlem som lämnar eller kopplar från (godkänt av ägaren)
+En lagmedlem som lämnar eller kopplar från under ett lagspel räknas fortfarande som med i laget. Vinner laget får hen sin lika andel av potten, eftersom alla som har tävlat får lika mycket och ingen ska straffas för att någon offrar sig. Den som aldrig hunnit tävla får ingen andel. Minispelet pausas inte av att en enskild lagmedlem kopplar från (nätavbrott i tävling hanteras som tidigare beslutat).
+- Öppet: oavgjort mellan lag.
