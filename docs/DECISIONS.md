@@ -1133,3 +1133,9 @@ Svaren i "Would you rather" före spelet styr vem som får vilka uppgifter, för
 ## 2026-12-20 – Den som inte är med bidrar inte heller till potten (godkänt av ägaren, avgör öppen punkt i posten ovan)
 En spelare som inte är med i ett minispel och inte är tillgänglig bidrar inte med sina 50 tomtepengar till potten, och får ingenting av den. Potten är 50 tomtepengar per spelare som deltar. Därmed finns ingen andel att fördela om för den som står över.
 - Öppet: gränsdragningen för den som kopplar från mitt i ett minispel efter att ha räknats vid start (i lagspel räknas hen kvar enligt tidigare beslut; i minispel i turordning får hen ingen tur och ingenting).
+
+## 2026-12-20 – Would you rather: fyra svar, och man ser vems nisse som valde vad (godkänt av ägaren, ändrar posterna ovan)
+- Varje fråga i "Would you rather" har **fyra svarsalternativ**.
+- På TV:n syns det **vem som valt vad**: varje spelares nisse står i rutan för det alternativ hen valt. Det ersätter att ingen fick veta vem som svarat vad. Procenten per alternativ kan visas ihop med nissarna.
+- Svaren styr fortfarande rollerna före slumpen, enligt posten ovan. Eftersom svaren nu är synliga för alla gäller det för just detta test och ändrar inte att de privata quizsvaren om mysteriet är privata.
+- Öppet: när det avslöjas (förslag: alla nissar placeras samtidigt när alla har svarat, så ingen kopierar någon annan), och om en spelare kan välja ett svar som betyder "hellre inte" utan att det syns som ovilja.
