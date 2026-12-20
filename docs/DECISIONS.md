@@ -1297,3 +1297,9 @@ I de första rundorna vet man **inte** redskap, var (plats) eller motiv. Ledtrå
 - Kravet gäller Validatorn: efter tredje huvudrundan får de ledtrådar som delats ut inte räcka för att entydigt härleda alla fyra delarna. Det stämmer med att flera lösningar ska återstå före femte rundan.
 - Ordval: ägaren säger "redskap" för det som i dokumenten heter föremål; ordlistan bör avgöra vilket som gäller. Förslag: behåll "föremål" tills ägaren väljer.
 - Öppet: om en tidig gissning som råkar vara rätt ändå ska vinna direkt (tidigare beslut: ja, en korrekt gissning avslutar spelet i förtid).
+
+## 2026-12-20 – Den tidiga gissningen ska vara en riktig chansning på cirka 10 % (godkänt av ägaren, preciserar posterna ovan om 1 på 16)
+Man ska **inte** kunna gissa rätt genom att följa ledtrådarna fram till den tidiga gissningen (efter tredje huvudrundan). Den ska vara en **riktig chansning** med en träffchans på **cirka 10 %** för en spelare som utgår från de ledtrådar som finns då.
+- Detta är ett mål för Mystery Creator och Validator: efter tredje huvudrundan ska ledtrådarna lämna så många kvarvarande möjliga lösningar att en välgrundad gissning träffar ungefär var tionde gång (i snitt omkring 10 kombinationer kvar).
+- Det preciserar och ersätter tolkningen "minst 1 på 16" i posten ovan: det var en chans på måfå; 10 % gäller en gissning med ledtrådarna i hand. Antalet alternativ per kategori får vara olika, så länge målet nås.
+- Öppet: hur 10 % mäts (till exempel genom att Validatorn räknar kvarvarande kombinationer efter tredje rundan, där 10 kvar motsvarar 10 %), och hur stor avvikelse som är tillåten.
