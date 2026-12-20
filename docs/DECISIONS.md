@@ -1553,7 +1553,7 @@ Skärmen på en mobil ska hållas vaken **från att spelaren har anslutit med QR
 Ägaren: en fördel ska också kunna vara att **passa en uppgift vidare till någon annan**, om man får en uppgift man inte tycker om att göra. Ägaren bekräftade med "Och så är det" när detta sammanfattades som ett tredje sätt, utöver att styra vem som gör vad och att slippa en utmaning.
 - Hänger ihop med skyddet i posten ovan ("vad svaren ska användas till") och med friköpet (200 %).
 - Öppet: vem uppgiften passas till (köparen väljer, eller testet och sedan slumpen), vad det kostar, om det är samma sak som friköpet eller en egen fördel i auktionen, och om den som tar emot uppgiften kan avstå.
-- **Inte avgjort:** om den som absolut inte vill uppträda ändå ska kunna pekas ut genom ett köp (och sedan passa vidare), eller aldrig kunna pekas ut. Frågan är ställd och obesvarad.
+- **Avgjort 2026-12-20:** se posten "Beslut: den utpekade kan pekas ut och passa vidare" nedan.
 
 ## 2026-12-20 – Förslag, inte beslut: hemliga konstiga uppdrag via samtal, med rapportering (ägarens idé, grillas)
 Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: under spelets gång kan en spelare **få ett samtal med ett konstigt uppdrag** att utföra. Medspelare ska **märka** om någon gör något konstigt och kan **notera och rapportera** det.
@@ -1568,3 +1568,11 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Tolkning, **inte bekräftad**: den som passar vidare kan inte rapportera uppdraget (varken sig själv eller den som tar över), så man kan inte både skjuta över det och sedan fånga mottagaren för att få summan.
 - Att avgöra: om "kan inte rapportera" gäller bara det uppdraget eller resten av omgången, om mottagaren får veta att uppdraget passats vidare och av vem, om mottagaren kan avstå, om summan följer med mottagaren, och vad det kostar. Samma öppna frågor som för fördelen att passa vidare.
 - Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Beslut: den utpekade kan pekas ut och passa vidare, om hen har fördelen att passa vidare (ägaren)
+Ägarens svar på frågan om den som absolut inte vill uppträda: **man ska kunna pekas ut och passa vidare, om man har en sådan fördel att passa vidare.** Hen går alltså inte fri från utpekande, men kan använda fördelen att passa vidare.
+- Gäller **både i spelomgången** (minispelet, till exempel charaden) **och för uppdrag som kommer** (de konstiga uppdragen via samtal).
+- Uppdragen kommer **via telefon**, från bybor (samtal på mobilen, enligt beslutet om bybosamtal).
+- Det avgör den tidigare öppna frågan i posterna "vad svaren ska användas till" och "Fördel: passa uppgiften vidare": skyddet mot det man absolut inte vill gäller **inte** som ett förbud mot att peka ut. Utan fördelen att passa vidare gäller att den utpekade måste göra det (eller köpa sig fri, 200 %).
+- Fortfarande öppet: vem uppgiften passas till, vad det kostar, om mottagaren kan avstå, och om man kan äga fördelen från start eller måste köpa den.
+- Det konstiga uppdraget är fortfarande förslag (#155); detta beslut gäller bara att passa vidare får ske både i spelomgången och för uppdragen.
