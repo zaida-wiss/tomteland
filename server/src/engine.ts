@@ -21,6 +21,8 @@ export type Game = {
   minigame?: Charade
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
+  /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
+  traits?: Record<string, number[]>
   coins?: Record<string, number>
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
@@ -176,7 +178,7 @@ function waitingFor(game: Game, context?: RoundContext) {
 function moveOn(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   const following = nextQuestion(game.wyr!, active)
-  return following === 'klar' || !following ? advance({ ...game, wyr: undefined }, context, true) : { ...game, wyr: following }
+  return following === 'klar' || !following ? advance({ ...game, wyr: undefined, traits: game.wyr!.scores }, context, true) : { ...game, wyr: following }
 }
 
 function advance(game: Game, context?: RoundContext, afterWyr = false): Game {

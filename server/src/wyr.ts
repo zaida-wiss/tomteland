@@ -2,31 +2,36 @@ import { randomInt } from 'node:crypto'
 
 // "Would you rather": första minispelet. Alla placerar sig själva hemligt och gissar var en slumpad, unik nissekompis
 // placerar sig. När alla har svarat avslöjas var alla stod och vilka gissningar som träffade.
-// Frågornas innehåll är inte beslutat: texterna nedan är tillfälliga jultexter att byta ut.
-export type Question = { text: string, options: [string, string, string, string] }
+// Frågornas innehåll är inte beslutat: texterna nedan är tillfälliga jultexter att byta ut (förslag i docs/specs/WYR_QUESTION_BANK_DRAFT.md).
+// Fem svarsrutor, en per Big Five-drag, alltid i samma ordning som TRAITS: svar nummer n ger ett poäng åt drag n.
+export const TRAITS = ['Öppenhet', 'Plikttrogenhet', 'Extraversion', 'Vänlighet', 'Lugn'] as const
+export type Options = [string, string, string, string, string]
+export type Question = { text: string, options: Options }
 
 export const QUESTIONS: Question[] = [
-  { text: 'Vad gör du helst en snöig julkväll?', options: ['Bakar pepparkakor', 'Åker pulka', 'Läser vid brasan', 'Bygger en snölykta'] },
-  { text: 'Vilken julgåva vill du helst få?', options: ['En stickad tomtemössa', 'En burk hemlagad knäck', 'En bok om nissar', 'Ett par skridskor'] },
-  { text: 'Vem vill du helst vara på julfesten?', options: ['Den som berättar sagor', 'Den som dukar fram maten', 'Den som leder lekarna', 'Den som sitter nära brasan'] },
-  { text: 'Vad vill du helst slippa?', options: ['Sjunga ensam inför alla', 'Gå ut i snöstormen', 'Diska efter julbordet', 'Vara vaken hela natten'] },
-  { text: 'Hur tar du dig fram i byn?', options: ['Till fots genom snön', 'På skidor', 'Med renens släde', 'Jag stannar hemma'] },
-  { text: 'Vad lyser upp din jul mest?', options: ['Ljusstakar i fönstret', 'Granens ljusslinga', 'Lyktor längs vägen', 'Brasans sken'] },
-  { text: 'Vilken doft är mest jul?', options: ['Kanel', 'Julgran', 'Glögg', 'Nybakat bröd'] },
-  { text: 'Hur vill du helst fira nyår i byn?', options: ['Med fyrverkerier', 'Med en lugn kväll', 'Med lekar och spel', 'Med sagor och sång'] }
+  { text: 'Vad gör du helst en snöig julkväll?', options: ['Hittar på en ny saga', 'Bakar pepparkakor efter receptet', 'Ordnar en stor snölek', 'Hjälper grannen med snön', 'Kurar lugnt vid brasan'] },
+  { text: 'Vilken julgåva vill du helst få?', options: ['Något jag aldrig sett förut', 'En almanacka med plats för allt', 'Biljett till julfesten', 'Något jag kan ge vidare', 'En mjuk filt'] },
+  { text: 'Vad gör du på julfesten?', options: ['Berättar en påhittad saga', 'Dukar fram och håller ordning', 'Leder alla lekarna', 'Frågar hur alla mår', 'Sitter nära brasan och njuter'] },
+  { text: 'Renen vill inte flyga. Vad gör du?', options: ['Provar något helt nytt', 'Går efter listan steg för steg', 'Ropar på alla så vi hjälps åt', 'Klappar renen och väntar snällt', 'Andas lugnt, det ordnar sig'] },
+  { text: 'Pepparkakshuset rasar. Vad gör du?', options: ['Bygger ett konstigt, nytt hus', 'Bygger om det exakt likadant', 'Bjuder in alla att bygga', 'Delar med mig av det som finns', 'Skrattar och tar det lugnt'] },
+  { text: 'Någon fuskar i leken. Vad gör du?', options: ['Hittar på nya regler', 'Säger att regeln måste följas', 'Gör det till ett stort skämt', 'Låter det vara så ingen blir ledsen', 'Bryr mig inte, det är bara en lek'] },
+  { text: 'Du får en hemsk julklapp. Vad gör du?', options: ['Undrar vad den kan bli till', 'Skriver ner vem som gav den', 'Visar upp den för alla', 'Tackar och blir glad ändå', 'Skakar på axlarna'] },
+  { text: 'Hur vill du fira nyår i byn?', options: ['Prova något jag aldrig gjort', 'Med en plan i god tid', 'Med fest och många vänner', 'Med familjen och grannarna', 'Med en tyst, lugn kväll'] }
 ]
 
 export type Wyr = {
   index: number
   stage: 'placing' | 'reveal'
-  /** Spelarens eget val (0–3) i den här frågan. */
+  /** Spelarens eget val (0–4) i den här frågan. */
   picks: Record<string, number>
-  /** Spelarens gissning (0–3) om kompisens val. */
+  /** Spelarens gissning (0–4) om kompisens val. */
   guesses: Record<string, number>
   /** Varje spelares nissekompis att gissa om: unik och aldrig spelaren själv. */
   buddies: Record<string, string>
   /** Efter avslöjandet: spelare som har tryckt på nästa fråga. Spelet går vidare när alla är klara. */
   ready: string[]
+  /** Poäng per Big Five-drag (ordning enligt TRAITS), uppsummerade över alla frågor. Aldrig synliga för spelarna. */
+  scores: Record<string, number[]>
 }
 
 // Förskjutning av en slumpad ordning: ingen får sig själv och ingen får samma kompis som någon annan.
@@ -39,17 +44,19 @@ export function buddiesFor(players: string[]): Record<string, string> {
   return Object.fromEntries(shuffled.map((player, i) => [player, shuffled[(i + 1) % shuffled.length]]))
 }
 
-export function startWyr(players: string[], index = 0): Wyr {
-  return { index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [] }
+export function startWyr(players: string[], index = 0, scores: Record<string, number[]> = {}): Wyr {
+  return { index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [], scores }
 }
 
-const valid = (n: number) => Number.isInteger(n) && n >= 0 && n <= 3
+const valid = (n: number) => Number.isInteger(n) && n >= 0 && n < TRAITS.length
 
 /** `required` är de spelare som spelet väntar på (anslutna och kvar). */
 export function answer(wyr: Wyr, player: string, pick: number, guess: number, required: string[]): Wyr | undefined {
   if (wyr.stage !== 'placing' || !valid(pick) || !valid(guess) || !(player in wyr.buddies) || player in wyr.picks) return
   const picks = { ...wyr.picks, [player]: pick }
-  const updated = { ...wyr, picks, guesses: { ...wyr.guesses, [player]: guess } }
+  const mine = wyr.scores[player] ?? TRAITS.map(() => 0)
+  const scores = { ...wyr.scores, [player]: mine.map((points, trait) => points + (trait === pick ? 1 : 0)) }
+  const updated = { ...wyr, picks, scores, guesses: { ...wyr.guesses, [player]: guess } }
   return settleWyr(updated, required)
 }
 
@@ -82,5 +89,5 @@ export function everyoneReady(wyr: Wyr, required: string[]): boolean {
 /** Nästa fråga, 'klar' efter den sista, eller undefined om frågan inte har avslöjats än. */
 export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar' | undefined {
   if (wyr.stage !== 'reveal') return
-  return wyr.index + 1 >= QUESTIONS.length ? 'klar' : startWyr(players, wyr.index + 1)
+  return wyr.index + 1 >= QUESTIONS.length ? 'klar' : startWyr(players, wyr.index + 1, wyr.scores)
 }

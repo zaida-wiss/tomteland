@@ -8,14 +8,14 @@ type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 type Props = { wyr: Wyr, names?: string[], profiles: Profile[], send: (pick: number, guess: number) => void, next: () => void }
 
 // Formerna syns även utan färgseende.
-const SYMBOLS = ['▲', '●', '■', '◆']
+const SYMBOLS = ['▲', '●', '■', '◆', '★']
 
 function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: Profile[], view?: 'face' | 'full' }) {
   const profile = profiles.find(p => p.seat === seat)
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
 }
 
-// TV:n: frågan stor i mitten, fyra symbolrutor och nissarna som ställer sig vid avslöjandet.
+// TV:n: frågan stor i mitten, fem symbolrutor och nissarna som ställer sig vid avslöjandet.
 export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'>) {
   const reveal = wyr.stage === 'reveal'
   const seats = names.map((_, index) => index + 1)

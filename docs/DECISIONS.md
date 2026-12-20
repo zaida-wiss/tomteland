@@ -1646,8 +1646,13 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Ägarens första beskrivning att varje plats skulle ha åtta Would you rather ändrades av henne senare: de personlighetsfrågorna kommer bara före första minispelet (se ovan).
 
 **Fortfarande öppet:**
-- **Fem rutor (ett drag per ruta) eller fyra** som nu är byggt. Förslaget i `docs/specs/WYR_QUESTION_BANK_DRAFT.md` använder fem; beslutet 2026-12-20 säger fyra.
 - **"Upp till 30" spelare:** spelstart tillåter fortfarande 2–4 (MVP), taket ändras inte nu.
 - **Barnens ålder** (målgrupp för läsbarhet och uppläsning).
 - Hur svaren tolkas till Big Five och hur de sedan används (lagblandning, roller, skydd för den som uppträder). Förslaget ligger i frågebanken ovan, inte beslutat.
 - De nuvarande åtta frågetexterna i koden är tillfälliga.
+
+## 2026-12-20 – Fem svarsrutor, poäng och uppläsning av alternativen (ägaren, röstsamtal, #158)
+- **Fem svarsrutor** i stället för fyra, en per Big Five-drag (Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn). Ersätter beslutet om fyra rutor ovan. Byggt: fem symbolrutor (▲ ● ■ ◆ ★) på TV och mobil, och val och gissning går 0–4.
+- **Svaren ger poäng** så att man kan bygga bra lag och mäta det. Byggt i motorn: varje val ger ett poäng åt rutans drag, summerat över de åtta frågorna (0–8 per drag, åtta poäng totalt per spelare). Poängen sparas internt (`traits`) och syns aldrig i vyn. **Inte byggt och inte bekräftat:** hur poängen används till lagbygge (förslag: blanda efter skillnad), roller eller skydd för den som uppträder.
+- **Uppläsning av alternativen** (ny regel): en knapp spelar upp **alla alternativ** högt, och **texten lyser på det alternativ som läses upp just nu**. Gäller även frågan, som barn ska kunna lyssna på hur många gånger de vill (se ovan). **Inte byggt än.** Kvar att avgöra: inspelade klipp (förslaget räknar 240 korta) eller talsyntes, och om knappen finns på TV, mobil eller båda.
+- Frågetexterna i koden är fortfarande tillfälliga, nu med fem svar var. Kopplingen till de riktiga Big Five-frågorna (docs/specs/WYR_QUESTION_BANK_DRAFT.md) är inte gjord.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { QUESTIONS, answer, buddiesFor, everyoneReady, hits, markReady, next, startWyr } from './wyr.js'
+import { QUESTIONS, TRAITS, answer, buddiesFor, everyoneReady, hits, markReady, next, startWyr } from './wyr.js'
 
 // Testgräns: Would you rather som ren logik. startWyr(spelare) ger första frågan,
 // answer() tar emot en spelares val och gissning, hits() ger träffarna vid avslöjandet och next() går till nästa fråga.
@@ -23,9 +23,9 @@ describe('buddiesFor', () => {
 })
 
 describe('Would you rather', () => {
-  it('har åtta frågor med fyra svar var och börjar på första frågan', () => {
+  it('har åtta frågor med fem svar var och börjar på första frågan', () => {
     expect(QUESTIONS).toHaveLength(8)
-    for (const question of QUESTIONS) expect(question.options).toHaveLength(4)
+    for (const question of QUESTIONS) expect(question.options).toHaveLength(5)
     const wyr = startWyr(players)
     expect(wyr.index).toBe(0)
     expect(wyr.stage).toBe('placing')
@@ -33,11 +33,12 @@ describe('Would you rather', () => {
 
   it('tar emot val och gissning en gång per spelare och ignorerar ogiltiga svar', () => {
     const wyr = startWyr(players)
-    expect(answer(wyr, 'a', 4, 0, players)).toBeUndefined()
+    expect(answer(wyr, 'a', 5, 0, players)).toBeUndefined()
+    expect(answer(wyr, 'a', 0, 5, players)).toBeUndefined()
     expect(answer(wyr, 'a', 0, -1, players)).toBeUndefined()
     expect(answer(wyr, 'a', 1.5, 0, players)).toBeUndefined()
     expect(answer(wyr, 'x', 0, 0, players)).toBeUndefined()
-    const once = answer(wyr, 'a', 2, 3, players)!
+    const once = answer(wyr, 'a', 2, 4, players)!
     expect(once.stage).toBe('placing')
     expect(answer(once, 'a', 1, 1, players)).toBeUndefined()
   })
@@ -121,5 +122,33 @@ describe('klar efter avslöjandet', () => {
     const following = next(wyr)
     expect(following).not.toBe('klar')
     expect((following as { ready: string[] }).ready).toEqual([])
+  })
+})
+
+describe('fem svarsrutor, en per Big Five-drag', () => {
+  it('har fem drag och fem svar i varje fråga', () => {
+    expect(TRAITS).toHaveLength(5)
+    for (const question of QUESTIONS) expect(question.options).toHaveLength(5)
+  })
+
+  it('räknar ett poäng för draget som spelaren valde, och poängen följer med till nästa fråga', () => {
+    let wyr = startWyr(['a', 'b'])
+    wyr = answer(answer(wyr, 'a', 4, 0, ['a', 'b'])!, 'b', 1, 0, ['a', 'b'])!
+    expect(wyr.scores.a).toEqual([0, 0, 0, 0, 1])
+    expect(wyr.scores.b).toEqual([0, 1, 0, 0, 0])
+    const following = next(wyr)
+    if (following === 'klar' || !following) throw new Error('förväntade nästa fråga')
+    expect(following.scores).toEqual(wyr.scores)
+    const again = answer(answer(following, 'a', 4, 0, ['a', 'b'])!, 'b', 1, 0, ['a', 'b'])!
+    expect(again.scores.a).toEqual([0, 0, 0, 0, 2])
+  })
+
+  it('ger varje spelare åtta poäng fördelade på dragen efter åtta frågor', () => {
+    let wyr = startWyr(['a', 'b'])
+    for (let question = 0; question < 8; question++) {
+      wyr = answer(answer(wyr, 'a', question % 5, 0, ['a', 'b'])!, 'b', 2, 0, ['a', 'b'])!
+      if (question === 7) { expect(wyr.scores.a.reduce((x, y) => x + y)).toBe(8); expect(wyr.scores.b).toEqual([0, 0, 8, 0, 0]); return }
+      wyr = next(wyr) as ReturnType<typeof startWyr>
+    }
   })
 })

@@ -22,7 +22,7 @@ describe('Would you rather i spelmotorn', () => {
     const tv = view(game, undefined, 1000, ['A', 'B', 'C'])
     expect(tv.phase).toBe('intro')
     expect(tv.wyr).toMatchObject({ question: 1, total: 8, stage: 'placing', answered: [] })
-    expect(tv.wyr!.options).toHaveLength(4)
+    expect(tv.wyr!.options).toHaveLength(5)
     expect(tv.preparation).toBeUndefined()
   })
 
@@ -76,6 +76,16 @@ describe('Would you rather i spelmotorn', () => {
     expect(tv.phase).toBe('round-1')
     expect(tv.wyr).toBeUndefined()
     expect(tv.preparation).toBeDefined()
+  })
+
+  it('sparar spelarnas poäng per drag när frågorna är klara, och visar dem aldrig i vyn', () => {
+    let game = toWyr()
+    for (let question = 0; question < 8; question++) {
+      game = answerAll(game, 3)
+      for (const player of online) game = play(game, { type: 'wyrnext', player }, context)!
+    }
+    expect(game.traits).toEqual({ a: [0, 0, 0, 8, 0], b: [0, 0, 0, 8, 0], c: [0, 0, 0, 8, 0] })
+    expect(JSON.stringify(view(game, 'a'))).not.toContain('traits')
   })
 
   it('TV:n kan hoppa över hela Would you rather', () => {

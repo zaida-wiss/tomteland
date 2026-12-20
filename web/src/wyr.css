@@ -25,6 +25,7 @@
 .wyr-mobile .wyr-portrait { width: 2.5rem }
 .wyr-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem }
 .wyr-choices button { padding: .6rem; min-height: 5rem }
+.wyr-choices button:last-child:nth-child(odd) { grid-column: 1 / -1 }
 .wyr-choices .wyr-symbol { font-size: 1.4rem }
 .wyr-choices button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
 .wyr-choices button[aria-pressed="true"] .wyr-symbol { color: #142c50 }
@@ -35,7 +36,7 @@
 /* TV: hela bredden, fyra rutor i rad så att allt ryms på 1080p-ytan utan att skymma alven nere till vänster. */
 @media (min-width: 850px) { .tv[data-playing=true] .panel:has(.wyr-tv) { display: block } }
 .wyr-tv { max-width: 72rem; margin-inline: auto; gap: .6rem; padding-left: 9rem }
-.wyr-tv .wyr-options { grid-template-columns: repeat(4, 1fr); gap: .75rem }
+.wyr-tv .wyr-options { grid-template-columns: repeat(5, 1fr); gap: .75rem }
 .tv .wyr-question { font-size: 2.4rem }
 .tv .wyr-option { padding: .8rem .6rem; min-height: 11rem }
 .tv .wyr-symbol { font-size: 2rem }
