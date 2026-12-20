@@ -972,3 +972,6 @@ Varje spelare börjar med 0 tomtepengar. Allt tjänas i minispel (pott 50 per sp
 ## 2026-12-20 – När potten delas ut: efter minirunda när minispelet bestämmer värdet (godkänt av ägaren, grillrunda tomtepengar)
 Delas ett minispel i minirundor (till exempel Julcharader, en tur per spelare) och minispelet bestämmer i förväg vad varje minirunda ger, delas den rundans pott ut direkt efter minirundan. Vet man inte värdet förrän minispelet är slut, delas potten ut först då. Varje minispel anger själv vilket som gäller.
 - Öppet: om varje minirunda får en egen full pott på 50 per spelare, eller om minispelets pott på 50 per spelare delas upp på minirundorna.
+
+## 2026-12-20 – Potten delas ut en gång, när hela minispelet är slut (godkänt av ägaren; ersätter posten ovan om utdelning per minirunda)
+Allt delas ut efter varje minispel, inte efter varje minirunda. Ett minispel med flera minirundor (till exempel Julcharader, en tur per spelare) har en enda pott på 50 tomtepengar per spelare (200 med fyra), som delas 40/30/20/10 % när hela minispelet är slut. Det gör att frågan om full pott per minirunda faller bort. Gissningsavgiften är oförändrat 20.
