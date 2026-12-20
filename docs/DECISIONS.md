@@ -1492,3 +1492,10 @@ Det **första av de tio minispelen är "Would you rather"**, på första platsen
 - Tomtepengar från "Would you rather" kommer från rätta gissningar per fråga (beslutet om tomtepengar för rätt gissning). Det är därmed det **tidiga spelet som ger de snabba pengarna** som auktionen kräver.
 - Svaren används fortfarande till lagblandning och rollfördelning (besluten ovan), vilket nu sker redan efter första minispelet och gäller de nio följande.
 - Öppet: att pengarna från "Would you rather" räcker till auktionen. Beloppet per rätt gissning är inte bestämt, och med gissning på bara en slumpad nisse per fråga och till exempel åtta frågor blir summan liten om beloppet är lågt. Antalet frågor i testet är inte heller bestämt. Beloppet och antalet frågor måste väljas så att en typisk spelare har råd att bjuda.
+
+## 2026-12-20 – Would you rather: 50 tomtepengar till båda vid rätt gissning (godkänt av ägaren, avgör beloppet och ersätter "bara den som gissade")
+Vid en rätt gissning får **både den som gissade rätt och den som blev rätt gissad** tomtepengar. Beloppet är **50 tomtepengar** (ägaren valde alternativ D).
+- Tolkning att bekräfta: att 50 gäller **var och en av de två** (alltså 100 totalt per träff), inte 50 delat.
+- Det ersätter det obekräftade att bara den som gissade rätt får tomtepengar, och svarar på frågan om den som blev rätt gissad också får något.
+- Följd: med sex frågor kan en spelare få upp till 300 som gissare och 300 som gissad, alltså högst 600 från ett enda minispel. Det är mycket mot en pott på 50 per spelare i andra minispel. Antalet frågor är inte bestämt och kan sänkas för att hålla summorna rimliga.
+- Öppet: antalet frågor, om beloppet ska vara lägre (till exempel 20) om det ska delas ut till båda, och att den som får höga summor fortfarande har något att spela för i de nio följande minispelen.
