@@ -1694,7 +1694,7 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.
 
 ## Träffmarkering i Would you rather
-Fyra utfall ska ha fyra olika färger. Förslag i spelets palett är grått för ingen träff, blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Visa alltid en förklaring med färg, symbol och text på TV:n under resultatet. Alla nissar visas samtidigt. Se WYR_SPEC.md.
+Ingen träff visas med enbart vanlig svart namntext på vit eller genomskinlig bakgrund, utan symbol eller färgmarkering. Förslag för träffarna är blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Visa alltid en förklaring med färg, symbol och text på TV:n under resultatet. Alla nissar visas samtidigt. Se WYR_SPEC.md.
 
 ## Belöning per fråga i Would you rather
 Detta ersätter alla tidigare belopp på 50 i Would you rather. Spelaren får 100 tomtepengar för sin egen rätta gissning och 100 om någon gissar rätt om spelaren. Beloppen är oberoende och summeras till högst 200 per spelare och fråga.

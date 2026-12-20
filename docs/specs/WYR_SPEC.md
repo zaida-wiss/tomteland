@@ -75,21 +75,21 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 | Ja | Ja | Grön |
 | Ja | Nej | Blå |
 | Nej | Ja | Gul |
-| Nej | Nej | Grå |
+| Nej | Nej | Vanlig svart namntext på vit eller genomskinlig bakgrund |
 
-Komplettera färgen med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
+Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
 Varje rätt gissning ger 100 tomtepengar till gissaren och 100 till den som blev rätt gissad. En spelare kan därför få 0, 100 eller 200 tomtepengar per fråga.
 
 ### Förklaring på TV:n
 
-Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Alla fyra utfall ska ha varsin tydligt urskiljbar färg, även noll träffar. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
+Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Vid noll träffar visas enbart namnet i vanlig svart text utan symbol eller färgmarkering. Använd genomskinlig bakgrund där kontrasten räcker och vit bakgrund i övriga fall. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
 | Grön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +200 |
 | Blå | Förstoringsglas | Bara min gissning var rätt | +100 |
 | Gul | Måltavla | Bara den andra gissade rätt om mig | +100 |
-| Grå | Streck | Ingen träff | 0 |
+| Vit eller genomskinlig bakgrund | Ingen symbol | Ingen träff | 0 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
