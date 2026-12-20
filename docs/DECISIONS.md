@@ -1539,3 +1539,12 @@ Skärmen på en mobil ska hållas vaken **från att spelaren har anslutit med QR
 - Detta ändrar tidpunkten i förslaget 2026-12-18, där skärmlåset begärdes "när spelet har startat". Det begärs nu vid anslutning, begärs igen när sidan blir synlig, och släpps när spelet är slut eller spelaren har lämnat.
 - Gäller TV:n på samma sätt: den ska inte slockna i lobbyn.
 - Koden är inte ändrad. Ändringen görs i eget ärende med TDD.
+
+## 2026-12-20 – Would you rather: vad svaren ska användas till (ägarens förtydligande, preciserar posterna om roller, lag och fördelar)
+Ägaren förklarade vad meningen "svaren ska både spelas och utmanas utifrån vad de har svarat" betyder. Svaren i Would you rather används till tre saker:
+1. **Skydd:** ingen ska få göra något hen absolut inte vill. Exemplet är att uppträda för andra, alltså allt som handlar om att stå i centrum offentligt när man inte tycker om det. Det stämmer med beslutet att svaren styr rollerna före slumpen ("Would you rather styr rollerna före slumpen").
+2. **Underlag för att köpa fördelen att styra:** svaren avgör också om någon vill köpa fördelen att bestämma vem som ska göra vad, eftersom man utifrån svaren ser vem som skulle ogilla en uppgift (auktionsbesluten).
+3. **Laguppsättning:** svaren behövs för att lagen ska bli en bra laguppsättning, med olikheter (beslutet om lagblandning).
+- Ändrar inga tidigare beslut. Det köpta styrandet gäller som förut: den som pekas ut genom ett köp måste göra charaden om hen inte köper sig fri för 200 % (beslutet "Den utpekade kan köpa sig fri").
+- Skillnaden mellan skydd och köp är en möjlig konflikt: skyddet säger "absolut inte vill", köpet kan tvinga fram just det. Det avgjordes tidigare till köpets fördel (ett medvetet, köpt undantag) men är inte bekräftat för det som ägaren nu kallar "absolut inte vill".
+- Öppet: om skyddet ska gälla även mot köpt styrning för det man absolut inte vill (till exempel att uppträda), eller bara mot slumpen och testet.
