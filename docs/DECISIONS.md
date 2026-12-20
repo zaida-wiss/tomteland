@@ -1689,3 +1689,6 @@ En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen niss
 
 ## Fast mobilvy
 Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
+
+## Flytta nissar fram till Klar (#173)
+Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.

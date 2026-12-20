@@ -46,3 +46,5 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Stor spelarpanel | Större spelarpanel på TV:n med stora porträtt. Visas i lobbyn och mellan minispel, döljs under pågående minispel. |
 | Huvudknapp | Den enda stora knappen på en mobilskärm, i guld, med kort text. Övriga val är diskreta symbolknappar. |
 | Frostat glas | Panelmaterial: mörkt, halvgenomskinligt, med suddad bakgrund och tunn ljus kant. Används för alla paneler och skyltar på TV och mobil. |
+| Nissekompis | Den andra spelaren vars svar du gissar i den aktuella frågan i Would you rather. |
+| Startplats i Would you rather | Den svarta sjätte rutan där båda nissarna börjar varje fråga. Räknas aldrig som ett svar. |
