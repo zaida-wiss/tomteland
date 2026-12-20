@@ -1389,3 +1389,11 @@ Varje motiv byggs utifrån **en känsla** (avund, girighet, rädsla med flera). 
 - Motiven är samma i alla mysterier inom ett läge.
 - Risk att åtgärda: avund och svartsjuka ligger nära varandra, så en gissning på det ena kan kännas rätt eller fel. Definiera dem tydligt eller byt ut ett (förslag: byt svartsjuka mot en tydligare känsla, till exempel skam eller stolthet).
 - Öppet: egenskaperna per motiv (40–60 %-regeln), och om vuxenläget ska ha ett motiv som är värre än barnlägets.
+
+## 2026-12-20 – En gemensam motivlista för barn och vuxna: sex tydliga känslor utan överlapp (godkänt av ägaren, ersätter separata motivlistor)
+Motiven ska **passa både barn och vuxna**, så det blir **en gemensam lista med sex motiv**, och ersätter de separata barn- och vuxenlistorna i posterna ovan (föremålen har fortfarande två versioner).
+- **Varje motiv är en tydlig känsla** (en enda), och **motiven får inte överlappa varandra**.
+- **Varje känsla ska omfatta mycket**, så att många handlingar kan förklaras med den.
+- Följd: "misstag" och "bus" är inte känslor och faller bort som motiv, och rädsla för att åka dit/bli avslöjad är samma sak och ska bli en rädsla. Det avgörs i listan nedan när ägaren valt.
+- Utkast, inte beslut: avund, girighet, rädsla, ilska (hämnd), stolthet (att vilja vara först eller bäst) och längtan efter uppmärksamhet (ensamhet). Alla sex är olika grundkänslor, kan tolkas barnvänligt eller mörkare, och delas lätt i egenskaper (till exempel "vill ha något, vill inte förlora något").
+- Öppet: slutlig lista, hur barn- och vuxenläget får olika tolkningar av samma känsla, och egenskaperna per känsla (40–60 %).
