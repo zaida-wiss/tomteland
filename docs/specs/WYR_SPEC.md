@@ -74,7 +74,9 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 |---|---|---|
 | Ja | Ja | Grön |
 | Ja | Nej | Ljusgrön |
-| Nej | Ja | Ljusgrön |
+| Nej | Ja | Ljusgrön (förslag till ändring: gul) |
 | Nej | Nej | Vanligt utseende utan träffmarkering |
 
 Komplettera färgen med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
+
+Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev rätt gissad. En spelare kan därför få 0, 50 eller 100 tomtepengar per fråga.

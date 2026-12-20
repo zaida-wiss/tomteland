@@ -1695,3 +1695,6 @@ Endast första placeringen är styrd. När den egna nissen placerats får spelar
 
 ## Träffmarkering i Would you rather
 Grön när spelaren både gissade rätt och blev rätt gissad. Ljusgrön när exakt en av dessa stämmer. Alla nissar visas samtidigt. Se WYR_SPEC.md.
+
+## Belöning per fråga i Would you rather
+50 tomtepengar för att gissa rätt och ytterligare 50 för att bli rätt gissad. Högst 100 per spelare och fråga.
