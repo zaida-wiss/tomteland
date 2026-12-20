@@ -1233,3 +1233,8 @@ Varje spelare börjar med **0 tomtepengar**, som i beslutet "Startsaldot är nol
 - Köp av nackdelar och friköp (200 %) bygger på att spelarna hunnit tjäna pengar. Före dess kan ingen köpa.
 - Pott, utdelning och gissningsavgiften (20) är oförändrade, om inte det tidiga spelet beslutas annorlunda.
 - Öppet: vilket minispel som ger de snabba pengarna, hur mycket (en stor pott eller högre utdelning), om det är första minispelet, om det passar ihop med potten på 50 per spelare, och vad en nackdel kostar.
+
+## 2026-12-20 – Målet för de snabba pengarna: nog för att köpa och köpa bort nackdelar (godkänt av ägaren, preciserar posten ovan)
+Det tidiga minispelet behöver inte ge "mycket" i sig, men **tillräckligt** för att en spelare ska kunna **köpa en nackdel** åt någon och **köpa bort en nackdel** som köpts åt hen (friköp, 200 % av köpet).
+- Det ger en konkret måttstock: efter det tidiga spelet ska en typisk spelare ha minst så mycket att hen kan göra båda sakerna. Med friköp på 200 % måste alltså summan räcka till ett friköp, inte bara ett köp.
+- Öppet: de exakta beloppen (pris för köp, därmed friköp och vad spelet ska ge), och vilket minispel som ger dem.
