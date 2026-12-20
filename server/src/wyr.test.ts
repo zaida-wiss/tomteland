@@ -23,8 +23,20 @@ describe('buddiesFor', () => {
 })
 
 describe('Would you rather', () => {
-  it('har åtta frågor med fem svar var och börjar på första frågan', () => {
-    expect(QUESTIONS).toHaveLength(8)
+  it('drar en variant per grupp och behåller urvalet genom hela spelet', () => {
+    for (let variant = 0; variant < 5; variant++) {
+      const wyr = startWyr(players, [], limit => variant % limit)
+      const expected = Array.from({ length: 8 }, (_, i) => String(i + 1) + 'ABCDE'[variant])
+      expect([...wyr.questionIds!].sort()).toEqual(expected)
+      if (variant === 0) expect(wyr.questionIds).not.toEqual(expected)
+      const following = next({ ...wyr, stage: 'reveal' })
+      expect(following).toMatchObject({ index: 1, questionIds: wyr.questionIds })
+    }
+  })
+
+  it('har 40 frågor med fem svar var och börjar på första frågan', () => {
+    // Hela banken innehåller fem varianter per grupp.
+    expect(QUESTIONS).toHaveLength(40)
     for (const question of QUESTIONS) expect(question.options).toHaveLength(5)
     const wyr = startWyr(players)
     expect(wyr.index).toBe(0)

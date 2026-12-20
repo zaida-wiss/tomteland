@@ -3,7 +3,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
-import { QUESTIONS, answer, everyoneReady, hits, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
+import { currentQuestion, questionCount, answer, everyoneReady, hits, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -21,6 +21,7 @@ export type Game = {
   minigame?: Charade
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
+  lastQuestionIds?: string[]
   /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
   traits?: Record<string, number[]>
   coins?: Record<string, number>
@@ -89,7 +90,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...newGame(), phase: 'intro', players, mystery }
+    return { ...game, phase: 'intro', players, mystery }
   }
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
@@ -184,7 +185,10 @@ function moveOn(game: Game, context?: RoundContext): Game {
 function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   // Efter introt spelas Would you rather innan första rundan.
-  if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) return { ...game, wyr: startWyr(active), done: [] }
+  if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) {
+    const wyr = startWyr(active, game.lastQuestionIds)
+    return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
+  }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
   if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
   return { ...next, minigame: undefined }
@@ -204,7 +208,9 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
-  if (command.action === 'restart') return newGame()
+  if (command.action === 'restart') {
+    return { ...newGame(), lastQuestionIds: game.lastQuestionIds }
+  }
   if (command.action === 'remove') {
     const { seat } = command
     const player = Number.isInteger(seat) ? game.players[seat! - 1] : undefined
@@ -248,10 +254,10 @@ function guessView(game: Game, player: string) {
 
 function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['wyr']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const question = QUESTIONS[wyr.index]
+  const question = currentQuestion(wyr)
   const revealed = wyr.stage === 'reveal'
   return {
-    question: wyr.index + 1, total: QUESTIONS.length, text: question.text, options: question.options, stage: wyr.stage,
+    question: wyr.index + 1, total: questionCount(wyr), text: question.text, options: question.options, stage: wyr.stage,
     // Före avslöjandet: vem som har svarat. Efter: vem som är klar för nästa fråga. Aldrig vad någon valde.
     answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
     ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },

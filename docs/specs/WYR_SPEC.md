@@ -20,11 +20,10 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
 13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
-## Byggt (PR #157)
-Åtta tillfälliga frågor med fem svar; val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
+## Byggt (#158 och #165)
+Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
 
 ## Inte byggt
-- De 40 beslutade frågorna är inte inlagda i koden: koden har åtta tillfälliga frågor. Dragningen av en variant per grupp är inte byggd.
 - Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
@@ -40,11 +39,11 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
-## Förslag till vertikala ärenden (ej skapade)
-1. Lägg in de 40 frågorna (`WYR_QUESTIONS.md`) i motorn och dra en variant per grupp. Blockeras inte.
-2. Genererade bilder som bildstöd för varje svar, valda i designarbetet. Blockeras av #1:s texter.
-3. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
-4. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
+## Ärenden och återstående förslag
+1. Frågebank och dragning #165.
+2. Bildplanering #159 och bildstöd #169.
+3. Röstval #166 och uppläsning #168.
+4. Beslut om lag #164 och lagbygge #167.
 5. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.
