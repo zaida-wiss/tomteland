@@ -1691,3 +1691,6 @@ Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt pl
 ## 2026-12-20 – Individuellt stopp och omstart i Sorteringskampen (godkänt)
 Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte.
 Endast deltagaren själv via sin mobil och spelledaren via TV får stoppa deltagarens tid.
+
+## 2026-12-20 – Avbrott i lagspel (godkänt)
+Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelledaren startpositionen; deltagaren placeras inte automatiskt sist.
