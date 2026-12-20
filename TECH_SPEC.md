@@ -2,7 +2,7 @@
 Status: första sammanställning 2026-12-18. Underlag: GAME_SPEC.md, docs/specs, docs/DECISIONS.md och AGENTS.md. Senaste godkända beslut gäller.
 
 ## Arkitektur
-Gemensam installationsfri webbapp med React, TypeScript och Vite för TV och privata mobilvyer. Node.js, TypeScript och Socket.IO på central server. Monorepo med frontend, backend och delade typer. Servern är auktoritativ för speltillstånd, ekonomi, gissningar och övergångar. Klienter får endast behörig information. Exakt katalogstruktur och protokollkontrakt fastställs vid implementation.
+Gemensam installationsfri webbapp med React, TypeScript och Vite för TV och privata mobilvyer. Node.js, TypeScript och Socket.IO på central server. Monorepo med frontend, backend och delade typer. Servern är auktoritativ för speltillstånd, tomtepengar, gissningar och övergångar. Klienter får endast behörig information. Exakt katalogstruktur och protokollkontrakt fastställs vid implementation.
 
 ## Session och integritet
 Kontofri anslutning via QR/länk, tillfällig identitet och automatisk återanslutning. Beständig extern databas med ett logiskt dokument per session. MongoDB Atlas är förstahandsval; TTL-index för utgångna sessioner. 72 timmar från senaste faktiska spelaktivitet, även vid serveromstart. Ping förlänger inte sessionen. Frivilliga foton endast i aktuell session, raderas vid hela spelets slut eller utgång; säkerställ även rensning av eventuella separata fotofiler. Inga permanenta konton eller historik. Inga hemligheter eller verkliga foton i offentligt repo. Mysteriets låsta sanning stannar på servern.

@@ -53,8 +53,14 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #127 Gissning 6/8 (utslagsminispel) | #126 |
 | #128 Gissning 7/8 (finalens avslöjande) | #126 |
 | #129 Gissning 8/8 (regler i förväg) | #122 |
+| #141 Rensa mergade grenar | #140 |
+| #143 dev och main glider isär från stage | #140 |
+| #144 Uppdatera GAME_SPEC.md och specar | #140 |
+| #138 Fingerstyrning utan reglage | #140 |
+| #139 Skärmen tänd från QR-anslutningen | #140 |
 
 ## Rekommenderad ordning
+0. Grenar och beslut (2026-12-20): #140 (merga PR #137 till `stage`) först. Därefter #141, #143 och #144, samt #138 och #139. #142 (fem bildgrenar) är fristående och kräver ägarens beslut.
 1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
 2. #81 → #82 → #83 och #84 (design, bygger på varandra).
 3. #1 (ägaren: tavlans regler) → #5 → #6.

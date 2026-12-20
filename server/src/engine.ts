@@ -21,6 +21,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
+  /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
+  winner?: string
 }
 
 export const GUESS_FEE = 20
@@ -102,6 +104,8 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     return vote(game, player, command.agree, context)
   }
   if (game.paused || (game.minigame && !game.minigame.finished)) return
+  // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
+  if (game.winner) return
   if (command.type === 'ready') {
     if (!context || !game.ready || game.phase !== command.phase || game.ready.includes(player)) return
     return { ...game, ready: [...game.ready, player] }
@@ -120,7 +124,9 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     const { solution } = game.mystery!
     const correct = (['culprit', 'item', 'place', 'motive'] as const).filter(key => command[key] === solution[key]).length
     const coins = { ...game.coins, [player]: (game.coins?.[player] ?? 0) - GUESS_FEE }
-    return { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
+    const guessed = { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
+    // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player } : guessed
   }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
@@ -216,6 +222,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ready: own && game.ready.includes(player)
     } },
     ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }

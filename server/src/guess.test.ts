@@ -96,3 +96,38 @@ describe('valen i gissningsvyn', () => {
     })
   })
 })
+
+describe('rätt tidig gissning', () => {
+  it('avslutar spelet i förtid: fasen blir final och gissaren är vinnare', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(game.phase).toBe('final')
+    expect(game.winner).toBe('b')
+  })
+
+  it('efter avslutet avvisas gissningar, Klar och Nästa, men vinnaren ligger fast', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(play(game, { type: 'guess', player: 'a', ...base.mystery!.solution })).toBeUndefined()
+    expect(play(game, { type: 'done', player: 'a' })).toBeUndefined()
+    expect(play(game, { type: 'next', player: 'a' })).toBeUndefined()
+    expect(game.winner).toBe('b')
+  })
+})
+
+describe('vinnaren i vyn', () => {
+  it('syns för alla (även TV:n) först när spelet har avslutats, utan lösning', () => {
+    const base = reach('round-4')
+    const { solution } = base.mystery!
+    const early = run(base, { type: 'guess', player: 'a', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    for (const v of [view(early), view(early, 'a'), view(early, 'b')]) expect(v.winner).toBeUndefined()
+    const game = run(base, { type: 'guess', player: 'b', ...solution })
+    for (const v of [view(game), view(game, 'a'), view(game, 'b')]) {
+      expect(v.winner).toBe(2)
+      expect(v.phase).toBe('final')
+      expect(v.guess).toBeUndefined()
+      expect(v.guessResults).toBeUndefined()
+      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(v)).not.toContain(secret)
+    }
+  })
+})

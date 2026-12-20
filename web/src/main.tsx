@@ -1,7 +1,7 @@
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
-import { Gissning, GissningsResultat } from './Gissning'
+import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { spelbok } from './spelbok'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
@@ -194,6 +194,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
+          {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && !playing && !game.preparation && game.guess && (
             <Gissning guess={game.guess} names={game.names}

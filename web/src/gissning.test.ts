@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resultText, nisseName, complete } from './gissning'
+import { resultText, nisseName, complete, winnerText } from './gissning'
 
 describe('gissning', () => {
   it('beskriver ett offentligt resultat med nissens namn och antal rätt', () => {
@@ -16,5 +16,12 @@ describe('gissning', () => {
     expect(complete({ culprit: 1, item: 'säck', place: 'ladan', motive: 'avund' })).toBe(true)
     expect(complete({ culprit: 1, item: 'säck', place: 'ladan' })).toBe(false)
     expect(complete({})).toBe(false)
+  })
+})
+
+describe('vinnartext', () => {
+  it('namnger vinnaren, med platsnummer när namnet saknas', () => {
+    expect(winnerText(2, ['Kalle', 'Lisa'])).toBe('Lisa löste mysteriet!')
+    expect(winnerText(4, undefined)).toBe('Nisse 4 löste mysteriet!')
   })
 })
