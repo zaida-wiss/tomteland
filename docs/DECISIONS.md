@@ -1283,3 +1283,10 @@ De fördelar som säljs på auktion används **också till att sabotera** andra 
 - Det betyder att tomtepengar går till fördelar och sabotage, och att dessa köps i blindo genom den slutna auktionen efter första minispelet, utan att man vet vilka tävlingar som kommer.
 - Tolkning att bekräfta: att befintligt sabotage (tomtegröt, snöstorm) nu också säljs via auktionen i stället för att köpas direkt, med regeln att den drabbade får veta vem som köpte.
 - Öppet: om utmaningsstyrning (som är ett tvång) också gäller som sabotage och därför följer samma begränsningar (bara minispel, aldrig bevis eller lösning), och om "Rån" (att stjäla tomtepengar) är ett sabotage.
+
+## 2026-12-20 – Antal alternativ per kategori och alibin som första ledtrådar (godkänt av ägaren; Mystery Creator och Validator tar hänsyn)
+- **Alternativ per kategori:** de fyra kategorierna (skyldig, föremål, plats, motiv) kan ha **olika många alternativ**. Alla fyra måste vara rätt för en helt rätt gissning.
+- **Miniminivå:** chansen att gissa helt rätt på måfå ska vara **minst 1 på 16**, så att gissningen inte blir för lätt. Tolkning att bekräfta: att 1 på 16 är ett golv för hur lätt det får vara (inte ett tak), och att färre alternativ än så, till exempel 2 × 2 × 2 × 2, inte är tillåtet för ett mysterium som ska vara svårare.
+- **Alibin kommer först:** de **första ledtrådarna** visar **vilka nissar som har alibi** och alltså inte kan ha med händelsen att göra. Det gör att skyldig kan snävas in ganska snabbt.
+- **Svårare delar:** föremål (hur), plats och motiv ska däremot inte gå att lista ut lika snabbt; de kräver fler ledtrådar.
+- Öppet: golvet för antal alternativ per kategori (förslag: skyldig minst lika många som spelare + byBor, övriga minst 4), hur många nissar som får alibi i första ledtrådarna, och att Validatorn ska kontrollera dessa gränser. Beslutet nedan om lösbarhet efter femte rundan står kvar.
