@@ -1013,3 +1013,8 @@ Hela spelet, från rum till avslöjande, kallas **spel**. Ordet spelomgång anv�
 Spelas ett minispel i lag delar bara det vinnande laget potten (50 tomtepengar per spelare i spelet), lika mellan dem som tar del av vinsten. Man måste klara uppdraget för att få del av vinsten; att bara vara med räcker inte. Förlorarlaget får ingenting. Detta är ett undantag från att alla får något i minispel där spelarna konkurrerar var för sig, där placeringsandelarna 40/30/20/10 % gäller oförändrat.
 - Öppet: vad det innebär att "klara uppdraget" för en enskild spelare i ett lagspel, och vart den andel går som tillhör en lagmedlem som inte klarade det (förslag: den delas lika mellan lagkamraterna som klarade det).
 - Öppet: oavgjort mellan lag, och hur lagen bildas.
+
+## 2026-12-20 – Hela potten delas alltid ut i lagspel (godkänt av ägaren, förtydligar posten ovan)
+I ett lagspel delas hela potten alltid ut, lika, till det vinnande laget. Inget försvinner. En lagmedlem som inte klarat uppdraget får ingen andel; hens andel delas lika mellan lagkamraterna som klarade det.
+- Öppet: vad "klara uppdraget" betyder för en enskild spelare i ett lagspel; om ägarens ord "till laget" också avsåg lagmedlemmar som inte klarat det (då gäller i stället lika delning mellan alla i laget).
+- Öppet: oavgjort mellan lag, och hur lagen bildas.
