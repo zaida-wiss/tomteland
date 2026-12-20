@@ -936,3 +936,8 @@ Detta fastställer det som "Reviderad gissningskostnad" (2026-12-18) lämnade ö
 - **Båda tidiga försöken kostar lika:** äldre texten "andra gissningen är riskfri" gäller inte längre. Det senaste beslutet om fast avgift gäller för båda tidiga försöken.
 - **Inga försök kvar:** gissningsknappen visas grå med texten "Inga försök kvar" i stället för att döljas, så att spelaren förstår varför den är avstängd (följer `docs/design/DESIGN_SYSTEM.md` om tillgängliga namn).
 - Öppet: utslagsminispelet vid lika saldo, vad TV:n visar i finalen och mobilens gissningsvy.
+
+## 2026-12-20 – Utslagsminispel, finalens TV-ordning och gissningsvyn (godkänt av ägaren, ärende #13)
+- **Utslagsminispel:** vid lika högsta saldo bland spelare med helt rätt slutgissning slumpas ett av de befintliga minispelen. Bara de lika spelarna deltar. Blir det oavgjort igen slumpas ett nytt minispel tills en spelare vinner. Inget nytt minispel byggs för detta.
+- **TV:n i finalen:** efter den förseglade inlämningen visas i ordning: vinnaren, lösningen (skyldig, föremål, plats, motiv), hur ledtrådarna hänger ihop, och sist alla spelarprofiler.
+- **Mobilens gissningsvy:** fyra val på en skärm (skyldig, föremål, plats, motiv) och sedan en bekräftelseruta, till exempel "Gissa för 20 tomtepengar? Du har X försök kvar". I finalen står "Gratis, förseglad".
