@@ -958,3 +958,7 @@ Inte avgjort här: titelskyltens plats på TV:n, nissarnas antal och kön (32, 3
 
 ## 2026-12-20 – Ordet "ekonomi" används inte om spelet (godkänt av ägaren, ärende #133)
 Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas **tomtepengar**. Ordet "ekonomi" används inte om spelet, eftersom det förväxlas med vad det kostar att driva projektet; det kallas **kostnad (drift)**. Regeln står i `GLOSSARY.md`. Levande specar (`GAME_SPEC.md`, `TECH_SPEC.md`) är rättade. Äldre loggposter ovan är historik och är orörda.
+
+## 2026-12-20 – `stage` till `dev` bara för färdig funktion, och mergade grenar raderas (godkänt av ägaren)
+- `stage` samlar löpande arbete. Till `dev` mergas först när en hel funktion eller tydlig förbättring är klar och märks i spelet, inte efter varje merge till `stage`.
+- Alla grenar som är mergade till `stage` eller `dev` raderas på GitHub (och lokalt). Regeln står i `AGENTS.md`.
