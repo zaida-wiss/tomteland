@@ -87,6 +87,17 @@ Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp län
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
 När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
 
+## Fingerstyrning utan reglage (beslut 2026-12-20, ägaren)
+Allt som går att styra med fingrar på skärmen styrs med gester direkt på skärmen, inte med reglage, skjutreglage eller plus/minus-knappar.
+- **Zooma** med två fingrar (nyp/spreta), till exempel kartor, relationskarta och bevisbilder.
+- **Vrida** med två fingrar.
+- **Flytta** med ett finger.
+- **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
+- **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
+- Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
+- **En gest är aldrig enda sättet.** Samma sak ska gå med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements). Misstankeskalan kan till exempel stegas med tryck.
+- Exakta gester per vy är öppet.
+
 ## Symboler (förslag)
 ▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
 Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns (#82).
