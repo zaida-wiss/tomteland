@@ -1018,3 +1018,6 @@ Spelas ett minispel i lag delar bara det vinnande laget potten (50 tomtepengar p
 I ett lagspel delas hela potten alltid ut, lika, till det vinnande laget. Inget försvinner. En lagmedlem som inte klarat uppdraget får ingen andel; hens andel delas lika mellan lagkamraterna som klarade det.
 - Öppet: vad "klara uppdraget" betyder för en enskild spelare i ett lagspel; om ägarens ord "till laget" också avsåg lagmedlemmar som inte klarat det (då gäller i stället lika delning mellan alla i laget).
 - Öppet: oavgjort mellan lag, och hur lagen bildas.
+
+## 2026-12-20 – Avrundning i lagspel (godkänt av ägaren, förtydligar posten ovan)
+Varje spelares andel är ett helt antal tomtepengar. Andelen avrundas nedåt, så att utdelningen aldrig blir större än potten men är så nära potten som möjligt. Samma avrundning som i övriga minispel (”decimaler avrundas nedåt”). Exempel: pott 200 delas lika på tre i vinnarlaget, 66 var, 198 delas ut och 2 försvinner.
