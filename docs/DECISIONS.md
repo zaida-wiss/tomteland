@@ -1059,3 +1059,7 @@ Vid 5–30 spelare gäller i ett minispel som spelas var och en för sig:
 
 ## 2026-12-20 – Vinnarens andel: behåll hoppet mellan fyra och fem spelare (godkänt av ägaren)
 Fördelningen för 2–4 spelare (60/40, 50/30/20, 40/30/20/10 %) och för 5–30 spelare (plats 1 får 50 %, resten linjärt) gäller var för sig. Hoppet i vinnarens andel mellan fyra spelare (40 %) och fem (50 %) behålls, eftersom det är enklast. Principen från ägaren: det ska vara klart bättre att vinna, komma tvåa och trea än att komma sist, och alla som klarat uppdraget får något.
+
+## 2026-12-20 – TV:ns spelarlista vid många spelare: alla syns (godkänt av ägaren)
+Medan man spelar ska alla spelare synas på TV:n, även med upp till 30 spelare. Den kompakta spelarlistan visar alla som små porträtt i ett rutnät som växer med antalet spelare. Ingen göms bakom ett "+N". Designspecen är uppdaterad.
+- Öppet: porträttstorlek vid 30 spelare, om namn och tomtepengar visas när det är många (läsbarhet på avstånd), och hur rutnätet samspelar med berättaren nere till vänster och titelskylten.
