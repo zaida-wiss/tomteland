@@ -48,7 +48,7 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 
 ## Tävlingsflöde
 Alla samtidigt är standard. Före start kan spelledaren välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
-60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
+60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är fem minuter (300 sekunder), exklusive förberedelse och nedräkning. Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
 
 ## Avbrott och omstart i lagspel
 Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelledaren startpositionen; deltagaren placeras inte automatiskt sist.
@@ -66,4 +66,34 @@ Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på
 - Testa individuellt spelledarstopp, ogiltigförklaring, återgång till startkö, ändrad startposition och omstart från noll utan påverkan på andra deltagare.
 - I tillämpligt lagläge: testa spelledarvald omstart av endast berört lag, nollställning av redan avslutade tider och fortsatt spel utan avbruten deltagare.
 - Verifiera med befintliga testgränser för spelmotor, Socket.IO och Playwright samt fysiska enheter.
-- Öppet: exakt metod för att verifiera korrekt fysiskt genomförande, tidsgräns och återinträde i pågående fysisk omgång. Ingen ny belöningsmodell beslutad.
+- Öppet: exakt metod för att verifiera korrekt fysiskt genomförande, hantering och placering vid uppnådd tidsgräns samt återinträde i pågående fysisk omgång. Ingen ny belöningsmodell beslutad.
+
+---
+
+## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
+Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är fem minuter (300 sekunder), utöver förberedelse och nedräkning.
+Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
+Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.
+
+---
+
+# Tvåminuterskänslan (arbetsnamn)
+Status: grundregler beslutade 2026-12-20; implementation återstår.
+
+## Syfte och förberedelser
+Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i spelrummet. Alla deltagare har sin mobil. TV:n informerar om normal andningsfrekvens för vuxna och barn; barnvärden är åldersberoende. Faktavärden och uppläsningsmanus ska verifieras före implementation. Deltagarna andas naturligt; ingen förändring av andningen krävs.
+
+## Spelflöde
+- Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
+- Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
+- TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
+- När alla har stoppat visas tiderna i samma stoppordning.
+- Fem sekunder efter tidsvisningen markeras vinnaren.
+- Ytterligare fem sekunder senare sorteras listan efter absolut avvikelse från 120 sekunder, närmast först, oavsett om stoppet skedde före eller efter måltiden.
+- Därefter gäller det gemensamma avslutningsflödet med belöningsutdelning och uppdaterad spelpanel.
+
+## Acceptans
+Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
+
+## Öppet
+Slutligt namn, maximal speltid (fem minuter föreslaget men inte beslutat för detta spel), hantering av uteblivet stopp, exakt lika avvikelse enligt befintliga utslagsregler, avbrott och återinträde, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
