@@ -12,7 +12,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
 6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
-7. **Barn ska kunna läsa och förstå frågorna.** Max cirka sju ord per svar, en symbol per svar.
+7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. En symbol per svar.
 8. **Uppläsning:** en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Fyra varianter per frågetyp**, en slumpas fram. Varje frågetyp mäter en viss sak.
 10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
@@ -39,7 +39,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
 
 ## Förslag till vertikala ärenden (ej skapade)
-1. Riktiga Big Five-frågor: åtta frågetyper, fyra varianter, fem svar, texter för barn. Blockeras inte.
+1. Riktiga Big Five-frågor: åtta frågetyper, fyra varianter, fem svar, texter om ungefär en mening per svar, begripliga för barn. Blockeras inte.
 2. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
 3. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
 4. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
