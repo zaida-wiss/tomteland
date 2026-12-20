@@ -1254,3 +1254,9 @@ Förutom att styra vem som utför en tävling kan en **fördel** vara att **slip
 - Hänger ihop med friköpet (200 % av priset) som redan är beslutat för den som pekats ut: att slippa är då samma sak sett som en fördel som säljs.
 - Att avgöra innan beslut: om "slippa" är samma sak som friköpet eller en egen sak man kan köpa i förväg (innan man pekats ut), vad den kostar, om den säljs på auktion eller till fast pris, och vem som gör uppgiften i stället (testet och sedan slumpen, enligt ordningen ovan).
 - Gäller som förslag tills ägaren avgör fördelarna.
+
+## 2026-12-20 – Fördelar säljs på sluten auktion, alla bjuder samtidigt (godkänt av ägaren, avgör förslaget om auktion; ersätter fast pris)
+Fördelarna (att välja vem som utför en tävling, och att slippa något i en utmaning) säljs genom **slutanbudgivning där alla bjuder samtidigt**. Ingen ser de andras bud innan alla har bjudit. Den som bjuder högst får fördelen. Det ersätter tanken på ett fast pris för att köpa en nackdel.
+- Samma mekanism som "alla placeras samtidigt": ingen kan kopiera någon annan.
+- Beslutet om att den utpekade måste göra charaden (med friköp för 200 %) står kvar. Friköpets pris räknas nu på det vinnande budet i stället för ett fast pris (tolkning, att bekräfta).
+- Öppet: vinnaren betalar sitt eget bud eller näst högsta; vad som gäller vid lika bud (förslag: slump); lägsta bud; om alla bjuder efter varje fråga och i så fall på vad; om fördelen "slippa" också säljs på auktion eller bara som friköp; vad som händer när ingen bjuder (testet och sedan slumpen); och att man bara kan bjuda med pengar man har.
