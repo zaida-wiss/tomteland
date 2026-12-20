@@ -14,8 +14,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar'>('anteckningar')
   const [text, setText] = useState(() => bok.las())
   const [niva, setNiva] = useState(() => bedomning.las(names.length))
-  // Ett tryck på den valda graden tar bort markeringen igen.
-  const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, niva[plats] === grad ? null : grad); setNiva(bedomning.las(names.length)) }
+  const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, grad); setNiva(bedomning.las(names.length)) }
   return (
     <div className="spelbok">
       <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>

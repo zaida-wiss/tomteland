@@ -34,7 +34,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
 })
 
 // Misstankar i spelboken: strykning och tre nivåer, privata och bara i telefonen.
-test('misstankar sparas i telefonen, börjar neutrala och skickas aldrig till servern', async ({ browser, page: tv }) => {
+test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till servern', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -55,8 +55,8 @@ test('misstankar sparas i telefonen, börjar neutrala och skickas aldrig till se
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   const rader = phones[0].getByRole('group')
   await expect(rader).toHaveCount(2)
-  // Alla börjar omarkerade.
-  await expect(phones[0].getByRole('button', { pressed: true })).toHaveCount(0)
+  // Alla börjar på grad 3.
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
   const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
   const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
   expect(namn).toEqual(alfabetiskt)
@@ -76,12 +76,12 @@ test('misstankar sparas i telefonen, börjar neutrala och skickas aldrig till se
   await expect(rader.first()).toHaveAttribute('aria-label', sist)
   await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5' })).toHaveAttribute('aria-pressed', 'true')
   await expect(rader.last()).toHaveAttribute('data-fri', 'true')
-  // Ett tryck på den valda graden tar bort markeringen igen.
-  await rader.first().getByRole('button', { name: 'Misstankegrad 5' }).click()
+  // Tillbaka på grad 3 går att välja igen.
+  await rader.first().getByRole('button', { name: 'Misstankegrad 3' }).click()
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
   // Den andra telefonen ser inget.
   await phones[1].getByRole('button', { name: /Spelbok/ }).click()
   await phones[1].getByRole('tab', { name: /Misstankar/ }).click()
-  await expect(phones[1].getByRole('button', { pressed: true })).toHaveCount(0)
+  await expect(phones[1].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
   for (const phone of phones) await phone.close()
 })
