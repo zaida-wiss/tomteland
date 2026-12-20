@@ -1457,3 +1457,10 @@ Gränsen för hur en egenskap får dela en kategori vidgas till ungefär **33–
 - **Åtta föremål:** 3 mot 5 och 4 mot 4 går; 2 mot 6 (25/75 %) ryms inte.
 - **Tio platser:** 4 mot 6 och 5 mot 5 går; 3 mot 7 (30/70 %) ryms inte.
 - Öppet: antalet platser per mysterium. Ägaren sa "10 stycken", men om det är tio i uppsättningen eller tio som varje mysterium använder är inte bekräftat (se frågan om platser ovan).
+
+## 2026-12-20 – Ett spel på varje plats, ledtrådar i anslutning till spelet (godkänt av ägaren; kräver att tidigare rundbeslut ses över)
+Eftersom det finns **10 platser** blir det **10 spelomgångar** före finalen, där man gissar. **På varje plats sker ett spel**, och **ledtrådar kommer i anslutning till spelet**, alltså före eller efter men **inte under** spelet.
+- Ett minispel per plats, tio totalt. "Första spelomgången" (där auktionen hålls efteråt) är då spelet på första platsen.
+- Ledtrådar delas ut runt varje spel, aldrig mitt i det, så att spelet inte avbryts.
+- Krockar som måste lösas innan bygge (inte avgjorda): (1) tidigare beslut om **fem huvudrundor** och att finalen kommer efter femte; (2) att **den första gissningen låses upp efter tredje huvudrundan**; (3) att **platserna är ett urval** (alla tio används nu); (4) målet på cirka 10 % träffchans, som räknades efter tredje rundan; (5) att pott och tomtepengar delas ut per minispel, vilket nu sker tio gånger; (6) hur lång spelkvällen blir.
+- Öppet: om de tio spelomgångarna ersätter de fem huvudrundorna (en huvudrunda per plats), vilken omgång den tidiga gissningen låses upp efter (förslag: efter sjätte, så att proportionen är densamma som efter tredje av fem), och i vilken ordning platserna besöks (fast eller slump).
