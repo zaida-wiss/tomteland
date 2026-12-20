@@ -1485,3 +1485,10 @@ Det blir **10 minispel**, ett per plats. **Ett minispel är en spelrunda**, äve
 - **Exakt en lösning ska återstå efter det tionde minispelet.**
 - Besluten som nämner tredje och femte huvudrundan gäller nu sjätte och tionde minispelet. Målet på cirka 10 % träffchans räknas efter sjätte.
 - Öppet: att tio olika minispel finns (i dag bara några få), i vilken ordning platserna och spelen kommer (fast eller slump), hur lång kvällen blir, och att kod och spec som utgår från fem rundor (`server/src/story-blocks.ts` har ledtrådsrundor 1–5, `web/src/scenes.ts` har fem miljöer) ska ändras i eget ärende med TDD.
+
+## 2026-12-20 – Första minispelet är Would you rather (godkänt av ägaren, preciserar posterna om Would you rather och auktionen)
+Det **första av de tio minispelen är "Would you rather"**, på första platsen. Det ersätter tidigare formulering att det spelas "före spelet" eller "i början".
+- Auktionen på fördelar hålls efter första minispelet, alltså **efter "Would you rather"**.
+- Tomtepengar från "Would you rather" kommer från rätta gissningar per fråga (beslutet om tomtepengar för rätt gissning). Det är därmed det **tidiga spelet som ger de snabba pengarna** som auktionen kräver.
+- Svaren används fortfarande till lagblandning och rollfördelning (besluten ovan), vilket nu sker redan efter första minispelet och gäller de nio följande.
+- Öppet: att pengarna från "Would you rather" räcker till auktionen. Beloppet per rätt gissning är inte bestämt, och med gissning på bara en slumpad nisse per fråga och till exempel åtta frågor blir summan liten om beloppet är lågt. Antalet frågor i testet är inte heller bestämt. Beloppet och antalet frågor måste väljas så att en typisk spelare har råd att bjuda.
