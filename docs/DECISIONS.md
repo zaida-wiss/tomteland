@@ -1215,3 +1215,8 @@ Ordningen för vem som gör charaden:
 2. **Har ingen köpt det** avgör "Would you rather"-svaren: den som motsätter sig minst får uppgiften.
 3. **Vill ingen, alla motsätter sig, eller alla står på samma nivå** slumpar spelet (stämmer med beslutet "när ingen i laget är okej med en uppgift").
 - **Bekräftat av ägaren:** den som pekas ut genom ett köp **måste** göra charaden och kan inte avstå. Det ersätter förslaget i posten "nackdelen är att styra vem som gör charaden" att den skulle kunna avstås, och undantar köpet från regeln att ingen ska tvingas framträda mot sin vilja.
+
+## 2026-12-20 – Den utpekade kan köpa sig fri med tomtepengar (godkänt av ägaren, preciserar posten ovan)
+Den som pekas ut att göra charaden genom ett köp måste göra den, **om hen inte avstår genom att betala tomtepengar**. Att avstå kostar alltså tomtepengar.
+- Ersätter "kan inte avstå" i posten ovan: det är inte gratis att slippa, men det går.
+- Öppet: vad det kostar att köpa sig fri (förslag: minst lika mycket som köparen betalade, annars lönar sig inte köpet), vem som gör charaden i stället (förslag: ordningen testet, sedan slumpen), om köparen får tillbaka sina tomtepengar, och om det går att köpa sig fri utan att ha tomtepengar (förslag: nej).
