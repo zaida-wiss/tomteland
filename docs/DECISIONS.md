@@ -968,3 +968,7 @@ Agenternas sessioner kan inte radera grenar (proxyn nekar). Därför finns arbet
 
 ## 2026-12-20 – Startsaldot är noll tomtepengar (godkänt av ägaren, grillrunda tomtepengar)
 Varje spelare börjar med 0 tomtepengar. Allt tjänas i minispel (pott 50 per spelare, 40/30/20/10 %). Gissningsavgiften är oförändrat 20. Att Julcharader i dag bara ger 1 tomtepeng (`server/src/charades.ts`) stämmer inte med beslutet om potten och rättas i #17.
+
+## 2026-12-20 – När potten delas ut: efter minirunda när minispelet bestämmer värdet (godkänt av ägaren, grillrunda tomtepengar)
+Delas ett minispel i minirundor (till exempel Julcharader, en tur per spelare) och minispelet bestämmer i förväg vad varje minirunda ger, delas den rundans pott ut direkt efter minirundan. Vet man inte värdet förrän minispelet är slut, delas potten ut först då. Varje minispel anger själv vilket som gäller.
+- Öppet: om varje minirunda får en egen full pott på 50 per spelare, eller om minispelets pott på 50 per spelare delas upp på minirundorna.
