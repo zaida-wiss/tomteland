@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+
+const players = ['a', 'b', 'c']
+
+function run(game: Game, ...commands: Command[]) {
+  for (const command of commands) {
+    const next = play(game, command)
+    expect(next, JSON.stringify(command)).toBeDefined()
+    game = next!
+  }
+  return game
+}
+
+// Spelar igenom rundorna utan minispel tills spelet står i den angivna fasen.
+function reach(phase: Game['phase'], coins = 50): Game {
+  let game = run(newGame(), { type: 'start', players })
+  while (game.phase !== phase) {
+    game = run(game, ...players.map(player => ({ type: 'done', player }) as Command), { type: 'next', player: 'a' })
+  }
+  return { ...game, coins: Object.fromEntries(players.map(p => [p, coins])) }
+}
+
+describe('tidig gissning', () => {
+  it('en felaktig gissning efter runda 3 kostar 20 tomtepengar och ger antal rätt', () => {
+    const game = reach('round-4')
+    const { culprit } = game.mystery!.solution
+    // Rätt skyldig, övriga tre delar fel: exakt en av fyra är rätt.
+    const guessed = run(game, { type: 'guess', player: 'a', culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    expect(guessed.coins).toEqual({ a: 30, b: 50, c: 50 })
+    expect(guessed.guesses).toEqual([{ player: 'a', correct: 1 }])
+  })
+
+  it.each(['intro', 'round-1', 'round-2', 'round-3'] as const)('är låst i %s', phase => {
+    const game = reach(phase)
+    expect(play(game, { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })).toBeUndefined()
+  })
+
+  it('kräver minst 20 tomtepengar: 19 avvisas, 20 räcker och lämnar 0', () => {
+    const guess = { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' } as const
+    expect(play(reach('round-4', 19), guess)).toBeUndefined()
+    expect(play({ ...reach('round-4'), coins: undefined }, guess)).toBeUndefined()
+    expect(run(reach('round-4', 20), guess).coins?.a).toBe(0)
+  })
+
+  it('ger ett tidigt försök per spelare; en annan spelare kan fortfarande gissa', () => {
+    const guess = (player: string) => ({ type: 'guess', player, culprit: 'a', item: 'x', place: 'x', motive: 'x' }) as const
+    const once = run(reach('round-4'), guess('a'))
+    expect(play(once, guess('a'))).toBeUndefined()
+    const both = run(once, guess('b'))
+    expect(both.guesses?.map(g => g.player)).toEqual(['a', 'b'])
+    expect(both.coins).toEqual({ a: 30, b: 30, c: 50 })
+  })
+})
+
+describe('gissningsvyn', () => {
+  it('visas först när gissning är öppen, med kostnad, om spelaren kan gissa och försök kvar', () => {
+    expect(view(reach('round-3'), 'a').guess).toBeUndefined()
+    expect(view(reach('round-4'), 'a').guess).toMatchObject({ cost: 20, canGuess: true, attemptsLeft: 1 })
+    expect(view(reach('round-4', 19), 'a').guess).toMatchObject({ canGuess: false, attemptsLeft: 1 })
+    const guessed = run(reach('round-4'), { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })
+    expect(view(guessed, 'a').guess).toMatchObject({ canGuess: false, attemptsLeft: 0 })
+    expect(view(guessed, 'b').guess).toMatchObject({ canGuess: true, attemptsLeft: 1 })
+  })
+})

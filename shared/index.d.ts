@@ -35,6 +35,8 @@ export interface GameView {
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
+  guess?: { cost: number, canGuess: boolean, attemptsLeft: number }
   phase: Phase
   paused: boolean
   players: number
