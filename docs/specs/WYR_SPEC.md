@@ -17,7 +17,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 9. **Frågebank om 32 frågor:** åtta frågetyper (grupper) med **fyra varianter** var; **en variant per grupp dras** per spel, alltså åtta frågor. Varje frågetyp mäter en viss sak. (Ersätter 10 grupper och 40 frågor i frågebanksförslaget, som gällde en fråga per plats.)
 10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
 11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Symbolerna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 160 bilder för 32 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
 13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Byggt (PR #157)
@@ -42,7 +42,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 
 ## Förslag till vertikala ärenden (ej skapade)
 1. Riktiga Big Five-frågor: 32 frågor (åtta frågetyper, fyra varianter), fem svar, texter om ungefär en mening per svar, begripliga för barn. Blockeras inte. Dragning av en variant per grupp hör hit.
-2. Symboler som bildstöd för varje svar, valda i designarbetet. Blockeras av #1:s texter.
+2. Genererade bilder som bildstöd för varje svar, valda i designarbetet. Blockeras av #1:s texter.
 3. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
 4. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
 5. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
