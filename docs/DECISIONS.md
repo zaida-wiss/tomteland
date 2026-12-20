@@ -1129,3 +1129,7 @@ Svaren i "Would you rather" före spelet styr vem som får vilka uppgifter, för
 - Gruppens samlade svar visas i procent, och ingen får veta vem som svarat vad.
 - Detta begränsar posten om jämn aktivitet: aktiviteten ska vara ungefär jämn över hela spelet så långt svaren tillåter.
 - Öppet: vad som gäller när ingen i laget är okej med en uppgift (förslag: den som minst motsätter sig tar den, eller så väljs en uppgift som passar laget), hur "mer okej" avgörs av svaren, och hur procenten visas med få spelare (två spelare ger 0, 50 eller 100 % och avslöjar svar; förslag: visa procent först från fyra spelare).
+
+## 2026-12-20 – Den som inte är med bidrar inte heller till potten (godkänt av ägaren, avgör öppen punkt i posten ovan)
+En spelare som inte är med i ett minispel och inte är tillgänglig bidrar inte med sina 50 tomtepengar till potten, och får ingenting av den. Potten är 50 tomtepengar per spelare som deltar. Därmed finns ingen andel att fördela om för den som står över.
+- Öppet: gränsdragningen för den som kopplar från mitt i ett minispel efter att ha räknats vid start (i lagspel räknas hen kvar enligt tidigare beslut; i minispel i turordning får hen ingen tur och ingenting).
