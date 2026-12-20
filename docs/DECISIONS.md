@@ -1277,3 +1277,9 @@ Reglerna för **när** man får gissa är **oförändrade** (första försöket 
 - Gäller kod, texter och design som nämner avgiften: mobilens bekräftelse ("Gissa för 20 tomtepengar?"), spelarkortets gissningssymbol (0–2) och saldokravet för att få gissa. Koden är inte ändrad; det görs i ett eget ärende med TDD.
 - Tolkning att bekräfta: att det andra försöket är finalens förseglade slutgissning (gratis, hemlig), och att andra försöket alltså inte längre låses upp efter nästa huvudrunda.
 - Öppet: vad som händer med en spelare som gissat fel i första försöket och därför bara har finalgissningen kvar (stämmer med att finalgissning är samtidig och förseglad), och att "tredje delen" ska vara samma som tredje huvudrundan.
+
+## 2026-12-20 – De köpta fördelarna används också till sabotage (godkänt av ägaren, preciserar auktionsposterna)
+De fördelar som säljs på auktion används **också till att sabotera** andra spelare, utöver att styra vem som utför en tävling och att slippa en utmaning. Sabotage finns redan som beslut (tomtegröt och snöstorm; köparen väljer motspelare, den drabbade får veta vem; sabotage påverkar bara minispel, aldrig bevis eller lösning).
+- Det betyder att tomtepengar går till fördelar och sabotage, och att dessa köps i blindo genom den slutna auktionen efter första minispelet, utan att man vet vilka tävlingar som kommer.
+- Tolkning att bekräfta: att befintligt sabotage (tomtegröt, snöstorm) nu också säljs via auktionen i stället för att köpas direkt, med regeln att den drabbade får veta vem som köpte.
+- Öppet: om utmaningsstyrning (som är ett tvång) också gäller som sabotage och därför följer samma begränsningar (bara minispel, aldrig bevis eller lösning), och om "Rån" (att stjäla tomtepengar) är ett sabotage.
