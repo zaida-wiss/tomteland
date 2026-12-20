@@ -1047,3 +1047,12 @@ Följderna avgörs en i taget i grillrundan om tomtepengar och design, och tills
 ## 2026-12-20 – Alla får något vid 5–30 spelare (godkänt av ägaren: principen; formeln är förslag)
 **Beslutat:** vid 5–30 spelare ska alla spelare få en del av potten i ett minispel (inte bara de bästa).
 **Förslag, inte beslut:** linjär nedtrappning efter placering. Plats 1 får N delar, plats 2 får N−1, och så vidare till plats N som får 1 del; potten är 50 tomtepengar per spelare, andelarna avrundas nedåt. Fördelningen för 2–4 spelare ändras inte. Exempel: 10 spelare, pott 500 ger 90, 81, 72, 63, 54, 45, 36, 27, 18, 9; 30 spelare, pott 1500 ger 96 till plats 1 och 3 till plats 30. Väntar på ägarens ja till formeln.
+
+## 2026-12-20 – Pottfördelning vid 5–30 spelare: vinnaren får 50 % (godkänt av ägaren; ersätter förslaget ovan om ren linjär trappa)
+Vid 5–30 spelare gäller i ett minispel som spelas var och en för sig:
+- Plats 1 får **50 %** av potten (50 tomtepengar per spelare).
+- De övriga 50 % delas på platserna 2 till N i en linjär trappa: plats 2 får N−1 delar, plats 3 får N−2 delar, och så vidare ner till 1 del för plats N. Alla får något.
+- Andelarna avrundas nedåt till hela tomtepengar. Delad placering delar lika på de upptagna placeringarnas andelar, som tidigare beslutat.
+- Exempel: 10 spelare, pott 500: 250, 50, 44, 38, 33, 27, 22, 16, 11, 5. 30 spelare, pott 1500: 750, 50, 48, 46 … 3, 1.
+- Fördelningen för 2–4 spelare (60/40, 50/30/20, 40/30/20/10 %) ändras inte. Lagspel följer posten om lagspel.
+- Öppet: fördelningen för precis fem spelare är den formeln ger (125, 50, 37, 25, 12); om ägaren vill ha en jämnare övergång mellan 4 och 5 spelare (vinnare 40 % vid fyra, 50 % vid fem) avgörs senare.
