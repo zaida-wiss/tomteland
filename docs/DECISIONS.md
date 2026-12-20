@@ -1687,3 +1687,7 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 
 ## 2026-12-20 – Sorteringskampen (godkänt)
 Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt plats på allt innehåll, ett föremål åt gången, en hand per förflyttning; handbyte mellan förflyttningar är tillåtet. Snabbast korrekt genomförda byte vinner. Alla samtidigt som standard, alternativt enskilt eller gruppvis, valt före start. Tydliga TV-instruktioner med uppläsning. Se [individuell spec](specs/SORTERINGSKAMPEN_SPEC.md) och [samlad spec](specs/MINIGAMES_SPEC.md).
+
+## 2026-12-20 – Individuellt stopp och omstart i Sorteringskampen (godkänt)
+Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte.
+Endast deltagaren själv via sin mobil och spelledaren via TV får stoppa deltagarens tid.
