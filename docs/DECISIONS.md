@@ -1512,3 +1512,8 @@ Ordningen på de tio platserna och minispelen **slumpas i varje spel**. **Först
 - Kravet på rättvis ledtrådsprogression kvarstår: Validatorn ska kontrollera att ledtrådarna efter slumpad ordning fortfarande leder till exakt en lösning efter tionde minispelet, och att målet på cirka 10 % träffchans gäller efter sjätte, oavsett ordning.
 - Ledtrådar hör till platsen och spelet, så ordningen avgör när varje ledtråd kommer. Kontrollera att ingen ordning gör lösningen tydlig före sjätte minispelet.
 - Öppet: hur ledtrådar fördelas på platser så att varje slumpad ordning är rättvis (förslag: varje plats har en ledtrådsuppsättning, och Validatorn kontrollerar de tio platsernas alla möjliga ordningar eller ett stickprov), och att tio olika minispel finns att para ihop med platserna (slumpas också, eller fast per plats).
+
+## 2026-12-20 – Minispelen slumpas till platserna (godkänt av ägaren, avgör parningen av spel och plats)
+Minispelen **slumpas till platserna** (efter "Would you rather" på första platsen). Samma plats kan alltså få olika minispel i olika spel. Detta stämmer med ägarens önskan om fler olika spelomgångar som slumpas fram.
+- Minispelen får inte vara knutna till en plats i berättelsen; de måste fungera på vilken plats som helst (bakgrunden byts, regler och poäng är desamma).
+- Öppet: om samma minispel får förekomma flera gånger i ett spel eller om de nio följande ska vara olika (förslag: olika), hur många olika minispel som behöver finnas (minst nio vid olika spel, i dag några få), och om vissa minispel utesluts på vissa platser (till exempel ett glidspel utan is).
