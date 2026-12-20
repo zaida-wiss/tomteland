@@ -1079,3 +1079,9 @@ Spelarrutnätet på TV:n är en poängställning där spelaren med mest tomtepen
 ## 2026-12-20 – Gissningsstatus syns för alla (godkänt av ägaren)
 I poängställningen på TV:n ska alla kunna se om en spelare har gissat och hur många gissningar hen har kvar (0–2). Det påverkar vilka som köper fördelar. Det som visas är bara status och antal, aldrig vad någon gissat; antal rätta delar vid fel är offentligt som tidigare beslutat. Designspecen är uppdaterad.
 - Öppet: hur det ritas (symbol per gissning, till exempel en eller två markeringar, och hur det samspelar med de små porträtten vid 30 spelare), och om saldot visas som siffra (fråga 15).
+
+## 2026-12-20 – Spelarkortets utseende och att saldot syns för alla (godkänt av ägaren, avgör fråga 15)
+- **Saldot syns för alla** som mynt med siffra i poängställningen (alternativ B i fråga 15), tillsammans med placeringsnummer och gissningsstatus.
+- **Stående kort** i stället för liggande: rad 1 större profilbild så att man ser vilken nisse det är; rad 2 anslutningsprick (grön/röd, "tillgänglighetsprick") före namnet; rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar. Gäller spelarpanelen under pågående spel. Designspecen är uppdaterad.
+- Tolkning att bekräfta: "på rad 3" avser kortets tredje rad (tomtepengar och gissningar). Prickens betydelse är anslutning (grön/röd) enligt designspecen.
+- Öppet: kortens storlek vid 30 spelare (rutnätets rader och läsbarhet på avstånd), och hur gissningar kvar ritas (symbol per försök).
