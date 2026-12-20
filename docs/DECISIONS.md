@@ -1721,3 +1721,7 @@ Den fullständiga platsuppsättningen är: byn, gamla biblioteket, skogsstigen, 
 
 ## 2026-12-20 – Torget i byn är fast startplats (godkänt)
 Torget i byn är den fasta första platsen, där deltagarna samlas och introduceras till mysteriet och spelar Would you rather enligt tidigare beslut. Torget ingår i byn och är inte en elfte plats. De övriga nio platserna besöks i slumpad ordning.
+
+
+## 2026-12-20 – Final på torget (godkänt)
+Efter det tionde minispelet återvänder deltagarna till torget i byn för den slutliga anklagelsen och avslöjandet av mysteriet. Finalen är inte en extra minispelsrunda eller en elfte plats.
