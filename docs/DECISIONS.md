@@ -1303,3 +1303,9 @@ Man ska **inte** kunna gissa rätt genom att följa ledtrådarna fram till den t
 - Detta är ett mål för Mystery Creator och Validator: efter tredje huvudrundan ska ledtrådarna lämna så många kvarvarande möjliga lösningar att en välgrundad gissning träffar ungefär var tionde gång (i snitt omkring 10 kombinationer kvar).
 - Det preciserar och ersätter tolkningen "minst 1 på 16" i posten ovan: det var en chans på måfå; 10 % gäller en gissning med ledtrådarna i hand. Antalet alternativ per kategori får vara olika, så länge målet nås.
 - Öppet: hur 10 % mäts (till exempel genom att Validatorn räknar kvarvarande kombinationer efter tredje rundan, där 10 kvar motsvarar 10 %), och hur stor avvikelse som är tillåten.
+
+## 2026-12-20 – Förslag: gissningen ger en fördel, man får utesluta saker (ägarens idé, grillas)
+Idé från ägaren: den tidiga gissningen kan ge spelaren en **fördel i form av att hen får utesluta saker**, till exempel några alternativ som inte stämmer. Det gör gissningen mer värd att chansa på än att vänta, även om träffchansen bara är cirka 10 %.
+- Hänger ihop med att den tidiga gissningen är gratis och en riktig chansning (posterna ovan).
+- Att avgöra innan beslut: vad som utesluts (hela gissningen är fel, eller feedback per kategori, vilket skulle avslöja hur nära man var), om det bara gäller den som gissar fel eller också den som gissar rätt (som vinner direkt), om det utesluts privat på den egna mobilen, och hur det samspelar med att finalgissningar är förseglade och utan återkoppling.
+- Risk: för mycket återkoppling gör den tidiga gissningen till ett sätt att lista ut lösningen och bryter målet om en chansning på cirka 10 %.
