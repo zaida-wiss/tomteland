@@ -1527,3 +1527,8 @@ Samma minispel förekommer **högst en gång** i ett spel: "Would you rather" p�
 - **Plats** är var man är (en av de tio platserna, till exempel skogsstigen). **Spel (minispel)** är det man spelar där. **Man spelar ett spel på varje plats.** Platsen och spelet hålls isär: platsens ordning och spelets val slumpas var för sig (beslut ovan), och ledtrådarna hör till platsen och spelet i anslutning till varandra.
 - **Would you rather, 50 tomtepengar:** beloppet delas ut **oavsett åt vilket håll träffen går**: både när någon annan satte dig i rätt ruta, och när du gissade någon annan i rätt ruta. Båda parter får 50 var (stämmer med beslutet ovan).
 - Glossariet: **Minispel** beskrivs som "avgränsad utmaning inom en huvudrunda", men huvudrundorna ersätts av tio minispel, ett per plats. Glossariet bör uppdateras i samma ärende som koden.
+
+## 2026-12-20 – Fingerstyrning utan reglage (ägarens krav, sagt i samtalet)
+All styrning som går att göra med fingrar på skärmen ska göras med gester direkt på skärmen, inte med reglage: zooma, flytta, vrida och placera (dra och släppa). Exempel från ägaren: bilden/fotot i starten, där spelaren flyttar, zoomar och vrider med fingrarna. Gester får inte vara enda sättet; ett tillgängligt alternativ ska finnas (stämmer med kraven i `docs/design/DESIGN_SYSTEM.md`).
+- Tillhör designspecen och ska föras in i `docs/design/DESIGN_SYSTEM.md` i eget ärende.
+- Öppet: exakta gester per vy och alternativet för den som inte kan dra.
