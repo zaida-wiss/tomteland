@@ -13,7 +13,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
 6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. En symbol per svar.
-8. **Uppläsning:** en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
+8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Fyra varianter per frågetyp**, en slumpas fram. Varje frågetyp mäter en viss sak.
 10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
 11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
@@ -33,7 +33,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 
 ## Öppet (måste avgöras)
 - Vad den sjätte rutan gör: dras nissen dit eller därifrån, ersätter det tryckknapparna? (Tidigare beslut: tryckknappar tills ägaren väljer annat.)
-- Uppläsning: inspelade klipp eller talsyntes och röst. **Förslag, inte bekräftat:** uppläsningen sker **på varje telefon**, i den telefonens egen ordning på skärmen (vänster till höger, neråt), eftersom rutorna slumpas per telefon och TV:n därför inte kan läsa upp en gemensam ordning. TV:n kan läsa frågan, inte alternativen.
+- Uppläsning: vems röst och hur klippen spelas in (240 korta klipp i förslaget: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
 - Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
