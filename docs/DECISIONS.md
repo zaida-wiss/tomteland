@@ -1688,4 +1688,4 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen nisse och därefter kompisens. Bild över text utan vita kanter. Leonardo använder stilprompt tillsammans med Dynamic eller Creative. Se WYR_SPEC.md och DESIGN_SYSTEM.md.
 
 ## Fast mobilvy
-Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
