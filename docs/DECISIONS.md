@@ -1376,3 +1376,8 @@ Utkast till motiv i barnläget, som ännu inte är fullt bekräftat av ägaren:
 - Syftet är att spelet ska kunna spelas många gånger utan att bli likadant varje gång.
 - Tolkning att bekräfta: att även föremål och platser är samma fasta uppsättning i alla mysterier (ägaren nämnde motiv), så att det är kombinationen och spelarnas val som skiljer spelomgångarna åt.
 - Öppet: vilka spelarval som styr berättelsen och hur, och hur "olika scenarier" ska ritas i Mystery Creator; ersätter inte regeln att lösningen låses vid spelstart och aldrig ändras av spelet.
+
+## 2026-12-20 – Barnlägets sex motiv (godkänt av ägaren, avgör öppen punkt i utkastet)
+"Nyfikenhet" tas bort, eftersom den går att räkna som misstag. Barnlägets motiv är därmed **sex**: **misstag, bus, avund, att vilja ha uppmärksamhet, rädsla för att åka dit och att vilja vara först**. De är samma i alla mysterier (beslutet ovan).
+- Egenskapskravet (40–60 %, hälften har varje egenskap) kontrolleras när egenskaperna för motiven är definierade.
+- Öppet: vuxenlägets sex motiv, och egenskaperna per motiv.
