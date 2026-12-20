@@ -1703,3 +1703,6 @@ Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och bar
 
 ## 2026-12-20 – Sorteringskampen: tio minuter och utebliven belöning (godkänt)
 Ersätter tidigare femminutersgräns för Sorteringskampen. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt; uppdrag som inte slutförts markeras som ej slutförda och deltagaren får 0 tomtepengar. Hantering av eventuell återstående pott och exakt presentation/placering är öppna. Övriga minispels tidsgränser ändras inte.
+
+## 2026-12-20 – Omfördelning av Sorteringskampens prispott (godkänt)
+Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget är hanteringen av potten ännu inte beslutad.
