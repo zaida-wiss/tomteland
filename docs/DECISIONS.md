@@ -1190,3 +1190,8 @@ Den grå nissemallen behövs inte. Varje spelare placerar i stället **sin egen 
 - Svaren är hemliga tills avslöjandet (beslutet "alla nissar placeras samtidigt"). Vid avslöjandet visas nissarna i sina rutor, så vem som valde vad syns då, vilket återställer posten "man ser vems nisse som valde vad" men först efter att alla har placerat och gissat.
 - Tomtepengar för rätt gissning per fråga gäller fortfarande.
 - Öppet: om själva gissningarna också visas vid avslöjandet (vem gissade vad om vem) eller bara vilka som hade rätt, och de öppna punkterna om belopp och få spelare i posterna ovan. Frågan om anonymitet med få spelare faller bort, eftersom svaren nu avslöjas för alla.
+
+## 2026-12-20 – Would you rather: avslöjandet visar träffarna och poängen, sedan nästa fråga (godkänt av ägaren, preciserar posten ovan)
+Efter att alla har placerat sig och gissat, och alla har sett var alla ställde sig, visas **träffarna**: de spelare vars nisse hamnade i samma ruta som den som gissade på dem placerade den. Då syns också vilka som får **tomtepengar** för rätt gissning. Därefter tas **nästa fråga**, och så fortsätter det fråga för fråga.
+- Det är den som gissade rätt som får tomtepengarna (beslutet om tomtepengar per fråga gäller).
+- Öppet: om man ser alla gissningar eller bara träffarna (förslag: bara träffarna), om den som blev rätt gissad också får något, hur många frågor testet har, och beloppet per rätt gissning.
