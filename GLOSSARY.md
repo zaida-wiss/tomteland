@@ -48,3 +48,5 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Frostat glas | Panelmaterial: mörkt, halvgenomskinligt, med suddad bakgrund och tunn ljus kant. Används för alla paneler och skyltar på TV och mobil. |
 | Nissekompis | Den andra spelaren vars svar du gissar i den aktuella frågan i Would you rather. |
 | Startplats i Would you rather | Den svarta sjätte rutan där båda nissarna börjar varje fråga. Räknas aldrig som ett svar. |
+| Spelarens riktiga namn | Namnet spelaren själv skriver och som visas först i presentationen. |
+| Nissenamn | Nissens unika namn i rummet, valt eller slumpat ur spelets lista. Visas inom citattecken i presentationen. |
