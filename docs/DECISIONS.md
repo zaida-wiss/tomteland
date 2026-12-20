@@ -1710,3 +1710,6 @@ Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas 
 ## 2026-12-20 – Sorteringskampen: två samtidiga bollar (godkänt)
 Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
 Ersätter tidigare regel om ett föremål åt gången och förbud mot samtidiga förflyttningar.
+
+## 2026-12-20 – Presentationsmusik för tvåminutersspelet (godkänt)
+Stilla natt används som presentationsmusik när tävlingen presenteras. Inspelningen ska vara egen eller ha en licens som tillåter användning och distribution enligt befintlig ljudspec. Exakt inspelning och tidpunkt för uttoning är öppna; uttoning före nedräkningen föreslås för att inte ge en tidsledtråd.
