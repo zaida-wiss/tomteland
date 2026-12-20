@@ -1346,3 +1346,10 @@ En egenskapsledtråd (till exempel "hårt", "mjukt", "kantigt") ska **passa in p
 - Exempel (förslag): föremål hårt, mjukt, kantigt; plats inomhus eller utomhus, varmt eller kallt; motiv snällt eller självisk, planerat eller spontant; skyldig egenskaper som alibi (se alibibeslutet).
 - Egenskaperna kan överlappa (ett föremål kan vara både hårt och kantigt).
 - Öppet: vilka egenskaper som finns per kategori, hur många alternativ som minst får dela en egenskap (förslag: minst två och högst hälften av kategorin), och att Validatorn kontrollerar detta. Egenskapsledtrådarna är fortfarande ett förslag; kravet på innehållets struktur är det som gäller om de används.
+
+## 2026-12-20 – Varje egenskap delar kategorin ungefär på mitten (godkänt av ägaren, avgör öppen punkt i posten ovan)
+Varje egenskap ska ha **likheter för hälften** av alternativen i kategorin och **olikheter för den andra hälften**: den delar alltså kategorin **ungefär mitt itu**. Med sex alternativ har en egenskap tre som har den och tre som inte har den.
+- Det ersätter mitt förslag "minst två och högst hälften". Nu gäller ungefär hälften.
+- Varje alternativ ska få egenskaper så att man kan hitta likheter inom en halva och skillnader mot den andra halvan.
+- Varje ledtråd om en egenskap halverar ungefär de kvarvarande alternativen, vilket ger Validatorn ett enkelt sätt att räkna mot målet på cirka 10 %: två till tre egenskapsledtrådar i en kategori snäver in från 6 till cirka 1–2 alternativ, så antalet och tidpunkten för ledtrådarna måste vägas så att målet inte överskrids.
+- Öppet: hur "ungefär hälften" får avvika (med sex alternativ 2–4 eller bara 3), och hur många egenskaper per kategori som behövs för att ledtrådarna ska räcka till alla fem rundorna.
