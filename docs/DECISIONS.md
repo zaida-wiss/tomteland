@@ -1745,3 +1745,7 @@ Finalens röstfas avslutas automatiskt när samtliga deltagare skickat in sina s
 
 ## 2026-12-20 – Varierade mysteriescenarier
 Vid spelstart slumpas ett scenario ur en scenariobank och nissarna tilldelas olika bybor slumpmässigt. Varje scenario utgår från en negativ händelse i Tomteland, inte nödvändigtvis ett mord. Barnanpassade, icke-våldsamma mysterier är föreslagen inriktning. Scenariots sanning och ledtrådar måste vara konsekventa inom spelomgången. Exakta scenariomallar, rollkombinationer och motiv återstår att besluta.
+
+
+## 2026-12-20 – Barnversionens mysteriescenarier (godkänt)
+Barnversionen får inte innehålla mord eller personskador. Mysterierna ska istället handla om olycksamma, tokiga missöden och otur, där nissarnas olika känslor kan driva deras handlingar. Föreslagen pedagogisk princip: skilj känslor, avsikter och handlingars konsekvenser åt, utan att stämpla någon som ond. Föreslagen säker innehållsgräns är även att utesluta våld. Exakta scenarier och motiv återstår att fastställa.
