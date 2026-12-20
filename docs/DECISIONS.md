@@ -1585,3 +1585,10 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Tolkning, **inte bekräftad**: "miljö" betyder den plats eller det minispel som byts (tio platser). Då kommer samtalen en gång per plats.
 - Att avgöra: vad "miljö" exakt är, hur många som får uppdrag respektive rykte, om alla alltid får något, om olika spelare kan få motstridiga rykten, och att samtalen aldrig är en ledtråd eller påverkar mysteriets sanning.
 - Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Förslag, tillägg: samtalet är privat på den egna mobilen, med uppläsning i örat (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren: bara spelaren själv vet vad samtalet innehåller. Det står i **den egna telefonen**, med möjlighet till **uppläsning i örat** som i ett telefonsamtal, **precis som rösten vid charader**.
+- Gäller både uppdrag och rykten. Ingen annan ser eller hör innehållet; det följer beslutet att privat data bara går till rätt spelare och att man inte visar sin skärm.
+- Att avgöra: hur det samordnas med uppläsningen vid charader (samma röst och samma sätt att lyssna), text som alternativ för den som inte vill eller kan lyssna (tillgänglighet), och att uppläsning inte hörs av andra i rummet (hörlur, lågt ljud).
+- Tolkningen av "miljö" (ett samtal per plats) är fortfarande obekräftad.
+- Fortfarande förslag. Hör till ärende #155.
