@@ -6,7 +6,7 @@ Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/
 
 ## Session och flöde
 Välj spel på startsidan. Varje nytt spel får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Välj barnvänlig, traditionell eller busig jargong; barnvänligt enklare. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Lekfullt privat situationsquiz. Introduktion, tio platser med ett minispel var, final; ingen vald speltid. De tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Första platsen är fast och har minispelet Would you rather; övriga platsers ordning och minispel slumpas, alla tio minispel är olika. Gemensam julig upptakt; första minispelet introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid dess slut, och därefter hålls en sluten auktion på fördelar. Neutral berättarröst binder samman momenten. Motiven och gissningar öppnas efter sjätte minispelet. Efter tionde minispelet fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
- 
+
 ## Mysterium
 Slumpa huvudhändelse bland de fyra typerna i beslutsloggen; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; diskreta ledtrådar på TV och mobil, även före avslöjandet och i minispel. Efter sjätte minispelet ska en tidig gissning vara en chansning på cirka 10 %; ledtrådarna utan gissningsrespons får inte ge entydig lösning före tionde minispelet, oavsett slumpad ordning. Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
 
@@ -124,3 +124,17 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 - Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
 - I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
 - Varje nisse får en slumpad roll i tomtebyn före presentationen. Visa rollen tillsammans med båda namnen. Rollen ska vara avgörande för hur spelet utvecklas. Exakt hur rollen påverkar spelet återstår att besluta.
+
+## Roll, plats och samtal med bybor
+
+Tomtebyn ska ha 30 bybor med olika roller. Spelarna vet från början inte vem som är skyldig.
+
+Rollen ska ge spelarna en ledtråd om vilken plats nissen hör till. Platskopplingen säger i sig inget om var nissen var när händelsen inträffade.
+
+Förslag att pröva i samtalssystemet (#18) — spelaren använder kartan och kända relationer för att själv välja en bybo att ringa. En bybo som arbetar i närheten kan ha sett något. En nära bekant kan känna till nissens vanor. Hur valet görs och vilken information kontakterna ger återstår att besluta.
+
+## Vem kan vara skyldig?
+
+Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen kan vara ett mord eller något annat.
+
+Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier och hur de 30 nissarna förhåller sig till byborna återstår att precisera.

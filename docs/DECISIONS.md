@@ -1706,3 +1706,12 @@ Detta ersätter alla tidigare belopp på 50 i Would you rather. Spelaren får 10
 - Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
 - I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
 - Varje nisse får en slumpad roll i tomtebyn före presentationen. Visa rollen tillsammans med båda namnen. Rollen ska vara avgörande för hur spelet utvecklas. Exakt hur rollen påverkar spelet återstår att besluta.
+
+## Bybor i tomtebyn
+Tomtebyn ska ha 30 bybor med olika roller. Nissens roll ger en ledtråd om vilken plats nissen hör till.
+
+## Vem kan vara skyldig?
+
+Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen kan vara ett mord eller något annat.
+
+Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier och hur de 30 nissarna förhåller sig till byborna återstår att precisera.
