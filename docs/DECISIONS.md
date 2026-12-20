@@ -986,3 +986,7 @@ Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placerin
 - **Gemensam text:** all text som är lika för alla ska stå på TV:n och läsas upp. Minimalt med text och minimalt med saker som tar fokus på mobilen.
 - Gäller medan man ska titta på TV:n. Detta skärper Q6 (mobilens symbolknappar) för just de ögonblicken; designspecen är uppdaterad.
 - Öppet: om Pausa och Lämna ska nås även då, hur transkriptionen visas, och vilka privata ögonblick (egna ledtrådar, hemliga uppdrag) som får bryta tystnaden.
+
+## 2026-12-20 – Pausa och Lämna på den tomma mobilen (godkänt av ägaren, ersätter öppen punkt i posten ovan)
+Pausa och Lämna finns kvar även när mobilen är tom, men som pyttesmå symbolikoner. Före Lämna visas en bekräftelseruta med en kontrollfråga som spelaren måste godkänna. Designspecen är uppdaterad.
+- Öppet: om Pausa också ska ha en bekräftelseruta, och själva texten i kontrollfrågan.
