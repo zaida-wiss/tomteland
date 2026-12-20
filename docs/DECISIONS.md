@@ -1275,7 +1275,7 @@ Den som vinner en auktion på en fördel betalar **sitt eget bud**, alltså det 
 Reglerna för **när** man får gissa är **oförändrade** (första försöket låses upp efter tredje huvudrundan). Skillnaden är att **det kostar ingenting att gissa**. Spelaren har **två försök**, och **det sista låses upp i finalen**.
 - Det ersätter avgiften på 20 tomtepengar per tidig gissning ("Gissningsavgift, tidpunkt och saldo") och att första gissningen kostar alla tomtepengar. Tomtepengar används därmed bara till fördelar.
 - Gäller kod, texter och design som nämner avgiften: mobilens bekräftelse ("Gissa för 20 tomtepengar?"), spelarkortets gissningssymbol (0–2) och saldokravet för att få gissa. Koden är inte ändrad; det görs i ett eget ärende med TDD.
-- Tolkning att bekräfta: att det andra försöket är finalens förseglade slutgissning (gratis, hemlig), och att andra försöket alltså inte längre låses upp efter nästa huvudrunda.
+- **Bekräftat av ägaren:** det andra försöket är finalens förseglade slutgissning (gratis, hemlig). Spelaren har alltså **bara en gissning under spelets gång** (efter tredje huvudrundan), och den sista är i finalen. Andra försöket låses inte längre upp efter nästa huvudrunda.
 - Öppet: vad som händer med en spelare som gissat fel i första försöket och därför bara har finalgissningen kvar (stämmer med att finalgissning är samtidig och förseglad), och att "tredje delen" ska vara samma som tredje huvudrundan.
 
 ## 2026-12-20 – De köpta fördelarna används också till sabotage (godkänt av ägaren, preciserar auktionsposterna)
