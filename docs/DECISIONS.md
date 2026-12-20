@@ -1477,3 +1477,11 @@ Det blir **10 minispel**, ett per plats. **Ett minispel är en spelrunda**, äve
 - Detta ersätter tidigare beslut om fem huvudrundor och att finalen kommer efter den femte. De beslut som refererar till "tredje huvudrundan" (till exempel att den första gissningen låses upp) och "femte rundan" (till exempel att exakt en lösning ska återstå) måste räknas om till tio rundor.
 - Förslag, inte beslut: första gissningen låses upp efter sjätte minispelet (samma proportion som tredje av fem), och exakt en lösning återstår efter det tionde.
 - Öppet: att tio olika minispel finns (i dag finns bara några få, se `docs/specs/MINIGAMES_SPEC.md`), i vilken ordning platserna och spelen kommer, och hur lång spelkvällen blir med tio minispel.
+
+## 2026-12-20 – Tio minispel ersätter de fem huvudrundorna; gissning efter sjätte (godkänt av ägaren, bekräftar posten "Tio minispel, ett per plats")
+Ägaren svarade "ja, ja på alla" och bekräftade därmed:
+- De **tio minispelen ersätter de fem huvudrundorna**. Finalen kommer efter det tionde.
+- **Första gissningen låses upp efter sjätte minispelet** (samma proportion som tredje av fem).
+- **Exakt en lösning ska återstå efter det tionde minispelet.**
+- Besluten som nämner tredje och femte huvudrundan gäller nu sjätte och tionde minispelet. Målet på cirka 10 % träffchans räknas efter sjätte.
+- Öppet: att tio olika minispel finns (i dag bara några få), i vilken ordning platserna och spelen kommer (fast eller slump), hur lång kvällen blir, och att kod och spec som utgår från fem rundor (`server/src/story-blocks.ts` har ledtrådsrundor 1–5, `web/src/scenes.ts` har fem miljöer) ska ändras i eget ärende med TDD.
