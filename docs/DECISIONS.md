@@ -1368,3 +1368,11 @@ Utkast till motiv i barnläget, som ännu inte är fullt bekräftat av ägaren:
 - Ägaren sa ja till de två nya, **rädsla för att åka dit** och **att vilja vara först**. Listan blir då **sju** motiv, men beslutet är sex per läge, så ett måste bort eller så ändras antalet.
 - Egenskapskravet (40–60 %) gäller även motiv: varje motiv ska få egenskaper (till exempel snällt eller självisk, planerat eller spontant) så att de delar listan på mitten; kontrolleras när listan är klar.
 - Öppet: vilket motiv som tas bort för att få sex (förslag: nyfikenhet, som minst liknar ett brott), och vuxenlägets sex motiv.
+
+## 2026-12-20 – Samma motiv i alla mysterier; variationen kommer från slump och spelarnas val (godkänt av ägaren, avgör öppen punkt om samma föremål och motiv)
+**Motiven är samma i alla mysterier** (per läge, barn och vuxen). Variationen mellan spelomgångar kommer i stället från två håll:
+- **Innehåll som styrs av spelet, med slump:** vilket motiv, föremål, plats och skyldig som blir lösningen, och hur ledtrådarna delas ut.
+- **Innehåll som styrs av spelarna själva:** deras val under spelet (till exempel "Would you rather", auktionen, vem som styr charaden, sabotage och gissningar) gör att **olika scenarier utspelar sig**.
+- Syftet är att spelet ska kunna spelas många gånger utan att bli likadant varje gång.
+- Tolkning att bekräfta: att även föremål och platser är samma fasta uppsättning i alla mysterier (ägaren nämnde motiv), så att det är kombinationen och spelarnas val som skiljer spelomgångarna åt.
+- Öppet: vilka spelarval som styr berättelsen och hur, och hur "olika scenarier" ska ritas i Mystery Creator; ersätter inte regeln att lösningen låses vid spelstart och aldrig ändras av spelet.
