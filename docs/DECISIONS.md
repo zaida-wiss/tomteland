@@ -1085,3 +1085,7 @@ I poängställningen på TV:n ska alla kunna se om en spelare har gissat och hur
 - **Stående kort** i stället för liggande: rad 1 större profilbild så att man ser vilken nisse det är; rad 2 anslutningsprick (grön/röd, "tillgänglighetsprick") före namnet; rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar. Gäller spelarpanelen under pågående spel. Designspecen är uppdaterad.
 - Tolkning att bekräfta: "på rad 3" avser kortets tredje rad (tomtepengar och gissningar). Prickens betydelse är anslutning (grön/röd) enligt designspecen.
 - Öppet: kortens storlek vid 30 spelare (rutnätets rader och läsbarhet på avstånd), och hur gissningar kvar ritas (symbol per försök).
+
+## 2026-12-20 – Gissningar kvar ritas som symbol med siffra (godkänt av ägaren, avgör fråga 16)
+Antal gissningar kvar visas på spelarkortet som en symbol med siffran i mitten (0–2). Har spelaren inga gissningar kvar är symbolen grånad (släckt). Designspecen är uppdaterad.
+- Öppet: själva symbolen (emoji är tillfälliga ikoner enligt tidigare beslut) och kontrast på den grånade symbolen enligt tillgänglighetskraven.
