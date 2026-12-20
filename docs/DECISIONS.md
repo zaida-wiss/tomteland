@@ -1161,3 +1161,7 @@ Alla lag får lika många omgångar i Julcharader. Det är den viktigaste regeln
 ## 2026-12-20 – "Would you rather": alla nissar placeras samtidigt (godkänt av ägaren, avgör fråga 23)
 När alla har svarat på en fråga i "Would you rather" placeras alla nissar samtidigt i sina svarsrutor på TV:n, så att ingen kan kopiera någon annan. Svaren är hemliga tills avslöjandet.
 - Öppet: om en spelare som är otillgänglig under testet räknas ur (gäller samma regel som före minispel: bara anslutna spelare räknas).
+
+## 2026-12-20 – Julcharader: taket höjs så att alla lag får två omgångar (godkänt av ägaren, avgör fråga 24; ersätter taket på 8)
+Alla lag får två omgångar i Julcharader. Antalet omgångar är därför antalet lag gånger två, och taket på 8 omgångar gäller inte längre. Lika många omgångar per lag är fortfarande den viktigaste regeln. Exempel: 2 lag ger 4 omgångar, 4 lag 8, 8 lag 16.
+- Öppet: med många lag (upp till 15 lag vid 30 spelare, alltså 30 omgångar) blir minispelet långt. Förslag att avgöra senare: en gräns på hur långt ett minispel får vara i tid, eller färre lag när spelarna är många.
