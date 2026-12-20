@@ -25,9 +25,10 @@ describe('buddiesFor', () => {
 describe('Would you rather', () => {
   it('drar en variant per grupp och behåller urvalet genom hela spelet', () => {
     for (let variant = 0; variant < 5; variant++) {
-      const wyr = startWyr(players, limit => variant % limit)
+      const wyr = startWyr(players, [], limit => variant % limit)
       const expected = Array.from({ length: 8 }, (_, i) => String(i + 1) + 'ABCDE'[variant])
-      expect([...wyr.questionIds].sort()).toEqual(expected)
+      expect([...wyr.questionIds!].sort()).toEqual(expected)
+      if (variant === 0) expect(wyr.questionIds).not.toEqual(expected)
       const following = next({ ...wyr, stage: 'reveal' })
       expect(following).toMatchObject({ index: 1, questionIds: wyr.questionIds })
     }

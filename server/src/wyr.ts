@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { QUESTIONS } from './wyrQuestions.js'
+import { QUESTIONS, legacyQuestions } from './wyrQuestions.js'
 
 // "Would you rather": första minispelet. Alla placerar sig själva hemligt och gissar var en slumpad, unik nissekompis
 // placerar sig. När alla har svarat avslöjas var alla stod och vilka gissningar som träffade.
@@ -10,8 +10,17 @@ export type Question = { id: string, text: string, options: Options }
 
 export { QUESTIONS }
 
+export function questionCount(wyr: Wyr) {
+  return (wyr.questionIds ?? legacyQuestions).length
+}
+
+export function currentQuestion(wyr: Wyr) {
+  const id = wyr.questionIds?.[wyr.index]
+  return id ? QUESTIONS.find(q => q.id === id)! : legacyQuestions[wyr.index]
+}
+
 export type Wyr = {
-  questionIds: string[]
+  questionIds?: string[]
   index: number
   stage: 'placing' | 'reveal'
   /** Spelarens eget val (0–4) i den här frågan. */
@@ -36,8 +45,12 @@ export function buddiesFor(players: string[]): Record<string, string> {
   return Object.fromEntries(shuffled.map((player, i) => [player, shuffled[(i + 1) % shuffled.length]]))
 }
 
-export function startWyr(players: string[], draw: (limit: number) => number = randomInt): Wyr {
-  const ids = Array.from({ length: 8 }, (_, group) => QUESTIONS[group * 5 + draw(5)].id)
+export function startWyr(players: string[], previous: string[] = [], draw: (limit: number) => number = randomInt): Wyr {
+  const groups = new Set(QUESTIONS.map(q => q.id[0]))
+  const ids = Array.from(groups, group => {
+    const choices = QUESTIONS.filter(q => q.id[0] === group && !previous.includes(q.id))
+    return choices[draw(choices.length)].id
+  })
   for (let i = ids.length - 1; i > 0; i--) {
     const j = draw(i + 1);
     [ids[i], ids[j]] = [ids[j], ids[i]]
@@ -45,7 +58,7 @@ export function startWyr(players: string[], draw: (limit: number) => number = ra
   return startQuestion(players, ids, 0, {})
 }
 
-function startQuestion(players: string[], questionIds: string[], index: number, scores: Wyr['scores']): Wyr {
+function startQuestion(players: string[], questionIds: Wyr['questionIds'], index: number, scores: Wyr['scores']): Wyr {
   return { questionIds, index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [], scores }
 }
 
@@ -90,5 +103,5 @@ export function everyoneReady(wyr: Wyr, required: string[]): boolean {
 /** Nästa fråga, 'klar' efter den sista, eller undefined om frågan inte har avslöjats än. */
 export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar' | undefined {
   if (wyr.stage !== 'reveal') return
-  return wyr.index + 1 >= wyr.questionIds.length ? 'klar' : startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores)
+  return wyr.index + 1 >= questionCount(wyr) ? 'klar' : startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores)
 }

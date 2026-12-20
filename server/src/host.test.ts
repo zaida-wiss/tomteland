@@ -31,7 +31,7 @@ it('TV:n kan börja om spelet och hamnar i lobbyn utan poäng eller minispel', (
   const game = firstRound(online)
   const context = { now: 5000, online }
   const restarted = play(game, { type: 'host', action: 'restart' }, context)!
-  expect(restarted).toEqual(newGame())
+  expect(view(restarted)).toEqual(view(newGame()))
   expect(view(restarted).phase).toBe('lobby')
   expect(play(newGame(), { type: 'host', action: 'restart' }, context)).toBeUndefined()
 })
@@ -78,4 +78,26 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
   expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
   expect(play(newGame(), { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+})
+
+it('återansluter till en pågående fråga från före frågebanken', () => {
+  const players = ['a', 'b']
+  const intro = play(newGame(), { type: 'start', players })!
+  const game = play(intro, { type: 'host', action: 'introdone' }, { now: 1, online: players })!
+  const saved = JSON.parse(JSON.stringify(game))
+  delete saved.wyr.questionIds
+  expect(view(saved).wyr?.text).toBe('Vad gör du helst en snöig julkväll?')
+  expect(view(saved).wyr?.total).toBe(8)
+})
+
+it('väljer nya varianter när TV:n startar om i samma rum', () => {
+  const players = ['a', 'b']
+  const context = { now: 1, online: players }
+  function begin(lobby: ReturnType<typeof newGame>) {
+    const intro = play(lobby, { type: 'start', players })!
+    return play(intro, { type: 'host', action: 'introdone' }, context)!
+  }
+  const game = begin(newGame())
+  const again = begin(play(game, { type: 'host', action: 'restart' }, context)!)
+  for (const id of game.wyr!.questionIds!) expect(again.wyr!.questionIds).not.toContain(id)
 })

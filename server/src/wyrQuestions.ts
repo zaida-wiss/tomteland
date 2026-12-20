@@ -43,3 +43,15 @@ export const QUESTIONS: Question[] = [
   { id: '8D', text: "Du skriver ett julkort till en tomte. Det blir...", options: ["Ett kort med en egen vers om renar", "Ett snyggt kort, enligt mallen", "Ett jättekort med plats för alla hälsningar", "Ett varmt kort som får honom att le", "Ett kort med bara “god jul” på"] },
   { id: '8E', text: "Du bakar till julfesten. Det blir...", options: ["Kakor som ser ut som tomtar med frisyrer", "Kakor exakt enligt receptet", "Så många kakor att hela byn blir mätt", "Kakor som alla kan äta", "Det som är lättast att baka"] },
 ]
+
+// Endast för redan startade spel som sparades innan urvalet fick id:n.
+export const legacyQuestions: Pick<Question, 'text' | 'options'>[] = [
+  { text: 'Vad gör du helst en snöig julkväll?', options: ['Hittar på en ny saga', 'Bakar pepparkakor efter receptet', 'Ordnar en stor snölek', 'Hjälper grannen med snön', 'Kurar lugnt vid brasan'] },
+  { text: 'Vilken julgåva vill du helst få?', options: ['Något jag aldrig sett förut', 'En almanacka med plats för allt', 'Biljett till julfesten', 'Något jag kan ge vidare', 'En mjuk filt'] },
+  { text: 'Vad gör du på julfesten?', options: ['Berättar en påhittad saga', 'Dukar fram och håller ordning', 'Leder alla lekarna', 'Frågar hur alla mår', 'Sitter nära brasan och njuter'] },
+  { text: 'Renen vill inte flyga. Vad gör du?', options: ['Provar något helt nytt', 'Går efter listan steg för steg', 'Ropar på alla så vi hjälps åt', 'Klappar renen och väntar snällt', 'Andas lugnt, det ordnar sig'] },
+  { text: 'Pepparkakshuset rasar. Vad gör du?', options: ['Bygger ett konstigt, nytt hus', 'Bygger om det exakt likadant', 'Bjuder in alla att bygga', 'Delar med mig av det som finns', 'Skrattar och tar det lugnt'] },
+  { text: 'Någon fuskar i leken. Vad gör du?', options: ['Hittar på nya regler', 'Säger att regeln måste följas', 'Gör det till ett stort skämt', 'Låter det vara så ingen blir ledsen', 'Bryr mig inte, det är bara en lek'] },
+  { text: 'Du får en hemsk julklapp. Vad gör du?', options: ['Undrar vad den kan bli till', 'Skriver ner vem som gav den', 'Visar upp den för alla', 'Tackar och blir glad ändå', 'Skakar på axlarna'] },
+  { text: 'Hur vill du fira nyår i byn?', options: ['Prova något jag aldrig gjort', 'Med en plan i god tid', 'Med fest och många vänner', 'Med familjen och grannarna', 'Med en tyst, lugn kväll'] }
+]
