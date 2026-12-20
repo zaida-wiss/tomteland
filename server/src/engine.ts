@@ -248,10 +248,10 @@ function guessView(game: Game, player: string) {
 
 function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['wyr']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const question = QUESTIONS[wyr.index]
+  const question = QUESTIONS.find(q => q.id === wyr.questionIds[wyr.index])!
   const revealed = wyr.stage === 'reveal'
   return {
-    question: wyr.index + 1, total: QUESTIONS.length, text: question.text, options: question.options, stage: wyr.stage,
+    question: wyr.index + 1, total: wyr.questionIds.length, text: question.text, options: question.options, stage: wyr.stage,
     // Före avslöjandet: vem som har svarat. Efter: vem som är klar för nästa fråga. Aldrig vad någon valde.
     answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
     ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },

@@ -1,25 +1,17 @@
 import { randomInt } from 'node:crypto'
+import { QUESTIONS } from './wyrQuestions.js'
 
 // "Would you rather": första minispelet. Alla placerar sig själva hemligt och gissar var en slumpad, unik nissekompis
 // placerar sig. När alla har svarat avslöjas var alla stod och vilka gissningar som träffade.
-// Frågornas innehåll är inte beslutat: texterna nedan är tillfälliga jultexter att byta ut (förslag i docs/specs/WYR_QUESTION_BANK_DRAFT.md).
 // Fem svarsrutor, en per Big Five-drag, alltid i samma ordning som TRAITS: svar nummer n ger ett poäng åt drag n.
 export const TRAITS = ['Öppenhet', 'Plikttrogenhet', 'Extraversion', 'Vänlighet', 'Lugn'] as const
 export type Options = [string, string, string, string, string]
-export type Question = { text: string, options: Options }
+export type Question = { id: string, text: string, options: Options }
 
-export const QUESTIONS: Question[] = [
-  { text: 'Vad gör du helst en snöig julkväll?', options: ['Hittar på en ny saga', 'Bakar pepparkakor efter receptet', 'Ordnar en stor snölek', 'Hjälper grannen med snön', 'Kurar lugnt vid brasan'] },
-  { text: 'Vilken julgåva vill du helst få?', options: ['Något jag aldrig sett förut', 'En almanacka med plats för allt', 'Biljett till julfesten', 'Något jag kan ge vidare', 'En mjuk filt'] },
-  { text: 'Vad gör du på julfesten?', options: ['Berättar en påhittad saga', 'Dukar fram och håller ordning', 'Leder alla lekarna', 'Frågar hur alla mår', 'Sitter nära brasan och njuter'] },
-  { text: 'Renen vill inte flyga. Vad gör du?', options: ['Provar något helt nytt', 'Går efter listan steg för steg', 'Ropar på alla så vi hjälps åt', 'Klappar renen och väntar snällt', 'Andas lugnt, det ordnar sig'] },
-  { text: 'Pepparkakshuset rasar. Vad gör du?', options: ['Bygger ett konstigt, nytt hus', 'Bygger om det exakt likadant', 'Bjuder in alla att bygga', 'Delar med mig av det som finns', 'Skrattar och tar det lugnt'] },
-  { text: 'Någon fuskar i leken. Vad gör du?', options: ['Hittar på nya regler', 'Säger att regeln måste följas', 'Gör det till ett stort skämt', 'Låter det vara så ingen blir ledsen', 'Bryr mig inte, det är bara en lek'] },
-  { text: 'Du får en hemsk julklapp. Vad gör du?', options: ['Undrar vad den kan bli till', 'Skriver ner vem som gav den', 'Visar upp den för alla', 'Tackar och blir glad ändå', 'Skakar på axlarna'] },
-  { text: 'Hur vill du fira nyår i byn?', options: ['Prova något jag aldrig gjort', 'Med en plan i god tid', 'Med fest och många vänner', 'Med familjen och grannarna', 'Med en tyst, lugn kväll'] }
-]
+export { QUESTIONS }
 
 export type Wyr = {
+  questionIds: string[]
   index: number
   stage: 'placing' | 'reveal'
   /** Spelarens eget val (0–4) i den här frågan. */
@@ -44,8 +36,17 @@ export function buddiesFor(players: string[]): Record<string, string> {
   return Object.fromEntries(shuffled.map((player, i) => [player, shuffled[(i + 1) % shuffled.length]]))
 }
 
-export function startWyr(players: string[], index = 0, scores: Record<string, number[]> = {}): Wyr {
-  return { index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [], scores }
+export function startWyr(players: string[], draw: (limit: number) => number = randomInt): Wyr {
+  const ids = Array.from({ length: 8 }, (_, group) => QUESTIONS[group * 5 + draw(5)].id)
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = draw(i + 1);
+    [ids[i], ids[j]] = [ids[j], ids[i]]
+  }
+  return startQuestion(players, ids, 0, {})
+}
+
+function startQuestion(players: string[], questionIds: string[], index: number, scores: Wyr['scores']): Wyr {
+  return { questionIds, index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [], scores }
 }
 
 const valid = (n: number) => Number.isInteger(n) && n >= 0 && n < TRAITS.length
@@ -89,5 +90,5 @@ export function everyoneReady(wyr: Wyr, required: string[]): boolean {
 /** Nästa fråga, 'klar' efter den sista, eller undefined om frågan inte har avslöjats än. */
 export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar' | undefined {
   if (wyr.stage !== 'reveal') return
-  return wyr.index + 1 >= QUESTIONS.length ? 'klar' : startWyr(players, wyr.index + 1, wyr.scores)
+  return wyr.index + 1 >= wyr.questionIds.length ? 'klar' : startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores)
 }
