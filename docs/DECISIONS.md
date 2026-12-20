@@ -1214,4 +1214,4 @@ Ordningen för vem som gör charaden:
 1. **Har någon köpt det** (nackdelen ovan) gör den utpekade charaden.
 2. **Har ingen köpt det** avgör "Would you rather"-svaren: den som motsätter sig minst får uppgiften.
 3. **Vill ingen, alla motsätter sig, eller alla står på samma nivå** slumpar spelet (stämmer med beslutet "när ingen i laget är okej med en uppgift").
-- Obekräftat (sagt av röstassistenten i samtalet, inte av ägaren): att den som köps ut inte kan avstå. Väntar på ägarens svar.
+- **Bekräftat av ägaren:** den som pekas ut genom ett köp **måste** göra charaden och kan inte avstå. Det ersätter förslaget i posten "nackdelen är att styra vem som gör charaden" att den skulle kunna avstås, och undantar köpet från regeln att ingen ska tvingas framträda mot sin vilja.
