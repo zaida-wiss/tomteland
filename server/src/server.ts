@@ -346,6 +346,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           await db.save(updated)
           current.session = updated
           publish(current)
+        } else if (game?.wyr) {
+          // Would you rather väntar inte på någon som kopplat från.
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
           await applyCommand(current, { type: 'pause', player: round.actor }, false)
         } else publish(current)

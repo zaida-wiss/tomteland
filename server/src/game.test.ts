@@ -297,3 +297,17 @@ it('TV:n kan avsluta hela spelet så att telefonerna får besked och ingen kan g
   late.emit('join', id)
   await refused
 })
+
+it('Would you rather: avslöjandet väntar inte på en nisse som kopplar från efter att de andra svarat', async () => {
+  const { tv, phones } = await hostedGame()
+  const started = view(tv, game => game.wyr?.stage === 'placing')
+  tv.emit('host', 'introdone')
+  await started
+  const answered = view(tv, game => game.wyr?.answered.length === 2)
+  phones[0].emit('wyr', 0, 0)
+  phones[1].emit('wyr', 1, 1)
+  await answered
+  const revealed = view(tv, game => game.wyr?.stage === 'reveal')
+  phones[2].close()
+  expect((await revealed).wyr?.stage).toBe('reveal')
+})

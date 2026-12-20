@@ -97,4 +97,19 @@ describe('Would you rather i spelmotorn', () => {
     game = play(game, { type: 'wyr', player: 'b', pick: 0, guess: 0 }, present)!
     expect(view(game, undefined).wyr!.stage).toBe('reveal')
   })
+
+  it('synk utan kommando avslöjar när de som inte svarat har kopplat från', () => {
+    let game = toWyr()
+    for (const player of ['a', 'b']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
+    expect(view(game, undefined).wyr!.stage).toBe('placing')
+    game = play(game, { type: 'sync' }, { now: 2000, online: ['a', 'b'] })!
+    expect(view(game, undefined).wyr!.stage).toBe('reveal')
+  })
+
+  it('synk går vidare när de som inte tryckt på nästa fråga har kopplat från', () => {
+    let game = answerAll(toWyr())
+    for (const player of ['a', 'b']) game = play(game, { type: 'wyrnext', player }, context)!
+    game = play(game, { type: 'sync' }, { now: 2000, online: ['a', 'b'] })!
+    expect(view(game, undefined).wyr).toMatchObject({ question: 2, stage: 'placing' })
+  })
 })

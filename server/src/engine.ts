@@ -34,6 +34,8 @@ export type Command =
   | { type: 'start', players: string[], tone?: Tone }
   | { type: 'ready' | 'override', phase: Phase, player: string }
   | { type: 'timeout' }
+  /** Ändrar inget själv, men låter spelet reagera på att anslutningar ändrats (till exempel Would you rather). */
+  | { type: 'sync' }
   | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
@@ -87,6 +89,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     const { mystery } = result
     return { ...newGame(), phase: 'intro', players, mystery }
   }
+  if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
     return context && timeout(game, context)
   }
