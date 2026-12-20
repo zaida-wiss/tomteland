@@ -975,3 +975,7 @@ Delas ett minispel i minirundor (till exempel Julcharader, en tur per spelare) o
 
 ## 2026-12-20 – Potten delas ut en gång, när hela minispelet är slut (godkänt av ägaren; ersätter posten ovan om utdelning per minirunda)
 Allt delas ut efter varje minispel, inte efter varje minirunda. Ett minispel med flera minirundor (till exempel Julcharader, en tur per spelare) har en enda pott på 50 tomtepengar per spelare (200 med fyra), som delas 40/30/20/10 % när hela minispelet är slut. Det gör att frågan om full pott per minirunda faller bort. Gissningsavgiften är oförändrat 20.
+
+## 2026-12-20 – Kahoot-lik ställning efter minispelet (godkänt av ägaren, grillrunda tomtepengar)
+Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placeringen i just det minispelet. Ställningen är bara en visning, inte en egen valuta: det finns fortfarande inga poäng, bara tomtepengar, som delas ut när hela minispelet är slut. Ställningen visas inte efter varje minirunda.
+- Förslag, inte beslut: gissning på mysteriet är stängd medan ett minispel pågår, så att fokus ligger på minispelet. Väntar på ägarens ja.
