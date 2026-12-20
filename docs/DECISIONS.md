@@ -1499,3 +1499,9 @@ Vid en rätt gissning får **både den som gissade rätt och den som blev rätt 
 - Det ersätter det obekräftade att bara den som gissade rätt får tomtepengar, och svarar på frågan om den som blev rätt gissad också får något.
 - Följd: med sex frågor kan en spelare få upp till 300 som gissare och 300 som gissad, alltså högst 600 från ett enda minispel. Det är mycket mot en pott på 50 per spelare i andra minispel, men det är avsiktligt (ägaren). Antalet frågor är inte bestämt och kan sänkas för att hålla summorna rimliga.
 - Öppet: antalet frågor, om beloppet ska vara lägre (till exempel 20) om det ska delas ut till båda, och att den som får höga summor fortfarande har något att spela för i de nio följande minispelen.
+
+## 2026-12-20 – Would you rather har åtta frågor (godkänt av ägaren, avgör antalet frågor)
+"Would you rather" har **åtta frågor**, med fyra svarsalternativ per fråga. Rätt gissning ger 50 tomtepengar till båda (beslutet ovan).
+- Full pott: 400 som gissare och 400 som gissad, alltså högst 800 per spelare från första minispelet. Det är avsiktligt mycket pengar inför auktionen.
+- Åtta frågor ger underlag för lagblandning och rollfördelning (svaren används i de nio följande minispelen).
+- Öppet: att frågorna är skrivna (åtta frågor med fyra alternativ vardera), om frågorna är samma i alla mysterier, och hur lång första spelet blir (förslag: cirka 10–15 minuter).
