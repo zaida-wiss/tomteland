@@ -127,7 +127,7 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 
 ## Roll, plats och samtal med bybor
 
-Tomtebyn ska ha 30 bybor med olika roller. Spelarna vet från början inte vem som är skyldig.
+Tomtebyn har exakt 30 invånare. De 30 nissarna är byborna och har varsin roll i byn. Spelade och ospelade nissar ingår i samma grupp. Spelarna vet från början inte vem som är skyldig.
 
 Rollen ska ge spelarna en ledtråd om vilken plats nissen hör till. Platskopplingen säger i sig inget om var nissen var när händelsen inträffade.
 
@@ -137,4 +137,4 @@ Förslag att pröva i samtalssystemet (#18) — spelaren använder kartan och k�
 
 Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen kan vara ett mord eller något annat.
 
-Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier och hur de 30 nissarna förhåller sig till byborna återstår att precisera.
+Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier återstår att precisera.

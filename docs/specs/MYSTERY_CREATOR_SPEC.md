@@ -28,3 +28,5 @@ Spelstart sparar valda block, relationer, ledtrådar och lösning i sessionsdoku
 
 ## Urval av skyldig
 Välj bland både spelade och ospelade nissar enligt GAME_SPEC.md. Avslöja inte för någon spelare om den skyldiga nissen är spelad.
+
+Alla 30 bybor är nissar med varsin roll. Utgå från samma 30 individer för spelade nissar, ospelade nissar, relationer och möjliga skyldiga.

@@ -51,3 +51,4 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Spelarens riktiga namn | Namnet spelaren själv skriver och som visas först i presentationen. |
 | Nissenamn | Nissens unika namn i rummet, valt eller slumpat ur spelets lista. Visas inom citattecken i presentationen. |
 | Roll i tomtebyn | Den funktion som nissen får genom lottning och som presenteras tillsammans med namnen. Skiljs från uppgifter i minispelen. |
+| Bybo | En av tomtebyns exakt 30 nissar. Varje bybo har en egen roll i byn och kan vara spelad eller ospelad. |
