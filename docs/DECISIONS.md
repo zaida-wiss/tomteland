@@ -1737,3 +1737,7 @@ TV visar en tydlig nedräkning under båda finalfaserna, fem minuter vardera. N�
 
 ## 2026-12-20 – Inledande fråga i finalen
 Ägarens formulering för den öppna diskussionen: ”Vill ni fråga varandra någonting innan vi bestämmer oss?” Frågan visas på TV och läses upp enligt gemensamma tillgänglighetskrav. Föreslagen placering: direkt före start av diskussionens femminuterstimer.
+
+
+## 2026-12-20 – Automatiskt avslut av finalröstningen (godkänt)
+Finalens röstfas avslutas automatiskt när samtliga deltagare skickat in sina slutliga svar/röster, även om tid återstår. Fem minuter är maximal rösttid. Avslöjandet följer enligt tidigare beslut. Hantering av uteblivna eller ofullständiga röster vid tidsgränsen återstår att besluta.
