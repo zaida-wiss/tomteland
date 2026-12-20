@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
+import { blandaOrdning } from './wyrOrder'
 import './wyr.css'
 
 type Wyr = NonNullable<GameView['wyr']>
@@ -65,18 +66,22 @@ export function WyrMobile({ wyr, names = [], profiles, send, next }: Props) {
   const [pick, setPick] = useState<number>()
   const [guess, setGuess] = useState<number>()
   const [shownQuestion, setShownQuestion] = useState(wyr.question)
+  // Alternativen ligger i slumpad ruta på varje telefon och fråga; symbolen följer alternativet, så TV:n går att matcha.
+  const [order, setOrder] = useState(() => blandaOrdning(wyr.options.length))
   // Nästa fråga börjar utan förval.
-  if (shownQuestion !== wyr.question) { setShownQuestion(wyr.question); setPick(undefined); setGuess(undefined) }
+  if (shownQuestion !== wyr.question) { setShownQuestion(wyr.question); setOrder(blandaOrdning(wyr.options.length)); setPick(undefined); setGuess(undefined) }
   if (!wyr.me) return <p role="status">Titta på TV:n.</p>
   const buddyName = names[wyr.me.buddy - 1]
   const reveal = wyr.stage === 'reveal'
   const choices = (value: number | undefined, set: (n: number) => void, label: string, disabled: boolean) => (
     <div role="group" aria-label={label} className="wyr-choices">
-      {wyr.options.map((text, option) => (
+      {order.map(option => (
         <button key={option} aria-pressed={value === option} disabled={disabled} onClick={() => set(option)}>
-          <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span><span>{text}</span>
+          <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span><span>{wyr.options[option]}</span>
         </button>
       ))}
+      {/* Sjätte rutan är tom och reserverad (ägaren): där ska nissarna placeras ut senare. */}
+      <div className="wyr-slot" aria-hidden="true" data-testid="wyr-slot" />
     </div>
   )
   return (

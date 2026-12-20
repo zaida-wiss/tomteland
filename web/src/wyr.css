@@ -25,7 +25,7 @@
 .wyr-mobile .wyr-portrait { width: 2.5rem }
 .wyr-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem }
 .wyr-choices button { padding: .6rem; min-height: 5rem }
-.wyr-choices button:last-child:nth-child(odd) { grid-column: 1 / -1 }
+.wyr-slot { min-height: 5rem; border: 2px dashed rgba(255,255,255,.35); border-radius: 1rem }
 .wyr-choices .wyr-symbol { font-size: 1.4rem }
 .wyr-choices button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
 .wyr-choices button[aria-pressed="true"] .wyr-symbol { color: #142c50 }

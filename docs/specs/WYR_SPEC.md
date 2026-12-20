@@ -1,0 +1,48 @@
+# Would you rather (WYR): specifikation
+
+Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026-12-20) och skiljer **byggt** från **inte byggt** och **öppet**. Frågeförslag med Big Five: `docs/specs/WYR_QUESTION_BANK_DRAFT.md` (förslag, inte beslut). Uppföljning: ärende #158.
+
+## Syfte
+Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, för att kunna bygga bra lag och mäta det. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
+
+## Beslutat (ägaren)
+1. **Åtta frågor**, före första minispelet, så bred personlighetsprofil som möjligt.
+2. **Fem svarsrutor**, en per Big Five-drag: Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn. Varje val ger ett poäng åt rutans drag. Poängen är internt och syns aldrig för spelarna.
+3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
+4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
+5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
+6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
+7. **Barn ska kunna läsa och förstå frågorna.** Max cirka sju ord per svar, en symbol per svar.
+8. **Uppläsning:** en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
+9. **Fyra varianter per frågetyp**, en slumpas fram. Varje frågetyp mäter en viss sak.
+10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
+11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
+12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
+
+## Byggt (PR #157)
+Åtta tillfälliga frågor med fem svar; val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
+
+## Inte byggt
+- Riktiga Big Five-frågor och deras formuleringar (förslag i frågebanken; fyra varianter per fråga).
+- Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
+- Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
+- Utplacering av nissar i sjätte rutan (dra och släpp?).
+- Misstankefrågorna på senare platser.
+- Telefonsamtal per plats.
+- Tomtepengar (50 till båda vid träff), köp av nackdelar.
+
+## Öppet (måste avgöras)
+- Vad den sjätte rutan gör: dras nissen dit eller därifrån, ersätter det tryckknapparna? (Tidigare beslut: tryckknappar tills ägaren väljer annat.)
+- Uppläsning: inspelade klipp eller talsyntes, röst, och om knappen finns på TV, mobil eller båda.
+- Barnens ålder.
+- Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
+- Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
+
+## Förslag till vertikala ärenden (ej skapade)
+1. Riktiga Big Five-frågor: åtta frågetyper, fyra varianter, fem svar, texter för barn. Blockeras inte.
+2. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
+3. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
+4. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
+5. Misstankefrågor på senare platser. Blockeras av grillning.
+6. Telefonsamtal per plats. Blockeras av grillning.
+7. Tomtepengar och köp efter WYR (hör ihop med beslutet om 50 tomtepengar).

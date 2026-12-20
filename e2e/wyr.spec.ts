@@ -24,6 +24,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
 
+  const order: string[] = []
   for (let question = 1; question <= 8; question++) {
     await expect(tv.getByText(`fråga ${question} av 8`)).toBeVisible()
     await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
@@ -32,10 +33,19 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     const klar = phones[0].getByRole('button', { name: 'Klar', exact: true })
     await expect(klar).toBeDisabled()
     // Båda väljer ruta 0 och gissar ruta 0: båda träffar.
+    // Alternativen ligger i slumpad ordning på telefonen, så rutan hittas via alternativets text.
+    const first = (await tv.getByTestId('wyr-option-0').locator('.wyr-text').textContent())!
     for (const phone of phones) {
-      await phone.getByRole('group', { name: 'Din plats' }).getByRole('button').first().click()
-      await phone.getByRole('group', { name: /Din gissning om/ }).getByRole('button').first().click()
+      await phone.getByRole('group', { name: 'Din plats' }).getByRole('button', { name: first, exact: true }).click()
+      await phone.getByRole('group', { name: /Din gissning om/ }).getByRole('button', { name: first, exact: true }).click()
     }
+    // Fem svar i rader om två, två och ett, och en tom sjätte ruta.
+    if (question === 1) {
+      const group = phones[0].getByRole('group', { name: 'Din plats' })
+      await expect(group.getByRole('button')).toHaveCount(5)
+      await expect(group.getByTestId('wyr-slot')).toHaveCount(1)
+    }
+    order.push(await phones[0].getByRole('group', { name: 'Din plats' }).getByRole('button').allTextContents().then(t => t.join('|')))
     await phones[0].getByRole('button', { name: 'Klar', exact: true }).click()
     // Ännu inte avslöjat för TV:n eller den andra telefonen: bara vem som har svarat.
     await expect(phones[0].getByText('Väntar på de andra')).toBeVisible()
@@ -58,6 +68,8 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     await expect(tv.getByTestId('wyr-hits')).toBeVisible()
     await phones[0].getByRole('button', { name: 'Nästa fråga' }).click()
   }
+  // Alternativens rutor slumpas på telefonen: minst två olika ordningar under åtta frågor (annars är det en slump på 1 av 120 upphöjt till sju).
+  expect(new Set(order).size).toBeGreaterThan(1)
   // Efter åttonde frågan börjar första rundan.
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
   // Valen skickades som siffror och aldrig som text, och ingen text om valen nådde TV:n förrän avslöjandet.
