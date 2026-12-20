@@ -1153,3 +1153,7 @@ Olikheterna som lagen blandas efter mäts med "Would you rather"-spelet som spel
 
 ## 2026-12-20 – Julcharader: högst 8 omgångar (godkänt av ägaren, avgör fråga 20)
 Julcharader har högst 8 omgångar oavsett antal spelare, och kan ha färre: i snitt ungefär 2 omgångar per lag. Det är bara laget som gissar, och en slumpad lagmedlem (valt enligt svaren i "Would you rather", se posten ovan) försöker berätta vad nissen gör eller ska säga. Detta ersätter "obekräftat" i posten om slumpad rollfördelning.
+
+## 2026-12-20 – Lika många omgångar per lag är den viktigaste regeln i Julcharader (godkänt av ägaren, preciserar posten ovan)
+Alla lag får lika många omgångar i Julcharader. Det är den viktigaste regeln. Därför är antalet omgångar antalet lag gånger omgångar per lag, med två omgångar per lag som utgångspunkt och högst 8 omgångar totalt. Exempel: 2 lag ger 4 omgångar, 3 lag ger 6, 4 lag ger 8.
+- Öppet: vid fler än 4 lag räcker inte 8 omgångar för två per lag. Förslag: en omgång per lag (5 lag ger 5 omgångar, upp till 8 lag), och vid fler än 8 lag avgörs det separat eftersom taket på 8 då inte räcker för att alla lag ska få en omgång.
