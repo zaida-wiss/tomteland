@@ -962,3 +962,6 @@ Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas **
 ## 2026-12-20 – `stage` till `dev` bara för färdig funktion, och mergade grenar raderas (godkänt av ägaren)
 - `stage` samlar löpande arbete. Till `dev` mergas först när en hel funktion eller tydlig förbättring är klar och märks i spelet, inte efter varje merge till `stage`.
 - Alla grenar som är mergade till `stage` eller `dev` raderas på GitHub (och lokalt). Regeln står i `AGENTS.md`.
+
+## 2026-12-20 – Manuell städning av mergade grenar (godkänt av ägaren)
+Agenternas sessioner kan inte radera grenar (proxyn nekar). Därför finns arbetsflödet `.github/workflows/stada-grenar.yml`, som ägaren startar för hand under Actions. Standard är torrkörning; `radera: true` raderar grenar som redan är mergade till `stage` eller `dev` (även squash-mergade), aldrig `main`, `dev`, `stage`, skyddade grenar eller grenar med öppen PR.
