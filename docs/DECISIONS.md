@@ -1624,3 +1624,25 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - **Ägaren (2026-12-20):** spelarpanelen uppe på TV:n visar vem som har svarat och vem man väntar på (✓ eller ⌛), före avslöjandet. Efter avslöjandet visar den vem som är klar för nästa fråga. Aldrig vad någon valde.
 - **Ägaren (2026-12-20):** frågorna ska bygga på Big Five. Det är inte byggt: de åtta texterna är tillfälliga, och hur frågorna kopplas till Big Five (vilka drag, hur svaren tolkas) ska grillas först.
 - **Ägaren (2026-12-20):** Would you rather kan spelas från 2 spelare. Det är vad motorn redan gör. "Upp till 30" sades på ett röstsamtal och bekräftas; spelstart tillåter fortfarande bara 2–4 spelare (MVP), så taket ändras inte nu. Logiken för frågorna fungerar för vilket antal som helst, men TV:ns spelarpanel och rutorna är inte provade med fler än 4.
+
+## 2026-12-20 – Beslutslogg: hur Would you rather och frågorna byggs (ägaren, samlat av Claude)
+**Bekräftat av ägaren i samtalen i dag:**
+- **Antal:** det ska vara **8 frågor**, utformade för att ge **så bred personlighetsprofil som möjligt** på de åtta. (Avgör "8 eller 16": det blir 8.)
+- **Plats i spelet:** alla Would you rather-frågor kommer **före första minispelet**. Frågorna som kommer efter det är inte Would you rather på samma sätt.
+- **Senare platser:** får en annan frågetyp om misstankar, där man placerar ut en spelare som har med misstankar att göra, ungefär som i Förrädarna. Inte byggt; måste grillas först.
+- **Alla måste vara klara** innan nästa fråga. En frånkopplad spelare stoppar inte de andra.
+- **Spelarpanelen på TV:n** visar vem som svarat och vem man väntar på (✓ eller ⌛), aldrig vad någon valde.
+- **Från 2 spelare** (motorn gör redan detta).
+- **Misstankar:** grad 0–5, 0 = fri (grå), alla börjar på 3, högst överst och alfabetiskt inom graden.
+- **Lovable:** ta bara in det som är bättre UX och som bekräftar det vi redan planerat. Inget som inte är beslutat hos oss.
+- **Big Five** är grunden för frågorna.
+- Ansiktsmålningen som nämndes under samtalet hör inte till spelet.
+
+**Från koordinatorns sammanfattning, inte hört av mig direkt, behandla som oklart tills ägaren bekräftar:** frågorna ska kunna läsas av barn, uppläsning som kan spelas om hur många gånger som helst, fyra varianter per fråga som slumpas, ett telefonsamtal per plats (alla spelare rings samtidigt).
+
+**Fortfarande öppet:**
+- **Fem rutor (ett drag per ruta) eller fyra** som nu är byggt. Förslaget i `docs/specs/WYR_QUESTION_BANK_DRAFT.md` använder fem; beslutet 2026-12-20 säger fyra.
+- **"Upp till 30" spelare:** spelstart tillåter fortfarande 2–4 (MVP), taket ändras inte nu.
+- **Barnens ålder** (målgrupp för läsbarhet och uppläsning).
+- Hur svaren tolkas till Big Five och hur de sedan används (lagblandning, roller, skydd för den som uppträder). Förslaget ligger i frågebanken ovan, inte beslutat.
+- De nuvarande åtta frågetexterna i koden är tillfälliga.
