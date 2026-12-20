@@ -1208,3 +1208,10 @@ Nackdelen man köper med tomtepengar är att **styra vem som ska göra charaden*
 - Detta går före rollfördelningen efter svaren i "Would you rather" (att den som inte vill framträda inte får uppgiften). Det är ett medvetet, köpt undantag, inte slumpen. Ersätter därmed i det avseendet förslaget att nackdelen ska kunna avstås från.
 - Kvarstår: köpet kostar tomtepengar, görs efter varje fråga och dyker upp mellan omgångarna.
 - Öppet: om den som väljs ändå kan avstå, vad köpet kostar, om man kan köpa mer än en gång per omgång (och vad som gäller när två vill välja olika personer), om den som väljs får veta vem som köpte, och om andra nackdelar än charader finns.
+
+## 2026-12-20 – Vem gör charaden: köp först, annars testet, annars slumpen (godkänt av ägaren, preciserar posterna ovan)
+Ordningen för vem som gör charaden:
+1. **Har någon köpt det** (nackdelen ovan) gör den utpekade charaden.
+2. **Har ingen köpt det** avgör "Would you rather"-svaren: den som motsätter sig minst får uppgiften.
+3. **Vill ingen, alla motsätter sig, eller alla står på samma nivå** slumpar spelet (stämmer med beslutet "när ingen i laget är okej med en uppgift").
+- Obekräftat (sagt av röstassistenten i samtalet, inte av ägaren): att den som köps ut inte kan avstå. Väntar på ägarens svar.
