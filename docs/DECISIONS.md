@@ -1360,3 +1360,11 @@ Gränsen för hur en egenskap får dela en kategori anges i procent i stället f
 - Med sex alternativ ger det bara **3 mot 3** (50 %). En delning på 2 mot 4 är 33/67 % och ryms inte, så den bekräftelsen i posten ovan gäller inte längre.
 - Med 5 alternativ går 2 mot 3 (40/60 %); med 10 går 4–6 av 10; med 30 går 12–18 av 30.
 - Öppet: att bekräfta att sexalternativskategorierna därmed alltid ska delas 3 mot 3 (om 2 mot 4 ändå ska tillåtas måste gränsen vidgas till ungefär 33–67 %).
+
+## 2026-12-20 – Barnlägets motiv: utkast (ägaren valde två nya, listan är inte klar)
+Utkast till motiv i barnläget, som ännu inte är fullt bekräftat av ägaren:
+- misstag, bus, nyfikenhet, avund, att vilja ha uppmärksamhet, rädsla för att åka dit (att bli påkommen) och att vilja vara först.
+- "Att vilja hjälpa fel" stryks, eftersom det överlappar med misstag (ägaren).
+- Ägaren sa ja till de två nya, **rädsla för att åka dit** och **att vilja vara först**. Listan blir då **sju** motiv, men beslutet är sex per läge, så ett måste bort eller så ändras antalet.
+- Egenskapskravet (40–60 %) gäller även motiv: varje motiv ska få egenskaper (till exempel snällt eller självisk, planerat eller spontant) så att de delar listan på mitten; kontrolleras när listan är klar.
+- Öppet: vilket motiv som tas bort för att få sex (förslag: nyfikenhet, som minst liknar ett brott), och vuxenlägets sex motiv.
