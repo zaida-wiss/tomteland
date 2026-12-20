@@ -1067,3 +1067,7 @@ Medan man spelar ska alla spelare synas på TV:n, även med upp till 30 spelare.
 ## 2026-12-20 – Placeringsnummer i kanten av spelarrutnätet (godkänt av ägaren, tillägg till posten ovan)
 Rutnätet med spelare på TV:n har placeringsnummer i kanten av varje rad, så att man förstår hur raderna går. Designspecen är uppdaterad.
 - Öppet: vad placeringen baseras på (saldo av tomtepengar, eller placering i senaste minispelet), om raderna sorteras efter placering, och om placeringen alltid är synlig eller bara efter ett minispel. Notera att tomtepengar inte läses upp enligt tidigare beslut, och att bara en Kahoot-lik ställning visas efter minispelet.
+
+## 2026-12-20 – Vad som avgör vem som vinner, bekräftat av ägaren
+I första hand vinner den som gissat mysteriet rätt. I andra hand, om flera gissat rätt, vinner den som har mest tomtepengar. Ställningen eller rutnätet på TV:n avgör inte vinsten. Detta bekräftar posterna om "Gissning och vinst" (utslagsminispel vid exakt lika saldo gäller som tidigare).
+- Öppet: vad ställningen i spelarrutnätet visar (saldo av tomtepengar, en separat nissepoäng, eller ingen).
