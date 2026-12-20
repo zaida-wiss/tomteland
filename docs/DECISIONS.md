@@ -1666,3 +1666,8 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - **Frågebanken är 32 frågor** (ägaren, röstsamtal): åtta frågetyper med fyra varianter var, och **en variant per grupp dras per spel**, alltså åtta frågor. Ersätter förslagets 10 grupper och 40 frågor. Dragningen är inte byggd (koden har åtta fasta frågor).
 - **Symbol som passar varje svar** (ägaren, röstsamtal): alla svarsalternativ ska ha en symbol som passar texten, som bildstöd så att det blir lättare för barn. Enligt designspecen gissas inte symboler: de **väljs i designarbetet** och är inte valda. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare. Inte byggt.
 - **Symbolen är en genererad bild, inte en emoji** (ägaren, röstsamtal): bildstödet till varje svar är en riktig bild som genereras och läggs in i spelet. Det är en bildfil per svar (160 för 32 frågor med fem svar). Hur bilderna genereras, stil och var de lagras (repot är offentligt) är öppet och hör till designarbetet. Inte byggt.
+
+## 2026-12-20 – Svarsbilderna får AI-genereras i förväg, aldrig under spelet (ägaren, röstsamtal)
+- Bilderna som bildstöd till svarsalternativen i Would you rather (160 stycken för 32 frågor med fem svar) **får göras i förväg med en AI-bildtjänst** och läggs sedan in i spelet som vanliga bildfiler.
+- **Ingen AI-bildgenerering under själva spelet**, i linje med beslutet 2026-12-16 om nissebilder utan AI i spelläget.
+- Ett ärende utreder vilka bilder som behövs och hur de görs smidigast och snabbast med bibehållen kvalitet (se ärendet nedan). Vilken tjänst, stil och var bilderna lagras är öppet och utreds i ärendet. Repot är offentligt: bara bilder vi får publicera, och inga hemligheter eller nycklar i repot.
