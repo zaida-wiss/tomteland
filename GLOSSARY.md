@@ -11,7 +11,8 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
 | Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. |
 | Minispel | Avgränsad utmaning inom spelet. |
-| Tomtepengar | Individuell spelvaluta. |
+| Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
+| Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
@@ -37,3 +38,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Redo | Spelarens knapptryck som visar att hen är med inför ett minispel. Minispelet startar när alla är redo (beslut 2026-12-19). |
 | Starta ändå | Aktivt val där en strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, startar ett minispel trots att inte alla är redo. Startar aldrig automatiskt. |
 | Skärmlås (Wake Lock) | Webbläsarens funktion som hindrar skärmen från att slockna. Reservlösning på äldre enheter är en osynlig ljudlös video, därefter en uppmaning att stänga av automatiskt skärmlås. |
+| Kompakt spelarlista | Smal lista uppe i mitten av TV:ns ram med spelarnas porträtt, namn, anslutningsprick och mynt med siffra. Syns hela spelet. |
+| Stor spelarpanel | Större spelarpanel på TV:n med stora porträtt. Visas i lobbyn och mellan minispel, döljs under pågående minispel. |
+| Huvudknapp | Den enda stora knappen på en mobilskärm, i guld, med kort text. Övriga val är diskreta symbolknappar. |
+| Frostat glas | Panelmaterial: mörkt, halvgenomskinligt, med suddad bakgrund och tunn ljus kant. Används för alla paneler och skyltar på TV och mobil. |

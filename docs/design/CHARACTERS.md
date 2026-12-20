@@ -14,7 +14,7 @@ Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens f
 - Korta rundade sagoproportioner, stora huvuden, samma ansiktsplacering, skala, frontperspektiv, neutral pose och ljussättning.
 - Alla har klassisk spetsig tomteluva; färg, böjning, längd och dekoration får variera. Skor får variera.
 - Palett: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3, vinternatt #142C50. Nyanser tillåtna, inga nya huvudfärger.
-- Varm 3D-sagostil med busiga detaljer. Interna namn visas inte som spelarnamn.
+- Tecknad verklighetstrogen stil med busiga detaljer (beslut 2026-12-19 och 2026-12-20; ersätter 3D-sagostilen). Interna namn visas inte som spelarnamn.
 - Spelarens ansikte monteras vid spelstart utan AI. Inga riktiga spelarfoton i repot.
 - Tre karaktärsblad: N01–N10, N11–N20, N21–N30. Grafik återstår.
 
