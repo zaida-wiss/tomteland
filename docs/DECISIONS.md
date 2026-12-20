@@ -1638,7 +1638,12 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - **Big Five** är grunden för frågorna.
 - Ansiktsmålningen som nämndes under samtalet hör inte till spelet.
 
-**Från koordinatorns sammanfattning, inte hört av mig direkt, behandla som oklart tills ägaren bekräftar:** frågorna ska kunna läsas av barn, uppläsning som kan spelas om hur många gånger som helst, fyra varianter per fråga som slumpas, ett telefonsamtal per plats (alla spelare rings samtidigt).
+**Bekräftat av ägaren (röstsamtal, kan vara felhört):**
+- **Frågorna ska kunna läsas och förstås av barn.**
+- **Uppläsning:** barnen ska kunna lyssna på frågan och svarsalternativen **så många gånger de behöver**.
+- **Fyra varianter per frågetyp, slumpade:** varje frågetyp behövs för att ta reda på en viss sak, men det finns fyra formuleringar av frågan för att ta reda på just den saken, och en slumpas fram.
+- **Ett telefonsamtal per plats:** alla spelare får ett samtal samtidigt och pratar med varandra eller med någon i telefonen. Efter samtalet får man en stund att utbyta information med varandra, sedan går man vidare. Mellan spelrundorna kommer också information.
+- Ägarens första beskrivning att varje plats skulle ha åtta Would you rather ändrades av henne senare: de personlighetsfrågorna kommer bara före första minispelet (se ovan).
 
 **Fortfarande öppet:**
 - **Fem rutor (ett drag per ruta) eller fyra** som nu är byggt. Förslaget i `docs/specs/WYR_QUESTION_BANK_DRAFT.md` använder fem; beslutet 2026-12-20 säger fyra.
