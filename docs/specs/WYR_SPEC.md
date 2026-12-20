@@ -30,7 +30,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
-- Tomtepengar (50 till båda vid träff), köp av nackdelar.
+- Tomtepengar (100 till båda vid träff), köp av nackdelar.
 
 ## Öppet (måste avgöras)
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
@@ -46,7 +46,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.
-8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 50 tomtepengar).
+8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 100 tomtepengar).
 
 ## Problem
 Två separata listor tvingar spelaren att skrolla och gör det svårt att se vilken nisse som ska flyttas.
@@ -79,7 +79,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 
 Komplettera färgen med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
-Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev rätt gissad. En spelare kan därför få 0, 50 eller 100 tomtepengar per fråga.
+Varje rätt gissning ger 100 tomtepengar till gissaren och 100 till den som blev rätt gissad. En spelare kan därför få 0, 100 eller 200 tomtepengar per fråga.
 
 ### Förklaring på TV:n
 
@@ -87,9 +87,9 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Grön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
-| Blå | Förstoringsglas | Bara min gissning var rätt | +50 |
-| Gul | Måltavla | Bara den andra gissade rätt om mig | +50 |
+| Grön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +200 |
+| Blå | Förstoringsglas | Bara min gissning var rätt | +100 |
+| Gul | Måltavla | Bara den andra gissade rätt om mig | +100 |
 | Grå | Streck | Ingen träff | 0 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
