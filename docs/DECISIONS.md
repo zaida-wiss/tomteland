@@ -1000,3 +1000,8 @@ Ordet minirunda används inte. En spelares del av ett minispel kallas tur. Huvud
 
 ## 2026-12-20 – Omgång och tur (godkänt av ägaren, förtydligar posten ovan)
 Ett minispel kan ha flera **omgångar**, och i en omgång är det olika spelares **tur**. Ordet minirunda används inte. Omgång är inte samma sak som spelomgång (hela spelet). Potten delas fortfarande ut först när hela minispelet är slut. Definierat i `GLOSSARY.md`.
+
+## 2026-12-20 – Ett minispel per huvudrunda (godkänt av ägaren, grillrunda tomtepengar)
+Varje huvudrunda har exakt ett minispel. Det ersätter "minst ett" i posten 2026-12-16. Efter tre huvudrundor har en spelare alltså tjänat 20–80 tomtepengar innan gissning öppnas i runda 4.
+- Ett minispel kan spelas en spelare i taget (turer i omgångar) eller i lag. Det är en spelform inom ett minispel och ändrar inte antalet minispel.
+- Öppet: hur potten (50 per spelare, 40/30/20/10 %) delas när ett minispel spelas i lag, och om "såvida det inte är…" avsåg något annat än spelformen.
