@@ -1332,3 +1332,10 @@ Föremål och motiv finns i **två versioner**, en för **barnläge** och en fö
 - Platser och skyldig är samma i båda lägena (sex miljöer, spelarna).
 - Förslag, inte beslut (sagt i samtalet, ännu inte skrivet av ägaren): barnföremål pepparkaka, lykta, band, korg, släde och julstjärna; vuxenföremål järnspett för is, snörstump, glögg med något i, brevöppnare, tung ljusstake och spikad pepparkaksform.
 - Öppet: de sex motiven per läge (i barnläge i dag bara misstag och bus), om vuxenläget ska ha ett mordmysterium enligt befintliga beslut om tonen, och att innehållet granskas i #11.
+
+## 2026-12-20 – Förslag: föremålsledtrådar om egenskaper, hårt, mjukt eller kantigt (ägarens idé, grillas)
+Idé från ägaren ("kanske"): ledtrådar om föremålet kan beskriva dess **egenskaper**, till exempel att det är **hårt, mjukt eller kantigt**, i stället för att säga vilket föremål det är.
+- Varje föremål får då egenskaper i innehållet (till exempel lykta: hård; band: mjukt; brevöppnare: kantig) och egenskapsledtrådar utesluter grupper av föremål utan att peka ut ett.
+- Passar målet om en chansning på cirka 10 % efter tredje rundan: egenskaper snävar in men avgör inte.
+- Att avgöra: vilka egenskaper som finns (hård/mjuk/kantig, fler?), att varje föremål har tydliga egenskaper så att listan går att härleda, att Validatorn räknar kvarvarande föremål efter egenskapsledtrådar, och hur det samspelar med den fördel att få utesluta saker.
+- Fortfarande förslag, inte beslut. Föremålslistorna är också förslag.
