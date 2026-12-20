@@ -1146,3 +1146,7 @@ En spelare som inte är med i ett minispel och inte är tillgänglig bidrar inte
 ## 2026-12-20 – Lagen blandas så att de har olikheter (godkänt av ägaren, preciserar "lagen slumpas")
 Lagen slumpas fortfarande, men fördelas så att varje lag får lite olikheter: spelare med olika svar i "Would you rather" ska finnas i samma lag. Det ger varje lag någon som är okej med olika slags uppgifter, och minskar att en uppgift saknar frivillig. Lagen ska också vara så lika stora som möjligt (tidigare beslut).
 - Öppet: hur olikhet mäts från svaren och vägs mot slumpen, och vad som gäller i minispel som inte spelas i lag.
+
+## 2026-12-20 – Olikheter mäts med "Would you rather" i början (godkänt av ägaren, preciserar posten ovan)
+Olikheterna som lagen blandas efter mäts med "Would you rather"-spelet som spelas i början av spelet. Samma svar används för att blanda lagen och för att välja vem som gör vilken uppgift.
+- Öppet: exakt hur svaren omsätts till olikhet (till exempel en enkel poängskala per fråga), och hur många frågor testet har.
