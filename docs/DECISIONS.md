@@ -1436,3 +1436,10 @@ Föremål får gärna vara **åtta** i stället för sex, i varje läge (barn oc
 - Åtta föremål per mysterium (beslutet ovan). Egenskaperna (hårt, mjukt, kantigt med flera) definieras per mysterium så att de delar de åtta ungefär 4 mot 4.
 - Mystery Creator och Validator ska därför kontrollera varje mysteriums föremållista och egenskaper. Variationen mellan spelomgångar kommer fortfarande från slump och spelarnas val.
 - Öppet: om **platserna** också är specifika för mysteriet eller de sex miljöerna är fasta i alla mysterier (tills vidare fasta, utifrån bilderna), och hur många mysterier som ska finnas.
+
+## 2026-12-20 – Gränsen för delning vidgas till cirka 37–63 % (godkänt av ägaren, ändrar "40–60 %")
+Gränsen för hur en egenskap får dela en kategori vidgas **lite grann**, från 40–60 % till ungefär **37–63 %** av alternativen.
+- **Åtta föremål:** både 4 mot 4 och **3 mot 5** (37,5/62,5 %) går nu.
+- **Sex alternativ (platser och motiv):** fortfarande bara 3 mot 3. 2 mot 4 är 33/67 % och ryms inte.
+- Större kategorier (till exempel skyldig med upp till 30): 11–19 av 30.
+- Öppet: om sexalternativskategorierna också ska få 2 mot 4 (då måste gränsen vidgas till ungefär 33–67 %).
