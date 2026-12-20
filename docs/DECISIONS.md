@@ -1422,3 +1422,10 @@ Ilska tas bort och **misstag** läggs till, så att alla sex motiv är olika. H�
 - Rädsla för att åka dit handlar om straffet efteråt; skam handlar om hur man ser på sig själv inför andra (ägaren): de är olika och står kvar båda.
 - Tolkning: ägaren svarade "Bra." och "Mm." på förslaget att ta bort ilska. Säg till om det i stället var hämnd som skulle bort.
 - Öppet: barn- och vuxentolkning av varje motiv, och egenskaper per motiv enligt 40–60 %-regeln.
+
+## 2026-12-20 – Åtta föremål per läge (godkänt av ägaren, ändrar posten om de fyra kategorierna)
+Föremål får gärna vara **åtta** i stället för sex, i varje läge (barn och vuxen, med två versioner enligt tidigare beslut). Åtta är fler än platserna (6), vilket uppfyller att föremål ska vara minst lika många som platserna.
+- Förslagen i posten "Föremål och motiv i två versioner" har sex vardera och behöver två till per läge. De är fortfarande förslag.
+- Med åtta alternativ ger 40–60 %-regeln bara delningen **4 mot 4** (50 %). 3 mot 5 (37,5/62,5 %) ryms inte. Vill ägaren tillåta 3 mot 5 måste gränsen vidgas till ungefär 37–63 %.
+- Platser (6), motiv (6) och skyldig (spelarna) är oförändrade.
+- Öppet: de åtta föremålen per läge, och egenskaper som delar åtta föremål 4 mot 4.
