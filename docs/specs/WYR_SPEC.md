@@ -75,7 +75,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 | Ja | Ja | Grön |
 | Ja | Nej | Blå |
 | Nej | Ja | Gul |
-| Nej | Nej | Vanlig svart namntext på vit eller genomskinlig bakgrund |
+| Nej | Nej | Vanlig svart namntext |
 
 Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
@@ -83,13 +83,12 @@ Varje rätt gissning ger 100 tomtepengar till gissaren och 100 till den som blev
 
 ### Förklaring på TV:n
 
-Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Vid noll träffar visas enbart namnet i vanlig svart text utan symbol eller färgmarkering. Använd genomskinlig bakgrund där kontrasten räcker och vit bakgrund i övriga fall. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
+Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Vid noll träffar visas enbart namnet i vanlig svart text utan symbol eller färgmarkering. Förklara bara de tre färgmarkerade träffutfallen på TV:n. Färgen visas i spelarens namn eller bakom namnet. Använd samma utförande i förklaringen. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
 | Grön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +200 |
 | Blå | Förstoringsglas | Bara min gissning var rätt | +100 |
 | Gul | Måltavla | Bara den andra gissade rätt om mig | +100 |
-| Vit eller genomskinlig bakgrund | Ingen symbol | Ingen träff | 0 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
