@@ -1025,3 +1025,7 @@ Varje spelares andel är ett helt antal tomtepengar. Andelen avrundas nedåt, s�
 ## 2026-12-20 – Alla i vinnarlaget får lika mycket (godkänt av ägaren, ersätter tolkningen i posterna ovan)
 I ett lagspel delas potten lika mellan alla spelare i vinnarlaget som har tävlat, oavsett hur det gick för den enskilda spelaren. Vissa lagtävlingar bygger på att någon offrar sig för en annan, och det ska inte straffas. Det gäller alltså inte att den enskilde "klarat uppdraget"; det är lagets resultat som räknas. Hela potten delas ut, avrundat nedåt per spelare enligt posten ovan. Förlorarlaget får ingenting.
 - Öppet: hur lagen bildas, oavgjort mellan lag, och vad som gäller för en lagmedlem som lämnat eller kopplat från under minispelet.
+
+## 2026-12-20 – Lagen slumpas (godkänt av ägaren)
+När ett minispel spelas i lag slumpar spelet lagen, så lika stora som möjligt.
+- Öppet: lagindelning vid udda antal spelare (till exempel tre), oavgjort mellan lag, och vad som gäller för en lagmedlem som lämnar eller kopplar från under minispelet.
