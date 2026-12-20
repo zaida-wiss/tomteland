@@ -1606,9 +1606,11 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Det är alltså inte tomtepengar och inte en synlig poäng.
 - Ersätter "inte bekräftad" i den tolkningen. Själva mekaniken (vem som sätter poängen, utjämning vid 2–30 spelare, poäng för falska rykten) är fortfarande öppen och hör till förslaget i #155.
 
-## 2026-12-20 – Misstankar i spelboken, inspirerat av Lovable-prototypen (förslag, väntar på ägarens godkännande)
+## 2026-12-20 – Misstankar i spelboken, inspirerat av Lovable-prototypen (ägaren, #12)
 - Ägaren valde att ta in Lovable-designen där den förbättrar produkten, och att börja med fliken Misstankar i spelboken (#12).
-- Spelboken får flikarna Anteckningar och Misstankar. Under Misstankar visas varje nisse med porträtt och namn. Alla börjar neutrala.
-- Förslag, ej beslut: fem steg per nisse, utesluten (✖), neutral (○) och tre misstankenivåer (❶ ❷ ❸). Flera nissar kan stå på samma nivå. Beslutet 2026-12-16 lämnade antal nivåer öppet, så detta är mitt förslag. Tryckknappar i stället för dra-och-släpp tills ägaren väljer annat.
+- Spelboken får flikarna Anteckningar och Misstankar. Under Misstankar visas varje nisse med porträtt och namn.
+- **Fem misstankegrader (1–5) och graden 0** (ägaren). Alla nissar börjar omarkerade, så att ingen har tagit ställning (stämmer med beslutet 2026-12-16). 0 betyder fri från misstanke och nissan blir grå. Ett tryck på den valda graden tar bort markeringen igen.
+- **Sortering** (ägaren): listan uppdateras löpande med högst grad överst och alfabetiskt inom samma grad. Mitt förslag, ej sagt av ägaren: omarkerade ligger före de som är fria (0).
+- Tryckknappar i stället för dra-och-släpp tills ägaren väljer annat (förslag).
 - Bedömningen sparas bara i telefonen (per rum), skickas aldrig till servern, och rensas när spelaren lämnar spelet. Ett e2e-test kontrollerar att inget skickas.
-- Inte med än: sammanvägd misstankemätare, karta och relationer (layout och synlighet är fortfarande öppna beslut). Lovable-prototypens kartflik och relationstyper används därför bara som referens.
+- Inte med än: sammanvägd misstankemätare, karta och relationer (layout och synlighet är fortfarande öppna beslut). Lovable-prototypens kartflik och relationstyper används bara som referens.

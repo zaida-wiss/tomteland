@@ -55,22 +55,33 @@ test('misstankar sparas i telefonen, börjar neutrala och skickas aldrig till se
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   const rader = phones[0].getByRole('group')
   await expect(rader).toHaveCount(2)
-  await expect(rader.first().getByRole('button', { name: 'Neutral' })).toHaveAttribute('aria-pressed', 'true')
+  // Alla börjar omarkerade.
+  await expect(phones[0].getByRole('button', { pressed: true })).toHaveCount(0)
+  const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
+  const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
+  expect(namn).toEqual(alfabetiskt)
+  const [forst, sist] = alfabetiskt
   const innan = frames
-  await rader.first().getByRole('button', { name: 'Misstänkt', exact: true }).click()
-  await rader.last().getByRole('button', { name: 'Utesluten' }).click()
+  // Den sist i alfabetet får högsta graden och hamnar överst. Den första frias och blir grå.
+  await rader.filter({ has: phones[0].getByText(sist, { exact: true }) }).getByRole('button', { name: 'Misstankegrad 5' }).click()
+  await rader.filter({ has: phones[0].getByText(forst, { exact: true }) }).getByRole('button', { name: 'Fri från misstanke' }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  await expect(rader.last()).toHaveAttribute('data-fri', 'true')
   // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
-  await expect(rader.last().getByRole('button', { name: 'Utesluten' })).toHaveAttribute('aria-pressed', 'true')
   expect(frames).toBe(innan)
   await phones[0].reload()
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
-  await expect(rader.first().getByRole('button', { name: 'Misstänkt', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await expect(rader.last().getByRole('button', { name: 'Utesluten' })).toHaveAttribute('aria-pressed', 'true')
-  // Den andra telefonen ser inget, och inga markeringar skickades till servern.
+  await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  // Ett tryck på den valda graden tar bort markeringen igen.
+  await rader.first().getByRole('button', { name: 'Misstankegrad 5' }).click()
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
+  // Den andra telefonen ser inget.
   await phones[1].getByRole('button', { name: /Spelbok/ }).click()
   await phones[1].getByRole('tab', { name: /Misstankar/ }).click()
-  await expect(phones[1].getByRole('button', { name: 'Neutral', pressed: true })).toHaveCount(2)
+  await expect(phones[1].getByRole('button', { pressed: true })).toHaveCount(0)
   for (const phone of phones) await phone.close()
 })

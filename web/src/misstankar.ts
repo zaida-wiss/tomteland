@@ -1,16 +1,19 @@
 import type { Lager } from './spelbok'
 
-// Spelarens privata bedömning av varje nisse: utesluten, neutral eller tre nivåer av misstanke.
-// Sparas bara i telefonens lager och skickas aldrig till servern, TV:n eller andra spelare.
-export const NIVAER = [
-  { varde: -1, symbol: '✖', namn: 'Utesluten' },
-  { varde: 0, symbol: '○', namn: 'Neutral' },
-  { varde: 1, symbol: '❶', namn: 'Lite misstänkt' },
-  { varde: 2, symbol: '❷', namn: 'Misstänkt' },
-  { varde: 3, symbol: '❸', namn: 'Starkt misstänkt' }
+// Spelarens privata bedömning av varje nisse. Omarkerad (null) tills spelaren tagit ställning.
+// 0 betyder fri från misstanke, 1–5 är misstankegrader. Sparas bara i telefonens lager och skickas aldrig vidare.
+export const GRADER = [
+  { varde: 0, namn: 'Fri från misstanke' },
+  { varde: 1, namn: 'Misstankegrad 1' },
+  { varde: 2, namn: 'Misstankegrad 2' },
+  { varde: 3, namn: 'Misstankegrad 3' },
+  { varde: 4, namn: 'Misstankegrad 4' },
+  { varde: 5, namn: 'Misstankegrad 5' }
 ] as const
 
-const giltig = (n: unknown): n is number => NIVAER.some(nivå => nivå.varde === n)
+export type Grad = number | null
+
+const giltig = (n: unknown): n is number => GRADER.some(grad => grad.varde === n)
 
 export function misstankar(lager: Lager, rum: string) {
   const nyckel = 'tomteland:misstankar:' + rum
@@ -20,13 +23,19 @@ export function misstankar(lager: Lager, rum: string) {
     return sparat && typeof sparat === 'object' ? sparat as Record<string, number> : {}
   })
   return {
-    las: (antal: number) => Array.from({ length: antal }, (_, plats) => { const n = lasAlla()[plats]; return giltig(n) ? n : 0 }),
-    satt: (plats: number, nivå: number) => {
-      if (!Number.isInteger(plats) || plats < 0 || !giltig(nivå)) return
+    las: (antal: number): Grad[] => Array.from({ length: antal }, (_, plats) => { const n = lasAlla()[plats]; return giltig(n) ? n : null }),
+    satt: (plats: number, grad: Grad) => {
+      if (!Number.isInteger(plats) || plats < 0 || (grad !== null && !giltig(grad))) return
       const alla = lasAlla()
-      if (nivå === 0) delete alla[plats]; else alla[plats] = nivå
+      if (grad === null) delete alla[plats]; else alla[plats] = grad
       forsok(undefined, () => Object.keys(alla).length ? lager.setItem(nyckel, JSON.stringify(alla)) : lager.removeItem(nyckel))
     },
     rensa: () => forsok(undefined, () => lager.removeItem(nyckel))
   }
+}
+
+// Ordning att visa nissarna i: högst grad först, alfabetiskt inom samma grad. Omarkerade ligger före de som är fria (0).
+export function sortera(namn: string[], grader: Grad[]): number[] {
+  const vikt = (plats: number) => grader[plats] === null || grader[plats] === undefined ? 0.5 : grader[plats]!
+  return namn.map((_, plats) => plats).sort((a, b) => vikt(b) - vikt(a) || namn[a].localeCompare(namn[b], 'sv'))
 }

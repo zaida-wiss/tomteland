@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { spelbok } from './spelbok'
-import { misstankar, NIVAER } from './misstankar'
+import { misstankar, sortera, GRADER, type Grad } from './misstankar'
 import { ElfPortrait } from './ElfPortrait'
 import './spelbok.css'
 
@@ -14,7 +14,8 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar'>('anteckningar')
   const [text, setText] = useState(() => bok.las())
   const [niva, setNiva] = useState(() => bedomning.las(names.length))
-  const satt = (plats: number, varde: number) => { bedomning.satt(plats, varde); setNiva(bedomning.las(names.length)) }
+  // Ett tryck på den valda graden tar bort markeringen igen.
+  const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, niva[plats] === grad ? null : grad); setNiva(bedomning.las(names.length)) }
   return (
     <div className="spelbok">
       <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
@@ -32,17 +33,18 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
             </label>
           ) : (
             <div className="misstankar">
-              <small>Bara i din telefon. Det är din egen bedömning.</small>
-              {names.map((namn, plats) => {
+              <small>Bara i din telefon. Högst misstanke överst, ✖ betyder fri.</small>
+              {sortera(names, niva).map(plats => {
+                const namn = names[plats]
                 const profil = profiles.find(p => p.seat === plats)
                 return (
-                  <div key={plats} role="group" aria-label={namn} className="misstankar-rad">
+                  <div key={plats} role="group" aria-label={namn} className="misstankar-rad" data-fri={niva[plats] === 0}>
                     {profil && <span className="misstankar-bild"><ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /></span>}
                     <span className="misstankar-namn">{namn}</span>
                     <span className="misstankar-nivaer">
-                      {NIVAER.map(nivå => (
-                        <button key={nivå.varde} aria-label={nivå.namn} aria-pressed={niva[plats] === nivå.varde}
-                          onClick={() => satt(plats, nivå.varde)}>{nivå.symbol}</button>
+                      {GRADER.map(grad => (
+                        <button key={grad.varde} aria-label={grad.namn} aria-pressed={niva[plats] === grad.varde}
+                          onClick={() => satt(plats, grad.varde)}>{grad.varde === 0 ? '✖' : grad.varde}</button>
                       ))}
                     </span>
                   </div>
