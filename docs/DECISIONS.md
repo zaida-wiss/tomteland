@@ -1195,3 +1195,10 @@ Den grå nissemallen behövs inte. Varje spelare placerar i stället **sin egen 
 Efter att alla har placerat sig och gissat, och alla har sett var alla ställde sig, visas **träffarna**: de spelare vars nisse hamnade i samma ruta som den som gissade på dem placerade den. Då syns också vilka som får **tomtepengar** för rätt gissning. Därefter tas **nästa fråga**, och så fortsätter det fråga för fråga.
 - Det är den som gissade rätt som får tomtepengarna (beslutet om tomtepengar per fråga gäller).
 - Öppet: om man ser alla gissningar eller bara träffarna (förslag: bara träffarna), om den som blev rätt gissad också får något, hur många frågor testet har, och beloppet per rätt gissning.
+
+## 2026-12-20 – Would you rather: köp en nackdel åt en annan spelare med tomtepengar (godkänt av ägaren; principen)
+Efter varje fråga i "Would you rather" kan en spelare använda tomtepengar för att **köpa en nackdel åt en annan spelare**, till exempel att hen får göra något obekvämt. Man väljer själv vem, utifrån vad man har lärt sig om spelaren i testet (till exempel att hen inte gärna gör saker inför andra). Köpet dyker sedan upp i spelet, **mellan omgångarna**.
+- Gäller efter varje fråga, inte bara i slutet av spelet.
+- Obekräftat (sagt i samtalet, inte skrivet av ägaren): bara den som gissade rätt får tomtepengar, inte den som blev rätt gissad. Väntar på bekräftelse.
+- Kravkonflikt att lösa innan bygge: tidigare beslut säger att ingen ska tvingas framträda mot sin vilja (se posten "Would you rather före spelet styr roller"). Nackdelen får därför inte tvinga fram något spelaren inte vill; den måste vara frivillig att utföra, eller ha ett val att avstå.
+- Öppet: vad en nackdel kostar, vilka nackdelar som finns, om man kan köpa mer än en, om den som drabbas får veta vem som köpte, och hur man avstår.
