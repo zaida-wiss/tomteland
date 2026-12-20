@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
-import { complete, nisseName, resultText, type Val } from './gissning'
+import { complete, nisseName, resultText, winnerText, type Val } from './gissning'
 import './gissning.css'
 
 type Props = {
@@ -79,4 +79,9 @@ export function GissningsResultat({ results, names }: { results: NonNullable<Gam
       {results.map((result, index) => <li key={index}>🔎 {resultText(result, names)}</li>)}
     </ul>
   )
+}
+
+// Spelet är avgjort i förtid. Syns samtidigt på TV:n och i alla telefoner.
+export function Vinnare({ winner, names }: { winner: number, names?: string[] }) {
+  return <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
 }

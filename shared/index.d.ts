@@ -43,6 +43,8 @@ export interface GameView {
   }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
   guessResults?: { seat: number, correct: number }[]
+  /** Platsnumret för den som vann genom en helt rätt tidig gissning. Finns först när spelet har avslutats. */
+  winner?: number
   phase: Phase
   paused: boolean
   players: number
