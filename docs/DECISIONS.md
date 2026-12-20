@@ -1532,3 +1532,10 @@ Samma minispel förekommer **högst en gång** i ett spel: "Would you rather" p�
 All styrning som går att göra med fingrar på skärmen ska göras med gester direkt på skärmen, inte med reglage: zooma, flytta, vrida och placera (dra och släppa). Exempel från ägaren: bilden/fotot i starten, där spelaren flyttar, zoomar och vrider med fingrarna. Gester får inte vara enda sättet; ett tillgängligt alternativ ska finnas (stämmer med kraven i `docs/design/DESIGN_SYSTEM.md`).
 - Tillhör designspecen och ska föras in i `docs/design/DESIGN_SYSTEM.md` i eget ärende.
 - Öppet: exakta gester per vy och alternativet för den som inte kan dra.
+
+## 2026-12-20 – Skärmen hålls vaken från QR-inloggningen (ägarens förtydligande, preciserar beslutet 2026-12-19 "Ingen skärm får slockna under spel")
+Skärmen på en mobil ska hållas vaken **från att spelaren har anslutit med QR-koden** och under hela spelet, inte först när spelet startar. Skärmen får alltså inte slockna i lobbyn och väntan före start.
+- Lösningen per enhet är oförändrad: Screen Wake Lock, därefter dold ljudlös video som reserv, därefter en uppmaning att stänga av automatiskt skärmlås (beslutet 2026-12-19).
+- Detta ändrar tidpunkten i förslaget 2026-12-18, där skärmlåset begärdes "när spelet har startat". Det begärs nu vid anslutning, begärs igen när sidan blir synlig, och släpps när spelet är slut eller spelaren har lämnat.
+- Gäller TV:n på samma sätt: den ska inte slockna i lobbyn.
+- Koden är inte ändrad. Ändringen görs i eget ärende med TDD.
