@@ -1008,3 +1008,8 @@ Varje huvudrunda har exakt ett minispel. Det ersätter "minst ett" i posten 2026
 
 ## 2026-12-20 – Spel i stället för spelomgång (godkänt av ägaren)
 Hela spelet, från rum till avslöjande, kallas **spel**. Ordet spelomgång används inte, eftersom det förväxlas med omgång i ett minispel. Levande specar (`GAME_SPEC.md`, `docs/specs/`) och ordlistan är rättade; äldre loggposter och en kodkommentar i `server/src/server.ts` är orörda.
+
+## 2026-12-20 – Pott när ett minispel spelas i lag (godkänt av ägaren, grillrunda tomtepengar)
+Spelas ett minispel i lag delar bara det vinnande laget potten (50 tomtepengar per spelare i spelet), lika mellan dem som tar del av vinsten. Man måste klara uppdraget för att få del av vinsten; att bara vara med räcker inte. Förlorarlaget får ingenting. Detta är ett undantag från att alla får något i minispel där spelarna konkurrerar var för sig, där placeringsandelarna 40/30/20/10 % gäller oförändrat.
+- Öppet: vad det innebär att "klara uppdraget" för en enskild spelare i ett lagspel, och vart den andel går som tillhör en lagmedlem som inte klarade det (förslag: den delas lika mellan lagkamraterna som klarade det).
+- Öppet: oavgjort mellan lag, och hur lagen bildas.
