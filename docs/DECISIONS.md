@@ -1324,3 +1324,11 @@ En gissning består av fyra kategorier som alla måste vara rätt: **skyldig, f�
 - Utvecklingsinnehållet i `server/src/story-blocks.ts` (3 föremål, 3 platser, 2–3 motiv) är för litet och ska bytas ut i #11 (granskade mysterier). Koden tillåter dessutom bara 2–4 spelare mot beslutet 2–30. Inget av det är ändrat.
 - Målet på cirka 10 % träffchans efter tredje rundan kontrolleras mot dessa antal av Validatorn.
 - Öppet: vilka sex föremål och sex motiv (och om samma föremål och motiv gäller i alla mysterier), om fler miljöer (torget, pepparkaksbageriet, med flera) läggs till senare och därmed höjer antalet platser, och att Mystery Creator och Validator ska definieras separat.
+
+## 2026-12-20 – Föremål och motiv i två versioner, barnläge och vuxenläge (godkänt av ägaren, preciserar posten om de fyra kategorierna)
+Föremål och motiv finns i **två versioner**, en för **barnläge** och en för **vuxenläge**, med **sex av varje** i varje läge. Spelet ska gå att spela i antingen barnläge eller vuxenläge (läget finns redan i koden som ton).
+- **Barnläge:** snälla föremål och motiv, utan våld.
+- **Vuxenläge:** djärvare, med brott som tema (det handlar ofta om mord och brott), men fortfarande med julskimmer över.
+- Platser och skyldig är samma i båda lägena (sex miljöer, spelarna).
+- Förslag, inte beslut (sagt i samtalet, ännu inte skrivet av ägaren): barnföremål pepparkaka, lykta, band, korg, släde och julstjärna; vuxenföremål järnspett för is, snörstump, glögg med något i, brevöppnare, tung ljusstake och spikad pepparkaksform.
+- Öppet: de sex motiven per läge (i barnläge i dag bara misstag och bus), om vuxenläget ska ha ett mordmysterium enligt befintliga beslut om tonen, och att innehållet granskas i #11.
