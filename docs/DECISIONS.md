@@ -1397,3 +1397,9 @@ Motiven ska **passa både barn och vuxna**, så det blir **en gemensam lista med
 - Följd: "misstag" och "bus" är inte känslor och faller bort som motiv, och rädsla för att åka dit/bli avslöjad är samma sak och ska bli en rädsla. Det avgörs i listan nedan när ägaren valt.
 - Utkast, inte beslut: avund, girighet, rädsla, ilska (hämnd), stolthet (att vilja vara först eller bäst) och längtan efter uppmärksamhet (ensamhet). Alla sex är olika grundkänslor, kan tolkas barnvänligt eller mörkare, och delas lätt i egenskaper (till exempel "vill ha något, vill inte förlora något").
 - Öppet: slutlig lista, hur barn- och vuxenläget får olika tolkningar av samma känsla, och egenskaperna per känsla (40–60 %).
+
+## 2026-12-20 – Motivlistan: sex känslor som går fel (godkänt av ägaren, avgör utkastet ovan)
+Den gemensamma motivlistan för barn och vuxna är: **girighet** (vill ha mer), **hämnd** (vill straffa), **rädsla för att åka dit** (vill gömma något), **avund** (unnar sig det någon annan har), **förtvivlan** (gör något i desperation) och **att vilja ha uppmärksamhet** (vill synas). Det är känslor som ofta ligger bakom att något går fel.
+- Ersätter utkastet (avund, girighet, rädsla, ilska, stolthet, uppmärksamhet) och de tidigare separata listorna. Samma lista i alla mysterier och båda lägena; barn- och vuxenläget får olika tolkningar.
+- Känd risk: **avund och uppmärksamhet ligger nära varandra** (ägaren sa det själv). Om det inte går att definiera dem tydligt åtskilda byts uppmärksamhet mot **skam** eller **ilska**.
+- Öppet: tydliga definitioner som skiljer avund från uppmärksamhet, barn- respektive vuxentolkning av varje känsla, och egenskaper per motiv enligt 40–60 %-regeln.
