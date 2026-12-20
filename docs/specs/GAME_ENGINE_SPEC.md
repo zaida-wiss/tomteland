@@ -13,7 +13,7 @@ Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mella
 
 
 ## 2026-12-18 – Kort utslagsomspel
-Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig en hel ordinarie spelomgång eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
 
 
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
@@ -34,7 +34,7 @@ Publikt gränssnitt som testas: `play(game, command)` i `server/src/engine.ts`. 
 Testerna täcker: ordningen introduktion, runda 1–5, final; att nästa moment kräver att alla kvarvarande spelare är klara och att första tryck därefter går vidare; omedelbar paus för alla; återstart med strikt majoritet av kvarvarande spelare, frånkopplade inräknade; samt frivilligt utträde som räknar om krav och majoritet.
 
 Antaganden som ägaren kan ändra:
-- TV:n startar spelet när 2–4 spelare har anslutit. Därefter tas inga nya platser, men anslutna spelare kan återansluta.
+- TV:n startar spelet när 2–30 spelare har anslutit. Därefter tas inga nya platser, men anslutna spelare kan återansluta.
 - Varje moment har tills vidare bara en Klar-knapp. Minispel och berättelse fyller momenten i senare ärenden.
 - Starta-markeringar nollställs när spelet återupptas. Om ett utträde gör att de kvarvarande markeringarna räcker till majoritet återupptas spelet direkt.
 - Automatisk paus vid nätavbrott under minispel ingår i minispelsärendet (#14), eftersom minispel saknas ännu.

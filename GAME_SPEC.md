@@ -2,10 +2,10 @@
 Status: To-spec, första sammanställning efter avslutad Grill-me för MVP. Underlag: docs/DECISIONS.md (blob 137bb35b772b1d7cf1fcd57a38027a537f056b2e), GLOSSARY.md och AGENTS.md. Senaste uttryckliga beslut gäller; öppna frågor är inte nya beslut.
 
 ## Mål och omfattning
-Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–4 spelare, 30 färdigdesignade spelarnissar; arkitektur för framtida 30 deltagare. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
+Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–30 spelare (beslut 2026-12-20), 30 färdigdesignade spelarnissar. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
 
 ## Session och flöde
-Välj spel på startsidan. Varje ny spelomgång får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Välj barnvänlig, traditionell eller busig jargong; barnvänligt enklare. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Lekfullt privat situationsquiz. Introduktion, fem huvudrundor, final; ingen vald speltid. Gemensam julig upptakt; runda ett introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid rundans slut. Neutral berättarröst binder samman rundor. Minst ett minispel per runda. Motiven och gissningar öppnas efter runda tre. Efter femte rundan fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
+Välj spel på startsidan. Varje nytt spel får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Välj barnvänlig, traditionell eller busig jargong; barnvänligt enklare. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Lekfullt privat situationsquiz. Introduktion, fem huvudrundor, final; ingen vald speltid. Gemensam julig upptakt; runda ett introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid rundans slut. Neutral berättarröst binder samman rundor. Minst ett minispel per runda. Motiven och gissningar öppnas efter runda tre. Efter femte rundan fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
  
 ## Mysterium
 Slumpa huvudhändelse bland de fyra typerna i beslutsloggen; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; diskreta ledtrådar på TV och mobil, även före avslöjandet och i minispel. Lösningen kan anas runt runda tre men ledtrådarna utan gissningsrespons får inte ge entydig lösning före runda fem. Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
@@ -52,7 +52,7 @@ Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mella
 
 
 ## 2026-12-18 – Kort utslagsomspel
-Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig en hel ordinarie spelomgång eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
 
 
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
