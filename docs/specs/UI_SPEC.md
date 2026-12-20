@@ -31,3 +31,4 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 - Spelaren väljer nissenamn ur spelets befintliga lista eller slumpar ett ledigt namn från samma lista. Fritext för nissenamn tas bort. Två spelare får inte ha samma nissenamn i samma rum.
 - Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
 - I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
+- Varje nisse får en slumpad roll i tomtebyn före presentationen. Visa rollen tillsammans med båda namnen. Rollen ska vara avgörande för hur spelet utvecklas. Exakt hur rollen påverkar spelet återstår att besluta.

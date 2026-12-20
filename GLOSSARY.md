@@ -50,3 +50,4 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Startplats i Would you rather | Den svarta sjätte rutan där båda nissarna börjar varje fråga. Räknas aldrig som ett svar. |
 | Spelarens riktiga namn | Namnet spelaren själv skriver och som visas först i presentationen. |
 | Nissenamn | Nissens unika namn i rummet, valt eller slumpat ur spelets lista. Visas inom citattecken i presentationen. |
+| Roll i tomtebyn | Den funktion som nissen får genom lottning och som presenteras tillsammans med namnen. Skiljs från uppgifter i minispelen. |
