@@ -1403,3 +1403,9 @@ Den gemensamma motivlistan för barn och vuxna är: **girighet** (vill ha mer), 
 - Ersätter utkastet (avund, girighet, rädsla, ilska, stolthet, uppmärksamhet) och de tidigare separata listorna. Samma lista i alla mysterier och båda lägena; barn- och vuxenläget får olika tolkningar.
 - Känd risk: **avund och uppmärksamhet ligger nära varandra** (ägaren sa det själv). Om det inte går att definiera dem tydligt åtskilda byts uppmärksamhet mot **skam** eller **ilska**.
 - Öppet: tydliga definitioner som skiljer avund från uppmärksamhet, barn- respektive vuxentolkning av varje känsla, och egenskaper per motiv enligt 40–60 %-regeln.
+
+## 2026-12-20 – Uppmärksamhet byts mot skam i motivlistan (godkänt av ägaren, preciserar posten ovan)
+"Att vilja ha uppmärksamhet" byts mot **skam**, eftersom den låg nära avund. Motivlistan är därmed: **girighet, hämnd, rädsla för att åka dit, avund, förtvivlan och skam**. Samma lista i barnläge, vuxenläge och alla mysterier.
+- Skam: man gör något för att dölja eller släta över något man skäms för.
+- Röstassistenten nämnde ilska som ersättare i samtalet, men ägaren svarade ja på skam i texten, så skam gäller. Vill ägaren hellre ha ilska ändras det.
+- Öppet: definitioner som skiljer rädsla för att åka dit från skam (båda handlar om att dölja något), barn- och vuxentolkning, och egenskaper per motiv (40–60 %).
