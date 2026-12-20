@@ -1075,3 +1075,7 @@ I första hand vinner den som gissat mysteriet rätt. I andra hand, om flera gis
 ## 2026-12-20 – Poängställningen räknas i tomtepengar (godkänt av ägaren, avgör den öppna punkten ovan)
 Spelarrutnätet på TV:n är en poängställning där spelaren med mest tomtepengar står överst, med placeringsnummer i kanten. Poängen räknas i tomtepengar; det finns ingen separat nissepoäng, så "inga poäng, bara tomtepengar" står kvar. Ställningen avgör inte vem som vinner (det gör rätt gissning på mysteriet), men saldot ger en fördel: det avgör när flera gissat rätt. Designspecen och ordlistan är uppdaterade.
 - Öppet: om saldot visas som siffra (mynt med siffra) eller bara som ordning, och om ställningen alltid är synlig eller bara mellan minispel (spelarna kan annars se vad som återstår av andras gissningar via saldo).
+
+## 2026-12-20 – Gissningsstatus syns för alla (godkänt av ägaren)
+I poängställningen på TV:n ska alla kunna se om en spelare har gissat och hur många gissningar hen har kvar (0–2). Det påverkar vilka som köper fördelar. Det som visas är bara status och antal, aldrig vad någon gissat; antal rätta delar vid fel är offentligt som tidigare beslutat. Designspecen är uppdaterad.
+- Öppet: hur det ritas (symbol per gissning, till exempel en eller två markeringar, och hur det samspelar med de små porträtten vid 30 spelare), och om saldot visas som siffra (fråga 15).
