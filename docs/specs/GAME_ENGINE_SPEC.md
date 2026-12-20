@@ -13,7 +13,7 @@ Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mella
 
 
 ## 2026-12-18 – Kort utslagsomspel
-Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig en hel ordinarie spelomgång eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
 
 
 Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.

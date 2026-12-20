@@ -1005,3 +1005,6 @@ Ett minispel kan ha flera **omgångar**, och i en omgång är det olika spelares
 Varje huvudrunda har exakt ett minispel. Det ersätter "minst ett" i posten 2026-12-16. Efter tre huvudrundor har en spelare alltså tjänat 20–80 tomtepengar innan gissning öppnas i runda 4.
 - Ett minispel kan spelas en spelare i taget (turer i omgångar) eller i lag. Det är en spelform inom ett minispel och ändrar inte antalet minispel.
 - Öppet: hur potten (50 per spelare, 40/30/20/10 %) delas när ett minispel spelas i lag, och om "såvida det inte är…" avsåg något annat än spelformen.
+
+## 2026-12-20 – Spel i stället för spelomgång (godkänt av ägaren)
+Hela spelet, från rum till avslöjande, kallas **spel**. Ordet spelomgång används inte, eftersom det förväxlas med omgång i ett minispel. Levande specar (`GAME_SPEC.md`, `docs/specs/`) och ordlistan är rättade; äldre loggposter och en kodkommentar i `server/src/server.ts` är orörda.
