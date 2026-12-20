@@ -19,7 +19,11 @@ export type Game = {
   overrides?: string[]
   minigame?: Charade
   coins?: Record<string, number>
+  /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
+  guesses?: { player: string, correct: number }[]
 }
+
+export const GUESS_FEE = 20
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone }
@@ -28,6 +32,7 @@ export type Command =
   | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
+  | { type: 'guess', player: string, culprit: string, item: string, place: string, motive: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
 
@@ -106,6 +111,17 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     return { ...game, overrides: [...game.overrides ?? [], player] }
   }
   if (game.ready) return
+  if (command.type === 'guess') {
+    // Tidiga gissningar öppnas efter runda 3. Finalens gratis slutgissning är ett eget moment (#125).
+    if (!guessOpen(game)) return
+    // Ett tidigt försök per spelare i #122; försök två och "Inga försök kvar" kommer i #124.
+    if (game.guesses?.some(g => g.player === player)) return
+    if ((game.coins?.[player] ?? 0) < GUESS_FEE) return
+    const { solution } = game.mystery!
+    const correct = (['culprit', 'item', 'place', 'motive'] as const).filter(key => command[key] === solution[key]).length
+    const coins = { ...game.coins, [player]: (game.coins?.[player] ?? 0) - GUESS_FEE }
+    return { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
+  }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
     return { ...game, done: [...game.done, player] }
@@ -158,6 +174,28 @@ function settle(game: Game): Game {
   return { ...game, paused: false, starters: [] }
 }
 
+function guessOpen(game: Game) {
+  return game.phase === 'round-4' || game.phase === 'round-5'
+}
+
+// Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
+function guessResults(game: Game) {
+  const results = (game.guesses ?? []).filter(g => g.correct < 4)
+    .map(g => ({ seat: game.players.indexOf(g.player) + 1, correct: g.correct }))
+  return results.length ? results : undefined
+}
+
+function guessView(game: Game, player: string) {
+  const attemptsLeft = game.guesses?.some(g => g.player === player) ? 0 : 1
+  const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+  // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
+  const options = {
+    culprit: game.players.map((_, index) => index + 1),
+    item: pack.items, place: pack.places, motive: pack.motives
+  }
+  return { cost: GUESS_FEE, attemptsLeft, options, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
+}
+
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
 
 /** Public view without player identities; `me` only for that player. */
@@ -178,6 +216,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ready: own && game.ready.includes(player)
     } },
     ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...guessResults(game) && { guessResults: guessResults(game) },
+    ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }
