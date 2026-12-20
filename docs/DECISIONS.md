@@ -1043,3 +1043,7 @@ Följderna avgörs en i taget i grillrundan om tomtepengar och design, och tills
 3. Hur många som kan gissa mysteriet, och hur finalen avgörs med många helt rätta eller många spelare.
 4. Antal lag per antal spelare, och udda antal spelare.
 5. Test av stora grupper (e2e, belastning) och serverkapacitet på gratisnivåer.
+
+## 2026-12-20 – Alla får något vid 5–30 spelare (godkänt av ägaren: principen; formeln är förslag)
+**Beslutat:** vid 5–30 spelare ska alla spelare få en del av potten i ett minispel (inte bara de bästa).
+**Förslag, inte beslut:** linjär nedtrappning efter placering. Plats 1 får N delar, plats 2 får N−1, och så vidare till plats N som får 1 del; potten är 50 tomtepengar per spelare, andelarna avrundas nedåt. Fördelningen för 2–4 spelare ändras inte. Exempel: 10 spelare, pott 500 ger 90, 81, 72, 63, 54, 45, 36, 27, 18, 9; 30 spelare, pott 1500 ger 96 till plats 1 och 3 till plats 30. Väntar på ägarens ja till formeln.
