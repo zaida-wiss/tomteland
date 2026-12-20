@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // Fejkad AudioContext som räknar startade pip, eftersom ljud inte kan höras i testet.
 const fake = () => {
@@ -29,7 +30,7 @@ async function startCharade(browser: import('@playwright/test').Browser, tv: imp
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   return phones
 }
@@ -58,7 +59,7 @@ test('TV:n är tyst när ljudet är avstängt', async ({ browser, page: tv }) =>
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByLabel('Nedräkning')).toBeVisible()
   await tv.waitForTimeout(3500)
