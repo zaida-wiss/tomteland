@@ -1097,3 +1097,7 @@ Spelet slumpar lagen så lika stora som möjligt. Vid udda antal spelare blir n�
 ## 2026-12-20 – Lagmedlem som lämnar eller kopplar från (godkänt av ägaren)
 En lagmedlem som lämnar eller kopplar från under ett lagspel räknas fortfarande som med i laget. Vinner laget får hen sin lika andel av potten, eftersom alla som har tävlat får lika mycket och ingen ska straffas för att någon offrar sig. Den som aldrig hunnit tävla får ingen andel. Minispelet pausas inte av att en enskild lagmedlem kopplar från (nätavbrott i tävling hanteras som tidigare beslutat).
 - Öppet: oavgjort mellan lag.
+
+## 2026-12-20 – Bara anslutna spelare räknas inför ett minispel (godkänt av ägaren)
+Inför varje minispel räknas bara spelare med grön prick vid namnet (anslutna). Pausade eller ej tillgängliga spelare räknas inte. Väljer spelarna att starta utan en spelare ("Starta ändå") slumpas den spelaren inte in i något lag och räknas inte med i det antal som ska delas upp i lag, och inte i antalet för potten (50 tomtepengar per spelare som deltar) eller för placeringsandelarna. Detta gäller vid minispelets start; regeln om att en lagmedlem som kopplar från under pågående minispel räknas kvar står kvar.
+- Öppet: vad som händer med spelaren som var utanför minispelet när hen kommer tillbaka (hen står över det minispelet, får ingen pott, och är med i nästa).
