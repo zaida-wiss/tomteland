@@ -1700,3 +1700,6 @@ Tidsbaserade minispel har normalt en maximal speltid. Sorteringskampen har fem m
 
 ## 2026-12-20 – Tvåminutersspelet (grundregler godkända)
 Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och barn. Gemensam nedräkning tio sekunder, mobiler med baksidan uppåt, individuellt stopp vid uppskattade 120 sekunder. Namn visas i stoppordning utan tider tills alla stoppat. Därefter visas tider, vinnaren markeras efter fem sekunder och efter ytterligare fem sekunder sorteras listan efter absolut avvikelse. Se [individuell spec](specs/TVAMINUTERSKANSLA_SPEC.md). Namn, tidsgräns och återstående edge cases är öppna.
+
+## 2026-12-20 – Sorteringskampen: tio minuter och utebliven belöning (godkänt)
+Ersätter tidigare femminutersgräns för Sorteringskampen. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt; uppdrag som inte slutförts markeras som ej slutförda och deltagaren får 0 tomtepengar. Hantering av eventuell återstående pott och exakt presentation/placering är öppna. Övriga minispels tidsgränser ändras inte.
