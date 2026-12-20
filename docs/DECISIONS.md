@@ -1785,3 +1785,7 @@ Identisk privat information får tilldelas högst två unika spelare vid 2–10 
 
 ## Specifikationshierarki och spårbarhet
 GAME_SPEC.md är överordnad grundspecifikation för hela spelet. Alla delspecifikationer, inklusive varje minispel, ska uttryckligen förankras i relevanta gemensamma krav i GAME_SPEC.md och får inte motsäga dem. Gemensamma regler definieras i grundspecifikationen; delspecifikationer beskriver tillämpning och detaljer. DECISIONS.md dokumenterar beslut och motiveringar, GLOSSARY.md gemensamma begrepp. Tickets och acceptanskriterier ska kunna härledas till gällande specifikationer. Vid konflikt eller oklarhet ska frågan lösas innan implementation; nya godkända gemensamma beslut ska införas i GAME_SPEC.md och berörda delspecifikationer hållas synkroniserade. Granskning inför implementation och merge ska kontrollera denna förankring.
+
+
+## Misstänktpool – samtliga 30 nissar
+Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett deltagarantal, även nissar utan tilldelad spelare. Mystery Creator väljer en kompatibel skyldig ur hela poolen och Validator samt detektivbok och gissningsvy ska utgå från hela poolen. Endast faktiska deltagare ingår i aktiva spelmoment. Detta ersätter tidigare beslut som begränsade skyldig till deltagande spelares nissar. Hur den tidigare designbanken med 60 visuella nissevarianter förhåller sig till de 30 mysteriekaraktärerna är ännu inte avgjort.
