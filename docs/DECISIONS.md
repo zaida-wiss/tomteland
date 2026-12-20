@@ -1029,3 +1029,8 @@ I ett lagspel delas potten lika mellan alla spelare i vinnarlaget som har tävla
 ## 2026-12-20 – Lagen slumpas (godkänt av ägaren)
 När ett minispel spelas i lag slumpar spelet lagen, så lika stora som möjligt.
 - Öppet: lagindelning vid udda antal spelare (till exempel tre), oavgjort mellan lag, och vad som gäller för en lagmedlem som lämnar eller kopplar från under minispelet.
+
+## 2026-12-20 – Antal lag beror på antalet spelare, och önskan om upp till 30 spelare (grillrunda tomtepengar)
+- **Beslutat (ägaren):** i lagspel är det inte alltid två lag. Antalet lag beror på hur många spelare som är med (två, tre, fyra eller fler lag). Lagen slumpas fortfarande av spelet. Exakta regler för antal lag per antal spelare återstår.
+- **Önskan, inte avgjort:** ägaren vill ändra gränsen för MVP och bygga för upp till 30 deltagare samtidigt. Gällande beslut är MVP 2–4 spelare, med arkitektur förberedd för 30 (posterna 2026-12-16). Omfattningen är inte bekräftad och beslutet i posterna 2026-12-16 gäller tills ägaren bekräftar.
+- **Följder att avgöra innan ändringen görs:** pottfördelningen är bara definierad för 2–4 spelare (40/30/20/10 %), TV:ns spelarlista och stora spelarpanel, hur många som kan gissa mysteriet och hur finalen avgörs med många vinnare, lagbildning vid många spelare, och hur många nissar som behövs (30 finns beslutade).
