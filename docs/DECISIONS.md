@@ -1238,3 +1238,8 @@ Varje spelare börjar med **0 tomtepengar**, som i beslutet "Startsaldot är nol
 Det tidiga minispelet behöver inte ge "mycket" i sig, men **tillräckligt** för att en spelare ska kunna **köpa en nackdel** åt någon och **köpa bort en nackdel** som köpts åt hen (friköp, 200 % av köpet).
 - Det ger en konkret måttstock: efter det tidiga spelet ska en typisk spelare ha minst så mycket att hen kan göra båda sakerna. Med friköp på 200 % måste alltså summan räcka till ett friköp, inte bara ett köp.
 - Öppet: de exakta beloppen (pris för köp, därmed friköp och vad spelet ska ge), och vilket minispel som ger dem.
+
+## 2026-12-20 – Förslag, inte beslut: rätten att välja vem som gör utmaningen säljs på auktion (ägarens idé, grillas)
+Idé från ägaren ("kanske"): i stället för ett fast pris auktioneras rätten att välja vem som ska göra en utmaning (till exempel charaden) ut. Den som bjuder högst får välja.
+- Skulle ersätta det fasta priset för att köpa en nackdel. Hänger ihop med beslutet om köp, friköp (200 %), och att pengar tjänas snabbt tidigt. Nisseauktionen finns redan som spelidé.
+- Att avgöra innan beslut: om det är en öppen eller sluten auktion, om vinnaren betalar sitt bud, om den utpekade fortfarande kan köpa sig fri (200 % av vad?, budet), om det auktioneras efter varje fråga, och vad som händer när ingen bjuder (testet och slumpen, enligt ordningen ovan).
