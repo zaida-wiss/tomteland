@@ -1034,3 +1034,12 @@ När ett minispel spelas i lag slumpar spelet lagen, så lika stora som möjligt
 - **Beslutat (ägaren):** i lagspel är det inte alltid två lag. Antalet lag beror på hur många spelare som är med (två, tre, fyra eller fler lag). Lagen slumpas fortfarande av spelet. Exakta regler för antal lag per antal spelare återstår.
 - **Önskan, inte avgjort:** ägaren vill ändra gränsen för MVP och bygga för upp till 30 deltagare samtidigt. Gällande beslut är MVP 2–4 spelare, med arkitektur förberedd för 30 (posterna 2026-12-16). Omfattningen är inte bekräftad och beslutet i posterna 2026-12-16 gäller tills ägaren bekräftar.
 - **Följder att avgöra innan ändringen görs:** pottfördelningen är bara definierad för 2–4 spelare (40/30/20/10 %), TV:ns spelarlista och stora spelarpanel, hur många som kan gissa mysteriet och hur finalen avgörs med många vinnare, lagbildning vid många spelare, och hur många nissar som behövs (30 finns beslutade).
+
+## 2026-12-20 – MVP stödjer 2–30 spelare (godkänt av ägaren; ersätter MVP-gränsen 2–4 i posterna 2026-12-16)
+Ägaren valde att höja MVP direkt till 2–30 deltagare samtidigt, i stället för 2–4 med arkitektur för 30 senare. Specarna (`GAME_SPEC.md`, `docs/specs/`) är rättade från 2–4 till 2–30. Äldre loggposter är historik.
+Följderna avgörs en i taget i grillrundan om tomtepengar och design, och tills dess gäller reglerna nedan bara för 2–4 spelare:
+1. Pottfördelning för 5–30 spelare (nu definierad bara för 2–4).
+2. TV:ns spelarlista och stora spelarpanel för många spelare.
+3. Hur många som kan gissa mysteriet, och hur finalen avgörs med många helt rätta eller många spelare.
+4. Antal lag per antal spelare, och udda antal spelare.
+5. Test av stora grupper (e2e, belastning) och serverkapacitet på gratisnivåer.

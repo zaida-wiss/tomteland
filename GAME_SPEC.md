@@ -2,7 +2,7 @@
 Status: To-spec, första sammanställning efter avslutad Grill-me för MVP. Underlag: docs/DECISIONS.md (blob 137bb35b772b1d7cf1fcd57a38027a537f056b2e), GLOSSARY.md och AGENTS.md. Senaste uttryckliga beslut gäller; öppna frågor är inte nya beslut.
 
 ## Mål och omfattning
-Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–4 spelare, 30 färdigdesignade spelarnissar; arkitektur för framtida 30 deltagare. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
+Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–30 spelare (beslut 2026-12-20), 30 färdigdesignade spelarnissar. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
 
 ## Session och flöde
 Välj spel på startsidan. Varje nytt spel får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Välj barnvänlig, traditionell eller busig jargong; barnvänligt enklare. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Lekfullt privat situationsquiz. Introduktion, fem huvudrundor, final; ingen vald speltid. Gemensam julig upptakt; runda ett introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid rundans slut. Neutral berättarröst binder samman rundor. Minst ett minispel per runda. Motiven och gissningar öppnas efter runda tre. Efter femte rundan fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
