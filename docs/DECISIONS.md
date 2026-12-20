@@ -1105,3 +1105,7 @@ Inför varje minispel räknas bara spelare med grön prick vid namnet (anslutna)
 ## 2026-12-20 – Oavgjort mellan lag: kort omtävling (godkänt av ägaren)
 Blir det oavgjort mellan lag i ett lagspel spelas en kort omtävling mellan de lag som är lika, i en kraftigt förkortad version av samma minispel (som tidigare beslutat för omspel: aldrig ett helt minispel). Hela potten delas sedan ut till vinnarlaget enligt posterna ovan. Detta avslutar de öppna frågorna i grillrundan om tomtepengar.
 - Öppet: om omtävlingen också blir oavgjort (förslag: ny kort omtävling tills ett lag vinner, som utslagsminispelet).
+
+## 2026-12-20 – Ej tillgänglig spelare i ett minispel i turordning (godkänt av ägaren, tillägg till posten om anslutna spelare)
+Är en spelare inte tillgänglig under ett minispel som spelas en i taget (till exempel Julcharader) räknas hen inte in: hen får ingen tur, inga samtal och inga uppgifter. Spelaren är bara med och får instruktioner på mobilen först när hen är tillgänglig i spelet igen. Spelet väntar inte på hen.
+- Öppet: vad en spelare som missar sin tur får i resultat och pott (förslag: hen placeras sist i det minispelet och får sista platsens andel, så att potten och antalet deltagare inte ändras mitt i spelet), och om en missad tur kan tas igen när hen är tillbaka.
