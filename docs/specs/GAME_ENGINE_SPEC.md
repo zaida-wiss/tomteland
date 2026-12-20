@@ -1,7 +1,7 @@
 # Spelmotor
 Källa: GAME_SPEC.md och docs/DECISIONS.md. Fem huvudrundor, introduktion och final. Minst ett minispel per runda. Motiven och gissningar öppnas efter tredje rundan. Gemensam övergång först när alla erforderliga spelare är klara; första tryck går vidare. Vanliga val saknar tidsgräns.
 ## Regler
-Tomtepengar startar på noll, tjänas genom prestation och samarbete. Köp och budgivning får inte ge oväntad extra kostnad. Mekaniska effekter fungerar som utlovat. Chansningar kan vilseleda. Opinionskollen sammanställer aktiva markeringar anonymt per kategori; underlag fryses efter runda fem före slutna finalbud.
+Tomtepengar startar på 150 (beslut 2026-12-20, ersätter noll), tjänas genom prestation och samarbete. Köp och budgivning får inte ge oväntad extra kostnad. Mekaniska effekter fungerar som utlovat. Chansningar kan vilseleda. Opinionskollen sammanställer aktiva markeringar anonymt per kategori; underlag fryses efter runda fem före slutna finalbud.
 Högst två gissningar; tidiga gissningar kostar en låg fast summa, korrekt tidig gissning avslutar spelet; finalgissningar är gratis. Felrespons gemensam: antal rätt, inte kombination. Andra försök efter nästa avslutade runda. Två fel utesluter inte deltagande i tävlingar. Efter femte rundan lämnas samtliga återstående gissningar (0–2) hemligt före samtidig bedömning. Korrekt lösning vinner, vid flera korrekta högsta saldo, vid lika utslagsminispel. Ingen korrekt innebär ingen vinnare. Alla förbrukade försök innebär ändå avslut av runda fem.
 ## Acceptans
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.

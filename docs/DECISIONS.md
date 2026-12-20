@@ -1221,3 +1221,9 @@ Den som pekas ut att göra charaden genom ett köp måste göra den, **om hen in
 - Ersätter "kan inte avstå" i posten ovan: det är inte gratis att slippa, men det går.
 - **Att köpa sig fri kostar 200 % av priset för att köpa nackdelen** (ägaren), alltså dubbelt så mycket. Kostar köpet 100 tomtepengar kostar det 200 att köpa sig fri.
 - Öppet: själva priset för köpet, vem som gör charaden i stället (förslag: ordningen testet, sedan slumpen), om köparen får tillbaka sina tomtepengar, och om det går att köpa sig fri utan att ha tomtepengar (förslag: nej).
+
+## 2026-12-20 – Startsaldot är 150 tomtepengar (godkänt av ägaren, ersätter "Startsaldot är noll tomtepengar")
+Varje spelare börjar med **150 tomtepengar** i stället för 0. Skälet är att köp av nackdelar (och att köpa sig fri för 200 % av priset) kräver att spelarna har något att använda från början. Övriga tomtepengar tjänas som tidigare i minispel (pott 50 per spelare, 40/30/20/10 %) och genom rätta gissningar i "Would you rather".
+- Pott, utdelning och gissningsavgift (20) är oförändrade.
+- Koden är inte ändrad; startsaldot i servern och testerna ska ändras i ett eget ärende med TDD.
+- Öppet: priset för att köpa en nackdel (150 räcker till ett köp på upp till 75 om man vill kunna köpa sig fri, eller till ett enda köp om priset är nära 150), och om saldot kan gå under noll (förslag: nej).
