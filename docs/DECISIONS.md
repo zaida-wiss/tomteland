@@ -1840,3 +1840,44 @@ Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbo
 
 ## Visuell referens för Tomteland
 https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mässig referens. Eftersträva samma minimalistiska julstil, färgpalett, typografi, komponentuttryck, TV-layout, responsiva mobilflöden och konsekventa övergångar. GAME_SPEC.md styr funktionalitet och godkända tillgänglighetskrav; referenslösningar anpassas vid konflikt. Referensrepot är endast läsreferens och får inte ändras. Tickets för UI ska ange relevanta referensvyer och verifiera TV och mobil.
+
+
+## Would you rather – mobilspelplan (#173)
+En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen nisse och därefter kompisens. Bild över text utan vita kanter. Leonardo använder stilprompt tillsammans med Dynamic eller Creative. Se WYR_SPEC.md och DESIGN_SYSTEM.md.
+
+## Fast mobilvy
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
+
+## Flytta nissar fram till Klar (#173)
+Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.
+
+## Träffmarkering i Would you rather
+Ingen träff visas med enbart vit namntext på svart skylt, utan symbol eller färgmarkering. Förslag för träffarna är blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Förklara endast de tre träffutfallen på TV:n med färg, symbol och text. Använd ljus namntext på svart skylt för alla utfall. Alla nissar visas samtidigt. Se WYR_SPEC.md.
+
+## Belöning per fråga i Would you rather
+Detta ersätter alla tidigare belopp på 50 i Would you rather. Spelaren får 100 tomtepengar för sin egen rätta gissning och 100 om någon gissar rätt om spelaren. Beloppen är oberoende och summeras till högst 200 per spelare och fråga.
+
+## Spelarens namn och nissens utseende före spelstart
+
+- I mobilens inställningar skriver spelaren sitt riktiga namn i ett eget fält. Det hålls åtskilt från nissenamnet.
+- Spelaren väljer nissenamn ur spelets befintliga lista eller slumpar ett ledigt namn från samma lista. Eget nissenamn får också anges enligt GAME_SPEC.md. Två spelare får inte ha samma nissenamn i samma rum.
+- Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
+- I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
+- Varje nisse får en slumpad roll i tomtebyn före presentationen. Visa rollen tillsammans med båda namnen. Rollens platskopplingar och relationer följer GAME_SPEC.md.
+
+## Bybor i tomtebyn
+Tomtebyn har exakt 30 invånare. De 30 nissarna är byborna och har varsin roll i byn. Spelade och ospelade nissar ingår i samma grupp. Nissens roll ger en ledtråd om vilken plats nissen hör till.
+
+## Vem kan vara skyldig?
+
+Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen följer spellägets krav i GAME_SPEC.md; barnläget innehåller inga mord eller personskador.
+
+Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier återstår att precisera.
+
+## Nissarna ringer under spelet
+
+En spelad nisse får bara ringa andra spelare. När spelet väljer mottagare ska det alltid utesluta spelaren som gestaltar den uppringande nissen.
+
+Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
+
+En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.
