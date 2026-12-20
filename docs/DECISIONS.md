@@ -1270,3 +1270,10 @@ Den slutna auktionen på fördelar hålls **efter första spelomgången**, allts
 ## 2026-12-20 – Vinnaren betalar sitt eget bud (godkänt av ägaren, avgör öppen punkt i auktionsposten)
 Den som vinner en auktion på en fördel betalar **sitt eget bud**, alltså det högsta budet, inte det näst högsta. Friköpet (200 %) räknas på det vinnande budet.
 - Öppet: vad som gäller vid lika bud (förslag: slump), lägsta bud, hur länge en köpt fördel gäller, och om fördelen att slippa också säljs på auktion eller bara som friköp.
+
+## 2026-12-20 – Gissningar är gratis; andra försöket låses upp i finalen (godkänt av ägaren, ersätter gissningsavgiften på 20)
+Reglerna för **när** man får gissa är **oförändrade** (första försöket låses upp efter tredje huvudrundan). Skillnaden är att **det kostar ingenting att gissa**. Spelaren har **två försök**, och **det sista låses upp i finalen**.
+- Det ersätter avgiften på 20 tomtepengar per tidig gissning ("Gissningsavgift, tidpunkt och saldo") och att första gissningen kostar alla tomtepengar. Tomtepengar används därmed bara till fördelar.
+- Gäller kod, texter och design som nämner avgiften: mobilens bekräftelse ("Gissa för 20 tomtepengar?"), spelarkortets gissningssymbol (0–2) och saldokravet för att få gissa. Koden är inte ändrad; det görs i ett eget ärende med TDD.
+- Tolkning att bekräfta: att det andra försöket är finalens förseglade slutgissning (gratis, hemlig), och att andra försöket alltså inte längre låses upp efter nästa huvudrunda.
+- Öppet: vad som händer med en spelare som gissat fel i första försöket och därför bara har finalgissningen kvar (stämmer med att finalgissning är samtidig och förseglad), och att "tredje delen" ska vara samma som tredje huvudrundan.
