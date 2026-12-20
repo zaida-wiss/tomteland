@@ -1455,5 +1455,5 @@ Gränsen för hur en egenskap får dela en kategori vidgas **lite grann**, från
 Gränsen för hur en egenskap får dela en kategori vidgas till ungefär **33–67 %** av alternativen.
 - **Sex alternativ (motiv, och platser om sex används):** både 3 mot 3 och **2 mot 4** går nu.
 - **Åtta föremål:** 3 mot 5 och 4 mot 4 går; 2 mot 6 (25/75 %) ryms inte.
-- **Tio platser:** 4–6 av 10 (och 3 eller 7 räcker nätt, 30/70 %, utanför gränsen); 4 mot 6 och 5 mot 5 går.
+- **Tio platser:** 4 mot 6 och 5 mot 5 går; 3 mot 7 (30/70 %) ryms inte.
 - Öppet: antalet platser per mysterium. Ägaren sa "10 stycken", men om det är tio i uppsättningen eller tio som varje mysterium använder är inte bekräftat (se frågan om platser ovan).
