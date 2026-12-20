@@ -1264,5 +1264,5 @@ Fördelarna (att välja vem som utför en tävling, och att slippa något i en u
 ## 2026-12-20 – Auktionen hålls efter första spelomgången (godkänt av ägaren, preciserar posten ovan)
 Den slutna auktionen på fördelar hålls **efter första spelomgången**, alltså när spelarna har tjänat sina första pengar. Det passar med att startsaldot är 0 och att ett tidigt minispel ger snabbt pengar nog att bjuda.
 - Detta ersätter tanken i posten ovan att auktion skulle hållas efter varje fråga.
-- Tolkning att bekräfta: "första spelomgången" är det första minispelet, inte "Would you rather"-frågorna.
+- **Bekräftat av ägaren:** "första spelomgången" är det första minispelet, inte "Would you rather"-frågorna.
 - Öppet: om det hålls fler auktioner senare (till exempel efter varje minispel eller före varje charad), vad som auktioneras första gången, och hur länge en köpt fördel gäller (en utmaning eller resten av spelet).
