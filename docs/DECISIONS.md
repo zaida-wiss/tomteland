@@ -1522,3 +1522,8 @@ Minispelen **slumpas till platserna** (efter "Would you rather" på första plat
 Samma minispel förekommer **högst en gång** i ett spel: "Would you rather" på första platsen och **nio olika minispel** på de övriga nio, slumpade till platserna.
 - Det krävs därmed minst **tio olika minispel** totalt (Would you rather plus minst nio andra). I dag finns bara några få (se `docs/specs/MINIGAMES_SPEC.md`), så resten behöver idéer och ärenden. Fler än nio går också, och då slumpas nio ur dem.
 - Öppet: vilka minispel det blir (förslag: samla idéer i ett eget ärende och grilla dem ett i taget), och vilka som passar ihop med alla platser.
+
+## 2026-12-20 – Skilj på plats och spel; 50 tomtepengar gäller i båda riktningarna (godkänt av ägaren, preciserar posterna ovan)
+- **Plats** är var man är (en av de tio platserna, till exempel skogsstigen). **Spel (minispel)** är det man spelar där. **Man spelar ett spel på varje plats.** Platsen och spelet hålls isär: platsens ordning och spelets val slumpas var för sig (beslut ovan), och ledtrådarna hör till platsen och spelet i anslutning till varandra.
+- **Would you rather, 50 tomtepengar:** beloppet delas ut **oavsett åt vilket håll träffen går**: både när någon annan satte dig i rätt ruta, och när du gissade någon annan i rätt ruta. Båda parter får 50 var (stämmer med beslutet ovan).
+- Glossariet: **Minispel** beskrivs som "avgränsad utmaning inom en huvudrunda", men huvudrundorna ersätts av tio minispel, ett per plats. Glossariet bör uppdateras i samma ärende som koden.
