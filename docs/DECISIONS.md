@@ -1576,3 +1576,12 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Det avgör den tidigare öppna frågan i posterna "vad svaren ska användas till" och "Fördel: passa uppgiften vidare": skyddet mot det man absolut inte vill gäller **inte** som ett förbud mot att peka ut. Utan fördelen att passa vidare gäller att den utpekade måste göra det (eller köpa sig fri, 200 %).
 - Fortfarande öppet: vem uppgiften passas till, vad det kostar, om mottagaren kan avstå, och om man kan äga fördelen från start eller måste köpa den.
 - Det konstiga uppdraget är fortfarande förslag (#155); detta beslut gäller bara att passa vidare får ske både i spelomgången och för uppdragen.
+
+## 2026-12-20 – Förslag, tillägg: ett samtal i början av varje ny miljö, olika information till alla (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren förklarade vad "via telefon från bybor" betyder: **i början av varje ny miljö kommer ett samtal** till spelarna, och **alla får olika information**.
+- **Några får uppdrag:** att göra något **utan att det märks** (de konstiga uppdragen).
+- **Några får rykten** där man **inte vet om de är sanna eller inte** (stämmer med beslutet att bybosamtal kan vara sanna eller falska).
+- Resten av posterna gäller: uppdraget kan rapporteras, den som passar vidare kan inte rapportera (se tidigare tillägg).
+- Tolkning, **inte bekräftad**: "miljö" betyder den plats eller det minispel som byts (tio platser). Då kommer samtalen en gång per plats.
+- Att avgöra: vad "miljö" exakt är, hur många som får uppdrag respektive rykte, om alla alltid får något, om olika spelare kan få motstridiga rykten, och att samtalen aldrig är en ledtråd eller påverkar mysteriets sanning.
+- Fortfarande förslag. Hör till ärende #155.
