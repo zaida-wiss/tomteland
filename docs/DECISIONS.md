@@ -1315,3 +1315,12 @@ Förutom att få utesluta saker kan den tidiga gissningen ge spelaren **informat
 - Tillhör förslaget om att gissningen ger en fördel. Fortfarande förslag, inte beslut.
 - Att avgöra: om informationen kan bevisas (spelaren kan ljuga om vad hen fick veta, vilket passar detektivkänslan), om utbyte sker fritt i samtal eller via ett spelmoment, om tomtepengar får användas i bytet, och att det ska vara förenligt med att privata ledtrådar inte får delas automatiskt.
 - Risk: att dela information gör den tidiga gissningens träffchans högre för gruppen som helhet; kontrollera mot målet på cirka 10 %.
+
+## 2026-12-20 – De fyra kategorierna och antal alternativ (godkänt av ägaren, avgör frågan om antal alternativ)
+En gissning består av fyra kategorier som alla måste vara rätt: **skyldig, föremål, plats och motiv**.
+- **Skyldig:** spelarnissarna som är med (2–30 enligt beslutet om spelarantal).
+- **Plats:** de **sex miljöerna vi har bilder på**: byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön och kyrkan (`web/public/bakgrunder/`, `docs/design/BAKGRUNDER.md`).
+- **Föremål och motiv:** **minst lika många som platserna**, alltså minst 6 vardera.
+- Utvecklingsinnehållet i `server/src/story-blocks.ts` (3 föremål, 3 platser, 2–3 motiv) är för litet och ska bytas ut i #11 (granskade mysterier). Koden tillåter dessutom bara 2–4 spelare mot beslutet 2–30. Inget av det är ändrat.
+- Målet på cirka 10 % träffchans efter tredje rundan kontrolleras mot dessa antal av Validatorn.
+- Öppet: vilka sex föremål och sex motiv (och om samma föremål och motiv gäller i alla mysterier), om fler miljöer (torget, pepparkaksbageriet, med flera) läggs till senare och därmed höjer antalet platser, och att Mystery Creator och Validator ska definieras separat.
