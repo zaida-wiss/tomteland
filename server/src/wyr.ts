@@ -25,6 +25,8 @@ export type Wyr = {
   guesses: Record<string, number>
   /** Varje spelares nissekompis att gissa om: unik och aldrig spelaren själv. */
   buddies: Record<string, string>
+  /** Efter avslöjandet: spelare som har tryckt på nästa fråga. Spelet går vidare när alla är klara. */
+  ready: string[]
 }
 
 // Förskjutning av en slumpad ordning: ingen får sig själv och ingen får samma kompis som någon annan.
@@ -38,7 +40,7 @@ export function buddiesFor(players: string[]): Record<string, string> {
 }
 
 export function startWyr(players: string[], index = 0): Wyr {
-  return { index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players) }
+  return { index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [] }
 }
 
 const valid = (n: number) => Number.isInteger(n) && n >= 0 && n <= 3
@@ -63,6 +65,18 @@ export function hits(wyr: Wyr): { guesser: string, buddy: string }[] {
     const buddy = wyr.buddies[guesser]
     return buddy in wyr.picks && wyr.picks[buddy] === guess ? [{ guesser, buddy }] : []
   })
+}
+
+/** Markerar att spelaren är klar efter avslöjandet. Bara en gång och bara efter avslöjandet. */
+export function markReady(wyr: Wyr, player: string): Wyr | undefined {
+  if (wyr.stage !== 'reveal' || !(player in wyr.buddies) || wyr.ready.includes(player)) return
+  return { ...wyr, ready: [...wyr.ready, player] }
+}
+
+/** Alla som spelet väntar på är klara. Utan någon att vänta på går det inte vidare av sig självt. */
+export function everyoneReady(wyr: Wyr, required: string[]): boolean {
+  const waiting = required.filter(p => p in wyr.buddies)
+  return wyr.stage === 'reveal' && waiting.length > 0 && waiting.every(p => wyr.ready.includes(p))
 }
 
 /** Nästa fråga, 'klar' efter den sista, eller undefined om frågan inte har avslöjats än. */

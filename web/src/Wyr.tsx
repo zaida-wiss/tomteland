@@ -55,17 +55,7 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
             ))
             : <li>Ingen gissade rätt den här gången.</li>}
         </ul>
-      ) : (
-        <ul className="wyr-answered" aria-label="Vilka som har svarat">
-          {seats.map(seat => (
-            <li key={seat} data-done={wyr.answered.includes(seat)}>
-              <Portrait seat={seat} profiles={profiles} />
-              <span aria-hidden="true">{wyr.answered.includes(seat) ? '✓' : '⌛'}</span>
-              <span className="wyr-sr">{names[seat - 1]}: {wyr.answered.includes(seat) ? 'har svarat' : 'väntar'}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      ) : null}
     </div>
   )
 }
@@ -96,13 +86,17 @@ export function WyrMobile({ wyr, names = [], profiles, send, next }: Props) {
       {reveal ? (
         <>
           <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
-          <button className="wyr-main" onClick={next}>Nästa fråga</button>
+          {wyr.me.answered
+            ? <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
+            : <button className="wyr-main" onClick={next}>Nästa fråga</button>}
         </>
       ) : wyr.me.answered ? (
-        <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
+        <>
+          <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
+          </>
       ) : (
         <>
-          <h3>Ställ din nisse</h3>
+            <h3>Ställ din nisse</h3>
           {choices(pick, setPick, 'Din plats', false)}
           <h3 className="wyr-buddy"><Portrait seat={wyr.me.buddy} profiles={profiles} /> Var står {buddyName}?</h3>
           {choices(guess, setGuess, `Din gissning om ${buddyName}`, false)}

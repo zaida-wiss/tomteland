@@ -38,7 +38,7 @@ export interface GameView {
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
-    /** Platser som redan har svarat, aldrig vad de svarade. */
+    /** Platser som redan har svarat (före avslöjandet) eller är klara för nästa fråga (efter). Aldrig vad någon valde. */
     answered: number[]
     me?: { buddy: number, answered: boolean }
     /** Först vid avslöjandet: plats till vald svarsruta (0–3). */

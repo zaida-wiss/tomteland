@@ -20,10 +20,6 @@
 .wyr-calm { margin: 0; text-align: center; opacity: .8 }
 .wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #ffd36b; color: #142c50; font-weight: bold }
 .wyr-portrait[data-view="full"] { width: 4rem }
-.wyr-answered { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap }
-.wyr-answered li { display: grid; justify-items: center; width: 4.5rem; gap: .2rem }
-.wyr-answered li[data-done="true"] { color: #6fd07f }
-.wyr-answered li[data-done="false"] { color: #ffb347 }
 .wyr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .wyr-mobile h3 { margin: .25rem 0 0; font-size: 1rem; color: #ffd98a; display: flex; gap: .5rem; align-items: center; justify-content: center }
 .wyr-mobile .wyr-portrait { width: 2.5rem }
@@ -46,4 +42,4 @@
 .tv .wyr-text { font-size: 1.3rem }
 .tv .wyr-portrait[data-view="full"] { width: 3.4rem }
 .tv .wyr-standing-elf { width: 4rem; font-size: .8rem }
-.tv .wyr-answered .wyr-portrait { width: 2.6rem }
+.tv .wyr-mobile .wyr-mobile 

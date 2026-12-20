@@ -40,11 +40,23 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     // Ännu inte avslöjat för TV:n eller den andra telefonen: bara vem som har svarat.
     await expect(phones[0].getByText('Väntar på de andra')).toBeVisible()
     await expect(tv.getByTestId('wyr-hits')).toHaveCount(0)
+    // Spelarpanelen uppe på TV:n visar vem som har svarat och vem man väntar på, utan att visa vad någon valde.
+    const panel = tv.getByRole('list', { name: 'Spelare' })
+    await expect(panel.getByRole('img', { name: 'Har svarat' })).toHaveCount(1)
+    await expect(panel.getByRole('img', { name: 'Väntar på svar' })).toHaveCount(1)
     await phones[1].getByRole('button', { name: 'Klar', exact: true }).click()
     await expect(tv.getByTestId('wyr-hits')).toBeVisible()
+    // Efter avslöjandet visar panelen vem som är klar för nästa fråga.
+    await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(0)
     await expect(tv.getByTestId('wyr-hits').locator('li')).toHaveCount(2)
+    // Nissarna tonar in; kontrasten mäts när animationen är klar.
+    if (question === 1) await tv.waitForTimeout(600)
     if (question === 1) for (const screen of [tv, phones[1]]) expect(await violations(screen)).toEqual([])
+    // Man går inte vidare förrän alla är klara.
     await phones[1].getByRole('button', { name: 'Nästa fråga' }).click()
+    await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(1)
+    await expect(tv.getByTestId('wyr-hits')).toBeVisible()
+    await phones[0].getByRole('button', { name: 'Nästa fråga' }).click()
   }
   // Efter åttonde frågan börjar första rundan.
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')

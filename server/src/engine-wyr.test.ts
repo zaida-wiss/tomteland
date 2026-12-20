@@ -45,16 +45,33 @@ describe('Would you rather i spelmotorn', () => {
     expect(tv.hits).toHaveLength(3)
   })
 
-  it('går vidare till nästa fråga med ett tryck efter avslöjandet', () => {
+  it('går vidare först när alla anslutna har tryckt på nästa fråga', () => {
     const revealed = answerAll(toWyr())
     expect(play(toWyr(), { type: 'wyrnext', player: 'a' }, context)).toBeUndefined()
-    const second = play(revealed, { type: 'wyrnext', player: 'b' }, context)!
-    expect(view(second, undefined).wyr).toMatchObject({ question: 2, stage: 'placing', answered: [] })
+    let game = play(revealed, { type: 'wyrnext', player: 'b' }, context)!
+    // Ännu inte alla: kvar på samma fråga, och TV:ns panel visar vem som är klar.
+    expect(view(game, undefined).wyr).toMatchObject({ question: 1, stage: 'reveal', answered: [2] })
+    expect(play(game, { type: 'wyrnext', player: 'b' }, context)).toBeUndefined()
+    game = play(game, { type: 'wyrnext', player: 'a' }, context)!
+    expect(view(game, undefined).wyr).toMatchObject({ question: 1, stage: 'reveal' })
+    game = play(game, { type: 'wyrnext', player: 'c' }, context)!
+    expect(view(game, undefined).wyr).toMatchObject({ question: 2, stage: 'placing', answered: [] })
+  })
+
+  it('en spelare som kopplar från efter avslöjandet stoppar inte de andra', () => {
+    let game = answerAll(toWyr())
+    const present = { now: 2000, online: ['a', 'b'] }
+    game = play(game, { type: 'wyrnext', player: 'a' }, context)!
+    game = play(game, { type: 'wyrnext', player: 'b' }, present)!
+    expect(view(game, undefined).wyr).toMatchObject({ question: 2, stage: 'placing' })
   })
 
   it('går till första rundan efter åttonde frågan', () => {
     let game = toWyr()
-    for (let question = 0; question < 8; question++) game = play(answerAll(game), { type: 'wyrnext', player: 'a' }, context)!
+    for (let question = 0; question < 8; question++) {
+      game = answerAll(game)
+      for (const player of online) game = play(game, { type: 'wyrnext', player }, context)!
+    }
     const tv = view(game, undefined)
     expect(tv.phase).toBe('round-1')
     expect(tv.wyr).toBeUndefined()

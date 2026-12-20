@@ -3,7 +3,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
-import { QUESTIONS, answer, hits, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
+import { QUESTIONS, answer, everyoneReady, hits, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -57,8 +57,11 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   const updated = apply(game, command, context)
   if (!updated || !context) return updated
   if (updated.wyr) {
-    const wyr = settleWyr(updated.wyr, waitingFor(updated, context))
-    return wyr === updated.wyr ? updated : { ...updated, wyr }
+    const required = waitingFor(updated, context)
+    const wyr = settleWyr(updated.wyr, required)
+    const game = wyr === updated.wyr ? updated : { ...updated, wyr }
+    // När alla har tryckt på nästa fråga, eller de som inte har det kopplat från, går spelet vidare.
+    return !game.paused && everyoneReady(wyr, required) ? moveOn(game, context) : game
   }
   if (updated.ready && !updated.paused) {
     const active = updated.players.filter(p => !updated.left.includes(p))
@@ -119,9 +122,9 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   }
   if (command.type === 'wyrnext') {
     if (!game.wyr || game.paused) return
-    const following = nextQuestion(game.wyr, active)
-    if (!following) return
-    return following === 'klar' ? advance({ ...game, wyr: undefined }, context, true) : { ...game, wyr: following }
+    const wyr = markReady(game.wyr, player)
+    if (!wyr) return
+    return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (game.paused || game.wyr || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
@@ -164,6 +167,13 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
 function waitingFor(game: Game, context?: RoundContext) {
   const active = game.players.filter(p => !game.left.includes(p))
   return context ? active.filter(p => context.online.includes(p)) : active
+}
+
+// Nästa fråga, eller första rundan efter den sista.
+function moveOn(game: Game, context?: RoundContext): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  const following = nextQuestion(game.wyr!, active)
+  return following === 'klar' || !following ? advance({ ...game, wyr: undefined }, context, true) : { ...game, wyr: following }
 }
 
 function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
@@ -237,8 +247,9 @@ function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['w
   const revealed = wyr.stage === 'reveal'
   return {
     question: wyr.index + 1, total: QUESTIONS.length, text: question.text, options: question.options, stage: wyr.stage,
-    answered: Object.keys(wyr.picks).map(seat).sort((a, b) => a - b),
-    ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: player in wyr.picks } },
+    // Före avslöjandet: vem som har svarat. Efter: vem som är klar för nästa fråga. Aldrig vad någon valde.
+    answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
+    ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },
     ...revealed && {
       positions: Object.fromEntries(Object.entries(wyr.picks).map(([p, pick]) => [seat(p), pick])),
       hits: hits(wyr).map(hit => ({ guesser: seat(hit.guesser), buddy: seat(hit.buddy) }))

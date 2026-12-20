@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { QUESTIONS, answer, buddiesFor, hits, next, startWyr } from './wyr.js'
+import { QUESTIONS, answer, buddiesFor, everyoneReady, hits, markReady, next, startWyr } from './wyr.js'
 
 // Testgräns: Would you rather som ren logik. startWyr(spelare) ger första frågan,
 // answer() tar emot en spelares val och gissning, hits() ger träffarna vid avslöjandet och next() går till nästa fråga.
@@ -86,5 +86,40 @@ describe('Would you rather', () => {
 
   it('går inte vidare från en fråga som ännu inte avslöjats', () => {
     expect(next(startWyr(players))).toBeUndefined()
+  })
+})
+
+describe('klar efter avslöjandet', () => {
+  const revealed = () => {
+    let wyr = startWyr(players)
+    for (const player of players) wyr = answer(wyr, player, 0, 0, players)!
+    return wyr
+  }
+
+  it('går bara att markera sig klar efter avslöjandet och en gång per spelare', () => {
+    const placing = startWyr(players)
+    expect(markReady(placing, 'a')).toBeUndefined()
+    const wyr = revealed()
+    expect(markReady(wyr, 'x')).toBeUndefined()
+    const once = markReady(wyr, 'a')!
+    expect(markReady(once, 'a')).toBeUndefined()
+  })
+
+  it('är klar för alla först när varje spelare som krävs har markerat sig', () => {
+    let wyr = revealed()
+    expect(everyoneReady(wyr, players)).toBe(false)
+    for (const player of ['a', 'b', 'c']) wyr = markReady(wyr, player)!
+    expect(everyoneReady(wyr, players)).toBe(false)
+    // En frånkopplad spelare som inte hunnit markera sig stoppar inte de andra.
+    expect(everyoneReady(wyr, ['a', 'b', 'c'])).toBe(true)
+    expect(everyoneReady(wyr, [])).toBe(false)
+  })
+
+  it('nästa fråga börjar utan markeringar', () => {
+    let wyr = revealed()
+    for (const player of players) wyr = markReady(wyr, player)!
+    const following = next(wyr)
+    expect(following).not.toBe('klar')
+    expect((following as { ready: string[] }).ready).toEqual([])
   })
 })
