@@ -1464,3 +1464,9 @@ Eftersom det finns **10 platser** blir det **10 spelomgångar** före finalen, d
 - Ledtrådar delas ut runt varje spel, aldrig mitt i det, så att spelet inte avbryts.
 - Krockar som måste lösas innan bygge (inte avgjorda): (1) tidigare beslut om **fem huvudrundor** och att finalen kommer efter femte; (2) att **den första gissningen låses upp efter tredje huvudrundan**; (3) att **platserna är ett urval** (alla tio används nu); (4) målet på cirka 10 % träffchans, som räknades efter tredje rundan; (5) att pott och tomtepengar delas ut per minispel, vilket nu sker tio gånger; (6) hur lång spelkvällen blir.
 - Öppet: om de tio spelomgångarna ersätter de fem huvudrundorna (en huvudrunda per plats), vilken omgång den tidiga gissningen låses upp efter (förslag: efter sjätte, så att proportionen är densamma som efter tredje av fem), och i vilken ordning platserna besöks (fast eller slump).
+
+## 2026-12-20 – Ledtrådarna ska göra det möjligt att utesluta saker (godkänt av ägaren, preciserar posten ovan)
+Ledtrådarna som kommer i anslutning till varje spel ska göra det möjligt att **utesluta saker** ur kategorierna (skyldig, föremål, plats, motiv), inte peka ut svaret direkt.
+- Det passar egenskapsledtrådarna (en egenskap delar en kategori 33–67 % och utesluter den ena delen) och alibina för skyldig.
+- Med tio spelomgångar kan utestängningen fördelas så att antalet återstående kombinationer sjunker stegvis; Validatorn räknar kvarvarande kombinationer efter varje omgång och kontrollerar målet på cirka 10 % för den tidiga gissningen.
+- Öppet: hur många ledtrådar per spelomgång, vilken kategori varje omgång utesluter ur, och att alla fyra kategorier hinner snävas in före finalen.
