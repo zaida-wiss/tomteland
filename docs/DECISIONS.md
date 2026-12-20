@@ -1266,3 +1266,7 @@ Den slutna auktionen på fördelar hålls **efter första spelomgången**, allts
 - Detta ersätter tanken i posten ovan att auktion skulle hållas efter varje fråga.
 - **Bekräftat av ägaren:** "första spelomgången" är det första minispelet, inte "Would you rather"-frågorna.
 - Öppet: om det hålls fler auktioner senare (till exempel efter varje minispel eller före varje charad), vad som auktioneras första gången, och hur länge en köpt fördel gäller (en utmaning eller resten av spelet).
+
+## 2026-12-20 – Vinnaren betalar sitt eget bud (godkänt av ägaren, avgör öppen punkt i auktionsposten)
+Den som vinner en auktion på en fördel betalar **sitt eget bud**, alltså det högsta budet, inte det näst högsta. Friköpet (200 %) räknas på det vinnande budet.
+- Öppet: vad som gäller vid lika bud (förslag: slump), lägsta bud, hur länge en köpt fördel gäller, och om fördelen att slippa också säljs på auktion eller bara som friköp.
