@@ -1260,3 +1260,9 @@ Fördelarna (att välja vem som utför en tävling, och att slippa något i en u
 - Samma mekanism som "alla placeras samtidigt": ingen kan kopiera någon annan.
 - Beslutet om att den utpekade måste göra charaden (med friköp för 200 %) står kvar. Friköpets pris räknas nu på det vinnande budet i stället för ett fast pris (tolkning, att bekräfta).
 - Öppet: vinnaren betalar sitt eget bud eller näst högsta; vad som gäller vid lika bud (förslag: slump); lägsta bud; om alla bjuder efter varje fråga och i så fall på vad; om fördelen "slippa" också säljs på auktion eller bara som friköp; vad som händer när ingen bjuder (testet och sedan slumpen); och att man bara kan bjuda med pengar man har.
+
+## 2026-12-20 – Auktionen hålls efter första spelomgången (godkänt av ägaren, preciserar posten ovan)
+Den slutna auktionen på fördelar hålls **efter första spelomgången**, alltså när spelarna har tjänat sina första pengar. Det passar med att startsaldot är 0 och att ett tidigt minispel ger snabbt pengar nog att bjuda.
+- Detta ersätter tanken i posten ovan att auktion skulle hållas efter varje fråga.
+- Tolkning att bekräfta: "första spelomgången" är det första minispelet, inte "Would you rather"-frågorna.
+- Öppet: om det hålls fler auktioner senare (till exempel efter varje minispel eller före varje charad), vad som auktioneras första gången, och hur länge en köpt fördel gäller (en utmaning eller resten av spelet).
