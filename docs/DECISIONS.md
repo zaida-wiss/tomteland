@@ -1777,3 +1777,7 @@ Vid grill-with-docs ska nya förslag kontrolleras mot befintliga beslut och spel
 
 ## 2026-12-20 – Fast föremålsbank per story och olika kategoriantal
 Samma föremål används inom storyn Tomteland. Tolkning: en fast bank med åtta föremål per spelläge, gemensam för dess scenarier, med kompatibilitetskontroll av lösningar. Detta ersätter tidigare krav på scenariospecifika föremålsuppsättningar. Kravet på minst lika många föremål och motiv som platser tas bort; Validator kontrollerar svårighetsgrad och lösbarhet. Exakta föremål återstår att godkänna.
+
+
+## 2026-12-20 – Spridningsgräns för privat information
+Identisk privat information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller sammantaget över bybosamtal, privata ledtrådar och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Gemensamma ledtrådar på TV och muntlig informationsdelning mellan spelare omfattas inte. Avgörande information ska fortsatt kunna upptäckas gemensamt. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.
