@@ -1063,3 +1063,7 @@ Fördelningen för 2–4 spelare (60/40, 50/30/20, 40/30/20/10 %) och för 5–3
 ## 2026-12-20 – TV:ns spelarlista vid många spelare: alla syns (godkänt av ägaren)
 Medan man spelar ska alla spelare synas på TV:n, även med upp till 30 spelare. Den kompakta spelarlistan visar alla som små porträtt i ett rutnät som växer med antalet spelare. Ingen göms bakom ett "+N". Designspecen är uppdaterad.
 - Öppet: porträttstorlek vid 30 spelare, om namn och tomtepengar visas när det är många (läsbarhet på avstånd), och hur rutnätet samspelar med berättaren nere till vänster och titelskylten.
+
+## 2026-12-20 – Placeringsnummer i kanten av spelarrutnätet (godkänt av ägaren, tillägg till posten ovan)
+Rutnätet med spelare på TV:n har placeringsnummer i kanten av varje rad, så att man förstår hur raderna går. Designspecen är uppdaterad.
+- Öppet: vad placeringen baseras på (saldo av tomtepengar, eller placering i senaste minispelet), om raderna sorteras efter placering, och om placeringen alltid är synlig eller bara efter ett minispel. Notera att tomtepengar inte läses upp enligt tidigare beslut, och att bara en Kahoot-lik ställning visas efter minispelet.
