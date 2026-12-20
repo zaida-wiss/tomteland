@@ -1682,3 +1682,4 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Bilderna blir **200** (40 × 5) i stället för 160, och uppläsningsklippen **240** (40 frågor och 200 svar). Ärende #159 är uppdaterat.
 - De 32 frågorna i `docs/specs/WYR_QUESTIONS.md` (variant A–D) är fortfarande beslutade. **Variant E är inte skriven än** och läggs in när frågedokumentet är klart. Big Five-kopplingen är fortfarande inte validerad.
 - Inget är ändrat i koden.
+- **Synkat:** variant E är skriven och alla 40 frågor (A–E) står nu i `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget är uppdaterat till samma version och är bakgrund.
