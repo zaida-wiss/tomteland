@@ -1381,3 +1381,11 @@ Utkast till motiv i barnläget, som ännu inte är fullt bekräftat av ägaren:
 "Nyfikenhet" tas bort, eftersom den går att räkna som misstag. Barnlägets motiv är därmed **sex**: **misstag, bus, avund, att vilja ha uppmärksamhet, rädsla för att åka dit och att vilja vara först**. De är samma i alla mysterier (beslutet ovan).
 - Egenskapskravet (40–60 %, hälften har varje egenskap) kontrolleras när egenskaperna för motiven är definierade.
 - Öppet: vuxenlägets sex motiv, och egenskaperna per motiv.
+
+## 2026-12-20 – Motiv byggs utifrån en känsla; vuxenlägets sex motiv (godkänt av ägaren)
+Varje motiv byggs utifrån **en känsla** (avund, girighet, rädsla med flera). Det gör dem begripliga och lätta att dela in i egenskaper.
+- **Vuxenläget, sex motiv:** avund, girighet, hämnd, rädsla för att bli avslöjad, makt och svartsjuka. Avund är samma motiv som i barnläget (ägaren).
+- **Barnläget** står kvar: misstag, bus, avund, att vilja ha uppmärksamhet, rädsla för att åka dit och att vilja vara först.
+- Motiven är samma i alla mysterier inom ett läge.
+- Risk att åtgärda: avund och svartsjuka ligger nära varandra, så en gissning på det ena kan kännas rätt eller fel. Definiera dem tydligt eller byt ut ett (förslag: byt svartsjuka mot en tydligare känsla, till exempel skam eller stolthet).
+- Öppet: egenskaperna per motiv (40–60 %-regeln), och om vuxenläget ska ha ett motiv som är värre än barnlägets.
