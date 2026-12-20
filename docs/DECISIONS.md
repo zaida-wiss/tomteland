@@ -1733,3 +1733,7 @@ Finalen på torget börjar med fem minuter öppen diskussion och frågeställnin
 
 ## 2026-12-20 – Nedräkning i finalen (godkänt)
 TV visar en tydlig nedräkning under båda finalfaserna, fem minuter vardera. När diskussionsfasen löper ut börjar betänke- och röstfasens nedräkning från 05:00. Ljudsignaler, mobilvisning och eventuell tidigare avslutning återstår att besluta.
+
+
+## 2026-12-20 – Inledande fråga i finalen
+Ägarens formulering för den öppna diskussionen: ”Vill ni fråga varandra någonting innan vi bestämmer oss?” Frågan visas på TV och läses upp enligt gemensamma tillgänglighetskrav. Föreslagen placering: direkt före start av diskussionens femminuterstimer.
