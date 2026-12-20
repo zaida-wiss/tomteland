@@ -9,7 +9,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Nisse | Karaktär i spelvärlden, spelad av en deltagare eller styrd av spelet. |
 | Mysterium | Berättelsens gåta med en logiskt sammanhängande, fastställd lösning. |
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
-| Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. Kallas också huvudrunda. |
+| Spelrunda | Ett huvudkapitel i mysteriet. De tio minispelen är spelrundorna och ersätter de tidigare fem huvudrundorna (beslut 2026-12-20). |
 | Plats | En av de tio platserna i Tomteland (till exempel skogsstigen). Man spelar ett minispel på varje plats (beslut 2026-12-20). Skild från minispelet: platsen är var man är. |
 | Minispel | Avgränsad utmaning på en plats, till exempel Julcharader. Ett minispel är en spelrunda; de tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Har en pott på 50 tomtepengar per spelare som delas ut när hela minispelet är slut (beslut 2026-12-20). |
 | Omgång | En del av ett minispel, till exempel en omgång i Julcharader. Olika spelare kan ha tur i olika omgångar. Hela spelet, från rum till avslöjande, kallas bara spel (ordet spelomgång används inte). Ordet minirunda används inte. |
@@ -38,7 +38,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Hål (nissens ansiktshål) | Avlångt (oval) hål i den färdiga nissebilden. Spelarens foto syns bara genom hålet. Varje nisse har en egen hålform och ett eget läge (`web/src/elfHole.ts`). Beslut 2026-12-19. |
 | Karaktärsblad | Gemensam visuell referens för flera nissars permanenta utseenden. |
 | Designsystem | Gemensamma visuella regler och återanvändbara grafiska komponenter för TV och mobil. |
-| MVP | Första spelbara versionen, avgränsad till 2–4 spelare. |
+| MVP | Första spelbara versionen, avgränsad till 2–30 spelare (beslut 2026-12-20). |
 | Redo | Spelarens knapptryck som visar att hen är med inför ett minispel. Minispelet startar när alla är redo (beslut 2026-12-19). |
 | Starta ändå | Aktivt val där en strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, startar ett minispel trots att inte alla är redo. Startar aldrig automatiskt. |
 | Skärmlås (Wake Lock) | Webbläsarens funktion som hindrar skärmen från att slockna. Reservlösning på äldre enheter är en osynlig ljudlös video, därefter en uppmaning att stänga av automatiskt skärmlås. |
