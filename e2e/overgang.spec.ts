@@ -1,4 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // Alvens övergångsfilm på TV:n: snurr när spelet startar, vandring när en runda börjar. Tyst och blockerar inget.
 async function start(browser: Browser, tv: Page) {
@@ -25,7 +26,7 @@ test('ingen film när spelet startar, för då presenterar alven själv', async 
 test('alvens vandringsfilm spelas när första rundan börjar, utan ljud och utan att hindra TV:ns knappar', async ({ browser, page: tv }) => {
   await start(browser, tv)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   const film = tv.locator('video.overgang')
   await expect(film).toHaveCount(1)
   await expect(film.locator('source').first()).toHaveAttribute('src', '/overgang/alv-vandring.webm')

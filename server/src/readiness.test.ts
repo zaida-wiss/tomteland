@@ -7,7 +7,9 @@ const context = { online: players, now: 1000 }
 function firstRound() {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
-  return play(game, { type: 'next', player: 'a' }, context)!
+  game = play(game, { type: 'next', player: 'a' }, context)!
+  // Would you rather spelas först; de här testerna gäller första rundan.
+  return play(game, { type: 'host', action: 'skip' }, context)!
 }
 
 // TV and mobile views must agree on who is ready before the timed game.

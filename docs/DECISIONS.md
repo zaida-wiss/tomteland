@@ -1605,3 +1605,81 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 Ägaren bekräftade tolkningen i posten "samtal och ledtrådar delas ut jämnt": poängen är **bara internt**, **spelarna ser den aldrig**. Syftet är att spelarna får **liknande förutsättningar att lista ut sanningen i mysteriet**.
 - Det är alltså inte tomtepengar och inte en synlig poäng.
 - Ersätter "inte bekräftad" i den tolkningen. Själva mekaniken (vem som sätter poängen, utjämning vid 2–30 spelare, poäng för falska rykten) är fortfarande öppen och hör till förslaget i #155.
+
+## 2026-12-20 – Misstankar i spelboken, inspirerat av Lovable-prototypen (ägaren, #12)
+- Ägaren valde att ta in Lovable-designen där den förbättrar produkten, och att börja med fliken Misstankar i spelboken (#12).
+- Spelboken får flikarna Anteckningar och Misstankar. Under Misstankar visas varje nisse med porträtt och namn.
+- **Fem misstankegrader (1–5) och graden 0** (ägaren). **Alla nissar börjar på grad 3** (ägaren, ersätter ”omarkerad”; det ändrar neutral startnivå i beslutet 2026-12-16 till grad 3). 0 betyder fri från misstanke och nissan blir grå.
+- **Sortering** (ägaren): listan uppdateras löpande med högst grad överst och alfabetiskt inom samma grad. Fria (0) hamnar alltså sist.
+- Tryckknappar i stället för dra-och-släpp tills ägaren väljer annat (förslag).
+- Bedömningen sparas bara i telefonen (per rum), skickas aldrig till servern, och rensas när spelaren lämnar spelet. Ett e2e-test kontrollerar att inget skickas.
+- Inte med än: sammanvägd misstankemätare, karta och relationer (layout och synlighet är fortfarande öppna beslut). Lovable-prototypens kartflik och relationstyper används bara som referens.
+## 2026-12-20 – Would you rather: första bygget är frågeflödet, med Lovables utseende (ägaren valde "bara frågeflödet", #158)
+- **Med:** åtta frågor, fyra svarsrutor (▲ ● ■ ◆), alla placerar sig själva hemligt och gissar var sin slumpade, unika nissekompis står, TV:n avslöjar var alla stod och vilka gissningar som träffade, sedan nästa fråga. Efter åttonde frågan börjar första rundan. Utseendet är hämtat från Lovable-prototypen (fyra symbolrutor på TV:n, 2×2-rutor på mobilen, hela nissar i rutorna vid avslöjandet, träffar som par med 🔍 ✓).
+- **Inte med än:** tomtepengar (50 till båda), köp av nackdelar, att svaren styr roller och lag, frågornas slutliga innehåll och få spelare (färre än 4). De följer av besluten ovan och byggs i egna steg.
+- **Mitt val, ej sagt av ägaren:** flödet ligger efter introt och före första rundan, och spelfasen heter fortfarande Introduktion medan frågorna spelas. TV:n har en knapp som hoppar över hela Would you rather (med bekräftelse). Texterna till de åtta frågorna är tillfälliga. Pausa fungerar som vanligt. En frånkopplad nisse stoppar inte avslöjandet.
+- **Ändrade tester:** introt leder nu till Would you rather i stället för direkt till första rundan. Befintliga tester som startar första rundan hoppar över Would you rather (hjälpare `skipIntro` i e2e och `host skip` i enhetstester). Inga tester försvagades.
+- Lovables prototyp har andra summor (startsaldo 0 mot beslutade 150) och visar inte gissningen på mobilen; de delarna följer besluten, inte prototypen.
+- **Ägaren (2026-12-20, ändrar mitt val ovan):** man går inte vidare förrän alla är klara. Efter avslöjandet måste alla anslutna trycka på "Nästa fråga". En frånkopplad spelare stoppar inte de andra.
+- **Ägaren (2026-12-20):** spelarpanelen uppe på TV:n visar vem som har svarat och vem man väntar på (✓ eller ⌛), före avslöjandet. Efter avslöjandet visar den vem som är klar för nästa fråga. Aldrig vad någon valde.
+- **Ägaren (2026-12-20):** frågorna ska bygga på Big Five. Det är inte byggt: de åtta texterna är tillfälliga, och hur frågorna kopplas till Big Five (vilka drag, hur svaren tolkas) ska grillas först.
+- **Ägaren (2026-12-20):** Would you rather kan spelas från 2 spelare. Det är vad motorn redan gör. "Upp till 30" sades på ett röstsamtal och bekräftas; spelstart tillåter fortfarande bara 2–4 spelare (MVP), så taket ändras inte nu. Logiken för frågorna fungerar för vilket antal som helst, men TV:ns spelarpanel och rutorna är inte provade med fler än 4.
+
+## 2026-12-20 – Beslutslogg: hur Would you rather och frågorna byggs (ägaren, samlat av Claude)
+**Bekräftat av ägaren i samtalen i dag:**
+- **Antal:** det ska vara **8 frågor**, utformade för att ge **så bred personlighetsprofil som möjligt** på de åtta. (Avgör "8 eller 16": det blir 8.)
+- **Plats i spelet:** alla Would you rather-frågor kommer **före första minispelet**. Frågorna som kommer efter det är inte Would you rather på samma sätt.
+- **Senare platser:** får en annan frågetyp om misstankar, där man placerar ut en spelare som har med misstankar att göra, ungefär som i Förrädarna. Inte byggt; måste grillas först.
+- **Alla måste vara klara** innan nästa fråga. En frånkopplad spelare stoppar inte de andra.
+- **Spelarpanelen på TV:n** visar vem som svarat och vem man väntar på (✓ eller ⌛), aldrig vad någon valde.
+- **Från 2 spelare** (motorn gör redan detta).
+- **Misstankar:** grad 0–5, 0 = fri (grå), alla börjar på 3, högst överst och alfabetiskt inom graden.
+- **Lovable:** ta bara in det som är bättre UX och som bekräftar det vi redan planerat. Inget som inte är beslutat hos oss.
+- **Big Five** är grunden för frågorna.
+- Ansiktsmålningen som nämndes under samtalet hör inte till spelet.
+
+**Bekräftat av ägaren (röstsamtal, kan vara felhört):**
+- **Frågorna ska kunna läsas och förstås av barn.**
+- **Uppläsning:** barnen ska kunna lyssna på frågan och svarsalternativen **så många gånger de behöver**.
+- **Fyra varianter per frågetyp, slumpade:** varje frågetyp behövs för att ta reda på en viss sak, men det finns fyra formuleringar av frågan för att ta reda på just den saken, och en slumpas fram.
+- **Ett telefonsamtal per plats:** alla spelare får ett samtal samtidigt och pratar med varandra eller med någon i telefonen. Efter samtalet får man en stund att utbyta information med varandra, sedan går man vidare. Mellan spelrundorna kommer också information.
+- Ägarens första beskrivning att varje plats skulle ha åtta Would you rather ändrades av henne senare: de personlighetsfrågorna kommer bara före första minispelet (se ovan).
+
+**Fortfarande öppet:**
+- **"Upp till 30" spelare:** spelstart tillåter fortfarande 2–4 (MVP), taket ändras inte nu.
+- **Barnens ålder** (målgrupp för läsbarhet och uppläsning).
+- Hur svaren tolkas till Big Five och hur de sedan används (lagblandning, roller, skydd för den som uppträder). Förslaget ligger i frågebanken ovan, inte beslutat.
+- De nuvarande åtta frågetexterna i koden är tillfälliga.
+
+## 2026-12-20 – Fem svarsrutor, poäng och uppläsning av alternativen (ägaren, röstsamtal, #158)
+- **Fem svarsrutor** i stället för fyra, en per Big Five-drag (Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn). Ersätter beslutet om fyra rutor ovan. Byggt: fem symbolrutor (▲ ● ■ ◆ ★) på TV och mobil, och val och gissning går 0–4.
+- **Svaren ger poäng** så att man kan bygga bra lag och mäta det. Byggt i motorn: varje val ger ett poäng åt rutans drag, summerat över de åtta frågorna (0–8 per drag, åtta poäng totalt per spelare). Poängen sparas internt (`traits`) och syns aldrig i vyn. **Inte byggt och inte bekräftat:** hur poängen används till lagbygge (förslag: blanda efter skillnad), roller eller skydd för den som uppträder.
+- **Uppläsning av alternativen** (ny regel): en knapp spelar upp **alla alternativ** högt, och **texten lyser på det alternativ som läses upp just nu**. Gäller även frågan, som barn ska kunna lyssna på hur många gånger de vill (se ovan). **Inte byggt än.** Kvar att avgöra: inspelade klipp (förslaget räknar 240 korta) eller talsyntes, och om knappen finns på TV, mobil eller båda.
+- Frågetexterna i koden är fortfarande tillfälliga, nu med fem svar var. Kopplingen till de riktiga Big Five-frågorna (docs/specs/WYR_QUESTION_BANK_DRAFT.md) är inte gjord.
+- **Blandade rutor på telefonen** (ägaren): vilket alternativ som hamnar i vilken ruta slumpas på varje telefon och fråga. Symbolen följer alternativet, så att telefonen går att matcha mot TV:n, som visar alternativen i fast ordning. Byggt. Val och gissning skickas som alternativets nummer, inte rutans.
+- **Layout på telefonen** (ägaren, röstsamtal): rutnät med två kolumner, de fem svaren i rader om 2, 2 och 1, och **en sjätte ruta som är tom**, där man ska placera ut nissarna på spelplanen. Byggt: fem svar och en tom, reserverad ruta. **Inte byggt:** att placera ut nissar i rutan eller dra och släppa. Hur det ska fungera (dra nissen från sjätte rutan till ett svar?) och om det ersätter tryckknapparna måste grillas först; tidigare beslut om Misstankar säger tryckknappar tills ägaren väljer annat.
+- **Uppläsningsordning** (ägaren): alltid från vänster till höger och sedan neråt, i den ordning rutorna visas, oavsett blandningen. Inte byggt. Röst och enhet är öppet.
+- **Specifikation:** besluten ovan, vad som är byggt och vad som är öppet är samlade i `docs/specs/WYR_SPEC.md`, med förslag på ärenden att bryta ut. Inga ärenden är skapade än.
+- **Svarens längd** (ägaren, röstsamtal): barn som inte kan läsa har rösten, så taket på sju ord per svar gäller inte strikt. Ungefär **en mening** per svar, hellre roligare än kortare. Ersätter sjuordsgränsen i frågebanksförslaget.
+- **Uppläsning och blandade rutor** (ägarens invändning, röstsamtal): eftersom rutorna slumpas per telefon går det inte att läsa upp alternativen gemensamt från TV:n i en ordning. **Förslag, ej bekräftat:** uppläsningen sker på varje telefon, i telefonens egen ordning (vänster till höger, neråt). Hör ihop med den befintliga uppläsningsknappen för uppdrag.
+- **Uppläsning: inspelade klipp, per telefon** (ägaren, röstsamtal, svarar på förslaget ovan; transkriptionen var otydlig i början): uppläsningen görs av **korta inspelade röstklipp, ett per fråga och ett per svarsalternativ**, som spelas upp på telefonen **i den ordning alternativen visas där**. Ersätter "förslag, ej bekräftat" och valet klipp eller talsyntes. Öppet: vems röst, hur klippen spelas in och lagras, och att varje fråga har fyra varianter (alltså fler klipp). Inte byggt.
+- **Frågebanken är 32 frågor** (ägaren, röstsamtal): åtta frågetyper med fyra varianter var, och **en variant per grupp dras per spel**, alltså åtta frågor. Ersätter förslagets 10 grupper och 40 frågor. Dragningen är inte byggd (koden har åtta fasta frågor).
+- **Symbol som passar varje svar** (ägaren, röstsamtal): alla svarsalternativ ska ha en symbol som passar texten, som bildstöd så att det blir lättare för barn. Enligt designspecen gissas inte symboler: de **väljs i designarbetet** och är inte valda. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare. Inte byggt.
+- **Symbolen är en genererad bild, inte en emoji** (ägaren, röstsamtal): bildstödet till varje svar är en riktig bild som genereras och läggs in i spelet. Det är en bildfil per svar (160 för 32 frågor med fem svar). Hur bilderna genereras, stil och var de lagras (repot är offentligt) är öppet och hör till designarbetet. Inte byggt.
+
+## 2026-12-20 – Svarsbilderna får AI-genereras i förväg, aldrig under spelet (ägaren, röstsamtal)
+- Bilderna som bildstöd till svarsalternativen i Would you rather (160 stycken för 32 frågor med fem svar) **får göras i förväg med en AI-bildtjänst** och läggs sedan in i spelet som vanliga bildfiler.
+- **Ingen AI-bildgenerering under själva spelet**, i linje med beslutet 2026-12-16 om nissebilder utan AI i spelläget.
+- Ett ärende utreder vilka bilder som behövs och hur de görs smidigast och snabbast med bibehållen kvalitet (se ärendet nedan). Vilken tjänst, stil och var bilderna lagras är öppet och utreds i ärendet. Repot är offentligt: bara bilder vi får publicera, och inga hemligheter eller nycklar i repot.
+
+## 2026-12-20 – De 32 frågorna är beslutade (ägaren, röstsamtal)
+- Ägaren godkände frågebanken i den aktuella versionen av frågedokumentet: **32 frågor, åtta grupper × fyra varianter, en variant per grupp dras per spel.** De är inlagda i specen som beslutade: `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget (`WYR_QUESTION_BANK_DRAFT.md`) behålls som bakgrund.
+- **Big Five-kopplingen är inte validerad.** Frågorna är egna och inte hämtade ur ett prövat test, och tvingat val av ett svar av fem ger relativa poäng. Poängen är en spelprofil, inte en personlighetsmätning.
+- **Inte inlagt i koden än:** koden har fortfarande åtta tillfälliga frågor. Att lägga in de 32 och dra en variant per grupp är ett eget steg (se ärendeförslagen i `docs/specs/WYR_SPEC.md`).
+
+## 2026-12-20 – Frågebanken är 40 frågor, fem varianter per grupp (ägaren, röstsamtal, ändrar 32 till 40)
+- Banken är **40 frågor: åtta grupper × fem varianter (A–E), fem svar per fråga**, så att alla fem svar på varje fråga testar ett drag var. En variant per grupp dras per spel (åtta frågor). Ersätter 32 (fyra varianter).
+- Bilderna blir **200** (40 × 5) i stället för 160, och uppläsningsklippen **240** (40 frågor och 200 svar). Ärende #159 är uppdaterat.
+- De 32 frågorna i `docs/specs/WYR_QUESTIONS.md` (variant A–D) är fortfarande beslutade. **Variant E är inte skriven än** och läggs in när frågedokumentet är klart. Big Five-kopplingen är fortfarande inte validerad.
+- Inget är ändrat i koden.
+- **Synkat:** variant E är skriven och alla 40 frågor (A–E) står nu i `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget är uppdaterat till samma version och är bakgrund.

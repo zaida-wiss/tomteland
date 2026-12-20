@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 test('två mobiler spelar från introduktion till runda 1, pausar och startar igen', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -15,7 +16,7 @@ test('två mobiler spelar från introduktion till runda 1, pausar och startar ig
   await expect(tv.getByRole('link', { name: 'Gå med' })).toBeHidden()
 
   await expect(phones[0].getByRole('button', { name: 'Klar' })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
 
   await phones[0].getByRole('button', { name: 'Pausa' }).click()

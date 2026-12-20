@@ -107,13 +107,18 @@ function PhotoControls({ id, face, photo, setPhoto }: { id: string, face?: 'smil
 }
 
 // Spelarna i TV:ns ram: samma plats genom hela spelet. Symboler före text: prick för anslutning, mynt för tomtepengar.
-export function PlayerBar({ profiles }: { profiles: ElfProfile[] }) {
+// `answered` (platser): ✓ klar, ⌛ väntar. Visas när spelet väntar på alla, till exempel i Would you rather. Aldrig vad någon valde.
+export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'] }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string] }) {
   return (
     <ul className="player-bar" aria-label="Spelare">
       {profiles.map(elf => (
         <li key={elf.seat} className={elf.status === 'left' ? 'gone' : undefined}>
           <span className="mini-portrait" aria-hidden="true"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} /></span>
           <span className="mini-name">{elf.name}</span>
+          {answered && elf.status !== 'left' && (
+            <span role="img" className="answered" data-done={answered.includes(elf.seat)}
+              aria-label={answered.includes(elf.seat) ? labels[0] : labels[1]}>{answered.includes(elf.seat) ? '✓' : '⌛'}</span>
+          )}
           <span role="img" aria-label={connection[elf.status]} title={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
           <span className="coins" title={elf.coins + ' tomtepengar'}>
             <svg role="img" aria-label={elf.coins + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">

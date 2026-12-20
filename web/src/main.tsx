@@ -1,8 +1,10 @@
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
+import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { spelbok } from './spelbok'
+import { misstankar } from './misstankar'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
@@ -114,8 +116,11 @@ function HostBar({ game }: { game: GameView }) {
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
-      {game.phase === 'intro' && !game.paused && (
+      {game.phase === 'intro' && !game.paused && !game.wyr && (
         <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
+      )}
+      {game.wyr && !game.paused && (
+        <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather">⏭</button>
       )}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
@@ -160,10 +165,10 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && (
+      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && !game.wyr && (
         <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
       )}
-      {game.phase === 'intro' && game.cast && !game.paused && castStage && (
+      {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
       {game.story && game.phase !== 'intro' && !game.paused && !playing && (
@@ -171,7 +176,12 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
           {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
       )}
-      {me && game.phase === 'intro' && !game.paused && <p>Titta på TV:n. Alven berättar.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p>Titta på TV:n. Alven berättar.</p>}
+      {game.wyr && !game.paused && (tv
+        ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
+        : <WyrMobile wyr={game.wyr} names={game.names} profiles={profiles}
+            send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
+            next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -187,7 +197,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
@@ -200,7 +210,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
             <Gissning guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} />}
+          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} names={game.names} profiles={profiles} />}
           {me && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
@@ -208,7 +218,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
         <button className="leave" onClick={() => {
           if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
             const room = currentRoom()
-            if (room) spelbok(localStorage, room).rensa()
+            if (room) { spelbok(localStorage, room).rensa(); misstankar(localStorage, room).rensa() }
             send('leave')
           }
         }}>Lämna spelet</button>
@@ -309,7 +319,7 @@ function App() {
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={profiles} />}
+      {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}

@@ -3,6 +3,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { QUESTIONS, answer, everyoneReady, hits, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -18,6 +19,10 @@ export type Game = {
   ready?: string[]
   overrides?: string[]
   minigame?: Charade
+  /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
+  wyr?: Wyr
+  /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
+  traits?: Record<string, number[]>
   coins?: Record<string, number>
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
@@ -31,10 +36,14 @@ export type Command =
   | { type: 'start', players: string[], tone?: Tone }
   | { type: 'ready' | 'override', phase: Phase, player: string }
   | { type: 'timeout' }
+  /** Ändrar inget själv, men låter spelet reagera på att anslutningar ändrats (till exempel Would you rather). */
+  | { type: 'sync' }
   | { type: 'award', phase: Phase, player: string, winner: number }
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
   | { type: 'guess', player: string, culprit: string, item: string, place: string, motive: string }
+  | { type: 'wyr', player: string, pick: number, guess: number }
+  | { type: 'wyrnext', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
 
@@ -51,6 +60,13 @@ export function connectedVotes(game: Game, online: string[]) {
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   const updated = apply(game, command, context)
   if (!updated || !context) return updated
+  if (updated.wyr) {
+    const required = waitingFor(updated, context)
+    const wyr = settleWyr(updated.wyr, required)
+    const game = wyr === updated.wyr ? updated : { ...updated, wyr }
+    // När alla har tryckt på nästa fråga, eller de som inte har det kopplat från, går spelet vidare.
+    return !game.paused && everyoneReady(wyr, required) ? moveOn(game, context) : game
+  }
   if (updated.ready && !updated.paused) {
     const active = updated.players.filter(p => !updated.left.includes(p))
     const { ready, overrides } = connectedVotes(updated, context.online)
@@ -75,6 +91,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     const { mystery } = result
     return { ...newGame(), phase: 'intro', players, mystery }
   }
+  if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
     return context && timeout(game, context)
   }
@@ -103,7 +120,18 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (!context || game.paused || command.phase !== game.phase) return
     return vote(game, player, command.agree, context)
   }
-  if (game.paused || (game.minigame && !game.minigame.finished)) return
+  if (command.type === 'wyr') {
+    if (!game.wyr || game.paused) return
+    const wyr = answer(game.wyr, player, command.pick, command.guess, waitingFor(game, context))
+    return wyr && { ...game, wyr }
+  }
+  if (command.type === 'wyrnext') {
+    if (!game.wyr || game.paused) return
+    const wyr = markReady(game.wyr, player)
+    if (!wyr) return
+    return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
+  }
+  if (game.paused || game.wyr || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
   if (command.type === 'ready') {
@@ -140,8 +168,23 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   }
 }
 
-function advance(game: Game, context?: RoundContext): Game {
+// De spelare som Would you rather väntar på: kvar i spelet och anslutna.
+function waitingFor(game: Game, context?: RoundContext) {
   const active = game.players.filter(p => !game.left.includes(p))
+  return context ? active.filter(p => context.online.includes(p)) : active
+}
+
+// Nästa fråga, eller första rundan efter den sista.
+function moveOn(game: Game, context?: RoundContext): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  const following = nextQuestion(game.wyr!, active)
+  return following === 'klar' || !following ? advance({ ...game, wyr: undefined, traits: game.wyr!.scores }, context, true) : { ...game, wyr: following }
+}
+
+function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  // Efter introt spelas Would you rather innan första rundan.
+  if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) return { ...game, wyr: startWyr(active), done: [] }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
   if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
   return { ...next, minigame: undefined }
@@ -158,7 +201,7 @@ function removePlayer(game: Game, player: string): Game {
 function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, context?: RoundContext): Game | undefined {
   if (game.phase === 'lobby') return
   // Alven har pratat klart: alla går vidare till första rundan utan att trycka Klar.
-  if (command.action === 'introdone') return game.phase === 'intro' && !game.paused ? advance(game, context) : undefined
+  if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
   if (command.action === 'restart') return newGame()
@@ -168,6 +211,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
   if (command.action === 'skip') {
+    if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -202,6 +246,22 @@ function guessView(game: Game, player: string) {
   return { cost: GUESS_FEE, attemptsLeft, options, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
 }
 
+function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['wyr']> {
+  const seat = (p: string) => game.players.indexOf(p) + 1
+  const question = QUESTIONS[wyr.index]
+  const revealed = wyr.stage === 'reveal'
+  return {
+    question: wyr.index + 1, total: QUESTIONS.length, text: question.text, options: question.options, stage: wyr.stage,
+    // Före avslöjandet: vem som har svarat. Efter: vem som är klar för nästa fråga. Aldrig vad någon valde.
+    answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
+    ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },
+    ...revealed && {
+      positions: Object.fromEntries(Object.entries(wyr.picks).map(([p, pick]) => [seat(p), pick])),
+      hits: hits(wyr).map(hit => ({ guesser: seat(hit.guesser), buddy: seat(hit.buddy) }))
+    }
+  }
+}
+
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
 
 /** Public view without player identities; `me` only for that player. */
@@ -222,6 +282,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ready: own && game.ready.includes(player)
     } },
     ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
