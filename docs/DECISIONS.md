@@ -997,3 +997,6 @@ Det går inte att pausa medan ett minispel pågår. Då finns bara Lämna (som p
 
 ## 2026-12-20 – Ordet minirunda ersätts av tur (godkänt av ägaren)
 Ordet minirunda används inte. En spelares del av ett minispel kallas tur. Huvudrunda, minispel och tur är definierade i `GLOSSARY.md`.
+
+## 2026-12-20 – Omgång och tur (godkänt av ägaren, förtydligar posten ovan)
+Ett minispel kan ha flera **omgångar**, och i en omgång är det olika spelares **tur**. Ordet minirunda används inte. Omgång är inte samma sak som spelomgång (hela spelet). Potten delas fortfarande ut först när hela minispelet är slut. Definierat i `GLOSSARY.md`.

@@ -11,7 +11,8 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
 | Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. Kallas också huvudrunda. |
 | Minispel | Avgränsad utmaning inom en huvudrunda, till exempel Julcharader. Har en pott på 50 tomtepengar per spelare som delas ut när hela minispelet är slut (beslut 2026-12-20). |
-| Tur | En spelares del av ett minispel, till exempel en spelares tur i Julcharader. Ordet minirunda används inte. Ingen utdelning sker efter en tur, bara efter hela minispelet. |
+| Omgång | En del av ett minispel, till exempel en omgång i Julcharader. Olika spelare kan ha tur i olika omgångar. Inte samma sak som spelomgång (hela spelet, från rum till avslöjande). Ordet minirunda används inte. |
+| Tur | En spelares del av en omgång i ett minispel, till exempel en spelares tur att gestalta i Julcharader. Ingen utdelning sker efter en omgång eller tur, bara efter hela minispelet. |
 | Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
