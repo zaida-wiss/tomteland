@@ -1109,3 +1109,8 @@ Blir det oavgjort mellan lag i ett lagspel spelas en kort omtävling mellan de l
 ## 2026-12-20 – Ej tillgänglig spelare i ett minispel i turordning (godkänt av ägaren, tillägg till posten om anslutna spelare)
 Är en spelare inte tillgänglig under ett minispel som spelas en i taget (till exempel Julcharader) räknas hen inte in: hen får ingen tur, inga samtal och inga uppgifter. Spelaren är bara med och får instruktioner på mobilen först när hen är tillgänglig i spelet igen. Spelet väntar inte på hen.
 - Öppet: vad en spelare som missar sin tur får i resultat och pott (förslag: hen placeras sist i det minispelet och får sista platsens andel, så att potten och antalet deltagare inte ändras mitt i spelet), och om en missad tur kan tas igen när hen är tillbaka.
+
+## 2026-12-20 – Slumpad rollfördelning och jämn aktivitet över hela spelet (godkänt av ägaren)
+I alla minispel gäller att inte alla gör allt: spelet slumpar vem som gör vilken del. I lagspel slumpas det inom laget vem som gör uppgiften (i Julcharader den som gestaltar). Över hela spelets gång ska aktiviteten bli ungefär lika för alla spelare, så slumpen ska vägas så att den som varit mindre aktiv oftare får en uppgift senare.
+- **Obekräftat (sagt i samtalet, inte skrivet av ägaren):** Julcharader har högst 8 omgångar oavsett antal spelare, ibland färre, i snitt ungefär 2 omgångar per lag. Då är det bara laget som gissar, och en slumpad lagmedlem försöker berätta vad nissen gör eller ska säga. Väntar på ägarens bekräftelse innan det räknas som beslut.
+- Öppet: hur jämn aktivitet mäts och vägs (antal uppgifter per spelare över hela spelet), och hur det samspelar med att frånvarande spelare inte får någon tur.
