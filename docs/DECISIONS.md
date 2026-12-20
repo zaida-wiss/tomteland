@@ -1495,7 +1495,7 @@ Det **första av de tio minispelen är "Would you rather"**, på första platsen
 
 ## 2026-12-20 – Would you rather: 50 tomtepengar till båda vid rätt gissning (godkänt av ägaren, avgör beloppet och ersätter "bara den som gissade")
 Vid en rätt gissning får **både den som gissade rätt och den som blev rätt gissad** tomtepengar. Beloppet är **50 tomtepengar** (ägaren valde alternativ D).
-- Tolkning att bekräfta: att 50 gäller **var och en av de två** (alltså 100 totalt per träff), inte 50 delat.
+- **Bekräftat av ägaren:** 50 gäller **var och en av de två** (100 totalt per träff). Det ska medvetet bli **mycket pengar i första spelomgången**, så att det räcker till auktionen.
 - Det ersätter det obekräftade att bara den som gissade rätt får tomtepengar, och svarar på frågan om den som blev rätt gissad också får något.
-- Följd: med sex frågor kan en spelare få upp till 300 som gissare och 300 som gissad, alltså högst 600 från ett enda minispel. Det är mycket mot en pott på 50 per spelare i andra minispel. Antalet frågor är inte bestämt och kan sänkas för att hålla summorna rimliga.
+- Följd: med sex frågor kan en spelare få upp till 300 som gissare och 300 som gissad, alltså högst 600 från ett enda minispel. Det är mycket mot en pott på 50 per spelare i andra minispel, men det är avsiktligt (ägaren). Antalet frågor är inte bestämt och kan sänkas för att hålla summorna rimliga.
 - Öppet: antalet frågor, om beloppet ska vara lägre (till exempel 20) om det ska delas ut till båda, och att den som får höga summor fortfarande har något att spela för i de nio följande minispelen.
