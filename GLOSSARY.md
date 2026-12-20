@@ -9,8 +9,9 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Nisse | Karaktär i spelvärlden, spelad av en deltagare eller styrd av spelet. |
 | Mysterium | Berättelsens gåta med en logiskt sammanhängande, fastställd lösning. |
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
-| Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. |
-| Minispel | Avgränsad utmaning inom spelet. |
+| Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. Kallas också huvudrunda. |
+| Minispel | Avgränsad utmaning inom en huvudrunda, till exempel Julcharader. Har en pott på 50 tomtepengar per spelare som delas ut när hela minispelet är slut (beslut 2026-12-20). |
+| Tur | En spelares del av ett minispel, till exempel en spelares tur i Julcharader. Ordet minirunda används inte. Ingen utdelning sker efter en tur, bara efter hela minispelet. |
 | Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |

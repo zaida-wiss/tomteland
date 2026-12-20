@@ -969,15 +969,15 @@ Agenternas sessioner kan inte radera grenar (proxyn nekar). Därför finns arbet
 ## 2026-12-20 – Startsaldot är noll tomtepengar (godkänt av ägaren, grillrunda tomtepengar)
 Varje spelare börjar med 0 tomtepengar. Allt tjänas i minispel (pott 50 per spelare, 40/30/20/10 %). Gissningsavgiften är oförändrat 20. Att Julcharader i dag bara ger 1 tomtepeng (`server/src/charades.ts`) stämmer inte med beslutet om potten och rättas i #17.
 
-## 2026-12-20 – När potten delas ut: efter minirunda när minispelet bestämmer värdet (godkänt av ägaren, grillrunda tomtepengar)
+## 2026-12-20 – (ersatt av posten nedan; ordet minirunda används inte längre, se ”Tur” i ordlistan) När potten delas ut: efter minirunda när minispelet bestämmer värdet (godkänt av ägaren, grillrunda tomtepengar)
 Delas ett minispel i minirundor (till exempel Julcharader, en tur per spelare) och minispelet bestämmer i förväg vad varje minirunda ger, delas den rundans pott ut direkt efter minirundan. Vet man inte värdet förrän minispelet är slut, delas potten ut först då. Varje minispel anger själv vilket som gäller.
 - Öppet: om varje minirunda får en egen full pott på 50 per spelare, eller om minispelets pott på 50 per spelare delas upp på minirundorna.
 
-## 2026-12-20 – Potten delas ut en gång, när hela minispelet är slut (godkänt av ägaren; ersätter posten ovan om utdelning per minirunda)
-Allt delas ut efter varje minispel, inte efter varje minirunda. Ett minispel med flera minirundor (till exempel Julcharader, en tur per spelare) har en enda pott på 50 tomtepengar per spelare (200 med fyra), som delas 40/30/20/10 % när hela minispelet är slut. Det gör att frågan om full pott per minirunda faller bort. Gissningsavgiften är oförändrat 20.
+## 2026-12-20 – Potten delas ut en gång, när hela minispelet är slut (godkänt av ägaren; ersätter posten ovan om utdelning per tur)
+Allt delas ut efter varje minispel, inte efter varje tur. Ett minispel med flera turer (till exempel Julcharader, en tur per spelare) har en enda pott på 50 tomtepengar per spelare (200 med fyra), som delas 40/30/20/10 % när hela minispelet är slut. Det gör att frågan om full pott per tur faller bort. Gissningsavgiften är oförändrat 20.
 
 ## 2026-12-20 – Kahoot-lik ställning efter minispelet (godkänt av ägaren, grillrunda tomtepengar)
-Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placeringen i just det minispelet. Ställningen är bara en visning, inte en egen valuta: det finns fortfarande inga poäng, bara tomtepengar, som delas ut när hela minispelet är slut. Ställningen visas inte efter varje minirunda.
+Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placeringen i just det minispelet. Ställningen är bara en visning, inte en egen valuta: det finns fortfarande inga poäng, bara tomtepengar, som delas ut när hela minispelet är slut. Ställningen visas inte efter varje tur.
 - Förslag, inte beslut: gissning på mysteriet är stängd medan ett minispel pågår, så att fokus ligger på minispelet. Väntar på ägarens ja.
 
 ## 2026-12-20 – Gissning stängd under minispel, och tom mobil medan TV:n berättar (godkänt av ägaren, grillrunda tomtepengar)
@@ -994,3 +994,6 @@ Pausa och Lämna finns kvar även när mobilen är tom, men som pyttesmå symbol
 ## 2026-12-20 – Ingen paus mitt i ett minispel (godkänt av ägaren)
 Det går inte att pausa medan ett minispel pågår. Då finns bara Lämna (som pyttesmå ikon, med bekräftelseruta). Pausa finns i övriga ögonblick enligt posten ovan. Designspecen är uppdaterad.
 - Öppet: om Pausa utanför minispel ska ha bekräftelse, och hur nätavbrott i minispel hanteras (där pausas redan alla enligt GAME_SPEC.md).
+
+## 2026-12-20 – Ordet minirunda ersätts av tur (godkänt av ägaren)
+Ordet minirunda används inte. En spelares del av ett minispel kallas tur. Huvudrunda, minispel och tur är definierade i `GLOSSARY.md`.
