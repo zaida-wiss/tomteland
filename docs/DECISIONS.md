@@ -1600,3 +1600,8 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Tolkning, **inte bekräftad**: poängen är ett internt värde för att jämna ut, inte tomtepengar eller en synlig poäng för spelaren. Rykten, uppdrag och riktiga ledtrådar kan vägas var för sig.
 - Att avgöra: vem eller vad som sätter poängen (mysteriets skapare och validatorn, eller en regel i motorn), vad ett poängvärde mäter (hur mycket ledtråden avslöjar), hur det jämnas ut när spelarantalet eller antalet ledtrådar inte går jämnt upp (2–30 spelare), om falska rykten ska ha poäng, hur det hänger ihop med beslutet att alla ska kunna lösa mysteriet och att ingen lösning eller hemlighet exponeras, och att jämn fördelning inte avslöjar något om sanningen.
 - Fortfarande förslag. Hör till ärende #155 (och rör mysteriets ledtrådar i `MYSTERY_VALIDATOR_SPEC.md`).
+
+## 2026-12-20 – Bekräftat av ägaren: ledtrådspoängen är ett internt värde som spelarna aldrig ser
+Ägaren bekräftade tolkningen i posten "samtal och ledtrådar delas ut jämnt": poängen är **bara internt**, **spelarna ser den aldrig**. Syftet är att spelarna får **liknande förutsättningar att lista ut sanningen i mysteriet**.
+- Det är alltså inte tomtepengar och inte en synlig poäng.
+- Ersätter "inte bekräftad" i den tolkningen. Själva mekaniken (vem som sätter poängen, utjämning vid 2–30 spelare, poäng för falska rykten) är fortfarande öppen och hör till förslaget i #155.
