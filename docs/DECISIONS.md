@@ -1101,3 +1101,7 @@ En lagmedlem som lämnar eller kopplar från under ett lagspel räknas fortfaran
 ## 2026-12-20 – Bara anslutna spelare räknas inför ett minispel (godkänt av ägaren)
 Inför varje minispel räknas bara spelare med grön prick vid namnet (anslutna). Pausade eller ej tillgängliga spelare räknas inte. Väljer spelarna att starta utan en spelare ("Starta ändå") slumpas den spelaren inte in i något lag och räknas inte med i det antal som ska delas upp i lag, och inte i antalet för potten (50 tomtepengar per spelare som deltar) eller för placeringsandelarna. Detta gäller vid minispelets start; regeln om att en lagmedlem som kopplar från under pågående minispel räknas kvar står kvar.
 - Öppet: vad som händer med spelaren som var utanför minispelet när hen kommer tillbaka (hen står över det minispelet, får ingen pott, och är med i nästa).
+
+## 2026-12-20 – Oavgjort mellan lag: kort omtävling (godkänt av ägaren)
+Blir det oavgjort mellan lag i ett lagspel spelas en kort omtävling mellan de lag som är lika, i en kraftigt förkortad version av samma minispel (som tidigare beslutat för omspel: aldrig ett helt minispel). Hela potten delas sedan ut till vinnarlaget enligt posterna ovan. Detta avslutar de öppna frågorna i grillrundan om tomtepengar.
+- Öppet: om omtävlingen också blir oavgjort (förslag: ny kort omtävling tills ett lag vinner, som utslagsminispelet).
