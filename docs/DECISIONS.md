@@ -1470,3 +1470,10 @@ Ledtrådarna som kommer i anslutning till varje spel ska göra det möjligt att 
 - Det passar egenskapsledtrådarna (en egenskap delar en kategori 33–67 % och utesluter den ena delen) och alibina för skyldig.
 - Med tio spelomgångar kan utestängningen fördelas så att antalet återstående kombinationer sjunker stegvis; Validatorn räknar kvarvarande kombinationer efter varje omgång och kontrollerar målet på cirka 10 % för den tidiga gissningen.
 - Öppet: hur många ledtrådar per spelomgång, vilken kategori varje omgång utesluter ur, och att alla fyra kategorier hinner snävas in före finalen.
+
+## 2026-12-20 – Tio minispel, ett per plats; ett minispel är en spelrunda (godkänt av ägaren, avgör öppen punkt i posten ovan)
+Det blir **10 minispel**, ett per plats. **Ett minispel är en spelrunda**, även om minispelet självt har många turer eller omgångar inuti (till exempel Julcharader, som har flera turer). De tio spelomgångarna före finalen är alltså de tio minispelen.
+- Tolkning, att bekräfta: de tio spelrundorna **ersätter de fem huvudrundorna**, så att en huvudrunda är ett minispel på en plats med ledtrådar i anslutning till det (ägaren svarade "precis").
+- Detta ersätter tidigare beslut om fem huvudrundor och att finalen kommer efter den femte. De beslut som refererar till "tredje huvudrundan" (till exempel att den första gissningen låses upp) och "femte rundan" (till exempel att exakt en lösning ska återstå) måste räknas om till tio rundor.
+- Förslag, inte beslut: första gissningen låses upp efter sjätte minispelet (samma proportion som tredje av fem), och exakt en lösning återstår efter det tionde.
+- Öppet: att tio olika minispel finns (i dag finns bara några få, se `docs/specs/MINIGAMES_SPEC.md`), i vilken ordning platserna och spelen kommer, och hur lång spelkvällen blir med tio minispel.
