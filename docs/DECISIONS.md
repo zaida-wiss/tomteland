@@ -1443,3 +1443,10 @@ Gränsen för hur en egenskap får dela en kategori vidgas **lite grann**, från
 - **Sex alternativ (platser och motiv):** fortfarande bara 3 mot 3. 2 mot 4 är 33/67 % och ryms inte.
 - Större kategorier (till exempel skyldig med upp till 30): 11–19 av 30.
 - Öppet: om sexalternativskategorierna också ska få 2 mot 4 (då måste gränsen vidgas till ungefär 33–67 %).
+
+## 2026-12-20 – Platserna är fasta, men alla används inte i varje mysterium (godkänt av ägaren, avgör öppen punkt)
+**Platserna är en fast uppsättning** (de sex miljöerna vi har bilder på, med fler som kan tillkomma senare) som är samma i alla mysterier. **Ett mysterium använder dock inte alla platser**: det väljer ut en del av dem som är möjliga i just det mysteriet.
+- Det gör att antalet platser i en gissning kan vara färre än sex i ett enskilt mysterium. Antalet per mysterium är öppet.
+- Skillnad mot föremål: föremål är specifika för mysteriet (åtta egna), medan platser och motiv är fasta (motiven alla sex, platserna ett urval).
+- Målet på cirka 10 % träffchans efter tredje rundan räknas på det antal platser mysteriet faktiskt använder. Validatorn kontrollerar det.
+- Öppet: hur många platser ett mysterium använder (förslag: minst fyra), hur urvalet görs (slump eller författat), och att delningsgränsen (cirka 37–63 %) gäller det urvalets storlek. Ägaren svarade "ja" men det är oklart om det gällde 2 mot 4 för sexalternativskategorier; tills det bekräftas gäller bara 3 mot 3 för sex alternativ.
