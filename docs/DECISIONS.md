@@ -1352,4 +1352,5 @@ Varje egenskap ska ha **likheter för hälften** av alternativen i kategorin och
 - Det ersätter mitt förslag "minst två och högst hälften". Nu gäller ungefär hälften.
 - Varje alternativ ska få egenskaper så att man kan hitta likheter inom en halva och skillnader mot den andra halvan.
 - Varje ledtråd om en egenskap halverar ungefär de kvarvarande alternativen, vilket ger Validatorn ett enkelt sätt att räkna mot målet på cirka 10 %: två till tre egenskapsledtrådar i en kategori snäver in från 6 till cirka 1–2 alternativ, så antalet och tidpunkten för ledtrådarna måste vägas så att målet inte överskrids.
-- Öppet: hur "ungefär hälften" får avvika (med sex alternativ 2–4 eller bara 3), och hur många egenskaper per kategori som behövs för att ledtrådarna ska räcka till alla fem rundorna.
+- **Bekräftat av ägaren:** "ungefär hälften" får avvika: med sex alternativ är en delning på 2 mot 4 också okej, inte bara 3 mot 3.
+- Öppet: hur många egenskaper per kategori som behövs för att ledtrådarna ska räcka till alla fem rundorna.
