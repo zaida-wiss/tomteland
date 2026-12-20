@@ -120,3 +120,7 @@ Delas upp i små ärenden, se ärende #49.
 
 ## Frostat glas (beslut 2026-12-19)
 Paneler är frostat glas: `rgba(13, 32, 62, .28–.46)`, `backdrop-filter: blur(14–18px)`, tunn ljus kant (`#ffffff38`), ingen tjock ram. Text är ljus (`#fff7db`), rubriker guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
+
+
+## Visuell referens för Tomteland
+https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mässig referens. Eftersträva samma minimalistiska julstil, färgpalett, typografi, komponentuttryck, TV-layout, responsiva mobilflöden och konsekventa övergångar. GAME_SPEC.md styr funktionalitet och godkända tillgänglighetskrav; referenslösningar anpassas vid konflikt. Referensrepot är endast läsreferens och får inte ändras. Tickets för UI ska ange relevanta referensvyer och verifiera TV och mobil.
