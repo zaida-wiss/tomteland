@@ -117,3 +117,18 @@ it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning',
   expect(screen.games.at(-1)?.guessResults).toHaveLength(1)
   expect(screen.rosters.at(-1)?.map(p => p.coins)).toEqual([30, 50, 50])
 })
+
+it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdatering', async () => {
+  const { tv, phones, game, players } = await roundFour()
+  const seen = [tv, ...phones].map(collect)
+  const { solution } = game.mystery!
+  phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
+  await pause(300)
+  for (const { games, rejections } of seen) {
+    expect(rejections).toEqual([])
+    const last = games.at(-1)
+    expect(last).toMatchObject({ phase: 'final', winner: 2 })
+    // Ingen tidigare uppdatering har röjt vinnaren.
+    expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
+  }
+})

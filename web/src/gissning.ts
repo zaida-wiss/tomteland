@@ -11,3 +11,7 @@ export function resultText(result: { seat: number, correct: number }, names?: st
 export function complete(val: Val) {
   return val.culprit !== undefined && !!val.item && !!val.place && !!val.motive
 }
+
+export function winnerText(winner: number, names?: string[]) {
+  return `${nisseName(winner, names)} löste mysteriet!`
+}
