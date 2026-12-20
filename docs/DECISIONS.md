@@ -1768,3 +1768,8 @@ Den tidigare bredare listan bevaras som idéer: Hade bråttom, Var avundsjuk, Va
 
 ## 2026-12-20 – Händelsestyrd startplats och föremålskategori (godkänt)
 Spelet startar på platsen där händelsen skett. Detta ersätter tidigare beslut om torget som fast startplats. Resten av platsordningen slumpas. Alla får veta vad som hänt vid introduktionen. VAD/FÖREMÅL avser vilket föremål som användes vid händelsen, inte nödvändigtvis det som försvann eller förstördes. Tidigare beslut om Would you rather som första minispel och final på torget kvarstår tills annat beslutas. Öppet: hur VAR ska vara en okänd lösningskategori när händelsens plats är känd vid start.
+
+
+## 2026-12-20 – Fast startplats återställd och granskningsprincip
+Torget i byn är åter fast startplats. Händelsens plats får inte avslöjas vid introduktionen eftersom VAR är en obligatorisk okänd lösningskategori. Detta ersätter beslutet om händelsestyrd startplats; förtydligandet om föremålskategorin kvarstår. Övriga nio platser slumpas, Would you rather är första minispel och finalen hålls på torget enligt tidigare beslut.
+Vid grill-with-docs ska nya förslag kontrolleras mot befintliga beslut och spelmekanik före dokumentation som godkänt beslut. Vid konflikt eller orimlighet ska en motfråga ställas och konflikten lösas innan beslutet fastställs.
