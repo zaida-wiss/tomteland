@@ -1729,3 +1729,7 @@ Efter det tionde minispelet återvänder deltagarna till torget i byn för den s
 
 ## 2026-12-20 – Finalens två tidsfaser (godkänt)
 Finalen på torget börjar med fem minuter öppen diskussion och frågeställningar. Därefter får deltagarna fem minuter att tänka och lämna sin slutliga röst. Öppet: om diskussionen måste upphöra under betänketiden, om röster får ändras före tidsgränsen, om finalen kan avslutas tidigare när alla röstat samt hantering av utebliven röst. Avslöjandet sker efter röstfasen enligt tidigare beslut.
+
+
+## 2026-12-20 – Nedräkning i finalen (godkänt)
+TV visar en tydlig nedräkning under båda finalfaserna, fem minuter vardera. När diskussionsfasen löper ut börjar betänke- och röstfasens nedräkning från 05:00. Ljudsignaler, mobilvisning och eventuell tidigare avslutning återstår att besluta.
