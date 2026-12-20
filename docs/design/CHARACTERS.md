@@ -7,7 +7,7 @@ Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens f
 - Varje nisse är en helkroppsbild (transparent WebP, 600 px bred) i `web/public/nissar/N01.webp` …. Hålet är data per nisse i `web/src/elfHole.ts`: `{ shape: 'ellipse', cx, cy, rx, ry }` i bildens pixlar. Fler nissar läggs till med en bildfil och en rad i tabellen; ingen annan kod ändras.
 - Två vyer: `full` (hela nissen, ofta i spelet, till exempel lobbyn) och `face` (från axlarna upp till luvspetsen, i TV-marginalen under spelet och i listor). Alla nissar zoomas på samma sätt.
 - Testat i `web/src/elfHole.test.ts` (unika id, hålets läge, vyerna) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet).
-- Status: 20 nissar finns (N01–N20, bilder från Leonardo.ai, tomtar utan skägg; kön per bild ej angivet än). Målet är 32 unika nissar (beslut 2026-12-19, ersätter 60), så 12 återstår.
+- Status: 20 nissar finns (N01–N20, bilder från Leonardo.ai, tomtar utan skägg; kön per bild ej angivet än). Målet är 30 unika unisexnissar enligt GAME_SPEC.md; utifrån dokumenterad status återstår 10.
 
 ## Gemensamma regler
 - 32 unika färdiga karaktärer (20 klara), slumpas utan dubbletter även i MVP (2–4 spelare).
@@ -50,3 +50,7 @@ Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens f
 | N28 | Glitter | Blå jacka med pergamentknappar | Hästsvans | Blå med guldprickar | Spetsskor |
 | N29 | Halm | Pergamentoverall med bruna fickor | Flätad knut | Pergament med brun kant | Kängor |
 | N30 | Julros | Röd rock med gröna detaljer | Lång lockig | Röd med grön tofs | Pälsstövlar |
+
+
+## Gällande karaktärsbank
+Exakt 30 visuellt unika unisexnissar utgör den gemensamma karaktärsbanken för spelare och misstänkta. Alla är valbara oavsett kön; ingen könsuppdelad tilldelning. Varierade kläder, frisyrer, färger och personligheter. Samtliga 30 kan vara skyldiga oavsett deltagarantal. Detta ersätter tidigare mål om 60 respektive 32 nissar.
