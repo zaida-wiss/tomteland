@@ -263,7 +263,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess') return publish(room)
           return reject()
         }
       })
@@ -298,6 +298,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'protest', phase, player: memberKey } : undefined))
     socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
       ? { type: 'award', phase, player: memberKey, winner } : undefined))
+    // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.
+    socket.on('guess', (seat, item, place, motive) => command(() => {
+      const players = room?.session.game?.players ?? []
+      if (room?.players.get(memberKey) !== socket || !Number.isInteger(seat) || seat < 1 || seat > players.length
+        || [item, place, motive].some(value => typeof value !== 'string')) return
+      return { type: 'guess', player: memberKey, culprit: players[seat - 1], item, place, motive }
+    }))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))

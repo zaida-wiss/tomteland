@@ -83,6 +83,8 @@ export interface ClientEvents {
   award: (phase: Phase, winner: number) => void
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
+  /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
+  guess: (seat: number, item: string, place: string, motive: string) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   photo: (value: string | null) => void
