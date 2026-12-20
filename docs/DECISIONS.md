@@ -1172,3 +1172,11 @@ Man ska **inte** kunna se vilken spelare som hamnar var. På TV:n står en **gr�
 - **Senare moment (gissning):** vem som svarade vad får man försöka lista ut i ett senare skede, där man gissar så mycket som möjligt om vad en **slumpad person** har svarat. Det är ett eget moment som ännu inte är grillat eller specificerat.
 - Svaren styr fortfarande rollerna och lagblandningen i det tysta (besluten ovan). Det samlade svaret är anonymt, i linje med tidigare beslut att privata svar inte ensamma får identifiera en spelare.
 - Öppet: gissningsmomentet (när det spelas, hur många gissningar, om det ger tomtepengar, hur den slumpade personen väljs och om hen får veta att hen blivit vald). Med få spelare går antalen ändå att härleda (två spelare: står en mall i varje ruta vet var och en vad den andra valde); förslag att köra testet först från fyra spelare. Öppet även om spelaren ser sitt eget val på sin mobil, och hur mallen ser ut enligt `docs/design/DESIGN_SYSTEM.md`.
+
+## 2026-12-20 – Would you rather: placera dig själv och gissa en slumpad nisse (godkänt av ägaren, preciserar posten ovan om gissning)
+Gissningen sker direkt efter att man placerat sig, i samma fråga, och inte i ett separat senare skede. Flödet per fråga:
+1. **Placera dig själv** i den ruta du väljer (hemligt, enligt beslutet att alla placeras samtidigt).
+2. Du får också **en slumpad nisse** på din egen mobil och placerar den i den ruta du tror att den spelaren valde.
+3. **Varje spelare får en unik nisse att gissa:** två spelare får inte samma. Ingen får sig själv.
+4. När alla har placerat sig och gissat visar TV:n **först hur nissarna har ställt sig**, alltså hur många som valt varje alternativ (grå nissemallar, inte vem).
+- Öppet: vad som visas efter det (får man veta om gissningen var rätt, och vem som svarade vad avslöjas först då eller aldrig), om rätt gissning ger tomtepengar, om den som blev gissad får veta det, och hur det fungerar med tre spelare eller färre (då kan inte alla få en unik annan nisse på ett meningsfullt sätt).
