@@ -1517,3 +1517,8 @@ Ordningen på de tio platserna och minispelen **slumpas i varje spel**. **Först
 Minispelen **slumpas till platserna** (efter "Would you rather" på första platsen). Samma plats kan alltså få olika minispel i olika spel. Detta stämmer med ägarens önskan om fler olika spelomgångar som slumpas fram.
 - Minispelen får inte vara knutna till en plats i berättelsen; de måste fungera på vilken plats som helst (bakgrunden byts, regler och poäng är desamma).
 - Öppet: om samma minispel får förekomma flera gånger i ett spel eller om de nio följande ska vara olika (förslag: olika), hur många olika minispel som behöver finnas (minst nio vid olika spel, i dag några få), och om vissa minispel utesluts på vissa platser (till exempel ett glidspel utan is).
+
+## 2026-12-20 – Alla tio minispel är olika (godkänt av ägaren, avgör upprepning)
+Samma minispel förekommer **högst en gång** i ett spel: "Would you rather" på första platsen och **nio olika minispel** på de övriga nio, slumpade till platserna.
+- Det krävs därmed minst **tio olika minispel** totalt (Would you rather plus minst nio andra). I dag finns bara några få (se `docs/specs/MINIGAMES_SPEC.md`), så resten behöver idéer och ärenden. Fler än nio går också, och då slumpas nio ur dem.
+- Öppet: vilka minispel det blir (förslag: samla idéer i ett eget ärende och grilla dem ett i taget), och vilka som passar ihop med alla platser.
