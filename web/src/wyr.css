@@ -1,0 +1,49 @@
+/* Would you rather: frostat glas, symbolrutor och ett fokus per skärm (DESIGN_SYSTEM.md). */
+.wyr { display: grid; gap: .9rem; color: #fff7db; width: 100% }
+.wyr-count { opacity: .75 }
+.wyr-question { margin: 0; font: bold 1.6rem/1.25 Georgia, serif; color: #ffd36b; text-align: center }
+.wyr-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem }
+.wyr-option, .wyr-choices button {
+  display: grid; gap: .4rem; align-content: start; justify-items: center; text-align: center;
+  min-height: 48px; padding: .9rem; border-radius: 1.2rem; color: #fff7db; font: inherit;
+  background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; box-shadow: none;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.wyr-symbol { font-size: 2.2rem; color: #ffd98a }
+.wyr-text { font-size: 1.15rem }
+.wyr-standing { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center }
+.wyr-standing-elf { display: grid; justify-items: center; width: 4.5rem; font-size: .9rem }
+.wyr-portrait { display: block; width: 3.5rem }
+.wyr-hits { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; font-size: 1.1rem }
+.wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 2rem; background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) }
+.wyr-hits .wyr-portrait { width: 2.4rem }
+.wyr-calm { margin: 0; text-align: center; opacity: .8 }
+.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #ffd36b; color: #142c50; font-weight: bold }
+.wyr-portrait[data-view="full"] { width: 4rem }
+.wyr-answered { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap }
+.wyr-answered li { display: grid; justify-items: center; width: 4.5rem; gap: .2rem }
+.wyr-answered li[data-done="true"] { color: #6fd07f }
+.wyr-answered li[data-done="false"] { color: #ffb347 }
+.wyr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.wyr-mobile h3 { margin: .25rem 0 0; font-size: 1rem; color: #ffd98a; display: flex; gap: .5rem; align-items: center; justify-content: center }
+.wyr-mobile .wyr-portrait { width: 2.5rem }
+.wyr-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem }
+.wyr-choices button { padding: .6rem; min-height: 5rem }
+.wyr-choices .wyr-symbol { font-size: 1.4rem }
+.wyr-choices button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
+.wyr-choices button[aria-pressed="true"] .wyr-symbol { color: #142c50 }
+.wyr-waiting { text-align: center; font-size: 1.2rem; color: #ffb347 }
+.wyr-main { min-height: 56px; font-size: 1.2rem }
+@media (prefers-reduced-motion: no-preference) { .wyr-standing-elf { animation: wyr-pop .35s ease-out } }
+@keyframes wyr-pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+/* TV: hela bredden, fyra rutor i rad så att allt ryms på 1080p-ytan utan att skymma alven nere till vänster. */
+@media (min-width: 850px) { .tv[data-playing=true] .panel:has(.wyr-tv) { display: block } }
+.wyr-tv { max-width: 72rem; margin-inline: auto; gap: .6rem; padding-left: 9rem }
+.wyr-tv .wyr-options { grid-template-columns: repeat(4, 1fr); gap: .75rem }
+.tv .wyr-question { font-size: 2.4rem }
+.tv .wyr-option { padding: .8rem .6rem; min-height: 11rem }
+.tv .wyr-symbol { font-size: 2rem }
+.tv .wyr-text { font-size: 1.3rem }
+.tv .wyr-portrait[data-view="full"] { width: 3.4rem }
+.tv .wyr-standing-elf { width: 4rem; font-size: .8rem }
+.tv .wyr-answered .wyr-portrait { width: 2.6rem }

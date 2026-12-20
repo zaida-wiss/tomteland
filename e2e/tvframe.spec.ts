@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe genom hela spelet', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
@@ -28,7 +29,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   expect(intro.badge!.x).toBe(lobby.badge!.x)
   expect(intro.badge!.y).toBe(lobby.badge!.y)
   expect(intro.bar!.x + intro.bar!.width).toBeCloseTo(lobby.bar!.x + lobby.bar!.width, 0)
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(badge).toHaveText('Runda 1 av 5')
   const round = await place()

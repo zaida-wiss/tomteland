@@ -7,6 +7,8 @@ function firstRound(players: string[]) {
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
+  // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -201,6 +203,7 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
     for (let turn = 0; turn < 5; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
+      if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt

@@ -22,7 +22,7 @@ const fake = () => {
   }
 }
 
-test('introt: texten skrivs ut medan alven pratar och spelet startar i mobilerna när alven är klar', async ({ browser, page: tv }) => {
+test('introt: texten skrivs ut medan alven pratar och Would you rather startar i mobilerna när alven är klar', async ({ browser, page: tv }) => {
   await tv.addInitScript(fake)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -45,6 +45,7 @@ test('introt: texten skrivs ut medan alven pratar och spelet startar i mobilerna
   await expect(tv.locator('.cast figcaption')).toContainText(/hjälper till hos|är granne med/)
   await expect(tv.getByText('Byborna', { exact: true })).toBeVisible({ timeout: 10000 })
   await expect(tv.locator('[data-bybo]')).toBeVisible()
-  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1', { timeout: 20000 })
+  // Efter introt spelas Would you rather innan första rundan.
+  for (const screen of [tv, ...phones]) await expect(screen.getByText(/fråga 1 av 8/i)).toBeVisible({ timeout: 20000 })
   for (const phone of phones) await phone.close()
 })

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
 test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till servern', async ({ browser, page: tv }) => {
@@ -17,7 +18,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   // Inte i introt: där tittar alla på alven.
   await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()

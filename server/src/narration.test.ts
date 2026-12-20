@@ -18,6 +18,9 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   expect(narration(game)).toBe('berattare-intro')
   for (const player of ['a', 'b']) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: 'a' }, context())!
+  // Under Would you rather finns inget förinspelat klipp.
+  expect(narration(game)).toBeUndefined()
+  game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toBe('berattare-minispel')
   for (const player of ['a', 'b']) game = play(game, { type: 'ready', phase: game.phase, player }, context())!
   expect(narration(game, 1500)).toBe('berattare-charad')

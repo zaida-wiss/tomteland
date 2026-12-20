@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest'
+import { newGame, play, view, type Game } from './engine.js'
+
+// Testgräns: spelmotorn via play() och view(). Efter introt spelas "Would you rather" (åtta frågor) innan första rundan.
+const online = ['a', 'b', 'c']
+const context = { now: 1000, online }
+
+function toWyr(): Game {
+  let game = play(newGame(), { type: 'start', players: online })!
+  for (const player of online) game = play(game, { type: 'done', player })!
+  return play(game, { type: 'next', player: 'a' }, context)!
+}
+
+function answerAll(game: Game, pick = 0, guess = 0) {
+  for (const player of online) game = play(game, { type: 'wyr', player, pick, guess }, context)!
+  return game
+}
+
+describe('Would you rather i spelmotorn', () => {
+  it('startar efter introt och är kvar i introfasen med första frågan', () => {
+    const game = toWyr()
+    const tv = view(game, undefined, 1000, ['A', 'B', 'C'])
+    expect(tv.phase).toBe('intro')
+    expect(tv.wyr).toMatchObject({ question: 1, total: 8, stage: 'placing', answered: [] })
+    expect(tv.wyr!.options).toHaveLength(4)
+    expect(tv.preparation).toBeUndefined()
+  })
+
+  it('visar varje spelare sin egen kompis och aldrig andras val före avslöjandet', () => {
+    let game = toWyr()
+    game = play(game, { type: 'wyr', player: 'a', pick: 2, guess: 1 }, context)!
+    const mine = view(game, 'a').wyr!
+    expect(mine.me).toMatchObject({ answered: true })
+    expect([2, 3]).toContain(mine.me!.buddy)
+    expect(view(game, undefined).wyr!.answered).toEqual([1])
+    expect(JSON.stringify(view(game, 'b'))).not.toContain('"positions"')
+    expect(JSON.stringify(view(game, undefined))).not.toContain('"positions"')
+  })
+
+  it('avslöjar var alla stod och träffarna när alla har svarat', () => {
+    const game = answerAll(toWyr(), 1, 1)
+    const tv = view(game, undefined, 1000, ['A', 'B', 'C']).wyr!
+    expect(tv.stage).toBe('reveal')
+    expect(tv.positions).toEqual({ 1: 1, 2: 1, 3: 1 })
+    expect(tv.hits).toHaveLength(3)
+  })
+
+  it('går vidare till nästa fråga med ett tryck efter avslöjandet', () => {
+    const revealed = answerAll(toWyr())
+    expect(play(toWyr(), { type: 'wyrnext', player: 'a' }, context)).toBeUndefined()
+    const second = play(revealed, { type: 'wyrnext', player: 'b' }, context)!
+    expect(view(second, undefined).wyr).toMatchObject({ question: 2, stage: 'placing', answered: [] })
+  })
+
+  it('går till första rundan efter åttonde frågan', () => {
+    let game = toWyr()
+    for (let question = 0; question < 8; question++) game = play(answerAll(game), { type: 'wyrnext', player: 'a' }, context)!
+    const tv = view(game, undefined)
+    expect(tv.phase).toBe('round-1')
+    expect(tv.wyr).toBeUndefined()
+    expect(tv.preparation).toBeDefined()
+  })
+
+  it('TV:n kan hoppa över hela Would you rather', () => {
+    const game = play(toWyr(), { type: 'host', action: 'skip' }, context)!
+    expect(view(game, undefined).phase).toBe('round-1')
+  })
+
+  it('alven som pratat klart startar inte om Would you rather, och paus stoppar svar', () => {
+    const game = toWyr()
+    expect(play(game, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+    const paused = play(game, { type: 'pause', player: 'a' }, context)!
+    expect(play(paused, { type: 'wyr', player: 'b', pick: 0, guess: 0 }, context)).toBeUndefined()
+  })
+
+  it('en frånkopplad spelare stoppar inte avslöjandet', () => {
+    let game = toWyr()
+    const present = { now: 2000, online: ['a', 'b'] }
+    game = play(game, { type: 'wyr', player: 'a', pick: 0, guess: 0 }, present)!
+    game = play(game, { type: 'wyr', player: 'b', pick: 0, guess: 0 }, present)!
+    expect(view(game, undefined).wyr!.stage).toBe('reveal')
+  })
+})

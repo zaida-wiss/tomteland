@@ -263,7 +263,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'wyr' || order?.type === 'wyrnext') return publish(room)
           return reject()
         }
       })
@@ -305,7 +305,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         || [item, place, motive].some(value => typeof value !== 'string')) return
       return { type: 'guess', player: memberKey, culprit: players[seat - 1], item, place, motive }
     }))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
+    socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
+      ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }

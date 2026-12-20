@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest'
+import { QUESTIONS, answer, buddiesFor, hits, next, startWyr } from './wyr.js'
+
+// Testgräns: Would you rather som ren logik. startWyr(spelare) ger första frågan,
+// answer() tar emot en spelares val och gissning, hits() ger träffarna vid avslöjandet och next() går till nästa fråga.
+// Pengar och köp ingår inte i den här första delen.
+const players = ['a', 'b', 'c', 'd']
+
+describe('buddiesFor', () => {
+  it('ger varje spelare en unik nissekompis som aldrig är spelaren själv, för 2 till 4 spelare', () => {
+    for (const count of [2, 3, 4]) {
+      const group = players.slice(0, count)
+      for (let round = 0; round < 60; round++) {
+        const buddies = buddiesFor(group)
+        expect(new Set(Object.values(buddies)).size).toBe(count)
+        for (const player of group) {
+          expect(buddies[player]).not.toBe(player)
+          expect(group).toContain(buddies[player])
+        }
+      }
+    }
+  })
+})
+
+describe('Would you rather', () => {
+  it('har åtta frågor med fyra svar var och börjar på första frågan', () => {
+    expect(QUESTIONS).toHaveLength(8)
+    for (const question of QUESTIONS) expect(question.options).toHaveLength(4)
+    const wyr = startWyr(players)
+    expect(wyr.index).toBe(0)
+    expect(wyr.stage).toBe('placing')
+  })
+
+  it('tar emot val och gissning en gång per spelare och ignorerar ogiltiga svar', () => {
+    const wyr = startWyr(players)
+    expect(answer(wyr, 'a', 4, 0, players)).toBeUndefined()
+    expect(answer(wyr, 'a', 0, -1, players)).toBeUndefined()
+    expect(answer(wyr, 'a', 1.5, 0, players)).toBeUndefined()
+    expect(answer(wyr, 'x', 0, 0, players)).toBeUndefined()
+    const once = answer(wyr, 'a', 2, 3, players)!
+    expect(once.stage).toBe('placing')
+    expect(answer(once, 'a', 1, 1, players)).toBeUndefined()
+  })
+
+  it('visar avslöjandet först när alla som krävs har svarat', () => {
+    let wyr = startWyr(players)
+    for (const player of ['a', 'b', 'c']) wyr = answer(wyr, player, 0, 0, players)!
+    expect(wyr.stage).toBe('placing')
+    wyr = answer(wyr, 'd', 0, 0, players)!
+    expect(wyr.stage).toBe('reveal')
+    // Efter avslöjandet går det inte att ändra.
+    expect(answer(wyr, 'a', 1, 1, players)).toBeUndefined()
+  })
+
+  it('räknar bara spelare som krävs: en frånkopplad stoppar inte avslöjandet', () => {
+    let wyr = startWyr(players)
+    const online = ['a', 'b', 'c']
+    for (const player of online) wyr = answer(wyr, player, 1, 1, online)!
+    expect(wyr.stage).toBe('reveal')
+  })
+
+  it('ger en träff när gissningen stämmer med kompisens val', () => {
+    let wyr = startWyr(['a', 'b', 'c'])
+    wyr = { ...wyr, buddies: { a: 'b', b: 'c', c: 'a' } }
+    wyr = answer(wyr, 'a', 0, 2, ['a', 'b', 'c'])!
+    wyr = answer(wyr, 'b', 2, 1, ['a', 'b', 'c'])!
+    wyr = answer(wyr, 'c', 3, 0, ['a', 'b', 'c'])!
+    // a gissade 2 om b (b valde 2): träff. b gissade 1 om c (c valde 3): miss. c gissade 0 om a (a valde 0): träff.
+    expect(hits(wyr)).toEqual([{ guesser: 'a', buddy: 'b' }, { guesser: 'c', buddy: 'a' }])
+  })
+
+  it('går till nästa fråga med rensade val och nya kompisar, och är klar efter åttonde frågan', () => {
+    let wyr = startWyr(['a', 'b'])
+    for (let question = 0; question < 8; question++) {
+      expect(wyr.index).toBe(question)
+      wyr = answer(answer(wyr, 'a', 0, 0, ['a', 'b'])!, 'b', 1, 1, ['a', 'b'])!
+      expect(next(wyr)).not.toBeUndefined()
+      const following = next(wyr)!
+      if (following === 'klar') { expect(question).toBe(7); return }
+      expect(following.picks).toEqual({})
+      expect(following.stage).toBe('placing')
+      wyr = following
+    }
+    throw new Error('Testet borde ha avslutats efter åttonde frågan')
+  })
+
+  it('går inte vidare från en fråga som ännu inte avslöjats', () => {
+    expect(next(startWyr(players))).toBeUndefined()
+  })
+})

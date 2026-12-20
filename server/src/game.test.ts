@@ -94,8 +94,11 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   returning.emit('join', id)
   expect(await resumedView).toMatchObject({ phase: 'intro', done: 0, present: 1, me: { done: false } })
   const round = view(tvAgain, game => game.phase === 'round-1')
+  const wyr = view(tvAgain, game => !!game.wyr)
   returning.emit('done')
   returning.emit('next')
+  await wyr
+  tvAgain.emit('host', 'skip')
   expect(await round).toMatchObject({ done: 0, paused: false })
   expect((await round).me).toBeUndefined()
 
@@ -130,8 +133,11 @@ it('en spelare som lämnar räknas inte längre och kan inte agera', async () =>
   await ignored
   for (const phone of phones.slice(0, 2)) phone.emit('done')
   const round = view(tv, game => game.phase === 'round-1')
+  const wyr = view(tv, game => !!game.wyr)
   await view(tv, game => game.done === 2)
   phones[0].emit('next')
+  await wyr
+  tv.emit('host', 'skip')
   await round
 })
 
@@ -147,8 +153,12 @@ async function charade(tokens: string[], now = Date.now) {
   const ready = view(tv, game => game.done === phones.length)
   for (const phone of phones) phone.emit('done')
   await ready
+  // Would you rather spelas före första rundan; de här testerna gäller första rundan, så TV:n hoppar över det.
+  const wyr = view(tv, game => !!game.wyr)
   const waiting = view(tv, game => !!game.preparation)
   phones[0].emit('next')
+  await wyr
+  tv.emit('host', 'skip')
   await waiting
   const first = [tv, ...phones].map(client => view(client, game => !!game.minigame))
   for (const phone of phones) phone.emit('ready', 'round-1')
@@ -220,8 +230,12 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   const done = view(tv, game => game.done === 2)
   for (const phone of phones) phone.emit('done')
   await done
+  // Would you rather spelas före första rundan; de här testerna gäller första rundan, så TV:n hoppar över det.
+  const wyr = view(tv, game => !!game.wyr)
   const waiting = view(tv, game => !!game.preparation)
   phones[0].emit('next')
+  await wyr
+  tv.emit('host', 'skip')
   await waiting
   const one = view(tv)
   phones[0].emit('ready', 'round-1')

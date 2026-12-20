@@ -1,6 +1,7 @@
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
+import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { spelbok } from './spelbok'
 import { misstankar } from './misstankar'
@@ -115,8 +116,11 @@ function HostBar({ game }: { game: GameView }) {
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
-      {game.phase === 'intro' && !game.paused && (
+      {game.phase === 'intro' && !game.paused && !game.wyr && (
         <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
+      )}
+      {game.wyr && !game.paused && (
+        <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather">⏭</button>
       )}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
@@ -161,10 +165,10 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && (
+      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && !game.wyr && (
         <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
       )}
-      {game.phase === 'intro' && game.cast && !game.paused && castStage && (
+      {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
       {game.story && game.phase !== 'intro' && !game.paused && !playing && (
@@ -172,7 +176,12 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
           {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
       )}
-      {me && game.phase === 'intro' && !game.paused && <p>Titta på TV:n. Alven berättar.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p>Titta på TV:n. Alven berättar.</p>}
+      {game.wyr && !game.paused && (tv
+        ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
+        : <WyrMobile wyr={game.wyr} names={game.names} profiles={profiles}
+            send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
+            next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -188,7 +197,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>

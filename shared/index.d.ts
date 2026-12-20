@@ -35,6 +35,16 @@ export interface GameView {
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
+  wyr?: {
+    question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
+    /** Platser som redan har svarat, aldrig vad de svarade. */
+    answered: number[]
+    me?: { buddy: number, answered: boolean }
+    /** Först vid avslöjandet: plats till vald svarsruta (0–3). */
+    positions?: Record<number, number>
+    hits?: { guesser: number, buddy: number }[]
+  }
   /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     cost: number, canGuess: boolean, attemptsLeft: number
@@ -97,6 +107,9 @@ export interface ClientEvents {
   start: (tone?: Tone) => void
   override: (phase: Phase) => void
   ready: (phase: Phase) => void
+  /** Would you rather: eget val och gissning om kompisens val (0–3). */
+  wyr: (pick: number, guess: number) => void
+  wyrnext: () => void
   done: () => void
   next: () => void
   pause: () => void
