@@ -1725,3 +1725,7 @@ Torget i byn är den fasta första platsen, där deltagarna samlas och introduce
 
 ## 2026-12-20 – Final på torget (godkänt)
 Efter det tionde minispelet återvänder deltagarna till torget i byn för den slutliga anklagelsen och avslöjandet av mysteriet. Finalen är inte en extra minispelsrunda eller en elfte plats.
+
+
+## 2026-12-20 – Finalens två tidsfaser (godkänt)
+Finalen på torget börjar med fem minuter öppen diskussion och frågeställningar. Därefter får deltagarna fem minuter att tänka och lämna sin slutliga röst. Öppet: om diskussionen måste upphöra under betänketiden, om röster får ändras före tidsgränsen, om finalen kan avslutas tidigare när alla röstat samt hantering av utebliven röst. Avslöjandet sker efter röstfasen enligt tidigare beslut.
