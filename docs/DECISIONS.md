@@ -1202,3 +1202,9 @@ Efter varje fråga i "Would you rather" kan en spelare använda tomtepengar för
 - Obekräftat (sagt i samtalet, inte skrivet av ägaren): bara den som gissade rätt får tomtepengar, inte den som blev rätt gissad. Väntar på bekräftelse.
 - Kravkonflikt att lösa innan bygge: tidigare beslut säger att ingen ska tvingas framträda mot sin vilja (se posten "Would you rather före spelet styr roller"). Nackdelen får därför inte tvinga fram något spelaren inte vill; den måste vara frivillig att utföra, eller ha ett val att avstå.
 - Öppet: vad en nackdel kostar, vilka nackdelar som finns, om man kan köpa mer än en, om den som drabbas får veta vem som köpte, och hur man avstår.
+
+## 2026-12-20 – Nackdelen är att styra vem som gör charaden (godkänt av ägaren, preciserar posten "köp en nackdel")
+Nackdelen man köper med tomtepengar är att **styra vem som ska göra charaden** i Julcharader. Med en knapp köper man en nackdel åt en annan spelare, så att just hen väljs att göra charaden, även om hen helst slapp. Man styr alltså spelet och väljer vem som gestaltar.
+- Detta går före rollfördelningen efter svaren i "Would you rather" (att den som inte vill framträda inte får uppgiften). Det är ett medvetet, köpt undantag, inte slumpen. Ersätter därmed i det avseendet förslaget att nackdelen ska kunna avstås från.
+- Kvarstår: köpet kostar tomtepengar, görs efter varje fråga och dyker upp mellan omgångarna.
+- Öppet: om den som väljs ändå kan avstå, vad köpet kostar, om man kan köpa mer än en gång per omgång (och vad som gäller när två vill välja olika personer), om den som väljs får veta vem som köpte, och om andra nackdelar än charader finns.
