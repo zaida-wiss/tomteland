@@ -1309,3 +1309,9 @@ Idé från ägaren: den tidiga gissningen kan ge spelaren en **fördel i form av
 - Hänger ihop med att den tidiga gissningen är gratis och en riktig chansning (posterna ovan).
 - Att avgöra innan beslut: vad som utesluts (hela gissningen är fel, eller feedback per kategori, vilket skulle avslöja hur nära man var), om det bara gäller den som gissar fel eller också den som gissar rätt (som vinner direkt), om det utesluts privat på den egna mobilen, och hur det samspelar med att finalgissningar är förseglade och utan återkoppling.
 - Risk: för mycket återkoppling gör den tidiga gissningen till ett sätt att lista ut lösningen och bryter målet om en chansning på cirka 10 %.
+
+## 2026-12-20 – Förtydligande av förslaget: gissningen ger också information att byta med andra (ägarens idé, fortfarande förslag)
+Förutom att få utesluta saker kan den tidiga gissningen ge spelaren **information att utbyta med andra**: det man får veta av gissningen kan man dela, byta eller sälja till medspelare. Det gör gissningen socialt värdefull, inte bara en privat chansning.
+- Tillhör förslaget om att gissningen ger en fördel. Fortfarande förslag, inte beslut.
+- Att avgöra: om informationen kan bevisas (spelaren kan ljuga om vad hen fick veta, vilket passar detektivkänslan), om utbyte sker fritt i samtal eller via ett spelmoment, om tomtepengar får användas i bytet, och att det ska vara förenligt med att privata ledtrådar inte får delas automatiskt.
+- Risk: att dela information gör den tidiga gissningens träffchans högre för gruppen som helhet; kontrollera mot målet på cirka 10 %.
