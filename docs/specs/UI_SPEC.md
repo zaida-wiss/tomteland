@@ -4,7 +4,7 @@ Källa: GAME_SPEC.md, docs/DECISIONS.md, GLOSSARY.md och docs/design/CHARACTERS.
 ## Acceptans
 Testa mobil, surfplatta och TV, privat dataisolering, responsiv spelpanel, tillgänglighet, foto utan AI i spelläge och mobilpreview.
 ## Öppet
-Samtycke, beskärning, teknisk radering, exakta flikar, kartlayout, kontraster, typsnitt, ljudutgång och grafiska resurser. DESIGN_SYSTEM.md och bildbibliotek tas fram separat.
+Samtycke, beskärning, teknisk radering, övriga flikar utöver anteckningar, misstänkta och relationer, kartlayout, kontraster, typsnitt, ljudutgång och grafiska resurser. DESIGN_SYSTEM.md och bildbibliotek tas fram separat.
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
 
@@ -16,3 +16,11 @@ Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomte
 
 ## 2026-12-18 – Frivilligt foto och radering
 Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda eller delmoment. Foton bevaras under paus. Teknisk lagring och rensning specificeras i TECH_SPEC.
+
+## Fast mobilvy i hela spelet
+
+Från anslutning till final ska hela den aktuella mobilvyn rymmas på skärmen. Spelaren ska kunna se all nödvändig information och nå alla val och kontroller utan att skrolla i sidled eller höjdled. Det gäller även inne i paneler. När innehållet blir omfattande delas det upp i flikar. I spelboken växlar spelaren exempelvis mellan Anteckningar, Misstänkta och Relationer. Bevara inmatning vid flikbyte.
+
+I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
+
+Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarfält och öppet tangentbord där text matas in. Anpassa layouten efter tillgänglig yta. Dölj inget innehåll för att slippa skrollning och behåll tillgänglig förstoring.
