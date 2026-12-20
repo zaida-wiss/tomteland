@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { sampleCatalogue } from './story-blocks.js'
 
 const players = ['a', 'b', 'c']
 
@@ -61,5 +62,37 @@ describe('gissningsvyn', () => {
     const guessed = run(reach('round-4'), { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })
     expect(view(guessed, 'a').guess).toMatchObject({ canGuess: false, attemptsLeft: 0 })
     expect(view(guessed, 'b').guess).toMatchObject({ canGuess: true, attemptsLeft: 1 })
+  })
+
+  it('visar antal rätt för alla efter en felgissning, aldrig kombinationen', () => {
+    const base = reach('round-4')
+    const { solution } = base.mystery!
+    const game = run(base, { type: 'guess', player: 'b', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    const expected = [{ seat: 2, correct: 1 }]
+    expect(view(game).guessResults).toEqual(expected)
+    expect(view(game, 'a').guessResults).toEqual(expected)
+    expect(view(game, 'b').guessResults).toEqual(expected)
+    // Valen i `guess` listar hela utbudet med flit; allt annat får inte innehålla lösningen.
+    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined })
+    const everything = JSON.stringify([view(game), view(game, 'a'), view(game, 'b')].map(withoutOptions))
+    for (const secret of [solution.item, solution.place, solution.motive]) expect(everything).not.toContain(secret)
+    expect(everything).not.toContain('"solution"')
+  })
+
+  it('röjer inte en helt rätt gissning för övriga (vinsten hanteras i #123)', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(view(game).guessResults).toBeUndefined()
+    expect(view(game, 'a').guessResults).toBeUndefined()
+  })
+})
+
+describe('valen i gissningsvyn', () => {
+  it('erbjuder alla nissar och alla föremål, platser och motiv i mysteriets berättelsepaket', () => {
+    const game = reach('round-4')
+    const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+    expect(view(game, 'a').guess?.options).toEqual({
+      culprit: [1, 2, 3], item: pack.items, place: pack.places, motive: pack.motives
+    })
   })
 })

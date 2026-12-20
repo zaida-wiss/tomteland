@@ -178,9 +178,22 @@ function guessOpen(game: Game) {
   return game.phase === 'round-4' || game.phase === 'round-5'
 }
 
+// Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
+function guessResults(game: Game) {
+  const results = (game.guesses ?? []).filter(g => g.correct < 4)
+    .map(g => ({ seat: game.players.indexOf(g.player) + 1, correct: g.correct }))
+  return results.length ? results : undefined
+}
+
 function guessView(game: Game, player: string) {
   const attemptsLeft = game.guesses?.some(g => g.player === player) ? 0 : 1
-  return { cost: GUESS_FEE, attemptsLeft, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
+  const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+  // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
+  const options = {
+    culprit: game.players.map((_, index) => index + 1),
+    item: pack.items, place: pack.places, motive: pack.motives
+  }
+  return { cost: GUESS_FEE, attemptsLeft, options, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
 }
 
 const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
@@ -203,6 +216,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ready: own && game.ready.includes(player)
     } },
     ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

@@ -36,7 +36,13 @@ export interface GameView {
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
-  guess?: { cost: number, canGuess: boolean, attemptsLeft: number }
+  guess?: {
+    cost: number, canGuess: boolean, attemptsLeft: number
+    /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
+    options: { culprit: number[], item: string[], place: string[], motive: string[] }
+  }
+  /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
+  guessResults?: { seat: number, correct: number }[]
   phase: Phase
   paused: boolean
   players: number
