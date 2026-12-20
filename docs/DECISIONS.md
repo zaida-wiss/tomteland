@@ -1409,3 +1409,9 @@ Den gemensamma motivlistan för barn och vuxna är: **girighet** (vill ha mer), 
 - Skam: man gör något för att dölja eller släta över något man skäms för.
 - Röstassistenten nämnde ilska som ersättare i samtalet, men ägaren svarade ja på skam i texten, så skam gäller. Vill ägaren hellre ha ilska ändras det.
 - Öppet: definitioner som skiljer rädsla för att åka dit från skam (båda handlar om att dölja något), barn- och vuxentolkning, och egenskaper per motiv (40–60 %).
+
+## 2026-12-20 – Ilska ersätter förtvivlan i motivlistan (godkänt av ägaren, preciserar posten ovan)
+"Förtvivlan" byts mot **ilska**, eftersom förtvivlan var diffus och liknade både rädsla och skam. Motivlistan är därmed: **girighet, hämnd, rädsla för att åka dit, avund, ilska och skam**. Samma lista i barnläge, vuxenläge och alla mysterier.
+- Ilska: man gör något i stundens hetta.
+- Risk: **hämnd och ilska** kan ligga nära varandra (båda handlar om att slå tillbaka). Definiera hämnd som något planerat och ilska som något impulsivt.
+- Öppet: definitioner som skiljer hämnd från ilska och rädsla för att åka dit från skam, barn- och vuxentolkning, och egenskaper per motiv (40–60 %).
