@@ -46,6 +46,13 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #82 Symboler | #81 ram |
 | #83 Tecknad stil TV | #81, #82 |
 | #84 Mobilens utseende | #81, #82 |
+| #123 Gissning 2/8 (rätt tidig gissning vinner) | #122 |
+| #124 Gissning 3/8 (andra försöket) | #122 |
+| #125 Gissning 4/8 (förseglad slutgissning) | #122, #124 |
+| #126 Gissning 5/8 (vinnare i finalen) | #123, #125 |
+| #127 Gissning 6/8 (utslagsminispel) | #126 |
+| #128 Gissning 7/8 (finalens avslöjande) | #126 |
+| #129 Gissning 8/8 (regler i förväg) | #122 |
 
 ## Rekommenderad ordning
 1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).

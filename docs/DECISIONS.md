@@ -927,3 +927,17 @@ Godkänt av ägaren (muntligt):
 - Efter alvens inledning presenteras alla spelade nissar (med bybo och relation) och alla byns bybor, en i taget, på TV:n innan spelet går vidare i mobilerna. Byborna visas som enkla ritade figurer med namn tills riktiga bilder finns (ägarens val). Presentationen röjer inget om lösningen eller vem som larmar.
 - Alvens snurrfilm spelas inte längre när spelet startar (alven pratar då själv). Den spelas när finalen börjar. Vandringen spelas som förut när en runda börjar. (Mitt förslag, väntar på ägarens godkännande.)
 - Stil: mer frostat glas, delvis genomskinligt, så att bakgrundsbilderna syns (ägaren). Paneler har mörk, halvgenomskinlig ton med suddad bakgrund och tunn ljus kant i stället för pergament och tjocka ramar. Fasens rubrik är liten och diskret. Bara det som kräver spelarens fokus är stort och starkt. Gäller `docs/design/DESIGN_SYSTEM.md` informationsnivå 1–2.
+
+## 2026-12-20 – Gissningsavgift, tidpunkt och saldo (godkänt av ägaren, ärende #13)
+Detta fastställer det som "Reviderad gissningskostnad" (2026-12-18) lämnade öppet.
+- **Belopp:** en tidig gissning (före finalen) kostar 20 tomtepengar. Det är lika mycket som sista plats får av en pott på 200 (10 %), så att även sista plats har råd att gissa efter ett minispel.
+- **Tidpunkt:** avgiften dras när spelaren skickar in gissningen, inte när den bedöms. Spelaren ser kostnaden före sista tryck.
+- **Otillräckligt saldo:** har spelaren färre än 20 tomtepengar kan hen inte göra en tidig gissning förrän saldot räcker. Finalgissningar är gratis, så ingen stängs ute från att kunna vinna.
+- **Båda tidiga försöken kostar lika:** äldre texten "andra gissningen är riskfri" gäller inte längre. Det senaste beslutet om fast avgift gäller för båda tidiga försöken.
+- **Inga försök kvar:** gissningsknappen visas grå med texten "Inga försök kvar" i stället för att döljas, så att spelaren förstår varför den är avstängd (följer `docs/design/DESIGN_SYSTEM.md` om tillgängliga namn).
+- Öppet: utslagsminispelet vid lika saldo, vad TV:n visar i finalen och mobilens gissningsvy.
+
+## 2026-12-20 – Utslagsminispel, finalens TV-ordning och gissningsvyn (godkänt av ägaren, ärende #13)
+- **Utslagsminispel:** vid lika högsta saldo bland spelare med helt rätt slutgissning slumpas ett av de befintliga minispelen. Bara de lika spelarna deltar. Blir det oavgjort igen slumpas ett nytt minispel tills en spelare vinner. Inget nytt minispel byggs för detta.
+- **TV:n i finalen:** efter den förseglade inlämningen visas i ordning: vinnaren, lösningen (skyldig, föremål, plats, motiv), hur ledtrådarna hänger ihop, och sist alla spelarprofiler.
+- **Mobilens gissningsvy:** fyra val på en skärm (skyldig, föremål, plats, motiv) och sedan en bekräftelseruta, till exempel "Gissa för 20 tomtepengar? Du har X försök kvar". I finalen står "Gratis, förseglad".

@@ -1,6 +1,7 @@
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
+import { Gissning, GissningsResultat } from './Gissning'
 import { spelbok } from './spelbok'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
@@ -192,6 +193,11 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
+          )}
+          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
+          {me && !playing && !game.preparation && game.guess && (
+            <Gissning guess={game.guess} names={game.names}
+              send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
           {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} />}
           {me && <button onClick={() => send('pause')}>Pausa</button>}
