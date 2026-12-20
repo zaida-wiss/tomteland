@@ -1123,3 +1123,9 @@ Idé från ägaren: innan spelet börjar spelas ett "Would you rather" med julte
 ## 2026-12-20 – Den som inte är med i ett minispel får ingenting (godkänt av ägaren, avgör fråga 19)
 En spelare som inte är med i ett minispel, till exempel genom att vara otillgänglig och missa sin tur, får ingenting av potten i det minispelet. Det ersätter förslaget att hen skulle placeras sist och få sista platsens andel. Den som kopplar från i ett lagspel räknas dock kvar i laget enligt posten ovan, eftersom det är lagets resultat som räknas.
 - Öppet: vad som händer med den andel av potten som skulle tillfallit spelaren (förslag: potten är fortfarande 50 per spelare som räknades vid start och delas ut mellan dem som tävlade, enligt samma placeringsregler), och hur placeringarna räknas när en spelare står över.
+
+## 2026-12-20 – Would you rather styr rollerna före slumpen (godkänt av ägaren: principen; avgör fråga 21)
+Svaren i "Would you rather" före spelet styr vem som får vilka uppgifter, före slumpen: för varje uppgift (till exempel att gestalta inför publik) är det de i laget som är mer okej med den som kommer i fråga, och slumpen väljer sedan bland dem. Den som inte vill göra något inför publik får det inte. Det ersätter förslaget i posten ovan där svaren bara skulle väga slumpen.
+- Gruppens samlade svar visas i procent, och ingen får veta vem som svarat vad.
+- Detta begränsar posten om jämn aktivitet: aktiviteten ska vara ungefär jämn över hela spelet så långt svaren tillåter.
+- Öppet: vad som gäller när ingen i laget är okej med en uppgift (förslag: den som minst motsätter sig tar den, eller så väljs en uppgift som passar laget), hur "mer okej" avgörs av svaren, och hur procenten visas med få spelare (två spelare ger 0, 50 eller 100 % och avslöjar svar; förslag: visa procent först från fyra spelare).
