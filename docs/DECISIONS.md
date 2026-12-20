@@ -1773,3 +1773,7 @@ Spelet startar på platsen där händelsen skett. Detta ersätter tidigare beslu
 ## 2026-12-20 – Fast startplats återställd och granskningsprincip
 Torget i byn är åter fast startplats. Händelsens plats får inte avslöjas vid introduktionen eftersom VAR är en obligatorisk okänd lösningskategori. Detta ersätter beslutet om händelsestyrd startplats; förtydligandet om föremålskategorin kvarstår. Övriga nio platser slumpas, Would you rather är första minispel och finalen hålls på torget enligt tidigare beslut.
 Vid grill-with-docs ska nya förslag kontrolleras mot befintliga beslut och spelmekanik före dokumentation som godkänt beslut. Vid konflikt eller orimlighet ska en motfråga ställas och konflikten lösas innan beslutet fastställs.
+
+
+## 2026-12-20 – Fast föremålsbank per story och olika kategoriantal
+Samma föremål används inom storyn Tomteland. Tolkning: en fast bank med åtta föremål per spelläge, gemensam för dess scenarier, med kompatibilitetskontroll av lösningar. Detta ersätter tidigare krav på scenariospecifika föremålsuppsättningar. Kravet på minst lika många föremål och motiv som platser tas bort; Validator kontrollerar svårighetsgrad och lösbarhet. Exakta föremål återstår att godkänna.
