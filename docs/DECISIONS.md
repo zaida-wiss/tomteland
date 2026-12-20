@@ -965,3 +965,6 @@ Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas **
 
 ## 2026-12-20 – Manuell städning av mergade grenar (godkänt av ägaren)
 Agenternas sessioner kan inte radera grenar (proxyn nekar). Därför finns arbetsflödet `.github/workflows/stada-grenar.yml`, som ägaren startar för hand under Actions. Standard är torrkörning; `radera: true` raderar grenar som redan är mergade till `stage` eller `dev` (även squash-mergade), aldrig `main`, `dev`, `stage`, skyddade grenar eller grenar med öppen PR.
+
+## 2026-12-20 – Startsaldot är noll tomtepengar (godkänt av ägaren, grillrunda tomtepengar)
+Varje spelare börjar med 0 tomtepengar. Allt tjänas i minispel (pott 50 per spelare, 40/30/20/10 %). Gissningsavgiften är oförändrat 20. Att Julcharader i dag bara ger 1 tomtepeng (`server/src/charades.ts`) stämmer inte med beslutet om potten och rättas i #17.
