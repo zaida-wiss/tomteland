@@ -1757,3 +1757,10 @@ Alla scenarier i alla spellägen ska besvara VEM, FÖREMÅL, PLATS OCH MOTIV. Va
 
 ## 2026-12-20 – Motivfilter för barnläget (godkänt)
 Mörka motiv ska uteslutas från barnläget. Endast barnanpassade motiv får förekomma i scenarier, facit, ledtrådar, rykten, samtal och svarsalternativ. Föreslagen teknisk lösning är en uttrycklig tillåtelselista för barnläget med filtrering före scenarioslumpning. Vanliga känslor som avundsjuka, oro och frustration får inte automatiskt likställas med mörka motiv. Exakt motivlista återstår att godkänna.
+
+
+## 2026-12-20 – Barnlägets sex motiv (godkänt)
+Barnlägets motivbank består av exakt sex alternativ med följande ordalydelse: Hade bråttom; Ville bara busa; Ville få en kompis; Var avundsjuk; Ville hjälpa till; Var nyfiken. Samma formuleringar används i svarsalternativ och uppläsning. Endast scenariokompatibla kombinationer får slumpas. Detta ersätter tidigare förslag på barnlägets motivlista.
+
+### Idébank för vuxenspel (inte godkänd motivlista)
+Den tidigare bredare listan bevaras som idéer: Hade bråttom, Var avundsjuk, Var nyfiken, Ville bara busa, Var rädd, Ville hjälpa till, Ville synas, Ville passa in, Ville överraska, Ville få en kompis, Blev arg, Missförstod något. Även tidigare föreslagna vuxenmotiv som stress och uppmärksamhetsbehov bevaras som idéer. Vuxenlägets slutliga urval är inte beslutat.
