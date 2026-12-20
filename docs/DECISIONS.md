@@ -1354,3 +1354,9 @@ Varje egenskap ska ha **likheter för hälften** av alternativen i kategorin och
 - Varje ledtråd om en egenskap halverar ungefär de kvarvarande alternativen, vilket ger Validatorn ett enkelt sätt att räkna mot målet på cirka 10 %: två till tre egenskapsledtrådar i en kategori snäver in från 6 till cirka 1–2 alternativ, så antalet och tidpunkten för ledtrådarna måste vägas så att målet inte överskrids.
 - **Bekräftat av ägaren:** "ungefär hälften" får avvika: med sex alternativ är en delning på 2 mot 4 också okej, inte bara 3 mot 3.
 - Öppet: hur många egenskaper per kategori som behövs för att ledtrådarna ska räcka till alla fem rundorna.
+
+## 2026-12-20 – En egenskap delar kategorin 40–60 % (godkänt av ägaren, ersätter "2 mot 4 är också okej")
+Gränsen för hur en egenskap får dela en kategori anges i procent i stället för antal: **hälften, mellan 40 och 60 %** av alternativen ska ha egenskapen. Det fungerar för kategorier av olika storlek, till exempel skyldig med upp till 30 spelare.
+- Med sex alternativ ger det bara **3 mot 3** (50 %). En delning på 2 mot 4 är 33/67 % och ryms inte, så den bekräftelsen i posten ovan gäller inte längre.
+- Med 5 alternativ går 2 mot 3 (40/60 %); med 10 går 4–6 av 10; med 30 går 12–18 av 30.
+- Öppet: att bekräfta att sexalternativskategorierna därmed alltid ska delas 3 mot 3 (om 2 mot 4 ändå ska tillåtas måste gränsen vidgas till ungefär 33–67 %).
