@@ -1219,5 +1219,5 @@ Ordningen för vem som gör charaden:
 ## 2026-12-20 – Den utpekade kan köpa sig fri med tomtepengar (godkänt av ägaren, preciserar posten ovan)
 Den som pekas ut att göra charaden genom ett köp måste göra den, **om hen inte avstår genom att betala tomtepengar**. Att avstå kostar alltså tomtepengar.
 - Ersätter "kan inte avstå" i posten ovan: det är inte gratis att slippa, men det går.
-- **Att köpa sig fri ska kosta betydligt mer än själva köpet** (ägaren). Exakta belopp är öppna.
-- Öppet: hur mycket dyrare (förslag: ett fast multipel av köpet, till exempel tre gånger), vem som gör charaden i stället (förslag: ordningen testet, sedan slumpen), om köparen får tillbaka sina tomtepengar, och om det går att köpa sig fri utan att ha tomtepengar (förslag: nej).
+- **Att köpa sig fri kostar 150 % av priset för att köpa nackdelen** (ägaren). Kostar köpet 100 tomtepengar kostar det alltså 150 att köpa sig fri.
+- Öppet: själva priset för köpet, vem som gör charaden i stället (förslag: ordningen testet, sedan slumpen), om köparen får tillbaka sina tomtepengar, och om det går att köpa sig fri utan att ha tomtepengar (förslag: nej).
