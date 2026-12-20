@@ -33,7 +33,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 
 ## Öppet (måste avgöras)
 - Vad den sjätte rutan gör: dras nissen dit eller därifrån, ersätter det tryckknapparna? (Tidigare beslut: tryckknappar tills ägaren väljer annat.)
-- Uppläsning: inspelade klipp eller talsyntes, röst, och om knappen finns på TV, mobil eller båda.
+- Uppläsning: inspelade klipp eller talsyntes och röst. **Förslag, inte bekräftat:** uppläsningen sker **på varje telefon**, i den telefonens egen ordning på skärmen (vänster till höger, neråt), eftersom rutorna slumpas per telefon och TV:n därför inte kan läsa upp en gemensam ordning. TV:n kan läsa frågan, inte alternativen.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
 - Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
