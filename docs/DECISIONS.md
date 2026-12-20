@@ -1753,3 +1753,7 @@ Barnversionen får inte innehålla mord eller personskador. Mysterierna ska ist�
 
 ## 2026-12-20 – Fyra obligatoriska mysteriekategorier (godkänt)
 Alla scenarier i alla spellägen ska besvara VEM, FÖREMÅL, PLATS OCH MOTIV. Varje scenario ska ha ett entydigt facit i dessa fyra kategorier. Ledtrådar, rykten, telefonsamtal och finalens svar ska vara förenliga med facit och tidigare beslut om källors sanningshalt. Ingen ytterligare obligatorisk mysteriekategori införs.
+
+
+## 2026-12-20 – Motivfilter för barnläget (godkänt)
+Mörka motiv ska uteslutas från barnläget. Endast barnanpassade motiv får förekomma i scenarier, facit, ledtrådar, rykten, samtal och svarsalternativ. Föreslagen teknisk lösning är en uttrycklig tillåtelselista för barnläget med filtrering före scenarioslumpning. Vanliga känslor som avundsjuka, oro och frustration får inte automatiskt likställas med mörka motiv. Exakt motivlista återstår att godkänna.
