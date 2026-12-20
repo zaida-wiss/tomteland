@@ -1071,3 +1071,7 @@ Rutnätet med spelare på TV:n har placeringsnummer i kanten av varje rad, så a
 ## 2026-12-20 – Vad som avgör vem som vinner, bekräftat av ägaren
 I första hand vinner den som gissat mysteriet rätt. I andra hand, om flera gissat rätt, vinner den som har mest tomtepengar. Ställningen eller rutnätet på TV:n avgör inte vinsten. Detta bekräftar posterna om "Gissning och vinst" (utslagsminispel vid exakt lika saldo gäller som tidigare).
 - Öppet: vad ställningen i spelarrutnätet visar (saldo av tomtepengar, en separat nissepoäng, eller ingen).
+
+## 2026-12-20 – Poängställningen räknas i tomtepengar (godkänt av ägaren, avgör den öppna punkten ovan)
+Spelarrutnätet på TV:n är en poängställning där spelaren med mest tomtepengar står överst, med placeringsnummer i kanten. Poängen räknas i tomtepengar; det finns ingen separat nissepoäng, så "inga poäng, bara tomtepengar" står kvar. Ställningen avgör inte vem som vinner (det gör rätt gissning på mysteriet), men saldot ger en fördel: det avgör när flera gissat rätt. Designspecen och ordlistan är uppdaterade.
+- Öppet: om saldot visas som siffra (mynt med siffra) eller bara som ordning, och om ställningen alltid är synlig eller bara mellan minispel (spelarna kan annars se vad som återstår av andras gissningar via saldo).

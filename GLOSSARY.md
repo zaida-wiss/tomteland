@@ -14,6 +14,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Omgång | En del av ett minispel, till exempel en omgång i Julcharader. Olika spelare kan ha tur i olika omgångar. Hela spelet, från rum till avslöjande, kallas bara spel (ordet spelomgång används inte). Ordet minirunda används inte. |
 | Tur | En spelares del av en omgång i ett minispel, till exempel en spelares tur att gestalta i Julcharader. Ingen utdelning sker efter en omgång eller tur, bara efter hela minispelet. |
 | Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
+| Poängställning | Spelarrutnätet på TV:n, sorterat efter saldo av tomtepengar (mest överst) med placeringsnummer i kanten. Poängen räknas i tomtepengar; det finns ingen separat poäng. Den avgör inte vem som vinner, men saldot avgör vid flera rätta slutgissningar (beslut 2026-12-20). |
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
