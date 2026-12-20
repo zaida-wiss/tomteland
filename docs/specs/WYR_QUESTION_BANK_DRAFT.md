@@ -1,4 +1,4 @@
-> **STATUS: FÖRSLAG, INTE BESLUT (hämtat 2026-12-20).** Frågorna är egna och inte validerade. Beslut i `docs/DECISIONS.md` och `docs/specs/WYR_SPEC.md` gäller före detta förslag där de skiljer sig: 8 frågor per spel dras ur en bank om 32 (åtta grupper × fyra varianter), fem svarsrutor, svar om ungefär en mening, genererade bilder som bildstöd.
+> **STATUS: BAKGRUND.** De 32 frågorna är beslutade och står i `docs/specs/WYR_QUESTIONS.md`. Resten av detta dokument (forskningsnoter, andra förslag som fem rutor och användning av svaren) är förslag, inte beslut.
 
 # Would you rather: frågeförslag med Big Five (fem rutor)
 

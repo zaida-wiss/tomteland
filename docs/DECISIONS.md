@@ -1671,3 +1671,8 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - Bilderna som bildstöd till svarsalternativen i Would you rather (160 stycken för 32 frågor med fem svar) **får göras i förväg med en AI-bildtjänst** och läggs sedan in i spelet som vanliga bildfiler.
 - **Ingen AI-bildgenerering under själva spelet**, i linje med beslutet 2026-12-16 om nissebilder utan AI i spelläget.
 - Ett ärende utreder vilka bilder som behövs och hur de görs smidigast och snabbast med bibehållen kvalitet (se ärendet nedan). Vilken tjänst, stil och var bilderna lagras är öppet och utreds i ärendet. Repot är offentligt: bara bilder vi får publicera, och inga hemligheter eller nycklar i repot.
+
+## 2026-12-20 – De 32 frågorna är beslutade (ägaren, röstsamtal)
+- Ägaren godkände frågebanken i den aktuella versionen av frågedokumentet: **32 frågor, åtta grupper × fyra varianter, en variant per grupp dras per spel.** De är inlagda i specen som beslutade: `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget (`WYR_QUESTION_BANK_DRAFT.md`) behålls som bakgrund.
+- **Big Five-kopplingen är inte validerad.** Frågorna är egna och inte hämtade ur ett prövat test, och tvingat val av ett svar av fem ger relativa poäng. Poängen är en spelprofil, inte en personlighetsmätning.
+- **Inte inlagt i koden än:** koden har fortfarande åtta tillfälliga frågor. Att lägga in de 32 och dra en variant per grupp är ett eget steg (se ärendeförslagen i `docs/specs/WYR_SPEC.md`).

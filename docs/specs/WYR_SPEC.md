@@ -1,6 +1,6 @@
 # Would you rather (WYR): specifikation
 
-Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026-12-20) och skiljer **byggt** från **inte byggt** och **öppet**. Frågeförslag med Big Five: `docs/specs/WYR_QUESTION_BANK_DRAFT.md` (förslag, inte beslut). Uppföljning: ärende #158.
+Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026-12-20) och skiljer **byggt** från **inte byggt** och **öppet**. **Frågebanken (32 frågor) är beslutad:** `docs/specs/WYR_QUESTIONS.md`. Bakgrund och förslag: `docs/specs/WYR_QUESTION_BANK_DRAFT.md`. Uppföljning: ärende #158.
 
 ## Syfte
 Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, för att kunna bygga bra lag och mäta det. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
@@ -14,7 +14,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
-9. **Frågebank om 32 frågor:** åtta frågetyper (grupper) med **fyra varianter** var; **en variant per grupp dras** per spel, alltså åtta frågor. Varje frågetyp mäter en viss sak. (Ersätter 10 grupper och 40 frågor i frågebanksförslaget, som gällde en fråga per plats.)
+9. **Frågebank om 32 frågor (beslutad, `WYR_QUESTIONS.md`):** åtta frågetyper (grupper) med **fyra varianter** var; **en variant per grupp dras** per spel, alltså åtta frågor. Varje frågetyp mäter en viss sak. (Ersätter 10 grupper och 40 frågor i frågebanksförslaget, som gällde en fråga per plats.)
 10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
 11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
 12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 160 bilder för 32 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
@@ -24,7 +24,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 Åtta tillfälliga frågor med fem svar; val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
 
 ## Inte byggt
-- Riktiga Big Five-frågor och deras formuleringar: 32 frågor (åtta grupper × fyra varianter), åtta dras per spel (förslag i frågebanken). Dragningen av en variant per grupp är inte byggd; koden har åtta fasta frågor.
+- De 32 beslutade frågorna är inte inlagda i koden: koden har åtta tillfälliga frågor. Dragningen av en variant per grupp är inte byggd.
 - Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
@@ -38,10 +38,10 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - Uppläsning: vems röst och hur klippen spelas in (192 korta klipp i förslaget: 32 frågor och 160 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
-- Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
+- **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Förslag till vertikala ärenden (ej skapade)
-1. Riktiga Big Five-frågor: 32 frågor (åtta frågetyper, fyra varianter), fem svar, texter om ungefär en mening per svar, begripliga för barn. Blockeras inte. Dragning av en variant per grupp hör hit.
+1. Lägg in de 32 beslutade frågorna (`WYR_QUESTIONS.md`) i motorn och dra en variant per grupp. Blockeras inte.
 2. Genererade bilder som bildstöd för varje svar, valda i designarbetet. Blockeras av #1:s texter.
 3. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
 4. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
