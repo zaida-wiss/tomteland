@@ -16,11 +16,11 @@ Separata kartor för geografi och relationer, karaktärer, bevis, ledtrådar och
 ## Personlighet och samtal
 Quizsvar privata; fiktiv profil dold även för spelaren fram till gemensam final. Antydningar baserade på delade svar får inte ensamma identifiera en spelare; ersätt olämpliga ledtrådar. Profilbaserade par kan presenteras lekfullt utan enskilda svar. Bybor har konsekvent pratstil och kan ringa endast avsedd mobil; uppgifter kan vara sanna eller falska. Två lyssningar totalt, missat/avvisat samtal förbrukar första; andra kan väljas senare. Frivillig privat anteckning. Ett köpt utgående samtal per spelare och session är en Chansning, inte garanterad fördel. Privat lyssning ska stödjas, metod behöver verifieras.
 
-## Ekonomi och minispel
+## Tomtepengar och minispel
 Tomtepengar tjänas genom prestation och samarbete, inte personlighetsbeteende. Vinnare belönas med pengar. Bud på tävlingsföremål efter antydan om nästa tävling, inte full instruktion. Köpta mekaniska effekter ska fungera som utlovat; inga oväntade extra kostnader. Sabotage endast i minispel, aldrig bevis eller lösning; välj motspelare, mottagaren får veta avsändare. Tomtegröt och snöstorm. Rita-gissa, julcharader och rörelsestyrt Nisserace ingår; rena nöjesmoment tillåts. Opinionskollen sammanställer aktiva misstankar per kategori, inte strykningar, utan namn eller rätt svar; kan sakna majoritet. Slutna finalbud, högsta bud vinner, även två spelare; anonymitet då begränsad.
 
 ## Gissning och vinst
-Högst två försök per spelare. Tidiga gissningar kostar en låg fast summa; korrekt tidig gissning avslutar spelet. Finalgissningar är gratis. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Andra försök öppnas efter nästa avslutade huvudrunda. Efter två fel fortsätter spelaren delta i minispel och ekonomi men kan inte vinna mysteriet. Efter runda fem får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Ingen korrekt lösning innebär ingen vinnare. Om alla förbrukat försök spelas ändå femte rundan klart.
+Högst två försök per spelare. Tidiga gissningar kostar en låg fast summa; korrekt tidig gissning avslutar spelet. Finalgissningar är gratis. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Andra försök öppnas efter nästa avslutade huvudrunda. Efter två fel fortsätter spelaren delta i minispel och tomtepengar men kan inte vinna mysteriet. Efter runda fem får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Ingen korrekt lösning innebär ingen vinnare. Om alla förbrukat försök spelas ändå femte rundan klart.
 
 ## Tillstånd och robusthet
 Spara hela sessionen i 72 timmar från senaste spelaktivitet även när alla enheter stängts av. Återanslut automatiskt med identitet och framsteg. Manuell paus och återupptagning efter timmar. Vid nätavbrott i tävling pausas alla; återstart kräver att en strikt majoritet av samtliga kvarvarande spelare väljer Starta, inklusive frånkopplade i totalen. Återvändare kan följa pågående tävling som åskådare och återinträda efteråt, undantag per minispel om rättvist. Medspelare berättar missad gemensam information, ingen automatisk sammanfattning. Fysisk förflyttning är inte frånkoppling. Ingen permanent historik, minimera lagring.
@@ -32,7 +32,7 @@ Gemensam TV-spelpanel med progression, plats, gemensamma moment och gruppens fö
 - Två till fyra spelare kan ansluta och spela en hel session från introduktion till avslöjande.
 - Testa tidig korrekt gissning, två fel, samtidig final, lika saldo och ingen vinnare.
 - Validator visar flera möjliga lösningar före femte rundan och exakt en efter femte, för alla giltiga kombinationer.
-- Testa privat dataisolering, rättvis ledtrådsfördelning, ekonomiska transaktioner och att sabotage inte ändrar mysteriet.
+- Testa privat dataisolering, rättvis ledtrådsfördelning, transaktioner med tomtepengar och att sabotage inte ändrar mysteriet.
 - Testa återanslutning, paus, sparad session och tävlingsavbrott på iOS/Android och surfplatta; rörelsesensorer verifieras separat.
 - Automatisk mobilwebb-preview och godkännande före merge; TDD och code review.
 
@@ -84,7 +84,7 @@ I finalen efter femte rundan får varje spelare använda samtliga återstående 
 
 
 ## 2026-12-18 – Reviderad gissningskostnad (ersätter tidigare kostnadsregler)
-Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomtepengar, inte hela saldot. Alla återstående gissningar i finalen är kostnadsfria. Tidiga gissningar ger möjlighet till taktisk återkoppling enligt tidigare regler; finalen är förseglad utan återkoppling före avgörandet. Spelarna informeras om kostnader och skillnaden i förväg. Exakt belopp, hantering av otillräckligt saldo och när avgiften dras fastställs vid balansering av spelekonomin.
+Tidiga gissningar före finalen kostar en rimlig, relativt låg fast summa tomtepengar, inte hela saldot. Alla återstående gissningar i finalen är kostnadsfria. Tidiga gissningar ger möjlighet till taktisk återkoppling enligt tidigare regler; finalen är förseglad utan återkoppling före avgörandet. Spelarna informeras om kostnader och skillnaden i förväg. Exakt belopp, hantering av otillräckligt saldo och när avgiften dras fastställs vid balansering av tomtepengarna.
 
 
 ## 2026-12-18 – Sessionens livslängd

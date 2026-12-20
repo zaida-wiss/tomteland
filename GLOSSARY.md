@@ -11,7 +11,8 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
 | Spelrunda | Ett huvudkapitel i mysteriet; grundstrukturen har fem huvudrundor. |
 | Minispel | Avgränsad utmaning inom spelet. |
-| Tomtepengar | Individuell spelvaluta. |
+| Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
+| Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
