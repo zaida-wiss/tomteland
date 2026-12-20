@@ -1290,3 +1290,10 @@ De fördelar som säljs på auktion används **också till att sabotera** andra 
 - **Alibin kommer först:** de **första ledtrådarna** visar **vilka nissar som har alibi** och alltså inte kan ha med händelsen att göra. Det gör att skyldig kan snävas in ganska snabbt.
 - **Svårare delar:** föremål (hur), plats och motiv ska däremot inte gå att lista ut lika snabbt; de kräver fler ledtrådar.
 - Öppet: golvet för antal alternativ per kategori (förslag: skyldig minst lika många som spelare plus bybor, övriga minst 4), hur många nissar som får alibi i första ledtrådarna, och att Validatorn ska kontrollera dessa gränser. Tidigare beslut om att exakt en lösning ska återstå efter femte rundan står kvar.
+
+## 2026-12-20 – Tidig gissning får inte vara säker: redskap, var och motiv är oklara i början (godkänt av ägaren, preciserar posten ovan)
+I de första rundorna vet man **inte** redskap, var (plats) eller motiv. Ledtrådarna i början ska därför **inte** göra lösningen så tydlig att man gissar rätt bara man använder sin gissning i förväg (efter tredje huvudrundan). Alibina snävar in skyldig, men resten ska fortfarande vara osäkert då.
+- Det skyddar att den tidiga gissningen är en chansning och att finalen och de senare ledtrådarna fortfarande betyder något.
+- Kravet gäller Validatorn: efter tredje huvudrundan får de ledtrådar som delats ut inte räcka för att entydigt härleda alla fyra delarna. Det stämmer med att flera lösningar ska återstå före femte rundan.
+- Ordval: ägaren säger "redskap" för det som i dokumenten heter föremål; ordlistan bör avgöra vilket som gäller. Förslag: behåll "föremål" tills ägaren väljer.
+- Öppet: om en tidig gissning som råkar vara rätt ändå ska vinna direkt (tidigare beslut: ja, en korrekt gissning avslutar spelet i förtid).
