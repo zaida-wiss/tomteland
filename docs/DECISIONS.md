@@ -979,3 +979,10 @@ Allt delas ut efter varje minispel, inte efter varje minirunda. Ett minispel med
 ## 2026-12-20 – Kahoot-lik ställning efter minispelet (godkänt av ägaren, grillrunda tomtepengar)
 Efter ett minispel visas en animerad ställning i Kahoot-stil som visar placeringen i just det minispelet. Ställningen är bara en visning, inte en egen valuta: det finns fortfarande inga poäng, bara tomtepengar, som delas ut när hela minispelet är slut. Ställningen visas inte efter varje minirunda.
 - Förslag, inte beslut: gissning på mysteriet är stängd medan ett minispel pågår, så att fokus ligger på minispelet. Väntar på ägarens ja.
+
+## 2026-12-20 – Gissning stängd under minispel, och tom mobil medan TV:n berättar (godkänt av ägaren, grillrunda tomtepengar)
+- **Gissning under minispel:** gissning på mysteriet är stängd medan ett minispel pågår (det går inte att trycka på). Gissningen görs mellan minispelen. Ersätter förslaget i posten ovan.
+- **Tom mobil:** när TV:n går igenom spelregler eller berättaren (älven) talar ska mobilen vara så tom som möjligt, utan knappar och utan något att komma åt. Mobilen visar bara en transkription av det TV:n säger.
+- **Gemensam text:** all text som är lika för alla ska stå på TV:n och läsas upp. Minimalt med text och minimalt med saker som tar fokus på mobilen.
+- Gäller medan man ska titta på TV:n. Detta skärper Q6 (mobilens symbolknappar) för just de ögonblicken; designspecen är uppdaterad.
+- Öppet: om Pausa och Lämna ska nås även då, hur transkriptionen visas, och vilka privata ögonblick (egna ledtrådar, hemliga uppdrag) som får bryta tystnaden.
