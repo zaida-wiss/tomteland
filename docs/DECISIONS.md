@@ -1717,3 +1717,7 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 
 ## 2026-12-20 – Tio fasta platser (godkänt av ägaren)
 Den fullständiga platsuppsättningen är: byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan, bastun, pepparkaksbageriet, renstallet och julpostkontoret. Torget ingår i byn och är inte en separat plats. Detta preciserar tidigare beslut om sex befintliga miljöer och tio platser per spel. Tidigare beslut om ett minispel per plats och slumpad ordning med fast första plats kvarstår. Nya miljöer behöver motsvarande visuella och upplästa presentationer enligt gällande design- och tillgänglighetskrav.
+
+
+## 2026-12-20 – Torget i byn är fast startplats (godkänt)
+Torget i byn är den fasta första platsen, där deltagarna samlas och introduceras till mysteriet och spelar Would you rather enligt tidigare beslut. Torget ingår i byn och är inte en elfte plats. De övriga nio platserna besöks i slumpad ordning.
