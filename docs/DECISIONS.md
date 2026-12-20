@@ -1749,3 +1749,7 @@ Vid spelstart slumpas ett scenario ur en scenariobank och nissarna tilldelas oli
 
 ## 2026-12-20 – Barnversionens mysteriescenarier (godkänt)
 Barnversionen får inte innehålla mord eller personskador. Mysterierna ska istället handla om olycksamma, tokiga missöden och otur, där nissarnas olika känslor kan driva deras handlingar. Föreslagen pedagogisk princip: skilj känslor, avsikter och handlingars konsekvenser åt, utan att stämpla någon som ond. Föreslagen säker innehållsgräns är även att utesluta våld. Exakta scenarier och motiv återstår att fastställa.
+
+
+## 2026-12-20 – Fyra obligatoriska mysteriekategorier (godkänt)
+Alla scenarier i alla spellägen ska besvara VEM, FÖREMÅL, PLATS OCH MOTIV. Varje scenario ska ha ett entydigt facit i dessa fyra kategorier. Ledtrådar, rykten, telefonsamtal och finalens svar ska vara förenliga med facit och tidigare beslut om källors sanningshalt. Ingen ytterligare obligatorisk mysteriekategori införs.
