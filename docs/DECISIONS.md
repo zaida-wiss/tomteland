@@ -1243,3 +1243,8 @@ Det tidiga minispelet behöver inte ge "mycket" i sig, men **tillräckligt** fö
 Idé från ägaren ("kanske"): i stället för ett fast pris auktioneras rätten att välja vem som ska göra en utmaning (till exempel charaden) ut. Den som bjuder högst får välja.
 - Skulle ersätta det fasta priset för att köpa en nackdel. Hänger ihop med beslutet om köp, friköp (200 %), och att pengar tjänas snabbt tidigt. Nisseauktionen finns redan som spelidé.
 - Att avgöra innan beslut: om det är en öppen eller sluten auktion, om vinnaren betalar sitt bud, om den utpekade fortfarande kan köpa sig fri (200 % av vad?, budet), om det auktioneras efter varje fråga, och vad som händer när ingen bjuder (testet och slumpen, enligt ordningen ovan).
+
+## 2026-12-20 – Förtydligande av förslaget: det som säljs är en fördel, att styra spelet (ägarens ord, fortfarande förslag)
+Det som auktioneras är en **fördel för köparen**: att få **välja vem som ska utföra en tävling** (till exempel charaden), alltså att **styra spelet**. Det är samma mekanik som "köp en nackdel åt en annan spelare", men sedd från köparens sida: köparen vinner något, och den utpekade drabbas som följd.
+- Ordvalet i spelet kan därför vara "fördel" eller "styrning" snarare än "nackdel". Ordlistan uppdateras när ordet är bestämt.
+- Gäller fortfarande som förslag tills ägaren avgör auktion eller fast pris (se posten ovan). Beslutet om att den utpekade måste göra den, med friköp för 200 %, står kvar.
