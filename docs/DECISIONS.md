@@ -1250,7 +1250,7 @@ Det som auktioneras är en **fördel för köparen**: att få **välja vem som s
 - Gäller fortfarande som förslag tills ägaren avgör auktion eller fast pris (se posten ovan). Beslutet om att den utpekade måste göra den, med friköp för 200 %, står kvar.
 
 ## 2026-12-20 – Förslag: en andra fördel att sälja är att slippa göra något (ägarens idé, tillhör förslaget om fördelar)
-Förutom att styra vem som utför en tävling kan en **fördel** vara att **slippa göra något**, till exempel att slippa en charad eller annan uppgift.
+Förutom att styra vem som utför en tävling kan en **fördel** vara att **slippa göra något i en utmaning** (till exempel en charad).
 - Hänger ihop med friköpet (200 % av priset) som redan är beslutat för den som pekats ut: att slippa är då samma sak sett som en fördel som säljs.
 - Att avgöra innan beslut: om "slippa" är samma sak som friköpet eller en egen sak man kan köpa i förväg (innan man pekats ut), vad den kostar, om den säljs på auktion eller till fast pris, och vem som gör uppgiften i stället (testet och sedan slumpen, enligt ordningen ovan).
 - Gäller som förslag tills ägaren avgör fördelarna.
