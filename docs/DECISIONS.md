@@ -1694,3 +1694,9 @@ Endast deltagaren själv via sin mobil och spelledaren via TV får stoppa deltag
 
 ## 2026-12-20 – Avbrott i lagspel (godkänt)
 Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelledaren startpositionen; deltagaren placeras inte automatiskt sist.
+
+## 2026-12-20 – Maximal speltid och belöningspresentation (godkänt)
+Tidsbaserade minispel har normalt en maximal speltid. Sorteringskampen har fem minuters maximal speltid. Efter varje minispel visas individuell utdelning och den totala potten uppdateras på spelpanelen. Befintlig tomtepengsmodell gäller. Placering vid tidsgräns och övergång efter utdelning är öppna.
+
+## 2026-12-20 – Tvåminutersspelet (grundregler godkända)
+Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och barn. Gemensam nedräkning tio sekunder, mobiler med baksidan uppåt, individuellt stopp vid uppskattade 120 sekunder. Namn visas i stoppordning utan tider tills alla stoppat. Därefter visas tider, vinnaren markeras efter fem sekunder och efter ytterligare fem sekunder sorteras listan efter absolut avvikelse. Se [individuell spec](specs/TVAMINUTERSKANSLA_SPEC.md). Namn, tidsgräns och återstående edge cases är öppna.
