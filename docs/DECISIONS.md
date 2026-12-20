@@ -1142,3 +1142,7 @@ En spelare som inte är med i ett minispel och inte är tillgänglig bidrar inte
 
 ## 2026-12-20 – När ingen i laget är okej med en uppgift (godkänt av ägaren, avgör fråga 22)
 Är ingen i laget okej med en uppgift tar den som minst motsätter sig den. Motsätter sig alla lika mycket, och helt, slumpar spelet bland dem. Öppna punkter från posten ovan om hur "mer okej" avgörs av svaren kvarstår.
+
+## 2026-12-20 – Lagen blandas så att de har olikheter (godkänt av ägaren, preciserar "lagen slumpas")
+Lagen slumpas fortfarande, men fördelas så att varje lag får lite olikheter: spelare med olika svar i "Would you rather" ska finnas i samma lag. Det ger varje lag någon som är okej med olika slags uppgifter, och minskar att en uppgift saknar frivillig. Lagen ska också vara så lika stora som möjligt (tidigare beslut).
+- Öppet: hur olikhet mäts från svaren och vägs mot slumpen, och vad som gäller i minispel som inte spelas i lag.
