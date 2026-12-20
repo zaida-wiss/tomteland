@@ -1227,3 +1227,9 @@ Varje spelare börjar med **150 tomtepengar** i stället för 0. Skälet är att
 - Pott, utdelning och gissningsavgift (20) är oförändrade.
 - Koden är inte ändrad; startsaldot i servern och testerna ska ändras i ett eget ärende med TDD.
 - Öppet: priset för att köpa en nackdel (150 räcker till ett köp på upp till 75 om man vill kunna köpa sig fri, eller till ett enda köp om priset är nära 150), och om saldot kan gå under noll (förslag: nej).
+
+## 2026-12-20 – Startsaldot är 0 igen, och ett tidigt minispel ger snabbt mycket pengar (godkänt av ägaren, ersätter "Startsaldot är 150 tomtepengar")
+Varje spelare börjar med **0 tomtepengar**, som i beslutet "Startsaldot är noll tomtepengar". Beslutet om 150 gäller alltså inte. För att det ska finnas tomtepengar att köpa nackdelar med läggs minispelen så att man **snabbt kan tjäna mycket pengar**, med ett spel tidigt där man kommer upp i en stor summa.
+- Köp av nackdelar och friköp (200 %) bygger på att spelarna hunnit tjäna pengar. Före dess kan ingen köpa.
+- Pott, utdelning och gissningsavgiften (20) är oförändrade, om inte det tidiga spelet beslutas annorlunda.
+- Öppet: vilket minispel som ger de snabba pengarna, hur mycket (en stor pott eller högre utdelning), om det är första minispelet, om det passar ihop med potten på 50 per spelare, och vad en nackdel kostar.
