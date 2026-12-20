@@ -1706,3 +1706,7 @@ Ersätter tidigare femminutersgräns för Sorteringskampen. Maximal speltid är 
 
 ## 2026-12-20 – Omfördelning av Sorteringskampens prispott (godkänt)
 Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget är hanteringen av potten ännu inte beslutad.
+
+## 2026-12-20 – Sorteringskampen: två samtidiga bollar (godkänt)
+Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
+Ersätter tidigare regel om ett föremål åt gången och förbud mot samtidiga förflyttningar.
