@@ -30,3 +30,9 @@ Spelstart sparar valda block, relationer, ledtrådar och lösning i sessionsdoku
 Välj bland både spelade och ospelade nissar enligt GAME_SPEC.md. Avslöja inte för någon spelare om den skyldiga nissen är spelad.
 
 Alla 30 bybor är nissar med varsin roll. Utgå från samma 30 individer för spelade nissar, ospelade nissar, relationer och möjliga skyldiga.
+
+## Nissarna ringer under spelet
+
+Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
+
+En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.
