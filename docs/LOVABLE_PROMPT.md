@@ -10,6 +10,17 @@ Nedan kommer allt vi har bestämt. Det som står under "Öppet" är inte bestäm
 
 ---
 
+## UX i korthet (översikt, i prioritetsordning)
+
+1. **Ett fokus per skärm, en huvudknapp.** Stora ytor, få ord, symboler före text. Tre informationsnivåer: kräver uppmärksamhet nu (stor, guld), behövs för att följa spelet (fast plats), diskret (liten, dämpad).
+2. **Fingrar före reglage.** Zooma, flytta, vrida och dra och släppa direkt på skärmen, till exempel fotot i starten. Aldrig skjutreglage. Alltid ett tryckalternativ.
+3. **TV och mobil har olika roller.** TV:n är gemensam och berättar. Mobilen är privat och blir nästan tom medan TV:n talar: bara löpande textning, plus små symbolknappar för Pausa och Lämna.
+4. **Samma ram på TV:n hela spelet.** Rundmärke uppe till vänster, spelarkort uppe i mitten, TV-val uppe till höger, berättaren nere till vänster, innehåll i mitten.
+5. **Ingen stress.** Vanliga val har ingen tidsgräns. Alla måste vara klara innan det går vidare. Paus är alltid möjlig.
+6. **Hemligt först, avslöjande tillsammans.** Alla placerar och bjuder samtidigt och privat. TV:n avslöjar sedan för alla på en gång.
+7. **Tillgängligt.** Färg aldrig ensam, stora tryckytor (minst 48 px), tydlig kontrast, reducerad rörelse, textning på allt som sägs.
+8. **Mysigt och lekfullt.** Varm vinternatt, berättarens humor, glada nissar. Aldrig läskigt.
+
 # Tomteland – underlag till Lovable
 
 Sammanställt 2026-12-20 ur `GAME_SPEC.md`, `docs/DECISIONS.md`, `docs/design/DESIGN_SYSTEM.md`, `docs/design/CHARACTERS.md`, `docs/design/BAKGRUNDER.md`, `GLOSSARY.md` och ägarens referensbilder i `docs/design/referens/`. Där äldre text och senare beslut står emot varandra gäller det senaste beslutet. Det som är öppet står sist och är inte beslutat.
