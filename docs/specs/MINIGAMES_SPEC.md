@@ -37,12 +37,11 @@ TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och förs
 Status: godkända spelregler 2026-12-20; implementation återstår.
 
 ## Syfte och material
-En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara föremål. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
+En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara bollar. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
 
 ## Regler
 - Byt plats på hela innehållet i de två skålarna.
-- Endast ett föremål per förflyttning.
-- Endast en hand per förflyttning. Deltagaren får växla mellan höger och vänster hand mellan förflyttningarna. Två samtidiga förflyttningar är inte tillåtna.
+- Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
 - Snabbast korrekt genomförda byte vinner.
 - Detta ersätter tidigare koncept om sortering av en blandad hög.
 
@@ -56,12 +55,12 @@ Detta gäller när ett minispel har lagläge; innebär inte att Sorteringskampen
 
 ## TV och mobil
 TV visar material, tydliga visuella instruktioner, start- och målläge, valt tävlingsläge, nedräkning och resultat. Läs upp instruktionerna med berättarrösten enligt befintlig ljudspec; erbjud repetition. Mobilen visar relevant uppgift, egen tid och stoppkontroll när deltagaren är aktiv.
-Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på hela innehållet i skålarna. Flytta ett föremål åt gången med en hand per förflyttning. Du får byta hand mellan förflyttningarna. Snabbast korrekt genomförda byte vinner.”
+Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.”
 
 ## Acceptans och test
 - Standardläge alla samtidigt; val av enskilt läge och gruppstorlek synkroniseras före start.
 - Materiallistan räknas ut efter samtidiga deltagare.
-- TV-instruktionerna anger uttryckligen att handbyte mellan förflyttningar är tillåtet.
+- TV-instruktionerna anger två samtidiga bollar, en per hand, förbud mot överlämning mellan händerna, tillåtna korsade armar och undantag för sista ensamma bollen.
 - Gemensam start, individuella stopp, obehöriga stopp avvisas, live-sorterade resultat och ändrad väntande turordning utan påverkan på tider.
 - Testa individuellt spelledarstopp, ogiltigförklaring, återgång till startkö, ändrad startposition och omstart från noll utan påverkan på andra deltagare.
 - I tillämpligt lagläge: testa spelledarvald omstart av endast berört lag, nollställning av redan avslutade tider och fortsatt spel utan avbruten deltagare.
