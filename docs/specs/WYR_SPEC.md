@@ -35,7 +35,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 
 ## Öppet (måste avgöras)
 - Vad den sjätte rutan gör: dras nissen dit eller därifrån, ersätter det tryckknapparna? (Tidigare beslut: tryckknappar tills ägaren väljer annat.)
-- Uppläsning: vems röst och hur klippen spelas in (240 korta klipp i förslaget: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
+- Uppläsning: vems röst och hur klippen spelas in (192 korta klipp i förslaget: 32 frågor och 160 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
 - Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
