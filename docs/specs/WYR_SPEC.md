@@ -75,7 +75,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 | Ja | Ja | Grön |
 | Ja | Nej | Blå |
 | Nej | Ja | Gul |
-| Nej | Nej | Vanligt utseende utan träffmarkering |
+| Nej | Nej | Grå |
 
 Komplettera färgen med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
@@ -83,13 +83,13 @@ Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev r
 
 ### Förklaring på TV:n
 
-Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
+Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Alla fyra utfall ska ha varsin tydligt urskiljbar färg, även noll träffar. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Grön | Båda symbolerna | Gissade rätt och blev rätt gissad | +100 |
-| Blå | Förstoringsglas | Gissade rätt | +50 |
-| Gul | Måltavla | Blev rätt gissad | +50 |
-| Ingen markering | Streck i förklaringen | Ingen träff | 0 |
+| Grön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
+| Blå | Förstoringsglas | Bara min gissning var rätt | +50 |
+| Gul | Måltavla | Bara den andra gissade rätt om mig | +50 |
+| Grå | Streck | Ingen träff | 0 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
