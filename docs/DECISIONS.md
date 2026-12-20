@@ -1429,3 +1429,10 @@ Föremål får gärna vara **åtta** i stället för sex, i varje läge (barn oc
 - Med åtta alternativ ger 40–60 %-regeln bara delningen **4 mot 4** (50 %). 3 mot 5 (37,5/62,5 %) ryms inte. Vill ägaren tillåta 3 mot 5 måste gränsen vidgas till ungefär 37–63 %.
 - Platser (6), motiv (6) och skyldig (spelarna) är oförändrade.
 - Öppet: de åtta föremålen per läge, och egenskaper som delar åtta föremål 4 mot 4.
+
+## 2026-12-20 – Föremålen är specifika för sitt mysterium (godkänt av ägaren, avgör öppen punkt om samma uppsättning i alla mysterier)
+**Föremålen är specifika för varje mysterium**: ett mysterium har sina egna åtta föremål, som passar just dess händelse (till exempel stöld, försvinnande, kidnappning eller mord). Det skiljer dem från motiven, som är samma sex i alla mysterier.
+- Det ersätter tolkningen att föremål skulle vara en fast uppsättning i alla mysterier, och gör att barn- och vuxenversionerna av föremål hör till mysteriets händelse och ton.
+- Åtta föremål per mysterium (beslutet ovan). Egenskaperna (hårt, mjukt, kantigt med flera) definieras per mysterium så att de delar de åtta ungefär 4 mot 4.
+- Mystery Creator och Validator ska därför kontrollera varje mysteriums föremållista och egenskaper. Variationen mellan spelomgångar kommer fortfarande från slump och spelarnas val.
+- Öppet: om **platserna** också är specifika för mysteriet eller de sex miljöerna är fasta i alla mysterier (tills vidare fasta, utifrån bilderna), och hur många mysterier som ska finnas.
