@@ -1692,3 +1692,6 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 
 ## Flytta nissar fram till Klar (#173)
 Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.
+
+## Träffmarkering i Would you rather
+Grön när spelaren både gissade rätt och blev rätt gissad. Ljusgrön när exakt en av dessa stämmer. Alla nissar visas samtidigt. Se WYR_SPEC.md.

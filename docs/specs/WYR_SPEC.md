@@ -65,3 +65,16 @@ Utöka e2e/wyr.spec.ts med två mobiler och TV. Kontrollera fem synliga svar uta
 
 ## Omfattning
 #173 kan byggas med befintliga platshållare. Bildplanering #159, slutliga bilder #169 och det uppskjutna barnprovet #172 hanteras separat.
+
+## Resultat på TV:n efter varje fråga
+
+Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den enskilda nissen och räknas om för varje fråga. Två saker bedöms oberoende av varandra. Gissade spelaren rätt om sin nissekompis? Gissade den som fick spelaren som nissekompis rätt om spelarens eget val? Det kan vara olika personer.
+
+| Egen gissning rätt | Någon gissade rätt om mig | Markering |
+|---|---|---|
+| Ja | Ja | Grön |
+| Ja | Nej | Ljusgrön |
+| Nej | Ja | Ljusgrön |
+| Nej | Nej | Vanligt utseende utan träffmarkering |
+
+Komplettera färgen med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
