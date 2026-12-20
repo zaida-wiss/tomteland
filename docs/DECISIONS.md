@@ -1450,3 +1450,10 @@ Gränsen för hur en egenskap får dela en kategori vidgas **lite grann**, från
 - Skillnad mot föremål: föremål är specifika för mysteriet (åtta egna), medan platser och motiv är fasta (motiven alla sex, platserna ett urval).
 - Målet på cirka 10 % träffchans efter tredje rundan räknas på det antal platser mysteriet faktiskt använder. Validatorn kontrollerar det.
 - Öppet: hur många platser ett mysterium använder (förslag: minst fyra), hur urvalet görs (slump eller författat), och att delningsgränsen (cirka 37–63 %) gäller det urvalets storlek. Ägaren svarade "ja" men det är oklart om det gällde 2 mot 4 för sexalternativskategorier; tills det bekräftas gäller bara 3 mot 3 för sex alternativ.
+
+## 2026-12-20 – Delningsgränsen vidgas till cirka 33–67 % (godkänt av ägaren, ändrar "37–63 %")
+Gränsen för hur en egenskap får dela en kategori vidgas till ungefär **33–67 %** av alternativen.
+- **Sex alternativ (motiv, och platser om sex används):** både 3 mot 3 och **2 mot 4** går nu.
+- **Åtta föremål:** 3 mot 5 och 4 mot 4 går; 2 mot 6 (25/75 %) ryms inte.
+- **Tio platser:** 4–6 av 10 (och 3 eller 7 räcker nätt, 30/70 %, utanför gränsen); 4 mot 6 och 5 mot 5 går.
+- Öppet: antalet platser per mysterium. Ägaren sa "10 stycken", men om det är tio i uppsättningen eller tio som varje mysterium använder är inte bekräftat (se frågan om platser ovan).
