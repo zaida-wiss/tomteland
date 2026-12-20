@@ -1548,3 +1548,9 @@ Skärmen på en mobil ska hållas vaken **från att spelaren har anslutit med QR
 - Ändrar inga tidigare beslut. Det köpta styrandet gäller som förut: den som pekas ut genom ett köp måste göra charaden om hen inte köper sig fri för 200 % (beslutet "Den utpekade kan köpa sig fri").
 - Skillnaden mellan skydd och köp är en möjlig konflikt: skyddet säger "absolut inte vill", köpet kan tvinga fram just det. Det avgjordes tidigare till köpets fördel (ett medvetet, köpt undantag) men är inte bekräftat för det som ägaren nu kallar "absolut inte vill".
 - Öppet: om skyddet ska gälla även mot köpt styrning för det man absolut inte vill (till exempel att uppträda), eller bara mot slumpen och testet.
+
+## 2026-12-20 – Fördel: passa uppgiften vidare till någon annan (ägaren, preciserar fördelarna i auktionsposterna)
+Ägaren: en fördel ska också kunna vara att **passa en uppgift vidare till någon annan**, om man får en uppgift man inte tycker om att göra. Ägaren bekräftade med "Och så är det" när detta sammanfattades som ett tredje sätt, utöver att styra vem som gör vad och att slippa en utmaning.
+- Hänger ihop med skyddet i posten ovan ("vad svaren ska användas till") och med friköpet (200 %).
+- Öppet: vem uppgiften passas till (köparen väljer, eller testet och sedan slumpen), vad det kostar, om det är samma sak som friköpet eller en egen fördel i auktionen, och om den som tar emot uppgiften kan avstå.
+- **Inte avgjort:** om den som absolut inte vill uppträda ändå ska kunna pekas ut genom ett köp (och sedan passa vidare), eller aldrig kunna pekas ut. Frågan är ställd och obesvarad.
