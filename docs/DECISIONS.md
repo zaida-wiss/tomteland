@@ -1683,3 +1683,7 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - De 32 frågorna i `docs/specs/WYR_QUESTIONS.md` (variant A–D) är fortfarande beslutade. **Variant E är inte skriven än** och läggs in när frågedokumentet är klart. Big Five-kopplingen är fortfarande inte validerad.
 - Inget är ändrat i koden.
 - **Synkat:** variant E är skriven och alla 40 frågor (A–E) står nu i `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget är uppdaterat till samma version och är bakgrund.
+
+
+## 2026-12-20 – Sorteringskampen (godkänt)
+Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt plats på allt innehåll, ett föremål åt gången, en hand per förflyttning; handbyte mellan förflyttningar är tillåtet. Snabbast korrekt genomförda byte vinner. Alla samtidigt som standard, alternativt enskilt eller gruppvis, valt före start. Tydliga TV-instruktioner med uppläsning. Se [individuell spec](specs/SORTERINGSKAMPEN_SPEC.md) och [samlad spec](specs/MINIGAMES_SPEC.md).
