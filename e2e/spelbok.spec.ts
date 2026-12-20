@@ -32,3 +32,45 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
   expect(frames.join('')).not.toContain('pepparkaka')
   for (const phone of phones) await phone.close()
 })
+
+// Misstankar i spelboken: strykning och tre nivåer, privata och bara i telefonen.
+test('misstankar sparas i telefonen, börjar neutrala och skickas aldrig till servern', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  let frames = 0
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  const rader = phones[0].getByRole('group')
+  await expect(rader).toHaveCount(2)
+  await expect(rader.first().getByRole('button', { name: 'Neutral' })).toHaveAttribute('aria-pressed', 'true')
+  const innan = frames
+  await rader.first().getByRole('button', { name: 'Misstänkt', exact: true }).click()
+  await rader.last().getByRole('button', { name: 'Utesluten' }).click()
+  // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
+  await expect(rader.last().getByRole('button', { name: 'Utesluten' })).toHaveAttribute('aria-pressed', 'true')
+  expect(frames).toBe(innan)
+  await phones[0].reload()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(rader.first().getByRole('button', { name: 'Misstänkt', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rader.last().getByRole('button', { name: 'Utesluten' })).toHaveAttribute('aria-pressed', 'true')
+  // Den andra telefonen ser inget, och inga markeringar skickades till servern.
+  await phones[1].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[1].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(phones[1].getByRole('button', { name: 'Neutral', pressed: true })).toHaveCount(2)
+  for (const phone of phones) await phone.close()
+})

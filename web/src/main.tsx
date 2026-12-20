@@ -3,6 +3,7 @@ import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { spelbok } from './spelbok'
+import { misstankar } from './misstankar'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
@@ -200,7 +201,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
             <Gissning guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} />}
+          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} names={game.names} profiles={profiles} />}
           {me && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
@@ -208,7 +209,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
         <button className="leave" onClick={() => {
           if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
             const room = currentRoom()
-            if (room) spelbok(localStorage, room).rensa()
+            if (room) { spelbok(localStorage, room).rensa(); misstankar(localStorage, room).rensa() }
             send('leave')
           }
         }}>Lämna spelet</button>
