@@ -1,0 +1,20 @@
+# Tvåminuterskänslan (arbetsnamn)
+Status: grundregler beslutade 2026-12-20; implementation återstår.
+
+## Syfte och förberedelser
+Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i spelrummet. Alla deltagare har sin mobil. TV:n informerar om normal andningsfrekvens för vuxna och barn; barnvärden är åldersberoende. Faktavärden och uppläsningsmanus ska verifieras före implementation. Deltagarna andas naturligt; ingen förändring av andningen krävs.
+
+## Spelflöde
+- Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
+- Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
+- TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
+- När alla har stoppat visas tiderna i samma stoppordning.
+- Fem sekunder efter tidsvisningen markeras vinnaren.
+- Ytterligare fem sekunder senare sorteras listan efter absolut avvikelse från 120 sekunder, närmast först, oavsett om stoppet skedde före eller efter måltiden.
+- Därefter gäller det gemensamma avslutningsflödet med belöningsutdelning och uppdaterad spelpanel.
+
+## Acceptans
+Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
+
+## Öppet
+Slutligt namn, maximal speltid (fem minuter föreslaget men inte beslutat för detta spel), hantering av uteblivet stopp, exakt lika avvikelse enligt befintliga utslagsregler, avbrott och återinträde, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
