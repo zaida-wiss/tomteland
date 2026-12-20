@@ -1539,3 +1539,69 @@ Skärmen på en mobil ska hållas vaken **från att spelaren har anslutit med QR
 - Detta ändrar tidpunkten i förslaget 2026-12-18, där skärmlåset begärdes "när spelet har startat". Det begärs nu vid anslutning, begärs igen när sidan blir synlig, och släpps när spelet är slut eller spelaren har lämnat.
 - Gäller TV:n på samma sätt: den ska inte slockna i lobbyn.
 - Koden är inte ändrad. Ändringen görs i eget ärende med TDD.
+
+## 2026-12-20 – Would you rather: vad svaren ska användas till (ägarens förtydligande, preciserar posterna om roller, lag och fördelar)
+Ägaren förklarade vad meningen "svaren ska både spelas och utmanas utifrån vad de har svarat" betyder. Svaren i Would you rather används till tre saker:
+1. **Skydd:** ingen ska få göra något hen absolut inte vill. Exemplet är att uppträda för andra, alltså allt som handlar om att stå i centrum offentligt när man inte tycker om det. Det stämmer med beslutet att svaren styr rollerna före slumpen ("Would you rather styr rollerna före slumpen").
+2. **Underlag för att köpa fördelen att styra:** svaren avgör också om någon vill köpa fördelen att bestämma vem som ska göra vad, eftersom man utifrån svaren ser vem som skulle ogilla en uppgift (auktionsbesluten).
+3. **Laguppsättning:** svaren behövs för att lagen ska bli en bra laguppsättning, med olikheter (beslutet om lagblandning).
+- Ändrar inga tidigare beslut. Det köpta styrandet gäller som förut: den som pekas ut genom ett köp måste göra charaden om hen inte köper sig fri för 200 % (beslutet "Den utpekade kan köpa sig fri").
+- Skillnaden mellan skydd och köp är en möjlig konflikt: skyddet säger "absolut inte vill", köpet kan tvinga fram just det. Det avgjordes tidigare till köpets fördel (ett medvetet, köpt undantag) men är inte bekräftat för det som ägaren nu kallar "absolut inte vill".
+- Öppet: om skyddet ska gälla även mot köpt styrning för det man absolut inte vill (till exempel att uppträda), eller bara mot slumpen och testet.
+
+## 2026-12-20 – Fördel: passa uppgiften vidare till någon annan (ägaren, preciserar fördelarna i auktionsposterna)
+Ägaren: en fördel ska också kunna vara att **passa en uppgift vidare till någon annan**, om man får en uppgift man inte tycker om att göra. Ägaren bekräftade med "Och så är det" när detta sammanfattades som ett tredje sätt, utöver att styra vem som gör vad och att slippa en utmaning.
+- Hänger ihop med skyddet i posten ovan ("vad svaren ska användas till") och med friköpet (200 %).
+- Öppet: vem uppgiften passas till (köparen väljer, eller testet och sedan slumpen), vad det kostar, om det är samma sak som friköpet eller en egen fördel i auktionen, och om den som tar emot uppgiften kan avstå.
+- **Avgjort 2026-12-20:** se posten "Beslut: den utpekade kan pekas ut och passa vidare" nedan.
+
+## 2026-12-20 – Förslag, inte beslut: hemliga konstiga uppdrag via samtal, med rapportering (ägarens idé, grillas)
+Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: under spelets gång kan en spelare **få ett samtal med ett konstigt uppdrag** att utföra. Medspelare ska **märka** om någon gör något konstigt och kan **notera och rapportera** det.
+- **Lyckas man utan att bli rapporterad** innan nästa spelomgång (minispel) börjar, får man **en stor summa pengar**.
+- **Rapporterar någon först och förhindrar** att uppdraget lyckas, får den som **först rapporterar** hela summan.
+- Det ligger nära befintliga beslut: bybosamtal som kan vara sanna eller falska och som endast ringer den avsedda mobilen, det köpta utgående samtalet som en chansning, diskreta ledtrådar på mobil och att tomtepengar tjänas genom prestation och samarbete (inte personlighetsbeteende). Idén ger också ett sätt att tjäna tomtepengar och att spana på varandra, vilket passar detektivkänslan.
+- Att avgöra innan beslut: vad ett "konstigt" uppdrag är och vem som skapar dem (färdiga, kurerade listor per jargong, barnvänliga och inga som utsätter någon för obehag, i linje med skyddet i posten "vad svaren ska användas till"); hur uppdraget når spelaren privat och hur många som får ett; hur man rapporterar och vad som händer vid fel rapport (förslag: kostar något eller ger ingenting, annars blir det ett sätt att spamma); om flera kan få samma uppdrag; hur summan sätts så att den inte rubbar vem som vinner; vad som räknas som "kommer undan" och när "nästa spelomgång börjar"; om uppdraget får störa pågående minispel (nej enligt tidigare beslut att sabotage och effekter inte påverkar bevis eller lösning, och ett uppdrag får aldrig vara en ledtråd eller påverka mysteriet); vad som gäller med få spelare; och hur det passar med att man inte får visa sin skärm och att privat data bara går till rätt spelare.
+- Öppet: hela mekaniken. Inget är beslutat och ingen kod ska byggas.
+
+## 2026-12-20 – Förslag, tillägg: man kan passa det konstiga uppdraget vidare, men då kan man inte rapportera (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren: fördelen att **passa en uppgift vidare** (posten "Fördel: passa uppgiften vidare") kan också användas på ett konstigt uppdrag från ett samtal: man styr det vidare till någon annan. **Men då kan man inte rapportera.**
+- Tolkning, **inte bekräftad**: den som passar vidare kan inte rapportera uppdraget (varken sig själv eller den som tar över), så man kan inte både skjuta över det och sedan fånga mottagaren för att få summan.
+- Att avgöra: om "kan inte rapportera" gäller bara det uppdraget eller resten av omgången, om mottagaren får veta att uppdraget passats vidare och av vem, om mottagaren kan avstå, om summan följer med mottagaren, och vad det kostar. Samma öppna frågor som för fördelen att passa vidare.
+- Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Beslut: den utpekade kan pekas ut och passa vidare, om hen har fördelen att passa vidare (ägaren)
+Ägarens svar på frågan om den som absolut inte vill uppträda: **man ska kunna pekas ut och passa vidare, om man har en sådan fördel att passa vidare.** Hen går alltså inte fri från utpekande, men kan använda fördelen att passa vidare.
+- Gäller **både i spelomgången** (minispelet, till exempel charaden) **och för uppdrag som kommer** (de konstiga uppdragen via samtal).
+- Uppdragen kommer **via telefon**, från bybor (samtal på mobilen, enligt beslutet om bybosamtal).
+- Det avgör den tidigare öppna frågan i posterna "vad svaren ska användas till" och "Fördel: passa uppgiften vidare": skyddet mot det man absolut inte vill gäller **inte** som ett förbud mot att peka ut. Utan fördelen att passa vidare gäller att den utpekade måste göra det (eller köpa sig fri, 200 %).
+- Fortfarande öppet: vem uppgiften passas till, vad det kostar, om mottagaren kan avstå, och om man kan äga fördelen från start eller måste köpa den.
+- Det konstiga uppdraget är fortfarande förslag (#155); detta beslut gäller bara att passa vidare får ske både i spelomgången och för uppdragen.
+
+## 2026-12-20 – Förslag, tillägg: ett samtal i början av varje ny miljö, olika information till alla (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren förklarade vad "via telefon från bybor" betyder: **i början av varje ny miljö kommer ett samtal** till spelarna, och **alla får olika information**.
+- **Några får uppdrag:** att göra något **utan att det märks** (de konstiga uppdragen).
+- **Några får rykten** där man **inte vet om de är sanna eller inte** (stämmer med beslutet att bybosamtal kan vara sanna eller falska).
+- Resten av posterna gäller: uppdraget kan rapporteras, den som passar vidare kan inte rapportera (se tidigare tillägg).
+- Tolkning, **inte bekräftad**: "miljö" betyder den plats eller det minispel som byts (tio platser). Då kommer samtalen en gång per plats.
+- Att avgöra: vad "miljö" exakt är, hur många som får uppdrag respektive rykte, om alla alltid får något, om olika spelare kan få motstridiga rykten, och att samtalen aldrig är en ledtråd eller påverkar mysteriets sanning.
+- Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Förslag, tillägg: samtalet är privat på den egna mobilen, med uppläsning i örat (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren: bara spelaren själv vet vad samtalet innehåller. Det står i **den egna telefonen**, med möjlighet till **uppläsning i örat** som i ett telefonsamtal, **precis som rösten vid charader**.
+- Gäller både uppdrag och rykten. Ingen annan ser eller hör innehållet; det följer beslutet att privat data bara går till rätt spelare och att man inte visar sin skärm.
+- Att avgöra: hur det samordnas med uppläsningen vid charader (samma röst och samma sätt att lyssna), text som alternativ för den som inte vill eller kan lyssna (tillgänglighet), och att uppläsning inte hörs av andra i rummet (hörlur, lågt ljud).
+- Tolkningen av "miljö" (ett samtal per plats) är fortfarande obekräftad.
+- Fortfarande förslag. Hör till ärende #155.
+
+## 2026-12-20 – Förslag, tillägg: samtal och ledtrådar delas ut jämnt, med poäng för värdet (ägarens idé, tillhör förslaget om konstiga uppdrag)
+Ägaren: samtalen och ledtrådarna **måste delas ut jämnt (rättvist) mellan spelarna**.
+- **Bedöm hur bra en ledtråd är** och sätt ett **poängvärde** på den.
+- **Fördela ledtrådar och samtal** så att alla spelare i slutändan får **lika många poäng** av motsvarande slag.
+- Tolkning, **inte bekräftad**: poängen är ett internt värde för att jämna ut, inte tomtepengar eller en synlig poäng för spelaren. Rykten, uppdrag och riktiga ledtrådar kan vägas var för sig.
+- Att avgöra: vem eller vad som sätter poängen (mysteriets skapare och validatorn, eller en regel i motorn), vad ett poängvärde mäter (hur mycket ledtråden avslöjar), hur det jämnas ut när spelarantalet eller antalet ledtrådar inte går jämnt upp (2–30 spelare), om falska rykten ska ha poäng, hur det hänger ihop med beslutet att alla ska kunna lösa mysteriet och att ingen lösning eller hemlighet exponeras, och att jämn fördelning inte avslöjar något om sanningen.
+- Fortfarande förslag. Hör till ärende #155 (och rör mysteriets ledtrådar i `MYSTERY_VALIDATOR_SPEC.md`).
+
+## 2026-12-20 – Bekräftat av ägaren: ledtrådspoängen är ett internt värde som spelarna aldrig ser
+Ägaren bekräftade tolkningen i posten "samtal och ledtrådar delas ut jämnt": poängen är **bara internt**, **spelarna ser den aldrig**. Syftet är att spelarna får **liknande förutsättningar att lista ut sanningen i mysteriet**.
+- Det är alltså inte tomtepengar och inte en synlig poäng.
+- Ersätter "inte bekräftad" i den tolkningen. Själva mekaniken (vem som sätter poängen, utjämning vid 2–30 spelare, poäng för falska rykten) är fortfarande öppen och hör till förslaget i #155.
