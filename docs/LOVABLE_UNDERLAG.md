@@ -19,7 +19,7 @@ Sammanställt 2026-12-20 ur `GAME_SPEC.md`, `docs/DECISIONS.md`, `docs/design/DE
 
 ## 1. Vad spelet är
 
-Ett **kontofritt, socialt julmysterium i webbläsaren**. En **gemensam TV** visar berättelse och gemensamma moment. Varje spelare har en **privat mobil** (eller surfplatta). Mys, humor, glädje och detektivkänsla. **2–30 spelare**, **30 färdiga spelarnissar**. Gratis drift, inga AI-anrop under spelet. Svenska. Tre jargonglägen: barnvänligt, traditionellt, busigt. Det finns också barnläge och vuxenläge för föremål och motiv (se avsnitt 5).
+Ett **kontofritt, socialt julmysterium i webbläsaren**. En **gemensam TV** visar berättelse och gemensamma moment. Varje spelare har en **privat mobil** (eller surfplatta). Mys, humor, glädje och detektivkänsla. **2–30 spelare**, **30 färdiga spelarnissar**. Gratis drift, inga AI-anrop under spelet. Svenska. Tre jargonglägen: barnvänligt, traditionellt, busigt. Det finns också barnläge och vuxenläge för föremål och motiv (se avsnitt 3).
 
 Ägarens mål: tecknad, verklighetstrogen, mysig julstil. Skärmen ska vara **minimalistisk**: stora fina ytor för spelet, få knappar, lite text. Hellre symboler än ord.
 
@@ -63,7 +63,7 @@ Regler som gäller hela vägen:
 
 - **Gissningar är gratis.** Spelaren har två försök: **ett efter sjätte minispelet** och **det sista i finalen** (förseglat, hemligt, samtidigt).
 - Tidig gissning: rätt avslutar spelet direkt med vinst. Fel visar bara **hur många delar som var rätt**, aldrig vilka eller kombinationen.
-- Efter en fel tidig gissning har spelaren bara finalgissningen kvar. Man kan fortsätta spela minispel och tjäna tomtepengar, men inte vinna efter två fel.
+- Efter en fel tidig gissning har spelaren bara finalgissningen kvar. Man kan fortsätta spela minispel och tjäna tomtepengar.
 - Finalen: ingen återkoppling före avgörandet. **Högst en vinnare**: korrekt lösning, vid flera korrekta högst saldo av tomtepengar, vid lika saldo ett kort utslagsminispel (upprepas till en ensam vinnare). Ingen korrekt lösning betyder ingen vinnare.
 - Poängställningen räknas i tomtepengar men avgör inte ensam vem som vinner.
 
@@ -172,7 +172,7 @@ Separata flikar/vyer:
 - Egen nisse visas stor. Saldo som 🪙 + siffra, aldrig ordet "tomtepengar".
 - **Tyst mobil medan TV:n berättar:** när TV:n går igenom regler eller berättaren talar är mobilen så tom som möjligt, inga knappar, bara löpande **transkription** av det TV:n säger. Samma under pågående minispel (gissning är då stängd). Kvar: små symbolknappar för Pausa och Lämna (Lämna med kontrollfråga). Under minispel finns bara Lämna.
 - **Mobilvyer i referensen (bild inte sparad, innehåller foto):** kameravy med ram och *Ta foto* (ansiktet blir en nisse), ett val med tre stora gröna knappar med ikon under en pergamentfråga, och nissevyn "Du är Tindra" med roll och *Jag är redo*.
-- Mobilen vibrerar/ljuder vid "Redo" och använder skärmlås (Wake Lock) så att den inte slocknar.
+- Mobilen vibrerar eller ljuder vid "Redo".
 
 ### Nissarna
 30 färdiga, unisex, tecknade barnnissar (inga skägg på nya), korta rundade sagoproportioner med stora huvuden, samma ansiktsplacering, framifrån, neutral pose. Spetsig luva med pälskant överst, spetsiga öron, halsduk/krage, kappa vars mönster matchar luvan. Varje nisse har ett **avlångt hål för ansiktet** där spelarens foto syns genom hålet. Två vyer: hela nissen (`full`, till exempel lobbyn) och från axlarna upp (`face`, spelarlistor). Interna namn visas inte som spelarnamn (exempel: Kanel, Gran, Knäck, Snö, Lingon, Peppar, Stjärna, Frost, Mistel, Kotte).
