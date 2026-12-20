@@ -70,23 +70,25 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Plats | Del | Innehåll |
 |---|---|---|
 | Uppe till vänster | Rundmärke | ”Runda 3 av 5” (liten röd skylt) |
-| Uppe i mitten | Titelskylt | Spelets eller minispelets namn, med en rad instruktion på pergament |
+| I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
-| Höger | Spelarpanel | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar |
+| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). |
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
-Ram: tecknat trä med guldkant, snö på kanterna, lyktor i hörnen, pergamentskyltar för text, runda guldramar runt nissarna.
+Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
 
 ### Ramens placering (TV)
 Uppe till vänster: rundmärket. Uppe i mitten: spelarna (porträtt, namn, anslutningsprick, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. Längst ner i mitten i lobbyn: QR-kod med rumsnummer och webbadress under. Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
 
 ## Mobil
-Samma stil, men ingen fast spelarpanel. Titelskylt uppe, bakåtpil uppe till vänster, stora gröna knappar med ikon, en tydlig huvudknapp längst ned (till exempel ”Jag är redo”). Egen nisse visas stor. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
+Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i guld, med kort text (till exempel ”Klar” eller ”Nästa”). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
 
 ## Symboler (förslag)
 ▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
-Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns.
+Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns (#82).
+
+**Undantag (beslut 2026-12-20):** tills ritade ikoner finns används Unicode-emoji som tillfälliga symboler. Det räknas inte som avvikelse från stilen. Emoji ser olika ut på olika telefoner, så de ska bytas mot ritade ikoner.
 
 ## Figurer
 - **Nissarna**: 30 figurer enligt `docs/design/CHARACTERS.md`, i runda guldramar.

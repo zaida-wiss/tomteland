@@ -941,3 +941,17 @@ Detta fastställer det som "Reviderad gissningskostnad" (2026-12-18) lämnade ö
 - **Utslagsminispel:** vid lika högsta saldo bland spelare med helt rätt slutgissning slumpas ett av de befintliga minispelen. Bara de lika spelarna deltar. Blir det oavgjort igen slumpas ett nytt minispel tills en spelare vinner. Inget nytt minispel byggs för detta.
 - **TV:n i finalen:** efter den förseglade inlämningen visas i ordning: vinnaren, lösningen (skyldig, föremål, plats, motiv), hur ledtrådarna hänger ihop, och sist alla spelarprofiler.
 - **Mobilens gissningsvy:** fyra val på en skärm (skyldig, föremål, plats, motiv) och sedan en bekräftelseruta, till exempel "Gissa för 20 tomtepengar? Du har X försök kvar". I finalen står "Gratis, förseglad".
+
+## 2026-12-20 – Utseendet: stil, material, placering, knappar och ikoner (godkänt av ägaren, ärende #133)
+Åtta frågor ur grillningen av utseendet, alla godkända med rekommenderat svar.
+1. **Stil:** tecknad verklighetstrogen stil gäller. 3D-sagostilen (2026-12-16) och "sagolika 3D-illustrationer" för ikoner gäller inte längre.
+2. **Material:** alla paneler och skyltar på TV och mobil är frostat glas. Pergament och trä finns kvar som färger i illustrationer men inte som panelmaterial. Ärende #83 byter rubrik till "frostade skyltar".
+3. **Berättaren** sitter nere till vänster (koden och designspecen stämmer; noteringen "nere till höger" i beslutet 2026-12-19 om ramen var fel).
+4. **Två spelarlistor på TV:n:** en kompakt lista uppe i mitten som alltid syns, och en stor spelarpanel som bara visas i lobbyn och mellan minispel.
+5. **Mobilens huvudknapp** är guld. Grönt betyder bara klar eller ansluten (✓), rött betyder varning eller att lämna. "Stora gröna knappar" i designspecen gäller inte längre.
+6. **Mobilen har en huvudknapp** med kort text (Klar eller Nästa). Pausa, Lämna, Spelbok och Gissa blir diskreta symbolknappar med tillgängligt namn. Bakåtpil stryks tills navigeringen är beslutad. Att bygga om mobilen så är ännu inte gjort.
+7. **Tomtepengar** visas som mynt med siffra, aldrig som ordet i synlig text. Mobilens saldo följer inte det i dag (ärende #134).
+8. **Emoji** får användas som tillfälliga symboler tills ritade ikoner finns (#82). Det räknas inte som avvikelse från stilen.
+
+Rättat i samma ändring: `docs/design/DESIGN_SYSTEM.md` (ramens material, spelarlistans plats, mobildelen, emoji-undantaget), `docs/design/CHARACTERS.md` och `GAME_SPEC.md` (stil), och `GLOSSARY.md` (fyra nya begrepp).
+Inte avgjort här: titelskyltens plats på TV:n, nissarnas antal och kön (32, 30 eller 60 i olika dokument), typsnitt och TV:ns textstorlekar.
