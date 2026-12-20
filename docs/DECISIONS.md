@@ -1139,3 +1139,6 @@ En spelare som inte är med i ett minispel och inte är tillgänglig bidrar inte
 - På TV:n syns det **vem som valt vad**: varje spelares nisse står i rutan för det alternativ hen valt. Det ersätter att ingen fick veta vem som svarat vad. Procenten per alternativ kan visas ihop med nissarna.
 - Svaren styr fortfarande rollerna före slumpen, enligt posten ovan. Eftersom svaren nu är synliga för alla gäller det för just detta test och ändrar inte att de privata quizsvaren om mysteriet är privata.
 - Öppet: när det avslöjas (förslag: alla nissar placeras samtidigt när alla har svarat, så ingen kopierar någon annan), och om en spelare kan välja ett svar som betyder "hellre inte" utan att det syns som ovilja.
+
+## 2026-12-20 – När ingen i laget är okej med en uppgift (godkänt av ägaren, avgör fråga 22)
+Är ingen i laget okej med en uppgift tar den som minst motsätter sig den. Motsätter sig alla lika mycket, och helt, slumpar spelet bland dem. Öppna punkter från posten ovan om hur "mer okej" avgörs av svaren kvarstår.
