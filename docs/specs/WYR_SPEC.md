@@ -12,18 +12,20 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
 6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
-7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. En symbol per svar.
+7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
-9. **Fyra varianter per frågetyp**, en slumpas fram. Varje frågetyp mäter en viss sak.
+9. **Frågebank om 32 frågor:** åtta frågetyper (grupper) med **fyra varianter** var; **en variant per grupp dras** per spel, alltså åtta frågor. Varje frågetyp mäter en viss sak. (Ersätter 10 grupper och 40 frågor i frågebanksförslaget, som gällde en fråga per plats.)
 10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
 11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
+12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Symbolerna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Byggt (PR #157)
 Åtta tillfälliga frågor med fem svar; val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
 
 ## Inte byggt
-- Riktiga Big Five-frågor och deras formuleringar (förslag i frågebanken; fyra varianter per fråga).
+- Riktiga Big Five-frågor och deras formuleringar: 32 frågor (åtta grupper × fyra varianter), åtta dras per spel (förslag i frågebanken). Dragningen av en variant per grupp är inte byggd; koden har åtta fasta frågor.
+- Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
 - Utplacering av nissar i sjätte rutan (dra och släpp?).
@@ -39,10 +41,11 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - Hur svaren tolkas som Big Five (frågorna är egna och inte validerade; forced choice ger relativa poäng).
 
 ## Förslag till vertikala ärenden (ej skapade)
-1. Riktiga Big Five-frågor: åtta frågetyper, fyra varianter, fem svar, texter om ungefär en mening per svar, begripliga för barn. Blockeras inte.
-2. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
-3. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
-4. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
-5. Misstankefrågor på senare platser. Blockeras av grillning.
-6. Telefonsamtal per plats. Blockeras av grillning.
-7. Tomtepengar och köp efter WYR (hör ihop med beslutet om 50 tomtepengar).
+1. Riktiga Big Five-frågor: 32 frågor (åtta frågetyper, fyra varianter), fem svar, texter om ungefär en mening per svar, begripliga för barn. Blockeras inte. Dragning av en variant per grupp hör hit.
+2. Symboler som bildstöd för varje svar, valda i designarbetet. Blockeras av #1:s texter.
+3. Uppläsning av frågan och alternativen med markering, vänster–höger–neråt. Blockeras av valet klipp eller syntes.
+4. Lagbygge från poängen. Blockeras av bekräftelse av regeln och av #1.
+5. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
+6. Misstankefrågor på senare platser. Blockeras av grillning.
+7. Telefonsamtal per plats. Blockeras av grillning.
+8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 50 tomtepengar).
