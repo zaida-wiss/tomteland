@@ -1415,3 +1415,10 @@ Den gemensamma motivlistan för barn och vuxna är: **girighet** (vill ha mer), 
 - Ilska: man gör något i stundens hetta.
 - Risk: **hämnd och ilska** kan ligga nära varandra (båda handlar om att slå tillbaka). Definiera hämnd som något planerat och ilska som något impulsivt.
 - Öppet: definitioner som skiljer hämnd från ilska och rädsla för att åka dit från skam, barn- och vuxentolkning, och egenskaper per motiv (40–60 %).
+
+## 2026-12-20 – Misstag ersätter ilska i motivlistan (godkänt av ägaren, preciserar posten ovan)
+Ilska tas bort och **misstag** läggs till, så att alla sex motiv är olika. Hämnd behålls (klassiskt brottsmotiv). Motivlistan är därmed: **girighet, hämnd, rädsla för att åka dit, avund, skam och misstag**. Samma lista i barnläge, vuxenläge och alla mysterier.
+- Misstag är det enda motivet utan avsikt, vilket gör det tydligt skilt från de andra. Det är inte en känsla, så det avviker medvetet från regeln att varje motiv är en tydlig känsla.
+- Rädsla för att åka dit handlar om straffet efteråt; skam handlar om hur man ser på sig själv inför andra (ägaren): de är olika och står kvar båda.
+- Tolkning: ägaren svarade "Bra." och "Mm." på förslaget att ta bort ilska. Säg till om det i stället var hämnd som skulle bort.
+- Öppet: barn- och vuxentolkning av varje motiv, och egenskaper per motiv enligt 40–60 %-regeln.
