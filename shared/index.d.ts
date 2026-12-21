@@ -79,13 +79,14 @@ export interface ElfProfile {
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
-  lifetime: (remaining: number) => void
+  lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
   joined: (id: string) => void
   private: (value: string) => void
   state: (state: { players: number, rings: number }) => void
   game: (game: GameView) => void
+  missingRoom: (id: string) => void
   rejected: () => void
   ended: () => void
 }

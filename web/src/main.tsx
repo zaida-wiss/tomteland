@@ -3,8 +3,7 @@ import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
-import { spelbok } from './spelbok'
-import { misstankar } from './misstankar'
+import { device, remember, forget, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
@@ -27,37 +26,14 @@ const tv = location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId
 const home = location.pathname === '/' && !tv
 const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
-const storageKey = tv ? 'tomteland:tv:' + hostId : 'tomteland:mobile'
-
-function deviceToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-    if (saved?.until > Date.now() && /^[a-f0-9]{36}$/.test(saved.token)) return String(saved.token)
-    localStorage.removeItem(storageKey)
-  } catch {
-    // A tab can still play with storage disabled.
-  }
-  return randomId()
-}
+const host = tv ? hostId : null
 
 function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(18))
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
 }
 
-function prepareCatalogue() {
-  try {
-    for (const key of Object.keys(localStorage)) {
-      if (!key.startsWith('tomteland:tv:')) continue
-      const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
-      if (!(saved?.until > Date.now())) localStorage.removeItem(key)
-    }
-  } catch {
-    // A new game is still available without storage.
-  }
-}
-
-if (home) prepareCatalogue()
+const expiredOnLoad = sweep().has(sessionKey(host, currentRoom()))
 
 function latestGame() {
   try {
@@ -158,7 +134,6 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
       </>
     )
   }
-  if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
   const playing = game.minigame && !game.minigame.finished
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
@@ -217,8 +192,6 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
       {me && (
         <button className="leave" onClick={() => {
           if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
-            const room = currentRoom()
-            if (room) { spelbok(localStorage, room).rensa(); misstankar(localStorage, room).rensa() }
             send('leave')
           }
         }}>Lämna spelet</button>
@@ -227,20 +200,8 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
   )
 }
 
-const token = deviceToken()
-if (manual) rememberDevice(60000)
+let token = device(host) ?? randomId()
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
-
-function rememberDevice(remaining: number) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-    const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
-    localStorage.setItem(storageKey, JSON.stringify({ token, until }))
-    if (tv && hostId) localStorage.setItem('tomteland:latest', hostId)
-  } catch {
-    // Keep the in-memory token for automatic network reconnection.
-  }
-}
 
 function App() {
   const [entering, setEntering] = useState(manual)
@@ -253,7 +214,7 @@ function App() {
   const [game, setGame] = useState<GameView>()
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
-  const [ended, setEnded] = useState(false)
+  const [ended, setEnded] = useState<'left' | 'ended'>()
   const [introProgress, setIntroProgress] = useState(0)
   const [castStage, setCastStage] = useState(false)
   const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
@@ -270,11 +231,48 @@ function App() {
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
+    let closed = false
+    const activeKey = () => sessionKey(host, currentRoom())
+    let until = savedSession(activeKey())?.until
+    let timeout: number | undefined
+    const finish = (reason: 'left' | 'ended' = 'ended') => {
+      if (closed) return
+      closed = true
+      window.clearTimeout(timeout)
+      forget(sessionKey(host, currentRoom()))
+      socket.disconnect()
+      setEnded(reason)
+      setState(undefined)
+      setGame(undefined)
+      setProfiles([])
+      setPeers([])
+      setInvite('')
+      setNumber('')
+      setPersonal('')
+    }
+    function check() {
+      if (closed) return
+      window.clearTimeout(timeout)
+      const expired = sweep()
+      const key = activeKey()
+      const active = tv || currentRoom()
+      if (active) until = savedSession(key)?.until ?? until
+      if (active && (expired.has(key) || (until !== undefined && until <= Date.now()))) return finish()
+      timeout = window.setTimeout(check, Math.min(60000, active && until ? until - Date.now() : 60000))
+    }
+    const sync = (event: StorageEvent) => {
+      if (event.newValue === null && (tv || currentRoom()) && event.key === sessionKey(host, currentRoom())) finish()
+    }
+    window.addEventListener('storage', sync)
     const reportVisibility = () => {
       if (socket.connected) socket.emit('visibility', document.hidden)
     }
     document.addEventListener('visibilitychange', reportVisibility)
+    document.addEventListener('visibilitychange', check)
+    window.addEventListener('pageshow', check)
     socket.on('connect', () => {
+      check()
+      if (closed) return
       reportVisibility()
       setRejected(false)
       setReplaced(false)
@@ -293,11 +291,17 @@ function App() {
     socket.on('roster', setProfiles)
     socket.on('peers', setPeers)
     socket.on('private', setPersonal)
-    socket.on('lifetime', rememberDevice)
+    socket.on('lifetime', (remaining, room) => {
+      if (closed) return
+      until = Date.now() + remaining
+      remember(host, token, until, room)
+      check()
+    })
     socket.on('state', setState)
-    socket.on('game', setGame)
+    socket.on('game', view => { if (view.me?.left) finish('left'); else if (!closed) setGame(view) })
+    socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
     socket.on('rejected', () => setRejected(true))
-    socket.on('ended', () => { setEnded(true); setGame(undefined); setProfiles([]); setPeers([]) })
+    socket.on('ended', finish)
     socket.on('disconnect', reason => {
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
@@ -307,8 +311,13 @@ function App() {
       setPeers([])
       setPersonal('')
     })
-    socket.connect()
+    if (expiredOnLoad && (tv || currentRoom())) finish()
+    else socket.connect()
     return () => {
+      window.clearTimeout(timeout)
+      document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('pageshow', check)
+      window.removeEventListener('storage', sync)
       document.removeEventListener('visibilitychange', reportVisibility)
       socket.removeAllListeners()
       socket.disconnect()
@@ -334,16 +343,23 @@ function App() {
         {home && entering && <Catalogue />}
         {ended ? (
           <div role="status">
-            <p>Spelet är slut. Tack för att ni spelade!</p>
+            <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
             {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} />}
-            {tv && <button onClick={() => location.assign('/')}>Nytt spel</button>}
+            <button onClick={() => location.assign('/')}>Nytt spel</button>
           </div>
         ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
         ) : entering ? (
           <form onSubmit={event => {
             event.preventDefault()
-            rememberDevice(60000)
+            const existing = device(null)
+            if (existing && existing !== token) {
+              token = existing
+              socket.disconnect()
+              socket.auth = { token }
+              socket.connect()
+            }
+            remember(null, token, Date.now() + 60000)
             setRejected(false)
             socket.emit('joinCode', number.trim().toUpperCase())
           }}>
