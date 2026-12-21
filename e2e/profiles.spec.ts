@@ -22,7 +22,10 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
     await expect(mine.getByRole('img', { name: / med / })).toHaveCount(1)
     await expect(panel.getByRole('img', { name: / med / })).toHaveCount(seat)
     await expect(panel.getByText(name, { exact: true })).toBeVisible()
-    await expect(mine.getByText('0 tomtepengar')).toBeVisible()
+    // #134 – beloppet syns som mynt och siffra, skärmläsaren får hela namnet.
+    await expect(mine.getByRole('img', { name: '0 tomtepengar', exact: true })).toBeVisible()
+    await expect(mine.getByText('0', { exact: true })).toBeVisible()
+    expect(await mine.innerText()).not.toMatch(/tomtepeng/i)
     expect(await phone.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
   }
   await phones[0].getByRole('button', { name: 'Prova exempelbild' }).click()
