@@ -7,6 +7,8 @@ function firstRound(players: string[]) {
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
+  // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -29,7 +31,7 @@ it('TV:n kan börja om spelet och hamnar i lobbyn utan poäng eller minispel', (
   const game = firstRound(online)
   const context = { now: 5000, online }
   const restarted = play(game, { type: 'host', action: 'restart' }, context)!
-  expect(restarted).toEqual(newGame())
+  expect(view(restarted)).toEqual(view(newGame()))
   expect(view(restarted).phase).toBe('lobby')
   expect(play(newGame(), { type: 'host', action: 'restart' }, context)).toBeUndefined()
 })
@@ -59,4 +61,43 @@ it('TV:n kan ta bort en spelare så att spelet går vidare utan hens poäng', ()
     expect(play(game, { type: 'host', action: 'remove', seat }, context)).toBeUndefined()
   }
   expect(play(removed, { type: 'host', action: 'remove', seat: 2 }, context)).toBeUndefined()
+})
+
+it('TV:n går vidare från introt när alven pratat klart, utan att spelarna trycker Klar', () => {
+  const players = ['a', 'b']
+  const context = { now: 1000, online: players }
+  const intro = play(newGame(), { type: 'start', players })!
+  const wyr = play(intro, { type: 'host', action: 'introdone' }, context)!
+  // Efter introt spelas Would you rather, som TV:n kan hoppa över.
+  expect(view(wyr).phase).toBe('intro')
+  expect(view(wyr).wyr).toBeDefined()
+  const next = play(wyr, { type: 'host', action: 'skip' }, context)!
+  expect(view(next).phase).toBe('round-1')
+  expect(view(next, 'a').preparation).toBeDefined()
+  // Gäller bara i introt, och inte när spelet är pausat.
+  expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+  expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+  expect(play(newGame(), { type: 'host', action: 'introdone' }, context)).toBeUndefined()
+})
+
+it('återansluter till en pågående fråga från före frågebanken', () => {
+  const players = ['a', 'b']
+  const intro = play(newGame(), { type: 'start', players })!
+  const game = play(intro, { type: 'host', action: 'introdone' }, { now: 1, online: players })!
+  const saved = JSON.parse(JSON.stringify(game))
+  delete saved.wyr.questionIds
+  expect(view(saved).wyr?.text).toBe('Vad gör du helst en snöig julkväll?')
+  expect(view(saved).wyr?.total).toBe(8)
+})
+
+it('väljer nya varianter när TV:n startar om i samma rum', () => {
+  const players = ['a', 'b']
+  const context = { now: 1, online: players }
+  function begin(lobby: ReturnType<typeof newGame>) {
+    const intro = play(lobby, { type: 'start', players })!
+    return play(intro, { type: 'host', action: 'introdone' }, context)!
+  }
+  const game = begin(newGame())
+  const again = begin(play(game, { type: 'host', action: 'restart' }, context)!)
+  for (const id of game.wyr!.questionIds!) expect(again.wyr!.questionIds).not.toContain(id)
 })

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // #14 – hela sällskapet ser kallelsen och majoriteten måste välja att gå vidare.
 test('två redo av tre behöver två aktiva röster för att starta ändå', async ({ browser, page: tv }) => {
@@ -13,8 +14,7 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
-  await phones[0].getByRole('button', { name: 'Nästa' }).click()
+  await skipIntro(tv)
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByText(/^Väntar på .+nisse$/i)).toBeVisible()

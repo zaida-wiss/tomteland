@@ -26,11 +26,35 @@ export interface MinigameView {
 export interface GameView {
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
+  /** Samma text som berättaren säger, så att TV:n kan skriva ut den medan klippet spelas. */
+  narrationText?: string
   names?: string[]
+  /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
+  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
+  wyr?: {
+    question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
+    /** Platser som redan har svarat (före avslöjandet) eller är klara för nästa fråga (efter). Aldrig vad någon valde. */
+    answered: number[]
+    me?: { buddy: number, answered: boolean }
+    /** Först vid avslöjandet: plats till vald svarsruta (0–3). */
+    positions?: Record<number, number>
+    hits?: { guesser: number, buddy: number }[]
+  }
+  /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
+  guess?: {
+    cost: number, canGuess: boolean, attemptsLeft: number
+    /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
+    options: { culprit: number[], item: string[], place: string[], motive: string[] }
+  }
+  /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
+  guessResults?: { seat: number, correct: number }[]
+  /** Platsnumret för den som vann genom en helt rätt tidig gissning. Finns först när spelet har avslutats. */
+  winner?: number
   phase: Phase
   paused: boolean
   players: number
@@ -55,13 +79,14 @@ export interface ElfProfile {
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
-  lifetime: (remaining: number) => void
+  lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
   joined: (id: string) => void
   private: (value: string) => void
   state: (state: { players: number, rings: number }) => void
   game: (game: GameView) => void
+  missingRoom: (id: string) => void
   rejected: () => void
   ended: () => void
 }
@@ -71,6 +96,8 @@ export interface ClientEvents {
   award: (phase: Phase, winner: number) => void
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
+  /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
+  guess: (seat: number, item: string, place: string, motive: string) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   photo: (value: string | null) => void
@@ -81,11 +108,14 @@ export interface ClientEvents {
   start: (tone?: Tone) => void
   override: (phase: Phase) => void
   ready: (phase: Phase) => void
+  /** Would you rather: eget val och gissning om kompisens val (0–3). */
+  wyr: (pick: number, guess: number) => void
+  wyrnext: () => void
   done: () => void
   next: () => void
   pause: () => void
   resume: () => void
   leave: () => void
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove', seat?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
   end: () => void
 }

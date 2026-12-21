@@ -70,23 +70,39 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Plats | Del | Innehåll |
 |---|---|---|
 | Uppe till vänster | Rundmärke | ”Runda 3 av 5” (liten röd skylt) |
-| Uppe i mitten | Titelskylt | Spelets eller minispelets namn, med en rad instruktion på pergament |
+| I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
-| Höger | Spelarpanel | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar |
+| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 anslutningsprick före namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
-Ram: tecknat trä med guldkant, snö på kanterna, lyktor i hörnen, pergamentskyltar för text, runda guldramar runt nissarna.
+Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
 
 ### Ramens placering (TV)
 Uppe till vänster: rundmärket. Uppe i mitten: spelarna (porträtt, namn, anslutningsprick, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. Längst ner i mitten i lobbyn: QR-kod med rumsnummer och webbadress under. Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
 
 ## Mobil
-Samma stil, men ingen fast spelarpanel. Titelskylt uppe, bakåtpil uppe till vänster, stora gröna knappar med ikon, en tydlig huvudknapp längst ned (till exempel ”Jag är redo”). Egen nisse visas stor. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
+Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i guld, med kort text (till exempel ”Klar” eller ”Nästa”). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
+
+### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
+När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
+
+## Fingerstyrning utan reglage (beslut 2026-12-20, ägaren)
+Allt som går att styra med fingrar på skärmen styrs med gester direkt på skärmen, inte med reglage, skjutreglage eller plus/minus-knappar.
+- **Zooma** med två fingrar (nyp/spreta), till exempel kartor, relationskarta och bevisbilder.
+- **Vrida** med två fingrar.
+- **Flytta** med ett finger.
+- **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
+- **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
+- Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
+- **En gest är aldrig enda sättet.** Samma sak ska gå med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements). Misstankeskalan kan till exempel stegas med tryck.
+- Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
 ▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
-Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns.
+Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns (#82).
+
+**Undantag (beslut 2026-12-20):** tills ritade ikoner finns används Unicode-emoji som tillfälliga symboler. Det räknas inte som avvikelse från stilen. Emoji ser olika ut på olika telefoner, så de ska bytas mot ritade ikoner.
 
 ## Figurer
 - **Nissarna**: 30 figurer enligt `docs/design/CHARACTERS.md`, i runda guldramar.
@@ -101,3 +117,25 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 
 ## Genomförande
 Delas upp i små ärenden, se ärende #49.
+
+## Frostat glas (beslut 2026-12-19)
+Paneler är frostat glas: `rgba(13, 32, 62, .28–.46)`, `backdrop-filter: blur(14–18px)`, tunn ljus kant (`#ffffff38`), ingen tjock ram. Text är ljus (`#fff7db`), rubriker guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
+
+
+## Visuell referens för Tomteland
+https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mässig referens. Eftersträva samma minimalistiska julstil, färgpalett, typografi, komponentuttryck, TV-layout, responsiva mobilflöden och konsekventa övergångar. GAME_SPEC.md styr funktionalitet och godkända tillgänglighetskrav; referenslösningar anpassas vid konflikt. Referensrepot är endast läsreferens och får inte ändras. Tickets för UI ska ange relevanta referensvyer och verifiera TV och mobil.
+
+
+## Svarsbilder i Would you rather
+
+Leonardo.ai har använts med Dynamic och Creative. Creative kan ha bidragit till ett mer sagolikt uttryck. Använd alltid den gemensamma stilprompten tillsammans med motivet oavsett läge. Utgå från DESIGN_SYSTEM.md, BAKGRUNDER.md och NISSE_BILDKRAV.md. Svarsbilder är färdiga scener med tecknade ansikten. Hålet för spelarfoton gäller spelarpjäserna.
+
+Kvadratiskt original, målat ut till alla kanter. Håll motivet centralt så att det kan beskäras till rektangulära bildytor. Låt spelet visa svarstexten under motivet. Alla fem svar ska synas samtidigt utan vita restytor.
+
+### Gemensam stilprompt för Leonardo
+
+
+Tomteland. Cinematic, softly painted realistic Scandinavian Christmas storybook illustration. Warm golden lantern and window glow, deep night blue #142C50, pine green #234B35, Christmas red #8B1E20, warm gold #D4A64A, dark wood #59351F and cream #F3DEB3. Cozy, playful, slightly mysterious. Match the reference. For the main character use a young beardless Swedish tomte child with expressive face, pointed ears, tall red fur-trimmed hat, patterned winter coat and scarf. Scene: [motif]. Square 1:1, one clear action, strong silhouette readable at thumbnail size. Keep key details near the center, with a quiet painted lower edge for cropping. Full bleed color to every edge. No lettering, no captions, no white margins, no frame.
+
+## Fast mobilvy
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.

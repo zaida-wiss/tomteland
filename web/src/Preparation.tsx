@@ -1,20 +1,7 @@
-import { useEffect } from 'react'
 import type { GameView } from '@tomteland/shared'
-import { beep, enableBell } from './sound'
-
-export { enableBell }
-
-function callPlayers() {
-  if (navigator.vibrate?.([140, 80, 140])) return
-  beep([660, 880], 0.26)
-}
 
 export function Preparation({ game, choose }: { game: GameView, choose: (action: 'ready' | 'override') => void }) {
   const waiting = game.preparation!
-  const alertPlayer = !!game.me && !waiting.ready
-  useEffect(() => {
-    if (alertPlayer) callPlayers()
-  }, [alertPlayer, game.phase])
   return (
     <div className="gather">
       <h2>Snart minispel</h2>

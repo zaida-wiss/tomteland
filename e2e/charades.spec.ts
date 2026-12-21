@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -12,14 +13,14 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await expect(tv.getByText('Tomtebyns torg')).toBeVisible()
+  await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
+  await skipIntro(tv)
   await expect(tv.getByText(/nisse (är granne med|hjälper till hos)/i).first()).toBeVisible()
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
-  await phones[1].getByRole('button', { name: 'Nästa' }).click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
   await expect(prompt).toHaveCount(0)
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
@@ -28,10 +29,10 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   const guess = phones[0].getByRole('button', { name: /gissade rätt$/ }).first()
   const winner = (await guess.innerText()).replace(/ gissade rätt$/, '')
   await guess.click()
-  await expect(phones[0].getByText('Du valde ' + winner)).toBeVisible()
-  await expect(phones[1].getByRole('button', { name: 'Protest' })).toBeVisible()
-  await expect(phones[0].getByRole('button', { name: 'Protest' })).toHaveCount(0)
-  await expect(tv.getByRole('button', { name: 'Protest' })).toHaveCount(0)
+  for (const screen of [tv, ...phones]) await expect(screen.getByText(winner + ' gissade rätt först!')).toBeVisible()
+  await expect(phones[1].getByRole('button', { name: 'Överklaga' })).toBeVisible()
+  await expect(phones[0].getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
+  await expect(tv.getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible({ timeout: 15000 })
   }
@@ -50,11 +51,11 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
-  await phones[1].getByRole('button', { name: 'Nästa' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
-  await phones[1].getByRole('button', { name: 'Protest' }).click()
+  await phones[1].getByRole('button', { name: 'Överklaga' }).click()
   await expect(phones[2].getByText('Stämmer valet?')).toBeVisible()
   await expect(phones[1].getByText('Stämmer valet?')).toHaveCount(0)
   await expect(phones[0].getByText(/röstar om/)).toBeVisible()

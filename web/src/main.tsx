@@ -1,16 +1,23 @@
 import { Preparation } from './Preparation'
-import { Narrator } from './Narrator'
+import { Narrator, Transcript } from './Narrator'
+import { Spelbok } from './Spelbok'
+import { WyrMobile, WyrTv } from './Wyr'
+import { Gissning, GissningsResultat, Vinnare } from './Gissning'
+import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
+import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
 import { alvFor } from './alvar'
+import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, ElfProfile, GameView, Phase, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
+import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
@@ -20,37 +27,14 @@ const tv = location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId
 const home = location.pathname === '/' && !tv
 const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
-const storageKey = tv ? 'tomteland:tv:' + hostId : 'tomteland:mobile'
-
-function deviceToken() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-    if (saved?.until > Date.now() && /^[a-f0-9]{36}$/.test(saved.token)) return String(saved.token)
-    localStorage.removeItem(storageKey)
-  } catch {
-    // A tab can still play with storage disabled.
-  }
-  return randomId()
-}
+const host = tv ? hostId : null
 
 function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(18))
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
 }
 
-function prepareCatalogue() {
-  try {
-    for (const key of Object.keys(localStorage)) {
-      if (!key.startsWith('tomteland:tv:')) continue
-      const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
-      if (!(saved?.until > Date.now())) localStorage.removeItem(key)
-    }
-  } catch {
-    // A new game is still available without storage.
-  }
-}
-
-if (home) prepareCatalogue()
+const expiredOnLoad = sweep().has(sessionKey(host, currentRoom()))
 
 function latestGame() {
   try {
@@ -109,6 +93,12 @@ function HostBar({ game }: { game: GameView }) {
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
+      {game.phase === 'intro' && !game.paused && !game.wyr && (
+        <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
+      )}
+      {game.wyr && !game.paused && (
+        <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather">⏭</button>
+      )}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
       )}
@@ -133,37 +123,41 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, profiles }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[] }) {
+function Game({ game, players, mySeat, profiles, introProgress, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number, castStage: boolean, introDone: () => void }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
       <HostControls players={players} />
     ) : (
       <>
-        <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
-        <p>Tips: Under spelet kan du trycka på 🔊 för att få texten uppläst. Ställ in telefonen så att ljudet inte kommer ur högtalaren, till exempel med hörlurar, så att ingen annan hör ditt uppdrag.</p>
+        <p>Vänta på spelstart på TV:n.</p>
+        <p>Se till att bara du ser skärmen när du öppnar ett hemligt uppdrag.</p>
       </>
     )
   }
-  if (me?.left) return <p role="status">Du har lämnat spelet. Din nisse finns kvar i berättelsen.</p>
   const playing = game.minigame && !game.minigame.finished
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.story && !game.paused && !playing && (
+      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && !game.wyr && (
+        <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
+      )}
+      {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
+        <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
+      )}
+      {game.story && game.phase !== 'intro' && !game.paused && !playing && (
         <div className="story">
-          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : (
-            <>
-              <h3>Tomtebyns torg</h3>
-              {game.phase === 'intro' && <p>Det doftar kanel från bageriet. På torget hänger nissarna upp den sista ljusslingan. Nu är det dags för julens första lek!</p>}
-              {game.story.relations.map(line => <p key={line}>{line}</p>)}
-            </>
-          )}
+          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
       )}
-      {me && game.phase === 'intro' && <p>Läs berättelsen på TV:n. Tryck på Klar när du är färdig.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p>Titta på TV:n. Alven berättar.</p>}
+      {game.wyr && !game.paused && (tv
+        ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
+        : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
+            send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
+            next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -175,43 +169,40 @@ function Game({ game, players, profiles }: { game: GameView, players: number, pr
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.minigame && <Charades round={game.minigame} names={game.names} profiles={profiles}
+          {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && me && game.phase !== 'final' && (
+          {!playing && !game.preparation && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
-          {me && <button onClick={() => send('pause')}>Pausa</button>}
+          {game.winner && <Vinnare winner={game.winner} names={game.names} />}
+          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
+          {me && !playing && !game.preparation && game.guess && (
+            <Gissning guess={game.guess} names={game.names}
+              send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
+          )}
+          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
+          {me && !game.wyr && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
       {me && (
         <button className="leave" onClick={() => {
-          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
+          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
+            send('leave')
+          }
         }}>Lämna spelet</button>
       )}
     </div>
   )
 }
 
-const token = deviceToken()
-if (manual) rememberDevice(60000)
+let token = device(host) ?? randomId()
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
-
-function rememberDevice(remaining: number) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-    const until = Math.max(saved?.token === token ? saved.until : 0, Date.now() + remaining)
-    localStorage.setItem(storageKey, JSON.stringify({ token, until }))
-    if (tv && hostId) localStorage.setItem('tomteland:latest', hostId)
-  } catch {
-    // Keep the in-memory token for automatic network reconnection.
-  }
-}
 
 function App() {
   const [entering, setEntering] = useState(manual)
@@ -224,7 +215,12 @@ function App() {
   const [game, setGame] = useState<GameView>()
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
-  const [ended, setEnded] = useState(false)
+  const [ended, setEnded] = useState<'left' | 'ended'>()
+  const [introProgress, setIntroProgress] = useState(0)
+  const [castStage, setCastStage] = useState(false)
+  const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
+  // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
+  useEffect(() => { if (game?.phase !== 'intro') setCastStage(false) }, [game?.phase])
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -236,11 +232,48 @@ function App() {
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
+    let closed = false
+    const activeKey = () => sessionKey(host, currentRoom())
+    let until = savedSession(activeKey())?.until
+    let timeout: number | undefined
+    const finish = (reason: 'left' | 'ended' = 'ended') => {
+      if (closed) return
+      closed = true
+      window.clearTimeout(timeout)
+      forget(sessionKey(host, currentRoom()))
+      socket.disconnect()
+      setEnded(reason)
+      setState(undefined)
+      setGame(undefined)
+      setProfiles([])
+      setPeers([])
+      setInvite('')
+      setNumber('')
+      setPersonal('')
+    }
+    function check() {
+      if (closed) return
+      window.clearTimeout(timeout)
+      const expired = sweep()
+      const key = activeKey()
+      const active = tv || currentRoom()
+      if (active) until = savedSession(key)?.until ?? until
+      if (active && (expired.has(key) || (until !== undefined && until <= Date.now()))) return finish()
+      timeout = window.setTimeout(check, Math.min(60000, active && until ? until - Date.now() : 60000))
+    }
+    const sync = (event: StorageEvent) => {
+      if (event.newValue === null && (tv || currentRoom()) && event.key === sessionKey(host, currentRoom())) finish()
+    }
+    window.addEventListener('storage', sync)
     const reportVisibility = () => {
       if (socket.connected) socket.emit('visibility', document.hidden)
     }
     document.addEventListener('visibilitychange', reportVisibility)
+    document.addEventListener('visibilitychange', check)
+    window.addEventListener('pageshow', check)
     socket.on('connect', () => {
+      check()
+      if (closed) return
       reportVisibility()
       setRejected(false)
       setReplaced(false)
@@ -259,12 +292,30 @@ function App() {
     socket.on('roster', setProfiles)
     socket.on('peers', setPeers)
     socket.on('private', setPersonal)
-    socket.on('lifetime', rememberDevice)
+    socket.on('lifetime', (remaining, room) => {
+      if (closed) return
+      until = Date.now() + remaining
+      remember(host, token, until, room)
+      check()
+    })
     socket.on('state', setState)
-    socket.on('game', setGame)
+    let previous: GameView | undefined
+    socket.on('game', view => {
+      if (closed) return
+      if (view.me?.left) return finish('left')
+      // Bara gemensamma övergångar. Första synken efter anslutning är tyst.
+      if (!tv && previous && !document.hidden && !view.paused && (
+        (view.preparation && !previous.preparation) ||
+        (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
+      )) navigator.vibrate?.(120)
+      previous = view
+      setGame(view)
+    })
+    socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
     socket.on('rejected', () => setRejected(true))
-    socket.on('ended', () => { setEnded(true); setGame(undefined); setProfiles([]); setPeers([]) })
+    socket.on('ended', finish)
     socket.on('disconnect', reason => {
+      previous = undefined
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
       setGame(undefined)
@@ -273,8 +324,13 @@ function App() {
       setPeers([])
       setPersonal('')
     })
-    socket.connect()
+    if (expiredOnLoad && (tv || currentRoom())) finish()
+    else socket.connect()
     return () => {
+      window.clearTimeout(timeout)
+      document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('pageshow', check)
+      window.removeEventListener('storage', sync)
       document.removeEventListener('visibilitychange', reportVisibility)
       socket.removeAllListeners()
       socket.disconnect()
@@ -285,9 +341,13 @@ function App() {
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={profiles} />}
+      {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game} />}
-      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)} />}
+      {tv && !ended && <Overgang fas={game?.phase} />}
+      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
+        fallbackMs={(game.narrationText?.length ?? 80) * 65}
+        onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
+        onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -296,16 +356,23 @@ function App() {
         {home && entering && <Catalogue />}
         {ended ? (
           <div role="status">
-            <p>Spelet är slut. Tack för att ni spelade!</p>
+            <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
             {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} />}
-            {tv && <button onClick={() => location.assign('/')}>Nytt spel</button>}
+            <button onClick={() => location.assign('/')}>Nytt spel</button>
           </div>
         ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
         ) : entering ? (
           <form onSubmit={event => {
             event.preventDefault()
-            rememberDevice(60000)
+            const existing = device(null)
+            if (existing && existing !== token) {
+              token = existing
+              socket.disconnect()
+              socket.auth = { token }
+              socket.connect()
+            }
+            remember(null, token, Date.now() + 60000)
             setRejected(false)
             socket.emit('joinCode', number.trim().toUpperCase())
           }}>
@@ -344,7 +411,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

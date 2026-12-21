@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 // Fejkad Audio som skriver ner vilka klipp som spelas och låtsas spela dem, eftersom ljud inte kan höras i testet.
 const fake = () => {
@@ -40,8 +41,7 @@ test('berättaren, en alv, startar av sig själv på TV:n, byter klipp med vyn o
   await expect.poll(() => played(tv)).toContain('/audio/berattare-intro.mp3')
   await expect(elf).toHaveClass(/speaking/)
   for (const phone of phones) await expect(phone.getByRole('img', { name: 'Berättaren, en alv' })).toHaveCount(0)
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar' }).click()
-  await phones[1].getByRole('button', { name: 'Nästa' }).click()
+  await skipIntro(tv)
   await expect.poll(() => played(tv)).toContain('/audio/berattare-minispel.mp3')
   await tv.getByRole('button', { name: /Ljud på/ }).click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

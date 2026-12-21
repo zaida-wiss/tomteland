@@ -1,0 +1,88 @@
+import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
+
+// Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
+test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till servern', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  const frames: string[] = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  // Inte i introt: där tittar alla på alven.
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  await skipIntro(tv)
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByLabel('Mina anteckningar').fill('Bagaren luktade pepparkaka')
+  await phones[0].reload()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('Bagaren luktade pepparkaka')
+  // Den andra telefonen ser aldrig anteckningen, och ingen text skickades till servern.
+  await phones[1].getByRole('button', { name: /Spelbok/ }).click()
+  await expect(phones[1].getByLabel('Mina anteckningar')).toHaveValue('')
+  expect(frames.join('')).not.toContain('pepparkaka')
+  for (const phone of phones) await phone.close()
+})
+
+// Misstankar i spelboken: strykning och tre nivåer, privata och bara i telefonen.
+test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till servern', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  let frames = 0
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  const rader = phones[0].getByRole('group')
+  await expect(rader).toHaveCount(2)
+  // Alla börjar på grad 3.
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
+  const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
+  const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
+  expect(namn).toEqual(alfabetiskt)
+  const [forst, sist] = alfabetiskt
+  const innan = frames
+  // Den sist i alfabetet får högsta graden och hamnar överst. Den första frias och blir grå.
+  await rader.filter({ has: phones[0].getByText(sist, { exact: true }) }).getByRole('button', { name: 'Misstankegrad 5' }).click()
+  await rader.filter({ has: phones[0].getByText(forst, { exact: true }) }).getByRole('button', { name: 'Fri från misstanke' }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
+  expect(frames).toBe(innan)
+  await phones[0].reload()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  // Tillbaka på grad 3 går att välja igen.
+  await rader.first().getByRole('button', { name: 'Misstankegrad 3' }).click()
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
+  // Den andra telefonen ser inget.
+  await phones[1].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[1].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(phones[1].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
+  for (const phone of phones) await phone.close()
+})

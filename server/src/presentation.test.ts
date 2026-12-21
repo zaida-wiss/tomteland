@@ -30,3 +30,20 @@ it('använder nissarnas namn i berättelsen och skickar namnen till alla', () =>
   expect(tv.names).toEqual(names)
   expect(view(game, 'a', 0, names).names).toEqual(names)
 })
+
+// Alla nissar och alla bybor presenteras på TV:n i introt, utan att röja vem som är skyldig eller vem som larmar.
+it('TV:n får rollbesättningen i introt: varje nisse med sin bybo och hela byns bybor', () => {
+  const players = ['private-a', 'private-b', 'private-c']
+  let game = play(newGame(), { type: 'start', players, tone: 'family' })!
+  const cast = view(game).cast!
+  expect(cast.nissar.map(n => n.seat)).toEqual([1, 2, 3])
+  for (const n of cast.nissar) expect(n.relation).toMatch(/^(hjälper till hos|är granne med) (bagaren|postbudet|snickaren)$/)
+  expect(cast.byborna).toEqual(['bagaren', 'postbudet', 'snickaren'])
+  const text = JSON.stringify(cast)
+  expect(text).not.toContain('private')
+  expect(text).not.toMatch(/skyldig|culprit|solution/i)
+  expect(view(game, players[0])).not.toHaveProperty('cast')
+  for (const player of players) game = play(game, { type: 'done', player })!
+  game = play(game, { type: 'next', player: players[0] })!
+  expect(view(game)).not.toHaveProperty('cast')
+})

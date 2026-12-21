@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'vitest'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+import { sampleCatalogue } from './story-blocks.js'
+
+const players = ['a', 'b', 'c']
+
+function run(game: Game, ...commands: Command[]) {
+  for (const command of commands) {
+    const next = play(game, command)
+    expect(next, JSON.stringify(command)).toBeDefined()
+    game = next!
+  }
+  return game
+}
+
+// Spelar igenom rundorna utan minispel tills spelet står i den angivna fasen.
+function reach(phase: Game['phase'], coins = 50): Game {
+  let game = run(newGame(), { type: 'start', players })
+  while (game.phase !== phase) {
+    game = run(game, ...players.map(player => ({ type: 'done', player }) as Command), { type: 'next', player: 'a' })
+  }
+  return { ...game, coins: Object.fromEntries(players.map(p => [p, coins])) }
+}
+
+describe('tidig gissning', () => {
+  it('en felaktig gissning efter runda 3 kostar 20 tomtepengar och ger antal rätt', () => {
+    const game = reach('round-4')
+    const { culprit } = game.mystery!.solution
+    // Rätt skyldig, övriga tre delar fel: exakt en av fyra är rätt.
+    const guessed = run(game, { type: 'guess', player: 'a', culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    expect(guessed.coins).toEqual({ a: 30, b: 50, c: 50 })
+    expect(guessed.guesses).toEqual([{ player: 'a', correct: 1 }])
+  })
+
+  it.each(['intro', 'round-1', 'round-2', 'round-3'] as const)('är låst i %s', phase => {
+    const game = reach(phase)
+    expect(play(game, { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })).toBeUndefined()
+  })
+
+  it('kräver minst 20 tomtepengar: 19 avvisas, 20 räcker och lämnar 0', () => {
+    const guess = { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' } as const
+    expect(play(reach('round-4', 19), guess)).toBeUndefined()
+    expect(play({ ...reach('round-4'), coins: undefined }, guess)).toBeUndefined()
+    expect(run(reach('round-4', 20), guess).coins?.a).toBe(0)
+  })
+
+  it('ger ett tidigt försök per spelare; en annan spelare kan fortfarande gissa', () => {
+    const guess = (player: string) => ({ type: 'guess', player, culprit: 'a', item: 'x', place: 'x', motive: 'x' }) as const
+    const once = run(reach('round-4'), guess('a'))
+    expect(play(once, guess('a'))).toBeUndefined()
+    const both = run(once, guess('b'))
+    expect(both.guesses?.map(g => g.player)).toEqual(['a', 'b'])
+    expect(both.coins).toEqual({ a: 30, b: 30, c: 50 })
+  })
+})
+
+describe('gissningsvyn', () => {
+  it('visas först när gissning är öppen, med kostnad, om spelaren kan gissa och försök kvar', () => {
+    expect(view(reach('round-3'), 'a').guess).toBeUndefined()
+    expect(view(reach('round-4'), 'a').guess).toMatchObject({ cost: 20, canGuess: true, attemptsLeft: 1 })
+    expect(view(reach('round-4', 19), 'a').guess).toMatchObject({ canGuess: false, attemptsLeft: 1 })
+    const guessed = run(reach('round-4'), { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })
+    expect(view(guessed, 'a').guess).toMatchObject({ canGuess: false, attemptsLeft: 0 })
+    expect(view(guessed, 'b').guess).toMatchObject({ canGuess: true, attemptsLeft: 1 })
+  })
+
+  it('visar antal rätt för alla efter en felgissning, aldrig kombinationen', () => {
+    const base = reach('round-4')
+    const { solution } = base.mystery!
+    const game = run(base, { type: 'guess', player: 'b', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    const expected = [{ seat: 2, correct: 1 }]
+    expect(view(game).guessResults).toEqual(expected)
+    expect(view(game, 'a').guessResults).toEqual(expected)
+    expect(view(game, 'b').guessResults).toEqual(expected)
+    // Valen i `guess` listar hela utbudet med flit; allt annat får inte innehålla lösningen.
+    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined })
+    const everything = JSON.stringify([view(game), view(game, 'a'), view(game, 'b')].map(withoutOptions))
+    for (const secret of [solution.item, solution.place, solution.motive]) expect(everything).not.toContain(secret)
+    expect(everything).not.toContain('"solution"')
+  })
+
+  it('röjer inte en helt rätt gissning för övriga (vinsten hanteras i #123)', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(view(game).guessResults).toBeUndefined()
+    expect(view(game, 'a').guessResults).toBeUndefined()
+  })
+})
+
+describe('valen i gissningsvyn', () => {
+  it('erbjuder alla nissar och alla föremål, platser och motiv i mysteriets berättelsepaket', () => {
+    const game = reach('round-4')
+    const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+    expect(view(game, 'a').guess?.options).toEqual({
+      culprit: [1, 2, 3], item: pack.items, place: pack.places, motive: pack.motives
+    })
+  })
+})
+
+describe('rätt tidig gissning', () => {
+  it('avslutar spelet i förtid: fasen blir final och gissaren är vinnare', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(game.phase).toBe('final')
+    expect(game.winner).toBe('b')
+  })
+
+  it('efter avslutet avvisas gissningar, Klar och Nästa, men vinnaren ligger fast', () => {
+    const base = reach('round-4')
+    const game = run(base, { type: 'guess', player: 'b', ...base.mystery!.solution })
+    expect(play(game, { type: 'guess', player: 'a', ...base.mystery!.solution })).toBeUndefined()
+    expect(play(game, { type: 'done', player: 'a' })).toBeUndefined()
+    expect(play(game, { type: 'next', player: 'a' })).toBeUndefined()
+    expect(game.winner).toBe('b')
+  })
+})
+
+describe('vinnaren i vyn', () => {
+  it('syns för alla (även TV:n) först när spelet har avslutats, utan lösning', () => {
+    const base = reach('round-4')
+    const { solution } = base.mystery!
+    const early = run(base, { type: 'guess', player: 'a', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
+    for (const v of [view(early), view(early, 'a'), view(early, 'b')]) expect(v.winner).toBeUndefined()
+    const game = run(base, { type: 'guess', player: 'b', ...solution })
+    for (const v of [view(game), view(game, 'a'), view(game, 'b')]) {
+      expect(v.winner).toBe(2)
+      expect(v.phase).toBe('final')
+      expect(v.guess).toBeUndefined()
+      expect(v.guessResults).toBeUndefined()
+      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(v)).not.toContain(secret)
+    }
+  })
+})
