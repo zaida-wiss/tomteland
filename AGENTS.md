@@ -18,7 +18,7 @@ Flera agenter (till exempel Claude och ChatGPT/Codex) kan arbeta samtidigt. Det 
 ## Status, beroenden och städning – godkänt 2026-12-19
 Projekttavlan heter Tomteland och har kolumnerna, i ordning: `blockers`, `backlog`, `in progress`, `PR`, `fail`, `done`. Tavlan ligger på ägarens konto och kan inte flyttas av agenter, så statusen hålls också som etiketter på ärendet i repot (`status: blockers`, `status: backlog`, `status: in progress`, `status: PR`, `status: fail`). `done` är ett stängt ärende. Flytta ärendet så här: tas det → `in progress` (och `upptagen`); öppen PR → `PR`; fallerande CI i en PR → `fail` (bara det; en känd bugg eller sak att fixa ligger i `backlog` med etiketten `bug`); väntar på beslut eller annat ärende → `blockers`; inte redo → `backlog`. Ett ärende får bara en statusetikett åt gången. Se `docs/PROJECT_BOARD.md`.
 - **Klart:** när testerna har passerat och uppgiften är utförd är ärendet `done` (stängt), med en kommentar ”Klart i PR #N”. Statusetikett och `upptagen` tas bort.
-- **Ta bort grenen:** efter merge till `stage` raderas grenen som användes för arbetet (både på GitHub och lokalt).
+- **Ta bort grenen – var noga med detta (godkänt 2026-12-20):** varje gren som är mergad till `stage` eller `dev` raderas, både på GitHub och lokalt. Kontrollera efter varje merge att grenen är borta på GitHub; är den kvar, radera den eller rapportera till ägaren att den inte gick. Lämna inga mergade grenar kvar. De långlivade grenarna `main`, `dev` och `stage` raderas aldrig.
 - **Beroenden:** skriv `Blockeras av #N` i ärendet och sätt dem som beroenden i GitHub. Ett ärende vars blockerare inte är klara ligger i `blockers`. Föreslå ordning utifrån beroendena. Lista över beroenden och rekommenderad ordning står i `docs/PROJECT_BOARD.md`.
 - **Städa:** håll ärendenas status i takt med verkligheten. Är det klart är det `done`, pågår det är det `in progress`, osv.
 
@@ -61,3 +61,19 @@ Tolka ägarens vanliga svenska och röstkommandon. Identifiera var arbetet står
 - **To ticket** eller **to tickets** → engineering/to-tickets för små, vertikala, verifierbara GitHub-ärenden med uttryckliga blockerande beroenden. Kontrollera befintliga ärenden för att undvika dubbletter.
 - **Implementera** → engineering/implement eller implement-spec utifrån underlaget, med engineering/tdd enligt ovan.
 - **Granska** → engineering/code-review mot både projektets standarder och ursprungliga krav före merge.
+
+
+## Från `stage` till `dev` – godkänt 2026-12-20
+Merge till `stage` sker löpande. `stage` mergas till `dev` först när en hel funktion eller en tydlig förbättring är klar och märks i spelet på riktigt, inte efter varje merge till `stage`.
+
+## Agent skills – godkänt 2026-12-20
+Alla agenter, oavsett verktyg, följer samma arbetssätt och Matt Pococks skills. Konfigurationen står i `docs/agents/` (reglerna ändras bara här i `AGENTS.md`).
+
+### Ärendehantering
+GitHub-ärenden i `zaida-wiss/tomteland`, med projektets egna statusetiketter och regeln ”Ta ett ärende först”. Se `docs/agents/issue-tracker.md`.
+
+### Domändokument
+Ett sammanhang: `GLOSSARY.md` är ordlistan och `docs/DECISIONS.md` är beslutsloggen (ersätter `docs/adr/`). Se `docs/agents/domain.md`.
+
+### Skills och flöde
+Installation per agent och arbetsflödet grilla → spec → ärenden → TDD → granskning står i `docs/agents/skills.md`. Saknas en skill i miljön: läs `SKILL.md` från källan och följ den för hand. `triage` används inte.

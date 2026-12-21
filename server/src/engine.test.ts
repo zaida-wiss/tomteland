@@ -104,7 +104,7 @@ describe('frånvarande nissar stoppar inte spelet', () => {
   it('går vidare utan en frånkopplad nisse som inte har lämnat spelet', () => {
     let game = play(started(), { type: 'done', player: 'a' }, online)!
     game = play(game, { type: 'done', player: 'b' }, online)!
-    const next = play(game, { type: 'next', player: 'a' }, online)
+    const next = play(play(game, { type: 'next', player: 'a' }, online)!, { type: 'host', action: 'skip' }, online)
     expect(next?.phase).toBe('round-1')
   })
 

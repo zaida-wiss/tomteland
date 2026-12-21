@@ -28,7 +28,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     } else if (request.url === '/health') response.writeHead(200).end('ok')
     else response.writeHead(404).end()
   })
-  const frontend = process.env.FRONTEND_ORIGIN ?? 'https://tomteland-dev.vercel.app'
+  const devFrontend = 'https://tomteland-dev.vercel.app'
+  const devServer = process.env.RENDER_EXTERNAL_HOSTNAME === 'tomteland-dev.onrender.com'
+  const frontend = devServer ? devFrontend : process.env.FRONTEND_ORIGIN ?? devFrontend
   const url = new URL(frontend)
   if (url.origin !== frontend || url.protocol !== 'https:') {
     throw new Error('FRONTEND_ORIGIN måste vara ett HTTPS-ursprung utan sökväg')
@@ -62,7 +64,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }
     const state = { players: room.players.size, rings: room.session.rings }
     for (const client of [room.tv, ...room.players.values()]) {
-      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
+      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
       client?.emit('state', state)
     }
     const game = room.session.game ?? newGame()
@@ -74,7 +76,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp, names, online))
   }
 
-  const deadline = () => new Date(now() + 72 * 3600000)
+  const deadline = (session: Session) => new Date(Math.min(now() + 72 * 3600000,
+    session.createdAt === undefined ? session.expires.getTime() : session.createdAt + 10 * 86400000))
   function expire() {
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
@@ -94,7 +97,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     if (!game) return false
     // Egna bilder raderas när spelet är slut.
     const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
-    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     publish(room)
@@ -134,7 +137,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, createdAt: now(), expires: new Date(now() + 72 * 3600000), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
@@ -176,7 +179,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       memberKey = createHash('sha256').update(id + key).digest('hex')
       const target = rooms.get(id)
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
-      if (!session) return false
+      if (!session) { socket.emit('missingRoom', id); return false }
       let secret = session.members[memberKey]
       const active = target ?? restoreRoom(session)
       if (!secret) {
@@ -209,7 +212,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (face === (profile.face ?? 'standard')) return
       const updatedProfile = face === 'smile' ? { ...profile, face } : { ...profile, face: undefined }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
-      const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+      const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
@@ -228,7 +231,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (typeof acknowledge === 'function') acknowledge(next !== false)
         if (!next) return
         const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
-        const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+        const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
         await db.save(updated)
         room.session = updated
         publish(room)
@@ -250,7 +253,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
       const session = room.session
-      const updated = { ...session, rings: session.rings + 1, expires: deadline(), version: session.version + 1 }
+      const updated = { ...session, rings: session.rings + 1, expires: deadline(session), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
@@ -263,7 +266,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'wyr' || order?.type === 'wyrnext') return publish(room)
           return reject()
         }
       })
@@ -298,7 +301,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'protest', phase, player: memberKey } : undefined))
     socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
       ? { type: 'award', phase, player: memberKey, winner } : undefined))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
+    // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.
+    socket.on('guess', (seat, item, place, motive) => command(() => {
+      const players = room?.session.game?.players ?? []
+      if (room?.players.get(memberKey) !== socket || !Number.isInteger(seat) || seat < 1 || seat > players.length
+        || [item, place, motive].some(value => typeof value !== 'string')) return
+      return { type: 'guess', player: memberKey, culprit: players[seat - 1], item, place, motive }
+    }))
+    socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
+      ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
@@ -337,6 +349,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           await db.save(updated)
           current.session = updated
           publish(current)
+        } else if (game?.wyr) {
+          // Would you rather väntar inte på någon som kopplat från.
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
           await applyCommand(current, { type: 'pause', player: round.actor }, false)
         } else publish(current)

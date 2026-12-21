@@ -14,10 +14,28 @@ Antal klockslag ska ändras på alla tre skärmar. Varje mobil får en egen test
 
 Samma webbläsarprofil återansluter med en tillfällig identitet. Den som
 öppnar samma rum i en ny flik tar över anslutningen. De fyra platserna
-reserveras även under avbrott. Rummet löper ut 72 timmar efter att det
-skapats eller efter senaste klocksignalen. Omladdning, ping och
+reserveras även under avbrott. Rummet löper ut efter 72 timmar utan
+spelaktivitet och senast tio dygn efter att det skapades. Äldre rum som
+saknar skapandetid behåller sin befintliga sista giltighetstid. Omladdning, ping och
 återanslutning förlänger inte tiden. Blockerad webbläsarlagring begränsar
 återanslutning till den öppna fliken.
+
+### Lokal lagring och rensning (#178)
+
+Tomteland använder localStorage för mobilens tillfälliga identitet,
+giltighet per rum, privata anteckningar och misstankar samt för TV:ns
+identitet per spel och genvägen till det senaste spelet. Samma mobil kan
+delta i flera rum. Mobilen använder en SHA-256-summa av rummets slumpade id för att hitta rätt spelbok utan att lagra inbjudningsadressen. Identiteten behövs tills sista rummet är borta.
+SessionStorage, IndexedDB, Cache Storage, egna cookies (inklusive HttpOnly)
+och service workers används inte. Det finns ingen separat PWA-klient.
+Fotots objekt-URL är tillfällig. Ljud och video hör till den öppna vyn.
+
+När TV:n avslutar spelet eller servern bekräftar att en spelare har lämnat
+tas berörda lokala uppgifter bort. Övriga spel och inställningar bevaras.
+En stängd eller fryst webbläsare kan inte garantera rensning på ett exakt
+klockslag. Appen kontrollerar tiden igen när den öppnas eller återupptas.
+Vanlig HTTP-cache hanteras av webbläsaren och kan inte tömmas godtyckligt
+av appen.
 
 Render kräver MONGODB_URI i respektive tjänsts Environment. Ange ett eget
 databasnamn i URI för varje miljö. Ge åtkomst till rätt databas och
@@ -42,7 +60,11 @@ VITE_SOCKET_URL sätts i byggmiljön till https://tomteland-dev.onrender.com.
 Render använder Node enligt .nvmrc, bygger med
 `npm ci --include=dev && npm run build` och kör `npm start`.
 FRONTEND_ORIGIN är https://tomteland-dev.vercel.app utan avslutande snedstreck.
-Render tillåter det ursprunget för både polling och WebSocket. En tillfällig
+På Render-värden `tomteland-dev.onrender.com` låser servern ursprunget till
+dev-adressen för både polling och WebSocket, även om FRONTEND_ORIGIN
+förväxlats med produktion. Övriga värdar följer FRONTEND_ORIGIN.
+Efter revisionskontrollen testar Verify att Socket.IO svarar 200 och
+returnerar dev-adressen i Access-Control-Allow-Origin före Playwright. En tillfällig
 Vercel-adress får därför inte ansluta till dev-servern.
 
 Efter `npm ci --include=dev` och `npx playwright install chromium` körs

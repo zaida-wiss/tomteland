@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipIntro } from './helpers.js'
 
 test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -13,12 +14,13 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   await expect(tv.getByText(/nisse (är granne med|hjälper till hos)/i).first()).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
   await expect(prompt).toHaveCount(0)
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
@@ -49,8 +51,9 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
   await phones[1].getByRole('button', { name: 'Överklaga' }).click()
   await expect(phones[2].getByText('Stämmer valet?')).toBeVisible()

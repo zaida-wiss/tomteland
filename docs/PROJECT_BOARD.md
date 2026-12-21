@@ -46,8 +46,21 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #82 Symboler | #81 ram |
 | #83 Tecknad stil TV | #81, #82 |
 | #84 Mobilens utseende | #81, #82 |
+| #123 Gissning 2/8 (rätt tidig gissning vinner) | #122 |
+| #124 Gissning 3/8 (andra försöket) | #122 |
+| #125 Gissning 4/8 (förseglad slutgissning) | #122, #124 |
+| #126 Gissning 5/8 (vinnare i finalen) | #123, #125 |
+| #127 Gissning 6/8 (utslagsminispel) | #126 |
+| #128 Gissning 7/8 (finalens avslöjande) | #126 |
+| #129 Gissning 8/8 (regler i förväg) | #122 |
+| #141 Rensa mergade grenar | #140 |
+| #143 dev och main glider isär från stage | #140 |
+| #144 Uppdatera GAME_SPEC.md och specar | #140 |
+| #138 Fingerstyrning utan reglage | #140 |
+| #139 Skärmen tänd från QR-anslutningen | #140 |
 
 ## Rekommenderad ordning
+0. Grenar och beslut (2026-12-20): #140 (merga PR #137 till `stage`) först. Därefter #141, #143 och #144, samt #138 och #139. #142 (fem bildgrenar) är fristående och kräver ägarens beslut.
 1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
 2. #81 → #82 → #83 och #84 (design, bygger på varandra).
 3. #1 (ägaren: tavlans regler) → #5 → #6.
@@ -55,3 +68,7 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 5. #18 när #11 och #12 är klara.
 6. #19 sist.
 7. Vilar hos ägaren: #4 (riktiga enheter), #52 (lyssna på rösten), #56 (bekräfta bildfrågan), #85 (målade tillgångar).
+
+## Would you rather
+
+Läs [spelreglerna #154](specs/WYR_SPEC.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.

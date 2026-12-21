@@ -1,0 +1,134 @@
+import { once as nodeOnce } from 'node:events'
+import type { AddressInfo } from 'node:net'
+import { randomUUID } from 'node:crypto'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { io, type Socket } from 'socket.io-client'
+import { afterEach, expect, it } from 'vitest'
+import type { ElfProfile, GameView } from '@tomteland/shared'
+import { createServer } from './server.js'
+import { localStore } from './store.js'
+import { newGame, play, type Command, type Game } from './engine.js'
+
+const clients: Socket[] = []
+let server: ReturnType<typeof createServer>
+let directory: string
+
+async function start() {
+  directory ??= mkdtempSync(join(tmpdir(), 'tomteland-guess-'))
+  server = createServer(join(directory, 'sessions.sqlite'))
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+}
+
+function connect(token: string) {
+  const { port } = server.http.address() as AddressInfo
+  const socket = io('http://127.0.0.1:' + port, { auth: { token }, reconnection: false })
+  clients.push(socket)
+  return socket
+}
+
+afterEach(async () => {
+  for (const socket of clients.splice(0)) socket.close()
+  await server.io.close()
+  rmSync(directory, { recursive: true })
+})
+
+function once(socket: Socket, event: string) {
+  return new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
+}
+
+const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
+// Ett rum med TV och tre mobiler, sparat mitt i runda 4 med 50 tomtepengar var.
+async function roundFour() {
+  await start()
+  const owner = randomUUID()
+  const tokens = [randomUUID(), randomUUID(), randomUUID()]
+  const [id] = await once(connect(owner).emit('create'), 'room')
+  for (const token of tokens) await once(connect(token).emit('join', id), 'roster')
+  await server.io.close()
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const session = await store.find({ _id: String(id) }, new Date())
+  if (!session) throw new Error('Sessionen saknas')
+  const players = Object.keys(session.members)
+  let game: Game = play(newGame(), { type: 'start', players })!
+  while (game.phase !== 'round-4') {
+    game = players.reduce((g, player) => play(g, { type: 'done', player } as Command)!, game)
+    game = play(game, { type: 'next', player: players[0] })!
+  }
+  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])) }
+  await store.save({ ...session, game, version: session.version + 1 })
+  store.close()
+  await start()
+  const tv = connect(owner)
+  const phones = tokens.map(token => connect(token))
+  await once(tv.emit('create'), 'room')
+  for (const phone of phones) await once(phone.emit('join', id), 'roster')
+  return { tv, phones, game, players }
+}
+
+function collect(socket: Socket) {
+  const games: GameView[] = []
+  const rosters: ElfProfile[][] = []
+  const rejections: number[] = []
+  socket.on('game', (game: GameView) => games.push(game))
+  socket.on('roster', (roster: ElfProfile[]) => rosters.push(roster))
+  socket.on('rejected', () => rejections.push(1))
+  return { games, rosters, rejections }
+}
+
+it('en gissning från en mobil kostar 20, ger antal rätt till alla', async () => {
+  const { tv, phones, game, players } = await roundFour()
+  const seen = [tv, phones[1]].map(collect)
+  const seat = players.indexOf(game.mystery!.solution.culprit) + 1
+  phones[0].emit('guess', seat, 'fel', 'fel', 'fel')
+  await pause(300)
+  for (const { games, rejections } of seen) {
+    expect(rejections).toEqual([])
+    expect(games.at(-1)?.guessResults).toEqual([{ seat: 1, correct: 1 }])
+  }
+  expect(seen[0].rosters.at(-1)?.map(p => p.coins)).toEqual([30, 50, 50])
+})
+
+it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet', async () => {
+  const { tv, phones } = await roundFour()
+  const asPhone = collect(phones[0])
+  const asTv = collect(tv)
+  phones[0].emit('guess', 9, 'x', 'x', 'x')
+  phones[0].emit('guess', 1, 42, 'x', 'x')
+  phones[0].emit('guess', '1', 'x', 'x', 'x')
+  tv.emit('guess', 1, 'x', 'x', 'x')
+  await pause(300)
+  expect(asPhone.rejections).toHaveLength(3)
+  expect(asTv.rejections).toHaveLength(1)
+  expect(asPhone.games.at(-1)?.guessResults).toBeUndefined()
+})
+
+it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning', async () => {
+  const { phones, tv } = await roundFour()
+  const phone = collect(phones[0])
+  const screen = collect(tv)
+  phones[0].emit('guess', 2, 'x', 'x', 'x')
+  phones[0].emit('guess', 2, 'x', 'x', 'x')
+  await pause(300)
+  expect(phone.rejections).toEqual([])
+  expect(screen.games.at(-1)?.guessResults).toHaveLength(1)
+  expect(screen.rosters.at(-1)?.map(p => p.coins)).toEqual([30, 50, 50])
+})
+
+it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdatering', async () => {
+  const { tv, phones, game, players } = await roundFour()
+  const seen = [tv, ...phones].map(collect)
+  const { solution } = game.mystery!
+  phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
+  await pause(300)
+  for (const { games, rejections } of seen) {
+    expect(rejections).toEqual([])
+    const last = games.at(-1)
+    expect(last).toMatchObject({ phase: 'final', winner: 2 })
+    // Ingen tidigare uppdatering har röjt vinnaren.
+    expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
+  }
+})
