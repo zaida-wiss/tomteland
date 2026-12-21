@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 
 // #163 – webbläsaren kan inte garantera en privat ljudutgång.
-test('privat läsning kräver eget tryck även efter återanslutning och spelar inget hemligt ljud', async ({ browser, page: tv }) => {
+test('privat läsning kräver eget tryck även efter återanslutning och uppläsning kräver separat tryck', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -51,12 +51,17 @@ test('privat läsning kräver eget tryck även efter återanslutning och spelar 
   for (const phone of phones) {
     expect(await phone.evaluate(() => (window as unknown as { pulses: number[] }).pulses)).toEqual([120, 120])
   }
+  const listen = actor.getByRole('button', { name: /Läs upp/ })
+  await expect(listen).toHaveCount(0)
   await ready.click()
   await expect(prompt).toBeVisible()
   const text = await prompt.innerText()
-  await expect(actor.getByRole('button', { name: /Läs upp/ })).toHaveCount(0)
+  await expect(listen).toBeInViewport()
   expect(await actor.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([])
+  await listen.click()
+  await expect.poll(() => actor.evaluate(() => (window as unknown as { played: string[] }).played.at(-1)), { timeout: 8000 }).toMatch(/charad-uppdrag-/)
   await actor.reload()
+  await expect(listen).toHaveCount(0)
   await expect(ready).toBeVisible()
   await expect(actor.locator('body')).not.toContainText(text)
   await ready.click()

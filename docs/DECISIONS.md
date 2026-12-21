@@ -1887,3 +1887,7 @@ Ersätter beslutet om 100 per person. Gissaren får 50 vid korrekt placering av 
 
 ## 2026-12-21 – Tester vid ändrade beslut (godkänt av ägaren)
 När ett befintligt test uttryckligen kräver ett äldre beteende som ersatts av ett godkänt beslut får just den förväntningen uppdateras. Behåll minst samma testtäckning. Det gäller bland annat mobilens saldo, skärmlåset, WYR-spelplanen och skyddet av hemliga uppdrag.
+
+## 2026-12-21 – Privat uppläsning i Julcharader (#177)
+
+Ägaren vill att den som visar charaden ska kunna välja ”Läs upp” efter eget tryck. ”Jag är redo” visar enbart texten. Uppläsningen kräver ett separat tryck även efter återanslutning. Telefonen kan spela ljudet i högtalaren.
