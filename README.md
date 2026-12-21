@@ -25,7 +25,7 @@ saknar skapandetid behåller sin befintliga sista giltighetstid. Omladdning, pin
 Tomteland använder localStorage för mobilens tillfälliga identitet,
 giltighet per rum, privata anteckningar och misstankar samt för TV:ns
 identitet per spel och genvägen till det senaste spelet. Samma mobil kan
-delta i flera rum. Identiteten behövs tills sista rummet är borta.
+delta i flera rum. Mobilen använder en SHA-256-summa av rummets slumpade id för att hitta rätt spelbok utan att lagra inbjudningsadressen. Identiteten behövs tills sista rummet är borta.
 SessionStorage, IndexedDB, Cache Storage, egna cookies (inklusive HttpOnly)
 och service workers används inte. Det finns ingen separat PWA-klient.
 Fotots objekt-URL är tillfällig. Ljud och video hör till den öppna vyn.

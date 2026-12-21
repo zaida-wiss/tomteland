@@ -79,3 +79,8 @@ main:not(.tv):has(.charade) {
     & .guesser span { max-width: 100% }
   }
 }
+main:not(.tv):has(.gissning-val) {
+  & header, & .panel > :not(.game), & .game > :not(.gissning) { display: none }
+  & .gissning-val label { grid-template-columns: 2rem minmax(0, 1fr) }
+  & .gissning-val select { min-width: 0 }
+}

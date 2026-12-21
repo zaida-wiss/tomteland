@@ -71,3 +71,47 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await expectMobileFit(voter)
   for (const phone of phones) await phone.close()
 })
+
+test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning', async ({ browser, page: tv }) => {
+  test.slow()
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
+  for (const phone of phones) {
+    const cell = phone.getByRole('button', { name: option, exact: true })
+    await cell.click()
+    await cell.click()
+    await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  }
+  await expect(tv.getByTestId('wyr-hits')).toBeVisible()
+  tv.on('dialog', dialog => dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  const phone = phones[0]
+  for (let round = 1; round <= 5; round++) {
+    await expect(phone.getByTestId('phase')).toHaveText('Runda ' + round)
+    for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
+    await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
+    if (round === 4) {
+      const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
+      await guess.click()
+      await expectMobileFit(phone)
+      await guess.click()
+    }
+    for (const screen of phones) await screen.getByRole('button', { name: 'Klar', exact: true }).click()
+    await phone.getByRole('button', { name: 'Nästa', exact: true }).click()
+  }
+  await expect(phone.getByTestId('phase')).toHaveText('Final')
+  await expectMobileFit(phone)
+  for (const screen of phones) await screen.close()
+})

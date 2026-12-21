@@ -1,3 +1,5 @@
+import { sha256 } from '@noble/hashes/sha2.js'
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 import { spelbok } from './spelbok'
 import { misstankar } from './misstankar'
 
@@ -6,13 +8,18 @@ const roomPrefix = 'tomteland:room:'
 const tvPrefix = 'tomteland:tv:'
 const latest = 'tomteland:latest'
 
+// En privat spelbok behöver en stabil nyckel, men inte själva inbjudningsadressen.
+export function roomKey(room: string) {
+  return bytesToHex(sha256(utf8ToBytes(room)))
+}
+
 export function sessionKey(host: string | null, room?: string) {
-  return host ? tvPrefix + host : room ? roomPrefix + room : mobile
+  return host ? tvPrefix + host : room ? roomPrefix + roomKey(room) : mobile
 }
 
 function read(key: string) {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? 'null') as { until: number, token?: string, room?: string } | null
+    return JSON.parse(localStorage.getItem(key) ?? 'null') as { until: number, token?: string } | null
   } catch {
     return null
   }
@@ -41,10 +48,10 @@ export function remember(host: string | null, token: string, until: number, room
   try {
     const key = sessionKey(host)
     const saved = read(key)
-    if (!host && room) localStorage.setItem(roomPrefix + room, JSON.stringify({ until }))
+    if (!host && room) localStorage.setItem(sessionKey(null, room), JSON.stringify({ until }))
     // Mobilens identitet används även av andra rum i samma webbläsare.
     if (!host && saved?.token === token) until = Math.max(until, saved.until)
-    localStorage.setItem(key, JSON.stringify({ token, until, room: host ? room : undefined }))
+    localStorage.setItem(key, JSON.stringify({ token, until }))
     if (host) localStorage.setItem(latest, host)
   } catch { /* Spela vidare i fliken. */ }
 }
@@ -53,6 +60,13 @@ export function sweep() {
   const expired = new Set<string>()
   try {
     for (const key of Object.keys(localStorage)) {
+      const legacy = key.match(/^(tomteland:(?:spelbok|misstankar):)([a-f0-9-]{36})$/i)
+      if (legacy) {
+        const migrated = legacy[1] + roomKey(legacy[2])
+        if (localStorage.getItem(migrated) === null) localStorage.setItem(migrated, localStorage.getItem(key)!)
+        localStorage.removeItem(key)
+        continue
+      }
       if (key !== mobile && !key.startsWith(roomPrefix) && !key.startsWith(tvPrefix)) continue
       if ((read(key)?.until ?? 0) > Date.now()) continue
       expired.add(key)

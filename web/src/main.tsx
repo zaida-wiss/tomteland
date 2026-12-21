@@ -3,7 +3,7 @@ import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
-import { device, remember, forget, sessionKey, sweep, savedSession } from './session'
+import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Charades } from './Charades'
@@ -186,7 +186,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
             <Gissning guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} names={game.names} profiles={profiles} />}
+          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
           {me && !game.wyr && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}

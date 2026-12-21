@@ -1884,3 +1884,6 @@ En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer s
 
 ## 2026-12-21 – WYR: 50 tomtepengar per person vid träff (godkänt av ägaren)
 Ersätter beslutet om 100 per person. Gissaren får 50 vid korrekt placering av medspelaren och den korrekt gissade får 50. Totalt 100 per träff; båda träffutfallen ger spelaren 100. Övriga minispels potter påverkas inte. Kod och tester ska verifieras mot detta beslut före release.
+
+## 2026-12-21 – Tester vid ändrade beslut (godkänt av ägaren)
+När ett befintligt test uttryckligen kräver ett äldre beteende som ersatts av ett godkänt beslut får just den förväntningen uppdateras. Behåll minst samma testtäckning. Det gäller bland annat mobilens saldo, skärmlåset, WYR-spelplanen och skyddet av hemliga uppdrag.

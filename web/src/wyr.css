@@ -80,3 +80,18 @@ section:has(.wyr-mobile) { padding: .5rem; border: none }
 .tv .wyr-text { font-size: 1.3rem }
 .tv .wyr-portrait[data-view="full"] { width: 3.4rem }
 .tv .wyr-standing-elf { width: 4rem; font-size: .8rem }
+
+/* Ge spelplanen och teckenförklaringen hela ytan under spelarraden. */
+#root:has(.wyr-tv) { padding: 6rem 2vw 1rem }
+.tv:has(.wyr-tv) header, .tv .game:has(.wyr-tv) > h2 { display: none }
+.tv section:has(.wyr-tv) { padding: .6rem }
+.tv .game:has(.wyr-tv) { margin: 0; grid-template-columns: minmax(0, 1fr) }
+.tv .wyr-standing-elf { grid-template-columns: minmax(0, 1fr) }
+.tv .wyr-name { padding-inline: .2rem; line-height: 1.15 }
+@media (max-height: 850px) {
+  .tv .wyr-tv { gap: .35rem; line-height: 1.2; padding-left: 6rem }
+  .tv .wyr-question { font-size: 1.8rem }
+  .tv .wyr-option { padding: .4rem; gap: .2rem }
+  .tv .wyr-text, .tv .wyr-key { font-size: 1.1rem }
+  .tv .wyr-portrait[data-view="full"] { width: 2.6rem }
+}
