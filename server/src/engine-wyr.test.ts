@@ -153,3 +153,19 @@ it('betalar när frånkoppling avslöjar frågan, bara en gång även vid återa
   expect(game.coins).toEqual({ a: 50, b: 50 })
   expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 50, b: 50 })
 })
+
+it('startar inte en ny fråga där den sista spelaren får gissa på sig själv', () => {
+  let game = answerAll(toWyr())
+  for (const player of ['a', 'b']) game = play(game, { type: 'leave', player }, context)!
+  game = play(game, { type: 'wyrnext', player: 'c' }, context)!
+  expect(game.wyr).toBeUndefined()
+  expect(game.coins).toEqual({ c: 100 })
+})
+
+it('visar ingen belöningsskylt för någon som lämnat innan avslöjandet', () => {
+  let game = play(toWyr(), { type: 'wyr', player: 'a', pick: 0, guess: 0 }, context)!
+  game = play(game, { type: 'leave', player: 'a' }, context)!
+  for (const player of ['b', 'c']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
+  expect(view(game, undefined).wyr?.positions).toEqual({ 2: 0, 3: 0 })
+  expect(game.coins).not.toHaveProperty('a')
+})

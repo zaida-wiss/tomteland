@@ -187,7 +187,7 @@ function waitingFor(game: Game, context?: RoundContext) {
 // Nästa fråga, eller första rundan efter den sista.
 function moveOn(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
-  const following = nextQuestion(game.wyr!, active)
+  const following = active.length >= 2 ? nextQuestion(game.wyr!, active) : 'klar'
   return following === 'klar' || !following ? advance({ ...game, wyr: undefined, traits: game.wyr!.scores }, context, true) : { ...game, wyr: following }
 }
 
@@ -271,7 +271,7 @@ function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['w
     answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
     ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },
     ...revealed && {
-      positions: Object.fromEntries(Object.entries(wyr.picks).map(([p, pick]) => [seat(p), pick])),
+      positions: Object.fromEntries(Object.entries(wyr.picks).filter(([p]) => !game.left.includes(p)).map(([p, pick]) => [seat(p), pick])),
       hits: hits(wyr).map(hit => ({ guesser: seat(hit.guesser), buddy: seat(hit.buddy) }))
     }
   }

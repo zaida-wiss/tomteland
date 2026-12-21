@@ -63,6 +63,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(0)
     await expect(tv.getByTestId('wyr-hits').locator('li')).toHaveCount(2)
     await expect(tv.locator('.wyr-standing-elf').getByText(/\+100/)).toHaveCount(2)
+    await expect(tv.locator('.wyr-key')).toBeInViewport({ ratio: 1 })
     await expect(panel.getByRole('img', { name: (100 * question) + ' tomtepengar', exact: true })).toHaveCount(2)
     // Nissarna tonar in; kontrasten mäts när animationen är klar.
     if (question === 1) await tv.waitForTimeout(600)
