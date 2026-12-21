@@ -1683,3 +1683,201 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - De 32 frågorna i `docs/specs/WYR_QUESTIONS.md` (variant A–D) är fortfarande beslutade. **Variant E är inte skriven än** och läggs in när frågedokumentet är klart. Big Five-kopplingen är fortfarande inte validerad.
 - Inget är ändrat i koden.
 - **Synkat:** variant E är skriven och alla 40 frågor (A–E) står nu i `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget är uppdaterat till samma version och är bakgrund.
+
+
+## 2026-12-20 – Sorteringskampen (godkänt)
+Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt plats på allt innehåll, ett föremål åt gången, en hand per förflyttning; handbyte mellan förflyttningar är tillåtet. Snabbast korrekt genomförda byte vinner. Alla samtidigt som standard, alternativt enskilt eller gruppvis, valt före start. Tydliga TV-instruktioner med uppläsning. Se [individuell spec](specs/SORTERINGSKAMPEN_SPEC.md) och [samlad spec](specs/MINIGAMES_SPEC.md).
+
+## 2026-12-20 – Individuellt stopp och omstart i Sorteringskampen (godkänt)
+Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte.
+Endast deltagaren själv via sin mobil och spelledaren via TV får stoppa deltagarens tid.
+
+## 2026-12-20 – Avbrott i lagspel (godkänt)
+Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelledaren startpositionen; deltagaren placeras inte automatiskt sist.
+
+## 2026-12-20 – Maximal speltid och belöningspresentation (godkänt)
+Tidsbaserade minispel har normalt en maximal speltid. Sorteringskampen har fem minuters maximal speltid. Efter varje minispel visas individuell utdelning och den totala potten uppdateras på spelpanelen. Befintlig tomtepengsmodell gäller. Placering vid tidsgräns och övergång efter utdelning är öppna.
+
+## 2026-12-20 – Tvåminutersspelet (grundregler godkända)
+Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och barn. Gemensam nedräkning tio sekunder, mobiler med baksidan uppåt, individuellt stopp vid uppskattade 120 sekunder. Namn visas i stoppordning utan tider tills alla stoppat. Därefter visas tider, vinnaren markeras efter fem sekunder och efter ytterligare fem sekunder sorteras listan efter absolut avvikelse. Se [individuell spec](specs/TVAMINUTERSKANSLA_SPEC.md). Namn, tidsgräns och återstående edge cases är öppna.
+
+## 2026-12-20 – Sorteringskampen: tio minuter och utebliven belöning (godkänt)
+Ersätter tidigare femminutersgräns för Sorteringskampen. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt; uppdrag som inte slutförts markeras som ej slutförda och deltagaren får 0 tomtepengar. Hantering av eventuell återstående pott och exakt presentation/placering är öppna. Övriga minispels tidsgränser ändras inte.
+
+## 2026-12-20 – Omfördelning av Sorteringskampens prispott (godkänt)
+Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget är hanteringen av potten ännu inte beslutad.
+
+## 2026-12-20 – Sorteringskampen: två samtidiga bollar (godkänt)
+Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
+Ersätter tidigare regel om ett föremål åt gången och förbud mot samtidiga förflyttningar.
+
+## 2026-12-20 – Presentationsmusik för tvåminutersspelet (godkänt)
+Stilla natt används som presentationsmusik när tävlingen presenteras. Inspelningen ska vara egen eller ha en licens som tillåter användning och distribution enligt befintlig ljudspec. Exakt inspelning och tidpunkt för uttoning är öppna; uttoning före nedräkningen föreslås för att inte ge en tidsledtråd.
+
+
+## 2026-12-20 – Tio fasta platser (godkänt av ägaren)
+Den fullständiga platsuppsättningen är: byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan, bastun, pepparkaksbageriet, renstallet och julpostkontoret. Torget ingår i byn och är inte en separat plats. Detta preciserar tidigare beslut om sex befintliga miljöer och tio platser per spel. Tidigare beslut om ett minispel per plats och slumpad ordning med fast första plats kvarstår. Nya miljöer behöver motsvarande visuella och upplästa presentationer enligt gällande design- och tillgänglighetskrav.
+
+
+## 2026-12-20 – Torget i byn är fast startplats (godkänt)
+Torget i byn är den fasta första platsen, där deltagarna samlas och introduceras till mysteriet och spelar Would you rather enligt tidigare beslut. Torget ingår i byn och är inte en elfte plats. De övriga nio platserna besöks i slumpad ordning.
+
+
+## 2026-12-20 – Final på torget (godkänt)
+Efter det tionde minispelet återvänder deltagarna till torget i byn för den slutliga anklagelsen och avslöjandet av mysteriet. Finalen är inte en extra minispelsrunda eller en elfte plats.
+
+
+## 2026-12-20 – Finalens två tidsfaser (godkänt)
+Finalen på torget börjar med fem minuter öppen diskussion och frågeställningar. Därefter får deltagarna fem minuter att tänka och lämna sin slutliga röst. Öppet: om diskussionen måste upphöra under betänketiden, om röster får ändras före tidsgränsen, om finalen kan avslutas tidigare när alla röstat samt hantering av utebliven röst. Avslöjandet sker efter röstfasen enligt tidigare beslut.
+
+
+## 2026-12-20 – Nedräkning i finalen (godkänt)
+TV visar en tydlig nedräkning under båda finalfaserna, fem minuter vardera. När diskussionsfasen löper ut börjar betänke- och röstfasens nedräkning från 05:00. Ljudsignaler, mobilvisning och eventuell tidigare avslutning återstår att besluta.
+
+
+## 2026-12-20 – Inledande fråga i finalen
+Ägarens formulering för den öppna diskussionen: ”Vill ni fråga varandra någonting innan vi bestämmer oss?” Frågan visas på TV och läses upp enligt gemensamma tillgänglighetskrav. Föreslagen placering: direkt före start av diskussionens femminuterstimer.
+
+
+## 2026-12-20 – Automatiskt avslut av finalröstningen (godkänt)
+Finalens röstfas avslutas automatiskt när samtliga deltagare skickat in sina slutliga svar/röster, även om tid återstår. Fem minuter är maximal rösttid. Avslöjandet följer enligt tidigare beslut. Hantering av uteblivna eller ofullständiga röster vid tidsgränsen återstår att besluta.
+
+
+## 2026-12-20 – Varierade mysteriescenarier
+Vid spelstart slumpas ett scenario ur en scenariobank och nissarna tilldelas olika bybor slumpmässigt. Varje scenario utgår från en negativ händelse i Tomteland, inte nödvändigtvis ett mord. Barnanpassade, icke-våldsamma mysterier är föreslagen inriktning. Scenariots sanning och ledtrådar måste vara konsekventa inom spelomgången. Exakta scenariomallar, rollkombinationer och motiv återstår att besluta.
+
+
+## 2026-12-20 – Barnversionens mysteriescenarier (godkänt)
+Barnversionen får inte innehålla mord eller personskador. Mysterierna ska istället handla om olycksamma, tokiga missöden och otur, där nissarnas olika känslor kan driva deras handlingar. Föreslagen pedagogisk princip: skilj känslor, avsikter och handlingars konsekvenser åt, utan att stämpla någon som ond. Föreslagen säker innehållsgräns är även att utesluta våld. Exakta scenarier och motiv återstår att fastställa.
+
+
+## 2026-12-20 – Fyra obligatoriska mysteriekategorier (godkänt)
+Alla scenarier i alla spellägen ska besvara VEM, FÖREMÅL, PLATS OCH MOTIV. Varje scenario ska ha ett entydigt facit i dessa fyra kategorier. Ledtrådar, rykten, telefonsamtal och finalens svar ska vara förenliga med facit och tidigare beslut om källors sanningshalt. Ingen ytterligare obligatorisk mysteriekategori införs.
+
+
+## 2026-12-20 – Motivfilter för barnläget (godkänt)
+Mörka motiv ska uteslutas från barnläget. Endast barnanpassade motiv får förekomma i scenarier, facit, ledtrådar, rykten, samtal och svarsalternativ. Föreslagen teknisk lösning är en uttrycklig tillåtelselista för barnläget med filtrering före scenarioslumpning. Vanliga känslor som avundsjuka, oro och frustration får inte automatiskt likställas med mörka motiv. Exakt motivlista återstår att godkänna.
+
+
+## 2026-12-20 – Barnlägets sex motiv (godkänt)
+Barnlägets motivbank består av exakt sex alternativ med följande ordalydelse: Hade bråttom; Ville bara busa; Ville få en kompis; Var avundsjuk; Ville hjälpa till; Var nyfiken. Samma formuleringar används i svarsalternativ och uppläsning. Endast scenariokompatibla kombinationer får slumpas. Detta ersätter tidigare förslag på barnlägets motivlista.
+
+### Idébank för vuxenspel (inte godkänd motivlista)
+Den tidigare bredare listan bevaras som idéer: Hade bråttom, Var avundsjuk, Var nyfiken, Ville bara busa, Var rädd, Ville hjälpa till, Ville synas, Ville passa in, Ville överraska, Ville få en kompis, Blev arg, Missförstod något. Även tidigare föreslagna vuxenmotiv som stress och uppmärksamhetsbehov bevaras som idéer. Vuxenlägets slutliga urval är inte beslutat.
+
+
+## 2026-12-20 – Händelsestyrd startplats och föremålskategori (godkänt)
+Spelet startar på platsen där händelsen skett. Detta ersätter tidigare beslut om torget som fast startplats. Resten av platsordningen slumpas. Alla får veta vad som hänt vid introduktionen. VAD/FÖREMÅL avser vilket föremål som användes vid händelsen, inte nödvändigtvis det som försvann eller förstördes. Tidigare beslut om Would you rather som första minispel och final på torget kvarstår tills annat beslutas. Öppet: hur VAR ska vara en okänd lösningskategori när händelsens plats är känd vid start.
+
+
+## 2026-12-20 – Fast startplats återställd och granskningsprincip
+Torget i byn är åter fast startplats. Händelsens plats får inte avslöjas vid introduktionen eftersom VAR är en obligatorisk okänd lösningskategori. Detta ersätter beslutet om händelsestyrd startplats; förtydligandet om föremålskategorin kvarstår. Övriga nio platser slumpas, Would you rather är första minispel och finalen hålls på torget enligt tidigare beslut.
+Vid grill-with-docs ska nya förslag kontrolleras mot befintliga beslut och spelmekanik före dokumentation som godkänt beslut. Vid konflikt eller orimlighet ska en motfråga ställas och konflikten lösas innan beslutet fastställs.
+
+
+## 2026-12-20 – Fast föremålsbank per story och olika kategoriantal
+Samma föremål används inom storyn Tomteland. Tolkning: en fast bank med åtta föremål per spelläge, gemensam för dess scenarier, med kompatibilitetskontroll av lösningar. Detta ersätter tidigare krav på scenariospecifika föremålsuppsättningar. Kravet på minst lika många föremål och motiv som platser tas bort; Validator kontrollerar svårighetsgrad och lösbarhet. Exakta föremål återstår att godkänna.
+
+
+## 2026-12-20 – Spridningsgräns för privat information
+Identisk privat information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller sammantaget över bybosamtal, privata ledtrådar och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Gemensamma ledtrådar på TV och muntlig informationsdelning mellan spelare omfattas inte. Avgörande information ska fortsatt kunna upptäckas gemensamt. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.
+
+
+## Specifikationshierarki och spårbarhet
+GAME_SPEC.md är överordnad grundspecifikation för hela spelet. Alla delspecifikationer, inklusive varje minispel, ska uttryckligen förankras i relevanta gemensamma krav i GAME_SPEC.md och får inte motsäga dem. Gemensamma regler definieras i grundspecifikationen; delspecifikationer beskriver tillämpning och detaljer. DECISIONS.md dokumenterar beslut och motiveringar, GLOSSARY.md gemensamma begrepp. Tickets och acceptanskriterier ska kunna härledas till gällande specifikationer. Vid konflikt eller oklarhet ska frågan lösas innan implementation; nya godkända gemensamma beslut ska införas i GAME_SPEC.md och berörda delspecifikationer hållas synkroniserade. Granskning inför implementation och merge ska kontrollera denna förankring.
+
+
+## Misstänktpool – samtliga 30 nissar
+Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett deltagarantal, även nissar utan tilldelad spelare. Mystery Creator väljer en kompatibel skyldig ur hela poolen och Validator samt detektivbok och gissningsvy ska utgå från hela poolen. Endast faktiska deltagare ingår i aktiva spelmoment. Detta ersätter tidigare beslut som begränsade skyldig till deltagande spelares nissar. Hur den tidigare designbanken med 60 visuella nissevarianter förhåller sig till de 30 mysteriekaraktärerna är ännu inte avgjort.
+
+
+## Beslut – 30 unisexnissar
+Exakt 30 visuellt unika unisexnissar utgör den gemensamma karaktärsbanken för spelare och misstänkta. Alla är valbara oavsett kön; ingen könsuppdelad tilldelning. Varierade kläder, frisyrer, färger och personligheter. Samtliga 30 kan vara skyldiga oavsett deltagarantal. Detta ersätter tidigare mål om 60 respektive 32 nissar.
+
+
+## Redigerbara spelarinställningar före spelstart
+Spelaren kan välja nisseutseende, välja ett fördefinierat nissenamn eller ange eget visningsnamn, byta foto samt justera fotots storlek och placering. Sparade inställningar kan öppnas och redigeras igen; sparande låser inte valen. Samtliga valbara karaktärsinställningar är redigerbara fram till spelstart, då de låses. Mysteriets interna karaktärsidentitet ska vara oberoende av visningsnamnet. Befintliga regler för bildlager och ansiktsplacering gäller även vid redigering. Acceptans: spara, öppna igen, ändra varje val inklusive foto, storlek och placering, spara på nytt och verifiera att senaste sparade inställningar används vid spelstart. Kontrollera att redigering inte är tillgänglig efter spelstart. Unikhetsregler anges i avsnittet Unika nissar och nissenamn inom spelsessionen.
+
+
+## Realtidssynkronisering av spelarinställningar i lobbyn
+När en spelare sparar ändringar av namn, nisseutseende eller foto (inklusive storlek och placering) före spelstart ska den gemensamma TV-lobbyn uppdateras direkt i realtid utan omladdning. Acceptans: ändra och spara varje inställning från mobilen och verifiera att TV-lobbyn visar den senaste sparade versionen utan manuell omladdning.
+
+
+## Unika nissar och nissenamn inom spelsessionen
+Inga dubbletter av valda nissekaraktärer eller nissenamn tillåts inom samma spelsession, inklusive egenskrivna namn. Upptagna val är inte valbara för andra spelare. Vid lyckat sparande av ett nytt val frigörs det tidigare valet; servern kontrollerar unikhet atomärt även vid samtidiga sparanden. Acceptans: två spelare kan inte spara samma nisse eller namn, inte heller vid samtidiga försök; ett frigjort val kan väljas igen. Öppet: exakt namnnormalisering, visuell presentation av upptagna val samt hantering av namn för nissar utan spelare.
+
+
+## Unika slumpade nissenummer
+Vid varje ny spelomgång tilldelas samtliga 30 nissar, även nissar utan spelare, ett unikt slumpat nummer 1–30 genom en permutation utan dubbletter. Numret är skilt från permanent karaktärs-ID och visningsnamn, används endast i backend, exponeras inte i klientdata eller användargränssnitt och förblir oförändrat under hela mysteriet, inklusive vid återanslutning. En ny spelomgång gör en ny slumpning. Acceptans: alla 30 nummer förekommer exakt en gång, oavsett deltagarantal; samma spelomgång behåller tilldelningen vid omladdning och återanslutning. Fördelningen får inte avslöja lösningen.
+
+
+Förtydligande – slumpade nissenummer: endast backend. Numren visas inte på TV, mobil eller i detektivboken och skickas inte i klientdata. Acceptans: kontrollera att slumpade nissenummer inte exponeras i klienternas API-svar eller realtidsmeddelanden. Detta ersätter tidigare förslag om visning i detektivboken.
+
+
+## Nisseidentitet och slumpad byroll
+Nissenamnet är den synliga identiteten i spelet och ska vara unikt bland samtliga 30 nissar. Vid varje ny spelomgång slumpas byroller åt nissarna, även nissar utan spelare. Byrollen kopplas till nissens interna slumpade nisse-ID i backend. Permanent karaktärs-ID identifierar grafik och utseende; namn används för synlig identifiering i samtal, ledtrådar, alibin, detektivbok och gissningsvy. Rolltilldelningen ska vara kompatibel med scenariot och låsas under spelomgången, inklusive återanslutning. Öppet: exakt lista över byroller, namnval för nissar utan spelare samt uppläsning av egenskrivna namn.
+
+
+## Storyanknutna unika byroller
+Varje spelomgång har 30 unika byroller, en per nisse, utan dubbletter. Byroller får vara knutna till den aktuella storyn (exempelvis Tomteland) och dess miljöer, relationer och berättelseinnehåll. Rollerna slumpas till samtliga 30 nissar enligt grundspecifikationen och scenariots kompatibilitetskrav. Acceptans: exakt 30 olika roller tilldelas, varje nisse har exakt en roll, tilldelningen är stabil under spelomgången och förenlig med scenariot. Tomteland har en fast bank med 30 unika byroller gemensam för samtliga scenarier inom storyn. Exakta roller återstår att definiera.
+
+
+## Fast storyspecifik rollbank
+Tomteland återanvänder samma 30 byroller i alla sina mysterier. Rollernas identiteter är fasta inom storyn, men kopplingen mellan nisse och byroll slumpas vid varje ny spelomgång. Illustrationer, röster och rollanknutet berättelseinnehåll kan återanvändas. Andra stories kan ha egna rollbanker. Exakt rollista återstår.
+
+
+## Storyspecifika platskopplingar för byroller och föremål
+Varje byroll och varje föremål i storyns fasta banker ska ha naturliga kopplingar till minst en av storyns platser och får vara förknippad med flera platser. Kopplingarna är fasta inom storyn och oberoende av slumpad nisse–roll-tilldelning och aktuell lösning. Mystery Creator använder dem för trovärdiga berättelser, relationer, samtal och ledtrådar. En naturlig platskoppling är inte bevis för närvaro vid händelsen eller för händelseplatsen. Validator ska kontrollera kompatibilitet och att platskopplingar inte i sig avslöjar lösningen i strid med grundspecifikationens svårighetskrav. Acceptans: varje roll och föremål har minst en giltig platsreferens; flera platsreferenser stöds. Exakta kopplingar och eventuell jämn fördelning av roller mellan platser återstår att besluta.
+
+
+## Storyspecifika relationer mellan byroller
+Berättelsens fasta relationer knyts till byroller, inte till nissarnas permanenta karaktärs-ID, namn eller utseende. När byroller slumpas till nissar följer rollernas relationer med till respektive nisse i spelomgången. Relationer kan återanvändas för samtal, ledtrådar och relationskartan och ska vara kompatibla med scenariot. Acceptans: vid ändrad rolltilldelning följer relationerna rollerna, inte tidigare nissar; relationerna är stabila under spelomgången och vid återanslutning. Exakt relationsbank och eventuella scenariospecifika tillägg återstår att definiera.
+
+
+## Offentliga och dolda relationer i detektivboken
+Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbokens relationskarta från spelstart. Offentliga relationer omfattar yrkesroller, samarbeten och vardagliga kontakter. Dolda relationer, exempelvis konflikter och hemligheter, upptäcks genom samtal och ledtrådar; de får inte exponeras i klientdata innan behörig upptäckt. Privata upptäckter omfattas av grundspecifikationens gemensamma spridningsgräns. Validator ska kontrollera att offentliga relationer inte avslöjar lösningen för tidigt. Acceptans: alla 30 nissar och offentliga relationer visas från start; dolda relationer visas först efter behörig upptäckt. Exakta relationer och presentation återstår.
+
+
+## Visuell referens för Tomteland
+https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mässig referens. Eftersträva samma minimalistiska julstil, färgpalett, typografi, komponentuttryck, TV-layout, responsiva mobilflöden och konsekventa övergångar. GAME_SPEC.md styr funktionalitet och godkända tillgänglighetskrav; referenslösningar anpassas vid konflikt. Referensrepot är endast läsreferens och får inte ändras. Tickets för UI ska ange relevanta referensvyer och verifiera TV och mobil.
+
+
+## Would you rather – mobilspelplan (#173)
+En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen nisse och därefter kompisens. Bild över text utan vita kanter. Leonardo använder stilprompt tillsammans med Dynamic eller Creative. Se WYR_SPEC.md och DESIGN_SYSTEM.md.
+
+## Fast mobilvy
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
+
+## Flytta nissar fram till Klar (#173)
+Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.
+
+## Träffmarkering i Would you rather
+Ingen träff visas med enbart vit namntext på svart skylt, utan symbol eller färgmarkering. Förslag för träffarna är blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Förklara endast de tre träffutfallen på TV:n med färg, symbol och text. Använd ljus namntext på svart skylt för alla utfall. Alla nissar visas samtidigt. Se WYR_SPEC.md.
+
+## Belöning per fråga i Would you rather
+Detta ersätter alla tidigare belopp på 50 i Would you rather. Spelaren får 100 tomtepengar för sin egen rätta gissning och 100 om någon gissar rätt om spelaren. Beloppen är oberoende och summeras till högst 200 per spelare och fråga.
+
+## Spelarens namn och nissens utseende före spelstart
+
+- I mobilens inställningar skriver spelaren sitt riktiga namn i ett eget fält. Det hålls åtskilt från nissenamnet.
+- Spelaren väljer nissenamn ur spelets befintliga lista eller slumpar ett ledigt namn från samma lista. Eget nissenamn får också anges enligt GAME_SPEC.md. Två spelare får inte ha samma nissenamn i samma rum.
+- Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
+- I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
+- Varje nisse får en slumpad roll i tomtebyn före presentationen. Visa rollen tillsammans med båda namnen. Rollens platskopplingar och relationer följer GAME_SPEC.md.
+
+## Bybor i tomtebyn
+Tomtebyn har exakt 30 invånare. De 30 nissarna är byborna och har varsin roll i byn. Spelade och ospelade nissar ingår i samma grupp. Nissens roll ger en ledtråd om vilken plats nissen hör till.
+
+## Vem kan vara skyldig?
+
+Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen följer spellägets krav i GAME_SPEC.md; barnläget innehåller inga mord eller personskador.
+
+Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier återstår att precisera.
+
+## Nissarna ringer under spelet
+
+En spelad nisse får bara ringa andra spelare. När spelet väljer mottagare ska det alltid utesluta spelaren som gestaltar den uppringande nissen.
+
+Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
+
+En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.

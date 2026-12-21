@@ -46,3 +46,9 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Stor spelarpanel | Större spelarpanel på TV:n med stora porträtt. Visas i lobbyn och mellan minispel, döljs under pågående minispel. |
 | Huvudknapp | Den enda stora knappen på en mobilskärm, i guld, med kort text. Övriga val är diskreta symbolknappar. |
 | Frostat glas | Panelmaterial: mörkt, halvgenomskinligt, med suddad bakgrund och tunn ljus kant. Används för alla paneler och skyltar på TV och mobil. |
+| Nissekompis | Den andra spelaren vars svar du gissar i den aktuella frågan i Would you rather. |
+| Startplats i Would you rather | Den svarta sjätte rutan där båda nissarna börjar varje fråga. Räknas aldrig som ett svar. |
+| Spelarens riktiga namn | Namnet spelaren själv skriver och som visas först i presentationen. |
+| Nissenamn | Nissens unika namn i rummet, valt eller slumpat ur spelets lista, eller egenskrivet. Visas inom citattecken i presentationen. |
+| Roll i tomtebyn | Den funktion som nissen får genom lottning och som presenteras tillsammans med namnen. Skiljs från uppgifter i minispelen. |
+| Bybo | En av tomtebyns exakt 30 nissar. Varje bybo har en egen roll i byn och kan vara spelad eller ospelad. |

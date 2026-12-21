@@ -120,3 +120,22 @@ Delas upp i små ärenden, se ärende #49.
 
 ## Frostat glas (beslut 2026-12-19)
 Paneler är frostat glas: `rgba(13, 32, 62, .28–.46)`, `backdrop-filter: blur(14–18px)`, tunn ljus kant (`#ffffff38`), ingen tjock ram. Text är ljus (`#fff7db`), rubriker guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
+
+
+## Visuell referens för Tomteland
+https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mässig referens. Eftersträva samma minimalistiska julstil, färgpalett, typografi, komponentuttryck, TV-layout, responsiva mobilflöden och konsekventa övergångar. GAME_SPEC.md styr funktionalitet och godkända tillgänglighetskrav; referenslösningar anpassas vid konflikt. Referensrepot är endast läsreferens och får inte ändras. Tickets för UI ska ange relevanta referensvyer och verifiera TV och mobil.
+
+
+## Svarsbilder i Would you rather
+
+Leonardo.ai har använts med Dynamic och Creative. Creative kan ha bidragit till ett mer sagolikt uttryck. Använd alltid den gemensamma stilprompten tillsammans med motivet oavsett läge. Utgå från DESIGN_SYSTEM.md, BAKGRUNDER.md och NISSE_BILDKRAV.md. Svarsbilder är färdiga scener med tecknade ansikten. Hålet för spelarfoton gäller spelarpjäserna.
+
+Kvadratiskt original, målat ut till alla kanter. Håll motivet centralt så att det kan beskäras till rektangulära bildytor. Låt spelet visa svarstexten under motivet. Alla fem svar ska synas samtidigt utan vita restytor.
+
+### Gemensam stilprompt för Leonardo
+
+
+Tomteland. Cinematic, softly painted realistic Scandinavian Christmas storybook illustration. Warm golden lantern and window glow, deep night blue #142C50, pine green #234B35, Christmas red #8B1E20, warm gold #D4A64A, dark wood #59351F and cream #F3DEB3. Cozy, playful, slightly mysterious. Match the reference. For the main character use a young beardless Swedish tomte child with expressive face, pointed ears, tall red fur-trimmed hat, patterned winter coat and scarf. Scene: [motif]. Square 1:1, one clear action, strong silhouette readable at thumbnail size. Keep key details near the center, with a quiet painted lower edge for cropping. Full bleed color to every edge. No lettering, no captions, no white margins, no frame.
+
+## Fast mobilvy
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.

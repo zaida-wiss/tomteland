@@ -11,7 +11,7 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
-6. **Layout på telefonen:** två kolumner, fem svar i rader om 2, 2 och 1, och en **tom sjätte ruta** där nissarna ska placeras ut.
+6. **Mobilspelplan.** Fem svar och en svart startplats för nissarna på en skärm. Se #173 nedan.
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Frågebank om 40 frågor** (ägaren 2026-12-20, ändrar 32 till 40): åtta frågetyper (grupper) med **fem varianter** var (A–E), fem svar per fråga; **en variant per grupp dras** per spel, alltså åtta frågor. Alla fem svar i en fråga testar ett drag var. Texterna står i `WYR_QUESTIONS.md`. Varje frågetyp mäter en viss sak. 
@@ -27,13 +27,12 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 - Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
-- Utplacering av nissar i sjätte rutan (dra och släpp?).
+- En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
-- Tomtepengar (50 till båda vid träff), köp av nackdelar.
+- Tomtepengar (100 till båda vid träff), köp av nackdelar.
 
 ## Öppet (måste avgöras)
-- Vad den sjätte rutan gör: dras nissen dit eller därifrån, ersätter det tryckknapparna? (Tidigare beslut: tryckknappar tills ägaren väljer annat.)
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
@@ -44,7 +43,52 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 2. Bildplanering #159 och bildstöd #169.
 3. Röstval #166 och uppläsning #168.
 4. Beslut om lag #164 och lagbygge #167.
-5. Utplacering av nissar i sjätte rutan. Blockeras av grillning.
+5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.
-8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 50 tomtepengar).
+8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 100 tomtepengar).
+
+## Problem
+Två separata listor tvingar spelaren att skrolla och gör det svårt att se vilken nisse som ska flyttas.
+
+## Beslutad mobilspelplan
+1. Som spelare ser jag frågan en gång och alla fem svar samtidigt på en mobilskärm. Två kolumner ger raderna 2, 2 och 1 plus startplatsen. Samma ordning gäller för båda placeringarna.
+2. Båda nissarna börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
+3. Jag drar först min egen nisse till ett svar. Innan dess är kompisens nisse låst. Om jag släpper utanför ett svar ändras inget.
+4. Sedan drar jag kompisens nisse till det svar jag tror att kompisen valde. Båda nissarna får stå på samma svar och ska då synas samtidigt. Så snart min egen nisse har placerats första gången får jag flytta valfri nisse fritt hur många gånger som helst fram till Klar. Den andra står kvar.
+5. Jag kan rätta placeringarna innan jag trycker på Klar. Klar aktiveras först när båda är placerade. Vid nästa fråga står båda åter på startplatsen och min nisse är aktiv.
+6. Jag kan även välja med tryck eller tangentbord på samma spelplan med samma låsning. Inga extra listor eller obligatoriska hjälpskärmar.
+7. Varje svar visar motivet ovanför den fullständiga svenska svarstexten. Kvadratiska källbilder fyller bildytan ända ut i kanterna utan vita fält. Svarsrutorna kan vara rektangulära för att rymma text. Spelet sätter texten separat. Bild, text och svar hör ihop även vid blandning.
+
+## Verifiering
+Utöka e2e/wyr.spec.ts med två mobiler och TV. Kontrollera fem synliga svar utan skroll i normal textstorlek, även med långa svar, pekstyrning, låst kompis, släpp utanför, samma svar, omplacering, Klar, hemliga val och ny fråga. Behåll fungerande förstoring och tillgängliga namn. Prova även tangentbord.
+
+## Omfattning
+#173 kan byggas med befintliga platshållare. Bildplanering #159, slutliga bilder #169 och det uppskjutna barnprovet #172 hanteras separat.
+
+## Resultat på TV:n efter varje fråga
+
+Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den enskilda nissen och räknas om för varje fråga. Två saker bedöms oberoende av varandra. Gissade spelaren rätt om sin nissekompis? Gissade den som fick spelaren som nissekompis rätt om spelarens eget val? Det kan vara olika personer.
+
+| Egen gissning rätt | Någon gissade rätt om mig | Markering |
+|---|---|---|
+| Ja | Ja | Ljusgrön |
+| Ja | Nej | Frostblå |
+| Nej | Ja | Guldgul |
+| Nej | Nej | Vit namntext på svart skylt |
+
+Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
+
+Varje rätt gissning ger 100 tomtepengar till gissaren och 100 till den som blev rätt gissad. En spelare kan därför få 0, 100 eller 200 tomtepengar per fråga.
+
+### Förklaring på TV:n
+
+Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen. Den ska gå att läsa från soffan utan att öppna en meny och får inte skymma nissar eller svar. Använd samma färg och symbol vid nissen och i förklaringen. Vid noll träffar visas enbart namnet i vit text på svart skylt utan symbol eller färgmarkering. Förklara bara de tre färgmarkerade träffutfallen på TV:n. Alla namnskyltar har svart bakgrund (#000000). Använd vit text (#FFFFFF) vid noll träffar och färgad namntext vid träff. Använd samma utförande i förklaringen. Följande färger är riktmärken. Anpassa nyanserna till spelets palett och kontrollera kontrasten mot bakgrunden.
+
+| Färg | Föreslagen symbol | Text på TV:n | Mynt |
+|---|---|---|---|
+| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +200 |
+| Frostblå | Förstoringsglas | Bara min gissning var rätt | +100 |
+| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +100 |
+
+Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
