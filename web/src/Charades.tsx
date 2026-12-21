@@ -3,6 +3,7 @@ import type { MinigameView } from '@tomteland/shared'
 import type { ElfProfile } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
+import { ReadAloud } from './ReadAloud'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -120,6 +121,7 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
+              {!round.pick && round.speech?.[1] && <ReadAloud key={round.speech[1]} clip={round.speech[1]} />}
               {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : 'Väntar på om någon överklagar …'}</p> : (
                 <>
                   <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>

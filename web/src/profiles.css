@@ -3,9 +3,6 @@ main.tv { width: min(100%, 80rem) }
 .tv header p { margin: .5rem 0 1rem }
 .tv section { padding: clamp(1.25rem, 2.2vw, 2rem) }
 .tv .panel { flex-basis: 30rem }
-.tv .invite { flex: 0 1 17rem; min-width: 0; overflow-wrap: anywhere }
-.tv .invite svg { width: min(100%, 16rem) }
-.tv .number { font-size: clamp(1.2rem, 5vw, 1.8rem) }
 .panel dl { margin: .8rem 0; gap: .6rem; font-size: 1rem; flex-wrap: wrap }
 .panel dl > div { display: flex; align-items: baseline; gap: .4rem }
 .panel dd { font-size: 1.55rem }
