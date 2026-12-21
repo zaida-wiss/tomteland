@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test'
+
+// #178: webbläsarens återöppning och återgång använder samma tidsgräns som servern.
+test('start och återgång från bakgrunden städar förfallna rum även offline', async ({ page }) => {
+  await page.goto('/')
+  const seed = () => page.evaluate(() => {
+    localStorage.setItem('tomteland:room:rum', JSON.stringify({ until: Date.now() - 1 }))
+    localStorage.setItem('tomteland:spelbok:rum', 'privat')
+    localStorage.setItem('tomteland:mobile', JSON.stringify({ until: Date.now() - 1 }))
+  })
+  await seed()
+  await page.reload()
+  await expect(page.getByText('Välj spel')).toBeVisible()
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([])
+  await page.context().setOffline(true)
+  await seed()
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([])
+})
+
+test('en frånkopplad mobil som återvänder till ett avslutat rum återställer inga data', async ({ page: tv, browser }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const context = await browser.newContext()
+  const phone = await context.newPage()
+  await phone.goto(url!)
+  await expect(phone.getByTestId('private')).toBeVisible()
+  await phone.close()
+  await expect(tv.getByTestId('players')).toHaveText('0')
+  tv.once('dialog', dialog => dialog.accept())
+  await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
+  await expect(tv.getByRole('button', { name: 'Nytt spel' })).toBeVisible()
+  const back = await context.newPage()
+  await back.goto(url!)
+  await expect(back.getByRole('button', { name: 'Nytt spel' })).toBeVisible()
+  expect(await back.evaluate(() => Object.keys(localStorage))).toEqual([])
+  await context.close()
+})

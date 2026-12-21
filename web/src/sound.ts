@@ -20,7 +20,6 @@ export function enableBell() {
 // Short beep (pip) in the phone. Silently does nothing if sound is not unlocked.
 export function beep(frequencies: number[], seconds = 0.25) {
   if (muted) return
-  navigator.vibrate?.(frequencies.length > 1 ? [200, 80, 200] : 120)
   if (!audio || audio.state !== 'running') return
   const sound = audio.createOscillator()
   const volume = audio.createGain()

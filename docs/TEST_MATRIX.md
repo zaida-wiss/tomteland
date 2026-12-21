@@ -27,3 +27,12 @@ Kör Playwright med tre isolerade webbläsarkontexter för TV, mobil A och mobil
 Prova Safari på iPhone och iPad, Chrome på Android-mobil och surfplatta samt TV-webbläsare och spegling från dator. Inkludera om möjligt modeller från 2015. Kontrollera tryckytor, läsbarhet, rotation, ljud och reducerad rörelse. Neka kamera och rörelsesensorer och prova alternativen utan foto och rörelse.
 
 Logga datum, commit, fall, modell, OS, webbläsarversion, resultat och avvikelse per körning. Redovisa saknade enheter som oprövade. Utelämna personuppgifter, foton och sessionslänkar.
+
+## Mobil och TV under spel
+
+- `e2e/mobileFit.spec.ts` mäter både sidan och inre paneler vid anslutning, namnbyte, foto, intro, förberedelse, spelbok, charad och omröstning. Testet använder 320 × 568 och 430 × 932 vid anslutning och simulerar 300 pixlars höjd vid textinmatning. Använd `expectMobileFit` från `e2e/mobileFit.ts` när nya privata vyer införs.
+- `e2e/wyr.spec.ts` följer åtta frågor med TV och två mobiler, placering, omplacering, hemliga val, belöning och saldo. `e2e/responsiveFrame.spec.ts` mäter QR-kodens och startknappens placering vid 720p, 1080p och 1024 × 768.
+- `e2e/readaloud.spec.ts` kontrollerar att charaden öppnas först efter ett eget tryck, skyddas igen vid omladdning och inte läses upp i högtalaren. Gemensamma övergångar har samma korta vibration.
+- `e2e/expiration.spec.ts` och `e2e/cleanup.spec.ts` täcker återöppning, frånkoppling, bekräftat utträde och avslut över flikar. Serverns tiodygnstak provas i `server/src/session.test.ts`.
+
+Även gissning och final mäts vid 320 × 568. Kvar att verifiera är fysiska tangentbord och skärmläsare, verkliga iOS- och Android-enheter samt installation som webbapp.

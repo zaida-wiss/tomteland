@@ -6,13 +6,13 @@ Utdraget är ur frågeförslaget `docs/specs/WYR_QUESTION_BANK_DRAFT.md` (bakgru
 
 ## Frågebank: 40 frågor, åtta dras per spel
 
-**Så fungerar det (förslag):** åtta grupper med fem varianter vardera, alltså 40 frågor. Varianterna i en grupp prövar samma sak i helt olika situationer. Alla fem varianter, A till E, står i tabellen nedan. I varje spel dras **en variant ur varje grupp**, så åtta frågor per spel. Då varierar frågorna från spel till spel, och ingen grupp saknas.
+**Så fungerar det** åtta grupper med fem varianter vardera, alltså 40 frågor. Varianterna i en grupp prövar samma sak i helt olika situationer. Alla fem varianter, A till E, står i tabellen nedan. I varje spel dras **en variant ur varje grupp**, så åtta frågor per spel. Då varierar frågorna från spel till spel, och ingen grupp saknas.
 
 **Fördelning över dragen:** Frågorna behöver inte delas upp på dragen. Varje fråga har fem svar, ett per drag, så varje drag finns i alla frågor (alla 40). Varje spelare får därmed alltid åtta svar fördelade över fem drag, vilken variant som än dras. Det som skiljer grupperna åt är situationen: 1 stå i centrum, 2 något går fel, 3 en liten olycka, 4 julklappar, 5 något ändras, 6 en överraskning, 7 rättvisa, 8 att skapa något.
 
-**Regler för dragningen:** en variant per grupp, slumpad. Slumpa ordningen på de åtta frågorna och på de fem svaren. Undvik samma variant som senast spelades i rummet, så att upprepade spel känns nya.
+**Regler för dragningen:** en variant per grupp, slumpad. Slumpa frågornas ordning gemensamt och de fem svarens ordning på varje telefon. På TV:n är svarens ordning fast. Undvik samma variant som senast spelades i rummet, så att upprepade spel känns nya.
 
-Bilder saknas för alla 200 svar. Zaida har beslutat att varje svar ska ha en riktig bild som passar svaret, inte en emoji. Bilderna genereras och läggs in i spelet, som bildstöd så att det blir lättare för barn att spela. Hur bilderna skapas, stil och tillgängliga beskrivningar avgörs i designarbetet. Att skapa bilder med en AI-bildtjänst i förväg är inte uttryckligen beslutat i loggen, där beslutet om att inte använda AI gäller under själva spelsessionen, så det behöver bekräftas.
+För varje svar planeras en egen bild. AI-generering i förväg är godkänd enligt beslutet 2026-12-20. Ingen bild genereras under spelet. Se [bildplanen för #159](WYR_BILDPLAN.md) för motivförslag och granskning.
 
 | Grupp | Var. | Situation | Ö | P | E | V | L |
 | --- | --- | --- | --- | --- | --- | --- | --- |

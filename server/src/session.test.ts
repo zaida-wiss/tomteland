@@ -320,3 +320,25 @@ it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', 
   expect(roster.map(p => p.name)).toEqual(['Pelle', 'Kalle'])
   expect(await answer(phone, 'Pelle')).toBe(true)
 })
+
+// #178, Socket.IO: verklig aktivitet förnyar 72-timmarsfristen men aldrig tio dygn från skapandet.
+it('livslängden stannar vid tio dygn även med aktivitet och återanslutning', async () => {
+  await start()
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const ready = once(tv, 'state')
+  const [id] = await once(tv.emit('create'), 'room')
+  await ready
+  const day = 86400000
+  for (let i = 1; i <= 4; i++) {
+    now += 2 * day
+    await once(tv.emit('ring'), 'state')
+  }
+  now += day
+  const [remaining] = await once(tv.emit('ring'), 'lifetime')
+  expect(remaining).toBe(day)
+  await server.io.close()
+  now += day
+  await start()
+  expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
+})

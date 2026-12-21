@@ -3,11 +3,11 @@
 Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026-12-20) och skiljer **byggt** från **inte byggt** och **öppet**. **Frågebanken (40 frågor) är beslutad:** `docs/specs/WYR_QUESTIONS.md`. Bakgrund och förslag: `docs/specs/WYR_QUESTION_BANK_DRAFT.md`. Uppföljning: ärende #158.
 
 ## Syfte
-Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, för att kunna bygga bra lag och mäta det. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
+Åtta frågor ger en spelprofil som hjälper till att sätta ihop lag. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
 
 ## Beslutat (ägaren)
-1. **Åtta frågor**, före första minispelet, så bred personlighetsprofil som möjligt.
-2. **Fem svarsrutor**, en per Big Five-drag: Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn. Varje val ger ett poäng åt rutans drag. Poängen är internt och syns aldrig för spelarna.
+1. **Åtta frågor på torget i byn.** Would you rather är det första av tio minispel. Sedan följer den slutna auktionen där spelarna kan använda sina intjänade tomtepengar. De nio övriga platserna besöks i slumpad ordning.
+2. **Fem svarsrutor**, en per Big Five-drag: Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn. Varje val ger ett poäng åt rutans drag. Poängen är interna och syns aldrig för spelarna.
 3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
@@ -20,38 +20,49 @@ Ta reda på spelarnas personlighet så bredd som möjligt på åtta frågor, fö
 12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
 13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
-## Byggt (#158 och #165)
+## Från svar till lag och roller
+
+Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
+
+- Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
+- Svaren hjälper också spelaren att avgöra om det är värt att köpa rätten att styra vem som gör en uppgift. Skyddet vid automatisk fördelning hindrar inte att någon pekas ut genom ett köp. Den som har fördelen att passa vidare kan använda den. Även friköp är beslutat. Hur friköp förhåller sig till att passa vidare är öppet.
+
+Källor i [beslutsloggen](../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
+
+## Byggt vid #158 och #165
 Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
 
-## Inte byggt
+## Återstod efter #165
 - Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
-- Tomtepengar (100 till båda vid träff), köp av nackdelar.
+- Tomtepengar (50 till båda vid träff), köp av nackdelar.
 
 ## Öppet (måste avgöras)
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
+- Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
+- Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
 - Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
-2. Bildplanering #159 och bildstöd #169.
+2. [Bildplanering #159](WYR_BILDPLAN.md) och bildstöd #169.
 3. Röstval #166 och uppläsning #168.
 4. Beslut om lag #164 och lagbygge #167.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.
-8. Tomtepengar och köp efter WYR (hör ihop med beslutet om 100 tomtepengar).
+8. Belöning per träff #184 och efterföljande köp.
 
-## Problem
+## Mobilspelplan #173
 Två separata listor tvingar spelaren att skrolla och gör det svårt att se vilken nisse som ska flyttas.
 
-## Beslutad mobilspelplan
+### Beslutad mobilspelplan
 1. Som spelare ser jag frågan en gång och alla fem svar samtidigt på en mobilskärm. Två kolumner ger raderna 2, 2 och 1 plus startplatsen. Samma ordning gäller för båda placeringarna.
 2. Båda nissarna börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
 3. Jag drar först min egen nisse till ett svar. Innan dess är kompisens nisse låst. Om jag släpper utanför ett svar ändras inget.
@@ -79,7 +90,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 
 Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
-Varje rätt gissning ger 100 tomtepengar till gissaren och 100 till den som blev rätt gissad. En spelare kan därför få 0, 100 eller 200 tomtepengar per fråga.
+Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev rätt gissad, totalt 100 per träff. En spelare får 0, 50 eller 100 tomtepengar per fråga enligt de två träffutfallen.
 
 ### Förklaring på TV:n
 
@@ -87,8 +98,8 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +200 |
-| Frostblå | Förstoringsglas | Bara min gissning var rätt | +100 |
-| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +100 |
+| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
+| Frostblå | Förstoringsglas | Bara min gissning var rätt | +50 |
+| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +50 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
