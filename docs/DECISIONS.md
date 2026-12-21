@@ -1881,3 +1881,6 @@ En spelad nisse får bara ringa andra spelare. När spelet väljer mottagare ska
 Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
 
 En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.
+
+## 2026-12-21 – WYR: 50 tomtepengar per person vid träff (godkänt av ägaren)
+Ersätter beslutet om 100 per person. Gissaren får 50 vid korrekt placering av medspelaren och den korrekt gissade får 50. Totalt 100 per träff; båda träffutfallen ger spelaren 100. Övriga minispels potter påverkas inte. Kod och tester ska verifieras mot detta beslut före release.

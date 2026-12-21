@@ -214,3 +214,6 @@ En spelad nisse får bara ringa andra spelare. När spelet väljer mottagare ska
 Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
 
 En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.
+
+## Belöning i Would you rather
+Varje korrekt gissning om en medspelares placering ger 50 tomtepengar till gissaren och 50 till den korrekt gissade spelaren. Totalt 100 per träff. Vid båda träffutfallen får spelaren 100. Detta ersätter tidigare beslut om 100 per person och påverkar inte andra minispels potter.
