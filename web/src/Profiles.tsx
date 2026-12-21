@@ -7,6 +7,18 @@ import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
 
+function Coins({ amount }: { amount: number }) {
+  return (
+    <span className="coins">
+      <svg role="img" aria-label={amount + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">
+        <circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" strokeWidth="2" />
+        <circle cx="12" cy="12" r="6" fill="none" stroke="#c28f1f" strokeWidth="1.5" />
+      </svg>
+      <b aria-hidden="true">{amount}</b>
+    </span>
+  )
+}
+
 function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: number) => void, view: View }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
@@ -23,7 +35,7 @@ function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: numbe
         {remove && elf.status !== 'left' && (
           <button className="remove" aria-label={'Ta bort ' + name} onClick={() => remove(elf.seat)}>✕</button>
         )}
-        {elf.status !== 'left' && <span className="balance">{elf.coins} {elf.coins === 1 ? 'tomtepeng' : 'tomtepengar'}</span>}
+        {elf.status !== 'left' && <span className="balance"><Coins amount={elf.coins} /></span>}
       </div>
     </div>
   )
@@ -120,13 +132,7 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
               aria-label={answered.includes(elf.seat) ? labels[0] : labels[1]}>{answered.includes(elf.seat) ? '✓' : '⌛'}</span>
           )}
           <span role="img" aria-label={connection[elf.status]} title={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
-          <span className="coins" title={elf.coins + ' tomtepengar'}>
-            <svg role="img" aria-label={elf.coins + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">
-              <circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" strokeWidth="2" />
-              <circle cx="12" cy="12" r="6" fill="none" stroke="#c28f1f" strokeWidth="1.5" />
-            </svg>
-            <b aria-hidden="true">{elf.coins}</b>
-          </span>
+          <Coins amount={elf.coins} />
         </li>
       ))}
     </ul>

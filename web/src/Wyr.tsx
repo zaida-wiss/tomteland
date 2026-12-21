@@ -16,6 +16,24 @@ function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: P
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
 }
 
+const outcomes = [
+  { symbol: '🔍', text: 'Bara min gissning var rätt', amount: 50 },
+  { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 50 },
+  { symbol: '🔍🎯', text: 'Jag gissade rätt och någon gissade rätt om mig', amount: 100 }
+]
+
+function ResultName({ seat, name, hits = [] }: { seat: number, name: string, hits: Wyr['hits'] }) {
+  const guessed = hits.some(hit => hit.guesser === seat)
+  const matched = hits.some(hit => hit.buddy === seat)
+  const result = guessed ? outcomes[matched ? 2 : 0] : matched ? outcomes[1] : undefined
+  return (
+    <span className="wyr-name" data-result={result?.symbol}>
+      {name}
+      {result && <span aria-label={result.text + ', +' + result.amount + ' tomtepengar'} role="img">{result.symbol} +{result.amount}</span>}
+    </span>
+  )
+}
+
 // TV:n: frågan stor i mitten, fem symbolrutor och nissarna som ställer sig vid avslöjandet.
 export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'>) {
   const reveal = wyr.stage === 'reveal'
@@ -34,7 +52,7 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
                 {seats.filter(seat => wyr.positions?.[seat] === option).map(seat => (
                   <span key={seat} className="wyr-standing-elf" title={names[seat - 1]}>
                     <Portrait seat={seat} profiles={profiles} view="full" />
-                    <span className="wyr-name">{names[seat - 1]}</span>
+                    <ResultName seat={seat} name={names[seat - 1]} hits={wyr.hits} />
                   </span>
                 ))}
               </span>
@@ -42,6 +60,11 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
           </div>
         ))}
       </div>
+      {reveal && <div className="wyr-key">
+        {outcomes.map(result => (
+          <span key={result.symbol} data-result={result.symbol}>{result.symbol} {result.text} · 🪙 +{result.amount}</span>
+        ))}
+      </div>}
       {!reveal && <p className="wyr-calm">Ingen tidsgräns. Alla väljer i lugn och ro.</p>}
       {reveal ? (
         <ul className="wyr-hits" aria-live="polite" data-testid="wyr-hits" aria-label="Träffar">

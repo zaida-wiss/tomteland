@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { QUESTIONS, TRAITS, answer, buddiesFor, everyoneReady, hits, markReady, next, startWyr } from './wyr.js'
+import { QUESTIONS, TRAITS, answer, buddiesFor, everyoneReady, hits, rewards, markReady, next, startWyr } from './wyr.js'
 
 // Testgräns: Would you rather som ren logik. startWyr(spelare) ger första frågan,
 // answer() tar emot en spelares val och gissning, hits() ger träffarna vid avslöjandet och next() går till nästa fråga.
-// Pengar och köp ingår inte i den här första delen.
+// rewards() summerar frågans belöningar vid avslöjandet.
 const players = ['a', 'b', 'c', 'd']
 
 describe('buddiesFor', () => {
@@ -163,4 +163,10 @@ describe('fem svarsrutor, en per Big Five-drag', () => {
       wyr = next(wyr) as ReturnType<typeof startWyr>
     }
   })
+})
+
+it('räknar frågans belöningar för egen träff, kompisens träff, båda och ingen', () => {
+  let wyr: ReturnType<typeof startWyr> = { ...startWyr(players), buddies: { a: 'b', b: 'c', c: 'd', d: 'a' } }
+  for (const player of players) wyr = answer(wyr, player, 0, 'ab'.includes(player) ? 0 : 1, players)!
+  expect(rewards(wyr)).toEqual({ a: 50, b: 100, c: 50 })
 })
