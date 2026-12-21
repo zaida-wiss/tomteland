@@ -123,3 +123,49 @@ describe('Would you rather i spelmotorn', () => {
     expect(view(game, undefined).wyr).toMatchObject({ question: 2, stage: 'placing' })
   })
 })
+
+it('betalar bara gissaren och den rätt gissade när en av tre träffar', () => {
+  let game = toWyr()
+  const buddy = game.wyr!.buddies.a
+  for (const player of online) {
+    game = play(game, { type: 'wyr', player, pick: 0, guess: player === 'a' ? 0 : 1 }, context)!
+  }
+  expect(game.coins).toEqual({ a: 50, [buddy]: 50 })
+})
+
+it('summerar två träffar per fråga, behåller saldot vid miss och betalar inte igen vid synk eller nytt svar', () => {
+  let game = toWyr()
+  for (const [guess, balance] of [[0, 100], [1, 100], [0, 200]]) {
+    game = answerAll(game, 0, guess)
+    expect(play(game, { type: 'wyr', player: 'a', pick: 0, guess }, context)).toBeUndefined()
+    game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
+    game = play(game, { type: 'sync' }, context)!
+    expect(game.coins).toEqual({ a: balance, b: balance, c: balance })
+    for (const player of online) game = play(game, { type: 'wyrnext', player }, context)!
+  }
+})
+
+it('betalar när frånkoppling avslöjar frågan, bara en gång även vid återanslutning', () => {
+  let game = toWyr()
+  for (const player of ['a', 'b']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
+  expect(game.coins).toBeUndefined()
+  game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
+  expect(game.coins).toEqual({ a: 50, b: 50 })
+  expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 50, b: 50 })
+})
+
+it('startar inte en ny fråga där den sista spelaren får gissa på sig själv', () => {
+  let game = answerAll(toWyr())
+  for (const player of ['a', 'b']) game = play(game, { type: 'leave', player }, context)!
+  game = play(game, { type: 'wyrnext', player: 'c' }, context)!
+  expect(game.wyr).toBeUndefined()
+  expect(game.coins).toEqual({ c: 100 })
+})
+
+it('visar ingen belöningsskylt för någon som lämnat innan avslöjandet', () => {
+  let game = play(toWyr(), { type: 'wyr', player: 'a', pick: 0, guess: 0 }, context)!
+  game = play(game, { type: 'leave', player: 'a' }, context)!
+  for (const player of ['b', 'c']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
+  expect(view(game, undefined).wyr?.positions).toEqual({ 2: 0, 3: 0 })
+  expect(game.coins).not.toHaveProperty('a')
+})

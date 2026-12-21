@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import type { MinigameView } from '@tomteland/shared'
 import type { ElfProfile } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
-import { ReadAloud } from './ReadAloud'
 import { beep } from './sound'
 import './charades.css'
 
@@ -81,6 +80,7 @@ type Props = {
 }
 
 export function Charades({ round, names, profiles, award, protest, vote }: Props) {
+  const [opened, setOpened] = useState(false)
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   // Pip och slutljud spelas i alla telefoner och på TV:n (TV:n kan stängas av med ljudknappen).
   const step = useCountdown(round.countdown, true)
@@ -88,6 +88,14 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
   const reading = useReading(round.countdown, round.reading)
   const canAppeal = useAfter(2000, round.pick)
   useEndSound(round, true)
+  // En webbläsare kan inte garantera att privat ljud går till hörlurar.
+  if (!counting && !round.finished && round.prompt && !opened) {
+    return <div className="charade">
+      <h3>Julcharader</h3>
+      <p>Se till att bara du ser skärmen.</p>
+      <button onClick={() => setOpened(true)}>Jag är redo</button>
+    </div>
+  }
   return (
     <div className="charade">
       <h3>Julcharader</h3>
@@ -108,7 +116,6 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
           )}
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
           {counting ? null : reading ? <span role="status">Läs uppdraget. Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
-          {!counting && round.speech && <ReadAloud clips={round.speech} />}
           {counting ? null : round.prompt ? (
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>

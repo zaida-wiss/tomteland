@@ -64,7 +64,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }
     const state = { players: room.players.size, rings: room.session.rings }
     for (const client of [room.tv, ...room.players.values()]) {
-      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()))
+      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
       client?.emit('state', state)
     }
     const game = room.session.game ?? newGame()
@@ -76,7 +76,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp, names, online))
   }
 
-  const deadline = () => new Date(now() + 72 * 3600000)
+  const deadline = (session: Session) => new Date(Math.min(now() + 72 * 3600000,
+    session.createdAt === undefined ? session.expires.getTime() : session.createdAt + 10 * 86400000))
   function expire() {
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
@@ -96,7 +97,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     if (!game) return false
     // Egna bilder raderas när spelet är slut.
     const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
-    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     publish(room)
@@ -136,7 +137,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, createdAt: now(), expires: new Date(now() + 72 * 3600000), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
@@ -178,7 +179,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       memberKey = createHash('sha256').update(id + key).digest('hex')
       const target = rooms.get(id)
       const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
-      if (!session) return false
+      if (!session) { socket.emit('missingRoom', id); return false }
       let secret = session.members[memberKey]
       const active = target ?? restoreRoom(session)
       if (!secret) {
@@ -211,7 +212,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (face === (profile.face ?? 'standard')) return
       const updatedProfile = face === 'smile' ? { ...profile, face } : { ...profile, face: undefined }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
-      const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+      const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
@@ -230,7 +231,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (typeof acknowledge === 'function') acknowledge(next !== false)
         if (!next) return
         const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
-        const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
+        const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
         await db.save(updated)
         room.session = updated
         publish(room)
@@ -252,7 +253,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
       const session = room.session
-      const updated = { ...session, rings: session.rings + 1, expires: deadline(), version: session.version + 1 }
+      const updated = { ...session, rings: session.rings + 1, expires: deadline(session), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)

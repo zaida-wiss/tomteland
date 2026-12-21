@@ -12,6 +12,7 @@ export type Session = {
   profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'photo'>>
   rings: number
   members: Record<string, string>
+  createdAt?: number
   expires: Date
   version: number
   game?: Game
