@@ -89,6 +89,6 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 |---|---|---|---|
 | Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
 | Frostblå | Förstoringsglas | Bara min gissning var rätt | +50 |
-| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +100 |
+| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +50 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
