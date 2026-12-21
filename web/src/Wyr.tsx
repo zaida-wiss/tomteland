@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { blandaOrdning } from './wyrOrder'
@@ -85,28 +85,66 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
 }
 
 // Mobilen: välj din egen ruta, gissa var kompisen står, tryck Klar. Ingen ser vad du väljer.
-export function WyrMobile({ wyr, names = [], profiles, send, next }: Props) {
+type Piece = 'mine' | 'buddy'
+
+export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Props & { mySeat?: number }) {
   const [pick, setPick] = useState<number>()
   const [guess, setGuess] = useState<number>()
-  const [shownQuestion, setShownQuestion] = useState(wyr.question)
-  // Alternativen ligger i slumpad ruta på varje telefon och fråga; symbolen följer alternativet, så TV:n går att matcha.
-  const [order, setOrder] = useState(() => blandaOrdning(wyr.options.length))
-  // Nästa fråga börjar utan förval.
-  if (shownQuestion !== wyr.question) { setShownQuestion(wyr.question); setOrder(blandaOrdning(wyr.options.length)); setPick(undefined); setGuess(undefined) }
-  if (!wyr.me) return <p role="status">Titta på TV:n.</p>
-  const buddyName = names[wyr.me.buddy - 1]
+  const board = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ id: number, x: number, y: number, moved: boolean } | null>(null)
+  const [active, setActive] = useState<Piece>('mine')
+  // Ny komponent per fråga. Samma blandning gäller för båda nissarna.
+  const [order] = useState(() => blandaOrdning(wyr.options.length))
+  if (!wyr.me || !mySeat) return <p role="status">Titta på TV:n.</p>
+  const buddy = wyr.me.buddy
+  const buddyName = names[buddy - 1]
   const reveal = wyr.stage === 'reveal'
-  const choices = (value: number | undefined, set: (n: number) => void, label: string, disabled: boolean) => (
-    <div role="group" aria-label={label} className="wyr-choices">
-      {order.map(option => (
-        <button key={option} aria-pressed={value === option} disabled={disabled} onClick={() => set(option)}>
-          <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span><span>{wyr.options[option]}</span>
-        </button>
-      ))}
-      {/* Sjätte rutan är tom och reserverad (ägaren): där ska nissarna placeras ut senare. */}
-      <div className="wyr-slot" aria-hidden="true" data-testid="wyr-slot" />
-    </div>
-  )
+
+  function place(piece: Piece, option: number) {
+    if (piece === 'mine') {
+      setPick(option)
+      if (guess === undefined) setActive('buddy')
+    } else if (pick !== undefined) setGuess(option)
+  }
+
+  function startDrag(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary || event.button !== 0 || event.currentTarget.disabled) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
+  }
+
+  function moveDrag(event: PointerEvent<HTMLButtonElement>) {
+    const start = drag.current
+    if (!start || start.id !== event.pointerId || !event.currentTarget.hasPointerCapture(event.pointerId)) return
+    const dx = event.clientX - start.x, dy = event.clientY - start.y
+    if (!start.moved && Math.hypot(dx, dy) < 5) return
+    start.moved = true
+    event.currentTarget.style.translate = `${dx}px ${dy}px`
+  }
+
+  function drop(event: PointerEvent<HTMLButtonElement>, piece: Piece) {
+    if (drag.current?.id !== event.pointerId || !drag.current.moved) return
+    // Vid delad ruta kan den andra nissen ligga ovanpå svarsknappen.
+    const target = document.elementsFromPoint(event.clientX, event.clientY)
+      .find(node => board.current?.contains(node) && node.hasAttribute('data-option'))
+    if (target) place(piece, Number(target.getAttribute('data-option')))
+  }
+
+  function token(piece: Piece, seat: number, option: number | undefined) {
+    const cell = option === undefined ? 5 : order.indexOf(option)
+    const name = piece === 'mine' ? 'Din nisse' : 'Kompisens nisse'
+    return (
+      <button className="wyr-piece" data-piece={piece}
+        style={{ gridColumn: cell % 2 + 1, gridRow: Math.floor(cell / 2) + 1 }}
+        aria-label={`${name}, ${names[seat - 1]}, ${option === undefined ? 'startplats' : wyr.options[option]}`}
+        disabled={piece === 'buddy' && pick === undefined} aria-pressed={active === piece}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={event => drop(event, piece)}
+        onLostPointerCapture={event => { event.currentTarget.style.translate = '' }}
+        onClick={event => { if (!event.detail || !drag.current?.moved) setActive(piece) }}>
+        <Portrait seat={seat} profiles={profiles} />
+      </button>
+    )
+  }
   return (
     <div className="wyr wyr-mobile" data-stage={wyr.stage}>
       <small className="wyr-count">Fråga {wyr.question} av {wyr.total}</small>
@@ -124,10 +162,21 @@ export function WyrMobile({ wyr, names = [], profiles, send, next }: Props) {
           </>
       ) : (
         <>
-            <h3>Ställ din nisse</h3>
-          {choices(pick, setPick, 'Din plats', false)}
-          <h3 className="wyr-buddy"><Portrait seat={wyr.me.buddy} profiles={profiles} /> Var står {buddyName}?</h3>
-          {choices(guess, setGuess, `Din gissning om ${buddyName}`, false)}
+          <h3 aria-live="polite">{active === 'mine' ? 'Ställ din nisse' : `Var står ${buddyName}?`}</h3>
+          <div ref={board} className="wyr-board">
+            <div role="group" aria-label={`Din plats · Din gissning om ${buddyName}`} className="wyr-choices">
+              {order.map(option => (
+                <button key={option} data-option={option} aria-pressed={(active === 'mine' ? pick : guess) === option}
+                  onClick={() => place(active, option)}>
+                  <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>
+                  <span>{wyr.options[option]}</span>
+                </button>
+              ))}
+              <div className="wyr-slot" data-testid="wyr-slot" />
+            </div>
+            {token('mine', mySeat, pick)}
+            {token('buddy', buddy, guess)}
+          </div>
           <button className="wyr-main" disabled={pick === undefined || guess === undefined}
             onClick={() => { if (pick !== undefined && guess !== undefined) send(pick, guess) }}>Klar</button>
         </>
