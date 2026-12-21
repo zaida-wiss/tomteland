@@ -1,0 +1,81 @@
+/* Den privata vyn använder den tillgängliga höjden och följer webbläsarfälten. */
+#root:has(> main:not(.tv)):not(:has(.wyr-mobile)) {
+  min-height: 100dvh;
+  padding: clamp(4px, 1dvh, 12px);
+  grid-template-columns: minmax(0, 1fr);
+}
+main:not(.tv, :has(.wyr-mobile)) {
+  width: min(100%, 32rem);
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+
+  & h1 { font-size: clamp(1.6rem, 5dvh, 3rem); line-height: 1.25 }
+  & header p { margin: .25rem auto .5rem }
+  & section { gap: .75rem; padding: clamp(.4rem, 1.5dvh, 1rem) }
+  & form, & .game-card { gap: .4rem }
+  & .game-card { padding: clamp(.5rem, 3dvh, 2rem) .5rem }
+  & .game-card h2 { font-size: 2rem }
+  & button { min-height: 48px; padding: .3rem .6rem }
+  & .own { padding: .35rem }
+  & .own .elf { flex-wrap: nowrap; gap: .3rem }
+  & .elf-info { min-width: 0 }
+  & .elf-info strong { line-height: 1.25 }
+  & .own .elf-portrait.full { width: clamp(3rem, 10dvh, 6rem); flex: none }
+  & .own button { margin: 0 }
+  & .name-field { flex-wrap: wrap }
+  & .name-field input { min-width: 0; max-width: 100%; flex: 1 }
+  & .panel dl, & .panel > code { margin: .3rem 0 }
+  & .panel > h2 { font-size: 1rem }
+}
+@media (max-height: 700px) {
+  main:not(.tv):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
+  main:not(.tv):has(.own) header p { margin: 0; font-size: .875rem }
+  main:not(.tv) .own .elf-portrait.full { width: 3rem }
+}
+/* Redigera i en separat vy med samma tillstånd. När tangentbordet stängs
+   återkommer hela formuläret och aktuell profil. */
+@media (max-height: 520px) {
+  main:not(.tv):has(#number:focus) :is(header, .game-card),
+  main:not(.tv):has(.name-field input:focus) .panel > :not(.own),
+  main:not(.tv) .own:has(.name-field input:focus) > :not(.name-field, .elf) { display: none }
+}
+main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
+  & .own { padding: .25rem }
+  & .own .elf-portrait.face { width: 3rem }
+  & .game { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .4rem }
+  & .game > :not(button) { width: 100%; min-width: 0 }
+  & .gather { padding: .4rem; gap: .4rem }
+  & .gather h2 { font-size: 1.4rem }
+}
+/* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
+main:not(.tv):has(.photo-editor) {
+  & .panel > :not(.own), & .own > :not(.photo-editor) { display: none }
+  & .photo-stage { width: min(14rem, 27dvh) }
+  & .photo-editor { gap: .3rem; margin: 0 }
+}
+
+/* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. */
+main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
+  & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
+  & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
+  & .spelbok textarea { height: min(38dvh, 12rem) }
+  & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
+  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) }
+  & .misstankar-bild { width: 1.6rem }
+  & .misstankar-nivaer button { min-width: 32px; min-height: 36px; padding: 0 }
+}
+main:not(.tv):has(.charade) {
+  & .charade { padding: .3rem; gap: .3rem }
+  & .charade p { margin: 0 }
+  & .guessers { gap: .25rem }
+}
+@media (max-height: 700px) {
+  main:not(.tv):has(.charade) {
+    & .own, & header { display: none }
+    & .charade strong { font-size: 1.15rem }
+    & .guesser { flex: 1; min-width: 0; padding: .2rem; font-size: .95rem }
+    & .guesser svg { width: 2.5rem; height: 2.5rem }
+    & .guesser span { max-width: 100% }
+  }
+}

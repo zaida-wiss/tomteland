@@ -17,6 +17,7 @@ import { io, type Socket } from 'socket.io-client'
 import type { ClientEvents, ElfProfile, GameView, Phase, ServerEvents } from '@tomteland/shared'
 import { keepAwake } from './awake'
 import './style.css'
+import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
@@ -129,8 +130,8 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
       <HostControls players={players} />
     ) : (
       <>
-        <p>Vänta tills alla har anslutit och TV:n startar spelet.</p>
-        <p>Tips: Under spelet kan du trycka på 🔊 för att få texten uppläst. Ställ in telefonen så att ljudet inte kommer ur högtalaren, till exempel med hörlurar, så att ingen annan hör ditt uppdrag.</p>
+        <p>Vänta på spelstart på TV:n.</p>
+        <p>🔊 läser upp ditt uppdrag. Använd hörlurar så att ingen annan hör.</p>
       </>
     )
   }

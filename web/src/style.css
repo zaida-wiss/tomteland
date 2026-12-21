@@ -273,3 +273,20 @@ video.awake {
 
 /* Minimalt: fasens rubrik är stöd, inte fokus. Bara det som kräver spelarens uppmärksamhet är stort och starkt. */
 [data-testid=phase] { font: 600 1rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }
+
+/* TV-lobbyn lämnar plats åt QR-koden även vid 720p. */
+.tv .invite .number { font-size: max(1.4rem, 2.6vh) }
+.tv:has(.invite) .game button { background: #ffd36b; color: #142c50 }
+@media (min-width: 850px) {
+  .tv:has(.invite) { padding-bottom: 18rem }
+  .tv:has(.invite) header { display: none }
+  .tv:has(.invite) section { padding: .6rem }
+  .tv:has(.invite) .panel dl, .tv:has(.invite) .game { margin: .4rem auto }
+}
+@media (min-width: 850px) {
+  .tv:has(.invite) .panel { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: center; gap: .6rem }
+  .tv:has(.invite) .roster { grid-row: 1 / 4; padding: .5rem }
+  .tv:has(.invite) .game { width: 100% }
+  .tv:has(.invite) .elf-portrait.full { width: min(100%, 10vh) }
+  .tv:has(.invite) .elf { flex-basis: 21% }
+}
