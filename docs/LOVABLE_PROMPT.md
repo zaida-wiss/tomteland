@@ -21,15 +21,11 @@ Nedan kommer allt vi har bestämt. Det som står under "Öppet" är inte bestäm
 7. **Tillgängligt.** Färg aldrig ensam, stora tryckytor (minst 48 px), tydlig kontrast, reducerad rörelse, textning på allt som sägs.
 8. **Mysigt och lekfullt.** Varm vinternatt, berättarens humor, glada nissar. Aldrig läskigt.
 
-# Tomteland – underlag till Lovable
-
-Sammanställt 2026-12-20 ur `GAME_SPEC.md`, `docs/DECISIONS.md`, `docs/design/DESIGN_SYSTEM.md`, `docs/design/CHARACTERS.md`, `docs/design/BAKGRUNDER.md`, `GLOSSARY.md` och ägarens referensbilder i `docs/design/referens/`. Där äldre text och senare beslut står emot varandra gäller det senaste beslutet. Det som är öppet står sist och är inte beslutat.
-
 ---
 
 ## 1. Vad spelet är
 
-Ett **kontofritt, socialt julmysterium i webbläsaren**. En **gemensam TV** visar berättelse och gemensamma moment. Varje spelare har en **privat mobil** (eller surfplatta). Mys, humor, glädje och detektivkänsla. **2–30 spelare**, **30 färdiga spelarnissar**. Gratis drift, inga AI-anrop under spelet. Svenska. Tre jargonglägen: barnvänligt, traditionellt, busigt. Det finns också barnläge och vuxenläge för föremål och motiv (se avsnitt 3).
+Ett **kontofritt, socialt julmysterium i webbläsaren**. En **gemensam TV** visar berättelse och gemensamma moment. Varje spelare har en **privat mobil** (eller surfplatta). Mys, humor, glädje och detektivkänsla. **2–30 spelare**, **30 färdiga, unisex spelarnissar** som alla också är möjliga skyldiga, även de som ingen spelar. Gratis drift, inga AI-anrop under spelet. Svenska. Tre jargonglägen: barnvänligt, traditionellt, busigt. Det finns också barnläge och vuxenläge för föremål och motiv (se avsnitt 3).
 
 Ägarens mål: tecknad, verklighetstrogen, mysig julstil. Skärmen ska vara **minimalistisk**: stora fina ytor för spelet, få knappar, lite text. Hellre symboler än ord.
 
@@ -39,14 +35,14 @@ Ett **kontofritt, socialt julmysterium i webbläsaren**. En **gemensam TV** visa
 
 1. **Startsida (TV).** Titeln "Tomteland", knappen *Starta spel* (röd) och *Så spelar ni* (grön), kugghjul uppe till höger. Varje nytt spel får ett eget rum med unikt spelnummer.
 2. **Lobby (TV).** Träskylt "Skanna med mobilen" med QR-kod, spelnummer och webbadress. Texten "3 av 4 spelare". Nissarna står i rad med namnskyltar. Knappen *Starta spel*.
-3. **Anslutning (mobil).** Via QR, länk eller spelnummer. Man väljer en förvald nisseprofil eller tar ett **frivilligt foto** som monteras i nissens ansiktshål (utan AI). Nissen tilldelas slumpmässigt, ingen dubblett. 🎲 slumpar nisse.
-4. **Tilldelning.** Varje spelare får roll, hem och minst en relation till en bybo. Ett lekfullt **privat situationsquiz** (till exempel "Hur skulle du göra? Gör en plan / Ber om hjälp / Improviserar"). Svaren är privata och spelarens fiktiva profil döljs även för spelaren själv till finalen.
-5. **Introduktion.** Berättaren (en alv) presenterar byn. TV:n visar en stor porträttram med varje nisse, namn och roll, och en spelarpanel med status (✓ Redo / ⌛ Väntar). Mobilen: "Du är Tindra", roll, knappen *Jag är redo*.
-6. **Tio platser, ett minispel per plats.** De tio minispelen **ersätter de fem huvudrundorna**. Platsernas ordning slumpas, **första platsen är fast** och har minispelet **Would you rather**. Minispelen slumpas till platserna, alla tio är olika. Ledtrådar kommer före eller efter minispelet, aldrig under.
+3. **Anslutning (mobil).** Via QR, länk eller spelnummer. Spelaren skriver sitt **riktiga namn** i ett eget fält, väljer **nissenamn** ur listan (🎲 slumpar ett ledigt) eller skriver eget, och väljer eller slumpar **nissens utseende** (🎲). Frivilligt **foto** som monteras i nissens ansiktshål (utan AI). Två spelare kan aldrig ha samma nisse eller samma nissenamn i ett rum, även om de slumpar samtidigt. Allt går att ändra och spara om fram till spelstart, och TV-lobbyn uppdateras direkt utan omladdning.
+4. **Tilldelning.** Varje nisse (även ospelade) får en unik **roll i tomtebyn** (30 fasta roller, slumpas varje spel) med platskopplingar och relationer som följer rollen. Spelaren får hem och minst en relation till en bybo. Ett lekfullt **privat situationsquiz** (till exempel "Hur skulle du göra? Gör en plan / Ber om hjälp / Improviserar"). Svaren är privata och spelarens fiktiva profil döljs även för spelaren själv till finalen.
+5. **Introduktion.** Berättaren (en alv) presenterar byn. TV:n visar en stor porträttram med varje nisse, spelarens riktiga namn följt av nissenamnet i citattecken (till exempel **Kim ”Kanel-Nisse”**) och rollen, och en spelarpanel med status (✓ Redo / ⌛ Väntar). Mobilen: "Du är Tindra", roll, knappen *Jag är redo*.
+6. **Tio platser, ett minispel per plats.** De tio minispelen **ersätter de fem huvudrundorna**. **Torget i byn är fast startplats** (Would you rather) och även platsen för finalen. Övriga nio platser besöks i slumpad ordning. Minispelen slumpas till platserna, alla tio är olika. Ledtrådar kommer före eller efter minispelet, aldrig under.
 7. **Mysteriet larmas** av en slumpad bybo i slutet av första rundan.
 8. **Auktion efter första minispelet** (Nisseauktionen, se 7).
 9. **Efter sjätte minispelet** låses den första gissningen upp.
-10. **Final efter tionde minispelet.** Opinionsunderlaget fryses, slutna finalbud, alla lämnar sin slutgissning hemligt och samtidigt, avslöjandet förklarar sambanden.
+10. **Final på torget efter tionde minispelet.** Opinionsunderlaget fryses, slutna finalbud. Först **fem minuters öppen diskussion**, inledd av berättaren med frågan ”Vill ni fråga varandra någonting innan vi bestämmer oss?”, sedan **högst fem minuters betänketid**. TV:n visar nedräkning i båda faserna. Alla lämnar sin slutgissning hemligt och samtidigt och fasen avslutas automatiskt när alla skickat in. Avslöjandet förklarar sambanden.
 
 Regler som gäller hela vägen:
 - Inget går vidare förrän **alla som behövs** har slutfört momentet. Vanliga val har ingen tidsgräns.
@@ -57,14 +53,16 @@ Regler som gäller hela vägen:
 
 ## 3. Mysteriet
 
-- Huvudhändelsen slumpas bland fyra typer. En skyldig, ett **föremål**, en **plats** och ett **motiv** väljs vid start och **låses**. Sanningen exponeras aldrig för spelarna eller i publika filer.
+- Ett kompatibelt scenario slumpas för valt läge. En skyldig, ett **föremål**, en **plats** och ett **motiv** väljs vid start och **låses**. Vid introduktionen får alla veta vad som hänt (VEM, VAD, VAR, VARFÖR) utan att något av de fyra svaren avslöjas. Sanningen exponeras aldrig för spelarna eller i publika filer.
 - En gissning har **fyra kategorier**: skyldig, föremål, plats, motiv. Alla fyra ska vara rätt.
-- **Skyldig:** någon av spelarnissarna.
-- **Motiv (samma sex i alla mysterier och båda lägena):** girighet, hämnd, rädsla för att åka dit, avund, skam, misstag.
+- **Skyldig:** någon av de **30 nissarna**, även en som ingen spelar. Ingen får veta om den skyldiga är spelad, inte ens den som spelar nissen.
+- **Motiv, vuxenläge (förslag, urval öppet):** girighet, hämnd, rädsla för att åka dit, avund, skam, misstag.
+- **Motiv, barnläge (beslutat, exakt sex):** Hade bråttom; Ville bara busa; Ville få en kompis; Var avundsjuk; Ville hjälpa till; Var nyfiken. Barnläget har inga mord, personskador eller mörka motiv, bara tokiga missöden.
 - **Föremål:** åtta per läge, specifika för mysteriet. Barnläge, förslag: pepparkaka, lykta, band, korg, släde, julstjärna. Vuxenläge, förslag: järnspett, snörstump, glögg med något i, brevöppnare, tung ljusstake, spikad pepparkaksform. Listorna är förslag.
-- **Plats:** tio platser. Sex har bakgrundsbild: byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan. Torget och pepparkaksbageriet nämns men saknar bild.
+- **Plats:** tio platser: Torget i byn (start och final, ingen separat elfte plats) plus Gamla biblioteket, Skogsstigen, Tomteverkstaden, Frusna sjön, Kyrkan, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret. Sex har bakgrundsbild (byn, gamla biblioteket, skogsstigen, tomteverkstaden, frusna sjön, kyrkan); bilder för resten saknas.
 - **Ledtrådar:** de första visar **alibin** och snävar in skyldig. Föremål, plats och motiv ska vara svårare. Ledtrådar om egenskaper (hårt, mjukt, kantigt) är ett förslag. Varje egenskap ska dela en kategori ungefär 33–67 %.
 - **Lösbarhet:** efter sjätte minispelet ska den tidiga gissningen vara en **riktig chansning på cirka 10 %**. Efter tionde ska **exakt en lösning** återstå. Alla avgörande ledtrådar ska kunna hittas gemensamt, så privata ledtrådar ger försprång men är aldrig nödvändiga. Verifierbara fakta skiljs från rykten. Slumpad ordning får inte göra lösningen tydlig före sjätte.
+- **Bybor och samtal:** de 30 nissarna är byborna och har varsin roll, som ger en ledtråd om vilken plats nissen hör till. Både spelade och ospelade nissar kan **ringa spelarnas mobiler** och lämna information (sann eller falsk) i rollfigurens namn, aldrig till spelaren som själv gestaltar nissen. Samma privata uppgift får bara ges till högst 2 spelare (2–10 deltagare), 4 (11–20) eller 6 (21–30).
 - Mystery Creator och Validator specificeras separat.
 
 ---
@@ -81,16 +79,16 @@ Regler som gäller hela vägen:
 
 ## 5. Detektivboken (privat, mobil)
 
-Separata flikar/vyer:
+Flikar (hela mobilvyn ligger still och ska aldrig skrollas; mycket innehåll delas upp i flikar, till exempel anteckningar, misstänkta och relationer):
 - **Geografisk karta:** upptäckta platser och gruppens aktuella position.
-- **Relationskarta:** nissarnas profilbilder länkade med linjer. Relationstyper skiljs även utan färgseende (form/mönster/symbol).
+- **Relationskarta:** alla 30 nissar och deras offentliga relationer syns från start; dolda relationer (konflikter, hemligheter) upptäcks först genom samtal och ledtrådar. Nissarnas profilbilder länkade med linjer. Relationstyper skiljs även utan färgseende (form/mönster/symbol).
 - **Karaktärer, bevis, ledtrådar, egna anteckningar.**
-- **Stryk** nissar, föremål, platser och motiv. Markera misstankar på en dragbar skala (med tillgängligt alternativ). Alla börjar neutralt.
+- **Stryk** nissar, föremål, platser och motiv. Markera misstankar på **graderna 0–5**: 0 betyder fri från misstanke och nissen blir grå, alla börjar på **3**, flera nissar kan ha samma grad, listan sorteras högst grad överst och alfabetiskt inom graden. Skalan dras med fingret, med tryckalternativ.
 - **Egen misstankemätare** som uppdateras live och inte har någon mekanisk effekt. Ingen gemensam anklagelse.
 - **Opinionskollen:** sammanställer aktiva misstankar per kategori, inte strykningar, utan namn eller rätt svar. Öppnas efter sjätte minispelet.
 - Privat data syns bara för rätt spelare. Man får prata, ljuga och dela muntligt men inte visa sin skärm (utom i tysta moment).
 
-**Samtal med bybor:** bybor har egen pratstil och ringer endast avsedd mobil. Uppgifterna kan vara sanna eller falska. **Två lyssningar totalt**, ett missat eller avvisat samtal förbrukar den första. Frivillig privat anteckning. Ett köpt utgående samtal per spelare är en chansning, inte en garanterad fördel.
+**Samtal med bybor:** ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med ringsignal, vibration och tydlig svarsknapp. Bybor har egen pratstil och ringer endast avsedd mobil. Uppgifterna kan vara sanna eller falska. **Två lyssningar totalt**, ett missat eller avvisat samtal förbrukar den första. Frivillig privat anteckning. Ett köpt utgående samtal per spelare är en chansning, inte en garanterad fördel.
 
 ---
 
@@ -105,10 +103,20 @@ Separata flikar/vyer:
 
 ## 7. Minispel och auktion
 
-**Minispel 1: Would you rather** (åtta frågor, fyra svarsalternativ per fråga)
-- Per fråga placerar alla samtidigt (hemligt) **sin egen nisse** i det svarsalternativ som stämmer med hen. De placerar också **en slumpad, unik nissekompis** i den ruta de tror att kompisen valde. Ingen får sig själv, ingen får samma nisse som någon annan.
-- Avslöjandet: alla ser var alla ställde sig. Sedan visas träffarna. **Rätt gissning ger 50 tomtepengar till båda**, den som gissade och den som blev gissad. Sedan nästa fråga.
-- Svaren styr i det tysta rollfördelning (den som motsätter sig minst får uppgiften), lagblandning (lagen blandas så att de har olikheter) och slumpen när ingen är okej. Mycket pengar i första spelet är avsiktligt, så att auktionen går att bjuda i.
+**Minispel 1: Would you rather** (åtta frågor ur en bank på 40, **fem svar per fråga**)
+- Åtta frågetyper med fem varianter vardera, en variant per typ dras per spel. De fem svaren är ungefär en rolig mening var, alla barnvänliga. Varje svar har en **riktig tecknad bild** (inte emoji) över svarstexten. Svaren ger interna poäng (en spelprofil för lagbygge) som **aldrig visas för spelarna**.
+- **Mobilspelplan, allt på en skärm utan skroll:** frågan, **fem svar** i två kolumner (raderna 2, 2 och 1) och en **svart startplats** (sjätte rutan nere till höger, aldrig ett svar) där **två nissar** börjar: spelarens egen och en slumpad, unik **nissekompis**. Spelaren **drar** först sin egen nisse till det svar som stämmer, sedan kompisens nisse till det svar hen tror att kompisen valde. Båda får stå på samma svar. Valfri nisse kan flyttas om tills **Klar**, som aktiveras först när båda är placerade. Kompisens nisse är låst tills den egna är placerad. Släpp utanför ett svar ändrar inget. Tryck- och tangentbordsalternativ på samma plan. Att dra en nisse får aldrig flytta sidan.
+- Svarsrutornas ordning **slumpas per telefon**, TV:n visar fast ordning. En knapp läser upp frågan och alla svar (texten lyser på det som läses), för dem som inte kan läsa.
+- TV-panelen visar bara vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde. Alla måste vara klara före nästa fråga, en frånkopplad stoppar inte.
+- **Avslöjandet:** alla nissar visas samtidigt på de svar de valde. Markering per nisse: ljusgrön = gissade rätt och blev rätt gissad, frostblå = bara egen gissning rätt, guldgul = bara någon annan gissade rätt om mig, vit text på svart skylt = ingen träff.
+- **Belöning: 50 tomtepengar till gissaren och 50 till den gissade per träff**, alltså 100 per träff. Mycket pengar i första spelet är avsiktligt så att auktionen går att bjuda i.
+- Svaren styr i det tysta rollfördelning (den som motsätter sig minst får uppgiften) och lagblandning. Senare platser kan få en annan frågetyp om misstankar (förslag, inte beslutat).
+
+**Sorteringskampen (fysiskt, godkänd, bygg inte än):** varje deltagare byter plats på innehållet i två skålar med bollar, två bollar åt gången, en i varje hand. Snabbast vinner, tak 10 minuter, ej klart ger 0.
+
+**Tvåminuterskänslan (arbetsnamn, godkänd):** alla vänder mobilen med baksidan upp, trycker Stopp när de tror att två minuter gått, inga klockor syns. Tiderna avslöjas när alla stoppat, närmast 120 sekunder vinner.
+
+**Efter varje minispel** visar TV:n vem som får hur många tomtepengar och spelarpanelen uppdateras.
 
 **Julcharader:** en nisse gestaltar en privat julfras utan ord, de andra gissar högt. Den som gestaltar markerar vem som gissade rätt först. Servern avslutar efter 45 sekunder utan pris om ingen markeras. Fem fraser per jargong, lottas utan upprepning. Taket för antal omgångar är satt så att **alla lag får lika många omgångar** (minst två var). Lagspel vid udda antal spelare är beslutat; oavgjort mellan lag ger en kort omtävling.
 
@@ -159,7 +167,7 @@ Separata flikar/vyer:
 | Text på skylt: trä `#59351F` på pergament, rubrik julröd | | |
 
 ### TV-skärmen med spelramen (samma ram genom hela spelet, bara mitten byts)
-- **Uppe till vänster:** liten röd skylt med rundmärke, till exempel "Runda 3 av 5" (ska bli plats/minispel x av 10).
+- **Uppe till vänster:** liten röd skylt med rundmärke, till exempel "Plats 3 av 10".
 - **Uppe i mitten:** kompakt **spelarlista som alltid syns**. Varje spelare är ett **stående kort**: rad 1 stor profilbild i **rund guldram**, rad 2 anslutningsprick (grön/röd) före namnet, rad 3 🪙 med siffra och en **symbol med siffran (0–2) för antal gissningar kvar**, grånad om inga är kvar. Mest tomtepengar överst, **placeringsnummer** i kanten. Upp till 30 spelare syns som små porträtt i ett rutnät som växer. Den stora spelarpanelen visas bara i lobbyn och mellan minispel.
 - **Uppe till höger:** TV:ns val som diskreta symboler: ⏸/▶ ⏭ ↻ ⏹ 🔊, med förklaring vid hovring.
 - **Nere till vänster:** **Berättaren**, en alv, står fast hela spelet. Fyra alvar finns (2 kvinnliga, 2 manliga), en slumpas per spel. Spetsiga öron och liten spetsig mössa, ingen tomteluva. Vänliga och lite högtidliga. Munnen kan öppnas när den talar.
@@ -173,19 +181,22 @@ Separata flikar/vyer:
 - *Startsida:* stor tecknad titel med snö på bokstäverna och järnek, två stora knappar med guldkant, nattby med norrsken, julgran, bageri, förstoringsglas och kuvert med sigill.
 - *Lobby:* QR-skylt i trä till vänster, tre eller fler nissar i rad med namnskyltar, "3 av 4 spelare", stor röd *Starta spel*.
 - *Lär känna nissarna:* stor porträttram med nissen, namn och roll, miljöbild, spelarpanel med rad per nisse och statuspiller. Berättaren till vänster med en pergamentlapp som säger vad som ska göras.
+- *Would you rather (TV):* frågan stor, de fem svaren med bild och text, panel med ✓/⌛ per spelare. Efter svar: alla nissar på sina val med färgmarkering.
 - *Nisseauktionen:* träskylt med titel och instruktionsremsa, tomtefar med klubba i mitten, tre föremål på podier, det valda lyser, "Högsta bud" på röd skylt, nissarna i guldramar längst ned.
 
 ### Mobilen (privat, responsiv, stående)
 - Samma stil, men **ingen fast spelarpanel**. Titelskylt uppe.
 - **En enda huvudknapp längst ned, guld, kort text** ("Klar", "Nästa", "Jag är redo"). Minst 48 px tryckyta, helst mycket större.
 - Övriga val (pausa, lämna, detektivbok, gissa) är **diskreta symbolknappar** med tillgängligt namn. Grönt betyder bara klar/ansluten (✓), rött varning eller lämna. Ingen bakåtpil förrän navigeringen är beslutad.
+- **Fast mobilvy i hela spelet:** inget skrollas, varken i höjd eller bredd, ens inne i paneler. Anpassa efter små och stora skärmar, långa svar, webbläsarfält och tangentbord.
+- **Hemligheter:** ingen telefon ringer eller vibrerar för en hemlighet som bara några får (avslöjar mottagare). Visa bara en neutral uppmaning, spelaren trycker själv **Jag är redo** innan innehållet visas. Aldrig privat innehåll på TV, aldrig uppläsning i högtalare. Diskret enda vibration när uppmärksamhet ska flyttas till mobilen.
 - Egen nisse visas stor. Saldo som 🪙 + siffra, aldrig ordet "tomtepengar".
 - **Tyst mobil medan TV:n berättar:** när TV:n går igenom regler eller berättaren talar är mobilen så tom som möjligt, inga knappar, bara löpande **transkription** av det TV:n säger. Samma under pågående minispel (gissning är då stängd). Kvar: små symbolknappar för Pausa och Lämna (Lämna med kontrollfråga). Under minispel finns bara Lämna.
 - **Mobilvyer i referensen (bild inte sparad, innehåller foto):** kameravy med ram och *Ta foto* (ansiktet blir en nisse), ett val med tre stora gröna knappar med ikon under en pergamentfråga, och nissevyn "Du är Tindra" med roll och *Jag är redo*.
 - Mobilen vibrerar eller ljuder vid "Redo".
 
 ### Nissarna
-30 färdiga, unisex, tecknade barnnissar (inga skägg på nya), korta rundade sagoproportioner med stora huvuden, samma ansiktsplacering, framifrån, neutral pose. Spetsig luva med pälskant överst, spetsiga öron, halsduk/krage, kappa vars mönster matchar luvan. Varje nisse har ett **avlångt hål för ansiktet** där spelarens foto syns genom hålet. Två vyer: hela nissen (`full`, till exempel lobbyn) och från axlarna upp (`face`, spelarlistor). Interna namn visas inte som spelarnamn (exempel: Kanel, Gran, Knäck, Snö, Lingon, Peppar, Stjärna, Frost, Mistel, Kotte).
+30 färdiga, unisex, tecknade barnnissar (inga skägg på nya), korta rundade sagoproportioner med stora huvuden, samma ansiktsplacering, framifrån, neutral pose. Spetsig luva med pälskant överst, spetsiga öron, halsduk/krage, kappa vars mönster matchar luvan. Varje nisse har ett **avlångt hål för ansiktet** där spelarens foto syns genom hålet. Två vyer: hela nissen (`full`, till exempel lobbyn) och från axlarna upp (`face`, spelarlistor). Nissenamnet är den synliga identiteten och är unikt bland de 30. Interna slumpade nissenummer visas aldrig. Exempel på namn: Kanel, Gran, Knäck, Snö, Lingon, Peppar, Stjärna, Frost, Mistel, Kotte). Spelarens riktiga namn visas bara tillsammans med nissenamnet i presentationen.
 
 ### Ljud
 Förinspelade röster, textning på allt som sägs. TV har gemensamt ljud. Mobilens berättarröst är **av som standard**. Separata volymer. Egen traditionellt klingande julsång. Alternativ till ljudledtrådar.
@@ -229,8 +240,10 @@ Text minst 4,5:1 kontrast (stor text 3:1), ikoner och kanter minst 3:1. Färg al
 
 ## 10. Öppet, inte beslutat (hitta inte på, markera som idé)
 
-- De nio andra minispelens innehåll, och exakta regler för rita-gissa, Nisserace och sensorfallback.
-- Namn och bilder för de fyra platser som saknas av tio.
+- Innehållet i övriga minispel (utöver Would you rather, Sorteringskampen och Tvåminuterskänslan), regler för rita-gissa, Nisserace och sensorfallback.
+- Hur Would you rather-poängen används i lagbygget, vilka frågor om misstankar senare platser får, och uppringda samtal per plats.
+- Vuxenlägets motiv och föremål (listorna är förslag), tidpunkten för mysteriets introduktion, nissekategorier för att snäva in misstänkta.
+- Bilder för de fyra platser som saknar bakgrund (Bastun, Renstallet, Julpostkontoret, Pepparkaksbageriet).
 - Flikindelning och navigering i mobilen, kartlayout.
 - Exakta priser för fördelar, lika bud, lägsta bud, hur länge en köpt fördel gäller.
 - Hur lång kvällen blir med tio minispel.
@@ -241,6 +254,7 @@ Text minst 4,5:1 kontrast (stor text 3:1), ikoner och kanter minst 3:1. Färg al
 ## 11. Äldre text som är ersatt (undvik i designen)
 
 - Fem huvudrundor, "Runda 3 av 5" i referensbilderna, ersätts av tio platser/minispel.
+- Fyra svar i Would you rather, ersatt av fem. 32 frågor och 8 grupper à 4, ersatt av 40 frågor (fem varianter per grupp). 100 tomtepengar per person vid träff, ersatt av 50 var. Fria misstankenivåer utan siffra, ersatt av grad 0–5. Skyldig bland spelarnissar, ersatt av alla 30. Fyra svar och startrutan som svar, ersatt av svart startplats.
 - "2–4 spelare" på startsidan i referensbilden, beslutet är 2–30.
 - Gissningsavgift på 20 tomtepengar och två gissningar under spelet, ersatt av gratis gissning, en under spelet och en i finalen.
 - Pergament- och trä-skyltar som panelstil, ersatt av frostat glas (trä och guld finns kvar i bakgrundsbilder och referenser).
