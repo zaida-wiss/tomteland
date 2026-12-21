@@ -18,7 +18,13 @@
 .wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 2rem; background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) }
 .wyr-hits .wyr-portrait { width: 2.4rem }
 .wyr-calm { margin: 0; text-align: center; opacity: .8 }
-.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #ffd36b; color: #142c50; font-weight: bold }
+.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #000; color: #fff; font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
+.wyr-name > span { display: block }
+.wyr-key { display: flex; gap: .5rem; justify-content: center }
+.wyr-key span { flex: 1; background: #000; border-radius: .7rem; padding: .4rem; font-weight: bold; text-align: center }
+.wyr [data-result="🔍"] { color: #a7e4ff }
+.wyr [data-result="🎯"] { color: #ffd36b }
+.wyr [data-result="🔍🎯"] { color: #adffbc }
 .wyr-portrait[data-view="full"] { width: 4rem }
 .wyr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .wyr-mobile h3 { margin: .25rem 0 0; font-size: 1rem; color: #ffd98a; display: flex; gap: .5rem; align-items: center; justify-content: center }

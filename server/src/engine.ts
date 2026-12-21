@@ -3,7 +3,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
-import { currentQuestion, questionCount, answer, everyoneReady, hits, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
+import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
@@ -60,14 +60,23 @@ export function connectedVotes(game: Game, online: string[]) {
 
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   const updated = apply(game, command, context)
-  if (!updated || !context) return updated
+  if (!updated) return
   if (updated.wyr) {
-    const required = waitingFor(updated, context)
+    const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
-    const game = wyr === updated.wyr ? updated : { ...updated, wyr }
+    let settled = wyr === updated.wyr ? updated : { ...updated, wyr }
+    // Bara övergången till avslöjandet betalar, även när en frånkoppling utlöser den.
+    if (game.wyr?.stage === 'placing' && wyr.stage === 'reveal') {
+      const coins = { ...updated.coins }
+      for (const [player, amount] of Object.entries(rewards(wyr))) {
+        if (!updated.left.includes(player)) coins[player] = (coins[player] ?? 0) + amount
+      }
+      settled = { ...settled, coins }
+    }
     // När alla har tryckt på nästa fråga, eller de som inte har det kopplat från, går spelet vidare.
-    return !game.paused && everyoneReady(wyr, required) ? moveOn(game, context) : game
+    return !settled.paused && everyoneReady(wyr, required) ? moveOn(settled, context) : settled
   }
+  if (!context) return updated
   if (updated.ready && !updated.paused) {
     const active = updated.players.filter(p => !updated.left.includes(p))
     const { ready, overrides } = connectedVotes(updated, context.online)
