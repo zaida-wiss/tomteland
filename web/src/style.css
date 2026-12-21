@@ -277,13 +277,14 @@ video.awake {
   & .game button { background: #ffd36b; color: #142c50 }
   & .roster { padding: .5rem; min-width: 0 }
   & .elf-portrait.full { width: min(100%, 10vh) }
-  & .elf { flex-basis: 21% }
+  & .elf { flex-basis: 45% }
   & .elf-info strong { font-size: clamp(1rem, 3cqw, var(--name-size)) }
   @media (max-height: 640px) {
     & .elf-portrait.full { width: min(100%, 7vh) }
     & .roster h2 { margin-bottom: .2rem }
   }
   @media (min-width: 720px) {
+    & .elf { flex-basis: 21% }
     & .panel { grid-template-columns: minmax(0, 1fr) 15rem }
     & .roster { grid-row: 1 / 4 }
   }
