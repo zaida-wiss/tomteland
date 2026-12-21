@@ -19,3 +19,14 @@ Använd en rad per alv. Byt [kvinna/man], hår och kläder.
 Förslag på variation: alv 1 kvinna med lång fläta och grön mössa. Alv 2 kvinna med kort hår och vinröd mössa. Alv 3 man med kort skägg och nattblå mössa. Alv 4 man, slätrakad, med guldgul mössa.
 
 Rösterna beskrivs i `docs/DECISIONS.md`: ljusa, långsamma och tydliga. Kvinnlig alv har kvinnlig röst.
+
+## Videoklipp (alv-1)
+De första tre klippen av en äldre skäggig alv (röd mössa, grön rock) ligger i `web/public/alvar/`. De är gjorda i Leonardo.ai (Hailuo) och bearbetade så här: rutmönstret i bakgrunden är borttaget, klippen är beskurna och förminskade till 718 × 480 och kodade som WebM (VP9) med äkta genomskinlighet, utan ljud (spelet har egna röstklipp).
+
+| Fil | Rörelse | Längd |
+|---|---|---|
+| `alv-1-berattar.webm` | talar med öppna händer | 6,6 s |
+| `alv-1-halsar.webm` | vinkar och blinkar | 6,6 s |
+| `alv-1-lykta.webm` | lyktan och halsduken kommer in från sidan | 6,6 s |
+
+Obs: alven är beskuren i överkanten av källbilden (mössans topp syns inte) och i nederkanten (vid knäna). Kontrollera mot nästa bild. Genomskinlig WebM visas i Chrome, Edge och Firefox, men inte säkert i Safari.
