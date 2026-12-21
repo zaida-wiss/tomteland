@@ -67,13 +67,6 @@ section {
   box-shadow: 0 10px 40px rgba(6, 25, 45, .35);
 }
 h2 { color: #ffd98a; font: bold 1.75rem/1.2 Georgia, serif }
-.invite svg {
-  display: block;
-  width: min(14rem, 65vw);
-  height: auto;
-  margin: 1rem auto .3rem;
-  border-radius: .75rem;
-}
 a {
   display: inline-block;
   padding: .6rem 1rem;
@@ -125,7 +118,6 @@ form input {
   border: 2px solid #8b632f;
   border-radius: .5rem;
 }
-.invite a { display: block }
 .game-card, form {
   flex: 1 1 15rem;
   min-width: 0;
@@ -144,7 +136,6 @@ form input {
 }
 .game-card h2 { color: inherit; font-size: 2.45rem }
 .game-card a { color: inherit; text-decoration-thickness: 2px }
-.invite p { overflow-wrap: anywhere }
 .game select {
   display: block;
   margin: .35rem auto;
@@ -240,6 +231,7 @@ video.awake {
   position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
   display: flex; gap: .6rem; margin: 0; padding: .3rem .6rem; list-style: none;
   max-width: calc(100vw - 30rem);
+  &:has(li:nth-child(3)) { gap: .3rem }
   background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
 }
@@ -248,45 +240,74 @@ video.awake {
 .player-bar .mini-portrait { width: 2rem; height: 2rem; border-radius: 50%; overflow: hidden; flex: none; background: #fff7db }
 .player-bar .mini-portrait svg, .player-bar .mini-portrait img { width: 100%; height: 100% }
 .player-bar .mini-name { max-width: 9rem; overflow-wrap: anywhere; line-height: 1.1 }
+/* Namnen står även under porträtten i lobbyn. */
+@media (max-width: 1200px) {
+  .tv:has(.invite) .player-bar:has(li:nth-child(3)) .mini-name {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
 .coins { display: inline-flex; align-items: center; gap: .15rem }
 .tv[data-playing=true] .roster { display: none }
-/* QR-koden längst ner i mitten, med rumsnummer och adress under. */
-.tv .invite {
-  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .1rem;
-  padding: .6rem 1rem; max-width: 20rem;
-  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
-}
-.tv .invite { background: rgba(13, 32, 62, .55) }
-.tv .invite .number { color: #fff7db; background: transparent }
-.tv .invite a { color: #ffe294 }
-.tv .invite svg { width: 9rem; height: 9rem; border-radius: .6rem }
-.tv .invite h2 { display: none }
-.tv .invite p { margin: 0; font-size: .85rem }
-.tv .invite .number { font-size: 1.4rem }
-.tv:has(.invite) { padding-bottom: 15rem }
-.tv .invite a { font-size: .8rem }
-
 /* Alvens tal skrivs ut medan klippet spelas. Minimal text, stor och lugn. */
 .tv .transcript { font: 2.4rem/1.4 Georgia, serif; min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }
 
 /* Minimalt: fasens rubrik är stöd, inte fokus. Bara det som kräver spelarens uppmärksamhet är stort och starkt. */
 [data-testid=phase] { font: 600 1rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }
 
-/* TV-lobbyn lämnar plats åt QR-koden även vid 720p. */
-.tv .invite .number { font-size: max(1.4rem, 2.6vh) }
-.tv:has(.invite) .game button { background: #ffd36b; color: #142c50 }
-@media (min-width: 850px) {
-  .tv:has(.invite) { padding-bottom: 18rem }
-  .tv:has(.invite) header { display: none }
-  .tv:has(.invite) section { padding: .6rem }
-  .tv:has(.invite) .panel dl, .tv:has(.invite) .game { margin: .4rem auto }
+
+/* TV-lobbyn reserverar plats för ramen. Inbjudan följer panelens höjd. */
+#root:has(.tv > .invite) {
+  padding: 6rem 5vw 5vh;
+  grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 850px) {
-  .tv:has(.invite) .panel { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: center; gap: .6rem }
-  .tv:has(.invite) .roster { grid-row: 1 / 4; padding: .5rem }
-  .tv:has(.invite) .game { width: 100% }
-  .tv:has(.invite) .elf-portrait.full { width: min(100%, 10vh) }
-  .tv:has(.invite) .elf { flex-basis: 21% }
+.tv:has(> .invite) {
+  display: grid;
+  gap: clamp(.6rem, 2vh, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+
+  & header { display: none }
+  & section { padding: .6rem }
+  & .panel { display: grid; align-items: center; gap: .6rem }
+  & .panel dl, & .game { margin: 0 }
+  & .panel dt { color: #fff7db }
+  & .game button { background: #ffd36b; color: #142c50 }
+  & .roster { padding: .5rem; min-width: 0 }
+  & .elf-portrait.full { width: min(100%, 10vh) }
+  & .elf { flex-basis: 21% }
+  & .elf-info strong { font-size: clamp(1rem, 3cqw, var(--name-size)) }
+  @media (max-height: 640px) {
+    & .elf-portrait.full { width: min(100%, 7vh) }
+    & .roster h2 { margin-bottom: .2rem }
+  }
+  @media (min-width: 720px) {
+    & .panel { grid-template-columns: minmax(0, 1fr) 15rem }
+    & .roster { grid-row: 1 / 4 }
+  }
+}
+.tv .invite {
+  display: grid;
+  justify-self: center;
+  justify-items: center;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: .6rem 1rem;
+  background: rgba(13, 32, 62, .55);
+  border: 1px solid rgba(255, 247, 219, .35);
+  border-radius: 1.2rem;
+
+  & h2 { display: none }
+  & svg { width: clamp(8rem, 20vh, 15rem); height: auto; max-width: 100%; border-radius: .6rem }
+  & .number { color: #fff7db; border: 0; margin: 0; font-size: max(1.4rem, 2.6vh) }
+  & a { color: #ffe294; padding: .25rem 1rem }
+  @media (max-height: 800px) and (min-width: 600px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    & svg { grid-row: 1 / 5 }
+  }
 }
