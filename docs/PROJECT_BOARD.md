@@ -68,3 +68,7 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 5. #18 när #11 och #12 är klara.
 6. #19 sist.
 7. Vilar hos ägaren: #4 (riktiga enheter), #52 (lyssna på rösten), #56 (bekräfta bildfrågan), #85 (målade tillgångar).
+
+## Would you rather
+
+Läs [spelreglerna #154](specs/WYR_SPEC.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.
