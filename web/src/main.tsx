@@ -146,7 +146,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, profiles, introProgress, castStage, introDone }: { game: GameView, players: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number, castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, introProgress, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number, castStage: boolean, introDone: () => void }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -179,7 +179,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
       {me && game.phase === 'intro' && !game.paused && !game.wyr && <p>Titta på TV:n. Alven berättar.</p>}
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
-        : <WyrMobile wyr={game.wyr} names={game.names} profiles={profiles}
+        : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.paused ? (
@@ -211,7 +211,7 @@ function Game({ game, players, profiles, introProgress, castStage, introDone }: 
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
           {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={currentRoom()!} names={game.names} profiles={profiles} />}
-          {me && <button onClick={() => send('pause')}>Pausa</button>}
+          {me && !game.wyr && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
       {me && (
@@ -382,7 +382,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

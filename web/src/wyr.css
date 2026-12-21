@@ -21,16 +21,47 @@
 .wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #ffd36b; color: #142c50; font-weight: bold }
 .wyr-portrait[data-view="full"] { width: 4rem }
 .wyr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-.wyr-mobile h3 { margin: .25rem 0 0; font-size: 1rem; color: #ffd98a; display: flex; gap: .5rem; align-items: center; justify-content: center }
-.wyr-mobile .wyr-portrait { width: 2.5rem }
-.wyr-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem }
-.wyr-choices button { padding: .6rem; min-height: 5rem }
-.wyr-slot { min-height: 5rem; border: 2px dashed rgba(255,255,255,.35); border-radius: 1rem }
-.wyr-choices .wyr-symbol { font-size: 1.4rem }
-.wyr-choices button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
-.wyr-choices button[aria-pressed="true"] .wyr-symbol { color: #142c50 }
+/* Mobilen ägnar hela vyn åt frågan. Vid textförstoring får innehållet växa. */
+#root:has(.wyr-mobile) { min-height: 100dvh; padding: 0 }
+main:has(.wyr-mobile) header, .panel:has(.wyr-mobile) .own, .game:has(.wyr-mobile) > h2 { display: none }
+section:has(.wyr-mobile) { padding: .5rem; border: none }
+.panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
+.game:has(.wyr-mobile) .leave {
+  position: absolute; top: 0; right: 0; min-height: 32px; font-size: .8rem; padding: .1rem .5rem; box-shadow: none;
+}
+.wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
+.wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem); grid-template-rows: auto auto auto 1fr auto }
+.wyr-mobile .wyr-count { line-height: 32px; font-size: .85rem; text-align: left; opacity: 1 }
+.wyr-mobile .wyr-question { font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
+.wyr-mobile h3 { margin: 0; font-size: 1rem }
+.wyr-board {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: .4rem;
+}
+.wyr-choices { display: grid; grid-area: 1 / 1 / -1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid }
+.wyr-choices button {
+  padding: 0; gap: 0; grid-template-rows: minmax(58px, 1fr) auto; align-items: center;
+  font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.15; border-color: #fff7db99;
+}
+.wyr-choices button > :last-child { padding: .22rem }
+.wyr-slot { background: black; border-radius: 1rem }
+.wyr-choices .wyr-symbol {
+  width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.4rem;
+  background: #142c50; border-radius: 1.2rem 1.2rem 0 0;
+}
+.wyr-choices button[aria-pressed="true"] { border-color: #ffd36b }
+.wyr-piece {
+  touch-action: pinch-zoom; user-select: none; cursor: grab;
+  z-index: 1; align-self: start; justify-self: start; margin: 6px; width: 48px; height: 48px;
+  padding: 0; background: #142c50; border: 2px solid #ffd36b; overflow: hidden; box-shadow: none;
+}
+.wyr-piece:active { z-index: 2; transform: scale(1.06); cursor: grabbing }
+.wyr-piece:disabled { cursor: default }
+.wyr-piece[data-piece=buddy] { justify-self: end }
+.wyr-piece[aria-pressed=true] { outline: 3px solid #ffd36b; outline-offset: 1px }
+.wyr-piece .wyr-portrait, .wyr-piece svg { display: block; width: 100%; height: 100% }
+.wyr-mobile button:focus-visible { outline: 3px dashed #fff7db; outline-offset: 0 }
 .wyr-waiting { text-align: center; font-size: 1.2rem; color: #ffb347 }
-.wyr-main { min-height: 56px; font-size: 1.2rem }
+.wyr-main { min-height: 48px; padding: .35rem; font-size: 1.2rem; background: #ffd36b; border: none; color: #142c50; box-shadow: none }
 @media (prefers-reduced-motion: no-preference) { .wyr-standing-elf { animation: wyr-pop .35s ease-out } }
 @keyframes wyr-pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
 /* TV: hela bredden, fyra rutor i rad så att allt ryms på 1080p-ytan utan att skymma alven nere till vänster. */
@@ -43,4 +74,3 @@
 .tv .wyr-text { font-size: 1.3rem }
 .tv .wyr-portrait[data-view="full"] { width: 3.4rem }
 .tv .wyr-standing-elf { width: 4rem; font-size: .8rem }
-.tv .wyr-mobile .wyr-mobile 

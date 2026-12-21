@@ -35,9 +35,48 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     if (question === 1) for (const screen of [tv, phones[0]]) expect(await violations(screen)).toEqual([])
     const klar = phones[0].getByRole('button', { name: 'Klar', exact: true })
     await expect(klar).toBeDisabled()
+    // #173: samma spelplan för båda placeringarna, med nya nissar på startplatsen varje fråga.
+    const phone = phones[0]
+    const mine = phone.getByRole('button', { name: /^Din nisse/ })
+    const friend = phone.getByRole('button', { name: /^Kompisens nisse/ })
+    await expect(phone.getByTestId('wyr-slot')).toHaveCount(1)
+    await expect(mine).toHaveAttribute('aria-pressed', 'true')
+    await expect(friend).toBeDisabled()
+    await expect(mine).toHaveAccessibleName(/startplats/)
+    await expect(friend).toHaveAccessibleName(/startplats/)
+    await expect(klar).toBeInViewport({ ratio: 1 })
+    expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
     // Båda väljer ruta 0 och gissar ruta 0: båda träffar.
     // Alternativen ligger i slumpad ordning på telefonen, så rutan hittas via alternativets text.
     const first = (await tv.getByTestId('wyr-option-0').locator('.wyr-text').textContent())!
+    if (question === 1) {
+      const answers = phone.getByRole('group', { name: 'Din plats' }).getByRole('button')
+      const target = answers.and(phone.getByRole('button', { name: first, exact: true }))
+      const other = answers.filter({ hasNotText: first }).first()
+      const otherText = (await other.locator('span').last().textContent())!
+      await mine.dragTo(klar)
+      await expect(friend).toBeDisabled()
+      await mine.dragTo(target)
+      await expect(friend).toBeEnabled()
+      await expect(klar).toBeDisabled()
+      await friend.dragTo(target)
+      await expect(klar).toBeEnabled()
+      expect(await mine.getAttribute('aria-label')).toContain(first)
+      expect(await friend.getAttribute('aria-label')).toContain(first)
+      await mine.dragTo(other)
+      expect(await mine.getAttribute('aria-label')).toContain(otherText)
+      expect(await friend.getAttribute('aria-label')).toContain(first)
+      await mine.dragTo(klar)
+      expect(await mine.getAttribute('aria-label')).toContain(otherText)
+      await mine.press('Enter')
+      await target.press('Space')
+      expect(await mine.getAttribute('aria-label')).toContain(first)
+      await friend.press('Space')
+      await other.press('Enter')
+      expect(await friend.getAttribute('aria-label')).toContain(otherText)
+      await target.press('Enter')
+      await mine.press('Enter')
+    }
     for (const phone of phones) {
       await phone.getByRole('group', { name: 'Din plats' }).getByRole('button', { name: first, exact: true }).click()
       await phone.getByRole('group', { name: /Din gissning om/ }).getByRole('button', { name: first, exact: true }).click()
