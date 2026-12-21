@@ -20,6 +20,7 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
   await expect(prompt).toHaveCount(0)
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
@@ -52,6 +53,7 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
   await phones[1].getByRole('button', { name: 'Överklaga' }).click()
   await expect(phones[2].getByText('Stämmer valet?')).toBeVisible()

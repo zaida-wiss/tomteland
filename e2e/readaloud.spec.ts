@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 
-// #46 – uppläsningen ska kunna startas om så många gånger spelaren behöver.
-test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ browser, page: tv }) => {
+// #163 – webbläsaren kan inte garantera en privat ljudutgång.
+test('privat läsning kräver eget tryck även efter återanslutning och spelar inget hemligt ljud', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -12,8 +12,9 @@ test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ b
     // Ersätter ljudobjektet helt, så testet inte beror på webbläsarens mp3-stöd. Räknar klipp och låter dem ta slut.
     await phone.addInitScript(() => {
       const played: string[] = []
-      const times: number[] = []
-      ;(window as unknown as { times: number[] }).times = times
+      const pulses: number[] = []
+      Object.assign(window, { pulses })
+      Object.defineProperty(navigator, 'vibrate', { value: (ms: number) => { pulses.push(ms); return true } })
       ;(window as unknown as { played: string[] }).played = played
       class FakeAudio {
         src = ''
@@ -23,7 +24,6 @@ test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ b
         onerror: (() => void) | null = null
         play() {
           played.push(this.src)
-          times.push(Date.now())
           setTimeout(() => this.onended?.(), 100)
           return Promise.resolve()
         }
@@ -39,25 +39,27 @@ test('uppläsningsknappen läser upp uppdraget igen vid varje tryck', async ({ b
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const actor = phones[0]
-  await expect(actor.getByTestId('charade-prompt')).toBeVisible()
-  const count = () => actor.evaluate(() => (window as unknown as { played: string[] }).played.length)
-  const button = actor.getByRole('button', { name: /Läs upp/ })
-  const sources = () => actor.evaluate(() => (window as unknown as { played: string[] }).played.map(src => src.split('/').pop()))
-  // Uppläsningen startar av sig själv: tystnad, 2 sekunders väntan, "det är din tur", 3 sekunders paus, sedan uppdraget.
-  await expect.poll(count, { timeout: 12000 }).toBe(3)
-  const times = await actor.evaluate(() => (window as unknown as { times: number[] }).times)
-  expect(times[2] - times[1]).toBeGreaterThanOrEqual(3000)
-  // Varje tryck därefter läser upp allt igen.
-  for (const presses of [1, 2, 3]) {
-    await button.click()
-    await expect.poll(count, { timeout: 12000 }).toBe((presses + 1) * 3)
-    await expect(button).toBeVisible()
+  await expect(actor.getByRole('button', { name: 'Jag är redo' })).toBeVisible()
+  const ready = actor.getByRole('button', { name: 'Jag är redo' })
+  const prompt = actor.getByTestId('charade-prompt')
+  await expect(prompt).toHaveCount(0)
+  for (const other of [tv, phones[1]]) {
+    await expect(other.getByRole('button', { name: 'Jag är redo' })).toHaveCount(0)
+    await expect(other.getByTestId('charade-prompt')).toHaveCount(0)
   }
-  const all = await sources()
-  for (const press of [0, 1, 2, 3]) {
-    expect(all[press * 3]).toBe('tystnad.mp3')
-    expect(all[press * 3 + 1]).toBe('charad-visa.mp3')
-    expect(all[press * 3 + 2]).toMatch(/^charad-uppdrag-\d+\.mp3$/)
+  // Två gemensamma övergångar (WYR och förberedelse), ingen privat signal.
+  for (const phone of phones) {
+    expect(await phone.evaluate(() => (window as unknown as { pulses: number[] }).pulses)).toEqual([120, 120])
   }
+  await ready.click()
+  await expect(prompt).toBeVisible()
+  const text = await prompt.innerText()
+  await expect(actor.getByRole('button', { name: /Läs upp/ })).toHaveCount(0)
+  expect(await actor.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([])
+  await actor.reload()
+  await expect(ready).toBeVisible()
+  await expect(actor.locator('body')).not.toContainText(text)
+  await ready.click()
+  await expect(prompt).toHaveText(text)
   for (const phone of phones) await phone.close()
 })

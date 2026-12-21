@@ -41,6 +41,7 @@ test('TV och mobil följer tillgänglighetsreglerna i lobby, introduktion och ch
   await expect(tv.getByLabel('Nedräkning')).toBeVisible()
   expect(await violations(tv), 'TV charad').toEqual([])
   expect(await violations(phones[0]), 'mobil charad').toEqual([])
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
   await expect(phones[0].getByTestId('charade-prompt')).toBeVisible()
   expect(await violations(phones[0]), 'mobil charad uppdrag').toEqual([])
   for (const phone of phones) await phone.close()

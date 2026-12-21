@@ -131,7 +131,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
     ) : (
       <>
         <p>Vänta på spelstart på TV:n.</p>
-        <p>🔊 läser upp ditt uppdrag. Använd hörlurar så att ingen annan hör.</p>
+        <p>Se till att bara du ser skärmen när du öppnar ett hemligt uppdrag.</p>
       </>
     )
   }
@@ -169,7 +169,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.minigame && <Charades round={game.minigame} names={game.names} profiles={profiles}
+          {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
@@ -299,11 +299,23 @@ function App() {
       check()
     })
     socket.on('state', setState)
-    socket.on('game', view => { if (view.me?.left) finish('left'); else if (!closed) setGame(view) })
+    let previous: GameView | undefined
+    socket.on('game', view => {
+      if (closed) return
+      if (view.me?.left) return finish('left')
+      // Bara gemensamma övergångar. Första synken efter anslutning är tyst.
+      if (!tv && previous && !document.hidden && !view.paused && (
+        (view.preparation && !previous.preparation) ||
+        (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
+      )) navigator.vibrate?.(120)
+      previous = view
+      setGame(view)
+    })
     socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
     socket.on('rejected', () => setRejected(true))
     socket.on('ended', finish)
     socket.on('disconnect', reason => {
+      previous = undefined
       setReplaced(reason === 'io server disconnect')
       setState(undefined)
       setGame(undefined)
