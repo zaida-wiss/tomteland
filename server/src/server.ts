@@ -28,7 +28,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     } else if (request.url === '/health') response.writeHead(200).end('ok')
     else response.writeHead(404).end()
   })
-  const frontend = process.env.FRONTEND_ORIGIN ?? 'https://tomteland-dev.vercel.app'
+  const devFrontend = 'https://tomteland-dev.vercel.app'
+  const devServer = process.env.RENDER_EXTERNAL_HOSTNAME === 'tomteland-dev.onrender.com'
+  const frontend = devServer ? devFrontend : process.env.FRONTEND_ORIGIN ?? devFrontend
   const url = new URL(frontend)
   if (url.origin !== frontend || url.protocol !== 'https:') {
     throw new Error('FRONTEND_ORIGIN måste vara ett HTTPS-ursprung utan sökväg')

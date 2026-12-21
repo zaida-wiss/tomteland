@@ -51,7 +51,7 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npx playwright install --with-deps chromium
-      - name: Kontrollera HTTPS och invänta samma revision på båda tjänsterna
+      - name: Kontrollera HTTPS, revision och Socket.IO från dev
         env:
           FRONTEND: https://tomteland-dev.vercel.app
           BACKEND: https://tomteland-dev.onrender.com
@@ -60,6 +60,12 @@ jobs:
           for attempt in {1..30}; do
             if [[ "$(curl -fsS --max-time 10 "$FRONTEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" &&
                   "$(curl -fsS --max-time 10 "$BACKEND/revision.txt?expected=$EXPECTED_SHA")" == "$EXPECTED_SHA" ]]; then
+              cors=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code} %header{access-control-allow-origin}' \
+                -H "Origin: $FRONTEND" "$BACKEND/socket.io/?EIO=4&transport=polling")
+              if [[ "$cors" != "200 $FRONTEND" ]]; then
+                echo "::error::Socket.IO på $BACKEND godtar inte $FRONTEND (HTTP ${cors%% *}). Kontrollera Render-värd och FRONTEND_ORIGIN."
+                exit 1
+              fi
               exit 0
             fi
             sleep 10

@@ -42,7 +42,11 @@ VITE_SOCKET_URL sätts i byggmiljön till https://tomteland-dev.onrender.com.
 Render använder Node enligt .nvmrc, bygger med
 `npm ci --include=dev && npm run build` och kör `npm start`.
 FRONTEND_ORIGIN är https://tomteland-dev.vercel.app utan avslutande snedstreck.
-Render tillåter det ursprunget för både polling och WebSocket. En tillfällig
+På Render-värden `tomteland-dev.onrender.com` låser servern ursprunget till
+dev-adressen för både polling och WebSocket, även om FRONTEND_ORIGIN
+förväxlats med produktion. Övriga värdar följer FRONTEND_ORIGIN.
+Efter revisionskontrollen testar Verify att Socket.IO svarar 200 och
+returnerar dev-adressen i Access-Control-Allow-Origin före Playwright. En tillfällig
 Vercel-adress får därför inte ansluta till dev-servern.
 
 Efter `npm ci --include=dev` och `npx playwright install chromium` körs
