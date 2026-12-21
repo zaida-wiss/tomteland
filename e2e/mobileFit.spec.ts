@@ -115,3 +115,26 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   await expectMobileFit(phone)
   for (const screen of phones) await screen.close()
 })
+
+test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const name of ['Vintermustaschmannen', 'Pepparkaksmästaren', 'Midvintermörkret', 'Mjölkmustaschmannen']) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    await phone.goto(url!)
+    const field = phone.getByLabel('Ditt nissenamn')
+    await field.fill(name)
+    await field.press('Enter')
+    await expect(phone.getByText(name, { exact: true })).toBeVisible()
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(4)
+  await expectMobileFit(phones[0])
+  for (const screen of phones) await screen.close()
+})

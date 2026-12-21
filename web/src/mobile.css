@@ -84,3 +84,15 @@ main:not(.tv):has(.gissning-val) {
   & .gissning-val label { grid-template-columns: 2rem minmax(0, 1fr) }
   & .gissning-val select { min-width: 0 }
 }
+
+/* Fyra spelare med två rader namn får plats även på en kort mobil. */
+@media (max-height: 640px) {
+  main:not(.tv):has(.misstankar) {
+    & section { padding: .25rem }
+    & .game { margin: 0 }
+    & .spelbok, & .misstankar { gap: .2rem }
+    & .spelbok-knapp, & .spelbok-flikar button { min-height: 40px; padding: .1rem }
+    & .misstankar-rad { padding: .15rem; row-gap: .1rem }
+    & .misstankar-bild svg { display: block; width: 100%; height: 1.6rem }
+  }
+}
