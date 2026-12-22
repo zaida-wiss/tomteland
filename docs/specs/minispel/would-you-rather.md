@@ -27,7 +27,7 @@ Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse oc
 - Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
 - Svaren hjälper också spelaren att avgöra om det är värt att köpa rätten att styra vem som gör en uppgift. Skyddet vid automatisk fördelning hindrar inte att någon pekas ut genom ett köp. Den som har fördelen att passa vidare kan använda den. Även friköp är beslutat. Hur friköp förhåller sig till att passa vidare är öppet.
 
-Källor i [beslutsloggen](../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
+Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
 
 ## Byggt vid #158 och #165
 Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
@@ -46,12 +46,12 @@ Källor i [beslutsloggen](../DECISIONS.md) den 20 december 2026 är »Fast start
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
-- Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
+- Taket "upp till 30" spelare (dagens kod tillåter 2–4; TV-panelen är inte provad över 4).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
-2. [Bildplanering #159](WYR_BILDPLAN.md) och bildstöd #169.
+2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
 3. Röstval #166 och uppläsning #168.
 4. Beslut om lag #164 och lagbygge #167.
 5. Beslutad mobilspelplan med dra och släpp #173.

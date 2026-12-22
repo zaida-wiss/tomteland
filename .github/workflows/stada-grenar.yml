@@ -21,7 +21,7 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const radera = context.payload.inputs.radera === 'true';
-            const skyddade = new Set(['main', 'dev', 'stage']);
+            const skyddade = new Set(['main', 'dev', 'stage', 'lovable']);
             const mal = ['stage', 'dev'];
             const grenar = await github.paginate(github.rest.repos.listBranches, { owner, repo, per_page: 100 });
             const prs = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'all', per_page: 100 });

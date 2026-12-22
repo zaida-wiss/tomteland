@@ -8,7 +8,7 @@ Hosting, lagring, identitetsmekanism, 72h aktivitetsdefinition, utgång, missade
 
 
 ## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
-Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. 
+Varje spelare får pausa direkt, utom under ett pågående minispel (beslut 2026-12-20). Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är möjlig igen utanför minispel. 
 
 
 ## 2026-12-18 – Frivilligt permanent utträde
@@ -26,9 +26,8 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet, även om samtliga enheter stängts av. Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
 
 
-## 2026-12-18 – Frivilligt foto och radering
-Spelare kan välja en förvald nisseprofil utan foto. Spelarfoton används endast under den aktuella spelsessionen och raderas när hela spelet avslutas eller sessionen löper ut, inte efter varje delrunda. Teknisk lagring och rensning specificeras i TECH_SPEC.
-
+## Spelarens bild
+Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Bilden tas bort från telefonen när spelet slutar.
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.

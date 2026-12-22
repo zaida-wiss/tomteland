@@ -16,7 +16,7 @@ Tre nivåer, och varje nivå får sitt eget sätt att synas. Det är samma sak p
 | Nivå | Vad | Så syns det | Exempel |
 |---|---|---|---|
 | 1. Kräver uppmärksamhet nu | Det spelaren måste göra eller märka | Stor, ljus guld/vit mot mörk bakgrund, ibland rörelse och ljud, aldrig mer än ett i taget | Nedräkning, ”Din tur”, vinnarvalet, huvudknappen |
-| 2. Behövs för att följa spelet | Stöd för att hänga med | Normal storlek, pergament eller vit på trä/natt, i ramen på fasta platser | Rundmärke, spelarpanel, titelskylt |
+| 2. Behövs för att följa spelet | Stöd för att hänga med | Normal storlek, ljus text på frostat glas, i ramen på fasta platser | Rundmärke, spelarpanel, titelskylt |
 | 3. Diskret | Sällan behövt | Liten, dämpad, utan egen skylt, syns först när man söker det | TV:ns val, protestknappen, ”Byt bild”, version |
 
 Regler:
@@ -27,6 +27,8 @@ Regler:
 - **Färg betyder något, och bara en sak.** Se färgroller nedan. Färg är aldrig ensam bärare av information: lägg alltid till form eller symbol (✓, ⌛, ⛔), eftersom ungefär var tolfte man har nedsatt färgseende (sekundär uppgift, ej verifierad mot primärkälla).
 
 ## Färgroller
+Skyltar och paneler är frostat glas (beslut 2026-12-20). Raderna om pergament gäller bara där pergament fortfarande förekommer, inte som skyltmaterial.
+
 Paletten nedan används med fasta roller. Kontrast är uträknad (WCAG-relativ luminans) mot de bakgrunder de används på.
 
 | Roll | Färg | Används för | Mäts mot | Kontrast |
@@ -69,7 +71,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 
 | Plats | Del | Innehåll |
 |---|---|---|
-| Uppe till vänster | Rundmärke | ”Runda 3 av 5” (liten röd skylt) |
+| Uppe till vänster | Rundmärke | ”Runda 3 av 10” (liten skylt) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
 | Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 anslutningsprick före namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |

@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test'
 
-const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
 
 test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns på TV:n', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -22,10 +21,27 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns
   await expect(field).toHaveValue(/nisse$/i)
 
   await phone.getByRole('button', { name: /Egen bild/ }).click()
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.png', mimeType: 'image/png', buffer: png })
-  await phone.getByLabel('Zooma').fill('2')
-  await phone.getByLabel('Vrid').fill('20')
-  await expect(phone.locator('.photo-stage image[href^="data:"]')).toHaveCount(1)
+  // Mönstrad bild, så att flytt och vridning syns i resultatet.
+  const pattern = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/><circle cx="140" cy="60" r="30" fill="blue"/><rect y="150" width="200" height="20"/></svg>')
+  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: pattern })
+  const image = phone.locator('.photo-stage image[href^="data:"]')
+  await expect(image).toHaveCount(1)
+  await expect(phone.locator('input[type="range"]')).toHaveCount(0)
+
+  // Två riktiga fingrar: isär och vridna ändrar bilden.
+  const before = await image.getAttribute('href')
+  const box = (await phone.locator('.photo-stage').boundingBox())!
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  const touch = await phone.context().newCDPSession(phone)
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x - 20, y, id: 1 }, { x: x + 20, y, id: 2 }] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 40, y: y - 30, id: 1 }, { x: x + 40, y: y + 30, id: 2 }] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(image).not.toHaveAttribute('href', before!)
+
+  const touched = await image.getAttribute('href')
+  await phone.locator('.photo-stage').press('ArrowRight')
+  await expect(image).not.toHaveAttribute('href', touched!)
   await expect(phone.getByRole('button', { name: /Kamera/ })).toHaveCount(0)
   await phone.getByRole('button', { name: /Använd/ }).click()
   await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveAttribute('href', /^data:image\/jpeg;base64,/)

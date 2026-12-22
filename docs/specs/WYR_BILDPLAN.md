@@ -4,7 +4,7 @@
 
 ## Varför 200 motiv?
 
-Åtta grupper × fem varianter × fem svar ger 200 filer enligt [WYR-specifikationen, punkt 12](WYR_SPEC.md). Samma personlighetsdrag kan vara att bygga en rutschbana i 2A och att göra skuggdjur i 2C. En gemensam bild för draget skulle både dölja handlingen och ge en ledtråd till den interna profilen. Återanvänd figur, ljus och miljö inom frågan. Byt handling och rekvisita. Ett spel använder bara 40 av filerna.
+Åtta grupper × fem varianter × fem svar ger 200 filer enligt [WYR-specifikationen, punkt 12](minispel/would-you-rather.md). Samma personlighetsdrag kan vara att bygga en rutschbana i 2A och att göra skuggdjur i 2C. En gemensam bild för draget skulle både dölja handlingen och ge en ledtråd till den interna profilen. Återanvänd figur, ljus och miljö inom frågan. Byt handling och rekvisita. Ett spel använder bara 40 av filerna.
 
 ## Prov innan produktion
 

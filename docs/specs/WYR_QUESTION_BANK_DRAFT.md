@@ -1,4 +1,4 @@
-> **STATUS: BAKGRUND (synkad 2026-12-20).** De 40 frågorna är beslutade och står i `docs/specs/WYR_QUESTIONS.md`. Resten av detta dokument (forskningsnoter, andra förslag och användning av svaren) är förslag, inte beslut; där det skiljer sig gäller `docs/DECISIONS.md` och `docs/specs/WYR_SPEC.md`.
+> **STATUS: BAKGRUND (synkad 2026-12-20).** De 40 frågorna är beslutade och står i `docs/specs/WYR_QUESTIONS.md`. Resten av detta dokument (forskningsnoter, andra förslag och användning av svaren) är förslag, inte beslut; där det skiljer sig gäller `docs/DECISIONS.md` och `docs/specs/minispel/would-you-rather.md`.
 
 # Would you rather: frågeförslag med Big Five (fem rutor)
 
