@@ -1,4 +1,4 @@
-import type { Lager } from './spelbok'
+import type { Lager } from './spelbokslager'
 
 // Spelarens privata bedömning av varje nisse. Alla börjar på grad 3 (ägaren).
 // 0 betyder fri från misstanke, 1–5 är misstankegrader. Sparas bara i telefonens lager och skickas aldrig vidare.

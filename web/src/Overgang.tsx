@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { overgangFor, type Overgang as Film } from './overgang'
+import { overgangFor, type Overgang as Film } from './overgangsval'
 import './overgang.css'
 
 // Helskärmsfilm på TV:n där alven snurrar runt och blinkar åt spelarna. Tyst, blockerar inget och försvinner av sig själv.

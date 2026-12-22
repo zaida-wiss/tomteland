@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { ElfProfile, GameView } from '@tomteland/shared'
-import { complete, nisseName, resultText, winnerText, type Val } from './gissning'
+import { complete, nisseName, resultText, winnerText, type Val } from './gissningstext'
 import { Bildval, caption, Picture } from './Bildval'
 import './gissning.css'
 

@@ -3,6 +3,22 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Tio motiv i grundpaketet (godkänt av ägaren)
+Hade bråttom; Bus som gick fel; Ville få en kompis; Ville ha samma sak; Ville hjälpa till; Var nyfiken; Ville överraska; Blev rädd; Blev arg; Förstod fel. Det finns ingen större bank. Ersätter sex motiv, ”Ville bara busa” och ”Var avundsjuk”. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md) och [#222](https://github.com/zaida-wiss/tomteland/issues/222).
+
+## 2026-12-22 – Anonyma samtal (godkänt av ägaren)
+Telefonen ringer och vibrerar tills man svarar, skärmen ser ut som ett samtal på en iPhone med ”Anonym Nisse ringer”, en röd tomteluva som bild och en röd lur som inte fungerar, och nissen presenterar sig före sitt ärende. Stegen står i [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Tom skärm och diskreta symboler (godkänt av ägaren)
+Den som vill få en text uppläst trycker på en liten diskret ljudsymbol. Undantag: vid samtal i spelet ringer telefonen som på riktigt och någon är i luren.
+Skärmen hålls så tom som möjligt. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm). Preciserar ”en gest är aldrig enda sättet”: klick och dra är utgångsläget, och alternativen är diskreta symboler.
+
+## 2026-12-22 – Fasta krav överst i AGENTS.md (godkänt av ägaren, [#267](https://github.com/zaida-wiss/tomteland/issues/267))
+En kort lista överst i [AGENTS.md](../AGENTS.md) med både spelkrav och arbetsregler, med länkar ner till grenarna där detaljerna står. De tretton kraven står i listan, bland dem tillgänglighet: alla ska kunna delta och få stöd när något är svårt (WCAG 2.2 nivå AA), all text går alltid att läsa, och högst en eller två knappar väcker uppmärksamhet (ersätter ”aldrig mer än ett i taget” i designsystemet). Färg, form, storlek och symboler används för att små barn ska kunna spela själva och hjärntrötta snabbt se vad som ska få fokus. Varje uppgift avslutas med att först bekräfta om ärendet är klart. Spelkraven 1–7 ska bevakas av automatiska tester, i ett eget ärende.
+
+## 2026-12-22 – Designärendena samlas (godkänt av ägaren)
+#81, #83, #84, #176 och #177 går upp i [#200](https://github.com/zaida-wiss/tomteland/issues/200), där det som återstår står som checklista. #82 (symboler och tillgängliga namn) är kvar som eget ärende.
+
 ## 2026-12-22 – Tavlan (godkänt av ägaren)
 Kolumnerna är oförändrade, med fail efter PR. Korten ska flyttas automatiskt. Ordningen i varje kolumn är prioordningen. Ärenden som måste provas på en riktig enhet får etiketten `testa på enhet`. Se [tavlan](PROJECT_BOARD.md). Varje ärende har ett överordnat ärende, och fel märks `bug`: se [ärendehanteringen](agents/issue-tracker.md).
 
@@ -14,6 +30,9 @@ Merge till `stage` ska gå fort. Där körs lint, bygge och enhetstester. Webbl�
 
 ## 2026-12-22 – Nya grenar utgår från stage (godkänt av ägaren)
 Varje ny gren utgår från `stage`, inte från standardgrenen `dev`. `stage` går vidare till `dev` först när ägaren ber om det. Reglerna står i [AGENTS.md](../AGENTS.md).
+
+## 2026-12-22 – Fallerad CI rättas av sessionen som äger PR:en (godkänt av ägaren)
+Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts ärendet till ägaren. Se [tavlan](PROJECT_BOARD.md#när-ci-fallerar) och [#296](https://github.com/zaida-wiss/tomteland/issues/296).
 
 ## Gällande regler
 
@@ -70,11 +89,14 @@ Fotovyn efter QR-skanningen och utseendet enligt Lovable-projektet är samma sak
 ## 2026-12-22 – Vyerna liknar Lovable-projektet, men inte nissarna (godkänt av ägaren)
 Mobilvyn och TV-vyn ska stämma ganska väl överens med bilderna i Lovable-projektet. Lovable-projektets nissar används inte; spelet använder de nissar som är på väg in. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
 
+## 2026-12-22 – Varje session håller sig till sina ärenden (godkänt av ägaren)
+Flera agenter ska kunna arbeta samtidigt utan att röra varandras kod och ärenden. Se [arbetssättet](../AGENTS.md#håll-dig-till-dina-ärenden) och [#294](https://github.com/zaida-wiss/tomteland/issues/294).
+
 ## 2026-12-22 – Tärning för nissefiguren (godkänt av ägaren)
 I lobbyn slumpar spelaren sin nissefigur (kläder och kropp, en och samma bild) med en tärning, på samma sätt som namnet. Ingen får samma bild som någon annan spelare. Se [nissar](specs/NISSAR_SPEC.md) och [#246](https://github.com/zaida-wiss/tomteland/issues/246).
 
 ## 2026-12-22 – Utvecklingsläge: en mobil på varje sida om TV:n (godkänt av ägaren)
-I utvecklingsläget visas TV-skärmen och två mobilskärmar samtidigt, en mobil på varje sida om TV:n. Vyn finns bara vid lokal utveckling, inte i driftsatta dev eller produktion. Där upplever spelarna spelet som vanligt, med TV och mobil var för sig. Varje skärm i utvecklingsvyn ser ut som spelaren upplever den. Mobilerna i vyn går att bläddra i som spelarens telefon under spelet, även detektivboken. Ett hopp flyttar TV:n och båda mobilerna tillsammans. Ställen att hoppa till väljs i en hamburgermeny ([#245](https://github.com/zaida-wiss/tomteland/issues/245)). Se [teknik](../TECH_SPEC.md) och [#244](https://github.com/zaida-wiss/tomteland/issues/244).
+I utvecklingsläget visas TV-skärmen och två mobilskärmar samtidigt, en mobil på varje sida om TV:n. Vyn finns bara vid lokal utveckling, inte i driftsatta dev eller produktion. Där upplever spelarna spelet som vanligt, med TV och mobil var för sig. Varje skärm i utvecklingsvyn ser ut som spelaren upplever den. Mobilerna i vyn går att bläddra i som spelarens telefon under spelet, även detektivboken. En tom detektivbok fylls där med påhittade anteckningar ([#268](https://github.com/zaida-wiss/tomteland/issues/268)). Ett hopp flyttar TV:n och båda mobilerna tillsammans. Ställen att hoppa till väljs i en hamburgermeny ([#245](https://github.com/zaida-wiss/tomteland/issues/245)). Se [teknik](../TECH_SPEC.md) och [#244](https://github.com/zaida-wiss/tomteland/issues/244).
 
 ## 2026-12-22 – Spelarens bild stannar på telefonen (godkänt av ägaren)
 Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Ersätter tolkningen 2026-12-19 om att bilden får gå via servern.

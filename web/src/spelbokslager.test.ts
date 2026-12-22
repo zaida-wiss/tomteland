@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { spelbok, type Lager } from './spelbok'
+import { spelbok, type Lager } from './spelbokslager'
 
 // Publikt gränssnitt som testas: spelbok(lager, rum) ger läs/skriv/rensa för spelarens privata anteckningar.
 // Anteckningarna bor bara i telefonens lager och är skilda per rum.

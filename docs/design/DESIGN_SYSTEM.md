@@ -15,7 +15,7 @@ Tre nivåer, och varje nivå får sitt eget sätt att synas. Det är samma sak p
 
 | Nivå | Vad | Så syns det | Exempel |
 |---|---|---|---|
-| 1. Kräver uppmärksamhet nu | Det spelaren måste göra eller märka | Stor, ljus guld/vit mot mörk bakgrund, ibland rörelse och ljud, aldrig mer än ett i taget | Nedräkning, ”Din tur”, vinnarvalet, huvudknappen |
+| 1. Kräver uppmärksamhet nu | Det spelaren måste göra eller märka | Stor, ljus guld/vit mot mörk bakgrund, ibland rörelse och ljud, högst en eller två knappar i taget (beslut 2026-12-22) | Nedräkning, ”Din tur”, vinnarvalet, huvudknappen |
 | 2. Behövs för att följa spelet | Stöd för att hänga med | Normal storlek, ljus text på frostat glas, i ramen på fasta platser | Rundmärke, spelarpanel, titelskylt |
 | 3. Diskret | Sällan behövt | Liten, dämpad, utan egen skylt, syns först när man söker det | TV:ns val, protestknappen, ”Byt bild”, version |
 
@@ -89,6 +89,18 @@ Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp län
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
 När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
 
+## Tom skärm (beslut 2026-12-22, ägaren)
+Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksamheten.
+- Alla spelare förutsätts klara av att klicka och dra. Reglage och annat som stör fokus tar ingen plats.
+- Knappar som ändå behövs, för den som inte klarar att dra, är diskreta symboler i marginalen.
+- Alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA.
+- All text går alltid att läsa.
+- Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
+- Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
+- Det som rör hela spelet ligger uppe till höger i marginalen.
+- Det som bara rör det som händer just nu ligger som små symboler i marginalen.
+- Barn klickar gärna på allt som syns. Inget som lämnar spelet eller på annat sätt gör något oavsett avsikt får hända av ett enda klick.
+
 ## Fingerstyrning utan reglage (beslut 2026-12-20, ägaren)
 Allt som går att styra med fingrar på skärmen styrs med gester direkt på skärmen, inte med reglage, skjutreglage eller plus/minus-knappar.
 - **Zooma** med två fingrar (nyp/spreta), till exempel kartor, relationskarta och bevisbilder.
@@ -97,7 +109,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
 - **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
 - Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
-- **En gest är aldrig enda sättet.** Samma sak ska gå med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements). Misstankeskalan kan till exempel stegas med tryck.
+- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm). Misstankeskalan kan till exempel stegas med tryck.
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
