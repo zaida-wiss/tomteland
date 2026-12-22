@@ -216,6 +216,9 @@ Boken nås via en diskret ikon uppe till vänster på mobilen och samlar hemliga
 ## 2026-12-22 – Målbild för detektivboken på mobilen (godkänt av ägaren, ärende #330)
 Boken ersätter den egna Gissa-vyn. [Bilderna](design/referens/README.md) gäller designmässigt, inte innehållsmässigt.
 
+## 2026-12-22 – Målbild för första gissningen (godkänt av ägaren, ärende #328)
+[Bilden](design/referens/forsta-gissningen-tv-och-mobil.png) visar målet för utseendet på TV och mobil.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

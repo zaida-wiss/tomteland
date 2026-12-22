@@ -19,6 +19,7 @@ Senare beslut gäller framför det bilderna visar: paneler är frostat glas, ber
 
 - `final-tv-och-mobil.png` – **målbild** för finalen (ägaren 2026-12-22, #328). TV: spelarraden med mynt och försök kvar, ”Finalen”, en nisse per spelare med ”Väntar” eller ”Förseglad”, alven som berättar. Mobil: ”Slutgissning” med flikar för skyldig, föremål, plats och motiv, svarskort med bild och text, knappen ”Försegla”. Motivens antal och lydelse följer [gissning och final](../../specs/GISSNING_FINAL_SPEC.md), inte bilden, tills annat beslutas.
 - `detektivbok-mobil-skyldig.png`, `-foremal.png`, `-plats.png`, `-motiv.png` – **målbild** för detektivboken på mobilen, i stället för en egen Gissa-vy (ägaren 2026-12-22, #330). Flikar med symbol överst, frågan som rubrik, svarskort i rutnät, en huvudknapp längst ned. **Bara utseendet gäller, inte innehållet** (rubrik, alternativ och texter).
+- `forsta-gissningen-tv-och-mobil.png` – **målbild** för första gissningen (ägaren 2026-12-22, #328). TV: ”Första gissningen”, en nisse per spelare med ”Funderar” eller ”Har valt” (ska stå på en rad), alven som berättar. Bara utseendet gäller, inte innehållet.
 
 Gemensamt: mörk nattblå vinterkväll med snö och varma lyktor, trä, guld och julgrönt/rött, pergamentskyltar, runda guldramar runt nissarna, stora tydliga svenska texter och få ord. Statusar som färgade piller. Berättarrollen är en tomtefar.
 
