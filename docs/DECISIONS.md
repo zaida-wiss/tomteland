@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Grilla vid oklarhet (godkänt av ägaren, ärende #279)
+Känns något oklart före implementationen rekommenderas grillning. Se [flödet](agents/skills.md#flöde).
+
 ## 2026-12-22 – Samma flöde för alla AI-modeller (godkänt av ägaren, ärende #279)
 Alla AI-modeller följer [flödet med Matt Pococks skills](agents/skills.md). Vid namnkrock med andra skills gäller Matt Pococks.
 
