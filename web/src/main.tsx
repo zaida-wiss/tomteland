@@ -73,8 +73,9 @@ function Catalogue() {
 }
 
 const PHASES: Record<Phase, string> = {
-  lobby: 'Väntar på spelare', intro: 'Introduktion', 'round-1': 'Runda 1', 'round-2': 'Runda 2',
-  'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
+  lobby: 'Väntar på spelare', intro: 'Introduktion', 'round-2': 'Runda 2', 'round-3': 'Runda 3',
+  'round-4': 'Runda 4', 'round-5': 'Runda 5', 'round-6': 'Runda 6', 'round-7': 'Runda 7', 'round-8': 'Runda 8',
+  'round-9': 'Runda 9', 'round-10': 'Runda 10', final: 'Final'
 }
 
 function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
@@ -82,11 +83,12 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
-const ROUND_TOTAL = 5
+const ROUND_TOTAL = 10
 
 // Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
 function RoundBadge({ game }: { game: GameView | undefined }) {
-  const round = game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
+  // Would you rather är minispel 1.
+  const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
   const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
     : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>

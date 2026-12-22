@@ -12,10 +12,12 @@ it('presenterar nissarna utan att röja händelsen eller identiteter före larme
   expect(JSON.stringify(intro)).not.toContain('private-member')
   expect(view(game, players[0]).story).toBeUndefined()
   for (const player of players) game = play(game, { type: 'done', player })!
-  game = play(game, { type: 'next', player: players[1] })!
+  // Under Would you rather, minispel 1, syns fortfarande bara relationerna. Larmet kommer när det är slut.
+  const context = { now: 1000, online: players }
+  game = play(game, { type: 'next', player: players[1] }, context)!
+  expect(game.wyr).toBeDefined()
   expect(view(game).story).toEqual(intro)
-  for (const player of players) game = play(game, { type: 'done', player })!
-  game = play(game, { type: 'next', player: players[0] })!
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   expect(view(game).story).toEqual({ alarm: expect.stringMatching(/^(Bagaren|Postbudet|Snickaren) slår larm/) })
 })
 

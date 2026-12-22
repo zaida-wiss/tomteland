@@ -31,7 +31,7 @@ it('minispelet kan inte starta förrän 180 sekunder har gått, sedan gäller re
   expect(view(game, 'a', 61000).wait).toEqual({ after: false, remaining: 120000 })
   expect(view(game).preparation).toBeUndefined()
   for (const command of [
-    { type: 'ready', phase: 'round-1', player: 'a' }, { type: 'done', player: 'a' }, { type: 'next', player: 'a' }
+    { type: 'ready', phase: 'round-2', player: 'a' }, { type: 'done', player: 'a' }, { type: 'next', player: 'a' }
   ] as const) expect(play(game, command, at(2000))).toBeUndefined()
   expect(timeout(game, 180999)).toBeUndefined()
   const open = timeout(game, 181000)!
@@ -43,7 +43,7 @@ it('minispelet kan inte starta förrän 180 sekunder har gått, sedan gäller re
 it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minispelet', () => {
   const playing = prepare(skip(arrive(), 2000), 3000)
   expect(view(playing).wait).toBeUndefined()
-  let game = play(playing, { type: 'award', phase: 'round-1', player: 'a', winner: 2 }, at(20000))!
+  let game = play(playing, { type: 'award', phase: 'round-2', player: 'a', winner: 2 }, at(20000))!
   game = timeout(game, 30000)!
   expect(view(game, undefined, 30000).wait).toEqual({ after: true, remaining: 180000 })
   expect(view(game).minigame).toMatchObject({ finished: true, winner: 2 })
@@ -53,7 +53,7 @@ it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minisp
   game = timeout(game, 210000)!
   expect(view(game).wait).toBeUndefined()
   const next = play(game, { type: 'next', player: 'a' }, at(211000))!
-  expect(next.phase).toBe('round-2')
+  expect(next.phase).toBe('round-3')
   expect(view(next, undefined, 211000).wait).toEqual({ after: false, remaining: 180000 })
   // Förra platsens resultat visas inte på den nya, och larmet spelas först när fönstret är slut.
   expect(view(next).minigame).toBeUndefined()

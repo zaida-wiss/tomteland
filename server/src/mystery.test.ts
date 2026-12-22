@@ -15,7 +15,7 @@ it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', ()
     ...mystery, clues: [],
     solution: { culprit: 'alternative', item: 'other', place: 'somewhere', motive: 'secret' }
   }
-  const phases: Phase[] = ['intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5']
+  const phases: Phase[] = ['intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10']
   for (const phase of phases) {
     for (const recipient of [undefined, ...players]) {
       expect(view({ ...game, phase }, recipient)).toEqual(view({ ...game, phase, mystery: changed }, recipient))
@@ -64,15 +64,15 @@ it.each(['family', 'traditional', 'playful'] as const)('planerar introduktion, l
     }
     expect(mystery.plan).toEqual([
       { at: 'intro', block: sampleCatalogue.intro },
-      { at: 'round-1', block: mystery.side },
+      { at: 'round-2', block: mystery.side },
       { after: 1, block: pack.alarm, speaker: mystery.reporter },
-      { after: 3, motives: pack.motives },
-      { after: 5, block: pack.finale }
+      { after: 6, motives: pack.motives },
+      { after: 10, block: pack.finale }
     ])
   }
 })
 
-it('ger varje spelare ett privat försprång och en gemensam väg till samma fakta senast i runda fem', () => {
+it('ger varje spelare ett privat försprång och en gemensam väg till samma fakta senast i tionde minispelet', () => {
   const result = createMystery(sampleCatalogue, { tone: 'family', profiles })
   if (!result.ok) throw new Error(result.rule)
   const { clues, solution } = result.mystery
@@ -80,7 +80,7 @@ it('ger varje spelare ett privat försprång och en gemensam väg till samma fak
   for (const [field, value] of Object.entries(solution)) {
     expect(shared).toContainEqual(expect.objectContaining({ field, value }))
   }
-  expect(shared.find(clue => clue.field === 'culprit')?.round).toBe(5)
+  expect(shared.find(clue => clue.field === 'culprit')?.round).toBe(10)
   for (const { player } of profiles) {
     const own = clues.filter(clue => clue.recipient === player)
     expect(own).toHaveLength(1)
@@ -104,10 +104,10 @@ it('underkänner saknade block, dubbla ID:n och ogiltiga spelargrupper innan nå
 
 it('stoppar tidig entydighet även när privata fakta delas och kräver en offentlig lösning utan rykten', () => {
   const base = sampleCatalogue.packs[0]
-  const final = base.clues.find(c => c.round === 5)!
+  const final = base.clues.find(c => c.round === 10)!
   const earlier = base.clues.filter(c => c !== final)
   for (const clues of [
-    [...base.clues, { ...final, id: 'early', round: 4 as const, audience: 'individual' as const }],
+    [...base.clues, { ...final, id: 'early', round: 9 as const, audience: 'individual' as const }],
     [...earlier, { ...final, kind: 'rumour' as const }],
     [...earlier, { ...final, audience: 'individual' as const }]
   ]) {
