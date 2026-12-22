@@ -19,7 +19,7 @@ function Coins({ amount }: { amount: number }) {
   )
 }
 
-function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: number) => void, view: View }) {
+function Profile({ elf, remove, view, reroll }: { elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
   return (
@@ -27,6 +27,7 @@ function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: numbe
       <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
         <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={view} />
       </div>
+      {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
       <div className="elf-info">
         <strong>
           <span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
@@ -47,7 +48,8 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto }: {
+export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto, reroll }: {
+  reroll?: () => void
   remove?: (seat: number) => void
   rename?: (name: string, acknowledge?: (ok: boolean) => void) => void
   setPhoto?: ClientEvents['photo']
@@ -74,7 +76,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   if (!mine) return null
   return (
     <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} view={lobby ? 'full' : 'face'} />
+      <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined} />
       {lobby && (
         <>
           <NameField name={mine.name} rename={rename} />

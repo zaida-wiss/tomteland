@@ -101,6 +101,8 @@ export interface ClientEvents {
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   photo: (value: string | null) => void
+  /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
+  outfit: () => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void

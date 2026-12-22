@@ -1,4 +1,4 @@
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -251,6 +251,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
       return name === profile.name ? undefined : { name }
     }, acknowledge))
+    // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
+    socket.on('outfit', () => void changeProfile(profile => ({
+      id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
+    })))
     socket.on('photo', value => void changeProfile(profile => {
       if (value === null) return profile.photo ? { photo: undefined } : undefined
       return validPhoto(value) ? { photo: value } : undefined

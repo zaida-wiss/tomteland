@@ -23,6 +23,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Tärning för nissefiguren (godkänt av ägaren)
+I lobbyn slumpar spelaren sin nissefigur (kläder och kropp, en och samma bild) med en tärning, på samma sätt som namnet. Ingen får samma bild som någon annan spelare. Se [nissar](specs/NISSAR_SPEC.md) och [#246](https://github.com/zaida-wiss/tomteland/issues/246).
+
 ## 2026-12-22 – Utvecklingsläge: en mobil på varje sida om TV:n (godkänt av ägaren)
 I utvecklingsläget visas TV-skärmen och två mobilskärmar samtidigt, en mobil på varje sida om TV:n. Vyn finns bara vid lokal utveckling, inte i driftsatta dev eller produktion. Där upplever spelarna spelet som vanligt, med TV och mobil var för sig. Varje skärm i utvecklingsvyn ser ut som spelaren upplever den. Mobilerna i vyn går att bläddra i som spelarens telefon under spelet, även detektivboken. Ett hopp flyttar TV:n och båda mobilerna tillsammans. Ställen att hoppa till väljs i en hamburgermeny ([#245](https://github.com/zaida-wiss/tomteland/issues/245)). Se [teknik](../TECH_SPEC.md) och [#244](https://github.com/zaida-wiss/tomteland/issues/244).
 
