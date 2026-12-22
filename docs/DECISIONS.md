@@ -3,6 +3,16 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Anonyma samtal (godkänt av ägaren)
+Telefonen ringer och vibrerar tills man svarar, skärmen visar bara ”Anonym Nisse”, och nissen presenterar sig före sitt ärende. Stegen står i [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Tom skärm och diskreta symboler (godkänt av ägaren)
+Den som vill få en text uppläst trycker på en liten diskret ljudsymbol. Undantag: vid samtal i spelet ringer telefonen som på riktigt och någon är i luren.
+Skärmen hålls så tom som möjligt. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm). Preciserar ”en gest är aldrig enda sättet”: klick och dra är utgångsläget, och alternativen är diskreta symboler.
+
+## 2026-12-22 – Fasta krav överst i AGENTS.md (godkänt av ägaren, [#267](https://github.com/zaida-wiss/tomteland/issues/267))
+En kort lista överst i [AGENTS.md](../AGENTS.md) med både spelkrav och arbetsregler, med länkar ner till grenarna där detaljerna står. De tretton kraven står i listan, bland dem tillgänglighet: alla ska kunna delta och få stöd när något är svårt (WCAG 2.2 nivå AA), all text går alltid att läsa, och högst en eller två knappar väcker uppmärksamhet (ersätter ”aldrig mer än ett i taget” i designsystemet). Färg, form, storlek och symboler används för att små barn ska kunna spela själva och hjärntrötta snabbt se vad som ska få fokus. Varje uppgift avslutas med att först bekräfta om ärendet är klart. Spelkraven 1–7 ska bevakas av automatiska tester, i ett eget ärende.
+
 ## 2026-12-22 – Designärendena samlas (godkänt av ägaren)
 #81, #83, #84, #176 och #177 går upp i [#200](https://github.com/zaida-wiss/tomteland/issues/200), där det som återstår står som checklista. #82 (symboler och tillgängliga namn) är kvar som eget ärende.
 
