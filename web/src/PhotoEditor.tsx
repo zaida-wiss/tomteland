@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import { holeFor, photoFrame, viewBoxFor } from './elfHole'
+import { gesture, start, zoomed, type Point, type Transform } from './photoGesture'
 
 const width = 240
 
@@ -15,10 +16,8 @@ export function PhotoEditor({ id, face, save, cancel }: {
   const [source, setSource] = useState<HTMLImageElement>()
   const [preview, setPreview] = useState<string>()
   const [problem, setProblem] = useState('')
-  const [zoom, setZoom] = useState(1)
-  const [turn, setTurn] = useState(0)
-  const [shift, setShift] = useState({ x: 0, y: 0 })
-  const drag = useRef<{ x: number, y: number } | undefined>(undefined)
+  const [{ zoom, turn, shift }, setTransform] = useState<Transform>(start)
+  const fingers = useRef(new Map<number, Point>())
 
   function choose(file?: File) {
     if (!file) return
@@ -27,9 +26,7 @@ export function PhotoEditor({ id, face, save, cancel }: {
     image.onload = () => {
       URL.revokeObjectURL(url)
       setSource(image)
-      setZoom(1)
-      setTurn(0)
-      setShift({ x: 0, y: 0 })
+      setTransform(start)
       setProblem('')
     }
     image.onerror = () => { URL.revokeObjectURL(url); setProblem('Bilden gick inte att läsa.') }
@@ -52,6 +49,25 @@ export function PhotoEditor({ id, face, save, cancel }: {
     return canvas.toDataURL('image/jpeg', 0.8)
   }
 
+  // Tangentbordet gör samma sak som fingrarna: pilar flyttar, plus och minus zoomar, R vrider.
+  function key(event: KeyboardEvent) {
+    const step: Record<string, (now: Transform) => Transform> = {
+      ArrowLeft: now => ({ ...now, shift: { ...now.shift, x: now.shift.x - 8 } }),
+      ArrowRight: now => ({ ...now, shift: { ...now.shift, x: now.shift.x + 8 } }),
+      ArrowUp: now => ({ ...now, shift: { ...now.shift, y: now.shift.y - 8 } }),
+      ArrowDown: now => ({ ...now, shift: { ...now.shift, y: now.shift.y + 8 } }),
+      '+': now => ({ ...now, zoom: zoomed(now.zoom + .1) }),
+      '-': now => ({ ...now, zoom: zoomed(now.zoom - .1) }),
+      r: now => ({ ...now, turn: now.turn + 5 }),
+      R: now => ({ ...now, turn: now.turn - 5 })
+    }
+    const change = step[event.key]
+    if (!source || !change) return
+    event.preventDefault()
+    setTransform(change)
+  }
+  const lift = (event: PointerEvent) => { fingers.current.delete(event.pointerId) }
+
   useEffect(() => { setPreview(render()) }, [source, zoom, turn, shift])
 
   return (
@@ -62,29 +78,28 @@ export function PhotoEditor({ id, face, save, cancel }: {
           <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
         </label>
       )}
-      <div className="photo-stage" aria-label={source ? 'Flytta bilden på nissens ansikte' : undefined}
-        onPointerDown={event => { if (source) { drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId) } }}
-        onPointerMove={event => {
-          if (!drag.current) return
-          const k = width / (event.currentTarget.getBoundingClientRect().width * faceShare)
-          const dx = (event.clientX - drag.current.x) * k
-          const dy = (event.clientY - drag.current.y) * k
-          drag.current = { x: event.clientX, y: event.clientY }
-          setShift(s => ({ x: s.x + dx, y: s.y + dy }))
+      <div className="photo-stage" role={source ? 'application' : undefined} tabIndex={source ? 0 : undefined}
+        aria-label={source ? 'Flytta, zooma och vrid bilden med fingrarna eller tangentbordet (pilar, plus, minus, R)' : undefined}
+        onKeyDown={key}
+        onPointerDown={event => {
+          if (!source || fingers.current.size === 2) return
+          fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+          event.currentTarget.setPointerCapture(event.pointerId)
         }}
-        onPointerUp={() => { drag.current = undefined }}>
+        onPointerMove={event => {
+          if (!fingers.current.has(event.pointerId)) return
+          const k = width / (event.currentTarget.getBoundingClientRect().width * faceShare)
+          const before = [...fingers.current.values()]
+          fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+          const after = [...fingers.current.values()]
+          setTransform(now => gesture(now, before, after, k))
+        }}
+        onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift}>
         <ElfPortrait id={id} face={face} photo={preview} />
       </div>
       {source && (
         <>
-          <label>Zooma
-            <input type="range" min="1" max="3" step="0.05" value={zoom} aria-label="Zooma"
-              onChange={event => setZoom(Number(event.target.value))} />
-          </label>
-          <label>Vrid
-            <input type="range" min="-180" max="180" step="1" value={turn} aria-label="Vrid"
-              onChange={event => setTurn(Number(event.target.value))} />
-          </label>
+          <p>Dra, nyp och vrid bilden med fingrarna.</p>
           <div className="photo-choices">
             <button onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
             <label className="button">
