@@ -123,7 +123,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       })
       const places = new Set<string>()
       for (let i = 0; i < 10; i++) {
-        await phone.getByRole('button', { name: 'Plats', exact: true }).click()
+        await phone.getByRole('button', { name: /^Plats(:|$)/ }).click()
         const choice = phone.getByRole('group', { name: 'Välj plats' })
         if (i) await choice.getByRole('button', { name: 'Nästa' }).click()
         const name = await choice.locator('output').innerText()
@@ -133,14 +133,16 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
         await expect(phone.locator('body')).toHaveAttribute('data-spoken', name)
         await expectMobileFit(phone)
         await choice.getByRole('button', { name: 'Välj', exact: true }).click()
-        await expect(phone.getByRole('button', { name: 'Plats', exact: true })).toContainText(name)
+        // Namnet som läses upp bär både fältet och det synliga ordet (#357).
+        await expect(phone.getByRole('button', { name: `Plats: ${name}`, exact: true })).toContainText(name)
       }
       expect(places.size).toBe(10)
-      const motive = phone.getByRole('button', { name: 'Motiv', exact: true })
+      const motive = phone.getByRole('button', { name: /^Motiv(:|$)/ })
       await motive.click()
       const why = phone.getByRole('group', { name: 'Välj motiv' })
       await why.getByRole('button', { name: 'Välj', exact: true }).click()
       const original = await motive.innerText()
+      await expect(motive).toHaveAccessibleName(`Motiv: ${original.replace('›', '').trim().split('\n').pop()}`)
       await motive.click()
       await why.getByRole('button', { name: 'Nästa' }).click()
       await why.getByRole('button', { name: 'Lyssna' }).click()

@@ -7,7 +7,11 @@ async function fill(phone: Page) {
   await phone.getByLabel('Föremål', { exact: true }).selectOption({ index: 1 })
   for (const [field, group] of [['Plats', 'Välj plats'], ['Motiv', 'Välj motiv']]) {
     await phone.getByRole('button', { name: field, exact: true }).click()
-    await phone.getByRole('group', { name: group }).getByRole('button', { name: 'Välj', exact: true }).click()
+    const choice = phone.getByRole('group', { name: group })
+    const word = await choice.locator('output').innerText()
+    await choice.getByRole('button', { name: 'Välj', exact: true }).click()
+    // Namnet som läses upp bär både fältet och det synliga ordet (#357).
+    await expect(phone.getByRole('button', { name: `${field}: ${word}`, exact: true })).toBeVisible()
   }
 }
 
