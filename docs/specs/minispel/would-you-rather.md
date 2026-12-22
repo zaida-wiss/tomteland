@@ -6,7 +6,7 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 Åtta frågor ger en spelprofil som hjälper till att sätta ihop lag. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
 
 ## Beslutat (ägaren)
-1. **Åtta frågor på torget i byn.** Would you rather är det första av tio minispel. Sedan följer den slutna auktionen där spelarna kan använda sina intjänade tomtepengar. De nio övriga platserna besöks i slumpad ordning.
+1. **Åtta frågor på torget i byn.** Would you rather är det första av tio minispel. Sedan följer auktionen där spelarna kan använda sina intjänade tomtepengar. De nio övriga platserna besöks i slumpad ordning.
 2. **Fem svarsrutor**, en per Big Five-drag: Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn. Varje val ger ett poäng åt rutans drag. Poängen är interna och syns aldrig för spelarna.
 3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
