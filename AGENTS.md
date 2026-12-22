@@ -22,6 +22,6 @@ Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och
 
 ## Leverera
 
-- Egen gren → `stage` → `dev` → `main`. Kör lint, bygge, enhetstester och e2e enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Behåll mobilpreview.
+- Egen gren → `stage` → `dev` → `main`. Kör lint, bygge, enhetstester och e2e enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
 - Kontrollera efter merge till `stage` eller `dev` att arbetsgrenen raderats lokalt och på GitHub. Radera kvarvarande mergade arbetsgrenar eller rapportera hinder. Skydda alltid `main`, `dev` och `stage`.

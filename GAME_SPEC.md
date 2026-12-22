@@ -11,7 +11,7 @@ Knyt ärenden och acceptanskriterier till kraven. Lös konflikter före implemen
 Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–30 spelare (beslut 2026-12-20), 30 färdigdesignade spelarnissar. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
 
 ## Session och flöde
-Välj spel på startsidan. Varje nytt spel får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Välj barnvänlig, traditionell eller busig jargong; barnvänligt enklare. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Lekfullt privat situationsquiz. Introduktion, tio platser med ett minispel var, final; ingen vald speltid. De tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Första platsen är torget i byn och har minispelet Would you rather; övriga platsers ordning och minispel slumpas, alla tio minispel är olika. Gemensam julig upptakt; första minispelet introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid dess slut, och därefter hålls en sluten auktion på fördelar. Neutral berättarröst binder samman momenten. Motiven och gissningar öppnas efter sjätte minispelet. Efter tionde minispelet fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
+Välj spel på startsidan. Varje nytt spel får ett eget rum med unikt spelnummer. Anslut via spelnummer, QR eller länk. Valet av jargong (barnvänlig, traditionell eller busig) är pausat sedan 2026-12-19; spelet startar med den traditionella tonen (se [senare](docs/SENARE.md)). Reglerna om barnläget gäller när valet tas tillbaka. Tilldela unika nissar slumpmässigt, frivilligt foto vid spelstart eller förvald profil (endast fiktiva platshållare i utveckling), roll, hem och relationer. Det lekfulla situationsquizet är Would you rather, första minispelet. Introduktion, tio platser med ett minispel var, final; ingen vald speltid. De tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Första platsen är torget i byn och har minispelet Would you rather; övriga platsers ordning och minispel slumpas, alla tio minispel är olika. Gemensam julig upptakt; första minispelet introducerar byn, relationer och minispel; en slumpad kompatibel bybo larmar om mysteriet vid dess slut, och därefter hålls en sluten auktion på fördelar. Berättaren, en alv utanför tomtebyn, binder samman momenten med mystisk, lite hånfull och kärleksfull ton (beslut 2026-12-19). Motiven och gissningar öppnas efter sjätte minispelet. Efter tionde minispelet fryses opinionsunderlaget, finalbudgivning och samtidig slutgissning om ingen redan vunnit. Alla erforderliga deltagare måste slutföra momentet innan första tryck på nästa går vidare. Vanliga val saknar tidsgräns.
  
 ## Mysterium
 Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; diskreta ledtrådar på TV och mobil, även före avslöjandet och i minispel. Efter sjätte minispelet ska en tidig gissning vara en chansning på cirka 10 %; ledtrådarna utan gissningsrespons får inte ge entydig lösning före tionde minispelet, oavsett slumpad ordning. Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
@@ -20,7 +20,7 @@ Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kom
 Separata kartor för geografi och relationer, karaktärer, bevis, ledtrådar och anteckningar. Kartan visar upptäckta platser och aktuell position. Markera misstankar på graderna 0–5, där 0 betyder fri från misstanke (nissan blir grå). Alla nissar börjar på grad 3 och flera kan ha samma grad. Listan sorteras med högst grad överst och alfabetiskt inom graden (ägaren 2026-12-20, se docs/DECISIONS.md). Egen sammanvägd misstankemätare uppdateras i realtid utan mekanisk effekt. Ingen gemensam anklagelse. Muntlig informationsdelning och vilseledning tillåts utom i tysta moment; visa inte egen skärm. Privat data endast till behörig spelare. Varje spelarnisse har minst en byborelation. Relationer skiljs även utan färgseende.
 
 ## Personlighet och samtal
-Quizsvar privata; fiktiv profil dold även för spelaren fram till gemensam final. Antydningar baserade på delade svar får inte ensamma identifiera en spelare; ersätt olämpliga ledtrådar. Profilbaserade par kan presenteras lekfullt utan enskilda svar. Bybor har konsekvent pratstil och kan ringa endast avsedd mobil; uppgifter kan vara sanna eller falska. Två lyssningar totalt, missat/avvisat samtal förbrukar första; andra kan väljas senare. Frivillig privat anteckning. Ett köpt utgående samtal per spelare och session är en Chansning, inte garanterad fördel. Privat lyssning ska stödjas, metod behöver verifieras.
+Quizsvar är dolda tills alla har svarat och visas sedan på TV:n; poängen per personlighetsdrag är hemliga; fiktiv profil dold även för spelaren fram till gemensam final. Antydningar baserade på delade svar får inte ensamma identifiera en spelare; ersätt olämpliga ledtrådar. Profilbaserade par kan presenteras lekfullt utan enskilda svar. Bybor har konsekvent pratstil och kan ringa endast avsedd mobil; uppgifter kan vara sanna eller falska. Två lyssningar totalt, missat/avvisat samtal förbrukar första; andra kan väljas senare. Frivillig privat anteckning. Ett köpt utgående samtal per spelare och session är en Chansning, inte garanterad fördel. Privat lyssning ska stödjas, metod behöver verifieras.
 
 ## Tomtepengar och minispel
 Tomtepengar tjänas genom prestation och samarbete, inte personlighetsbeteende. Vinnare belönas med pengar. Bud på tävlingsföremål efter antydan om nästa tävling, inte full instruktion. Köpta mekaniska effekter ska fungera som utlovat; inga oväntade extra kostnader. Sabotage endast i minispel, aldrig bevis eller lösning; välj motspelare, mottagaren får veta avsändare. Tomtegröt och snöstorm. Rita-gissa, julcharader och rörelsestyrt Nisserace ingår; rena nöjesmoment tillåts. Opinionskollen sammanställer aktiva misstankar per kategori, inte strykningar, utan namn eller rätt svar; kan sakna majoritet. Slutna finalbud, högsta bud vinner, även två spelare; anonymitet då begränsad.
@@ -40,13 +40,13 @@ Gemensam TV-spelpanel med progression, plats, gemensamma moment och gruppens fö
 - Validator visar flera möjliga lösningar före tionde minispelet och exakt en efter det tionde, för alla giltiga kombinationer.
 - Testa privat dataisolering, rättvis ledtrådsfördelning, transaktioner med tomtepengar och att sabotage inte ändrar mysteriet.
 - Testa återanslutning, paus, sparad session och tävlingsavbrott på iOS/Android och surfplatta; rörelsesensorer verifieras separat.
-- Automatisk mobilwebb-preview och godkännande före merge; TDD och code review.
+- Obligatoriska automatiska kontroller före merge (inget manuellt mergegodkännande), provspel på mobil i dev efter merge; TDD och code review.
 
 ## Öppna frågor – inga nya beslut
-Hosting, gratisnivåer, preview, sessionsidentitet, 72h aktivitetsdefinition/utgång, missade belöningar, inaktivitet, sensorstöd, äldre enheters testmatris. Fotobeskärning och teknisk lagring/radering; aldrig verkliga foton i offentligt repo. Exakt innehåll och jargongurval, morgon/kväll, berättarens ledtrådsroll, runda 2–5 detaljer, Creator/Validator-modell, relationers upplåsning, quiz/matchning, samtalsavbrott, priser, auktioner, lika bud, exakt gissningsavgift och avgiftstidpunkt, UI-navigering, grafiska resurser, kartlayout, ljudlicenser. Fullständig historik och övriga öppna detaljfrågor finns i beslutsloggen; lös endast blockerande frågor inför respektive vertikalt ärende.
+Hosting, gratisnivåer, preview, sessionsidentitet, 72h aktivitetsdefinition/utgång, missade belöningar, inaktivitet, sensorstöd, äldre enheters testmatris. Fotobeskärning och teknisk lagring/radering; aldrig verkliga foton i offentligt repo. Exakt innehåll och jargongurval, morgon/kväll, berättarens ledtrådsroll, detaljregler för minispelen, Creator/Validator-modell, relationers upplåsning, matchning, samtalsavbrott, priser, auktioner, lika bud, UI-navigering, grafiska resurser, kartlayout, ljudlicenser. Fullständig historik och övriga öppna detaljfrågor finns i beslutsloggen; lös endast blockerande frågor inför respektive vertikalt ärende.
 
 ## Nästa steg
-Granska specifikationen mot beslutsloggen, godkänn planeringen och bryt ned i små vertikala GitHub-ärenden. Inga teknikval låsta. Ingen spelkod i denna ändring.
+Implementationen pågår i små vertikala GitHub-ärenden. Se [kända skillnader](docs/DECISIONS.md) mellan beslut och kod.
 
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
@@ -58,15 +58,15 @@ Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mella
 
 
 ## 2026-12-18 – Kort utslagsomspel
-Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare.
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare. Minispelet slumpas bland de befintliga (beslut 2026-12-20).
 
 
-Förtydligande: Det korta utslagsomspelet ska använda ett liknande spelmoment som i den aktuella banan, med samma grundmekanik, inte en orelaterad utmaning.
+Vid fortsatt oavgjort slumpas ett nytt minispel. Inget särskilt utslagsspel byggs (ersätter förtydligandet 2026-12-18 om samma grundmekanik).
 
 
 
 ## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
-Varje spelare får pausa direkt när som helst. Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. 
+Varje spelare får pausa direkt, utom under ett pågående minispel (beslut 2026-12-20). Nätverksavbrott under minispel pausar automatiskt. Separat omröstning ersätts av Starta-knappen. Strikt majoritet av samtliga spelare i sessionen, inklusive frånkopplade, måste välja Starta. Vid otillräckligt antal väntar spelet. Paus är alltid möjlig igen. 
 
 
 ## 2026-12-18 – Frivilligt permanent utträde
@@ -131,22 +131,22 @@ Inga dubbletter av valda nissekaraktärer eller nissenamn tillåts inom samma sp
 
 
 ## Unika slumpade nissenummer
-Vid varje ny spelomgång tilldelas samtliga 30 nissar, även nissar utan spelare, ett unikt slumpat nummer 1–30 genom en permutation utan dubbletter. Numret är skilt från permanent karaktärs-ID och visningsnamn, används endast i backend, exponeras inte i klientdata eller användargränssnitt och förblir oförändrat under hela mysteriet, inklusive vid återanslutning. En ny spelomgång gör en ny slumpning. Acceptans: alla 30 nummer förekommer exakt en gång, oavsett deltagarantal; samma spelomgång behåller tilldelningen vid omladdning och återanslutning. Fördelningen får inte avslöja lösningen.
+Vid varje nytt spel tilldelas samtliga 30 nissar, även nissar utan spelare, ett unikt slumpat nummer 1–30 genom en permutation utan dubbletter. Numret är skilt från permanent karaktärs-ID och visningsnamn, används endast i backend, exponeras inte i klientdata eller användargränssnitt och förblir oförändrat under hela mysteriet, inklusive vid återanslutning. Ett nytt spel gör en ny slumpning. Acceptans: alla 30 nummer förekommer exakt en gång, oavsett deltagarantal; samma spel behåller tilldelningen vid omladdning och återanslutning. Fördelningen får inte avslöja lösningen.
 
 
 Förtydligande – slumpade nissenummer: endast backend. Numren visas inte på TV, mobil eller i detektivboken och skickas inte i klientdata. Acceptans: kontrollera att slumpade nissenummer inte exponeras i klienternas API-svar eller realtidsmeddelanden. Detta ersätter tidigare förslag om visning i detektivboken.
 
 
 ## Nisseidentitet och slumpad byroll
-Nissenamnet är den synliga identiteten i spelet och ska vara unikt bland samtliga 30 nissar. Vid varje ny spelomgång slumpas byroller åt nissarna, även nissar utan spelare. Byrollen kopplas till nissens interna slumpade nisse-ID i backend. Permanent karaktärs-ID identifierar grafik och utseende; namn används för synlig identifiering i samtal, ledtrådar, alibin, detektivbok och gissningsvy. Rolltilldelningen ska vara kompatibel med scenariot och låsas under spelomgången, inklusive återanslutning. Öppet: exakt lista över byroller, namnval för nissar utan spelare samt uppläsning av egenskrivna namn.
+Nissenamnet är den synliga identiteten i spelet och ska vara unikt bland samtliga 30 nissar. Vid varje nytt spel slumpas byroller åt nissarna, även nissar utan spelare. Byrollen kopplas till nissens interna slumpade nisse-ID i backend. Permanent karaktärs-ID identifierar grafik och utseende; namn används för synlig identifiering i samtal, ledtrådar, alibin, detektivbok och gissningsvy. Rolltilldelningen ska vara kompatibel med scenariot och låsas under spelet, inklusive återanslutning. Öppet: exakt lista över byroller, namnval för nissar utan spelare samt uppläsning av egenskrivna namn.
 
 
 ## Storyanknutna unika byroller
-Varje spelomgång har 30 unika byroller, en per nisse, utan dubbletter. Byroller får vara knutna till den aktuella storyn (exempelvis Tomteland) och dess miljöer, relationer och berättelseinnehåll. Rollerna slumpas till samtliga 30 nissar enligt grundspecifikationen och scenariots kompatibilitetskrav. Acceptans: exakt 30 olika roller tilldelas, varje nisse har exakt en roll, tilldelningen är stabil under spelomgången och förenlig med scenariot. Tomteland har en fast bank med 30 unika byroller gemensam för samtliga scenarier inom storyn. Exakta roller återstår att definiera.
+Varje spel har 30 unika byroller, en per nisse, utan dubbletter. Byroller får vara knutna till den aktuella storyn (exempelvis Tomteland) och dess miljöer, relationer och berättelseinnehåll. Rollerna slumpas till samtliga 30 nissar enligt grundspecifikationen och scenariots kompatibilitetskrav. Acceptans: exakt 30 olika roller tilldelas, varje nisse har exakt en roll, tilldelningen är stabil under spelet och förenlig med scenariot. Tomteland har en fast bank med 30 unika byroller gemensam för samtliga scenarier inom storyn. Exakta roller återstår att definiera.
 
 
 ## Fast storyspecifik rollbank
-Tomteland återanvänder samma 30 byroller i alla sina mysterier. Rollernas identiteter är fasta inom storyn, men kopplingen mellan nisse och byroll slumpas vid varje ny spelomgång. Illustrationer, röster och rollanknutet berättelseinnehåll kan återanvändas. Andra stories kan ha egna rollbanker. Exakt rollista återstår.
+Tomteland återanvänder samma 30 byroller i alla sina mysterier. Rollernas identiteter är fasta inom storyn, men kopplingen mellan nisse och byroll slumpas vid varje nytt spel. Illustrationer, röster och rollanknutet berättelseinnehåll kan återanvändas. Andra stories kan ha egna rollbanker. Exakt rollista återstår.
 
 
 ## Storyspecifika platskopplingar för byroller och föremål
@@ -154,7 +154,7 @@ Varje byroll och varje föremål i storyns fasta banker ska ha naturliga kopplin
 
 
 ## Storyspecifika relationer mellan byroller
-Berättelsens fasta relationer knyts till byroller, inte till nissarnas permanenta karaktärs-ID, namn eller utseende. När byroller slumpas till nissar följer rollernas relationer med till respektive nisse i spelomgången. Relationer kan återanvändas för samtal, ledtrådar och relationskartan och ska vara kompatibla med scenariot. Acceptans: vid ändrad rolltilldelning följer relationerna rollerna, inte tidigare nissar; relationerna är stabila under spelomgången och vid återanslutning. Exakt relationsbank och eventuella scenariospecifika tillägg återstår att definiera.
+Berättelsens fasta relationer knyts till byroller, inte till nissarnas permanenta karaktärs-ID, namn eller utseende. När byroller slumpas till nissar följer rollernas relationer med till respektive nisse i spelet. Relationer kan återanvändas för samtal, ledtrådar och relationskartan och ska vara kompatibla med scenariot. Acceptans: vid ändrad rolltilldelning följer relationerna rollerna, inte tidigare nissar; relationerna är stabila under spelet och vid återanslutning. Exakt relationsbank och eventuella scenariospecifika tillägg återstår att definiera.
 
 
 ## Offentliga och dolda relationer i detektivboken
