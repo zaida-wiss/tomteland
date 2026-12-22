@@ -18,3 +18,10 @@ export function gesture(now: Transform, before: Point[], after: Point[], k: numb
   const turned = ((angle(after) - angle(before)) % 360 + 540) % 360 - 180
   return { zoom: zoomed(now.zoom * length(after) / length(before)), turn: now.turn + turned, shift }
 }
+
+// Mus och styrplatta: rulla zoomar, Skift + rulla vrider. Nypning kommer som Ctrl + rull, med små steg.
+export function wheel(now: Transform, event: { deltaX: number, deltaY: number, shiftKey: boolean, ctrlKey: boolean }): Transform {
+  // Med Skift byter vissa webbläsare axel.
+  if (event.shiftKey) return { ...now, turn: now.turn + (event.deltaY || event.deltaX) / 20 }
+  return { ...now, zoom: zoomed(now.zoom - event.deltaY / (event.ctrlKey ? 100 : 1000)) }
+}

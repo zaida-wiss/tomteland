@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import { holeFor, photoFrame, viewBoxFor } from './elfHole'
-import { gesture, start, zoomed, type Point, type Transform } from './photoGesture'
+import { gesture, start, wheel, zoomed, type Point, type Transform } from './photoGesture'
 
 const width = 240
 
@@ -18,10 +18,82 @@ export function PhotoEditor({ id, face, save, cancel }: {
   const [problem, setProblem] = useState('')
   const [{ zoom, turn, shift }, setTransform] = useState<Transform>(start)
   const fingers = useRef(new Map<number, Point>())
+  const stage = useRef<HTMLDivElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const [camera, setCamera] = useState<MediaStream>()
+  const open = useRef(true)
+
+  // Kameran stängs när bilden är tagen och när redigeraren försvinner.
+  useEffect(() => {
+    if (!camera) return
+    if (video.current) video.current.srcObject = camera
+    return () => camera.getTracks().forEach(track => track.stop())
+  }, [camera])
+  useEffect(() => {
+    open.current = true
+    return () => { open.current = false }
+  }, [])
+
+  async function startCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+      if (!open.current) return stream.getTracks().forEach(track => track.stop())
+      setProblem('')
+      setCamera(stream)
+    } catch {
+      setProblem('Kameran gick inte att öppna. Välj en bild i stället.')
+    }
+  }
+
+  // Spegelvänd, så att bilden blir som förhandsvisningen.
+  function shoot() {
+    const film = video.current
+    if (!film?.videoWidth) return
+    const canvas = document.createElement('canvas')
+    canvas.width = film.videoWidth
+    canvas.height = film.videoHeight
+    const ctx = canvas.getContext('2d')!
+    ctx.scale(-1, 1)
+    ctx.drawImage(film, -canvas.width, 0)
+    load(canvas.toDataURL('image/jpeg', 0.9))
+    setCamera(undefined)
+  }
+
+  // Egen lyssnare: React kan inte hindra sidan från att rulla. Safari skickar vridning som egna gest-händelser.
+  useEffect(() => {
+    const element = stage.current
+    if (!element || !source) return
+    let last = { rotation: 0, scale: 1 }
+    const roll = (event: WheelEvent) => {
+      event.preventDefault()
+      setTransform(now => wheel(now, event))
+    }
+    const pinch = (event: Event) => {
+      event.preventDefault()
+      const { rotation, scale } = event as Event & { rotation: number, scale: number }
+      const before = last
+      last = { rotation, scale }
+      // På pekskärm sköter fingrarna detta redan.
+      if (event.type === 'gesturestart' || fingers.current.size) return
+      setTransform(now => ({ ...now, turn: now.turn + rotation - before.rotation, zoom: zoomed(now.zoom * scale / before.scale) }))
+    }
+    const begin = (event: Event) => { last = { rotation: 0, scale: 1 }; pinch(event) }
+    element.addEventListener('wheel', roll, { passive: false })
+    element.addEventListener('gesturestart', begin)
+    element.addEventListener('gesturechange', pinch)
+    return () => {
+      element.removeEventListener('wheel', roll)
+      element.removeEventListener('gesturestart', begin)
+      element.removeEventListener('gesturechange', pinch)
+    }
+  }, [source])
 
   function choose(file?: File) {
     if (!file) return
-    const url = URL.createObjectURL(file)
+    load(URL.createObjectURL(file))
+  }
+
+  function load(url: string) {
     const image = new Image()
     image.onload = () => {
       URL.revokeObjectURL(url)
@@ -72,14 +144,23 @@ export function PhotoEditor({ id, face, save, cancel }: {
 
   return (
     <div className="photo-editor" role="dialog" aria-label="Egen bild">
-      {!source && (
-        <label className="button">
-          🖼 Välj bild
-          <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
-        </label>
+      {!source && !camera && (
+        <div className="photo-choices">
+          <button onClick={startCamera}>📷 Ta foto</button>
+          <label className="button">
+            🖼 Välj bild
+            <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
+          </label>
+        </div>
       )}
-      <div className="photo-stage" role={source ? 'application' : undefined} tabIndex={source ? 0 : undefined}
-        aria-label={source ? 'Flytta, zooma och vrid bilden med fingrarna eller tangentbordet (pilar, plus, minus, R)' : undefined}
+      {camera && (
+        <>
+          <video ref={video} className="photo-camera" autoPlay playsInline muted aria-label="Kameran" />
+          <button onClick={shoot}>📸 Ta bilden</button>
+        </>
+      )}
+      <div ref={stage} hidden={!!camera} className="photo-stage" role={source ? 'application' : undefined} tabIndex={source ? 0 : undefined}
+        aria-label={source ? 'Flytta, zooma och vrid bilden med fingrarna eller tangentbordet (pilar, plus, minus, R). Med mus: rulla zoomar, Skift och rulla vrider.' : undefined}
         onKeyDown={key}
         onPointerDown={event => {
           if (!source || fingers.current.size === 2) return
@@ -97,11 +178,12 @@ export function PhotoEditor({ id, face, save, cancel }: {
         onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift}>
         <ElfPortrait id={id} face={face} photo={preview} />
       </div>
-      {source && (
+      {source && !camera && (
         <>
-          <p>Dra, nyp och vrid bilden med fingrarna.</p>
+          <p>Dra och nyp. Vrid med två fingrar, eller Skift + rulla.</p>
           <div className="photo-choices">
             <button onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
+            <button onClick={startCamera} aria-label="Ta nytt foto">📷</button>
             <label className="button">
               🖼 Byt bild
               <input type="file" accept="image/*" aria-label="Välj ny bild" onChange={event => choose(event.target.files?.[0])} hidden />

@@ -25,7 +25,6 @@ main.tv { width: min(100%, 80rem) }
 .elf-portrait {
   width: min(100%, 10rem);
   margin: 0 auto;
-  background: radial-gradient(ellipse at 50% 65%, #d4a64a66, #d4a64a00 66%);
 }
 .elf-portrait.full { width: min(100%, 7rem) }
 .elf-portrait svg { display: block; filter: drop-shadow(0 3px 2px #1e0e0a99) }
@@ -49,9 +48,14 @@ main.tv { width: min(100%, 80rem) }
 .own .elf-portrait { width: min(48%, 9rem); margin: 0 }
 .own .elf-portrait.full { width: min(40%, 6rem) }
 .own p { margin: .5rem 0; font-size: .95rem }
-/* Tärningen ligger vid figuren och tar ingen egen rad på små mobiler. */
+/* Tärningarna delar en kolumn längst till höger. Figurtärningen tar ingen egen rad. */
 .own .elf { position: relative }
-.own .reroll { position: absolute; left: .2rem; bottom: 0; margin: 0 }
+.own .reroll, .own .name-field button { width: 3rem; margin: 0; padding-inline: 0 }
+.own .reroll { position: absolute; right: 0; bottom: 0 }
+.own .name-field { flex-wrap: wrap; align-items: center }
+.own .name-field input { flex: 1 1 0; min-width: 0; max-width: none }
+.own .name-field button { flex: none }
+.own .name-field [role="alert"] { flex-basis: 100% }
 .own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
 .own button:focus-visible { outline: 3px solid white; outline-offset: 3px }
 @container (min-width: 20rem) and (max-width: 38rem) {
@@ -65,8 +69,9 @@ main.tv { width: min(100%, 80rem) }
 .name-field input { font: inherit; padding: .3rem .5rem; max-width: 12rem; }
 .photo-controls { display: flex; gap: .4rem; justify-content: center; margin: .4rem 0; }
 .photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
-.photo-stage { width: 14rem; touch-action: none; cursor: grab; }
-.photo-choices { display: flex; gap: .5rem; }
+.photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
+.photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.photo-camera { width: 14rem; border-radius: 1rem; transform: scaleX(-1); }
 label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }

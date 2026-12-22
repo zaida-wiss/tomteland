@@ -23,6 +23,15 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Kameraknapp och mus eller styrplatta för egen bild (godkänt av ägaren)
+Egen bild får en knapp som öppnar kameran direkt, också i mobilläget på dator. Fotot flyttas, zoomas och vrids som en vald bild. Med mus eller styrplatta går det att zooma och vrida. Ersätter beslutet om att inte ha en separat ”ta bild”-knapp. Se [#255](https://github.com/zaida-wiss/tomteland/issues/255).
+
+## 2026-12-22 – Inget sken bakom nissarna (godkänt av ägaren)
+Det guldfärgade skenet bakom nissen tas bort på mobil och TV. Se [#254](https://github.com/zaida-wiss/tomteland/issues/254).
+
+## 2026-12-22 – Tärningarna i en kolumn i mobilens lobby (godkänt av ägaren)
+Båda tärningarna (nissefigur och nissenamn) ligger längst till höger i panelen, på samma kolumnlinje. Se [#254](https://github.com/zaida-wiss/tomteland/issues/254).
+
 ## 2026-12-22 – Fotovyn hör till Lovable-utseendet (godkänt av ägaren)
 Fotovyn efter QR-skanningen och utseendet enligt Lovable-projektet är samma sak: vyn ska se ut och fungera som i Lovable-projektet. Lovable-nissarna används fortfarande inte. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200) och [#247](https://github.com/zaida-wiss/tomteland/issues/247).
 

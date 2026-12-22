@@ -72,3 +72,36 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await first.close()
   await second.close()
 })
+
+test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  for (const width of [320, 390]) {
+    const phone = await browser.newPage({ viewport: { width, height: 800 } })
+    await phone.goto(url!)
+    const panel = phone.getByRole('region', { name: 'Din nisse' })
+    const right = async (name: string) => {
+      const box = (await panel.getByRole('button', { name }).boundingBox())!
+      return box.x + box.width
+    }
+    const margin = await panel.evaluate(el => el.getBoundingClientRect().right
+      - parseFloat(getComputedStyle(el).paddingRight) - parseFloat(getComputedStyle(el).borderRightWidth))
+    expect(await right('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)
+    expect(await right('Slumpa nytt nissenamn')).toBeCloseTo(margin, 0)
+    expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await phone.close()
+  }
+})
+
+test('inget sken bakom nissen', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await browser.newPage()
+  await phone.goto(url!)
+  for (const portrait of [phone.locator('.elf-portrait'), tv.locator('.elf-portrait')]) {
+    await expect(portrait).toHaveCSS('background-image', 'none')
+  }
+  await phone.close()
+})
