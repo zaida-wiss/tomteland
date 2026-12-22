@@ -9,6 +9,8 @@ function firstRound() {
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: 'a' }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan.
+  game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Förbi de tre minuterna före minispelet (#322).
   return play(game, { type: 'host', action: 'skip' }, context)!
 }
 
@@ -17,14 +19,14 @@ it('väntar in alla före tidtagning och visar saknade platser utan spelaridenti
   let game = firstRound()
   expect(view(game).preparation?.missing).toEqual([1, 2, 3, 4])
   for (const player of players.slice(0, 3)) {
-    game = play(game, { type: 'ready', phase: 'round-1', player }, context)!
+    game = play(game, { type: 'ready', phase: 'round-2', player }, context)!
     expect(view(game, player).preparation?.ready).toBe(true)
   }
   expect(view(game).preparation?.missing).toEqual([4])
   expect(view(game).minigame).toBeUndefined()
   expect(play(game, { type: 'done', player: 'd' }, context)).toBeUndefined()
-  expect(play(game, { type: 'ready', phase: 'round-2', player: 'd' }, context)).toBeUndefined()
-  game = play(game, { type: 'ready', phase: 'round-1', player: 'd' }, context)!
+  expect(play(game, { type: 'ready', phase: 'round-3', player: 'd' }, context)).toBeUndefined()
+  game = play(game, { type: 'ready', phase: 'round-2', player: 'd' }, context)!
   expect(view(game).preparation).toBeUndefined()
   expect(view(game, 'a', 1000).minigame?.remaining).toBe(120000)
 })

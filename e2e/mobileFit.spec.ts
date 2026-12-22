@@ -50,7 +50,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await expect(actor.getByTestId('phase')).toHaveText('Introduktion')
   await expectMobileFit(actor)
   await skipIntro(tv)
-  await expect(actor.getByTestId('phase')).toHaveText('Runda 1')
+  await expect(actor.getByTestId('phase')).toHaveText('Runda 2')
   await expectMobileFit(actor)
   const book = actor.getByRole('button', { name: /Spelbok/ })
   await book.click()
@@ -89,6 +89,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
   for (const phone of phones) {
@@ -101,12 +102,16 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   tv.on('dialog', dialog => dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   const phone = phones[0]
-  for (let round = 1; round <= 5; round++) {
+  // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
+  const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
+  for (let round = 2; round <= 10; round++) {
     await expect(phone.getByTestId('phase')).toHaveText('Runda ' + round)
+    await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await skipWait()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
-    if (round === 4) {
+    if (round === 7) {
       const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
       await guess.click()
       const portrait = tv.locator('.player-bar [data-nisse]').first()
@@ -119,7 +124,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       })
       const places = new Set<string>()
       for (let i = 0; i < 10; i++) {
-        await phone.getByRole('button', { name: 'Plats', exact: true }).click()
+        await phone.getByRole('button', { name: /^Plats(:|$)/ }).click()
         const choice = phone.getByRole('group', { name: 'Välj plats' })
         if (i) await choice.getByRole('button', { name: 'Nästa' }).click()
         const name = await choice.locator('output').innerText()
@@ -129,14 +134,16 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
         await expect(phone.locator('body')).toHaveAttribute('data-spoken', name)
         await expectMobileFit(phone)
         await choice.getByRole('button', { name: 'Välj', exact: true }).click()
-        await expect(phone.getByRole('button', { name: 'Plats', exact: true })).toContainText(name)
+        // Namnet som läses upp bär både fältet och det synliga ordet (#357).
+        await expect(phone.getByRole('button', { name: `Plats: ${name}`, exact: true })).toContainText(name)
       }
       expect(places.size).toBe(10)
-      const motive = phone.getByRole('button', { name: 'Motiv', exact: true })
+      const motive = phone.getByRole('button', { name: /^Motiv(:|$)/ })
       await motive.click()
       const why = phone.getByRole('group', { name: 'Välj motiv' })
       await why.getByRole('button', { name: 'Välj', exact: true }).click()
       const original = await motive.innerText()
+      await expect(motive).toHaveAccessibleName(`Motiv: ${original.replace('›', '').trim().split('\n').pop()}`)
       await motive.click()
       await why.getByRole('button', { name: 'Nästa' }).click()
       await why.getByRole('button', { name: 'Lyssna' }).click()

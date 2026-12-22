@@ -47,6 +47,8 @@ Utan hemligheten, eller för att rätta för hand: `node scripts/tavla.mjs`. Är
 ## Beroenden och ordning
 Beroenden står i GitHub (”blockeras av”) på varje ärende, inte här. Prioordningen är ordningen i tavlans kolumner.
 
+Blockera bara det som inte går att bygga utan ett beslut eller ett annat ärende. Att något kommer sent i spelet är inget beroende.
+
 ## Would you rather
 
 Läs [spelreglerna #154](specs/minispel/would-you-rather.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.

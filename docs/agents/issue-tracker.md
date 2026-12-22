@@ -9,6 +9,26 @@ Följ [arbetssättet](../../AGENTS.md) och använd exakt en [statusetikett](../P
 - Måste något provas på en riktig enhet får ärendet etiketten `testa på enhet`.
 - Lägg det på sin plats i kolumnen enligt [prioordningen](../PROJECT_BOARD.md).
 
+## Sett och saknas
+
+| Punkten är | Gör så här |
+|---|---|
+| redan ett ärende | kommentera om något nytt har kommit fram |
+| tydlig och går att bygga | skapa ärende, med `ready-for-agent` om kraven nedan är uppfyllda |
+| beroende av ägarens beslut | skapa ”Grilla: …” |
+| något som måste provas på en riktig enhet | skapa ärende med `testa på enhet` |
+| inte värd att göra | stryk den och säg varför |
+
+Ett grillärende har etiketterna `question` och `status: blockers` och aldrig `ready-for-agent`. Registrera det som ”blockeras av” bara på de byggen som inte går att göra utan svaret, och ta bort deras `ready-for-agent`. Att något kommer sent i spelet är inget skäl. Ägaren startar med ”grilla #N”. Efter svaren: spara beslutet, stäng grillärendet och släpp byggena.
+
+## Hjälp att prioritera
+
+Ordningen i [tavlans kolumner](../PROJECT_BOARD.md) är prioordningen, och ägaren bestämmer den. När en session har skapat ärenden, eller ägaren frågar vad som är näst:
+
+1. Föreslå högst tre ärenden i ordning, med en mening om varför. Väg i denna ordning: fel som spelarna märker, det som andra ärenden väntar på (även grillningar), sådant som behövs för en spelbar helhet och sist förbättringar.
+2. Ställ en fråga, med rekommenderat svar.
+3. Flytta korten efter svaret, inte före.
+
 ## Ready-for-agent
 
 Etiketten `ready-for-agent` sitter utöver statusetiketten och betyder att en AI kan ta och slutföra ärendet utan att fråga ägaren. Sätt den bara när allt detta stämmer:

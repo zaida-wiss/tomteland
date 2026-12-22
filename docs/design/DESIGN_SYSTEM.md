@@ -78,16 +78,18 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
+**Spelbrädet** (spelarlistan) är ett frostat glasband från kant till kant ovanpå himlen, minst en femtedel av höjden och likadant genom hela spelet. Bakgrunden har alltid skärmens bredd och står på nederkanten; är skärmen högre fyller brädet ovanför (beslut 2026-12-22, #378).
+
 Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
 
 ### Ramens placering (TV)
 Uppe till vänster: rundmärket. Uppe i mitten: spelarna (porträtt, namn, anslutningsprick, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. I lobbyn: QR-kod med rumsnummer och webbadress under, som en skylt framför berättaren, och spelarnissarna står på marken bredvid (beslut 2026-12-22). Nissenamnet under dem står på en rad (beslut 2026-12-22, #305). Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
 
 ## Mobil
-Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i guld, med kort text (till exempel ”Klar” eller ”Nästa”). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
+Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i guld, med kort text (till exempel ”Klar” eller ”Nästa”). Detektivboken öppnas med en diskret ikon uppe till vänster, och i finalen görs slutgissningen i den (beslut 2026-12-22, #330). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
 
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
-När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
+När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. TV:n visar samma text nere på skärmen. Den som gått ifrån ska inte ha missat något när den kommer tillbaka (beslut 2026-12-22). Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
 
 ## Tom skärm (beslut 2026-12-22, ägaren)
 Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksamheten.
@@ -95,6 +97,8 @@ Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksa
 - Knappar som ändå behövs, för den som inte klarar att dra, är diskreta symboler i marginalen.
 - Alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA.
 - All text går alltid att läsa.
+- Startsidan har före spelstart bara ljud som småknapp, och ingen titelruta. En inställningsknapp kommer först när det finns något att ställa in (#376). [Målbild](referens/startsida-tv-mal.png) (#354).
+- I TV:ns väntrum före spelstart finns Avsluta kvar, med bekräftelse, så att rummet går att stänga (#376). Bekräftelsen lyder: ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Den gäller även Avsluta under spelet (#391).
 - Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
 - Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
 - Det som rör hela spelet ligger uppe till höger i marginalen.

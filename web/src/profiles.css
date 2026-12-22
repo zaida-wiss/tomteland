@@ -112,13 +112,11 @@ main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-inf
   background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   color: #000; text-shadow: none; border-radius: .7rem;
 }
-.tv:has(> .invite) :is(.roster .elf-info, .player-bar li, .portal figcaption, .panel dl) :is(strong, span, b, dt, dd),
+.tv:has(> .invite) :is(.roster .elf-info, .portal figcaption, .panel dl) :is(strong, span, b, dt, dd),
 main:not(.tv):has(.own .reroll, .join-step) :is(header, .own .elf-info, .panel > dl) :is(h1, p, strong, span, b, dt, dd) { color: #000; text-shadow: none }
 .tv:has(> .invite) .roster .elf-info { align-content: start }
 /* Oskärpa gör plattan till referens för tärningen: i egna kortet räcker den genomskinliga ytan. */
 main:not(.tv) .own .elf-info :is(strong, .nisse-line) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-block: 0 }
-/* Spelarraden behåller sina mått, så att den står stilla mellan lobbyn och spelet: bara glaset läggs till. */
-.tv:has(> .invite) .player-bar li { background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: .7rem; color: #000; text-shadow: none }
 @media (max-height: 700px) { main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p) { padding-block: 0 } }
 /* Pricken och namnet på samma rad, även när namnet är långt. Till vänster finns plats för tärningen. */
 .own .elf-info strong { display: flex; justify-content: center; align-items: center; padding-inline: 3.4rem .2rem }

@@ -15,7 +15,9 @@ main:not(.tv, :has(.wyr-mobile)) {
   & section { gap: .75rem; padding: clamp(.4rem, 1.5dvh, 1rem) }
   & form, & .game-card { gap: .4rem }
   & .game-card { padding: clamp(.5rem, 3dvh, 2rem) .5rem }
-  & .game-card h2 { font-size: 2rem }
+  & .game-card h1 { font-size: clamp(2rem, 8dvh, 3rem) }
+  & .greeting { margin-top: .4rem; padding: .3rem .6rem; font-size: .875rem }
+  & .home-tools button { width: 48px }
   & button { min-height: 48px; padding: .3rem .6rem }
   & .own { padding: .35rem }
   & .own .elf { flex-wrap: nowrap; gap: .3rem }
@@ -29,8 +31,8 @@ main:not(.tv, :has(.wyr-mobile)) {
   & .panel > h2 { font-size: 1rem }
 }
 @media (max-height: 700px) {
-  main:not(.tv):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
-  main:not(.tv):has(.own) header p { margin: 0; font-size: .875rem }
+  main:not(.tv, :has(.wyr-mobile)):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
+  main:not(.tv, :has(.wyr-mobile)):has(.own) header p { margin: 0; font-size: .875rem }
   main:not(.tv) .own .elf-portrait.full { width: 3rem }
   main:not(.tv) .own .name-field { margin: .1rem 0 }
   main:not(.tv) .own .name-field input { padding-block: .15rem }
@@ -47,7 +49,7 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .own { padding: .25rem }
   & .own .elf-portrait.face { width: 3rem }
   & .game { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .4rem }
-  & .game > :not(button) { width: 100%; min-width: 0 }
+  & .game > :not(button, .game-tools) { width: 100%; min-width: 0 }
   & .gather { padding: .4rem; gap: .4rem }
   & .gather h2 { font-size: 1.4rem }
 }
@@ -99,3 +101,12 @@ main:not(.tv):has(.gissning-val) {
     & .misstankar-bild svg { display: block; width: 100%; height: 1.6rem }
   }
 }
+
+/* Symbolknappar (#289): det som rör hela spelet ligger uppe till höger, det som rör momentet är litet. */
+.icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+main:not(.tv) :is(.game-tools, .read-aloud) button {
+  display: grid; place-items: center; width: 40px; min-height: 40px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: inherit;
+}
+main:not(.tv) :is(.game-tools, .read-aloud) button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+main:not(.tv) .game-tools { position: fixed; top: 2px; right: 2px; z-index: 4; display: flex; width: max-content }

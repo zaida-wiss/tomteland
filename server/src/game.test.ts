@@ -64,7 +64,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   await lobbyStart
   const intro = view(phones[1], game => game.phase === 'intro')
   tv.emit('start')
-  expect(await intro).toEqual({ phase: 'intro', paused: false, players: 3, present: 3, done: 0, starters: 0, needed: 2,
+  expect(await intro).toEqual({ phase: 'intro', tone: 'family', paused: false, players: 3, present: 3, done: 0, starters: 0, needed: 2,
     names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
     me: { done: false, started: false, left: false } })
   const late = connect()
@@ -93,7 +93,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const resumedView = view(returning)
   returning.emit('join', id)
   expect(await resumedView).toMatchObject({ phase: 'intro', done: 0, present: 1, me: { done: false } })
-  const round = view(tvAgain, game => game.phase === 'round-1')
+  const round = view(tvAgain, game => game.phase === 'round-2')
   const wyr = view(tvAgain, game => !!game.wyr)
   returning.emit('done')
   returning.emit('next')
@@ -113,7 +113,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   other.emit('join', id)
   await view(other)
   other.emit('resume')
-  expect(await playing).toMatchObject({ phase: 'round-1', starters: 0 })
+  expect(await playing).toMatchObject({ phase: 'round-2', starters: 0 })
 })
 
 it('en spelare som lämnar räknas inte längre och kan inte agera', async () => {
@@ -132,7 +132,7 @@ it('en spelare som lämnar räknas inte längre och kan inte agera', async () =>
   phones[2].emit('done')
   await ignored
   for (const phone of phones.slice(0, 2)) phone.emit('done')
-  const round = view(tv, game => game.phase === 'round-1')
+  const round = view(tv, game => game.phase === 'round-2')
   const wyr = view(tv, game => !!game.wyr)
   await view(tv, game => game.done === 2)
   phones[0].emit('next')
@@ -159,9 +159,11 @@ async function charade(tokens: string[], now = Date.now) {
   phones[0].emit('next')
   await wyr
   tv.emit('host', 'skip')
+  // Förbi de tre minuterna före minispelet (#322).
+  tv.emit('host', 'skip')
   await waiting
   const first = [tv, ...phones].map(client => view(client, game => !!game.minigame))
-  for (const phone of phones) phone.emit('ready', 'round-1')
+  for (const phone of phones) phone.emit('ready', 'round-2')
   return { tv, phones, id, first: await Promise.all(first) }
 }
 
@@ -172,7 +174,7 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   expect(first[1].minigame?.prompt).toBeTruthy()
   expect(first[2].minigame).not.toHaveProperty('prompt')
   const picked = [tv, ...phones].map(client => view(client, game => game.minigame?.pick === 2))
-  phones[0].emit('award', 'round-1', 2)
+  phones[0].emit('award', 'round-2', 2)
   await Promise.all(picked)
   const outcome = [tv, ...phones].map(client => view(client, game => !!game.minigame?.finished))
   now += 10000
@@ -236,9 +238,11 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   phones[0].emit('next')
   await wyr
   tv.emit('host', 'skip')
+  // Förbi de tre minuterna före minispelet (#322).
+  tv.emit('host', 'skip')
   await waiting
   const one = view(tv)
-  phones[0].emit('ready', 'round-1')
+  phones[0].emit('ready', 'round-2')
   expect((await one).preparation?.missing).toEqual([2])
   const disconnected = view(tv)
   phones[0].close()

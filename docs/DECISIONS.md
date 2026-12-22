@@ -3,6 +3,105 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Köpta fördelar gäller hela spelet (godkänt av ägaren, ärende #341)
+En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och aktiveras när man vill, på valfri plats. Ersätter den öppna frågan om hur länge en fördel gäller. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Ingen auktion efter sista platsen (godkänt av ägaren, ärende #341)
+Efter den sista platsen kommer avslöjandena och 3 minuters detektivläge, sedan finalen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – 3 minuters detektivläge ersätter tiden före minispelet (godkänt av ägaren, ärende #341 och #314)
+Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
+## 2026-12-22 – En auktion på varje plats (godkänt av ägaren, ärende #341)
+Det hålls en auktion på varje plats, vid förflyttningen till nästa: först avslöjandena, sedan auktionen och sedan en stund i detektivläge med samtal och anteckningar. Ersätter den enda auktionen efter första minispelet. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Träramen runt TV:n tas bort (godkänt av ägaren, ärende #400)
+Ramen täckte bakgrundens kanter. Hela bakgrunden syns, och inga hörnlyktor ritas ovanpå den. Rundmärket och de fasta platserna står kvar.
+
+## 2026-12-22 – Ett exemplar av varje sak per auktion (godkänt av ägaren, ärende #341)
+Avslöja uppdrag, Tjuvkika, Friköp och Hacker finns i ett exemplar var per auktion. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Avslöja uppdrag är skilt från Misstänkt (godkänt av ägaren, ärende #341)
+Misstänkt-knappen är en gissning som alla kan göra: kostar 50 och ger 100 vid rätt. Avslöja uppdrag vinns på auktionen: man väljer en spelare, får säkert veta om hen har ett uppdrag, och då misslyckas det. Ersätter att de är samma knapp för fast 50. Se [ordlistan](../GLOSSARY.md) och [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Först dolt bud, sedan öppet, en sak per auktion (godkänt av ägaren, ärende #341)
+Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt bud, sedan blir det öppen budgivning för den som vill fortsätta. TV:n visar budkrigen live, parallellt. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Ersätter att hela auktionen är öppen från start. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Öppen auktion (godkänt av ägaren, ärende #341)
+Nisseauktionen är öppen: alla ser högsta budet, och ett nytt bud måste vara högre, så lika bud kan inte uppstå. Ersätter den slutna auktionen från 20 december, där alla bjöd samtidigt. Vinnaren betalar fortfarande sitt eget bud. Det är sålt när ingen har höjt på 10 sekunder, med synlig nedräkning på TV:n som startar om vid varje nytt bud. Lägsta höjning är 1 tomtepeng. Man höjer med ”+1” och ”+10” eller skriver in summan själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – TV:ns bakgrund och spelbräde (godkänt av ägaren, ärende #378)
+Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ovanpå himlen som ett frostat glasband från kant till kant, fyller ovanför bilden när skärmen är högre, och är detsamma genom hela spelet. Ersätter att spelarpanelen var genomskinlig, med ljusa plattor i lobbyn. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
+
+## 2026-12-22 – Hela nissen och en i taget på mobilen (godkänt av ägaren, ärende #379, inte byggt, och #380, byggt)
+Egen nisse är minst halva skärmens höjd. I Would you rather visas hela nissen, 2/3 av gissningsrutan. Först placerar man sig själv och får bara den instruktionen; sedan kommer den andra nissen och dess text.
+
+## 2026-12-22 – Tomtegröten utgår (godkänt av ägaren, ärende #341)
+Sabotaget tomtegröt finns inte i spelet. Därmed finns inget sabotage mot minispel kvar. Ersätter de äldre sabotagebesluten. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Passa vidare heter Friköp, 200 % utgår (godkänt av ägaren, ärende #341)
+Fördelen att passa vidare heter Friköp. Den säljs på bud och används när man blir utpekad. Hacker finns kvar bredvid. Ersätter namnet passa vidare och att den utpekade kan köpa sig fri för 200 %. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Ledtråden på auktionen heter Tjuvkika (godkänt av ägaren, ärende #341)
+Tjuvkika säljs på bud: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. Att ringa en nisse kostar fortfarande fast 50. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Hacker säljs på bud (godkänt av ägaren, ärende #362)
+Man bjuder på Hacker. Ersätter det fasta priset 100. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Passa vidare säljs på bud (godkänt av ägaren, ärende #341)
+Man bjuder på passa vidare, den har inget fast pris. Ersätter att ledtråden är det enda man bjuder på. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Hacker kostar 100, och utfallet av fördelar visas (godkänt av ägaren, ärende #341 och #362)
+Hacker kostar fast 100. Man får alltid veta om den som aktiverade en fördel fick ut något av det: både glädje och skadeglädje är bra. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Lovable-repot ändras aldrig (godkänt av ägaren, ärende #372)
+AI-modeller hämtar från Lovable-repot men ändrar aldrig i det. Ersätter att Lovable-filerna uppdateras när ägaren ber om det ([#309](https://github.com/zaida-wiss/tomteland/issues/309)). Se [arbetssättet](../AGENTS.md#lovable-repot-är-bara-för-läsning).
+
+## 2026-12-22 – Alla fördelar kan sparas (godkänt av ägaren, ärende #341)
+Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Sett och saknas blir ärenden (godkänt av ägaren, ärende #282)
+Varje punkt får ett ärende eller stryks med skäl. Det som kräver ägarens beslut blir ett grillärende som blockerar berörda byggen. Agenten hjälper ägaren att prioritera. Se [ärendehanteringen](agents/issue-tracker.md#sett-och-saknas).
+
+## 2026-12-22 – Man väljer vems senaste ledtråd man vill ha (godkänt av ägaren, ärende #341)
+Gäller ledtråden som man bjuder på på Nisseauktionen: man får den valda spelarens nyaste ledtråd som man inte redan har själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Fördelen Hacker (ägaren, ärende #362)
+Du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Peka ut finns kvar, bara för nöje (godkänt av ägaren, ärende #341)
+Peka ut säljs på Nisseauktionen för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har den fördelen. Ersätter att Peka ut utgår. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Passa vidare säljs på auktionen (godkänt av ägaren, ärende #341)
+Fördelen att passa vidare finns kvar och säljs på Nisseauktionen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Frånkopplad i finalen väntas in (godkänt av ägaren, ärende #125)
+En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen är tillbaka eller TV:n trycker hoppa över. Undantag från att frånkopplade aldrig stoppar de andra. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md).
+
+## 2026-12-22 – Målbild för startsidan (godkänt av ägaren, ärende #354)
+[Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder). Förtydligat samma dag: det byggs i spelappen, på både TV och mobil, och gäller text och knappar, inte grafiken. Fältet för spelnummer finns kvar så att man kan ansluta.
+
+## 2026-12-22 – Avslöja uppdrag är Misstänkt-knappen (godkänt av ägaren, ärende #341)
+Det är samma knapp. Man köper den på Nisseauktionen för det fasta priset 50; ledtråden är det man bjuder på. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
+## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
+## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
+Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Peka ut ersätts av Avslöja uppdrag. Peka ut, Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Sen i spelet är ingen blockering (godkänt av ägaren, ärende #13)
+Finalen, första gissningen och detektivboken är klara i hur de ska vara. De väntar inte på annat bara för att de kommer sist. Se [projekttavlan](PROJECT_BOARD.md#beroenden-och-ordning).
+
+## 2026-12-22 – Väntetiden pausas när TV:n tappar anslutningen (godkänt av ägaren, ärende #338)
+Tappar TV:n anslutningen under de tre minuterna före eller efter minispelet, till exempel när batteriet tar slut, pausas spelet så att tiden fryser. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Grilla vid oklarhet (godkänt av ägaren, ärende #279)
+Känns något oklart före implementationen rekommenderas grillning. Se [flödet](agents/skills.md#flöde).
+
+## 2026-12-22 – Samma flöde för alla AI-modeller (godkänt av ägaren, ärende #279)
+Alla AI-modeller följer [flödet med Matt Pococks skills](agents/skills.md). Vid namnkrock med andra skills gäller Matt Pococks.
+
 ## 2026-12-22 – Start med 0 tomtepengar (godkänt av ägaren)
 Man börjar spelet med 0 tomtepengar. Se [mobilspecen](specs/MOBIL_SPEC.md).
 
@@ -98,10 +197,7 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 |---|---|
 | 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
-| Spelarens bild stannar på telefonen | Bilden skickas till [servern](../server/src/server.ts) och visas för andra. |
-| Gissningar är gratis | [Motorn](../server/src/engine.ts) tar 20 tomtepengar (`GUESS_FEE`). |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
-| Tio minispel, gissning efter det sjätte | [Motorn](../server/src/engine.ts) har fem rundor och öppnar gissning efter tre. |
 
 ## Senaste godkännanden
 
@@ -159,7 +255,7 @@ Spelet ska ha olika upplägg för olika antal spelare, räknat i procent, med fl
 Det centrala ligger högst och kort, detaljer längre ner. Varje minispel har en egen fil.
 
 ## 2026-12-22 – Lovable-filerna i Lovable-repot (godkänt av ägaren)
-Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut. Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
+Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. Uppdatering på begäran är ersatt: repot ändras aldrig (se ovan). Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
 
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 
@@ -203,6 +299,42 @@ Tomten ritas bara som konturer i en mörkare gul ton. Står i [designsystemet](d
 Tomten ritas bara som konturer i mörkare grå. Ersätter guldmyntet samma dag: guld är färgen för det som kräver uppmärksamhet.
 
 ## 2026-12-22 – Extra gissningar rättas samtidigt, flest tomtepengar vinner (godkänt av ägaren, ärende #312)
+
+## 2026-12-22 – Högst en köpt gissning per spelare och extra minispel (godkänt av ägaren, ärende #312)
+Ingen gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
+
+## 2026-12-22 – Målbild för finalen (godkänt av ägaren, ärende #328)
+[Bilden](design/referens/final-tv-och-mobil.png) visar målet för finalens design på TV och mobil. Se [referenserna](design/referens/README.md).
+
+## 2026-12-22 – Slutgissningen görs i detektivboken (godkänt av ägaren, ärende #330)
+Boken nås via en diskret ikon uppe till vänster på mobilen och samlar hemliga anteckningar, ledtrådar, relationskartan och misstankegraderna. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
+## 2026-12-22 – Målbild för detektivboken på mobilen (godkänt av ägaren, ärende #330)
+Boken ersätter den egna Gissa-vyn. [Bilderna](design/referens/README.md) gäller designmässigt, inte innehållsmässigt.
+
+## 2026-12-22 – Målbild för första gissningen (godkänt av ägaren, ärende #328)
+[Bilden](design/referens/forsta-gissningen-tv-och-mobil.png) visar målet för utseendet på TV och mobil.
+
+## 2026-12-22 – Misstankeskalan förblir 0–5 (godkänt av ägaren, ärende #330)
+Bekräftar regeln i [speldetaljer](specs/SPELDETALJER_SPEC.md): 0–5 med start 3.
+
+## 2026-12-22 – Hela spelet är barnvänligt (godkänt av ägaren, ärende #344)
+Spelet startar alltid med den barnvänliga tonen. Ersätter beslutet 2026-12-19 om traditionell ton. Står i [spelreglerna](../GAME_SPEC.md).
+
+## 2026-12-22 – Berättarens text på TV och mobil (godkänt av ägaren, ärende #346)
+Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått ifrån inte missar något. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-22 – Berättarens text sparas i detektivboken (godkänt av ägaren, ärende #346)
+Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
+## 2026-12-22 – Ingen inställningsknapp än (godkänt av ägaren, ärende #376)
+Startsidan får ingen inställningsknapp förrän det finns något att ställa in. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-22 – Avsluta finns kvar i TV:ns väntrum (godkänt av ägaren, ärende #376)
+Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsidan före rummet har ingen sådan knapp. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-22 – Bekräftelsen vid Avsluta säger vad som raderas (godkänt av ägaren, ärende #391)
+”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
 
 ## Historik
 

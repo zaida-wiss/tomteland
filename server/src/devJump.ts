@@ -1,5 +1,5 @@
 // Utvecklingsläget: flytta spelet direkt till ett ställe (#245). Aldrig påslaget i drift.
-import { newGame, play, GUESS_FEE, type Command, type Game } from './engine.js'
+import { newGame, play, type Command, type Game } from './engine.js'
 
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'guess', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
@@ -13,7 +13,9 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   const prepare = () => { for (const player of players) run({ type: 'ready', phase: game.phase, player }) }
   const skip = () => run({ type: 'host', action: 'skip' })
   const nextRound = () => {
+    skip()
     prepare()
+    skip()
     skip()
     for (const player of players) run({ type: 'done', player })
     run({ type: 'next', player: players[0] })
@@ -26,6 +28,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
+  // Förbi de tre minuterna före minispelet.
+  skip()
   if (place === 'charades-start') return game
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
@@ -33,10 +37,11 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     return game
   }
   if (place === 'guess') {
-    while (game.phase !== 'round-4') nextRound()
+    while (game.phase !== 'round-7') nextRound()
+    skip()
     prepare()
     skip()
-    return { ...game, coins: Object.fromEntries(players.map(player => [player, Math.max(GUESS_FEE, game.coins?.[player] ?? 0)])) }
+    return game
   }
   while (game.phase !== 'final') nextRound()
   return game

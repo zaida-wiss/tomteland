@@ -73,9 +73,11 @@ describe('Would you rather i spelmotorn', () => {
       for (const player of online) game = play(game, { type: 'wyrnext', player }, context)!
     }
     const tv = view(game, undefined)
-    expect(tv.phase).toBe('round-1')
+    expect(tv.phase).toBe('round-2')
     expect(tv.wyr).toBeUndefined()
-    expect(tv.preparation).toBeDefined()
+    // Redo-steget kommer efter de tre minuterna före minispelet (#322).
+    expect(tv.wait).toMatchObject({ after: false })
+    expect(view(play(game, { type: 'host', action: 'skip' }, context)!, undefined).preparation).toBeDefined()
   })
 
   it('sparar spelarnas poäng per drag när frågorna är klara, och visar dem aldrig i vyn', () => {
@@ -90,7 +92,7 @@ describe('Would you rather i spelmotorn', () => {
 
   it('TV:n kan hoppa över hela Would you rather', () => {
     const game = play(toWyr(), { type: 'host', action: 'skip' }, context)!
-    expect(view(game, undefined).phase).toBe('round-1')
+    expect(view(game, undefined).phase).toBe('round-2')
   })
 
   it('alven som pratat klart startar inte om Would you rather, och paus stoppar svar', () => {

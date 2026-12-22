@@ -129,7 +129,7 @@ it('spelnummer och länk leder till samma rum, även vid återanslutning efter s
   expect(await both).toMatchObject({ players: 2 })
   const started = next(tv, 'game')
   tv.emit('start')
-  expect(await started).toMatchObject({ phase: 'intro' })
+  expect(await started).toMatchObject({ phase: 'intro', tone: 'family' })
   const stranger = client()
   stranger.auth = { token: 'c'.repeat(36) }
   stranger.emit('joinCode', number)

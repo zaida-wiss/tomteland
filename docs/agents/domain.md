@@ -1,6 +1,6 @@
 # Domändokument
 
-Så här läser skills (`grill-with-docs`, `domain-modeling`, `improve-codebase-architecture`, `diagnose`, `tdd` med flera) projektets domändokumentation. Tomteland har ett sammanhang (single-context).
+Så här läser skills (`grill-with-docs`, `domain-modeling`, `improve-codebase-architecture`, `diagnosing-bugs`, `tdd` med flera) projektets domändokumentation. Tomteland har ett sammanhang (single-context).
 
 ## Läs före utforskning
 - **`GLOSSARY.md`** i roten: domänordlistan. Använd termerna exakt som de är definierade.

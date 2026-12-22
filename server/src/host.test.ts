@@ -9,6 +9,8 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Förbi de tre minuterna före minispelet (#322).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -45,7 +47,10 @@ it('TV:n kan hoppa över pågående minispel utan vinnare och utan belöning', (
   expect(skipped.minigame).toMatchObject({ finished: true })
   expect(skipped.minigame).not.toHaveProperty('winner')
   expect(skipped.coins ?? {}).toEqual({})
-  expect(play(skipped, { type: 'host', action: 'skip' }, context)).toBeUndefined()
+  // Nästa tryck avslutar de tre minuterna efter minispelet (#322), därefter finns inget att hoppa över.
+  const closed = play(skipped, { type: 'host', action: 'skip' }, context)!
+  expect(view(closed).wait).toBeUndefined()
+  expect(play(closed, { type: 'host', action: 'skip' }, context)).toBeUndefined()
   expect(play(newGame(), { type: 'host', action: 'skip' }, context)).toBeUndefined()
 })
 
@@ -72,8 +77,9 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   expect(view(wyr).phase).toBe('intro')
   expect(view(wyr).wyr).toBeDefined()
   const next = play(wyr, { type: 'host', action: 'skip' }, context)!
-  expect(view(next).phase).toBe('round-1')
-  expect(view(next, 'a').preparation).toBeDefined()
+  expect(view(next).phase).toBe('round-2')
+  // Redo-steget kommer efter de tre minuterna, som TV:n också kan hoppa över (#322).
+  expect(view(play(next, { type: 'host', action: 'skip' }, context)!, 'a').preparation).toBeDefined()
   // Gäller bara i introt, och inte när spelet är pausat.
   expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
   expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()

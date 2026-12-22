@@ -21,6 +21,8 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   // Under Would you rather finns inget förinspelat klipp.
   expect(narration(game)).toBeUndefined()
   game = play(game, { type: 'host', action: 'skip' }, context())!
+  // Förbi de tre minuterna före minispelet (#322).
+  game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toBe('berattare-minispel')
   for (const player of ['a', 'b']) game = play(game, { type: 'ready', phase: game.phase, player }, context())!
   expect(narration(game, 1500)).toBe('berattare-charad')
@@ -30,7 +32,9 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   const choosing = view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration
   expect(choosing).toBe('berattare-charad-val')
   const finished = { ...game, minigame: { ...round, finished: true } }
-  expect(narration(finished, 1500)).toBeUndefined()
+  // Minispel 2 är det första efter larmet (Would you rather är minispel 1).
+  expect(narration(finished, 1500)).toBe('berattare-larm')
+  expect(narration({ ...finished, phase: 'round-3' }, 1500)).toBeUndefined()
 })
 
 it('manuset har ett klipp för varje id, i berättarens ton, och räknar aldrig upp poäng eller pengar', () => {

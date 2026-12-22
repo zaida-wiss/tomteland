@@ -1,5 +1,6 @@
 export type Tone = 'family' | 'traditional' | 'playful'
-export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
+/** `round-N` är minispel N. Minispel 1 är Would you rather, som spelas i fasen `intro`. */
+export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
 
 export interface MinigameView {
   actor: number
@@ -35,6 +36,8 @@ export interface GameView {
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
+  wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
@@ -45,11 +48,16 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
-  /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
+  /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
-    cost: number, canGuess: boolean, attemptsLeft: number
+    canGuess: boolean, attemptsLeft: number
     /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
     options: { culprit: number[], item: string[], place: string[], motive: string[] }
+  }
+  /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
+  final?: {
+    closed: boolean, sealed: number[], waiting: number[]
+    me?: { attemptsLeft: number, sealed: boolean, options?: NonNullable<GameView['guess']>['options'] }
   }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
   guessResults?: { seat: number, correct: number }[]
@@ -73,6 +81,7 @@ export interface ElfProfile {
   /** Spelarens riktiga namn. Tas bort när spelet är slut. */
   playerName?: string
   face?: 'smile'
+  /** Egen bild. Läggs bara till på spelarens egen telefon och skickas aldrig. */
   photo?: string
   status: 'online' | 'offline' | 'left'
   coins: number
@@ -80,7 +89,7 @@ export interface ElfProfile {
 
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
-  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
   lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -100,10 +109,11 @@ export interface ClientEvents {
   vote: (phase: Phase, agree: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
   guess: (seat: number, item: string, place: string, motive: string) => void
+  /** Finalens förseglade slutgissning: 0–2 gissningar. */
+  seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
-  photo: (value: string | null) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
   create: () => void
