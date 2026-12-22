@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Hacker säljs på bud (godkänt av ägaren, ärende #362)
+Man bjuder på Hacker. Ersätter det fasta priset 100. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Passa vidare säljs på bud (godkänt av ägaren, ärende #341)
 Man bjuder på passa vidare, den har inget fast pris. Ersätter att ledtråden är det enda man bjuder på. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
