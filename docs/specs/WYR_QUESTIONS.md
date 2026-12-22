@@ -1,6 +1,6 @@
 # Would you rather: frågebanken (40 frågor)
 
-**Status: beslutad av ägaren 2026-12-20**: 40 frågor, åtta grupper × fem varianter (A–E), fem svar per fråga, en variant per grupp dras per spel. **Big Five-kopplingen är inte validerad:** frågorna är egna, inte hämtade ur ett prövat test, och ett tvingat val av ett svar av fem ger relativa poäng. Det är en rolig spelprofil, inte en personlighetsmätning. Se `docs/specs/WYR_SPEC.md` för hur frågorna används och vad som är öppet. Bilder är inte valda (ärende #159); eventuella symbolförslag nedan är platshållare.
+**Status: beslutad av ägaren 2026-12-20**: 40 frågor, åtta grupper × fem varianter (A–E), fem svar per fråga, en variant per grupp dras per spel. **Big Five-kopplingen är inte validerad:** frågorna är egna, inte hämtade ur ett prövat test, och ett tvingat val av ett svar av fem ger relativa poäng. Det är en rolig spelprofil, inte en personlighetsmätning. Se `docs/specs/minispel/would-you-rather.md` för hur frågorna används och vad som är öppet. Bilder är inte valda (ärende #159); eventuella symbolförslag nedan är platshållare.
 
 Utdraget är ur frågeförslaget `docs/specs/WYR_QUESTION_BANK_DRAFT.md` (bakgrund, forskningsnoter, granskning).
 

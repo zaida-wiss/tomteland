@@ -4,9 +4,18 @@ Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en 
 
 ## Läs först
 
-- [Spelregler](GAME_SPEC.md), [ordlista](GLOSSARY.md), [beslut](docs/DECISIONS.md) och [berörda specifikationer](docs/specs/). Senaste uttryckliga godkännande gäller. Skilj förslag från beslut.
+- [Spelregler](GAME_SPEC.md), [ordlista](GLOSSARY.md), [beslut](docs/DECISIONS.md) och [berörda specifikationer](docs/specs/). Börja i spelreglernas tabell ”Var står vad” och läs bara den gren uppgiften gäller. Senaste uttryckliga godkännande gäller. Skilj förslag från beslut.
+- Dokumentationen är ett träd: det alla behöver ligger högst och kort, detaljer längre ner. Skriv varje regel på ett ställe och länka dit. Varje minispel har en egen fil i `docs/specs/minispel/`.
 - Följ [Matt Pococks arbetsflöde](docs/agents/skills.md) och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
 - För nya funktioner, grilla först. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
+
+## Spara det ägaren säger
+
+Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan sessionen går vidare:
+
+- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter.
+- Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
+- Säg till ägaren vad som sparades och var.
 
 ## Lovable-filerna
 

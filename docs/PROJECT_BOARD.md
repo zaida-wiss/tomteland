@@ -71,4 +71,4 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 
 ## Would you rather
 
-Läs [spelreglerna #154](specs/WYR_SPEC.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.
+Läs [spelreglerna #154](specs/minispel/would-you-rather.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.

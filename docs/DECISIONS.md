@@ -7,7 +7,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 - [Spelregler](../GAME_SPEC.md) och [ordlista](../GLOSSARY.md)
 - [Mysteriet](specs/MYSTERY_CREATOR_SPEC.md) och [validering](specs/MYSTERY_VALIDATOR_SPEC.md)
-- [Minispel](specs/MINIGAMES_SPEC.md) och [Would you rather](specs/WYR_SPEC.md)
+- [Minispel](specs/minispel/README.md) och [spelarantal](specs/SPELARANTAL_SPEC.md)
 - [Design](design/DESIGN_SYSTEM.md), [teknik](../TECH_SPEC.md) och [arbetsflöde](../AGENTS.md)
 
 ## Kända skillnader i version 758c40e
@@ -16,11 +16,21 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 |---|---|
 | 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
+| Spelarens bild stannar på telefonen | Bilden skickas till [servern](../server/src/server.ts) och visas för andra. |
 | Gissningar är gratis | [Motorn](../server/src/engine.ts) tar 20 tomtepengar (`GUESS_FEE`). |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
 | Tio minispel, gissning efter det sjätte | [Motorn](../server/src/engine.ts) har fem rundor och öppnar gissning efter tre. |
 
 ## Senaste godkännanden
+
+## 2026-12-22 – Spelarens bild stannar på telefonen (godkänt av ägaren)
+Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Ersätter tolkningen 2026-12-19 om att bilden får gå via servern.
+
+## 2026-12-22 – 2–30 spelare överallt, upplägg efter antal (godkänt av ägaren)
+Spelet ska ha olika upplägg för olika antal spelare, räknat i procent, med fler grupper när spelarna är fler. Se [spelarantal](specs/SPELARANTAL_SPEC.md). Gränserna är öppna.
+
+## 2026-12-22 – Lätta md-filer i ett träd (godkänt av ägaren)
+Det centrala ligger högst och kort, detaljer längre ner. Varje minispel har en egen fil.
 
 ## 2026-12-22 – Lovable-filerna på egen gren (godkänt av ägaren)
 Lovable-filerna finns bara på grenen `lovable` och mergas aldrig till `stage`. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut.
