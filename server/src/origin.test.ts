@@ -43,3 +43,21 @@ it('Render-dev släpper bara in dev även om FRONTEND_ORIGIN pekar på produktio
     await io.close()
   }
 })
+
+// #358: två arbetskataloger kör e2e på egna portar. Den egna webbporten ska godtas, andra okända portar inte.
+it('Lokal utvecklingsserver godtar den webbport som e2e-testerna använder', async () => {
+  vi.stubEnv('TEST_WEB_PORT', '4999')
+  const { http, io } = createServer()
+  try {
+    http.listen(0, '127.0.0.1')
+    await once(http, 'listening')
+    const url = 'http://127.0.0.1:' + (http.address() as AddressInfo).port + '/socket.io/?EIO=4&transport=polling'
+    const allowed = await fetch(url, { headers: { origin: 'http://127.0.0.1:4999' } })
+    expect(allowed.headers.get('access-control-allow-origin')).toBe('http://127.0.0.1:4999')
+    const denied = await fetch(url, { headers: { origin: 'http://127.0.0.1:4998' } })
+    expect(denied.headers.has('access-control-allow-origin')).toBe(false)
+  } finally {
+    vi.unstubAllEnvs()
+    await io.close()
+  }
+})

@@ -25,8 +25,9 @@ import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
 import { devBridge } from './devBridge'
 
-const endpoint = import.meta.env.VITE_SOCKET_URL ||
-  (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
+const localWeb = `http://127.0.0.1:${import.meta.env.VITE_TEST_WEB_PORT ?? '4173'}`
+const localApi = `http://127.0.0.1:${import.meta.env.VITE_TEST_API_PORT ?? '3000'}`
+const endpoint = import.meta.env.VITE_SOCKET_URL || (location.origin === localWeb ? localApi : undefined)
 const hostId = new URLSearchParams(location.search).get('tv')
 const tv = location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId)
 const home = location.pathname === '/' && !tv

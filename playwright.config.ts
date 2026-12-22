@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test'
+import { API_PORT, WEB_PORT } from './e2e/ports.js'
 
 const live = process.env.TEST_DEV === '1'
-const baseURL = live ? 'https://tomteland-dev.vercel.app' : 'http://127.0.0.1:4173'
+const baseURL = live ? 'https://tomteland-dev.vercel.app' : `http://127.0.0.1:${WEB_PORT}`
 export default defineConfig({
   testDir: './e2e',
   expect: { timeout: live ? 30000 : 5000 },
@@ -11,7 +12,11 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROMIUM_PATH }
   },
   webServer: live ? undefined : [
-    { command: 'npm start', url: 'http://127.0.0.1:3000/health' },
-    { command: 'npx vite preview web --host 127.0.0.1 --strictPort', url: baseURL }
+    {
+      command: 'npm start',
+      url: `http://127.0.0.1:${API_PORT}/health`,
+      env: { PORT: String(API_PORT), TEST_WEB_PORT: String(WEB_PORT) }
+    },
+    { command: `npx vite preview web --host 127.0.0.1 --strictPort --port ${WEB_PORT}`, url: baseURL }
   ]
 })

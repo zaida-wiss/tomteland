@@ -38,8 +38,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
   function allowed(origin: string | undefined) {
     if (!origin || origin === frontend) return true
+    const webPorts = ['4173', '5173', process.env.TEST_WEB_PORT].filter(Boolean)
     return !process.env.RENDER && process.env.NODE_ENV !== 'production' &&
-      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(4173|5173)$/.test(origin)
+      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(\d+)$/.test(origin) &&
+      webPorts.includes(origin.slice(origin.lastIndexOf(':') + 1))
   }
   const io = new Server<ClientEvents, ServerEvents>(http, {
     cors: { origin: (origin, done) => done(null, allowed(origin)) },

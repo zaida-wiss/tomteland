@@ -19,7 +19,7 @@ export default defineConfig({
   }],
   server: {
     proxy: {
-      '/socket.io': { target: 'http://127.0.0.1:3000', ws: true }
+      '/socket.io': { target: `http://127.0.0.1:${process.env.TEST_API_PORT ?? 3000}`, ws: true }
     }
   }
 })
