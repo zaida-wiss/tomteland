@@ -22,7 +22,7 @@ Arbetet:
 9. Spara varje önskemål och beslut innan sessionen går vidare. [Så här](#spara-det-ägaren-säger)
 10. Skriv testet före koden. Försvaga eller hoppa aldrig över ett test. [Så här](#implementera-och-granska)
 11. Lägg inga nycklar, privata uppgifter eller lösningar i det offentliga repot.
-12. Varje ny gren utgår från `stage`, inte från standardgrenen `dev`. [Leverera](#leverera)
+12. Varje ny gren utgår från `stage`, inte från standardgrenen `dev`, och raderas så fort den är mergad. [Leverera](#leverera)
 13. Avsluta varje uppgift så här: bekräfta först om ärendet är klart eller inte. Säg sedan vad som begärdes, vad som gjordes, vad som saknas och vilka beslut som behövs.
 
 ## Läs först
@@ -88,4 +88,14 @@ Flera sessioner kan arbeta samtidigt. Därför:
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
-- Kontrollera efter merge till `stage` eller `dev` att arbetsgrenen raderats lokalt och på GitHub. Radera kvarvarande mergade arbetsgrenar eller rapportera hinder. Skydda alltid `main`, `dev`, `stage` och `lovable`.
+
+### Radera grenen efter merge
+
+Så fort mergen till `stage` (eller `dev`) har gått igenom raderar sessionen sin arbetsgren, före allt annat och utan att fråga. Samma steg för alla AI-modeller och verktyg:
+
+1. Bekräfta mergen: `gh pr view <nr> --json state` visar `MERGED`.
+2. GitHub: `git ls-remote --heads origin <gren>`. Arbetsflödet raderar oftast grenen själv; finns den kvar, kör `git push origin --delete <gren>`.
+3. Lokalt: `git worktree remove <katalog>` om du har en egen, sedan `git fetch --prune origin` och `git branch -d <gren>`. Vägrar `-d` men `git branch -r --contains <gren>` visar `origin/stage` eller `origin/dev`, kör `git branch -D <gren>`.
+4. Går något inte: skriv i slutrapporten vilken gren som finns kvar och varför.
+
+Radera aldrig `main`, `dev`, `stage` eller `lovable`, och aldrig en annan sessions gren.
