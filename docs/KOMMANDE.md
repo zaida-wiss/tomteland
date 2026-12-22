@@ -30,4 +30,6 @@
 - Tagg för test på riktig enhet – [#278](https://github.com/zaida-wiss/tomteland/issues/278)
 - Arbetsflöde från AI Hero, och lära sig mer om AI – [#279](https://github.com/zaida-wiss/tomteland/issues/279)
 - Fallerad CI rättas av sessionen som äger PR:en – [#296](https://github.com/zaida-wiss/tomteland/issues/296)
+- Uppdatera backlog och blockers mot specen – [#299](https://github.com/zaida-wiss/tomteland/issues/299)
+- Tio minispel och gratis gissningar i koden – [#298](https://github.com/zaida-wiss/tomteland/issues/298)
 - Tavlan: korten flyttas automatiskt – [#280](https://github.com/zaida-wiss/tomteland/issues/280)
