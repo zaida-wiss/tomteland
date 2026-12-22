@@ -1,9 +1,13 @@
 import { useId } from 'react'
 import { holeFor, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, type View } from './elfHole'
 
-// Nissen är en färdig bild med ett hål. Fotot (eller ett enkelt platshållaransikte) ritas under bilden och syns genom hålet.
+// Nissen är en färdig bild med ett hål. Fotot (eller ett illustrerat ansikte) ritas under bilden och syns genom hålet.
 // view 'full' visar hela nissen, 'face' zoomar från axlarna upp till luvspetsen.
 export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, face?: 'smile', photo?: string, view?: View }) {
+  // Fem pannluggar, tre glasögonval och två fräkningsmönster.
+  const index = Number(id.slice(1)) - 1
+  const fringe = index % 5
+  const glasses = Math.floor(index / 5) % 3
   const uid = useId()
   const hole = holeFor(id)
   const box = viewBoxFor(id, view)
@@ -36,6 +40,21 @@ export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, fa
             <path d={face ? `M${cx - rx * .3} ${cy + ry * .36}Q${cx} ${cy + ry * .75} ${cx + rx * .3} ${cy + ry * .36}Z`
               : `M${cx - rx * .25} ${cy + ry * .4}Q${cx} ${cy + ry * .58} ${cx + rx * .25} ${cy + ry * .4}`}
               fill={face ? '#832035' : 'none'} stroke="#6c2c26" strokeWidth={rx * .05} strokeLinecap="round"/>
+            <g data-features="" transform={`translate(${cx} ${cy}) scale(${rx / 100} ${ry / 100})`}>
+              <path fill="#713e27" d={[
+                'M-95 -100H95V-58Q30 -80 -55 -42L-43 -60L-95 -34Z',
+                'M-95 -100H95V-30Q55 -40 0 -76Q-35 -43 -95 -36Z',
+                'M-95 -100H95V-45Q62 -21 38 -54Q0 -17 -31 -52Q-58 -24 -95 -45Z',
+                'M-95 -100H95V-33L45 -56L54 -35Q-5 -81 -95 -49Z',
+                'M-95 -100H95V-60L60 -39L40 -54L20 -37L0 -53L-20 -37L-40 -54L-60 -39L-95 -60Z'
+              ][fringe]}/>
+              {glasses > 0 && <path fill="none" stroke="#432939" strokeWidth="5" d="M-11 -10Q0 -16 11 -10"/>}
+              {[-1, 1].map(side => <path key={side} transform={`scale(${side} 1)`} fill="none" stroke="#432939" strokeWidth="5" strokeLinecap="round"
+                d={glasses === 1 ? 'M11 -10a25 25 0 1 0 50 0a25 25 0 1 0 -50 0M61 -10L90 -18'
+                  : glasses === 2 ? 'M11 -10V-27H64V8H11ZM64 -15L90 -22'
+                  : 'M25 -30Q37 -37 49 -29'}/>)}
+              {index >= 15 && <path stroke="#98452b" strokeWidth="6" strokeLinecap="round" d="M38 24h1M49 32h1M58 21h1M-38 24h-1M-49 32h-1M-58 21h-1"/>}
+            </g>
           </>
         )}
       </g>

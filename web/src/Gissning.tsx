@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import type { GameView } from '@tomteland/shared'
+import { ElfPortrait } from './ElfPortrait'
+import type { ElfProfile, GameView } from '@tomteland/shared'
 import { complete, nisseName, resultText, winnerText, type Val } from './gissning'
 import './gissning.css'
 
 type Props = {
   guess: NonNullable<GameView['guess']>
+  profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
   names?: string[]
   send: (seat: number, item: string, place: string, motive: string) => void
 }
@@ -16,10 +18,11 @@ const FIELDS = [
 ] as const
 
 // Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse som visar kostnaden.
-export function Gissning({ guess, names, send }: Props) {
+export function Gissning({ guess, names, profiles, send }: Props) {
   const [open, setOpen] = useState(false)
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
+  const selected = profiles.find(profile => profile.seat === val.culprit)
   const none = guess.attemptsLeft === 0
   if (none || !guess.canGuess) {
     return (
@@ -36,7 +39,7 @@ export function Gissning({ guess, names, send }: Props) {
       {open && !confirming && (
         <div className="gissning-val">
           <label>
-            <span aria-hidden="true">🕵️</span>
+            <span aria-hidden="true">{selected ? <ElfPortrait {...selected} /> : '🕵️'}</span>
             <select aria-label="Skyldig" value={val.culprit ?? ''} onChange={event => setVal({ ...val, culprit: Number(event.target.value) })}>
               <option value="" disabled>Skyldig</option>
               {guess.options.culprit.map(seat => <option key={seat} value={seat}>{nisseName(seat, names)}</option>)}

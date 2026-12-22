@@ -183,7 +183,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && !playing && !game.preparation && game.guess && (
-            <Gissning guess={game.guess} names={game.names}
+            <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
           {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}

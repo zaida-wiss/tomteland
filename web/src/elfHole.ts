@@ -33,6 +33,8 @@ export const nisseIds = Object.keys(nissar)
 
 // Okänt id (till exempel från en äldre session) ger första nissen.
 function known(id: string) {
+  // N21–N30 har egna ansikten och delar dräkt med N01–N10.
+  if (/^N(2[1-9]|30)$/.test(id)) return nisseIds[Number(id.slice(1)) - 21]
   return nissar[id] ? id : nisseIds[0]
 }
 
