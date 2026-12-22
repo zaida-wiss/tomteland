@@ -35,6 +35,8 @@ export interface GameView {
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
+  wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'

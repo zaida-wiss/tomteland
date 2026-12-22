@@ -177,6 +177,8 @@ video.awake {
 }
 .gather p[aria-live] { font-weight: bold; color: #fff7db }
 .gather button { min-width: 10rem }
+.wait [role="timer"] { color: #ffd36b; font-weight: bold; font-size: 2rem; font-variant-numeric: tabular-nums }
+.tv .wait [role="timer"] { font-size: 4rem }
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
 .story h3 { margin: 0 0 .45rem; color: #ffd98a; font: 400 1.5rem var(--script) }
 .story p:first-of-type { margin-bottom: .6rem }

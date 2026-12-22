@@ -9,6 +9,8 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Förbi de tre minuterna före minispelet (#322).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -204,12 +206,16 @@ it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () =
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
+      // Förbi de tre minuterna före minispelet (#322).
+      game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt
       expect(prompt).toBeTruthy()
       prompts.add(prompt!)
       game = play(game, { type: 'timeout' }, { ...context, now: 149000 })!
+      // Förbi de tre minuterna efter minispelet.
+      game = play(game, { type: 'host', action: 'skip' }, context)!
     }
   }
   expect(prompts.size).toBe(15)
@@ -222,8 +228,11 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 149000 }
     game = play(game, { type: 'timeout' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
+    // Förbi de tre minuterna efter minispelet, och efter Nästa de tre före.
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
     game = play(game, { type: 'next', player: 'b' }, context)!
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game).minigame?.actor).toBe(turn)
   }

@@ -159,6 +159,8 @@ async function charade(tokens: string[], now = Date.now) {
   phones[0].emit('next')
   await wyr
   tv.emit('host', 'skip')
+  // Förbi de tre minuterna före minispelet (#322).
+  tv.emit('host', 'skip')
   await waiting
   const first = [tv, ...phones].map(client => view(client, game => !!game.minigame))
   for (const phone of phones) phone.emit('ready', 'round-1')
@@ -235,6 +237,8 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   const waiting = view(tv, game => !!game.preparation)
   phones[0].emit('next')
   await wyr
+  tv.emit('host', 'skip')
+  // Förbi de tre minuterna före minispelet (#322).
   tv.emit('host', 'skip')
   await waiting
   const one = view(tv)
