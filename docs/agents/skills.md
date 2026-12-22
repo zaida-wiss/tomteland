@@ -5,7 +5,7 @@ Källa: https://github.com/mattpocock/skills. Läs alltid aktuell `SKILL.md` i k
 ## Installation per agent
 | Agent | Kommando |
 |---|---|
-| Claude Code | `claude plugin install mattpocock-skills@claude-plugins-official` |
+| Claude Code | Påslagen för projektet i [.claude/settings.json](../../.claude/settings.json). Annars `claude plugin install mattpocock-skills@claude-plugins-official` |
 | Codex | `codex plugin marketplace add mattpocock/skills` och `codex plugin add mattpocock-skills@mattpocock` |
 | GitHub Copilot | `copilot plugin marketplace add mattpocock/skills` och `copilot plugin install mattpocock-skills@mattpocock` |
 | Gemini CLI | `gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering` (och `--path skills/productivity`) |
@@ -19,11 +19,13 @@ Saknas skills i miljön: fortsätt ändå enligt flödet nedan genom att läsa `
 - Triage-etiketter: `triage` används inte i Tomteland. Projektets egna statusetiketter (`AGENTS.md`) gäller, plus [`ready-for-agent`](issue-tracker.md#ready-for-agent).
 
 ## Flöde
+Samma för alla AI-modeller. Finns en skill med samma namn från ett annat håll gäller Matt Pococks.
+
 1. Grilla (`grill-me`, eller `grill-with-docs` när ordlista och beslut ska uppdateras). En fråga i taget, med rekommenderat svar.
 2. Dokumentera godkända beslut (`docs/DECISIONS.md`, `GLOSSARY.md`).
 3. Specifikation (`to-spec`), därefter små vertikala ärenden (`to-tickets`) med blockerande beroenden.
 4. Ta ärendet (`upptagen`), implementera med `tdd`, ett beteende i taget.
-5. Felsökning med `diagnose`. Granskning med `code-review` mot både standarder och ursprungligt krav.
+5. Felsökning med `diagnosing-bugs`. Granskning med `code-review` mot både standarder och ursprungligt krav.
 6. PR mot `stage`, merge först när obligatoriska kontroller är gröna.
 
 Bygg inte på antaganden som ägaren inte godkänt.

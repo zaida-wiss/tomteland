@@ -29,7 +29,7 @@ Arbetet:
 
 - [Spelregler](GAME_SPEC.md), [ordlista](GLOSSARY.md), [beslut](docs/DECISIONS.md) och [berörda specifikationer](docs/specs/). Börja i spelreglernas tabell ”Var står vad” och läs bara den gren uppgiften gäller. Senaste uttryckliga godkännande gäller. Skilj förslag från beslut.
 - Dokumentationen är ett träd: det alla behöver ligger högst och kort, detaljer längre ner. Skriv varje regel på ett ställe och länka dit. Varje minispel har en egen fil i `docs/specs/minispel/`.
-- Följ [Matt Pococks arbetsflöde](docs/agents/skills.md) och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
+- Alla AI-modeller kör samma [flöde med Matt Pococks skills](docs/agents/skills.md): grilla → beslut → spec → ärenden → TDD → granskning → PR. Läs det innan du börjar på en uppgift, och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
 - För nya funktioner, grilla först. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
 
 ## Spara det ägaren säger
