@@ -95,6 +95,7 @@ Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksa
 - Knappar som ändå behövs, för den som inte klarar att dra, är diskreta symboler i marginalen.
 - Alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA.
 - All text går alltid att läsa.
+- Startsidan har före spelstart bara ljud och inställningar som småknappar, och ingen titelruta. [Målbild](referens/startsida-tv-mal.png) (#354).
 - Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
 - Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
 - Det som rör hela spelet ligger uppe till höger i marginalen.
