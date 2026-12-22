@@ -1,7 +1,7 @@
 /* Would you rather: frostat glas, symbolrutor och ett fokus per skärm (DESIGN_SYSTEM.md). */
 .wyr { display: grid; gap: .9rem; color: #fff7db; width: 100% }
 .wyr-count { opacity: .75 }
-.wyr-question { margin: 0; font: bold 1.6rem/1.25 Georgia, serif; color: #ffd36b; text-align: center }
+.wyr-question { margin: 0; font: 400 1.6rem/1.25 var(--script); color: #ffd36b; text-align: center }
 .wyr-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem }
 .wyr-option, .wyr-choices button {
   display: grid; gap: .4rem; align-content: start; justify-items: center; text-align: center;

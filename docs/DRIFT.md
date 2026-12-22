@@ -25,7 +25,7 @@ Ett grönt test mot en äldre dev-version verifierar inte PR-koden.
 ### Provspel i dev efter merge till dev
 
 Det finns ingen separat förhandsmiljö. Varje ärende byggs på en egen gren
-och mergas till `stage` när lint, build, enhetstester och e2e är gröna. `stage` mergas till `dev` när en hel funktion är klar.
+och mergas till `stage` när lint, build och enhetstester är gröna. E2e körs till `dev` och `main`. `stage` mergas till `dev` när en hel funktion är klar.
 Vercel-projektet `tomteland-dev` följer grenen `dev` som Production, och
 Render-tjänsten `tomteland-dev` är inställd på **On Commit** för `dev`.
 Render-appen på GitHub behöver åtkomst till just `zaida-wiss/tomteland`.

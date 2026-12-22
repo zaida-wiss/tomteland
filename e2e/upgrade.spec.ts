@@ -8,7 +8,7 @@ test('WebSocket överför TV:ns klocksignal efter uppgradering', async ({ page }
     socket.on('framereceived', ({payload}) => frames.push(String(payload)))
     socket.on('framesent', ({payload}) => frames.push(String(payload)))
   })
-  await page.goto('/')
+  await page.goto('/?klocka')
   await page.getByRole('button', { name: 'Starta spel', exact: true }).click()
   await expect.poll(() => frames).toContain('3probe')
   await expect.poll(() => frames).toContain('5')

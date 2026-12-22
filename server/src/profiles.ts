@@ -42,6 +42,7 @@ export function roster(session: Session, online: ReadonlyMap<string, unknown>, o
       id: profile.id,
       seat: profile.seat,
       name: profile.name,
+      ...(profile.playerName && { playerName: profile.playerName }),
       ...(profile.face && { face: profile.face }),
       ...(profile.photo && { photo: profile.photo }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
@@ -68,8 +69,9 @@ export function validPhoto(raw: unknown): raw is string {
 export function withoutPhotos(profiles: Session['profiles']): Session['profiles'] {
   if (!profiles) return profiles
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
-    const { photo, ...rest } = profile
+    const { photo, playerName, ...rest } = profile
     void photo
+    void playerName
     return [member, rest]
   }))
 }
@@ -131,10 +133,10 @@ export function roundProfiles(session: Session): Villager[] {
   return session.villagers ?? drawVillagers(session)
 }
 
-// N21–N30 delar bild med N01–N10, så tärningen väljer bland de 20 olika bilderna.
+// Varje nisse N01–N30 har en egen bild, så tärningen väljer bland alla 30.
 export function nextOutfit(taken: string[]) {
-  const picture = (id: string) => (Number(id.slice(1)) - 1) % 20
+  const picture = (id: string) => Number(id.slice(1)) - 1
   const used = new Set(taken.map(picture))
-  const free = outfits.slice(0, 20).filter(id => !used.has(picture(id)))
+  const free = outfits.filter(id => !used.has(picture(id)))
   return free[randomInt(free.length)]
 }

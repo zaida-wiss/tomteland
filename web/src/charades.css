@@ -7,7 +7,7 @@
   background: #234b35;
   border: 3px double #d4a64a;
 }
-.charade h3 { margin: 0; font: bold 1.65rem Georgia, serif }
+.charade h3 { margin: 0; font: 400 1.65rem var(--script) }
 .charade [role="timer"] { font-weight: bold; font-variant-numeric: tabular-nums }
 .charade strong {
   overflow-wrap: anywhere;
