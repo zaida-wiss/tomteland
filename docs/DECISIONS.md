@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Arbetsgång som sparar tokens (godkänt av ägaren)
+Alla AI-modeller följer samma arbetsgång för få tokens och guidar ägaren i den. Reglerna står i [AGENTS.md](../AGENTS.md).
+
 ## 2026-12-22 – Snabb väg till stage (godkänt av ägaren)
 Merge till `stage` ska gå fort. Där körs lint, bygge och enhetstester. Webbläsartesterna (e2e) körs först till `dev` och `main`.
 
