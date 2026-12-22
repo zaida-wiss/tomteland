@@ -1,8 +1,8 @@
 # Prompt till Lovable
 
-[Till projektet](../../README.md) · [Alla beslut för Lovable](BESLUT.md)
+[Till projektet](../../README.md) · [Beslut](../DECISIONS.md)
 
-Klistra in texten nedan i Lovable. Lovable-repot ändras inte av vårt arbete. Prompten ändrar bara Lovable-projektets utseende och flöden, enligt besluten i [BESLUT.md](BESLUT.md). Beslut och spec i Tomteland-repot gäller före Lovable.
+Klistra in texten nedan i Lovable. Lovable-repot ändras inte av vårt arbete. Prompten ändrar bara Lovable-projektets utseende och flöden, enligt besluten i [DECISIONS.md](../DECISIONS.md). Beslut och spec i Tomteland-repot gäller före Lovable. Uppdatera prompten när ett beslut som rör utseendet ändras.
 
 ---
 
