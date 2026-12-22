@@ -9,6 +9,9 @@ Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ov
 ## 2026-12-22 – Hela nissen och en i taget på mobilen (godkänt av ägaren, ärende #379 och #380, inte byggt)
 Egen nisse är minst halva skärmens höjd. I Would you rather visas hela nissen, 2/3 av gissningsrutan. Först placerar man sig själv och får bara den instruktionen; sedan kommer den andra nissen och dess text.
 
+## 2026-12-22 – Ledtråden på auktionen heter Tjuvkika (godkänt av ägaren, ärende #341)
+Tjuvkika säljs på bud: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. Att ringa en nisse kostar fortfarande fast 50. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Hacker säljs på bud (godkänt av ägaren, ärende #362)
 Man bjuder på Hacker. Ersätter det fasta priset 100. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
@@ -161,9 +164,7 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 |---|---|
 | 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
-| Gissningar är gratis | [Motorn](../server/src/engine.ts) tar 20 tomtepengar (`GUESS_FEE`). |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
-| Tio minispel, gissning efter det sjätte | [Motorn](../server/src/engine.ts) har fem rundor och öppnar gissning efter tre. |
 
 ## Senaste godkännanden
 

@@ -116,7 +116,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
   // Alternativens rutor slumpas på telefonen: minst två olika ordningar under åtta frågor (annars är det en slump på 1 av 120 upphöjt till sju).
   expect(new Set(order).size).toBeGreaterThan(1)
   // Efter åttonde frågan börjar första rundan.
-  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
+  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 2')
   // Valen skickades som siffror och aldrig som text, och ingen text om valen nådde TV:n förrän avslöjandet.
   expect(frames.join('')).not.toContain('pepparkakor')
   for (const phone of phones) await phone.close()

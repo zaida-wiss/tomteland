@@ -4,7 +4,7 @@ import { scenes, sceneFor } from './scenes'
 
 // Publikt gränssnitt som testas: sceneFor(fas) ger miljön (bakgrunden) för spelets fas, och varje miljö har sina bildfiler.
 // Miljöerna är platshållare tills mysteriets platser är definierade; bara kopplingen fas -> miljö ändras då.
-const phases = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
+const phases = ['lobby', 'intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final']
 
 describe('sceneFor', () => {
   test('varje fas och okänd fas ger en känd miljö', () => {
@@ -17,8 +17,13 @@ describe('sceneFor', () => {
   })
 
   test('varje runda har sin egen miljö', () => {
-    const rounds = ['round-1', 'round-2', 'round-3', 'round-4', 'round-5'].map(sceneFor)
+    const rounds = ['round-2', 'round-3', 'round-4', 'round-5', 'round-6'].map(sceneFor)
     expect(new Set(rounds).size).toBe(5)
+  })
+
+  // Fler platsbilder saknas än, så de sista minispelen återanvänder miljöer. Torget (byn) är minispel 1.
+  test('inget senare minispel faller tillbaka till torget', () => {
+    for (const phase of phases.filter(p => p.startsWith('round-'))) expect(sceneFor(phase), phase).not.toBe('by')
   })
 })
 
