@@ -110,8 +110,8 @@ Spelet ska ha olika upplägg för olika antal spelare, räknat i procent, med fl
 ## 2026-12-22 – Lätta md-filer i ett träd (godkänt av ägaren)
 Det centrala ligger högst och kort, detaljer längre ner. Varje minispel har en egen fil.
 
-## 2026-12-22 – Lovable-filerna på egen gren (godkänt av ägaren)
-Lovable-filerna finns bara på grenen `lovable` och mergas aldrig till `stage`. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut.
+## 2026-12-22 – Lovable-filerna i Lovable-repot (godkänt av ägaren)
+Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut. Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
 
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 
@@ -136,6 +136,15 @@ Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där
 - **Bara bilderna först, inte färgerna.** Vårt designsystem behåller sina färgroller.
 - **Läggs till bredvid, inte ersätter:** bara det som saknas hos oss, till exempel svarsbilderna till Would you rather, titeln, föremålen och tomtefar. Våra bakgrunder och nissar ligger kvar tills ägaren har jämfört dem.
 - Öppet: vilka bilder som tas över i vilken ordning, var de lagras, vilken storlek och vilket format som gäller (vi använder webp i två storlekar), hur bilderna används utan att avvika från [designsystemet](design/DESIGN_SYSTEM.md), och vilka ursprungs- och användningsvillkor som gäller för bilderna (ägaren äger dem enligt eget besked; kontrollera).
+
+## 2026-12-22 – Arbetsgrenen raderas så fort mergen har gått igenom (godkänt av ägaren, ärende #306)
+Alla AI-modeller gör samma steg. De står i [AGENTS.md](../AGENTS.md#radera-grenen-efter-merge).
+
+## 2026-12-22 – `ready-for-agent` för ärenden som AI kan beta av själv (godkänt av ägaren, ärende #307)
+Kriterier och arbetsgång står i [ärendehanteringen](agents/issue-tracker.md#ready-for-agent).
+
+## 2026-12-22 – Ingen löste mysteriet i finalen: spelet fortsätter (godkänt av ägaren, ärende #312)
+Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen). Ersätter ”ingen korrekt lösning innebär ingen vinnare”.
 
 ## Historik
 
