@@ -20,6 +20,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Poängställning | Spelarrutnätet på TV:n, sorterat efter saldo av tomtepengar (mest överst) med placeringsnummer i kanten. Poängen räknas i tomtepengar; det finns ingen separat poäng. Den avgör inte vem som vinner, men saldot avgör vid flera rätta slutgissningar (beslut 2026-12-20). |
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
+| Tjuvkika | Fördel som man bjuder på: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. |
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
