@@ -31,3 +31,8 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 - Final på torget: fem minuter öppen diskussion, inledd med frågan ”Vill ni fråga varandra någonting innan vi bestämmer oss?”; därefter högst fem minuter betänketid och hemlig slutgissning. TV visar nedräkning i båda faserna. Röstfasen avslutas automatiskt när alla skickat in sina slutliga svar. Uteblivna svar, se Gissning och vinst. Samtal under betänketiden är en öppen fråga.
 - Granskningsprincip: kontrollera nya förslag mot befintliga beslut och spelmekanik; lös konflikter genom motfrågor innan nya beslut fastställs.
 - Öppet: exakt tidpunkt för mysteriets introduktion i relation till första minispelet; tidigare spec anger efter första minispelet. Antalet alternativ får skilja mellan kategorier: tio platser, åtta föremål och tio motiv. Validator kontrollerar svårighetsgrad och lösbarhet istället för lika antal.
+
+## 2026-12-23 – Hemligheter och placeringslista (godkänt av ägaren, muntligt)
+- Spelarnas svar är hemliga tills en vinnare är utsedd. Vinnaren avslöjar det rätta svaret. Mysteriets sanning förklaras i finalen, enligt ovan.
+- Placeringslistan har en kolumn per kategori (VEM, VAD, VAR, VARFÖR) och en rad per spelare. Rätt svar markeras med en bock som symbol, inte bara med färg (designsystemet). Svar som avviker från det rätta visas med röd text: spelarens svar står i cellen (ägaren, muntligt). Inget kryss. Svarets text är själv signalen, så färgen är inte ensam signal enligt [AGENTS.md](../../AGENTS.md) krav 5.
+- Placeringslistan är tillgänglig för alla samtidigt, se [spelarantal](SPELARANTAL_SPEC.md).
