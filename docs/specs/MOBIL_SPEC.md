@@ -45,10 +45,10 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 ### Nisseauktionen (beslut 2026-12-22)
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
-- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats.
+- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
-- Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet.
+- Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet. Efter den sista platsen hålls ingen auktion.
 - Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt bud. Sedan blir det öppen budgivning för den som vill fortsätta. TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv.
 - Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.

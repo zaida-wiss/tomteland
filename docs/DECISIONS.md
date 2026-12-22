@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Köpta fördelar gäller hela spelet (godkänt av ägaren, ärende #341)
+En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och aktiveras när man vill, på valfri plats. Ersätter den öppna frågan om hur länge en fördel gäller. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Ingen auktion efter sista platsen (godkänt av ägaren, ärende #341)
+Efter den sista platsen kommer avslöjandena och 3 minuters detektivläge, sedan finalen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – 3 minuters detektivläge ersätter tiden före minispelet (godkänt av ägaren, ärende #341 och #314)
 Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
 
