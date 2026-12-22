@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Tomtegröten utgår (godkänt av ägaren, ärende #341)
+Sabotaget tomtegröt finns inte i spelet. Därmed finns inget sabotage mot minispel kvar. Ersätter de äldre sabotagebesluten. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Passa vidare heter Friköp, 200 % utgår (godkänt av ägaren, ärende #341)
+Fördelen att passa vidare heter Friköp. Den säljs på bud och används när man blir utpekad. Hacker finns kvar bredvid. Ersätter namnet passa vidare och att den utpekade kan köpa sig fri för 200 %. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Ledtråden på auktionen heter Tjuvkika (godkänt av ägaren, ärende #341)
+Tjuvkika säljs på bud: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. Att ringa en nisse kostar fortfarande fast 50. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Hacker säljs på bud (godkänt av ägaren, ärende #362)
 Man bjuder på Hacker. Ersätter det fasta priset 100. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
@@ -155,9 +164,7 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 |---|---|
 | 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
-| Gissningar är gratis | [Motorn](../server/src/engine.ts) tar 20 tomtepengar (`GUESS_FEE`). |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
-| Tio minispel, gissning efter det sjätte | [Motorn](../server/src/engine.ts) har fem rundor och öppnar gissning efter tre. |
 
 ## Senaste godkännanden
 
@@ -286,6 +293,15 @@ Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått
 
 ## 2026-12-22 – Berättarens text sparas i detektivboken (godkänt av ägaren, ärende #346)
 Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
+## 2026-12-22 – Ingen inställningsknapp än (godkänt av ägaren, ärende #376)
+Startsidan får ingen inställningsknapp förrän det finns något att ställa in. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-22 – Avsluta finns kvar i TV:ns väntrum (godkänt av ägaren, ärende #376)
+Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsidan före rummet har ingen sådan knapp. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-22 – Bekräftelsen vid Avsluta säger vad som raderas (godkänt av ägaren, ärende #391)
+”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
 
 ## Historik
 

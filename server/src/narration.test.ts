@@ -32,7 +32,9 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   const choosing = view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration
   expect(choosing).toBe('berattare-charad-val')
   const finished = { ...game, minigame: { ...round, finished: true } }
-  expect(narration(finished, 1500)).toBeUndefined()
+  // Minispel 2 är det första efter larmet (Would you rather är minispel 1).
+  expect(narration(finished, 1500)).toBe('berattare-larm')
+  expect(narration({ ...finished, phase: 'round-3' }, 1500)).toBeUndefined()
 })
 
 it('manuset har ett klipp för varje id, i berättarens ton, och räknar aldrig upp poäng eller pengar', () => {

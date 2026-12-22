@@ -11,18 +11,15 @@ type Props = {
   send: (seat: number, item: string, place: string, motive: string) => void
 }
 
-// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse som visar kostnaden.
+// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse.
 export function Gissning({ guess, names, profiles, send }: Props) {
   const [open, setOpen] = useState(false)
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
-  const none = guess.attemptsLeft === 0
-  if (none || !guess.canGuess) {
+  if (!guess.canGuess) {
     return (
       <div className="gissning">
-        <button className="gissning-knapp" disabled aria-label={none ? 'Inga försök kvar' : `Behöver ${guess.cost} tomtepengar för att gissa`}>
-          🔎 {none ? 'Inga försök kvar' : `Behöver ${guess.cost} 🪙`}
-        </button>
+        <button className="gissning-knapp" disabled>🔎 Inga försök kvar</button>
       </div>
     )
   }
@@ -36,7 +33,7 @@ export function Gissning({ guess, names, profiles, send }: Props) {
       )}
       {open && confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
-          <p>Gissa för {guess.cost} 🪙? Du har {guess.attemptsLeft} försök kvar.</p>
+          <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
           <div className="gissning-rad">
             <button className="gissning-huvud" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)

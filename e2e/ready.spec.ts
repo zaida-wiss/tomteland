@@ -22,6 +22,6 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
   await expect(tv.getByText('1 av 2 röster för att starta ändå')).toBeVisible()
   await phones[1].getByRole('button', { name: 'Starta ändå' }).click()
   await expect(tv.getByText('Snart minispel')).toHaveCount(0)
-  await expect(tv.getByTestId('phase')).toHaveText('Runda 1')
+  await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
   await Promise.all(phones.map(phone => phone.close()))
 })

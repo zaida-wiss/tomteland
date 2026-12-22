@@ -77,7 +77,7 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   expect(view(wyr).phase).toBe('intro')
   expect(view(wyr).wyr).toBeDefined()
   const next = play(wyr, { type: 'host', action: 'skip' }, context)!
-  expect(view(next).phase).toBe('round-1')
+  expect(view(next).phase).toBe('round-2')
   // Redo-steget kommer efter de tre minuterna, som TV:n också kan hoppa över (#322).
   expect(view(play(next, { type: 'host', action: 'skip' }, context)!, 'a').preparation).toBeDefined()
   // Gäller bara i introt, och inte när spelet är pausat.

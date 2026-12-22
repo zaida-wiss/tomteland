@@ -95,7 +95,8 @@ Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksa
 - Knappar som ändå behövs, för den som inte klarar att dra, är diskreta symboler i marginalen.
 - Alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA.
 - All text går alltid att läsa.
-- Startsidan har före spelstart bara ljud och inställningar som småknappar, och ingen titelruta. [Målbild](referens/startsida-tv-mal.png) (#354).
+- Startsidan har före spelstart bara ljud som småknapp, och ingen titelruta. En inställningsknapp kommer först när det finns något att ställa in (#376). [Målbild](referens/startsida-tv-mal.png) (#354).
+- I TV:ns väntrum före spelstart finns Avsluta kvar, med bekräftelse, så att rummet går att stänga (#376). Bekräftelsen lyder: ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Den gäller även Avsluta under spelet (#391).
 - Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
 - Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
 - Det som rör hela spelet ligger uppe till höger i marginalen.

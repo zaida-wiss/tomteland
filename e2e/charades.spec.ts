@@ -15,7 +15,8 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   await skipIntro(tv)
-  await expect(tv.getByText(/nisse (är granne med|hjälper till hos)/i).first()).toBeVisible()
+  // Första charaden är minispel 2: Would you rather är slut och bybon har slagit larm.
+  await expect(tv.getByText(/slår larm/)).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
