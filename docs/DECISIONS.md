@@ -137,6 +137,9 @@ Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där
 ## 2026-12-22 – Arbetsgrenen raderas så fort mergen har gått igenom (godkänt av ägaren, ärende #306)
 Alla AI-modeller gör samma steg. De står i [AGENTS.md](../AGENTS.md#radera-grenen-efter-merge).
 
+## 2026-12-22 – `ready-for-agent` för ärenden som AI kan beta av själv (godkänt av ägaren, ärende #307)
+Kriterier och arbetsgång står i [ärendehanteringen](agents/issue-tracker.md#ready-for-agent).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

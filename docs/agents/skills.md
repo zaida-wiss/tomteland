@@ -16,7 +16,7 @@ Saknas skills i miljön: fortsätt ändå enligt flödet nedan genom att läsa `
 ## Konfiguration (redan gjord, kör inte `setup-matt-pocock-skills` igen)
 - Ärendehantering: GitHub, se `docs/agents/issue-tracker.md`.
 - Domändokument: ett sammanhang, se `docs/agents/domain.md`.
-- Triage-etiketter: `triage` används inte i Tomteland. Projektets egna statusetiketter (`AGENTS.md`) gäller.
+- Triage-etiketter: `triage` används inte i Tomteland. Projektets egna statusetiketter (`AGENTS.md`) gäller, plus [`ready-for-agent`](issue-tracker.md#ready-for-agent).
 
 ## Flöde
 1. Grilla (`grill-me`, eller `grill-with-docs` när ordlista och beslut ska uppdateras). En fråga i taget, med rekommenderat svar.

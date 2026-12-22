@@ -64,7 +64,7 @@ Filerna till Lovable-projektet finns bara i Lovable-repot, [tomtelandets-hemliga
 
 ## Ta ett ärende först
 
-Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Använd specialiserade underagenter när arbetet är brett eller går att köra parallellt och miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
+Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Arbetar du självgående tar du bara ärenden märkta [`ready-for-agent`](docs/agents/issue-tracker.md#ready-for-agent). Använd specialiserade underagenter när arbetet är brett eller går att köra parallellt och miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
 
 ### Håll dig till dina ärenden
 
