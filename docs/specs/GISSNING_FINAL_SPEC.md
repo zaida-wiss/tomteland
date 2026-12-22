@@ -2,7 +2,12 @@
 [Till spelreglerna](../../GAME_SPEC.md)
 
 ## Gissning och vinst
-Högst två försök per spelare. Gissningar är gratis (beslut 2026-12-20). Första försöket öppnas efter sjätte minispelet; det andra är finalens förseglade slutgissning. Korrekt tidig gissning avslutar spelet. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Ett fel tidigt utesluter varken finalgissningen eller deltagande i minispel och tomtepengar. Efter tionde minispelet får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Ingen korrekt lösning innebär ingen vinnare. Om alla förbrukat försök spelas ändå tionde minispelet klart.
+Högst två försök per spelare fram till och med finalen (se [ingen löste mysteriet](#ingen-löste-mysteriet-i-finalen)). Gissningar är gratis (beslut 2026-12-20). Första försöket öppnas efter sjätte minispelet; det andra är finalens förseglade slutgissning. Korrekt tidig gissning avslutar spelet. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Ett fel tidigt utesluter varken finalgissningen eller deltagande i minispel och tomtepengar. Efter tionde minispelet får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Löser ingen mysteriet i finalen fortsätter spelet (nedan). Om alla förbrukat försök spelas ändå tionde minispelet klart.
+
+## Ingen löste mysteriet i finalen
+Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning. Köpet är låst tills finalen har avgjorts utan lösning.
+
+Öppet (#312): pris, antal försök, hur vinnaren avgörs och om spelet kan ta slut utan lösning.
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
 - Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
