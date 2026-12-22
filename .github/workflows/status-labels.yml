@@ -138,8 +138,9 @@ jobs:
     needs: sync
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    concurrency:
-      group: tavla
+    # Ingen concurrency-grupp här: GitHub avbryter köade körningar i en grupp, och det syntes som Fail (#398).
+    # Skriptet läser hela tillståndet vid varje körning, så en senare körning rättar en tidigare.
+    # Kvar risk: en gammal körning som blir klar sist kan skriva en äldre kolumn tills nästa körning.
     env:
       GH_TOKEN: ${{ secrets.TAVLA_TOKEN }}
     steps:
