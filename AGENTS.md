@@ -8,6 +8,10 @@ Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en 
 - Följ [Matt Pococks arbetsflöde](docs/agents/skills.md) och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
 - För nya funktioner, grilla först. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
 
+## Lovable-filerna
+
+Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. Merga den aldrig och radera den aldrig. När ägaren ber om en uppdatering av Lovable-filerna, följ `docs/lovable/README.md` på den grenen. Uppdatera dem inte annars.
+
 ## Ta ett ärende först
 
 Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Använd specialiserade underagenter när miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
@@ -24,4 +28,4 @@ Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och
 
 - Egen gren → `stage` → `dev` → `main`. Kör lint, bygge, enhetstester och e2e enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
-- Kontrollera efter merge till `stage` eller `dev` att arbetsgrenen raderats lokalt och på GitHub. Radera kvarvarande mergade arbetsgrenar eller rapportera hinder. Skydda alltid `main`, `dev` och `stage`.
+- Kontrollera efter merge till `stage` eller `dev` att arbetsgrenen raderats lokalt och på GitHub. Radera kvarvarande mergade arbetsgrenar eller rapportera hinder. Skydda alltid `main`, `dev`, `stage` och `lovable`.

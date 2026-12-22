@@ -22,6 +22,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Lovable-filerna på egen gren (godkänt av ägaren)
+Lovable-filerna finns bara på grenen `lovable` och mergas aldrig till `stage`. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut.
+
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 
 Ägaren vill att den som visar charaden ska kunna välja ”Läs upp” efter eget tryck. ”Jag är redo” visar enbart texten. Uppläsningen kräver ett separat tryck även efter återanslutning. Telefonen kan spela ljudet i högtalaren.
