@@ -100,7 +100,7 @@ describe('bildfilernas mått', () => {
     for (const id of nisseIds) expect(await webpSize(id)).toEqual({ w: imageWidth, h: imageHeight(id) })
   })
 
-  test('de 24 nya nissarna N01–N24 har samma hål', () => {
-    for (let i = 2; i <= 24; i++) expect(holeFor('N' + String(i).padStart(2, '0'))).toEqual(holeFor('N01'))
+  test('de 27 nya nissarna N01–N27 har samma hål', () => {
+    for (let i = 2; i <= 27; i++) expect(holeFor('N' + String(i).padStart(2, '0'))).toEqual(holeFor('N01'))
   })
 })
