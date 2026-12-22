@@ -23,7 +23,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
-| Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder traditionellt. |
+| Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder barnvänligt. |
 | Final | Avslutande moment med lösningsförslag och avslöjande. |
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |

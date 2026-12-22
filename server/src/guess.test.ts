@@ -152,3 +152,10 @@ it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => 
       'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
   }
 })
+
+it('startar utan valt tonläge med barnvänlig ton och barnmotiv', () => {
+  const game = play(newGame(), { type: 'start', players: ['a', 'b'] })!
+  expect(game.mystery!.tone).toBe('family')
+  expect(game.mystery!.plan[3].motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
+    'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+})

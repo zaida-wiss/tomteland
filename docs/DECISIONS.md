@@ -7,7 +7,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen är tillbaka eller TV:n trycker hoppa över. Undantag från att frånkopplade aldrig stoppar de andra. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md).
 
 ## 2026-12-22 – Avslöja uppdrag är Misstänkt-knappen (godkänt av ägaren, ärende #341)
-Det är samma knapp. Man köper den på Nisseauktionen. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Det är samma knapp. Man köper den på Nisseauktionen för det fasta priset 50; ledtråden är det man bjuder på. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
 Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).

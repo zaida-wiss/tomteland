@@ -130,7 +130,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
     const players = [...new Set(command.players)]
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'traditional', profiles: players.map(player => ({ player }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player }))
     })
     if (!result.ok) return
     const { mystery } = result

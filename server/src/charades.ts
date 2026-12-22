@@ -60,7 +60,7 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
   const actor = order.find(p => participants.includes(p))!
   const played = game.minigame?.played ?? []
-  const deck = prompts[game.mystery?.tone ?? 'traditional'].filter(prompt => !played.includes(prompt))
+  const deck = prompts[game.mystery?.tone ?? 'family'].filter(prompt => !played.includes(prompt))
   const prompt = deck[randomInt(deck.length)]
   return {
     actor, participants,
