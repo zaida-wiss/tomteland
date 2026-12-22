@@ -97,6 +97,8 @@ När ett befintligt test uttryckligen kräver ett äldre beteende som ersatts av
 
 Förtydligat av ägaren 2026-12-22 (muntligt): med bilderna menas framför allt miljöerna, alltså hur till exempel auktionssalen och biblioteket ska se ut.
 
+Tillägg av ägaren 2026-12-22 (muntligt): även hur saker fungerar och designen ska hämtas från Lovable-projektet, både i mobilen och på webben. Vad det gäller i detalj grillas före bygge.
+
 Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där de skiljer sig från punkterna nedan gäller de senare.
 
 - **Aldrig pusha** till Lovable-repot. Det läses bara.
