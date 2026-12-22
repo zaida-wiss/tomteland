@@ -15,7 +15,7 @@ function run(game: Game, ...commands: Command[]) {
 function reach(phase: Game['phase'], before: (game: Game) => Game = game => game): Game {
   let game = run(newGame(), { type: 'start', players })
   while (game.phase !== phase) {
-    if (game.phase === 'round-4') game = before(game)
+    if (game.phase === 'round-7') game = before(game)
     game = run(game, ...players.map(player => ({ type: 'done', player }) as Command), { type: 'next', player: 'a' })
   }
   return game
@@ -47,7 +47,7 @@ describe('förseglad slutgissning', () => {
   })
 
   it('går bara i finalen, en gång per spelare, och aldrig under paus', () => {
-    expect(play(reach('round-5'), seal('a', wrong))).toBeUndefined()
+    expect(play(reach('round-10'), seal('a', wrong))).toBeUndefined()
     const sealed = run(reach('final'), seal('a', wrong))
     expect(play(sealed, seal('a', wrong))).toBeUndefined()
     expect(play(run(sealed, { type: 'pause', player: 'a' }), seal('b'))).toBeUndefined()

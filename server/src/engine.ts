@@ -42,7 +42,8 @@ const ANSWER_KEYS = ['culprit', 'item', 'place', 'motive'] as const
 /** Försök per spelare, tidiga gissningar och finalen sammanlagt. */
 export const ATTEMPTS = 2
 
-export const GUESS_FEE = 20
+/** Gissningen öppnas när det här minispelet är slut. */
+const GUESS_AFTER = 6
 export const WAIT_TIME = 180000
 
 export type Command =
@@ -197,15 +198,13 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
   }
   if (command.type === 'guess') {
-    // Tidiga gissningar öppnas efter runda 3. Finalens gratis slutgissning är ett eget moment (#125).
+    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
     if (!guessOpen(game)) return
-    // Ett tidigt försök per spelare i #122; försök två och "Inga försök kvar" kommer i #124.
+    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
     if (game.guesses?.some(g => g.player === player)) return
-    if ((game.coins?.[player] ?? 0) < GUESS_FEE) return
     const { solution } = game.mystery!
     const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
-    const coins = { ...game.coins, [player]: (game.coins?.[player] ?? 0) - GUESS_FEE }
-    const guessed = { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
+    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
     // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
     return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined } : guessed
   }
@@ -227,7 +226,7 @@ function waitingFor(game: Game, context?: RoundContext) {
   return context ? active.filter(p => context.online.includes(p)) : active
 }
 
-// Nästa fråga, eller första rundan efter den sista.
+// Nästa fråga, eller minispel 2 efter den sista.
 function moveOn(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   const following = active.length >= 2 ? nextQuestion(game.wyr!, active) : 'klar'
@@ -236,7 +235,7 @@ function moveOn(game: Game, context?: RoundContext): Game {
 
 function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
   const active = game.players.filter(p => !game.left.includes(p))
-  // Efter introt spelas Would you rather innan första rundan.
+  // Efter introt spelas Would you rather, minispel 1.
   if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
@@ -258,7 +257,7 @@ function removePlayer(game: Game, player: string): Game {
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
 function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, context?: RoundContext): Game | undefined {
   if (game.phase === 'lobby') return
-  // Alven har pratat klart: alla går vidare till första rundan utan att trycka Klar.
+  // Alven har pratat klart: alla går vidare utan att trycka Klar.
   if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
@@ -287,7 +286,9 @@ function settle(game: Game): Game {
 }
 
 function guessOpen(game: Game) {
-  return game.phase === 'round-4' || game.phase === 'round-5'
+  if (!game.phase.startsWith('round-')) return false
+  const number = Number(game.phase.slice(6))
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!game.minigame?.finished)
 }
 
 function finalOpen(game: Game) {
@@ -334,7 +335,7 @@ function guessResults(game: Game) {
 
 function guessView(game: Game, player: string) {
   const left = game.guesses?.some(g => g.player === player) ? 0 : 1
-  return { cost: GUESS_FEE, attemptsLeft: left, options: guessOptions(game), canGuess: left > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
+  return { attemptsLeft: left, options: guessOptions(game), canGuess: left > 0 }
 }
 
 // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
@@ -362,7 +363,7 @@ function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['w
   }
 }
 
-const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
+const PHASES: Phase[] = ['lobby', 'intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final']
 
 /** Public view without player identities; `me` only for that player. */
 export function view(game: Game, player?: string, now = Date.now(), names?: string[], online?: string[]): GameView {

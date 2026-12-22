@@ -16,7 +16,7 @@ it('går till Would you rather', () => {
 
 it('går till julcharadens start, pågående spel och resultat', () => {
   const start = jump('charades-start')
-  expect(start).toMatchObject({ phase: 'round-1', ready: [] })
+  expect(start).toMatchObject({ phase: 'round-2', ready: [] })
   expect(start.minigame).toBeUndefined()
   expect(jump('charades-play').minigame).toMatchObject({ finished: false })
   expect(jump('charades-result').minigame).toMatchObject({ finished: true })
@@ -24,7 +24,7 @@ it('går till julcharadens start, pågående spel och resultat', () => {
 
 it('går till gissningen med pengar nog att gissa', () => {
   const game = jump('guess')
-  expect(game.phase).toBe('round-4')
+  expect(game.phase).toBe('round-7')
   expect(view(game, 'a').guess?.canGuess).toBe(true)
   expect(view(game, 'b').guess?.canGuess).toBe(true)
 })

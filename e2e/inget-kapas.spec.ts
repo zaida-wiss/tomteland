@@ -62,7 +62,7 @@ test('ingen text kapas eller delas, varken på TV:n eller mobilen', async ({ bro
   await checkPhones(phones, 'väntan', found)
   tv.removeAllListeners('dialog')
   await skipWait(tv)
-  await expect(tv.getByTestId('phase')).toHaveText('Runda 1')
+  await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
   await check(tv, 'runda', found)
   await checkPhones(phones, 'runda', found)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

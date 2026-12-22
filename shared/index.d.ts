@@ -1,5 +1,6 @@
 export type Tone = 'family' | 'traditional' | 'playful'
-export type Phase = 'lobby' | 'intro' | 'round-1' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'final'
+/** `round-N` är minispel N. Minispel 1 är Would you rather, som spelas i fasen `intro`. */
+export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
 
 export interface MinigameView {
   actor: number
@@ -47,9 +48,9 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
-  /** Finns bara när tidig gissning är öppen (efter runda 3), för den egna spelaren. Innehåller aldrig lösningen. */
+  /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
-    cost: number, canGuess: boolean, attemptsLeft: number
+    canGuess: boolean, attemptsLeft: number
     /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
     options: { culprit: number[], item: string[], place: string[], motive: string[] }
   }

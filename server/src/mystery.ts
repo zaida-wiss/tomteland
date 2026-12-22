@@ -14,10 +14,10 @@ export type Mystery = Readonly<{
   relations: { player: string, villager: string, role: string }[]
   plan: [
     { at: 'intro', block: string },
-    { at: 'round-1', block: string },
+    { at: 'round-2', block: string },
     { after: 1, block: string, speaker: string },
-    { after: 3, motives: string[] },
-    { after: 5, block: string }
+    { after: 6, motives: string[] },
+    { after: 10, block: string }
   ]
   villagers: string[]
   reporter: string
@@ -66,10 +66,10 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
     relations: profiles.map(({ player }) => ({ player, villager: pick(pack.villagers), role: pick(pack.roles) })),
     plan: [
       { at: 'intro', block: catalogue.intro },
-      { at: 'round-1', block: side },
+      { at: 'round-2', block: side },
       { after: 1, block: pack.alarm, speaker: reporter },
-      { after: 3, motives: [...pack.motives] },
-      { after: 5, block: pack.finale }
+      { after: 6, motives: [...pack.motives] },
+      { after: 10, block: pack.finale }
     ]
   }
   const validation = validateMystery(mystery, candidates, { hints: pack.hints, profiles })
