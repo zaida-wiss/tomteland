@@ -1,0 +1,66 @@
+import { useState } from 'react'
+import type { ClientEvents, GameView } from '@tomteland/shared'
+import { complete, nisseName, type Val } from './gissningstext'
+import { GissningsVal, type Profiles } from './GissningsVal'
+
+type Final = NonNullable<GameView['final']>
+type Answer = Parameters<ClientEvents['seal']>[0][number]
+
+type Props = {
+  me: NonNullable<Final['me']>
+  profiles: Profiles
+  names?: string[]
+  send: (guesses: Answer[]) => void
+}
+
+const answer = (val: Val): Answer => ({ seat: val.culprit!, item: val.item!, place: val.place!, motive: val.motive! })
+
+// Finalen på mobilen: upp till de försök som är kvar, förseglade på en gång efter en bekräftelse.
+export function Slutgissning({ me, profiles, names, send }: Props) {
+  const [open, setOpen] = useState(false)
+  const [first, setFirst] = useState<Answer>()
+  const [val, setVal] = useState<Val>({})
+  const [confirming, setConfirming] = useState<Answer[]>()
+  if (me.sealed) return <p className="forseglad" role="status"><span aria-hidden="true">✓</span> Förseglad</p>
+  if (!me.options) return me.attemptsLeft === 0 ? <p className="forseglad" role="status">Inga försök kvar</p> : null
+  if (confirming) return (
+    <div className="gissning"><div className="gissning-val" role="group" aria-label="Bekräfta slutgissningen">
+      <p>{confirming.length === 0 ? 'Vill du avstå från att gissa?'
+        : confirming.length === 1 ? 'Försegla din gissning?' : 'Försegla båda gissningarna?'} Det går inte att ändra.</p>
+      <div className="gissning-rad">
+        <button className="gissning-huvud" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
+        <button className="gissning-knapp" onClick={() => setConfirming(undefined)}>✕ Ändra</button>
+      </div>
+    </div></div>
+  )
+  return (
+    <div className="gissning">
+    <button className="gissning-knapp" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden="true">🔎</span> Slutgissning</button>
+    {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} names={names}>
+      {first && <p>Gissning 1: {nisseName(first.seat, names)} är sparad.</p>}
+      <button className="gissning-huvud" disabled={!complete(val)}
+        onClick={() => setConfirming([...first ? [first] : [], answer(val)])}>Försegla</button>
+      <div className="gissning-rad">
+        {!first && me.attemptsLeft > 1
+          ? <button className="gissning-knapp" disabled={!complete(val)} onClick={() => { setFirst(answer(val)); setVal({}) }}>Gissa en gång till</button>
+          : <span />}
+        <button className="gissning-knapp" onClick={() => setConfirming(first ? [first] : [])}>{first ? 'Bara den första' : 'Avstå'}</button>
+      </div>
+    </GissningsVal>}
+    </div>
+  )
+}
+
+// TV:n: vem som har förseglat, aldrig vad. Symbol och ord, inte bara färg.
+export function Slutgissningar({ final, names }: { final: Final, names?: string[] }) {
+  const seats = [...final.sealed, ...final.waiting].sort((a, b) => a - b)
+  return (
+    <ul className="slutgissningar" aria-label="Slutgissningar">
+      {seats.map(seat => <li key={seat}>
+        {nisseName(seat, names)} {final.sealed.includes(seat)
+          ? <span className="klar"><span aria-hidden="true">✓</span> Förseglad</span>
+          : <span><span aria-hidden="true">⌛</span> Väntar</span>}
+      </li>)}
+    </ul>
+  )
+}

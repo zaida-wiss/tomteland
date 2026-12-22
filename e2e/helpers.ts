@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 // Efter introt spelas Would you rather. De flesta tester gäller första rundan, så TV:n hoppar över introt och Would you rather.
@@ -14,4 +15,15 @@ export async function skipWait(tv: Page) {
   await button.waitFor()
   tv.once('dialog', dialog => void dialog.accept())
   await button.click()
+}
+
+// Designspecens tillgänglighetsregler (docs/design/DESIGN_SYSTEM.md): knappar och bilder har namn, ARIA är giltig,
+// formulärfält har etiketter, språk är satt. Kontrast kontrolleras separat när den tecknade stilen (#83) är på plats.
+const rules = ['button-name', 'image-alt', 'input-image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr',
+  'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'html-has-lang', 'link-name',
+  'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'select-name']
+
+export async function violations(page: Page) {
+  const result = await new AxeBuilder({ page }).withRules(rules).analyze()
+  return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
 }

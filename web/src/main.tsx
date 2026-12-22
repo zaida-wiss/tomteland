@@ -5,6 +5,7 @@ import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
+import { Slutgissning, Slutgissningar } from './Slutgissning'
 import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { enableBell } from './sound'
@@ -135,13 +136,17 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !game.wyr && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
+          {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
+          {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+            send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
