@@ -49,7 +49,7 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .own { padding: .25rem }
   & .own .elf-portrait.face { width: 3rem }
   & .game { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .4rem }
-  & .game > :not(button) { width: 100%; min-width: 0 }
+  & .game > :not(button, .game-tools) { width: 100%; min-width: 0 }
   & .gather { padding: .4rem; gap: .4rem }
   & .gather h2 { font-size: 1.4rem }
 }
@@ -101,3 +101,12 @@ main:not(.tv):has(.gissning-val) {
     & .misstankar-bild svg { display: block; width: 100%; height: 1.6rem }
   }
 }
+
+/* Symbolknappar (#289): det som rör hela spelet ligger uppe till höger, det som rör momentet är litet. */
+.icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+main:not(.tv) :is(.game-tools, .read-aloud) button {
+  display: grid; place-items: center; width: 40px; min-height: 40px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: inherit;
+}
+main:not(.tv) :is(.game-tools, .read-aloud) button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+main:not(.tv) .game-tools { position: fixed; top: 2px; right: 2px; z-index: 4; display: flex; width: max-content }
