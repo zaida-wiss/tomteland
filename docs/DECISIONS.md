@@ -15,6 +15,12 @@ Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt
 ## 2026-12-22 – Öppen auktion (godkänt av ägaren, ärende #341)
 Nisseauktionen är öppen: alla ser högsta budet, och ett nytt bud måste vara högre, så lika bud kan inte uppstå. Ersätter den slutna auktionen från 20 december, där alla bjöd samtidigt. Vinnaren betalar fortfarande sitt eget bud. Det är sålt när ingen har höjt på 10 sekunder, med synlig nedräkning på TV:n som startar om vid varje nytt bud. Lägsta höjning är 1 tomtepeng. Man höjer med ”+1” och ”+10” eller skriver in summan själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
+## 2026-12-22 – TV:ns bakgrund och spelbräde (godkänt av ägaren, ärende #378)
+Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ovanpå himlen som ett frostat glasband från kant till kant, fyller ovanför bilden när skärmen är högre, och är detsamma genom hela spelet. Ersätter att spelarpanelen var genomskinlig, med ljusa plattor i lobbyn. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
+
+## 2026-12-22 – Hela nissen och en i taget på mobilen (godkänt av ägaren, ärende #379 och #380, inte byggt)
+Egen nisse är minst halva skärmens höjd. I Would you rather visas hela nissen, 2/3 av gissningsrutan. Först placerar man sig själv och får bara den instruktionen; sedan kommer den andra nissen och dess text.
+
 ## 2026-12-22 – Tomtegröten utgår (godkänt av ägaren, ärende #341)
 Sabotaget tomtegröt finns inte i spelet. Därmed finns inget sabotage mot minispel kvar. Ersätter de äldre sabotagebesluten. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
