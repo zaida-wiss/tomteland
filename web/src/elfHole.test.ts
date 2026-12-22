@@ -77,7 +77,7 @@ describe('holeContains', () => {
 describe('nissebilderna är bilder, inte alias', () => {
   test('varje id N01–N30 har en egen bildfil', async () => {
     const { existsSync } = await import('node:fs')
-    for (const id of nisseIds) expect(existsSync(`public/nissar/${id}.webp`)).toBe(true)
+    for (const id of nisseIds) expect(existsSync(new URL(`../public/nissar/${id}.webp`, import.meta.url))).toBe(true)
   })
 
   test('N21–N30 ger egna bilder, inte kopior av N01–N10', () => {
