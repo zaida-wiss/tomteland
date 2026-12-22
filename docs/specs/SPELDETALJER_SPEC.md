@@ -22,7 +22,7 @@ Gemensam TV-spelpanel med progression, plats, gemensamma moment och gruppens fö
 - Två till 30 spelare kan ansluta och spela en hel session från introduktion till avslöjande.
 - Testa tidig korrekt gissning, fel tidig gissning följd av finalgissning, samtidig final, lika saldo och ingen vinnare.
 - Validator visar flera möjliga lösningar före tionde minispelet och exakt en efter det tionde, för alla giltiga kombinationer.
-- Testa privat dataisolering, rättvis ledtrådsfördelning, transaktioner med tomtepengar och att sabotage inte ändrar mysteriet.
+- Testa privat dataisolering, rättvis ledtrådsfördelning, transaktioner med tomtepengar och att köpta fördelar inte ändrar mysteriet.
 - Testa återanslutning, paus, sparad session och tävlingsavbrott på iOS/Android och surfplatta; rörelsesensorer verifieras separat.
 - Obligatoriska automatiska kontroller före merge (inget manuellt mergegodkännande), provspel på mobil i dev efter merge; TDD och code review.
 
