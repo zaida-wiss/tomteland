@@ -2,7 +2,7 @@
 [Till spelreglerna](../../GAME_SPEC.md)
 
 ## Privat detektivbok och socialt spel
-Boken nås via en diskret ikon uppe till vänster på mobilen. I finalen görs slutgissningen i boken (beslut 2026-12-22, #330).
+Boken nås via en diskret ikon uppe till vänster på mobilen. I finalen görs slutgissningen i boken (beslut 2026-12-22, #330). Boken sparar allt berättaren sagt, så att spelaren kan bläddra bakåt (beslut 2026-12-22, #346).
 
 Separata kartor för geografi och relationer, karaktärer, bevis, ledtrådar och anteckningar. Kartan visar upptäckta platser och aktuell position. Markera misstankar på graderna 0–5, där 0 betyder fri från misstanke (nissan blir grå). Alla nissar börjar på grad 3 och flera kan ha samma grad. Listan sorteras med högst grad överst och alfabetiskt inom graden (ägaren 2026-12-20, se docs/DECISIONS.md). Egen sammanvägd misstankemätare uppdateras i realtid utan mekanisk effekt. Ingen gemensam anklagelse. Muntlig informationsdelning och vilseledning tillåts utom i tysta moment; visa inte egen skärm. Privat data endast till behörig spelare. Varje spelarnisse har minst en byborelation. Relationer skiljs även utan färgseende.
 

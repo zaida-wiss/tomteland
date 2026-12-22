@@ -243,6 +243,9 @@ Spelet startar alltid med den barnvänliga tonen. Ersätter beslutet 2026-12-19 
 ## 2026-12-22 – Berättarens text på TV och mobil (godkänt av ägaren, ärende #346)
 Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått ifrån inte missar något. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-22 – Berättarens text sparas i detektivboken (godkänt av ägaren, ärende #346)
+Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
