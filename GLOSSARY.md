@@ -21,7 +21,6 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
 | Tjuvkika | Fördel som man bjuder på: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. |
-| Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
 | Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder barnvänligt. |
