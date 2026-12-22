@@ -36,3 +36,4 @@
 - Nisseauktionen: nytt utbud, Frikort och Snöstorm utgår – [#341](https://github.com/zaida-wiss/tomteland/issues/341)
 - Berättarens text nere på TV:n och tyst i mobilen – [#346](https://github.com/zaida-wiss/tomteland/issues/346)
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)
+- Fördelen Hacker: kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
