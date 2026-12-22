@@ -19,12 +19,12 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
   // Inte i introt: där tittar alla på alven.
   await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
   await skipIntro(tv)
-  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByLabel('Mina anteckningar').fill('Bagaren luktade pepparkaka')
   await phones[0].reload()
-  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('Bagaren luktade pepparkaka')
   // Den andra telefonen ser aldrig anteckningen, och ingen text skickades till servern.
@@ -50,7 +50,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await skipIntro(tv)
-  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
@@ -71,7 +71,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
   expect(frames).toBe(innan)
   await phones[0].reload()
-  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 1')
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   await expect(rader.first()).toHaveAttribute('aria-label', sist)

@@ -9,13 +9,13 @@ import { overgangFor } from './overgangsval'
 describe('overgangFor', () => {
   test('snurr när finalen börjar, men ingen film när introt börjar eftersom alven då pratar själv', () => {
     expect(overgangFor('lobby', 'intro')).toBeUndefined()
-    expect(overgangFor('round-5', 'final')).toBe('snurr')
+    expect(overgangFor('round-10', 'final')).toBe('snurr')
   })
 
   test('vandring när en runda börjar', () => {
-    expect(overgangFor('intro', 'round-1')).toBe('vandring')
-    expect(overgangFor('round-1', 'round-2')).toBe('vandring')
-    expect(overgangFor('round-4', 'round-5')).toBe('vandring')
+    expect(overgangFor('intro', 'round-2')).toBe('vandring')
+    expect(overgangFor('round-2', 'round-3')).toBe('vandring')
+    expect(overgangFor('round-9', 'round-10')).toBe('vandring')
   })
 
   test('ingen film vid första visningen, utan fasändring eller vid okänd fas', () => {

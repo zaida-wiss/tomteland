@@ -224,7 +224,7 @@ it('kräver färska Redo-svar när ett rum hämtas efter processbyte', async () 
   const session = await store.find({ _id: String(id) }, new Date(now))
   if (!session) throw new Error('Sessionen saknas')
   const players = Object.keys(session.members)
-  const game = { ...newGame(), players, phase: 'round-1' as const, ready: [players[0]], overrides: [players[0]] }
+  const game = { ...newGame(), players, phase: 'round-2' as const, ready: [players[0]], overrides: [players[0]] }
   await store.save({ ...session, game, version: session.version + 1 })
   store.close()
   await start()

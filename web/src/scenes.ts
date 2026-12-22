@@ -12,8 +12,10 @@ export const scenes = {
 export type Scene = keyof typeof scenes
 
 const byPhase: Record<string, Scene> = {
-  'round-1': 'biblioteket', 'round-2': 'skogsstigen', 'round-3': 'tomteverkstaden',
-  'round-4': 'frusna-sjon', 'round-5': 'kyrkan'
+  'round-2': 'biblioteket', 'round-3': 'skogsstigen', 'round-4': 'tomteverkstaden',
+  'round-5': 'frusna-sjon', 'round-6': 'kyrkan',
+  // Fler platsbilder saknas än; miljöerna återanvänds.
+  'round-7': 'biblioteket', 'round-8': 'skogsstigen', 'round-9': 'tomteverkstaden', 'round-10': 'frusna-sjon'
 }
 
 export function sceneFor(phase?: string): Scene {

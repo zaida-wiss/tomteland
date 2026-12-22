@@ -26,18 +26,18 @@ describe('övergångar', () => {
     let game = run(started(), { type: 'done', player: 'a' }, { type: 'done', player: 'b' })!
     expect(play(game, { type: 'next', player: 'a' })).toBeUndefined()
     game = run(game, { type: 'done', player: 'c' }, { type: 'next', player: 'b' })!
-    expect(game.phase).toBe('round-1')
+    expect(game.phase).toBe('round-2')
     expect(game.done).toEqual([])
     expect(play(game, { type: 'next', player: 'b' })).toBeUndefined()
   })
 
-  it('går igenom introduktion, fem rundor och final men inte längre', () => {
+  it('går igenom introduktion, tio minispel och final men inte längre', () => {
     const finish = (game: Game) => run(game, ...['a', 'b', 'c'].map(player => ({ type: 'done', player }) as Command),
       { type: 'next', player: 'c' })!
     let game = started()
     const phases = [game.phase]
-    while (game.phase !== 'final' && phases.length < 10) phases.push((game = finish(game)).phase)
-    expect(phases).toEqual(['intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final'])
+    while (game.phase !== 'final' && phases.length < 20) phases.push((game = finish(game)).phase)
+    expect(phases).toEqual(['intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'])
     game = run(game, ...['a', 'b', 'c'].map(player => ({ type: 'done', player }) as Command))!
     expect(play(game, { type: 'next', player: 'a' })).toBeUndefined()
   })
@@ -78,7 +78,7 @@ describe('frivilligt utträde', () => {
     for (const type of ['done', 'next', 'pause', 'resume', 'leave'] as const) {
       expect(play(game, { type, player: 'c' })).toBeUndefined()
     }
-    expect(run(game, { type: 'next', player: 'a' })?.phase).toBe('round-1')
+    expect(run(game, { type: 'next', player: 'a' })?.phase).toBe('round-2')
   })
 
   it('majoriteten räknas på kvarvarande och redan givna Starta kan räcka', () => {
@@ -105,7 +105,7 @@ describe('frånvarande nissar stoppar inte spelet', () => {
     let game = play(started(), { type: 'done', player: 'a' }, online)!
     game = play(game, { type: 'done', player: 'b' }, online)!
     const next = play(play(game, { type: 'next', player: 'a' }, online)!, { type: 'host', action: 'skip' }, online)
-    expect(next?.phase).toBe('round-1')
+    expect(next?.phase).toBe('round-2')
   })
 
   it('väntar fortfarande på anslutna nissar som inte är klara', () => {
