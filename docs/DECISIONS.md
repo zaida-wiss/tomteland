@@ -237,6 +237,9 @@ Boken ersätter den egna Gissa-vyn. [Bilderna](design/referens/README.md) gälle
 ## 2026-12-22 – Misstankeskalan förblir 0–5 (godkänt av ägaren, ärende #330)
 Bekräftar regeln i [speldetaljer](specs/SPELDETALJER_SPEC.md): 0–5 med start 3.
 
+## 2026-12-22 – Hela spelet är barnvänligt (godkänt av ägaren, ärende #344)
+Spelet startar alltid med den barnvänliga tonen. Ersätter beslutet 2026-12-19 om traditionell ton. Står i [spelreglerna](../GAME_SPEC.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
