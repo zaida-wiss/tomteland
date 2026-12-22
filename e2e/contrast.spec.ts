@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test'
-import { skipJoinSteps } from './intro.js'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 
 // WCAG: bakgrundsbilden kan vara vad som helst, så plattan måste räcka både över svart och över vitt.
 async function contrast(locator: Locator) {
@@ -29,6 +29,11 @@ test('lobbyns texter står på ljust frostat glas med mörk text', async ({ brow
   await phone.goto(url!)
   await skipJoinSteps(phone)
   await expect(tv.getByTestId('players')).toHaveText('1')
+  // Det längsta slumpnamnet varje gång (#305), så att slumpen inte avgör om plattan prövas.
+  await typeNisseName(phone, 'Mjölkmustasch-Nisse')
+  const name = tv.locator('.roster .elf-info strong')
+  await expect(name).toHaveText('Mjölkmustasch-Nisse')
+  expect(await name.locator('.nisse-name').evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length }), 'namnet på en rad').toBe(1)
   for (const text of ['.roster .elf-info strong', '.player-bar .mini-name', '.portal h3', '.portal figcaption', '.panel dt']) {
     expect(await contrast(tv.locator(text)), 'TV ' + text).toBeGreaterThanOrEqual(4.5)
   }
