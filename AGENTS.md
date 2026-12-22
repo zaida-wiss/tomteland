@@ -40,6 +40,10 @@ Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan se
 - Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
 - Säg till ägaren vad som sparades och var.
 
+## Sett och saknas
+
+Inget som en session har sett eller lämnat ogjort får bli kvar bara i chatten. Före slutrapporten får varje punkt en [plats som ärende](docs/agents/issue-tracker.md#sett-och-saknas), och rapporten anger numret. Hjälp sedan ägaren att [prioritera](docs/agents/issue-tracker.md#hjälp-att-prioritera).
+
 ## Spara tokens och guida ägaren
 
 Gäller alla AI-modeller. Ägaren vill lära sig arbetsgången, så visa den medan ni jobbar:
