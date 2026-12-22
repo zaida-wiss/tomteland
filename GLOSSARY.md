@@ -57,4 +57,4 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Anonymt tips | Samtal utan namn och roll som spelet ringer av sig självt och som bara ger en liten ledtråd. Varje spelare får ett på varje plats. Kallades även ”Dagens tips”. |
 | Köpt samtal | Samtal som en spelare köper av en bybo. Bybon ringer upp med bild, och spelaren bedömer själv ledtrådens trovärdighet. |
 | Uppdrag | Hemlig utmaning som en spelare köper och försöker utföra utan att någon trycker på Misstänkt-knappen. |
-| Misstänkt-knappen | Knapp som en spelare trycker på när hen misstänker att någon utför ett uppdrag. Skild från misstankegraden i detektivboken, som gäller mysteriet. |
+| Misstänkt-knappen | Även kallad Avslöja uppdrag. Knapp som en spelare trycker på när hen misstänker att någon utför ett uppdrag. Skild från misstankegraden i detektivboken, som gäller mysteriet. |
