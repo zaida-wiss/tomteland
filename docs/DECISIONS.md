@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-22 – Tavlan (godkänt av ägaren)
-Kolumnerna är oförändrade, med fail efter PR. Korten ska flyttas automatiskt. Ordningen i varje kolumn är prioordningen. Ärenden som måste provas på en riktig enhet får etiketten `testa på enhet`. Se [tavlan](PROJECT_BOARD.md).
+Kolumnerna är oförändrade, med fail efter PR. Korten ska flyttas automatiskt. Ordningen i varje kolumn är prioordningen. Ärenden som måste provas på en riktig enhet får etiketten `testa på enhet`. Se [tavlan](PROJECT_BOARD.md). Varje ärende har ett överordnat ärende, och fel märks `bug`: se [ärendehanteringen](agents/issue-tracker.md).
 
 ## 2026-12-22 – Arbetsgång som sparar tokens (godkänt av ägaren)
 Alla AI-modeller följer samma arbetsgång för få tokens och guidar ägaren i den. Reglerna står i [AGENTS.md](../AGENTS.md).

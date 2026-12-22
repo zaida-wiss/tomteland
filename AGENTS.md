@@ -13,7 +13,7 @@ Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en 
 
 Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan sessionen går vidare:
 
-- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter.
+- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter och följ [ärendehanteringen](docs/agents/issue-tracker.md).
 - Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
 - Säg till ägaren vad som sparades och var.
 
