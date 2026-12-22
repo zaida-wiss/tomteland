@@ -202,6 +202,8 @@ Tomten ritas bara som konturer i en mörkare gul ton. Står i [designsystemet](d
 ## 2026-12-22 – Tomtepengen är ett silvermynt, inte guld (godkänt av ägaren, ärende #320)
 Tomten ritas bara som konturer i mörkare grå. Ersätter guldmyntet samma dag: guld är färgen för det som kräver uppmärksamhet.
 
+## 2026-12-22 – Extra gissningar rättas samtidigt, flest tomtepengar vinner (godkänt av ägaren, ärende #312)
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
