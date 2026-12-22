@@ -288,6 +288,12 @@ Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått
 ## 2026-12-22 – Berättarens text sparas i detektivboken (godkänt av ägaren, ärende #346)
 Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
+## 2026-12-22 – Ingen inställningsknapp än (godkänt av ägaren, ärende #376)
+Startsidan får ingen inställningsknapp förrän det finns något att ställa in. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-22 – Avsluta finns kvar i TV:ns väntrum (godkänt av ägaren, ärende #376)
+Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsidan före rummet har ingen sådan knapp. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
