@@ -3,8 +3,8 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-22 – Tio motiv att välja mellan (godkänt av ägaren)
-Spelaren väljer mellan tio motiv, tagna ur en bank om 20. Ersätter sex motiv. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md), [#202](https://github.com/zaida-wiss/tomteland/issues/202) och [#222](https://github.com/zaida-wiss/tomteland/issues/222).
+## 2026-12-22 – Tio motiv i grundpaketet (godkänt av ägaren)
+Hade bråttom; Bus som gick fel; Ville få en kompis; Var avundsjuk; Ville hjälpa till; Var nyfiken; Ville överraska någon; Var rädd att få skäll; Ville visa sig duktig; Ville ha den för sig själv. Det finns ingen större bank. Ersätter sex motiv och ”Ville bara busa”. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md) och [#222](https://github.com/zaida-wiss/tomteland/issues/222).
 
 ## 2026-12-22 – Anonyma samtal (godkänt av ägaren)
 Telefonen ringer och vibrerar tills man svarar, skärmen ser ut som ett samtal på en iPhone med ”Anonym Nisse ringer”, en röd tomteluva som bild och en röd lur som inte fungerar, och nissen presenterar sig före sitt ärende. Stegen står i [mobilspecen](specs/MOBIL_SPEC.md).
