@@ -23,6 +23,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Fotovyn hör till Lovable-utseendet (godkänt av ägaren)
+Fotovyn efter QR-skanningen och utseendet enligt Lovable-projektet är samma sak: vyn ska se ut och fungera som i Lovable-projektet. Lovable-nissarna används fortfarande inte. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200) och [#247](https://github.com/zaida-wiss/tomteland/issues/247).
+
 ## 2026-12-22 – Vyerna liknar Lovable-projektet, men inte nissarna (godkänt av ägaren)
 Mobilvyn och TV-vyn ska stämma ganska väl överens med bilderna i Lovable-projektet. Lovable-projektets nissar används inte; spelet använder de nissar som är på väg in. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
 
