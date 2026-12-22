@@ -1,5 +1,5 @@
 import type { ElfProfile, GameView, ClientEvents } from '@tomteland/shared'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { View } from './elfHole'
 import { frontScale, queuePosition, queueSize } from './lobbyQueue'
@@ -200,8 +200,17 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
 // Spelarna i TV:ns ram: samma plats genom hela spelet. Symboler före text: prick för anslutning, mynt för tomtepengar.
 // `answered` (platser): ✓ klar, ⌛ väntar. Visas när spelet väntar på alla, till exempel i Would you rather. Aldrig vad någon valde.
 export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'] }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string] }) {
+  const bar = useRef<HTMLUListElement>(null)
+  // Panelen kan bli flera rader. Innehållet börjar under den (#256).
+  useEffect(() => {
+    const element = bar.current!
+    const root = document.documentElement.style
+    const observer = new ResizeObserver(() => root.setProperty('--spelare-botten', `${element.getBoundingClientRect().bottom}px`))
+    observer.observe(element)
+    return () => { observer.disconnect(); root.removeProperty('--spelare-botten') }
+  }, [])
   return (
-    <ul className="player-bar" aria-label="Spelare">
+    <ul ref={bar} className="player-bar" aria-label="Spelare">
       {profiles.map(elf => (
         <li key={elf.seat} className={elf.status === 'left' ? 'gone' : undefined}>
           <span className="mini-portrait" aria-hidden="true"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" /></span>
