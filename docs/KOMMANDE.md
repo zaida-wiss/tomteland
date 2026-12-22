@@ -31,3 +31,4 @@
 - Anteckna om misstänkta medan spelet är pausat – [#316](https://github.com/zaida-wiss/tomteland/issues/316)
 - Tomtepengen som silvermynt med en tomte – [#320](https://github.com/zaida-wiss/tomteland/issues/320)
 - Finalens design enligt målbilden – [#328](https://github.com/zaida-wiss/tomteland/issues/328)
+- Detektivboken: ikon uppe till vänster, med slutgissningen – [#330](https://github.com/zaida-wiss/tomteland/issues/330)

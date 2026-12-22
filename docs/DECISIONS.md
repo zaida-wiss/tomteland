@@ -210,6 +210,9 @@ Ingen gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet
 ## 2026-12-22 – Målbild för finalen (godkänt av ägaren, ärende #328)
 [Bilden](design/referens/final-tv-och-mobil.png) visar målet för finalens design på TV och mobil. Se [referenserna](design/referens/README.md).
 
+## 2026-12-22 – Slutgissningen görs i detektivboken (godkänt av ägaren, ärende #330)
+Boken nås via en diskret ikon uppe till vänster på mobilen och samlar hemliga anteckningar, ledtrådar, relationskartan och misstankegraderna. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
