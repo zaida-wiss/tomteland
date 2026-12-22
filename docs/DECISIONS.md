@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Avslöja uppdrag är Misstänkt-knappen (godkänt av ägaren, ärende #341)
+Det är samma knapp. Man köper den på Nisseauktionen. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
+## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
 Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Peka ut ersätts av Avslöja uppdrag. Peka ut, Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
