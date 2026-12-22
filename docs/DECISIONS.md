@@ -3,6 +3,54 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Start med 0 tomtepengar (godkänt av ägaren)
+Man börjar spelet med 0 tomtepengar. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Uppdrag kostar 50 (godkänt av ägaren)
+Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Misstänkt köps för 50 (godkänt av ägaren)
+Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Ersätter att en felgissning inte kostar något och att den som gissar rätt får uppdragets summa. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Samtalet kostar 50 (godkänt av ägaren)
+Att ringa en nisse kostar 50 tomtepengar. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Nissen ringer upp (godkänt av ägaren)
+När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Att ringa en nisse kostar (godkänt av ägaren)
+Att ringa en nisse är samma sak som ett köpt samtal: man väljer vem, betalar tomtepengar och nissen ringer upp med bild. Bara det anonyma tipset är gratis. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Misstänkt-knappen (godkänt av ägaren)
+Misstänkt: man trycker och pekar ut vem man misstänker, en gång per plats. Har den personen ett uppdrag har det misslyckats, och den som tryckte först får uppdragets summa. En felgissning kostar inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte. Se [mobilspecen](specs/MOBIL_SPEC.md) och [#155](https://github.com/zaida-wiss/tomteland/issues/155).
+
+## 2026-12-22 – Vad TV:n visar innan ni lämnar platsen (godkänt av ägaren)
+Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen. Misslyckade uppdrag namnges alltså inte. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Uppdragens utfall avslöjas på platsen (godkänt av ägaren)
+Innan gruppen lämnar platsen avslöjas om någon har lyckats eller misslyckats med ett uppdrag. Se [mobilspecen](specs/MOBIL_SPEC.md) och [#155](https://github.com/zaida-wiss/tomteland/issues/155).
+
+## 2026-12-22 – Tre minuter före och efter varje minispel (godkänt av ägaren)
+På varje plats finns 3 minuter före minispelet och 3 minuter efter. Då kan man ta emot och ringa samtal, fiska ledtrådar av nissar, köpa och utföra uppdrag för att tjäna mer tomtepengar och fylla i boken över ledtrådar. Ersätter de 5 minuterna. Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om misstänkta. Se [mobilspecen](specs/MOBIL_SPEC.md), [#314](https://github.com/zaida-wiss/tomteland/issues/314) och [#316](https://github.com/zaida-wiss/tomteland/issues/316).
+
+## 2026-12-22 – Inga anonyma tips på TV (godkänt av ägaren)
+Anonyma tips visas aldrig på TV:n. TV:n ger detaljer om nissarna till detektivarbetet bara när Berättaren pratar med nissarna. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Ett anonymt tips per plats (godkänt av ägaren)
+”Dagens tips” är samma sak som de anonyma samtalen, nu kallade anonyma tips. På varje plats får varje spelare ett anonymt tips, någon gång under de 5 minuterna. De behöver inte ringa samtidigt. Ersätter att alla får tipset samtidigt. Se [mobilspecen](specs/MOBIL_SPEC.md) och [#212](https://github.com/zaida-wiss/tomteland/issues/212).
+
+## 2026-12-22 – Anonyma tips utan namn (godkänt av ägaren)
+Den som ringer anonymt säger varken namn eller roll, det är bara ett anonymt tips. Ersätter att nissen presenterar sig före sitt ärende. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Anonyma och köpta samtal (godkänt av ägaren)
+De anonyma samtalen ger bara små ledtrådar, och det är de som alla får lika många av. Dessutom kan man köpa samtal av bybor. Bybon ringer upp med bild, presenterar sig när man svarar och ger tre sekunder senare en ledtråd, vars trovärdighet spelaren bedömer själv. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Anonyma samtal får ringa en ensam spelare (godkänt av ägaren)
+De anonyma samtalen får ringa hos enskilda spelare. Varje spelare får lika många samtal under spelet, men de får komma vid olika tillfällen. Ersätter, för anonyma samtal, regeln att ingen telefon ringer när bara någon får en hemlighet. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-22 – Fem minuter för anteckningar och samtal (godkänt av ägaren)
+På varje plats finns 5 minuter enbart för att uppdatera sina anteckningar och för att ta emot eller ringa samtal. Se [mobilspecen](specs/MOBIL_SPEC.md) och [#314](https://github.com/zaida-wiss/tomteland/issues/314).
+
 ## 2026-12-22 – Nissenamn på en rad i lobbyns kö (godkänt av ägaren, [#305](https://github.com/zaida-wiss/tomteland/issues/305))
 Långa nissenamn radbryts inte under nissarna i TV-lobbyn; köplatsen blir så bred som namnet. Texten görs inte mindre. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
