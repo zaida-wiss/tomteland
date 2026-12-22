@@ -13,19 +13,12 @@ const places: [Place, string][] = [
 
 const frame = (id: string) => document.getElementById(id) as HTMLIFrameElement
 const tv = frame('tv')
-const menu = document.getElementById('menu')!
 const list = document.getElementById('places')!
-
-function toggle(open: boolean) {
-  list.hidden = !open
-  menu.setAttribute('aria-expanded', String(open))
-}
-menu.onclick = () => toggle(list.hidden)
 
 function item(label: string, run: () => void) {
   const button = document.createElement('button')
   button.textContent = label
-  button.onclick = () => { toggle(false); run() }
+  button.onclick = run
   list.append(button)
 }
 for (const [place, label] of places) {
@@ -50,7 +43,7 @@ localStorage.setItem(saved, id)
 tv.src = `/?tv=${id}`
 
 function fit() {
-  const scale = Math.min((innerWidth - 64) / (1280 + 2 * 390 * 0.8), (innerHeight - 32) / 720)
+  const scale = Math.min((innerWidth - 64) / (1280 + 2 * 390 * 0.8), (innerHeight - 100) / 720)
   for (const box of document.querySelectorAll<HTMLElement>('.box')) {
     const width = Number(box.dataset.w), height = Number(box.dataset.h)
     const own = width > height ? scale : scale * 0.8

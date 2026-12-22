@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipJoinSteps } from './intro.js'
 
 // #15 – public presentation on the TV, private profile controls on the phone.
 test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn', async ({ browser, page: tv }) => {
@@ -28,6 +29,7 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
     expect(await mine.innerText()).not.toMatch(/tomtepeng/i)
     expect(await phone.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
   }
+  await skipJoinSteps(phones[0])
   await phones[0].getByRole('button', { name: 'Prova exempelbild' }).click()
   await expect(panel.getByRole('img', { name: names[0] + ' med exempelbild' })).toBeVisible()
   await expect(panel.getByRole('img', { name: names[1] + ' med standardprofil' })).toBeVisible()

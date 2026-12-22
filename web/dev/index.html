@@ -6,19 +6,17 @@
   <title>Tomteland – utvecklingsvy</title>
   <style>
     body { margin: 0; background: #1b1b1f; color: #fff; font: 16px system-ui, sans-serif; height: 100vh; overflow: hidden; }
-    header { position: fixed; top: 8px; left: 8px; z-index: 1; }
+    header { display: flex; justify-content: center; padding: 8px; }
     button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid #666; border-radius: 8px; background: #2b2b31; color: #fff; cursor: pointer; }
-    nav { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding: 8px; background: #2b2b31; border-radius: 8px; }
-    nav[hidden] { display: none; }
-    main { display: flex; align-items: center; justify-content: center; gap: 16px; height: 100vh; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+    main { display: flex; align-items: center; justify-content: center; gap: 16px; height: calc(100vh - 68px); }
     .box { overflow: hidden; border-radius: 14px; background: #000; }
     iframe { border: 0; transform-origin: 0 0; }
   </style>
 </head>
 <body>
   <header>
-    <button id="menu" aria-expanded="false" aria-controls="places" aria-label="Meny">☰</button>
-    <nav id="places" hidden></nav>
+    <nav id="places" aria-label="Hoppa i spelet"></nav>
   </header>
   <main>
     <div class="box" data-w="390" data-h="844"><iframe id="phone1" allow="camera" title="Mobil 1"></iframe></div>

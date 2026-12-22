@@ -23,7 +23,7 @@ main:not(.tv, :has(.wyr-mobile)) {
   & .elf-info strong { line-height: 1.25 }
   & .own .elf-portrait.full { width: clamp(3rem, 10dvh, 6rem); flex: none }
   & .own button { margin: 0 }
-  & .name-field { flex-wrap: wrap }
+  & .name-field { flex-wrap: wrap; margin: .25rem 0 }
   & .name-field input { min-width: 0; max-width: 100%; flex: 1 }
   & .panel dl, & .panel > code { margin: .3rem 0 }
   & .panel > h2 { font-size: 1rem }
@@ -32,6 +32,8 @@ main:not(.tv, :has(.wyr-mobile)) {
   main:not(.tv):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
   main:not(.tv):has(.own) header p { margin: 0; font-size: .875rem }
   main:not(.tv) .own .elf-portrait.full { width: 3rem }
+  main:not(.tv) .own .name-field { margin: .1rem 0 }
+  main:not(.tv) .own .name-field input { padding-block: .15rem }
 }
 /* Redigera i en separat vy med samma tillstånd. När tangentbordet stängs
    återkommer hela formuläret och aktuell profil. */
@@ -39,6 +41,7 @@ main:not(.tv, :has(.wyr-mobile)) {
   main:not(.tv):has(#number:focus) :is(header, .game-card),
   main:not(.tv):has(.name-field input:focus) .panel > :not(.own),
   main:not(.tv) .own:has(.name-field input:focus) > :not(.name-field, .elf) { display: none }
+  main:not(.tv) .own:has(.name-field input:focus) :is(.elf-portrait, .reroll, .balance) { display: none }
 }
 main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .own { padding: .25rem }
@@ -49,7 +52,7 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .gather h2 { font-size: 1.4rem }
 }
 /* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
-main:not(.tv):has(.photo-editor) {
+main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .panel > :not(.own), & .own > :not(.photo-editor) { display: none }
   & .photo-stage { width: min(14rem, 27dvh) }
   & .photo-editor { gap: .3rem; margin: 0 }

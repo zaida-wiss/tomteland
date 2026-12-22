@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 import { skipIntro } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -12,12 +13,15 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
     await phone.goto(url!)
+    await expectMobileFit(phone)
+    await skipJoinSteps(phone)
+    await phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name').click()
     const field = phone.getByLabel('Ditt nissenamn')
     await field.fill('Mjölkmustaschmannen')
     await field.press('Enter')
     await expect(phone.getByText('Mjölkmustaschmannen', { exact: true })).toBeVisible()
     await expectMobileFit(phone)
-    await field.focus()
+    await phone.locator('.name-text.nisse-name').click()
     await phone.setViewportSize({ width: viewport.width, height: 300 })
     await expectMobileFit(phone)
     await field.press('Enter')
@@ -158,9 +162,8 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   for (const name of ['Vintermustaschmannen', 'Pepparkaksmästaren', 'Midvintermörkret', 'Mjölkmustaschmannen']) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await phone.goto(url!)
-    const field = phone.getByLabel('Ditt nissenamn')
-    await field.fill(name)
-    await field.press('Enter')
+    await skipJoinSteps(phone)
+    await typeNisseName(phone, name)
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }

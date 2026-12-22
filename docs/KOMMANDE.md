@@ -18,3 +18,5 @@
 - Mobilens lobby: tärningarna i en kolumn längst till höger – [#254](https://github.com/zaida-wiss/tomteland/issues/254)
 - Egen bild: lättare att flytta, och ta foto i mobilläget på dator – [#255](https://github.com/zaida-wiss/tomteland/issues/255)
 - Flexbox-genomgång: inget kapas, allt får sitt utrymme – [#256](https://github.com/zaida-wiss/tomteland/issues/256)
+- TV:ns startskärm som i Lovable: styrknappar, spelartext, berättare – [#260](https://github.com/zaida-wiss/tomteland/issues/260)
+- TV-lobbyn: nissarna går ut och ställer sig på marken framför alven – [#207](https://github.com/zaida-wiss/tomteland/issues/207)
