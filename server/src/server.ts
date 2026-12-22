@@ -114,7 +114,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [id, current] of rooms) {
       const game = current.session.game
       const round = game?.minigame
-      if (!round || round.finished || game?.paused || closesAt(round) > now()) continue
+      // Ett pågående fönster går före minispelets klocka.
+      const closes = game?.wait ? game.wait.deadline : round && !round.finished ? closesAt(round) : Infinity
+      if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
         if (rooms.get(id) === current && current.session.game === game) {

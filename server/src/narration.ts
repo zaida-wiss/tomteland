@@ -30,7 +30,8 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   if (game.phase === 'final') return 'berattare-slut'
-  if (game.wyr) return
+  // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
+  if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'
   const round = game.minigame
   if (round && !round.finished) {

@@ -1,5 +1,6 @@
 import { HostBar, HostControls } from './HostControls'
 import { Preparation } from './Preparation'
+import { Wait } from './Wait'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
@@ -129,12 +130,13 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
+          {game.wait && <Wait wait={game.wait} />}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -142,7 +144,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
           )}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
-          {me && !playing && !game.preparation && game.guess && (
+          {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}

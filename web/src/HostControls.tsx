@@ -49,6 +49,9 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       {game.wyr && !game.paused && (
         <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather"><Icon name="skip" /></button>
       )}
+      {game.wait && (
+        <button onClick={() => sure('Hoppa över väntetiden?', () => host('skip'))} aria-label="Hoppa över väntetiden" title="Hoppa över väntetiden"><Icon name="skip" /></button>
+      )}
       {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}

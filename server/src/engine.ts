@@ -19,6 +19,8 @@ export type Game = {
   ready?: string[]
   overrides?: string[]
   minigame?: Charade
+  /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
+  wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
   lastQuestionIds?: string[]
@@ -32,6 +34,7 @@ export type Game = {
 }
 
 export const GUESS_FEE = 20
+export const WAIT_TIME = 180000
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone }
@@ -86,7 +89,28 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     const minigame = startCharade(updated, { ...context, online: ready })
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
-  return syncCharade(updated, context)
+  return syncWait(game, syncCharade(updated, context), context)
+}
+
+// Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
+function syncWait(previous: Game, game: Game, context: RoundContext): Game {
+  const ended = previous.minigame && !previous.minigame.finished && game.minigame?.finished
+  const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
+  if (!wait) return game
+  if (game.paused && wait.frozen === undefined) {
+    return { ...game, wait: { ...wait, frozen: Math.max(0, wait.deadline - context.now) } }
+  }
+  if (!game.paused && wait.frozen !== undefined) {
+    return { ...game, wait: { after: wait.after, deadline: context.now + wait.frozen } }
+  }
+  return ended ? { ...game, wait } : game
+}
+
+// Efter fönstret före minispelet tar ”redo”-steget vid. Ensam kvar finns inget minispel att förbereda.
+function endWait(game: Game): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  if (game.wait!.after) return { ...game, wait: undefined }
+  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
 }
 
 function apply(game: Game, command: Command, context?: RoundContext): Game | undefined {
@@ -103,7 +127,9 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   }
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
-    return context && timeout(game, context)
+    if (!context) return
+    if (!game.wait) return timeout(game, context)
+    return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
   if (command.type === 'host') return hostAction(game, command, context)
   const { player } = command
@@ -152,7 +178,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (!context || game.phase !== command.phase || !game.ready?.includes(player) || game.overrides?.includes(player)) return
     return { ...game, overrides: [...game.overrides ?? [], player] }
   }
-  if (game.ready) return
+  if (game.ready || (game.wait && !game.wait.after)) return
   if (command.type === 'guess') {
     // Tidiga gissningar öppnas efter runda 3. Finalens gratis slutgissning är ett eget moment (#125).
     if (!guessOpen(game)) return
@@ -164,7 +190,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     const coins = { ...game.coins, [player]: (game.coins?.[player] ?? 0) - GUESS_FEE }
     const guessed = { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
     // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
-    return correct === 4 ? { ...guessed, phase: 'final', winner: player } : guessed
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined } : guessed
   }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
@@ -173,7 +199,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'next') {
     // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
-    if (game.phase === 'final' || !waitFor.every(p => game.done.includes(p))) return
+    if (game.phase === 'final' || game.wait || !waitFor.every(p => game.done.includes(p))) return
     return advance(game, context)
   }
 }
@@ -199,7 +225,9 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
-  if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
+  if (context && next.phase.startsWith('round-') && active.length >= 2) {
+    return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
+  }
   return { ...next, minigame: undefined }
 }
 
@@ -227,6 +255,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   }
   if (command.action === 'skip') {
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
+    if (game.wait) return endWait(game)
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -296,7 +325,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },

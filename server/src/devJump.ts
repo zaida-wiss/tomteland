@@ -13,7 +13,9 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   const prepare = () => { for (const player of players) run({ type: 'ready', phase: game.phase, player }) }
   const skip = () => run({ type: 'host', action: 'skip' })
   const nextRound = () => {
+    skip()
     prepare()
+    skip()
     skip()
     for (const player of players) run({ type: 'done', player })
     run({ type: 'next', player: players[0] })
@@ -26,6 +28,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
+  // Förbi de tre minuterna före minispelet.
+  skip()
   if (place === 'charades-start') return game
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
@@ -34,6 +38,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   }
   if (place === 'guess') {
     while (game.phase !== 'round-4') nextRound()
+    skip()
     prepare()
     skip()
     return { ...game, coins: Object.fromEntries(players.map(player => [player, Math.max(GUESS_FEE, game.coins?.[player] ?? 0)])) }

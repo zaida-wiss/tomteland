@@ -101,10 +101,14 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   tv.on('dialog', dialog => dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   const phone = phones[0]
+  // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
+  const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   for (let round = 1; round <= 5; round++) {
     await expect(phone.getByTestId('phase')).toHaveText('Runda ' + round)
+    await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await skipWait()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
     if (round === 4) {
       const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
