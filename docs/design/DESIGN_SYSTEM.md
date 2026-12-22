@@ -78,6 +78,8 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
+**Spelbrädet** (spelarlistan) är ett frostat glasband från kant till kant ovanpå himlen, minst en femtedel av höjden och likadant genom hela spelet. Bakgrunden har alltid skärmens bredd och står på nederkanten; är skärmen högre fyller brädet ovanför (beslut 2026-12-22, #378).
+
 Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
 
 ### Ramens placering (TV)
