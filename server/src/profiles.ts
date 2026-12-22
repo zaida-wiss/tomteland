@@ -131,10 +131,10 @@ export function roundProfiles(session: Session): Villager[] {
   return session.villagers ?? drawVillagers(session)
 }
 
-// N21–N30 delar bild med N01–N10, så tärningen väljer bland de 20 olika bilderna.
+// Varje nisse N01–N30 har en egen bild, så tärningen väljer bland alla 30.
 export function nextOutfit(taken: string[]) {
-  const picture = (id: string) => (Number(id.slice(1)) - 1) % 20
+  const picture = (id: string) => Number(id.slice(1)) - 1
   const used = new Set(taken.map(picture))
-  const free = outfits.slice(0, 20).filter(id => !used.has(picture(id)))
+  const free = outfits.filter(id => !used.has(picture(id)))
   return free[randomInt(free.length)]
 }

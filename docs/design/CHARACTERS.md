@@ -7,7 +7,7 @@ Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens f
 - Varje nisse är en helkroppsbild (transparent WebP, 600 px bred) i `web/public/nissar/N01.webp` …. Hålet är data per nisse i `web/src/elfHole.ts`: `{ shape: 'ellipse', cx, cy, rx, ry }` i bildens pixlar. Fler nissar läggs till med en bildfil och en rad i tabellen; ingen annan kod ändras.
 - Två vyer: `full` (hela nissen, ofta i spelet, till exempel lobbyn) och `face` (från axlarna upp till luvspetsen, i TV-marginalen under spelet och i listor). Alla nissar zoomas på samma sätt.
 - Testat i `web/src/elfHole.test.ts` (unika id, hålets läge, vyerna) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet).
-- Status: 20 nissar finns (N01–N20, bilder från Leonardo.ai, tomtar utan skägg; kön per bild ej angivet än). Målet är 30 unika unisexnissar enligt GAME_SPEC.md; utifrån dokumenterad status återstår 10.
+- Status 2026-12-22: 30 egna bilder finns (N01–N30). N01–N18 är nya, med transparent bakgrund och samma hål (mitt 300,470, rx 95, ry 104) på duken 600×1500. N19–N30 är äldre Leonardo-bilder med eget hål. Ägaren vill byta ut de äldre allt eftersom nya unika nissar skapas; liknande frisyrer och strumpbyxor är tillåtna, men kläderna ska vara olika. Klädbeskrivningarna i tabellen nedan gäller de äldre bilderna och är inte uppdaterade.
 
 ## Gemensamma regler
 - 30 unika färdiga karaktärer (20 klara), slumpas utan dubbletter; MVP har 2–30 spelare.

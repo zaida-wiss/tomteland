@@ -16,14 +16,22 @@ afterEach(async () => {
   server = undefined
 })
 
-// N21–N30 delar bild med N01–N10.
-const picture = (id: string) => (Number(id.slice(1)) - 1) % 20
+// Varje nisse N01–N30 har en egen bild.
+const picture = (id: string) => Number(id.slice(1)) - 1
 
 it('ger en annan bild än den man har och än de andras', () => {
   for (let i = 0; i < 200; i++) {
     const next = nextOutfit(['N01', 'N22'])
-    expect([0, 1]).not.toContain(picture(next))
+    expect([0, 21]).not.toContain(picture(next))
   }
+})
+
+it('N21–N30 är egna bilder och kan väljas även när N01–N10 är upptagna', () => {
+  const taken = Array.from({ length: 10 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
+  const seen = new Set<string>()
+  for (let i = 0; i < 400; i++) seen.add(nextOutfit(taken))
+  expect([...seen].every(id => Number(id.slice(1)) > 10)).toBe(true)
+  expect(seen.has('N21')).toBe(true)
 })
 
 it('tärningen byter figur för en mobil i lobbyn', async () => {
