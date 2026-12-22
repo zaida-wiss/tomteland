@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 
 
 test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns på TV:n', async ({ browser, page: tv }) => {

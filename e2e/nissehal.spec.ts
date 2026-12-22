@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipJoinSteps } from './intro'
+import { skipJoinSteps } from './intro.js'
 import { deflateSync } from 'node:zlib'
 import { holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
 

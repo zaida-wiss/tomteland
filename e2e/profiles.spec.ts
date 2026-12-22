@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps } from './intro'
+import { skipJoinSteps } from './intro.js'
 
 // #15 – public presentation on the TV, private profile controls on the phone.
 test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn', async ({ browser, page: tv }) => {

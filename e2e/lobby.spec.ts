@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { inPicture } from './scene'
+import { inPicture } from './scene.js'
 
 test('nissarna turas om i portalen och köar i snön', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })

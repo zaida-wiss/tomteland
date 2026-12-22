@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test'
-import { skipJoinSteps } from './intro'
+import { skipJoinSteps } from './intro.js'
 
 // WCAG: bakgrundsbilden kan vara vad som helst, så plattan måste räcka både över svart och över vitt.
 async function contrast(locator: Locator) {

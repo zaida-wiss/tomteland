@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 import { skipIntro } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 

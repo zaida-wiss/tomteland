@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { inPicture } from './scene'
+import { inPicture } from './scene.js'
 
 // #176–177: kontrollera TV:ns synliga innehåll, läsbarhet och tryckytor i webbläsaren.
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {

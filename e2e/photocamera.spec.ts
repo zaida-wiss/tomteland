@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipJoinSteps } from './intro'
+import { skipJoinSteps } from './intro.js'
 
 test.use({ launchOptions: {
   executablePath: process.env.CHROMIUM_PATH,

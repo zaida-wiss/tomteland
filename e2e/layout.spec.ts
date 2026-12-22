@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 
 async function lobby(browser: Browser, tv: Page, names: string[]) {
   await tv.goto('/')
