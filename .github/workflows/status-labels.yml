@@ -81,7 +81,7 @@ jobs:
                 // Mergad till stage (eller dev/main) = klart. Vi mergar till stage, inte till
                 // standardgrenen, så GitHub stänger inte ärendet av sig själv.
                 if (pr.merged && pr.head.repo && pr.head.repo.full_name === `${owner}/${repo}`
-                    && !['main', 'dev', 'stage'].includes(pr.head.ref)) {
+                    && !['main', 'dev', 'stage', 'lovable'].includes(pr.head.ref)) {
                   // Radera grenen efter merge (AGENTS.md). Aldrig skyddade grenar eller grenar från forkar.
                   try {
                     await github.rest.git.deleteRef({ owner, repo, ref: `heads/${pr.head.ref}` });

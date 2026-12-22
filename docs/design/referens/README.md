@@ -7,6 +7,8 @@ Här ligger ägarens exempelbilder som spelets utseende ska följa. Se ärendet 
 - Skriv gärna en rad per bild nedan om vad den ska visa: stil, färger, figurer eller vyer.
 
 ## Bilder
+Senare beslut gäller framför det bilderna visar: paneler är frostat glas, berättaren är en alv (inte tomtefar), spelet har tio minispel och 2–30 spelare.
+
 Ägarens referensbilder (2026-12-19). De visar målet för utseendet. De är inspiration, inte färdiga tillgångar.
 
 - `nisseauktionen-tv.png` – TV, runda 3 av 5, ”Nisseauktionen”. Skylt i trä med titel och gul pergamentremsa för instruktionen. Tomtefar med klubba i mitten, tre föremål på podier med namnskylt, det valda föremålet lyser. ”Högsta bud: 30 tomtepengar” på en röd skylt. Fyra nissar längst ned i runda guldramar med namnskyltar. Runda i en liten röd skylt uppe till vänster.

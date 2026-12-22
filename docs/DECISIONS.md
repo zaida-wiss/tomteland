@@ -16,9 +16,14 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 |---|---|
 | 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
+| Gissningar är gratis | [Motorn](../server/src/engine.ts) tar 20 tomtepengar (`GUESS_FEE`). |
+| En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
 | Tio minispel, gissning efter det sjätte | [Motorn](../server/src/engine.ts) har fem rundor och öppnar gissning efter tre. |
 
 ## Senaste godkännanden
+
+## 2026-12-22 – Lovable-filerna på egen gren (godkänt av ägaren)
+Lovable-filerna finns bara på grenen `lovable` och mergas aldrig till `stage`. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut.
 
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 

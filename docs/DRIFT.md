@@ -22,10 +22,10 @@ Efter `npm ci --include=dev` och `npx playwright install chromium` körs
 Kontrollera även att båda tjänsterna har driftsatt aktuell revision.
 Ett grönt test mot en äldre dev-version verifierar inte PR-koden.
 
-### Provspel i dev efter merge
+### Provspel i dev efter merge till dev
 
 Det finns ingen separat förhandsmiljö. Varje ärende byggs på en egen gren
-och mergas till `dev` när lint, build, enhetstester och e2e är gröna.
+och mergas till `stage` när lint, build, enhetstester och e2e är gröna. `stage` mergas till `dev` när en hel funktion är klar.
 Vercel-projektet `tomteland-dev` följer grenen `dev` som Production, och
 Render-tjänsten `tomteland-dev` är inställd på **On Commit** för `dev`.
 Render-appen på GitHub behöver åtkomst till just `zaida-wiss/tomteland`.

@@ -4,8 +4,9 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 
 | Begrepp | Betydelse |
 |---|---|
-| Nisselandet | Spelets fiktiva julvärld. |
+| Tomteland | Spelets fiktiva julvärld. |
 | Spelare | Person som deltar via egen enhet. |
+| Berättaren | Alv utanför tomtebyn som berättar för spelarna. Inte en av de 30 nissarna. |
 | Nisse | Karaktär i spelvärlden, spelad av en deltagare eller styrd av spelet. |
 | Mysterium | Berättelsens gåta med en logiskt sammanhängande, fastställd lösning. |
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
@@ -21,7 +22,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
-| Jargong | Valt läge: barnvänligt, traditionellt eller busigt. |
+| Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder traditionellt. |
 | Final | Avslutande moment med lösningsförslag och avslöjande. |
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |

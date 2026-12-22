@@ -1,11 +1,11 @@
 # Nissebilder – krav och bildtext
 
-Gäller alla 32 spelarnissar (unisex, ingen könsuppdelning; 20 klara). Se `docs/DECISIONS.md` (32 nissar och unisex 2026-12-19, hål för ansiktet, inga skägg, gratis AI-bildtjänst).
+Gäller alla 30 spelarnissar (unisex, ingen könsuppdelning; 20 klara). Se `docs/DECISIONS.md` (unisex 2026-12-19, 30 nissar 2026-12-20, hål för ansiktet, inga skägg, gratis AI-bildtjänst).
 
 ## Krav
 - En färdig bild per nisse, framifrån, hela kroppen. Inga lager.
 - PNG med **äkta genomskinlighet**: bakgrunden och hålet för ansiktet ska vara genomskinliga (inget vitt, inget rutmönster inbakat i bilden).
-- Ett **avlångt (oval) hål** för ansiktet, likadant på alla nissar, i samma läge och storlek. Ingenting hänger in över hålet (hår, luva, skägg får ligga runt det).
+- Ett **avlångt (oval) hål** för ansiktet, helst lika på alla nissar. Spelet lagrar form och läge per nisse (`web/src/elfHole.ts`). Ingenting hänger in över hålet (hår, luva, skägg får ligga runt det).
 - **Inget skägg på nya nissar, varken tjejer eller killar.** Barnnissar som i referensbilderna. Undantag: de nuvarande skäggiga testnissarna får finnas kvar (beslut 2026-12-19).
 - **Unisex:** nissarna är varken tjejer eller killar. Skriv "a young tomte child", inte "girl" eller "boy".
 - Spetsig luva med pälskant, spetsiga öron, kläder med mönster som matchar luvan, krage eller halsduk. Alla ska se ut att höra ihop med `docs/design/referens/startsida-tv.png` och `lobby-tv-nissar.png`.
