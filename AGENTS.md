@@ -66,6 +66,15 @@ Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. 
 
 Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Använd specialiserade underagenter när arbetet är brett eller går att köra parallellt och miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
 
+### Håll dig till dina ärenden
+
+Flera sessioner kan arbeta samtidigt. Därför:
+
+- Arbeta bara med ärenden som sessionen själv har tagit. Rör inte andras ärenden, grenar, pull requests eller arbetskataloger, och stoppa inte deras processer.
+- Ändra bara det ditt ärende kräver. Ser du något annat som behöver göras: skapa ett ärende eller kommentera det befintliga, och bygg det inte.
+- Behöver du ändra kod som ett annat pågående ärende arbetar med: kommentera beroendet på båda och vänta, eller fråga ägaren.
+- Arbeta i en egen arbetskatalog (`git worktree`). Byt aldrig gren i en katalog som en annan session använder.
+
 ## Implementera och granska
 
 1. Dokumentera publikt gränssnitt och testets omfattning. Förankra nya testgränser.

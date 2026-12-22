@@ -83,6 +83,9 @@ Fotovyn efter QR-skanningen och utseendet enligt Lovable-projektet är samma sak
 ## 2026-12-22 – Vyerna liknar Lovable-projektet, men inte nissarna (godkänt av ägaren)
 Mobilvyn och TV-vyn ska stämma ganska väl överens med bilderna i Lovable-projektet. Lovable-projektets nissar används inte; spelet använder de nissar som är på väg in. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
 
+## 2026-12-22 – Varje session håller sig till sina ärenden (godkänt av ägaren)
+Flera agenter ska kunna arbeta samtidigt utan att röra varandras kod och ärenden. Se [arbetssättet](../AGENTS.md#håll-dig-till-dina-ärenden) och [#294](https://github.com/zaida-wiss/tomteland/issues/294).
+
 ## 2026-12-22 – Tärning för nissefiguren (godkänt av ägaren)
 I lobbyn slumpar spelaren sin nissefigur (kläder och kropp, en och samma bild) med en tärning, på samma sätt som namnet. Ingen får samma bild som någon annan spelare. Se [nissar](specs/NISSAR_SPEC.md) och [#246](https://github.com/zaida-wiss/tomteland/issues/246).
 
