@@ -101,6 +101,8 @@ export interface ClientEvents {
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   photo: (value: string | null) => void
+  /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
+  outfit: () => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void
@@ -118,4 +120,6 @@ export interface ClientEvents {
   leave: () => void
   host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
   end: () => void
+  /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'guess' | 'final') => void
 }

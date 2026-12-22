@@ -1,11 +1,12 @@
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
-import { connectedVotes, newGame, play, view, type Command } from './engine.js'
+import { connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { devJump, DEV_PLACES } from './devJump.js'
 
 function gameCode() {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -19,7 +20,7 @@ type Room = {
   players: Map<string, Client>
 }
 
-export function createServer(source: string | Store = ':memory:', now = Date.now) {
+export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
   const http = createHttpServer((request, response) => {
     if (request.url?.split('?')[0] === '/revision.txt') {
@@ -95,14 +96,18 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = room.session
     const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
     if (!game) return false
+    await commit(room, game, order.type === 'start', activity)
+    return true
+  }
+  async function commit(room: Room, game: Game, started: boolean, activity = true) {
+    const session = room.session
     // Egna bilder raderas när spelet är slut.
     const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
-    const villagers = order.type === 'start' ? roundProfiles(session) : session.villagers
+    const villagers = started ? roundProfiles(session) : session.villagers
     const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     publish(room)
-    return true
   }
   // Expiry uses the same serialized commands as a tap arriving at the deadline.
   const tick = setInterval(() => {
@@ -246,6 +251,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
       return name === profile.name ? undefined : { name }
     }, acknowledge))
+    // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
+    socket.on('outfit', () => void changeProfile(profile => ({
+      id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
+    })))
     socket.on('photo', value => void changeProfile(profile => {
       if (value === null) return profile.photo ? { photo: undefined } : undefined
       return validPhoto(value) ? { photo: value } : undefined
@@ -315,6 +324,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
+
+    // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
+    if (devTools) socket.on('devJump', place => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
+      const game = devJump(room.session.game ?? newGame(), [...room.players.keys()], place, now())
+      if (game) await commit(room, game, true)
+    }))
 
     let hidden = false
     socket.on('visibility', (background, acknowledge) => {

@@ -20,6 +20,7 @@ import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
+import { devBridge } from './devBridge'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -237,6 +238,7 @@ function App() {
       else if (roomId) socket.emit('join', roomId)
       else if (!manual) setRejected(true)
     })
+    if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('code', setNumber)
     socket.on('joined', id => {
@@ -349,6 +351,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
+                reroll={() => { if (socket.connected) socket.emit('outfit') }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}

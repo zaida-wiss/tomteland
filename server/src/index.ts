@@ -9,4 +9,6 @@ if (process.env.RENDER && !process.env.MONGODB_URI) {
 const source = process.env.MONGODB_URI
   ? await mongoStore(process.env.MONGODB_URI).catch(() => { throw new Error("Kan inte ansluta till sessionsdatabasen") })
   : process.env.SESSION_DB ?? ".data/sessions.sqlite"
-createServer(source).http.listen(port)
+// Utvecklingsläget slås bara på lokalt, aldrig i drift.
+const devTools = process.env.TOMTELAND_DEV === '1' && !process.env.RENDER && process.env.NODE_ENV !== 'production'
+createServer(source, Date.now, { devTools }).http.listen(port)
