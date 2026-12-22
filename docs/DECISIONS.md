@@ -95,6 +95,8 @@ När ett befintligt test uttryckligen kräver ett äldre beteende som ersatts av
 ## 2026-12-21 – Ta över bilder från Lovable-repot, bara bilderna, och lägg till bredvid (godkänt av ägaren)
 Ägaren vill använda utseendet och bilderna från Lovable-repot `zaida-wiss/tomtelandets-hemliga-nissar` för att göra Tomteland snyggare, med bättre UX och tillgänglighet och fokus på rätt sak vid rätt tid. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
 
+Förtydligat av ägaren 2026-12-22 (muntligt): med bilderna menas framför allt miljöerna, alltså hur till exempel auktionssalen och biblioteket ska se ut.
+
 Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där de skiljer sig från punkterna nedan gäller de senare.
 
 - **Aldrig pusha** till Lovable-repot. Det läses bara.
