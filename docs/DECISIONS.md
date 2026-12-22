@@ -213,6 +213,9 @@ Ingen gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet
 ## 2026-12-22 – Slutgissningen görs i detektivboken (godkänt av ägaren, ärende #330)
 Boken nås via en diskret ikon uppe till vänster på mobilen och samlar hemliga anteckningar, ledtrådar, relationskartan och misstankegraderna. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
+## 2026-12-22 – Målbild för detektivboken på mobilen (godkänt av ägaren, ärende #330)
+Boken ersätter den egna Gissa-vyn. [Bilderna](design/referens/README.md) gäller designmässigt, inte innehållsmässigt.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
