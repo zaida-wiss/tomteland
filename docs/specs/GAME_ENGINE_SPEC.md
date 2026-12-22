@@ -6,7 +6,7 @@ Högst två gissningar; alla gissningar är gratis (beslut 2026-12-20), korrekt 
 ## Acceptans
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.
 ## Öppet
-Priser, budregler, lika bud, första fel efter sista minispelet, utslagsminispel och exakta moment i minispelen. Inga nya regler beslutade.
+Första fel efter sista minispelet, utslagsminispel och exakta moment i minispelen. Budregler, lika bud och att auktion saknas efter sista platsen är beslutade 2026-12-22 (#341), se [mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## Utslagsminispel
 Vid lika högsta saldo bland spelare med helt rätt slutgissning slumpas ett av de befintliga minispelen. Bara de lika spelarna deltar, i en kraftigt förkortad version. Blir det oavgjort igen slumpas ett nytt tills en spelare vinner.
