@@ -13,7 +13,6 @@
 - Upplägg efter antal spelare – [#240](https://github.com/zaida-wiss/tomteland/issues/240)
 - Databaserna för dev och produktion – [#238](https://github.com/zaida-wiss/tomteland/issues/238)
 - Adresser och endpoints – [#239](https://github.com/zaida-wiss/tomteland/issues/239)
-- Starta spel i produktion – [#193](https://github.com/zaida-wiss/tomteland/issues/193)
 - Bläddra bland nissenamn och nissefigurer – [#246](https://github.com/zaida-wiss/tomteland/issues/246)
 - Mobil- och TV-vy som Lovable-bilderna (inte deras nissar) – [#200](https://github.com/zaida-wiss/tomteland/issues/200), med fotovyn efter QR-skanningen – [#247](https://github.com/zaida-wiss/tomteland/issues/247)
 - Flexbox-genomgång: inget kapas, allt får sitt utrymme – [#256](https://github.com/zaida-wiss/tomteland/issues/256)
