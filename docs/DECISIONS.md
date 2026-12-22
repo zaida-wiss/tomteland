@@ -3,11 +3,17 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Alla fördelar kan sparas (godkänt av ägaren, ärende #341)
+Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Sett och saknas blir ärenden (godkänt av ägaren, ärende #282)
+Varje punkt får ett ärende eller stryks med skäl. Det som kräver ägarens beslut blir ett grillärende som blockerar berörda byggen. Agenten hjälper ägaren att prioritera. Se [ärendehanteringen](agents/issue-tracker.md#sett-och-saknas).
+
 ## 2026-12-22 – Man väljer vems senaste ledtråd man vill ha (godkänt av ägaren, ärende #341)
 Gäller ledtråden som man bjuder på på Nisseauktionen: man får den valda spelarens nyaste ledtråd som man inte redan har själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – Fördelen Hacker (ägaren, ärende #362)
-Du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+Du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – Peka ut finns kvar, bara för nöje (godkänt av ägaren, ärende #341)
 Peka ut säljs på Nisseauktionen för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har den fördelen. Ersätter att Peka ut utgår. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
