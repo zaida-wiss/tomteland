@@ -37,5 +37,8 @@
 - Berättarens text nere på TV:n och tyst i mobilen – [#346](https://github.com/zaida-wiss/tomteland/issues/346)
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)
 - Fördelen Hacker: kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
+- TV: bakgrunden i full bredd och ett spelbräde över himlen – [#378](https://github.com/zaida-wiss/tomteland/issues/378)
+- Mobil: egen nisse minst halva skärmens höjd – [#379](https://github.com/zaida-wiss/tomteland/issues/379)
+- Would you rather på mobil: en nisse i taget, som hel figur – [#380](https://github.com/zaida-wiss/tomteland/issues/380)
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
 - Avslutas spelet ska bekräftelserutan säga vad som raderas – [#391](https://github.com/zaida-wiss/tomteland/issues/391)

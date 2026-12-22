@@ -246,9 +246,12 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 #root:has(.player-bar) { padding-top: max(2rem, var(--spelare-botten, 0px) + .5rem) }
 .player-bar:empty { display: none }
 .player-bar {
-  position: fixed; top: 1.1rem; left: 50%; transform: translateX(-50%); z-index: 4;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; margin: 0; padding: 0; list-style: none;
-  width: max-content; max-width: calc(100vw - 24rem);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 3; margin: 0; list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .4rem 1rem;
+  /* Spelbrädet: samma band över himlen hela spelet. Det fyller ovanför bilden (16:9) när skärmen är högre (#378). */
+  box-sizing: border-box; min-height: max(20vh, 100vh - 56.25vw); padding: .5rem 12rem;
+  background: #0d203ebf; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #fff7db40;
 }
 .player-bar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; min-width: clamp(4.2rem, 9vw, 7rem); color: #fff7db; font-size: .95rem; text-shadow: 0 1px 3px #06192d }
 .player-bar li.gone { opacity: .5 }
@@ -268,11 +271,15 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 [data-testid=phase] { font: 400 1rem/1.2 Lexend, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }
 
 
-/* TV-lobbyn följer en bild (16:9) som alltid visas hel, nederst och mitt på: --sw × --sh. Alla platser är andelar av den. */
+/* TV:ns bakgrund följer skärmens bredd och står på nederkanten (#378). */
+@media (orientation: landscape) {
+  #root:has(.tv) { background-size: auto, 100% auto, auto; background-position: center, center bottom, center }
+}
+
+/* TV-lobbyn följer en bild (16:9) i full bredd, nederst: --sw × --sh. Alla platser är andelar av den. */
 #root:has(.tv > .invite) {
-  --sw: min(100vw, 100vh * 16 / 9);
+  --sw: 100vw;
   --sh: calc(var(--sw) * 9 / 16);
-  --sx: calc((100vw - var(--sw)) / 2);
   background: url(/bakgrunder/lobby.webp) center bottom / var(--sw) var(--sh) no-repeat fixed, #0b1a38;
   padding: max(8vh + 5rem, var(--spelare-botten, 0px) + .5rem) 5vw 5vh;
   grid-template-columns: minmax(0, 1fr);
@@ -287,7 +294,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   & .panel dt { color: #fff7db }
   & .game button { background: #ffd36b; color: #142c50 }
   /* Kön står i snön mellan skylten och portalen. */
-  & .roster { position: fixed; left: calc(var(--sx) + var(--sw) * .265); width: calc(var(--sw) * .36); bottom: calc(var(--sh) * .045); z-index: 2; padding: 0 }
+  & .roster { position: fixed; left: calc(var(--sw) * .265); width: calc(var(--sw) * .36); bottom: calc(var(--sh) * .045); z-index: 2; padding: 0 }
   & .roster .balance { display: none }
   /* Rundmärket säger redan samma sak; rubriken finns kvar för skärmläsare. */
   & .roster h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -316,20 +323,20 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   & .queue-crowd .elf-info strong { font-size: .7rem; white-space: nowrap }
   & .queue-crowd .nisse-line { display: none }
   /* Alven står till vänster om skylten utan att skymma den. */
-  & .narrator { left: var(--sx); bottom: 0; width: calc(var(--sw) * .105) }
+  & .narrator { left: 0; bottom: 0; width: calc(var(--sw) * .105) }
   & .narrator-elf { width: 100%; height: auto; max-height: none }
 }
 .tv .nisse-name::before, .tv .nisse-name::after { content: '”' }
 .portal { margin: 0 }
 .portal h3 {
-  position: fixed; z-index: 3; margin: 0; left: calc(var(--sx) + var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
+  position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
   font: 400 calc(var(--sh) * .045)/1.15 var(--script); color: #ffe294; text-align: center; text-shadow: 0 2px 4px #06192d, 0 0 12px #06192d;
 }
 /* Storbild inne i portalens ljus. Tonar in och ut inom sina sju sekunder. */
-.portal .portal-nisse { position: fixed; z-index: 3; left: calc(var(--sx) + var(--sw) * .695); width: calc(var(--sw) * .15); bottom: calc(var(--sh) * .25); animation: portal-fade 7s both }
+.portal .portal-nisse { position: fixed; z-index: 3; left: calc(var(--sw) * .695); width: calc(var(--sw) * .15); bottom: calc(var(--sh) * .25); animation: portal-fade 7s both }
 .portal .portal-nisse svg { display: block; width: auto; height: calc(var(--sh) * .44); margin: 0 auto }
 .portal figcaption {
-  position: fixed; z-index: 4; left: calc(var(--sx) + var(--sw) * .77); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .09);
+  position: fixed; z-index: 4; left: calc(var(--sw) * .77); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .09);
   text-align: center; font: 400 calc(var(--sh) * .026)/1.2 var(--script); color: #fff7db; text-shadow: 0 2px 4px #06192d, 0 0 10px #06192d, 0 0 10px #06192d;
 }
 .portal figcaption b { display: block; font-weight: 400; font-size: 1.6em }
@@ -344,7 +351,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 .tv .invite {
   position: fixed;
   z-index: 6;
-  left: calc(var(--sx) + var(--sw) * .1175);
+  left: calc(var(--sw) * .1175);
   bottom: calc(var(--sh) * .2);
   box-sizing: border-box;
   width: calc(var(--sw) * .11);
