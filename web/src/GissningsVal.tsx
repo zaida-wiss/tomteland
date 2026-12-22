@@ -48,8 +48,9 @@ export function GissningsVal({ options, val, change, profiles, names, label, chi
       </label>
       {(['place', 'motive'] as const).map(key => {
         const value = val[key]
-        return <button key={key} className="bildval-start" aria-label={labels[key]}
-          aria-description={value && caption(value)} onClick={() => setField(key)}>
+        // Namnet måste innehålla det synliga ordet (WCAG 2.5.3).
+        return <button key={key} className="bildval-start" aria-label={value ? `${labels[key]}: ${caption(value)}` : labels[key]}
+          onClick={() => setField(key)}>
           <span aria-hidden="true">{value ? <Picture value={value}/> : key === 'place' ? '⌖' : '?'}</span>
           <span>{value ? caption(value) : labels[key]}</span>
           <span aria-hidden="true">›</span>
