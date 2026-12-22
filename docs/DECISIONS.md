@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Träramen runt TV:n tas bort (godkänt av ägaren, ärende #400)
+Ramen täckte bakgrundens kanter. Hela bakgrunden syns, och inga hörnlyktor ritas ovanpå den. Rundmärket och de fasta platserna står kvar.
+
 ## 2026-12-22 – TV:ns bakgrund och spelbräde (godkänt av ägaren, ärende #378)
 Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ovanpå himlen som ett frostat glasband från kant till kant, fyller ovanför bilden när skärmen är högre, och är detsamma genom hela spelet. Ersätter att spelarpanelen var genomskinlig, med ljusa plattor i lobbyn. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
 
