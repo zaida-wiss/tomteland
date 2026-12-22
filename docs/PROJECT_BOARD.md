@@ -1,6 +1,6 @@
 # Projekttavlan Tomteland
 
-Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ärendets status hålls också som etikett i repot. Reglerna står i `AGENTS.md`.
+Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ärendets status hålls också som etikett i repot. Se [hur du tar ett ärende](agents/issue-tracker.md).
 
 ## Kolumner (i ordning)
 | Kolumn | Betyder | Etikett i repot |
@@ -10,7 +10,7 @@ Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ären
 | in progress | en agent arbetar på det (tilldelat, `upptagen`) | `status: in progress` |
 | PR | öppen pull request, CI körs | `status: PR` |
 | fail | bara en PR där CI har fallerat (aldrig en vanlig bugg) | `status: fail` |
-| done | testerna har passerat och uppgiften är utförd | ärendet är stängt |
+| done | testerna har passerat och uppgiften är mergad | ärendet är stängt |
 
 ## Buggar och saker att fixa
 Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.

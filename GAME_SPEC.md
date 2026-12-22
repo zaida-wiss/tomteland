@@ -1,8 +1,11 @@
 # Tomteland – GAME_SPEC
-Status: To-spec, första sammanställning efter avslutad Grill-me för MVP. Underlag: docs/DECISIONS.md (blob 2b54783dd519d4f7d45a2cbc715a6a270f352939, uppdaterad 2026-12-20 i #144), GLOSSARY.md och AGENTS.md. Senaste uttryckliga beslut gäller; öppna frågor är inte nya beslut.
+Gemensamma krav gäller för alla [delspecifikationer](docs/specs/).
+Se [beslut och kända avvikelser](docs/DECISIONS.md) och [ordlistan](GLOSSARY.md).
 
 ## Specifikationshierarki och spårbarhet
-GAME_SPEC.md är överordnad grundspecifikation för hela spelet. Alla delspecifikationer, inklusive varje minispel, ska uttryckligen förankras i relevanta gemensamma krav i GAME_SPEC.md och får inte motsäga dem. Gemensamma regler definieras i grundspecifikationen; delspecifikationer beskriver tillämpning och detaljer. DECISIONS.md dokumenterar beslut och motiveringar, GLOSSARY.md gemensamma begrepp. Tickets och acceptanskriterier ska kunna härledas till gällande specifikationer. Vid konflikt eller oklarhet ska frågan lösas innan implementation; nya godkända gemensamma beslut ska införas i GAME_SPEC.md och berörda delspecifikationer hållas synkroniserade. Granskning inför implementation och merge ska kontrollera denna förankring.
+
+Senaste godkända beslut gäller. Uppdatera grundspecifikationen och berörda detaljer tillsammans.
+Knyt ärenden och acceptanskriterier till kraven. Lös konflikter före implementation och kontrollera spårbarheten inför merge.
 
 ## Mål och omfattning
 Kontofritt socialt julmysterium i webbläsaren, gemensam TV och privata mobiler/surfplattor. MVP 2–30 spelare (beslut 2026-12-20), 30 färdigdesignade spelarnissar. Mys, humor, intresse, glädje och detektivkänsla. Kostnadsfri drift och inga AI-anrop i spelläge.
@@ -112,7 +115,7 @@ Identisk privat information får tilldelas högst två unika spelare vid 2–10 
 
 
 ## Misstänktpool – samtliga 30 nissar
-Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett deltagarantal, även nissar utan tilldelad spelare. Mystery Creator väljer en kompatibel skyldig ur hela poolen och Validator samt detektivbok och gissningsvy ska utgå från hela poolen. Endast faktiska deltagare ingår i aktiva spelmoment. Detta ersätter tidigare beslut som begränsade skyldig till deltagande spelares nissar. Exakt 30 visuellt unika unisexnissar utgör den gemensamma karaktärsbanken för spelare och misstänkta. Alla är valbara oavsett kön; ingen könsuppdelad tilldelning. Varierade kläder, frisyrer, färger och personligheter. Samtliga 30 kan vara skyldiga oavsett deltagarantal. Detta ersätter tidigare mål om 60 respektive 32 nissar.
+Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett deltagarantal, även nissar utan tilldelad spelare. Mystery Creator väljer en kompatibel skyldig ur hela poolen och Validator samt detektivbok och gissningsvy ska utgå från hela poolen. Endast faktiska deltagare ingår i aktiva spelmoment. Detta ersätter tidigare beslut som begränsade skyldig till deltagande spelares nissar. Exakt 30 visuellt unika unisexnissar utgör den gemensamma karaktärsbanken för spelare och misstänkta. Alla är valbara oavsett kön; ingen könsuppdelad tilldelning. Varierade kläder, frisyrer, färger och personligheter.
 
 
 ## Redigerbara spelarinställningar före spelstart
@@ -203,7 +206,7 @@ Förslag att pröva i samtalssystemet (#18) — spelaren använder kartan och k�
 
 ## Vem kan vara skyldig?
 
-Det finns 30 nissar. Den skyldiga kan vara en nisse som någon spelar eller en nisse som ingen spelar. Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen följer spellägets krav i GAME_SPEC.md; barnläget innehåller inga mord eller personskador.
+Se [misstänktpoolen](#misstänktpool--samtliga-30-nissar). Lösningen låses vid spelstart. Ingen spelare får veta om den skyldiga finns bland deltagarna, inte ens den som själv spelar den skyldiga nissen. Alla undersöker samma mysterium. Händelsen följer spellägets krav i GAME_SPEC.md; barnläget innehåller inga mord eller personskador.
 
 Nissarna ska vara indelade i kategorier så att frågor under spelets gång kan hjälpa spelarna att avgränsa vilka som är misstänkta. Exakta kategorier återstår att precisera.
 
