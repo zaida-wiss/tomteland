@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { misstankar, sortera, GRADER } from './misstankar'
-import type { Lager } from './spelbok'
+import type { Lager } from './spelbokslager'
 
 // Publikt gränssnitt som testas: misstankar(lager, rum) ger las/satt/rensa för spelarens privata bedömning av varje nisse,
 // och sortera(namn, grader) ger i vilken ordning nissarna visas. Alla börjar på grad 3 (ägaren).

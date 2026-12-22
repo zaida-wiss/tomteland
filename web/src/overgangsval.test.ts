@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { overgangFor } from './overgang'
+import { overgangFor } from './overgangsval'
 
 // Publikt gränssnitt som testas: overgangFor(förra fasen, nya fasen) -> vilken av alvens övergångsfilmer som spelas på TV:n,
 // eller undefined när ingen film ska spelas.

@@ -1,6 +1,6 @@
 import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
-import { spelbok } from './spelbok'
+import { spelbok } from './spelbokslager'
 import { misstankar } from './misstankar'
 
 const mobile = 'tomteland:mobile'

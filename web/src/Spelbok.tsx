@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { spelbok } from './spelbok'
+import { spelbok } from './spelbokslager'
 import { misstankar, sortera, GRADER, type Grad } from './misstankar'
 import { ElfPortrait } from './ElfPortrait'
 import './spelbok.css'
