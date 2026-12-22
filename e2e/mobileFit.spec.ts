@@ -105,6 +105,10 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     if (round === 4) {
       const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
       await guess.click()
+      const portrait = tv.locator('.player-bar [data-nisse]').first()
+      const selectedId = await portrait.getAttribute('data-nisse')
+      await phone.getByLabel('Skyldig', { exact: true }).selectOption('1')
+      await expect(phone.locator('.gissning-val [data-nisse]')).toHaveAttribute('data-nisse', selectedId!)
       await expectMobileFit(phone)
       await guess.click()
     }

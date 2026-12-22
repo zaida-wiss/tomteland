@@ -68,3 +68,15 @@ it('raderar alla egna bilder men behåller namn och nissar när spelet är slut'
   expect(cleared.b).toEqual(full.profiles.b)
   expect(withoutPhotos(undefined)).toBeUndefined()
 })
+
+// #204 – publika spelarprofiler ska behålla identiteten vid återanslutning.
+it.each([2, 30])('behåller unika namn och porträtt för %i spelare', count => {
+  const full = session(Array.from({ length: count }, (_, i) => 'm' + i))
+  full.profiles = assignProfiles(full)
+  full.profiles.m0.name = 'Snöflinga'
+  const first = roster(full, new Map())
+  expect(new Set(first.map(p => p.id)).size).toBe(count)
+  expect(new Set(first.map(p => p.name)).size).toBe(count)
+  full.profiles = assignProfiles(structuredClone(full))
+  expect(roster(full, new Map())).toEqual(first)
+})

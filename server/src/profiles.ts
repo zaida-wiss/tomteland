@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
 import type { Session } from './store.js'
 
-const outfits = Array.from({ length: 20 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
+const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
 const silly = [
@@ -14,7 +14,8 @@ const silly = [
 ]
 
 export function sillyName(taken: string[]) {
-  const free = silly.filter(name => !taken.includes(name))
+  const used = new Set(taken.map(name => name.toLowerCase()))
+  const free = silly.filter(name => !used.has(name.toLowerCase()))
   return free.length ? free[randomInt(free.length)] : `Stora ${silly[randomInt(silly.length)]}`
 }
 
