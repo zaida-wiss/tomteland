@@ -9,6 +9,9 @@ Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters
 ## 2026-12-22 – En auktion på varje plats (godkänt av ägaren, ärende #341)
 Det hålls en auktion på varje plats, vid förflyttningen till nästa: först avslöjandena, sedan auktionen och sedan en stund i detektivläge med samtal och anteckningar. Ersätter den enda auktionen efter första minispelet. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
+## 2026-12-22 – Träramen runt TV:n tas bort (godkänt av ägaren, ärende #400)
+Ramen täckte bakgrundens kanter. Hela bakgrunden syns, och inga hörnlyktor ritas ovanpå den. Rundmärket och de fasta platserna står kvar.
+
 ## 2026-12-22 – Ett exemplar av varje sak per auktion (godkänt av ägaren, ärende #341)
 Avslöja uppdrag, Tjuvkika, Friköp och Hacker finns i ett exemplar var per auktion. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
