@@ -134,6 +134,9 @@ Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där
 - **Läggs till bredvid, inte ersätter:** bara det som saknas hos oss, till exempel svarsbilderna till Would you rather, titeln, föremålen och tomtefar. Våra bakgrunder och nissar ligger kvar tills ägaren har jämfört dem.
 - Öppet: vilka bilder som tas över i vilken ordning, var de lagras, vilken storlek och vilket format som gäller (vi använder webp i två storlekar), hur bilderna används utan att avvika från [designsystemet](design/DESIGN_SYSTEM.md), och vilka ursprungs- och användningsvillkor som gäller för bilderna (ägaren äger dem enligt eget besked; kontrollera).
 
+## 2026-12-22 – Arbetsgrenen raderas så fort mergen har gått igenom (godkänt av ägaren, ärende #306)
+Alla AI-modeller gör samma steg. De står i [AGENTS.md](../AGENTS.md#radera-grenen-efter-merge).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
