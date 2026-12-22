@@ -225,6 +225,9 @@ Boken ersätter den egna Gissa-vyn. [Bilderna](design/referens/README.md) gälle
 ## 2026-12-22 – Målbild för första gissningen (godkänt av ägaren, ärende #328)
 [Bilden](design/referens/forsta-gissningen-tv-och-mobil.png) visar målet för utseendet på TV och mobil.
 
+## 2026-12-22 – Misstankeskalan förblir 0–5 (godkänt av ägaren, ärende #330)
+Bekräftar regeln i [speldetaljer](specs/SPELDETALJER_SPEC.md): 0–5 med start 3.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
