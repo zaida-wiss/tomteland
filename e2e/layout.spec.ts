@@ -86,7 +86,8 @@ test('rundade kanter och frostat glas: ingen vass kant på ram, knappar och pane
     locator.first().evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByTestId('phase')).toBeVisible()
-  expect(await radius(tv.locator('.frame'))).toBeGreaterThanOrEqual(16)
+  // Ingen träram: hela bakgrunden syns (#400).
+  await expect(tv.locator('.frame')).toHaveCount(0)
   expect(await radius(tv.locator('.frame-badge'))).toBeGreaterThanOrEqual(8)
   for (const button of await tv.getByRole('button').all()) {
     expect(await button.evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))).toBeGreaterThanOrEqual(8)

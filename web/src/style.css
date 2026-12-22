@@ -193,29 +193,7 @@ video.awake {
   .tv[data-playing=true] .elf-portrait { max-width: 7rem }
 }
 
-/* TV: fast ram som sitter på samma ställe hela spelet. Bara innehållet i mitten byts. */
-.frame {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-  border: 14px solid #59351f;
-  border-radius: 2rem;
-  box-shadow: inset 0 0 0 3px #d4a64a, inset 0 0 0 6px #59351f, inset 0 0 60px #06192d99;
-}
-.frame i {
-  position: absolute;
-  width: 2.2rem;
-  height: 3rem;
-  background: radial-gradient(circle at 50% 55%, #ffd36b 0 28%, #d4a64a 30% 55%, transparent 58%);
-  filter: drop-shadow(0 0 .6rem #ffcf6b);
-  animation: lantern 3s ease-in-out infinite;
-}
-.frame i:nth-child(1) { top: .3rem; left: .3rem }
-.frame i:nth-child(2) { top: .3rem; right: .3rem }
-.frame i:nth-child(3) { bottom: .3rem; left: .3rem }
-.frame i:nth-child(4) { bottom: .3rem; right: .3rem }
-@keyframes lantern { 50% { opacity: .75 } }
+/* TV: delarna sitter på samma ställe hela spelet. Bara innehållet i mitten byts. */
 .frame-badge {
   position: fixed;
   top: 1.6rem;
@@ -235,7 +213,6 @@ video.awake {
 .tv .host-bar button:hover, .tv .host-bar button:focus-visible { background: #fff7db1f; color: #fff7db }
 .tv .host-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 .tv .host-bar svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
-@media (prefers-reduced-motion: reduce) { .frame i { animation: none } }
 
 /* Spelarna i TV:ns ram: uppe i mitten, samma plats hela spelet. */
 /* Låg TV-skärm (960×540): text och mått följer skärmen, så att allt ryms som på 1280×720 (#256). */

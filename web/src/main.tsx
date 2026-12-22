@@ -329,7 +329,6 @@ function App() {
 
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
-      {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
