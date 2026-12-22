@@ -47,7 +47,7 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
 - Avslöja uppdrag kostar fast 50. Det man bjuder på är en ny ledtråd. Man väljer en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
 - Fördelen att passa vidare säljs också på auktionen.
-- Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Öppet: när man väljer spelare, pris och om den kopierade får veta det.
+- Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Öppet: pris och om den kopierade får veta det.
 - [Avslöja uppdrag](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22) (Misstänkt-knappen) säljs på auktionen. Frikort och Snöstorm finns inte i spelet.
 - Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har den fördelen.
 - Öppet ([#341](https://github.com/zaida-wiss/tomteland/issues/341)): vad passa vidare kostar, om friköp finns kvar, och om tomtegröt finns kvar.
