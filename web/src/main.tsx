@@ -1,11 +1,15 @@
+import { HostBar, HostControls, SoundButton } from './HostControls'
+import { Icon } from './Icon'
 import { Preparation } from './Preparation'
+import { Wait } from './Wait'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
-import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
+import { Slutgissning, Slutgissningar } from './Slutgissning'
+import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
-import { enableBell, isMuted, setMuted } from './sound'
+import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
@@ -19,6 +23,7 @@ import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
+import { devBridge } from './devBridge'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -28,6 +33,10 @@ const home = location.pathname === '/' && !tv
 const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
 const host = tv ? hostId : null
+
+// Klockan är ett felsökningsverktyg för anslutningen och visas bara med ?klocka i adressen.
+if (new URLSearchParams(location.search).has('klocka')) sessionStorage.setItem('klocka', '1')
+const bell = sessionStorage.getItem('klocka') === '1'
 
 function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(18))
@@ -47,65 +56,26 @@ function latestGame() {
 
 function Catalogue() {
   const latest = latestGame()
+  const [how, setHow] = useState(false)
   return (
     <article className="game-card">
-      <h2>Tomteland</h2>
-      <p>Julmysterium · 2–4 spelare</p>
-      <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+      <h1>Tomteland</h1>
+      <div className="start-actions">
+        <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+        <button className="how" aria-expanded={how} onClick={() => setHow(!how)}>Så spelar ni</button>
+      </div>
+      {how
+        ? <ul className="how-steps"><li>Titta tillsammans</li><li>Spela hemligt</li><li>Lös mysteriet</li></ul>
+        : <p>2–30 spelare · en TV · en mobil var</p>}
       {latest && <a href={'/?tv=' + latest}>Fortsätt spelet</a>}
     </article>
   )
 }
 
 const PHASES: Record<Phase, string> = {
-  lobby: 'Väntar på spelare', intro: 'Introduktion', 'round-1': 'Runda 1', 'round-2': 'Runda 2',
-  'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
-}
-
-function HostControls({ players }: { players: number }) {
-  return (
-    <div className="game">
-      <button disabled={players < 2 || players > 4}
-        onClick={() => { if (socket.connected) socket.emit('start') }}>Starta spelet</button>
-    </div>
-  )
-}
-
-// TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
-function HostBar({ game }: { game: GameView }) {
-  const host = (action: Parameters<ClientEvents['host']>[0]) => { if (socket.connected) socket.emit('host', action) }
-  const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
-  const [sound, setSound] = useState(!isMuted())
-  // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
-  useEffect(() => {
-    const unlock = () => enableBell()
-    document.addEventListener('pointerdown', unlock, { once: true })
-    document.addEventListener('keydown', unlock, { once: true })
-    return () => { document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock) }
-  }, [])
-  return (
-    <div className="host-bar" role="group" aria-label="TV:ns val">
-      <button aria-pressed={sound} aria-label={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        title={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
-        {sound ? '🔊' : '🔇'}
-      </button>
-      {game.phase !== 'lobby' && (game.paused
-        ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
-        : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
-      {game.phase === 'intro' && !game.paused && !game.wyr && (
-        <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
-      )}
-      {game.wyr && !game.paused && (
-        <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather">⏭</button>
-      )}
-      {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
-        <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
-      )}
-      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet">↻</button>}
-      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', () => { if (socket.connected) socket.emit('end') })} aria-label="Avsluta spelet" title="Avsluta spelet">⏹</button>
-    </div>
-  )
+  lobby: 'Väntar på spelare', intro: 'Introduktion', 'round-2': 'Runda 2', 'round-3': 'Runda 3',
+  'round-4': 'Runda 4', 'round-5': 'Runda 5', 'round-6': 'Runda 6', 'round-7': 'Runda 7', 'round-8': 'Runda 8',
+  'round-9': 'Runda 9', 'round-10': 'Runda 10', final: 'Final'
 }
 
 function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
@@ -113,11 +83,12 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (socket.connected) socket.emit(event)
 }
 
-const ROUND_TOTAL = 5
+const ROUND_TOTAL = 10
 
 // Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
 function RoundBadge({ game }: { game: GameView | undefined }) {
-  const round = game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
+  // Would you rather är minispel 1.
+  const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
   const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
     : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
@@ -127,7 +98,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <HostControls players={players} />
+      <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
     ) : (
       <>
         <p>Vänta på spelstart på TV:n.</p>
@@ -169,33 +140,41 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
           {game.preparation && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
+          {game.wait && <Wait wait={game.wait} />}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wyr && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
+          {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
+          {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+            send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
-          {me && !playing && !game.preparation && game.guess && (
-            <Gissning guess={game.guess} names={game.names}
+          {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
+            <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
           {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
-          {me && !game.wyr && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
+      {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
-        <button className="leave" onClick={() => {
-          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
-            send('leave')
-          }
-        }}>Lämna spelet</button>
+        <div className="game-tools">
+          {!game.paused && !game.wyr && (
+            <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
+          )}
+          <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
+            if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
+          }}><Icon name="leave" /></button>
+        </div>
       )}
     </div>
   )
@@ -210,6 +189,15 @@ function App() {
   const [invite, setInvite] = useState('')
   const [profiles, setProfiles] = useState<Parameters<ServerEvents['roster']>[0]>([])
   const [peers, setPeers] = useState<Parameters<ServerEvents['peers']>[0]>([])
+  const [photo, setPhoto] = useState(() => !tv && currentRoom() ? savedPhoto(currentRoom()!) : undefined)
+  const changePhoto = useCallback((value: string | null) => {
+    if (currentRoom()) keepPhoto(currentRoom()!, value)
+    setPhoto(value ?? undefined)
+  }, [])
+  // Bara den egna nissen på den egna telefonen får bilden. TV:n och andra visar nissen utan.
+  const ownSeat = profiles[0]?.seat
+  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] =>
+    tv || !photo ? list : list.map(p => p.seat === ownSeat ? { ...p, photo } : p)
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -282,10 +270,12 @@ function App() {
       else if (roomId) socket.emit('join', roomId)
       else if (!manual) setRejected(true)
     })
+    if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('code', setNumber)
     socket.on('joined', id => {
       history.replaceState(null, '', '/join/' + id)
+      if (!tv) setPhoto(savedPhoto(id))
       setRejected(false)
       setEntering(false)
     })
@@ -339,19 +329,22 @@ function App() {
 
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
-      {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
-      {tv && !ended && state && game && <HostBar game={game} />}
+      {tv && !ended && state && game && <HostBar game={game}
+        host={action => { if (socket.connected) socket.emit('host', action) }}
+        end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
         onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
-      <header>
-        <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
-        <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
-      </header>
+      {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
+      {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
+      {!(home && entering) && <header>
+        <h1>Tomteland</h1>
+        <p>{tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
+      </header>}
       <section>
         {home && entering && <Catalogue />}
         {ended ? (
@@ -390,28 +383,31 @@ function App() {
         ) : (
           <>
             <div className="panel">
-              {game && <Profiles shared={tv} profiles={profiles} game={game}
+              {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
+                reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
-                setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
+                setPhoto={changePhoto}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
-                <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>
+                {bell && <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>}
               </dl>
               {tv ? (
-                <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
+                bell && <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
                   Ring i klockan
                 </button>
               ) : (
                 <>
-                  <h2>Din privata kod</h2>
-                  <code data-testid="private">{personal}</code>
+                  {/* Koden är bara till för anslutningen och visas inte för spelaren. */}
+                  <h2 className="hidden-code">Din privata kod</h2>
+                  <code className="hidden-code" data-testid="private">{personal}</code>
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
@@ -419,6 +415,7 @@ function App() {
           </>
         )}
       </section>
+      {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
       <div className="invite">
         <h2>Skanna med mobilen</h2>
@@ -427,7 +424,9 @@ function App() {
         <p>Spelnummer</p>
         <strong className="number" data-testid="number">{number}</strong>
         <p>{location.host}</p>
-        <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
+        {/* Länken öppnar en mobilvy. Ett enda klick får inte ta någon från TV:n. */}
+        <a href={invite} target="_blank" rel="noopener noreferrer"
+          onClick={event => { if (!confirm('Öppna mobilvyn i en ny flik?')) event.preventDefault() }}>Gå med</a>
       </div>
     )}
     </main>

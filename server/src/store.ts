@@ -1,3 +1,4 @@
+import type { Villager } from './profiles.js'
 import { DatabaseSync } from 'node:sqlite'
 import { dirname } from 'node:path'
 import { mkdirSync } from 'node:fs'
@@ -9,7 +10,8 @@ export type Session = {
   _id: string
   code?: string
   owner: string
-  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'photo'>>
+  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'playerName'>>
+  villagers?: Villager[]
   rings: number
   members: Record<string, string>
   createdAt?: number

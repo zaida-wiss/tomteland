@@ -1,4 +1,4 @@
-> **STATUS: BAKGRUND (synkad 2026-12-20).** De 40 frågorna är beslutade och står i `docs/specs/WYR_QUESTIONS.md`. Resten av detta dokument (forskningsnoter, andra förslag och användning av svaren) är förslag, inte beslut; där det skiljer sig gäller `docs/DECISIONS.md` och `docs/specs/WYR_SPEC.md`.
+> **STATUS: BAKGRUND (synkad 2026-12-20).** De 40 frågorna är beslutade och står i `docs/specs/WYR_QUESTIONS.md`. Resten av detta dokument (forskningsnoter, andra förslag och användning av svaren) är förslag, inte beslut; där det skiljer sig gäller `docs/DECISIONS.md` och `docs/specs/minispel/would-you-rather.md`.
 
 # Would you rather: frågeförslag med Big Five (fem rutor)
 
@@ -139,7 +139,7 @@ Jag har kontrollerat alla 32 frågor mot beslutsloggen (grenen för PR 157, sena
 | Big Five som grund | Delvis | Ägaren säger att kopplingen ska grillas först och att de byggda texterna är tillfälliga. Det här är ett förslag till den grillningen. |
 | Bred personlighetsprofil | Delvis | Alla fem drag finns i alla frågor, men underdragen är inte kartlagda. |
 | Kan läsas av barn | Uppfyllt enligt min bedömning | Ungefär en mening per svar och vardagsord. Uppläsningen läser för den som inte kan läsa, så gränsen på sju ord är lindrad. Åldersgräns saknas och läsbarheten är inte mätt. |
-| Ingen hint om riktiga minispel | Uppfyllt efter rättning | Tomtegröt och snöstorm är beslutade sabotage, och charader, rita-gissa och auktion finns. Jag tog bort snöstorm och gröt och bytte “gissar”. Orden “bjuder” (som i att bjuda hem) finns kvar i flera svar och kan läsas som bud i auktionen, men betyder inbjudan. |
+| Ingen hint om riktiga minispel | Uppfyllt efter rättning | Sabotage finns inte längre (tomtegröt och snöstorm utgått 2026-12-22), men charader, rita-gissa och auktion finns. Jag tog bort snöstorm och gröt och bytte “gissar”. Orden “bjuder” (som i att bjuda hem) finns kvar i flera svar och kan läsas som bud i auktionen, men betyder inbjudan. |
 | Roliga twistar | Uppfyllt enligt min bedömning | Orimliga situationer som tomten i skorstenen och renen som inte vill flyga. Humor är subjektivt. |
 | Uppläsning så många gånger som behövs | Krav, inte byggt | Skrivet som krav ovan, 192 inspelningar. |
 | Fem varianter per fråga | Uppfyllt | Men inte provat att de mäter lika. |

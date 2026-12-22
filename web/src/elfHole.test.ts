@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains } from './elfHole'
+import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl } from './elfHole'
 
 // Publikt gränssnitt som testas (beslutet 2026-12-19, "Ansiktet anpassas till ett hål i nissen"):
 //   nisseIds           -> alla nissebilder, unika (inga dubletter)
@@ -12,7 +12,8 @@ import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, hol
 describe('nisseIds', () => {
   test('alla nissar är unika och har id N01, N02, …', () => {
     expect(new Set(nisseIds).size).toBe(nisseIds.length)
-    expect(nisseIds.length).toBeGreaterThanOrEqual(20)
+    expect(nisseIds.length).toBeGreaterThanOrEqual(30)
+    expect(nisseIds[29]).toBe('N30')
     expect(nisseIds[0]).toBe('N01')
   })
 })
@@ -70,5 +71,36 @@ describe('holeContains', () => {
     const hole = holeFor('N01')
     expect(holeContains(hole, hole.cx, hole.cy)).toBe(true)
     expect(holeContains(hole, hole.cx - hole.rx, hole.cy - hole.ry)).toBe(false)
+  })
+})
+
+describe('nissebilderna är bilder, inte alias', () => {
+  test('varje id N01–N30 har en egen bildfil', async () => {
+    const { existsSync } = await import('node:fs')
+    for (const id of nisseIds) expect(existsSync(new URL(`../public/nissar/${id}.webp`, import.meta.url))).toBe(true)
+  })
+
+  test('N21–N30 ger egna bilder, inte kopior av N01–N10', () => {
+    expect(imageUrl('N21')).toBe('/nissar/N21.webp')
+    expect(imageUrl('N30')).toBe('/nissar/N30.webp')
+  })
+})
+
+describe('bildfilernas mått', () => {
+  // Läser bredd och höjd ur webp-huvudet (VP8X eller VP8L).
+  async function webpSize(id: string) {
+    const { readFileSync } = await import('node:fs')
+    const b = readFileSync(new URL(`../public/nissar/${id}.webp`, import.meta.url))
+    if (b.toString('ascii', 12, 16) === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) }
+    const bits = b.readUInt32LE(21)
+    return { w: 1 + (bits & 0x3fff), h: 1 + ((bits >> 14) & 0x3fff) }
+  }
+
+  test('varje bild är 600 px bred och lika hög som tabellen säger', async () => {
+    for (const id of nisseIds) expect(await webpSize(id)).toEqual({ w: imageWidth, h: imageHeight(id) })
+  })
+
+  test('de 27 nya nissarna N01–N27 har samma hål', () => {
+    for (let i = 2; i <= 27; i++) expect(holeFor('N' + String(i).padStart(2, '0'))).toEqual(holeFor('N01'))
   })
 })

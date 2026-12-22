@@ -41,8 +41,8 @@ function once(socket: Socket, event: string) {
 
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-// Ett rum med TV och tre mobiler, sparat mitt i runda 4 med 50 tomtepengar var.
-async function roundFour() {
+// Ett rum med TV och tre mobiler, sparat mitt i minispel 7 med 50 tomtepengar var.
+async function roundSeven(phase: Game['phase'] = 'round-7') {
   await start()
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID(), randomUUID()]
@@ -54,7 +54,7 @@ async function roundFour() {
   if (!session) throw new Error('Sessionen saknas')
   const players = Object.keys(session.members)
   let game: Game = play(newGame(), { type: 'start', players })!
-  while (game.phase !== 'round-4') {
+  while (game.phase !== phase) {
     game = players.reduce((g, player) => play(g, { type: 'done', player } as Command)!, game)
     game = play(game, { type: 'next', player: players[0] })!
   }
@@ -79,8 +79,8 @@ function collect(socket: Socket) {
   return { games, rosters, rejections }
 }
 
-it('en gissning från en mobil kostar 20, ger antal rätt till alla', async () => {
-  const { tv, phones, game, players } = await roundFour()
+it('en gissning från en mobil är gratis, ger antal rätt till alla', async () => {
+  const { tv, phones, game, players } = await roundSeven()
   const seen = [tv, phones[1]].map(collect)
   const seat = players.indexOf(game.mystery!.solution.culprit) + 1
   phones[0].emit('guess', seat, 'fel', 'fel', 'fel')
@@ -89,11 +89,11 @@ it('en gissning från en mobil kostar 20, ger antal rätt till alla', async () =
     expect(rejections).toEqual([])
     expect(games.at(-1)?.guessResults).toEqual([{ seat: 1, correct: 1 }])
   }
-  expect(seen[0].rosters.at(-1)?.map(p => p.coins)).toEqual([30, 50, 50])
+  expect(seen[0].rosters.at(-1)?.map(p => p.coins)).toEqual([50, 50, 50])
 })
 
 it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet', async () => {
-  const { tv, phones } = await roundFour()
+  const { tv, phones } = await roundSeven()
   const asPhone = collect(phones[0])
   const asTv = collect(tv)
   phones[0].emit('guess', 9, 'x', 'x', 'x')
@@ -107,7 +107,7 @@ it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet
 })
 
 it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning', async () => {
-  const { phones, tv } = await roundFour()
+  const { phones, tv } = await roundSeven()
   const phone = collect(phones[0])
   const screen = collect(tv)
   phones[0].emit('guess', 2, 'x', 'x', 'x')
@@ -115,11 +115,11 @@ it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning',
   await pause(300)
   expect(phone.rejections).toEqual([])
   expect(screen.games.at(-1)?.guessResults).toHaveLength(1)
-  expect(screen.rosters.at(-1)?.map(p => p.coins)).toEqual([30, 50, 50])
+  expect(screen.rosters.at(-1)?.map(p => p.coins)).toEqual([50, 50, 50])
 })
 
 it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdatering', async () => {
-  const { tv, phones, game, players } = await roundFour()
+  const { tv, phones, game, players } = await roundSeven()
   const seen = [tv, ...phones].map(collect)
   const { solution } = game.mystery!
   phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
@@ -131,4 +131,36 @@ it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdaterin
     // Ingen tidigare uppdatering har röjt vinnaren.
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
+})
+
+it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når någon klient', async () => {
+  const { tv, phones, game, players } = await roundSeven('final')
+  const seen = [tv, ...phones].map(collect)
+  const { solution } = game.mystery!
+  const right = { seat: players.indexOf(solution.culprit) + 1, item: solution.item, place: solution.place, motive: solution.motive }
+  phones[0].emit('seal', [right])
+  phones[0].emit('seal', [right])
+  await pause(300)
+  expect(seen[0].games.at(-1)?.final).toEqual({ closed: false, sealed: [1], waiting: [2, 3] })
+  phones[1].emit('seal', [])
+  phones[2].emit('seal', [{ ...right, item: 'fel' }])
+  await pause(300)
+  for (const { games, rejections } of seen) {
+    expect(rejections).toEqual([])
+    expect(games.at(-1)?.final).toMatchObject({ closed: true, waiting: [] })
+    expect(games.at(-1)?.winner).toBeUndefined()
+  }
+})
+
+it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
+  const { tv, phones } = await roundSeven('final')
+  const phone = collect(phones[0])
+  const screen = collect(tv)
+  const answer = { seat: 1, item: 'x', place: 'x', motive: 'x' }
+  for (const bad of ['x', [null], [{ ...answer, seat: 9 }], [{ ...answer, item: 4 }], [answer, answer, answer]]) phones[0].emit('seal', bad)
+  tv.emit('seal', [answer])
+  await pause(300)
+  expect(phone.rejections.length).toBeGreaterThanOrEqual(4)
+  expect(screen.rejections).toHaveLength(1)
+  expect(phone.games.at(-1)?.final?.sealed ?? []).toEqual([])
 })

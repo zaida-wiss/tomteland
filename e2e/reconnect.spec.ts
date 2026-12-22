@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test'
 
 test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', async ({page: tv, browser}) => {
-  await tv.goto('/')
+  await tv.goto('/?klocka')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const link = tv.getByRole('link', {name:'Gå med'})
   await expect(link).toBeVisible()
   const url = (await link.getAttribute('href'))!
   const phone = await browser.newPage()
-  await phone.goto(url)
+  await phone.goto(url + '?klocka')
   const code = phone.getByTestId('private')
   const original = await code.innerText()
   await tv.getByRole('button', {name:'Ring i klockan'}).click()

@@ -1,4 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
+import { skipJoinSteps, typeNisseName } from './intro.js'
 
 async function lobby(browser: Browser, tv: Page, names: string[]) {
   await tv.goto('/')
@@ -9,9 +10,8 @@ async function lobby(browser: Browser, tv: Page, names: string[]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await phone.goto(url!)
     await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
-    const field = phone.getByLabel('Ditt nissenamn')
-    await field.fill(name)
-    await field.press('Enter')
+    await skipJoinSteps(phone)
+    await typeNisseName(phone, name)
     await expect(tv.getByRole('region', { name: 'Spelpanel' }).getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }
@@ -86,7 +86,8 @@ test('rundade kanter och frostat glas: ingen vass kant på ram, knappar och pane
     locator.first().evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByTestId('phase')).toBeVisible()
-  expect(await radius(tv.locator('.frame'))).toBeGreaterThanOrEqual(16)
+  // Ingen träram: hela bakgrunden syns (#400).
+  await expect(tv.locator('.frame')).toHaveCount(0)
   expect(await radius(tv.locator('.frame-badge'))).toBeGreaterThanOrEqual(8)
   for (const button of await tv.getByRole('button').all()) {
     expect(await button.evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))).toBeGreaterThanOrEqual(8)
@@ -95,7 +96,8 @@ test('rundade kanter och frostat glas: ingen vass kant på ram, knappar och pane
     const style = getComputedStyle(node)
     return { blur: style.backdropFilter || (style as unknown as Record<string, string>).webkitBackdropFilter, radius: parseFloat(style.borderTopLeftRadius) }
   })
-  expect(glass.blur).toMatch(/blur/)
+  // Ägarens beslut 2026-12-22: inga kort eller ramar, bakgrunden syns bakom texten.
+  expect(glass.blur).toBe('none')
   expect(glass.radius).toBeGreaterThanOrEqual(16)
   for (const phone of phones) await phone.close()
 })

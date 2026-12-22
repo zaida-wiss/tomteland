@@ -9,6 +9,8 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Förbi de tre minuterna före minispelet (#322).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -34,7 +36,7 @@ it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en
   const game = firstRound(online)
   const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
   expect(play(game, { ...award, player: 'c' }, context)).toBeUndefined()
-  expect(play(game, { ...award, phase: 'round-2' }, context)).toBeUndefined()
+  expect(play(game, { ...award, phase: 'round-3' }, context)).toBeUndefined()
   for (const winner of [1, 0, 4, 2.5]) expect(play(game, { ...award, winner }, context)).toBeUndefined()
   const picked = play(game, award, context)!
   expect(view(picked).minigame).toMatchObject({ finished: false, pick: 2 })
@@ -194,22 +196,26 @@ it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', ()
   expect(view(game).minigame).not.toHaveProperty('seat')
 })
 
-it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () => {
+it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen är slut', () => {
   const online = ['a', 'b', 'c']
   const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
     const context = { now: 1000, online }
     let game = play(newGame(), { type: 'start', players: online, tone })!
-    for (let turn = 0; turn < 5; turn++) {
+    for (let turn = 0; turn < 9; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
+      // Förbi de tre minuterna före minispelet (#322).
+      game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt
       expect(prompt).toBeTruthy()
       prompts.add(prompt!)
       game = play(game, { type: 'timeout' }, { ...context, now: 149000 })!
+      // Förbi de tre minuterna efter minispelet.
+      game = play(game, { type: 'host', action: 'skip' }, context)!
     }
   }
   expect(prompts.size).toBe(15)
@@ -222,8 +228,11 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 149000 }
     game = play(game, { type: 'timeout' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
+    // Förbi de tre minuterna efter minispelet, och efter Nästa de tre före.
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
     game = play(game, { type: 'next', player: 'b' }, context)!
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game).minigame?.actor).toBe(turn)
   }

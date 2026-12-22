@@ -1,32 +1,25 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
-import { complete, nisseName, resultText, winnerText, type Val } from './gissning'
+import { complete, resultText, winnerText, type Val } from './gissningstext'
+import { GissningsVal, type Profiles } from './GissningsVal'
 import './gissning.css'
 
 type Props = {
   guess: NonNullable<GameView['guess']>
+  profiles: Profiles
   names?: string[]
   send: (seat: number, item: string, place: string, motive: string) => void
 }
 
-const FIELDS = [
-  { key: 'item', symbol: '🎁', label: 'Föremål' },
-  { key: 'place', symbol: '📍', label: 'Plats' },
-  { key: 'motive', symbol: '💭', label: 'Motiv' }
-] as const
-
-// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse som visar kostnaden.
-export function Gissning({ guess, names, send }: Props) {
+// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse.
+export function Gissning({ guess, names, profiles, send }: Props) {
   const [open, setOpen] = useState(false)
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
-  const none = guess.attemptsLeft === 0
-  if (none || !guess.canGuess) {
+  if (!guess.canGuess) {
     return (
       <div className="gissning">
-        <button className="gissning-knapp" disabled aria-label={none ? 'Inga försök kvar' : `Behöver ${guess.cost} tomtepengar för att gissa`}>
-          🔎 {none ? 'Inga försök kvar' : `Behöver ${guess.cost} 🪙`}
-        </button>
+        <button className="gissning-knapp" disabled>🔎 Inga försök kvar</button>
       </div>
     )
   }
@@ -34,29 +27,13 @@ export function Gissning({ guess, names, send }: Props) {
     <div className="gissning">
       <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
       {open && !confirming && (
-        <div className="gissning-val">
-          <label>
-            <span aria-hidden="true">🕵️</span>
-            <select aria-label="Skyldig" value={val.culprit ?? ''} onChange={event => setVal({ ...val, culprit: Number(event.target.value) })}>
-              <option value="" disabled>Skyldig</option>
-              {guess.options.culprit.map(seat => <option key={seat} value={seat}>{nisseName(seat, names)}</option>)}
-            </select>
-          </label>
-          {FIELDS.map(({ key, symbol, label }) => (
-            <label key={key}>
-              <span aria-hidden="true">{symbol}</span>
-              <select aria-label={label} value={val[key] ?? ''} onChange={event => setVal({ ...val, [key]: event.target.value })}>
-                <option value="" disabled>{label}</option>
-                {guess.options[key].map(option => <option key={option} value={option}>{option}</option>)}
-              </select>
-            </label>
-          ))}
+        <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
           <button className="gissning-huvud" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
-        </div>
+        </GissningsVal>
       )}
       {open && confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
-          <p>Gissa för {guess.cost} 🪙? Du har {guess.attemptsLeft} försök kvar.</p>
+          <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
           <div className="gissning-rad">
             <button className="gissning-huvud" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)

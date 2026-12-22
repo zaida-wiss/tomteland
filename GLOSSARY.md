@@ -4,8 +4,10 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 
 | Begrepp | Betydelse |
 |---|---|
-| Nisselandet | Spelets fiktiva julvärld. |
+| Tomteland | Spelets fiktiva julvärld. |
 | Spelare | Person som deltar via egen enhet. |
+| Berättaren | Alv utanför tomtebyn som berättar för spelarna. Inte en av de 30 nissarna. Intervjuar nissarna. Kallas inte ”spelledare”. |
+| Spelansvarig | Den person som styr TV:n om det behövs. Skild från Berättaren, som är en karaktär i spelet. |
 | Nisse | Karaktär i spelvärlden, spelad av en deltagare eller styrd av spelet. |
 | Mysterium | Berättelsens gåta med en logiskt sammanhängande, fastställd lösning. |
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
@@ -18,10 +20,10 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Poängställning | Spelarrutnätet på TV:n, sorterat efter saldo av tomtepengar (mest överst) med placeringsnummer i kanten. Poängen räknas i tomtepengar; det finns ingen separat poäng. Den avgör inte vem som vinner, men saldot avgör vid flera rätta slutgissningar (beslut 2026-12-20). |
 | Kostnad (drift) | Vad det kostar att driva projektet: hosting, databas och tjänster. Skilt från tomtepengar. Kravet är gratis drift. |
 | Fördel | Spelmekanisk förmån som kan användas enligt spelets regler. |
-| Sabotage | Begränsad spelmekanisk nackdel för en annan deltagare. |
+| Tjuvkika | Fördel som man bjuder på: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
-| Jargong | Valt läge: barnvänligt, traditionellt eller busigt. |
+| Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder barnvänligt. |
 | Final | Avslutande moment med lösningsförslag och avslöjande. |
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |
@@ -52,3 +54,8 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Nissenamn | Nissens unika namn i rummet, valt eller slumpat ur spelets lista, eller egenskrivet. Visas inom citattecken i presentationen. |
 | Roll i tomtebyn | Den funktion som nissen får genom lottning och som presenteras tillsammans med namnen. Skiljs från uppgifter i minispelen. |
 | Bybo | En av tomtebyns exakt 30 nissar. Varje bybo har en egen roll i byn och kan vara spelad eller ospelad. |
+| Anonymt tips | Samtal utan namn och roll som spelet ringer av sig självt och som bara ger en liten ledtråd. Varje spelare får ett på varje plats. Kallades även ”Dagens tips”. |
+| Köpt samtal | Samtal som en spelare köper av en bybo. Bybon ringer upp med bild, och spelaren bedömer själv ledtrådens trovärdighet. |
+| Uppdrag | Hemlig utmaning som en spelare köper och försöker utföra utan att någon trycker på Misstänkt-knappen eller använder Avslöja uppdrag. |
+| Misstänkt-knappen | Gissning som alla kan göra på att en spelare utför ett uppdrag. Kostar 50 tomtepengar och ger 100 vid rätt. Skild från Avslöja uppdrag och från misstankegraden i detektivboken. |
+| Avslöja uppdrag | Fördel som man bjuder på: man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. |

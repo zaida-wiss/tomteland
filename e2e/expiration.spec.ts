@@ -10,7 +10,7 @@ test('start och återgång från bakgrunden städar förfallna rum även offline
   })
   await seed()
   await page.reload()
-  await expect(page.getByText('Välj spel')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Starta spel', exact: true })).toBeVisible()
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([])
   await page.context().setOffline(true)
   await seed()
@@ -24,7 +24,11 @@ test('en frånkopplad mobil som återvänder till ett avslutat rum återställer
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const context = await browser.newContext()
   const phone = await context.newPage()
+  // Stängs mobilen mitt i bytet till WebSocket märker servern det först vid hjärtslaget, efter upp till 45 s (#305).
+  const upgraded = new Promise<void>(done => phone.on('websocket', socket =>
+    socket.on('framesent', frame => { if (frame.payload === '5') done() })))
   await phone.goto(url!)
+  await upgraded
   await expect(phone.getByTestId('private')).toBeVisible()
   await phone.close()
   await expect(tv.getByTestId('players')).toHaveText('0')

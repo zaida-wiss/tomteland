@@ -1,0 +1,70 @@
+# Mobilen: hemligheter, signaler och fast vy
+[Till spelreglerna](../../GAME_SPEC.md)
+
+## Mobilens signaler och hemligheter
+
+Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till final.
+
+- **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm) (beslut 2026-12-22).
+- **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
+- **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
+- **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
+
+### Tre minuter före och efter varje minispel (beslut 2026-12-22)
+
+På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till nästa plats finns 3 minuters detektivläge, efter [auktionen](#nisseauktionen-beslut-2026-12-22); det ersätter tiden före minispelet ([#314](https://github.com/zaida-wiss/tomteland/issues/314)). Under båda kan man:
+
+- ta emot och ringa samtal och fiska ledtrådar av nissar
+- köpa och utföra uppdrag för att tjäna mer tomtepengar
+- fylla i detektivboken med ledtrådar
+
+Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22).
+
+Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
+
+Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
+
+Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
+
+Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om misstänkta ([#316](https://github.com/zaida-wiss/tomteland/issues/316)).
+
+### Anonyma samtal (beslut 2026-12-22)
+
+Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång under [de 3 minuterna före eller efter minispelet](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där får man detaljer om nissarna bara när Berättaren pratar med nissarna.
+
+1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
+2. Spelaren sätter luren mot örat.
+3. Den som ringer säger varken namn eller roll.
+4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
+5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
+
+### Köpta samtal (beslut 2026-12-22)
+
+Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
+
+### Nisseauktionen (beslut 2026-12-22)
+
+- [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
+- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
+- Man får alltid veta om den som aktiverade en fördel fick ut något av det.
+- Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
+- Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet. Efter den sista platsen hålls ingen auktion.
+- Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt bud. Sedan blir det öppen budgivning för den som vill fortsätta. TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv.
+- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
+- Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
+- Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
+- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
+
+### Presentationsrundan
+
+Gå igenom reglerna innan första samtalet. Förslag på berättarreplik
+
+> Stäng av ljudlöst läge och slå gärna på vibrationer. När det ringer är det dags att svara. När mobilen bara burrar, ta en titt på den. Har du fått en hemlighet? Se till att ingen annan ser skärmen och tryck på ”Jag är redo”. Håll telefonen mot örat när du lyssnar. Använd aldrig högtalaren.
+
+## Fast mobilvy i hela spelet
+
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela den aktuella vyn ska rymmas på skärmen. Spelaren ska kunna se all nödvändig information och nå alla val och kontroller utan att skrolla i sidled eller höjdled. Det gäller även inne i paneler. När innehållet blir omfattande delas det upp i flikar. I spelboken växlar spelaren exempelvis mellan Anteckningar, Misstänkta och Relationer. Bevara inmatning vid flikbyte.
+
+I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
+
+Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarfält och öppet tangentbord där text matas in. Anpassa layouten efter tillgänglig yta. Dölj inget innehåll för att slippa skrollning och behåll tillgänglig förstoring.

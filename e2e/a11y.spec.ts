@@ -1,17 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
-import { skipIntro } from './helpers.js'
-
-// Designspecens tillgänglighetsregler (docs/design/DESIGN_SYSTEM.md): knappar och bilder har namn, ARIA är giltig,
-// formulärfält har etiketter, språk är satt. Kontrast kontrolleras separat när den tecknade stilen (#83) är på plats.
-const rules = ['button-name', 'image-alt', 'input-image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr',
-  'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'html-has-lang', 'link-name',
-  'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'select-name']
-
-async function violations(page: Page) {
-  const result = await new AxeBuilder({ page }).withRules(rules).analyze()
-  return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
-}
+import { skipIntro, violations } from './helpers.js'
 
 async function room(browser: Browser, tv: Page) {
   await tv.goto('/')

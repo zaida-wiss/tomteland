@@ -1,0 +1,342 @@
+# Historik 2026 – 16 december
+
+[Beslut och senare ändringar](DECISIONS.md)
+
+## 2026-12-16 – Godkända arbetsflödesbeslut
+- Repot förblir offentligt. Inga hemligheter eller privata uppgifter i repot.
+- Codex som huvudagent, med Matt Pococks arbetsflöde anpassat för mobil och röst.
+- Ingen implementation innan planeringen är godkänd.
+- Under implementation ska projektägaren kunna öppna en webbaserad förhandsvisning på telefonen utan installation. Automatiska förhandsvisningar av nya funktioner ska möjliggöra test och godkännande före sammanslagning till huvudversionen.
+
+## Öppet
+- Val av hosting och preview-tjänst (Vercel är ett förslag, inte ett låst teknikval).
+- Konfiguration och verifiering av automatiska förhandsvisningar återstår inför implementation.
+
+## 2026-12-16 – Äldre mobiler
+- Spelet ska fungera även på äldre iPhones och enklare Android-telefoner, inklusive ungefär fem år gamla modeller.
+- Exakta minimiversioner och testmatris återstår att fastställa.
+
+## 2026-12-16 – Återanslutning
+- Spelare ska automatiskt kunna återansluta efter tillfälligt nätavbrott eller stängd webbläsare utan att förlora sparade framsteg eller sin spelidentitet.
+- Hantering av pågående tidsbegränsade utmaningar vid avbrott återstår att besluta.
+
+## 2026-12-16 – Surfplattor och avbrott i tävling
+- Spelargränssnittet ska även fungera på iPad och andra surfplattor.
+- Om en spelare tappar anslutningen mitt i en tävling pausas spelet för alla. Anslutna spelare får på sina enheter välja mellan att vänta på medspelaren och att fortsätta utan denne.
+- Majoriteten avgör om spelet fortsätter utan spelaren. Lika röstetal, uteblivna röster och villkor för återinträde efter fortsatt spel är öppna frågor.
+
+## 2026-12-16 – Återinträde
+- En frånkopplad spelare får återvända även efter att gruppen har spelat vidare. Hantering av missade individuella belöningar återstår att besluta.
+
+- Vid återinträde berättar medspelarna vad som hänt och vilka gemensamma ledtrådar som missats. Ingen automatisk sammanfattning ges. Missade individuella belöningar är fortfarande en öppen fråga.
+
+- Om gruppen har fortsatt spela får återansluten spelare vänta tills pågående tävling är avslutad innan aktivt återinträde.
+
+- Återansluten spelare får följa pågående tävling som åskådare utan att delta eller påverka tävlingen, fram till aktivt återinträde.
+
+## 2026-12-16 – Manuell paus
+- Hela spelet ska kunna pausas manuellt och återupptas flera timmar senare med bevarat speltillstånd. Behörighet att initiera paus och återupptagning återstår att besluta.
+
+## 2026-12-16 – Naturliga pauspunkter och flexibelt återinträde
+- Spelets naturliga val mellan moment fungerar som beredskapssignaler; exempelvis val av fördel. En separat fortsätt-knapp behövs inte nödvändigtvis. Spelet kan vila medan spelarna inte gör sina val.
+- Tidigare regel om återinträde efter avslutad tävling gäller som grundregel. Undantag tillåts för minispel där återinträde mitt i spelet fungerar utan att spelaren behöver ha följt tidigare moment och utan orättvisa. Varje minispel behöver definiera sin återinträdespolicy.
+- Exakta regler för inaktivitet, väntetid och när gruppen får gå vidare återstår.
+
+## 2026-12-16 – Tidsgränser och återställning av skärmar
+- Vanliga spelval saknar tidsgräns; tidsgränser används endast i tävlingar.
+- Spelsessionen ska bevaras när TV:n stängs av eller när en spelare tillfälligt använder telefonen till annat. Både gemensam skärm och spelarenheter ska enkelt kunna återansluta till samma session med bevarat tillstånd.
+- Exakt återanslutningsmekanism återstår att fastställa.
+
+## 2026-12-16 – Sparad session i 72 timmar
+- Hela speltillståndet ska kunna sparas i 72 timmar, även när samtliga enheter är avstängda, så att gruppen kan återuppta spelet utan förlorade framsteg.
+- Startpunkt för 72-timmarsperioden och hantering efter utgång återstår att fastställa.
+
+## 2026-12-16 – Kostnadskrav
+- Spelet ska kunna utvecklas och driftsättas utan kostnad. Teknikval, lagring, hosting och eventuella AI-tjänster måste utvärderas mot detta krav. Inga betaltjänster förutsätts.
+- Gratisnivåernas kapacitetsgränser och långsiktiga hållbarhet behöver verifieras innan teknikval låses.
+
+## 2026-12-16 – Kostnadsfri mysteriegenerering
+- Nya mysterier ska kunna skapas utan betalda AI-anrop. Spelmotorn får inte vara beroende av en betald AI-tjänst för att skapa eller genomföra mysterier.
+- Regelstyrd kombination av förberedda berättelseelement och validering är en föreslagen lösning; detaljer fastställs senare.
+
+## 2026-12-16 – Lokal mysterikhistorik
+- Om tidigare spelade mysterier sparas ska historiken lagras lokalt på användarens telefon, inte som permanent central användarhistorik. Detta är skilt från den tillfälliga gemensamma spelsessionen.
+- Vilka spelares historik som styr urvalet och hur lokal historik hanteras återstår att besluta.
+
+## 2026-12-16 – Ingen permanent historik (ersätter lokal mysterikhistorik)
+- Ingen historik över tidigare spelade mysterier sparas, vare sig centralt eller lokalt. Upprepningar kan därför inte garanterat undvikas.
+- Undvik databas om den inte behövs och minimera lokal lagring/cache. Kravet på återupptagbar gemensam session i 72 timmar kvarstår; välj enklast möjliga hållbara lagring för detta.
+
+## 2026-12-16 – Kontofritt spel
+- Spelet ska fungera helt utan användarkonton och inloggning. Tillfällig sessionsidentitet ska möjliggöra återanslutning utan permanent användarprofil. Exakt mekanism återstår att besluta.
+
+## 2026-12-16 – Öppen spelstart
+- Vem som helst ska kunna starta ett nytt spel direkt via webbadressen utan konto och bjuda in övriga deltagare via QR-kod.
+
+## 2026-12-16 – Inbjudningsalternativ
+- Deltagare ansluter via QR-kod eller delbar sessionslänk. Kort manuell spelkod ingår inte i grundversionen.
+
+## 2026-12-16 – Fysiskt sällskap och rörelsefrihet
+- Grundversionen är avsedd för deltagare i samma rum eller hus, inte särskilt distansspel.
+- En spelare ska kunna lämna rummet tillfälligt med sin telefon utan att detta i sig avbryter spelet. Fysisk förflyttning ska inte likställas med frånkoppling. Tidigare regler för faktisk nätverksfrånkoppling kvarstår tills annat beslutas.
+
+## 2026-12-16 – Berättarröst på mobilen
+- Spelaren ska kunna lyssna på berättarrösten i sin egen telefon när spelaren tillfälligt befinner sig i ett annat rum. Exakt ljudstyrning och synkronisering återstår att besluta.
+
+## 2026-12-16 – Mobilljud som tillval
+- Berättarröst på mobilen är avstängd som standard. Varje spelare kan själv aktivera den vid behov för att undvika eko i gemensamma rum.
+
+## 2026-12-16 – Jargong och svårighetsgrad
+- Gruppen väljer jargong före spelstart: barnvänligt, traditionellt eller busigt.
+- Jargongen påverkar berättande, dialog, humor och utmaningar. Barnvänligt ska även ha något enklare mysterier. Exakt svårighetsanpassning återstår.
+
+## 2026-12-16 – Jargonganpassade minispel
+- Vald jargong styr även urvalet av minispel. Barnvänligt innehåller enklare ordgåtor och mindre komplicerade tävlingar.
+
+## 2026-12-16 – Naturlig speltid
+- Ingen valbar speltid före start. Spelet får ta den tid som berättelsen, rundorna och deltagarnas tempo kräver.
+
+## 2026-12-16 – Jämförbart antal rundor
+- Alla mysterier ska ha ungefär samma antal rundor. Exakt antal och tillåten variation återstår att besluta.
+
+## 2026-12-16 – Fem huvudrundor och känslomässiga designmål
+- Grundstrukturen är fem huvudrundor utöver introduktion och final.
+- Spelets fyra övergripande nyckelord är mys, humor, intresse och glädje. Humor ska ha en särskilt framträdande roll.
+- Nyckelorden ska vägleda berättelse, karaktärer, dialog, visuellt uttryck, ljud och minispel genom hela upplevelsen.
+
+## 2026-12-16 – Detektivkänsla och upplevelsemål
+- Utöver mys, humor, intresse och glädje ska spelet förmedla en tydlig detektivkänsla.
+- Spelet ska roa, stimulera och underhålla. Spelarna ska få undersöka, upptäcka samband och dra egna slutsatser. Mysteriet och underhållningen ska förstärka varandra.
+
+## 2026-12-16 – Kvalitetskriterier och rita-gissa
+- De fem ledorden används som kvalitetskriterier för spelets innehåll och mekanik.
+- Pictionary-inspirerade rita-och-gissa-moment ska ingå bland minispelen och knytas till mysteriet. Exakt ritgränssnitt och tävlingsregler återstår att besluta.
+
+## 2026-12-16 – Julcharader
+- Rita-och-gissa och charader med jultema ska ingå i minispelsutbudet. Charader kan gestaltas fysiskt inför övriga spelare.
+
+## 2026-12-16 – Musik som ledtråd
+- Julmusikquiz ingår inte. Traditionellt klingande julmusik i bakgrunden kan uppmuntra observans och bära ledtrådar till mysteriet.
+- Musikval och rättigheter måste säkerställas; ledtrådar ska även vara tillgängliga för spelare som inte hör musiken.
+
+## 2026-12-16 – Egen återkommande julsång
+- Spelet ska ha en egen traditionellt klingande julsång med möjlighet till diskreta ledtrådar i texten. Använd eget material med säkerställda rättigheter.
+
+## 2026-12-16 – Minispel i varje huvudrunda
+- Varje huvudrunda ska innehålla minst ett minispel. Ledtrådar kan förekomma även i minispelen.
+
+## 2026-12-16 – Nöjesmoment och observation under minispel
+- Vissa minispel får vara rena nöjesmoment utan direkt koppling till mysteriets handling.
+- Ledtrådar kan dyka upp diskret på skärmen under ett minispel och upptäckas av uppmärksamma spelare. Detta är inte en ledtråd som delas ut som tävlingspris.
+- Tidigare krav på att nödvändig information inte permanent förloras genom tävlingsresultat kvarstår.
+
+## 2026-12-16 – Rättvis och stegvis ledtrådsfördelning
+- Diskreta observationsledtrådar får även visas individuellt på mobiltelefonerna. Antalet individuella ledtrådsmöjligheter ska fördelas rättvist mellan spelarna.
+- Ledtrådarnas mängd och informationsvärde ska styras över rundorna så att mysteriet inte kan härledas entydigt för tidigt, även om spelarna delar all tillgänglig information.
+- Exakt fördelning och tidigaste avsedda lösningspunkt återstår att besluta. Mysterievalideringen ska kontrollera ledtrådarnas progression.
+
+## 2026-12-16 – Ledtrådarnas progression
+- Lösningen ska kunna anas omkring tredje huvudrundan, men först femte huvudrundan ska ge tillräcklig information för entydig härledning. Detta ska kontrolleras vid mysterievalidering.
+
+## 2026-12-16 – Personlig detektivbok och socialt spel
+- Varje spelare har en egen privat detektivbok där spelaren kan gå tillbaka och granska sina tidigare ledtrådar.
+- Spelet är socialt: spelarna får prata, viska och dela information muntligt med varandra, med undantag för moment som enligt sina regler är tysta.
+- Spelarna får inte visa sin egen skärm för andra deltagare.
+- Spelare får ljuga om, undanhålla eller förvränga den information de delar muntligt. Mottagaren får själv bedöma trovärdigheten; spelet garanterar inte sanningshalten i andra spelares muntliga uppgifter.
+
+## 2026-12-16 – Egna anteckningar och misstankegrad
+- Detektivboken ska även stödja egna privata anteckningar och enkla, snabba markeringar av misstänkta personer.
+- Spelaren ska kunna stryka personer som spelaren bedömer vara oskyldiga och markera graden av misstanke, exempelvis på tre nivåer. Markeringar är spelarens egna bedömningar, inte bekräftelser från spelmotorn.
+- Gränssnittet ska göra dessa åtgärder så enkla som möjligt; exakt visuell utformning återstår att besluta.
+
+## 2026-12-16 – Visuell misstankeskala
+- Spelaren ska kunna dra nissarnas profilbilder längs en privat misstankeskala från utesluten till starkt misstänkt.
+- Flera nissar får placeras på samma nivå samtidigt. Markeringarna uttrycker spelarens egen bedömning.
+- Exakt antal nivåer och alternativ till draggesten återstår att fastställa.
+- Alla nissar börjar på en neutral nivå i varje spelares privata misstankeskala, där spelaren ännu inte tagit ställning.
+
+## 2026-12-16 – Två gissningsförsök och ekonomisk insats
+- Varje spelare har högst två individuella gissningsförsök under mysteriet.
+- Det första gissningsförsöket innebär att spelaren förlorar alla sina tomtepengar.
+- Exakt när gissningar får göras, om kostnaden gäller även vid rätt gissning och vilka konsekvenser ett andra försök har återstår att förtydliga.
+
+## 2026-12-16 – Respons på första gissningen och hemlig vinst
+- Efter sin första individuella gissning får spelaren privat veta hur många av de inlämnade delarna som är rätt, men inte vilka delar.
+- Vid helt rätt gissning förlorar spelaren inte sina tomtepengar. Att spelaren har vunnit avslöjas inte för övriga deltagare; spelaren fortsätter att delta som vanligt.
+- Vid felaktig eller delvis korrekt första gissning förloras samtliga tomtepengar. Detta förtydligar den tidigare regeln om insats.
+- Tidpunkt för upplåsning, respons på andra gissningen och hantering av flera vinnare återstår att besluta.
+
+## 2026-12-16 – Upplåsning efter tredje rundan och tidig vinst
+- Individuella gissningsförsök låses upp efter avslutad tredje huvudrunda.
+- En helt korrekt individuell gissning avslutar spelet i förtid och spelaren vinner. Detta ersätter det tidigare beslutet om att vinnaren fortsätter spela i hemlighet.
+- Tidig vinst öppnas genom en korrekt kombination även om ledtrådarna ännu inte räcker för entydig härledning; mysteriets planerade ledtrådsprogression kvarstår.
+- Hur avslöjandet presenteras och när andra försöket får göras återstår att besluta.
+- Efter en felaktig första gissning låses spelarens andra försök upp först när nästa huvudrunda är avslutad. Hantering av en första felgissning efter sista huvudrundan återstår att besluta.
+
+## 2026-12-16 – Fortsatt deltagande efter två felgissningar
+- En spelare som har förbrukat båda gissningsförsöken utan att lösa mysteriet får fortsätta delta i minispelen men kan inte längre vinna mysteriet individuellt.
+- Detta innebär inte att spelaren slås ut ur hela spelet. Äldre förslag om byte till bybo och övriga möjligheter till fortsatt påverkan behöver fortfarande samordnas med den nya regeln.
+- Spelare som har förbrukat båda gissningsförsöken får fortfarande tjäna tomtepengar samt köpa och använda fördelar och sabotage enligt ordinarie regler.
+
+## 2026-12-16 – Gemensam respons på felgissningar
+- Alla spelare får veta när någon har gissat fel och får samma respons från spelet som den gissande spelaren: antalet rätta delar, inte vilka delar som är rätt. Detta ersätter tidigare beslut om privat gissningsrespons.
+- Det återstår att avgöra om själva inlämnade kombinationen också ska visas eller hållas privat.
+- Spelarens inlämnade kombination visas aldrig för övriga deltagare vid en felgissning. Endast antalet korrekta delar offentliggörs.
+
+## 2026-12-16 – Samtidig slutgissning
+- Om ingen har löst mysteriet efter femte huvudrundan får alla spelare som har gissningsförsök kvar lämna varsin hemlig slutgissning samtidigt. Resultaten behandlas gemensamt när inlämningen är avslutad.
+- Ingen extra gissning tilldelas den som redan förbrukat båda försöken. Hur flera rätta slutgissningar och en final utan korrekt gissning avgörs återstår att besluta.
+
+## 2026-12-16 – En individuell vinnare
+- Spelet ska ha exakt en vinnare. En helt rätt gissning har företräde. Om flera spelare lämnar helt rätt slutgissning avgör högsta kvarvarande saldo av tomtepengar vem som vinner.
+- Exakt lika saldo och hur vinnaren utses om ingen lämnar en helt rätt gissning återstår att förtydliga.
+- Om ingen spelare gissar hela lösningen korrekt utses ingen vinnare, oavsett antal rätta delar eller saldo av tomtepengar. Detta förtydligar regeln om en individuell vinnare: högst en vinnare, inte en garanterad vinnare.
+- Om flera spelare lämnar helt rätt slutgissning och har exakt lika högst saldo av tomtepengar avgörs vinsten genom ett utslagsminispel mellan dessa spelare, i stället för delad vinst. Exakt minispel och hantering av oavgjort i utslagsminispelet återstår att besluta.
+- Om samtliga spelare förbrukar sina båda gissningsförsök innan femte huvudrundan spelar gruppen ändå klart den femte rundan och får därefter mysteriets avslöjande utan vinnare.
+
+## 2026-12-16 – Förklarande avslöjande och varierade ledtrådar
+- Finalen ska förklara hur ledtrådarna i den aktuella spelsessionen hänger ihop med mysteriets låsta lösning.
+- Ledtrådarnas urval och placering ska varieras genom slumpmässigt urval mellan spelsessioner, även när samma mysterietyp återkommer, så att tidigare spelare inte på förhand vet var ledtrådarna finns.
+- Slumpen måste begränsas av mysteriets logik, rättvis fördelning, tillgänglighet och ledtrådsprogression. Ledtrådar får inte bli motsägelsefulla eller göra mysteriet olösbart.
+- Eftersom ingen permanent historik sparas kan identiska slumputfall inte garanterat uteslutas. Exakt variationsmodell återstår att besluta.
+
+## 2026-12-16 – Begränsad ledtrådsvariation i grundversionen
+- Prioritera en färdig spelupplevelse och låg utvecklingsinsats framför stor variation mellan spelsessioner.
+- Behåll regelstyrt slumpade mysterielösningar men återanvänd ledtrådarnas presentationsmallar och struktur. Samma presentationsmoment och placeringar får återkomma; särskilda alternativa presentationer eller mekanismer mot upprepning är inte krav i grundversionen.
+- Detta förenklar tidigare krav på varierat ledtrådsurval och placering. Ledtrådarnas innehåll måste fortfarande stämma med den aktuella lösningen, fördelas rättvist och följa den beslutade progressionen.
+
+## 2026-12-16 – Personlig misstankemätare och socialt försvar
+- Spelaren ska på sin egen mobil få en indikation på hur misstänkt den egna nissen är, baserat på övriga spelares placeringar i sina privata misstankeskalor.
+- Mätaren ska ge incitament att försvara sig, argumentera och försöka rikta andras uppmärksamhet mot andra misstänkta genom social interaktion.
+- Enskilda spelares bedömningar visas inte direkt; i små grupper kan de ändå vara möjliga att härleda. Exakt beräkning, uppdateringstidpunkt och eventuell ersättning av gemensam anklagelse återstår att besluta.
+- Misstankemätaren uppdateras direkt i realtid när någon annan spelare höjer eller sänker den egna nissens placering på sin privata misstankeskala. Ingen väntan till nästa huvudrunda. Tidpunkten kan därför ge indirekta ledtrådar om vem som ändrade sin bedömning.
+- Spelaren ser endast sin egen sammanvägda misstankegrad från medspelarna och har ingen skyldighet att avslöja den för någon. Övriga spelares sammanvägda misstankegrader visas inte.
+- Misstankemätaren har enbart social funktion. Hög eller låg misstankegrad ger inga automatiska spelmekaniska fördelar, nackdelar, straff eller belöningar.
+
+## 2026-12-16 – Ingen gemensam anklagelse
+- Den tidigare formella gemensamma anklagelsen med majoritetsomröstning tas bort. Privata misstankeskalor, personlig misstankemätare och fria sociala diskussioner ersätter den. Mysteriet avgörs genom individuella gissningar enligt tidigare beslut.
+
+## 2026-12-16 – Personlighetsbaserade observationsledtrådar
+- Före själva mysteriet besvarar spelarna ett lekfullt personlighetstest med situationsfrågor där de väljer hur de själva skulle agera. Svaren formar nissekaraktärens fiktiva personlighet och utgör underlag för ledtrådar.
+- Ledtrådar får innehålla diskreta beteendebaserade antydningar för den observante, som kan öka eller minska misstankar utan att ensamma bevisa skuld. Kopplingen ska inte vara uppenbar.
+- En personlighetsbaserad antydan får inte peka ut en unik spelare genom ett svar som endast den personen valt. Flera spelare ska ha valt samma relevanta svar för att det ska kunna användas på detta sätt.
+- Om ett svar inte delas av flera spelare behöver den ledtråden väljas bort eller ersättas med ett logiskt giltigt alternativ. Exakt urvalsmekanism och hantering av små grupper återstår att fastställa. Detta är inte ett psykologiskt test eller bevis om verkliga personers egenskaper.
+- Personlighetsbaserade observationsledtrådar kan även tala emot misstankar om en grupp nissar som delar ett svar, exempelvis ungefär hälften av spelarna. Syftet är både att stärka och att minska misstankar hos flera möjliga personer, utan att för tidigt göra lösningen entydig.
+- Spelarens individuella svar på personlighetstestet är privata under spelet. Endast spelaren själv får se sina svar; andra deltagare får inte se dem via spelets gränssnitt. Spelmotorn får använda svaren för de beslutade ledtrådsmekanismerna.
+
+## 2026-12-16 – Profilbaserade par i minispel
+- I vissa deltävlingar får spelmotorn para ihop spelare utifrån mönster i det lekfulla personlighetstestet, exempelvis likhet, olikhet eller tänkt kompatibilitet mellan spelprofilerna.
+- Deltagarna får veta varför de har parats ihop på en övergripande nivå, utan att enskilda testsvar avslöjas.
+- Syftet är att gradvis ge spelarna en känsla för övriga deltagares spelprofiler, inte att tillskriva verkliga personer psykologiska egenskaper. Exakta matchningsregler och presentationsform återstår.
+- Ihopparningar får presenteras med lekfulla nissebeskrivningar, exempelvis att två kaosiga nissar har parats ihop.
+- Fullständiga spelpersonlighetsprofiler visas först i finalen. Det återstår att besluta om profilerna visas privat eller gemensamt; enskilda testsvar ska fortfarande inte automatiskt avslöjas.
+- I finalen visas samtliga deltagares fullständiga fiktiva spelpersonlighetsprofiler gemensamt på TV:n, inte på enskilda mobiler. Individuella testsvar behöver inte visas.
+- Spelarens fullständiga nissepersonlighet hålls dold även för spelaren själv fram till finalens gemensamma avslöjande. Spelaren kan under spelet endast ana profilen genom sina egna svar och de indirekta antydningar som spelet ger.
+- Spelarna får från början känna till den egna nissens yrke, hem och relationer för att kunna leva sig in i rollen. Den här informationen är skild från den hemliga spelpersonlighetsprofilen.
+- Alla nissar presenteras gemensamt på TV:n i början av spelet. Presentationen får inte avslöja den hemliga spelpersonlighetsprofilen eller mysteriets lösning.
+
+## 2026-12-16 – Relationskarta i detektivboken
+- Detektivboken ska innehålla en relationskarta (nätverksgraf) med nissarnas profilbilder och linjer mellan karaktärer som har relationer.
+- Relationstyper ska särskiljas visuellt med olika färger på linjerna. Exakta färger och färgnyckel bestäms i designfasen; relationstypen ska även kunna förstås utan färgseende.
+- Vilka relationer som visas från början och vilka som blir synliga under berättelsen återstår att besluta.
+- Varje spelad nisse ska ha minst en relation till en bybo (spelstyrd karaktär). Byborna och dessa relationer ska också kunna visas på relationskartan.
+
+## 2026-12-16 – Telefonsamtal och relationer som ledtrådar
+- Bybor kan ringa en spelad nisse med information som kan vara sann eller falsk. Spelaren behöver själv bedöma trovärdigheten, bland annat genom relationerna mellan karaktärerna.
+- Att ett samtal har ägt rum mellan en bybo och en spelad nisse kan i sig förekomma som ledtråd, även utan att samtalets innehåll avslöjas.
+- Spelmotorn måste skilja verifierbara fakta från rykten och säkerställa att falska uppgifter inte gör den låsta lösningen omöjlig att härleda. När samtal eller samtalsuppgifter visas och bybornas exakta trovärdighetsregler återstår att besluta.
+- När en bybo ringer ska det endast ringa på den avsedda spelarens enhet, inte på TV:n eller på andra spelares mobiler.
+- Mottagaren väljer själv om samtalets information spelas upp så att andra kan höra via högtalare, eller avlyssnas privat, exempelvis med telefonen mot örat. Exakt stöd för ljudutgång i mobilwebbläsare behöver verifieras i teknikfasen; den privata lyssningsupplevelsen ska bevaras även om en alternativ metod behövs.
+- Spelaren får lyssna på varje telefonsamtal totalt två gånger, inklusive första uppspelningen. Exakt hantering av avbruten uppspelning återstår att besluta.
+- Ett avvisat eller missat inkommande samtal förbrukar den första lyssningsmöjligheten. Spelaren har då endast en möjlighet att lyssna på det i efterhand.
+- Den andra lyssningsmöjligheten finns kvar som ett aktivt, valbart samtal som spelaren själv kan trycka på när det passar under spelsessionen. Inget nytt inkommande samtal krävs för att lyssna andra gången.
+- Spelaren kan frivilligt lägga in uppgifter om ett mottaget telefonsamtal, exempelvis vem som ringde, i sin egen privata detektivbok. Uppgifterna delas inte automatiskt med övriga spelare. Sparandet ger ingen ytterligare uppspelning utöver de två beslutade lyssningsmöjligheterna.
+
+## 2026-12-16 – Köpt samtal till bybo
+- En spelare ska kunna köpa ett utgående samtal till en bybo med tomtepengar, begränsat till ett tillfälle per spel och spelare. Kostnad och exakt tillgänglig tidpunkt återstår.
+- Informationen kan vara sann, falsk eller kryptisk och behöver värderas med hjälp av relationskartan och andra ledtrådar. Köpta samtal får inte bryta ledtrådsprogressionen eller möjliggöra entydig lösning för tidigt.
+- Varje bybo har en igenkännbar, konsekvent pratstil.
+
+## 2026-12-16 – Gemensam styrning från spelartelefoner
+- Spelarna ska kunna styra den gemensamma skärmens övergång till nästa steg från sina egna telefoner, utan en särskild permanent TV-operatör. Exakt villkor för när den först agerande spelaren får gå vidare återstår att bekräfta.
+- Övergången till nästa steg aktiveras först när alla deltagare som ska slutföra det aktuella momentet har gjort det. Därefter räcker det att den första spelaren trycker på nästa steg för att föra den gemensamma skärmen vidare.
+- Privat spelinformation visas enbart på den berörda spelarens egen enhet, inte på den gemensamma skärmen.
+
+## 2026-12-16 – Intjäning, köp och bedömbar vilseledning
+- Tomtepengar tjänas genom prestationer i spel och samarbeten, inte genom att agera i enlighet med den tilldelade nissens personlighetsdrag.
+- Tomtepengar kan användas till fördelar, nackdelar/sabotage och tidigare beslutade bybosamtal.
+- Vilseledande information är en tillåten risk vid köp, men en oförutsedd extra kostnad i tomtepengar ska inte vara en sådan risk.
+- Vilseledning ska kunna bedömas genom att spelaren jämför uppgiften med andra ledtrådar, relationer och händelser. Den ska inte bestå av godtyckliga falska uppgifter vars trovärdighet inte går att resonera sig fram till.
+- Exakt vilka köp som kan ge vilseledande information återstår att besluta.
+- Spelmekaniska fördelar och nackdelar ska alltid fungera enligt vad som utlovats; vilseledning får inte göra deras utlovade mekaniska effekt falsk.
+
+## 2026-12-16 – Budgivning om tävlingsföremål
+- Spelarna får använda sina tomtepengar för att bjuda på olika föremål som nissarna kan använda i kommande tävlingar.
+- Föremålen ska ge utrymme för taktiska värderingar: spelaren kan ana att ett föremål är mer användbart än ett annat i en viss tävling.
+- Exakt auktionsformat, priser, tidpunkt för information om föremålens effekter och regler vid lika bud återstår att besluta.
+
+## 2026-12-16 – Tävlingsvinster i tomtepengar
+- Vinnaren av en tävling belönas med tomtepengar, inte med en automatiskt tilldelad spelmekanisk fördel.
+- Spelaren får själv välja att använda sina tomtepengar till fördelar för sig själv eller nackdelar för andra genom spelets köp- och budgivningsmekanismer.
+- Detta ändrar inte regeln om att en uttryckligen utlovad köpt mekanisk effekt ska fungera enligt beskrivningen.
+- Före budgivningen får spelarna endast en ledtråd om den kommande tävlingen, inte hela tävlingsupplägget.
+
+## 2026-12-16 – Visuell designriktning och gemensam spelpanel
+- Den visade konceptbilden för nisseauktionen godkänns som visuell riktning: varm, färgstark, tecknad julmiljö med tydligt gemensamt TV-gränssnitt.
+- TV-vyn ska innehålla en gemensam spelpanel. Exakt innehåll och placering återstår att besluta. Privata speluppgifter visas fortsatt endast på den berörda spelarens egen enhet.
+- Spelade nissar ska ha ett utklippt ansikte baserat på ett foto av den aktuella spelaren, taget som en del av spelstartens inställningar. Ansiktet kombineras med nissens illustrerade kropp och visas i den gemensamma spelpanelen och andra relevanta karaktärsvyer.
+- Exakt fotoinsamling, beskärning, frivillighet, alternativ för den som inte vill använda foto samt tillfällig lagring och radering måste förtydligas före implementation. Inga verkliga spelarfoton ska läggas i det offentliga repot.
+- Verkliga spelarfoton ska inte ingå i utvecklingsläget eller projektets källkod. Fotot tas först vid uppstart av en faktisk spelsession. Utvecklingsläget använder neutrala eller fiktiva platshållare.
+
+## 2026-12-16 – Nissebilder utan AI i spelläget
+- Den godkända visuella riktningen ska kunna uppnås utan AI-generering under själva spelsessionen. Spelarens foto kombineras med förberedda illustrerade nissekroppar.
+- Exakt metod för ansiktsbeskärning och bildkomposition utreds i teknikfasen; ingen teknik låses här.
+- Designkoncept ska även omfatta mobilvyer för spelstart och profilinställning samt den gemensamma TV-vyn med spelpanel. Konceptbilderna är referenser, inte färdig implementation.
+
+## 2026-12-16 – Visuell konsekvens och återanvändbart designsystem
+- Samma karaktärer, nissekroppar, kläder, miljöer, byggnader och föremål ska ha konsekvent utseende i alla spelvyer och konceptbilder.
+- TV och mobil ska dela ett visuellt designsystem med återanvändbara knappar, ramar, typsnitt, färger, ikoner, tomtepengar och spelpaneler.
+- Karaktärer och föremål ska vara direkt igenkännbara mellan exempelvis auktion, detektivbok och minispel.
+- Skärmar ska komponeras av gemensamma grafiska delar, inte genereras individuellt från grunden. Ett gemensamt bildbibliotek och DESIGN_SYSTEM.md ska etableras i designfasen. Inga teknikval låses genom detta beslut.
+
+## 2026-12-16 – Godkänd visuell huvudreferens och färgpalett
+- Nisseauktionens senaste konceptbild är visuell huvudreferens för hela Tomteland.
+- Godkänd gemensam grundpalett för TV och mobil: julröd #8B1E20, grangrön #234B35, guld #D4A64A, mörkt trä #59351F, pergament #F3DEB3 och vinternatt #142C50.
+- Exakta användningsregler och tillgängliga kontraster fastställs i designfasen.
+
+## 2026-12-16 – Godkänd 3D-sagostil och två typer av nissar
+- Gemensam varm, sagolik 3D-stil med mjuka former, trädetaljer, snö och varmt ljus.
+- Spelarnissar: återanvändbara illustrerade nissekroppar med spelarens fotograferade ansikte monterat vid spelstart utan AI-generering. Visas i spelpanel, minispel och andra relevanta vyer.
+- Bynissar (NPC): färdiga fiktiva karaktärer med egna ansikten, namn, personligheter och roller i berättelsen.
+- Båda typerna delar samma visuella stil och kan förekomma tillsammans i samma miljö.
+- Endast fiktiva exempelansikten i utvecklingsläget. Riktiga spelarfoton får inte läggas i det publika repot.
+- Inga teknikval låses av detta designbeslut.
+
+## 2026-12-16 – Tolv unika spelarnissar och spelarantal i MVP
+- Exakt 12 färdigdesignade visuellt unika spelarnissar med egna frisyrer, mössor, kläder och färgkombinationer.
+- Nissarna tilldelas slumpmässigt utan dubbletter inom spelsessionen. Spelaren behöver endast lägga till sitt fotograferade ansikte; ingen manuell kläd- eller frisyranpassning krävs.
+- Tilldelad nisse behåller sitt utseende under hela spelsessionen. Ingen AI-generering i spelläget.
+- MVP stödjer och testas för 2–4 spelare. Designen förbereds för framtida stöd för 2–12 spelare, men stöd för 5–12 ingår inte i MVP.
+- Detta ersätter tidigare förslag om valbara eller slumpmässigt sammansatta individuella kläd- och frisyrdelar. Inga teknikval låses.
+
+## 2026-12-16 – Skalbarhet upp till 30 spelare
+- MVP kvarstår med 2–4 spelare och 12 färdigdesignade spelarnissar. Utökad version planeras för 2–12 spelare och en framtida storgruppsversion för 2–30 spelare.
+- Arkitektur och gränssnitt ska planeras för upp till 30 spelare utan att implementation eller testning av större grupper ingår i MVP.
+- TV-vyn ska kunna anpassa spelpanelen dynamiskt efter spelarantal. För större grupper kan gruppering, växlande paneler, topplistor och fokus på aktiva spelare användas; exakt layout beslutas senare.
+- Mobilvyn fokuserar på den egna spelarens nisse, ledtrådar, poäng och spelkontroller.
+- Storgruppsversionen kräver totalt minst 30 unika färdigdesignade spelarnissar för tilldelning utan dubbletter samt anpassning och testning av minispel för större grupper.
+- Detta ersätter tidigare långsiktigt maxantal på 12 spelare. Inga teknikval låses.
+
+## 2026-12-16 – Trettio spelarnissar redan i MVP
+- Alla 30 unika spelarnissar designas från början och finns tillgängliga för slumpmässig tilldelning utan dubbletter redan i MVP (fortsatt 2–4 spelare).
+- Klassisk varm 3D-sagostil med busiga detaljer, ungefär 70 procent sagolik och 30 procent humoristisk som visuell riktlinje.
+- Permanenta individuella utseenden med gemensamma kroppsproportioner, perspektiv, ljussättning och ansiktsplacering.
+- Tre gemensamma karaktärsblad med tio nissar vardera ska fungera som visuella referenser för framtida spelgrafik.
+- Detta ersätter tidigare plan om endast 12 färdiga nissar i MVP. Framtida spelargräns 30 och MVP-gräns 2–4 kvarstår.
+
+## 2026-12-16 – Gemensamma karaktärsregler
+- Korta rundade proportioner, stora huvuden och enhetlig ansiktsplacering.
+- Alla spelarnissar bär klassisk spetsig tomteluva; skor får variera.
+- Befintlig färgpalett behålls, med variation i nyanser och detaljer.
+- Permanenta interna ID och namn; spelarens eget namn visas i spelet.
+- Karaktärsspecifikation för alla 30 finns i [docs/design/CHARACTERS.md](design/CHARACTERS.md). Individuella detaljer är designutkast; bilder återstår.

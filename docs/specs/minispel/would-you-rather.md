@@ -6,7 +6,7 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 Åtta frågor ger en spelprofil som hjälper till att sätta ihop lag. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
 
 ## Beslutat (ägaren)
-1. **Åtta frågor på torget i byn.** Would you rather är det första av tio minispel. Sedan följer den slutna auktionen där spelarna kan använda sina intjänade tomtepengar. De nio övriga platserna besöks i slumpad ordning.
+1. **Åtta frågor på torget i byn.** Would you rather är det första av tio minispel. Sedan följer auktionen där spelarna kan använda sina intjänade tomtepengar. De nio övriga platserna besöks i slumpad ordning.
 2. **Fem svarsrutor**, en per Big Five-drag: Öppenhet, Plikttrogenhet, Extraversion, Vänlighet, Lugn. Varje val ger ett poäng åt rutans drag. Poängen är interna och syns aldrig för spelarna.
 3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
@@ -25,9 +25,9 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
 
 - Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
-- Svaren hjälper också spelaren att avgöra om det är värt att köpa rätten att styra vem som gör en uppgift. Skyddet vid automatisk fördelning hindrar inte att någon pekas ut genom ett köp. Den som har fördelen att passa vidare kan använda den. Även friköp är beslutat. Hur friköp förhåller sig till att passa vidare är öppet.
+- Peka ut kan köpas för uppgifter som kräver socialt mod, och den utpekade kan passa vidare med Friköp ([auktionens utbud](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
 
-Källor i [beslutsloggen](../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
+Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
 
 ## Byggt vid #158 och #165
 Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
@@ -46,12 +46,12 @@ Källor i [beslutsloggen](../DECISIONS.md) den 20 december 2026 är »Fast start
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
-- Taket "upp till 30" spelare (spelstart tillåter 2–4 i MVP; TV-panelen är inte provad över 4).
+- Taket "upp till 30" spelare (dagens kod tillåter 2–4; TV-panelen är inte provad över 4).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
-2. [Bildplanering #159](WYR_BILDPLAN.md) och bildstöd #169.
+2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
 3. Röstval #166 och uppläsning #168.
 4. Beslut om lag #164 och lagbygge #167.
 5. Beslutad mobilspelplan med dra och släpp #173.
@@ -64,9 +64,9 @@ Två separata listor tvingar spelaren att skrolla och gör det svårt att se vil
 
 ### Beslutad mobilspelplan
 1. Som spelare ser jag frågan en gång och alla fem svar samtidigt på en mobilskärm. Två kolumner ger raderna 2, 2 och 1 plus startplatsen. Samma ordning gäller för båda placeringarna.
-2. Båda nissarna börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
-3. Jag drar först min egen nisse till ett svar. Innan dess är kompisens nisse låst. Om jag släpper utanför ett svar ändras inget.
-4. Sedan drar jag kompisens nisse till det svar jag tror att kompisen valde. Båda nissarna får stå på samma svar och ska då synas samtidigt. Så snart min egen nisse har placerats första gången får jag flytta valfri nisse fritt hur många gånger som helst fram till Klar. Den andra står kvar.
+2. Nissen visas som hel figur, två tredjedelar så hög som en svarsruta, och börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
+3. Jag drar först min egen nisse till ett svar. Innan dess syns varken kompisens nisse eller instruktionen om den (beslut 2026-12-22, #380). Om jag släpper utanför ett svar ändras inget.
+4. Sedan kommer kompisens nisse fram på startplatsen med sin instruktion. Jag drar kompisens nisse till det svar jag tror att kompisen valde. Båda nissarna får stå på samma svar och ska då synas samtidigt. Så snart min egen nisse har placerats första gången får jag flytta valfri nisse fritt hur många gånger som helst fram till Klar. Den andra står kvar.
 5. Jag kan rätta placeringarna innan jag trycker på Klar. Klar aktiveras först när båda är placerade. Vid nästa fråga står båda åter på startplatsen och min nisse är aktiv.
 6. Jag kan även välja med tryck eller tangentbord på samma spelplan med samma låsning. Inga extra listor eller obligatoriska hjälpskärmar.
 7. Varje svar visar motivet ovanför den fullständiga svenska svarstexten. Kvadratiska källbilder fyller bildytan ända ut i kanterna utan vita fält. Svarsrutorna kan vara rektangulära för att rymma text. Spelet sätter texten separat. Bild, text och svar hör ihop även vid blandning.

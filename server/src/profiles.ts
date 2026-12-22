@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
 import type { Session } from './store.js'
 
-const outfits = Array.from({ length: 20 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
+const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
 const silly = [
@@ -14,7 +14,8 @@ const silly = [
 ]
 
 export function sillyName(taken: string[]) {
-  const free = silly.filter(name => !taken.includes(name))
+  const used = new Set(taken.map(name => name.toLowerCase()))
+  const free = silly.filter(name => !used.has(name.toLowerCase()))
   return free.length ? free[randomInt(free.length)] : `Stora ${silly[randomInt(silly.length)]}`
 }
 
@@ -41,8 +42,8 @@ export function roster(session: Session, online: ReadonlyMap<string, unknown>, o
       id: profile.id,
       seat: profile.seat,
       name: profile.name,
+      ...(profile.playerName && { playerName: profile.playerName }),
       ...(profile.face && { face: profile.face }),
-      ...(profile.photo && { photo: profile.photo }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
       status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
     }))
@@ -55,20 +56,77 @@ export function cleanName(raw: unknown): string | undefined {
   return name || undefined
 }
 
-const maxPhoto = 100000
-
-/** Egen bild: bara en liten jpeg som data-adress, aldrig någon annan adress eller filtyp. */
-export function validPhoto(raw: unknown): raw is string {
-  return typeof raw === 'string' && raw.length <= maxPhoto &&
-    /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw)
-}
-
-/** Tar bort alla egna bilder (namn och nissar behålls). Anropas när spelet är slut. */
-export function withoutPhotos(profiles: Session['profiles']): Session['profiles'] {
+/** Tar bort de riktiga namnen (nissenamn och nissar behålls). Anropas när spelet är slut. */
+export function withoutPlayerNames(profiles: Session['profiles']): Session['profiles'] {
   if (!profiles) return profiles
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
-    const { photo, ...rest } = profile
-    void photo
+    const { playerName, ...rest } = profile
+    void playerName
     return [member, rest]
   }))
+}
+
+function shuffle<T>(values: T[]) {
+  const result = [...values]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1)
+    const previous = result[i]
+    result[i] = result[j]
+    result[j] = previous
+  }
+  return result
+}
+
+// Index i profiltabellen, inte synliga namn. Vana, plats och föremål
+// slås upp med samma radnummer så att de aldrig lottas isär.
+const column = (size = 30) => shuffle(Array.from({ length: 30 }, (_, i) => i % size))
+
+function pairs(size: number) {
+  // Använd varje drag en gång per varv. Blanda därefter hela par.
+  const result: [number, number][] = []
+  const ids = Array.from({ length: size }, (_, i) => i)
+  while (result.length < 30) {
+    const round = shuffle(ids)
+    for (let i = 0; i < size && result.length < 30; i += 2) {
+      result.push([round[i], round[i + 1]])
+    }
+  }
+  return shuffle(result)
+}
+
+function drawVillagers(session: Session) {
+  const players = Object.values(session.profiles ?? {}).sort((a, b) => a.seat - b.seat)
+  const ids = shuffle(outfits.filter(id => !players.some(p => p.id === id)))
+  const names = shuffle(silly.filter(name => !players.some(p => p.name.toLowerCase() === name.toLowerCase())))
+  const jobs = column()
+  const qualities = column()
+  const habits = column()
+  const uncommon = pairs(8)
+  const common = pairs(4)
+  const dislikes = pairs(4)
+  const hobbies = column(5)
+  const fears = column(10)
+  const favorites = column(10)
+  const allergies = column()
+  return outfits.map((_, i) => ({
+    id: players[i]?.id ?? ids[i - players.length],
+    name: players[i]?.name ?? names[i - players.length],
+    job: jobs[i], quality: qualities[i], habitRow: habits[i],
+    uncommon: uncommon[i], common: common[i], dislikes: dislikes[i],
+    hobby: hobbies[i], fear: fears[i], favorite: favorites[i], allergy: allergies[i] < 10
+  }))
+}
+
+export type Villager = ReturnType<typeof drawVillagers>[number]
+
+export function roundProfiles(session: Session): Villager[] {
+  return session.villagers ?? drawVillagers(session)
+}
+
+// Varje nisse N01–N30 har en egen bild, så tärningen väljer bland alla 30.
+export function nextOutfit(taken: string[]) {
+  const picture = (id: string) => Number(id.slice(1)) - 1
+  const used = new Set(taken.map(picture))
+  const free = outfits.filter(id => !used.has(picture(id)))
+  return free[randomInt(free.length)]
 }

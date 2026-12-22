@@ -1,10 +1,61 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const rules = ['button-name', 'image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr', 'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'color-contrast']
 async function violations(page: Page) {
   const result = await new AxeBuilder({ page }).withRules(rules).include('.wyr').analyze()
   return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
+}
+
+// #380: hela nissen, två tredjedelar av rutan, utan att täcka texten.
+async function expectWholeElf(phone: Page, piece: Locator) {
+  await expect(piece.locator('[data-nisse]')).toHaveAttribute('data-view', 'stand')
+  const layout = await piece.evaluate(button => {
+    const board = button.closest('.wyr-board')!
+    const cell = board.querySelector('[data-option]')!.getBoundingClientRect()
+    const elf = button.getBoundingClientRect()
+    // Den ritade figurens höjd. Provas även med en låg och bred bild (N19), som annars krymper.
+    const svg = button.querySelector('svg')!
+    const own = svg.getAttribute('viewBox')!
+    const drawn = [own, '0 194 600 694'].map(box => {
+      svg.setAttribute('viewBox', box)
+      return svg.getScreenCTM()!.d * Number(box.split(' ')[3]) / cell.height
+    })
+    svg.setAttribute('viewBox', own)
+    return {
+      drawn,
+      width: elf.width / cell.width
+    }
+  })
+  for (const share of layout.drawn) {
+    expect(share).toBeGreaterThan(.62)
+    expect(share).toBeLessThan(.7)
+  }
+  // Mitten av rutan ska gå att klicka även när båda nissarna står där.
+  expect(layout.width).toBeLessThan(.45)
+  expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+}
+
+// Texten ska ligga över nissen om de möts. Texten tvingas över hela rutan, så att mötet alltid sker, oavsett teckensnitt.
+async function expectTextAboveElf(phone: Page, piece: Locator) {
+  const size = phone.viewportSize()!
+  await phone.setViewportSize({ width: 320, height: 568 })
+  const covered = await piece.evaluate(button => {
+    const elf = button.getBoundingClientRect()
+    const cell = button.closest('.wyr-board')!.querySelector('[data-option]')!
+    const text = cell.lastElementChild as HTMLElement
+    const own = text.getAttribute('style')
+    text.style.position = 'absolute'
+    text.style.inset = '0'
+    const box = text.getBoundingClientRect()
+    const hit = document.elementFromPoint(elf.left + elf.width / 2, elf.top + elf.height / 2)
+    const result = { overlap: elf.bottom - box.top, onTop: !!hit && text.contains(hit) }
+    text.setAttribute('style', own ?? '')
+    return result
+  })
+  expect(covered.overlap).toBeGreaterThan(3)
+  expect(covered.onTop).toBe(true)
+  await phone.setViewportSize(size)
 }
 
 // Would you rather: alla placerar sig hemligt och gissar var kompisen står, sedan visar TV:n var alla stod och träffarna.
@@ -22,6 +73,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
 
   const order: string[] = []
@@ -41,9 +93,12 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     const friend = phone.getByRole('button', { name: /^Kompisens nisse/ })
     await expect(phone.getByTestId('wyr-slot')).toHaveCount(1)
     await expect(mine).toHaveAttribute('aria-pressed', 'true')
-    await expect(friend).toBeDisabled()
+    // #380: först syns bara din egen nisse och bara instruktionen om att placera den.
+    await expect(friend).toHaveCount(0)
     await expect(mine).toHaveAccessibleName(/startplats/)
-    await expect(friend).toHaveAccessibleName(/startplats/)
+    await expect(phone.getByRole('heading', { level: 3 })).toHaveText('Ställ din nisse')
+    await expect(phone.getByRole('group', { name: /gissning/ })).toHaveCount(0)
+    await expectWholeElf(phone, mine)
     await expect(klar).toBeInViewport({ ratio: 1 })
     expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
     // Båda väljer ruta 0 och gissar ruta 0: båda träffar.
@@ -55,9 +110,14 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
       const other = answers.filter({ hasNotText: first }).first()
       const otherText = (await other.locator('span').last().textContent())!
       await mine.dragTo(klar)
-      await expect(friend).toBeDisabled()
+      await expect(friend).toHaveCount(0)
       await mine.dragTo(target)
+      // Nu kommer den andra nissen, på startplatsen, tillsammans med sin instruktion.
       await expect(friend).toBeEnabled()
+      await expect(friend).toHaveAccessibleName(/startplats/)
+      await expect(phone.getByRole('heading', { level: 3 })).toHaveText(/^Var står .+\?$/)
+      await expectWholeElf(phone, friend)
+      await expectTextAboveElf(phone, mine)
       await expect(klar).toBeDisabled()
       await friend.dragTo(target)
       await expect(klar).toBeEnabled()
@@ -116,7 +176,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
   // Alternativens rutor slumpas på telefonen: minst två olika ordningar under åtta frågor (annars är det en slump på 1 av 120 upphöjt till sju).
   expect(new Set(order).size).toBeGreaterThan(1)
   // Efter åttonde frågan börjar första rundan.
-  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
+  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 2')
   // Valen skickades som siffror och aldrig som text, och ingen text om valen nådde TV:n förrän avslöjandet.
   expect(frames.join('')).not.toContain('pepparkakor')
   for (const phone of phones) await phone.close()

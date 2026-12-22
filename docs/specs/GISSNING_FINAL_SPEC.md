@@ -1,0 +1,33 @@
+# Gissning, vinst och final
+[Till spelreglerna](../../GAME_SPEC.md)
+
+## Gissning och vinst
+Högst två försök per spelare fram till och med finalen (se [ingen löste mysteriet](#ingen-löste-mysteriet-i-finalen)). Gissningar är gratis (beslut 2026-12-20). Första försöket öppnas efter sjätte minispelet; det andra är finalens förseglade slutgissning. Korrekt tidig gissning avslutar spelet. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Ett fel tidigt utesluter varken finalgissningen eller deltagande i minispel och tomtepengar. Efter tionde minispelet får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Löser ingen mysteriet i finalen fortsätter spelet (nedan). Om alla förbrukat försök spelas ändå tionde minispelet klart.
+
+Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats.
+
+## Ingen löste mysteriet i finalen
+Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning för 100 tomtepengar. Köpet är låst tills finalen har avgjorts utan lösning. De nya gissningarna lämnas i hemlighet och rättas samtidigt. Har flera rätt vinner den med mest tomtepengar; vid lika saldo gäller utslagsminispelet. Högst en köpt gissning per spelare efter varje extra minispel, utan gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
+
+## 2026-12-18 – Gissningsrespons och ledtrådsprogression
+- Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
+
+## 2026-12-18 – Utslagsminispel
+Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mellan de kvarvarande förstaplacerade spelarna. Upprepa tills en ensam vinnare återstår.
+
+## 2026-12-18 – Kort utslagsomspel
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare. Minispelet slumpas bland de befintliga (beslut 2026-12-20).
+
+
+Vid fortsatt oavgjort slumpas ett nytt minispel. Inget särskilt utslagsspel byggs (ersätter förtydligandet 2026-12-18 om samma grundmekanik).
+
+## 2026-12-18 – Finalgissningar (ersätter tidigare begränsning till en slutgissning)
+I finalen efter tionde minispelet får varje spelare använda samtliga återstående gissningar (0–2). Alla slutgissningar lämnas hemligt före gemensam bedömning. Ingen återkoppling om antal rätt ges mellan gissningarna eller till övriga spelare under finalgissningen. Tidigare regler om vinst och utslag gäller.
+
+## 2026-12-20 – Förtydligad mysteriedesign och final
+- Start och final på torget i byn. Torget är inte en separat elfte plats. Övriga nio platser: Gamla biblioteket, Skogsstigen, Tomteverkstaden, Frusna sjön, Kyrkan, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret. Ordningen slumpas.
+- Alla får veta vad som hänt vid mysteriets introduktion, utan att någon av de fyra lösningskategorierna avslöjas. VEM: nisse; VAD: föremål som användes; VAR: plats för händelsen; VARFÖR: motiv. Tomteland har en fast bank med åtta föremålsalternativ per spelläge, gemensam för dess scenarier. Creator väljer endast logiskt kompatibla lösningar; illustrationer och ljud återanvänds.
+- Barnläget: inga mord, personskador eller mörka motiv. Tokiga missöden och otur, känslostyrda handlingar. Grundpaketet är exakt tio motiv, och spelaren väljer bland alla tio med exakt ett rätt (beslut 2026-12-22): Hade bråttom; Bus som gick fel; Ville få en kompis; Ville ha samma sak; Ville hjälpa till; Var nyfiken; Ville överraska; Blev rädd; Blev arg; Förstod fel. Varje motiv har en egen bild. Samma formulering i uppläsning och svarsalternativ. Vuxenmotivens idébank finns i beslutsloggen, slutligt urval öppet.
+- Final på torget: fem minuter öppen diskussion, inledd med frågan ”Vill ni fråga varandra någonting innan vi bestämmer oss?”; därefter högst fem minuter betänketid och hemlig slutgissning. TV visar nedräkning i båda faserna. Röstfasen avslutas automatiskt när alla skickat in sina slutliga svar. Uteblivna svar, se Gissning och vinst. Samtal under betänketiden är en öppen fråga.
+- Granskningsprincip: kontrollera nya förslag mot befintliga beslut och spelmekanik; lös konflikter genom motfrågor innan nya beslut fastställs.
+- Öppet: exakt tidpunkt för mysteriets introduktion i relation till första minispelet; tidigare spec anger efter första minispelet. Antalet alternativ får skilja mellan kategorier: tio platser, åtta föremål och tio motiv. Validator kontrollerar svårighetsgrad och lösbarhet istället för lika antal.

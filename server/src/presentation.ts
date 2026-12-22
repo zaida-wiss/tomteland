@@ -5,7 +5,7 @@ import type { Game } from './engine.js'
 export function presentation(game: Game, names: string[] = []): GameView['story'] {
   const { mystery, phase } = game
   if (!mystery) return
-  if (phase === 'intro' || phase === 'round-1') {
+  if (phase === 'intro') {
     return {
       relations: mystery.relations.map(({ player, role, villager }) =>
         `${names[game.players.indexOf(player)] ?? `Nisse ${game.players.indexOf(player) + 1}`} ${role} ${villager}.`)

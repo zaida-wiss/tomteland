@@ -5,32 +5,8 @@ import './narrator.css'
 
 // Alven som berättar. Står utanför Tomtebyn och berättar bara vad som händer där.
 export function NarratorElf({ speaking, alv = alvar[0] }: { speaking: boolean, alv?: Alv }) {
-  return (
-    <svg className={'narrator-elf' + (speaking ? ' speaking' : '')} viewBox="0 0 120 150" role="img" aria-label="Berättaren, en alv" data-alv={alv.id} data-namn={alv.namn}>
-      <g className="sway">
-        {alv.harLangd === 'lang' && <path d="M24 62Q14 104 30 128Q40 112 38 96Z M96 62Q106 104 90 128Q80 112 82 96Z" fill={alv.har} />}
-        <path d="M18 148Q22 96 60 98Q98 96 102 148Z" fill={alv.rock} />
-        <path d="M44 100Q60 118 76 100L70 96H50Z" fill="#c8a24a" />
-        <path d="M18 148Q22 96 60 98" fill="none" stroke="#3a5f86" strokeWidth="2" />
-        <path d="M30 60Q8 46 4 66Q8 80 28 78Z" fill="#e7b48a" stroke="#9d5f3d" strokeWidth="1.5" />
-        <path d="M90 60Q112 46 116 66Q112 80 92 78Z" fill="#e7b48a" stroke="#9d5f3d" strokeWidth="1.5" />
-        <ellipse cx="60" cy="72" rx="29" ry="31" fill="#f0c19a" stroke="#9d5f3d" strokeWidth="1.5" />
-        <path d="M28 66Q26 30 60 24Q94 30 92 66Q84 48 60 46Q36 48 28 66Z" fill={alv.har} />
-        <path d="M26 64Q24 18 62 6Q70 2 74 -4Q80 12 94 40Q96 56 94 66Q88 50 60 46Q34 50 26 64Z" fill={alv.hatt} />
-        <path d="M30 58Q60 48 90 58" stroke="#c8a24a" strokeWidth="3" fill="none" />
-        <g className="eyes">
-          <ellipse className="eye" cx="48" cy="72" rx="4" ry="5" fill="#1b1b24" />
-          <ellipse className="eye" cx="72" cy="72" rx="4" ry="5" fill="#1b1b24" />
-        </g>
-        <path d="M41 63Q48 59 55 63M65 63Q72 59 79 63" stroke="#4a2f22" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <path d="M60 74L56 84Q60 86 64 84Z" fill="#e0a37c" />
-        <ellipse className="mouth" cx="60" cy="92" rx="8" ry="2" fill="#6a2a2a" />
-        {alv.skagg && <path d="M40 82Q42 104 60 108Q78 104 80 82Q70 96 60 96Q50 96 40 82Z" fill="#cfd6df" opacity=".85" />}
-        <circle cx="96" cy="124" r="9" fill="#ffd36b" className="glow" />
-        <rect x="92" y="116" width="8" height="2" fill="#6b4a1e" />
-      </g>
-    </svg>
-  )
+  return <img className={'narrator-elf' + (speaking ? ' speaking' : '')} src="/alvar/berattare.webp"
+    alt="Berättaren, en alv" data-alv={alv.id} data-namn={alv.namn} />
 }
 
 // Hur mycket av texten som syns när klippet har spelat en andel av sin längd.

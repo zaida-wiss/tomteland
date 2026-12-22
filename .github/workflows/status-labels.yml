@@ -1,10 +1,10 @@
 name: Status-etiketter
 # Håller ärendenas statusetikett i takt med verkligheten (se AGENTS.md och
-# docs/PROJECT_BOARD.md). Flyttar inte korten på tavlan: det kräver ägarens
-# tavelregler (Workflows). Ett ärende får bara en statusetikett åt gången.
+# docs/PROJECT_BOARD.md), och flyttar sedan korten på tavlan efter den.
+# Ett ärende får bara en statusetikett åt gången.
 on:
   issues:
-    types: [opened, reopened, closed]
+    types: [opened, reopened, closed, labeled, unlabeled]
   pull_request:
     types: [opened, reopened, ready_for_review, closed]
   workflow_run:
@@ -17,6 +17,8 @@ permissions:
   contents: write # bara för att radera mergade grenar
 jobs:
   sync:
+    # Etikettbyten flyttar bara kort (jobbet tavla).
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
@@ -130,3 +132,25 @@ jobs:
                 }
               }
             }
+
+  # GITHUB_TOKEN når inte tavlan: den ligger på ägarens konto och kräver TAVLA_TOKEN.
+  tavla:
+    needs: sync
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # Ingen concurrency-grupp här: GitHub avbryter köade körningar i en grupp, och det syntes som Fail (#398).
+    # Skriptet läser hela tillståndet vid varje körning, så en senare körning rättar en tidigare.
+    # Kvar risk: en gammal körning som blir klar sist kan skriva en äldre kolumn tills nästa körning.
+    env:
+      GH_TOKEN: ${{ secrets.TAVLA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Flytta korten
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::warning::TAVLA_TOKEN saknas, korten flyttas inte (se docs/PROJECT_BOARD.md)."
+            exit 0
+          fi
+          node scripts/tavla.mjs

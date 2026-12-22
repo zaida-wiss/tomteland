@@ -31,7 +31,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   expect(intro.bar!.x + intro.bar!.width).toBeCloseTo(lobby.bar!.x + lobby.bar!.width, 0)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await expect(badge).toHaveText('Runda 1 av 5')
+  await expect(badge).toHaveText('Runda 2 av 10')
   const round = await place()
   expect(round.badge!.x).toBe(lobby.badge!.x)
   expect(round.badge!.y).toBe(lobby.badge!.y)

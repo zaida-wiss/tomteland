@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest'
+import { devJump, DEV_PLACES, type DevPlace } from './devJump.js'
+import { newGame, view } from './engine.js'
+
+const players = ['a', 'b']
+const jump = (place: DevPlace, from = newGame()) => devJump(from, players, place, 1000)!
+
+it('går till lobbyn och introt', () => {
+  expect(jump('lobby')).toEqual(newGame())
+  expect(jump('intro')).toMatchObject({ phase: 'intro', players })
+})
+
+it('går till Would you rather', () => {
+  expect(jump('wyr').wyr).toBeDefined()
+})
+
+it('går till julcharadens start, pågående spel och resultat', () => {
+  const start = jump('charades-start')
+  expect(start).toMatchObject({ phase: 'round-2', ready: [] })
+  expect(start.minigame).toBeUndefined()
+  expect(jump('charades-play').minigame).toMatchObject({ finished: false })
+  expect(jump('charades-result').minigame).toMatchObject({ finished: true })
+})
+
+it('går till gissningen med pengar nog att gissa', () => {
+  const game = jump('guess')
+  expect(game.phase).toBe('round-7')
+  expect(view(game, 'a').guess?.canGuess).toBe(true)
+  expect(view(game, 'b').guess?.canGuess).toBe(true)
+})
+
+it('går till finalen', () => {
+  expect(jump('final').phase).toBe('final')
+})
+
+it('går att hoppa bakåt från vilket ställe som helst', () => {
+  for (const place of DEV_PLACES) expect(jump('intro', jump(place))).toMatchObject({ phase: 'intro', done: [] })
+})
+
+it('kräver två spelare utom för lobbyn', () => {
+  expect(devJump(newGame(), ['a'], 'intro', 1000)).toBeUndefined()
+  expect(devJump(newGame(), [], 'lobby', 1000)).toEqual(newGame())
+})

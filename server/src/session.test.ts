@@ -224,7 +224,7 @@ it('kräver färska Redo-svar när ett rum hämtas efter processbyte', async () 
   const session = await store.find({ _id: String(id) }, new Date(now))
   if (!session) throw new Error('Sessionen saknas')
   const players = Object.keys(session.members)
-  const game = { ...newGame(), players, phase: 'round-1' as const, ready: [players[0]], overrides: [players[0]] }
+  const game = { ...newGame(), players, phase: 'round-2' as const, ready: [players[0]], overrides: [players[0]] }
   await store.save({ ...session, game, version: session.version + 1 })
   store.close()
   await start()
@@ -262,7 +262,7 @@ function watch(tv: Socket) {
   }
 }
 
-it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och som tas bort vid slut', async () => {
+it('spelaren byter namn, och en bild som skickas till servern når varken TV eller medspelare', async () => {
   await start()
   const tv = connect(randomUUID())
   const [id] = await once(tv.emit('create'), 'room')
@@ -275,25 +275,24 @@ it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och 
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
   expect((await change(phone, 'nickname', '   ')).map(p => p.name)[0]).toMatch(/nisse$/i)
+  // Beslut 2026-12-22 (#235): bilden stannar på telefonen. Servern tar inte emot någon bild, inte ens en giltig.
   const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
-  const withPhoto = await change(phone, 'photo', photo)
-  expect(withPhoto[0].photo).toBe(photo)
-  expect(withPhoto[1]).not.toHaveProperty('photo')
-  const peers = new Promise<{ seat: number, photo?: string }[]>(resolve => {
-    other.on('peers', (list: { seat: number, photo?: string }[]) => {
-      if (list.find(p => p.seat === 1)?.photo?.endsWith('Rh==')) resolve(list)
-    })
-  })
-  await change(phone, 'photo', photo.replace('Rg==', 'Rh=='))
-  expect((await peers).find(p => p.seat === 1)?.photo).toContain('Rh==')
-  phone.emit('photo', 'https://example.com/a.jpg')
-  phone.emit('photo', 'data:image/png;base64,AA==')
-  expect((await change(phone, 'nickname', 'Pia'))[0]).toMatchObject({ name: 'Pia', photo: expect.stringContaining('Rh==') })
-  expect((await change(phone, 'photo', null))[0]).not.toHaveProperty('photo')
-  await change(phone, 'photo', photo)
-  await change(tv, 'start')
-  phone.emit('photo', null)
-  expect((await change(other, 'pause'))[0].photo).toBe(photo)
+  const sent: unknown[] = []
+  for (const client of [tv, other, phone]) client.onAny((...message) => sent.push(message))
+  phone.emit('photo', photo)
+  const after = await change(phone, 'nickname', 'Pia')
+  expect(after[0]).toMatchObject({ name: 'Pia' })
+  expect(after[0]).not.toHaveProperty('photo')
+  expect(JSON.stringify(sent)).not.toContain('data:image')
+  // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
+  const started = once(tv, 'game')
+  tv.emit('start')
+  expect((await started)[0]).toMatchObject({ phase: 'intro' })
+  const paused = once(tv, 'game')
+  const afterPause = once(tv, 'roster')
+  other.emit('pause')
+  expect((await paused)[0]).toMatchObject({ paused: true })
+  expect((await afterPause)[0]).toMatchObject([expect.objectContaining({ name: 'Pia' }), expect.anything()])
   const ended = once(phone, 'ended')
   tv.emit('end')
   await ended
@@ -341,4 +340,37 @@ it('livslängden stannar vid tio dygn även med aktivitet och återanslutning', 
   now += day
   await start()
   expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
+})
+
+// #204 – följ den sparade omgången via start, serveromstart och återanslutning.
+it('låser byns profiler vid spelstart utan att publicera privata egenskaper', async () => {
+  await start()
+  const owner = randomUUID()
+  const token = randomUUID()
+  const tv = connect(owner)
+  const [id] = await once(tv.emit('create'), 'room')
+  await once(connect(token).emit('join', id), 'roster')
+  await once(connect(randomUUID()).emit('join', id), 'roster')
+  const intro = new Promise<void>(resolve => tv.on('game', game => {
+    if (game.phase === 'intro') resolve()
+  }))
+  const [players] = await once(tv.emit('start'), 'roster')
+  await intro
+  expect(JSON.stringify(players)).not.toContain('habitRow')
+  await server.io.close()
+  async function saved() {
+    const store = localStore(join(directory, 'sessions.sqlite'))
+    try {
+      return (await store.find({ _id: String(id) }, new Date(now)))?.villagers
+    } finally {
+      store.close()
+    }
+  }
+  const first = await saved()
+  expect(first).toHaveLength(30)
+  expect(players).toMatchObject(first!.slice(0, 2).map(({ id, name }) => ({ id, name })))
+  await start()
+  await once(connect(owner).emit('create'), 'roster')
+  await once(connect(token).emit('join', id), 'roster')
+  expect(await saved()).toEqual(first)
 })

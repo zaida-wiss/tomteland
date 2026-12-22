@@ -1,6 +1,6 @@
 # Projekttavlan Tomteland
 
-Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ärendets status hålls också som etikett i repot. Reglerna står i `AGENTS.md`.
+Tavlan ligger på ägarens GitHub-konto. Ärendets status hålls som etikett i repot, och kortet följer etiketten. Se [hur du tar ett ärende](agents/issue-tracker.md).
 
 ## Kolumner (i ordning)
 | Kolumn | Betyder | Etikett i repot |
@@ -10,10 +10,21 @@ Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ären
 | in progress | en agent arbetar på det (tilldelat, `upptagen`) | `status: in progress` |
 | PR | öppen pull request, CI körs | `status: PR` |
 | fail | bara en PR där CI har fallerat (aldrig en vanlig bugg) | `status: fail` |
-| done | testerna har passerat och uppgiften är utförd | ärendet är stängt |
+| done | testerna har passerat och uppgiften är mergad | ärendet är stängt |
+
+Ordningen i varje kolumn är prioordningen: det som bör tas först ligger högst.
+
+Måste något provas på en riktig enhet får ärendet etiketten `testa på enhet`. Ett fel får etiketten `bug`.
 
 ## Buggar och saker att fixa
 Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.
+
+## När CI fallerar
+1. Bara sessionen som äger PR:en rättar den, och innan den tar något nytt.
+2. Läs felloggen först och rätta orsaken. Testet försvagas eller hoppas aldrig över.
+3. Efter två misslyckade försök flyttas ärendet till `blockers`, med en kort förklaring till ägaren.
+
+Kolumnen fail ska stämma med verkligheten. Ligger ett kort där utan att dess PR har fallerande CI, kör `node scripts/tavla.mjs`.
 
 ## Automatiska etiketter i repot
 `.github/workflows/status-labels.yml` håller statusetiketten i takt med verkligheten (ett ärende får en statusetikett åt gången):
@@ -24,51 +35,20 @@ Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlo
 - Öppen PR som arbetar med ärendet (gren `feature/N-...`, eller `Closes/Fixes/Klart/Delar av #N` i titel eller beskrivning) → `status: PR`. Vanliga omnämnanden som ”Blockeras av #N” räknas inte.
 - PR mergad eller stängd utan att slutföra ärendet (`Delar av #N`) → tillbaka till `status: in progress`.
 - Verify-körning på PR:en fallerar → `status: fail`; grön → tillbaka till `status: PR`.
-Att flytta in ett ärende i `in progress` eller `blockers` görs fortfarande av agenten när den tar ärendet (se `AGENTS.md`). Korten på tavlan flyttas bara av tavlans egna regler nedan.
+Att flytta in ett ärende i `in progress` eller `blockers` gör agenten genom att byta etikett.
 
-## Automatiska regler att lägga in på tavlan (ägaren, en gång)
-Tavlans **Workflows** (⋯ → Workflows) kan flytta kort av sig själva. Rekommenderat:
-1. *Item closed* → sätt Status = `done`.
-2. *Pull request merged* → sätt Status = `done`.
-3. *Item added to project* → sätt Status = `backlog`.
-4. *Item reopened* → sätt Status = `backlog`.
-Etiketter flyttar inte kort av sig själva i GitHub Projects. Be agenten flytta resten, eller flytta dem för hand utifrån etiketten.
+## Automatisk flytt av kort
+Jobbet `tavla` kör [skriptet](../scripts/tavla.mjs) efter varje ändring. Det behöver hemligheten `TAVLA_TOKEN`, som ägaren lägger in en gång:
+1. GitHub → Settings → Developer settings → Personal access tokens (classic): skapa en token med bara behörigheten `project` (repot är offentligt).
+2. Repot → Settings → Secrets and variables → Actions: spara den som `TAVLA_TOKEN`.
 
-## Beroenden
-Satta i GitHub (”blockeras av”) och visas på varje ärende.
+Utan hemligheten, eller för att rätta för hand: `node scripts/tavla.mjs`. Ärendehändelser och CI-resultat använder arbetsflödet på `dev`, så de flyttar kort först när ändringen nått dit.
 
-| Ärende | Blockeras av |
-|---|---|
-| #5 CI-automation | #1 tavlan |
-| #6 Orkestrering | #1, #5 |
-| #18 Bybosamtal | #11 berättelsepaket, #12 anteckningsbok |
-| #19 Komplett MVP | #11, #12, #13, #15, #16, #17, #18 |
-| #82 Symboler | #81 ram |
-| #83 Tecknad stil TV | #81, #82 |
-| #84 Mobilens utseende | #81, #82 |
-| #123 Gissning 2/8 (rätt tidig gissning vinner) | #122 |
-| #124 Gissning 3/8 (andra försöket) | #122 |
-| #125 Gissning 4/8 (förseglad slutgissning) | #122, #124 |
-| #126 Gissning 5/8 (vinnare i finalen) | #123, #125 |
-| #127 Gissning 6/8 (utslagsminispel) | #126 |
-| #128 Gissning 7/8 (finalens avslöjande) | #126 |
-| #129 Gissning 8/8 (regler i förväg) | #122 |
-| #141 Rensa mergade grenar | #140 |
-| #143 dev och main glider isär från stage | #140 |
-| #144 Uppdatera GAME_SPEC.md och specar | #140 |
-| #138 Fingerstyrning utan reglage | #140 |
-| #139 Skärmen tänd från QR-anslutningen | #140 |
+## Beroenden och ordning
+Beroenden står i GitHub (”blockeras av”) på varje ärende, inte här. Prioordningen är ordningen i tavlans kolumner.
 
-## Rekommenderad ordning
-0. Grenar och beslut (2026-12-20): #140 (merga PR #137 till `stage`) först. Därefter #141, #143 och #144, samt #138 och #139. #142 (fem bildgrenar) är fristående och kräver ägarens beslut.
-1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
-2. #81 → #82 → #83 och #84 (design, bygger på varandra).
-3. #1 (ägaren: tavlans regler) → #5 → #6.
-4. Spelinnehåll som inte hänger ihop och kan tas parallellt: #11, #12, #13, #16, #17, #15.
-5. #18 när #11 och #12 är klara.
-6. #19 sist.
-7. Vilar hos ägaren: #4 (riktiga enheter), #52 (lyssna på rösten), #56 (bekräfta bildfrågan), #85 (målade tillgångar).
+Blockera bara det som inte går att bygga utan ett beslut eller ett annat ärende. Att något kommer sent i spelet är inget beroende.
 
 ## Would you rather
 
-Läs [spelreglerna #154](specs/WYR_SPEC.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.
+Läs [spelreglerna #154](specs/minispel/would-you-rather.md), [frågebanken](specs/WYR_QUESTIONS.md) och [bildplanen #159](specs/WYR_BILDPLAN.md) i den ordningen. #173 kan använda platshållare medan #169 väntar på bildvalet. #184 gäller belöningen per träff.

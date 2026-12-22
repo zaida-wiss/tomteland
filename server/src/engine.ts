@@ -19,6 +19,8 @@ export type Game = {
   ready?: string[]
   overrides?: string[]
   minigame?: Charade
+  /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
+  wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
   lastQuestionIds?: string[]
@@ -29,9 +31,20 @@ export type Game = {
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
   winner?: string
+  /** Förseglade slutgissningar per spelare. Lämnar aldrig servern. */
+  sealed?: Record<string, Answer[]>
+  /** Satt när inlämningen är avslutad och bedömd: de som hade rätt lösning (vinnaren utses i #126). */
+  solved?: string[]
 }
 
-export const GUESS_FEE = 20
+type Answer = { culprit: string, item: string, place: string, motive: string }
+const ANSWER_KEYS = ['culprit', 'item', 'place', 'motive'] as const
+/** Försök per spelare, tidiga gissningar och finalen sammanlagt. */
+export const ATTEMPTS = 2
+
+/** Gissningen öppnas när det här minispelet är slut. */
+const GUESS_AFTER = 6
+export const WAIT_TIME = 180000
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone }
@@ -43,6 +56,7 @@ export type Command =
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
   | { type: 'guess', player: string, culprit: string, item: string, place: string, motive: string }
+  | { type: 'seal', player: string, guesses: Answer[] }
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
@@ -59,8 +73,9 @@ export function connectedVotes(game: Game, online: string[]) {
 }
 
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
-  const updated = apply(game, command, context)
-  if (!updated) return
+  const applied = apply(game, command, context)
+  if (!applied) return
+  const updated = judge(applied)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -86,7 +101,28 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     const minigame = startCharade(updated, { ...context, online: ready })
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
-  return syncCharade(updated, context)
+  return syncWait(game, syncCharade(updated, context), context)
+}
+
+// Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
+function syncWait(previous: Game, game: Game, context: RoundContext): Game {
+  const ended = previous.minigame && !previous.minigame.finished && game.minigame?.finished
+  const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
+  if (!wait) return game
+  if (game.paused && wait.frozen === undefined) {
+    return { ...game, wait: { ...wait, frozen: Math.max(0, wait.deadline - context.now) } }
+  }
+  if (!game.paused && wait.frozen !== undefined) {
+    return { ...game, wait: { after: wait.after, deadline: context.now + wait.frozen } }
+  }
+  return ended ? { ...game, wait } : game
+}
+
+// Efter fönstret före minispelet tar ”redo”-steget vid. Ensam kvar finns inget minispel att förbereda.
+function endWait(game: Game): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  if (game.wait!.after) return { ...game, wait: undefined }
+  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
 }
 
 function apply(game: Game, command: Command, context?: RoundContext): Game | undefined {
@@ -95,7 +131,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (game.phase !== 'lobby' || count < 2 || count > 4) return
     const players = [...new Set(command.players)]
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'traditional', profiles: players.map(player => ({ player }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player }))
     })
     if (!result.ok) return
     const { mystery } = result
@@ -103,7 +139,9 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   }
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
-    return context && timeout(game, context)
+    if (!context) return
+    if (!game.wait) return timeout(game, context)
+    return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
   if (command.type === 'host') return hostAction(game, command, context)
   const { player } = command
@@ -152,19 +190,23 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
     if (!context || game.phase !== command.phase || !game.ready?.includes(player) || game.overrides?.includes(player)) return
     return { ...game, overrides: [...game.overrides ?? [], player] }
   }
-  if (game.ready) return
+  if (game.ready || (game.wait && !game.wait.after)) return
+  if (command.type === 'seal') {
+    if (!finalOpen(game) || game.sealed?.[player]) return
+    const left = attemptsLeft(game, player)
+    if (!left || command.guesses.length > left) return
+    return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
+  }
   if (command.type === 'guess') {
-    // Tidiga gissningar öppnas efter runda 3. Finalens gratis slutgissning är ett eget moment (#125).
+    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
     if (!guessOpen(game)) return
-    // Ett tidigt försök per spelare i #122; försök två och "Inga försök kvar" kommer i #124.
+    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
     if (game.guesses?.some(g => g.player === player)) return
-    if ((game.coins?.[player] ?? 0) < GUESS_FEE) return
     const { solution } = game.mystery!
-    const correct = (['culprit', 'item', 'place', 'motive'] as const).filter(key => command[key] === solution[key]).length
-    const coins = { ...game.coins, [player]: (game.coins?.[player] ?? 0) - GUESS_FEE }
-    const guessed = { ...game, coins, guesses: [...game.guesses ?? [], { player, correct }] }
+    const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
+    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
     // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
-    return correct === 4 ? { ...guessed, phase: 'final', winner: player } : guessed
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined } : guessed
   }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
@@ -173,7 +215,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'next') {
     // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
-    if (game.phase === 'final' || !waitFor.every(p => game.done.includes(p))) return
+    if (game.phase === 'final' || game.wait || !waitFor.every(p => game.done.includes(p))) return
     return advance(game, context)
   }
 }
@@ -184,7 +226,7 @@ function waitingFor(game: Game, context?: RoundContext) {
   return context ? active.filter(p => context.online.includes(p)) : active
 }
 
-// Nästa fråga, eller första rundan efter den sista.
+// Nästa fråga, eller minispel 2 efter den sista.
 function moveOn(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   const following = active.length >= 2 ? nextQuestion(game.wyr!, active) : 'klar'
@@ -193,13 +235,15 @@ function moveOn(game: Game, context?: RoundContext): Game {
 
 function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
   const active = game.players.filter(p => !game.left.includes(p))
-  // Efter introt spelas Would you rather innan första rundan.
+  // Efter introt spelas Would you rather, minispel 1.
   if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
-  if (context && next.phase.startsWith('round-') && active.length >= 2) return { ...next, ready: [] }
+  if (context && next.phase.startsWith('round-') && active.length >= 2) {
+    return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
+  }
   return { ...next, minigame: undefined }
 }
 
@@ -213,7 +257,7 @@ function removePlayer(game: Game, player: string): Game {
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
 function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, context?: RoundContext): Game | undefined {
   if (game.phase === 'lobby') return
-  // Alven har pratat klart: alla går vidare till första rundan utan att trycka Klar.
+  // Alven har pratat klart: alla går vidare utan att trycka Klar.
   if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
@@ -226,7 +270,9 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
   if (command.action === 'skip') {
+    if (finalOpen(game)) return judge(game, true)
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
+    if (game.wait) return endWait(game)
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -240,7 +286,44 @@ function settle(game: Game): Game {
 }
 
 function guessOpen(game: Game) {
-  return game.phase === 'round-4' || game.phase === 'round-5'
+  if (!game.phase.startsWith('round-')) return false
+  const number = Number(game.phase.slice(6))
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!game.minigame?.finished)
+}
+
+function finalOpen(game: Game) {
+  return game.phase === 'final' && !game.winner && !game.solved
+}
+
+function attemptsLeft(game: Game, player: string) {
+  return ATTEMPTS - (game.guesses?.filter(g => g.player === player).length ?? 0)
+}
+
+// Alla bedöms på en gång: när ingen med försök kvar återstår, eller när TV:n avslutar inlämningen.
+// Frånkopplade väntas in, så att en låst skärm aldrig kostar någon gissningen.
+function judge(game: Game, closed = false): Game {
+  if (!finalOpen(game) || game.paused) return game
+  const active = game.players.filter(p => !game.left.includes(p))
+  if (!closed && active.some(p => attemptsLeft(game, p) > 0 && !game.sealed?.[p])) return game
+  const { solution } = game.mystery!
+  const solved = active.filter(p => game.sealed?.[p]?.some(answer => ANSWER_KEYS.every(key => answer[key] === solution[key])))
+  return { ...game, solved }
+}
+
+// Offentligt före bedömningen: vem som har förseglat och vem som väntas in. Aldrig något svar.
+function finalView(game: Game, player?: string): NonNullable<GameView['final']> {
+  const active = game.players.filter(p => !game.left.includes(p))
+  const seats = (test: (p: string) => boolean) => active.filter(test).map(p => game.players.indexOf(p) + 1)
+  const closed = game.solved !== undefined
+  const view = {
+    closed,
+    sealed: seats(p => !!game.sealed?.[p]),
+    waiting: closed ? [] : seats(p => attemptsLeft(game, p) > 0 && !game.sealed?.[p])
+  }
+  if (player === undefined || !active.includes(player)) return view
+  const sealed = !!game.sealed?.[player]
+  const left = attemptsLeft(game, player)
+  return { ...view, me: { attemptsLeft: left, sealed, ...!closed && !sealed && left > 0 && { options: guessOptions(game) } } }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -251,14 +334,17 @@ function guessResults(game: Game) {
 }
 
 function guessView(game: Game, player: string) {
-  const attemptsLeft = game.guesses?.some(g => g.player === player) ? 0 : 1
+  const left = game.guesses?.some(g => g.player === player) ? 0 : 1
+  return { attemptsLeft: left, options: guessOptions(game), canGuess: left > 0 }
+}
+
+// Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
+function guessOptions(game: Game) {
   const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
-  // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
-  const options = {
+  return {
     culprit: game.players.map((_, index) => index + 1),
-    item: pack.items, place: pack.places, motive: pack.motives
+    item: pack.items, place: pack.places, motive: game.mystery!.plan[3].motives
   }
-  return { cost: GUESS_FEE, attemptsLeft, options, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
 }
 
 function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['wyr']> {
@@ -277,7 +363,7 @@ function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['w
   }
 }
 
-const PHASES: Phase[] = ['lobby', 'intro', 'round-1', 'round-2', 'round-3', 'round-4', 'round-5', 'final']
+const PHASES: Phase[] = ['lobby', 'intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final']
 
 /** Public view without player identities; `me` only for that player. */
 export function view(game: Game, player?: string, now = Date.now(), names?: string[], online?: string[]): GameView {
@@ -296,11 +382,13 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
+    ...game.phase === 'final' && !game.winner && { final: finalView(game, player) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

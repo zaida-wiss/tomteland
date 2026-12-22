@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resultText, nisseName, complete, winnerText } from './gissning'
+import { resultText, nisseName, complete, winnerText } from './gissningstext'
 
 describe('gissning', () => {
   it('beskriver ett offentligt resultat med nissens namn och antal rätt', () => {

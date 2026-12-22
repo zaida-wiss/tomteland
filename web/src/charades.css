@@ -7,7 +7,7 @@
   background: #234b35;
   border: 3px double #d4a64a;
 }
-.charade h3 { margin: 0; font: bold 1.65rem Georgia, serif }
+.charade h3 { margin: 0; font: 400 1.65rem var(--script) }
 .charade [role="timer"] { font-weight: bold; font-variant-numeric: tabular-nums }
 .charade strong {
   overflow-wrap: anywhere;
@@ -18,8 +18,7 @@
   font-size: 1.25rem;
 }
 .charade button { border-color: #fff7db }
-.read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin: .5rem 0 }
-.read-aloud .hint { opacity: .65; font-size: .8rem }
+.read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem }
 .countdown { font-size: 5rem; text-align: center; display: block; }
 .guessers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .guesser { display: flex; flex-direction: column; align-items: center; width: 6rem; padding: .4rem; }
