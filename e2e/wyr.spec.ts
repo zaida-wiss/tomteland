@@ -1,10 +1,63 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const rules = ['button-name', 'image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr', 'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'color-contrast']
 async function violations(page: Page) {
   const result = await new AxeBuilder({ page }).withRules(rules).include('.wyr').analyze()
   return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
+}
+
+// #380: hela nissen, två tredjedelar av rutan, utan att täcka texten.
+async function expectWholeElf(phone: Page, piece: Locator) {
+  await expect(piece.locator('[data-nisse]')).toHaveAttribute('data-view', 'stand')
+  const layout = await piece.evaluate(button => {
+    const board = button.closest('.wyr-board')!
+    const cell = board.querySelector('[data-option]')!.getBoundingClientRect()
+    const elf = button.getBoundingClientRect()
+    // Den ritade figurens höjd. Provas även med en låg och bred bild (N19), som annars krymper.
+    const svg = button.querySelector('svg')!
+    const own = svg.getAttribute('viewBox')!
+    const drawn = [own, '0 194 600 694'].map(box => {
+      svg.setAttribute('viewBox', box)
+      return svg.getScreenCTM()!.d * Number(box.split(' ')[3]) / cell.height
+    })
+    svg.setAttribute('viewBox', own)
+    return {
+      drawn,
+      width: elf.width / cell.width
+    }
+  })
+  for (const share of layout.drawn) {
+    expect(share).toBeGreaterThan(.62)
+    expect(share).toBeLessThan(.7)
+  }
+  // Mitten av rutan ska gå att klicka även när båda nissarna står där.
+  expect(layout.width).toBeLessThan(.45)
+  expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+}
+
+// En lång svarstext på en liten telefon når upp under nissen. Texten ska då ligga överst och gå att läsa.
+async function expectTextAboveElf(phone: Page, piece: Locator) {
+  const size = phone.viewportSize()!
+  await phone.setViewportSize({ width: 320, height: 568 })
+  const covered = await piece.evaluate(button => {
+    const elf = button.getBoundingClientRect()
+    const cells = [...button.closest('.wyr-board')!.querySelectorAll('[data-option]')]
+    const cell = cells.find(node => {
+      const box = node.getBoundingClientRect()
+      return box.left <= elf.left + 1 && box.right > elf.left + 1 && Math.abs(box.top - elf.top) < 8
+    })!
+    const text = cell.lastElementChild!
+    const own = text.textContent
+    text.textContent = 'Väljer den som låter konstigast när du skakar på alla tre klapparna en gång till'
+    const top = text.getBoundingClientRect().top
+    const result = { overlap: elf.bottom - top, onTop: document.elementFromPoint(elf.left + elf.width / 2, top + 3) === text }
+    text.textContent = own
+    return result
+  })
+  expect(covered.overlap).toBeGreaterThan(3)
+  expect(covered.onTop).toBe(true)
+  await phone.setViewportSize(size)
 }
 
 // Would you rather: alla placerar sig hemligt och gissar var kompisen står, sedan visar TV:n var alla stod och träffarna.
@@ -41,9 +94,12 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     const friend = phone.getByRole('button', { name: /^Kompisens nisse/ })
     await expect(phone.getByTestId('wyr-slot')).toHaveCount(1)
     await expect(mine).toHaveAttribute('aria-pressed', 'true')
-    await expect(friend).toBeDisabled()
+    // #380: först syns bara din egen nisse och bara instruktionen om att placera den.
+    await expect(friend).toHaveCount(0)
     await expect(mine).toHaveAccessibleName(/startplats/)
-    await expect(friend).toHaveAccessibleName(/startplats/)
+    await expect(phone.getByRole('heading', { level: 3 })).toHaveText('Ställ din nisse')
+    await expect(phone.getByRole('group', { name: /gissning/ })).toHaveCount(0)
+    await expectWholeElf(phone, mine)
     await expect(klar).toBeInViewport({ ratio: 1 })
     expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
     // Båda väljer ruta 0 och gissar ruta 0: båda träffar.
@@ -55,9 +111,14 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
       const other = answers.filter({ hasNotText: first }).first()
       const otherText = (await other.locator('span').last().textContent())!
       await mine.dragTo(klar)
-      await expect(friend).toBeDisabled()
+      await expect(friend).toHaveCount(0)
       await mine.dragTo(target)
+      // Nu kommer den andra nissen, på startplatsen, tillsammans med sin instruktion.
       await expect(friend).toBeEnabled()
+      await expect(friend).toHaveAccessibleName(/startplats/)
+      await expect(phone.getByRole('heading', { level: 3 })).toHaveText(/^Var står .+\?$/)
+      await expectWholeElf(phone, friend)
+      await expectTextAboveElf(phone, mine)
       await expect(klar).toBeDisabled()
       await friend.dragTo(target)
       await expect(klar).toBeEnabled()

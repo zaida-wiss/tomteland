@@ -64,9 +64,9 @@ Två separata listor tvingar spelaren att skrolla och gör det svårt att se vil
 
 ### Beslutad mobilspelplan
 1. Som spelare ser jag frågan en gång och alla fem svar samtidigt på en mobilskärm. Två kolumner ger raderna 2, 2 och 1 plus startplatsen. Samma ordning gäller för båda placeringarna.
-2. Båda nissarna börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
-3. Jag drar först min egen nisse till ett svar. Innan dess är kompisens nisse låst. Om jag släpper utanför ett svar ändras inget.
-4. Sedan drar jag kompisens nisse till det svar jag tror att kompisen valde. Båda nissarna får stå på samma svar och ska då synas samtidigt. Så snart min egen nisse har placerats första gången får jag flytta valfri nisse fritt hur många gånger som helst fram till Klar. Den andra står kvar.
+2. Nissen visas som hel figur, två tredjedelar så hög som en svarsruta, och börjar i den svarta sjätte rutan nere till höger. Den är en startplats, aldrig ett svar. Markera aktiv nisse även med form eller kontur.
+3. Jag drar först min egen nisse till ett svar. Innan dess syns varken kompisens nisse eller instruktionen om den (beslut 2026-12-22, #380). Om jag släpper utanför ett svar ändras inget.
+4. Sedan kommer kompisens nisse fram på startplatsen med sin instruktion. Jag drar kompisens nisse till det svar jag tror att kompisen valde. Båda nissarna får stå på samma svar och ska då synas samtidigt. Så snart min egen nisse har placerats första gången får jag flytta valfri nisse fritt hur många gånger som helst fram till Klar. Den andra står kvar.
 5. Jag kan rätta placeringarna innan jag trycker på Klar. Klar aktiveras först när båda är placerade. Vid nästa fråga står båda åter på startplatsen och min nisse är aktiv.
 6. Jag kan även välja med tryck eller tangentbord på samma spelplan med samma låsning. Inga extra listor eller obligatoriska hjälpskärmar.
 7. Varje svar visar motivet ovanför den fullständiga svenska svarstexten. Kvadratiska källbilder fyller bildytan ända ut i kanterna utan vita fält. Svarsrutorna kan vara rektangulära för att rymma text. Spelet sätter texten separat. Bild, text och svar hör ihop även vid blandning.
