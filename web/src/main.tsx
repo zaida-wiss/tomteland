@@ -6,7 +6,7 @@ import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { Slutgissning, Slutgissningar } from './Slutgissning'
-import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
+import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
@@ -177,6 +177,15 @@ function App() {
   const [invite, setInvite] = useState('')
   const [profiles, setProfiles] = useState<Parameters<ServerEvents['roster']>[0]>([])
   const [peers, setPeers] = useState<Parameters<ServerEvents['peers']>[0]>([])
+  const [photo, setPhoto] = useState(() => !tv && currentRoom() ? savedPhoto(currentRoom()!) : undefined)
+  const changePhoto = useCallback((value: string | null) => {
+    if (currentRoom()) keepPhoto(currentRoom()!, value)
+    setPhoto(value ?? undefined)
+  }, [])
+  // Bara den egna nissen på den egna telefonen får bilden. TV:n och andra visar nissen utan.
+  const ownSeat = profiles[0]?.seat
+  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] =>
+    tv || !photo ? list : list.map(p => p.seat === ownSeat ? { ...p, photo } : p)
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -254,6 +263,7 @@ function App() {
     socket.on('code', setNumber)
     socket.on('joined', id => {
       history.replaceState(null, '', '/join/' + id)
+      if (!tv) setPhoto(savedPhoto(id))
       setRejected(false)
       setEntering(false)
     })
@@ -361,12 +371,12 @@ function App() {
         ) : (
           <>
             <div className="panel">
-              {game && <Profiles shared={tv} profiles={profiles} game={game}
+              {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
-                setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
+                setPhoto={changePhoto}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               <dl aria-live="polite">
@@ -385,7 +395,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : peers} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

@@ -7,6 +7,7 @@ const mobile = 'tomteland:mobile'
 const roomPrefix = 'tomteland:room:'
 const tvPrefix = 'tomteland:tv:'
 const latest = 'tomteland:latest'
+const photoPrefix = 'tomteland:photo:'
 
 // En privat spelbok behöver en stabil nyckel, men inte själva inbjudningsadressen.
 export function roomKey(room: string) {
@@ -15,6 +16,22 @@ export function roomKey(room: string) {
 
 export function sessionKey(host: string | null, room?: string) {
   return host ? tvPrefix + host : room ? roomPrefix + roomKey(room) : mobile
+}
+
+// Spelarens egen bild stannar på telefonen, en per rum, och går aldrig till servern.
+export function savedPhoto(room: string) {
+  try {
+    return localStorage.getItem(photoPrefix + roomKey(room)) ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function keepPhoto(room: string, photo: string | null) {
+  try {
+    if (photo) localStorage.setItem(photoPrefix + roomKey(room), photo)
+    else localStorage.removeItem(photoPrefix + roomKey(room))
+  } catch { /* Bilden finns då bara så länge fliken är öppen. */ }
 }
 
 function read(key: string) {
@@ -34,6 +51,7 @@ export function forget(key: string) {
       const room = key.slice(roomPrefix.length)
       spelbok(localStorage, room).rensa()
       misstankar(localStorage, room).rensa()
+      localStorage.removeItem(photoPrefix + room)
       if (!Object.keys(localStorage).some(k => k.startsWith(roomPrefix))) localStorage.removeItem(mobile)
     }
   } catch { /* Lagring är frivillig. */ }

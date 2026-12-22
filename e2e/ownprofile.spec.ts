@@ -2,11 +2,15 @@ import { test, expect } from '@playwright/test'
 import { skipJoinSteps, typeNisseName } from './intro.js'
 
 
-test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns på TV:n', async ({ browser, page: tv }) => {
+test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stannar på telefonen', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  // Allt som telefonen skickar, så att bilden aldrig lämnar den (#235).
+  const sent: string[] = []
+  phone.on('websocket', socket => socket.on('framesent', frame => sent.push(String(frame.payload))))
+  phone.on('request', request => sent.push(request.postData() ?? ''))
   await phone.goto(url!)
   await skipJoinSteps(phone)
   const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
@@ -45,11 +49,45 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns
   await expect(image).not.toHaveAttribute('href', touched!)
   await expect(phone.getByRole('button', { name: /Kamera/ })).toHaveCount(0)
   await phone.getByRole('button', { name: /Använd/ }).click()
-  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveAttribute('href', /^data:image\/jpeg;base64,/)
-  await expect(phone.locator('.elf-portrait image[href^="data:"]')).toHaveCount(1)
+  const own = phone.locator('.elf-portrait image[href^="data:"]')
+  await expect(own).toHaveAttribute('href', /^data:image\/jpeg;base64,/)
+  // Bilden finns kvar efter omladdning, men når varken servern eller TV:n.
+  await phone.reload()
+  await expect(own.first()).toBeAttached()
+  await phone.getByRole('dialog', { name: 'Ditt namn' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await expect(own).toHaveCount(1)
+  // Ett nytt namn når TV:n, så allt som skickats före det har hunnit fram.
+  await typeNisseName(phone, 'Pia')
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pia', { exact: true })).toBeVisible()
+  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveCount(0)
+  expect(sent.join()).toContain('Pia')
+  expect(sent.join()).not.toContain('data:image')
 
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
-  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveCount(0)
+  await expect(own).toHaveCount(0)
+  await phone.reload()
+  // Utan sparad bild börjar telefonen om vid fotosteget.
+  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Ta bort egen bild' })).toHaveCount(0)
+  await expect(own).toHaveCount(0)
+  await phone.close()
+})
+
+test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  await phone.goto(url!)
+  await skipJoinSteps(phone)
+  await phone.getByRole('button', { name: /Egen bild/ }).click()
+  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await phone.getByRole('button', { name: /Använd/ }).click()
+  const photos = () => phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:photo:')).length)
+  await expect.poll(photos).toBe(1)
+  tv.once('dialog', dialog => dialog.accept())
+  await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
+  await expect.poll(photos).toBe(0)
   await phone.close()
 })
 
