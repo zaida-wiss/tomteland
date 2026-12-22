@@ -60,7 +60,7 @@ Gäller alla AI-modeller. Ägaren vill lära sig arbetsgången, så visa den med
 
 ## Lovable-filerna
 
-Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. Merga den aldrig och radera den aldrig. När ägaren ber om en uppdatering av Lovable-filerna, följ `docs/lovable/README.md` på den grenen. Uppdatera dem inte annars.
+Filerna till Lovable-projektet finns bara i Lovable-repot, [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar). Lägg dem inte här. När ägaren ber om en uppdatering, följ `docs/lovable/README.md` i det repot. Uppdatera dem inte annars.
 
 ## Ta ett ärende först
 
@@ -98,4 +98,4 @@ Så fort mergen till `stage` (eller `dev`) har gått igenom raderar sessionen si
 3. Lokalt: `git worktree remove <katalog>` om du har en egen, sedan `git fetch --prune origin` och `git branch -d <gren>`. Vägrar `-d` men `git branch -r --contains <gren>` visar `origin/stage` eller `origin/dev`, kör `git branch -D <gren>`.
 4. Går något inte: skriv i slutrapporten vilken gren som finns kvar och varför.
 
-Radera aldrig `main`, `dev`, `stage` eller `lovable`, och aldrig en annan sessions gren.
+Radera aldrig `main`, `dev` eller `stage`, och aldrig en annan sessions gren.

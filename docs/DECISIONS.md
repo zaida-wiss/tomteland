@@ -107,8 +107,8 @@ Spelet ska ha olika upplägg för olika antal spelare, räknat i procent, med fl
 ## 2026-12-22 – Lätta md-filer i ett träd (godkänt av ägaren)
 Det centrala ligger högst och kort, detaljer längre ner. Varje minispel har en egen fil.
 
-## 2026-12-22 – Lovable-filerna på egen gren (godkänt av ägaren)
-Lovable-filerna finns bara på grenen `lovable` och mergas aldrig till `stage`. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut.
+## 2026-12-22 – Lovable-filerna i Lovable-repot (godkänt av ägaren)
+Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut. Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
 
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 
