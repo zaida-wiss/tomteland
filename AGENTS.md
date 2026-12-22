@@ -93,7 +93,7 @@ Flera sessioner kan arbeta samtidigt. Därför:
 
 Så fort mergen till `stage` (eller `dev`) har gått igenom raderar sessionen sin arbetsgren, före allt annat och utan att fråga. Samma steg för alla AI-modeller och verktyg:
 
-1. Bekräfta mergen: `gh pr view <nr> --json state` visar `MERGED`.
+1. Bekräfta mergen: `gh pr view <nr> --json state` visar `MERGED`. Visar den något annat: radera ingenting.
 2. GitHub: `git ls-remote --heads origin <gren>`. Arbetsflödet raderar oftast grenen själv; finns den kvar, kör `git push origin --delete <gren>`.
 3. Lokalt: `git worktree remove <katalog>` om du har en egen, sedan `git fetch --prune origin` och `git branch -d <gren>`. Vägrar `-d` men `git branch -r --contains <gren>` visar `origin/stage` eller `origin/dev`, kör `git branch -D <gren>`.
 4. Går något inte: skriv i slutrapporten vilken gren som finns kvar och varför.

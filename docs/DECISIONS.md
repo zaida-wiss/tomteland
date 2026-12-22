@@ -194,6 +194,11 @@ Kriterier och arbetsgång står i [ärendehanteringen](agents/issue-tracker.md#r
 ## 2026-12-22 – Ingen löste mysteriet i finalen: spelet fortsätter (godkänt av ägaren, ärende #312)
 Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen). Ersätter ”ingen korrekt lösning innebär ingen vinnare”.
 
+## 2026-12-22 – En ny gissning efter finalen kostar 100 tomtepengar (godkänt av ägaren, ärende #312)
+
+## 2026-12-22 – Tomtepengen är ett guldmynt med en tomte (godkänt av ägaren, ärende #320)
+Tomten ritas bara som konturer i en mörkare gul ton. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

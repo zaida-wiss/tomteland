@@ -29,3 +29,4 @@
 - Löser ingen mysteriet i finalen: fler minispel och köpta gissningar – [#312](https://github.com/zaida-wiss/tomteland/issues/312)
 - Tre minuter för samtal, uppdrag och anteckningar före och efter varje minispel – [#314](https://github.com/zaida-wiss/tomteland/issues/314)
 - Anteckna om misstänkta medan spelet är pausat – [#316](https://github.com/zaida-wiss/tomteland/issues/316)
+- Tomtepengen som guldmynt med en tomte – [#320](https://github.com/zaida-wiss/tomteland/issues/320)
