@@ -6,6 +6,12 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-22 – Frånkopplad i finalen väntas in (godkänt av ägaren, ärende #125)
 En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen är tillbaka eller TV:n trycker hoppa över. Undantag från att frånkopplade aldrig stoppar de andra. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md).
 
+## 2026-12-22 – Avslöja uppdrag är Misstänkt-knappen (godkänt av ägaren, ärende #341)
+Det är samma knapp. Man köper den på Nisseauktionen. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
+## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
 Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Peka ut ersätts av Avslöja uppdrag. Peka ut, Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
@@ -242,6 +248,12 @@ Bekräftar regeln i [speldetaljer](specs/SPELDETALJER_SPEC.md): 0–5 med start 
 
 ## 2026-12-22 – Hela spelet är barnvänligt (godkänt av ägaren, ärende #344)
 Spelet startar alltid med den barnvänliga tonen. Ersätter beslutet 2026-12-19 om traditionell ton. Står i [spelreglerna](../GAME_SPEC.md).
+
+## 2026-12-22 – Berättarens text på TV och mobil (godkänt av ägaren, ärende #346)
+Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått ifrån inte missar något. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-22 – Berättarens text sparas i detektivboken (godkänt av ägaren, ärende #346)
+Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
 ## Historik
 
