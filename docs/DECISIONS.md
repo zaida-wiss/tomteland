@@ -204,6 +204,9 @@ Tomten ritas bara som konturer i mörkare grå. Ersätter guldmyntet samma dag: 
 
 ## 2026-12-22 – Extra gissningar rättas samtidigt, flest tomtepengar vinner (godkänt av ägaren, ärende #312)
 
+## 2026-12-22 – Högst en köpt gissning per spelare och extra minispel (godkänt av ägaren, ärende #312)
+Ingen gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
