@@ -17,6 +17,7 @@ Senare beslut gäller framför det bilderna visar: paneler är frostat glas, ber
 - `startsida-tv.png` – TV, startsida (ägaren 2026-12-19). Stor tecknad titel ”Tomteland” med snö på bokstäverna och järnek, knapparna ”Starta spel” (röd) och ”Så spelar ni” (grön) med guldkant, texten ”2–4 spelare”, kugghjul uppe till höger. Nattblå by med norrsken, lyktor, julgran, bageri, förstoringsglas och kuvert med sigill och fotspår i snön.
 - `lobby-tv-nissar.png` – TV, väntrum (ägaren 2026-12-19). Träskylt med ”Skanna med mobilen” och QR-kod till vänster, ”3 av 4 spelare”, tre nissar (Maja, Sam, Lo) med namnskyltar och ”Starta spel” nederst. **Nissarna är mer verklighetstrogna än tidigare:** spetsig luva med pälskant som ligger överst, spetsiga öron, ansikte från pannan under luvan till hakan, halsduk eller krage under hakan, kappa med mönster som matchar luvan.
 
+- `final-tv-och-mobil.png` – **målbild** för finalen (ägaren 2026-12-22, #328). TV: spelarraden med mynt och försök kvar, ”Finalen”, en nisse per spelare med ”Väntar” eller ”Förseglad”, alven som berättar. Mobil: ”Slutgissning” med flikar för skyldig, föremål, plats och motiv, svarskort med bild och text, knappen ”Försegla”. Motivens antal och lydelse följer [gissning och final](../../specs/GISSNING_FINAL_SPEC.md), inte bilden, tills annat beslutas.
 
 Gemensamt: mörk nattblå vinterkväll med snö och varma lyktor, trä, guld och julgrönt/rött, pergamentskyltar, runda guldramar runt nissarna, stora tydliga svenska texter och få ord. Statusar som färgade piller. Berättarrollen är en tomtefar.
 
