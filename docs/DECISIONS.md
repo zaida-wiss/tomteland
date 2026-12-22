@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Hacker kostar 100, och utfallet av fördelar visas (godkänt av ägaren, ärende #341 och #362)
+Hacker kostar fast 100. Man får alltid veta om den som aktiverade en fördel fick ut något av det: både glädje och skadeglädje är bra. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Alla fördelar kan sparas (godkänt av ägaren, ärende #341)
 Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
