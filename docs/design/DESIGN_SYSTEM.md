@@ -113,7 +113,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
-▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
+▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng (ska bli ett guldmynt med en tomte, bara konturer i mörkare gul ton, [#320](https://github.com/zaida-wiss/tomteland/issues/320)) · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
 Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns (#82).
 
 **Undantag (beslut 2026-12-20):** tills ritade ikoner finns används Unicode-emoji som tillfälliga symboler. Det räknas inte som avvikelse från stilen. Emoji ser olika ut på olika telefoner, så de ska bytas mot ritade ikoner.
