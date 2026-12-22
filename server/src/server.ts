@@ -1,4 +1,4 @@
-import { assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -97,7 +97,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     if (!game) return false
     // Egna bilder raderas när spelet är slut.
     const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
-    const updated = { ...session, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
+    const villagers = order.type === 'start' ? roundProfiles(session) : session.villagers
+    const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     publish(room)
@@ -282,7 +283,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room.tv !== socket) return reject()
       const current = room
       const session = current.session
-      await db.save({ ...session, game: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
+      await db.save({ ...session, game: undefined, villagers: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
       rooms.delete(session._id)
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))

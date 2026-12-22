@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { assignProfiles, cleanName, validPhoto, roster, withoutPhotos } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, validPhoto, roster, withoutPhotos } from './profiles.js'
 import type { Session } from './store.js'
 
 function session(members: string[]): Session {
@@ -79,4 +79,30 @@ it.each([2, 30])('behåller unika namn och porträtt för %i spelare', count => 
   expect(new Set(first.map(p => p.name)).size).toBe(count)
   full.profiles = assignProfiles(structuredClone(full))
   expect(roster(full, new Map())).toEqual(first)
+})
+
+// #202/#204 – omgångens privata profiltabell, före presentationen.
+it.each([2, 30])('låser 30 profiler inklusive bybor vid %i deltagare', count => {
+  const full = session(Array.from({ length: count }, (_, i) => 'm' + i))
+  full.profiles = assignProfiles(full)
+  full.profiles.m0.name = full.profiles.m0.name.toLowerCase()
+  const rows = roundProfiles(full)
+  expect(rows).toHaveLength(30)
+  expect(rows.slice(0, count).map(p => p.name)).toEqual(Object.values(full.profiles).map(p => p.name))
+  expect(new Set(rows.map(p => p.name.toLowerCase())).size).toBe(30)
+  expect(new Set(rows.map(p => p.id)).size).toBe(30)
+  const frequencies = (values: number[]) =>
+    [...new Set(values)].map(v => values.filter(x => x === v).length).sort((a, b) => a - b)
+  for (const key of ['job', 'quality', 'habitRow'] as const) {
+    expect(frequencies(rows.map(p => p[key]))).toEqual(Array(30).fill(1))
+  }
+  for (const key of ['uncommon', 'common', 'dislikes'] as const) {
+    for (const p of rows) expect(new Set(p[key]).size).toBe(2)
+    expect(frequencies(rows.flatMap(p => p[key]))).toEqual(key === 'uncommon'
+      ? [7, 7, 7, 7, 8, 8, 8, 8] : [15, 15, 15, 15])
+  }
+  expect(frequencies(rows.map(p => p.hobby))).toEqual(Array(5).fill(6))
+  for (const key of ['fear', 'favorite'] as const) expect(frequencies(rows.map(p => p[key]))).toEqual(Array(10).fill(3))
+  expect(rows.filter(p => p.allergy)).toHaveLength(10)
+  expect(roundProfiles(JSON.parse(JSON.stringify({ ...full, villagers: rows })))).toEqual(rows)
 })
