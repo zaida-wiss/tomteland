@@ -1,6 +1,29 @@
 # Tomteland – arbetssätt
 
-Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en fråga i taget med rekommenderat svar. Rapportera resultat, återstående arbete och beslut som behövs. Håll privata uppgifter, nycklar och lösningar utanför det offentliga repot. Mysteriets sanning låses vid start och stannar på servern.
+Codex samordnar arbetet.
+
+## Fasta krav
+
+Gäller alltid. Länken leder till detaljerna.
+
+Spelet:
+
+1. Inga AI-anrop i spelläge. [Spelregler](GAME_SPEC.md)
+2. Mysteriets sanning låses vid start och stannar på servern. [Mysteriet](docs/specs/MYSTERY_SPEC.md)
+3. Driften ska vara kostnadsfri. [Drift](docs/DRIFT.md)
+4. Man spelar utan konto. [Spelregler](GAME_SPEC.md)
+5. Färg, form, storlek och symboler visar vad som ska få fokus, så att små barn kan spela själva och hjärntrötta snabbt ser det. Färg är aldrig ensam signal. [Designsystemet](docs/design/DESIGN_SYSTEM.md)
+6. Skärmen är så tom som möjligt. Klick och dra räcker, utan reglage. Behövs andra knappar är de diskreta symboler i marginalen. Ett barn som klickar på allt ska inte kunna lämna spelet av misstag. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm)
+7. Tillgängligt: alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA. All text går alltid att läsa. Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm)
+
+Arbetet:
+
+8. Svara kort på svenska, för mobil och röst. Ställ en fråga i taget med rekommenderat svar.
+9. Spara varje önskemål och beslut innan sessionen går vidare. [Så här](#spara-det-ägaren-säger)
+10. Skriv testet före koden. Försvaga eller hoppa aldrig över ett test. [Så här](#implementera-och-granska)
+11. Lägg inga nycklar, privata uppgifter eller lösningar i det offentliga repot.
+12. Varje ny gren utgår från `stage`, inte från standardgrenen `dev`. [Leverera](#leverera)
+13. Avsluta varje uppgift så här: bekräfta först om ärendet är klart eller inte. Säg sedan vad som begärdes, vad som gjordes, vad som saknas och vilka beslut som behövs.
 
 ## Läs först
 
@@ -47,13 +70,12 @@ Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och
 
 1. Dokumentera publikt gränssnitt och testets omfattning. Förankra nya testgränser.
 2. För varje nytt beteende, skriv ett test från kraven. Verifiera att det fallerar av rätt skäl. Skriv minsta kod som gör det grönt. Skriv aldrig test och implementation parallellt för samma beteende.
-3. Försvaga eller hoppa aldrig över tester. Bara en förväntning som uttryckligen ersatts av ett godkänt beslut får ändras. Behåll minst samma täckning.
+3. Bara en förväntning som uttryckligen ersatts av ett godkänt beslut får ändras. Behåll minst samma täckning.
 4. Refaktorera med gröna tester. Granska mot krav och standarder. Kör hela sviten före merge till `dev` och redovisa vad som kördes och vad som saknades.
 5. Vid synliga ändringar, läs [designsystemet](docs/design/DESIGN_SYSTEM.md), kryssa [checklistan](docs/design/CHECKLIST.md) i PR och kör tillgänglighets- och TV-ramstester. Avvikelser kräver först beslut och uppdaterad spec.
 
 ## Leverera
 
-- Varje ny gren utgår från `stage`, inte från standardgrenen `dev`.
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).

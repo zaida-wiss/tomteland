@@ -5,10 +5,18 @@
 
 Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till final.
 
-- **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds.
+- **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm) (beslut 2026-12-22).
 - **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster.
 - **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
+
+### Anonyma samtal (beslut 2026-12-22)
+
+1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. På skärmen står bara ”Anonym Nisse”.
+2. Spelaren sätter luren mot örat.
+3. Nissen presenterar sig med namn och roll i tomtebyn.
+4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
+5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
 
 ### Presentationsrundan
 
