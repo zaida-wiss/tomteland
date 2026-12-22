@@ -28,6 +28,9 @@ Merge till `stage` ska gå fort. Där körs lint, bygge och enhetstester. Webbl�
 ## 2026-12-22 – Nya grenar utgår från stage (godkänt av ägaren)
 Varje ny gren utgår från `stage`, inte från standardgrenen `dev`. `stage` går vidare till `dev` först när ägaren ber om det. Reglerna står i [AGENTS.md](../AGENTS.md).
 
+## 2026-12-22 – Fallerad CI rättas av sessionen som äger PR:en (godkänt av ägaren)
+Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts ärendet till ägaren. Se [tavlan](PROJECT_BOARD.md#när-ci-fallerar) och [#296](https://github.com/zaida-wiss/tomteland/issues/296).
+
 ## Gällande regler
 
 - [Spelregler](../GAME_SPEC.md) och [ordlista](../GLOSSARY.md)
