@@ -85,3 +85,22 @@ describe('nissebilderna är bilder, inte alias', () => {
     expect(imageUrl('N30')).toBe('/nissar/N30.webp')
   })
 })
+
+describe('bildfilernas mått', () => {
+  // Läser bredd och höjd ur webp-huvudet (VP8X eller VP8L).
+  async function webpSize(id: string) {
+    const { readFileSync } = await import('node:fs')
+    const b = readFileSync(new URL(`../public/nissar/${id}.webp`, import.meta.url))
+    if (b.toString('ascii', 12, 16) === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) }
+    const bits = b.readUInt32LE(21)
+    return { w: 1 + (bits & 0x3fff), h: 1 + ((bits >> 14) & 0x3fff) }
+  }
+
+  test('varje bild är 600 px bred och lika hög som tabellen säger', async () => {
+    for (const id of nisseIds) expect(await webpSize(id)).toEqual({ w: imageWidth, h: imageHeight(id) })
+  })
+
+  test('de 27 nya nissarna N01–N27 har samma hål', () => {
+    for (let i = 2; i <= 27; i++) expect(holeFor('N' + String(i).padStart(2, '0'))).toEqual(holeFor('N01'))
+  })
+})
