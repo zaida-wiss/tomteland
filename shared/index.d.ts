@@ -53,6 +53,11 @@ export interface GameView {
     /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
     options: { culprit: number[], item: string[], place: string[], motive: string[] }
   }
+  /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
+  final?: {
+    closed: boolean, sealed: number[], waiting: number[]
+    me?: { attemptsLeft: number, sealed: boolean, options?: NonNullable<GameView['guess']>['options'] }
+  }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
   guessResults?: { seat: number, correct: number }[]
   /** Platsnumret för den som vann genom en helt rätt tidig gissning. Finns först när spelet har avslutats. */
@@ -102,6 +107,8 @@ export interface ClientEvents {
   vote: (phase: Phase, agree: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
   guess: (seat: number, item: string, place: string, motive: string) => void
+  /** Finalens förseglade slutgissning: 0–2 gissningar. */
+  seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
