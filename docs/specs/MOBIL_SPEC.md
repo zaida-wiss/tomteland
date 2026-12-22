@@ -24,6 +24,8 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 
 Misstänkt: man trycker och pekar ut vem man misstänker, en gång per plats. Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
+Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
+
 Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om misstänkta ([#316](https://github.com/zaida-wiss/tomteland/issues/316)).
 
 ### Anonyma samtal (beslut 2026-12-22)
