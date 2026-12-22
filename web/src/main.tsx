@@ -1,4 +1,4 @@
-import { HostBar, HostControls } from './HostControls'
+import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { Narrator, Transcript } from './Narrator'
@@ -55,11 +55,17 @@ function latestGame() {
 
 function Catalogue() {
   const latest = latestGame()
+  const [how, setHow] = useState(false)
   return (
     <article className="game-card">
-      <h2>Tomteland</h2>
-      <p>2–30 spelare · en TV · en mobil var</p>
-      <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+      <h1>Tomteland</h1>
+      <div className="start-actions">
+        <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+        <button className="how" aria-expanded={how} onClick={() => setHow(!how)}>Så spelar ni</button>
+      </div>
+      {how
+        ? <ul className="how-steps"><li>Titta tillsammans</li><li>Spela hemligt</li><li>Lös mysteriet</li></ul>
+        : <p>2–30 spelare · en TV · en mobil var</p>}
       {latest && <a href={'/?tv=' + latest}>Fortsätt spelet</a>}
     </article>
   )
@@ -331,10 +337,11 @@ function App() {
         onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
         onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
-      <header>
-        <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
-        <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
-      </header>
+      {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
+      {!(home && entering) && <header>
+        <h1>Tomteland</h1>
+        <p>{tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
+      </header>}
       <section>
         {home && entering && <Catalogue />}
         {ended ? (
@@ -405,6 +412,7 @@ function App() {
           </>
         )}
       </section>
+      {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
       <div className="invite">
         <h2>Skanna med mobilen</h2>
