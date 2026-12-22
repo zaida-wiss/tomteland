@@ -9,6 +9,14 @@ Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en 
 - Följ [Matt Pococks arbetsflöde](docs/agents/skills.md) och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
 - För nya funktioner, grilla först. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
 
+## Spara det ägaren säger
+
+Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan sessionen går vidare:
+
+- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter.
+- Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
+- Säg till ägaren vad som sparades och var.
+
 ## Lovable-filerna
 
 Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. Merga den aldrig och radera den aldrig. När ägaren ber om en uppdatering av Lovable-filerna, följ `docs/lovable/README.md` på den grenen. Uppdatera dem inte annars.
