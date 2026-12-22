@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Alla fördelar kan sparas (godkänt av ägaren, ärende #341)
+Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Sett och saknas blir ärenden (godkänt av ägaren, ärende #282)
 Varje punkt får ett ärende eller stryks med skäl. Det som kräver ägarens beslut blir ett grillärende som blockerar berörda byggen. Agenten hjälper ägaren att prioritera. Se [ärendehanteringen](agents/issue-tracker.md#sett-och-saknas).
 
