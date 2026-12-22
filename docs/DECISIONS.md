@@ -339,6 +339,12 @@ Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsida
 ## 2026-12-22 – Bekräftelsen vid Avsluta säger vad som raderas (godkänt av ägaren, ärende #391)
 ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
 
+## 2026-12-23 – Lagspel från 4 spelare (godkänt av ägaren, grillning av spelarantal)
+Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
+
+## 2026-12-23 – Finalen visar placeringarna för alla samtidigt (godkänt av ägaren, grillning av spelarantal)
+Hela finalen visas på TV:n, och alla ser placeringarna samtidigt. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
