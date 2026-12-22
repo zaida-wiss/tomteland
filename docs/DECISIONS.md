@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – TV:ns bakgrund och spelbräde (godkänt av ägaren, ärende #378)
+Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ovanpå himlen som ett frostat glasband från kant till kant, fyller ovanför bilden när skärmen är högre, och är detsamma genom hela spelet. Ersätter att spelarpanelen var genomskinlig, med ljusa plattor i lobbyn. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
+
+## 2026-12-22 – Hela nissen och en i taget på mobilen (godkänt av ägaren, ärende #379 och #380, inte byggt)
+Egen nisse är minst halva skärmens höjd. I Would you rather visas hela nissen, 2/3 av gissningsrutan. Först placerar man sig själv och får bara den instruktionen; sedan kommer den andra nissen och dess text.
+
 ## 2026-12-22 – Hacker kostar 100, och utfallet av fördelar visas (godkänt av ägaren, ärende #341 och #362)
 Hacker kostar fast 100. Man får alltid veta om den som aktiverade en fördel fick ut något av det: både glädje och skadeglädje är bra. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
