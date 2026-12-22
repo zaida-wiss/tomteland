@@ -59,8 +59,10 @@ export const sampleCatalogue: Catalogue = {
     finale: 'finale-' + event + '-' + tone,
     villagers: ['bagaren', 'postbudet', 'snickaren'],
     items: ['band', 'korg', 'lykta'],
-    places: ['torget', 'stallet', 'verkstaden'],
-    motives: tone === 'family' ? ['misstag', 'bus'] : ['misstag', 'bus', 'avund'],
+    places: ['torget', 'gamla biblioteket', 'skogsstigen', 'verkstaden', 'frusna sjön',
+      'kyrkan', 'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret'],
+    motives: tone === 'family' ? ['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
+      'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'] : ['misstag', 'bus', 'avund'],
     sides: ['kakbak', 'körövning'], hints: ['delad-ledtråd']
   })))
 }

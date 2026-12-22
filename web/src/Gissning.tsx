@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { complete, nisseName, resultText, winnerText, type Val } from './gissning'
+import { Bildval, caption, Picture } from './Bildval'
 import './gissning.css'
 
 type Props = {
@@ -11,17 +12,14 @@ type Props = {
   send: (seat: number, item: string, place: string, motive: string) => void
 }
 
-const FIELDS = [
-  { key: 'item', symbol: '🎁', label: 'Föremål' },
-  { key: 'place', symbol: '📍', label: 'Plats' },
-  { key: 'motive', symbol: '💭', label: 'Motiv' }
-] as const
+const labels = { place: 'Plats', motive: 'Motiv' }
 
 // Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse som visar kostnaden.
 export function Gissning({ guess, names, profiles, send }: Props) {
   const [open, setOpen] = useState(false)
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
+  const [field, setField] = useState<keyof typeof labels>()
   const selected = profiles.find(profile => profile.seat === val.culprit)
   const none = guess.attemptsLeft === 0
   if (none || !guess.canGuess) {
@@ -33,6 +31,12 @@ export function Gissning({ guess, names, profiles, send }: Props) {
       </div>
     )
   }
+  if (field) return <div className="gissning">
+    <Bildval label={labels[field]} options={guess.options[field]} selected={val[field]} close={value => {
+      if (value) setVal({ ...val, [field]: value })
+      setField(undefined)
+    }} />
+  </div>
   return (
     <div className="gissning">
       <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
@@ -45,15 +49,22 @@ export function Gissning({ guess, names, profiles, send }: Props) {
               {guess.options.culprit.map(seat => <option key={seat} value={seat}>{nisseName(seat, names)}</option>)}
             </select>
           </label>
-          {FIELDS.map(({ key, symbol, label }) => (
-            <label key={key}>
-              <span aria-hidden="true">{symbol}</span>
-              <select aria-label={label} value={val[key] ?? ''} onChange={event => setVal({ ...val, [key]: event.target.value })}>
-                <option value="" disabled>{label}</option>
-                {guess.options[key].map(option => <option key={option} value={option}>{option}</option>)}
-              </select>
-            </label>
-          ))}
+          <label>
+            <span aria-hidden="true">🎁</span>
+            <select aria-label="Föremål" value={val.item ?? ''} onChange={event => setVal({ ...val, item: event.target.value })}>
+              <option value="" disabled>Föremål</option>
+              {guess.options.item.map(option => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+          {(['place', 'motive'] as const).map(key => {
+            const value = val[key]
+            return <button key={key} className="bildval-start" aria-label={labels[key]}
+              aria-description={value && caption(value)} onClick={() => setField(key)}>
+              <span aria-hidden="true">{value ? <Picture value={value}/> : key === 'place' ? '⌖' : '?'}</span>
+              <span>{value ? caption(value) : labels[key]}</span>
+              <span aria-hidden="true">›</span>
+            </button>
+          })}
           <button className="gissning-huvud" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
         </div>
       )}
