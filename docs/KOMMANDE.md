@@ -11,3 +11,7 @@
 - Databaserna för dev och produktion – [#238](https://github.com/zaida-wiss/tomteland/issues/238)
 - Adresser och endpoints – [#239](https://github.com/zaida-wiss/tomteland/issues/239)
 - Starta spel i produktion – [#193](https://github.com/zaida-wiss/tomteland/issues/193)
+- Utvecklingsläge: TV och mobil samtidigt – [#244](https://github.com/zaida-wiss/tomteland/issues/244)
+- Utvecklingsläge: hoppa till spel och scenario – [#245](https://github.com/zaida-wiss/tomteland/issues/245)
+- Bläddra bland nissenamn och nissefigurer – [#246](https://github.com/zaida-wiss/tomteland/issues/246)
+- Mobilens första vy: ansikte, foto och minimalistiska knappar – [#247](https://github.com/zaida-wiss/tomteland/issues/247)

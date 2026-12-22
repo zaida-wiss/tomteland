@@ -118,4 +118,6 @@ export interface ClientEvents {
   leave: () => void
   host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
   end: () => void
+  /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'guess' | 'final') => void
 }

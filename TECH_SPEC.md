@@ -21,3 +21,9 @@ GitHub Issues som små vertikala testbara ärenden. Kolumner och statusetiketter
 
 ## Öppna tekniska detaljer
 Exakta versioner, workspace, identitetsmekanism, validering av kommandon, samtidighetsstrategi, definition av spelaktivitet, lokal fotolagring, preview-miljö och testmatris. Kompatibilitet på fysiska enheter är inte verifierad. Testläget finns i [testmatrisen](docs/TEST_MATRIX.md).
+
+## Utvecklingsläge
+
+TV-skärmen i mitten med en mobilskärm på varje sida ([#244](https://github.com/zaida-wiss/tomteland/issues/244)). Finns bara lokalt, inte i driftsatta dev eller produktion. Varje skärm ser ut som spelaren upplever den. Mobilerna går att bläddra i som under spelet, även detektivboken. En hamburgermeny listar ställen i spelet att hoppa till ([#245](https://github.com/zaida-wiss/tomteland/issues/245)).
+
+Starta med `npm run build` eller `npx tsc -p server`, sedan `npm run start:vy` och `npm run dev:vy` i två terminaler. Vyn ligger på `/dev/`. Servern lyssnar på hopp bara med `TOMTELAND_DEV=1` utanför Render och produktion.
