@@ -1,3 +1,4 @@
+import { HostBar, HostControls } from './HostControls'
 import { Preparation } from './Preparation'
 import { Narrator, Transcript } from './Narrator'
 import { Spelbok } from './Spelbok'
@@ -5,7 +6,7 @@ import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
-import { enableBell, isMuted, setMuted } from './sound'
+import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
@@ -62,52 +63,6 @@ const PHASES: Record<Phase, string> = {
   'round-3': 'Runda 3', 'round-4': 'Runda 4', 'round-5': 'Runda 5', final: 'Final'
 }
 
-function HostControls({ players }: { players: number }) {
-  return (
-    <div className="game">
-      <button disabled={players < 2 || players > 4}
-        onClick={() => { if (socket.connected) socket.emit('start') }}>Starta spelet</button>
-    </div>
-  )
-}
-
-// TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
-function HostBar({ game }: { game: GameView }) {
-  const host = (action: Parameters<ClientEvents['host']>[0]) => { if (socket.connected) socket.emit('host', action) }
-  const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
-  const [sound, setSound] = useState(!isMuted())
-  // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
-  useEffect(() => {
-    const unlock = () => enableBell()
-    document.addEventListener('pointerdown', unlock, { once: true })
-    document.addEventListener('keydown', unlock, { once: true })
-    return () => { document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock) }
-  }, [])
-  return (
-    <div className="host-bar" role="group" aria-label="TV:ns val">
-      <button aria-pressed={sound} aria-label={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        title={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
-        {sound ? '🔊' : '🔇'}
-      </button>
-      {game.phase !== 'lobby' && (game.paused
-        ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet">▶</button>
-        : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet">⏸</button>)}
-      {game.phase === 'intro' && !game.paused && !game.wyr && (
-        <button onClick={() => host('introdone')} aria-label="Hoppa över introt" title="Hoppa över introt">⏭</button>
-      )}
-      {game.wyr && !game.paused && (
-        <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather">⏭</button>
-      )}
-      {game.phase !== 'lobby' && game.minigame && !game.minigame.finished && (
-        <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet">⏭</button>
-      )}
-      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet">↻</button>}
-      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', () => { if (socket.connected) socket.emit('end') })} aria-label="Avsluta spelet" title="Avsluta spelet">⏹</button>
-    </div>
-  )
-}
-
 function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
   if (event === 'done') enableBell()
   if (socket.connected) socket.emit(event)
@@ -127,7 +82,7 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
-      <HostControls players={players} />
+      <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
     ) : (
       <>
         <p>Vänta på spelstart på TV:n.</p>
@@ -342,7 +297,9 @@ function App() {
       {tv && !ended && <div className="frame" aria-hidden="true"><i /><i /><i /><i /></div>}
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
-      {tv && !ended && state && game && <HostBar game={game} />}
+      {tv && !ended && state && game && <HostBar game={game}
+        host={action => { if (socket.connected) socket.emit('host', action) }}
+        end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}

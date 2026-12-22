@@ -1,6 +1,14 @@
-# Ärendehantering: GitHub
+# Ärenden i [Tomteland](https://github.com/zaida-wiss/tomteland/issues)
 
-Ärenden och specifikationer ligger som GitHub-ärenden i `zaida-wiss/tomteland`. Använd `gh api` (REST) eller `gh issue`, beroende på vad miljön tillåter. Projektets egna regler för att ta ärenden, statusetiketter och beroenden står i `AGENTS.md` och `docs/PROJECT_BOARD.md` och gäller före allt annat här.
+Följ [arbetssättet](../../AGENTS.md) och använd exakt en [statusetikett](../PROJECT_BOARD.md) per öppet ärende. Kontrollera dubbletter innan du skapar ett ärende. Externa PR:er är inte funktionsönskemål.
+
+## Ta och släpp
+
+1. Läs etiketter och kommentarer. Avstå vid `upptagen` eller en kommentar som börjar med `🔒 Upptaget`.
+2. Lägg till `upptagen`, tilldela dig ärendet och sätt `status: in progress`. Kommentera `🔒 Upptaget: <agent> (<verktyg och session>) har tagit det här ärendet <datum>. Gren: <grennamn>.`
+3. Kontrollera genast igen. Första kommentaren gäller även vid delat konto. Ta bort din etikett och avstå om någon hann före.
+4. Ange `Blockeras av #N` och registrera beroendet i GitHub. Föreslå ordning utifrån beroendena.
+5. Vid avbrott, ta bort `upptagen`, kommentera ”Släppt” och ange var arbetet står. Efter godkända tester och merge, kontrollera att ärendet är stängt med ”Klart i PR #N” och att status och lås är borttagna.
 
 ## Grundkommandon
 - Skapa: `gh issue create --title "..." --body "..."`
@@ -9,18 +17,3 @@
 - Kommentera: `gh issue comment <nummer> --body "..."`
 - Etiketter: `gh issue edit <nummer> --add-label "..."` / `--remove-label "..."`
 - Stänga: kommentera ”Klart i PR #N” och stäng sedan ärendet.
-
-## Tomtelands egna tillägg
-- **Ta ärendet först:** läs `AGENTS.md` ("Ta ett ärende först"). Etiketten `upptagen` eller en kommentar `🔒 Upptaget` betyder att det är taget. Ta aldrig över.
-- **Status:** exakt en etikett av `status: blockers`, `status: backlog`, `status: in progress`, `status: PR`, `status: fail`. Stängt ärende är `done`.
-- **Beroenden:** skriv `Blockeras av #N` i ärendet och sätt det som beroende i GitHub. Ett ärende är startbart först när alla blockerare är stängda.
-- **Buggar:** etiketten `bug` i `backlog`. `fail` är bara för fallerande CI i en PR.
-- **Pull requests är inte en önskemålskanal:** externa PR:er hanteras inte som funktionsönskemål.
-
-## När en skill säger ”publicera i ärendehanteraren”
-Skapa ett GitHub-ärende (liten, vertikal och verifierbar bit, med beroenden uttryckligen utsatta). Kontrollera först att det inte redan finns ett likadant ärende.
-
-## När en skill säger ”hämta ärendet”
-Läs ärendet som ovan, inklusive kommentarer, så att du ser om någon redan tagit det.
-
-Repot är offentligt: skriv aldrig hemligheter eller privata uppgifter i ärenden.
