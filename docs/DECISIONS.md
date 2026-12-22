@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Hacker kostar 100, och utfallet av fördelar visas (godkänt av ägaren, ärende #341 och #362)
+Hacker kostar fast 100. Man får alltid veta om den som aktiverade en fördel fick ut något av det: både glädje och skadeglädje är bra. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Lovable-repot ändras aldrig (godkänt av ägaren, ärende #372)
+AI-modeller hämtar från Lovable-repot men ändrar aldrig i det. Ersätter att Lovable-filerna uppdateras när ägaren ber om det ([#309](https://github.com/zaida-wiss/tomteland/issues/309)). Se [arbetssättet](../AGENTS.md#lovable-repot-är-bara-för-läsning).
+
 ## 2026-12-22 – Alla fördelar kan sparas (godkänt av ägaren, ärende #341)
 Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
@@ -203,7 +209,7 @@ Spelet ska ha olika upplägg för olika antal spelare, räknat i procent, med fl
 Det centrala ligger högst och kort, detaljer längre ner. Varje minispel har en egen fil.
 
 ## 2026-12-22 – Lovable-filerna i Lovable-repot (godkänt av ägaren)
-Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. De uppdateras när ägaren ber om det, utifrån hur projektet då ser ut. Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
+Lovable-filerna finns bara i repot [tomtelandets-hemliga-nissar](https://github.com/zaida-wiss/tomtelandets-hemliga-nissar) och grenen `lovable` är raderad. Uppdatering på begäran är ersatt: repot ändras aldrig (se ovan). Ersätter beslutet samma dag om en egen gren. Se [#309](https://github.com/zaida-wiss/tomteland/issues/309).
 
 ## 2026-12-21 – Privat uppläsning i Julcharader (#177)
 
