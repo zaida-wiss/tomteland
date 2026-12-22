@@ -11,7 +11,7 @@ type Props = { wyr: Wyr, names?: string[], profiles: Profile[], send: (pick: num
 // Formerna syns även utan färgseende.
 const SYMBOLS = ['▲', '●', '■', '◆', '★']
 
-function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: Profile[], view?: 'face' | 'full' }) {
+function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: Profile[], view?: 'face' | 'full' | 'stand' }) {
   const profile = profiles.find(p => p.seat === seat)
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
 }
@@ -104,11 +104,11 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
     if (piece === 'mine') {
       setPick(option)
       if (guess === undefined) setActive('buddy')
-    } else if (pick !== undefined) setGuess(option)
+    } else setGuess(option)
   }
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0 || event.currentTarget.disabled) return
+    if (!event.isPrimary || event.button !== 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
   }
@@ -137,11 +137,11 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
       <button className="wyr-piece" data-piece={piece}
         style={{ gridColumn: cell % 2 + 1, gridRow: Math.floor(cell / 2) + 1 }}
         aria-label={`${name}, ${names[seat - 1]}, ${option === undefined ? 'startplats' : wyr.options[option]}`}
-        disabled={piece === 'buddy' && pick === undefined} aria-pressed={active === piece}
+        aria-pressed={active === piece}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={event => drop(event, piece)}
         onLostPointerCapture={event => { event.currentTarget.style.translate = '' }}
         onClick={event => { if (!event.detail || !drag.current?.moved) setActive(piece) }}>
-        <Portrait seat={seat} profiles={profiles} />
+        <Portrait seat={seat} profiles={profiles} view="stand" />
       </button>
     )
   }
@@ -164,7 +164,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
         <>
           <h3 aria-live="polite">{active === 'mine' ? 'Ställ din nisse' : `Var står ${buddyName}?`}</h3>
           <div ref={board} className="wyr-board">
-            <div role="group" aria-label={`Din plats · Din gissning om ${buddyName}`} className="wyr-choices">
+            <div role="group" aria-label={pick === undefined ? 'Din plats' : `Din plats · Din gissning om ${buddyName}`} className="wyr-choices">
               {order.map(option => (
                 <button key={option} data-option={option} aria-pressed={(active === 'mine' ? pick : guess) === option}
                   onClick={() => place(active, option)}>
@@ -175,7 +175,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
               <div className="wyr-slot" data-testid="wyr-slot" />
             </div>
             {token('mine', mySeat, pick)}
-            {token('buddy', buddy, guess)}
+            {pick !== undefined && token('buddy', buddy, guess)}
           </div>
           <button className="wyr-main" disabled={pick === undefined || guess === undefined}
             onClick={() => { if (pick !== undefined && guess !== undefined) send(pick, guess) }}>Klar</button>
