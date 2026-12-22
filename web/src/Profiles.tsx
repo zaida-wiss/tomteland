@@ -192,7 +192,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
   return (
     <div className="photo-controls">
       <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>
-      {photo && <button onClick={() => setPhoto?.(null)} aria-label="Ta bort egen bild">🗑</button>}
+      {photo && <button onClick={() => { if (confirm('Ta bort din bild?')) setPhoto?.(null) }} aria-label="Ta bort egen bild">🗑</button>}
     </div>
   )
 }

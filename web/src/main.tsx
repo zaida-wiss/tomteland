@@ -1,4 +1,5 @@
 import { HostBar, HostControls, SoundButton } from './HostControls'
+import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { Narrator, Transcript } from './Narrator'
@@ -160,15 +161,18 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
           {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
-          {me && !game.wyr && <button onClick={() => send('pause')}>Pausa</button>}
         </>
       )}
+      {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
-        <button className="leave" onClick={() => {
-          if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) {
-            send('leave')
-          }
-        }}>Lämna spelet</button>
+        <div className="game-tools">
+          {!game.paused && !game.wyr && (
+            <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
+          )}
+          <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
+            if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
+          }}><Icon name="leave" /></button>
+        </div>
       )}
     </div>
   )
@@ -419,7 +423,9 @@ function App() {
         <p>Spelnummer</p>
         <strong className="number" data-testid="number">{number}</strong>
         <p>{location.host}</p>
-        <a href={invite} target="_blank" rel="noopener noreferrer">Gå med</a>
+        {/* Länken öppnar en mobilvy. Ett enda klick får inte ta någon från TV:n. */}
+        <a href={invite} target="_blank" rel="noopener noreferrer"
+          onClick={event => { if (!confirm('Öppna mobilvyn i en ny flik?')) event.preventDefault() }}>Gå med</a>
       </div>
     )}
     </main>

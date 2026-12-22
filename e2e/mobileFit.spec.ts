@@ -89,6 +89,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
   for (const phone of phones) {
