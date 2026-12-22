@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Tavlan (godkänt av ägaren)
+Kolumnerna är oförändrade, med fail efter PR. Korten ska flyttas automatiskt. Ordningen i varje kolumn är prioordningen. Ärenden som måste provas på en riktig enhet får etiketten `testa på enhet`. Se [tavlan](PROJECT_BOARD.md). Varje ärende har ett överordnat ärende, och fel märks `bug`: se [ärendehanteringen](agents/issue-tracker.md).
+
+## 2026-12-22 – Arbetsgång som sparar tokens (godkänt av ägaren)
+Alla AI-modeller följer samma arbetsgång för få tokens och guidar ägaren i den. Reglerna står i [AGENTS.md](../AGENTS.md).
+
 ## 2026-12-22 – Snabb väg till stage (godkänt av ägaren)
 Merge till `stage` ska gå fort. Där körs lint, bygge och enhetstester. Webbläsartesterna (e2e) körs först till `dev` och `main`.
 
@@ -91,6 +97,20 @@ Ersätter beslutet om 100 per person. Gissaren får 50 vid korrekt placering av 
 
 ## 2026-12-21 – Tester vid ändrade beslut (godkänt av ägaren)
 När ett befintligt test uttryckligen kräver ett äldre beteende som ersatts av ett godkänt beslut får just den förväntningen uppdateras. Behåll minst samma testtäckning. Det gäller bland annat mobilens saldo, skärmlåset, WYR-spelplanen och skyddet av hemliga uppdrag.
+
+## 2026-12-21 – Ta över bilder från Lovable-repot, bara bilderna, och lägg till bredvid (godkänt av ägaren)
+Ägaren vill använda utseendet och bilderna från Lovable-repot `zaida-wiss/tomtelandets-hemliga-nissar` för att göra Tomteland snyggare, med bättre UX och tillgänglighet och fokus på rätt sak vid rätt tid. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
+
+Förtydligat av ägaren 2026-12-22 (muntligt): med bilderna menas framför allt miljöerna, alltså hur till exempel auktionssalen och biblioteket ska se ut.
+
+Tillägg av ägaren 2026-12-22 (muntligt): även hur saker fungerar och designen ska hämtas från Lovable-projektet, både i mobilen och på webben. Vad det gäller i detalj grillas före bygge.
+
+Besluten 2026-12-22 om att vyerna ska likna Lovable-projektet går längre. Där de skiljer sig från punkterna nedan gäller de senare.
+
+- **Aldrig pusha** till Lovable-repot. Det läses bara.
+- **Bara bilderna först, inte färgerna.** Vårt designsystem behåller sina färgroller.
+- **Läggs till bredvid, inte ersätter:** bara det som saknas hos oss, till exempel svarsbilderna till Would you rather, titeln, föremålen och tomtefar. Våra bakgrunder och nissar ligger kvar tills ägaren har jämfört dem.
+- Öppet: vilka bilder som tas över i vilken ordning, var de lagras, vilken storlek och vilket format som gäller (vi använder webp i två storlekar), hur bilderna används utan att avvika från [designsystemet](design/DESIGN_SYSTEM.md), och vilka ursprungs- och användningsvillkor som gäller för bilderna (ägaren äger dem enligt eget besked; kontrollera).
 
 ## Historik
 

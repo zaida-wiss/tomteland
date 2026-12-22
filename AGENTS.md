@@ -13,9 +13,19 @@ Codex samordnar arbetet. Svara kort på svenska för mobil och röst. Ställ en 
 
 Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan sessionen går vidare:
 
-- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter.
+- Varje nytt önskemål blir ett eget ärende och en rad i [kommande saker](docs/KOMMANDE.md). Sök först efter dubbletter och följ [ärendehanteringen](docs/agents/issue-tracker.md).
 - Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
 - Säg till ägaren vad som sparades och var.
+
+## Spara tokens och guida ägaren
+
+Gäller alla AI-modeller. Ägaren vill lära sig arbetsgången, så visa den medan ni jobbar:
+
+1. **Ett ärende per session.** Säg var ni är (önskemål → grilla → ärende → test och kod → PR → klart) och vad nästa steg är.
+2. **Läs smalt.** Sök först, läs bara de delar uppgiften gäller och filtrera långa utskrifter.
+3. **Billigaste vägen.** En sak du kan göra själv med några anrop delegeras inte. Räcker en mindre modell till nästa steg, säg det.
+4. **Byt session vid klart.** Spara först (se ovan) och föreslå sedan en ny session, med en mening ägaren kan klistra in för att fortsätta.
+5. **Säg till när något kostar i onödan**, i en mening med det billigare sättet. Ägaren väljer.
 
 ## Lösa trådar
 
@@ -31,7 +41,7 @@ Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. 
 
 ## Ta ett ärende först
 
-Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Använd specialiserade underagenter när miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
+Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och håll [tavlans status](docs/PROJECT_BOARD.md) aktuell. Välj lediga, oblockerade ärenden inom godkänd plan. Använd specialiserade underagenter när arbetet är brett eller går att köra parallellt och miljön stöder det. Verifiera kapaciteten, isolera parallellt arbete i egna grenar eller arbetskataloger och samordna gränssnitt.
 
 ## Implementera och granska
 
