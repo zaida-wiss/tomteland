@@ -20,6 +20,7 @@ import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
 import { Profiles, PlayerBar } from './Profiles'
+import { devBridge } from './devBridge'
 
 const endpoint = import.meta.env.VITE_SOCKET_URL ||
   (location.origin === 'http://127.0.0.1:4173' ? 'http://127.0.0.1:3000' : undefined)
@@ -237,6 +238,7 @@ function App() {
       else if (roomId) socket.emit('join', roomId)
       else if (!manual) setRejected(true)
     })
+    if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('code', setNumber)
     socket.on('joined', id => {

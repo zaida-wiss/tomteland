@@ -23,6 +23,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Utvecklingsläge: en mobil på varje sida om TV:n (godkänt av ägaren)
+I utvecklingsläget visas TV-skärmen och två mobilskärmar samtidigt, en mobil på varje sida om TV:n. Vyn finns bara vid lokal utveckling, inte i driftsatta dev eller produktion. Där upplever spelarna spelet som vanligt, med TV och mobil var för sig. Varje skärm i utvecklingsvyn ser ut som spelaren upplever den. Mobilerna i vyn går att bläddra i som spelarens telefon under spelet, även detektivboken. Ett hopp flyttar TV:n och båda mobilerna tillsammans. Ställen att hoppa till väljs i en hamburgermeny ([#245](https://github.com/zaida-wiss/tomteland/issues/245)). Se [teknik](../TECH_SPEC.md) och [#244](https://github.com/zaida-wiss/tomteland/issues/244).
+
 ## 2026-12-22 – Spelarens bild stannar på telefonen (godkänt av ägaren)
 Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Ersätter tolkningen 2026-12-19 om att bilden får gå via servern.
 

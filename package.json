@@ -14,6 +14,8 @@
     "e2e": "playwright test",
     "start": "node server/dist/index.js",
     "dev": "vite web",
+    "dev:vy": "vite web --host --port 5173 --strictPort --open /dev/",
+    "start:vy": "TOMTELAND_DEV=1 node server/dist/index.js",
     "lint": "eslint . --max-warnings=0",
     "voice": "node scripts/voice.mjs"
   },
