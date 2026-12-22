@@ -19,3 +19,6 @@
 - Ägarens krav ska inte glömmas – [#267](https://github.com/zaida-wiss/tomteland/issues/267)
 - Påhittade anteckningar i utvecklingsvyns detektivbok – [#268](https://github.com/zaida-wiss/tomteland/issues/268)
 - Förslag på 30 sysslor eller byroller under nissenamnet – [#269](https://github.com/zaida-wiss/tomteland/issues/269)
+- Tavlan: Test före PR, fallerad CI som symbol – [#272](https://github.com/zaida-wiss/tomteland/issues/272)
+- Bättre väg från lösa trådar till ärenden – [#273](https://github.com/zaida-wiss/tomteland/issues/273)
+- Arbetsgång som sparar tokens – [#274](https://github.com/zaida-wiss/tomteland/issues/274)

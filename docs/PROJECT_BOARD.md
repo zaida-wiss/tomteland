@@ -1,6 +1,6 @@
 # Projekttavlan Tomteland
 
-Tavlan ligger på ägarens GitHub-konto. Agenter kan inte flytta kort, så ärendets status hålls också som etikett i repot. Se [hur du tar ett ärende](agents/issue-tracker.md).
+Tavlan ligger på ägarens GitHub-konto. Korten flyttas inte av etiketterna. Ärendets status hålls som etikett i repot, och en agent med `project`-behörighet i `gh` flyttar kortet efter den. Se [hur du tar ett ärende](agents/issue-tracker.md).
 
 ## Kolumner (i ordning)
 | Kolumn | Betyder | Etikett i repot |
@@ -32,7 +32,7 @@ Tavlans **Workflows** (⋯ → Workflows) kan flytta kort av sig själva. Rekomm
 2. *Pull request merged* → sätt Status = `done`.
 3. *Item added to project* → sätt Status = `backlog`.
 4. *Item reopened* → sätt Status = `backlog`.
-Etiketter flyttar inte kort av sig själva i GitHub Projects. Be agenten flytta resten, eller flytta dem för hand utifrån etiketten.
+Etiketter flyttar inte kort av sig själva i GitHub Projects. Be agenten flytta resten utifrån etiketterna.
 
 ## Beroenden
 Satta i GitHub (”blockeras av”) och visas på varje ärende.
