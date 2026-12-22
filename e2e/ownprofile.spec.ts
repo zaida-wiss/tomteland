@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { skipJoinSteps, typeNisseName } from './intro'
 
 
 test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns på TV:n', async ({ browser, page: tv }) => {
@@ -7,18 +8,18 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som syns
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await phone.goto(url!)
-  const field = phone.getByLabel('Ditt nissenamn')
-  const lotted = await field.inputValue()
+  await skipJoinSteps(phone)
+  const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
+  const lotted = (await field.innerText()).trim()
   expect(lotted).toMatch(/nisse$/i)
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText(lotted)).toBeVisible()
 
-  await field.fill('Pelle')
-  await field.press('Enter')
+  await typeNisseName(phone, 'Pelle')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
 
   await phone.getByRole('button', { name: 'Slumpa nytt nissenamn' }).click()
-  await expect(field).not.toHaveValue('Pelle')
-  await expect(field).toHaveValue(/nisse$/i)
+  await expect(field).not.toHaveText('Pelle')
+  await expect(field).toHaveText(/nisse$/i)
 
   await phone.getByRole('button', { name: /Egen bild/ }).click()
   // Mönstrad bild, så att flytt och vridning syns i resultatet.
@@ -58,37 +59,35 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const first = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await first.goto(url!)
-  await first.getByLabel('Ditt nissenamn').fill('Pelle')
-  await first.getByLabel('Ditt nissenamn').press('Enter')
+  await skipJoinSteps(first)
+  await typeNisseName(first, 'Pelle')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await second.goto(url!)
-  const field = second.getByLabel('Ditt nissenamn')
-  const before = await field.inputValue()
-  await field.fill('pelle')
-  await field.press('Enter')
+  await skipJoinSteps(second)
+  const field = second.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
+  const before = (await field.innerText()).trim()
+  await typeNisseName(second, 'pelle')
   await expect(second.getByText('Namnet är upptaget')).toBeVisible()
-  await expect(field).toHaveValue(before)
+  await expect(field).toHaveText(before)
   await first.close()
   await second.close()
 })
 
-test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', async ({ browser, page: tv }) => {
+test('tärningarna följer samma kolumnlinje längst till vänster i lobbyn', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   for (const width of [320, 390]) {
     const phone = await browser.newPage({ viewport: { width, height: 800 } })
     await phone.goto(url!)
+    await skipJoinSteps(phone)
     const panel = phone.getByRole('region', { name: 'Din nisse' })
-    const right = async (name: string) => {
-      const box = (await panel.getByRole('button', { name }).boundingBox())!
-      return box.x + box.width
-    }
-    const margin = await panel.evaluate(el => el.getBoundingClientRect().right
-      - parseFloat(getComputedStyle(el).paddingRight) - parseFloat(getComputedStyle(el).borderRightWidth))
-    expect(await right('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)
-    expect(await right('Slumpa nytt nissenamn')).toBeCloseTo(margin, 0)
+    const left = async (name: string) => (await panel.getByRole('button', { name }).boundingBox())!.x
+    const margin = await panel.evaluate(el => el.getBoundingClientRect().left
+      + parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).borderLeftWidth))
+    expect(await left('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)
+    expect(await left('Slumpa nytt nissenamn')).toBeCloseTo(margin, 0)
     expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     await phone.close()
   }

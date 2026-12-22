@@ -31,6 +31,10 @@ const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
 const host = tv ? hostId : null
 
+// Klockan är ett felsökningsverktyg för anslutningen och visas bara med ?klocka i adressen.
+if (new URLSearchParams(location.search).has('klocka')) sessionStorage.setItem('klocka', '1')
+const bell = sessionStorage.getItem('klocka') === '1'
+
 function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(18))
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
@@ -52,7 +56,7 @@ function Catalogue() {
   return (
     <article className="game-card">
       <h2>Tomteland</h2>
-      <p>Julmysterium · 2–4 spelare</p>
+      <p>2–30 spelare · en TV · en mobil var</p>
       <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
       {latest && <a href={'/?tv=' + latest}>Fortsätt spelet</a>}
     </article>
@@ -307,6 +311,7 @@ function App() {
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
         onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
+      {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       <header>
         <h1>{home && entering ? 'Välj spel' : 'Tomteland'}</h1>
         <p>{home && entering ? 'Starta ett spel eller gå med i ett rum' : tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
@@ -352,22 +357,24 @@ function App() {
               {game && <Profiles shared={tv} profiles={profiles} game={game}
                 choose={face => { if (socket.connected) socket.emit('portrait', face) }}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={photo => { if (socket.connected) socket.emit('photo', photo) }}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               <dl aria-live="polite">
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
-                <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>
+                {bell && <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>}
               </dl>
               {tv ? (
-                <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
+                bell && <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
                   Ring i klockan
                 </button>
               ) : (
                 <>
-                  <h2>Din privata kod</h2>
-                  <code data-testid="private">{personal}</code>
+                  {/* Koden är bara till för anslutningen och visas inte för spelaren. */}
+                  <h2 className="hidden-code">Din privata kod</h2>
+                  <code className="hidden-code" data-testid="private">{personal}</code>
                 </>
               )}
               </>}

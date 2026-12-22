@@ -23,6 +23,26 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## Senaste godkännanden
 
+## 2026-12-22 – Spelarens namn på nissekortet (godkänt av ägaren)
+Spelaren skriver sitt riktiga namn i samma vy som fotot. På TV:n står det stort överst, med anslutningspricken, och nissenamnet mycket mindre under. Namnet skickas till servern och tas bort när spelet är slut. Se [#247](https://github.com/zaida-wiss/tomteland/issues/247).
+
+## 2026-12-22 – Portal i TV-lobbyn och namn vid fotot (godkänt av ägaren)
+Kön (senare samma dag): varje nisse står 7 sekunder i portalen och går sedan sist i kön; kön går i den ordning de kom och de främsta är större. Få nissar står stora, många (till exempel 30) blir en klunga i flera rader med små ansikten. Nissarna står i snön. Namnet står under nissen: spelarens namn med statuspricken först, nissenamnet litet under.
+
+Mobilen efter QR-koden (senare samma dag): 1) kameran med den avlånga ovalen öppnas direkt, 2) sedan bara ”Ditt namn”, 3) i lobbyn inga skrivfält – namnen står under nissen och går att ändra genom att trycka på dem. Stegen går att hoppa över. Tärningarna står till vänster, vid figuren och vid nissenamnet. Inga onödiga kort eller ramar: bakgrunden syns bakom texten. ”Ring i klockan” tas bort ur spelet. Byrollen ska stå under nissenamnet (rollerna är inte bestämda). ”Hoppa över” är en liten diskret cirkel med rött streck bredvid ”Ta bilden”. Ingen frostad platta bakom stegen eller lobbyn. Den privata koden visas inte i mobilen.
+
+Lobbybakgrunden (senare samma dag): ägarens bild med träskylt till vänster och lysande portal till höger. QR-kod och anslutningsuppgifter är ett upplyst kort på skylten. Alven står till vänster om skylten och hälsar välkommen utan att skymma den. Nissen som presenteras visas i storbild inne i portalen i 7 sekunder, tonar ut, och nästa tonar in. Bilden är 16:9 och visas alltid hel. Ersätter den ritade portalen, skylten framför alven och placeringen i linje med rundmärket.
+
+Läsbarhet (senare samma dag): texterna i lobbyn står på ljust frostat glas med mörk text, så att inget försvinner i bakgrunden (WCAG). Ersätter ”inga kort eller ramar” för text.
+
+Vid Tomtelandet finns en portal med ”Välkommen till Tomteland”. De anslutna nissarna turas om att stå i den, med en hängande skylt med nissenamnet (och byrollen när rollerna finns). Skylten framför alven har tomtemotiv. Nissenamnen är små, i citattecken, så att många får plats. Namnet skrivs in i samma vy som fotot. Se [#207](https://github.com/zaida-wiss/tomteland/issues/207) och [#247](https://github.com/zaida-wiss/tomteland/issues/247).
+
+## 2026-12-22 – TV-lobbyn: nissarna på marken, inbjudan som skylt framför alven (godkänt av ägaren)
+Spelarnissarna går ut i Tomtelandet och ställer sig på marken. QR-kod, spelnummer och adress är en skylt framför alven nere till vänster, lika bred som rundmärket och i linje med det. Ersätter placeringen längst ner i mitten. Se [#207](https://github.com/zaida-wiss/tomteland/issues/207).
+
+## 2026-12-22 – TV:ns utseende som i Lovable (godkänt av ägaren)
+Lovables kvinnliga alv är berättare på startskärmen och i spelet (bilden tagen från ägarens Lovable-repo). Spelarpanelen visar stående kort med bara ansiktet. TV:ns val är små, diskreta symboler. Startskärmen säger ”2–30 spelare · en TV · en mobil var”. Se [#260](https://github.com/zaida-wiss/tomteland/issues/260).
+
 ## 2026-12-22 – Kameraknapp och mus eller styrplatta för egen bild (godkänt av ägaren)
 Egen bild får en knapp som öppnar kameran direkt, också i mobilläget på dator. Fotot flyttas, zoomas och vrids som en vald bild. Med mus eller styrplatta går det att zooma och vrida. Ersätter beslutet om att inte ha en separat ”ta bild”-knapp. Se [#255](https://github.com/zaida-wiss/tomteland/issues/255).
 

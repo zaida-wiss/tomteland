@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { skipJoinSteps } from './intro'
 import { deflateSync } from 'node:zlib'
 import { holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
 
@@ -24,6 +25,7 @@ async function openEditor(tv: Page, phone: Page) {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   await phone.goto(url!)
+  await skipJoinSteps(phone)
   await phone.getByRole('button', { name: /Egen bild/ }).click()
 }
 

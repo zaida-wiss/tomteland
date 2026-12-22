@@ -10,7 +10,7 @@ export type Session = {
   _id: string
   code?: string
   owner: string
-  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'photo'>>
+  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'photo' | 'playerName'>>
   villagers?: Villager[]
   rings: number
   members: Record<string, string>

@@ -1,10 +1,20 @@
+/* Lätt och lättläst text (ägaren 2026-12-22): Lexend i löptext, Kalam med skrivstilskänsla i rubriker och namn. */
+@import '@fontsource/lexend/300.css';
+@import '@fontsource/lexend/400.css';
+/* Kalams egna mått är höga. Med dessa tar det lika stor plats som Georgia, så att inget sticker ut ur sin ruta. */
+@font-face {
+  font-family: Kalam; font-weight: 400; font-display: swap;
+  src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2');
+  ascent-override: 90%; descent-override: 26%; line-gap-override: 0%; size-adjust: 96%;
+}
+:root { --script: Kalam, 'Segoe Print', cursive }
 * { box-sizing: border-box }
 body {
   margin: 0;
   color: #fff7db;
   background: #142c50;
   text-align: center;
-  font: 1.15rem/1.45 system-ui, sans-serif;
+  font: 300 1.15rem/1.5 Lexend, system-ui, sans-serif;
 }
 #root {
   min-height: 100vh;
@@ -41,8 +51,8 @@ html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
 main { width: min(100%, 46rem); min-width: 0 }
 h1, h2, p { margin: 0 }
 h1 {
-  font: bold clamp(3rem, 11vw, 6rem)/1 Georgia, serif;
-  letter-spacing: -.04em;
+  font: 400 clamp(3rem, 11vw, 6rem)/1 var(--script);
+  letter-spacing: 0;
   text-shadow: 0 4px #59351f, 0 6px 12px #0d203e;
 }
 header p {
@@ -66,7 +76,7 @@ section {
   border: 1px solid rgba(255, 255, 255, .26);
   box-shadow: 0 10px 40px rgba(6, 25, 45, .35);
 }
-h2 { color: #ffd98a; font: bold 1.75rem/1.2 Georgia, serif }
+h2 { color: #ffd98a; font: 400 1.75rem/1.2 var(--script) }
 a {
   display: inline-block;
   padding: .6rem 1rem;
@@ -83,7 +93,7 @@ dl {
 dd {
   margin: 0;
   color: #ffd98a;
-  font: bold 3.5rem/1.2 Georgia, serif;
+  font: 400 3.5rem/1.2 var(--script);
 }
 button {
   background: linear-gradient(#ae3032, #8b1e20);
@@ -168,7 +178,7 @@ video.awake {
 .gather p[aria-live] { font-weight: bold; color: #fff7db }
 .gather button { min-width: 10rem }
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
-.story h3 { margin: 0 0 .45rem; color: #ffd98a; font: bold 1.5rem Georgia, serif }
+.story h3 { margin: 0 0 .45rem; color: #ffd98a; font: 400 1.5rem var(--script) }
 .story p:first-of-type { margin-bottom: .6rem }
 [data-playing=true] header p { display: none }
 [data-playing=true] header h1 { font-size: 2rem; margin-bottom: .65rem }
@@ -216,99 +226,147 @@ video.awake {
   z-index: 4;
   padding: .35rem 1rem;
   color: #fff7db;
-  font: bold 1.1rem Georgia, serif;
+  font: 400 1.1rem var(--script);
   background: linear-gradient(#a62a2c, #7d1a1c);
   border: 2px solid #d4a64a;
   border-radius: .6rem;
   box-shadow: 0 3px #3b0d0e;
 }
-.tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .4rem; }
+.tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .1rem; margin: 0 }
+/* Diskreta val: bara symbolen, som tänds när man pekar eller tabbar dit. */
+.tv .host-bar button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #fff7dbb3 }
+.tv .host-bar button:hover, .tv .host-bar button:focus-visible { background: #fff7db1f; color: #fff7db }
+.tv .host-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+.tv .host-bar svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 @media (prefers-reduced-motion: reduce) { .frame i { animation: none } }
 
 /* Spelarna i TV:ns ram: uppe i mitten, samma plats hela spelet. */
 .player-bar:empty { display: none }
 .player-bar {
-  position: fixed; top: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 4;
-  display: flex; gap: .6rem; margin: 0; padding: .3rem .6rem; list-style: none;
-  max-width: calc(100vw - 30rem);
-  &:has(li:nth-child(3)) { gap: .3rem }
-  background: rgba(20, 44, 80, .45); backdrop-filter: blur(14px) saturate(1.4);
-  border: 1px solid rgba(255, 247, 219, .35); border-radius: 1.2rem;
+  position: fixed; top: 1.1rem; left: 50%; transform: translateX(-50%); z-index: 4;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; margin: 0; padding: 0; list-style: none;
+  width: max-content; max-width: calc(100vw - 24rem);
 }
-.player-bar li { display: flex; align-items: center; gap: .4rem; color: #fff7db; font-size: .95rem; min-width: 0 }
+.player-bar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; width: clamp(4.2rem, 9vw, 7rem); color: #fff7db; font-size: .95rem; text-shadow: 0 1px 3px #06192d }
 .player-bar li.gone { opacity: .5 }
-.player-bar .mini-portrait { width: 2rem; height: 2rem; border-radius: 50%; overflow: hidden; flex: none; background: #fff7db }
-.player-bar .mini-portrait svg, .player-bar .mini-portrait img { width: 100%; height: 100% }
-.player-bar .mini-name { max-width: 9rem; overflow-wrap: anywhere; line-height: 1.1 }
-/* Namnen står även under porträtten i lobbyn. */
-@media (max-width: 1200px) {
-  .tv:has(.invite) .player-bar:has(li:nth-child(3)) .mini-name {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-}
+.player-bar .mini-portrait { width: clamp(2.4rem, 8vh, 5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 2px solid #d4a64a; background: #142c50 }
+.player-bar .mini-portrait svg, .player-bar .mini-portrait img { display: block; width: 100%; height: 100% }
+.player-bar .mini-line { display: flex; align-items: center; justify-content: center; max-width: 100% }
+.player-bar .mini-line .dot { flex: none; width: .65rem; height: .65rem; margin-right: .3rem }
+.player-bar .mini-name { font: 400 1rem/1.1 var(--script); overflow-wrap: anywhere; min-width: 0 }
+.player-bar .answered { position: absolute; top: 0; right: .8rem }
 .coins { display: inline-flex; align-items: center; gap: .15rem }
 .tv[data-playing=true] .roster { display: none }
 /* Alvens tal skrivs ut medan klippet spelas. Minimal text, stor och lugn. */
-.tv .transcript { font: 2.4rem/1.4 Georgia, serif; min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }
+.tv .transcript { font: 400 2.4rem/1.4 var(--script); min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }
 
 /* Minimalt: fasens rubrik är stöd, inte fokus. Bara det som kräver spelarens uppmärksamhet är stort och starkt. */
-[data-testid=phase] { font: 600 1rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }
+[data-testid=phase] { font: 400 1rem/1.2 Lexend, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }
 
 
-/* TV-lobbyn reserverar plats för ramen. Inbjudan följer panelens höjd. */
+/* TV-lobbyn följer en bild (16:9) som alltid visas hel, nederst och mitt på: --sw × --sh. Alla platser är andelar av den. */
 #root:has(.tv > .invite) {
-  padding: 6rem 5vw 5vh;
+  --sw: min(100vw, 100vh * 16 / 9);
+  --sh: calc(var(--sw) * 9 / 16);
+  --sx: calc((100vw - var(--sw)) / 2);
+  background: url(/bakgrunder/lobby.webp) center bottom / var(--sw) var(--sh) no-repeat fixed, #0b1a38;
+  padding: calc(8vh + 5rem) 5vw 5vh;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
 }
 .tv:has(> .invite) {
-  display: grid;
-  gap: clamp(.6rem, 2vh, 2rem);
-  grid-template-columns: minmax(0, 1fr);
-
   & header { display: none }
-  & section { padding: .6rem }
-  & .panel { display: grid; align-items: center; gap: .6rem }
+  & section, & .roster { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+  & section { padding: 0 }
+  & .panel { display: flex; flex-direction: column; align-items: center; gap: .6rem }
   & .panel dl, & .game { margin: 0 }
   & .panel dt { color: #fff7db }
   & .game button { background: #ffd36b; color: #142c50 }
-  & .roster { padding: .5rem; min-width: 0 }
-  & .elf-portrait.full { width: min(100%, 10vh) }
-  & .elf { flex-basis: 45% }
-  & .elf-info strong { font-size: clamp(1rem, 3cqw, var(--name-size)) }
-  @media (max-height: 640px) {
-    & .elf-portrait.full { width: min(100%, 7vh) }
-    & .roster h2 { margin-bottom: .2rem }
-  }
-  @media (min-width: 720px) {
-    & .elf { flex-basis: 21% }
-    & .panel { grid-template-columns: minmax(0, 1fr) 15rem }
-    & .roster { grid-row: 1 / 4 }
-  }
+  /* Kön står i snön mellan skylten och portalen. */
+  & .roster { position: fixed; left: calc(var(--sx) + var(--sw) * .265); width: calc(var(--sw) * .36); bottom: calc(var(--sh) * .025); z-index: 2; padding: 0 }
+  & .roster .balance { display: none }
+  /* Rundmärket säger redan samma sak; rubriken finns kvar för skärmläsare. */
+  & .roster h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  /* Kö i den ordning de kom: fötterna på samma linje, namnet 10 px under och de främsta störst. */
+  & .elves { justify-content: flex-start; align-items: flex-end; gap: .2rem }
+  & .elf { display: flex; flex-direction: column; justify-content: flex-end; flex: 0 1 7.5rem; min-width: 6.5rem; animation: walk-in 1.8s ease-out both }
+  & .elf.in-portal { position: absolute; left: 0; bottom: 0; opacity: 0; pointer-events: none }
+  & .elves { position: relative; flex-wrap: nowrap }
+  & .queue-big { --figure: calc(var(--sh) * .27) }
+  & .queue-medium { --figure: calc(var(--sh) * .18) }
+  & .elf-portrait.full { width: auto }
+  & .elf-portrait.full svg { width: auto; height: calc(var(--figure) * var(--front, 1)); margin: 0 auto }
+  /* Fast höjd på namnen, så att de inte flyttar fötterna. */
+  & .elf-info { justify-content: flex-start; position: relative; gap: 0; height: 3.2rem; margin-top: 10px; text-shadow: 0 2px 4px #06192d, 0 0 8px #06192d }
+  & .elf-info:has(.nisse-line) strong { font-size: 1.25rem }
+  & .elf-info strong { font-size: .8rem; line-height: 1.15 }
+  & .elf-info .dot { width: .5rem; height: .5rem; margin-right: .25rem }
+  & .elf-info .remove { position: absolute; top: 0; right: 0 }
+  /* Klungan: bara ansikten, små och i flera rader med de främsta nederst. */
+  & .queue-crowd { flex-wrap: wrap-reverse }
+  & .queue-crowd .elf { flex: 0 0 4.2rem; min-width: 0 }
+  & .queue-crowd .elf-portrait { width: calc(3.8rem * var(--front, 1)); margin: 0 auto }
+  & .queue-crowd .elf-info { height: 1.2rem; margin-top: 2px; overflow: hidden }
+  & .queue-crowd .elf-info strong { font-size: .7rem; white-space: nowrap }
+  & .queue-crowd .nisse-line { display: none }
+  /* Alven står till vänster om skylten utan att skymma den. */
+  & .narrator { left: var(--sx); bottom: 0; width: calc(var(--sw) * .105) }
+  & .narrator-elf { width: 100%; height: auto; max-height: none }
 }
+.tv .nisse-name::before, .tv .nisse-name::after { content: '”' }
+.portal { margin: 0 }
+.portal h3 {
+  position: fixed; z-index: 3; margin: 0; left: calc(var(--sx) + var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
+  font: 400 calc(var(--sh) * .045)/1.15 var(--script); color: #ffe294; text-align: center; text-shadow: 0 2px 4px #06192d, 0 0 12px #06192d;
+}
+/* Storbild inne i portalens ljus. Tonar in och ut inom sina sju sekunder. */
+.portal .portal-nisse { position: fixed; z-index: 3; left: calc(var(--sx) + var(--sw) * .695); width: calc(var(--sw) * .15); bottom: calc(var(--sh) * .25); animation: portal-fade 7s both }
+.portal .portal-nisse svg { display: block; width: auto; height: calc(var(--sh) * .44); margin: 0 auto }
+.portal figcaption {
+  position: fixed; z-index: 4; left: calc(var(--sx) + var(--sw) * .77); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .09);
+  text-align: center; font: 400 calc(var(--sh) * .026)/1.2 var(--script); color: #fff7db; text-shadow: 0 2px 4px #06192d, 0 0 10px #06192d, 0 0 10px #06192d;
+}
+.portal figcaption b { display: block; font-weight: 400; font-size: 1.6em }
+.portal figcaption .nisse-name::before, .portal figcaption .nisse-name::after { content: '”' }
+@keyframes portal-fade { 0%, 100% { opacity: 0 } 12%, 88% { opacity: 1 } }
+@keyframes walk-in {
+  from { transform: translateX(40vw); opacity: 0 }
+  20% { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) { .tv .elf, .portal .portal-nisse { animation: none !important } }
+/* Inbjudan är ett upplyst kort på träskylten. */
 .tv .invite {
-  display: grid;
-  justify-self: center;
-  justify-items: center;
+  position: fixed;
+  z-index: 6;
+  left: calc(var(--sx) + var(--sw) * .1175);
+  bottom: calc(var(--sh) * .2);
+  box-sizing: border-box;
+  width: calc(var(--sw) * .11);
+  height: calc(var(--sh) * .25);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  max-width: 100%;
-  min-width: 0;
+  justify-content: center;
   overflow-wrap: anywhere;
-  padding: .6rem 1rem;
-  background: rgba(13, 32, 62, .55);
-  border: 1px solid rgba(255, 247, 219, .35);
-  border-radius: 1.2rem;
+  text-align: center;
+  padding: calc(var(--sh) * .004);
+  color: #fff7db;
+  /* Skylten lyser. */
+  background: radial-gradient(ellipse at 50% 40%, #6b4019e6, #3a2210f2);
+  border: 2px solid #ffd36b;
+  border-radius: .6rem;
+  box-shadow: 0 0 calc(var(--sh) * .04) #ffd36baa, inset 0 0 calc(var(--sh) * .02) #ffd36b55;
 
   & h2 { display: none }
-  & svg { width: clamp(8rem, 20vh, 15rem); height: auto; max-width: 100%; border-radius: .6rem }
-  & .number { color: #fff7db; border: 0; margin: 0; font-size: max(1.4rem, 2.6vh) }
-  & a { color: #ffe294; padding: .25rem 1rem }
-  @media (max-height: 800px) and (min-width: 600px) {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 1rem;
-    & svg { grid-row: 1 / 5 }
-  }
+  & p { margin: 0; font-size: calc(var(--sh) * .016); line-height: 1.2 }
+  & svg { width: auto; height: calc(var(--sh) * .128); border-radius: .3rem }
+  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: calc(var(--sh) * .026); letter-spacing: 0; line-height: 1.1 }
+  & a { color: #ffe294; padding: 0; font-size: calc(var(--sh) * .018); line-height: 1.2 }
+}
+
+/* Startskärmen: berättaren nere till vänster när det finns plats. */
+.home-alv { display: none }
+/* Bara när det finns plats bredvid panelen, så att hon inte täcker något. */
+@media (min-width: 900px) {
+  .home-alv { display: block; position: fixed; left: 1vw; bottom: 0; width: min(18vw, 16rem); height: auto; pointer-events: none; filter: drop-shadow(0 8px 20px #0009) }
 }

@@ -1,4 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
+import { skipJoinSteps } from './intro'
 
 test.use({ launchOptions: {
   executablePath: process.env.CHROMIUM_PATH,
@@ -11,6 +12,7 @@ async function editor(browser: Browser, tv: Page) {
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 }, baseURL: undefined })
   await phone.goto(url!)
+  await skipJoinSteps(phone)
   await phone.getByRole('button', { name: /Egen bild/ }).click()
   return phone
 }
@@ -18,6 +20,12 @@ async function editor(browser: Browser, tv: Page) {
 test('ett foto från kameran går att flytta som en vald bild', async ({ browser, page: tv }) => {
   const phone = await editor(browser, tv)
   await phone.getByRole('button', { name: 'Ta foto' }).click()
+  // En stående oval att passa in huvudet i.
+  const film = phone.locator('video')
+  await expect(film).toHaveCSS('border-radius', '50%')
+  await expect(film).toHaveCSS('object-fit', 'cover')
+  const box = (await film.boundingBox())!
+  expect(box.width / box.height).toBeCloseTo(3 / 4, 1)
   await phone.getByRole('button', { name: 'Ta bilden' }).click()
   const image = phone.locator('.photo-stage image[href^="data:"]')
   await expect(image).toHaveCount(1)

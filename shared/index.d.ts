@@ -70,6 +70,8 @@ export interface ElfProfile {
   id: string
   seat: number
   name: string
+  /** Spelarens riktiga namn. Tas bort när spelet är slut. */
+  playerName?: string
   face?: 'smile'
   photo?: string
   status: 'online' | 'offline' | 'left'
@@ -100,6 +102,7 @@ export interface ClientEvents {
   guess: (seat: number, item: string, place: string, motive: string) => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
+  playerName: (value: string) => void
   photo: (value: string | null) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void

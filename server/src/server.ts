@@ -251,6 +251,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
       return name === profile.name ? undefined : { name }
     }, acknowledge))
+    socket.on('playerName', value => void changeProfile(profile => {
+      const playerName = cleanName(value)
+      return playerName === profile.playerName ? undefined : { playerName }
+    }))
     // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
     socket.on('outfit', () => void changeProfile(profile => ({
       id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])

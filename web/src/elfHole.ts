@@ -2,7 +2,7 @@
 // Hålets form och läge är data per nisse, så fler bilder kan läggas till utan kodändring.
 // Alla mått är pixlar i helkroppsbilden (600 px bred) i web/public/nissar/<id>.webp.
 export type Hole = { shape: 'ellipse', cx: number, cy: number, rx: number, ry: number }
-export type View = 'full' | 'face'
+export type View = 'full' | 'face' | 'head' | 'stand'
 
 export const imageWidth = 600
 
@@ -39,6 +39,9 @@ const nissar: Record<string, { height: number, hole: Hole }> = {
   N30: { height: 1555, hole: { shape: 'ellipse', cx: 280.5, cy: 590.0, rx: 121.0, ry: 110.5 } },
 }
 
+// Var figuren börjar och var fötterna slutar i varje bild N01–N30, så att alla kan stå på samma linje.
+const figures: [number, number][] = [[99, 1394], [98, 1351], [96, 1395], [126, 1436], [63, 1339], [121, 1126], [111, 1253], [95, 1495], [80, 1314], [76, 1190], [45, 1203], [46, 1177], [88, 1172], [69, 1217], [27, 1304], [89, 1286], [103, 1259], [52, 1207], [4, 1428], [5, 1546], [4, 1440], [5, 1538], [5, 1474], [5, 1542], [4, 1465], [5, 1564], [5, 1469], [4, 1407], [5, 1558], [6, 1550]]
+
 export const nisseIds = Object.keys(nissar)
 
 // Okänt id (till exempel från en äldre session) ger första nissen. Varje id N01–N30 har en egen bild.
@@ -60,7 +63,15 @@ export function imageUrl(id: string) {
 
 // 'full' = hela nissen. 'face' = från axlarna upp till luvspetsen (TV-marginalen, listor).
 export function viewBoxFor(id: string, view: View) {
+  if (view === 'stand') {
+    const [top, feet] = figures[Number(known(id).slice(1)) - 1]
+    return { x: 0, y: top, width: imageWidth, height: feet - top }
+  }
   const hole = holeFor(id)
+  if (view === 'head') {
+    const side = Math.round(Math.max(hole.rx, hole.ry) * 3.8)
+    return { x: hole.cx - side / 2, y: hole.cy - side * .62, width: side, height: side }
+  }
   const height = view === 'full' ? imageHeight(id) : Math.round(hole.cy + hole.ry * 1.7)
   return { x: 0, y: 0, width: imageWidth, height }
 }

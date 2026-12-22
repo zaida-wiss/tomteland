@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { inPicture } from './scene'
 
 // #176–177: kontrollera TV:ns synliga innehåll, läsbarhet och tryckytor i webbläsaren.
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {
@@ -17,19 +18,24 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
   }
   for (const [width, height] of [[960, 540], [820, 600], [1280, 720], [1920, 1080], [1024, 768]]) {
     await page.setViewportSize({ width, height })
-    const panel = await page.locator('.panel').boundingBox()
-    const invite = await page.locator('.invite').boundingBox()
-    const players = await page.getByRole('list', { name: 'Spelare' }).boundingBox()
-    expect(panel!.y).toBeGreaterThan(players!.y + players!.height)
-    const controls = await page.locator('.host-bar').boundingBox()
-    expect(panel!.y).toBeGreaterThan(controls!.y + controls!.height)
-    expect(panel!.y + panel!.height).toBeLessThan(invite!.y)
-    expect(invite!.y + invite!.height).toBeLessThanOrEqual(height)
-    expect(invite!.x + invite!.width / 2).toBeCloseTo(width / 2, 0)
-    const join = await page.getByRole('img', { name: 'QR-kod för att gå med' }).boundingBox()
-    const play = await start.boundingBox()
-    expect(play!.y + play!.height).toBeLessThan(join!.y)
-    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(height / 40)
+    // Beslut 2026-12-22: allt följer lobbybilden, som visas hel. Inbjudan ligger på träskylten och alven står till vänster.
+    const invite = await inPicture(page.locator('.invite'))
+    expect(invite.left).toBeGreaterThanOrEqual(155)
+    expect(invite.right).toBeLessThanOrEqual(308)
+    expect(invite.top).toBeGreaterThanOrEqual(405)
+    expect(invite.bottom).toBeLessThanOrEqual(610)
+    const elf = await inPicture(page.getByRole('img', { name: 'Berättaren, en alv' }))
+    expect(elf.left).toBeGreaterThanOrEqual(-1)
+    expect(elf.right).toBeLessThanOrEqual(invite.left)
+    const play = (await start.boundingBox())!
+    const players = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!
+    expect(play.y).toBeGreaterThan(players.y + players.height)
+    expect(play.x + play.width / 2).toBeCloseTo(width / 2, -1)
+    await expect.poll(() => page.locator('.elf-portrait.full').evaluateAll((nisses, [right, bottom]) => nisses.every(nisse => {
+      const box = nisse.getBoundingClientRect()
+      return box.left >= 0 && box.right <= right! && box.bottom <= bottom!
+    }), [width, height])).toBe(true)
+    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.min(height, width * 9 / 16) / 40)
     expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 211, 107)')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }

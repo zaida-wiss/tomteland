@@ -29,7 +29,7 @@ main.tv { width: min(100%, 80rem) }
 .elf-portrait.full { width: min(100%, 7rem) }
 .elf-portrait svg { display: block; filter: drop-shadow(0 3px 2px #1e0e0a99) }
 .elf-info { display: grid; justify-items: center; gap: .15rem; font-size: 1rem }
-.elf-info strong { font: bold var(--name-size, 1.45rem) Georgia, serif; overflow-wrap: anywhere; text-wrap: balance }
+.elf-info strong { font: 400 var(--name-size, 1.45rem) var(--script); overflow-wrap: anywhere; text-wrap: balance }
 .presence::before {
   content: '';
   display: inline-block;
@@ -49,13 +49,33 @@ main.tv { width: min(100%, 80rem) }
 .own .elf-portrait.full { width: min(40%, 6rem) }
 .own p { margin: .5rem 0; font-size: .95rem }
 /* Tärningarna delar en kolumn längst till höger. Figurtärningen tar ingen egen rad. */
-.own .elf { position: relative }
-.own .reroll, .own .name-field button { width: 3rem; margin: 0; padding-inline: 0 }
-.own .reroll { position: absolute; right: 0; bottom: 0 }
-.own .name-field { flex-wrap: wrap; align-items: center }
-.own .name-field input { flex: 1 1 0; min-width: 0; max-width: none }
-.own .name-field button { flex: none }
+.own .elf { position: relative; flex-direction: column }
+.own .elf-info { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) }
+.own .elf-info > * { min-width: 0 }
+.own .elf-info :is(strong, .nisse-line) { width: 100% }
+/* Tärningarna delar en kolumn längst till vänster: en vid figuren och en vid nissenamnet. */
+.own .reroll, .own .dice { position: absolute; left: 0; width: 3rem; margin: 0; padding-inline: 0 }
+.own .reroll { top: 2rem }
+.own .dice { bottom: 0 }
+.own .name-field { margin: 0; padding-inline: 3.4rem; flex-wrap: wrap; align-items: center }
+.own .name-field input { flex: 1 1 0; width: 100%; min-width: 0; max-width: 100% }
 .own .name-field [role="alert"] { flex-basis: 100% }
+.own .name-text { min-width: 0; overflow-wrap: anywhere; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-shadow: inherit }
+.own .elf-info { min-height: 3rem }
+/* Stegen efter QR-koden täcker lobbyn. */
+.join-step { position: fixed; inset: 0; z-index: 30; margin: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 1rem; color: #fff7db }
+.join-step p, .join-step video + * { text-shadow: 0 2px 4px #06192d }
+.shoot-row { display: flex; align-items: center; gap: .6rem }
+/* Hoppa över: en liten diskret cirkel med ett rött streck. */
+.own button.skip, .join-step button.skip { width: 2rem; height: 2rem; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 50%; border: 2px solid #fff7db99; background: linear-gradient(45deg, transparent 44%, #e0463c 44% 56%, transparent 56%) }
+.own .dice::before { content: '🎲' }
+/* Fotot och namnet ligger direkt på bakgrunden; lobbyn bakom syns inte förrän stegen är klara. */
+main:not(.tv):has(.join-step) :is(header, .panel > :not(.own), .own > :not(.join-step)) { opacity: 0 }
+main:not(.tv) section:has(.own) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+.hidden-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+/* Så mycket bakgrund som möjligt: inga ramar eller plattor, bara texten med skugga. */
+.roster, .tv section:has(> dl) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+.roster :is(h2, strong, .nisse-line, .balance, p), .player-bar li { text-shadow: 0 2px 4px #06192d, 0 0 8px #06192d }
 .own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
 .own button:focus-visible { outline: 3px solid white; outline-offset: 3px }
 @container (min-width: 20rem) and (max-width: 38rem) {
@@ -71,9 +91,32 @@ main.tv { width: min(100%, 80rem) }
 .photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
 .photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-.photo-camera { width: 14rem; border-radius: 1rem; transform: scaleX(-1); }
+/* Stående oval att passa in huvudet i. */
+.photo-camera { width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
 label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }
 .player-bar .answered[data-done="true"] { color: #6fd07f }
 .player-bar .answered[data-done="false"] { color: #ffb347 }
+.own .player-name input { flex: 0 1 auto; width: calc(100% - 3.4rem); margin-right: auto }
+.nisse-line { font-size: .7rem; opacity: .85 }
+.mini-nisse { font-size: .7rem; line-height: 1.1; opacity: .85; text-align: center; overflow-wrap: anywhere }
+/* Medan man skriver får fältet hela bredden. */
+.own .name-field:has(input) { padding-inline: 0 }
+.own .name-field:has(input) .dice { display: none }
+
+/* Lobbyn (WCAG): genomskinligt frostat glas, bara så stort som texten, med svart text. */
+.tv:has(> .invite) :is(.roster .elf-info :is(strong, .nisse-line), .portal h3, .portal figcaption, .panel dl),
+main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p, .join-step p) {
+  width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem;
+  background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: #000; text-shadow: none; border-radius: .7rem;
+}
+.tv:has(> .invite) :is(.roster .elf-info, .player-bar li, .portal figcaption, .panel dl) :is(strong, span, b, dt, dd),
+main:not(.tv):has(.own .reroll, .join-step) :is(header, .own .elf-info, .panel > dl) :is(h1, p, strong, span, b, dt, dd) { color: #000; text-shadow: none }
+.tv:has(> .invite) .roster .elf-info { align-content: start }
+/* Oskärpa gör plattan till referens för tärningen: i egna kortet räcker den genomskinliga ytan. */
+main:not(.tv) .own .elf-info :is(strong, .nisse-line) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-block: 0 }
+/* Spelarraden behåller sina mått, så att den står stilla mellan lobbyn och spelet: bara glaset läggs till. */
+.tv:has(> .invite) .player-bar li { background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: .7rem; color: #000; text-shadow: none }
+@media (max-height: 700px) { main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p) { padding-block: 0 } }

@@ -42,6 +42,7 @@ export function roster(session: Session, online: ReadonlyMap<string, unknown>, o
       id: profile.id,
       seat: profile.seat,
       name: profile.name,
+      ...(profile.playerName && { playerName: profile.playerName }),
       ...(profile.face && { face: profile.face }),
       ...(profile.photo && { photo: profile.photo }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
@@ -68,8 +69,9 @@ export function validPhoto(raw: unknown): raw is string {
 export function withoutPhotos(profiles: Session['profiles']): Session['profiles'] {
   if (!profiles) return profiles
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
-    const { photo, ...rest } = profile
+    const { photo, playerName, ...rest } = profile
     void photo
+    void playerName
     return [member, rest]
   }))
 }
