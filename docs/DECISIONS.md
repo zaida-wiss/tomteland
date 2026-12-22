@@ -6,6 +6,18 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-22 – Träramen runt TV:n tas bort (godkänt av ägaren, ärende #400)
 Ramen täckte bakgrundens kanter. Hela bakgrunden syns, och inga hörnlyktor ritas ovanpå den. Rundmärket och de fasta platserna står kvar.
 
+## 2026-12-22 – Ett exemplar av varje sak per auktion (godkänt av ägaren, ärende #341)
+Avslöja uppdrag, Tjuvkika, Friköp och Hacker finns i ett exemplar var per auktion. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Avslöja uppdrag är skilt från Misstänkt (godkänt av ägaren, ärende #341)
+Misstänkt-knappen är en gissning som alla kan göra: kostar 50 och ger 100 vid rätt. Avslöja uppdrag vinns på auktionen: man väljer en spelare, får säkert veta om hen har ett uppdrag, och då misslyckas det. Ersätter att de är samma knapp för fast 50. Se [ordlistan](../GLOSSARY.md) och [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Först dolt bud, sedan öppet, en sak per auktion (godkänt av ägaren, ärende #341)
+Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt bud, sedan blir det öppen budgivning för den som vill fortsätta. TV:n visar budkrigen live, parallellt. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Ersätter att hela auktionen är öppen från start. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Öppen auktion (godkänt av ägaren, ärende #341)
+Nisseauktionen är öppen: alla ser högsta budet, och ett nytt bud måste vara högre, så lika bud kan inte uppstå. Ersätter den slutna auktionen från 20 december, där alla bjöd samtidigt. Vinnaren betalar fortfarande sitt eget bud. Det är sålt när ingen har höjt på 10 sekunder, med synlig nedräkning på TV:n som startar om vid varje nytt bud. Lägsta höjning är 1 tomtepeng. Man höjer med ”+1” och ”+10” eller skriver in summan själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – TV:ns bakgrund och spelbräde (godkänt av ägaren, ärende #378)
 Bakgrunden följer TV:ns bredd och visas hel. Spelbrädet med nissarna ligger ovanpå himlen som ett frostat glasband från kant till kant, fyller ovanför bilden när skärmen är högre, och är detsamma genom hela spelet. Ersätter att spelarpanelen var genomskinlig, med ljusa plattor i lobbyn. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
 
