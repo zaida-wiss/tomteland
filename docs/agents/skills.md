@@ -24,7 +24,7 @@ Samma för alla AI-modeller. Finns en skill med samma namn från ett annat håll
 1. Grilla (`grill-me`, eller `grill-with-docs` när ordlista och beslut ska uppdateras). En fråga i taget, med rekommenderat svar.
 2. Dokumentera godkända beslut (`docs/DECISIONS.md`, `GLOSSARY.md`).
 3. Specifikation (`to-spec`), därefter små vertikala ärenden (`to-tickets`) med blockerande beroenden.
-4. Ta ärendet (`upptagen`), implementera med `tdd`, ett beteende i taget.
+4. Ta ärendet (`upptagen`). Känns något oklart före `implement`: rekommendera ägaren att grilla det först. Implementera sedan med `tdd`, ett beteende i taget.
 5. Felsökning med `diagnosing-bugs`. Granskning med `code-review` mot både standarder och ursprungligt krav.
 6. PR mot `stage`, merge först när obligatoriska kontroller är gröna.
 
