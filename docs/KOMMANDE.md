@@ -30,3 +30,4 @@
 - Tre minuter för samtal, uppdrag och anteckningar före och efter varje minispel – [#314](https://github.com/zaida-wiss/tomteland/issues/314)
 - Anteckna om misstänkta medan spelet är pausat – [#316](https://github.com/zaida-wiss/tomteland/issues/316)
 - Tomtepengen som silvermynt med en tomte – [#320](https://github.com/zaida-wiss/tomteland/issues/320)
+- Finalens design enligt målbilden – [#328](https://github.com/zaida-wiss/tomteland/issues/328)
