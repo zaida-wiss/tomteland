@@ -3,6 +3,18 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Man väljer vems senaste ledtråd man vill ha (godkänt av ägaren, ärende #341)
+Gäller ledtråden som man bjuder på på Nisseauktionen: man får den valda spelarens nyaste ledtråd som man inte redan har själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Fördelen Hacker (ägaren, ärende #362)
+Du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Peka ut finns kvar, bara för nöje (godkänt av ägaren, ärende #341)
+Peka ut säljs på Nisseauktionen för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har den fördelen. Ersätter att Peka ut utgår. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-22 – Passa vidare säljs på auktionen (godkänt av ägaren, ärende #341)
+Fördelen att passa vidare finns kvar och säljs på Nisseauktionen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Frånkopplad i finalen väntas in (godkänt av ägaren, ärende #125)
 En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen är tillbaka eller TV:n trycker hoppa över. Undantag från att frånkopplade aldrig stoppar de andra. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md).
 
