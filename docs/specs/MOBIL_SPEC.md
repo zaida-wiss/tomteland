@@ -22,7 +22,7 @@ Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n ba
 
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
 
-Misstänkt: man trycker och pekar ut vem man misstänker, en gång per plats. Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
+Misstänkt, samma knapp som Avslöja uppdrag: man köper den på [Nisseauktionen](#nisseauktionen-beslut-2026-12-22), och har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
 Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
 
@@ -46,8 +46,8 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
 - Man kan också bjuda på en ny ledtråd.
-- Avslöja uppdrag ersätter Peka ut. Peka ut, Frikort och Snöstorm finns inte i spelet.
-- Öppet ([#341](https://github.com/zaida-wiss/tomteland/issues/341)): vad Avslöja uppdrag visar, om friköp och passa vidare finns kvar, och om tomtegröt finns kvar.
+- [Avslöja uppdrag](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22) (Misstänkt-knappen) ersätter Peka ut. Peka ut, Frikort och Snöstorm finns inte i spelet.
+- Öppet ([#341](https://github.com/zaida-wiss/tomteland/issues/341)): om friköp och passa vidare finns kvar, och om tomtegröt finns kvar.
 
 ### Presentationsrundan
 
