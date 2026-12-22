@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-22 – Man väljer vems senaste ledtråd man vill ha (godkänt av ägaren, ärende #341)
-Gäller ledtråden som man bjuder på på Nisseauktionen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+Gäller ledtråden som man bjuder på på Nisseauktionen: man får den valda spelarens nyaste ledtråd som man inte redan har själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – Fördelen Hacker (ägaren, ärende #362)
 Du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
