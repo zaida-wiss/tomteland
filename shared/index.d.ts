@@ -75,6 +75,7 @@ export interface ElfProfile {
   /** Spelarens riktiga namn. Tas bort när spelet är slut. */
   playerName?: string
   face?: 'smile'
+  /** Egen bild. Läggs bara till på spelarens egen telefon och skickas aldrig. */
   photo?: string
   status: 'online' | 'offline' | 'left'
   coins: number
@@ -82,7 +83,7 @@ export interface ElfProfile {
 
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
-  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'photo'>[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
   lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -105,7 +106,6 @@ export interface ClientEvents {
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
-  photo: (value: string | null) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
   create: () => void

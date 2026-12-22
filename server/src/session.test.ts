@@ -262,7 +262,7 @@ function watch(tv: Socket) {
   }
 }
 
-it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och som tas bort vid slut', async () => {
+it('spelaren byter namn, och en bild som skickas till servern når varken TV eller medspelare', async () => {
   await start()
   const tv = connect(randomUUID())
   const [id] = await once(tv.emit('create'), 'room')
@@ -275,32 +275,24 @@ it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och 
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
   expect((await change(phone, 'nickname', '   ')).map(p => p.name)[0]).toMatch(/nisse$/i)
+  // Beslut 2026-12-22 (#235): bilden stannar på telefonen. Servern tar inte emot någon bild, inte ens en giltig.
   const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
-  const withPhoto = await change(phone, 'photo', photo)
-  expect(withPhoto[0].photo).toBe(photo)
-  expect(withPhoto[1]).not.toHaveProperty('photo')
-  const peers = new Promise<{ seat: number, photo?: string }[]>(resolve => {
-    other.on('peers', (list: { seat: number, photo?: string }[]) => {
-      if (list.find(p => p.seat === 1)?.photo?.endsWith('Rh==')) resolve(list)
-    })
-  })
-  await change(phone, 'photo', photo.replace('Rg==', 'Rh=='))
-  expect((await peers).find(p => p.seat === 1)?.photo).toContain('Rh==')
-  phone.emit('photo', 'https://example.com/a.jpg')
-  phone.emit('photo', 'data:image/png;base64,AA==')
-  expect((await change(phone, 'nickname', 'Pia'))[0]).toMatchObject({ name: 'Pia', photo: expect.stringContaining('Rh==') })
-  expect((await change(phone, 'photo', null))[0]).not.toHaveProperty('photo')
-  await change(phone, 'photo', photo)
+  const sent: unknown[] = []
+  for (const client of [tv, other, phone]) client.onAny((...message) => sent.push(message))
+  phone.emit('photo', photo)
+  const after = await change(phone, 'nickname', 'Pia')
+  expect(after[0]).toMatchObject({ name: 'Pia' })
+  expect(after[0]).not.toHaveProperty('photo')
+  expect(JSON.stringify(sent)).not.toContain('data:image')
   // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
   const started = once(tv, 'game')
   tv.emit('start')
   expect((await started)[0]).toMatchObject({ phase: 'intro' })
   const paused = once(tv, 'game')
   const afterPause = once(tv, 'roster')
-  phone.emit('photo', null)
   other.emit('pause')
   expect((await paused)[0]).toMatchObject({ paused: true })
-  expect((await afterPause)[0]).toMatchObject([expect.objectContaining({ photo }), expect.anything()])
+  expect((await afterPause)[0]).toMatchObject([expect.objectContaining({ name: 'Pia' }), expect.anything()])
   const ended = once(phone, 'ended')
   tv.emit('end')
   await ended

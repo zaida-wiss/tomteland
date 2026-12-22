@@ -44,7 +44,6 @@ export function roster(session: Session, online: ReadonlyMap<string, unknown>, o
       name: profile.name,
       ...(profile.playerName && { playerName: profile.playerName }),
       ...(profile.face && { face: profile.face }),
-      ...(profile.photo && { photo: profile.photo }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
       status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
     }))
@@ -57,20 +56,11 @@ export function cleanName(raw: unknown): string | undefined {
   return name || undefined
 }
 
-const maxPhoto = 100000
-
-/** Egen bild: bara en liten jpeg som data-adress, aldrig någon annan adress eller filtyp. */
-export function validPhoto(raw: unknown): raw is string {
-  return typeof raw === 'string' && raw.length <= maxPhoto &&
-    /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(raw)
-}
-
-/** Tar bort alla egna bilder (namn och nissar behålls). Anropas när spelet är slut. */
-export function withoutPhotos(profiles: Session['profiles']): Session['profiles'] {
+/** Tar bort de riktiga namnen (nissenamn och nissar behålls). Anropas när spelet är slut. */
+export function withoutPlayerNames(profiles: Session['profiles']): Session['profiles'] {
   if (!profiles) return profiles
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
-    const { photo, playerName, ...rest } = profile
-    void photo
+    const { playerName, ...rest } = profile
     void playerName
     return [member, rest]
   }))

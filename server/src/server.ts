@@ -1,4 +1,4 @@
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, validPhoto, withoutPhotos, nextOutfit } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, withoutPlayerNames, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -56,8 +56,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   function publish(room: Room) {
     room.tv?.emit('roster', roster(room.session, room.players))
-    const peers = roster(room.session, room.players).map(({ seat, id, name, face, photo }) => ({
-      seat, id, name, ...face && { face }, ...photo && { photo }
+    const peers = roster(room.session, room.players).map(({ seat, id, name, face }) => ({
+      seat, id, name, ...face && { face }
     }))
     for (const [member, client] of room.players) {
       client.emit('roster', roster(room.session, room.players, member))
@@ -101,8 +101,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
   async function commit(room: Room, game: Game, started: boolean, activity = true) {
     const session = room.session
-    // Egna bilder raderas när spelet är slut.
-    const profiles = game.phase === 'final' ? withoutPhotos(session.profiles) : session.profiles
+    // Riktiga namn raderas när spelet är slut.
+    const profiles = game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles
     const villagers = started ? roundProfiles(session) : session.villagers
     const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
@@ -226,7 +226,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
 
-    // Eget namn och egen bild ändras bara i lobbyn. Bilden lever bara i spelomgångens session.
+    // Eget namn och figur ändras bara i lobbyn. Spelarens bild kommer aldrig till servern.
     function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
       acknowledge?: (ok: boolean) => void) {
       return enqueue(async () => {
@@ -261,10 +261,6 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('outfit', () => void changeProfile(profile => ({
       id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
     })))
-    socket.on('photo', value => void changeProfile(profile => {
-      if (value === null) return profile.photo ? { photo: undefined } : undefined
-      return validPhoto(value) ? { photo: value } : undefined
-    }))
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return

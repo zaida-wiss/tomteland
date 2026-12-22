@@ -105,7 +105,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   reroll?: () => void
   remove?: (seat: number) => void
   rename?: (name: string, acknowledge?: (ok: boolean) => void) => void
-  setPhoto?: ClientEvents['photo']
+  setPhoto?: (photo: string | null) => void
   shared: boolean
   profiles: ElfProfile[]
   game: GameView
