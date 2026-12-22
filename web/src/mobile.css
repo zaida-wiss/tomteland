@@ -29,8 +29,8 @@ main:not(.tv, :has(.wyr-mobile)) {
   & .panel > h2 { font-size: 1rem }
 }
 @media (max-height: 700px) {
-  main:not(.tv):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
-  main:not(.tv):has(.own) header p { margin: 0; font-size: .875rem }
+  main:not(.tv, :has(.wyr-mobile)):has(.own) header { display: flex; justify-content: space-evenly; align-items: center }
+  main:not(.tv, :has(.wyr-mobile)):has(.own) header p { margin: 0; font-size: .875rem }
   main:not(.tv) .own .elf-portrait.full { width: 3rem }
   main:not(.tv) .own .name-field { margin: .1rem 0 }
   main:not(.tv) .own .name-field input { padding-block: .15rem }

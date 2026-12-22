@@ -189,12 +189,6 @@ video.awake {
 [data-playing=true] .game { margin-top: .75rem; gap: .55rem }
 [data-playing=true] .actions { justify-content: center }
 @media (min-width: 850px) {
-  .tv[data-playing=true] .panel {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    gap: 1.25rem;
-    align-items: center;
-  }
   .tv[data-playing=true] .elf-portrait { max-width: 7rem }
 }
 
@@ -236,26 +230,32 @@ video.awake {
 }
 .tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .1rem; margin: 0 }
 /* Diskreta val: bara symbolen, som tänds när man pekar eller tabbar dit. */
-.tv .host-bar button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #fff7dbb3 }
+.tv .host-bar button { display: grid; place-items: center; width: max(3rem, 48px); height: max(3rem, 48px); padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #fff7dbb3 }
 .tv .host-bar button:hover, .tv .host-bar button:focus-visible { background: #fff7db1f; color: #fff7db }
 .tv .host-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
 .tv .host-bar svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 @media (prefers-reduced-motion: reduce) { .frame i { animation: none } }
 
 /* Spelarna i TV:ns ram: uppe i mitten, samma plats hela spelet. */
+/* Låg TV-skärm (960×540): text och mått följer skärmen, så att allt ryms som på 1280×720 (#256). */
+html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
+/* Berättaren har en egen marginal, så att hon aldrig står framför text. */
+#root:has(.tv > .narrator):not(:has(.tv > .invite), :has(.wyr-tv)) { padding-inline: calc(clamp(8rem, 13vw, 14rem) + 1.5rem); padding-bottom: 1.5rem }
+#root:has(.player-bar) { padding-top: max(2rem, var(--spelare-botten, 0px) + .5rem) }
 .player-bar:empty { display: none }
 .player-bar {
   position: fixed; top: 1.1rem; left: 50%; transform: translateX(-50%); z-index: 4;
   display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; margin: 0; padding: 0; list-style: none;
   width: max-content; max-width: calc(100vw - 24rem);
 }
-.player-bar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; width: clamp(4.2rem, 9vw, 7rem); color: #fff7db; font-size: .95rem; text-shadow: 0 1px 3px #06192d }
+.player-bar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; min-width: clamp(4.2rem, 9vw, 7rem); color: #fff7db; font-size: .95rem; text-shadow: 0 1px 3px #06192d }
 .player-bar li.gone { opacity: .5 }
 .player-bar .mini-portrait { width: clamp(2.4rem, 8vh, 5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 2px solid #d4a64a; background: #142c50 }
 .player-bar .mini-portrait svg, .player-bar .mini-portrait img { display: block; width: 100%; height: 100% }
 .player-bar .mini-line { display: flex; align-items: center; justify-content: center; max-width: 100% }
 .player-bar .mini-line .dot { flex: none; width: .65rem; height: .65rem; margin-right: .3rem }
-.player-bar .mini-name { font: 400 1rem/1.1 var(--script); overflow-wrap: anywhere; min-width: 0 }
+/* Namnet bryts aldrig mitt i ett ord: kortet blir så brett som namnet och panelen radbryter korten (#256). */
+.player-bar .mini-name { font: 400 1rem/1.1 var(--script) }
 .player-bar .answered { position: absolute; top: 0; right: .8rem }
 .coins { display: inline-flex; align-items: center; gap: .15rem }
 .tv[data-playing=true] .roster { display: none }
@@ -272,7 +272,7 @@ video.awake {
   --sh: calc(var(--sw) * 9 / 16);
   --sx: calc((100vw - var(--sw)) / 2);
   background: url(/bakgrunder/lobby.webp) center bottom / var(--sw) var(--sh) no-repeat fixed, #0b1a38;
-  padding: calc(8vh + 5rem) 5vw 5vh;
+  padding: max(8vh + 5rem, var(--spelare-botten, 0px) + .5rem) 5vw 5vh;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
