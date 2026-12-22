@@ -342,3 +342,36 @@ it('livslängden stannar vid tio dygn även med aktivitet och återanslutning', 
   await start()
   expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
 })
+
+// #204 – följ den sparade omgången via start, serveromstart och återanslutning.
+it('låser byns profiler vid spelstart utan att publicera privata egenskaper', async () => {
+  await start()
+  const owner = randomUUID()
+  const token = randomUUID()
+  const tv = connect(owner)
+  const [id] = await once(tv.emit('create'), 'room')
+  await once(connect(token).emit('join', id), 'roster')
+  await once(connect(randomUUID()).emit('join', id), 'roster')
+  const intro = new Promise<void>(resolve => tv.on('game', game => {
+    if (game.phase === 'intro') resolve()
+  }))
+  const [players] = await once(tv.emit('start'), 'roster')
+  await intro
+  expect(JSON.stringify(players)).not.toContain('habitRow')
+  await server.io.close()
+  async function saved() {
+    const store = localStore(join(directory, 'sessions.sqlite'))
+    try {
+      return (await store.find({ _id: String(id) }, new Date(now)))?.villagers
+    } finally {
+      store.close()
+    }
+  }
+  const first = await saved()
+  expect(first).toHaveLength(30)
+  expect(players).toMatchObject(first!.slice(0, 2).map(({ id, name }) => ({ id, name })))
+  await start()
+  await once(connect(owner).emit('create'), 'roster')
+  await once(connect(token).emit('join', id), 'roster')
+  expect(await saved()).toEqual(first)
+})
