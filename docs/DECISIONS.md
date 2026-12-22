@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Sett och saknas blir ärenden (godkänt av ägaren, ärende #282)
+Varje punkt får ett ärende eller stryks med skäl. Det som kräver ägarens beslut blir ett grillärende som blockerar berörda byggen. Agenten hjälper ägaren att prioritera. Se [ärendehanteringen](agents/issue-tracker.md#sett-och-saknas).
+
 ## 2026-12-22 – Man väljer vems senaste ledtråd man vill ha (godkänt av ägaren, ärende #341)
 Gäller ledtråden som man bjuder på på Nisseauktionen: man får den valda spelarens nyaste ledtråd som man inte redan har själv. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
