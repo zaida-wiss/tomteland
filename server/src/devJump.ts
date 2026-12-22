@@ -1,5 +1,5 @@
 // Utvecklingsläget: flytta spelet direkt till ett ställe (#245). Aldrig påslaget i drift.
-import { newGame, play, GUESS_FEE, type Command, type Game } from './engine.js'
+import { newGame, play, type Command, type Game } from './engine.js'
 
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'guess', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
@@ -37,11 +37,11 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     return game
   }
   if (place === 'guess') {
-    while (game.phase !== 'round-4') nextRound()
+    while (game.phase !== 'round-7') nextRound()
     skip()
     prepare()
     skip()
-    return { ...game, coins: Object.fromEntries(players.map(player => [player, Math.max(GUESS_FEE, game.coins?.[player] ?? 0)])) }
+    return game
   }
   while (game.phase !== 'final') nextRound()
   return game

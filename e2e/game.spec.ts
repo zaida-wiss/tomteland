@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 
-test('två mobiler spelar från introduktion till runda 1, pausar och startar igen', async ({ browser, page: tv }) => {
+test('två mobiler spelar från introduktion till minispel 2, pausar och startar igen', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const link = tv.getByRole('link', { name: 'Gå med' })
@@ -17,7 +17,7 @@ test('två mobiler spelar från introduktion till runda 1, pausar och startar ig
 
   await expect(phones[0].getByRole('button', { name: 'Klar' })).toHaveCount(0)
   await skipIntro(tv)
-  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 1')
+  for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Runda 2')
 
   await phones[0].getByRole('button', { name: 'Pausa' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('status')).toContainText('Pausat')
@@ -31,6 +31,6 @@ test('två mobiler spelar från introduktion till runda 1, pausar och startar ig
   await expect(phones[1].getByRole('status')).toContainText('Du har lämnat spelet')
   await phones[0].getByRole('button', { name: 'Klar' }).click()
   await phones[0].getByRole('button', { name: 'Nästa' }).click()
-  await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
+  await expect(tv.getByTestId('phase')).toHaveText('Runda 3')
   for (const phone of phones) await phone.close()
 })

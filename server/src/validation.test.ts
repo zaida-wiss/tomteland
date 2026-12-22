@@ -60,19 +60,19 @@ it('underkänner motsägelse, saknad referens och oåtkomlig ledtråd med regel,
   const { mystery, choices } = valid()
   const wrong = choices.item.find(item => item !== mystery.solution.item)!
   expect(validateMystery(change(mystery, 'föremålsfynd', { value: wrong }), choices))
-    .toMatchObject({ ok: false, rule: 'contradiction', block: 'föremålsfynd', round: 2 })
+    .toMatchObject({ ok: false, rule: 'contradiction', block: 'föremålsfynd', round: 3 })
   expect(validateMystery(change(mystery, 'spår', { value: 'finns inte' }), choices))
-    .toMatchObject({ ok: false, rule: 'reference', block: 'spår', round: 3 })
-  expect(validateMystery(change(mystery, 'avsikt', { round: 6 as 5 }), choices))
+    .toMatchObject({ ok: false, rule: 'reference', block: 'spår', round: 5 })
+  expect(validateMystery(change(mystery, 'avsikt', { round: 11 as 10 }), choices))
     .toMatchObject({ ok: false, rule: 'reference', block: 'avsikt' })
   const unreachable = mystery.clues.filter(clue => clue.id !== 'vittne')
   expect(validateMystery(withClues(mystery, unreachable), choices))
-    .toMatchObject({ ok: false, rule: 'missing-shared-fact', round: 5 })
+    .toMatchObject({ ok: false, rule: 'missing-shared-fact', round: 10 })
 })
 
 it('underkänner för tidig entydighet men låter rykten vilseleda utan att ändra något', () => {
   const { mystery, choices } = valid()
-  const early = change(mystery, 'vittne', { round: 4 })
+  const early = change(mystery, 'vittne', { round: 9 })
   expect(validateMystery(early, choices)).toMatchObject({ ok: false, rule: 'early-solution' })
   const wrong = choices.place.find(place => place !== mystery.solution.place)!
   expect(validateMystery(change(mystery, 'mummel', { value: wrong }), choices)).toEqual({ ok: true })
@@ -84,7 +84,7 @@ it('håller diagnostiken fri från lösningens värden', () => {
   const { mystery, choices } = valid()
   const failures = [
     validateMystery(change(mystery, 'föremålsfynd', { value: 'fel' }), choices),
-    validateMystery(change(mystery, 'vittne', { round: 4 }), choices),
+    validateMystery(change(mystery, 'vittne', { round: 9 }), choices),
     validateMystery({ ...mystery, solution: { ...mystery.solution, place: 'utanför' } }, choices),
     validateMystery(withClues(mystery, mystery.clues.filter(clue => clue.id !== 'vittne')), choices)
   ]

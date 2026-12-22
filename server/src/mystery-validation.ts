@@ -16,13 +16,13 @@ export function validateMystery(mystery: Mystery, choices: Choices, context?: Co
   const pooled = new Set(shared)
   for (const clue of mystery.clues) {
     const { field, value, round, id: block } = clue
-    if (!fields.includes(field) || !choices[field].includes(value) || !Number.isInteger(round) || round < 1 || round > 5) {
+    if (!fields.includes(field) || !choices[field].includes(value) || !Number.isInteger(round) || round < 1 || round > 10) {
       return { ok: false, rule: 'reference', block, round }
     }
     if (clue.kind !== 'fact') continue
     if (mystery.solution[field] !== value) return { ok: false, rule: 'contradiction', block, round }
     if (clue.audience === 'shared') shared.add(field)
-    if (round < 5) pooled.add(field)
+    if (round < 10) pooled.add(field)
   }
   // A personality hint is only allowed when at least two players share it.
   if (context?.hints.includes(mystery.side) &&
@@ -31,8 +31,8 @@ export function validateMystery(mystery: Mystery, choices: Choices, context?: Co
   }
   const unfair = unfairlyShared(mystery)
   if (unfair) return unfair
-  if (pooled.size === fields.length) return { ok: false, rule: 'early-solution', round: 4 }
-  if (shared.size < fields.length) return { ok: false, rule: 'missing-shared-fact', round: 5 }
+  if (pooled.size === fields.length) return { ok: false, rule: 'early-solution', round: 9 }
+  if (shared.size < fields.length) return { ok: false, rule: 'missing-shared-fact', round: 10 }
   return { ok: true }
 }
 

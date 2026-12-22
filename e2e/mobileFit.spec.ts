@@ -50,7 +50,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await expect(actor.getByTestId('phase')).toHaveText('Introduktion')
   await expectMobileFit(actor)
   await skipIntro(tv)
-  await expect(actor.getByTestId('phase')).toHaveText('Runda 1')
+  await expect(actor.getByTestId('phase')).toHaveText('Runda 2')
   await expectMobileFit(actor)
   const book = actor.getByRole('button', { name: /Spelbok/ })
   await book.click()
@@ -103,14 +103,14 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   const phone = phones[0]
   // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
   const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
-  for (let round = 1; round <= 5; round++) {
+  for (let round = 2; round <= 10; round++) {
     await expect(phone.getByTestId('phase')).toHaveText('Runda ' + round)
     await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
-    if (round === 4) {
+    if (round === 7) {
       const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
       await guess.click()
       const portrait = tv.locator('.player-bar [data-nisse]').first()

@@ -36,7 +36,7 @@ it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en
   const game = firstRound(online)
   const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
   expect(play(game, { ...award, player: 'c' }, context)).toBeUndefined()
-  expect(play(game, { ...award, phase: 'round-2' }, context)).toBeUndefined()
+  expect(play(game, { ...award, phase: 'round-3' }, context)).toBeUndefined()
   for (const winner of [1, 0, 4, 2.5]) expect(play(game, { ...award, winner }, context)).toBeUndefined()
   const picked = play(game, award, context)!
   expect(view(picked).minigame).toMatchObject({ finished: false, pick: 2 })
@@ -196,13 +196,13 @@ it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', ()
   expect(view(game).minigame).not.toHaveProperty('seat')
 })
 
-it('roterar uppdrag och roller i fem rundor med olika uppdrag per jargong', () => {
+it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen är slut', () => {
   const online = ['a', 'b', 'c']
   const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
     const context = { now: 1000, online }
     let game = play(newGame(), { type: 'start', players: online, tone })!
-    for (let turn = 0; turn < 5; turn++) {
+    for (let turn = 0; turn < 9; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
