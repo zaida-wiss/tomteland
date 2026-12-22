@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-22 – Anonyma samtal (godkänt av ägaren)
-Telefonen ringer och vibrerar tills man svarar, skärmen visar bara ”Anonym Nisse”, och nissen presenterar sig före sitt ärende. Stegen står i [mobilspecen](specs/MOBIL_SPEC.md).
+Telefonen ringer och vibrerar tills man svarar, skärmen ser ut som ett samtal på en iPhone med ”Anonym Nisse ringer”, en röd tomteluva som bild och en röd lur som inte fungerar, och nissen presenterar sig före sitt ärende. Stegen står i [mobilspecen](specs/MOBIL_SPEC.md).
 
 ## 2026-12-22 – Tom skärm och diskreta symboler (godkänt av ägaren)
 Den som vill få en text uppläst trycker på en liten diskret ljudsymbol. Undantag: vid samtal i spelet ringer telefonen som på riktigt och någon är i luren.

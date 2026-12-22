@@ -12,7 +12,7 @@ Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till f
 
 ### Anonyma samtal (beslut 2026-12-22)
 
-1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. På skärmen står bara ”Anonym Nisse”.
+1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
 2. Spelaren sätter luren mot örat.
 3. Nissen presenterar sig med namn och roll i tomtebyn.
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
