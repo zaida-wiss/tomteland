@@ -36,23 +36,21 @@ async function expectWholeElf(phone: Page, piece: Locator) {
   expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
 
-// En lång svarstext på en liten telefon når upp under nissen. Texten ska då ligga överst och gå att läsa.
+// Texten ska ligga över nissen om de möts. Texten tvingas över hela rutan, så att mötet alltid sker, oavsett teckensnitt.
 async function expectTextAboveElf(phone: Page, piece: Locator) {
   const size = phone.viewportSize()!
   await phone.setViewportSize({ width: 320, height: 568 })
   const covered = await piece.evaluate(button => {
     const elf = button.getBoundingClientRect()
-    const cells = [...button.closest('.wyr-board')!.querySelectorAll('[data-option]')]
-    const cell = cells.find(node => {
-      const box = node.getBoundingClientRect()
-      return box.left <= elf.left + 1 && box.right > elf.left + 1 && Math.abs(box.top - elf.top) < 8
-    })!
-    const text = cell.lastElementChild!
-    const own = text.textContent
-    text.textContent = 'Väljer den som låter konstigast när du skakar på alla tre klapparna en gång till'
-    const top = text.getBoundingClientRect().top
-    const result = { overlap: elf.bottom - top, onTop: document.elementFromPoint(elf.left + elf.width / 2, top + 3) === text }
-    text.textContent = own
+    const cell = button.closest('.wyr-board')!.querySelector('[data-option]')!
+    const text = cell.lastElementChild as HTMLElement
+    const own = text.getAttribute('style')
+    text.style.position = 'absolute'
+    text.style.inset = '0'
+    const box = text.getBoundingClientRect()
+    const hit = document.elementFromPoint(elf.left + elf.width / 2, elf.top + elf.height / 2)
+    const result = { overlap: elf.bottom - box.top, onTop: !!hit && text.contains(hit) }
+    text.setAttribute('style', own ?? '')
     return result
   })
   expect(covered.overlap).toBeGreaterThan(3)
