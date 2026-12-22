@@ -22,10 +22,20 @@ const icons = {
 }
 const Icon = ({ name }: { name: keyof typeof icons }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
 
+export function SoundButton() {
+  const [sound, setSound] = useState(!isMuted())
+  const label = sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'
+  return (
+    <button aria-pressed={sound} aria-label={label} title={label}
+      onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
+      <Icon name={sound ? 'sound' : 'muted'} />
+    </button>
+  )
+}
+
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
 export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0]) => void, end: () => void }) {
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
-  const [sound, setSound] = useState(!isMuted())
   // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
   useEffect(() => {
     const unlock = () => enableBell()
@@ -35,11 +45,7 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
   }, [])
   return (
     <div className="host-bar" role="group" aria-label="TV:ns val">
-      <button aria-pressed={sound} aria-label={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        title={sound ? 'Ljud på. Tryck för att stänga av' : 'Ljud av. Tryck för att slå på'}
-        onClick={() => { setMuted(sound); setSound(!sound); enableBell() }}>
-        <Icon name={sound ? 'sound' : 'muted'} />
-      </button>
+      <SoundButton />
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet"><Icon name="play" /></button>
         : <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}
