@@ -29,4 +29,5 @@
 - Tavlan: tydlig block-märkning – [#277](https://github.com/zaida-wiss/tomteland/issues/277)
 - Tagg för test på riktig enhet – [#278](https://github.com/zaida-wiss/tomteland/issues/278)
 - Arbetsflöde från AI Hero, och lära sig mer om AI – [#279](https://github.com/zaida-wiss/tomteland/issues/279)
+- Fallerad CI rättas av sessionen som äger PR:en – [#296](https://github.com/zaida-wiss/tomteland/issues/296)
 - Tavlan: korten flyttas automatiskt – [#280](https://github.com/zaida-wiss/tomteland/issues/280)

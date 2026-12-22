@@ -19,6 +19,13 @@ Måste något provas på en riktig enhet får ärendet etiketten `testa på enhe
 ## Buggar och saker att fixa
 Ett känt fel eller något som ska rättas är inte `fail`. Det ligger i `backlog` (`status: backlog`) och märks med etiketten `bug`. Först när en PR för rättningen har fallerande CI hamnar ärendet i `fail`, och när CI är grön går det tillbaka till `PR`. Buggar utan fallerande CI blockerar inte kolumnen `fail`.
 
+## När CI fallerar
+1. Bara sessionen som äger PR:en rättar den, och innan den tar något nytt.
+2. Läs felloggen först och rätta orsaken. Testet försvagas eller hoppas aldrig över.
+3. Efter två misslyckade försök flyttas ärendet till `blockers`, med en kort förklaring till ägaren.
+
+Kolumnen fail ska stämma med verkligheten. Ligger ett kort där utan att dess PR har fallerande CI, kör `node scripts/tavla.mjs`.
+
 ## Automatiska etiketter i repot
 `.github/workflows/status-labels.yml` håller statusetiketten i takt med verkligheten (ett ärende får en statusetikett åt gången):
 - Nytt eller återöppnat ärende → `status: backlog`.
