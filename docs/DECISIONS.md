@@ -140,6 +140,9 @@ Alla AI-modeller gör samma steg. De står i [AGENTS.md](../AGENTS.md#radera-gre
 ## 2026-12-22 – `ready-for-agent` för ärenden som AI kan beta av själv (godkänt av ägaren, ärende #307)
 Kriterier och arbetsgång står i [ärendehanteringen](agents/issue-tracker.md#ready-for-agent).
 
+## 2026-12-22 – Ingen löste mysteriet i finalen: spelet fortsätter (godkänt av ägaren, ärende #312)
+Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen). Ersätter ”ingen korrekt lösning innebär ingen vinnare”.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
