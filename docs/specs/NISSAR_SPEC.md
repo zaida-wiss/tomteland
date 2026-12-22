@@ -69,3 +69,7 @@ En spelad nisse får bara ringa andra spelare. När spelet väljer mottagare ska
 Spelet låter både spelade och ospelade nissar ringa spelarnas mobiler och lämna information. Samtalet sker i rollfigurens namn utan att spelaren som gestaltar nissen behöver medverka. Mottagaren kan få uppgifter som väcker misstankar om den som ringer. Den spelare som gestaltar nissen får ingen automatisk förhandsinformation om samtalet, misstankarna eller sin eventuella skuld. Spelaren kan själv upptäcka detta genom ledtrådarna precis som alla andra.
 
 En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer spelets regler för privata besked, signaler och ”Jag är redo”.
+
+## Byta figur i lobbyn
+
+Spelaren slumpar sin nissefigur med en tärning på mobilen. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.

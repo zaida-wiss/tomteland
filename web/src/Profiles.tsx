@@ -47,7 +47,8 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto }: {
+export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto, reroll }: {
+  reroll?: () => void
   remove?: (seat: number) => void
   rename?: (name: string, acknowledge?: (ok: boolean) => void) => void
   setPhoto?: ClientEvents['photo']
@@ -77,6 +78,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
       <Profile elf={mine} view={lobby ? 'full' : 'face'} />
       {lobby && (
         <>
+          <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>
           <NameField name={mine.name} rename={rename} />
           <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} />
           {!mine.photo && (
