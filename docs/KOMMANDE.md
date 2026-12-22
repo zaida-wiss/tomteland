@@ -40,3 +40,4 @@
 - TV: bakgrunden i full bredd och ett spelbräde över himlen – [#378](https://github.com/zaida-wiss/tomteland/issues/378)
 - Mobil: egen nisse minst halva skärmens höjd – [#379](https://github.com/zaida-wiss/tomteland/issues/379)
 - Would you rather på mobil: en nisse i taget, som hel figur – [#380](https://github.com/zaida-wiss/tomteland/issues/380)
+- Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
