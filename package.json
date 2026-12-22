@@ -10,7 +10,7 @@
   "scripts": {
     "build": "npm run check && tsc -p server && vite build web",
     "check": "tsc --noEmit -p web && tsc --noEmit -p server && tsc --noEmit -p e2e",
-    "test": "vitest run server/src web/src",
+    "test": "vitest run server/src web/src scripts",
     "e2e": "playwright test",
     "start": "node server/dist/index.js",
     "dev": "vite web",

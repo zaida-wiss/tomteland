@@ -2,6 +2,13 @@
 
 Följ [arbetssättet](../../AGENTS.md) och använd exakt en [statusetikett](../PROJECT_BOARD.md) per öppet ärende. Kontrollera dubbletter innan du skapar ett ärende. Externa PR:er är inte funktionsönskemål.
 
+## När ärendet skapas och ändras
+
+- Varje ärende har ett överordnat ärende (GitHub sub-issue). Koppla nya till det som passar, och skapa det först om det saknas: `gh api repos/zaida-wiss/tomteland/issues/<överordnat>/sub_issues -F sub_issue_id=<underärendets id>`.
+- Ett fel får etiketten `bug`.
+- Måste något provas på en riktig enhet får ärendet etiketten `testa på enhet`.
+- Lägg det på sin plats i kolumnen enligt [prioordningen](../PROJECT_BOARD.md).
+
 ## Ta och släpp
 
 1. Läs etiketter och kommentarer. Avstå vid `upptagen` eller en kommentar som börjar med `🔒 Upptaget`.
