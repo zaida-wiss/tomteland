@@ -17,14 +17,13 @@ Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan se
 - Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
 - Säg till ägaren vad som sparades och var.
 
-## Under en grillning
+## Lösa trådar
 
-Ägaren får ofta nya idéer mitt i frågorna. Avbryt inte grillningen för dem:
+Ägaren får ofta nya idéer mitt i något annat. Gäller grillning och alla andra samtal:
 
-1. Samla allt som inte svarar på frågan i [idéparkeringen](docs/IDEPARKERING.md), gärna grupperat efter ämne. Börja inte bygga det.
-2. Läs igenom det samlade innan nästa fråga. Ändrar något frågan, säg det kort.
-3. Ställ sedan frågan igen.
-4. Efter grillningen blir varje idé ett ärende, se ovan, och tas bort ur parkeringen.
+1. Samla i [lösa trådar](docs/LOSA_TRADAR.md) det som inte hör till den pågående frågan, och det som påbörjats men avbrutits. Börja inte bygga det.
+2. Under en grillning: läs igenom det samlade innan nästa fråga, säg kort om något ändrar frågan och ställ den igen.
+3. När ägaren vill: bena ut trådarna, en i taget. Varje tråd blir ett ärende (se ovan), ett beslut eller stryks.
 
 ## Lovable-filerna
 
