@@ -16,6 +16,9 @@ Bilderna är gjorda i Leonardo.ai (fria nivån) i samma stil: filmiskt målad, r
 
 Kopplingen fas till miljö ligger i `web/src/scenes.ts` och är en platshållare tills mysteriets platser är definierade. Torget och Pepparkaksbageriet finns inte som bilder än.
 
+## Förlagor i Lovable-repot
+Miljöer som auktionssalen och biblioteket ska utgå från hur de ser ut i ägarens Lovable-repo ([beslut](../DECISIONS.md), 2026-12-21, förtydligat 2026-12-22). Repot har i dag bakgrunder för byn, verkstaden och biblioteket, men ingen för auktionssalen.
+
 ## Val av bild
 Varje miljö gavs 4 varianter. Den med den mörkaste och lugnaste mitten valdes så att text och knappar blir läsbara. En mörk toning läggs dessutom över bilden i CSS.
 
