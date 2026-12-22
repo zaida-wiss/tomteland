@@ -289,7 +289,7 @@ video.awake {
   & .roster h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   /* Kö i den ordning de kom: fötterna på samma linje, namnet 10 px under och de främsta störst. */
   & .elves { justify-content: flex-start; align-items: flex-end; gap: .2rem }
-  & .elf { display: flex; flex-direction: column; justify-content: flex-end; flex: 0 1 7.5rem; min-width: 6.5rem; animation: walk-in 1.8s ease-out both }
+  & .elf { display: flex; flex-direction: column; justify-content: flex-end; flex: 0 0 auto; min-width: 7.5rem; animation: walk-in 1.8s ease-out both }
   & .elf.in-portal { position: absolute; left: 0; bottom: 0; opacity: 0; pointer-events: none }
   & .elves { position: relative; flex-wrap: nowrap }
   & .queue-big { --figure: calc(var(--sh) * .27) }
@@ -300,6 +300,8 @@ video.awake {
   & .elf-info { justify-content: flex-start; position: relative; gap: 0; height: 3.2rem; margin-top: 10px; text-shadow: 0 2px 4px #06192d, 0 0 8px #06192d }
   & .elf-info:has(.nisse-line) strong { font-size: 1.25rem }
   & .elf-info strong { font-size: .8rem; line-height: 1.15 }
+  /* Nissenamnet bryts aldrig: köplatsen blir så bred som namnet (#305). */
+  & .elf-info .nisse-name { white-space: nowrap }
   & .elf-info .dot { width: .5rem; height: .5rem; margin-right: .25rem }
   & .elf-info .remove { position: absolute; top: 0; right: 0 }
   /* Klungan: bara ansikten, små och i flera rader med de främsta nederst. */

@@ -51,6 +51,9 @@ De anonyma samtalen får ringa hos enskilda spelare. Varje spelare får lika må
 ## 2026-12-22 – Fem minuter för anteckningar och samtal (godkänt av ägaren)
 På varje plats finns 5 minuter enbart för att uppdatera sina anteckningar och för att ta emot eller ringa samtal. Se [mobilspecen](specs/MOBIL_SPEC.md) och [#314](https://github.com/zaida-wiss/tomteland/issues/314).
 
+## 2026-12-22 – Nissenamn på en rad i lobbyns kö (godkänt av ägaren, [#305](https://github.com/zaida-wiss/tomteland/issues/305))
+Långa nissenamn radbryts inte under nissarna i TV-lobbyn; köplatsen blir så bred som namnet. Texten görs inte mindre. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-22 – Tio motiv i grundpaketet (godkänt av ägaren)
 Hade bråttom; Bus som gick fel; Ville få en kompis; Ville ha samma sak; Ville hjälpa till; Var nyfiken; Ville överraska; Blev rädd; Blev arg; Förstod fel. Det finns ingen större bank. Ersätter sex motiv, ”Ville bara busa” och ”Var avundsjuk”. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md) och [#222](https://github.com/zaida-wiss/tomteland/issues/222).
 
