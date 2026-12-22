@@ -20,6 +20,7 @@
 - TV-lobbyn: nissarna går ut och ställer sig på marken framför alven – [#207](https://github.com/zaida-wiss/tomteland/issues/207)
 - Webben bygger inte på macOS – [#265](https://github.com/zaida-wiss/tomteland/issues/265)
 - Ägarens krav ska inte glömmas – [#267](https://github.com/zaida-wiss/tomteland/issues/267)
+- Varje session håller sig till sina ärenden – [#294](https://github.com/zaida-wiss/tomteland/issues/294)
 - Påhittade anteckningar i utvecklingsvyns detektivbok – [#268](https://github.com/zaida-wiss/tomteland/issues/268)
 - Förslag på 30 sysslor eller byroller under nissenamnet – [#269](https://github.com/zaida-wiss/tomteland/issues/269)
 - Bättre väg från lösa trådar till ärenden – [#273](https://github.com/zaida-wiss/tomteland/issues/273)
