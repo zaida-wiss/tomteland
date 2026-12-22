@@ -41,3 +41,4 @@
 - Mobil: egen nisse minst halva skärmens höjd – [#379](https://github.com/zaida-wiss/tomteland/issues/379)
 - Would you rather på mobil: en nisse i taget, som hel figur – [#380](https://github.com/zaida-wiss/tomteland/issues/380)
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
+- Avslutas spelet ska bekräftelserutan säga vad som raderas – [#391](https://github.com/zaida-wiss/tomteland/issues/391)
