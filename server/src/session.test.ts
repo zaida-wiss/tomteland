@@ -291,9 +291,16 @@ it('spelaren byter namn och lägger in egen bild som TV och medspelare ser, och 
   expect((await change(phone, 'nickname', 'Pia'))[0]).toMatchObject({ name: 'Pia', photo: expect.stringContaining('Rh==') })
   expect((await change(phone, 'photo', null))[0]).not.toHaveProperty('photo')
   await change(phone, 'photo', photo)
-  await change(tv, 'start')
+  // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
+  const started = once(tv, 'game')
+  tv.emit('start')
+  expect((await started)[0]).toMatchObject({ phase: 'intro' })
+  const paused = once(tv, 'game')
+  const afterPause = once(tv, 'roster')
   phone.emit('photo', null)
-  expect((await change(other, 'pause'))[0].photo).toBe(photo)
+  other.emit('pause')
+  expect((await paused)[0]).toMatchObject({ paused: true })
+  expect((await afterPause)[0]).toMatchObject([expect.objectContaining({ photo }), expect.anything()])
   const ended = once(phone, 'ended')
   tv.emit('end')
   await ended
