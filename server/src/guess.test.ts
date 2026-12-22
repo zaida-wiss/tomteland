@@ -131,3 +131,24 @@ describe('vinnaren i vyn', () => {
     }
   })
 })
+
+// #222 – spelarens alternativ ska ligga kvar när sessionen laddas om.
+it('visar tio platser med exakt ett rätt svar och bevarar alternativen', () => {
+  const game = reach('round-4')
+  const options = view(game, 'a').guess!.options
+  expect(new Set(options.place).size).toBe(10)
+  expect(options.place.filter(place => place === game.mystery!.solution.place)).toHaveLength(1)
+  expect(view(JSON.parse(JSON.stringify(game)), 'a').guess!.options).toEqual(options)
+})
+
+it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => {
+  const game = reach('round-4')
+  const saved = structuredClone(game)
+  const motives = ['bus', 'misstag']
+  saved.mystery!.plan[3].motives = motives
+  expect(view(saved, 'a').guess!.options.motive).toEqual(motives)
+  for (const pack of sampleCatalogue.packs.filter(p => p.tone === 'family')) {
+    expect(pack.motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
+      'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+  }
+})

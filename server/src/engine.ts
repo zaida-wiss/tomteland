@@ -256,7 +256,7 @@ function guessView(game: Game, player: string) {
   // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
   const options = {
     culprit: game.players.map((_, index) => index + 1),
-    item: pack.items, place: pack.places, motive: pack.motives
+    item: pack.items, place: pack.places, motive: game.mystery!.plan[3].motives
   }
   return { cost: GUESS_FEE, attemptsLeft, options, canGuess: attemptsLeft > 0 && (game.coins?.[player] ?? 0) >= GUESS_FEE }
 }
