@@ -15,3 +15,4 @@
 - Utvecklingsläge: hoppa till spel och scenario – [#245](https://github.com/zaida-wiss/tomteland/issues/245)
 - Bläddra bland nissenamn och nissefigurer – [#246](https://github.com/zaida-wiss/tomteland/issues/246)
 - Mobilens första vy: ansikte, foto och minimalistiska knappar – [#247](https://github.com/zaida-wiss/tomteland/issues/247)
+- Mobil- och TV-vy som Lovable-bilderna (inte deras nissar) – [#200](https://github.com/zaida-wiss/tomteland/issues/200)

@@ -8,3 +8,5 @@ Det kreativa flödet: idéer och påbörjade samtal som inte är utredda. Inget 
 - Förslag: skriv ägarens krav som tester, så att de inte kan glömmas.
 - Förslag: en kort fil med ägarens fasta krav som alla AI-modeller läser först.
 - Förslag: varje uppgift avslutas med vad som begärdes, vad som gjordes och vad som saknas.
+- Påbörjat: webbens bygge och typkontroll går inte igenom på macOS, eftersom vissa filnamn i `web/src` bara skiljer på versaler. Förslag: byt namn.
+- Förslag: påhittade anteckningar i utvecklingsvyns detektivbok, så att den inte är tom.
