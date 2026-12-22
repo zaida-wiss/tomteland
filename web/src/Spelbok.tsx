@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { spelbok } from './spelbokslager'
+import { exempelbok } from './exempelbok'
 import { misstankar, sortera, GRADER, type Grad } from './misstankar'
 import { ElfPortrait } from './ElfPortrait'
 import './spelbok.css'
@@ -12,7 +13,11 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   const bedomning = misstankar(localStorage, rum)
   const [open, setOpen] = useState(false)
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar'>('anteckningar')
-  const [text, setText] = useState(() => bok.las())
+  const [text, setText] = useState(() => {
+    // Vite ersätter DEV med false i alla byggen, så exemplet följer aldrig med ut.
+    if (import.meta.env.DEV) exempelbok(bok, window.parent !== window)
+    return bok.las()
+  })
   const [niva, setNiva] = useState(() => bedomning.las(names.length))
   const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, grad); setNiva(bedomning.las(names.length)) }
   return (
