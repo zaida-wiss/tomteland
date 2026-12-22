@@ -240,6 +240,9 @@ Bekräftar regeln i [speldetaljer](specs/SPELDETALJER_SPEC.md): 0–5 med start 
 ## 2026-12-22 – Hela spelet är barnvänligt (godkänt av ägaren, ärende #344)
 Spelet startar alltid med den barnvänliga tonen. Ersätter beslutet 2026-12-19 om traditionell ton. Står i [spelreglerna](../GAME_SPEC.md).
 
+## 2026-12-22 – Berättarens text på TV och mobil (godkänt av ägaren, ärende #346)
+Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått ifrån inte missar något. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
