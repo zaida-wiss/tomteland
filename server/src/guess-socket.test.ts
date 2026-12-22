@@ -42,7 +42,7 @@ function once(socket: Socket, event: string) {
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 // Ett rum med TV och tre mobiler, sparat mitt i runda 4 med 50 tomtepengar var.
-async function roundFour() {
+async function roundFour(phase: Game['phase'] = 'round-4') {
   await start()
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID(), randomUUID()]
@@ -54,7 +54,7 @@ async function roundFour() {
   if (!session) throw new Error('Sessionen saknas')
   const players = Object.keys(session.members)
   let game: Game = play(newGame(), { type: 'start', players })!
-  while (game.phase !== 'round-4') {
+  while (game.phase !== phase) {
     game = players.reduce((g, player) => play(g, { type: 'done', player } as Command)!, game)
     game = play(game, { type: 'next', player: players[0] })!
   }
@@ -131,4 +131,36 @@ it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdaterin
     // Ingen tidigare uppdatering har röjt vinnaren.
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
+})
+
+it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når någon klient', async () => {
+  const { tv, phones, game, players } = await roundFour('final')
+  const seen = [tv, ...phones].map(collect)
+  const { solution } = game.mystery!
+  const right = { seat: players.indexOf(solution.culprit) + 1, item: solution.item, place: solution.place, motive: solution.motive }
+  phones[0].emit('seal', [right])
+  phones[0].emit('seal', [right])
+  await pause(300)
+  expect(seen[0].games.at(-1)?.final).toEqual({ closed: false, sealed: [1], waiting: [2, 3] })
+  phones[1].emit('seal', [])
+  phones[2].emit('seal', [{ ...right, item: 'fel' }])
+  await pause(300)
+  for (const { games, rejections } of seen) {
+    expect(rejections).toEqual([])
+    expect(games.at(-1)?.final).toMatchObject({ closed: true, waiting: [] })
+    expect(games.at(-1)?.winner).toBeUndefined()
+  }
+})
+
+it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
+  const { tv, phones } = await roundFour('final')
+  const phone = collect(phones[0])
+  const screen = collect(tv)
+  const answer = { seat: 1, item: 'x', place: 'x', motive: 'x' }
+  for (const bad of ['x', [null], [{ ...answer, seat: 9 }], [{ ...answer, item: 4 }], [answer, answer, answer]]) phones[0].emit('seal', bad)
+  tv.emit('seal', [answer])
+  await pause(300)
+  expect(phone.rejections.length).toBeGreaterThanOrEqual(4)
+  expect(screen.rejections).toHaveLength(1)
+  expect(phone.games.at(-1)?.final?.sealed ?? []).toEqual([])
 })

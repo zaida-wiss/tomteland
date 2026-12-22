@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Frånkopplad i finalen väntas in (godkänt av ägaren, ärende #125)
+En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen är tillbaka eller TV:n trycker hoppa över. Undantag från att frånkopplade aldrig stoppar de andra. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md).
+
 ## 2026-12-22 – Målbild för startsidan (godkänt av ägaren, ärende #354)
 [Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder).
 

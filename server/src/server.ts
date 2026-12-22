@@ -5,7 +5,7 @@ import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
-import { connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
 function gameCode() {
@@ -278,7 +278,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'wyr' || order?.type === 'wyrnext') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext') return publish(room)
           return reject()
         }
       })
@@ -319,6 +319,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room?.players.get(memberKey) !== socket || !Number.isInteger(seat) || seat < 1 || seat > players.length
         || [item, place, motive].some(value => typeof value !== 'string')) return
       return { type: 'guess', player: memberKey, culprit: players[seat - 1], item, place, motive }
+    }))
+    socket.on('seal', guesses => command(() => {
+      const players = room?.session.game?.players ?? []
+      if (room?.players.get(memberKey) !== socket || !Array.isArray(guesses) || guesses.length > ATTEMPTS
+        || !guesses.every(g => g && Number.isInteger(g.seat) && g.seat >= 1 && g.seat <= players.length
+          && [g.item, g.place, g.motive].every(value => typeof value === 'string'))) return
+      return { type: 'seal', player: memberKey,
+        guesses: guesses.map(({ seat, item, place, motive }) => ({ culprit: players[seat - 1], item, place, motive })) }
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
