@@ -15,3 +15,6 @@
 - Utvecklingsläge: hoppa till spel och scenario – [#245](https://github.com/zaida-wiss/tomteland/issues/245)
 - Bläddra bland nissenamn och nissefigurer – [#246](https://github.com/zaida-wiss/tomteland/issues/246)
 - Mobil- och TV-vy som Lovable-bilderna (inte deras nissar) – [#200](https://github.com/zaida-wiss/tomteland/issues/200), med fotovyn efter QR-skanningen – [#247](https://github.com/zaida-wiss/tomteland/issues/247)
+- Mobilens lobby: tärningarna i en kolumn längst till höger – [#254](https://github.com/zaida-wiss/tomteland/issues/254)
+- Egen bild: lättare att flytta, och ta foto i mobilläget på dator – [#255](https://github.com/zaida-wiss/tomteland/issues/255)
+- Flexbox-genomgång: inget kapas, allt får sitt utrymme – [#256](https://github.com/zaida-wiss/tomteland/issues/256)
