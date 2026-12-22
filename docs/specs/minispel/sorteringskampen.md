@@ -11,11 +11,11 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 - Detta ersätter tidigare koncept om sortering av en blandad hög.
 
 ## Tävlingsflöde
-Alla samtidigt är standard. Före start kan spelledaren välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
+Alla samtidigt är standard. Före start kan spelansvarig välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
 60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt. Ej slutfört uppdrag ger 0 tomtepengar. Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget är hanteringen av potten ännu inte beslutad. Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
 
 ## Avbrott och omstart i lagspel
-Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelledaren startpositionen; deltagaren placeras inte automatiskt sist.
+Vid avbrott i lagspel avgör spelansvarig om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelansvarig startpositionen; deltagaren placeras inte automatiskt sist.
 Detta gäller när ett minispel har lagläge; innebär inte att Sorteringskampen får ett nytt lagläge.
 
 ## TV och mobil
@@ -27,8 +27,8 @@ Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på
 - Materiallistan räknas ut efter samtidiga deltagare.
 - TV-instruktionerna anger två samtidiga bollar, en per hand, förbud mot överlämning mellan händerna, tillåtna korsade armar och undantag för sista ensamma bollen.
 - Gemensam start, individuella stopp, obehöriga stopp avvisas, live-sorterade resultat och ändrad väntande turordning utan påverkan på tider.
-- Testa individuellt spelledarstopp, ogiltigförklaring, återgång till startkö, ändrad startposition och omstart från noll utan påverkan på andra deltagare.
-- I tillämpligt lagläge: testa spelledarvald omstart av endast berört lag, nollställning av redan avslutade tider och fortsatt spel utan avbruten deltagare.
+- Testa individuellt stopp av spelansvarig, ogiltigförklaring, återgång till startkö, ändrad startposition och omstart från noll utan påverkan på andra deltagare.
+- I tillämpligt lagläge: testa omstart, vald av spelansvarig, av endast berört lag, nollställning av redan avslutade tider och fortsatt spel utan avbruten deltagare.
 - Testa omfördelning till deltagare som slutfört uppdraget enligt befintlig fördelningsmodell.
 - Testa automatiskt stopp vid 600 sekunder och 0 tomtepengar för ej slutfört uppdrag; förberedelse och nedräkning räknas inte in.
 - Verifiera med befintliga testgränser för spelmotor, Socket.IO och Playwright samt fysiska enheter.

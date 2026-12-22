@@ -9,6 +9,25 @@ Följ [arbetssättet](../../AGENTS.md) och använd exakt en [statusetikett](../P
 - Måste något provas på en riktig enhet får ärendet etiketten `testa på enhet`.
 - Lägg det på sin plats i kolumnen enligt [prioordningen](../PROJECT_BOARD.md).
 
+## Ready-for-agent
+
+Etiketten `ready-for-agent` sitter utöver statusetiketten och betyder att en AI kan ta och slutföra ärendet utan att fråga ägaren. Sätt den bara när allt detta stämmer:
+
+- klart-kriterierna går att kontrollera
+- inga öppna beslut och inga olösta beroenden
+- kräver inte ägaren, en riktig enhet eller konton som agenten saknar
+- är inte ett överordnat ärende
+
+Gå igenom det när ett ärende skapas eller ändras, och när ett beroende blir klart.
+
+Så betas de av, lika för alla AI-modeller:
+
+1. Ta det högst liggande i [tavlans backlog](../PROJECT_BOARD.md) med etiketten och utan `upptagen`: `gh issue list --label ready-for-agent --state open`.
+2. Ett ärende per session: [ta det](#ta-och-släpp), test före kod, PR mot `stage`, merga när kontrollerna är gröna, [radera grenen](../../AGENTS.md#radera-grenen-efter-merge).
+3. Visar det sig kräva ett beslut: ta bort etiketten, sätt `status: blockers`, skriv frågan med rekommenderat svar i en kommentar och släpp ärendet.
+
+Flytten från `stage` till `dev` gör ägaren.
+
 ## Ta och släpp
 
 1. Läs etiketter och kommentarer. Avstå vid `upptagen` eller en kommentar som börjar med `🔒 Upptaget`.
