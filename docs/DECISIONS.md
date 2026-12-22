@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Hacker kostar 100, och utfallet av fördelar visas (godkänt av ägaren, ärende #341 och #362)
+Hacker kostar fast 100. Man får alltid veta om den som aktiverade en fördel fick ut något av det: både glädje och skadeglädje är bra. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Lovable-repot ändras aldrig (godkänt av ägaren, ärende #372)
 AI-modeller hämtar från Lovable-repot men ändrar aldrig i det. Ersätter att Lovable-filerna uppdateras när ägaren ber om det ([#309](https://github.com/zaida-wiss/tomteland/issues/309)). Se [arbetssättet](../AGENTS.md#lovable-repot-är-bara-för-läsning).
 
