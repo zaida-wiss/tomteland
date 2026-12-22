@@ -288,7 +288,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       })
     }
     socket.on('start', selected => command(() => {
-      const tone = selected ?? 'traditional'
+      const tone = selected ?? 'family'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
       return { type: 'start', tone, players: Object.keys(room.session.members) }
     }))

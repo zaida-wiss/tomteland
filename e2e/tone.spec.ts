@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-// Jargongvalet är pausat (se docs/SENARE.md). Spelet startar med traditionell ton utan att fråga.
+// Jargongvalet är pausat (se docs/SENARE.md). Spelet startar med barnvänlig ton utan att fråga.
 test('förstasidan har inget jargongval och spelet startar ändå', async ({ browser, page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Starta spel', exact: true }).click()
