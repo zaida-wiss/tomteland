@@ -20,7 +20,9 @@ test('spelarpanelen visar bara ansikten och TV:ns val är diskreta', async ({ br
   await phone.goto(url!)
   const players = tv.getByRole('list', { name: 'Spelare' })
   await expect(players.locator('[data-nisse]')).toHaveAttribute('data-view', 'head')
-  await expect(players).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  // Spelbrädet är ett frostat glasband över himlen (#378): samma genomskinliga yta och oskärpa.
+  await expect(players).toHaveCSS('background-color', 'rgba(13, 32, 62, 0.75)')
+  await expect(players).toHaveCSS('backdrop-filter', 'blur(14px)')
   for (const button of await tv.getByRole('group', { name: 'TV:ns val' }).getByRole('button').all()) {
     await expect(button).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     const box = (await button.boundingBox())!

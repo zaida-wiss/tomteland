@@ -18,3 +18,17 @@ Gäller varje ändring som syns på TV eller mobil. Regelverket är `docs/design
 - [ ] **Ljud:** allt som sägs finns även som text. Fungerar utan ljud.
 - [ ] **Mobil och TV är två designer:** ändringen är kontrollerad mot rätt del av designsystemet.
 - [ ] **Inga foton av riktiga människor** i repot.
+
+## Spelkraven
+
+De [fasta kraven](../../AGENTS.md#fasta-krav) 1–7 och hur de vaktas. Enhetstesterna körs i Verify på varje PR, webbläsartesterna (`e2e/`) till `dev` och `main`. [spelkrav.test.mjs](../../scripts/spelkrav.test.mjs) kräver att varje krav har en rad och att testfilerna finns.
+
+| Krav | Gäller | Automatiskt | Kontrolleras för hand, och varför |
+| --- | --- | --- | --- |
+| 1 | Inga AI-anrop | `scripts/spelkrav.test.mjs`: bara godkända bibliotek och adresser | – |
+| 2 | Sanningen låses, stannar på servern | `server/src/mystery.test.ts` | – |
+| 3 | Kostnadsfri drift | – | Prisplanerna hos Vercel, Render och Atlas ligger utanför repot. Kontrolleras när [driften](../DRIFT.md) ändras. |
+| 4 | Utan konto | `e2e/join.spec.ts` | – |
+| 5 | Färg aldrig ensam signal | – | Ett test kan inte avgöra om en färg bär ett besked. Se ”Färgroller” ovan. |
+| 6 | Tom skärm, inget lämna av misstag | `server/src/game.test.ts`: dubbla tryck kastar ingen ur spelet | Att skärmen är tom och att ett barns klick inte lämnar spelet bedöms på varje ny vy. |
+| 7 | Tillgängligt, WCAG 2.2 AA | `e2e/a11y.spec.ts`, `e2e/contrast.spec.ts`, `e2e/inget-kapas.spec.ts` | Testerna täcker inte alla vyer eller alla AA-kriterier, och inte hur många knappar som väcker uppmärksamhet. |

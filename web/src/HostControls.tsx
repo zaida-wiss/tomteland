@@ -33,6 +33,9 @@ export function SoundButton() {
   )
 }
 
+// Säger vad som raderas, så att man vet vad man bekräftar.
+export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.'
+
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
 export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0]) => void, end: () => void }) {
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
@@ -65,7 +68,7 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}
       {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}
-      <button className="end" onClick={() => sure('Avsluta hela spelet? Det går inte att ångra.', end)} aria-label="Avsluta spelet" title="Avsluta spelet"><Icon name="stop" /></button>
+      <button className="end" onClick={() => sure(endQuestion, end)} aria-label="Avsluta spelet" title="Avsluta spelet"><Icon name="stop" /></button>
     </div>
   )
 }
