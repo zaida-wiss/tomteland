@@ -10,7 +10,7 @@ test('start och återgång från bakgrunden städar förfallna rum även offline
   })
   await seed()
   await page.reload()
-  await expect(page.getByText('Välj spel')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Starta spel', exact: true })).toBeVisible()
   expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([])
   await page.context().setOffline(true)
   await seed()

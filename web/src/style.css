@@ -136,15 +136,17 @@ form input {
   align-content: center;
   gap: .75rem;
 }
-.game-card {
-  background: url(./forest.svg) bottom center / auto 33% no-repeat,
-    radial-gradient(circle at 75% 19%, #fff1bd 0 1rem, transparent 1.05rem),
-    linear-gradient(#142c50, #497398);
-  padding: 3.75rem .6rem 4.5rem;
-  border-radius: 1rem;
-  color: #fff7db;
-}
-.game-card h2 { color: inherit; font-size: 2.45rem }
+.game-card { padding: 1rem .6rem; color: #fff7db }
+.game-card h1 { font-size: clamp(3rem, 9vw, 5rem) }
+.start-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem }
+.start-actions .how { background: linear-gradient(#35694a, #234b35); border-color: #234b35; box-shadow: 0 4px #132b1e }
+.how-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem }
+.greeting { margin: .75rem auto 0; padding: .5rem 1rem; max-width: max-content; border-radius: 1rem; background: rgba(13, 32, 62, .75); color: #fff7db; text-align: center }
+.home-tools { position: fixed; top: .5rem; right: .5rem; z-index: 4 }
+.home-tools button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #fff7dbb3 }
+.home-tools button:hover, .home-tools button:focus-visible { background: #fff7db1f; color: #fff7db }
+.home-tools button:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+.home-tools svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .game-card a { color: inherit; text-decoration-thickness: 2px }
 .game select {
   display: block;
