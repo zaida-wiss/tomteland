@@ -7,7 +7,7 @@ Det blir **10 minispel**, ett per plats. **Ett minispel är en spelrunda**, äve
 - Tolkning, att bekräfta: de tio spelrundorna **ersätter de fem huvudrundorna**, så att en huvudrunda är ett minispel på en plats med ledtrådar i anslutning till det (ägaren svarade "precis").
 - Detta ersätter tidigare beslut om fem huvudrundor och att finalen kommer efter den femte. De beslut som refererar till "tredje huvudrundan" (till exempel att den första gissningen låses upp) och "femte rundan" (till exempel att exakt en lösning ska återstå) måste räknas om till tio rundor.
 - Förslag, inte beslut: första gissningen låses upp efter sjätte minispelet (samma proportion som tredje av fem), och exakt en lösning återstår efter det tionde.
-- Öppet: att tio olika minispel finns (i dag finns bara några få, se `docs/specs/MINIGAMES_SPEC.md`), i vilken ordning platserna och spelen kommer, och hur lång spelkvällen blir med tio minispel.
+- Öppet: att tio olika minispel finns (i dag finns bara några få, se `docs/specs/minispel/README.md`), i vilken ordning platserna och spelen kommer, och hur lång spelkvällen blir med tio minispel.
 
 ## 2026-12-20 – Tio minispel ersätter de fem huvudrundorna; gissning efter sjätte (godkänt av ägaren, bekräftar posten "Tio minispel, ett per plats")
 Ägaren svarade "ja, ja på alla" och bekräftade därmed:
@@ -51,7 +51,7 @@ Minispelen **slumpas till platserna** (efter "Would you rather" på första plat
 
 ## 2026-12-20 – Alla tio minispel är olika (godkänt av ägaren, avgör upprepning)
 Samma minispel förekommer **högst en gång** i ett spel: "Would you rather" på första platsen och **nio olika minispel** på de övriga nio, slumpade till platserna.
-- Det krävs därmed minst **tio olika minispel** totalt (Would you rather plus minst nio andra). I dag finns bara några få (se `docs/specs/MINIGAMES_SPEC.md`), så resten behöver idéer och ärenden. Fler än nio går också, och då slumpas nio ur dem.
+- Det krävs därmed minst **tio olika minispel** totalt (Would you rather plus minst nio andra). I dag finns bara några få (se `docs/specs/minispel/README.md`), så resten behöver idéer och ärenden. Fler än nio går också, och då slumpas nio ur dem.
 - Öppet: vilka minispel det blir (förslag: samla idéer i ett eget ärende och grilla dem ett i taget), och vilka som passar ihop med alla platser.
 
 ## 2026-12-20 – Skilj på plats och spel; 50 tomtepengar gäller i båda riktningarna (godkänt av ägaren, preciserar posterna ovan)
@@ -190,7 +190,7 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 - **Blandade rutor på telefonen** (ägaren): vilket alternativ som hamnar i vilken ruta slumpas på varje telefon och fråga. Symbolen följer alternativet, så att telefonen går att matcha mot TV:n, som visar alternativen i fast ordning. Byggt. Val och gissning skickas som alternativets nummer, inte rutans.
 - **Layout på telefonen** (ägaren, röstsamtal): rutnät med två kolumner, de fem svaren i rader om 2, 2 och 1, och **en sjätte ruta som är tom**, där man ska placera ut nissarna på spelplanen. Byggt: fem svar och en tom, reserverad ruta. **Inte byggt:** att placera ut nissar i rutan eller dra och släppa. Hur det ska fungera (dra nissen från sjätte rutan till ett svar?) och om det ersätter tryckknapparna måste grillas först; tidigare beslut om Misstankar säger tryckknappar tills ägaren väljer annat.
 - **Uppläsningsordning** (ägaren): alltid från vänster till höger och sedan neråt, i den ordning rutorna visas, oavsett blandningen. Inte byggt. Röst och enhet är öppet.
-- **Specifikation:** besluten ovan, vad som är byggt och vad som är öppet är samlade i `docs/specs/WYR_SPEC.md`, med förslag på ärenden att bryta ut. Inga ärenden är skapade än.
+- **Specifikation:** besluten ovan, vad som är byggt och vad som är öppet är samlade i `docs/specs/minispel/would-you-rather.md`, med förslag på ärenden att bryta ut. Inga ärenden är skapade än.
 - **Svarens längd** (ägaren, röstsamtal): barn som inte kan läsa har rösten, så taket på sju ord per svar gäller inte strikt. Ungefär **en mening** per svar, hellre roligare än kortare. Ersätter sjuordsgränsen i frågebanksförslaget.
 - **Uppläsning och blandade rutor** (ägarens invändning, röstsamtal): eftersom rutorna slumpas per telefon går det inte att läsa upp alternativen gemensamt från TV:n i en ordning. **Förslag, ej bekräftat:** uppläsningen sker på varje telefon, i telefonens egen ordning (vänster till höger, neråt). Hör ihop med den befintliga uppläsningsknappen för uppdrag.
 - **Uppläsning: inspelade klipp, per telefon** (ägaren, röstsamtal, svarar på förslaget ovan; transkriptionen var otydlig i början): uppläsningen görs av **korta inspelade röstklipp, ett per fråga och ett per svarsalternativ**, som spelas upp på telefonen **i den ordning alternativen visas där**. Ersätter "förslag, ej bekräftat" och valet klipp eller talsyntes. Öppet: vems röst, hur klippen spelas in och lagras, och att varje fråga har fyra varianter (alltså fler klipp). Inte byggt.
@@ -206,7 +206,7 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 ## 2026-12-20 – De 32 frågorna är beslutade (ägaren, röstsamtal)
 - Ägaren godkände frågebanken i den aktuella versionen av frågedokumentet: **32 frågor, åtta grupper × fyra varianter, en variant per grupp dras per spel.** De är inlagda i specen som beslutade: `docs/specs/WYR_QUESTIONS.md`. Frågeförslaget (`WYR_QUESTION_BANK_DRAFT.md`) behålls som bakgrund.
 - **Big Five-kopplingen är inte validerad.** Frågorna är egna och inte hämtade ur ett prövat test, och tvingat val av ett svar av fem ger relativa poäng. Poängen är en spelprofil, inte en personlighetsmätning.
-- **Inte inlagt i koden än:** koden har fortfarande åtta tillfälliga frågor. Att lägga in de 32 och dra en variant per grupp är ett eget steg (se ärendeförslagen i `docs/specs/WYR_SPEC.md`).
+- **Inte inlagt i koden än:** koden har fortfarande åtta tillfälliga frågor. Att lägga in de 32 och dra en variant per grupp är ett eget steg (se ärendeförslagen i `docs/specs/minispel/would-you-rather.md`).
 
 ## 2026-12-20 – Frågebanken är 40 frågor, fem varianter per grupp (ägaren, röstsamtal, ändrar 32 till 40)
 - Banken är **40 frågor: åtta grupper × fem varianter (A–E), fem svar per fråga**, så att alla fem svar på varje fråga testar ett drag var. En variant per grupp dras per spel (åtta frågor). Ersätter 32 (fyra varianter).
@@ -217,7 +217,7 @@ Idé från ägaren, sagd i samtalet och tydliggjord efter en avbruten mening: un
 
 
 ## 2026-12-20 – Sorteringskampen (godkänt)
-Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt plats på allt innehåll, ett föremål åt gången, en hand per förflyttning; handbyte mellan förflyttningar är tillåtet. Snabbast korrekt genomförda byte vinner. Alla samtidigt som standard, alternativt enskilt eller gruppvis, valt före start. Tydliga TV-instruktioner med uppläsning. Se [individuell spec](specs/SORTERINGSKAMPEN_SPEC.md) och [samlad spec](specs/MINIGAMES_SPEC.md).
+Två skålar med en matsked föremål av olika färg eller typ i vardera. Byt plats på allt innehåll, ett föremål åt gången, en hand per förflyttning; handbyte mellan förflyttningar är tillåtet. Snabbast korrekt genomförda byte vinner. Alla samtidigt som standard, alternativt enskilt eller gruppvis, valt före start. Tydliga TV-instruktioner med uppläsning. Se [individuell spec](specs/minispel/sorteringskampen.md) och [samlad spec](specs/minispel/README.md).
 
 ## 2026-12-20 – Individuellt stopp och omstart i Sorteringskampen (godkänt)
 Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte.
@@ -230,7 +230,7 @@ Vid avbrott i lagspel avgör spelledaren om det berörda lagets spelrunda ska og
 Tidsbaserade minispel har normalt en maximal speltid. Sorteringskampen har fem minuters maximal speltid. Efter varje minispel visas individuell utdelning och den totala potten uppdateras på spelpanelen. Befintlig tomtepengsmodell gäller. Placering vid tidsgräns och övergång efter utdelning är öppna.
 
 ## 2026-12-20 – Tvåminutersspelet (grundregler godkända)
-Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och barn. Gemensam nedräkning tio sekunder, mobiler med baksidan uppåt, individuellt stopp vid uppskattade 120 sekunder. Namn visas i stoppordning utan tider tills alla stoppat. Därefter visas tider, vinnaren markeras efter fem sekunder och efter ytterligare fem sekunder sorteras listan efter absolut avvikelse. Se [individuell spec](specs/TVAMINUTERSKANSLA_SPEC.md). Namn, tidsgräns och återstående edge cases är öppna.
+Inga tillgängliga klockor; TV informerar om andningsfrekvens för vuxna och barn. Gemensam nedräkning tio sekunder, mobiler med baksidan uppåt, individuellt stopp vid uppskattade 120 sekunder. Namn visas i stoppordning utan tider tills alla stoppat. Därefter visas tider, vinnaren markeras efter fem sekunder och efter ytterligare fem sekunder sorteras listan efter absolut avvikelse. Se [individuell spec](specs/minispel/tvaminuterskanslan.md). Namn, tidsgräns och återstående edge cases är öppna.
 
 ## 2026-12-20 – Sorteringskampen: tio minuter och utebliven belöning (godkänt)
 Ersätter tidigare femminutersgräns för Sorteringskampen. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt; uppdrag som inte slutförts markeras som ej slutförda och deltagaren får 0 tomtepengar. Hantering av eventuell återstående pott och exakt presentation/placering är öppna. Övriga minispels tidsgränser ändras inte.
