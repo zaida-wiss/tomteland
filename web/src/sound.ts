@@ -1,9 +1,17 @@
 let audio: AudioContext | undefined
-let muted = false
+// Valet ska överleva att startsidan byter till TV-vyn. Lagring är valfri.
+function savedMute() {
+  try { return sessionStorage.getItem('tomteland:muted') === '1' } catch { return false }
+}
+let muted = savedMute()
 
 // Ljud av/på (används på TV:n). Av betyder att inga pip spelas.
 const listeners = new Set<() => void>()
-export function setMuted(value: boolean) { muted = value; listeners.forEach(listener => listener()) }
+export function setMuted(value: boolean) {
+  muted = value
+  try { sessionStorage.setItem('tomteland:muted', value ? '1' : '0') } catch { /* Storage is optional. */ }
+  listeners.forEach(listener => listener())
+}
 export function onMuteChange(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener) } }
 export function isMuted() { return muted }
 
