@@ -40,7 +40,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
               <small>Bara i din telefon. Högst misstanke överst, ✖ betyder fri.</small>
               {sortera(names, niva).map(plats => {
                 const namn = names[plats]
-                const profil = profiles.find(p => p.seat === plats)
+                const profil = profiles.find(p => p.seat === plats + 1)
                 return (
                   <div key={plats} role="group" aria-label={namn} className="misstankar-rad" data-fri={niva[plats] === 0}>
                     {profil && <span className="misstankar-bild"><ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /></span>}

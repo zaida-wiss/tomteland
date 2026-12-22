@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
@@ -39,7 +39,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
-  const phones = []
+  const phones: Page[] = []
   let frames = 0
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
@@ -48,6 +48,10 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
+  // Facit: vilken nisse som hör till vilket namn, avläst i lobbyn.
+  const nissar = new Map(await tv.locator('.roster .elf').evaluateAll(elfs => elfs.map(elf =>
+    [elf.querySelector('.nisse-name')!.textContent!, elf.querySelector('[data-nisse]')!.getAttribute('data-nisse')!] as const)))
+  expect(nissar.size).toBe(2)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
@@ -58,6 +62,13 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await expect(rader).toHaveCount(2)
   // Alla börjar på grad 3.
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
+  const egetPortratt = async () => {
+    for (const [nisse, id] of nissar) {
+      const rad = phones[0].getByRole('group', { name: nisse, exact: true })
+      await expect(rad.locator('[data-nisse]')).toHaveAttribute('data-nisse', id)
+    }
+  }
+  await egetPortratt()
   const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
   const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
   expect(namn).toEqual(alfabetiskt)
@@ -77,6 +88,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await expect(rader.first()).toHaveAttribute('aria-label', sist)
   await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5' })).toHaveAttribute('aria-pressed', 'true')
   await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  await egetPortratt()
   // Tillbaka på grad 3 går att välja igen.
   await rader.first().getByRole('button', { name: 'Misstankegrad 3' }).click()
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
