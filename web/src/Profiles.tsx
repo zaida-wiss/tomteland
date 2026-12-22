@@ -19,7 +19,7 @@ function Coins({ amount }: { amount: number }) {
   )
 }
 
-function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: number) => void, view: View }) {
+function Profile({ elf, remove, view, reroll }: { elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
   return (
@@ -27,6 +27,7 @@ function Profile({ elf, remove, view }: { elf: ElfProfile, remove?: (seat: numbe
       <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
         <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={view} />
       </div>
+      {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
       <div className="elf-info">
         <strong>
           <span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
@@ -75,10 +76,9 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   if (!mine) return null
   return (
     <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} view={lobby ? 'full' : 'face'} />
+      <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined} />
       {lobby && (
         <>
-          <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>
           <NameField name={mine.name} rename={rename} />
           <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} />
           {!mine.photo && (
