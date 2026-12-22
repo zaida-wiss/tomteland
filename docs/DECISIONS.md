@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Designärendena samlas (godkänt av ägaren)
+#81, #83, #84, #176 och #177 går upp i [#200](https://github.com/zaida-wiss/tomteland/issues/200), där det som återstår står som checklista. #82 (symboler och tillgängliga namn) är kvar som eget ärende.
+
 ## 2026-12-22 – Tavlan (godkänt av ägaren)
 Kolumnerna är oförändrade, med fail efter PR. Korten ska flyttas automatiskt. Ordningen i varje kolumn är prioordningen. Ärenden som måste provas på en riktig enhet får etiketten `testa på enhet`. Se [tavlan](PROJECT_BOARD.md). Varje ärende har ett överordnat ärende, och fel märks `bug`: se [ärendehanteringen](agents/issue-tracker.md).
 

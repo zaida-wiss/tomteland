@@ -46,9 +46,6 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 | #6 Orkestrering | #1, #5 |
 | #18 Bybosamtal | #11 berättelsepaket, #12 anteckningsbok |
 | #19 Komplett MVP | #11, #12, #13, #15, #16, #17, #18 |
-| #82 Symboler | #81 ram |
-| #83 Tecknad stil TV | #81, #82 |
-| #84 Mobilens utseende | #81, #82 |
 | #123 Gissning 2/8 (rätt tidig gissning vinner) | #122 |
 | #124 Gissning 3/8 (andra försöket) | #122 |
 | #125 Gissning 4/8 (förseglad slutgissning) | #122, #124 |
@@ -65,7 +62,7 @@ Satta i GitHub (”blockeras av”) och visas på varje ärende.
 ## Rekommenderad ordning
 0. Grenar och beslut (2026-12-20): #140 (merga PR #137 till `stage`) först. Därefter #141, #143 och #144, samt #138 och #139. #142 (fem bildgrenar) är fristående och kräver ägarens beslut.
 1. ~~#90 Frånvarande nisse stoppar spelet~~ (klart, stängt).
-2. #81 → #82 → #83 och #84 (design, bygger på varandra).
+2. Design: #82 (symboler) för sig, och #200 (utseendet, inklusive det som återstod i #81, #83, #84, #176 och #177) efter grillning.
 3. #1 (ägaren: tavlans regler) → #5 → #6.
 4. Spelinnehåll som inte hänger ihop och kan tas parallellt: #11, #12, #13, #16, #17, #15.
 5. #18 när #11 och #12 är klara.
