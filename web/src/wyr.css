@@ -32,9 +32,6 @@
 main:has(.wyr-mobile) header, .panel:has(.wyr-mobile) .own, .game:has(.wyr-mobile) > h2 { display: none }
 section:has(.wyr-mobile) { padding: .5rem; border: none }
 .panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
-.game:has(.wyr-mobile) .leave {
-  position: absolute; top: 0; right: 0; min-height: 32px; font-size: .8rem; padding: .1rem .5rem; box-shadow: none;
-}
 .wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
 .wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem); grid-template-rows: auto auto auto 1fr auto }
 .wyr-mobile .wyr-count { line-height: 32px; font-size: .85rem; text-align: left; opacity: 1 }

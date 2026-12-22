@@ -57,6 +57,9 @@ test('privat läsning kräver eget tryck även efter återanslutning och uppläs
   await expect(prompt).toBeVisible()
   const text = await prompt.innerText()
   await expect(listen).toBeInViewport()
+  // #289: uppläsningen startas med en liten ljudsymbol, inget annat.
+  await expect(listen).toHaveText('')
+  expect((await listen.boundingBox())!.width).toBeLessThanOrEqual(56)
   expect(await actor.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([])
   await listen.click()
   await expect.poll(() => actor.evaluate(() => (window as unknown as { played: string[] }).played.at(-1)), { timeout: 8000 }).toMatch(/charad-uppdrag-/)

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Icon } from './Icon'
 
 export function ReadAloud({ clip }: { clip: string }) {
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -31,10 +32,12 @@ export function ReadAloud({ clip }: { clip: string }) {
     sound.play().catch(() => finish(true))
   }
 
+  const label = playing ? 'Stoppa uppläsning' : 'Läs upp'
+
   return (
     <div className="read-aloud">
       <small>Använd hörlurar så att andra inte hör.</small>
-      <button onClick={toggle}>{playing ? 'Stoppa uppläsning' : '🔊 Läs upp'}</button>
+      <button onClick={toggle} aria-label={label} title={label}><Icon name={playing ? 'stop' : 'sound'} /></button>
       {missing && <small role="status">Kunde inte spela upp. Läs uppdraget på skärmen.</small>}
     </div>
   )
