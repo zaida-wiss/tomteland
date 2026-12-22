@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Väntetiden pausas när TV:n tappar anslutningen (godkänt av ägaren, ärende #338)
+Tappar TV:n anslutningen under de tre minuterna före eller efter minispelet, till exempel när batteriet tar slut, pausas spelet så att tiden fryser. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
 ## 2026-12-22 – Grilla vid oklarhet (godkänt av ägaren, ärende #279)
 Känns något oklart före implementationen rekommenderas grillning. Se [flödet](agents/skills.md#flöde).
 

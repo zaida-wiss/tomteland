@@ -363,7 +363,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (!tvLeft && game?.ready?.includes(memberKey)) {
+        if (tvLeft && game?.wait && !game.paused) {
+          // Utan TV ska ingen förlora tid för samtal och uppdrag, inte ens när fliken legat i bakgrunden (#338).
+          await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (!tvLeft && game?.ready?.includes(memberKey)) {
           const session = current.session
           const updated = {
             ...session, version: session.version + 1,

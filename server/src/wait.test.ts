@@ -146,3 +146,60 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   for (const socket of clients) socket.close()
   await server.io.close()
 })
+
+it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async () => {
+  let time = 1000
+  const server = createServer(':memory:', () => time)
+  server.http.listen(0, '127.0.0.1')
+  await once(server.http, 'listening')
+  const { port } = server.http.address() as AddressInfo
+  const clients: Socket[] = []
+  const connect = (token: string) => {
+    const socket = io('http://127.0.0.1:' + port, { auth: { token }, reconnection: false })
+    clients.push(socket)
+    return socket
+  }
+  const next = (socket: Socket, match: (game: GameView) => boolean) => new Promise<GameView>(resolve => {
+    const listener = (game: GameView) => {
+      if (!match(game)) return
+      socket.off('game', listener)
+      resolve(game)
+    }
+    socket.on('game', listener)
+  })
+
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
+  const phones = [connect(randomUUID()), connect(randomUUID())]
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  const intro = next(tv, game => game.phase === 'intro')
+  tv.emit('start')
+  await intro
+  const wyr = next(tv, game => !!game.wyr)
+  tv.emit('host', 'introdone')
+  await wyr
+  const arrived = next(phones[0], game => !!game.wait)
+  tv.emit('host', 'skip')
+  await arrived
+
+  time += 30000
+  const without = next(phones[0], () => true)
+  phones[1].close()
+  expect((await without).paused).toBe(false)
+
+  const paused = next(phones[0], game => game.paused)
+  // Även en TV som legat i bakgrunden räknas som tappad.
+  await new Promise<void>(resolve => tv.emit('visibility', true, resolve))
+  tv.close()
+  expect((await paused).wait).toEqual({ after: false, remaining: 150000 })
+
+  time += 600000
+  const back = connect(owner)
+  const again = next(back, game => !!game.wait)
+  back.emit('create')
+  expect(await again).toMatchObject({ paused: true, wait: { after: false, remaining: 150000 } })
+
+  for (const socket of clients) socket.close()
+  await server.io.close()
+})
