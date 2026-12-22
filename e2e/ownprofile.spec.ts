@@ -63,6 +63,11 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   expect(sent.join()).toContain('Pia')
   expect(sent.join()).not.toContain('data:image')
 
+  // #289: ett enda klick tar inte bort bilden.
+  phone.once('dialog', dialog => void dialog.dismiss())
+  await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
+  await expect(own).toHaveCount(1)
+  phone.once('dialog', dialog => void dialog.accept())
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
   await expect(own).toHaveCount(0)
   await phone.reload()

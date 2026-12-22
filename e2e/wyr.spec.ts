@@ -22,6 +22,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
 
   const order: string[] = []

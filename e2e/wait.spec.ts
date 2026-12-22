@@ -14,6 +14,7 @@ test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboke
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
