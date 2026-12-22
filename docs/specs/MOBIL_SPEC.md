@@ -45,7 +45,7 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 ### Nisseauktionen (beslut 2026-12-22)
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
-- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats.
+- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
 - Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet. Efter den sista platsen hålls ingen auktion.
