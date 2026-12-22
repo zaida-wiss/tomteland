@@ -1,6 +1,6 @@
 # Minispel
 Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Rita-gissa, julcharader och rörelsestyrt Nisserace på skridskor ingår. Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
-Sabotage: tomtegröt och snöstorm; välj motspelare, mottagaren vet avsändaren. Påverkar endast minispel, aldrig bevis eller lösning. Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
+Sabotage: tomtegröt ([snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)); välj motspelare, mottagaren vet avsändaren. Påverkar endast minispel, aldrig bevis eller lösning. Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
 - [Would you rather](would-you-rather.md) (alltid först)

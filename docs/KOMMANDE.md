@@ -33,3 +33,4 @@
 - Finalens design enligt målbilden – [#328](https://github.com/zaida-wiss/tomteland/issues/328)
 - Väntetiden pausas när TV:n tappar anslutningen – [#338](https://github.com/zaida-wiss/tomteland/issues/338)
 - Detektivboken: ikon uppe till vänster, med slutgissningen – [#330](https://github.com/zaida-wiss/tomteland/issues/330)
+- Nisseauktionen: nytt utbud, Peka ut, Frikort och Snöstorm utgår – [#341](https://github.com/zaida-wiss/tomteland/issues/341)

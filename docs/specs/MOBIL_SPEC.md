@@ -42,6 +42,13 @@ Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma t
 
 Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
 
+### Nisseauktionen (beslut 2026-12-22)
+
+- [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
+- Man kan också bjuda på en ny ledtråd.
+- Avslöja uppdrag ersätter Peka ut. Peka ut, Frikort och Snöstorm finns inte i spelet.
+- Öppet ([#341](https://github.com/zaida-wiss/tomteland/issues/341)): vad Avslöja uppdrag visar, om friköp och passa vidare finns kvar, och om tomtegröt finns kvar.
+
 ### Presentationsrundan
 
 Gå igenom reglerna innan första samtalet. Förslag på berättarreplik

@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
+Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Peka ut ersätts av Avslöja uppdrag. Peka ut, Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-22 – Sen i spelet är ingen blockering (godkänt av ägaren, ärende #13)
 Finalen, första gissningen och detektivboken är klara i hur de ska vara. De väntar inte på annat bara för att de kommer sist. Se [projekttavlan](PROJECT_BOARD.md#beroenden-och-ordning).
 
