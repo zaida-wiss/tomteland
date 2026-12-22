@@ -30,8 +30,11 @@ jobs:
       - run: npm test
         env:
           TEST_MONGO: '1'
+      # Till stage ska det gå fort: webbläsartesterna körs först till dev och main.
       - run: npx playwright install --with-deps chromium
+        if: github.base_ref != 'stage' && github.ref != 'refs/heads/stage'
       - run: npm run e2e
+        if: github.base_ref != 'stage' && github.ref != 'refs/heads/stage'
 
   live:
     name: Vercel och Render

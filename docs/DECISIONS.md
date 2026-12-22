@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Snabb väg till stage (godkänt av ägaren)
+Merge till `stage` ska gå fort. Där körs lint, bygge och enhetstester. Webbläsartesterna (e2e) körs först till `dev` och `main`.
+
 ## 2026-12-22 – Nya grenar utgår från stage (godkänt av ägaren)
 Varje ny gren utgår från `stage`, inte från standardgrenen `dev`. `stage` går vidare till `dev` först när ägaren ber om det. Reglerna står i [AGENTS.md](../AGENTS.md).
 

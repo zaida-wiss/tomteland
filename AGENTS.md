@@ -38,13 +38,13 @@ Följ [ärendehanteringen](docs/agents/issue-tracker.md) före kodändringar och
 1. Dokumentera publikt gränssnitt och testets omfattning. Förankra nya testgränser.
 2. För varje nytt beteende, skriv ett test från kraven. Verifiera att det fallerar av rätt skäl. Skriv minsta kod som gör det grönt. Skriv aldrig test och implementation parallellt för samma beteende.
 3. Försvaga eller hoppa aldrig över tester. Bara en förväntning som uttryckligen ersatts av ett godkänt beslut får ändras. Behåll minst samma täckning.
-4. Refaktorera med gröna tester. Granska mot krav och standarder. Kör hela sviten igen och redovisa vad som kördes och vad som saknades.
+4. Refaktorera med gröna tester. Granska mot krav och standarder. Kör hela sviten före merge till `dev` och redovisa vad som kördes och vad som saknades.
 5. Vid synliga ändringar, läs [designsystemet](docs/design/DESIGN_SYSTEM.md), kryssa [checklistan](docs/design/CHECKLIST.md) i PR och kör tillgänglighets- och TV-ramstester. Avvikelser kräver först beslut och uppdaterad spec.
 
 ## Leverera
 
 - Varje ny gren utgår från `stage`, inte från standardgrenen `dev`.
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
-- Egen gren → `stage` → `dev` → `main`. Kör lint, bygge, enhetstester och e2e enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
+- Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
 - Kontrollera efter merge till `stage` eller `dev` att arbetsgrenen raderats lokalt och på GitHub. Radera kvarvarande mergade arbetsgrenar eller rapportera hinder. Skydda alltid `main`, `dev`, `stage` och `lovable`.
