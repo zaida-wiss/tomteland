@@ -45,6 +45,7 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 ### Nisseauktionen (beslut 2026-12-22)
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
+- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats.
 - Avslöja uppdrag kostar fast 50. Det man bjuder på är en ny ledtråd. Man väljer en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
 - Fördelen att passa vidare säljs också på auktionen.
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Öppet: pris och om den kopierade får veta det.
