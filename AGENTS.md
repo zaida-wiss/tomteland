@@ -17,6 +17,15 @@ Gäller alla AI-modeller. Chatten sparas inte i projektet, så skriv in innan se
 - Varje godkänt beslut skrivs in i [beslut](docs/DECISIONS.md) och berörd specifikation.
 - Säg till ägaren vad som sparades och var.
 
+## Under en grillning
+
+Ägaren får ofta nya idéer mitt i frågorna. Avbryt inte grillningen för dem:
+
+1. Samla allt som inte svarar på frågan i [idéparkeringen](docs/IDEPARKERING.md), gärna grupperat efter ämne. Börja inte bygga det.
+2. Läs igenom det samlade innan nästa fråga. Ändrar något frågan, säg det kort.
+3. Ställ sedan frågan igen.
+4. Efter grillningen blir varje idé ett ärende, se ovan, och tas bort ur parkeringen.
+
 ## Lovable-filerna
 
 Filerna till Lovable-projektet finns bara på den långlivade grenen `lovable`. Merga den aldrig och radera den aldrig. När ägaren ber om en uppdatering av Lovable-filerna, följ `docs/lovable/README.md` på den grenen. Uppdatera dem inte annars.
