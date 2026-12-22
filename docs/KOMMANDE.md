@@ -38,3 +38,4 @@
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)
 - Fördelen Hacker: kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
+- Avslutas spelet ska bekräftelserutan säga vad som raderas – [#391](https://github.com/zaida-wiss/tomteland/issues/391)
