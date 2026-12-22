@@ -47,12 +47,11 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
 - Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats.
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
-- Avslöja uppdrag kostar fast 50. Man bjuder på Tjuvkika (en ny ledtråd), på passa vidare och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
-- Fördelen att passa vidare säljs på bud, inte till fast pris.
+- Avslöja uppdrag kostar fast 50. Man bjuder på Tjuvkika (en ny ledtråd), på Friköp och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
+- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
-- [Avslöja uppdrag](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22) (Misstänkt-knappen) säljs på auktionen. Frikort och Snöstorm finns inte i spelet.
-- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har den fördelen.
-- Öppet ([#341](https://github.com/zaida-wiss/tomteland/issues/341)): om friköp finns kvar, och om tomtegröt finns kvar.
+- [Avslöja uppdrag](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22) (Misstänkt-knappen) säljs på auktionen. Frikort, Snöstorm och tomtegröt finns inte i spelet.
+- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
 
 ### Presentationsrundan
 
