@@ -199,6 +199,9 @@ Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet
 ## 2026-12-22 – Tomtepengen är ett guldmynt med en tomte (godkänt av ägaren, ärende #320)
 Tomten ritas bara som konturer i en mörkare gul ton. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-22 – Tomtepengen är ett silvermynt, inte guld (godkänt av ägaren, ärende #320)
+Tomten ritas bara som konturer i mörkare grå. Ersätter guldmyntet samma dag: guld är färgen för det som kräver uppmärksamhet.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
