@@ -31,7 +31,7 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 - När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra ([uppdragen](UPPDRAG_LISTA.md)). En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
 - Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars försvinner det ur panelen. Man får inga 100 och inte tillbaka de 50 man betalade (bekräftat av ägaren).
 - Bara aktiverade uppdrag kan avslöjas. Väljer någon en spelare vars uppdrag inte är aktiverat är det fel gissning, och uppdraget ligger kvar (beslut 2026-12-23, #155).
-- Man har klarat uppdraget om ingen har avslöjat en, varken med Misstänkt eller Avslöja uppdrag. Man måste också kunna redovisa vad man har gjort (beslut 2026-12-23, #155). Redovisningen är bara muntlig, och spelarna sköter den själva. Spelet har ingen omröstning, protest eller annan kontroll av den.
+- Man har klarat uppdraget om ingen har avslöjat en, varken med Misstänkt eller Avslöja uppdrag. Man måste också kunna redovisa vad man har gjort (beslut 2026-12-23, #155). Uppdraget måste göras i rummet inför minst en annan spelare, så att det finns vittnen ([uppdragen](UPPDRAG_LISTA.md)). Redovisningen är bara muntlig, och spelarna sköter den själva. Spelet har ingen omröstning, protest eller annan kontroll av den.
 - Tolkning: handtaget syns alltid, precis som fördelarnas, eftersom panelerna ska vara likadana.
 
 **Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
