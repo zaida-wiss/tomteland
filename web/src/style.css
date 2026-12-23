@@ -240,8 +240,6 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 .player-bar .answered { position: absolute; top: 0; right: .8rem }
 .coins { display: inline-flex; align-items: center; gap: .15rem }
 .tv[data-playing=true] .roster { display: none }
-/* Alvens tal skrivs ut medan klippet spelas. Minimal text, stor och lugn. */
-.tv .transcript { font: 400 2.4rem/1.4 var(--script); min-height: 8.5rem; margin: 1rem auto; max-width: 40rem; text-align: center }
 
 /* Minimalt: fasens rubrik är stöd, inte fokus. Bara det som kräver spelarens uppmärksamhet är stort och starkt. */
 [data-testid=phase] { font: 400 1rem/1.2 Lexend, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff7dbcc }

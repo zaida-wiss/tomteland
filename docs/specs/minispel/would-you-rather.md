@@ -43,7 +43,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - Tomtepengar (se [Förklaring på TV:n](#förklaring-på-tvn)), köp av nackdelar.
 
 ## Öppet (måste avgöras)
-- Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
+- Uppläsning (inte längre öppet): nissrösten från Julcharader, skapad i förväg med röstskriptet (beslut 2026-12-23). 240 korta klipp: 40 frågor och 200 svar. Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
@@ -53,7 +53,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
 2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
-3. Röstval #166 och uppläsning #168.
+3. Uppläsning #168. Röstvalet #166 är klart.
 4. Beslut om lag #164 och lagbygge #167.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
