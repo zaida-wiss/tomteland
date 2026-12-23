@@ -7,6 +7,8 @@
 - Rapporter om ärenden säger kort vad varje ärende gör för projektet – [#419](https://github.com/zaida-wiss/tomteland/issues/419)
 - Lovable-filerna flyttade till Lovable-repot – [#309](https://github.com/zaida-wiss/tomteland/issues/309)
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)
+- TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
+- TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Automatiska tester för spelkraven – [#290](https://github.com/zaida-wiss/tomteland/issues/290)
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
 - Egen bild: bara ta foto, inte välja en gammal bild – [#559](https://github.com/zaida-wiss/tomteland/issues/559)
