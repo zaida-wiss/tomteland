@@ -3,7 +3,7 @@ import { presentation, cast } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, vote, timeout, startMinigame, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, GameView, Phase } from '@tomteland/shared'
@@ -21,6 +21,8 @@ export type Game = {
   ready?: string[]
   overrides?: string[]
   minigame?: Charade
+  /** Lagen i julcharader (#554). Finns bara under minispelet. */
+  teams?: Teams
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
@@ -122,10 +124,9 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
       return { ...updated, ready, overrides }
     }
-    const minigame = startCharade(updated, { ...context, online: ready })
-    return { ...updated, ready: undefined, overrides: undefined, minigame }
+    return startMinigame({ ...updated, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
-  return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
+  return syncFinalClock(syncWait(game, advanceTeams(syncCharade(updated, context), context), context), context)
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -171,7 +172,7 @@ function startThinking(game: Game, now: number): Game {
 function endWait(game: Game): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   if (game.wait!.after) return { ...game, wait: undefined }
-  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
+  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, teams: undefined }
 }
 
 function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -293,11 +294,11 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined }
-  if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
+  if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
-  return { ...next, minigame: undefined }
+  return { ...next, minigame: undefined, teams: undefined }
 }
 
 function removePlayer(game: Game, player: string): Game {
