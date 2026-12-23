@@ -60,10 +60,16 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
 
 const isUnit = (value: unknown): value is number => typeof value === 'number' && value >= 0 && value <= 1
 
+/** Högst så många punkter per streck, och så många per tur sammanlagt (beslut 2026-12-23). */
+export const MAX_POINTS_PER_STROKE = 500
+export const MAX_POINTS_PER_TURN = 10000
+
 /** Ett streck från ritaren, medan klockan går. Punkterna är tal mellan 0 och 1, så det ser lika ut på mobil och TV. */
 export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
   if (turn.stage !== 'drawing' || player !== turn.drawer || turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
-  if (!Array.isArray(stroke.points) || stroke.points.length === 0) return
+  if (!Array.isArray(stroke.points) || stroke.points.length === 0 || stroke.points.length > MAX_POINTS_PER_STROKE) return
+  const drawn = turn.strokes.reduce((sum, earlier) => sum + earlier.points.length, 0)
+  if (drawn + stroke.points.length > MAX_POINTS_PER_TURN) return
   if (!stroke.points.every(point => Array.isArray(point) && point.length === 2 && point.every(isUnit))) return
   return { ...turn, strokes: [...turn.strokes, stroke] }
 }

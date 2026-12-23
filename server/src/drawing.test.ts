@@ -87,6 +87,21 @@ describe('streck', () => {
     expect(strokeTurn(finished, drawer, line, READING_TIME + DRAWING_TIME)).toBeUndefined()
   })
 
+  it('tar emot ett streck med högst 500 punkter, men inte fler', () => {
+    const points = (count: number) => Array.from({ length: count }, (_, i) => [i / count, 0.5] as [number, number])
+    expect(strokeTurn(drawing, drawer, { ...line, points: points(500) }, READING_TIME)).toBeDefined()
+    expect(strokeTurn(drawing, drawer, { ...line, points: points(501) }, READING_TIME)).toBeUndefined()
+  })
+
+  it('tar emot punkter så länge turen totalt har högst 10 000 punkter', () => {
+    const points = (count: number) => Array.from({ length: count }, () => [0.5, 0.5] as [number, number])
+    const full = { ...drawing, strokes: Array.from({ length: 19 }, () => ({ ...line, points: points(500) })) }
+    expect(strokeTurn(full, drawer, { ...line, points: points(500) }, READING_TIME)?.strokes).toHaveLength(20)
+    const atLimit = { ...drawing, strokes: Array.from({ length: 20 }, () => ({ ...line, points: points(500) })) }
+    expect(strokeTurn(atLimit, drawer, { ...line, points: points(1) }, READING_TIME)).toBeUndefined()
+    expect(strokeTurn(full, drawer, { ...line, points: points(501) }, READING_TIME)).toBeUndefined()
+  })
+
   it('avvisar punkter utanför 0 till 1 och punkter som inte är tal', () => {
     for (const points of [[[-0.1, 0]], [[0, 1.01]], [[NaN, 0.5]], [[0.5, Infinity]], [[0.5]], []]) {
       expect(strokeTurn(drawing, drawer, { ...line, points: points as [number, number][] }, READING_TIME)).toBeUndefined()

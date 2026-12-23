@@ -136,6 +136,9 @@ Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen �
 ## 2026-12-23 – I Rita-gissa ritar man på mobilen (ägaren, grillsession #468)
 Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 2 minuter att rita (ersätter 1 minut från samma dag). Samma ljudknapp som i Julcharader läser upp ordet för den som ritar. 200 vardagsord och 100 julord slumpas. Man kan välja tjocklek på pennan och färg: rött, gult, blått, svart eller vitt. Ett ord per tur får hoppas över. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Då visas svaret på TV:n och den som ritar får ett nytt ord direkt. Flest rätta ord vinner, och alla i laget får samma poäng. Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. De andra lagen kan protestera mot ett ord när turen är slut. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
+## 2026-12-23 – Rita-gissa: storlek och ordet (ägaren, ärende #503)
+Högst 500 punkter per streck och 10 000 punkter per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [Rita-gissa](specs/minispel/rita-gissa.md).
+
 ## 2026-12-23 – Rita-gissa spelas i lag (ägaren, grillsession #468)
 En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Högst tre lag, så att spelet tar ungefär 13 minuter som mest. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
