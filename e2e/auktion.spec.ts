@@ -1,0 +1,75 @@
+import { test, expect, type Browser, type Page } from '@playwright/test'
+import type { GameView } from '@tomteland/shared'
+import { giveView } from './spelvy.js'
+import { violations } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { expectMobileFit } from './mobileFit.js'
+
+// #491: nisseauktionen efter ett minispel. Auktionen läggs in i vyn på vägen från servern, så att den syns utan att spelet når dit.
+type Auction = NonNullable<GameView['auction']>
+const open = (balance: number): Auction => ({ items: ['reveal', 'hacker', 'point'], resolved: false, acted: [2], me: { balance, passed: false } })
+
+async function room(browser: Browser, tv: Page, phones: { balance: number }[]) {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const pages: Page[] = []
+  for (const [index, { balance }] of phones.entries()) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+    await giveView(phone, { auction: open(balance) })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    pages.push(phone)
+  }
+  return pages
+}
+
+test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna och ger ingen kapad text', async ({ browser, page: tv }) => {
+  await giveView(tv, { auction: open(0) })
+  const [rich, poor] = await room(browser, tv, [{ balance: 7 }, { balance: 0 }])
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
+  await expect(rich.getByRole('group', { name: 'Välj en sak' })).toBeVisible()
+  await expect(rich.getByRole('button', { name: 'Bjud' })).toBeVisible()
+  // Har man inga tomtepengar finns inget bud att lägga, bara att avstå.
+  await expect(poor.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
+  await expect(poor.getByRole('button', { name: 'Avstå' })).toBeVisible()
+  await expect(tv.getByRole('button', { name: 'Hoppa över auktionen' })).toBeVisible()
+  // Klar och Nästa ska inte finnas under budgivningen.
+  await expect(rich.getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
+  await expect(rich.getByRole('button', { name: 'Nästa', exact: true })).toHaveCount(0)
+  expect(await violations(tv), 'TV auktion').toEqual([])
+  expect(await violations(rich), 'mobil auktion').toEqual([])
+  expect(await violations(poor), 'mobil utan pengar').toEqual([])
+  await expectNothingCut(tv, 'TV auktion')
+  await expectNothingCut(rich, 'mobil auktion')
+  await expectMobileFit(rich)
+  for (const phone of [rich, poor]) await phone.context().close()
+})
+
+test('man bjuder en gång på en sak, och ett dubbeltryck ger bara ett bud', async ({ browser, page: tv }) => {
+  await giveView(tv, { auction: open(0) })
+  const [phone, other] = await room(browser, tv, [{ balance: 7 }, { balance: 7 }])
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
+  await phone.getByLabel('Bud').fill('3')
+  await phone.getByRole('button', { name: 'Bjud' }).dblclick()
+  await expect(phone.getByRole('status').filter({ hasText: 'Väntar på de andra' })).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
+  // Den andra avstår, och då syns ingens bud för någon annan än sig själv.
+  await other.getByRole('button', { name: 'Avstå' }).click()
+  await expect(other.getByRole('status').filter({ hasText: 'Väntar på de andra' })).toBeVisible()
+  for (const page of [phone, other]) await page.context().close()
+})
+
+test('TV:n visar buden och vem som vann när alla har bjudit', async ({ browser, page: tv }) => {
+  const results = [{ seat: 1, kind: 'hacker', amount: 5, won: true }, { seat: 2, kind: 'hacker', amount: 3, won: false }]
+  await giveView(tv, { auction: { items: ['hacker'], resolved: true, acted: [1, 2], results } })
+  await room(browser, tv, [{ balance: 7 }, { balance: 7 }])
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByRole('list', { name: 'Buden' })).toContainText('vann för 5')
+  await expect(tv.getByRole('list', { name: 'Buden' })).toContainText('förlorade med 3')
+  expect(await violations(tv), 'TV efter auktionen').toEqual([])
+  await expectNothingCut(tv, 'TV efter auktionen')
+})
