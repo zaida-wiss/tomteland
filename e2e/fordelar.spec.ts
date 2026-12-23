@@ -61,6 +61,18 @@ test('fliken syns längst ner även utan fördelar, och lådan går då bara att
   for (const screen of [phone, other]) await screen.close()
 })
 
+// #608: när fingret släpper ska lådan ha sin slutliga höjd, inte höjden från draget tills pekaren släpps helt.
+test('lådan har sin slutliga höjd i samma stund som den öppnas', async ({ browser, page: tv }) => {
+  const [phone] = await start(browser, tv, [5, 0])
+  // Dokumentets bubbelfas körs efter Reacts hantering av pointerup, men före lostpointercapture.
+  await phone.evaluate(() => {
+    document.addEventListener('pointerup', () => { (window as unknown as { atUp?: string }).atUp = document.getElementById('fordelar')!.style.height })
+  })
+  await swipe(phone, -60)
+  expect(await phone.evaluate(() => (window as unknown as { atUp?: string }).atUp)).toBe('')
+  await expect(tab(phone)).toHaveAttribute('aria-expanded', 'true')
+})
+
 test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördelar ryms', async ({ browser, page: tv }) => {
   const [few, many] = await start(browser, tv, [5, 9])
   await expect(drawer(few)).toBeHidden()

@@ -37,6 +37,8 @@ export function Fordelar({ advantages = [] }: { advantages?: Advantage[] }) {
     const from = drag.current
     if (from?.id !== event.pointerId || !from.moved) return
     const up = from.y - event.clientY
+    // Dragets höjd släpps i samma steg som det nya läget, så att lådan aldrig står kvar halvdragen (#608).
+    setPulled(undefined)
     if (Math.abs(up) >= SWIPE) setOpen(up > 0)
   }
 
