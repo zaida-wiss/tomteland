@@ -8,4 +8,8 @@ Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automat
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
 
 ## Lag och omgångar
-Lagen slumpas så lika stora som möjligt. Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Öppet: hur långt spelet får bli vid många lag.
+- Två lag vid 4 och 5 spelare, tre lag från 6. Aldrig fler än tre: är man många blir lagen större (beslut 2026-12-23, #240). Vid 2 och 3 spelare spelar man var för sig, enligt [Spelarantal](../SPELARANTAL_SPEC.md).
+- Lagen slumpas så lika stora som möjligt.
+- Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
+- Det lottas vem i laget som visar. Alla behöver inte visa en charad (beslut 2026-12-23, #240).
+- Bara det egna laget gissar (beslut 2026-12-20).
