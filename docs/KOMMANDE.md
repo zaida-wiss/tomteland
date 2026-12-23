@@ -52,3 +52,7 @@
 - Ballongtävling: blås upp en ballong i en mugg för att flytta muggar (grillas) – [#457](https://github.com/zaida-wiss/tomteland/issues/457)
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Rundmärket som prickar i stället för ”Runda x av 10” (grillas) – [#464](https://github.com/zaida-wiss/tomteland/issues/464)
+- Spelordning: slumpade minispelplatser med fasta moment och placeholder – [#476](https://github.com/zaida-wiss/tomteland/issues/476)
+- Gissningar öppnas efter sjätte minispelet, grå ikon blir gul – [#477](https://github.com/zaida-wiss/tomteland/issues/477)
+- Sorteringskampen och Tvåminuterskänslan: bygg minispelen (saknar kod) – [#478](https://github.com/zaida-wiss/tomteland/issues/478)
+- Mobil: vid upp till 30 spelare skrollar spelarlistan och mobilen hålls ren – [#474](https://github.com/zaida-wiss/tomteland/issues/474)
