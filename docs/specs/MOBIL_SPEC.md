@@ -87,3 +87,6 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
 
 Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarfält och öppet tangentbord där text matas in. Anpassa layouten efter tillgänglig yta. Dölj inget innehåll för att slippa skrollning och behåll tillgänglig förstoring.
+
+## Lägsta bud på auktionen (beslut 2026-12-23)
+Lägsta bud är 1 tomtepeng. Se [beslutet](DECISIONS.md).

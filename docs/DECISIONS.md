@@ -3,6 +3,24 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
+Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
+
+## 2026-12-23 – Gissningsikonen grå före och gul efter sjätte minispelet (godkänt av ägaren, ärende #477)
+Gissningar har en symbolknapp i marginalen på samma plats som förstoringsglaset, med tillgängligt namn ”Gissningar”. Före sjätte minispelet är den grå, med ett låst lås, inaktiv, och förklaringen ”Öppnas efter sjätte minispelet” i aria-label och title. Efter sjätte minispelet är den gul, med ett öppet lås, och aktiv. Formen (lås eller öppet lås) är kännetecknet utöver färgen. Servern skickar läget även när gissningen är stängd. Se [gissning](specs/GISSNING_FINAL_SPEC.md).
+
+## 2026-12-23 – Gissa tiden: pott, delad plats och sortering (godkänt av ägaren, ärende #515)
+Den som stoppar efter 6 minuter får 0. Dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen (2026-12-20). Hela potten delas ut (2026-12-19). Delad plats delar andelarna lika. Tre eller fler delade ettor ger en kort utslagsomgång (2026-12-18). Listan sorteras efter 5 sekunder. Det ersätter de två tester i `timing.test.ts` som väntar på annat. Se [tvåminuterskänslan](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-23 – Nissar: vuxen eller barn i två knappar (godkänt av ägaren, ärende #544)
+Anslutning utan giltigt värde nekas först när spelaren väljer nivå. Join godkänns, men spelaren räknas inte som ny spelare i rummet förrän första nivåvalet. Valet görs med två knappar med symbol och text, inte med ett reglage. Nivån syns för alla i rostern, eftersom minispelen behöver den. Fotosteget kommer inte tillbaka efter omladdning när namnet är ifyllt. Se [nissar](specs/NISSAR_SPEC.md).
+
+## 2026-12-23 – Rita-gissa: storlek och ordet (godkänt av ägaren, ärende #503)
+En teckning får högst 500 punkter per streck och 10 000 punkter per tur. Ritaren ser ordet hela turen efter ”Jag är redo”. När ritaren avbryter visas ordet för alla. Se [rita-gissa](specs/minispel/rita-gissa.md).
+
+## 2026-12-23 – Auktionen: lägsta bud är 1 tomtepeng (godkänt av ägaren, ärende #491)
+Lägsta bud är 1 tomtepeng. Ordningen avslöjanden → auktion och 3 minuter efter varje minispel gäller som beslutat 2026-12-22, och ingår inte i detta beslut. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-23 – Detektivboken uppe till vänster (ägaren, grillärende #609)
 Detektivboken öppnas med sin ikon uppe till vänster, och inte uppe till höger. Det som rör hela spelet ligger kvar uppe till höger i marginalen, men inte detektivboken. Bekräftar beslutet 2026-12-22 (#330). Ersätter raden i DESIGN_SYSTEM.md om att allt som rör hela spelet ligger uppe till höger, som saknade undantaget. Specen: [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -135,9 +153,6 @@ Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen �
 
 ## 2026-12-23 – I Rita-gissa ritar man på mobilen (ägaren, grillsession #468)
 Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 2 minuter att rita (ersätter 1 minut från samma dag). Samma ljudknapp som i Julcharader läser upp ordet för den som ritar. 200 vardagsord och 100 julord slumpas. Man kan välja tjocklek på pennan och färg: rött, gult, blått, svart eller vitt. Ett ord per tur får hoppas över. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Då visas svaret på TV:n och den som ritar får ett nytt ord direkt. Flest rätta ord vinner, och alla i laget får samma poäng. Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. De andra lagen kan protestera mot ett ord när turen är slut. Se [Rita-gissa](specs/minispel/rita-gissa.md).
-
-## 2026-12-23 – Rita-gissa: storlek och ordet (ägaren, ärende #503)
-Högst 500 punkter per streck och 10 000 punkter per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Rita-gissa spelas i lag (ägaren, grillsession #468)
 En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Högst tre lag, så att spelet tar ungefär 13 minuter som mest. Se [Rita-gissa](specs/minispel/rita-gissa.md).
