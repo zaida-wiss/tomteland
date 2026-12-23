@@ -438,8 +438,9 @@ function App() {
       </section>
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
-    {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
-      <div className="invite">
+    {tv && invite && state && !ended && !replaced && !entering && !rejected && (
+      // Efter start blir skylten en miniatyr uppe till vänster (#564).
+      <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />
