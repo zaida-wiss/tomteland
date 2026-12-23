@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Would you rather: 10 tomtepengar när bara den andra gissade rätt (ägaren, ärende #578)
+Den som blev rätt gissad men själv gissade fel får 10 tomtepengar i stället för 50. Den som gissar rätt får 50 som förut. Ersätter beloppet till den gissade i beslutet 2026-12-20 (50 till båda). Öppet: om det blir 60 eller 100 när båda gissningarna är rätt.
+
 ## 2026-12-23 – Julcharader för 2 och 3 spelare (ägaren, grillsession #240)
 Samma regler som i [Rita-gissa](specs/minispel/rita-gissa.md): alla visar två charader var, och både den som visar och den som gissar rätt först får ett poäng. Flest poäng vinner. Två spelare delar alltid potten. Alla visar, även den som inte gärna står i centrum. Byggs i #577.
 
