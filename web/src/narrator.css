@@ -7,3 +7,4 @@
 .narration-caption.tv { position: fixed; left: 1rem; right: 1rem; bottom: .6rem; z-index: 4; pointer-events: none; font-size: 1.1rem; }
 .narration-caption .transcript { margin: 0; }
 .berattaren-logg { max-height: 40vh; overflow-y: auto; padding-left: 1.2rem; }
+.narration-strip { display: block; width: 100%; min-height: 2.75rem; margin: .4rem 0; padding: .4rem .7rem; border: 0; border-radius: .6rem; background: rgba(0,0,0,.72); color: #fff; font: inherit; font-size: .9rem; line-height: 1.35; text-align: left; white-space: normal; }
