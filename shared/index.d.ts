@@ -63,7 +63,7 @@ export interface GameView {
   drawing?: {
     stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
     /** Finns bara hos ritaren. */
-    drawer?: true
+    drawer?: boolean
     strokes: { points: [number, number][], color: string, width: number }[]
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
