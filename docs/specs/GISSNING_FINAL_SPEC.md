@@ -36,3 +36,6 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 - Spelarnas svar är hemliga tills en vinnare är utsedd. Vinnaren avslöjar det rätta svaret. Mysteriets sanning förklaras i finalen, enligt ovan.
 - Placeringslistan har en kolumn per kategori (VEM, VAD, VAR, VARFÖR) och en rad per spelare. Rätt svar markeras med en bock som symbol, inte bara med färg (designsystemet). Svar som avviker från det rätta visas med röd text: spelarens svar står i cellen (ägaren, muntligt). Inget kryss. Svarets text är själv signalen, så färgen är inte ensam signal enligt [AGENTS.md](../../AGENTS.md) krav 5.
 - Placeringslistan är tillgänglig för alla samtidigt, se [spelarantal](SPELARANTAL_SPEC.md).
+
+## Gissningsikonen (beslut 2026-12-23)
+Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](DECISIONS.md).

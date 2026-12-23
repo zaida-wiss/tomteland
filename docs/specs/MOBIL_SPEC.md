@@ -90,3 +90,6 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 
 ## Spelboken (beslut 2026-12-23)
 Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Personlighetstexten är låst från start och låses upp för alla spelare när berättaren intervjuat nissen eller i ett privat telefonsamtal med nissen. Ledtrådar från privata samtal är personliga och gäller bara den spelare som tar emot samtalet. Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
+
+## Lägsta bud på auktionen (beslut 2026-12-23)
+Lägsta bud är 1 tomtepeng. Se [beslutet](DECISIONS.md).
