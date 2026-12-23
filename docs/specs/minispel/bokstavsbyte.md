@@ -11,9 +11,10 @@ Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt pl
 - Alla får lika många ord och har en viss tid på sig (2026-12-23). Tolkning: alla pusslar samtidigt på sin egen mobil. Flest rätta ord när tiden är slut vinner, och vid lika många vinner den som blev klar först.
 - Fem ord på tre minuter (2026-12-23).
 - Bara barn får hjälp när de fastnar: efter 20 sekunder på samma ord hoppar en bokstav själv till rätt plats, och sedan en till var tionde sekund (2026-12-23). Tolkning: alla, även vuxna, får hoppa över ett ord och ta det sist.
+- Alla spelar själva, även när man är många (2026-12-23).
+- Tolkning: tomtepengarna delas ut efter placering enligt de vanliga reglerna för vinstsumman, eftersom ägaren inte har sagt något annat.
+- Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
 ## Öppna frågor (grilla en i taget)
-1. Lag när man är många?
-2. Hur delas tomtepengarna ut?
-3. Vilka ord och meningar ska vara med?
-4. Vad ska spelet heta?
+1. Godkänna [orden och meningarna](BOKSTAVSBYTE_ORD.md).
+2. Vad ska spelet heta?
