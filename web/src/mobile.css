@@ -90,6 +90,16 @@ main:not(.tv):has(.gissning-val) {
   & .gissning-val select { min-width: 0 }
 }
 
+/* Runda 2 på en kort mobil ryms utan skrollning, så att spelboken-knappen syns (#473). */
+@media (max-height: 640px) {
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .game { margin-top: .1rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .2rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather h2 { font-size: 1.2rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather p { margin: 0 }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) section { padding: .25rem; gap: .25rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.4rem; line-height: 1.1 }
+}
+
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */
 @media (max-height: 640px) {
   main:not(.tv):has(.misstankar) {
