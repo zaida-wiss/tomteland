@@ -44,9 +44,12 @@ async function measureCards(context: BrowserContext, delayFont: boolean) {
   const corners = [tv.getByRole('group', { name: 'Var i spelet' }), tv.getByRole('group', { name: 'TV:ns val' })]
   for (const corner of corners) {
     const c = await corner.boundingBox()
-    for (const box of boxes) {
+    const name = await corner.getAttribute('aria-label')
+    for (const [index, box] of boxes.entries()) {
       const overlaps = box.x < c!.x + c!.width && box.right > c!.x && box.y < c!.y + c!.height && box.bottom > c!.y
-      expect(overlaps, 'spelarkort täcker ett hörn').toBe(false)
+      // Diagnos (#473): vid fel visas kortets och hörnets koordinater i fel-texten.
+      const info = `kort ${index + 1} ${JSON.stringify(box)} mot ${name} ${JSON.stringify(c)} vy ${JSON.stringify(await tv.evaluate(() => ({ w: innerWidth, h: innerHeight })))}`
+      expect(overlaps, `spelarkort täcker ett hörn: ${info}`).toBe(false)
     }
   }
   for (const phone of phones) await phone.close()
