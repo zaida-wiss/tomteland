@@ -9,8 +9,8 @@ Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om
 
 ## Lag och omgångar
 - Två lag vid 4 och 5 spelare, tre lag från 6. Aldrig fler än tre: är man många blir lagen större (beslut 2026-12-23, #240). Vid 2 och 3 spelare spelar man var för sig, enligt [Spelarantal](../SPELARANTAL_SPEC.md).
-- Lagen slumpas så lika stora som möjligt.
+- Lagen slumpas så lika stora som möjligt, och så att varje lag får minst en som är okej med att visa (beslut 2026-12-23, #240).
 - Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
 - Det lottas vem i laget som visar. Alla behöver inte visa en charad (beslut 2026-12-23, #240).
-- Den som enligt svaren i [Would you rather](would-you-rather.md#från-svar-till-lag-och-roller) inte gärna står i centrum ska inte behöva visa. Det lottas bland de andra i laget (beslut 2026-12-23, #240). Det gäller den som inte valde ”stå i centrum”-svaret (Extraversion) i någon av de åtta frågorna (beslut 2026-12-23, #240). Öppet: vad som händer om det gäller alla i laget, eller om lotten faller på någon som ändå inte vill.
+- Den som enligt svaren i [Would you rather](would-you-rather.md#från-svar-till-lag-och-roller) inte gärna står i centrum ska inte behöva visa. Det lottas bland de andra i laget (beslut 2026-12-23, #240). Det gäller den som inte valde ”stå i centrum”-svaret (Extraversion) i någon av de åtta frågorna (beslut 2026-12-23, #240). Öppet: vad som händer om de som är okej med att visa inte räcker till alla lag (förslag: laget får frågan ”Vem vill visa?”, och trycker ingen inom 20 sekunder går turen vidare utan poäng), eller om lotten faller på någon som ändå inte vill.
 - Bara det egna laget gissar (beslut 2026-12-20).
