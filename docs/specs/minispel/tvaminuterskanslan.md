@@ -11,6 +11,7 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 - Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
 - Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
 - TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
+- Den som inte har stoppat 6 minuter efter start stoppas automatiskt och får veta på sin mobil att gränsen är passerad med råge och att tidsuppfattningen tyvärr var dålig den här gången. Spelaren hamnar sist och får inga tomtepengar (beslut 2026-12-23). Tolkning: skriv det skämtsamt och snällt, eftersom barn är med.
 - När alla har stoppat visas tiderna i samma stoppordning.
 - Fem sekunder efter tidsvisningen markeras vinnaren.
 - Ytterligare fem sekunder senare sorteras listan efter absolut avvikelse från 120 sekunder, närmast först, oavsett om stoppet skedde före eller efter måltiden.
@@ -20,4 +21,4 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
 
 ## Öppet
-Slutligt namn, maximal speltid (fem minuter föreslaget men inte beslutat för detta spel), hantering av uteblivet stopp, exakt lika avvikelse enligt befintliga utslagsregler, avbrott och återinträde, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
+Slutligt namn, exakt lika avvikelse enligt befintliga utslagsregler, avbrott och återinträde, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
