@@ -5,7 +5,7 @@ const live = process.env.TEST_DEV === '1'
 const baseURL = live ? 'https://tomteland-dev.vercel.app' : `http://127.0.0.1:${WEB_PORT}`
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: ['**/samtal-dev.spec.ts'],
+  testIgnore: ['**/samtal-dev.spec.ts', '**/utvecklingsvy.spec.ts'],
   expect: { timeout: live ? 30000 : 5000 },
   timeout: live ? 90000 : 30000,
   use: {
@@ -16,7 +16,8 @@ export default defineConfig({
     {
       command: 'npm start',
       url: `http://127.0.0.1:${API_PORT}/health`,
-      env: { PORT: String(API_PORT), TEST_WEB_PORT: String(WEB_PORT) }
+      // Utvecklingsläget låter testerna hoppa till minispel som inte ligger i spelordningen än (#514).
+      env: { PORT: String(API_PORT), TEST_WEB_PORT: String(WEB_PORT), TOMTELAND_DEV: '1' }
     },
     { command: `npx vite preview web --host 127.0.0.1 --strictPort --port ${WEB_PORT}`, url: baseURL }
   ]

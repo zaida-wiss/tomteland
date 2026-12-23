@@ -1,0 +1,115 @@
+import { test, expect, type Browser, type Page } from '@playwright/test'
+import type { Advantage } from '@tomteland/shared'
+import { giveAdvantages } from './fordelar.js'
+import { violations } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { expectMobileFit } from './mobileFit.js'
+
+// #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
+const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
+const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
+const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
+
+async function start(browser: Browser, tv: Page, counts: number[]) {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const [index, count] of counts.entries()) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+    if (count) await giveAdvantages(phone, some(count))
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    phones.push(phone)
+  }
+  await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
+  return phones
+}
+
+const tab = (phone: Page) => phone.getByRole('button', { name: 'Dina fördelar' })
+const drawer = (phone: Page) => phone.getByRole('region', { name: 'Dina fördelar' })
+const height = async (phone: Page) => (await drawer(phone).boundingBox())!.height
+
+async function swipe(phone: Page, dy: number) {
+  const box = (await tab(phone).boundingBox())!
+  const x = box.x + box.width / 2, y = box.y + box.height / 2
+  await phone.mouse.move(x, y)
+  await phone.mouse.down()
+  await phone.mouse.move(x, y + dy / 2)
+  await phone.mouse.move(x, y + dy)
+  await phone.mouse.up()
+}
+
+test('fliken syns längst ner även utan fördelar, och lådan går då bara att dra ut en kort bit', async ({ browser, page: tv }) => {
+  const [phone, other] = await start(browser, tv, [0, 3])
+  await expect(tab(phone)).toHaveAttribute('aria-expanded', 'false')
+  const box = (await tab(phone).boundingBox())!
+  expect(box.y + box.height).toBeCloseTo(568, 0)
+  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(24)
+  await expectMobileFit(phone)
+
+  await tab(phone).click()
+  await expect(tab(phone)).toHaveAttribute('aria-expanded', 'true')
+  await expect(drawer(phone).getByRole('listitem')).toHaveCount(0)
+  const empty = await height(phone)
+  expect(empty).toBeGreaterThan(0)
+  await tab(other).click()
+  expect(await height(other)).toBeGreaterThan(empty)
+  await expect(tv.getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
+  for (const screen of [phone, other]) await screen.close()
+})
+
+test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördelar ryms', async ({ browser, page: tv }) => {
+  const [few, many] = await start(browser, tv, [5, 9])
+  await expect(drawer(few)).toBeHidden()
+
+  await swipe(few, -60)
+  await expect(tab(few)).toHaveAttribute('aria-expanded', 'true')
+  await expect(drawer(few).getByRole('listitem')).toHaveText(names)
+  await expect(drawer(few).locator('li svg')).toHaveCount(5)
+  await swipe(few, 60)
+  await expect(tab(few)).toHaveAttribute('aria-expanded', 'false')
+  await expect(drawer(few)).toBeHidden()
+
+  await tab(few).focus()
+  await few.keyboard.press('Enter')
+  await expect(drawer(few)).toBeVisible()
+  await few.keyboard.press('Space')
+  await expect(drawer(few)).toBeHidden()
+
+  await tab(few).click()
+  await tab(many).click()
+  await expect(drawer(many).getByRole('listitem')).toHaveCount(9)
+  expect(await height(many)).toBeGreaterThan(await height(few))
+  for (const phone of [few, many]) {
+    await expectNothingCut(phone, 'fördelslådan')
+    await expectMobileFit(phone)
+    expect(await violations(phone)).toEqual([])
+  }
+  for (const screen of [few, many]) await screen.close()
+})
+
+test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
+  test.slow()
+  const phones = await start(browser, tv, [0, 0])
+  const clear = async (phone: Page, name: string) => {
+    const button = (await phone.getByRole('button', { name, exact: true }).boundingBox())!
+    const flik = (await tab(phone).boundingBox())!
+    expect(button.y + button.height, name).toBeLessThanOrEqual(flik.y)
+    // Breda nissar får sticka ut ur sin bricka (wyr.css), så här mäts texten och sidans höjd.
+    await expectNothingCut(phone, name)
+    expect(await phone.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(568)
+  }
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await clear(phones[0], 'Klar')
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  await clear(phones[0], '📖 Spelbok')
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
+  await clear(phones[0], '📖 Spelbok')
+  for (const phone of phones) await phone.close()
+})

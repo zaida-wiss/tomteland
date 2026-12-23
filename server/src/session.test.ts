@@ -1,6 +1,6 @@
 import { once as nodeOnce } from 'node:events'
 import type { AddressInfo } from 'node:net'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -392,4 +392,37 @@ it('tar emot 30 spelare och avvisar den 31:a (2–30 spelare, beslut 2026-12-20)
     new Promise(resolve => setTimeout(() => resolve('ingen'), 300)),
   ])
   expect(update).toBe('ingen')
+})
+
+// #449 – fördelarna ligger i det sparade spelet och skickas bara till ägaren.
+it('visar ägarens fördelar efter serveromstart och återanslutning, men inte för TV:n eller en annan mobil', async () => {
+  await start()
+  const [owner, first, second] = [randomUUID(), randomUUID(), randomUUID()]
+  const tv = connect(owner)
+  const [id] = await once(tv.emit('create'), 'room')
+  for (const token of [first, second]) await once(connect(token).emit('join', id), 'roster')
+  const intro = new Promise<void>(resolve => tv.on('game', game => { if (game.phase === 'intro') resolve() }))
+  tv.emit('start')
+  await intro
+  await server.io.close()
+
+  const advantages = [{ id: 'f1', kind: 'peek' as const, price: 40 }]
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const session = (await store.find({ _id: String(id) }, new Date(now)))!
+  const player = createHash('sha256').update(id + createHash('sha256').update(first).digest('hex')).digest('hex')
+  expect(session.game!.players).toContain(player)
+  await store.save({ ...session, version: session.version + 1, game: { ...session.game!, advantages: { [player]: advantages } } })
+  store.close()
+
+  await start()
+  const views = []
+  views.push((await once(connect(owner).emit('create'), 'game'))[0])
+  views.push((await once(connect(second).emit('join', id), 'game'))[0])
+  for (const view of views) expect(view).not.toHaveProperty('advantages')
+  for (const attempt of [1, 2]) {
+    const phone = connect(first)
+    const [view] = await once(phone.emit('join', id), 'game')
+    expect(view, `anslutning ${attempt}`).toMatchObject({ advantages })
+    phone.close()
+  }
 })

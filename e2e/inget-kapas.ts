@@ -1,7 +1,9 @@
 import { expect, type Page } from '@playwright/test'
+import { settle } from './settle.js'
 
 // #256: ingen synlig text får kapas, varken av skärmkanten eller av en ruta som inte släpper ut den.
 export async function cutText(page: Page) {
+  await settle(page)
   return page.evaluate(() => {
     const cut = new Set<string>()
     const width = document.documentElement.clientWidth

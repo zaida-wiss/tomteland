@@ -11,4 +11,4 @@ Samtycke, beskärning, teknisk radering, övriga flikar utöver anteckningar, mi
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
 
 ## Spelarens bild
-Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Bilden tas bort från telefonen när spelet slutar.
+Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. När bilder tas bort står i [sessionen](SESSION_SPEC.md#spelarens-bild).

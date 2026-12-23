@@ -30,7 +30,7 @@ Arbetet:
 - [Spelregler](GAME_SPEC.md), [ordlista](GLOSSARY.md), [beslut](docs/DECISIONS.md) och [berörda specifikationer](docs/specs/). Börja i spelreglernas tabell ”Var står vad” och läs bara den gren uppgiften gäller. Senaste uttryckliga godkännande gäller. Skilj förslag från beslut.
 - Dokumentationen är ett träd: det alla behöver ligger högst och kort, detaljer längre ner. Skriv varje regel på ett ställe och länka dit. Varje minispel har en egen fil i `docs/specs/minispel/`.
 - Alla AI-modeller kör samma [flöde med Matt Pococks skills](docs/agents/skills.md): grilla → beslut → spec → ärenden → TDD → granskning → PR. Läs det innan du börjar på en uppgift, och [domänguiden](docs/agents/domain.md). Kontrollera kompatibilitet före installation. Övriga agentfiler pekar hit utan egna regler.
-- För nya funktioner, grilla först. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
+- För nya funktioner, grilla först och följ [grillsessionen](docs/agents/skills.md#grillsession-från-fråga-till-ready-for-agent) fram till `ready-for-agent`. Dokumentera godkända beslut, uppdatera specifikationen och skapa små verifierbara ärenden utan dubbletter. Gissa inte vid konflikter. Lyft viktiga designval, kostnader, behörigheter och blockerare.
 
 ## Spara det ägaren säger
 
@@ -90,6 +90,8 @@ Flera sessioner kan arbeta samtidigt. Därför:
 ## Leverera
 
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
+- Kör alltid lint, typkontroll, bygge, enhetstester och de berörda webbläsartesterna lokalt innan PR. Då fastnar inget i CI i onödan.
+- Fastnar en PR (CI rött, väntar på merge eller kö) tar sessionen nästa PR i turordning på grenen och fortsätter så länge det går. PR-kön per målgren står i [beslut](docs/DECISIONS.md).
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Innan PR mot `stage` dras senaste `origin/stage` in i grenen (`git fetch origin` och `git merge origin/stage`, eller uppdatera PR:en). Kontrollerna körs mot det som faktiskt ska mergas.
 - Bara en öppen PR per målgren åt gången (`stage`, `dev` eller `main`). Olika målgrenar får ha varsin öppen PR samtidigt. Övriga PR:er för samma målgren väntar i kö och körs en i taget: nästa startar först när föregående är mergad eller stängd, och då dras målgrenen in på nytt. Beslut 2026-12-23, se [beslut](docs/DECISIONS.md).

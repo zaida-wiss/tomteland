@@ -33,7 +33,7 @@ main:has(.wyr-mobile) header, .panel:has(.wyr-mobile) .own, .game:has(.wyr-mobil
 section:has(.wyr-mobile) { padding: .5rem; border: none }
 .panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
 .wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
-.wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem); grid-template-rows: auto auto auto 1fr auto }
+.wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto auto auto 1fr auto }
 .wyr-mobile .wyr-count { line-height: 32px; font-size: .85rem; text-align: left; opacity: 1 }
 .wyr-mobile .wyr-question { font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
 .wyr-mobile h3 { margin: 0; font-size: 1rem }

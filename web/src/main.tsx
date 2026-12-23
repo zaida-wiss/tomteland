@@ -2,7 +2,8 @@ import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
-import { Narrator, NarrationCaption, NarrationStrip } from './Narrator'
+import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
+import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
@@ -11,6 +12,7 @@ import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
+import { Fordelar } from './Fordelar'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
@@ -97,7 +99,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, mySeat, profiles, narrationProgress, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], narrationProgress: number, castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -109,18 +111,15 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
       </>
     )
   }
-  const playing = game.minigame && !game.minigame.finished
+  const timing = !!game.timing && game.timing.stage !== 'done'
+  const playing = timing || (game.minigame && !game.minigame.finished)
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
-        <NarrationCaption text={game.narrationText} progress={narrationProgress} tv={true} />
-      )}
-      {!tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
-        <NarrationStrip key={game.narrationText} text={game.narrationText} />
-      )}
+      {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
+      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -129,7 +128,7 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
           {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
       )}
-      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p>Titta på TV:n. Alven berättar.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
@@ -147,6 +146,9 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && <Wait wait={game.wait} />}
+          {game.timing && (tv
+            ? <GissaTidenTv timing={game.timing} names={game.names} />
+            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
@@ -170,13 +172,13 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && game.phase !== 'intro' && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
+          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
         </>
       )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
-          {!game.paused && !game.wyr && (
+          {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -312,6 +314,8 @@ function App() {
         (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
       )) navigator.vibrate?.(120)
       previous = view
+      // Spelet är slut när vinnaren är utsedd. Då behövs den egna bilden inte längre (#572).
+      if (!tv && view.winner) changePhoto(null)
       setGame(view)
     })
     socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
@@ -351,7 +355,14 @@ function App() {
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}
-        onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
+        onEnd={() => {
+          if (game.narration && socket.connected) socket.emit('narrated', game.narration)
+          if (game.phase !== 'intro' || game.narration !== 'berattare-intro') return
+          if (game.cast) setCastStage(true)
+          else introDone()
+        }} />}
+      {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
+        : state && game?.narrationText && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
       {!(home && entering) && <header>
@@ -363,7 +374,8 @@ function App() {
         {ended ? (
           <div role="status">
             <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
-            {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} />}
+            {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} fallbackMs={SLUTORD.length * 65} onProgress={setNarrationProgress} />}
+            {tv && <small className="rosten">Berättarens röst: Alma av Daniel Nylander, CC BY 4.0</small>}
             <button onClick={() => location.assign('/')}>Nytt spel</button>
           </div>
         ) : replaced ? (
@@ -420,7 +432,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} narrationProgress={tv ? narrationProgress : 1} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
@@ -428,6 +440,7 @@ function App() {
           </>
         )}
       </section>
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
       <div className="invite">

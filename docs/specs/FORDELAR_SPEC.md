@@ -1,12 +1,31 @@
 # Fördelar (köps på Nisseauktionen)
-Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur varje fördel fungerar i detalj.
+Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och användning är grillade i #462.
 
 ## Beslutat för alla fördelar
-- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på en plats när man vill ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
-- En köpt fördel gäller hela spelet, inte bara en utmaning. Ersätter den öppna frågan om hur länge en fördel gäller ([beslut 2026-12-22](../DECISIONS.md)).
+- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på valfri plats när man vill, utom [medan ett minispel pågår](#när-fördelar-får-användas-beslut-2026-12-23-462) ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller även köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
-- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp och Hacker). Peka ut finns kvar, se nedan ([beslut 2026-12-22](../DECISIONS.md)).
+- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23).
+
+## Så visas fördelarna (beslut 2026-12-23, #462)
+- Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
+- Alla ser på TV:n vem som köper vad under auktionen. Bara det första budet är dolt, tills alla har lagt sina ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)). Efter auktionen visas det inte någon mer gång, varken som lista eller historik. De andra får själva komma ihåg vem som har vad.
+- Fördelarna ligger i en liten panel som är infälld nere på mobilen. Det som syns är en liten flik med en pil upp, så att man ser att det går att dra ut den.
+- Fliken syns alltid, även när man inte har någon fördel. Då är panelen tom och går bara att dra ut en kort bit.
+- Panelen fungerar ungefär som ett kassaskrin med en låda som man drar ut. Ju fler fördelar man har, desto längre går den att dra ut.
+- Man sveper upp fliken för att se fördelarna. Fliken går också att trycka på, eftersom allt som dras även ska gå att klicka (WCAG 2.2 AA, 2.5.7, krav 7).
+
+## Så används en fördel (beslut 2026-12-23, #462)
+1. Man trycker på fördelen i panelen och ser kort vad den gör.
+2. Man väljer en spelare, om fördelen kräver det. Vid [Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462) väljer man spelare efter att man har tryckt på Använd.
+3. Fördelen används först när man trycker på Använd. Fäller man in panelen innan dess händer ingenting, och fördelen är kvar.
+
+## När fördelar får användas (beslut 2026-12-23, #462)
+- Minispelen ska störas så lite som möjligt. Fördelar går inte att använda medan ett minispel pågår.
+- Spelarna får först veta vad nästa minispel går ut på. Sedan kan de använda fördelar, innan minispelet börjar. Tolkning: det sker i förberedelsen ”Snart minispel”, innan alla är redo ([minispelsreglerna](minispel/README.md)).
+- Varje plats avslutas med en sammanställning på TV:n, innan man går vidare till nästa plats. Där står alltid vilka fördelar som har använts, av vem, och hur utfallet blev. Inget minispel kan ta bort den. Vad Tjuvkika visade berättas aldrig för de andra.
+- Det finns ingen fördel för att stå över ett minispel.
 
 ## Fördelarna
 | Fördel | Pris | Källa |
@@ -14,15 +33,14 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 | Avslöja uppdrag | vinns på auktionen; skild från Misstänkt | [beslut 2026-12-23](../DECISIONS.md) |
 | Tjuvkika | bud. Väljer en spelare, får dennes nyaste ledtråd man inte redan har | [beslut 2026-12-22](../DECISIONS.md) |
 | Friköp | bud. Används när man blir utpekad | [beslut 2026-12-22](../DECISIONS.md) |
-| Hacker | bud (ersätter fast 100) | [beslut 2026-12-22](../DECISIONS.md) |
-| Peka ut | fast 50. Bara för nöje. Se [PEKA_UT_SPEC](PEKA_UT_SPEC.md) | [beslut 2026-12-22](../DECISIONS.md) |
+| Hacker | bud (ersätter fast 100). Den valda spelaren behåller sina tomtepengar, och hackern får dubbla summan (bekräftat 2026-12-23) | [beslut 2026-12-22](../DECISIONS.md) |
+| Peka ut | bud (ersätter fast 50). Bara för nöje. Se [PEKA_UT_SPEC](PEKA_UT_SPEC.md) | [beslut 2026-12-22](../DECISIONS.md) |
 
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
-## Öppna frågor (grilla en i taget)
-1. Hur visas fördelarna för den som äger dem, och syns de för andra spelare?
-2. Vilken visning gäller för vilken fördel? Peka ut ska hanteras som de andra (ägaren, 2026-12-23).
-3. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
+## Öppna frågor
+Inga för fördelarna i allmänhet. Det som återstår för Peka ut står i [dess spec](PEKA_UT_SPEC.md).
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång, och man bekräftar med Använd. Ingen fördel för att stå över ett minispel. De öppna frågorna är omnumrerade.
