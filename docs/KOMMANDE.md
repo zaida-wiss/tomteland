@@ -11,6 +11,7 @@
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Svep åt sidan för att välja nisse, föremål och plats i gissningen – [#566](https://github.com/zaida-wiss/tomteland/issues/566)
 - TV: kvinnlig berättarröst, och det hon säger står bredvid henne – [#582](https://github.com/zaida-wiss/tomteland/issues/582)
+- Mobil: ”Titta på TV:n” medan berättaren pratar, men fritt att byta vy – [#583](https://github.com/zaida-wiss/tomteland/issues/583)
 - Bakgrunder till de fem platser som saknar bild – [#580](https://github.com/zaida-wiss/tomteland/issues/580)
 - Would you rather: 10 tomtepengar när bara den andra gissade rätt – [#578](https://github.com/zaida-wiss/tomteland/issues/578)
 - Julcharader för 2 och 3 spelare – [#577](https://github.com/zaida-wiss/tomteland/issues/577)
