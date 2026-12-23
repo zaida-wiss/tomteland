@@ -6,7 +6,9 @@ import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, GameView, Phase } from '@tomteland/shared'
+import type { Advantage, GameView, Mission, Phase } from '@tomteland/shared'
+import { randomInt } from 'node:crypto'
+import { MISSIONS } from './missions.js'
 
 export type { Phase, RoundContext }
 
@@ -33,6 +35,10 @@ export type Game = {
   coins?: Record<string, number>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
+  /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
+  missions?: Record<string, { id: string, task?: number }[]>
+  /** Radnummer i uppdragslistan som redan har kommit i det här spelet. */
+  missionsUsed?: number[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
@@ -70,6 +76,7 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
+  | { type: 'mission', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
   /** TV:n: berättarens klipp är slut. */
@@ -126,6 +133,27 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
+}
+
+// Startar ett köpt uppdrag: en slumpad rad från listan, utan att samma rad kommer igen i samma spel.
+function startMission(game: Game, player: string, id: string, context: RoundContext): Game | undefined {
+  const owned = game.missions?.[player] ?? []
+  const mission = owned.find(m => m.id === id)
+  if (!mission || mission.task !== undefined || game.left.includes(player)) return
+  const used = game.missionsUsed ?? []
+  const free = MISSIONS.map((_, index) => index).filter(index => !used.includes(index))
+  const pool = free.length ? free : MISSIONS.map((_, index) => index)
+  const task = pool[(context.draw ?? randomInt)(pool.length)]
+  const started = owned.map(m => m.id === id ? { ...m, task } : m)
+  return { ...game, missions: { ...game.missions, [player]: started }, missionsUsed: free.length ? [...used, task] : [task] }
+}
+
+function withoutStarted(missions: NonNullable<Game['missions']>): NonNullable<Game['missions']> {
+  return Object.fromEntries(Object.entries(missions).map(([player, owned]) => [player, owned.filter(m => m.task === undefined)]))
+}
+
+function missionView({ id, task }: { id: string, task?: number }): Mission {
+  return task === undefined ? { id } : { id, text: MISSIONS[task], clip: 'uppdrag-' + task }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -231,6 +259,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'stop') return context && stopTiming(game, player, context)
+  if (command.type === 'mission') return context && startMission(game, player, command.id, context)
   if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -285,7 +314,9 @@ function moveOn(game: Game, context?: RoundContext): Game {
   return following === 'klar' || !following ? advance({ ...game, wyr: undefined, traits: game.wyr!.scores }, context, true) : { ...game, wyr: following }
 }
 
-function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
+function advance(start: Game, context?: RoundContext, afterWyr = false): Game {
+  // Ett startat uppdrag måste göras innan gruppen lämnar platsen. Ett som inte har startats ligger kvar.
+  const game = { ...start, missions: start.missions && withoutStarted(start.missions) }
   const active = game.players.filter(p => !game.left.includes(p))
   // Efter introt spelas Would you rather, minispel 1.
   if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) {
@@ -306,7 +337,9 @@ function removePlayer(game: Game, player: string): Game {
   delete coins[player]
   const advantages = game.advantages && { ...game.advantages }
   delete advantages?.[player]
-  return settle({ ...game, coins, ...advantages && { advantages }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  const missions = game.missions && { ...game.missions }
+  delete missions?.[player]
+  return settle({ ...game, coins, ...advantages && { advantages }, ...missions && { missions }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -454,6 +487,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
+    ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

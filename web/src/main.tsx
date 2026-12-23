@@ -13,6 +13,7 @@ import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { Fordelar } from './Fordelar'
+import { Uppdrag } from './Uppdrag'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
@@ -437,6 +438,7 @@ function App() {
         )}
       </section>
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
+      {!tv && playing && game.me && <Uppdrag missions={game.missions} start={id => { if (socket.connected) socket.emit('mission', id) }} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
       <div className="invite">

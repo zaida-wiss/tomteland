@@ -335,6 +335,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       return { type: 'seal', player: memberKey,
         guesses: guesses.map(({ seat, item, place, motive }) => ({ culprit: players[seat - 1], item, place, motive })) }
     }))
+    // Mobilen startar ett köpt uppdrag (#496). Bara spelarens egna uppdrag kan startas.
+    socket.on('mission', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
+      ? { type: 'mission', player: memberKey, id } : undefined))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {

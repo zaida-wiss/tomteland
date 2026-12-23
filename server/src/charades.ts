@@ -5,6 +5,8 @@ import type { Game } from './engine.js'
 export type RoundContext = {
   now: number
   online: string[]
+  /** Slumpar ett tal från 0 till size - 1. Tester styr utfallet med den. */
+  draw?: (size: number) => number
 }
 
 export type Charade = {
