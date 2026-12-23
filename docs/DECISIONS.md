@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Majoriteten kan protestera mot ett uppdrag (ägaren, grillsession #155)
-Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-23 – Varje uppdrag måste ha vittnen (ägaren, grillsession #155)
 Uppdrag görs i rummet inför minst en annan spelare, som ska kunna intyga att det blev gjort. Uppdrag som inte går att bevittna är utbytta. Se [uppdragen](specs/UPPDRAG_LISTA.md).
