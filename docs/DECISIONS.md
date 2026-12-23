@@ -3,6 +3,18 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
+Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
+
+## 2026-12-23 – Egen bild tas alltid med kameran (ägaren, grillsession #482)
+Man ska inte kunna välja en gammal bild. Fotoknapparna behåller den korta texten ”Ta foto” (tolkning av svaret). Ersätter att man kan välja en sparad bild (2026-12-19 och 2026-12-22). Man kan zooma in och ut medan kameran är igång, så att ansiktet passar i ovalen. Zoomen gäller överallt där spelet använder kameran, även i Reaktionsfoto. Se [Nissar](specs/NISSAR_SPEC.md) och [#559](https://github.com/zaida-wiss/tomteland/issues/559).
+
+## 2026-12-23 – En fråga om att stå i centrum varje gång (ägaren, grillsession #240)
+Would you rather ska alltid ha minst en fråga om att stå i centrum med allas blickar på sig. Grupp 1 i frågebanken uppfyller det, så ingen ny fråga behövs. Se [Would you rather](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
+
+## 2026-12-23 – Julcharader har högst tre lag (ägaren, grillsession #240)
+Två lag vid 4 och 5 spelare, tre lag från 6, som i Rita-gissa. Det lottas vem i laget som visar, och alla behöver inte visa en charad. Den som enligt Would you rather inte gärna står i centrum ska inte behöva göra det, så det lottas bland de andra, som alla har lika stor chans. I Julcharader ersätter det att den som varit mindre aktiv oftare får en uppgift (2026-12-20). Det gäller den som aldrig valde ”stå i centrum”-svaret i de åtta frågorna, och ersätter förslaget att bara räkna fråga 1 och 2. Lagen slumpas så att varje lag får minst en som är okej med att visa, och de som inte gärna står i centrum sprids jämnt mellan lagen. Räcker de inte till lottas det ändå, och den som lottas måste visa. Lagets andra charad visas av någon annan än den första, även om ingen av de andra gärna vill. Även den som slipper lotten kan bli utpekad med Peka ut. Den som lottas kan slippa med Friköp, och då lottas en ny i laget. Spelet tar då ungefär 13 minuter som mest. Ersätter exemplen med fyra och åtta lag från 2026-12-20. Se [Julcharader](specs/minispel/julcharader.md).
+
 ## 2026-12-23 – Vuxen eller barn väljs när nissen skapas (ägaren, grillsession #543)
 Valet görs där man skriver sitt namn, är obligatoriskt och gäller i hela spelet. TV:n presenterar minispelet för alla, och mobilen visar bara det spelaren behöver, i sin egen version. Det styr hur svåra uppgifterna är, inte jargongen eller mysteriet. Se [Nissar](specs/NISSAR_SPEC.md) och [#544](https://github.com/zaida-wiss/tomteland/issues/544).
 
@@ -31,7 +43,7 @@ Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n med
 En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Högst tre lag, så att spelet tar ungefär 13 minuter som mest. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Majoriteten kan protestera mot ett uppdrag (ägaren, grillsession #155)
-Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-23 – Varje uppdrag måste ha vittnen (ägaren, grillsession #155)
 Uppdrag görs i rummet inför minst en annan spelare, som ska kunna intyga att det blev gjort. Uppdrag som inte går att bevittna är utbytta. Se [uppdragen](specs/UPPDRAG_LISTA.md).
@@ -40,10 +52,10 @@ Uppdrag görs i rummet inför minst en annan spelare, som ska kunna intyga att d
 200 korta, ofarliga uppdrag finns med på ägarens begäran. De slumpas, och samma uppdrag kommer bara en gång per spel. Se [uppdragen](specs/UPPDRAG_LISTA.md).
 
 ## 2026-12-23 – Sammanställningen visas en kategori i taget (ägaren, grillsession #155)
-Platsens sammanställning på TV:n presenteras kategori för kategori, en i taget. För varje klarat uppdrag visas namnet och vad uppdraget var. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Platsens sammanställning på TV:n presenteras kategori för kategori, en i taget. För varje klarat uppdrag visas namnet och vad uppdraget var. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-23 – Ett uppdrag är klarat om ingen avslöjar det och man kan redovisa det (ägaren, grillsession #155)
-Man har klarat uppdraget om ingen har avslöjat en, och man måste kunna redovisa vad man har gjort. Redovisningen är muntlig. Bara aktiverade uppdrag kan avslöjas. Ersätter förslagen från 2026-12-20 om uppdrag via samtal och rapportering. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Man har klarat uppdraget om ingen har avslöjat en, och man måste kunna redovisa vad man har gjort. Redovisningen är muntlig. Bara aktiverade uppdrag kan avslöjas. Ersätter förslagen från 2026-12-20 om uppdrag via samtal och rapportering. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-23 – Peka ut säljs på bud (ägaren, grillsession #462)
 Peka ut säljs på bud i ett exemplar per auktion, precis som de andra fördelarna. Bara den första som använder Peka ut före ett minispel gäller, och de andra har sin kvar till senare. Ersätter fast pris 50 (2026-12-22). Se [Peka ut](specs/PEKA_UT_SPEC.md).
@@ -55,7 +67,7 @@ Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala du
 Så fort någon har använt Peka ut visas det stort på TV:n med en symbol. När spelaren sedan har valt vem som ska göra uppgiften visas även det namnet, och den utpekade får en notis på sin mobil. Se [Peka ut](specs/PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462).
 
 ## 2026-12-23 – Uppdragen får en egen utdragbar panel (ägaren, grillsession #462)
-Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-23 – Fördelar används före minispelet, inte under det (ägaren, grillsession #462)
 Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
@@ -174,7 +186,7 @@ En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och 
 Efter den sista platsen kommer avslöjandena och 3 minuters detektivläge, sedan finalen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – 3 minuters detektivläge ersätter tiden före minispelet (godkänt av ägaren, ärende #341 och #314)
-Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – En auktion på varje plats (godkänt av ägaren, ärende #341)
 Det hålls en auktion på varje plats, vid förflyttningen till nästa: först avslöjandena, sedan auktionen och sedan en stund i detektivläge med samtal och anteckningar. Ersätter den enda auktionen efter första minispelet. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
@@ -252,7 +264,7 @@ En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen �
 [Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder). Förtydligat samma dag: det byggs i spelappen, på både TV och mobil, och gäller text och knappar, inte grafiken. Fältet för spelnummer finns kvar så att man kan ansluta.
 
 ## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
-Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
 Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).

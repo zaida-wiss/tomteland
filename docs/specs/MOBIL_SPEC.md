@@ -11,7 +11,7 @@ Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till f
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
 - **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
 
-### Tre minuter före och efter varje minispel (beslut 2026-12-22)
+### Tre minuter efter varje minispel (beslut 2026-12-22)
 
 På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till nästa plats finns 3 minuters detektivläge, efter [auktionen](#nisseauktionen-beslut-2026-12-22); det ersätter tiden före minispelet ([#314](https://github.com/zaida-wiss/tomteland/issues/314)). Under båda kan man:
 
@@ -45,7 +45,7 @@ Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om mis
 
 ### Anonyma samtal (beslut 2026-12-22)
 
-Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång under [de 3 minuterna före eller efter minispelet](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där får man detaljer om nissarna bara när Berättaren pratar med nissarna.
+Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång under [de 3 minuterna efter minispelet](#tre-minuter-efter-varje-minispel-beslut-2026-12-22) eller i detektivläget. De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där får man detaljer om nissarna bara när Berättaren pratar med nissarna.
 
 1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
 2. Spelaren sätter luren mot örat.
@@ -67,9 +67,9 @@ Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla 
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
 - Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet. Efter den sista platsen hålls ingen auktion.
 - Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla som vill ett dolt bud. Buden visas på TV:n först när alla har lagt sina. Sedan blir det öppen budgivning, men bara de som lade ett dolt bud på saken får fortsätta buda på den (beslut 2026-12-23, #462). TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv.
-- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).
+- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Det gäller även den som lottas till att visa en charad ([Julcharader](minispel/julcharader.md#lag-och-omgångar), beslut 2026-12-23). Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
-- Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
+- Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
 - Peka ut säljs på bud och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
 
 ### Presentationsrundan
