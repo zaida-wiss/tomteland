@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Detektivboken visar upp till 30 spelare i ett kompakt rutnät (godkänt av ägaren, ärende #438)
+Med upp till 30 spelare visas alla i detektivbokens misstänkt-kolumn, i kategorierna och i relationskartan. Varje spelare är bara sin symbol i rutnätet, och rutnätet scrollar. Kolumnrubrikerna står fast, så att man alltid ser vilken kategori man är i. Ett beprövat sätt. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivboken-upp-till-30-spelare-beslut-2026-12-23).
+
 ## 2026-12-23 – Spelarlistan är en fast container med krympande spelarkort (muntligt av ägaren, ärende #429)
 Test och verklighet ska bygga på samma sak. Spelarlistan är en container med fast bredd, och spelarkorten är flexbara objekt som krymper efter antalet spelare. Vid många spelare får listan gå till två rader, och den stora panelen ovanför får läggas ner för att få två eller tre rader med spelarkort. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
 

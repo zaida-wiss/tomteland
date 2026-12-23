@@ -11,6 +11,7 @@
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
 - Egen bild styrs med fingrarna – [#138](https://github.com/zaida-wiss/tomteland/issues/138)
 - Spelarens bild stannar på telefonen – [#235](https://github.com/zaida-wiss/tomteland/issues/235)
+- Detektivboken visar upp till 30 spelare i rutnät – [#438](https://github.com/zaida-wiss/tomteland/issues/438)
 - Upplägg efter antal spelare – [#240](https://github.com/zaida-wiss/tomteland/issues/240)
 - Databaserna för dev och produktion – [#238](https://github.com/zaida-wiss/tomteland/issues/238)
 - Adresser och endpoints – [#239](https://github.com/zaida-wiss/tomteland/issues/239)
