@@ -3,6 +3,31 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Would you rather: 10 tomtepengar när bara den andra gissade rätt (ägaren, ärende #578)
+Den som blev rätt gissad men själv gissade fel får 10 tomtepengar i stället för 50. Den som gissar rätt får 50 som förut. Ersätter beloppet till den gissade i beslutet 2026-12-20 (50 till båda). Är båda gissningarna rätt blir det 60 i stället för 100.
+
+## 2026-12-23 – Julcharader för 2 och 3 spelare (ägaren, grillsession #240)
+Samma regler som i [Rita-gissa](specs/minispel/rita-gissa.md): alla visar två charader var, och både den som visar och den som gissar rätt först får ett poäng. Flest poäng vinner. Två spelare delar alltid potten. Alla visar, även den som inte gärna står i centrum. Byggs i #577.
+
+## 2026-12-23 – Misstankar i fyra kategorier med samma system (ägaren, grillsession #565)
+Misstankarna i detektivboken har fyra kategorier: vem, föremål, plats och motiv. Alla fungerar och ser likadana ut. Varje sak får en egen misstankegrad, och det mest misstänkta ligger alltid överst i listan. Tolkning: skalan är fortfarande 0–5 enligt #330, där 0 betyder fri från misstanke. Ägaren sa ”1 till 5”.
+Det ska kännas som brädspelet där man fäller ner brickor: i varje kategori fäller man själv ner dem som inte är misstänkta, utifrån ledtrådarna. Tolkning: en nedfälld bricka är samma sak som grad 0. Spelet fäller aldrig ner någon åt spelaren och säger inte om det var rätt.
+Varje kategori är en lista, inte ett bräde: en liten bild och namnet, med misstankegraden bredvid. Listan ersätter rutnätet från #438 för misstankarna. Med många spelare får den skrolla. Tolkningar: graden är fem märken som man trycker på eller drar över, eftersom skjutreglage är bortvalda. Ett tryck på bilden visar den stort, och då sveper man till nästa. Listan sorterar sig själv efter graden, så man flyttar inte rader för hand.
+De nedfällda ska försvinna ur fokus: vid grad 0 blir raden lite utgråad och hamnar längst ner i listan. Den fälls inte ihop, utan misstankegraden syns kvar och går snabbt att höja igen. Då blir fotot vanligt och raden flyttar upp. Tolkning: namnet går hela tiden att läsa. Byggs i #575 och #576.
+Alla föremål, platser och motiv finns i listorna från början. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
+## 2026-12-23 – De långa julorden i Bokstavsgröten är godkända (ägaren, ärende #547)
+De 50 orden för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Meningarna och barnorden är inte godkända än.
+
+## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
+Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-23 – Mobilen: välj spelare i ett rutnät med tre i bredd (ägaren, grillsession #474)
+Rutnätet skrollar nedåt när alla inte ryms. Varje ruta visar bara ansikte och namn, och den valda får en ram och en bock. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-23 – Prickar i stället för ”Runda 3 av 10” (ägaren, grillsession #464)
+TV:n visar en liten prick per plats, där den aktuella är större, fylld och lyser. Det ska vara väldigt diskret och ta minimal yta, men ge en hint om hur långt man har kommit. Övriga texter, som ”Väntar på spelare”, är kvar. En liten stjärna efter prickarna står för finalen. Prickarna ligger uppe till vänster på TV:n, under anslutningsskylten. När spelet startar flyttar skylten dit från lobbyn och blir liten: QR-kod, rumskod och länk. Numret på rundan eller rummet försvinner därifrån. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-23 – Bilder tas bort så fort de inte längre behövs (ägaren)
 Alla bilder tas bort redan under spelets gång, så fort spelet inte behöver dem. Profilbilder och annat som behövs genom hela spelet tas bort när spelet är slut: i finalen, eller när någon trycker på Avsluta på TV:n. Tolkning: i finalen betyder när en vinnare är utsedd, eftersom spelet fortsätter om ingen löser mysteriet. I Reaktionsfoto tas bilder som inte valts bort direkt, och de valda när frasens röstning är klar. Det ersätter att de finns kvar tills hela minispelet är slut (2026-12-23, #455). Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild) och [#572](https://github.com/zaida-wiss/tomteland/issues/572).
 

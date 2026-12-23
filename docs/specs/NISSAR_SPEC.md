@@ -74,4 +74,4 @@ En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer s
 
 ## Byta figur i lobbyn
 
-Spelaren slumpar sin nissefigur med en tärning på mobilen. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.
+Spelaren sveper mellan lediga nissefigurer på mobilen eller slumpar med en tärning (beslut 2026-12-23, [#246](https://github.com/zaida-wiss/tomteland/issues/246)). Namnet fungerar likadant, för sig. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.

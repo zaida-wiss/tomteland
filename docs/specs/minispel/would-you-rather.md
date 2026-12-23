@@ -40,7 +40,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
-- Tomtepengar (50 till båda vid träff), köp av nackdelar.
+- Tomtepengar (se [Förklaring på TV:n](#förklaring-på-tvn)), köp av nackdelar.
 
 ## Öppet (måste avgöras)
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
@@ -91,7 +91,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 
 Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
-Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev rätt gissad, totalt 100 per träff. En spelare får 0, 50 eller 100 tomtepengar per fråga enligt de två träffutfallen.
+Den som gissar rätt får 50 tomtepengar. Den som blev rätt gissad men själv gissade fel får 10. Är båda gissningarna rätt blir det 60 (ägaren 2026-12-23, ersätter 50 och 100, byggs i #578).
 
 ### Förklaring på TV:n
 
@@ -99,8 +99,8 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
+| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +60 |
 | Frostblå | Förstoringsglas | Bara min gissning var rätt | +50 |
-| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +50 |
+| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +10 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.
