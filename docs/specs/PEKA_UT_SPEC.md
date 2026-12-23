@@ -1,9 +1,9 @@
 # Peka ut
 Gemensamma regler för alla fördelar: [Fördelar](FORDELAR_SPEC.md).
-Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hanteras som andra fördelar (2026-12-23, ägaren). Utseende och synlighet är öppna. Ärende: [#462](https://github.com/zaida-wiss/tomteland/issues/462).
+Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hanteras som andra fördelar (2026-12-23, ägaren). Ärende: [#462](https://github.com/zaida-wiss/tomteland/issues/462).
 
 ## Beslutat
-- Peka ut säljs på Nisseauktionen för fast 50 tomtepengar. Källa: [beslut 2026-12-22](../DECISIONS.md), posten ”Peka ut finns kvar, bara för nöje”.
+- Peka ut säljs på bud på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), i ett exemplar per auktion, som de andra fördelarna ([beslut 2026-12-23](../DECISIONS.md)).
 - Den bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, och spelarna vet inte nödvändigtvis det från början.
 - Den utpekade kan passa vidare om hen har [Friköp](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 - Hanteras som andra fördelar: den kan sparas hela spelet, används en gång på valfri plats, men inte medan ett minispel pågår, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
@@ -18,13 +18,18 @@ Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#n�
 3. Skickar den utpekade uppgiften vidare med Friköp visas det nya namnet på samma sätt (tolkning).
 4. Vem som pekade ut visas i sammanställningen innan man lämnar platsen.
 
-Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala för att slippa. Det kostar dubbelt så mycket som priset för Peka ut, alltså 100 tomtepengar när Peka ut kostar 50 (beslut 2026-12-23). Tolkning: den som inte har råd måste göra uppgiften.
+Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala för att slippa. Det kostar dubbelt så mycket som köparen betalade för Peka ut på auktionen (beslut 2026-12-23). Tolkning: den som inte har råd måste göra uppgiften.
+
+När någon har betalat för att slippa väljer den som använde Peka ut en ny spelare. Den som har betalat kan inte väljas igen i samma minispel (beslut 2026-12-23).
+
+Bara den första som använder Peka ut före ett minispel gäller. De andra kan inte använda sin just då, men har den kvar till ett senare minispel (beslut 2026-12-23).
 
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
-## Öppna frågor (grilla en i taget)
-1. Vem gör uppgiften när den utpekade har betalat för att slippa?
+## Öppna frågor
+Inga. Grillningen är klar.
 
 ## Grillhistorik
 - 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.
 - 2026-12-23: visningen för ägaren är besvarad. De öppna frågorna är omnumrerade.
+- 2026-12-23: ägaren, grillsession #462. Synlighet, pris, att slippa och flera samtidiga är besvarade. Inga frågor kvar.
