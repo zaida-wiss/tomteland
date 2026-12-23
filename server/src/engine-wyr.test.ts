@@ -126,18 +126,18 @@ describe('Would you rather i spelmotorn', () => {
   })
 })
 
-it('betalar bara gissaren och den rätt gissade när en av tre träffar', () => {
+it('betalar gissaren 50 och den rätt gissade 10 när en av tre träffar', () => {
   let game = toWyr()
   const buddy = game.wyr!.buddies.a
   for (const player of online) {
     game = play(game, { type: 'wyr', player, pick: 0, guess: player === 'a' ? 0 : 1 }, context)!
   }
-  expect(game.coins).toEqual({ a: 50, [buddy]: 50 })
+  expect(game.coins).toEqual({ a: 50, [buddy]: 10 })
 })
 
 it('summerar två träffar per fråga, behåller saldot vid miss och betalar inte igen vid synk eller nytt svar', () => {
   let game = toWyr()
-  for (const [guess, balance] of [[0, 100], [1, 100], [0, 200]]) {
+  for (const [guess, balance] of [[0, 60], [1, 60], [0, 120]]) {
     game = answerAll(game, 0, guess)
     expect(play(game, { type: 'wyr', player: 'a', pick: 0, guess }, context)).toBeUndefined()
     game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
@@ -152,8 +152,8 @@ it('betalar när frånkoppling avslöjar frågan, bara en gång även vid återa
   for (const player of ['a', 'b']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
   expect(game.coins).toBeUndefined()
   game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
-  expect(game.coins).toEqual({ a: 50, b: 50 })
-  expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 50, b: 50 })
+  expect(game.coins).toEqual({ a: 10, b: 50 })
+  expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 10, b: 50 })
 })
 
 it('startar inte en ny fråga där den sista spelaren får gissa på sig själv', () => {
@@ -161,7 +161,7 @@ it('startar inte en ny fråga där den sista spelaren får gissa på sig själv'
   for (const player of ['a', 'b']) game = play(game, { type: 'leave', player }, context)!
   game = play(game, { type: 'wyrnext', player: 'c' }, context)!
   expect(game.wyr).toBeUndefined()
-  expect(game.coins).toEqual({ c: 100 })
+  expect(game.coins).toEqual({ c: 60 })
 })
 
 it('visar ingen belöningsskylt för någon som lämnat innan avslöjandet', () => {
