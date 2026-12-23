@@ -91,6 +91,8 @@ Flera sessioner kan arbeta samtidigt. Därför:
 
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
+- Innan PR mot `stage` dras senaste `origin/stage` in i grenen (`git fetch origin` och `git merge origin/stage`, eller uppdatera PR:en). Kontrollerna körs mot det som faktiskt ska mergas.
+- Bara en PR mot `stage` åt gången. Övriga PR:er väntar i kö och körs en i taget: nästa startar först när föregående är mergad (eller stängd), och då dras `stage` in på nytt. Beslut 2026-12-23, se [beslut](docs/DECISIONS.md).
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
 
 ### Radera grenen efter merge
