@@ -69,6 +69,8 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
+  /** Alltid med: om tidig gissning är öppen (efter sjätte minispelet). Styr gissningsikonen i marginalen, grå och låst före, gul och öppen efter. */
+  guessOpen: boolean
   /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     canGuess: boolean, attemptsLeft: number
