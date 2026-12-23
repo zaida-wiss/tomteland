@@ -1,7 +1,7 @@
 [Bokstavsgröten](bokstavsgroten.md)
 
 # Ord och meningar
-Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). De 50 långa julorden och de 20 korta meningarna för vuxna är godkända av ägaren (2026-12-23, #547 och #548). Barnorden är förslag som inte är godkända än.
+Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). Alla ord och meningar är godkända av ägaren (2026-12-23, #547, #548 och #549).
 
 - I en mening ligger orden på sin plats, och det är bokstäverna i varje ord som är blandade.
 - Bokstäverna får aldrig ligga rätt från början.
@@ -34,11 +34,11 @@ pepparkakshus, julgransfot, tomteverkstad, luciatåg, adventsljusstake, julklapp
 - Ljusen brinner
 - Tomten dansar
 
-## Barn: två till fem bokstäver (43)
+## Barn: två till fem bokstäver (43, godkända)
 
 | Bokstäver | Ord |
 |---|---|
 | 2 | is, te, hö, by, tå |
 | 3 | snö, jul, ren, gås, mys, hej, ugn, lax, hus, röd |
 | 4 | gran, ljus, kaka, säck, kola, skål, bock, sång, glad, varm, sylt, korv |
-| 5 | tomte, nisse, paket, klapp, knäck, lucia, godis, skida, släde, pulka, glögg, stall, kanel, ängel, bulle, skinn |
+| 5 | tomte, nisse, paket, klapp, knäck, lucia, godis, skida, släde, pulka, glögg, stall, kanel, ängel, bulle, skägg |
