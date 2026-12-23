@@ -45,7 +45,7 @@ Nr 1–30 handlar mest om vad man kan. Nr 31–40 handlar om att prata, och är 
 | 28 | Säg 3 andra ord för att gå | 30 s | Härma 4 olika djurläten | 30 s |
 | 29 | Säg 6 maträtter från andra länder | 30 s | Säg 4 maträtter | 30 s |
 | 30 | Säg 2 huvudstäder som börjar på samma bokstav | 60 s | Säg namnen på 5 personer i rummet | 30 s |
-| 31 | Prata i 1 minut utan att pausa | 60 s | Prata i 30 sekunder om ditt favoritdjur | 30 s |
+| 31 | Prata ensam i 1 minut utan att pausa, naturligt som i ett samtal | 60 s | Prata i 30 sekunder om ditt favoritdjur | 30 s |
 | 32 | Prata om julgranar utan att säga ”och” | 30 s | Berätta om din dag utan att säga ”och” | 30 s |
 | 33 | Sälj en trasig strumpa till gruppen utan att skratta | 60 s | Berätta varför alla borde äta glass till frukost | 30 s |
 | 34 | Hitta på en julsaga där varje mening börjar på nästa bokstav, från A till H | 60 s | Hitta på en saga om en gris, en tomte och en raket | 60 s |
