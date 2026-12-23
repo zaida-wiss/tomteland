@@ -26,7 +26,6 @@
 - Samma misstankelista för föremål, plats och motiv – [#576](https://github.com/zaida-wiss/tomteland/issues/576)
 - Automatiska tester för spelkraven – [#290](https://github.com/zaida-wiss/tomteland/issues/290)
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
-- Egen bild: bara ta foto, inte välja en gammal bild – [#559](https://github.com/zaida-wiss/tomteland/issues/559)
 - Egen bild: zooma in och ut medan kameran är igång – [#560](https://github.com/zaida-wiss/tomteland/issues/560)
 - Bilder tas bort så fort de inte längre behövs i spelet – [#572](https://github.com/zaida-wiss/tomteland/issues/572)
 - Egen bild styrs med fingrarna – [#138](https://github.com/zaida-wiss/tomteland/issues/138)
