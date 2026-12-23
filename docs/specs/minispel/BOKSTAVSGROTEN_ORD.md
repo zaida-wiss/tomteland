@@ -5,7 +5,7 @@
 
 - I en mening ligger orden på sin plats, och det är bokstäverna i varje ord som är blandade.
 - Bokstäverna får aldrig ligga rätt från början.
-- Några barnord kan också bli ett annat riktigt ord: gran (garn, rang), ren (ner), röd (dör) och ängel (länge). Då säger spelet ”Det är också ett ord! Vilket jul- eller vinterord kan det bli?” och räknar det inte som fel.
+- Några barnord kan också bli ett annat riktigt ord: gran (garn, rang), ren (ner), röd (dör) och ängel (länge). Spelet visar ingen text om det (ägaren 2026-12-23) och räknar det inte som fel. Man fortsätter bara att flytta bokstäverna.
 
 ## Vuxna: långa julord (50, godkända)
 

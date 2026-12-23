@@ -25,7 +25,7 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 
 ## Placeholder
 
-Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Det gäller även för de sex platserna som inte är namngivna. Ett riktigt minispel byts in utan att ordningen ändras.
+Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Platsernas namn är bekräftade och står i [gissning och final](GISSNING_FINAL_SPEC.md). Ett riktigt minispel byts in utan att ordningen ändras.
 
 | Plats | Innehåll | Status |
 |---|---|---|
@@ -34,5 +34,4 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Det 
 
 ## Öppet
 
-- Namnen på de platser som inte är bekräftade.
 - Första fel efter sista minispelet, och utslagsminispel vid lika saldo (se GAME_ENGINE_SPEC).

@@ -10,6 +10,7 @@
 - TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Svep åt sidan för att välja nisse, föremål och plats i gissningen – [#566](https://github.com/zaida-wiss/tomteland/issues/566)
+- Bakgrunder till de fem platser som saknar bild – [#580](https://github.com/zaida-wiss/tomteland/issues/580)
 - Would you rather: 10 tomtepengar när bara den andra gissade rätt – [#578](https://github.com/zaida-wiss/tomteland/issues/578)
 - Julcharader för 2 och 3 spelare – [#577](https://github.com/zaida-wiss/tomteland/issues/577)
 - Misstankarna blir en lista där de man inte misstänker hamnar grå längst ner – [#575](https://github.com/zaida-wiss/tomteland/issues/575)

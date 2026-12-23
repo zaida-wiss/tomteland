@@ -15,5 +15,10 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 - Tolkning: tomtepengarna delas ut efter placering enligt de vanliga reglerna för vinstsumman, eftersom ägaren inte har sagt något annat.
 - Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
+- Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
+- Mobilen kan ha en ljudknapp som man trycker på för att höra vilket ord det ska bli (2026-12-23). Vad den säger och vem som får den är öppet, se nedan. Rösten är inspelad i förväg.
+
 ## Öppna frågor (grilla en i taget)
-Inga. Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).
+1. Säger ljudknappen själva ordet eller bara frågan, och får alla den eller bara barn?
+
+Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).
