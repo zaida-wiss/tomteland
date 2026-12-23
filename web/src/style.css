@@ -225,7 +225,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   position: fixed; top: 0; left: 0; right: 0; z-index: 3; margin: 0; list-style: none;
   display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .4rem 1rem;
   /* Spelbrädet: samma band över himlen hela spelet. Det fyller ovanför bilden (16:9) när skärmen är högre (#378). */
-  box-sizing: border-box; min-height: max(20vh, 100vh - 56.25vw); padding: .5rem 12rem;
+  box-sizing: border-box; min-height: max(20vh, 100vh - 56.25vw); padding: .5rem 13.5rem;
   background: #0d203ebf; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid #fff7db40;
 }
