@@ -7,7 +7,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 Torget i byn (start och final), Gamla biblioteket, Skogsstigen, Tomteverkstaden, Frusna sjön, Kyrkan, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret. De fem som saknar bakgrund får det i #580.
 
 ## 2026-12-23 – Bokstavsgröten: ingen text på mobilen (ägaren, grillsession #543)
-Mobilen visar bara bokstäverna att dra. TV:n säger vad man ska göra. Mobilen kan ha en ljudknapp för den som vill höra vilket ord det ska bli. Ersätter texten ”Det är också ett ord! Vilket julord kan det bli?”.
+Mobilen visar bara bokstäverna att dra. TV:n säger vad man ska göra. Mobilen har en ljudknapp som säger: ”Flytta på bokstäverna. Vilket ord ska det bli?” Den säger aldrig svaret. Ersätter texten ”Det är också ett ord! Vilket julord kan det bli?”.
 
 ## 2026-12-23 – Would you rather: 10 tomtepengar när bara den andra gissade rätt (ägaren, ärende #578)
 Den som blev rätt gissad men själv gissade fel får 10 tomtepengar i stället för 50. Den som gissar rätt får 50 som förut. Ersätter beloppet till den gissade i beslutet 2026-12-20 (50 till båda). Är båda gissningarna rätt blir det 60 i stället för 100.

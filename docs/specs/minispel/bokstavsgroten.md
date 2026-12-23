@@ -16,9 +16,7 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 - Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
 - Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
-- Mobilen kan ha en ljudknapp som man trycker på för att höra vilket ord det ska bli (2026-12-23). Vad den säger och vem som får den är öppet, se nedan. Rösten är inspelad i förväg.
+- Mobilen har en ljudknapp. Trycker man på den säger rösten: ”Flytta på bokstäverna. Vilket ord ska det bli?” (2026-12-23). Tolkning: alla får knappen, den säger aldrig svaret, och rösten är inspelad i förväg.
 
 ## Öppna frågor (grilla en i taget)
-1. Säger ljudknappen själva ordet eller bara frågan, och får alla den eller bara barn?
-
-Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).
+Inga. Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).

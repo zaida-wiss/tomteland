@@ -9,7 +9,7 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 1. Introduktion.
 2. Would you rather. Alltid först, alltid samma.
 3. För varje minispelplats, i slumpad ordning bland de minispel som ingår:
-   - `[Minispel]`, med tre minuters väntan före och efter (se [mobilspecen](MOBIL_SPEC.md)).
+   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22) och detektivläge före nästa plats.
    - Auktion (fast).
    - Detektivstuga (fast).
    - Gissningar. Öppnas först efter det sjätte minispelet, se öppet.
