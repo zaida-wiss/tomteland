@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { SymbolButton } from './Icon'
 
 const scenes: Record<string, string> = {
   torget: 'by', 'gamla biblioteket': 'biblioteket', skogsstigen: 'skogsstigen',
@@ -71,7 +72,7 @@ export function Bildval({ label, options, selected, close }: Props) {
       <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8H6L12 3V19L6 14H2ZM16 7Q20 11 16 15M20 3Q28 11 20 19" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
     </button>}
     <div className="gissning-rad">
-      <button onClick={() => close()}>Tillbaka</button>
+      <SymbolButton name="back" label="Tillbaka" onClick={() => close()} />
       <button className="gissning-huvud" onClick={() => close(value)}>Välj</button>
     </div>
   </div>

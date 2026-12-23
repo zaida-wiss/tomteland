@@ -35,6 +35,8 @@ export type Game = {
   sealed?: Record<string, Answer[]>
   /** Satt när inlämningen är avslutad och bedömd: de som hade rätt lösning (vinnaren utses i #126). */
   solved?: string[]
+  /** Finalens klocka (#367): öppen diskussion först, sedan betänketid. `frozen` är tiden som återstår under paus. */
+  finalClock?: { stage: 'discussion' | 'thinking', deadline: number, frozen?: number }
 }
 
 type Answer = { culprit: string, item: string, place: string, motive: string }
@@ -72,6 +74,9 @@ export function connectedVotes(game: Game, online: string[]) {
   return { ready, overrides: (game.overrides ?? []).filter(p => ready.includes(p)) }
 }
 
+export const DISCUSSION_TIME = 5 * 60000
+export const THINK_TIME = 5 * 60000
+
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
@@ -101,7 +106,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     const minigame = startCharade(updated, { ...context, online: ready })
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
-  return syncWait(game, syncCharade(updated, context), context)
+  return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -116,6 +121,30 @@ function syncWait(previous: Game, game: Game, context: RoundContext): Game {
     return { ...game, wait: { after: wait.after, deadline: context.now + wait.frozen } }
   }
   return ended ? { ...game, wait } : game
+}
+
+// Finalens klocka fryser under paus, precis som fönstren kring minispelen.
+function syncFinalClock(game: Game, context: RoundContext): Game {
+  const clock = game.finalClock
+  if (!clock) return game
+  if (game.paused && clock.frozen === undefined) {
+    return { ...game, finalClock: { ...clock, frozen: Math.max(0, clock.deadline - context.now) } }
+  }
+  if (!game.paused && clock.frozen !== undefined) {
+    return { ...game, finalClock: { stage: clock.stage, deadline: context.now + clock.frozen } }
+  }
+  return game
+}
+
+// Efter fem minuters diskussion öppnas betänketiden. Efter betänketiden bedöms det som har förseglats.
+function turnFinal(game: Game, context: RoundContext): Game | undefined {
+  const clock = game.finalClock!
+  if (!finalOpen(game) || game.paused || clock.frozen !== undefined || clock.deadline > context.now) return
+  return clock.stage === 'discussion' ? startThinking(game, context.now) : judge(game, true)
+}
+
+function startThinking(game: Game, now: number): Game {
+  return { ...game, finalClock: { stage: 'thinking', deadline: now + THINK_TIME } }
 }
 
 // Efter fönstret före minispelet tar ”redo”-steget vid. Ensam kvar finns inget minispel att förbereda.
@@ -140,6 +169,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
     if (!context) return
+    if (game.finalClock) return turnFinal(game, context)
     if (!game.wait) return timeout(game, context)
     return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
@@ -192,7 +222,7 @@ function apply(game: Game, command: Command, context?: RoundContext): Game | und
   }
   if (game.ready || (game.wait && !game.wait.after)) return
   if (command.type === 'seal') {
-    if (!finalOpen(game) || game.sealed?.[player]) return
+    if (!finalOpen(game) || game.sealed?.[player] || game.finalClock?.stage !== 'thinking') return
     const left = attemptsLeft(game, player)
     if (!left || command.guesses.length > left) return
     return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
@@ -241,6 +271,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [] }
+  if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
@@ -270,7 +301,8 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
   if (command.action === 'skip') {
-    if (finalOpen(game)) return judge(game, true)
+    // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
+    if (finalOpen(game)) return game.finalClock?.stage === 'discussion' ? startThinking(game, context?.now ?? 0) : judge(game, true)
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     if (game.wait) return endWait(game)
     const round = game.minigame
@@ -311,19 +343,22 @@ function judge(game: Game, closed = false): Game {
 }
 
 // Offentligt före bedömningen: vem som har förseglat och vem som väntas in. Aldrig något svar.
-function finalView(game: Game, player?: string): NonNullable<GameView['final']> {
+function finalView(game: Game, player: string | undefined, now: number): NonNullable<GameView['final']> {
   const active = game.players.filter(p => !game.left.includes(p))
   const seats = (test: (p: string) => boolean) => active.filter(test).map(p => game.players.indexOf(p) + 1)
   const closed = game.solved !== undefined
+  const clock = game.finalClock && { stage: game.finalClock.stage, remaining: game.finalClock.frozen ?? Math.max(0, game.finalClock.deadline - now) }
   const view = {
     closed,
+    ...clock && { clock },
     sealed: seats(p => !!game.sealed?.[p]),
     waiting: closed ? [] : seats(p => attemptsLeft(game, p) > 0 && !game.sealed?.[p])
   }
   if (player === undefined || !active.includes(player)) return view
   const sealed = !!game.sealed?.[player]
   const left = attemptsLeft(game, player)
-  return { ...view, me: { attemptsLeft: left, sealed, ...!closed && !sealed && left > 0 && { options: guessOptions(game) } } }
+  const open = game.finalClock?.stage === 'thinking'
+  return { ...view, me: { attemptsLeft: left, sealed, ...!closed && !sealed && left > 0 && open && { options: guessOptions(game) } } }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -370,10 +405,12 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const remaining = game.players.length - game.left.length
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
+  const spoken = narration(game, now)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
-    ...player === undefined && { story: presentation(game, names), ...cast(game) && { cast: cast(game) }, ...narration(game, now) && { narration: narration(game, now), narrationText: narrationManuscript()[narration(game, now)!] } },
+    ...player === undefined && { story: presentation(game, names), ...cast(game) && { cast: cast(game) }, ...spoken && { narration: spoken } },
+    ...spoken && { narrationText: narrationManuscript()[spoken] },
     phase: game.phase, paused: game.paused, players: remaining,
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {
@@ -388,7 +425,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
-    ...game.phase === 'final' && !game.winner && { final: finalView(game, player) },
+    ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }
