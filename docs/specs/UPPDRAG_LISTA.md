@@ -1,6 +1,6 @@
 # Uppdragen
 
-Regler för köp, start och redovisning: [mobilspecen](MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22). Ärende: [#155](https://github.com/zaida-wiss/tomteland/issues/155).
+Regler för köp, start och redovisning: [mobilspecen](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22). Ärende: [#155](https://github.com/zaida-wiss/tomteland/issues/155).
 
 **Vittnen krävs (beslut 2026-12-23).** Varje uppdrag görs i rummet, inför minst en annan spelare. Någon annan ska ha sett eller hört det och kunna intyga att det blev gjort. Uppdrag som inte går att bevittna får inte finnas i listan. Skriv nya uppdrag så att något sägs högt, eller så att någon annan gör eller svarar något.
 
