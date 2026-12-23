@@ -312,6 +312,8 @@ function App() {
         (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
       )) navigator.vibrate?.(120)
       previous = view
+      // Spelet är slut när vinnaren är utsedd. Då behövs den egna bilden inte längre (#572).
+      if (!tv && view.winner) changePhoto(null)
       setGame(view)
     })
     socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })

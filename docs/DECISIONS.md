@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Bilder tas bort så fort de inte längre behövs (ägaren)
+Alla bilder tas bort redan under spelets gång, så fort spelet inte behöver dem. Profilbilder och annat som behövs genom hela spelet tas bort när spelet är slut: i finalen, eller när någon trycker på Avsluta på TV:n. Tolkning: i finalen betyder när en vinnare är utsedd, eftersom spelet fortsätter om ingen löser mysteriet. I Reaktionsfoto tas bilder som inte valts bort direkt, och de valda när frasens röstning är klar. Det ersätter att de finns kvar tills hela minispelet är slut (2026-12-23, #455). Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild) och [#572](https://github.com/zaida-wiss/tomteland/issues/572).
+
 ## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
 Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
 
