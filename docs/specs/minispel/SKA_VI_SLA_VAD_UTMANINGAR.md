@@ -1,4 +1,4 @@
-[Våga betta](ska-vi-sla-vad.md)
+[Säker på det?](ska-vi-sla-vad.md)
 
 # Utmaningar
 Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom delar av muntligt nr 31–47.
