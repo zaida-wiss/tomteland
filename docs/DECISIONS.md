@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Ballongtävlingen är ett av de tio minispelen (ägaren, grillsession #457)
+Fem platser var lediga, och nu återstår fyra. Se [Ballongtävling](specs/minispel/ballongtavling.md).
+
 ## 2026-12-23 – I Sorteringskampen räcker det att trycka på Stopp (ägaren, grillsession #478)
 Man trycker själv på Stopp när bollarna har bytt plats. Ingen protest och ingen domare. Blir ingen klar inom 10 minuter får ingen några tomtepengar. Är en mobil offline fortsätter tiden på TV:n och kan stoppas där. Bara TV:n och spelarens egen mobil visar tiden. Se [Sorteringskampen](specs/minispel/sorteringskampen.md).
 
