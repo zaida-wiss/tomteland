@@ -87,3 +87,63 @@ Uppdragen slumpas. Man ser inte vad uppdraget är förrän man startar det, och 
 78. Säg varje mening som en fråga, tre gånger i rad.
 79. Få någon att säga vad hen drömde om senast.
 80. Avsluta ett samtal med ”och det var så julen räddades”.
+81. Få någon att säga ”tomte” utan att säga det själv.
+82. Tala till en sak på bordet som om den vore en gammal vän.
+83. Få någon att spela luftgitarr.
+84. Gör samma gest varje gång du pratar, minst tre gånger.
+85. Få någon att säga vilken månad hen tycker bäst om.
+86. Säg att det drar kallt och låtsas dra upp en dragkedja.
+87. Få två spelare att räkna något tillsammans.
+88. Prata som en mycket trött nisse i tre meningar.
+89. Få någon att härma ljudet av en släde.
+90. Fråga någon om råd om en påhittad ren som vägrar flyga.
+91. Få någon att säga ett ord baklänges.
+92. Trumma med fingrarna tills någon annan trummar med.
+93. Få någon att beskriva sin favoritsmörgås.
+94. Säg ”intressant …” och nicka långsamt tre gånger.
+95. Få någon att visa hur en pingvin går, bara med händerna.
+96. Låtsas att du smakar på en osynlig soppa och ge den ett betyg.
+97. Få någon att önska sig något högt.
+98. Låtsas läsa ett osynligt brev från tomten.
+99. Få någon att säga ”självklart”.
+100. Hitta på ett smeknamn åt en sak i rummet och använd det två gånger.
+101. Få någon att skaka på huvudet tre gånger.
+102. Låtsas att din ena hand är en docka som säger hej.
+103. Få någon att berätta om en rolig mössa.
+104. Säg ”på min tid i verkstaden” två gånger.
+105. Få två spelare att vinka samtidigt.
+106. Låtsas att du blir blixtsnabbt förkyld och sedan frisk igen.
+107. Få någon att säga vilket som är bäst, snöboll eller snögubbe.
+108. Fråga vad klockan är på Nordpolen.
+109. Få någon att hålla upp fem fingrar.
+110. Tala om vädret som om det vore en stor hemlighet.
+111. Få någon att härma en katt som ser en julgran.
+112. Gratulera någon till något helt vardagligt.
+113. Få någon att säga ”nej” tre gånger.
+114. Stirra på TV:n och säg att den blinkade åt dig.
+115. Få någon att berätta om det kallaste hen har varit med om.
+116. Svara ”bara på torsdagar” på en fråga.
+117. Få någon att hitta på ett namn till en ren.
+118. Låtsas att du balanserar något på huvudet.
+119. Få någon att säga vad som är godast, choklad eller kola.
+120. Säg något snällt om en nisse som ingen har pratat om.
+121. Få någon att låtsas dricka varm choklad.
+122. Avsluta två meningar med ”sa renen”.
+123. Få någon att räkna upp tre saker som är röda.
+124. Låtsas att du knyter upp ett mycket krångligt paket.
+125. Få någon att stampa takten med foten.
+126. Berätta en gåta och säg att du har glömt svaret.
+127. Få någon att visa en förvånad min.
+128. Prata i telefon med en osynlig kund i leksaksaffären.
+129. Få två spelare att säga ”ja” samtidigt.
+130. Säg att du kan lukta dig till vilken veckodag det är.
+131. Få någon att säga vad hen skulle döpa en snögubbe till.
+132. Titta under något och säg ”inte där heller”.
+133. Få någon att imitera en klocka som ringer.
+134. Ge någon en osynlig present och se till att hen tar emot den.
+135. Få någon att säga sitt eget nissenamn högt.
+136. Prata med handen för munnen som om du hade hemligheter.
+137. Få någon att välja mellan vänster och höger utan att veta varför.
+138. Låtsas att du har snö i skon.
+139. Få någon att säga ”det var bättre förr”.
+140. Tacka publiken som om du just hade uppträtt.
