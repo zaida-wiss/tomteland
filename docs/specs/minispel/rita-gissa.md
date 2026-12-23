@@ -8,7 +8,7 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Är man för få för lag spelar man var för sig, enligt den gemensamma gränsen i [Spelarantal](../SPELARANTAL_SPEC.md): lag från 4 spelare, två mot två (bekräftat 2026-12-23).
 - Högst tre lag. Är man många blir lagen större (beslut 2026-12-23). Tolkning: två lag vid 4 och 5 spelare, tre lag från 6. Lagen slumpas så lika stora som möjligt.
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (beslut 2026-12-23).
-- Den som ritar kan välja mellan olika tjocklekar på pennan och 4–5 färger, ångra senaste strecket och börja om (beslut 2026-12-23). Tolkning: tre tjocklekar och fem färger (svart, röd, blå, grön, gul), med svart mellantjock penna förvald, så att man kan rita direkt. Varje färg har också ett namn för skärmläsare. Verktygen är små symboler i marginalen.
+- Den som ritar kan välja mellan olika tjocklekar på pennan och fem färger: rött, gult, blått, svart och vitt. Man kan också ångra senaste strecket och börja om (beslut 2026-12-23). Tolkning: papperet är vitt, så vitt fungerar som suddgummi. Det finns tre tjocklekar, och svart mellantjock penna är förvald, så att man kan rita direkt. Varje färg har också ett namn för skärmläsare. Verktygen är små symboler i marginalen.
 - Lagen ritar ett i taget. TV:n visar en enda stor teckning, och de andra lagen tittar på (beslut 2026-12-23).
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter per tur (beslut 2026-12-23, ersätter 1 minut från samma dag).
 - Den som ritar får hoppa över ett ord en gång per tur (beslut 2026-12-23).
