@@ -2,6 +2,7 @@ import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
+import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { Narrator, NarrationCaption, NarrationStrip } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -110,7 +111,8 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
       </>
     )
   }
-  const playing = game.minigame && !game.minigame.finished
+  const timing = !!game.timing && game.timing.stage !== 'done'
+  const playing = timing || (game.minigame && !game.minigame.finished)
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
@@ -148,6 +150,9 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && <Wait wait={game.wait} />}
+          {game.timing && (tv
+            ? <GissaTidenTv timing={game.timing} names={game.names} />
+            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
@@ -177,7 +182,7 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
-          {!game.paused && !game.wyr && (
+          {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {

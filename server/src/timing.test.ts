@@ -1,0 +1,112 @@
+import { expect, it } from 'vitest'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+import { narration } from './narration.js'
+import { startTiming } from './timing.js'
+
+// Testgräns (#514): spelmotorns play() och view() med styrd klocka. Start vid 1000, klockan går från 11000.
+const players = ['a', 'b', 'c']
+const START = 11000
+const LIMIT = START + 360000
+const at = (now: number, online = players) => ({ now, online })
+const run = (game: Game, command: Command, now: number, online = players) => {
+  const next = play(game, command, at(now, online))
+  expect(next, JSON.stringify(command)).toBeDefined()
+  return next!
+}
+const stop = (game: Game, player: string, now: number) => run(game, { type: 'stop', player }, now)
+
+function begin(online = players) {
+  let game = play(newGame(), { type: 'start', players })!
+  game = run(game, { type: 'host', action: 'introdone' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
+  return startTiming(game, at(1000, online))!
+}
+const running = () => run(begin(), { type: 'timeout' }, START)
+
+it('räknar ner från tio, och ingen kan stoppa innan klockan går', () => {
+  const game = begin()
+  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, stopped: [] })
+  expect(view(game, undefined, 4000).timing?.countdown).toBe(7000)
+  expect(play(game, { type: 'stop', player: 'a' }, at(START - 1))).toBeUndefined()
+  expect(play(game, { type: 'timeout' }, at(START - 1))).toBeUndefined()
+  expect(view(running(), undefined, START).timing).toEqual({ stage: 'running', stopped: [] })
+})
+
+it('visar vilka som har stoppat i ordning, och varje deltagare kan bara stoppa en gång', () => {
+  let game = stop(stop(running(), 'c', 100000), 'a', 140000)
+  expect(view(game, undefined, 140000).timing).toEqual({ stage: 'running', stopped: [3, 1] })
+  expect(view(game, 'a', 140000).timing?.me).toEqual({ stopped: true })
+  expect(view(game, 'b', 140000).timing?.me).toEqual({ stopped: false })
+  expect(play(game, { type: 'stop', player: 'a' }, at(141000))).toBeUndefined()
+  expect(play(game, { type: 'stop', player: 'okänd' }, at(141000))).toBeUndefined()
+  game = stop(game, 'b', 150000)
+  expect(view(game, undefined, 150000).timing).toEqual({ stage: 'done', stopped: [3, 1, 2] })
+})
+
+it('skickar ingen tid till någon skärm medan klockan går', () => {
+  const game = stop(running(), 'b', 91234)
+  for (const viewer of [undefined, ...players]) {
+    // Vyn är densamma när som helst, så inget i den kan användas som klocka. Det gäller även en ny anslutning.
+    expect(view(game, viewer, 300000)).toEqual(view(game, viewer, 91234))
+    expect(JSON.stringify(view(game, viewer, 91234))).not.toMatch(/91234|80234|11000|countdown/)
+  }
+})
+
+it('klockan fortsätter för alla när en mobil tappar nätet, och den som kommer tillbaka kan stoppa', () => {
+  let game = running()
+  game = run(game, { type: 'stop', player: 'a' }, 100000, ['a', 'c'])
+  game = run(game, { type: 'stop', player: 'c' }, 110000, ['a', 'c'])
+  expect(view(game, undefined, 110000).timing?.stage).toBe('running')
+  expect(view(stop(game, 'b', 200000), undefined, 200000).timing).toEqual({ stage: 'done', stopped: [1, 3, 2] })
+})
+
+it('stoppar den som är kvar efter sex minuter och säger det bara till den spelaren', () => {
+  const game = stop(running(), 'b', 100000)
+  expect(play(game, { type: 'timeout' }, at(LIMIT - 1))).toBeUndefined()
+  // Klockan slår till med lite fördröjning. Ett tryck efter gränsen räknas inte som ett eget stopp.
+  for (const command of [{ type: 'timeout' }, { type: 'stop', player: 'c' }] as const) {
+    const ended = run(game, command, LIMIT + 100)
+    expect(view(ended, undefined, LIMIT).timing).toEqual({ stage: 'done', stopped: [2, 1, 3] })
+    expect(view(ended, 'a').timing?.me).toEqual({ stopped: true, late: true })
+    expect(view(ended, 'c').timing?.me).toEqual({ stopped: true, late: true })
+    expect(view(ended, 'b').timing?.me).toEqual({ stopped: true })
+  }
+})
+
+it('är klart när alla har stoppat eller lämnat, och sedan gäller de tre minuterna efteråt', () => {
+  let game = stop(stop(running(), 'a', 100000), 'b', 110000)
+  game = run(game, { type: 'leave', player: 'c' }, 120000)
+  expect(view(game, undefined, 120000)).toMatchObject({ timing: { stage: 'done', stopped: [1, 2] }, wait: { after: true, remaining: 180000 } })
+  game = run(game, { type: 'host', action: 'skip' }, 130000)
+  for (const player of ['a', 'b']) game = run(game, { type: 'done', player }, 130000)
+  game = run(game, { type: 'next', player: 'a' }, 130000)
+  expect(game.phase).toBe('round-3')
+  expect(view(game, undefined, 130000)).not.toHaveProperty('timing')
+})
+
+it('den som lämnar försvinner ur listan', () => {
+  const game = run(stop(running(), 'a', 100000), { type: 'leave', player: 'a' }, 110000)
+  expect(view(game, undefined, 110000).timing).toEqual({ stage: 'running', stopped: [] })
+})
+
+it('går inte att pausa eller lämna platsen medan klockan går, men TV:n kan hoppa över', () => {
+  const game = running()
+  for (const command of [{ type: 'pause', player: 'a' }, { type: 'host', action: 'pause' }, { type: 'done', player: 'a' },
+    { type: 'next', player: 'a' }] as const) expect(play(game, command, at(50000))).toBeUndefined()
+  expect(view(run(game, { type: 'host', action: 'skip' }, 50000), undefined, 50000).timing?.stage).toBe('done')
+})
+
+it('den som inte var ansluten vid start tittar på, och berättaren är tyst', () => {
+  const game = run(begin(['a', 'b']), { type: 'timeout' }, START)
+  expect(view(game, 'c').timing).not.toHaveProperty('me')
+  expect(play(game, { type: 'stop', player: 'c' }, at(50000))).toBeUndefined()
+  expect(narration(game, 50000)).toBeUndefined()
+})
+
+it('berättaren väntar med larmet tills de tre minuterna efteråt är slut, så att texten inte täcker listan', () => {
+  let game = running()
+  for (const player of players) game = stop(game, player, 100000)
+  expect(narration(game, 100000)).toBeUndefined()
+  expect(narration(run(game, { type: 'timeout' }, 280000), 280000)).toBe('berattare-larm')
+})
