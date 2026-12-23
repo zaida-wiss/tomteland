@@ -12,7 +12,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
 | [Tvåminuterskänslan](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
-| Rita-gissa (Pictionary) | saknas | beslutat 2026-12-23, ingen spec |
+| [Rita-gissa](rita-gissa.md) (Pictionary) | idé | beslutat 2026-12-23, grillas i [#468](https://github.com/zaida-wiss/tomteland/issues/468) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 | Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 
