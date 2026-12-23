@@ -10,7 +10,7 @@
 - TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Svep åt sidan för att välja nisse, föremål och plats i gissningen – [#566](https://github.com/zaida-wiss/tomteland/issues/566)
-- Misstankarna blir en lista där man fäller ner dem man inte misstänker – [#575](https://github.com/zaida-wiss/tomteland/issues/575)
+- Misstankarna blir en lista där de man inte misstänker hamnar grå längst ner – [#575](https://github.com/zaida-wiss/tomteland/issues/575)
 - Samma misstankelista för föremål, plats och motiv – [#576](https://github.com/zaida-wiss/tomteland/issues/576)
 - Automatiska tester för spelkraven – [#290](https://github.com/zaida-wiss/tomteland/issues/290)
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
