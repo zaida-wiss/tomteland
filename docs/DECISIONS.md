@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – En fördel används först när man bekräftar (ägaren, grillsession #462)
+Man trycker på fördelen, ser kort vad den gör, väljer en spelare om det behövs och trycker på Använd. Då slösar ingen bort den av misstag. Se [Fördelar](specs/FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462).
+
 ## 2026-12-23 – En fördel används en gång (ägaren, grillsession #462)
 En köpt fördel kan sparas hela spelet, men när den har använts försvinner den ur panelen. Vill man ha den igen får man köpa en ny. Preciserar ”Köpta fördelar gäller hela spelet” (2026-12-22), som inte sa hur många gånger en fördel får användas. Se [Fördelar](specs/FORDELAR_SPEC.md).
 

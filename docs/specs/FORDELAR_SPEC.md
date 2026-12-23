@@ -16,6 +16,11 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 - Panelen fungerar ungefär som ett kassaskrin med en låda som man drar ut. Ju fler fördelar man har, desto längre går den att dra ut.
 - Man sveper upp fliken för att se fördelarna. Fliken går också att trycka på, eftersom allt som dras även ska gå att klicka (WCAG 2.2 AA, 2.5.7, krav 7).
 
+## Så används en fördel (beslut 2026-12-23, #462)
+1. Man trycker på fördelen i panelen och ser kort vad den gör.
+2. Man väljer en spelare, om fördelen kräver det.
+3. Fördelen används först när man trycker på Använd. Fäller man in panelen innan dess händer ingenting, och fördelen är kvar.
+
 ## Fördelarna
 | Fördel | Pris | Källa |
 |---|---|---|
@@ -28,9 +33,9 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Hur aktiverar man en fördel i panelen, och vad ser de andra då?
+1. Vad ser de andra när någon använder en fördel, och när?
 2. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
-- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång. De öppna frågorna är omnumrerade.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång, och man bekräftar med Använd. De öppna frågorna är omnumrerade.
