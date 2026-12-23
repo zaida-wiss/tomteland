@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Det tionde minispelet är ett ordpussel med julord (ägaren, grillsession #543)
+Man flyttar bokstäver till rätt plats tills det blir ett julord. Vuxna får långa julord eller en kort mening, barn får ord på tre eller fyra bokstäver. Arbetsnamn: Bokstavsbyte. Därmed är alla tio minispel bestämda. Se [Bokstavsbyte](specs/minispel/bokstavsbyte.md).
+
 ## 2026-12-23 – Säker på det? blir två av de tio minispelen (ägaren, grillsession #456)
 Ett har muntliga utmaningar, till exempel att rabbla upp så många saker man kan på en viss tid eller prata i 1 minut utan att pausa, och ett är fysiskt. Upp till 6 spelare gör varsin utmaning. Från 7 spelare görs de i lag. De andra satsar 5, 10 eller 20 tomtepengar på Ja eller Nej, och rätt ger dubbelt tillbaka. Det kommer alltid upp två utmaningar, ett vuxenalternativ och ett barnalternativ, och man väljer själv, men vuxna får inte ta barnalternativet. Klarad utmaning ger 50 tomtepengar. Man trycker på Stopp när man är klar. Bara de som tittade på kan protestera, och en majoritet av dem avgör. Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. Namnet var först Ska vi slå vad, men det är ett annat sällskapsspel. En av de tio platserna återstår. Se [Säker på det?](specs/minispel/ska-vi-sla-vad.md).
 

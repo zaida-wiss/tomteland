@@ -17,13 +17,13 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Bokstavsbyte](bokstavsbyte.md) (arbetsnamn) | grillas | ett av de tio (ägaren, 2026-12-23), [#543](https://github.com/zaida-wiss/tomteland/issues/543) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
-| Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 
 
 Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så att det inte bara finns i chatten.
 
-Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Övriga namn ska bekräftas innan de läggs in. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
+Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Alla tio står i tabellen ovan. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
 
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
