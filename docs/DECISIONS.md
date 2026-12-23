@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – I Rita-gissa ritar man på mobilen (ägaren, grillsession #468)
-Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 1 minut att rita. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Se [Rita-gissa](specs/minispel/rita-gissa.md).
+Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 1 minut att rita. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Då visas svaret på TV:n och den som ritar får ett nytt ord direkt. Flest rätta ord vinner. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Rita-gissa spelas i lag (ägaren, grillsession #468)
 En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Se [Rita-gissa](specs/minispel/rita-gissa.md).

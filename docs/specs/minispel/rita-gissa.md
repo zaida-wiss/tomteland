@@ -11,9 +11,12 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 1 minut per teckning (beslut 2026-12-23).
 - Varje lag ritar två gånger, med en ny person som ritar andra gången (beslut 2026-12-23).
 - Laget gissar högt i rummet. Den som ritar trycker på Rätt på sin mobil när gissningen stämmer (beslut 2026-12-23).
+- Vid rätt gissning får den som ritar ett nytt ord direkt, så länge minuten räcker. Flest rätta ord vinner (beslut 2026-12-23).
+- När laget har gissat rätt visas det rätta svaret på TV:n (beslut 2026-12-23). Tolkning: det visas kort medan nästa teckning börjar, och även ordet som inte hann bli gissat visas när tiden är slut.
+- Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
 
 ## Öppna frågor (grilla en i taget)
 1. Hur lagen delas in.
 2. Antal omgångar när man är 2 eller 3 och spelar var för sig.
-3. Ett ord per teckning eller så många man hinner? Vem får belöningen, och vad händer vid lika?
+3. Får man hoppa över ett ord?
 4. Vad man ritar, och hur barn som inte läser får veta det.
