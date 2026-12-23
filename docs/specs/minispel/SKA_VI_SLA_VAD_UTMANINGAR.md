@@ -6,7 +6,7 @@
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
 - Tiden är hur länge man har på sig. Ska man hålla något en viss tid är utmaningen klarad när tiden är slut, och då behövs inget Stopp.
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan man väljer.
-- Kan man inte göra någon av utmaningarna får man byta till ett nytt par utan förklaring.
+- Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
 
 ## Kunskap (30 par)
 
