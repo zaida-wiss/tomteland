@@ -82,7 +82,7 @@ En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och 
 Efter den sista platsen kommer avslöjandena och 3 minuters detektivläge, sedan finalen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – 3 minuters detektivläge ersätter tiden före minispelet (godkänt av ägaren, ärende #341 och #314)
-Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – En auktion på varje plats (godkänt av ägaren, ärende #341)
 Det hålls en auktion på varje plats, vid förflyttningen till nästa: först avslöjandena, sedan auktionen och sedan en stund i detektivläge med samtal och anteckningar. Ersätter den enda auktionen efter första minispelet. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
@@ -160,7 +160,7 @@ En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen �
 [Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder). Förtydligat samma dag: det byggs i spelappen, på både TV och mobil, och gäller text och knappar, inte grafiken. Fältet för spelnummer finns kvar så att man kan ansluta.
 
 ## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
-Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
 Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
