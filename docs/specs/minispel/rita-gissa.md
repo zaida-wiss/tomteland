@@ -5,6 +5,7 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 
 ## Beslutat
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
+- Är man för få för lag spelar man var för sig, enligt den gemensamma gränsen i [Spelarantal](../SPELARANTAL_SPEC.md): lag från 4 spelare. Ägaren sa ”över 4”; om exakt 4 ska spela i lag bekräftas.
 
 ## Öppna frågor (grilla en i taget)
 1. Hur lagen delas in.
