@@ -87,3 +87,6 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
 
 Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarfält och öppet tangentbord där text matas in. Anpassa layouten efter tillgänglig yta. Dölj inget innehåll för att slippa skrollning och behåll tillgänglig förstoring.
+
+## Spelboken (beslut 2026-12-23)
+Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Personlighetstexten är låst från start och låses upp när berättaren intervjuat nissen (gäller alla spelare) eller i ett privat telefonsamtal (gäller bara den spelare som tar emot samtalet). Ledtrådar från privata samtal gäller bara den spelaren. Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
