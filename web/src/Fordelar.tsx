@@ -38,6 +38,8 @@ export function Fordelar({ advantages = [] }: { advantages?: Advantage[] }) {
     if (from?.id !== event.pointerId || !from.moved) return
     const up = from.y - event.clientY
     if (Math.abs(up) >= SWIPE) setOpen(up > 0)
+    // I samma ögonblick, så att fliken inte hoppar till efter släppet.
+    setPulled(undefined)
   }
 
   return (

@@ -91,6 +91,23 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
   for (const screen of [few, many]) await screen.close()
 })
 
+test('lådan har sin fulla höjd i samma stund som man släpper den', async ({ browser, page: tv }) => {
+  const [phone, other] = await start(browser, tv, [5, 0])
+  // Webbläsaren tar tillbaka pekaren direkt efter släppet. Då ska fliken redan stå rätt, annars missar nästa svep den.
+  await phone.evaluate(() => {
+    document.addEventListener('lostpointercapture', () => {
+      const flik = document.querySelector<HTMLElement>('.fordelar-flik')!
+      flik.dataset.vidSlapp = String(flik.getBoundingClientRect().y)
+    }, true)
+  })
+  await swipe(phone, -60)
+  await expect(tab(phone)).toHaveAttribute('aria-expanded', 'true')
+  await expect(drawer(phone).getByRole('listitem')).toHaveCount(5)
+  await expect.poll(() => height(phone)).toBeGreaterThan(100)
+  expect(Number(await tab(phone).getAttribute('data-vid-slapp'))).toBeCloseTo((await tab(phone).boundingBox())!.y, 0)
+  for (const screen of [phone, other]) await screen.close()
+})
+
 test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
   test.slow()
   const phones = await start(browser, tv, [0, 0])
