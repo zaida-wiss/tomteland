@@ -1,7 +1,8 @@
 // Utvecklingsläget: flytta spelet direkt till ett ställe (#245). Aldrig påslaget i drift.
+import { startTiming } from './timing.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'guess',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'guess',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
@@ -32,6 +33,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   // Förbi de tre minuterna före minispelet.
   skip()
   if (place === 'charades-start' || place === 'round-2') return game
+  if (place === 'timing') return startTiming(game, context)
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
     if (place === 'charades-result') skip()

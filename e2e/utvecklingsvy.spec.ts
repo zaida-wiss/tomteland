@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 // #451: utvecklingsvyn har en knapp för lobbyn, introt, varje runda från 2 till 10 och finalen.
 // Körs mot utvecklingsservern (playwright.samtal.config.ts), eftersom vyn bara finns i utvecklingsbygget.
-const places = ['Lobbyn', 'Introt', 'Runda 2', 'Runda 3', 'Runda 4', 'Runda 5', 'Runda 6', 'Runda 7', 'Runda 8', 'Runda 9', 'Runda 10', 'Finalen']
+const places = ['Lobbyn', 'Introt', 'Runda 2', 'Runda 3', 'Runda 4', 'Runda 5', 'Runda 6', 'Runda 7', 'Runda 8', 'Runda 9', 'Runda 10', 'Finalen', 'Gissa tiden']
 
 test('utvecklingsvyn har en knapp för varje plats', async ({ page }) => {
   await page.goto('/dev/')

@@ -1,0 +1,16 @@
+/* Gissa tiden (#514): lugn skärm, ett fokus. */
+.gissatiden { display: grid; gap: .75rem; justify-items: center; align-content: center; color: #fff7db }
+.gissatiden p { margin: 0 }
+.gissatiden .countdown { color: #ffd36b }
+.tv .gissatiden-text { font-size: 1.8rem }
+.gissatiden-ordning { margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; list-style: none; counter-reset: plats }
+.gissatiden-ordning li { counter-increment: plats; padding: .3rem 1rem; border-radius: 2rem; font-size: 1.4rem; background: rgba(13, 32, 62, .46); border: 1px solid #ffffff38 }
+.gissatiden-ordning li::before { content: counter(plats) '. ' }
+/* Mobilen är tom så när som på knappen, som är lätt att träffa direkt när mobilen vänds. */
+main:not(.tv):has(.gissatiden) {
+  & header, & .own, & .game > h2, & .narration-strip { display: none }
+  & .gissatiden { font-size: 1.4rem }
+  & .gissatiden:has(button) { min-height: 70dvh }
+  & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; font-size: 2.6rem; background: #ffd36b; color: #142c50; box-shadow: none }
+  & .gissatiden-stopp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
+}

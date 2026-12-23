@@ -1,0 +1,50 @@
+import { expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { GameView } from '@tomteland/shared'
+import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
+
+type Timing = NonNullable<GameView['timing']>
+const names = ['Kanel', 'Snöa', 'Gran']
+const mobile = (timing: Timing) => renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={() => {}} />)
+const tv = (timing: Timing) => renderToStaticMarkup(<GissaTidenTv timing={timing} names={names} />)
+
+it('TV:n räknar ner och ber alla vända mobilen', () => {
+  const html = tv({ stage: 'countdown', countdown: 10000, stopped: [] })
+  expect(html).toMatch(/role="timer"[^>]*>10</)
+  expect(html).toContain('Vänd mobilen med baksidan uppåt')
+})
+
+it('TV:n visar namnen i stoppordning, utan klocka', () => {
+  const html = tv({ stage: 'running', stopped: [3, 1] })
+  expect(html).toMatch(/Gran.*Kanel/)
+  expect(html).not.toContain('Snöa')
+  expect(html).not.toContain('timer')
+  expect(html).not.toMatch(/\d:\d\d|sekund/)
+})
+
+it('mobilen har en enda knapp medan klockan går, och ingen när man har stoppat', () => {
+  const html = mobile({ stage: 'running', stopped: [], me: { stopped: false } })
+  expect(html.match(/<button/g)).toHaveLength(1)
+  expect(html).toContain('>Stopp</button>')
+  expect(html).not.toContain('timer')
+  expect(mobile({ stage: 'running', stopped: [1], me: { stopped: true } })).not.toContain('<button')
+})
+
+it('knappen går inte att trycka på under nedräkningen, och mobilen visar inga siffror', () => {
+  const html = mobile({ stage: 'countdown', countdown: 7000, stopped: [], me: { stopped: false } })
+  expect(html).toContain('disabled')
+  expect(html).not.toMatch(/7/)
+})
+
+it('den som stoppades automatiskt får ett snällt besked, ingen annan', () => {
+  const late = mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true, late: true } })
+  expect(late).toContain('gränsen är passerad med råge')
+  expect(late).not.toContain('<button')
+  expect(mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true } })).not.toContain('gränsen')
+})
+
+it('den som inte är med tittar på TV:n', () => {
+  const html = mobile({ stage: 'running', stopped: [] })
+  expect(html).toContain('Titta på TV:n')
+  expect(html).not.toContain('<button')
+})
