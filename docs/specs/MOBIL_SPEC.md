@@ -23,6 +23,8 @@ Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n ba
 
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
 
+**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
+
 Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
 Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
@@ -45,6 +47,8 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 
 ### Nisseauktionen (beslut 2026-12-22)
 
+Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla fördelar.
+
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
 - Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
@@ -54,7 +58,7 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 - Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
 - Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
-- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
+- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
 
 ### Presentationsrundan
 

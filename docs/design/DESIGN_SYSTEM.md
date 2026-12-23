@@ -91,6 +91,14 @@ Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp län
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
 När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. TV:n visar samma text nere på skärmen. Den som gått ifrån ska inte ha missat något när den kommer tillbaka (beslut 2026-12-22). Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
 
+## Fast marginal och alltid samma symboler (beslut 2026-12-23, #441)
+Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. I marginalen finns alltid förstoringsglaset (misstankar) och brevsymbolen (förseglad gissning), på samma plats. De är lätta symboler med konturer, i samma stil som övriga knappar i marginalen, och mjukt gula för att de behöver extra uppmärksamhet. Inte samma färg som ▶ ⏸ ↻ ⏹. Ingen layout är gjord än.
+
+## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
+- Fokus nu: tunn röd kant. Inga stora röda knappar eller block som tar fokus hela tiden.
+- Uppmärksamhet efteråt: svag gul kant eller text.
+- Kanten kombineras alltid med symbol eller text. Färg är aldrig ensam signal.
+
 ## Tom skärm (beslut 2026-12-22, ägaren)
 Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksamheten.
 - Alla spelare förutsätts klara av att klicka och dra. Reglage och annat som stör fokus tar ingen plats.
@@ -117,7 +125,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
-▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng (ska bli ett silvermynt med en tomte, bara konturer i mörkare grå, [#320](https://github.com/zaida-wiss/tomteland/issues/320)) · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
+▶ fortsätt · ⏸ pausa · ⏭ hoppa över · ↻ börja om · ⏹ avsluta · 🔊/🔇 ljud · 🪙 tomtepeng (ett silvermynt med en tomte, bara konturer i mörkare grå, [#320](https://github.com/zaida-wiss/tomteland/issues/320)) · ✓ redo · ⌛ väntar · 📷 egen bild · 🎲 slumpa namn · 👍/👎 röst · ✋ protest.
 Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i samma tecknade stil när bildbiblioteket finns (#82).
 
 **Undantag (beslut 2026-12-20):** tills ritade ikoner finns används Unicode-emoji som tillfälliga symboler. Det räknas inte som avvikelse från stilen. Emoji ser olika ut på olika telefoner, så de ska bytas mot ritade ikoner.

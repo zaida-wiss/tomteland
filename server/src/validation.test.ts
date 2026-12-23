@@ -103,9 +103,10 @@ it('förblir lösbart utan privata ledtrådar, till exempel när spelare har lä
   expect(validateMystery(shared, choices)).toEqual({ ok: true })
 })
 
-it.each(['family', 'traditional', 'playful'] as const)('godkänner varje skapat mysterium för 2–4 spelare i %s', tone => {
-  for (const count of [2, 3, 4]) {
-    const group = profiles.slice(0, count)
+it.each(['family', 'traditional', 'playful'] as const)('godkänner varje skapat mysterium för 2–30 spelare i %s', tone => {
+  const everyone = Array.from({ length: 30 }, (_, i) => ({ player: 'p' + i }))
+  for (const count of [2, 3, 4, 30]) {
+    const group = everyone.slice(0, count)
     for (let run = 0; run < 25; run++) {
       const { mystery, choices, pack } = valid(tone, group)
       expect(validateMystery(mystery, choices, { hints: pack.hints, profiles: group })).toEqual({ ok: true })

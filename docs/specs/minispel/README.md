@@ -1,16 +1,32 @@
 # Minispel
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Rita-gissa, julcharader och rörelsestyrt Nisserace på skridskor ingår. Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Ärenden för minispel: [#451](https://github.com/zaida-wiss/tomteland/issues/451) (knapp för platser), [#452](https://github.com/zaida-wiss/tomteland/issues/452) (knapp för minispel), [#454](https://github.com/zaida-wiss/tomteland/issues/454) (namnlösa minispel), [#459](https://github.com/zaida-wiss/tomteland/issues/459) (Nisserace, stretch goal). Grillningsregler: [ärendehanteringen](../../agents/issue-tracker.md#grillning-av-minispel).
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Rita-gissa och julcharader ingår. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
 Det finns inget sabotage: [tomtegröt och snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
-- [Would you rather](would-you-rather.md) (alltid först)
-- [Julcharader](julcharader.md)
-- [Sorteringskampen](sorteringskampen.md)
-- [Tvåminuterskänslan](tvaminuterskanslan.md)
+Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid först). Övriga slumpas.
 
-Rita-gissa och Nisserace är beslutade men har ingen egen spelspecifikation än. Alla tio minispel är inte bestämda.
+| Minispel | Spec | Status |
+|---|---|---|
+| [Would you rather](would-you-rather.md) | finns | alltid först |
+| [Julcharader](julcharader.md) | finns | beslutat |
+| [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
+| [Tvåminuterskänslan](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
+| Rita-gissa (Pictionary) | saknas | beslutat 2026-12-23, ingen spec |
+| Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
+| Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 
-Antal spelare, lag och fördelning av potten: [Spelarantal](../SPELARANTAL_SPEC.md).
+Idéer under grillning, ej bland de tio (2026-12-23):
+
+| Idé | Spec | Grillärende |
+|---|---|---|
+| [Reaktionsfoto](reaktionsfoto.md) | idé | [#455](https://github.com/zaida-wiss/tomteland/issues/455) |
+| [Ska vi slå vad](ska-vi-sla-vad.md) | idé | [#456](https://github.com/zaida-wiss/tomteland/issues/456) |
+| [Ballongtävling](ballongtavling.md) | idé | [#457](https://github.com/zaida-wiss/tomteland/issues/457) |
+
+Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så att det inte bara finns i chatten.
+
+Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Övriga namn ska bekräftas innan de läggs in. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
 
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
@@ -23,7 +39,6 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 
 Vid fortsatt oavgjort slumpas ett nytt minispel. Inget särskilt utslagsspel byggs.
-
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
 
@@ -38,12 +53,7 @@ Det går inte att pausa under ett pågående minispel; där finns bara Lämna (b
 ## Före start
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
 
-
----
-
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är tio minuter (600 sekunder), utöver förberedelse och nedräkning; ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
 Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
 Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.
-
----

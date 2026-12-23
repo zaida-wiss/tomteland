@@ -1,5 +1,5 @@
 # Tvåminuterskänslan (arbetsnamn)
-Status: grundregler beslutade 2026-12-20; implementation återstår.
+Status: grundregler beslutade 2026-12-20; implementation återstår. Ingår bland de tio minispelen. Kallas även ”gissa tid” (ägaren, 2026-12-23).
 
 ## Syfte och förberedelser
 Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i spelrummet. Alla deltagare har sin mobil. TV:n informerar om normal andningsfrekvens för vuxna och barn; barnvärden är åldersberoende. Faktavärden och uppläsningsmanus ska verifieras före implementation. Deltagarna andas naturligt; ingen förändring av andningen krävs.
