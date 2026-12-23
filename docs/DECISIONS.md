@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – En fråga om att stå i centrum varje gång (ägaren, grillsession #240)
+Would you rather ska alltid ha minst en fråga om att stå i centrum med allas blickar på sig. Grupp 1 i frågebanken uppfyller det, så ingen ny fråga behövs. Se [Would you rather](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
+
 ## 2026-12-23 – Julcharader har högst tre lag (ägaren, grillsession #240)
 Två lag vid 4 och 5 spelare, tre lag från 6, som i Rita-gissa. Det lottas vem i laget som visar, och alla behöver inte visa en charad. Den som enligt Would you rather inte gärna står i centrum ska inte behöva göra det, så det lottas bland de andra. Det gäller den som aldrig valde ”stå i centrum”-svaret i de åtta frågorna, och ersätter förslaget att bara räkna fråga 1 och 2. Lagen slumpas så att varje lag får minst en som är okej med att visa, och de som inte gärna står i centrum sprids jämnt mellan lagen. Räcker de inte till lottas det ändå, och den som lottas måste visa. Spelet tar då ungefär 13 minuter som mest. Ersätter exemplen med fyra och åtta lag från 2026-12-20. Se [Julcharader](specs/minispel/julcharader.md).
 

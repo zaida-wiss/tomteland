@@ -24,6 +24,7 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 
 Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
 
+- Varje gång man spelar ska minst en fråga handla om att stå i centrum med allas blickar på sig (beslut 2026-12-23, #240). Det uppfylls av grupp 1 i [frågebanken](../WYR_QUESTIONS.md), eftersom en fråga ur varje grupp alltid dras. Ingen extra fråga läggs till.
 - Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
 - Peka ut kan köpas för uppgifter som kräver socialt mod, och den utpekade kan passa vidare med Friköp ([auktionens utbud](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
 
@@ -42,7 +43,6 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - Tomtepengar (50 till båda vid träff), köp av nackdelar.
 
 ## Öppet (måste avgöras)
-- Ägarens idé (2026-12-23, #240), ej beslutat: varje gång ska det finnas en fråga om en situation där man står i centrum och allas blickar är på en, och vad man tycker om det. Grupp 1 handlar redan om att stå i centrum och dras alltid, men svaren säger inte rakt ut vad man tycker om det.
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
