@@ -9,11 +9,11 @@ Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt pl
 - Vuxna får långa julord eller en kort mening. Barn får ord på tre eller fyra bokstäver (2026-12-23).
 - I början av minispelet väljer man om man är vuxen eller barn (2026-12-23).
 - Alla får lika många ord och har en viss tid på sig (2026-12-23). Tolkning: alla pusslar samtidigt på sin egen mobil. Flest rätta ord när tiden är slut vinner, och vid lika många vinner den som blev klar först.
+- Fem ord på tre minuter (2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
-1. Hur många ord, och hur lång tid?
-2. Lag när man är många?
-3. Vilken hjälp får den som fastnar?
-4. Hur delas tomtepengarna ut?
-5. Vilka ord och meningar ska vara med?
-6. Vad ska spelet heta?
+1. Lag när man är många?
+2. Vilken hjälp får den som fastnar?
+3. Hur delas tomtepengarna ut?
+4. Vilka ord och meningar ska vara med?
+5. Vad ska spelet heta?
