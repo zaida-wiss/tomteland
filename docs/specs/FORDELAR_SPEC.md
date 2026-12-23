@@ -24,7 +24,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 ## När fördelar får användas (beslut 2026-12-23, #462)
 - Minispelen ska störas så lite som möjligt. Fördelar går inte att använda medan ett minispel pågår.
 - Spelarna får först veta vad nästa minispel går ut på. Sedan kan de använda fördelar, innan minispelet börjar. Tolkning: det sker i förberedelsen ”Snart minispel”, innan alla är redo ([minispelsreglerna](minispel/README.md)).
-- Användningen avslöjas inte under minispelet, utan i avslöjandena innan man lämnar platsen. Ett minispel kan ha en annan regel om det står i dess spec. Vad Tjuvkika visade berättas aldrig för de andra.
+- Varje plats avslutas med en sammanställning på TV:n, innan man går vidare till nästa plats. Där står alltid vilka fördelar som har använts, av vem, och hur utfallet blev. Inget minispel kan ta bort den. Vad Tjuvkika visade berättas aldrig för de andra.
 
 ## Fördelarna
 | Fördel | Pris | Källa |

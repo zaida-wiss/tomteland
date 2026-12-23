@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Fördelar används före minispelet, inte under det (ägaren, grillsession #462)
-Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Användningen avslöjas innan man lämnar platsen, om inte minispelets spec säger annat. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
 
 ## 2026-12-23 – En fördel används först när man bekräftar (ägaren, grillsession #462)
 Man trycker på fördelen, ser kort vad den gör, väljer en spelare om det behövs och trycker på Använd. Då slösar ingen bort den av misstag. Se [Fördelar](specs/FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462).
