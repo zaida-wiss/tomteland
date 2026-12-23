@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Kanter visar fokus och uppmärksamhet, aldrig ensamma (godkänt av ägaren, muntligt)
+Det som ska få fokus nu får en tunn röd kant. Det som behöver uppmärksamhet efteråt får en svag gul kant eller text. Inga stora röda knappar. Kanten kombineras alltid med symbol eller text, eftersom färg aldrig är ensam signal. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet).
+
 ## 2026-12-23 – Fast marginal och alltid samma symboler, mobil och TV (muntligt av ägaren, ärende #441)
 En marginal finns på mobil och TV och är densamma genom hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolen för misstankar (förstoringsglas) och symbolen för förseglad gissning (ett brev som skickas in) finns alltid i den marginalen, på samma plats. Symbolerna är lätta, med konturer, i samma stil som övriga knappar i marginalen. Färgen är mjukt gul, för att de behöver extra uppmärksamhet, och inte samma färg som paus och börja om. Löser riktningen för [#429](https://github.com/zaida-wiss/tomteland/issues/429). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler).
 
