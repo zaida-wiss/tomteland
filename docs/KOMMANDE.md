@@ -9,6 +9,7 @@
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)
 - Automatiska tester för spelkraven – [#290](https://github.com/zaida-wiss/tomteland/issues/290)
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
+- Egen bild: bara ta foto, inte välja en gammal bild – [#559](https://github.com/zaida-wiss/tomteland/issues/559)
 - Egen bild styrs med fingrarna – [#138](https://github.com/zaida-wiss/tomteland/issues/138)
 - Spelarens bild stannar på telefonen – [#235](https://github.com/zaida-wiss/tomteland/issues/235)
 - Detektivboken visar upp till 30 spelare i rutnät – [#438](https://github.com/zaida-wiss/tomteland/issues/438)
