@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Berättarens text på TV:n och tyst i mobilen (godkänt av ägaren, ärende #346)
+Berättarens text står nere på TV:n varje gång berättaren talar, och visas samtidigt i mobilerna utan ljud. Allt berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ljudklippet spelas bara på TV:n. Ersätter att mobilerna inte fick berättarens text. Se [mobilspecen](specs/MOBIL_SPEC.md#mobilens-signaler-och-hemligheter).
+
 ## 2026-12-23 – Rapporter om ärenden säger vad de gör för projektet (godkänt av ägaren, ärende #419)
 När ärenden listas eller rapporteras följs varje ärende av en kort mening om vad det gör för projektet. Se [ärendehanteringen](agents/issue-tracker.md#rapportera-ärenden).
 

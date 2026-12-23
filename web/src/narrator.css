@@ -3,3 +3,6 @@
 .narrator-elf.speaking { transform-origin: bottom; animation: narrator-talk .9s ease-in-out infinite alternate; }
 @keyframes narrator-talk { to { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .narrator-elf.speaking { animation: none; } }
+.narration-caption { position: fixed; left: 1rem; right: 1rem; bottom: .6rem; z-index: 4; pointer-events: none; padding: .5rem .9rem; border-radius: .6rem; background: rgba(0,0,0,.72); color: #fff; font-size: 1.1rem; line-height: 1.35; text-align: center; }
+.narration-caption .transcript { margin: 0; }
+.berattaren-logg { max-height: 40vh; overflow-y: auto; padding-left: 1.2rem; }

@@ -27,7 +27,7 @@ export interface MinigameView {
 export interface GameView {
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
-  /** Samma text som berättaren säger, så att TV:n kan skriva ut den medan klippet spelas. */
+  /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna visar den tyst (#346). */
   narrationText?: string
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
