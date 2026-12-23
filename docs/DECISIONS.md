@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Mobilen skrollar när det är många spelare, och hålls ren (godkänt av ägaren, muntligt)
+Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrätt eller lodrätt. Mobilen ska hållas ren, så att man bara ser det man ska använda just nu. Det gemensamma, som hela gruppens läge, visas på TV:n, och mobilen behöver inte visa det. Ersätter inget tidigare beslut. Kompletterar spelarlistan på TV:n (2026-12-20, grillrunda) och detektivboken (#438).
+
 ## 2026-12-23 – Mobilvyn blir kompaktare på korta skärmar, ingen skroll (godkänt av ägaren, grillning av #429)
 På korta mobiler (under 600 px höjd) krymper marginalen i rubriken (rubriken "Tomteland" och dess avstånd) och i rutan "Snart minispel" (mindre padding), så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas. Textstorleken och antalet rader ändras inte, och vyn blir inte skrollbar. Rubriken döljs inte. Ett test som kör runda 2 med fyra spelare på 320×568 ska fallera på dagens layout och passera efter ändringen. Ersätter att spelbok-knappen kan ligga 1–3 px utanför skärmen. Se [#429](https://github.com/zaida-wiss/tomteland/issues/429).
 ## 2026-12-23 – Vyerna i utvecklingsmiljön finns bara i dev och stage (godkänt av ägaren, ärende #423)
