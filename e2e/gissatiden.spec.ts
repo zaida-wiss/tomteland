@@ -32,8 +32,11 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp och den lilla symbolen för att lämna.
-  await expect(first.getByRole('button')).toHaveCount(2)
+  // Bara Stopp, den lilla symbolen för att lämna och fördelslådans flik, som alltid syns (#449).
+  await expect(first.getByRole('button')).toHaveCount(3)
+  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
+  const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
+  expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
   await expect(tv.getByRole('button', { name: 'Pausa spelet' })).toHaveCount(0)
   await expectMobileFit(first)
   await expectNothingCut(first, 'mobil klockan går')
