@@ -10,9 +10,10 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Lagen ritar ett i taget. TV:n visar en enda stor teckning, och de andra lagen tittar på (beslut 2026-12-23).
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 1 minut per teckning (beslut 2026-12-23).
 - Varje lag ritar två gånger, med en ny person som ritar andra gången (beslut 2026-12-23).
+- Laget gissar högt i rummet. Den som ritar trycker på Rätt på sin mobil när gissningen stämmer (beslut 2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
 1. Hur lagen delas in.
 2. Antal omgångar när man är 2 eller 3 och spelar var för sig.
-3. Hur bedöms gissningen, och vem får belöningen?
+3. Ett ord per teckning eller så många man hinner? Vem får belöningen, och vad händer vid lika?
 4. Vad man ritar, och hur barn som inte läser får veta det.
