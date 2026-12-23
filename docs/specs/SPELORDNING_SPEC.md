@@ -1,6 +1,6 @@
 # Spelordning
 
-Källa: [beslut 2026-12-23] (gissningar: beslut samma dag, sjätte minispelet)(../DECISIONS.md) om slumpad ordning, fasta moment och att varje spel tar med alla minispel. Spelmotorn i [GAME_ENGINE_SPEC](GAME_ENGINE_SPEC.md) följer den här ordningen.
+Källa: [beslut 2026-12-23](../DECISIONS.md) om slumpad ordning, fasta moment och att varje spel tar med alla minispel. Spelmotorn i [GAME_ENGINE_SPEC](GAME_ENGINE_SPEC.md) följer den här ordningen.
 
 ## Sekvens
 
