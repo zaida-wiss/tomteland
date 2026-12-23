@@ -118,8 +118,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {/* Den som visar charaden behöver sin mobil, så där står inget. */}
-      {me && !tv && game.narrating && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
+      {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
+      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
