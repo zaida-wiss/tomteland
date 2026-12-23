@@ -45,6 +45,10 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await expect(list.getByText('Väntar')).toHaveCount(2)
   await expect(tv.getByTestId('ready')).toHaveCount(0)
 
+  // Diskussionen först (#367). TV:n startar betänketiden, då går det att försegla.
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Börja betänketiden' }).click()
+  await expect(tv.getByText('Betänketid')).toBeVisible()
   await expectMobileFit(first)
   // Formuläret ligger bakom en knapp, så att spelboken går att öppna före gissningen.
   await expect(first.getByRole('button', { name: /Spelbok/ })).toBeVisible()

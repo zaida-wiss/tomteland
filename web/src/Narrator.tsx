@@ -24,6 +24,30 @@ export function Transcript({ text, progress }: { text: string, progress: number 
   )
 }
 
+// Texten nere på skärmen. På TV:n skrivs den ut med klippet, i mobilen visas den direkt (progress 1) (#346).
+export function NarrationCaption({ text, progress = 1, tv = false }: { text: string, progress?: number, tv?: boolean }) {
+  return <div className={'narration-caption' + (tv ? ' tv' : '')}><Transcript text={text} progress={progress} /></div>
+}
+
+// Början av texten, kortad vid ett ordgräns (#346).
+export function forhandsvisning(text: string, max = 40) {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const word = cut.lastIndexOf(' ')
+  return (word > 0 ? cut.slice(0, word) : cut).trimEnd() + '…'
+}
+
+// I mobilen: en smal rad med början av berättarens text. Öppnas vid tryck för hela texten (#346).
+export function NarrationStrip({ text }: { text: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <button type="button" className="narration-strip" aria-expanded={open} aria-label="Berättaren"
+      onClick={() => setOpen(!open)}>
+      <span aria-hidden="true">🎙️ </span>{open ? text : forhandsvisning(text)}
+    </button>
+  )
+}
+
 // Spelar berättarens klipp när TV:n byter vy. Följer TV:ns ljudknapp och startar av sig själv.
 // onProgress får andelen av klippet som spelats (0–1) och onEnd anropas en gång när det är slut.
 // Är ljudet av, blockerat eller saknas går tiden ändå, utifrån textens längd (fallbackMs).

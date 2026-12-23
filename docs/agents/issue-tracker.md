@@ -29,6 +29,10 @@ Ordningen i [tavlans kolumner](../PROJECT_BOARD.md) är prioordningen, och ägar
 2. Ställ en fråga, med rekommenderat svar.
 3. Flytta korten efter svaret, inte före.
 
+## Rapportera ärenden
+
+När en AI listar eller rapporterar ärenden (förslag, slutrapporter, nattkörningar) följs varje ärende av en kort mening om vad det gör för projektet. Det gäller alla AI-modeller. Ägaren ska förstå nyttan utan att slå upp ärendet.
+
 ## Ready-for-agent
 
 Etiketten `ready-for-agent` sitter utöver statusetiketten och betyder att en AI kan ta och slutföra ärendet utan att fråga ägaren. Sätt den bara när allt detta stämmer:

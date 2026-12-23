@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test'
+import { API_PORT } from './ports.js'
 
 test('WebSocket överför TV:ns klocksignal efter uppgradering', async ({ page }) => {
-  const origin = process.env.TEST_DEV === '1' ? 'wss://tomteland-dev.onrender.com' : 'ws://127.0.0.1:3000'
+  const origin = process.env.TEST_DEV === '1' ? 'wss://tomteland-dev.onrender.com' : `ws://127.0.0.1:${API_PORT}`
   const frames: string[] = []
   page.on('websocket', socket => {
     if (new URL(socket.url()).origin !== origin) return

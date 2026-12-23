@@ -4,6 +4,7 @@ import type { ElfProfile } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
+import { SymbolButton } from './Icon'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -144,7 +145,7 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
               <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>
-              {round.protest && canAppeal && <button className="protest" onClick={protest}>Överklaga</button>}
+              {round.protest && canAppeal && <SymbolButton glyph="✋" label="Överklaga" className="protest" onClick={protest} />}
               {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
               {round.canVote && (
                 <div className="vote" role="group" aria-label={'Stämmer valet av ' + nisse(round.pick!) + '?'}>

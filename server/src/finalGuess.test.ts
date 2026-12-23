@@ -18,6 +18,8 @@ function reach(phase: Game['phase'], before: (game: Game) => Game = game => game
     if (game.phase === 'round-7') game = before(game)
     game = run(game, ...players.map(player => ({ type: 'done', player }) as Command), { type: 'next', player: 'a' })
   }
+  // Fem minuters öppen diskussion först (#367). Förseglingen öppnas i betänketiden.
+  if (phase === 'final' && !game.solved) game = play(game, { type: 'timeout' }, { now: 5 * 60000, online: players })!
   return game
 }
 
@@ -95,7 +97,9 @@ describe('finalvyn', () => {
     const final = reach('final')
     const { solution } = final.mystery!
     const sealed = run(final, seal('b', solution))
-    expect(view(sealed).final).toEqual({ closed: false, sealed: [2], waiting: [1, 3] })
+    const { clock, ...rest } = view(sealed).final!
+    expect(clock?.stage).toBe('thinking')
+    expect(rest).toEqual({ closed: false, sealed: [2], waiting: [1, 3] })
     expect(view(sealed, 'a').final?.me).toMatchObject({ attemptsLeft: 2, sealed: false })
     expect(view(sealed, 'b').final?.me).toMatchObject({ sealed: true })
     expect(view(sealed, 'b').final?.me?.options).toBeUndefined()
@@ -104,7 +108,8 @@ describe('finalvyn', () => {
       const seen = JSON.stringify({ ...view(closed, player), final: view(closed, player).final })
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
-    expect(view(closed).final).toEqual({ closed: true, sealed: [2, 1, 3].sort(), waiting: [] })
+    const settled = { ...view(closed).final!, clock: undefined }
+    expect(settled).toEqual({ closed: true, sealed: [2, 1, 3].sort(), waiting: [] })
   })
 
   it('finns inte efter en rätt tidig gissning', () => {

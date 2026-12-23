@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-22 – Berättarens text på TV:n och tyst i mobilen (godkänt av ägaren, ärende #346)
+Berättarens text står nere på TV:n varje gång berättaren talar, och visas samtidigt i mobilerna utan ljud. Allt berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ljudklippet spelas bara på TV:n. Ersätter att mobilerna inte fick berättarens text. Se [mobilspecen](specs/MOBIL_SPEC.md#mobilens-signaler-och-hemligheter).
+
+## 2026-12-23 – Rapporter om ärenden säger vad de gör för projektet (godkänt av ägaren, ärende #419)
+När ärenden listas eller rapporteras följs varje ärende av en kort mening om vad det gör för projektet. Se [ärendehanteringen](agents/issue-tracker.md#rapportera-ärenden).
+
+## 2026-12-23 – Prompter till Lovable finns i vårt repo, Lovable-repot ändras inte (godkänt av ägaren)
+Ägaren vill kunna uppdatera prompterna till Lovable här i repot, så att ägaren sedan klistrar in dem i Lovable. Kod och kodbas i Lovable-repot ändras inte. Ersätter inte beslutet 2026-12-22 om att Lovable-repot ändras aldrig (ärende #372). Prompten ligger i `docs/lovable/PROMPT.md`. Det finns en enda källa för beslut: den här filen. Ingen kopia av besluten görs i mappen. Ändringar från dagen läggs in här och i prompten.
+
 ## 2026-12-22 – Köpta fördelar gäller hela spelet (godkänt av ägaren, ärende #341)
 En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och aktiveras när man vill, på valfri plats. Ersätter den öppna frågan om hur länge en fördel gäller. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
@@ -335,6 +344,12 @@ Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsida
 
 ## 2026-12-22 – Bekräftelsen vid Avsluta säger vad som raderas (godkänt av ägaren, ärende #391)
 ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+
+## 2026-12-23 – Lagspel från 4 spelare (godkänt av ägaren, grillning av spelarantal)
+Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
+
+## 2026-12-23 – Finalen visar placeringarna för alla samtidigt (godkänt av ägaren, grillning av spelarantal)
+Hela finalen visas på TV:n, och alla ser placeringarna samtidigt. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
 
 ## Historik
 
