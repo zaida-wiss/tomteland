@@ -1,0 +1,18 @@
+# Peka ut
+Gemensamma regler för alla fördelar: [Fördelar](FORDELAR_SPEC.md).
+Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hanteras som andra fördelar (2026-12-23, ägaren). Utseende och synlighet är öppna. Ärende: [#462](https://github.com/zaida-wiss/tomteland/issues/462).
+
+## Beslutat
+- Peka ut säljs på Nisseauktionen för fast 50 tomtepengar. Källa: [beslut 2026-12-22](../DECISIONS.md), posten ”Peka ut finns kvar, bara för nöje”.
+- Den bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, och spelarna vet inte nödvändigtvis det från början.
+- Den utpekade kan passa vidare om hen har [Friköp](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+- Hanteras som andra fördelar: den gäller hela spelet, kan sparas och aktiveras när man vill, på valfri plats, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- Se även [Nisseauktionen i mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22) och [Would you rather](minispel/would-you-rather.md), som har en regel om att Peka ut kan köpas.
+
+## Öppna frågor (grilla en i taget)
+1. Hur visas Peka ut för den som äger den, jämfört med de andra fördelarna? Ägaren vill att den hanteras som de andra, så frågan är vilken visning som gäller för fördelar i allmänhet.
+2. Hur syns den utpekade? Ser hen att hen är utpekad, eller bara att något ska hända?
+3. Vad händer om den utpekade inte kan eller vill göra uppgiften?
+
+## Grillhistorik
+- 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.

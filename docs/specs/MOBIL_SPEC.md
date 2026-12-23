@@ -47,6 +47,8 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 
 ### Nisseauktionen (beslut 2026-12-22)
 
+Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla fördelar.
+
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
 - Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
@@ -56,7 +58,7 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 - Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
 - Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
-- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
+- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
 
 ### Presentationsrundan
 

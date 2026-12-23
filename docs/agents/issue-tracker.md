@@ -52,6 +52,8 @@ Så betas de av, lika för alla AI-modeller:
 
 Flytten från `stage` till `dev` gör ägaren.
 
+Tavlan ska alltid ha minst 20 öppna, oblockerade ärenden med `ready-for-agent` i `backlog`, så att det finns något att ta när en session startar. Färre än 20: ta fram nya ur grillade beslut, inte ur gissningar. Att köra dem i bakgrunden kräver ägarens ja per omgång.
+
 ## Ta och släpp
 
 1. Läs etiketter och kommentarer. Avstå vid `upptagen` eller en kommentar som börjar med `🔒 Upptaget`.
@@ -59,6 +61,23 @@ Flytten från `stage` till `dev` gör ägaren.
 3. Kontrollera genast igen. Första kommentaren gäller även vid delat konto. Ta bort din etikett och avstå om någon hann före.
 4. Ange `Blockeras av #N` och registrera beroendet i GitHub. Föreslå ordning utifrån beroendena.
 5. Vid avbrott, ta bort `upptagen`, kommentera ”Släppt” och ange var arbetet står. Efter godkända tester och merge, kontrollera att ärendet är stängt med ”Klart i PR #N” och att status och lås är borttagna.
+
+## Grillning av minispel
+
+Varje grillning om ett minispel börjar med kopplingarna, innan första frågan:
+
+1. Länken till de gemensamma reglerna för alla minispel: [minispelsreglerna](../specs/minispel/README.md).
+2. Länken till minispelets egen spec: en fil i [docs/specs/minispel/](../specs/minispel/), till exempel [reaktionsfoto](../specs/minispel/reaktionsfoto.md). Finns ingen fil ännu skapas den som idé innan grillningen.
+3. Grillärendet står i `Grilla: …` och länkar till specen med en rad: ”Spec: docs/specs/minispel/<fil>.md”.
+
+Svaren skrivs in i minispelets spec innan nästa fråga.
+
+När en grillning ger beslut, i den här ordningen:
+1. Uppdatera alla berörda specer. Gammal information som beslutet ersätter tas bort, inte bara läggs till bredvid. Gå igenom alla specer, inte bara den närmaste.
+2. Gå igenom alla öppna ärenden som kan beröras, och kommentera eller rätta dem.
+3. Skapa nya ärenden för det som beslutet ger, med dubblettkontroll.
+
+Sista steget görs inte förrän 1 och 2 är klara. Specen är den enda källan för vad som är beslutat om det minispelet; grillärendet är bara frågorna.
 
 ## Grundkommandon
 - Skapa: `gh issue create --title "..." --body "..."`

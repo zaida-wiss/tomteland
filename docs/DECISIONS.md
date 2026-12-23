@@ -3,6 +3,48 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Vyerna i utvecklingsmiljön finns bara i dev och stage (godkänt av ägaren, ärende #423)
+Ägaren godkände rekommendationen. Vyerna som gör det möjligt att ta sig till alla delar av spelet visas inte i produktion. Övriga frågor i #423 är inte beslutade.
+
+## 2026-12-23 – Utvecklingsvyn får en knapp för alla minispel och alla platser (ägaren, ärende #423)
+Den befintliga utvecklingsvyn (`web/dev/`, hopp via `devJump`) utökas till alla fyra minispel och alla platser: lobby, intro, round-2 till round-10 och final. Ersätter att bara åtta platser finns. Steg inom en plats (avslöjande, auktion, detektivläge) är inte beslutade.
+
+## 2026-12-23 – Minispel som saknar spec visas som inaktiva knappar (godkänt av ägaren, ärende #423)
+Rita-gissa och Nisserace på skridskor (beslutade i [minispelslistan](specs/minispel/README.md), utan spec och kod) finns med i utvecklingsvyn som inaktiva knappar märkta ”saknas”. De blir aktiva när minispelen byggs. Ersätter att de inte alls finns med. De sex platser som ännu inte är namngivna är inte med.
+
+## 2026-12-23 – Nisserace på skridskor ingår inte i MVP, utan i stretch goals (ägaren)
+Skridskoåkningen (Nisserace på skridskor, rörelsestyrt) byggs inte i MVP. Den ligger i stretch goals. Ersätter att den var ett av de tio minispelen i MVP. Det finns ingen etikett eller samlad lista för stretch goals i repot än.
+
+## 2026-12-23 – Nisserace har ingen knapp i utvecklingsvyn tills den byggs (ägaren)
+Nisserace på skridskor visas inte i utvecklingsvyn, varken som aktiv eller inaktiv knapp. Ersätter beslutet samma dag om inaktiv knapp märkt ”saknas” för Nisserace. Rita-gissa står kvar som inaktiv knapp.
+
+## 2026-12-23 – Varje minispelsgrillning börjar med kopplingarna (ägaren)
+Varje grillning om ett minispel börjar med länken till de gemensamma reglerna ([minispelsreglerna](specs/minispel/README.md)) och till minispelets egen spec. Grillärendet länkar dit. Reglerna står i [ärendehanteringen](agents/issue-tracker.md#grillning-av-minispel). Ersätter att grillningen startar utan länkar.
+
+## 2026-12-23 – Grillade idéer får en spec direkt, som fylls på under grillningen (ägaren)
+Varje ny minispelsidé får en spec i [docs/specs/minispel/](specs/minispel/) redan när den kommer in, märkt som idé. Varje svar i en grillning skrivs in i specen innan nästa fråga, så att inget bara finns i chatten. Ersätter att idéer bara sparas som grillärende.
+
+## 2026-12-23 – Efter varje grillning: uppdatera specer och berörda ärenden först, nya ärenden sist (ägaren)
+Varje grillning ger nya ärenden, men först uppdateras alla berörda specer, och gammal information som beslutet ersätter tas bort. Sedan granskas alla öppna ärenden som kan beröras. Nya ärenden skapas sist. Regeln står i [ärendehanteringen](agents/issue-tracker.md#grillning-av-minispel).
+
+## 2026-12-23 – Tavlan har alltid minst 20 ready-for-agent-ärenden (ägaren)
+Tavlan ska alltid ha minst 20 öppna, oblockerade ärenden med `ready-for-agent` i backlog. Ersätter förslaget om tre. Regeln står i [ärendehanteringen](agents/issue-tracker.md#ready-for-agent). Bakgrundskörning kräver ägarens ja per omgång. Nuläget är två, så det behövs fler ärenden från grillade beslut.
+
+## 2026-12-23 – Tvåminuterskänslan är ett av de tio (ägaren)
+Tvåminuterskänslan ingår bland de tio minispelen. Grundreglerna är beslutade 2026-12-20 i [specen](specs/minispel/tvaminuterskanslan.md). Ersätter ”ej bekräftad bland de tio”. ”Gissa när två minuter har gått” är samma spel, alltså Tvåminuterskänslan (ägaren, 2026-12-23, röst: ”2 minuters känslan är ja, det är gissa tid”).
+
+## 2026-12-23 – Sorteringskampen är ett av de tio, och skålidén är samma spel (ägaren)
+Sorteringskampen ingår bland de tio minispelen: man byter plats på föremålen i två skålar. Idén om att flytta innehåll mellan två skålar (#458) är samma spel, och den är stängd som dubblett. Specen i [sorteringskampen.md](specs/minispel/sorteringskampen.md) gäller. Ersätter ”Sorteringskampen är ännu obekräftad”, om det stått så någon gång.
+
+## 2026-12-23 – Tio minispel är bestämda, namnen fylls i (ägaren)
+Det är bestämt vilka tio minispel som ska finnas. Först Would you rather, sedan Julcharader, sedan Pictionary, som är rita-gissa. Övriga namn bekräftades inte tydligt i röst och ska bekräftas skriftligt. Ersätter att minispelslistan var öppen (”Alla tio minispel är inte bestämda”). Se [minispelslistan](specs/minispel/README.md).
+
+## 2026-12-23 – Varje nytt minispel får en knapp i utvecklingsvyn (ägaren, ärende #423)
+När en ny spec för ett minispel kommer in ska det få en knapp i utvecklingsvyns knappar, så att man kan hoppa dit och utveckla det. Gäller varje nytt minispel, och kravet ingår i specen för det minispelet. Ersätter ingen tidigare post.
+
+## 2026-12-23 – Varje steg inom en plats får en egen knapp i utvecklingsvyn (godkänt av ägaren, ärende #423)
+Inom varje plats får avslöjandena, auktionen och detektivläget varsin knapp, så att de kan granskas var för sig. Ersätter att bara platsen har en knapp. Hur `devJump` ska kunna stanna mitt i en plats är inte beslutat.
+
 ## 2026-12-23 – PR-kö per målgren, alltid något klart i väntan (godkänt av ägaren, muntligt)
 Bara en öppen PR per målgren åt gången. Olika målgrenar (till exempel `stage` och `dev`) får ha varsin öppen PR samtidigt. Det ska alltid finnas något färdigt som väntar på PR. Ersätter regeln "bara en PR mot stage åt gången" från 2026-12-23 (#430). Se [leveransreglerna](../AGENTS.md#leverera).
 
@@ -50,6 +92,12 @@ Ramen täckte bakgrundens kanter. Hela bakgrunden syns, och inga hörnlyktor rit
 
 ## 2026-12-22 – Ett exemplar av varje sak per auktion (godkänt av ägaren, ärende #341)
 Avslöja uppdrag, Tjuvkika, Friköp och Hacker finns i ett exemplar var per auktion. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-23 – Peka ut finns kvar (ägaren, grillsession #462)
+Peka ut utgår inte. Den hanteras som andra fördelar: sparas, aktiveras när man vill på valfri plats, och gäller hela spelet (ägaren). Gäller posten 2026-12-22 ”Peka ut finns kvar, bara för nöje”. Den andra posten samma dag, som sa att Peka ut ersätts av Avslöja uppdrag, är rättad. Hur funktionen ser ut och syns är öppet, och specen finns i [PEKA_UT_SPEC](specs/PEKA_UT_SPEC.md).
+
+## 2026-12-23 – Avslöja uppdrag är inte samma sak som Misstänkt (ägaren, grillsession #462)
+Bekräftar posten 2026-12-22 nedan. Den motsatta posten, ”Avslöja uppdrag är Misstänkt-knappen”, är borttagen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – Avslöja uppdrag är skilt från Misstänkt (godkänt av ägaren, ärende #341)
 Misstänkt-knappen är en gissning som alla kan göra: kostar 50 och ger 100 vid rätt. Avslöja uppdrag vinns på auktionen: man väljer en spelare, får säkert veta om hen har ett uppdrag, och då misslyckas det. Ersätter att de är samma knapp för fast 50. Se [ordlistan](../GLOSSARY.md) och [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
@@ -111,14 +159,11 @@ En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen �
 ## 2026-12-22 – Målbild för startsidan (godkänt av ägaren, ärende #354)
 [Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder). Förtydligat samma dag: det byggs i spelappen, på både TV och mobil, och gäller text och knappar, inte grafiken. Fältet för spelnummer finns kvar så att man kan ansluta.
 
-## 2026-12-22 – Avslöja uppdrag är Misstänkt-knappen (godkänt av ägaren, ärende #341)
-Det är samma knapp. Man köper den på Nisseauktionen för det fasta priset 50; ledtråden är det man bjuder på. Har man den aktiverar man den genom att trycka på den. Då visas en lista med alla andra spelare, med namn, nissenamn och bild, och man väljer en. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
-
 ## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
 Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
 
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
-Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Peka ut ersätts av Avslöja uppdrag. Peka ut, Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – Sen i spelet är ingen blockering (godkänt av ägaren, ärende #13)
 Finalen, första gissningen och detektivboken är klara i hur de ska vara. De väntar inte på annat bara för att de kommer sist. Se [projekttavlan](PROJECT_BOARD.md#beroenden-och-ordning).
@@ -321,8 +366,8 @@ Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet
 
 ## 2026-12-22 – En ny gissning efter finalen kostar 100 tomtepengar (godkänt av ägaren, ärende #312)
 
-## 2026-12-22 – Tomtepengen är ett guldmynt med en tomte (godkänt av ägaren, ärende #320)
-Tomten ritas bara som konturer i en mörkare gul ton. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+## 2026-12-23 – Tomtepengar är silver (ägaren, grillsession #462)
+Tomtepengarna är silvermynt, inte guld. Bekräftar posten 2026-12-22 nedan och ersätter guldmyntsposten, som är borttagen. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
 ## 2026-12-22 – Tomtepengen är ett silvermynt, inte guld (godkänt av ägaren, ärende #320)
 Tomten ritas bara som konturer i mörkare grå. Ersätter guldmyntet samma dag: guld är färgen för det som kräver uppmärksamhet.
