@@ -11,6 +11,7 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Lagen ritar ett i taget. TV:n visar en enda stor teckning, och de andra lagen tittar på (beslut 2026-12-23).
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter per tur (beslut 2026-12-23, ersätter 1 minut från samma dag).
 - Den som ritar får hoppa över ett ord en gång per tur (beslut 2026-12-23).
+- Bara den som ritar ser ordet, på sin mobil efter ”Jag är redo”. Samma ljudknapp som i [Julcharader](julcharader.md) läser upp ordet när man trycker: svag volym och påminnelsen om hörlurar, så att laget inte hör (beslut 2026-12-23). Varje ord behöver därför ett inspelat klipp.
 - Varje lag ritar två gånger, med en ny person som ritar andra gången (beslut 2026-12-23). Tre lag tar ungefär 13 minuter.
 - Laget gissar högt i rummet. Den som ritar trycker på Rätt på sin mobil när gissningen stämmer (beslut 2026-12-23).
 - Vid rätt gissning får den som ritar ett nytt ord direkt, så länge tiden räcker. Flest rätta ord vinner (beslut 2026-12-23).
@@ -20,5 +21,4 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
 
 ## Öppna frågor (grilla en i taget)
-1. Hur barn som inte läser får veta vad de ska rita. Uppläsning högt avslöjar ordet för laget.
-2. Vilka ord som ingår och hur svåra de är.
+1. Vilka ord som ingår och hur svåra de är.
