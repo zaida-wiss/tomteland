@@ -22,6 +22,13 @@ type Room = {
   players: Map<string, Client>
 }
 
+// Ett streck är en lista punkter, färg och tjocklek. Att punkterna ligger mellan 0 och 1 kontrolleras i drawing.ts.
+function isStroke(value: unknown): value is { points: [number, number][], color: string, width: number } {
+  if (!value || typeof value !== 'object') return false
+  const { points, color, width } = value as Record<string, unknown>
+  return Array.isArray(points) && typeof color === 'string' && typeof width === 'number'
+}
+
 export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
   const http = createHttpServer((request, response) => {
@@ -119,7 +126,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Ett pågående fönster går före minispelets klocka.
-      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.drawing?.deadline !== undefined ? game.drawing.deadline : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -337,6 +344,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
+    // Rita-gissa (#503): regler och gränser ligger i engine och drawing.ts. Här bara formen på det som kommer in.
+    socket.on('drawstart', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawstart', player: memberKey } : undefined))
+    socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))
+    socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
+      ? { type: 'stroke', player: memberKey, stroke } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))

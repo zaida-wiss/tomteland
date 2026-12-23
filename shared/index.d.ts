@@ -59,6 +59,11 @@ export interface GameView {
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
+  /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
+  drawing?: {
+    stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
+    strokes: { points: [number, number][], color: string, width: number }[]
+  }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
@@ -149,6 +154,9 @@ export interface ClientEvents {
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
   wyr: (pick: number, guess: number) => void
   wyrnext: () => void
+  drawstart: () => void
+  drawready: () => void
+  stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   done: () => void

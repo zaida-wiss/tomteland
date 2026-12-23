@@ -5,6 +5,7 @@ import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
+import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, GameView, Phase } from '@tomteland/shared'
 
@@ -23,6 +24,9 @@ export type Game = {
   minigame?: Charade
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
+  /** Rita-gissa (#503): turen som pågår, och de ord som redan använts i spelet. Ordet lämnar aldrig servern här. */
+  drawing?: Turn
+  drawingWords?: string[]
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -70,6 +74,8 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
+  | { type: 'drawstart' | 'drawready', player: string }
+  | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
   /** TV:n: berättarens klipp är slut. */
@@ -99,7 +105,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncTiming(judge(applied))
+  const updated = syncDrawing(syncTiming(judge(applied)), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -126,6 +132,30 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
+}
+
+// Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Paus fryser klockan.
+function drawing(game: Game, command: Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' }>, context?: RoundContext): Game | undefined {
+  if (!context || game.paused || game.wyr) return
+  if (command.type === 'drawstart') {
+    if (game.drawing && game.drawing.stage !== 'finished') return
+    const turn = startTurn(command.player, game.drawingWords ?? [])
+    return turn && { ...game, drawing: turn, drawingWords: [...game.drawingWords ?? [], turn.word] }
+  }
+  if (!game.drawing) return
+  // Klockan går före kommandot, så att ett streck efter att tiden tagit slut avvisas.
+  const current = tickTurn(game.drawing, context.now)
+  const turn = command.type === 'stroke'
+    ? strokeTurn(current, command.player, command.stroke, context.now)
+    : readyTurn(current, command.player, context.now)
+  return turn && { ...game, drawing: turn }
+}
+
+// Klockan för Rita-gissa fryser under paus, och går annars vidare från där den stod.
+function syncDrawing(game: Game, context?: RoundContext): Game {
+  if (!game.drawing || !context) return game
+  const turn = game.paused ? pauseTurn(game.drawing, context.now) : tickTurn(resumeTurn(game.drawing, context.now), context.now)
+  return turn === game.drawing ? game : { ...game, drawing: turn }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -189,6 +219,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
     if (!context) return
+    // Rita-gissa har egen klocka: när den gått ut byter turen steg, även om inget annat har hänt.
+    const drawn = game.drawing && syncDrawing(game, context)
+    if (drawn && drawn !== game) return drawn
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
     if (!game.wait) return timeout(game, context)
@@ -231,6 +264,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'stop') return context && stopTiming(game, player, context)
+  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke') return drawing(game, command, context)
   if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -306,7 +340,7 @@ function removePlayer(game: Game, player: string): Game {
   delete coins[player]
   const advantages = game.advantages && { ...game.advantages }
   delete advantages?.[player]
-  return settle({ ...game, coins, ...advantages && { advantages }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  return settle({ ...game, coins, ...advantages && { advantages }, ...game.drawing && { drawing: leaveTurn(game.drawing, player) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -448,6 +482,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
+    ...game.drawing && { drawing: drawingView(game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
