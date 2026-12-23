@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Köpta fördelar ligger i en utdragbar panel på den egna mobilen (ägaren, grillsession #462)
-Bara ägaren ser sina köpta fördelar, på sin egen mobil. De ligger i en liten panel som man sveper upp. Infälld syns den som en liten flik med en pil upp. Ersätter önskemålet i [#449](https://github.com/zaida-wiss/tomteland/issues/449) att de alltid syns som knappar längst ner. Se [Fördelar](specs/FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462).
+Bara ägaren ser sina köpta fördelar, på sin egen mobil. De ligger i en liten panel som man sveper upp. Infälld syns den som en liten flik med en pil upp. Auktionen syns öppet på TV:n, men efteråt visas det ingenstans vem som köpte vad, utom på köparens egen mobil. De andra får komma ihåg det själva. Ersätter önskemålet i [#449](https://github.com/zaida-wiss/tomteland/issues/449) att de alltid syns som knappar längst ner. Se [Fördelar](specs/FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462).
 
 ## 2026-12-23 – Samma arbetsgång för alla AI-modeller när vi grillar (ägaren)
 En grillsession går från grillning till avstämd spec, små vertikala ärenden förberedda för TDD och till sist `ready-for-agent`. Ersätter inget tidigare beslut. Se [grillsessionen](agents/skills.md#grillsession-från-fråga-till-ready-for-agent).
