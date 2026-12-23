@@ -25,7 +25,10 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 
 **Uppdragen i en egen panel (beslut 2026-12-23, #462).** Den som tar uppdrag hittar dem i en likadan utdragbar panel som [fördelarnas](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462). Där samlas uppdragen som ska utföras innan man lämnar platsen. Uppdragen är hemliga och syns bara på den egna mobilen. De två handtagen sitter på olika ställen i marginalen längst ner på mobilen. Uppdragens handtag har en liten ikon för uppdrag bredvid pilen.
 
-Öppet: vad som händer med ett köpt uppdrag som man inte har börjat på när man lämnar platsen, och om uppdragens handtag syns när man inte har något uppdrag.
+- Ett köpt uppdrag ligger i panelen som bara en uppdragssymbol, tills man trycker igång det. Det kan ligga kvar till en senare plats.
+- När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra. En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
+- Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Tolkning: man får inga 100 och inte tillbaka de 50 man betalade.
+- Tolkning: handtaget syns alltid, precis som fördelarnas, eftersom panelerna ska vara likadana.
 
 **Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
 
