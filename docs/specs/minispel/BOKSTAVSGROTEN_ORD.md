@@ -1,4 +1,4 @@
-[Bokstavsbyte](bokstavsbyte.md)
+[Bokstavsgröten](bokstavsgroten.md)
 
 # Ord och meningar
 Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). Förslag som ägaren inte har godkänt än.

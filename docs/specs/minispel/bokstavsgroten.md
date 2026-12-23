@@ -1,5 +1,5 @@
-# Bokstavsbyte (arbetsnamn)
-Status: ett av de tio minispelen (ägaren, 2026-12-23). Grillas i [#543](https://github.com/zaida-wiss/tomteland/issues/543). Inte byggt.
+# Bokstavsgröten
+Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#543](https://github.com/zaida-wiss/tomteland/issues/543), inte byggt. Bygget: [#546](https://github.com/zaida-wiss/tomteland/issues/546).
 Gemensamma regler: [minispelsreglerna](README.md).
 
 ## Idé
@@ -16,5 +16,4 @@ Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt pl
 - Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
 ## Öppna frågor (grilla en i taget)
-1. Godkänna [orden och meningarna](BOKSTAVSBYTE_ORD.md).
-2. Vad ska spelet heta?
+1. Godkänna [orden och meningarna](BOKSTAVSGROTEN_ORD.md).
