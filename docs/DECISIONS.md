@@ -3,6 +3,18 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
+Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
+
+## 2026-12-23 – Egen bild tas alltid med kameran (ägaren, grillsession #482)
+Man ska inte kunna välja en gammal bild. Fotoknapparna behåller den korta texten ”Ta foto” (tolkning av svaret). Ersätter att man kan välja en sparad bild (2026-12-19 och 2026-12-22). Man kan zooma in och ut medan kameran är igång, så att ansiktet passar i ovalen. Zoomen gäller överallt där spelet använder kameran, även i Reaktionsfoto. Se [Nissar](specs/NISSAR_SPEC.md) och [#559](https://github.com/zaida-wiss/tomteland/issues/559).
+
+## 2026-12-23 – En fråga om att stå i centrum varje gång (ägaren, grillsession #240)
+Would you rather ska alltid ha minst en fråga om att stå i centrum med allas blickar på sig. Grupp 1 i frågebanken uppfyller det, så ingen ny fråga behövs. Se [Would you rather](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
+
+## 2026-12-23 – Julcharader har högst tre lag (ägaren, grillsession #240)
+Två lag vid 4 och 5 spelare, tre lag från 6, som i Rita-gissa. Det lottas vem i laget som visar, och alla behöver inte visa en charad. Den som enligt Would you rather inte gärna står i centrum ska inte behöva göra det, så det lottas bland de andra, som alla har lika stor chans. I Julcharader ersätter det att den som varit mindre aktiv oftare får en uppgift (2026-12-20). Det gäller den som aldrig valde ”stå i centrum”-svaret i de åtta frågorna, och ersätter förslaget att bara räkna fråga 1 och 2. Lagen slumpas så att varje lag får minst en som är okej med att visa, och de som inte gärna står i centrum sprids jämnt mellan lagen. Räcker de inte till lottas det ändå, och den som lottas måste visa. Lagets andra charad visas av någon annan än den första, även om ingen av de andra gärna vill. Även den som slipper lotten kan bli utpekad med Peka ut. Den som lottas kan slippa med Friköp, och då lottas en ny i laget. Spelet tar då ungefär 13 minuter som mest. Ersätter exemplen med fyra och åtta lag från 2026-12-20. Se [Julcharader](specs/minispel/julcharader.md).
+
 ## 2026-12-23 – Vuxen eller barn väljs när nissen skapas (ägaren, grillsession #543)
 Valet görs där man skriver sitt namn, är obligatoriskt och gäller i hela spelet. TV:n presenterar minispelet för alla, och mobilen visar bara det spelaren behöver, i sin egen version. Det styr hur svåra uppgifterna är, inte jargongen eller mysteriet. Se [Nissar](specs/NISSAR_SPEC.md) och [#544](https://github.com/zaida-wiss/tomteland/issues/544).
 
