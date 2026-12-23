@@ -1,15 +1,17 @@
 [Ska vi slå vad](ska-vi-sla-vad.md)
 
 # Utmaningar
-Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23.
+Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom muntligt nr 31–40.
 
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
-- Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Tiden är hur länge man har på sig. Ska man hålla något en viss tid är utmaningen klarad när tiden är slut, och då behövs inget Stopp.
+- Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
 - Antalet beror på hur vanligt ämnet är i vardagen: 8–10 för sådant de flesta kan, 5–7 för det mindre vanliga och 2–4 för det ovanliga. Det behöver alltså inte alltid vara tio (beslut 2026-12-23). Justera efter provspel.
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan man väljer.
 - Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
 
-## Kunskap (30 par)
+## Muntligt (40 par)
+
+Nr 1–30 handlar mest om vad man kan. Nr 31–40 handlar om att prata, och är förslag som ägaren inte har godkänt än.
 
 | Nr | Vuxenalternativ | Tid | Barnalternativ (bara för barn) | Tid |
 |---|---|---|---|---|
@@ -43,6 +45,16 @@
 | 28 | Säg 3 andra ord för att gå | 30 s | Härma 4 olika djurläten | 30 s |
 | 29 | Säg 6 maträtter från andra länder | 30 s | Säg 4 maträtter | 30 s |
 | 30 | Säg 2 huvudstäder som börjar på samma bokstav | 60 s | Säg namnen på 5 personer i rummet | 30 s |
+| 31 | Prata i 1 minut utan att pausa | 60 s | Prata i 30 sekunder om ditt favoritdjur | 30 s |
+| 32 | Prata om julgranar utan att säga ”och” | 30 s | Berätta om din dag utan att säga ”och” | 30 s |
+| 33 | Sälj en trasig strumpa till gruppen utan att skratta | 60 s | Berätta varför alla borde äta glass till frukost | 30 s |
+| 34 | Hitta på en julsaga där varje mening börjar på nästa bokstav, från A till H | 60 s | Hitta på en saga om en gris, en tomte och en raket | 60 s |
+| 35 | Svara på gruppens frågor utan att säga ja eller nej | 60 s | Svara på gruppens frågor utan att säga nej | 30 s |
+| 36 | Håll ett tacktal till en stekpanna utan att pausa | 30 s | Säg tre snälla saker till en stol | 30 s |
+| 37 | Prata som en sportkommentator om det som händer i rummet, utan att pausa | 60 s | Prata som en robot | 30 s |
+| 38 | Håll en ton utan att andas in | 30 s | Säg ”hohoho” 10 gånger utan att skratta | 30 s |
+| 39 | Sjung en julsång med bara ordet ”mjau” så att någon känner igen den | 60 s | Sjung en julsång som en katt | 30 s |
+| 40 | Viska en mening så att någon tvärs över rummet kan upprepa den | 30 s | Säg en mening med stängd mun så att någon förstår den | 30 s |
 
 ## Fysiskt (20 par)
 
