@@ -7,7 +7,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 2 minuter att rita (ersätter 1 minut från samma dag). Ett ord per tur får hoppas över. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Då visas svaret på TV:n och den som ritar får ett nytt ord direkt. Flest rätta ord vinner. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Rita-gissa spelas i lag (ägaren, grillsession #468)
-En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Se [Rita-gissa](specs/minispel/rita-gissa.md).
+En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Högst tre lag, så att spelet tar ungefär 13 minuter som mest. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Majoriteten kan protestera mot ett uppdrag (ägaren, grillsession #155)
 Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).
