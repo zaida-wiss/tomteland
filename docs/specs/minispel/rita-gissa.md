@@ -15,8 +15,10 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Laget gissar högt i rummet. Den som ritar trycker på Rätt på sin mobil när gissningen stämmer (beslut 2026-12-23).
 - Vid rätt gissning får den som ritar ett nytt ord direkt, så länge tiden räcker. Flest rätta ord vinner (beslut 2026-12-23).
 - När laget har gissat rätt visas det rätta svaret på TV:n (beslut 2026-12-23). Tolkning: det visas kort medan nästa teckning börjar, och även ordet som inte hann bli gissat visas när tiden är slut.
+- Alla i laget får samma poäng (beslut 2026-12-23).
+- Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. Alla ritar två gånger, och flest poäng vinner. Den som ritar markerar vem som gissade rätt. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23).
 - Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
 
 ## Öppna frågor (grilla en i taget)
-1. Hur man får poäng när man är 2 eller 3 och spelar var för sig.
-2. Vad man ritar, och hur barn som inte läser får veta det.
+1. Hur barn som inte läser får veta vad de ska rita. Uppläsning högt avslöjar ordet för laget.
+2. Vilka ord som ingår och hur svåra de är.
