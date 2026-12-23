@@ -1,19 +1,22 @@
 # Ska vi slå vad (arbetsnamn)
-Status: idé, grillas i [#456](https://github.com/zaida-wiss/tomteland/issues/456). Ej beslutat. Ej en del av de tio förrän ägaren bekräftar.
+Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna grillas i [#456](https://github.com/zaida-wiss/tomteland/issues/456).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
 Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor (grilla en i taget)
-1. Är det två minispel, eller ett med två utmaningar? Vilka av de tio ska det vara?
-2. Vad är den teoretiska utmaningen, och vem bedömer den?
-3. Vad är den fysiska utmaningen, och hur bedöms den? Kräver den mobilens sensorer ([rörelsestyrning](../../DECISIONS_2026_02.md))?
-4. Hur satsas tomtepengar, och hur hanteras satsningen i potten (se [minispelsreglerna](README.md))?
-5. Lagindelning, körsätt och tidsgräns (Spelarantal, [SPELARANTAL_SPEC](../SPELARANTAL_SPEC.md)).
+1. Hur satsar man, och hur mycket får man vinna eller förlora?
+2. Vad får den som gör utmaningen?
+3. Vem bedömer om utmaningen är klarad?
+4. Tidsgräns per runda. Alla ska få en runda var, så med många spelare blir det långt.
+5. Vilka utmaningar ska finnas?
 
 ## Beslut
-Inga.
+- Det blir två av de tio minispelen (2026-12-23).
+  - **Kunskap:** man ska kunna, prata, säga eller rabbla upp saker. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
+  - **Fysiskt:** man ska klara något med kroppen.
+- Varje spelare får göra en runda var i båda spelen (2026-12-23).
 
 ## Grillhistorik
 Inga.
