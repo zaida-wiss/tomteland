@@ -54,6 +54,12 @@ describe('vyn', () => {
     expect(JSON.stringify(drawingView(drawing, undefined, READING_TIME))).not.toContain(turnWord)
   })
 
+  it('säger till ritaren att hen är ritaren, även före ”Jag är redo”, men inte någon annan', () => {
+    const waiting = startTurn(drawer, [], draw)!
+    expect(drawingView(waiting, drawer, 0)).toMatchObject({ drawer: true })
+    expect(drawingView(waiting, guessers[0], 0).drawer).toBeUndefined()
+  })
+
   it('visar inte ordet för ritaren före ”Jag är redo”', () => {
     const waiting = startTurn(drawer, [], draw)!
     expect(drawingView(waiting, drawer, 0).word).toBeUndefined()

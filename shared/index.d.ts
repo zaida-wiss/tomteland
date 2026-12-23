@@ -62,6 +62,8 @@ export interface GameView {
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
   drawing?: {
     stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
+    /** Finns bara hos ritaren. */
+    drawer?: true
     strokes: { points: [number, number][], color: string, width: number }[]
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */

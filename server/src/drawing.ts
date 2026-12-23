@@ -54,6 +54,7 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     stage: turn.stage,
     ...turn.deadline !== undefined && { remaining: turn.frozen ?? Math.max(0, turn.deadline - now) },
     strokes: turn.strokes,
+    ...player === turn.drawer && { drawer: true },
     ...word !== undefined && { word }
   }
 }
