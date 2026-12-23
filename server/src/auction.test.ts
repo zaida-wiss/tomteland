@@ -79,8 +79,12 @@ describe('auktion efter ett minispel', () => {
     expect(view(game, 'a', 0, undefined, ['a', 'b', 'c']).auction?.me?.bid).toEqual({ kind: 'peek', amount: 30 })
     game = play(game, { type: 'pass', player: 'b' }, context)!
     expect(JSON.stringify(view(game, 'c', 0, undefined, ['a', 'b', 'c']))).not.toContain('"amount"')
+    expect(view(game, 'a', 0, undefined, ['a', 'b', 'c']).auction?.resolved).toBe(false)
     game = play(game, { type: 'pass', player: 'c' }, context)!
     expect(view(game).auction?.results).toEqual([{ seat: 1, kind: 'peek', amount: 30, won: true }])
+    // Mobilen får veta att auktionen är klar, utan att få se buden.
+    expect(view(game, 'b', 0, undefined, ['a', 'b', 'c']).auction?.resolved).toBe(true)
+    expect(JSON.stringify(view(game, 'b', 0, undefined, ['a', 'b', 'c']))).not.toContain('"amount"')
   })
 
   it('frånkopplade stoppar inte de andra: en frånkopplad väntas inte in', () => {

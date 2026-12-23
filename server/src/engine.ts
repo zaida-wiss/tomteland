@@ -391,6 +391,7 @@ function auctionView(game: Game, auction: Auction, player?: string): NonNullable
   const bid = own ? auction.bids.find(b => b.player === player) : undefined
   return {
     items: auction.items,
+    resolved: auction.resolved !== undefined,
     acted: [...auction.bids.map(b => b.player), ...auction.passed].map(seat).sort((a, b) => a - b),
     // Buden visas bara på TV:n, och bara när alla har bjudit eller avstått.
     ...auction.resolved && player === undefined && {

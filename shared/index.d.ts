@@ -35,6 +35,8 @@ export interface GameView {
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
   auction?: {
     items: Advantage['kind'][]
+    /** Sant när buden har visats och vinnarna betalat. Mobilen får bara veta det, inte buden. */
+    resolved: boolean
     acted: number[]
     results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
     me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number } }
