@@ -126,7 +126,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Ett pågående fönster går före minispelets klocka.
-      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.drawing?.deadline !== undefined ? game.drawing.deadline : round && !round.finished ? closesAt(round) : Infinity
+      const closes = Math.min(game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()

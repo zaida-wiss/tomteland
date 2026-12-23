@@ -30,14 +30,14 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
-  // Förbi de tre minuterna före minispelet.
-  skip()
-  if (place === 'charades-start' || place === 'round-2') return game
   // Rita-gissa startas av första spelaren. Utvecklingsvyns knapp för det kommer i #484.
   if (place === 'drawing') {
     run({ type: 'drawstart', player: players[0] })
     return game
   }
+  // Förbi de tre minuterna före minispelet.
+  skip()
+  if (place === 'charades-start' || place === 'round-2') return game
   if (place === 'timing') return startTiming(game, context)
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
