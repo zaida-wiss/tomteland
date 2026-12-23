@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Fasta moment i samma ordning mellan minispelen (godkänt av ägaren, muntligt)
+Auktionen, detektivstugan och gissningarna har alltid samma ordning mellan minispelen, och final kommer alltid sist. Bara minispelens ordning slumpas. Tolkning: mellan två minispel kommer alltid auktion, sedan detektivstuga, sedan gissningar. Ersätter att gissningarna bara står som 'öppnas efter sjätte minispelet' utan fast ordning. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
 ## 2026-12-23 – Efter Would you rather slumpas minispelen i ordning (godkänt av ägaren, muntligt)
 Would you rather (personlighetstestet) är alltid först. Efter det slumpas ordningen på de övriga minispelen. Varje spel tar med alla minispel i MVP, en gång vardera, i slumpad ordning. Förtydligat av ägaren samma dag. Ersätter att de övriga platserna slumpas utan närmare regel. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
 
