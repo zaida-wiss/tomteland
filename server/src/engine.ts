@@ -5,7 +5,7 @@ import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { GameView, Phase } from '@tomteland/shared'
+import type { Advantage, GameView, Phase } from '@tomteland/shared'
 
 export type { Phase }
 
@@ -28,6 +28,8 @@ export type Game = {
   /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
   traits?: Record<string, number[]>
   coins?: Record<string, number>
+  /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
+  advantages?: Record<string, Advantage[]>
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
@@ -283,7 +285,9 @@ function removePlayer(game: Game, player: string): Game {
   const without = (list: string[]) => list.filter(p => p !== player)
   const coins = { ...game.coins }
   delete coins[player]
-  return settle({ ...game, coins, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  const advantages = game.advantages && { ...game.advantages }
+  delete advantages?.[player]
+  return settle({ ...game, coins, ...advantages && { advantages }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -427,6 +431,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
+    ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }
