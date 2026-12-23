@@ -1,8 +1,18 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type BrowserContext } from '@playwright/test'
+import { settle } from './settle.js'
 
 // Beslut 2026-12-23 (#435): spelarlistan är en container med fast bredd. Korten krymper efter antalet
 // spelare, och listan får inte gå över hörnsymbolerna (rundmärke, TV:ns val).
-test('TV:n: åtta spelare ryms på en rad och täcker inte hörnen', async ({ browser, page: tv }) => {
+// Kalam laddas med font-display: swap. Mäts innan typsnittet är inläst blir texten bredare, och då täcker
+// korten hörnen (#472). Testet väntar därför på typsnittet innan det mäter. Det andra testet bromsar typsnittet.
+async function measureCards(context: BrowserContext, delayFont: boolean) {
+  if (delayFont) {
+    await context.route(/kalam/, async route => {
+      await new Promise(resolve => setTimeout(resolve, 3000))
+      await route.continue()
+    })
+  }
+  const tv = await context.newPage()
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.emulateMedia({ reducedMotion: 'reduce' })
   await tv.goto('/')
@@ -10,11 +20,12 @@ test('TV:n: åtta spelare ryms på en rad och täcker inte hörnen', async ({ br
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
   for (let count = 1; count <= 8; count++) {
-    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    const phone = await context.browser()!.newPage({ viewport: { width: 360, height: 800 } })
     await phone.goto(url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
+  await settle(tv)
   const cards = tv.locator('.player-bar > li')
   await expect(cards).toHaveCount(8)
   // Vänta tills korten har slutat röra sig, så att mätningen inte görs mitt i en övergång (#473).
@@ -42,4 +53,16 @@ test('TV:n: åtta spelare ryms på en rad och täcker inte hörnen', async ({ br
     }
   }
   for (const phone of phones) await phone.close()
+}
+
+test('TV:n: åtta spelare ryms på en rad och täcker inte hörnen', async ({ browser }) => {
+  const context = await browser.newContext()
+  await measureCards(context, false)
+  await context.close()
+})
+
+test('TV:n: åtta spelare täcker inte hörnen även när typsnittet laddas sent', async ({ browser }) => {
+  const context = await browser.newContext()
+  await measureCards(context, true)
+  await context.close()
 })

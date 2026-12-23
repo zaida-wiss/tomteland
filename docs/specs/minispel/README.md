@@ -11,22 +11,22 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Would you rather](would-you-rather.md) | finns | alltid först |
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
-| [Tvåminuterskänslan](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
-| Rita-gissa (Pictionary) | saknas | beslutat 2026-12-23, ingen spec |
+| [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
+| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
+| [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
-| Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 
-Idéer under grillning, ej bland de tio (2026-12-23):
-
-| Idé | Spec | Grillärende |
-|---|---|---|
-| [Reaktionsfoto](reaktionsfoto.md) | idé | [#455](https://github.com/zaida-wiss/tomteland/issues/455) |
-| [Ska vi slå vad](ska-vi-sla-vad.md) | idé | [#456](https://github.com/zaida-wiss/tomteland/issues/456) |
-| [Ballongtävling](ballongtavling.md) | idé | [#457](https://github.com/zaida-wiss/tomteland/issues/457) |
 
 Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så att det inte bara finns i chatten.
 
-Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Övriga namn ska bekräftas innan de läggs in. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
+Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Alla tio står i tabellen ovan. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
+
+## TV och mobil
+TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
 
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
@@ -48,7 +48,7 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 - Playwright provar vad deltagarna faktiskt ser och kan göra på TV:n och mobilerna i Chromium. Fysiska enheter testas separat.
 
 ## Paus
-Det går inte att pausa under ett pågående minispel; där finns bara Lämna (beslut 2026-12-20). Nätavbrott pausar automatiskt.
+Det går inte att pausa under ett pågående minispel; där finns bara Lämna (beslut 2026-12-20). Nätavbrott pausar automatiskt, utom i [Gissa tiden](tvaminuterskanslan.md) och [Sorteringskampen](sorteringskampen.md).
 
 ## Före start
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.

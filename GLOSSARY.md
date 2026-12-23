@@ -23,6 +23,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Tjuvkika | Fördel som man bjuder på: man väljer en spelare och får dennes nyaste ledtråd som man inte redan har. |
 | Spelsession | Ett pågående gemensamt spel med bevarat tillstånd. |
 | Storskärm | Gemensam visningsyta för berättelse och spelmoment. |
+| Vuxen eller barn | Spelarens eget val när nissen skapas. Styr hur svåra uppgifterna är. Inte samma sak som jargongen, som gäller hela spelet. |
 | Jargong | Läge: barnvänligt, traditionellt eller busigt. Valet är pausat; spelet använder barnvänligt. |
 | Final | Avslutande moment med lösningsförslag och avslöjande. |
 | Spelmotor | Regler och logik som driver spelet. |
