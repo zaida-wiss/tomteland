@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Reaktionsfoto är ett av de tio minispelen (ägaren, grillsession #455)
+Bilderna försvinner direkt när minitävlingen är över. Alla ser frasen på TV:n samtidigt, och var och en tar hur många bilder som helst på sig själv inom 40 sekunder. Man spelar tre fraser, som är roliga och konstiga och som alla väntas reagera likadant på. TV:n visar först varje spelare i 2 sekunder. Därefter rullar bilderna fram i ett pampigt, juligt collage med klistermärken, glitter och pärlor medan man röstar. Övergångarna är mjuka toningar. Man röstar i en lista på sin mobil, aldrig på sig själv, och flest röster efter tre fraser vinner. Den som saknar bild visas inte. Pyntet är färdigt i spelet. Tre av de tio platserna återstår. Se [Reaktionsfoto](specs/minispel/reaktionsfoto.md).
+
 ## 2026-12-23 – Ballongtävlingen är ett av de tio minispelen (ägaren, grillsession #457)
 Fem platser var lediga, och nu återstår fyra. Alla flyttar 5 muggar var med ballongen. Snabbast vinner och trycker på Stopp, som i Sorteringskampen. Barnen blåser också upp ballongen själva. Spelledaren bestämmer banan, som ska vara lika för alla. Gruppen får komma överens om lättare regler för barnen, till exempel hälften så många muggar. Tappar man en mugg fortsätter man där den hamnade. Se [Ballongtävling](specs/minispel/ballongtavling.md).
 
