@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Rita-gissa: de 300 orden är godkända (ägaren, ärende #552)
-200 vardagsord och 100 julord. Mandel, tärna, mistel och julros är svåra att rita och byts mot öronmuffar, snöbollskrig, skidlift och kakburk. Se [orden](specs/minispel/RITA_GISSA_ORD.md).
+200 vardagsord och 100 julord. Mandel, tärna, mistel och julros är svåra att rita och byts mot öronmuffar, snöbollskrig, skidlift och kakburk. Se [orden](specs/minispel/RITA_GISSA_ORD.md). Orden läses upp av spelets gratis datorröst, inspelad i förväg och utan telefonljud ([#510](https://github.com/zaida-wiss/tomteland/issues/510)).
 
 ## 2026-12-23 – Säker på det?: alla utmaningar är godkända (ägaren, ärende #552)
 Även muntligt nr 31–47, där man pratar, sjunger och hittar på. Muntliga utmaningar görs alltid ensam, aldrig som samtal mellan två. Lagen från 7 spelare är kvar. Se [utmaningarna](specs/minispel/SKA_VI_SLA_VAD_UTMANINGAR.md).
