@@ -34,6 +34,8 @@ Bygg inte på antaganden som ägaren inte godkänt.
 
 Så går steg 1–3 till när ägaren vill grilla. Målet är ärenden som en AI kan bygga utan att fråga. Ingen kod byggs i sessionen.
 
+Ta ett avgränsat område i taget och gör alla stegen klara för det innan nästa område börjar. Då blir så många ärenden som möjligt `ready-for-agent` tidigt.
+
 1. **Grilla.** En fråga i taget, även om skillen ställer flera per runda. Spara varje svar innan nästa fråga. Fortsätt tills inga beslut är öppna och ägaren har bekräftat att ni är överens.
 2. **Stäm av specen.** Skriv in besluten och kontrollera att specarna stämmer med grillärendet och alla ärenden som berörs, i [ordningen för beslut](issue-tracker.md#grillning-av-minispel). Lyft motsägelser till ägaren i stället för att gissa.
 3. **Dela upp i små vertikala ärenden.** Varje ärende ger ett beteende som går att visa eller prova från början till slut, inte ett tekniskt lager. Sök dubbletter först och registrera beroenden.

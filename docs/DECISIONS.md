@@ -7,7 +7,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 Bara ägaren ser sina köpta fördelar, på sin egen mobil. De ligger i en liten panel som man sveper upp. Infälld syns den som en liten flik med en pil upp. Auktionen syns öppet på TV:n, men efteråt visas det ingenstans vem som köpte vad, utom på köparens egen mobil. De andra får komma ihåg det själva. Ersätter önskemålet i [#449](https://github.com/zaida-wiss/tomteland/issues/449) att de alltid syns som knappar längst ner. Se [Fördelar](specs/FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462).
 
 ## 2026-12-23 – Samma arbetsgång för alla AI-modeller när vi grillar (ägaren)
-En grillsession går från grillning till avstämd spec, små vertikala ärenden förberedda för TDD och till sist `ready-for-agent`. Ersätter inget tidigare beslut. Se [grillsessionen](agents/skills.md#grillsession-från-fråga-till-ready-for-agent).
+En grillsession går från grillning till avstämd spec, små vertikala ärenden förberedda för TDD och till sist `ready-for-agent`. Ett avgränsat område i taget görs klart hela vägen innan nästa, så att så många ärenden som möjligt blir `ready-for-agent`. Ersätter inget tidigare beslut. Se [grillsessionen](agents/skills.md#grillsession-från-fråga-till-ready-for-agent).
 
 ## 2026-12-23 – Gissningar öppnas efter sjätte minispelet, ikonen blir gul (godkänt av ägaren, muntligt)
 Gissningarna öppnas först efter det sjätte minispelet. Före dess är gissningsikonen grå. Efter det blir den gul. Ersätter tolkningen att gissningarna står fast efter varje minispel i beslutet om fasta moment samma dag. Ikonens läge visas också med form eller text, inte bara färg (krav 5). Se [spelordningen](specs/SPELORDNING_SPEC.md).
