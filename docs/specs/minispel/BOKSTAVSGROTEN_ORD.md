@@ -1,13 +1,13 @@
 [Bokstavsgröten](bokstavsgroten.md)
 
 # Ord och meningar
-Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). Förslag som ägaren inte har godkänt än.
+Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). De 50 långa julorden för vuxna är godkända av ägaren (2026-12-23, #547). Meningarna och barnorden är förslag som inte är godkända än.
 
 - I en mening ligger orden på sin plats, och det är bokstäverna i varje ord som är blandade.
 - Bokstäverna får aldrig ligga rätt från början.
 - Några barnord kan också bli ett annat riktigt ord: gran (garn, rang), ren (ner), röd (dör) och ängel (länge). Då säger spelet ”Det är också ett ord! Vilket julord kan det bli?” och räknar det inte som fel.
 
-## Vuxna: långa julord (50)
+## Vuxna: långa julord (50, godkända)
 
 pepparkakshus, julgransfot, tomteverkstad, luciatåg, adventsljusstake, julklappspapper, pepparkaksdeg, saffransbulle, lussekatter, julbordet, julstrumpa, snölykta, snöbollskrig, julgransplundring, renskötare, tomteluva, granbarr, julstjärna, änglaspel, julkalender, adventskalender, köttbullar, prinskorv, sillsallad, rödbetssallad, risgrynsgröt, mandelgåva, ischoklad, marsipangris, knäckformar, hyacinter, mistelband, julgranskula, glitterslinga, klappsäck, skorstenen, paketsnöre, lackstång, julafton, annandagen, juldagsmorgon, stjärngosse, luciakrona, skridskor, vinterkängor, snögubbe, istappar, norrsken, vinternatt, julkonsert
 

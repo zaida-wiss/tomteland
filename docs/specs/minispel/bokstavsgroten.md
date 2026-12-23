@@ -16,4 +16,4 @@ Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt pl
 - Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
 ## Öppna frågor (grilla en i taget)
-1. Godkänna [orden och meningarna](BOKSTAVSGROTEN_ORD.md).
+1. Godkänna de korta meningarna och barnorden i [ordlistan](BOKSTAVSGROTEN_ORD.md). De 50 långa orden för vuxna är godkända (2026-12-23).
