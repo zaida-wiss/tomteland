@@ -3,8 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Samma nissröst i telefonen i alla minispel (ägaren, #166, #510)
+Rösten som läser upp i Julcharader, med samma telefonljud, används på mobilen i alla minispel. Den är som en liten nisse som hjälper till när man behöver. Klippen skapas i förväg med det gratis röstskriptet ([så här](../scripts/README.md)). Ersätter att Rita-gissa skulle ha rösten utan telefonljud, och att röstvalet i Would you rather var öppet. Tolkning: berättaren på TV:n och bybornas samtal påverkas inte.
+
 ## 2026-12-23 – Rita-gissa: de 300 orden är godkända (ägaren, ärende #552)
-200 vardagsord och 100 julord. Mandel, tärna, mistel och julros är svåra att rita och byts mot öronmuffar, snöbollskrig, skidlift och kakburk. Se [orden](specs/minispel/RITA_GISSA_ORD.md). Orden läses upp av spelets gratis datorröst, inspelad i förväg och utan telefonljud ([#510](https://github.com/zaida-wiss/tomteland/issues/510)).
+200 vardagsord och 100 julord. Mandel, tärna, mistel och julros är svåra att rita och byts mot öronmuffar, snöbollskrig, skidlift och kakburk. Se [orden](specs/minispel/RITA_GISSA_ORD.md). Orden läses upp av nissrösten, se beslutet ovan.
 
 ## 2026-12-23 – Säker på det?: alla utmaningar är godkända (ägaren, ärende #552)
 Även muntligt nr 31–47, där man pratar, sjunger och hittar på. Muntliga utmaningar görs alltid ensam, aldrig som samtal mellan två. Lagen från 7 spelare är kvar. Se [utmaningarna](specs/minispel/SKA_VI_SLA_VAD_UTMANINGAR.md).

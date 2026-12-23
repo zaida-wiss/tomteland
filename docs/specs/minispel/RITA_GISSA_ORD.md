@@ -5,7 +5,7 @@
 
 - Orden ska ett barn förstå, och de ska vara någorlunda lätta att rita.
 - Orden slumpas ur båda listorna tillsammans. Samma ord kommer bara en gång per spel.
-- Varje ord behöver ett inspelat ljudklipp för ljudknappen. Klippen görs i förväg med spelets gratis datorröst, nissrösten utan telefonljud (beslut 2026-12-23). Låter ett ord konstigt byts klippet mot en egen inspelning.
+- Varje ord behöver ett inspelat ljudklipp för ljudknappen. Klippen görs i förväg med [samma nissröst som i alla minispel](../../design/DESIGN_SYSTEM.md) (beslut 2026-12-23). Låter ett ord konstigt byts klippet mot en egen inspelning.
 
 ## Vardagsord (200)
 
