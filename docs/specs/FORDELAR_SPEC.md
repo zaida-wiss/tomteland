@@ -2,7 +2,7 @@
 Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur varje fördel fungerar i detalj.
 
 ## Beslutat för alla fördelar
-- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på en plats när man vill ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på valfri plats när man vill, utom [medan ett minispel pågår](#när-fördelar-får-användas-beslut-2026-12-23-462) ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller även köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
@@ -21,6 +21,11 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 2. Man väljer en spelare, om fördelen kräver det.
 3. Fördelen används först när man trycker på Använd. Fäller man in panelen innan dess händer ingenting, och fördelen är kvar.
 
+## När fördelar får användas (beslut 2026-12-23, #462)
+- Minispelen ska störas så lite som möjligt. Fördelar går inte att använda medan ett minispel pågår.
+- Spelarna får först veta vad nästa minispel går ut på. Sedan kan de använda fördelar, innan minispelet börjar. Tolkning: det sker i förberedelsen ”Snart minispel”, innan alla är redo ([minispelsreglerna](minispel/README.md)).
+- Användningen avslöjas inte under minispelet, utan i avslöjandena innan man lämnar platsen. Ett minispel kan ha en annan regel om det står i dess spec. Vad Tjuvkika visade berättas aldrig för de andra.
+
 ## Fördelarna
 | Fördel | Pris | Källa |
 |---|---|---|
@@ -33,7 +38,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Vad ser de andra när någon använder en fördel, och när? Ägaren (2026-12-23): det kanske ska gå att välja i varje minispel. Oklart om det bestäms i minispelets regler eller väljs av spelaren. Ej beslutat.
+1. Ska det finnas en fördel för att hoppa över ett minispel? Ägaren nämnde det som exempel (2026-12-23), men frikort togs bort 2026-12-22 och Friköp skickar bara vidare uppgiften.
 2. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
