@@ -282,7 +282,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
             || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
           return reject()
         }
@@ -308,6 +308,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
       return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
     }))
+    // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
+    socket.on('narrated', clip => command(() => room?.tv === socket && typeof clip === 'string' ? { type: 'narrated', clip } : undefined))
     for (const type of ['ready', 'override'] as const) {
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))

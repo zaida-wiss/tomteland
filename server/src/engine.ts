@@ -43,6 +43,8 @@ export type Game = {
   solved?: string[]
   /** Finalens klocka (#367): öppen diskussion först, sedan betänketid. `frozen` är tiden som återstår under paus. */
   finalClock?: { stage: 'discussion' | 'thinking', deadline: number, frozen?: number }
+  /** Klippet som berättaren har pratat klart (#583). Glöms när berättaren byter klipp eller tystnar. */
+  told?: string
 }
 
 type Answer = { culprit: string, item: string, place: string, motive: string }
@@ -70,6 +72,8 @@ export type Command =
   | { type: 'stop', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
+  /** TV:n: berättarens klipp är slut. */
+  | { type: 'narrated', clip: string }
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
@@ -85,6 +89,14 @@ export const DISCUSSION_TIME = 5 * 60000
 export const THINK_TIME = 5 * 60000
 
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
+  if (command.type === 'narrated') {
+    return command.clip !== game.told && command.clip === narration(game, context?.now) ? { ...game, told: command.clip } : undefined
+  }
+  const played = playOn(game, command, context)
+  return played?.told && played.told !== narration(played, context?.now) ? { ...played, told: undefined } : played
+}
+
+function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
   const updated = syncTiming(judge(applied))
@@ -162,7 +174,7 @@ function endWait(game: Game): Game {
   return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
 }
 
-function apply(game: Game, command: Command, context?: RoundContext): Game | undefined {
+function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
     if (game.phase !== 'lobby' || count < MIN_PLAYERS || count > MAX_PLAYERS) return
@@ -424,6 +436,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...names && { names },
     ...player === undefined && { story: presentation(game, names), ...cast(game) && { cast: cast(game) }, ...spoken && { narration: spoken } },
     ...spoken && { narrationText: narrationManuscript()[spoken] },
+    ...spoken && spoken !== game.told && { narrating: true },
     phase: game.phase, paused: game.paused, players: remaining,
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {

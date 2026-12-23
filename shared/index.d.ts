@@ -36,8 +36,10 @@ export interface GameView {
   advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
-  /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna visar den tyst (#346). */
+  /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
+  /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
+  narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
   cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
@@ -155,6 +157,8 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
+  /** TV:n: berättarens klipp är slut. */
+  narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
   devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void

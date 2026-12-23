@@ -8,7 +8,7 @@
 .gissatiden-ordning li::before { content: counter(plats) '. ' }
 /* Mobilen är tom så när som på knappen, som är lätt att träffa direkt när mobilen vänds. */
 main:not(.tv):has(.gissatiden) {
-  & header, & .own, & .game > h2, & .narration-strip { display: none }
+  & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .gissatiden { font-size: 1.4rem }
   & .gissatiden:has(button) { min-height: 70dvh }
   & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; font-size: 2.6rem; background: #ffd36b; color: #142c50; box-shadow: none }

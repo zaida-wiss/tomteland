@@ -59,7 +59,6 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   main:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.25rem; line-height: 1.1 }
   main:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .25rem }
   main:not(.tv, :has(.wyr-mobile)) section { padding-block: .25rem }
-  main:not(.tv, :has(.wyr-mobile)) .narration-strip { min-height: 2.25rem; margin: .2rem 0; padding-block: .25rem }
 }
 /* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
 main:not(.tv):has(.photo-editor:not(.join-step)) {

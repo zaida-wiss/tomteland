@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { isMuted, onMuteChange } from './sound'
 import { alvar, type Alv } from './alvar'
 import './narrator.css'
@@ -16,36 +16,49 @@ export function visibleText(text: string, progress: number) {
 }
 
 // Texten skrivs ut medan alven pratar, som en textning. Skärmläsare får hela texten direkt.
+// Resten av texten är osynlig men tar plats, så att rutan inte hoppar.
 export function Transcript({ text, progress }: { text: string, progress: number }) {
+  const shown = visibleText(text, progress)
   return (
     <p className="transcript" aria-label={text}>
-      <span aria-hidden="true">{visibleText(text, progress)}</span>
+      <span aria-hidden="true">{shown}</span><span className="kommande" aria-hidden="true">{text.slice(shown.length)}</span>
     </p>
   )
 }
 
-// Texten nere på skärmen. På TV:n skrivs den ut med klippet, i mobilen visas den direkt (progress 1) (#346).
-export function NarrationCaption({ text, progress = 1, tv = false }: { text: string, progress?: number, tv?: boolean }) {
-  return <div className={'narration-caption' + (tv ? ' tv' : '')}><Transcript text={text} progress={progress} /></div>
+// Berättarens sista ord när spelet har avslutats och servern inte längre skickar någon text.
+export const SLUTORD = 'Och så är sagan slut. Tack för att ni spelade. Ni var, ska jag säga, rätt underhållande. Ses nästa jul.'
+
+// Rutan står kvar en stund när hon har pratat klart, så att alla hinner läsa färdigt.
+const READ_ON = 3000
+
+// Glasrutan bredvid berättaren i TV:ns nedre marginal (#582).
+export function NarrationCaption({ text, progress = 1 }: { text: string, progress?: number }) {
+  const [gone, setGone] = useState(false)
+  const done = progress >= 1
+  useEffect(() => {
+    setGone(false)
+    if (!done) return
+    const timer = window.setTimeout(() => setGone(true), READ_ON)
+    return () => window.clearTimeout(timer)
+  }, [text, done])
+  // Spelet får veta hur hög rutan är och håller sig ovanför den så länge den syns.
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!box.current) return
+    const style = document.documentElement.style
+    const measure = () => style.setProperty('--berattare-hojd', `${box.current?.offsetHeight ?? 0}px`)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(box.current)
+    return () => { observer.disconnect(); style.removeProperty('--berattare-hojd') }
+  }, [gone])
+  return gone ? null : <div className="narration-caption" ref={box}><Transcript text={text} progress={progress} /></div>
 }
 
-// Början av texten, kortad vid ett ordgräns (#346).
-export function forhandsvisning(text: string, max = 40) {
-  if (text.length <= max) return text
-  const cut = text.slice(0, max)
-  const word = cut.lastIndexOf(' ')
-  return (word > 0 ? cut.slice(0, word) : cut).trimEnd() + '…'
-}
-
-// I mobilen: en smal rad med början av berättarens text. Öppnas vid tryck för hela texten (#346).
-export function NarrationStrip({ text }: { text: string }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <button type="button" className="narration-strip" aria-expanded={open} aria-label="Berättaren"
-      onClick={() => setOpen(!open)}>
-      <span aria-hidden="true">🎙️ </span>{open ? text : forhandsvisning(text)}
-    </button>
-  )
+// I mobilen medan berättaren pratar. Spelaren kan ändå byta vy (#583).
+export function TittaPaTv() {
+  return <p role="status" className="titta-pa-tv">Titta på TV:n</p>
 }
 
 // Spelar berättarens klipp när TV:n byter vy. Följer TV:ns ljudknapp och startar av sig själv.
