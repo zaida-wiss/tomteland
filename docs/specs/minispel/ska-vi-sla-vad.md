@@ -5,12 +5,12 @@ Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning 
 ## Idé
 Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
-## Öppna frågor (grilla en i taget)
-1. Godkänna [utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) och deras tider.
+## Öppna frågor
+Inga om reglerna.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
-  - **Kunskap:** man ska kunna, prata, säga eller rabbla upp saker. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
+  - **Muntligt:** man ska kunna, prata, säga eller rabbla upp saker. Det behöver inte vara kunskap. Det kan också vara att prata i 1 minut utan att pausa. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
   - **Fysiskt:** man ska klara något med kroppen.
 - Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest.
 - De andra slår vad på mobilen: Ja eller Nej, och 5, 10 eller 20 tomtepengar. Rätt ger dubbelt tillbaka. Fel, och man förlorar allt man satsade (bekräftat). Man kan aldrig satsa mer än man har (2026-12-23). Tolkning: den eller det lag som gör utmaningen slår inte vad om sig själv, och man får avstå.
@@ -18,6 +18,7 @@ Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en s
 - Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
 - Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
 - Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
+- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–40 (2026-12-23).
 
 ## Grillhistorik
 Inga.

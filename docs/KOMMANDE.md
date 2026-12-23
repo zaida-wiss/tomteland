@@ -50,7 +50,7 @@
 - Sorteringskampen, minispelet med delarna #518–#522 – [#517](https://github.com/zaida-wiss/tomteland/issues/517)
 - Ballongtävlingen, minispelet – [#524](https://github.com/zaida-wiss/tomteland/issues/524)
 - Reaktionsfoto, minispelet med delarna #529–#531 – [#528](https://github.com/zaida-wiss/tomteland/issues/528)
-- Ska vi slå vad, två minispel: kunskap och fysiskt – [#533](https://github.com/zaida-wiss/tomteland/issues/533)
+- Ska vi slå vad, två minispel: muntligt och fysiskt – [#533](https://github.com/zaida-wiss/tomteland/issues/533)
 - Utslagsomspel vid delad förstaplats – [#511](https://github.com/zaida-wiss/tomteland/issues/511)
 - Berättarens text nere på TV:n och tyst i mobilen – [#346](https://github.com/zaida-wiss/tomteland/issues/346)
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)
