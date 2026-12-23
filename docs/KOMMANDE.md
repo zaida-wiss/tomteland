@@ -11,7 +11,6 @@
 - Anonyma samtal som ringer tills man svarar – [#18](https://github.com/zaida-wiss/tomteland/issues/18)
 - Egen bild styrs med fingrarna – [#138](https://github.com/zaida-wiss/tomteland/issues/138)
 - Spelarens bild stannar på telefonen – [#235](https://github.com/zaida-wiss/tomteland/issues/235)
-- 2–30 spelare i koden – [#234](https://github.com/zaida-wiss/tomteland/issues/234)
 - Upplägg efter antal spelare – [#240](https://github.com/zaida-wiss/tomteland/issues/240)
 - Databaserna för dev och produktion – [#238](https://github.com/zaida-wiss/tomteland/issues/238)
 - Adresser och endpoints – [#239](https://github.com/zaida-wiss/tomteland/issues/239)

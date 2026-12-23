@@ -1,3 +1,4 @@
+import { MAX_PLAYERS } from './limits.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, withoutPlayerNames, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
@@ -194,7 +195,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const active = target ?? restoreRoom(session)
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
+        if (!target?.tv || started || Object.keys(session.members).length >= MAX_PLAYERS) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         updated.profiles = assignProfiles(updated)

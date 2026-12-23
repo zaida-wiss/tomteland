@@ -1,3 +1,4 @@
+import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { presentation, cast } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
@@ -157,7 +158,7 @@ function endWait(game: Game): Game {
 function apply(game: Game, command: Command, context?: RoundContext): Game | undefined {
   if (command.type === 'start') {
     const count = new Set(command.players).size
-    if (game.phase !== 'lobby' || count < 2 || count > 4) return
+    if (game.phase !== 'lobby' || count < MIN_PLAYERS || count > MAX_PLAYERS) return
     const players = [...new Set(command.players)]
     const result = createMystery(sampleCatalogue, {
       tone: command.tone ?? 'family', profiles: players.map(player => ({ player }))

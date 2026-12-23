@@ -7,9 +7,10 @@ import { QUESTIONS, TRAITS, answer, buddiesFor, everyoneReady, hits, rewards, ma
 const players = ['a', 'b', 'c', 'd']
 
 describe('buddiesFor', () => {
-  it('ger varje spelare en unik nissekompis som aldrig är spelaren själv, för 2 till 4 spelare', () => {
-    for (const count of [2, 3, 4]) {
-      const group = players.slice(0, count)
+  it('ger varje spelare en unik nissekompis som aldrig är spelaren själv, för 2 till 30 spelare', () => {
+    const everyone = Array.from({ length: 30 }, (_, i) => 'p' + i)
+    for (const count of [2, 3, 4, 30]) {
+      const group = everyone.slice(0, count)
       for (let round = 0; round < 60; round++) {
         const buddies = buddiesFor(group)
         expect(new Set(Object.values(buddies)).size).toBe(count)

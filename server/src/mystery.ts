@@ -1,3 +1,4 @@
+import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { validateMystery, type Failure } from './mystery-validation.js'
 import { randomInt } from 'node:crypto'
 import type { Catalogue, ClueTemplate, Pack, Solution, Tone } from './story-blocks.js'
@@ -39,7 +40,7 @@ function complete(pack: Pack) {
 export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   draw: (size: number) => number = randomInt): Result {
   const players = profiles.map(p => p.player)
-  if (players.length < 2 || players.length > 4 || !distinct(players)) return { ok: false, rule: 'participants' }
+  if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS || !distinct(players)) return { ok: false, rule: 'participants' }
   if (!catalogue.intro.trim() || !distinct(catalogue.packs.map(p => p.id))) return { ok: false, rule: 'catalogue' }
   const pick = <T>(options: T[]) => options[draw(options.length)]
   const compatible = catalogue.packs.filter(pack => pack.tone === tone && complete(pack))
