@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Vuxen eller barn väljs när nissen skapas (ägaren, grillsession #543)
-Valet görs en gång och gäller i hela spelet. Det styr hur svåra uppgifterna är, inte jargongen eller mysteriet. Se [Nissar](specs/NISSAR_SPEC.md) och [#544](https://github.com/zaida-wiss/tomteland/issues/544).
+Valet görs där man skriver sitt namn, är obligatoriskt och gäller i hela spelet. Det styr hur svåra uppgifterna är, inte jargongen eller mysteriet. Se [Nissar](specs/NISSAR_SPEC.md) och [#544](https://github.com/zaida-wiss/tomteland/issues/544).
 
 ## 2026-12-23 – Det tionde minispelet är ett ordpussel med julord (ägaren, grillsession #543)
 Man flyttar bokstäver till rätt plats tills det blir ett julord. Vuxna får långa julord eller en kort mening, barn får ord på två till fem bokstäver. Alla får fem ord på tre minuter. Arbetsnamn: Bokstavsbyte. Därmed är alla tio minispel bestämda. Se [Bokstavsbyte](specs/minispel/bokstavsbyte.md).
