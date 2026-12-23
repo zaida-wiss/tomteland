@@ -110,3 +110,7 @@ main:not(.tv) :is(.game-tools, .read-aloud) button {
 }
 main:not(.tv) :is(.game-tools, .read-aloud) button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
 main:not(.tv) .game-tools { position: fixed; top: 2px; right: 2px; z-index: 4; display: flex; width: max-content }
+/* Sekundära åtgärder i ett moment: små symboler, tillräckligt stora för att trycka på (#289). */
+.symbol-button { display: inline-grid; place-items: center; width: 44px; min-height: 44px; margin: 0; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; box-shadow: none; color: inherit }
+.symbol-button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+.symbol-button .icon { width: 1.3rem; height: 1.3rem }

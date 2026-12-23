@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { complete, resultText, winnerText, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
+import { SymbolButton } from './Icon'
 import './gissning.css'
 
 type Props = {
@@ -41,7 +42,7 @@ export function Gissning({ guess, names, profiles, send }: Props) {
               setOpen(false)
               setVal({})
             }}>✓ Skicka</button>
-            <button aria-label="Ändra gissningen" onClick={() => setConfirming(false)}>✕ Ändra</button>
+            <SymbolButton name="close" label="Ändra gissningen" onClick={() => setConfirming(false)} />
           </div>
         </div>
       )}
