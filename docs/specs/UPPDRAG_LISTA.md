@@ -4,6 +4,8 @@ Regler för köp, start och redovisning: [mobilspecen](MOBIL_SPEC.md#tre-minuter
 
 Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindre än tre minuter och kräver inte att man rör vid någon.
 
+Uppdragen slumpas. Man ser inte vad uppdraget är förrän man startar det, och samma uppdrag kommer bara en gång per spel. Tar listan slut börjar den om (beslut 2026-12-23).
+
 ## Godkända (ägaren, 2026-12-23)
 1. Säg ordet ”pepparkaka” tre gånger.
 2. Få någon annan att skratta.
