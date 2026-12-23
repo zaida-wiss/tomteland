@@ -53,6 +53,14 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .gather { padding: .4rem; gap: .4rem }
   & .gather h2 { font-size: 1.4rem }
 }
+/* Korta mobiler (under 600 px): runda 2 med fyra spelare ryms utan skroll (beslut 2026-12-23, #429). Texten ändras inte. */
+@media (max-height: 600px) {
+  main:not(.tv, :has(.wyr-mobile)) header { padding-block: 0 }
+  main:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.25rem; line-height: 1.1 }
+  main:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .25rem }
+  main:not(.tv, :has(.wyr-mobile)) section { padding-block: .25rem }
+  main:not(.tv, :has(.wyr-mobile)) .narration-strip { min-height: 2.25rem; margin: .2rem 0; padding-block: .25rem }
+}
 /* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
 main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .panel > :not(.own), & .own > :not(.photo-editor) { display: none }
