@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test'
+
+// Beslut 2026-12-23 (#435): spelarlistan är en container med fast bredd. Korten krymper efter antalet
+// spelare, och listan får inte gå över hörnsymbolerna (rundmärke, TV:ns val).
+test('TV:n: åtta spelare ryms på en rad och täcker inte hörnen', async ({ browser, page: tv }) => {
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (let count = 1; count <= 8; count++) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  const cards = tv.locator('.player-bar > li')
+  await expect(cards).toHaveCount(8)
+  const boxes = await cards.evaluateAll(items => items.map(item => {
+    const r = item.getBoundingClientRect()
+    return { x: r.x, y: r.y, right: r.right, bottom: r.bottom }
+  }))
+  expect(new Set(boxes.map(box => Math.round(box.y))).size, 'alla spelarkort på en rad').toBe(1)
+  const corners = [tv.getByRole('group', { name: 'Var i spelet' }), tv.getByRole('group', { name: 'TV:ns val' })]
+  for (const corner of corners) {
+    const c = await corner.boundingBox()
+    for (const box of boxes) {
+      const overlaps = box.x < c!.x + c!.width && box.right > c!.x && box.y < c!.y + c!.height && box.bottom > c!.y
+      expect(overlaps, 'spelarkort täcker ett hörn').toBe(false)
+    }
+  }
+  for (const phone of phones) await phone.close()
+})
