@@ -2,7 +2,7 @@ import type { ElfProfile, GameView } from '@tomteland/shared'
 import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { View } from './elfHole'
-import { frontScale, queuePosition, queueSize } from './lobbyQueue'
+import { frontScale, isMany, queuePosition, queueSize } from './lobbyQueue'
 import { PhotoEditor } from './PhotoEditor'
 import './profiles.css'
 
@@ -56,7 +56,7 @@ function Profile({ elf, remove, view, reroll, stand, queue, rename, introduce }:
   return (
     <div className={'elf' + (queue?.away ? ' in-portal' : '')} style={queue && { order: queue.position, '--front': frontScale(queue.position, queue.count) } as React.CSSProperties}>
       <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
-        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? (view === 'head' ? 'head' : 'stand') : view} />
+        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} />
       </div>
       {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
       <div className="elf-info">
@@ -133,8 +133,8 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
         <div aria-live="polite">
           {profiles.length === 0 && <p>Samla 2–30 nissar för att börja.</p>}
           <div className={'elves' + (lobby ? ' queue-' + queueSize(count) : '')} style={{ '--name-size': nameSize(profiles) } as React.CSSProperties}>
-            {profiles.map((elf, index) => <Profile key={elf.seat} elf={elf} remove={remove} stand={lobby}
-              view={!lobby ? 'face' : queueSize(count) === 'crowd' ? 'head' : 'full'}
+            {!(lobby && isMany(count)) && profiles.map((elf, index) => <Profile key={elf.seat} elf={elf} remove={remove} stand={lobby}
+              view={lobby ? 'full' : 'face'}
               queue={lobby ? { position: queuePosition(index, current, count), count, away: count > 1 && index === current } : undefined} />)}
           </div>
         </div>
@@ -196,6 +196,8 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
 // `answered` (platser): ✓ klar, ⌛ väntar. Visas när spelet väntar på alla, till exempel i Would you rather. Aldrig vad någon valde.
 export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'] }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string] }) {
   const bar = useRef<HTMLUListElement>(null)
+  // Fler än åtta: högst tio per rad och bara namnet under bilden, så att 30 ryms (#591).
+  const many = isMany(profiles.length)
   // Panelen kan bli flera rader. Innehållet börjar under den (#256).
   useEffect(() => {
     const element = bar.current!
@@ -205,22 +207,26 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
     return () => { observer.disconnect(); root.removeProperty('--spelare-botten') }
   }, [])
   return (
-    <ul ref={bar} className="player-bar" aria-label="Spelare">
+    <ul ref={bar} className={'player-bar' + (many ? ' many' : '')} aria-label="Spelare"
+      style={many ? { '--per-rad': Math.min(10, Math.ceil(profiles.length / 2)) } as React.CSSProperties : undefined}>
       {profiles.map(elf => (
         <li key={elf.seat} className={elf.status === 'left' ? 'gone' : undefined}>
-          <span className="mini-portrait" aria-hidden="true"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" /></span>
+          {/* Ramen visar anslutningen: grön, eller röd med ett kryss och grå bild (#591). */}
+          <span className="mini-frame">
+            <span className="mini-portrait" aria-hidden="true"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" /></span>
+            <span role="img" aria-label={connection[elf.status]} title={connection[elf.status]} className={'ring ' + (elf.status === 'online' ? 'on' : 'off')} />
+          </span>
           {answered && elf.status !== 'left' && (
             <span role="img" className="answered" data-done={answered.includes(elf.seat)}
               aria-label={answered.includes(elf.seat) ? labels[0] : labels[1]}>{answered.includes(elf.seat) ? '✓' : '⌛'}</span>
           )}
           <span className="mini-line">
-            <span role="img" aria-label={connection[elf.status]} title={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />
             {elf.playerName
-              ? <span className="mini-name">{elf.playerName}</span>
-              : <span className="mini-name nisse-name">{elf.name}</span>}
+              ? <span className={'mini-name' + (elf.playerName.length > 11 ? ' lang' : '')}>{elf.playerName}</span>
+              : <span className={'mini-name nisse-name' + (elf.name.length > 11 ? ' lang' : '')}>{elf.name}</span>}
           </span>
-          {elf.playerName && <span className="mini-nisse nisse-name">{elf.name}</span>}
-          <Coins amount={elf.coins} />
+          {elf.playerName && !many && <span className="mini-nisse nisse-name">{elf.name}</span>}
+          {!many && <Coins amount={elf.coins} />}
         </li>
       ))}
     </ul>

@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – 30 nissar på TV:n (ägaren, ärende #591)
+Med fler än åtta spelare offras nissenamnet: under bilden står bara det riktiga namnet. Den som inte har skrivit något namn visar sitt nissenamn. Tomtepengarna visas inte heller i panelen då, utan bara på den egna mobilen. Tolkning: med högst åtta spelare finns pengarna kvar på TV:n. Nissarna står i två rader, och i tre när de är fler än tjugo. TV:ns symboler får ingen egen rad.
+
+Den gröna och röda pricken i spelarpanelen ersätts av en ram runt bilden: grön när man är ansluten, röd när anslutningen är tappad. Färg får inte vara ensam signal, så den som tappat anslutningen får också ett kryss och en grå bild. Tolkning: ramen gäller oavsett antal spelare och ersätter guldramen i spelarpanelen. Då finns heller ingen kö i snön framför portalen, för de gröna ramarna visar vilka som är med. Portalen visar fortfarande en nisse i taget. Ersätter klungan med små ansikten.
+
 ## 2026-12-23 – En spelbar första version kommer först (ägaren)
 Nya idéer sparas som ärenden men byggs efter att en första version går att spela från start till slut ([#19](https://github.com/zaida-wiss/tomteland/issues/19)). Första exemplet: en ikon bredvid detektivboken med alla nissar ([#589](https://github.com/zaida-wiss/tomteland/issues/589)).
 
