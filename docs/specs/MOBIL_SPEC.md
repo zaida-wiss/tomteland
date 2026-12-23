@@ -21,18 +21,22 @@ På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till näst
 
 Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
+Sammanställningen presenteras kategori för kategori, en i taget (beslut 2026-12-23, #155). För varje klarat uppdrag visar TV:n namnet och vad uppdraget var. Uppdrag som avslöjades eller aldrig startades visas inte.
+
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
 
 **Uppdragen i en egen panel (beslut 2026-12-23, #462).** Den som tar uppdrag hittar dem i en likadan utdragbar panel som [fördelarnas](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462). Där samlas uppdragen som ska utföras innan man lämnar platsen. Uppdragen är hemliga och syns bara på den egna mobilen. De två handtagen sitter på olika ställen i marginalen längst ner på mobilen. Uppdragens handtag har en liten ikon för uppdrag bredvid pilen.
 
 - Ett köpt uppdrag ligger i panelen som bara en uppdragssymbol, tills man trycker igång det. Det kan ligga kvar till en senare plats.
-- När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra. En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
+- När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra ([uppdragen](UPPDRAG_LISTA.md)). En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
 - Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars försvinner det ur panelen. Man får inga 100 och inte tillbaka de 50 man betalade (bekräftat av ägaren).
+- Bara aktiverade uppdrag kan avslöjas. Väljer någon en spelare vars uppdrag inte är aktiverat är det fel gissning, och uppdraget ligger kvar (beslut 2026-12-23, #155).
+- Man har klarat uppdraget om ingen har avslöjat en, varken med Misstänkt eller Avslöja uppdrag. Man måste också kunna redovisa vad man har gjort (beslut 2026-12-23, #155). Redovisningen är bara muntlig, och spelarna sköter den själva. Spelet har ingen omröstning, protest eller annan kontroll av den.
 - Tolkning: handtaget syns alltid, precis som fördelarnas, eftersom panelerna ska vara likadana.
 
 **Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
 
-Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
+Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett aktiverat uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
 Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
 
