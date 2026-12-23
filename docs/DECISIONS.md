@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – En fördel används en gång (ägaren, grillsession #462)
+En köpt fördel kan sparas hela spelet, men när den har använts försvinner den ur panelen. Vill man ha den igen får man köpa en ny. Preciserar ”Köpta fördelar gäller hela spelet” (2026-12-22), som inte sa hur många gånger en fördel får användas. Se [Fördelar](specs/FORDELAR_SPEC.md).
+
 ## 2026-12-23 – Bara de som lagt ett dolt bud får fortsätta buda (ägaren, grillsession #462)
 Det första budet är dolt och visas på TV:n först när alla har lagt sina. Därefter får bara de som lade ett dolt bud på saken fortsätta i den öppna budgivningen. Ersätter att den öppna budgivningen är för alla som vill. Se [Nisseauktionen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 

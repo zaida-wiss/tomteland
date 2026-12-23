@@ -3,7 +3,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 
 ## Beslutat för alla fördelar
 - Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på en plats när man vill ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
-- En köpt fördel gäller hela spelet, inte bara en utmaning. Ersätter den öppna frågan om hur länge en fördel gäller ([beslut 2026-12-22](../DECISIONS.md)).
+- En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller även köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
 - Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp och Hacker). Peka ut finns kvar, se nedan ([beslut 2026-12-22](../DECISIONS.md)).
@@ -33,4 +33,4 @@ Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
-- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. De öppna frågorna är omnumrerade.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång. De öppna frågorna är omnumrerade.

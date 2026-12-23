@@ -6,7 +6,7 @@ Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hantera
 - Peka ut säljs på Nisseauktionen för fast 50 tomtepengar. Källa: [beslut 2026-12-22](../DECISIONS.md), posten ”Peka ut finns kvar, bara för nöje”.
 - Den bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, och spelarna vet inte nödvändigtvis det från början.
 - Den utpekade kan passa vidare om hen har [Friköp](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
-- Hanteras som andra fördelar: den gäller hela spelet, kan sparas och aktiveras när man vill, på valfri plats, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- Hanteras som andra fördelar: den kan sparas hela spelet, används en gång när man vill, på valfri plats, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
 - Visas för ägaren som alla andra fördelar, i [panelen på mobilen](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462) (beslut 2026-12-23).
 - Se även [Nisseauktionen i mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22) och [Would you rather](minispel/would-you-rather.md), som har en regel om att Peka ut kan köpas.
 
