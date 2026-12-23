@@ -5,7 +5,7 @@ import { gesture, start, wheel, zoomed, type Point, type Transform } from './pho
 
 const width = 240
 
-// Välj bild (på mobilen kan man också ta den med kameran) -> flytta, zooma och vrid direkt på nissens ansikte.
+// Kameran är enda vägen till en egen bild -> flytta, zooma och vrid direkt på nissens ansikte.
 export function PhotoEditor({ id, face, save, cancel, first }: {
   id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void, first?: boolean
 }) {
@@ -46,7 +46,7 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
       setRolling(false)
       setCamera(stream)
     } catch {
-      setProblem('Kameran gick inte att öppna. Välj en bild i stället.')
+      setProblem('Kameran gick inte att öppna. Du kan fortsätta utan egen bild.')
     }
   }
 
@@ -95,11 +95,6 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
       element.removeEventListener('gesturechange', pinch)
     }
   }, [source])
-
-  function choose(file?: File) {
-    if (!file) return
-    load(URL.createObjectURL(file))
-  }
 
   function load(url: string) {
     const image = new Image()
@@ -155,10 +150,6 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
       {!source && !camera && (
         <div className="photo-choices">
           <button className="nasta" onClick={startCamera}>📷 Ta foto</button>
-          <label className="button">
-            🖼 Välj bild
-            <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
-          </label>
         </div>
       )}
       {camera && (
@@ -196,10 +187,6 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
           <div className="photo-choices">
             <button className="nasta" onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
             <button onClick={startCamera} aria-label="Ta nytt foto">📷</button>
-            <label className="button">
-              🖼 Byt bild
-              <input type="file" accept="image/*" aria-label="Välj ny bild" onChange={event => choose(event.target.files?.[0])} hidden />
-            </label>
           </div>
         </>
       )}

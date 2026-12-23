@@ -186,7 +186,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
   if (editing) return <PhotoEditor id={id} face={face} cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
   return (
     <div className="photo-controls">
-      <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>
+      <button onClick={() => setEditing(true)}>📷 Ta foto</button>
       {photo && <button onClick={() => { if (confirm('Ta bort din bild?')) setPhoto?.(null) }} aria-label="Ta bort egen bild">🗑</button>}
     </div>
   )
@@ -222,8 +222,8 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
           )}
           <span className="mini-line">
             {elf.playerName
-              ? <span className={'mini-name' + (elf.playerName.length > 11 ? ' lang' : '')}>{elf.playerName}</span>
-              : <span className={'mini-name nisse-name' + (elf.name.length > 11 ? ' lang' : '')}>{elf.name}</span>}
+              ? <span className={'mini-name' + (elf.playerName.length > 9 ? ' lang' : '')}>{elf.playerName}</span>
+              : <span className={'mini-name nisse-name lang'}>{elf.name}</span>}
           </span>
           {elf.playerName && !many && <span className="mini-nisse nisse-name">{elf.name}</span>}
           {!many && <Coins amount={elf.coins} />}
