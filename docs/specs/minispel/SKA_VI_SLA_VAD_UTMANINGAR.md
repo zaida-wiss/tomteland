@@ -1,7 +1,7 @@
 [Säker på det?](ska-vi-sla-vad.md)
 
 # Utmaningar
-Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom delar av muntligt nr 31–47.
+Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Alla är godkända av ägaren 2026-12-23.
 
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
 - Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Undantag: sånger har ingen klocka, utan är klara när sången är slut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Ska man prata om något bestämt är det 30 sekunder utan avbrott. En paus på mer än 2 sekunder är ett avbrott (beslut 2026-12-23). Tolkning: det gäller alla utmaningar där man ska prata utan att pausa, och gruppen avgör med protest. Prata fritt kan vara 1 minut (beslut 2026-12-23). Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
@@ -11,7 +11,7 @@
 
 ## Muntligt (47 par)
 
-Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 och i-språket är ägarens egna idéer (2026-12-23), de andra är förslag som ägaren inte har godkänt än.
+Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 och i-språket är ägarens egna idéer. Alla är godkända (2026-12-23).
 
 | Nr | Vuxenalternativ | Tid | Barnalternativ (bara för barn) | Tid |
 |---|---|---|---|---|

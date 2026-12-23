@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Säker på det?: alla utmaningar är godkända (ägaren, ärende #552)
+Även muntligt nr 31–47, där man pratar, sjunger och hittar på. Se [utmaningarna](specs/minispel/SKA_VI_SLA_VAD_UTMANINGAR.md).
+
 ## 2026-12-23 – Säker på det?: sånger har ingen klocka (ägaren, ärende #552)
 Den som sjunger, visslar eller nynnar trycker på Stopp när sången är slut. Ingen tid syns. Efter 2 minuter avslutar spelet utmaningen, så att det inte fastnar. Undantag från att varje utmaning har 30 sekunder eller 1 minut.
 
