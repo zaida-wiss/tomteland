@@ -45,8 +45,6 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 38. Berätta en hemlighet som är helt ofarlig, till exempel att du gillar strumpor.
 39. Bocka djupt varje gång någon säger ditt namn, minst två gånger.
 40. Få två spelare att titta åt samma håll samtidigt.
-
-## Förslag, väntar på ägaren
 41. Få någon att nysa på låtsas.
 42. Tacka någon för något som hen inte har gjort.
 43. Beskriv det du ser framför dig som en sportkommentator.
@@ -57,3 +55,33 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 48. Lägg örat mot bordet eller stolen och säg att du hör klockor.
 49. Få någon att gissa vad du åt till frukost.
 50. Säg ”precis som tomten brukar säga” två gånger.
+51. Få någon att säga vilken färg hens strumpor har.
+52. Prata som en robot i tre meningar.
+53. Få någon att blunda en liten stund.
+54. Klia dig på näsan varje gång någon skrattar, minst två gånger.
+55. Få två spelare att vara oense om vilket julgodis som är godast.
+56. Låtsas att du fångar en snöflinga i luften.
+57. Få någon att säga siffran sju.
+58. Fråga någon hur man bäst slår in en boll i julpapper.
+59. Få någon att rita något i luften med fingret.
+60. Säg att du har glömt något viktigt, men att du inte minns vad.
+61. Få någon att härma en gammal tomte.
+62. Prata väldigt långsamt i två meningar.
+63. Få någon att berätta om ett djur hen tycker om.
+64. Låtsas att du får ett samtal från Nordpolen.
+65. Få någon att säga ”oj”.
+66. Beröm något i rummet som om det vore ett konstverk.
+67. Få någon att gissa vilket djur du tänker på.
+68. Låtsas att du putsar en osynlig julgranskula.
+69. Få någon att viska tillbaka till dig.
+70. Säg ett påhittat ord som om alla borde känna till det.
+71. Få någon att förklara vad det påhittade ordet ”snurrgröt” kan betyda.
+72. Peka på något och säg ”aha!” utan att förklara varför.
+73. Få någon att rimma på ”gran”.
+74. Låtsas att din stol är en släde som svänger.
+75. Få någon att berätta vad hen skulle göra om hen var tomte för en dag.
+76. Räkna alla som är med i rummet högt, och räkna fel.
+77. Få två spelare att le mot varandra.
+78. Säg varje mening som en fråga, tre gånger i rad.
+79. Få någon att säga vad hen drömde om senast.
+80. Avsluta ett samtal med ”och det var så julen räddades”.
