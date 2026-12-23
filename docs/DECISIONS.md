@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Spelarkorten i spelpanelen finns bara på TV:n (godkänt av ägaren, muntligt)
+Att alla spelare visas som kort uppe i spelpanelen gäller bara TV:n. Mobilen visar inga andra spelarkort där, varken i spelpanelen eller på annat ställe. Mobilen visar bara den egna nissen. Ersätter inget tidigare beslut. Bekräftar och förtydligar [beslutet om mobilen](#2026-12-23--mobilen-visar-inte-andra-spelares-status-eller-tomtepengar-godkänt-av-ägaren-muntligt) och [#474](https://github.com/zaida-wiss/tomteland/issues/474).
+
 ## 2026-12-23 – Mobilen visar inte andra spelares status eller tomtepengar (godkänt av ägaren, muntligt)
 I mobilvyn visas inte tillgänglighetsstatus (klar, väntar, uppkopplad eller liknande) och inte tomtepengar för andra spelare. Det gäller även när spelarlistan skrollar. Tolkning: 'tillgänglighetsstatus' omfattar både klar/väntar-status och uppkopplad-status. Gäller bara mobilen. Gemensamma uppgifter visas på TV:n. Ersätter inget tidigare beslut. Besvarar en av de öppna frågorna i [#474](https://github.com/zaida-wiss/tomteland/issues/474) (vilken information per spelare på mobilen).
 
