@@ -173,7 +173,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
-          {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} />}
+          {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
           {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
