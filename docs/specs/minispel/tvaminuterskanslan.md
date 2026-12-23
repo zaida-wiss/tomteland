@@ -1,4 +1,6 @@
-# Tvåminuterskänslan (arbetsnamn)
+# Gissa tiden
+Namnet är beslutat av ägaren 2026-12-23. Spelet hette tidigare Tvåminuterskänslan, och filen har kvar det gamla namnet så att länkar fungerar. Bygget: [#513](https://github.com/zaida-wiss/tomteland/issues/513).
+
 Status: grundregler beslutade 2026-12-20; implementation återstår. Ingår bland de tio minispelen. Kallas även ”gissa tid” (ägaren, 2026-12-23).
 
 ## Syfte och förberedelser
@@ -22,4 +24,4 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
 
 ## Öppet
-Slutligt namn, exakt lika avvikelse enligt befintliga utslagsregler, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
+exakt lika avvikelse enligt befintliga utslagsregler, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.

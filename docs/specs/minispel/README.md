@@ -11,7 +11,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Would you rather](would-you-rather.md) | finns | alltid först |
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
-| [Tvåminuterskänslan](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
+| [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
 | [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 | Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
@@ -48,7 +48,7 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 - Playwright provar vad deltagarna faktiskt ser och kan göra på TV:n och mobilerna i Chromium. Fysiska enheter testas separat.
 
 ## Paus
-Det går inte att pausa under ett pågående minispel; där finns bara Lämna (beslut 2026-12-20). Nätavbrott pausar automatiskt, utom i [Tvåminuterskänslan](tvaminuterskanslan.md).
+Det går inte att pausa under ett pågående minispel; där finns bara Lämna (beslut 2026-12-20). Nätavbrott pausar automatiskt, utom i [Gissa tiden](tvaminuterskanslan.md).
 
 ## Före start
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.

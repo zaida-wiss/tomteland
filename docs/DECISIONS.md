@@ -3,8 +3,8 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-23 – Tvåminuterskänslan slutar efter sex minuter (ägaren, grillsession #478)
-Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen är passerad, hamnar sist och får inga tomtepengar. Ersätter förslaget om fem minuter. Tappar en mobil nätet fortsätter klockan för alla, som undantag från att nätavbrott pausar. Se [Tvåminuterskänslan](specs/minispel/tvaminuterskanslan.md).
+## 2026-12-23 – Tvåminuterskänslan heter Gissa tiden och slutar efter sex minuter (ägaren, grillsession #478)
+Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen är passerad, hamnar sist och får inga tomtepengar. Ersätter förslaget om fem minuter. Tappar en mobil nätet fortsätter klockan för alla, som undantag från att nätavbrott pausar. Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
 ## 2026-12-23 – I Rita-gissa ritar man på mobilen (ägaren, grillsession #468)
 Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n medan den växer fram. Lagen ritar ett i taget, och de andra tittar på. Man har 10 sekunder att läsa ordet och sedan 2 minuter att rita (ersätter 1 minut från samma dag). Samma ljudknapp som i Julcharader läser upp ordet för den som ritar. 200 vardagsord och 100 julord slumpas. Man kan välja tjocklek på pennan och färg: rött, gult, blått, svart eller vitt. Ett ord per tur får hoppas över. Varje lag ritar två gånger, med en ny person andra gången. Laget gissar högt, och den som ritar trycker på Rätt. Då visas svaret på TV:n och den som ritar får ett nytt ord direkt. Flest rätta ord vinner, och alla i laget får samma poäng. Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. De andra lagen kan protestera mot ett ord när turen är slut. Se [Rita-gissa](specs/minispel/rita-gissa.md).
