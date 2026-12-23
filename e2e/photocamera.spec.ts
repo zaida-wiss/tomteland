@@ -17,6 +17,15 @@ async function editor(browser: Browser, tv: Page) {
   return phone
 }
 
+// #82 och beslut #482: fotoknappen behåller den korta synliga texten Ta foto.
+test('fotoknappen visar den korta texten 📷 Ta foto', async ({ browser, page: tv }) => {
+  const phone = await editor(browser, tv)
+  const button = phone.getByRole('button', { name: 'Ta foto' })
+  await expect(button).toHaveCount(1)
+  await expect(button).toHaveText('📷 Ta foto')
+  await phone.close()
+})
+
 test('ett foto från kameran går att flytta som en vald bild', async ({ browser, page: tv }) => {
   const phone = await editor(browser, tv)
   await phone.getByRole('button', { name: 'Ta foto' }).click()
