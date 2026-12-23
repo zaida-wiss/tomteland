@@ -24,4 +24,4 @@ Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomte
 - När turen är slut har de andra lagen 10 sekunder på sig att trycka på Protestera, till exempel om den som ritade skrev bokstäver eller tryckte på Rätt för ett fel svar. Då pausas spelet, och de andra lagen kryssar för orden det gäller. Säger mer än hälften av dem ja räknas ordet inte (beslut 2026-12-23, samma regel som för [uppdragen](../MOBIL_SPEC.md)). Tolkning: TV:n visar ”Protest pågår”, men inte vem som protesterade. Vid 2 spelare finns ingen protest, eftersom den som ritar och den som gissar får samma poäng.
 
 ## Öppna frågor
-Inga om reglerna. Ägaren har inte gått igenom [orden](RITA_GISSA_ORD.md) än.
+Inga. [Orden](RITA_GISSA_ORD.md) är godkända av ägaren (2026-12-23).
