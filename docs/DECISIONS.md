@@ -9,9 +9,11 @@ Detektivboken öppnas med sin ikon uppe till vänster, och inte uppe till höger
 ## 2026-12-23 – Spelboken: alla nissar, personlighet som låses upp (ägaren, #589, #330)
 Spelboken är en egen bok, skild från detektivboken. Den öppnas med en symbol uppe till vänster i marginalen (#330). Den visar alla 30 nissar med bild, namn och roll. Rollen får alla spelare veta direkt, redan i starten, också för nissar utan spelare.
 
-Nissens personlighetstext är låst från start. Den låses upp på ett av två sätt:
-- Berättaren intervjuar nissen på TV:n. Då får alla spelare texten samtidigt.
-- Ett privat telefonsamtal med nissen. Då får bara den spelare som tar emot samtalet texten, och ledtrådar från samtalet gäller bara den spelaren.
+Nissens personlighetstext är låst från start och låses upp för alla spelare samtidigt, på ett av två sätt:
+- Berättaren intervjuar nissen på TV:n.
+- Ett privat telefonsamtal med nissen.
+
+Ledtrådarna från privata telefonsamtal är personliga och gäller bara den spelare som tar emot samtalet. Personligheten är inte personlig (ägaren 2026-12-23).
 
 Ägaren bekräftade 2026-12-23 att spelbokens personlighetstext inte är samma sak som Would you rather-profilen i PERSONALITY_SPEC. Den profilen är fortfarande dold till finalen. Ärende: #589.
 
