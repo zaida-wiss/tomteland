@@ -25,6 +25,9 @@ Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så 
 
 Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Alla tio står i tabellen ovan. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
 
+## TV och mobil
+TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
+
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
 
