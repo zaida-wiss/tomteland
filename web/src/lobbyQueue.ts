@@ -6,5 +6,7 @@ export const queuePosition = (index: number, current: number, count: number) => 
 // De främsta är lite större.
 export const frontScale = (position: number, count: number) => 1 - .3 * position / Math.max(1, count - 1)
 
-// Få nissar står stora, många blir en klunga i flera rader.
-export const queueSize = (count: number) => count <= 6 ? 'big' : count <= 12 ? 'medium' : 'crowd'
+// Fler än åtta räknas som många: då visar spelarpanelen vilka som är med, och ingen kö ritas (#591).
+export const isMany = (count: number) => count > 8
+
+export const queueSize = (count: number) => isMany(count) ? 'none' : count <= 6 ? 'big' : 'medium'
