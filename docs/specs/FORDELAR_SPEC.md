@@ -6,7 +6,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller även köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
-- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)).
+- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23).
 
 ## Så visas fördelarna (beslut 2026-12-23, #462)
 - Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
@@ -33,7 +33,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 | Avslöja uppdrag | vinns på auktionen; skild från Misstänkt | [beslut 2026-12-23](../DECISIONS.md) |
 | Tjuvkika | bud. Väljer en spelare, får dennes nyaste ledtråd man inte redan har | [beslut 2026-12-22](../DECISIONS.md) |
 | Friköp | bud. Används när man blir utpekad | [beslut 2026-12-22](../DECISIONS.md) |
-| Hacker | bud (ersätter fast 100) | [beslut 2026-12-22](../DECISIONS.md) |
+| Hacker | bud (ersätter fast 100). Den valda spelaren behåller sina tomtepengar, och hackern får dubbla summan (bekräftat 2026-12-23) | [beslut 2026-12-22](../DECISIONS.md) |
 | Peka ut | bud (ersätter fast 50). Bara för nöje. Se [PEKA_UT_SPEC](PEKA_UT_SPEC.md) | [beslut 2026-12-22](../DECISIONS.md) |
 
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
