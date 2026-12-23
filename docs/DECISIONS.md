@@ -3,8 +3,37 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
+Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
+
+## 2026-12-23 – Gissningsikonen grå före och gul efter sjätte minispelet (godkänt av ägaren, ärende #477)
+Gissningar har en symbolknapp i marginalen på samma plats som förstoringsglaset, med tillgängligt namn ”Gissningar”. Före sjätte minispelet är den grå, med ett låst lås, inaktiv, och förklaringen ”Öppnas efter sjätte minispelet” i aria-label och title. Efter sjätte minispelet är den gul, med ett öppet lås, och aktiv. Formen (lås eller öppet lås) är kännetecknet utöver färgen. Servern skickar läget även när gissningen är stängd. Se [gissning](specs/GISSNING_FINAL_SPEC.md).
+
+## 2026-12-23 – Gissa tiden: pott, delad plats och sortering (godkänt av ägaren, ärende #515)
+Den som stoppar efter 6 minuter får 0. Dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen (2026-12-20). Hela potten delas ut (2026-12-19). Delad plats delar andelarna lika. Tre eller fler delade ettor ger en kort utslagsomgång (2026-12-18). Listan sorteras efter 5 sekunder. Det ersätter de två tester i `timing.test.ts` som väntar på annat. Se [tvåminuterskänslan](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-23 – Nissar: vuxen eller barn i två knappar (godkänt av ägaren, ärende #544)
+Anslutning utan giltigt värde nekas först när spelaren väljer nivå. Join godkänns, men spelaren räknas inte som ny spelare i rummet förrän första nivåvalet. Valet görs med två knappar med symbol och text, inte med ett reglage. Nivån syns för alla i rostern, eftersom minispelen behöver den. Fotosteget kommer inte tillbaka efter omladdning när namnet är ifyllt. Se [nissar](specs/NISSAR_SPEC.md).
+
+## 2026-12-23 – Rita-gissa: storlek och ordet (godkänt av ägaren, ärende #503)
+En teckning får högst 500 punkter per streck och 10 000 punkter per tur. Ritaren ser ordet hela turen efter ”Jag är redo”. När ritaren avbryter visas ordet för alla. Se [rita-gissa](specs/minispel/rita-gissa.md).
+
+## 2026-12-23 – Auktionen: lägsta bud är 1 tomtepeng (godkänt av ägaren, ärende #491)
+Lägsta bud är 1 tomtepeng. Ordningen avslöjanden → auktion och 3 minuter efter varje minispel gäller som beslutat 2026-12-22, och ingår inte i detta beslut. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-23 – Detektivboken uppe till vänster (ägaren, grillärende #609)
 Detektivboken öppnas med sin ikon uppe till vänster, och inte uppe till höger. Det som rör hela spelet ligger kvar uppe till höger i marginalen, men inte detektivboken. Bekräftar beslutet 2026-12-22 (#330). Ersätter raden i DESIGN_SYSTEM.md om att allt som rör hela spelet ligger uppe till höger, som saknade undantaget. Specen: [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-23 – Spelboken: alla nissar, personlighet som låses upp (ägaren, #589, #330)
+Spelboken är en egen bok, skild från detektivboken. Den öppnas med en symbol uppe till vänster i marginalen (#330). Den visar alla 30 nissar med bild, namn och roll. Rollen får alla spelare veta direkt, redan i starten, också för nissar utan spelare.
+
+Nissens personlighetstext är låst från start och låses upp för alla spelare samtidigt, på ett av två sätt:
+- Berättaren intervjuar nissen på TV:n.
+- Ett privat telefonsamtal med nissen.
+
+Ledtrådarna från privata telefonsamtal är personliga och gäller bara den spelare som tar emot samtalet. Personligheten är inte personlig (ägaren 2026-12-23).
+
+Ägaren bekräftade 2026-12-23 att spelbokens personlighetstext inte är samma sak som Would you rather-profilen i PERSONALITY_SPEC. Den profilen är fortfarande dold till finalen. Ärende: #589.
 
 ## 2026-12-23 – 30 nissar på TV:n (ägaren, ärende #591)
 Med fler än åtta spelare offras nissenamnet: under bilden står bara det riktiga namnet. Den som inte har skrivit något namn visar sitt nissenamn. Tomtepengarna visas inte heller i panelen då, utan bara på den egna mobilen. Tolkning: med högst åtta spelare finns pengarna kvar på TV:n. Nissarna står i två rader, och i tre när de är fler än tjugo. TV:ns symboler får ingen egen rad.
