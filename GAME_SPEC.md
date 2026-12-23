@@ -20,6 +20,7 @@ Läs bara den gren du behöver.
 |---|---|
 | Antal spelare och hur spelet skalar | [Spelarantal](docs/specs/SPELARANTAL_SPEC.md) |
 | Minispel: gemensamma regler och en fil per spel | [Minispel](docs/specs/minispel/README.md) |
+| Spelordning: introduktion, slumpade minispel, fasta moment och final | [Spelordning](docs/specs/SPELORDNING_SPEC.md) |
 | Nissar, namn, roller, relationer | [Nissar](docs/specs/NISSAR_SPEC.md) |
 | Hemligheter, signaler och mobilvy | [Mobilen](docs/specs/MOBIL_SPEC.md) |
 | Fördelar som köps på Nisseauktionen (Peka ut, Friköp, Hacker, Tjuvkika, Avslöja uppdrag) | [Fördelar](docs/specs/FORDELAR_SPEC.md) · [Peka ut](docs/specs/PEKA_UT_SPEC.md) |

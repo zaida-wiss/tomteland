@@ -3,6 +3,26 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Gissningar öppnas efter sjätte minispelet, ikonen blir gul (godkänt av ägaren, muntligt)
+Gissningarna öppnas först efter det sjätte minispelet. Före dess är gissningsikonen grå. Efter det blir den gul. Ersätter tolkningen att gissningarna står fast efter varje minispel i beslutet om fasta moment samma dag. Ikonens läge visas också med form eller text, inte bara färg (krav 5). Se [spelordningen](specs/SPELORDNING_SPEC.md).
+
+## 2026-12-23 – Fasta moment i samma ordning mellan minispelen (godkänt av ägaren, muntligt)
+Auktionen, detektivstugan och gissningarna har alltid samma ordning mellan minispelen, och final kommer alltid sist. Bara minispelens ordning slumpas. Tolkning: i sekvensen är minispelen de platser som slumpas, och auktion, detektivstuga och gissningar står fast efter respektive minispel, i den ordningen. Öppet: gäller gissningarna efter varje minispel, eller först från och med det sjätte. Ersätter att gissningarna bara står som 'öppnas efter sjätte minispelet' utan fast ordning. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-23 – Efter Would you rather slumpas minispelen i ordning (godkänt av ägaren, muntligt)
+Would you rather (personlighetstestet) är alltid först. Efter det slumpas ordningen på de övriga minispelen. Varje spel tar med alla minispel i MVP, en gång vardera, i slumpad ordning. Förtydligat av ägaren samma dag. Ersätter att de övriga platserna slumpas utan närmare regel. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-23 – Spelarkorten i spelpanelen finns bara på TV:n (godkänt av ägaren, muntligt)
+Att alla spelare visas som kort uppe i spelpanelen gäller bara TV:n. Mobilen visar inga andra spelarkort där, varken i spelpanelen eller på annat ställe. Mobilen visar bara den egna nissen. Ersätter inget tidigare beslut. Bekräftar och förtydligar [beslutet om mobilen](#2026-12-23--mobilen-visar-inte-andra-spelares-status-eller-tomtepengar-godkänt-av-ägaren-muntligt) och [#474](https://github.com/zaida-wiss/tomteland/issues/474).
+
+## 2026-12-23 – Mobilen visar inte andra spelares status eller tomtepengar (godkänt av ägaren, muntligt)
+I mobilvyn visas inte tillgänglighetsstatus (klar, väntar, uppkopplad eller liknande) och inte tomtepengar för andra spelare. Det gäller även när spelarlistan skrollar. Tolkning: 'tillgänglighetsstatus' omfattar både klar/väntar-status och uppkopplad-status. Gäller bara mobilen. Gemensamma uppgifter visas på TV:n. Ersätter inget tidigare beslut. Besvarar en av de öppna frågorna i [#474](https://github.com/zaida-wiss/tomteland/issues/474) (vilken information per spelare på mobilen).
+
+## 2026-12-23 – Mobilen skrollar när det är många spelare, och hålls ren (godkänt av ägaren, muntligt)
+Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrätt eller lodrätt. Mobilen ska hållas ren, så att man bara ser det man ska använda just nu. Det gemensamma, som hela gruppens läge, visas på TV:n, och mobilen behöver inte visa det. Ersätter inget tidigare beslut. Kompletterar spelarlistan på TV:n (2026-12-20, grillrunda) och detektivboken (#438).
+
+## 2026-12-23 – Mobilvyn blir kompaktare på korta skärmar, ingen skroll (godkänt av ägaren, grillning av #429)
+På korta mobiler (under 600 px höjd) krymper marginalen i rubriken (rubriken "Tomteland" och dess avstånd) och i rutan "Snart minispel" (mindre padding), så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas. Textstorleken och antalet rader ändras inte, och vyn blir inte skrollbar. Rubriken döljs inte. Ett test som kör runda 2 med fyra spelare på 320×568 ska fallera på dagens layout och passera efter ändringen. Ersätter att spelbok-knappen kan ligga 1–3 px utanför skärmen. Se [#429](https://github.com/zaida-wiss/tomteland/issues/429).
 ## 2026-12-23 – Vyerna i utvecklingsmiljön finns bara i dev och stage (godkänt av ägaren, ärende #423)
 Ägaren godkände rekommendationen. Vyerna som gör det möjligt att ta sig till alla delar av spelet visas inte i produktion. Övriga frågor i #423 är inte beslutade.
 
