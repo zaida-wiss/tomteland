@@ -8,7 +8,7 @@ Misstankarna i detektivboken har fyra kategorier: vem, föremål, plats och moti
 Det ska kännas som brädspelet där man fäller ner brickor: i varje kategori fäller man själv ner dem som inte är misstänkta, utifrån ledtrådarna. Tolkning: en nedfälld bricka är samma sak som grad 0. Spelet fäller aldrig ner någon åt spelaren och säger inte om det var rätt.
 Varje kategori är en lista, inte ett bräde: en liten bild och namnet, med misstankegraden bredvid. Listan ersätter rutnätet från #438 för misstankarna. Med många spelare får den skrolla. Tolkningar: graden är fem märken som man trycker på eller drar över, eftersom skjutreglage är bortvalda. Ett tryck på bilden visar den stort, och då sveper man till nästa. Listan sorterar sig själv efter graden, så man flyttar inte rader för hand.
 De nedfällda ska försvinna ur fokus: vid grad 0 blir raden lite utgråad och hamnar längst ner i listan. Den fälls inte ihop, utan misstankegraden syns kvar och går snabbt att höja igen. Då blir fotot vanligt och raden flyttar upp. Tolkning: namnet går hela tiden att läsa. Byggs i #575 och #576.
-Öppet i #576: om alla föremål, platser och motiv syns från början eller dyker upp med ledtrådarna. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
+Alla föremål, platser och motiv finns i listorna från början. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
 ## 2026-12-23 – De långa julorden i Bokstavsgröten är godkända (ägaren, ärende #547)
 De 50 orden för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Meningarna och barnorden är inte godkända än.
