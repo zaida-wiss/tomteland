@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – I Sorteringskampen räcker det att trycka på Stopp (ägaren, grillsession #478)
+Man trycker själv på Stopp när bollarna har bytt plats. Ingen protest och ingen domare. Se [Sorteringskampen](specs/minispel/sorteringskampen.md).
+
 ## 2026-12-23 – Tvåminuterskänslan heter Gissa tiden och slutar efter sex minuter (ägaren, grillsession #478)
 Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen är passerad, hamnar sist och får inga tomtepengar. Ersätter förslaget om fem minuter. Tappar en mobil nätet fortsätter klockan för alla, som undantag från att nätavbrott pausar. Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 

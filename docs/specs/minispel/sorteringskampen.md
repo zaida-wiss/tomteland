@@ -8,6 +8,7 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 - Byt plats på hela innehållet i de två skålarna.
 - Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
 - Snabbast korrekt genomförda byte vinner.
+- Man trycker själv på Stopp på sin mobil när alla bollar har bytt plats. Spelet har ingen protest och ingen domare (beslut 2026-12-23).
 - Detta ersätter tidigare koncept om sortering av en blandad hög.
 
 ## Tävlingsflöde
@@ -32,4 +33,4 @@ Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på
 - Testa omfördelning till deltagare som slutfört uppdraget enligt befintlig fördelningsmodell.
 - Testa automatiskt stopp vid 600 sekunder och 0 tomtepengar för ej slutfört uppdrag; förberedelse och nedräkning räknas inte in.
 - Verifiera med befintliga testgränser för spelmotor, Socket.IO och Playwright samt fysiska enheter.
-- Öppet: exakt metod för att verifiera korrekt fysiskt genomförande, presentation och placering av ej slutförda resultat, pott om ingen slutför uppdraget samt återinträde i pågående fysisk omgång. Ingen ny belöningsmodell beslutad.
+- Öppet: presentation och placering av ej slutförda resultat, pott om ingen slutför uppdraget samt återinträde i pågående fysisk omgång. Ingen ny belöningsmodell beslutad.
