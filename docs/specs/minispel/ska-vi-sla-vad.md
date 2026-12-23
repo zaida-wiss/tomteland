@@ -1,12 +1,11 @@
-# Tomten slår vad (arbetsnamn)
+# Våga betta
 Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456), inte byggt. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
-Två tävlingar i ”Tomten slår vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
+Två tävlingar i ”Våga betta”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor
-0. Vad ska spelen heta?
 1. Ska några muntliga utmaningar vara samtal mellan två?
 2. Godkänna muntligt nr 31–47.
 
@@ -21,7 +20,7 @@ Två tävlingar i ”Tomten slår vad”. Spelarna satsar tomtepengar på om en 
 - Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
 - Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
 - Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–47 (2026-12-23).
-- Namnet är inte bestämt. Tomten slår vad är bara ett arbetsnamn, som ägaren har sagt nej till. Ägaren vill ha något med betting. Kvitt eller dubbelt föreslogs, men är också ett tv-program och ett sällskapsspel. Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
+- Minispelen heter Våga betta: muntligt och Våga betta: fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
 ## Grillhistorik
 Inga.
