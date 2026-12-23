@@ -6,6 +6,7 @@ import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
+import { hasActed, openAuction, passAuction, placeBid, winningBids, type Auction, type Kind } from './auction.js'
 import type { Advantage, GameView, Phase } from '@tomteland/shared'
 
 export type { Phase, RoundContext }
@@ -33,6 +34,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
+  /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
+  auction?: Auction
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
@@ -70,6 +73,8 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
+  | { type: 'bid', player: string, kind: Kind, amount: number }
+  | { type: 'pass', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
   /** TV:n: berättarens klipp är slut. */
@@ -99,7 +104,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncTiming(judge(applied))
+  const updated = syncTiming(judge(settleAuction(applied, context)))
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -126,6 +131,25 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     return { ...updated, ready: undefined, overrides: undefined, minigame }
   }
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
+}
+
+// Auktionen är klar när alla som räknas har bjudit eller avstått. Då visas buden, vinnarna betalar och får sina fördelar.
+function settleAuction(game: Game, context?: RoundContext): Game {
+  const auction = game.auction
+  if (!auction || auction.resolved || game.paused) return game
+  if (!waitingFor(game, context).every(p => hasActed(auction, p))) return game
+  return resolveAuction(game, auction)
+}
+
+function resolveAuction(game: Game, auction: Auction): Game {
+  const won = winningBids(auction, p => !game.left.includes(p))
+  const coins = { ...game.coins }
+  const advantages = { ...game.advantages }
+  for (const bid of won) {
+    coins[bid.player] = (coins[bid.player] ?? 0) - bid.amount
+    advantages[bid.player] = [...advantages[bid.player] ?? [], { id: `${game.phase}-${bid.kind}`, kind: bid.kind, price: bid.amount }]
+  }
+  return { ...game, coins, advantages, auction: { ...auction, resolved: won } }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -168,9 +192,13 @@ function startThinking(game: Game, now: number): Game {
 }
 
 // Efter fönstret före minispelet tar ”redo”-steget vid. Ensam kvar finns inget minispel att förbereda.
-function endWait(game: Game): Game {
+function endWait(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
-  if (game.wait!.after) return { ...game, wait: undefined }
+  // Auktionen hålls efter varje minispel utom det sista (#491).
+  if (game.wait!.after) {
+    const auction = auctionOpens(game) ? openAuction(context?.auction ?? []) : undefined
+    return { ...game, wait: undefined, ...auction && { auction } }
+  }
   return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
 }
 
@@ -186,13 +214,13 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const { mystery } = result
     return { ...game, phase: 'intro', players, mystery }
   }
-  if (command.type === 'sync') return game.wyr ? game : undefined
+  if (command.type === 'sync') return game.wyr || game.auction ? game : undefined
   if (command.type === 'timeout') {
     if (!context) return
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
     if (!game.wait) return timeout(game, context)
-    return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
+    return !game.paused && game.wait.deadline <= context.now ? endWait(game, context) : undefined
   }
   if (command.type === 'host') return hostAction(game, command, context)
   const { player } = command
@@ -242,6 +270,14 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!context || game.phase !== command.phase || !game.ready?.includes(player) || game.overrides?.includes(player)) return
     return { ...game, overrides: [...game.overrides ?? [], player] }
   }
+  if (command.type === 'bid' || command.type === 'pass') {
+    const { auction } = game
+    if (!auction) return
+    const placed = command.type === 'pass'
+      ? passAuction(auction, player)
+      : placeBid(auction, player, command.kind, command.amount, game.coins?.[player] ?? 0)
+    return placed && settleAuction({ ...game, auction: placed }, context)
+  }
   if (game.ready || (game.wait && !game.wait.after)) return
   if (command.type === 'seal') {
     if (!finalOpen(game) || game.sealed?.[player] || game.finalClock?.stage !== 'thinking') return
@@ -267,7 +303,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'next') {
     // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
-    if (game.phase === 'final' || game.wait || !waitFor.every(p => game.done.includes(p))) return
+    if (game.phase === 'final' || game.wait || (game.auction && !game.auction.resolved) || !waitFor.every(p => game.done.includes(p))) return
     return advance(game, context)
   }
 }
@@ -292,7 +328,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, auction: undefined }
   if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -328,7 +364,9 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
     if (finalOpen(game)) return game.finalClock?.stage === 'discussion' ? startThinking(game, context?.now ?? 0) : judge(game, true)
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
-    if (game.wait) return endWait(game)
+    // TV:ns hoppa över avslutar auktionen med de bud som finns.
+    if (game.auction && !game.auction.resolved) return resolveAuction(game, game.auction)
+    if (game.wait) return endWait(game, context)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
@@ -340,6 +378,26 @@ function settle(game: Game): Game {
   const remaining = game.players.length - game.left.length
   if (!game.paused || game.starters.length * 2 <= remaining) return game
   return { ...game, paused: false, starters: [] }
+}
+
+// Auktion efter alla minispel utom det sista, som följs av finalen.
+function auctionOpens(game: Game) {
+  return game.phase.startsWith('round-') && Number(game.phase.slice(6)) < 10
+}
+
+function auctionView(game: Game, auction: Auction, player?: string): NonNullable<GameView['auction']> {
+  const seat = (p: string) => game.players.indexOf(p) + 1
+  const own = player !== undefined && game.players.includes(player)
+  const bid = own ? auction.bids.find(b => b.player === player) : undefined
+  return {
+    items: auction.items,
+    acted: [...auction.bids.map(b => b.player), ...auction.passed].map(seat).sort((a, b) => a - b),
+    // Buden visas bara på TV:n, och bara när alla har bjudit eller avstått.
+    ...auction.resolved && player === undefined && {
+      results: auction.bids.map(b => ({ seat: seat(b.player), kind: b.kind, amount: b.amount, won: auction.resolved!.some(w => w.player === b.player) }))
+    },
+    ...own && { me: { balance: game.coins?.[player] ?? 0, passed: auction.passed.includes(player), ...bid && { bid: { kind: bid.kind, amount: bid.amount } } } }
+  }
 }
 
 function guessOpen(game: Game) {
@@ -454,6 +512,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
+    ...game.auction && { auction: auctionView(game, game.auction, player) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

@@ -7,6 +7,7 @@ import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { AUCTION_ITEMS, type Kind } from './auction.js'
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
@@ -98,7 +99,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   let pending = Promise.resolve()
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
-    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()], auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
@@ -341,6 +342,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
+
+    // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
+    socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
+      ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
+    socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
 
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {

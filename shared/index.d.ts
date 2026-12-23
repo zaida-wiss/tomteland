@@ -32,6 +32,13 @@ export interface Advantage {
 }
 
 export interface GameView {
+  /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
+  auction?: {
+    items: Advantage['kind'][]
+    acted: number[]
+    results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
+    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number } }
+  }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
@@ -134,6 +141,10 @@ export interface ClientEvents {
   guess: (seat: number, item: string, place: string, motive: string) => void
   /** Finalens förseglade slutgissning: 0–2 gissningar. */
   seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
+  /** Auktionen (#491): ett dolt bud på en sak i utbudet, minst 1 och högst det man har. */
+  bid: (kind: Advantage['kind'], amount: number) => void
+  /** Auktionen (#491): avstå från att bjuda. */
+  pass: () => void
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void

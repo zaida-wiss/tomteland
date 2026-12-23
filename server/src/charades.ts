@@ -1,10 +1,13 @@
 import { randomInt } from 'node:crypto'
 import type { MinigameView } from '@tomteland/shared'
 import type { Game } from './engine.js'
+import type { Kind } from './auction.js'
 
 export type RoundContext = {
   now: number
   online: string[]
+  /** Fördelarna som får säljas på nästa auktion (#491). Tom eller saknad: ingen auktion. */
+  auction?: Kind[]
 }
 
 export type Charade = {
