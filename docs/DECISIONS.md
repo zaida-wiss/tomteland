@@ -35,6 +35,9 @@ Ledtrådarna från privata telefonsamtal är personliga och gäller bara den spe
 
 Ägaren bekräftade 2026-12-23 att spelbokens personlighetstext inte är samma sak som Would you rather-profilen i PERSONALITY_SPEC. Den profilen är fortfarande dold till finalen. Ärende: #589.
 
+## 2026-12-23 – Personlighetstexter för de 30 nissarna (ägaren, #646)
+Ägaren godkände utkastet med fem ändringar: N12, N15, N18, N20 och N26 (texter som kunde läsas som tid, plats, händelse eller löfte). Texterna ligger i [Nissarnas personligheter](design/NISSE_PERSONLIGHET.md). De visas i spelboken, se [Mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23). Ärende: #589.
+
 ## 2026-12-23 – 30 nissar på TV:n (ägaren, ärende #591)
 Med fler än åtta spelare offras nissenamnet: under bilden står bara det riktiga namnet. Den som inte har skrivit något namn visar sitt nissenamn. Tomtepengarna visas inte heller i panelen då, utan bara på den egna mobilen. Tolkning: med högst åtta spelare finns pengarna kvar på TV:n. Nissarna står i två rader, och i tre när de är fler än tjugo. TV:ns symboler får ingen egen rad.
 
