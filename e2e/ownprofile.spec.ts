@@ -96,6 +96,46 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
   await phone.close()
 })
 
+// Lösningen är hemlig, så en vinnare går inte att spela fram här. Testet ändrar serverns spelbild på vägen till telefonen (#572).
+test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är utsedd', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  let show: ((change: object) => void) | undefined
+  await phone.routeWebSocket(/socket\.io/, socket => {
+    const server = socket.connectToServer()
+    server.onMessage(message => {
+      const text = String(message)
+      if (text.startsWith('42["game",')) {
+        const [, view] = JSON.parse(text.slice(2)) as [string, object]
+        show = change => socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+      }
+      socket.send(message)
+    })
+  })
+  await phone.goto(url!)
+  await skipJoinSteps(phone)
+  await phone.getByRole('button', { name: /Egen bild/ }).click()
+  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await phone.getByRole('button', { name: /Använd/ }).click()
+  await typeNisseName(phone, 'Pia')
+  await expect.poll(() => !!show).toBe(true)
+  const photos = () => phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:photo:')).length)
+  const own = phone.locator('.elf-portrait image[href^="data:"]')
+
+  // Löser ingen mysteriet fortsätter spelet, så bilden behövs fortfarande.
+  show!({ phase: 'final', final: { closed: true, sealed: [1], waiting: [] } })
+  await expect(phone.getByText('Gissningarna är bedömda')).toBeVisible()
+  await expect(own.first()).toBeAttached()
+  expect(await photos()).toBe(1)
+
+  show!({ phase: 'final', winner: 1 })
+  await expect.poll(photos).toBe(0)
+  await expect(own).toHaveCount(0)
+  await phone.close()
+})
+
 test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
