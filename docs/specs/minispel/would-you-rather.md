@@ -91,7 +91,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 
 Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
-Den som gissar rätt får 50 tomtepengar. Den som blev rätt gissad men själv gissade fel får 10 (ägaren 2026-12-23, ersätter 50, byggs i #578). Öppet i #578: om det blir 60 eller 100 när båda gissningarna är rätt. I dag är det 100.
+Den som gissar rätt får 50 tomtepengar. Den som blev rätt gissad men själv gissade fel får 10 och är båda gissningarna rätt blir det 60 (ägaren 2026-12-23, ersätter 50 och 100, byggs i #578).
 
 ### Förklaring på TV:n
 
@@ -99,7 +99,7 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
+| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +60 |
 | Frostblå | Förstoringsglas | Bara min gissning var rätt | +50 |
 | Guldgul | Måltavla | Bara den andra gissade rätt om mig | +10 |
 
