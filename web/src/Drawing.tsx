@@ -1,0 +1,133 @@
+import { useRef, useState, type PointerEvent } from 'react'
+import type { GameView } from '@tomteland/shared'
+import './drawing.css'
+
+// Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
+export type Drawing = NonNullable<GameView['drawing']>
+type Stroke = Drawing['strokes'][number]
+type Point = [number, number]
+
+// Samma gränser som servern (drawing.ts): högst 500 punkter per streck och 10 000 per tur.
+const MAX_POINTS_PER_STROKE = 500
+const MAX_POINTS_PER_TURN = 10000
+
+// Färgerna har namn, så att skärmläsare och den som inte ser färgerna kan välja.
+export const COLORS = [
+  { name: 'rött', css: '#d62828' },
+  { name: 'gult', css: '#f2c200' },
+  { name: 'blått', css: '#1f5bd6' },
+  { name: 'svart', css: '#161616' },
+  { name: 'vitt', css: '#ffffff' }
+]
+// Tre tjocklekar, i pixlar på skärmen. Svart mellantjock penna är förvald.
+export const WIDTHS = [{ name: 'tunn', px: 3 }, { name: 'mellan', px: 7 }, { name: 'tjock', px: 14 }]
+const DEFAULT_COLOR = 3
+const DEFAULT_WIDTH = 1
+
+/** Hur många punkter nästa streck får ha: högst 500, och inte mer än vad som återstår av turen. */
+export function strokeLimit(strokes: Stroke[]) {
+  const drawn = strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)
+  return Math.max(0, Math.min(MAX_POINTS_PER_STROKE, MAX_POINTS_PER_TURN - drawn))
+}
+
+const STATUS: Record<Drawing['stage'], string> = {
+  waiting: 'Väntar på att ritaren ska börja',
+  reading: 'Ritaren läser ordet',
+  drawing: 'Ritar nu',
+  finished: 'Tiden är slut'
+}
+
+function Board({ strokes, live, interactive, onPointerDown, onPointerMove, onPointerUp }: {
+  strokes: Stroke[], live?: { points: Point[], color: string, width: number } | null, interactive?: boolean,
+  onPointerDown?: (event: PointerEvent<SVGSVGElement>) => void, onPointerMove?: (event: PointerEvent<SVGSVGElement>) => void,
+  onPointerUp?: (event: PointerEvent<SVGSVGElement>) => void
+}) {
+  const lines = live ? [...strokes, live] : strokes
+  return (
+    <svg className="drawing-board" data-interactive={interactive || undefined} viewBox="0 0 1 1" role="img" aria-label="Teckningen"
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+      <rect x="0" y="0" width="1" height="1" className="drawing-paper" />
+      {lines.map((line, index) => (
+        <polyline key={index} points={line.points.map(([x, y]) => `${x},${y}`).join(' ')} fill="none"
+          stroke={COLORS.find(color => color.name === line.color)?.css ?? '#161616'} strokeWidth={line.width}
+          strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  )
+}
+
+// TV:n: en stor teckning i mitten. Ordet visas först när tiden är slut.
+export function DrawingTv({ drawing }: { drawing: Drawing }) {
+  const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
+  return (
+    <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
+      <p className="drawing-status" role="status">{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      <Board strokes={drawing.strokes} />
+      {drawing.stage === 'finished' && drawing.word && <p className="drawing-answer">Ordet var: <strong>{drawing.word}</strong></p>}
+    </section>
+  )
+}
+
+// Mobilen: ritaren trycker på Jag är redo, ser ordet och ritar med fingret. Andra ser bara att de ska titta på TV:n.
+export function DrawingMobile({ drawing, ready, send, paused }: {
+  drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void, paused?: boolean
+}) {
+  const [color, setColor] = useState(DEFAULT_COLOR)
+  const [width, setWidth] = useState(DEFAULT_WIDTH)
+  const current = useRef<Point[] | null>(null)
+  const [live, setLive] = useState<Point[] | null>(null)
+  if (!drawing.drawer) return <p role="status">Titta på TV:n.</p>
+  const limit = strokeLimit(drawing.strokes)
+  const drawingNow = drawing.stage === 'drawing' && !paused
+
+  function point(event: PointerEvent<SVGSVGElement>): Point {
+    const box = event.currentTarget.getBoundingClientRect()
+    const clamp = (value: number) => Math.min(1, Math.max(0, value))
+    return [clamp((event.clientX - box.left) / box.width), clamp((event.clientY - box.top) / box.height)]
+  }
+
+  function finish() {
+    const points = current.current
+    current.current = null
+    setLive(null)
+    if (points && points.length) send({ points, color: COLORS[color].name, width: WIDTHS[width].px })
+  }
+
+  function down(event: PointerEvent<SVGSVGElement>) {
+    if (!drawingNow || !event.isPrimary || limit === 0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    current.current = [point(event)]
+    setLive(current.current)
+  }
+
+  function move(event: PointerEvent<SVGSVGElement>) {
+    if (!current.current) return
+    if (current.current.length >= limit) return finish()
+    current.current = [...current.current, point(event)]
+    setLive(current.current)
+  }
+
+  return (
+    <section className="drawing drawing-mobile" data-stage={drawing.stage} aria-label="Rita-gissa">
+      {drawing.stage === 'waiting' && <>
+        <p role="status">Du ritar. Tryck när du är redo.</p>
+        <button className="drawing-main" onClick={ready}>Jag är redo</button>
+      </>}
+      {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
+      {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
+      {drawing.word && <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>}
+      <Board strokes={drawing.strokes} live={live && { points: live, color: COLORS[color].name, width: WIDTHS[width].px }}
+        interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={() => { if (current.current) finish() }} />
+      {drawingNow && <div className="drawing-tools" role="group" aria-label="Penna">
+        {COLORS.map((item, index) => (
+          <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
+            style={{ background: item.css }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
+        ))}
+        {WIDTHS.map((item, index) => (
+          <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
+            onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
+        ))}
+      </div>}
+    </section>
+  )
+}

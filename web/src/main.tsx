@@ -8,6 +8,7 @@ import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
+import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
@@ -131,6 +132,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
+      {game.drawing && (tv
+        ? <DrawingTv drawing={game.drawing} />
+        : <DrawingMobile paused={game.paused} drawing={game.drawing}
+            ready={() => { if (socket.connected) socket.emit('drawready') }}
+            send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
