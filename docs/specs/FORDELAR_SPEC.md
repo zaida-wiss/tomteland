@@ -33,7 +33,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Vad ser de andra när någon använder en fördel, och när?
+1. Vad ser de andra när någon använder en fördel, och när? Ägaren (2026-12-23): det kanske ska gå att välja i varje minispel. Oklart om det bestäms i minispelets regler eller väljs av spelaren. Ej beslutat.
 2. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
