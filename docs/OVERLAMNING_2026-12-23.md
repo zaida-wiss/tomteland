@@ -20,3 +20,10 @@ Läs först: [AGENTS.md](../AGENTS.md), [beslut](DECISIONS.md) (senaste överst)
 
 - Gissningar efter sjätte minispelet (beslut klart, se #477).
 - Namnen på de sex platserna som inte är bekräftade.
+
+## Uppdatering (senaste)
+
+- Grenen är uppdaterad med stage och pushad. Lokalt passerar tvspelarlista 10 av 10 och mobil-runda 6 av 6.
+- **CI:** pull_request-körningen är grön. Push-körningen fallerar på `tvspelarlista` (båda testen, "spelarkort täcker ett hörn"), på alla senaste commits. Samma test passerar på stage i push-körningar. Orsaken är inte utredd. Det är en CI-miljöskillnad eller ett flaky test, och inte en ändring i appkoden på grenen.
+- **PR #463** är BLOCKED tills push-körningen är grön. Jag har inte använt `--admin`.
+- Nästa steg: utred varför CI-körningen skiljer sig från lokal körning, eller fråga ägaren om merge trots rött test.
