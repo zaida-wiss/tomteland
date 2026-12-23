@@ -18,12 +18,12 @@ Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#n�
 3. Skickar den utpekade uppgiften vidare med Friköp visas det nya namnet på samma sätt (tolkning).
 4. Vem som pekade ut visas i sammanställningen innan man lämnar platsen.
 
-Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala för att slippa. Det ska kosta mer än fördelen (beslut 2026-12-23).
+Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala för att slippa. Det kostar dubbelt så mycket som priset för Peka ut, alltså 100 tomtepengar när Peka ut kostar 50 (beslut 2026-12-23). Tolkning: den som inte har råd måste göra uppgiften.
 
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
 ## Öppna frågor (grilla en i taget)
-1. Vad kostar det att slippa, vem gör uppgiften då, och vad händer om den utpekade inte har råd?
+1. Vem gör uppgiften när den utpekade har betalat för att slippa?
 
 ## Grillhistorik
 - 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.
