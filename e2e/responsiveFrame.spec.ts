@@ -36,7 +36,8 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
       return box.left >= 0 && box.right <= right! && box.bottom <= bottom!
     }), [width, height])).toBe(true)
     expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.min(height, width * 9 / 16) / 40)
-    expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 211, 107)')
+    expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(13, 32, 62, 0.46)')
+    if (await start.isEnabled()) expect(await start.evaluate(el => getComputedStyle(el).borderTopColor)).toBe('rgb(255, 59, 59)')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }
   for (const phone of phones) await phone.close()

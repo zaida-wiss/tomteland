@@ -14,7 +14,7 @@ describe('kön till portalen', () => {
     expect(frontScale(3, 4)).toBeLessThan(frontScale(1, 4))
     expect(frontScale(0, 1)).toBe(1)
   })
-  it('få nissar står stora, många blir en klunga', () => {
-    expect([1, 6, 7, 12, 13, 30].map(queueSize)).toEqual(['big', 'big', 'medium', 'medium', 'crowd', 'crowd'])
+  it('få nissar står stora, och fler än åtta står inte i kö alls (#591)', () => {
+    expect([1, 6, 7, 8, 9, 30].map(queueSize)).toEqual(['big', 'big', 'medium', 'medium', 'none', 'none'])
   })
 })

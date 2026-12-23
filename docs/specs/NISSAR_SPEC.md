@@ -7,7 +7,9 @@ Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett del
 ## Redigerbara spelarinställningar före spelstart
 Spelaren kan välja nisseutseende, välja ett fördefinierat nissenamn eller ange eget visningsnamn, byta foto samt justera fotots storlek och placering. Sparade inställningar kan öppnas och redigeras igen; sparande låser inte valen. Samtliga valbara karaktärsinställningar är redigerbara fram till spelstart, då de låses. Mysteriets interna karaktärsidentitet ska vara oberoende av visningsnamnet. Befintliga regler för bildlager och ansiktsplacering gäller även vid redigering. Acceptans: spara, öppna igen, ändra varje val inklusive foto, storlek och placering, spara på nytt och verifiera att senaste sparade inställningar används vid spelstart. Kontrollera att redigering inte är tillgänglig efter spelstart. Unikhetsregler anges i avsnittet Unika nissar och nissenamn inom spelsessionen.
 
-Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto.
+**Vuxen eller barn** (ägaren, 2026-12-23, [#544](https://github.com/zaida-wiss/tomteland/issues/544)): när man skapar sin nisse väljer man om man spelar som vuxen eller barn. Valet gäller i hela spelet och styr hur svåra uppgifterna är i de minispel som har olika nivåer. Det ändrar inte jargongen eller mysteriet, som är barnvänliga för alla. Valet görs där man skriver sitt namn och är obligatoriskt: inget är förvalt, och man kan inte gå vidare förrän man har valt. Det finns ingen röd kant från start. Försöker man gå vidare utan att ha valt lyser valet med en röd kant och en kort text eller symbol, enligt [designsystemet](../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Tolkning: reglaget är två symboler med text, Vuxen och Barn, som man trycker på, och valet kan ändras tills spelet startar. Spelet frågar aldrig efter ålder.
+
+Den egna bilden tas alltid med kameran i spelet. Man kan inte välja en gammal bild (beslut 2026-12-23, #482). Det går att zooma in och ut medan kameran är igång, så att ansiktet passar i ovalen utan att man håller mobilen för nära (ägaren 2026-12-23, [#560](https://github.com/zaida-wiss/tomteland/issues/560)). Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto.
 
 
 ## Realtidssynkronisering av spelarinställningar i lobbyn
@@ -72,4 +74,4 @@ En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer s
 
 ## Byta figur i lobbyn
 
-Spelaren slumpar sin nissefigur med en tärning på mobilen. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.
+Spelaren sveper mellan lediga nissefigurer på mobilen eller slumpar med en tärning (beslut 2026-12-23, [#246](https://github.com/zaida-wiss/tomteland/issues/246)). Namnet fungerar likadant, för sig. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.

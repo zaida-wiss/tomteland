@@ -1,5 +1,5 @@
 # Sorteringskampen
-Status: godkända spelregler 2026-12-20; implementation återstår. Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
+Status: godkända spelregler 2026-12-20; implementation återstår. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
 
 ## Syfte och material
 En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara bollar. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
@@ -8,11 +8,12 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 - Byt plats på hela innehållet i de två skålarna.
 - Två bollar flyttas samtidigt, en i varje hand, så länge det finns två bollar kvar att flytta. Samma hand håller respektive boll under hela förflyttningen; överlämning mellan händerna är förbjuden. Armarna får korsas. Om endast en boll återstår får den flyttas separat.
 - Snabbast korrekt genomförda byte vinner.
+- Man trycker själv på Stopp på sin mobil när alla bollar har bytt plats. Spelet har ingen protest och ingen domare (beslut 2026-12-23).
 - Detta ersätter tidigare koncept om sortering av en blandad hög.
 
 ## Tävlingsflöde
 Alla samtidigt är standard. Före start kan spelansvarig välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
-60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt. Ej slutfört uppdrag ger 0 tomtepengar. Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget är hanteringen av potten ännu inte beslutad. Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
+60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är tio minuter (600 sekunder), exklusive förberedelse och nedräkning. Vid tidsgränsen stoppas tidtagningen automatiskt. Ej slutfört uppdrag ger 0 tomtepengar. Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget får ingen några tomtepengar (beslut 2026-12-23). Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelledaren kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Tar batteriet slut eller blir mobilen offline fortsätter tiden på TV:n, och den går att stoppa där (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
 
 ## Avbrott och omstart i lagspel
 Vid avbrott i lagspel avgör spelansvarig om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelansvarig startpositionen; deltagaren placeras inte automatiskt sist.
@@ -32,4 +33,6 @@ Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på
 - Testa omfördelning till deltagare som slutfört uppdraget enligt befintlig fördelningsmodell.
 - Testa automatiskt stopp vid 600 sekunder och 0 tomtepengar för ej slutfört uppdrag; förberedelse och nedräkning räknas inte in.
 - Verifiera med befintliga testgränser för spelmotor, Socket.IO och Playwright samt fysiska enheter.
-- Öppet: exakt metod för att verifiera korrekt fysiskt genomförande, presentation och placering av ej slutförda resultat, pott om ingen slutför uppdraget samt återinträde i pågående fysisk omgång. Ingen ny belöningsmodell beslutad.
+- Den som inte blev klar visas sist i resultatlistan som ”Inte klar”, utan tid (tolkning).
+- Testa att tiden fortsätter på TV:n när mobilen är offline och att den går att stoppa där.
+- Inga öppna frågor om reglerna.

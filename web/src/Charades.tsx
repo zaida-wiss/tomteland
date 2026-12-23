@@ -95,7 +95,7 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
     return <div className="charade">
       <h3>Julcharader</h3>
       <p>Se till att bara du ser skärmen.</p>
-      <button onClick={() => setOpened(true)}>Jag är redo</button>
+      <button className="nasta" onClick={() => setOpened(true)}>Jag är redo</button>
     </div>
   }
   return (

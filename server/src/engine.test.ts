@@ -126,3 +126,24 @@ describe('frånvarande nissar stoppar inte spelet', () => {
     expect(seen.done).toBe(1)
   })
 })
+
+describe('fördelar', () => {
+  const own = [{ id: 'f1', kind: 'peek' as const, price: 40 }, { id: 'f2', kind: 'hacker' as const, price: 100 }]
+  const withAdvantages = () => ({ ...started(), advantages: { a: own } })
+
+  it('syns bara i ägarens egen vy, aldrig på TV:n eller hos någon annan', () => {
+    const game = withAdvantages()
+    expect(view(game, 'a').advantages).toEqual(own)
+    expect(view(game, 'b')).not.toHaveProperty('advantages')
+    expect(view(game)).not.toHaveProperty('advantages')
+    for (const other of [undefined, 'b', 'c']) expect(JSON.stringify(view(game, other))).not.toMatch(/f1|f2|hacker/)
+  })
+
+  it('försvinner när spelaren lämnar, men de andras är kvar', () => {
+    const others = [{ id: 'f3', kind: 'pass' as const, price: 20 }]
+    const game = run({ ...started(), advantages: { a: own, b: others } }, { type: 'leave', player: 'a' })!
+    expect(game.advantages).toEqual({ b: others })
+    expect(view(game, 'a')).not.toHaveProperty('advantages')
+    expect(view(game, 'b').advantages).toEqual(others)
+  })
+})

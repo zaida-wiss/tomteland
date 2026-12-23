@@ -7,6 +7,7 @@ import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
 function gameCode() {
@@ -118,7 +119,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Ett pågående fönster går före minispelets klocka.
-      const closes = game?.wait ? game.wait.deadline : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -281,7 +282,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext') return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
+            || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
           return reject()
         }
       })
@@ -306,6 +308,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
       return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
     }))
+    // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
+    socket.on('narrated', clip => command(() => room?.tv === socket && typeof clip === 'string' ? { type: 'narrated', clip } : undefined))
     for (const type of ['ready', 'override'] as const) {
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
@@ -333,7 +337,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext'] as const) {
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }

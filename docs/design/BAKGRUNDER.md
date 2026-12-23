@@ -14,7 +14,7 @@ Bilderna är gjorda i Leonardo.ai (fria nivån) i samma stil: filmiskt målad, r
 | Frusna sjön | `frusna-sjon` | runda 4 |
 | Kyrkan | `kyrkan` | runda 5 |
 
-Kopplingen fas till miljö ligger i `web/src/scenes.ts` och är en platshållare tills mysteriets platser är definierade. Torget och Pepparkaksbageriet finns inte som bilder än.
+Kopplingen fas till miljö ligger i `web/src/scenes.ts` och är en platshållare tills mysteriets platser är definierade. Torget, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret finns inte som bilder än ([#580](https://github.com/zaida-wiss/tomteland/issues/580)). Färdiga prompter: [#593](https://github.com/zaida-wiss/tomteland/issues/593)–[#599](https://github.com/zaida-wiss/tomteland/issues/599).
 
 ## Förlagor i Lovable-repot
 Miljöer som auktionssalen och biblioteket ska utgå från hur de ser ut i ägarens Lovable-repo ([beslut](../DECISIONS.md), 2026-12-21, förtydligat 2026-12-22). Repot har i dag bakgrunder för byn, verkstaden och biblioteket, men ingen för auktionssalen.

@@ -24,11 +24,22 @@ export interface MinigameView {
   speech?: string[]
 }
 
+/** En köpt fördel. `price` är vad köparen betalade. */
+export interface Advantage {
+  id: string
+  kind: 'reveal' | 'peek' | 'pass' | 'hacker' | 'point'
+  price: number
+}
+
 export interface GameView {
+  /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
+  advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
-  /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna visar den tyst (#346). */
+  /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
+  /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
+  narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
   cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
@@ -36,6 +47,16 @@ export interface GameView {
   tone?: Tone
   preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
+  timing?: {
+    stage: 'countdown' | 'running' | 'done'
+    /** Bara under nedräkningen: tid kvar till start i millisekunder. */
+    countdown?: number
+    /** I den ordning de stoppade. */
+    stopped: number[]
+    /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
+    me?: { stopped: boolean, late?: boolean }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
@@ -128,13 +149,17 @@ export interface ClientEvents {
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
   wyr: (pick: number, guess: number) => void
   wyrnext: () => void
+  /** Gissa tiden: stoppa den egna tiden. */
+  stop: () => void
   done: () => void
   next: () => void
   pause: () => void
   resume: () => void
   leave: () => void
   host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
+  /** TV:n: berättarens klipp är slut. */
+  narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'guess' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

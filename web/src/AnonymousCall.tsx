@@ -24,7 +24,7 @@ export function CallView({ state, message, onAnswer, onReady }: {
         </div>
       )}
       {state.phase === 'waiting' && (
-        <button type="button" className="call-ready" onClick={onReady}>Jag är redo</button>
+        <button type="button" className="call-ready nasta" onClick={onReady}>Jag är redo</button>
       )}
       {state.phase === 'message' && <p className="anonymous-call-message">{message}</p>}
     </section>

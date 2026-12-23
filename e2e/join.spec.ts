@@ -29,11 +29,22 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   await expect(mine.locator('strong')).toHaveText('Kim')
   const figure = (await mine.locator('.elf-portrait').boundingBox())!
   expect((await mine.locator('strong').boundingBox())!.y).toBeGreaterThanOrEqual(figure.y + figure.height - 1)
-  // Tärningarna till vänster: en vid figuren och en vid nissenamnet, i samma kolumn.
-  const body = (await mine.getByRole('button', { name: 'Slumpa ny nissefigur' }).boundingBox())!
-  const name = (await mine.getByRole('button', { name: 'Slumpa nytt nissenamn' }).boundingBox())!
-  expect(body.x + body.width).toBeLessThanOrEqual(figure.x + 1)
-  expect(Math.abs(body.x - name.x)).toBeLessThan(2)
-  expect(name.x + name.width).toBeLessThanOrEqual((await mine.locator('.nisse-line .name-text').boundingBox())!.x + 1)
+  // Nissen är störst: halva skärmen. Under står det riktiga namnet, och nissenamnet mycket mindre med citattecken.
+  expect(figure.height).toBeGreaterThanOrEqual(phone.viewportSize()!.height * .45)
+  const nick = mine.locator('.nisse-line .name-text')
+  const size = (node: Element) => parseFloat(getComputedStyle(node).fontSize)
+  expect(await nick.evaluate(size)).toBeLessThanOrEqual(await mine.locator('strong').evaluate(size) * .6)
+  expect((await nick.boundingBox())!.y).toBeGreaterThanOrEqual((await mine.locator('strong').boundingBox())!.y)
+  expect(await nick.evaluate(node => [getComputedStyle(node, '::before').content, getComputedStyle(node, '::after').content])).toEqual(['"”"', '"”"'])
+  // Små tärningar till höger, i samma kolumn: en vid figuren och en vid nissenamnet. Ingen bakgrund.
+  const dice = [mine.getByRole('button', { name: 'Slumpa ny nissefigur' }), mine.getByRole('button', { name: 'Slumpa nytt nissenamn' })]
+  const [body, name] = await Promise.all(dice.map(async die => (await die.boundingBox())!))
+  expect(body!.x).toBeGreaterThanOrEqual(figure.x + figure.width - 1)
+  expect(Math.abs(body!.x - name!.x)).toBeLessThan(2)
+  expect(name!.x).toBeGreaterThanOrEqual((await nick.boundingBox())!.x + (await nick.boundingBox())!.width - 1)
+  for (const die of dice) {
+    await expect(die).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    expect(await die.evaluate(size)).toBeLessThanOrEqual(18)
+  }
   await context.close()
 })

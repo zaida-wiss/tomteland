@@ -9,7 +9,15 @@ const icons = {
   stop: 'M6 6h12v12H6Z',
   leave: 'M14 4H5v16h9M10 12h11m-4-4 4 4-4 4',
   close: 'M6 6l12 12M18 6 6 18',
-  back: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'
+  back: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+  up: 'm5 15 7-7 7 7',
+  down: 'm5 9 7 7 7-7',
+  // Fördelarna (#449): öppnat brev, öga, utgång ur ringen, dubbla mynt och pekande hand.
+  reveal: 'M4 10v10h16V10l-8-6Zm0 0 8 6 8-6',
+  peek: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+  pass: 'M13 5a8 8 0 1 0 0 14M9 12h12m-4-4 4 4-4 4',
+  hacker: 'M3 9a6 6 0 1 0 12 0A6 6 0 1 0 3 9Zm14 0a6 6 0 1 1-8 8',
+  point: 'M9 12V4.5a1.5 1.5 0 0 1 3 0V10l5.5 1.2a2 2 0 0 1 1.5 2.3L18 20H10l-5-6a1.6 1.6 0 0 1 2.4-2Z'
 }
 export const Icon = ({ name }: { name: keyof typeof icons }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
 

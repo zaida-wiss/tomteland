@@ -134,7 +134,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
     const cell = option === undefined ? 5 : order.indexOf(option)
     const name = piece === 'mine' ? 'Din nisse' : 'Kompisens nisse'
     return (
-      <button className="wyr-piece" data-piece={piece}
+      <button className="wyr-piece" data-piece={piece} data-start={option === undefined || undefined}
         style={{ gridColumn: cell % 2 + 1, gridRow: Math.floor(cell / 2) + 1 }}
         aria-label={`${name}, ${names[seat - 1]}, ${option === undefined ? 'startplats' : wyr.options[option]}`}
         aria-pressed={active === piece}
@@ -147,14 +147,14 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
   }
   return (
     <div className="wyr wyr-mobile" data-stage={wyr.stage}>
-      <small className="wyr-count">Fråga {wyr.question} av {wyr.total}</small>
+      <small className="wyr-sr">Fråga {wyr.question} av {wyr.total}</small>
       <h2 className="wyr-question">{wyr.text}</h2>
       {reveal ? (
         <>
           <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
           {wyr.me.answered
             ? <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-            : <button className="wyr-main" onClick={next}>Nästa fråga</button>}
+            : <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>}
         </>
       ) : wyr.me.answered ? (
         <>
@@ -162,22 +162,25 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
           </>
       ) : (
         <>
-          <h3 aria-live="polite">{active === 'mine' ? 'Ställ din nisse' : `Var står ${buddyName}?`}</h3>
           <div ref={board} className="wyr-board">
             <div role="group" aria-label={pick === undefined ? 'Din plats' : `Din plats · Din gissning om ${buddyName}`} className="wyr-choices">
               {order.map(option => (
                 <button key={option} data-option={option} aria-pressed={(active === 'mine' ? pick : guess) === option}
                   onClick={() => place(active, option)}>
-                  <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>
-                  <span>{wyr.options[option]}</span>
+                  <span className="wyr-answer">
+                    <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>
+                    <span>{wyr.options[option]}</span>
+                  </span>
                 </button>
               ))}
-              <div className="wyr-slot" data-testid="wyr-slot" />
+              <div className="wyr-slot" data-testid="wyr-slot">
+                <h3 aria-live="polite">{active === 'mine' ? 'Placera din nisse' : `Placera din nissekompis ${buddyName}`}</h3>
+              </div>
             </div>
             {token('mine', mySeat, pick)}
             {pick !== undefined && token('buddy', buddy, guess)}
           </div>
-          <button className="wyr-main" disabled={pick === undefined || guess === undefined}
+          <button className="wyr-main nasta" disabled={pick === undefined || guess === undefined}
             onClick={() => { if (pick !== undefined && guess !== undefined) send(pick, guess) }}>Klar</button>
         </>
       )}
