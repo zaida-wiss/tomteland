@@ -70,6 +70,8 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
+  /** Använder en köpt fördel (#632). Den försvinner ur spelarens fördelar. */
+  | { type: 'use', player: string, advantage: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
   /** TV:n: berättarens klipp är slut. */
@@ -231,6 +233,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'stop') return context && stopTiming(game, player, context)
+  if (command.type === 'use') return useAdvantage(game, player, command.advantage)
   if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -270,6 +273,15 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (game.phase === 'final' || game.wait || !waitFor.every(p => game.done.includes(p))) return
     return advance(game, context)
   }
+}
+
+// Fördelar används bara i förberedelsen före ett minispel, inte under ett minispel eller när spelet är pausat (#632).
+function useAdvantage(game: Game, player: string, id: string): Game | undefined {
+  const preparing = !!game.ready || (!!game.wait && !game.wait.after)
+  const busy = game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)
+  const owned = game.advantages?.[player] ?? []
+  if (busy || !preparing || !owned.some(advantage => advantage.id === id)) return
+  return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
 }
 
 // De spelare som Would you rather väntar på: kvar i spelet och anslutna.
