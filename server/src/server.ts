@@ -8,6 +8,7 @@ import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { timingCloses } from './timing.js'
+import { sortingCloses } from './sorting.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
 function gameCode() {
@@ -119,7 +120,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Ett pågående fönster går före minispelets klocka.
-      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.sorting ? sortingCloses(game.sorting) : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -283,7 +284,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
           if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
-            || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
+            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting))) return publish(room)
           return reject()
         }
       })

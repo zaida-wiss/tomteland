@@ -57,6 +57,18 @@ export interface GameView {
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
   }
+  /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */
+  sorting?: {
+    stage: 'preparation' | 'countdown' | 'running' | 'done'
+    /** Bara under förberedelsen och nedräkningen: tid kvar i millisekunder. */
+    remaining?: number
+    /** Bara TV:n: tid sedan start i millisekunder, när klockan går eller är klar. */
+    clock?: number
+    /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
+    times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]
+    /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
+    me?: { stopped: boolean, ms?: number, missed?: true }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
@@ -161,5 +173,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'sorting' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

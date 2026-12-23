@@ -1,0 +1,70 @@
+import { expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { GameView } from '@tomteland/shared'
+import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
+
+type Sorting = NonNullable<GameView['sorting']>
+const names = ['Kanel', 'Snöa', 'Gran']
+const mobile = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenMobil sorting={sorting} stop={() => {}} />)
+const tv = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenTv sorting={sorting} names={names} />)
+
+it('TV:n visar instruktionerna under förberedelsen och ber alla att göra sig redo', () => {
+  const html = tv({ stage: 'preparation', remaining: 60000, times: [{ seat: 1 }, { seat: 2 }, { seat: 3 }] })
+  expect(html).toContain('Flytta två bollar samtidigt, en i varje hand')
+  expect(html).toContain('Byt inte hand på samma boll')
+  expect(html).toContain('Du får korsa armarna')
+  expect(html).toContain('Om bara en boll återstår')
+  expect(html).toContain('Snabbast korrekt genomförda byte vinner')
+})
+
+it('TV:n räknar ner till start', () => {
+  const html = tv({ stage: 'countdown', remaining: 10000, times: [{ seat: 1 }, { seat: 2 }, { seat: 3 }] })
+  expect(html).toMatch(/role="timer"[^>]*>10</)
+})
+
+it('TV:n visar allas tider i ordning, och den som inte blev klar står som ”Inte klar”', () => {
+  const html = tv({ stage: 'done', clock: 600000, times: [{ seat: 1, missed: true }, { seat: 2, stopped: true, ms: 29400 }, { seat: 3, stopped: true, ms: 41000 }] })
+  expect(html).toMatch(/Snöa.*0:29,4.*Gran.*0:41,0/)
+  expect(html).toMatch(/Kanel.*Inte klar/)
+})
+
+it('TV:n visar den pågående klockan för alla som ännu inte har stoppat', () => {
+  const html = tv({ stage: 'running', clock: 12300, times: [{ seat: 1 }, { seat: 2, stopped: true, ms: 9000 }, { seat: 3 }] })
+  expect(html).toContain('0:12,3')
+  expect(html).toMatch(/Kanel.*pågår/)
+  expect(html).toMatch(/Gran.*pågår/)
+})
+
+it('mobilen har en enda Stopp-knapp medan den egna tiden går', () => {
+  const html = mobile({ stage: 'running', times: undefined, me: { stopped: false, ms: 5200 } })
+  expect(html.match(/<button/g)).toHaveLength(1)
+  expect(html).toContain('>Stopp</button>')
+  expect(html).toContain('0:05,2')
+})
+
+it('knappen går inte att trycka på under förberedelse och nedräkning, och mobilen visar inga siffror', () => {
+  for (const stage of ['preparation', 'countdown'] as const) {
+    const html = mobile({ stage, remaining: 7000, me: { stopped: false } })
+    expect(html).toContain('disabled')
+    expect(html).not.toMatch(/7/)
+  }
+})
+
+it('den som har stoppat ser sin egen tid och ingen knapp', () => {
+  const html = mobile({ stage: 'running', me: { stopped: true, ms: 41000 } })
+  expect(html).toContain('0:41,0')
+  expect(html).not.toContain('<button')
+})
+
+it('den som inte blev klar får ett besked utan tid och utan knapp', () => {
+  const html = mobile({ stage: 'done', me: { stopped: false, missed: true } })
+  expect(html).toContain('Inte klar')
+  expect(html).not.toContain('<button')
+  expect(html).not.toMatch(/\d:\d\d/)
+})
+
+it('den som inte är med tittar på TV:n', () => {
+  const html = mobile({ stage: 'running' })
+  expect(html).toContain('Titta på TV:n')
+  expect(html).not.toContain('<button')
+})

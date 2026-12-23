@@ -1,0 +1,46 @@
+import { test, expect } from '@playwright/test'
+import { violations } from './helpers.js'
+import { jump } from './hopp.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { expectMobileFit } from './mobileFit.js'
+
+// Sorteringskampen (#518): alla förbereder sig och startar samtidigt, var och en stoppar sin egen tid, och TV:n visar allas tider.
+test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar alla tider', async ({ browser, page: tv }) => {
+  test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+  // Förberedelsen är en minut och nedräkningen tio sekunder.
+  test.setTimeout(150000)
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2, 3]) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  const [first, second] = phones
+  const stop = (phone: typeof first) => phone.getByRole('button', { name: 'Stopp', exact: true })
+  await jump(tv, 'sorting')
+
+  await expect(tv.getByText('Flytta två bollar samtidigt, en i varje hand')).toBeVisible()
+  await expect(stop(first)).toBeDisabled()
+  await expectMobileFit(first)
+  for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
+  await expectNothingCut(tv, 'TV förberedelse')
+
+  await expect(stop(first)).toBeEnabled({ timeout: 90000 })
+  await expect(first.getByRole('list', { name: 'Tider' })).toHaveCount(0)
+  await expectNothingCut(tv, 'TV tävling')
+  await expect(tv.getByRole('list', { name: 'Tider' }).getByRole('listitem')).toHaveCount(3)
+
+  await stop(first).click()
+  await expect(first.getByRole('status').filter({ hasText: 'Du har stoppat' })).toBeVisible()
+  await expect(stop(first)).toHaveCount(0)
+  await expect(tv.getByRole('list', { name: 'Tider' }).locator('li').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(1)
+
+  await stop(second).click()
+  await expect(tv.getByRole('list', { name: 'Tider' }).locator('li').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(2)
+  for (const screen of [tv, first, second]) expect(await violations(screen)).toEqual([])
+})
