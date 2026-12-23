@@ -37,7 +37,7 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 
 **Välja en spelare (beslut 2026-12-23, [#474](https://github.com/zaida-wiss/tomteland/issues/474)).** Listan med alla spelare visas bara på TV:n. När man ska välja någon på mobilen, till exempel rösta, peka ut eller markera vem som gissade rätt, visas ett rutnät med tre nissar i bredd. Varje ruta visar bara ansikte och namn. Ryms inte alla skrollar rutnätet nedåt. Den man väljer får en tydlig ram och en bock.
 
-**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
+**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Undantag: misstankarna är en lista (ägaren 2026-12-23, #565, se [speldetaljer](SPELDETALJER_SPEC.md)). Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
 
 Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett aktiverat uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
