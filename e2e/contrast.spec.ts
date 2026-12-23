@@ -1,4 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test'
+import { svagText } from './glas.js'
 import { skipJoinSteps, typeNisseName } from './intro.js'
 
 // WCAG: bakgrundsbilden kan vara vad som helst, så plattan måste räcka både över svart och över vitt.
@@ -42,9 +43,9 @@ test('lobbyns texter står på frostat glas och går att läsa', async ({ browse
   for (const text of ['.roster .elf-info strong', '.player-bar .mini-name', '.portal h3', '.portal figcaption', '.panel dt']) {
     expect(await contrast(tv.locator(text)), 'TV ' + text).toBeGreaterThanOrEqual(4.5)
   }
-  for (const text of ['header h1', 'header p', '.own .elf-info strong', '.panel dt', '.panel [data-testid=phase-hint], .panel p']) {
-    expect(await contrast(phone.locator(text)), 'mobil ' + text).toBeGreaterThanOrEqual(4.5)
-  }
+  // Mobilens lobby har ingen platta: texten mäts mot den verkliga bakgrunden.
+  await expect(phone.locator('.own .elf-info strong').first()).toBeVisible()
+  expect(await svagText(phone)).toEqual([])
   // Genomskinligt frostat glas, samma som i resten av spelet, och inte bredare än texten behöver.
   for (const text of ['.roster .elf-info strong', '.portal h3', '.portal figcaption']) {
     const plate = await tv.locator(text).first().evaluate(node => ({

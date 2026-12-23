@@ -66,7 +66,7 @@ function Catalogue() {
     <article className="game-card">
       <h1>Tomteland</h1>
       <div className="start-actions">
-        <button onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+        <button className="nasta" onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
         <button className="how" aria-expanded={how} onClick={() => setHow(!how)}>Så spelar ni</button>
       </div>
       {how
@@ -105,10 +105,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
     return tv ? (
       <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
     ) : (
-      <>
-        <p>Vänta på spelstart på TV:n.</p>
-        <p>Se till att bara du ser skärmen när du öppnar ett hemligt uppdrag.</p>
-      </>
+      <TittaPaTv />
     )
   }
   const timing = !!game.timing && game.timing.stage !== 'done'
@@ -138,7 +135,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         <div role="status">
           <p>Pausat</p>
           <p data-testid="starters">{game.starters} av {game.needed} har valt Starta</p>
-          {me && <button disabled={me.started} onClick={() => send('resume')}>Starta</button>}
+          {me && <button className="nasta" disabled={me.started} onClick={() => send('resume')}>Starta</button>}
         </div>
       ) : (
         <>
@@ -156,8 +153,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {!playing && !game.preparation && !game.wait && !game.wyr && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
-              <button disabled={me.done} onClick={() => send('done')}>Klar</button>
-              <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
+              <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
+              <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
           {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} />}
@@ -376,7 +373,7 @@ function App() {
             <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
             {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} fallbackMs={SLUTORD.length * 65} onProgress={setNarrationProgress} />}
             {tv && <small className="rosten">Berättarens röst: Alma av Daniel Nylander, CC BY 4.0</small>}
-            <button onClick={() => location.assign('/')}>Nytt spel</button>
+            <button className="nasta" onClick={() => location.assign('/')}>Nytt spel</button>
           </div>
         ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
@@ -409,14 +406,13 @@ function App() {
           <>
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
-                choose={face => { if (socket.connected) socket.emit('portrait', face) }}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
-              <dl aria-live="polite">
+              <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
                 <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
                 {bell && <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>}
               </dl>

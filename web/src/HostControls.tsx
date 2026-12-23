@@ -6,7 +6,7 @@ import { Icon } from './Icon'
 export function HostControls({ players, start }: { players: number, start: () => void }) {
   return (
     <div className="game">
-      <button disabled={players < 2 || players > 4}
+      <button className="nasta" disabled={players < 2 || players > 4}
         onClick={start}>Starta spelet</button>
     </div>
   )

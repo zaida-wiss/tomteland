@@ -1,4 +1,4 @@
-import type { ElfProfile, GameView, ClientEvents } from '@tomteland/shared'
+import type { ElfProfile, GameView } from '@tomteland/shared'
 import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { View } from './elfHole'
@@ -12,8 +12,9 @@ function Coins({ amount }: { amount: number }) {
   return (
     <span className="coins">
       <svg role="img" aria-label={amount + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">
-        <circle cx="12" cy="12" r="10" fill="#f2c14e" stroke="#9a6b12" strokeWidth="2" />
-        <circle cx="12" cy="12" r="6" fill="none" stroke="#c28f1f" strokeWidth="1.5" />
+        {/* Silvermynt med en tomte i mörkgrå konturer (#320). */}
+        <circle cx="12" cy="12" r="11" fill="#d5dade" stroke="#8b939b" strokeWidth="1.5" />
+        <path d="M7 11.5Q8 5 14.5 5Q17 5.5 16.5 8Q17 10 17 11.5ZM6.5 11.5H17.5M8 11.5Q7.5 19 12 19.5Q16.5 19 16 11.5M10.3 14.6Q12 13.6 13.7 14.6" fill="none" stroke="#454d55" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" />
       </svg>
       <b aria-hidden="true">{amount}</b>
     </span>
@@ -100,7 +101,7 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, choose, remove, rename, setPhoto, reroll, introduce }: {
+export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce }: {
   introduce?: (playerName: string) => void
   reroll?: () => void
   remove?: (seat: number) => void
@@ -109,7 +110,6 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
   shared: boolean
   profiles: ElfProfile[]
   game: GameView
-  choose: ClientEvents['portrait']
 }) {
   const lobby = game.phase === 'lobby'
   const [editing, setEditing] = useState(false)
@@ -158,11 +158,6 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
         <>
           {!mine.playerName && <button onClick={() => setNameStepDone(false)}>✏️ Skriv ditt namn</button>}
           <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} editing={editing} setEditing={setEditing} />
-          {!mine.photo && (
-            <button onClick={() => choose(mine.face ? 'standard' : 'smile')}>
-              {mine.face ? 'Använd standardprofil' : 'Prova exempelbild'}
-            </button>
-          )}
         </>
       )}
     </div>
@@ -178,7 +173,7 @@ function NameStep({ introduce, done }: { introduce?: (playerName: string) => voi
         <input value={text} maxLength={20} placeholder="Ditt namn" aria-label="Ditt namn" autoComplete="given-name" autoFocus
           onChange={event => setText(event.target.value)} />
       </div>
-      <button>Klar</button>
+      <button className="nasta">Klar</button>
       <button type="button" className="skip" aria-label="Hoppa över" title="Hoppa över" onClick={done} />
     </form>
   )

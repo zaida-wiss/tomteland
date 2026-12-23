@@ -157,7 +157,7 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await second.close()
 })
 
-test('tärningarna följer samma kolumnlinje längst till vänster i lobbyn', async ({ browser, page: tv }) => {
+test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -166,11 +166,11 @@ test('tärningarna följer samma kolumnlinje längst till vänster i lobbyn', as
     await phone.goto(url!)
     await skipJoinSteps(phone)
     const panel = phone.getByRole('region', { name: 'Din nisse' })
-    const left = async (name: string) => (await panel.getByRole('button', { name }).boundingBox())!.x
-    const margin = await panel.evaluate(el => el.getBoundingClientRect().left
-      + parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).borderLeftWidth))
-    expect(await left('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)
-    expect(await left('Slumpa nytt nissenamn')).toBeCloseTo(margin, 0)
+    const right = async (name: string) => { const box = (await panel.getByRole('button', { name }).boundingBox())!; return box.x + box.width }
+    const margin = await panel.evaluate(el => el.getBoundingClientRect().right
+      - parseFloat(getComputedStyle(el).paddingRight) - parseFloat(getComputedStyle(el).borderRightWidth))
+    expect(await right('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)
+    expect(await right('Slumpa nytt nissenamn')).toBeCloseTo(margin, 0)
     expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     await phone.close()
   }

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { svagText, utanGlas } from './glas.js'
+import { rutaIRuta, skrikigaKnappar, svagText, tomRuta, utanGlas } from './glas.js'
 import { jump } from './hopp.js'
 import { skipJoinSteps } from './intro.js'
 
@@ -7,7 +7,13 @@ import { skipJoinSteps } from './intro.js'
 async function granska(page: Page, vy: string) {
   await page.waitForTimeout(700)
   expect.soft(await utanGlas(page), `${vy}: utanför glaset`).toEqual([])
-  expect.soft(await svagText(page), `${vy}: låg kontrast`).toEqual([])
+  expect.soft(await rutaIRuta(page), `${vy}: ruta i en ruta`).toEqual([])
+  expect.soft(await skrikigaKnappar(page), `${vy}: knappar`).toEqual([])
+  expect.soft(await tomRuta(page), `${vy}: tom ruta`).toBe(0)
+  // Byter vyn mitt i mätningen gäller nästa mätning.
+  let svag = await svagText(page)
+  for (let again = 0; svag.length && again < 2; again++) svag = await svagText(page)
+  expect.soft(svag, `${vy}: låg kontrast`).toEqual([])
 }
 
 async function spel(browser: import('@playwright/test').Browser, tv: Page) {
@@ -31,6 +37,13 @@ test('startsidan och lobbyn', async ({ browser, page: tv }) => {
   await granska(phones[0], 'anslut mobil')
   await skipJoinSteps(phones[0])
   await granska(phones[0], 'lobby mobil')
+  for (const text of ['.own .elf-info strong', '.own .balance', '.own button']) {
+    const fri = phones[0].locator(text).first()
+    await expect(fri).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await expect(fri).toHaveCSS('color', 'rgb(255, 255, 255)')
+  }
+  // Mobilen visar inte om de andra är anslutna.
+  expect((await phones[0].getByText('Mobiler', { exact: true }).locator('xpath=ancestor::dl').boundingBox())!.width).toBeLessThan(2)
   await granska(tv, 'lobby tv')
   const start = await browser.newPage({ viewport: { width: 360, height: 740 } })
   await start.goto('/')
@@ -50,6 +63,10 @@ for (const [namn, platser] of [
       await jump(tv, plats)
       await expect(phones[0].getByTestId('phase').or(phones[0].locator('.wyr-mobile')).first()).toBeAttached()
       await granska(tv, plats + ' tv')
+      // Spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare.
+      for (const text of [tv.locator('header h1'), tv.getByTestId('phase'), phones[0].locator('header h1')]) {
+        for (const e of await text.all()) expect.soft(await e.evaluate(n => n.closest('header, h2')!.getBoundingClientRect().width), `${plats}: onödig text`).toBeLessThan(2)
+      }
       for (const [index, phone] of phones.slice(0, 2).entries()) await granska(phone, `${plats} mobil ${index + 1}`)
       if (plats === 'intro' || plats === 'guess') {
         await phones[0].getByRole('button', { name: /Spelbok/ }).click()
