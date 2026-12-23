@@ -47,7 +47,7 @@ TV:n visar en liten prick per plats, där den aktuella är större, fylld och ly
 Alla bilder tas bort redan under spelets gång, så fort spelet inte behöver dem. Profilbilder och annat som behövs genom hela spelet tas bort när spelet är slut: i finalen, eller när någon trycker på Avsluta på TV:n. Tolkning: i finalen betyder när en vinnare är utsedd, eftersom spelet fortsätter om ingen löser mysteriet. I Reaktionsfoto tas bilder som inte valts bort direkt, och de valda när frasens röstning är klar. Det ersätter att de finns kvar tills hela minispelet är slut (2026-12-23, #455). Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild) och [#572](https://github.com/zaida-wiss/tomteland/issues/572).
 
 ## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
-Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
+Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. De 120 [fraserna](specs/minispel/JULCHARADER_FRASER.md) är godkända av ägaren (2026-12-23, #552).
 
 ## 2026-12-23 – Egen bild tas alltid med kameran (ägaren, grillsession #482)
 Man ska inte kunna välja en gammal bild. Fotoknapparna behåller den korta texten ”Ta foto” (tolkning av svaret). Ersätter att man kan välja en sparad bild (2026-12-19 och 2026-12-22). Man kan zooma in och ut medan kameran är igång, så att ansiktet passar i ovalen. Zoomen gäller överallt där spelet använder kameran, även i Reaktionsfoto. Se [Nissar](specs/NISSAR_SPEC.md) och [#559](https://github.com/zaida-wiss/tomteland/issues/559).
