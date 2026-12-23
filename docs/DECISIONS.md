@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Spelarlistan är en fast container med krympande spelarkort (muntligt av ägaren, ärende #429)
+Test och verklighet ska bygga på samma sak. Spelarlistan är en container med fast bredd, och spelarkorten är flexbara objekt som krymper efter antalet spelare. Vid många spelare får listan gå till två rader, och den stora panelen ovanför får läggas ner för att få två eller tre rader med spelarkort. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
+
 ## 2026-12-23 – Fritt samtal före slutgissningen, även under betänketiden (godkänt av ägaren, ärende #368)
 Spelare får prata, diskutera och byta information med varandra innan de skickat sin slutgissning, också under betänketiden. Löser den öppna frågan om samtal under betänketiden i finalen. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#2026-12-20--förtydligad-mysteriedesign-och-final).
 
