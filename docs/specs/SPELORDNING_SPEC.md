@@ -1,6 +1,6 @@
 # Spelordning
 
-Källa: [beslut 2026-12-23](../DECISIONS.md) om slumpad ordning, fasta moment och att varje spel tar med alla minispel. Spelmotorn i [GAME_ENGINE_SPEC](GAME_ENGINE_SPEC.md) följer den här ordningen.
+Källa: [beslut 2026-12-23] (gissningar: beslut samma dag, sjätte minispelet)(../DECISIONS.md) om slumpad ordning, fasta moment och att varje spel tar med alla minispel. Spelmotorn i [GAME_ENGINE_SPEC](GAME_ENGINE_SPEC.md) följer den här ordningen.
 
 ## Sekvens
 
@@ -12,14 +12,15 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
    - `[Minispel]`, med tre minuters väntan före och efter (se [mobilspecen](MOBIL_SPEC.md)).
    - Auktion (fast).
    - Detektivstuga (fast).
-   - Gissningar (fast, se öppet).
+   - Gissningar. Öppnas först efter det sjätte minispelet, se öppet.
 4. Final. Alltid sist.
 
 ## Regler
 
 - Varje spel tar med alla minispel i MVP, en gång vardera.
 - Ordningen mellan `[Minispel]`-platserna slumpas vid spelstart och låses på servern, på samma sätt som mysteriet ([MYSTERY_SPEC](MYSTERY_SPEC.md)).
-- Auktion, detektivstuga och gissningar har alltid samma ordning mellan minispelen.
+- Auktion och detektivstuga har alltid samma ordning efter varje minispel.
+- Gissningar öppnas först efter det sjätte minispelet. Före dess är ikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist.
 
 ## Placeholder
@@ -33,6 +34,5 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Det 
 
 ## Öppet
 
-- Gäller gissningarna efter varje minispel, eller först från och med det sjätte minispelet? Specen i [GISSNING_FINAL_SPEC](GISSNING_FINAL_SPEC.md) säger det sjätte. Beslutet 2026-12-23 säger att de står fast efter respektive minispel.
 - Namnen på de platser som inte är bekräftade.
 - Första fel efter sista minispelet, och utslagsminispel vid lika saldo (se GAME_ENGINE_SPEC).

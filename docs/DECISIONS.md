@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Gissningar öppnas efter sjätte minispelet, ikonen blir gul (godkänt av ägaren, muntligt)
+Gissningarna öppnas först efter det sjätte minispelet. Före dess är gissningsikonen grå. Efter det blir den gul. Ersätter tolkningen att gissningarna står fast efter varje minispel i beslutet om fasta moment samma dag. Ikonens läge visas också med form eller text, inte bara färg (krav 5). Se [spelordningen](specs/SPELORDNING_SPEC.md).
+
 ## 2026-12-23 – Fasta moment i samma ordning mellan minispelen (godkänt av ägaren, muntligt)
 Auktionen, detektivstugan och gissningarna har alltid samma ordning mellan minispelen, och final kommer alltid sist. Bara minispelens ordning slumpas. Tolkning: i sekvensen är minispelen de platser som slumpas, och auktion, detektivstuga och gissningar står fast efter respektive minispel, i den ordningen. Öppet: gäller gissningarna efter varje minispel, eller först från och med det sjätte. Ersätter att gissningarna bara står som 'öppnas efter sjätte minispelet' utan fast ordning. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
 
