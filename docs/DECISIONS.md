@@ -204,6 +204,9 @@ Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrät
 
 ## 2026-12-23 – Mobilvyn blir kompaktare på korta skärmar, ingen skroll (godkänt av ägaren, grillning av #429)
 På korta mobiler (under 600 px höjd) krymper marginalen i rubriken (rubriken "Tomteland" och dess avstånd) och i rutan "Snart minispel" (mindre padding), så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas. Textstorleken och antalet rader ändras inte, och vyn blir inte skrollbar. Rubriken döljs inte. Ett test som kör runda 2 med fyra spelare på 320×568 ska fallera på dagens layout och passera efter ändringen. Ersätter att spelbok-knappen kan ligga 1–3 px utanför skärmen. Se [#429](https://github.com/zaida-wiss/tomteland/issues/429).
+## 2026-12-23 – Allt som ska grillas får etiketten grill (ägaren)
+Varje ärende där öppna frågor ska grillas innan bygge får etiketten `grill` i GitHub. Etiketten sätts även på ”Grilla: …”-ärenden. Ett ärende med `grill` får aldrig ha `ready-for-agent`. Ersätter ingen tidigare post; regeln är ny.
+
 ## 2026-12-23 – Vyerna i utvecklingsmiljön finns bara i dev och stage (godkänt av ägaren, ärende #423)
 Ägaren godkände rekommendationen. Vyerna som gör det möjligt att ta sig till alla delar av spelet visas inte i produktion. Övriga frågor i #423 är inte beslutade.
 
