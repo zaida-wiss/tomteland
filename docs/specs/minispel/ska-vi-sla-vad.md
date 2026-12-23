@@ -1,19 +1,23 @@
 # Ska vi slå vad (arbetsnamn)
-Status: idé, grillas i [#456](https://github.com/zaida-wiss/tomteland/issues/456). Ej beslutat. Ej en del av de tio förrän ägaren bekräftar.
+Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456), inte byggt. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
 Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor (grilla en i taget)
-1. Är det två minispel, eller ett med två utmaningar? Vilka av de tio ska det vara?
-2. Vad är den teoretiska utmaningen, och vem bedömer den?
-3. Vad är den fysiska utmaningen, och hur bedöms den? Kräver den mobilens sensorer ([rörelsestyrning](../../DECISIONS_2026_02.md))?
-4. Hur satsas tomtepengar, och hur hanteras satsningen i potten (se [minispelsreglerna](README.md))?
-5. Lagindelning, körsätt och tidsgräns (Spelarantal, [SPELARANTAL_SPEC](../SPELARANTAL_SPEC.md)).
+1. Godkänna [utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) och deras tider.
 
 ## Beslut
-Inga.
+- Det blir två av de tio minispelen (2026-12-23).
+  - **Kunskap:** man ska kunna, prata, säga eller rabbla upp saker. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
+  - **Fysiskt:** man ska klara något med kroppen.
+- Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest.
+- De andra slår vad på mobilen: Ja eller Nej, och 5, 10 eller 20 tomtepengar. Rätt ger dubbelt tillbaka. Fel, och man förlorar allt man satsade (bekräftat). Man kan aldrig satsa mer än man har (2026-12-23). Tolkning: den eller det lag som gör utmaningen slår inte vad om sig själv, och man får avstå.
+- Spelet bestämmer utmaningen och antalet. Barn har egna, lättare utmaningar. När det är ens tur kommer det alltid upp två alternativ på mobilen, ett vuxenalternativ och ett barnalternativ, och man väljer själv. Vuxna får inte välja barnalternativet (2026-12-23). Tolkning: barnalternativet är tydligt märkt ”Bara för barn”, och gruppen ser till att det följs. Spelet frågar inte efter ålder. Tolkning: valet visas för de andra innan de slår vad, och i lag väljer laget gemensamt.
+- Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
+- Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
+- Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
 
 ## Grillhistorik
 Inga.

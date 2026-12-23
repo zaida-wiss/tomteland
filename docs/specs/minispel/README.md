@@ -15,14 +15,11 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
 | [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Ska vi slå vad: kunskap](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Ska vi slå vad: fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 | Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 
-Idéer under grillning, ej bland de tio (2026-12-23):
-
-| Idé | Spec | Grillärende |
-|---|---|---|
-| [Ska vi slå vad](ska-vi-sla-vad.md) | idé | [#456](https://github.com/zaida-wiss/tomteland/issues/456) |
 
 Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så att det inte bara finns i chatten.
 
