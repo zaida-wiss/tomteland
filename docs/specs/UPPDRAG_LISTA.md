@@ -25,8 +25,6 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 18. Berätta om en påhittad jultradition som om den vore sann.
 19. Få någon att räkna till tio.
 20. Kalla någon vid fel nissenamn två gånger.
-
-## Förslag, väntar på ägaren
 21. Få någon att säga ”god jul”.
 22. Rätta till en osynlig tomteluva på ditt huvud tre gånger.
 23. Få någon att härma ett djur.
@@ -37,3 +35,15 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 28. Säg ”det luktar gröt” och få någon att lukta efter.
 29. Prata om dig själv som ”nissen” i tre meningar.
 30. Få två spelare att säga samma ord direkt efter varandra.
+
+## Förslag, väntar på ägaren
+31. Låtsas att din mobil är en pepparkaka som du nästan äter upp.
+32. Få någon att göra tummen upp till dig två gånger.
+33. Säg hej till en osynlig nisse bredvid dig.
+34. Få någon att säga ”va?” genom att viska något otydligt.
+35. Skaka som om du frös tills någon frågar hur det är.
+36. Upprepa det sista ordet som någon annan säger, tre gånger.
+37. Få någon att visa sin bästa tomteröst.
+38. Berätta en hemlighet som är helt ofarlig, till exempel att du gillar strumpor.
+39. Bocka djupt varje gång någon säger ditt namn, minst två gånger.
+40. Få två spelare att titta åt samma håll samtidigt.
