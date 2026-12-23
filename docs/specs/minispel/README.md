@@ -13,7 +13,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
 | [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
 | [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
-| [Ballongtävling](ballongtavling.md) | grillas | ett av de tio (ägaren, 2026-12-23), [#457](https://github.com/zaida-wiss/tomteland/issues/457) |
+| [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 | Övriga platser | saknas | namn ej bekräftade (2026-12-23) |
 

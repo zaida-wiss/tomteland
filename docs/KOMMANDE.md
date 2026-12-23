@@ -48,6 +48,7 @@
 - Rita-gissa, minispelet med delarna #503–#510 – [#502](https://github.com/zaida-wiss/tomteland/issues/502)
 - Gissa tiden, minispelet med delarna #514–#516 – [#513](https://github.com/zaida-wiss/tomteland/issues/513)
 - Sorteringskampen, minispelet med delarna #518–#522 – [#517](https://github.com/zaida-wiss/tomteland/issues/517)
+- Ballongtävlingen, minispelet – [#524](https://github.com/zaida-wiss/tomteland/issues/524)
 - Utslagsomspel vid delad förstaplats – [#511](https://github.com/zaida-wiss/tomteland/issues/511)
 - Berättarens text nere på TV:n och tyst i mobilen – [#346](https://github.com/zaida-wiss/tomteland/issues/346)
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)
