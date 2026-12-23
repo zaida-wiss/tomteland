@@ -1,7 +1,7 @@
 [Ska vi slå vad](ska-vi-sla-vad.md)
 
 # Utmaningar
-Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom muntligt nr 31–45.
+Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom delar av muntligt nr 31–47.
 
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
 - Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Ska man prata om något bestämt är det 30 sekunder utan avbrott. En paus på mer än 2 sekunder är ett avbrott (beslut 2026-12-23). Tolkning: det gäller alla utmaningar där man ska prata utan att pausa, och gruppen avgör med protest. Prata fritt kan vara 1 minut (beslut 2026-12-23). Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
@@ -9,9 +9,9 @@
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan man väljer.
 - Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
 
-## Muntligt (45 par)
+## Muntligt (47 par)
 
-Nr 1–30 handlar mest om vad man kan. Nr 31–45 handlar om att prata, och är förslag som ägaren inte har godkänt än.
+Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 och i-språket är ägarens egna idéer (2026-12-23), de andra är förslag som ägaren inte har godkänt än.
 
 | Nr | Vuxenalternativ | Tid | Barnalternativ (bara för barn) | Tid |
 |---|---|---|---|---|
@@ -60,6 +60,8 @@ Nr 1–30 handlar mest om vad man kan. Nr 31–45 handlar om att prata, och är 
 | 43 | Hitta på 5 ursäkter för varför tomten är sen | 30 s | Hitta på 2 ursäkter för varför tomten är sen | 30 s |
 | 44 | Berätta en hemsk nyhet med jätteglad röst | 30 s | Säg ”jag är jättearg” med jätteglad röst | 30 s |
 | 45 | Prata utan att säga ett ord som börjar på S | 30 s | Prata utan att säga ”jag” | 30 s |
+| 46 | Berätta om din dag på i-språket: byt alla vokaler mot i | 30 s | Säg ”tomten äter gröt” på i-språket: ”timtin itir grit” | 30 s |
+| 47 | Sjung första versen av en julsång på i-språket | 60 s | Säg namnen på 3 personer i rummet på i-språket | 30 s |
 
 ## Fysiskt (20 par)
 

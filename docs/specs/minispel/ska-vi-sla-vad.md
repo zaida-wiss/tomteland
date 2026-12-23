@@ -8,7 +8,7 @@ Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en s
 ## Öppna frågor
 1. Eget namn? [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) är ett sällskapsspel från Tactic med samma grundidé (hittat 2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Utmaningarna här är egna.
 2. Ska några muntliga utmaningar vara samtal mellan två?
-3. Godkänna muntligt nr 31–45.
+3. Godkänna muntligt nr 31–47.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
@@ -20,7 +20,7 @@ Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en s
 - Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
 - Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
 - Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
-- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–45 (2026-12-23).
+- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–47 (2026-12-23).
 
 ## Grillhistorik
 Inga.
