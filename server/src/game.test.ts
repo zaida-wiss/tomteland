@@ -64,7 +64,9 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   await lobbyStart
   const intro = view(phones[1], game => game.phase === 'intro')
   tv.emit('start')
+  // Berättartexten visas tyst i mobilerna (#346, beslut 2026-12-22).
   expect(await intro).toEqual({ phase: 'intro', tone: 'family', paused: false, players: 3, present: 3, done: 0, starters: 0, needed: 2,
+    narrationText: expect.any(String),
     names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
     me: { done: false, started: false, left: false } })
   const late = connect()

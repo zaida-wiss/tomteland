@@ -2,7 +2,8 @@ import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
-import { Narrator, Transcript } from './Narrator'
+import { Narrator, NarrationCaption } from './Narrator'
+import { berattarlogg } from './berattarlogg'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
@@ -95,7 +96,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
 }
 
-function Game({ game, players, mySeat, profiles, introProgress, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], introProgress: number, castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, narrationProgress, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], narrationProgress: number, castStage: boolean, introDone: () => void }) {
   const me = game.me
   if (game.phase === 'lobby') {
     return tv ? (
@@ -113,8 +114,8 @@ function Game({ game, players, mySeat, profiles, introProgress, castStage, intro
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.phase === 'intro' && game.narrationText && !game.paused && !castStage && !game.wyr && (
-        <div className="story"><Transcript text={game.narrationText} progress={introProgress} /></div>
+      {tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
+        <NarrationCaption text={game.narrationText} progress={narrationProgress} tv={!!tv} />
       )}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
@@ -205,11 +206,16 @@ function App() {
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState<'left' | 'ended'>()
-  const [introProgress, setIntroProgress] = useState(0)
+  const [narrationProgress, setNarrationProgress] = useState(0)
   const [castStage, setCastStage] = useState(false)
   const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
   // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
   useEffect(() => { if (game?.phase !== 'intro') setCastStage(false) }, [game?.phase])
+  // Mobilerna sparar varje replik i detektivboken. TV:n skriver ut den och har ingen egen logg.
+  useEffect(() => {
+    const rum = currentRoom()
+    if (!tv && game?.narrationText && rum) berattarlogg(localStorage, roomKey(rum)).lagg(game.narrationText)
+  }, [game?.narrationText])
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -338,7 +344,7 @@ function App() {
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
-        onProgress={game.phase === 'intro' ? setIntroProgress : undefined}
+        onProgress={setNarrationProgress}
         onEnd={game.phase === 'intro' && game.narration === 'berattare-intro' ? () => game.cast ? setCastStage(true) : introDone() : undefined} />}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
@@ -408,7 +414,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} introProgress={introProgress} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} narrationProgress={tv ? narrationProgress : 1} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

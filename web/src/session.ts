@@ -1,6 +1,7 @@
 import { sha256 } from '@noble/hashes/sha2.js'
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 import { spelbok } from './spelbokslager'
+import { berattarlogg } from './berattarlogg'
 import { misstankar } from './misstankar'
 
 const mobile = 'tomteland:mobile'
@@ -51,6 +52,7 @@ export function forget(key: string) {
       const room = key.slice(roomPrefix.length)
       spelbok(localStorage, room).rensa()
       misstankar(localStorage, room).rensa()
+      berattarlogg(localStorage, room).rensa()
       localStorage.removeItem(photoPrefix + room)
       if (!Object.keys(localStorage).some(k => k.startsWith(roomPrefix))) localStorage.removeItem(mobile)
     }

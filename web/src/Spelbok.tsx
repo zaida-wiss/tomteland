@@ -2,17 +2,28 @@ import { useState } from 'react'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
 import { misstankar, sortera, GRADER, type Grad } from './misstankar'
+import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
 import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }
+
+// Berättarens repliker i ordning. Man kan bläddra bakåt i listan (#346).
+export function ReplikLista({ replikor }: { replikor: string[] }) {
+  return (
+    <ol className="berattaren-logg" aria-label="Berättarens repliker">
+      {replikor.map((replik, index) => <li key={index}>{replik}</li>)}
+    </ol>
+  )
+}
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
 export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names?: string[], profiles?: Profil[] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [open, setOpen] = useState(false)
-  const [flik, setFlik] = useState<'anteckningar' | 'misstankar'>('anteckningar')
+  const [flik, setFlik] = useState<'anteckningar' | 'misstankar' | 'berattaren'>('anteckningar')
+  const logg = berattarlogg(localStorage, rum)
   const [text, setText] = useState(() => {
     // Vite ersätter DEV med false i alla byggen, så exemplet följer aldrig med ut.
     if (import.meta.env.DEV) exempelbok(bok, window.parent !== window)
@@ -28,8 +39,9 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
           <div role="tablist" className="spelbok-flikar">
             <button role="tab" aria-selected={flik === 'anteckningar'} onClick={() => setFlik('anteckningar')}>✏️ Anteckningar</button>
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>
+            <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')} aria-label="Berättaren" title="Berättaren">🎙️</button>
           </div>
-          {flik === 'anteckningar' ? (
+          {flik === 'berattaren' ? <ReplikLista replikor={logg.las()} /> : flik === 'anteckningar' ? (
             <label>
               <small>Bara i din telefon</small>
               <textarea aria-label="Mina anteckningar" value={text} rows={6} placeholder="Skriv ledtrådar här"
