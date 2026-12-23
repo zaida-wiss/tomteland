@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Mobilen: välj spelare i ett rutnät med tre i bredd (ägaren, grillsession #474)
+Rutnätet skrollar nedåt när alla inte ryms. Varje ruta visar bara ansikte och namn, och den valda får en ram och en bock. Se [mobilspecen](specs/MOBIL_SPEC.md).
+
 ## 2026-12-23 – Prickar i stället för ”Runda 3 av 10” (ägaren, grillsession #464)
 TV:n visar en liten prick per plats, där den aktuella är större, fylld och lyser. Det ska vara väldigt diskret och ta minimal yta, men ge en hint om hur långt man har kommit. Övriga texter, som ”Väntar på spelare”, är kvar. En liten stjärna efter prickarna står för finalen. Prickarna ligger uppe till vänster på TV:n, under anslutningsskylten. När spelet startar flyttar skylten dit från lobbyn och blir liten: QR-kod, rumskod och länk. Numret på rundan eller rummet försvinner därifrån. Se [designsystemet](design/DESIGN_SYSTEM.md).
 

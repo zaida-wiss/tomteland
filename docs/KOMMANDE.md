@@ -77,4 +77,4 @@
 - Rundmärket som prickar i stället för ”Runda x av 10” (grillas) – [#464](https://github.com/zaida-wiss/tomteland/issues/464)
 - Spelordning: slumpade minispelplatser med fasta moment och placeholder – [#476](https://github.com/zaida-wiss/tomteland/issues/476)
 - Gissningar öppnas efter sjätte minispelet, grå ikon blir gul – [#477](https://github.com/zaida-wiss/tomteland/issues/477)
-- Mobil: vid upp till 30 spelare skrollar spelarlistan och mobilen hålls ren – [#474](https://github.com/zaida-wiss/tomteland/issues/474)
+- Mobil: välj spelare i ett rutnät som skrollar, upp till 30 – [#474](https://github.com/zaida-wiss/tomteland/issues/474)
