@@ -154,7 +154,7 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
     <div className={'photo-editor' + (first ? ' join-step' : '')} role="dialog" aria-label="Egen bild">
       {!source && !camera && (
         <div className="photo-choices">
-          <button onClick={startCamera} aria-label="Ta foto">📷</button>
+          <button className="nasta" onClick={startCamera}>📷 Ta foto</button>
           <label className="button">
             🖼 Välj bild
             <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
