@@ -4,6 +4,7 @@ import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { Narrator, NarrationCaption } from './Narrator'
 import { berattarlogg } from './berattarlogg'
+import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
@@ -440,4 +441,8 @@ function App() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+// Utvecklingsvyn för samtalsskärmen (#323). Finns bara i utvecklingsbygget, aldrig i det som driftsätts.
+const samtalVisning = import.meta.env.DEV && new URLSearchParams(location.search).has('samtal')
+createRoot(document.getElementById('root')!).render(samtalVisning
+  ? <main><AnonymousCall message="Titta under bordet i bageriet." /></main>
+  : <App />)
