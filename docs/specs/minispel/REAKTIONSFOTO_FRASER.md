@@ -5,6 +5,8 @@
 
 - **Alla ska väntas reagera likadant** (beslut 2026-12-23). En fras som man kan tycka olika om får inte vara med. Då tävlar man om vem som gör den bästa minen.
 - **Frasen ska vara så rolig att man börjar skratta bara man hör den** (beslut 2026-12-23). Den får gärna vara konstig. Reaktionen ska inte bara vara glädje: även det förskräckliga ska vara roligt formulerat.
+- Man ska skratta åt frasen samtidigt som man gör grimasen. Reaktionerna är godkända av ägaren (2026-12-23): glad, rädd, äcklad, förvånad, ledsen, arg, sur, generad, misstänksam och att hålla sig för skratt. Trött, kallt och ont är tillägg.
+- Fraserna avslöjar inget om tomten för barn som tror på honom.
 - Rubriken är den väntade reaktionen. Den är till för oss och visas inte i spelet.
 - Fraserna är barnvänliga och går att visa med bara ansiktet. De slumpas så att de tre fraserna i ett spel har olika reaktioner.
 - TV:n visar och läser upp frasen.
@@ -34,7 +36,7 @@
 
 13. Katten reser sig på bakbenen, rättar till slipsen och säger: ”Vi måste prata.”
 14. Du öppnar kylskåpet, och där sitter en pingvin och äter din matlåda.
-15. Tomten tar av sig skägget, och det är din mormor!
+15. Mormor lyfter hela granen med en hand och frågar var du vill ha den.
 16. Du nyser, och ut flyger en domherre.
 
 ## Ledsen
@@ -71,3 +73,15 @@
 ## Hålla sig för skratt
 
 30. Det är knäpptyst i kyrkan. Då pruttar prästen.
+
+## Generad
+
+31. Du vinkar glatt till någon. Det var en skyltdocka. Alla såg det.
+32. Du har sjungit högt i duschen i en timme. Hela tomteverkstaden applåderar utanför dörren.
+33. Du har gått runt hela dagen med kalsongerna utanpå byxorna.
+
+## Misstänksam
+
+34. Renen säger att den inte vet vart alla morötter tog vägen. Den rapar orange.
+35. Nissen bjuder på en bulle, fnissar och backar långsamt ut ur rummet.
+36. Paketet har ditt namn på sig. Det morrar.
