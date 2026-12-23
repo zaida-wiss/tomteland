@@ -1,5 +1,13 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
 import { skipIntro, violations } from './helpers.js'
+import { jump } from './hopp.js'
+import { skipJoinSteps } from './intro.js'
+
+// Kameratestet (#395) behöver falska medieenheter. Samma flaggor som photocamera.spec.ts.
+test.use({ launchOptions: {
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+} })
 
 async function room(browser: Browser, tv: Page) {
   await tv.goto('/')
@@ -43,7 +51,11 @@ test('TV och mobil följer tillgänglighetsreglerna i startsidan, namnvyn, Would
   await home.goto('/')
   expect(await violations(home), 'mobil startsida').toEqual([])
   const phones = await room(browser, tv)
+  expect(await violations(phones[0]), 'mobil foto').toEqual([])
+  await phones[0].getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await expect(phones[0].getByRole('dialog', { name: 'Ditt namn' })).toBeVisible()
   expect(await violations(phones[0]), 'mobil namn').toEqual([])
+  await phones[0].getByRole('dialog', { name: 'Ditt namn' }).getByRole('button', { name: 'Hoppa över' }).click()
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   tv.once('dialog', dialog => void dialog.accept())
@@ -58,4 +70,35 @@ test('TV och mobil följer tillgänglighetsreglerna i startsidan, namnvyn, Would
   expect(await violations(phones[0]), 'mobil spelbok').toEqual([])
   for (const phone of phones) await phone.close()
   await home.close()
+})
+
+// #395: foto-vyn på mobil. Egen bild, redigeraren och kameran.
+test('mobil foto, redigerare och kamera följer tillgänglighetsreglerna', async ({ browser, page: tv }) => {
+  const phones = await room(browser, tv)
+  const phone = phones[0]
+  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toBeVisible()
+  expect(await violations(phone), 'mobil foto').toEqual([])
+  await phone.getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await phone.getByRole('dialog', { name: 'Ditt namn' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await phone.getByRole('button', { name: /Egen bild/ }).click()
+  expect(await violations(phone), 'mobil bildredigerare').toEqual([])
+  await phone.getByRole('button', { name: 'Ta foto' }).click()
+  await expect(phone.locator('video')).toBeVisible()
+  expect(await violations(phone), 'mobil kamera').toEqual([])
+  for (const p of phones) await p.close()
+})
+
+// #395: tidig gissning i runda 7, på TV och mobil.
+test('TV och mobil följer tillgänglighetsreglerna i tidig gissning (runda 7)', async ({ browser, page: tv }) => {
+  test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+  const phones = await room(browser, tv)
+  for (const phone of phones) await skipJoinSteps(phone)
+  await jump(tv, 'guess')
+  await expect(tv.getByTestId('phase')).toHaveText('Runda 7')
+  expect(await violations(tv), 'TV tidig gissning').toEqual([])
+  const phone = phones[0]
+  await phone.getByRole('button', { name: 'Gissa vem som gjorde det' }).click()
+  await expect(phone.getByLabel('Skyldig', { exact: true })).toBeVisible()
+  expect(await violations(phone), 'mobil tidig gissning').toEqual([])
+  for (const p of phones) await p.close()
 })
