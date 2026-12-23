@@ -22,6 +22,12 @@ it('går till julcharadens start, pågående spel och resultat', () => {
   expect(jump('charades-result').minigame).toMatchObject({ finished: true })
 })
 
+it('går till Gissa tiden, där nedräkningen har börjat', () => {
+  const game = jump('timing')
+  expect(game.phase).toBe('round-2')
+  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, stopped: [] })
+})
+
 it('går till gissningen med pengar nog att gissa', () => {
   const game = jump('guess')
   expect(game.phase).toBe('round-7')

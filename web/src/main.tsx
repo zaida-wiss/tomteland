@@ -2,6 +2,7 @@ import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
+import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { Narrator, NarrationCaption, NarrationStrip } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -11,6 +12,7 @@ import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
+import { Fordelar } from './Fordelar'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
@@ -109,7 +111,8 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
       </>
     )
   }
-  const playing = game.minigame && !game.minigame.finished
+  const timing = !!game.timing && game.timing.stage !== 'done'
+  const playing = timing || (game.minigame && !game.minigame.finished)
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
@@ -147,6 +150,9 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && <Wait wait={game.wait} />}
+          {game.timing && (tv
+            ? <GissaTidenTv timing={game.timing} names={game.names} />
+            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
@@ -176,7 +182,7 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
-          {!game.paused && !game.wyr && (
+          {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -312,6 +318,8 @@ function App() {
         (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
       )) navigator.vibrate?.(120)
       previous = view
+      // Spelet är slut när vinnaren är utsedd. Då behövs den egna bilden inte längre (#572).
+      if (!tv && view.winner) changePhoto(null)
       setGame(view)
     })
     socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
@@ -428,6 +436,7 @@ function App() {
           </>
         )}
       </section>
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
       <div className="invite">

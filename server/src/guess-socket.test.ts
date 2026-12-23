@@ -39,6 +39,8 @@ function once(socket: Socket, event: string) {
   return new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
 }
 
+// Väntar på själva svaret i stället för en fast tid, så att en långsam maskin inte fäller testet.
+const answered = { timeout: 4000 }
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 // Ett rum med TV och tre mobiler, sparat mitt i minispel 7 med 50 tomtepengar var.
@@ -142,15 +144,13 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
   const right = { seat: players.indexOf(solution.culprit) + 1, item: solution.item, place: solution.place, motive: solution.motive }
   phones[0].emit('seal', [right])
   phones[0].emit('seal', [right])
-  await pause(300)
-  expect(seen[0].games.at(-1)?.final).toMatchObject({ closed: false, sealed: [1], waiting: [2, 3] })
+  await expect.poll(() => seen[0].games.at(-1)?.final, answered).toMatchObject({ closed: false, sealed: [1], waiting: [2, 3] })
   expect(seen[0].games.at(-1)?.final?.clock?.stage).toBe('thinking')
   phones[1].emit('seal', [])
   phones[2].emit('seal', [{ ...right, item: 'fel' }])
-  await pause(300)
   for (const { games, rejections } of seen) {
+    await expect.poll(() => games.at(-1)?.final, answered).toMatchObject({ closed: true, waiting: [] })
     expect(rejections).toEqual([])
-    expect(games.at(-1)?.final).toMatchObject({ closed: true, waiting: [] })
     expect(games.at(-1)?.winner).toBeUndefined()
   }
 })

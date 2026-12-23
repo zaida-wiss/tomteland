@@ -10,7 +10,7 @@ Inga om reglerna.
 
 ## Beslut
 - Reaktionsfoto är ett av de tio minispelen (2026-12-23).
-- Bilderna försvinner direkt när minitävlingen är över (2026-12-23). Tolkning: de sparas aldrig på disk, i databasen eller i loggar, och finns bara i minnet medan spelet pågår.
+- Bilderna tas bort så fort de inte längre behövs (2026-12-23). Tolkning: bilder som inte valts tas bort direkt, och de valda när frasens röstning är klar. Avbryts minispelet tas alla bort. De sparas aldrig på disk, i databasen eller i loggar, och finns bara i minnet medan spelet pågår.
 - Alla tävlar samtidigt och var för sig. TV:n visar en rolig fras och räknar ner, och var och en tar bilder på sig själv med sin egen mobil (2026-12-23).
 - Man spelar tre fraser. Varje fras är ett varv med bilder, visning, collage och röstning (2026-12-23).
 - Fraserna ska väcka samma väntade reaktion hos alla, så att man inte kan tycka olika om dem. De ska vara så roliga att man skrattar bara man hör dem (2026-12-23). Se [fraserna](REAKTIONSFOTO_FRASER.md).

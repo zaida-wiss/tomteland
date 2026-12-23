@@ -28,6 +28,9 @@ Rutnätet skrollar nedåt när alla inte ryms. Varje ruta visar bara ansikte och
 ## 2026-12-23 – Prickar i stället för ”Runda 3 av 10” (ägaren, grillsession #464)
 TV:n visar en liten prick per plats, där den aktuella är större, fylld och lyser. Det ska vara väldigt diskret och ta minimal yta, men ge en hint om hur långt man har kommit. Övriga texter, som ”Väntar på spelare”, är kvar. En liten stjärna efter prickarna står för finalen. Prickarna ligger uppe till vänster på TV:n, under anslutningsskylten. När spelet startar flyttar skylten dit från lobbyn och blir liten: QR-kod, rumskod och länk. Numret på rundan eller rummet försvinner därifrån. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-23 – Bilder tas bort så fort de inte längre behövs (ägaren)
+Alla bilder tas bort redan under spelets gång, så fort spelet inte behöver dem. Profilbilder och annat som behövs genom hela spelet tas bort när spelet är slut: i finalen, eller när någon trycker på Avsluta på TV:n. Tolkning: i finalen betyder när en vinnare är utsedd, eftersom spelet fortsätter om ingen löser mysteriet. I Reaktionsfoto tas bilder som inte valts bort direkt, och de valda när frasens röstning är klar. Det ersätter att de finns kvar tills hela minispelet är slut (2026-12-23, #455). Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild) och [#572](https://github.com/zaida-wiss/tomteland/issues/572).
+
 ## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
 Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
 
