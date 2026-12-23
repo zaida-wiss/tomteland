@@ -44,7 +44,7 @@ const answered = { timeout: 4000 }
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 // Ett rum med TV och tre mobiler, sparat mitt i minispel 7 med 50 tomtepengar var.
-async function roundSeven(phase: Game['phase'] = 'round-7') {
+async function roundSeven(phase: Game['phase'] = 'round-7', extra: (players: string[]) => Partial<Game> = () => ({})) {
   await start()
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID(), randomUUID()]
@@ -62,7 +62,7 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
   }
   // Finalen i betänketid (#367), med en klocka i verklig tid så att tickarna inte flyttar fasen under testet.
   const thinking = phase === 'final' ? { finalClock: { stage: 'thinking' as const, deadline: Date.now() + 600000 } } : {}
-  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])), ...thinking }
+  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])), ...thinking, ...extra(players) }
   await store.save({ ...session, game, version: session.version + 1 })
   store.close()
   await start()
@@ -166,4 +166,26 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
   expect(phone.rejections.length).toBeGreaterThanOrEqual(4)
   expect(screen.rejections).toHaveLength(1)
   expect(phone.games.at(-1)?.final?.sealed ?? []).toEqual([])
+})
+
+// #632: en köpt fördel används från mobilen i förberedelsen före minispelet, och försvinner ur spelarens panel.
+it('en köpt fördel används från mobilen och försvinner, och TV:n får aldrig se den', async () => {
+  const advantage = { id: 'f1', kind: 'peek' as const, price: 40 }
+  const { tv, phones, players } = await roundSeven('round-7', ([first]) => ({
+    wait: { after: false, deadline: Date.now() + 600000 }, advantages: { [first]: [advantage] }
+  }))
+  const phone = collect(phones[0])
+  const screen = collect(tv)
+  await pause(300)
+  expect(phone.games.at(-1)?.advantages).toEqual([advantage])
+  phones[0].emit('use', 'finns-inte')
+  phones[0].emit('use', 42)
+  phones[0].emit('use', 'f1')
+  phones[0].emit('use', 'f1')
+  await pause(300)
+  // Felaktig indata avvisas. En fördel som inte längre finns är ett dubbeltryck och kastar ingen ur spelet.
+  expect(phone.rejections).toHaveLength(1)
+  expect(phone.games.at(-1)?.advantages).toEqual([])
+  expect(screen.games.every(g => !('advantages' in g))).toBe(true)
+  expect(players).toHaveLength(3)
 })
