@@ -1,16 +1,21 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import type { Advantage } from '@tomteland/shared'
+import type { Advantage, GameView } from '@tomteland/shared'
 import { Icon } from './Icon'
 import './fordelar.css'
 
 const NAMES: Record<Advantage['kind'], string> = {
   reveal: 'Avslöja uppdrag', peek: 'Tjuvkika', pass: 'Friköp', hacker: 'Hacker', point: 'Peka ut'
 }
+/** Fördelar används bara i förberedelsen före ett minispel, och aldrig medan spelet är pausat (#632). */
+export function usable(game: GameView) {
+  return !game.paused && (!!game.preparation || (!!game.wait && !game.wait.after))
+}
+
 /** Så långt behöver man dra för att lådan ska öppnas eller stängas. */
 const SWIPE = 24
 
 // Spelarens egna fördelar i en låda längst ner (#449). Fliken syns alltid, och lådan blir längre ju fler man har.
-export function Fordelar({ advantages = [] }: { advantages?: Advantage[] }) {
+export function Fordelar({ advantages = [], usable: allowed = false, use }: { advantages?: Advantage[], usable?: boolean, use: (id: string) => void }) {
   const [open, setOpen] = useState(false)
   // Höjden medan fingret drar. Annars styr innehållet.
   const [pulled, setPulled] = useState<number>()
@@ -53,7 +58,10 @@ export function Fordelar({ advantages = [] }: { advantages?: Advantage[] }) {
       <div ref={drawer} id="fordelar" className="fordelar-lada" role="region" aria-label="Dina fördelar"
         data-open={open || pulled !== undefined} style={{ height: pulled }}>
         {advantages.length > 0
-          ? <ul>{advantages.map(({ id, kind }) => <li key={id}><Icon name={kind} />{NAMES[kind]}</li>)}</ul>
+          ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
+            <Icon name={kind} />{NAMES[kind]}
+            <button type="button" disabled={!allowed} onClick={() => use(id)}><Icon name="use" />Använd</button>
+          </li>)}</ul>
           : <p className="fordelar-tom">Inga fördelar</p>}
       </div>
     </div>

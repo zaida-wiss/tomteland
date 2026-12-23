@@ -151,6 +151,8 @@ export interface ClientEvents {
   wyrnext: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
+  /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
+  use: (advantage: string) => void
   done: () => void
   next: () => void
   pause: () => void
