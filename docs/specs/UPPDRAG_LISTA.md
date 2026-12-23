@@ -35,8 +35,6 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 28. Säg ”det luktar gröt” och få någon att lukta efter.
 29. Prata om dig själv som ”nissen” i tre meningar.
 30. Få två spelare att säga samma ord direkt efter varandra.
-
-## Förslag, väntar på ägaren
 31. Låtsas att din mobil är en pepparkaka som du nästan äter upp.
 32. Få någon att göra tummen upp till dig två gånger.
 33. Säg hej till en osynlig nisse bredvid dig.
@@ -47,3 +45,15 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 38. Berätta en hemlighet som är helt ofarlig, till exempel att du gillar strumpor.
 39. Bocka djupt varje gång någon säger ditt namn, minst två gånger.
 40. Få två spelare att titta åt samma håll samtidigt.
+
+## Förslag, väntar på ägaren
+41. Få någon att nysa på låtsas.
+42. Tacka någon för något som hen inte har gjort.
+43. Beskriv det du ser framför dig som en sportkommentator.
+44. Få någon att sjunga minst tre ord ur en julsång.
+45. Titta misstänksamt på samma person tills hen frågar varför.
+46. Fråga två spelare om de har sett din ren.
+47. Få någon att säga ett ord på ett annat språk.
+48. Lägg örat mot bordet eller stolen och säg att du hör klockor.
+49. Få någon att gissa vad du åt till frukost.
+50. Säg ”precis som tomten brukar säga” två gånger.
