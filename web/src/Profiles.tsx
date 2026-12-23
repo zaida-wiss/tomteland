@@ -222,8 +222,8 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
           )}
           <span className="mini-line">
             {elf.playerName
-              ? <span className={'mini-name' + (elf.playerName.length > 11 ? ' lang' : '')}>{elf.playerName}</span>
-              : <span className={'mini-name nisse-name' + (elf.name.length > 11 ? ' lang' : '')}>{elf.name}</span>}
+              ? <span className={'mini-name' + (elf.playerName.length > 9 ? ' lang' : '')}>{elf.playerName}</span>
+              : <span className={'mini-name nisse-name lang'}>{elf.name}</span>}
           </span>
           {elf.playerName && !many && <span className="mini-nisse nisse-name">{elf.name}</span>}
           {!many && <Coins amount={elf.coins} />}
