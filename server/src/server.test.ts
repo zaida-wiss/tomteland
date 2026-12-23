@@ -82,7 +82,7 @@ it('avvisar okända, fulla och avslutade rum', async () => {
   const invalid = next(outsider, 'rejected')
   outsider.emit('join', {})
   await invalid
-  const mobiles = Array.from({ length: 4 }, client)
+  const mobiles = Array.from({ length: 30 }, client)
   for (const mobile of mobiles) {
     const joined = next(mobile, 'private')
     mobile.emit('join', room)

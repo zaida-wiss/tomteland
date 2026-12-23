@@ -11,18 +11,23 @@ type Props = {
   profiles: Profiles
   names?: string[]
   send: (guesses: Answer[]) => void
+  /** Öppen diskussion före betänketiden (#367): ingen gissning än. */
+  discussion?: boolean
 }
 
 const answer = (val: Val): Answer => ({ seat: val.culprit!, item: val.item!, place: val.place!, motive: val.motive! })
 
 // Finalen på mobilen: upp till de försök som är kvar, förseglade på en gång efter en bekräftelse.
-export function Slutgissning({ me, profiles, names, send }: Props) {
+export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
   const [open, setOpen] = useState(false)
   const [first, setFirst] = useState<Answer>()
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState<Answer[]>()
   if (me.sealed) return <p className="forseglad" role="status"><span aria-hidden="true">✓</span> Förseglad</p>
-  if (!me.options) return me.attemptsLeft === 0 ? <p className="forseglad" role="status">Inga försök kvar</p> : null
+  if (!me.options) {
+    if (me.attemptsLeft === 0) return <p className="forseglad" role="status">Inga försök kvar</p>
+    return discussion ? <p role="status">Slutgissningen öppnas när betänketiden börjar.</p> : null
+  }
   if (confirming) return (
     <div className="gissning"><div className="gissning-val" role="group" aria-label="Bekräfta slutgissningen">
       <p>{confirming.length === 0 ? 'Vill du avstå från att gissa?'
@@ -47,6 +52,20 @@ export function Slutgissning({ me, profiles, names, send }: Props) {
         <button className="gissning-knapp" onClick={() => setConfirming(first ? [first] : [])}>{first ? 'Bara den första' : 'Avstå'}</button>
       </div>
     </GissningsVal>}
+    </div>
+  )
+}
+
+// Finalens klocka på TV:n (#367). Diskussionen har en fråga; betänketiden visar bara nedräkningen.
+export function FinalClock({ clock }: { clock: NonNullable<Final['clock']> }) {
+  const total = Math.ceil(clock.remaining / 1000)
+  const time = Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
+  return (
+    <div className="final-clock">
+      {clock.stage === 'discussion'
+        ? <p>Diskussion. Vill ni fråga varandra någonting innan vi bestämmer oss?</p>
+        : <p>Betänketid</p>}
+      <span role="timer">⌛ {time} kvar</span>
     </div>
   )
 }

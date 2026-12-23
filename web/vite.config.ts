@@ -18,8 +18,10 @@ export default defineConfig({
     }
   }],
   server: {
+    // Lyssnar på alla adresser, så att både localhost och 127.0.0.1 når utvecklingsvyn (#448).
+    host: true,
     proxy: {
-      '/socket.io': { target: 'http://127.0.0.1:3000', ws: true }
+      '/socket.io': { target: `http://127.0.0.1:${process.env.TEST_API_PORT ?? 3000}`, ws: true }
     }
   }
 })

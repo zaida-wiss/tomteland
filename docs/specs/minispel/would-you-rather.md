@@ -46,7 +46,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
-- Taket "upp till 30" spelare (dagens kod tillåter 2–4; TV-panelen är inte provad över 4).
+- Taket "upp till 30" spelare (koden tillåter 2–30 sedan #234; TV-panelen är inte provad över 4 än, se #435).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Ärenden och återstående förslag

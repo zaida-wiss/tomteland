@@ -50,5 +50,12 @@ it('TV:n får introtexten att skriva ut medan alven pratar, och den är kort', (
   const tv = view(game)
   expect(tv.narrationText).toBe(narrationManuscript()['berattare-intro'])
   expect(tv.narrationText!.length).toBeLessThan(140)
-  expect(view(game, 'a')).not.toHaveProperty('narrationText')
+})
+
+// #346: texten visas tyst i mobilen, medan ljudet (narration) stannar på TV:n.
+it('mobilerna får samma berättartext tyst, utan ljudklippet', () => {
+  const game = started()
+  const phone = view(game, 'a')
+  expect(phone.narrationText).toBe(narrationManuscript()['berattare-intro'])
+  expect(phone).not.toHaveProperty('narration')
 })

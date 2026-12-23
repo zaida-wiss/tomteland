@@ -6,6 +6,7 @@
 Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till final.
 
 - **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm) (beslut 2026-12-22).
+- **Berättarens text (beslut 2026-12-22, #346).** Varje gång berättaren talar visas samma text tyst i mobilen som på TV:n. Ljudet spelas bara på TV:n. Visningen är en smal rad med början av texten. Ett tryck visar hela texten, så att mobilvyn ryms utan skroll. Allt som berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning.
 - **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
 - **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
@@ -21,6 +22,8 @@ På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till näst
 Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22).
 
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
+
+**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
 
 Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 

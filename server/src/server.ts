@@ -1,3 +1,4 @@
+import { MAX_PLAYERS } from './limits.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, withoutPlayerNames, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
@@ -38,8 +39,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
   function allowed(origin: string | undefined) {
     if (!origin || origin === frontend) return true
+    const webPorts = ['4173', '5173', process.env.TEST_WEB_PORT].filter(Boolean)
     return !process.env.RENDER && process.env.NODE_ENV !== 'production' &&
-      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(4173|5173)$/.test(origin)
+      /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):(\d+)$/.test(origin) &&
+      webPorts.includes(origin.slice(origin.lastIndexOf(':') + 1))
   }
   const io = new Server<ClientEvents, ServerEvents>(http, {
     cors: { origin: (origin, done) => done(null, allowed(origin)) },
@@ -192,7 +195,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const active = target ?? restoreRoom(session)
       if (!secret) {
         const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= 4) return false
+        if (!target?.tv || started || Object.keys(session.members).length >= MAX_PLAYERS) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         updated.profiles = assignProfiles(updated)

@@ -374,3 +374,22 @@ it('låser byns profiler vid spelstart utan att publicera privata egenskaper', a
   await once(connect(token).emit('join', id), 'roster')
   expect(await saved()).toEqual(first)
 })
+
+it('tar emot 30 spelare och avvisar den 31:a (2–30 spelare, beslut 2026-12-20)', async () => {
+  await start()
+  const tv = connect(randomUUID())
+  const ready = once(tv, 'roster')
+  const [id] = await once(tv.emit('create'), 'room')
+  await ready
+  for (let count = 1; count <= 30; count++) {
+    const player = connect(randomUUID())
+    await Promise.all([once(tv, 'roster'), once(player.emit('join', id), 'roster')])
+  }
+  const extra = connect(randomUUID())
+  extra.emit('join', id)
+  const update = await Promise.race([
+    once(tv, 'roster').then(() => 'roster'),
+    new Promise(resolve => setTimeout(() => resolve('ingen'), 300)),
+  ])
+  expect(update).toBe('ingen')
+})

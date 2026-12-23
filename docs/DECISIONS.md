@@ -45,6 +45,33 @@ När en ny spec för ett minispel kommer in ska det få en knapp i utvecklingsvy
 ## 2026-12-23 – Varje steg inom en plats får en egen knapp i utvecklingsvyn (godkänt av ägaren, ärende #423)
 Inom varje plats får avslöjandena, auktionen och detektivläget varsin knapp, så att de kan granskas var för sig. Ersätter att bara platsen har en knapp. Hur `devJump` ska kunna stanna mitt i en plats är inte beslutat.
 
+## 2026-12-23 – PR-kö per målgren, alltid något klart i väntan (godkänt av ägaren, muntligt)
+Bara en öppen PR per målgren åt gången. Olika målgrenar (till exempel `stage` och `dev`) får ha varsin öppen PR samtidigt. Det ska alltid finnas något färdigt som väntar på PR. Ersätter regeln "bara en PR mot stage åt gången" från 2026-12-23 (#430). Se [leveransreglerna](../AGENTS.md#leverera).
+
+## 2026-12-23 – Kanter visar fokus och uppmärksamhet, aldrig ensamma (godkänt av ägaren, muntligt)
+Det som ska få fokus nu får en tunn röd kant. Det som behöver uppmärksamhet efteråt får en svag gul kant eller text. Inga stora röda knappar. Kanten kombineras alltid med symbol eller text, eftersom färg aldrig är ensam signal. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet).
+
+## 2026-12-23 – Fast marginal och alltid samma symboler, mobil och TV (muntligt av ägaren, ärende #441)
+En marginal finns på mobil och TV och är densamma genom hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolen för misstankar (förstoringsglas) och symbolen för förseglad gissning (ett brev som skickas in) finns alltid i den marginalen, på samma plats. Symbolerna är lätta, med konturer, i samma stil som övriga knappar i marginalen. Färgen är mjukt gul, för att de behöver extra uppmärksamhet, och inte samma färg som paus och börja om. Löser riktningen för [#429](https://github.com/zaida-wiss/tomteland/issues/429). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler).
+
+## 2026-12-23 – Detektivboken visar upp till 30 spelare i ett kompakt rutnät (godkänt av ägaren, ärende #438)
+Med upp till 30 spelare visas alla i detektivbokens misstänkt-kolumn, i kategorierna och i relationskartan. Varje spelare är bara sin symbol i rutnätet, och rutnätet scrollar. Kolumnrubrikerna står fast, så att man alltid ser vilken kategori man är i. Ett beprövat sätt. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivboken-upp-till-30-spelare-beslut-2026-12-23).
+
+## 2026-12-23 – Spelarlistan är en fast container med krympande spelarkort (muntligt av ägaren, ärende #429)
+Test och verklighet ska bygga på samma sak. Spelarlistan är en container med fast bredd, och spelarkorten är flexbara objekt som krymper efter antalet spelare. Vid många spelare får listan gå till två rader, och den stora panelen ovanför får läggas ner för att få två eller tre rader med spelarkort. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
+
+## 2026-12-23 – Fritt samtal före slutgissningen, även under betänketiden (godkänt av ägaren, ärende #368)
+Spelare får prata, diskutera och byta information med varandra innan de skickat sin slutgissning, också under betänketiden. Löser den öppna frågan om samtal under betänketiden i finalen. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#2026-12-20--förtydligad-mysteriedesign-och-final).
+
+## 2026-12-23 – PR mot stage: senaste stage dras in, en i taget i kö (godkänt av ägaren, ärende #430)
+Innan en PR mot `stage` dras senaste `origin/stage` in i grenen. Bara en PR mot `stage` åt gången; övriga bildar en kö och körs en i taget. Se [leveransreglerna](../AGENTS.md#leverera).
+
+## 2026-12-22 – Berättarens text på TV:n och tyst i mobilen (godkänt av ägaren, ärende #346)
+Berättarens text står nere på TV:n varje gång berättaren talar, och visas samtidigt i mobilerna utan ljud. Allt berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ljudklippet spelas bara på TV:n. Ersätter att mobilerna inte fick berättarens text. Se [mobilspecen](specs/MOBIL_SPEC.md#mobilens-signaler-och-hemligheter).
+
+## 2026-12-23 – Rapporter om ärenden säger vad de gör för projektet (godkänt av ägaren, ärende #419)
+När ärenden listas eller rapporteras följs varje ärende av en kort mening om vad det gör för projektet. Se [ärendehanteringen](agents/issue-tracker.md#rapportera-ärenden).
+
 ## 2026-12-23 – Prompter till Lovable finns i vårt repo, Lovable-repot ändras inte (godkänt av ägaren)
 Ägaren vill kunna uppdatera prompterna till Lovable här i repot, så att ägaren sedan klistrar in dem i Lovable. Kod och kodbas i Lovable-repot ändras inte. Ersätter inte beslutet 2026-12-22 om att Lovable-repot ändras aldrig (ärende #372). Prompten ligger i `docs/lovable/PROMPT.md`. Det finns en enda källa för beslut: den här filen. Ingen kopia av besluten görs i mappen. Ändringar från dagen läggs in här och i prompten.
 
@@ -243,7 +270,6 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 
 | Beslut | Implementerat |
 |---|---|
-| 2–30 deltagare | [Spelmotorn](../server/src/engine.ts) tillåter 2–4. |
 | Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
 

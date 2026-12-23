@@ -74,7 +74,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Uppe till vänster | Rundmärke | ”Runda 3 av 10” (liten skylt) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
-| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 anslutningsprick före namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |
+| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Spelarlistan är en container med fast bredd; spelarkorten krymper efter antalet spelare och kan gå till två rader. Vid många spelare får den stora panelen läggas ner för att ge två eller tre rader spelarkort (beslut 2026-12-23, #429). Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 anslutningsprick före namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
@@ -90,6 +90,14 @@ Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp län
 
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20)
 När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen så tom som möjligt: inga knappar och inget att trycka på, bara en löpande transkription av det TV:n säger. TV:n visar samma text nere på skärmen. Den som gått ifrån ska inte ha missat något när den kommer tillbaka (beslut 2026-12-22). Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte annat än som transkription. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
+
+## Fast marginal och alltid samma symboler (beslut 2026-12-23, #441)
+Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. I marginalen finns alltid förstoringsglaset (misstankar) och brevsymbolen (förseglad gissning), på samma plats. De är lätta symboler med konturer, i samma stil som övriga knappar i marginalen, och mjukt gula för att de behöver extra uppmärksamhet. Inte samma färg som ▶ ⏸ ↻ ⏹. Ingen layout är gjord än.
+
+## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
+- Fokus nu: tunn röd kant. Inga stora röda knappar eller block som tar fokus hela tiden.
+- Uppmärksamhet efteråt: svag gul kant eller text.
+- Kanten kombineras alltid med symbol eller text. Färg är aldrig ensam signal.
 
 ## Tom skärm (beslut 2026-12-22, ägaren)
 Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksamheten.
