@@ -9,11 +9,13 @@ Spelarna blåser upp en ballong i en mugg för att flytta ett antal muggar från
 1. Hur långt muggarna ska flyttas.
 2. Lagindelning, körsätt och tidsgräns (Spelarantal, [SPELARANTAL_SPEC](../SPELARANTAL_SPEC.md)).
 3. Hur ser belöningen ut (se [minispelsreglerna](README.md))?
-4. Säkerhet: hur hanteras ballonger och muggar i spelrummet (barn, munstycken)?
+4. Säkerhet: bekräfta påminnelsen på TV:n.
 
 ## Beslut
 - Ballongtävlingen är ett av de tio minispelen (2026-12-23).
 - Alla flyttar 5 muggar var från ett ställe till ett annat, bara med ballongen. Snabbast vinner och trycker själv på Stopp, med samma tidtagning som i [Sorteringskampen](sorteringskampen.md) (2026-12-23).
+- Barnen är också med och blåser upp ballongen själva (2026-12-23).
+- Tolkning, inte bekräftad: alla har varsin ballong, och TV:n påminner före start om att barn under 8 år behöver ha en vuxen bredvid sig och att trasiga ballonger ska plockas bort direkt. Skälet är kvävningsrisken, som ballonger säljs med varning för i EU. Kontrollera ordalydelsen mot varningstexten på förpackningen före bygget.
 
 ## Grillhistorik
 Inga.
