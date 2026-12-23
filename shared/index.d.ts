@@ -24,7 +24,16 @@ export interface MinigameView {
   speech?: string[]
 }
 
+/** En köpt fördel. `price` är vad köparen betalade. */
+export interface Advantage {
+  id: string
+  kind: 'reveal' | 'peek' | 'pass' | 'hacker' | 'point'
+  price: number
+}
+
 export interface GameView {
+  /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
+  advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna visar den tyst (#346). */
