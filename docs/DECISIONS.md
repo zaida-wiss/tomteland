@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
+Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-23 – Mobilen: välj spelare i ett rutnät med tre i bredd (ägaren, grillsession #474)
 Rutnätet skrollar nedåt när alla inte ryms. Varje ruta visar bara ansikte och namn, och den valda får en ram och en bock. Se [mobilspecen](specs/MOBIL_SPEC.md).
 

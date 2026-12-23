@@ -50,6 +50,7 @@ Källor: [WCAG 2.2 – vad är nytt](https://w3.org/WAI/standards-guidelines/wca
 - **Ikoner, ramar och knappkanter:** minst 3:1 mot angränsande färg (1.4.11).
 - **Tryckytor:** minst 24×24 CSS-pixlar (WCAG 2.2, 2.5.8). Målet i spelet är mycket större: minst 48 px på mobil och stora ytor på TV.
 - **Färg ensam:** aldrig. Alltid symbol eller form.
+- **Svep mellan bilder:** där man väljer med en stor bild i taget sveper man åt sidan, på samma sätt överallt: nisse, föremål, plats och motiv i gissningen, och figur och namn för den egna nissen. Kanten av nästa bild sticker fram. Små pilar ‹ › finns för den som hellre trycker (ägaren 2026-12-23, [#565](https://github.com/zaida-wiss/tomteland/issues/565)).
 - **Kameran:** överallt där spelet använder kameran går det att zooma in och ut medan den är igång: nyp, eller tryck på de diskreta symbolerna − och + (ägaren 2026-12-23, [#560](https://github.com/zaida-wiss/tomteland/issues/560)).
 - **Symboler:** alla har tillgängligt namn (`aria-label`). Synlig text är kort.
 - **Rörelse:** respektera `prefers-reduced-motion`. Blinkande eller rörligt får inte vara enda signalen.
