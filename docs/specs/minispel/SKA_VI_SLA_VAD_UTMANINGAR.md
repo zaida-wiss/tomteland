@@ -38,7 +38,7 @@
 | 24 | Säg 8 brädspel eller kortspel | 30 s | Säg 4 leksaker | 30 s |
 | 25 | Säg 12 kläder | 30 s | Säg 5 kläder man har på vintern | 30 s |
 | 26 | Säg ”sex laxar i en laxask” fem gånger utan fel | 30 s | Säg ”tomten tappar tofflan” tre gånger utan fel | 30 s |
-| 27 | Säg 8 dansstilar | 30 s | Säg 4 saker man kan göra i snö | 30 s |
+| 27 | Säg 5 dansstilar | 30 s | Säg 4 saker man kan göra i snö | 30 s |
 | 28 | Säg 7 ord för att gå | 30 s | Härma 4 olika djurläten | 30 s |
 | 29 | Säg 10 maträtter från andra länder | 30 s | Säg 4 maträtter | 30 s |
 | 30 | Säg 5 huvudstäder som börjar på samma bokstav | 60 s | Säg namnen på 5 personer i rummet | 30 s |
