@@ -8,9 +8,10 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Är man för få för lag spelar man var för sig, enligt den gemensamma gränsen i [Spelarantal](../SPELARANTAL_SPEC.md): lag från 4 spelare, två mot två (bekräftat 2026-12-23).
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (beslut 2026-12-23).
 - Lagen ritar ett i taget. TV:n visar en enda stor teckning, och de andra lagen tittar på (beslut 2026-12-23).
+- Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 1 minut per teckning (beslut 2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
 1. Hur lagen delas in.
-2. Tidsgräns och antal omgångar.
+2. Antal omgångar.
 3. Hur bedöms gissningen, och vem får belöningen?
 4. Vad man ritar, och hur barn som inte läser får veta det.
