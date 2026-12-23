@@ -8,6 +8,11 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 - Gränsen för hur många som får samma information gäller även köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
 - Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp och Hacker). Peka ut finns kvar, se nedan ([beslut 2026-12-22](../DECISIONS.md)).
 
+## Så visas fördelarna (beslut 2026-12-23, #462)
+- Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
+- Fördelarna ligger i en liten panel som är infälld nere på mobilen. Det som syns är en liten flik med en pil upp, så att man ser att det går att dra ut den.
+- Man sveper upp fliken för att se fördelarna. Fliken går också att trycka på, eftersom allt som dras även ska gå att klicka (WCAG 2.2 AA, 2.5.7, krav 7).
+
 ## Fördelarna
 | Fördel | Pris | Källa |
 |---|---|---|
@@ -20,9 +25,10 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Hur visas fördelarna för den som äger dem, och syns de för andra spelare?
-2. Vilken visning gäller för vilken fördel? Peka ut ska hanteras som de andra (ägaren, 2026-12-23).
+1. Syns fliken även när man inte har någon fördel?
+2. Hur aktiverar man en fördel i panelen, och vad ser de andra då?
 3. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen.
