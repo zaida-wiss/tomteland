@@ -6,14 +6,15 @@ Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning 
 Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som hade bäst reaktion på bilden. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor (grilla en i taget)
-1. Lagindelning: spelas det i lag, eller var för sig? (Spelarantal, [SPELARANTAL_SPEC](../SPELARANTAL_SPEC.md))
-2. Körsätt: alla samtidigt, eller en i taget? Vid många spelare?
-3. Tidsgräns, och vad händer när en spelare inte reagerar?
-4. Hur röstas det fram, och vem får belöning?
+1. Hur många fraser spelar man?
+2. Hur röstar man, och vem får belöningen?
+3. Vad händer för den som inte vill vara med på bild eller vars kamera inte fungerar?
+4. Vilka fraser?
 
 ## Beslut
 - Reaktionsfoto är ett av de tio minispelen (2026-12-23).
 - Bilderna försvinner direkt när minitävlingen är över (2026-12-23). Tolkning: de sparas aldrig på disk, i databasen eller i loggar, och finns bara i minnet medan spelet pågår.
+- Alla tävlar samtidigt och var för sig. TV:n visar en rolig fras och räknar ner, och varje mobil tar en bild på sin egen spelare (2026-12-23).
 
 ## Grillhistorik
 Inga.
