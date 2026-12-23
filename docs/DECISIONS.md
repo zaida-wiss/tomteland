@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – PR-kö per målgren, alltid något klart i väntan (godkänt av ägaren, muntligt)
+Bara en öppen PR per målgren åt gången. Olika målgrenar (till exempel `stage` och `dev`) får ha varsin öppen PR samtidigt. Det ska alltid finnas något färdigt som väntar på PR. Ersätter regeln "bara en PR mot stage åt gången" från 2026-12-23 (#430). Se [leveransreglerna](../AGENTS.md#leverera).
+
 ## 2026-12-23 – Kanter visar fokus och uppmärksamhet, aldrig ensamma (godkänt av ägaren, muntligt)
 Det som ska få fokus nu får en tunn röd kant. Det som behöver uppmärksamhet efteråt får en svag gul kant eller text. Inga stora röda knappar. Kanten kombineras alltid med symbol eller text, eftersom färg aldrig är ensam signal. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet).
 
