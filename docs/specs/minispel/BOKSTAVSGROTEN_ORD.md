@@ -1,7 +1,7 @@
 [Bokstavsgröten](bokstavsgroten.md)
 
 # Ord och meningar
-Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). De 50 långa julorden för vuxna är godkända av ägaren (2026-12-23, #547). Meningarna och barnorden är förslag som inte är godkända än.
+Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). De 50 långa julorden och de 20 korta meningarna för vuxna är godkända av ägaren (2026-12-23, #547 och #548). Barnorden är förslag som inte är godkända än.
 
 - I en mening ligger orden på sin plats, och det är bokstäverna i varje ord som är blandade.
 - Bokstäverna får aldrig ligga rätt från början.
@@ -11,7 +11,7 @@
 
 pepparkakshus, julgransfot, tomteverkstad, luciatåg, adventsljusstake, julklappspapper, pepparkaksdeg, saffransbulle, lussekatter, julbordet, julstrumpa, snölykta, snöbollskrig, julgransplundring, renskötare, tomteluva, granbarr, julstjärna, änglaspel, julkalender, adventskalender, köttbullar, prinskorv, sillsallad, rödbetssallad, risgrynsgröt, mandelgåva, ischoklad, marsipangris, knäckformar, hyacinter, mistelband, julgranskula, glitterslinga, klappsäck, skorstenen, paketsnöre, lackstång, julafton, annandagen, juldagsmorgon, stjärngosse, luciakrona, skridskor, vinterkängor, snögubbe, istappar, norrsken, vinternatt, julkonsert
 
-## Vuxna: korta meningar (20)
+## Vuxna: korta meningar (20, godkända)
 
 - Tomten äter gröt
 - Renen har röd nos

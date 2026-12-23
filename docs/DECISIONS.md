@@ -16,8 +16,8 @@ Varje kategori är en lista, inte ett bräde: en liten bild och namnet, med miss
 De nedfällda ska försvinna ur fokus: vid grad 0 blir raden lite utgråad och hamnar längst ner i listan. Den fälls inte ihop, utan misstankegraden syns kvar och går snabbt att höja igen. Då blir fotot vanligt och raden flyttar upp. Tolkning: namnet går hela tiden att läsa. Byggs i #575 och #576.
 Alla föremål, platser och motiv finns i listorna från början. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
-## 2026-12-23 – De långa julorden i Bokstavsgröten är godkända (ägaren, ärende #547)
-De 50 orden för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Meningarna och barnorden är inte godkända än.
+## 2026-12-23 – De långa julorden och meningarna i Bokstavsgröten är godkända (ägaren, ärende #547 och #548)
+De 50 orden och 20 korta meningarna för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Barnorden är inte godkända än.
 
 ## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
 Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
