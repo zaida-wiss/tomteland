@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Fritt samtal före slutgissningen, även under betänketiden (godkänt av ägaren, ärende #368)
+Spelare får prata, diskutera och byta information med varandra innan de skickat sin slutgissning, också under betänketiden. Löser den öppna frågan om samtal under betänketiden i finalen. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#2026-12-20--förtydligad-mysteriedesign-och-final).
+
 ## 2026-12-23 – PR mot stage: senaste stage dras in, en i taget i kö (godkänt av ägaren, ärende #430)
 Innan en PR mot `stage` dras senaste `origin/stage` in i grenen. Bara en PR mot `stage` åt gången; övriga bildar en kö och körs en i taget. Se [leveransreglerna](../AGENTS.md#leverera).
 
