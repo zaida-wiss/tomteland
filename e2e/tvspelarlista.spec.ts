@@ -28,10 +28,18 @@ async function measureCards(context: BrowserContext, delayFont: boolean) {
   await settle(tv)
   const cards = tv.locator('.player-bar > li')
   await expect(cards).toHaveCount(8)
-  const boxes = await cards.evaluateAll(items => items.map(item => {
+  // Vänta tills korten har slutat röra sig, så att mätningen inte görs mitt i en övergång (#473).
+  const measure = () => cards.evaluateAll(items => items.map(item => {
     const r = item.getBoundingClientRect()
     return { x: r.x, y: r.y, right: r.right, bottom: r.bottom }
   }))
+  let boxes = await measure()
+  await expect.poll(async () => {
+    const next = await measure()
+    const same = JSON.stringify(next) === JSON.stringify(boxes)
+    boxes = next
+    return same
+  }, { timeout: 5000, intervals: [300] }).toBe(true)
   expect(new Set(boxes.map(box => Math.round(box.y))).size, 'alla spelarkort på en rad').toBe(1)
   const corners = [tv.getByRole('group', { name: 'Var i spelet' }), tv.getByRole('group', { name: 'TV:ns val' })]
   for (const corner of corners) {
