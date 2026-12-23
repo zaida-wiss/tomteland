@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Rapporter om ärenden säger vad de gör för projektet (godkänt av ägaren, ärende #419)
+När ärenden listas eller rapporteras följs varje ärende av en kort mening om vad det gör för projektet. Se [ärendehanteringen](agents/issue-tracker.md#rapportera-ärenden).
+
 ## 2026-12-23 – Prompter till Lovable finns i vårt repo, Lovable-repot ändras inte (godkänt av ägaren)
 Ägaren vill kunna uppdatera prompterna till Lovable här i repot, så att ägaren sedan klistrar in dem i Lovable. Kod och kodbas i Lovable-repot ändras inte. Ersätter inte beslutet 2026-12-22 om att Lovable-repot ändras aldrig (ärende #372). Prompten ligger i `docs/lovable/PROMPT.md`. Det finns en enda källa för beslut: den här filen. Ingen kopia av besluten görs i mappen. Ändringar från dagen läggs in här och i prompten.
 
