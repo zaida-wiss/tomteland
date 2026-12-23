@@ -94,6 +94,11 @@ När TV:n går igenom spelregler eller berättaren (älven) talar är mobilen s�
 ## Fast marginal och alltid samma symboler (beslut 2026-12-23, #441)
 Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. I marginalen finns alltid förstoringsglaset (misstankar) och brevsymbolen (förseglad gissning), på samma plats. De är lätta symboler med konturer, i samma stil som övriga knappar i marginalen, och mjukt gula för att de behöver extra uppmärksamhet. Inte samma färg som ▶ ⏸ ↻ ⏹. Ingen layout är gjord än.
 
+## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
+- Fokus nu: tunn röd kant. Inga stora röda knappar eller block som tar fokus hela tiden.
+- Uppmärksamhet efteråt: svag gul kant eller text.
+- Kanten kombineras alltid med symbol eller text. Färg är aldrig ensam signal.
+
 ## Tom skärm (beslut 2026-12-22, ägaren)
 Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksamheten.
 - Alla spelare förutsätts klara av att klicka och dra. Reglage och annat som stör fokus tar ingen plats.
