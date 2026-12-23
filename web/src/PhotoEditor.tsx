@@ -154,7 +154,7 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
     <div className={'photo-editor' + (first ? ' join-step' : '')} role="dialog" aria-label="Egen bild">
       {!source && !camera && (
         <div className="photo-choices">
-          <button onClick={startCamera}>📷 Ta foto</button>
+          <button className="nasta" onClick={startCamera}>📷 Ta foto</button>
           <label className="button">
             🖼 Välj bild
             <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
@@ -166,7 +166,7 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
           <p>Passa in huvudet i ovalen.</p>
           <video ref={video} className="photo-camera" autoPlay playsInline muted aria-label="Kameran" onLoadedData={() => setRolling(true)} />
           <div className="shoot-row">
-            <button disabled={!rolling} onClick={shoot}>📸 Ta bilden</button>
+            <button className="nasta" disabled={!rolling} onClick={shoot}>📸 Ta bilden</button>
             {first && <button className="skip" aria-label="Hoppa över" title="Hoppa över" onClick={cancel} />}
           </div>
         </>
@@ -194,7 +194,7 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
         <>
           <p>Dra och nyp. Vrid med två fingrar, eller Skift + rulla.</p>
           <div className="photo-choices">
-            <button onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
+            <button className="nasta" onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
             <button onClick={startCamera} aria-label="Ta nytt foto">📷</button>
             <label className="button">
               🖼 Byt bild

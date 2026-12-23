@@ -6,22 +6,23 @@
 .wyr-option, .wyr-choices button {
   display: grid; gap: .4rem; align-content: start; justify-items: center; text-align: center;
   min-height: 48px; padding: .9rem; border-radius: 1.2rem; color: #fff7db; font: inherit;
-  background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; box-shadow: none;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: var(--glas); border: 1px solid var(--glas-kant); box-shadow: none;
 }
+/* På TV:n går svaren inte att trycka på, så de behöver ingen egen ruta. */
+.wyr-tv .wyr-option { background: none; border: 0 }
 .wyr-symbol { font-size: 2.2rem; color: #ffd98a }
 .wyr-text { font-size: 1.15rem }
 .wyr-standing { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center }
 .wyr-standing-elf { display: grid; justify-items: center; width: 4.5rem; font-size: .9rem }
 .wyr-portrait { display: block; width: 3.5rem }
 .wyr-hits { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; font-size: 1.1rem }
-.wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 2rem; background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) }
+.wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem }
 .wyr-hits .wyr-portrait { width: 2.4rem }
 .wyr-calm { margin: 0; text-align: center; opacity: .8 }
-.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #000; color: #fff; font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
+.wyr-name { padding: .1rem .6rem; color: var(--glas-text); font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
 .wyr-name > span { display: block }
 .wyr-key { display: flex; gap: .5rem; justify-content: center }
-.wyr-key span { flex: 1; background: #000; border-radius: .7rem; padding: .4rem; font-weight: bold; text-align: center }
+.wyr-key span { flex: 1; padding: .4rem; font-weight: bold; text-align: center }
 .wyr [data-result="🔍"] { color: #a7e4ff }
 .wyr [data-result="🎯"] { color: #ffd36b }
 .wyr [data-result="🔍🎯"] { color: #adffbc }
@@ -30,13 +31,12 @@
 /* Mobilen ägnar hela vyn åt frågan. Vid textförstoring får innehållet växa. */
 #root:has(.wyr-mobile) { min-height: 100dvh; padding: 0 }
 main:has(.wyr-mobile) header, .panel:has(.wyr-mobile) .own, .game:has(.wyr-mobile) > h2 { display: none }
-section:has(.wyr-mobile) { padding: .5rem; border: none }
+section:has(.wyr-mobile) { padding: 0; border: none }
 .panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
 .wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
-.wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto auto auto 1fr auto }
-.wyr-mobile .wyr-count { line-height: 32px; font-size: .85rem; text-align: left; opacity: 1 }
-.wyr-mobile .wyr-question { font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
-.wyr-mobile h3 { margin: 0; font-size: 1rem }
+.wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto 1fr auto }
+.wyr-mobile .wyr-question { min-height: 48px; padding-inline: 48px; display: grid; place-content: center; font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
+.wyr-mobile h3 { margin: 0; font-size: clamp(.8rem, 2dvh, 1rem); line-height: 1.1; text-align: center }
 .wyr-board {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: .4rem;
 }
@@ -45,14 +45,9 @@ section:has(.wyr-mobile) { padding: .5rem; border: none }
   padding: 0; gap: 0; grid-template-rows: minmax(58px, 1fr) auto; align-items: center;
   font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.15; border-color: #fff7db99;
 }
-/* Texten ligger över nissen, så att den alltid går att läsa. Suddningen skulle stänga in den bakom nissen. */
-.wyr-choices button { backdrop-filter: none; -webkit-backdrop-filter: none }
-.wyr-choices button > :last-child { position: relative; z-index: 2; width: 100%; padding: .22rem; background: #0d203ecc; border-radius: 0 0 1.2rem 1.2rem }
-.wyr-slot { background: black; border-radius: 1rem }
-.wyr-choices .wyr-symbol {
-  width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.4rem;
-  background: #142c50; border-radius: 1.2rem 1.2rem 0 0;
-}
+/* Texten ligger över nissen, på eget glas, så att den alltid går att läsa. */
+.wyr-answer { grid-row: 2; display: flex; gap: .35rem; align-items: center; justify-content: center; position: relative; z-index: 2; width: 100%; padding: .22rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
+.wyr-choices .wyr-symbol { font-size: 1.1em; line-height: 1 }
 .wyr-choices button[aria-pressed="true"] { border-color: #ffd36b }
 /* Hela nissen, två tredjedelar av rutan (#380). Smal nog att rutans mitt går att klicka. */
 .wyr-piece {
@@ -62,14 +57,16 @@ section:has(.wyr-mobile) { padding: .5rem; border: none }
 }
 .wyr-piece:active { z-index: 3; transform: scale(1.06); cursor: grabbing }
 .wyr-piece[data-piece=buddy] { justify-self: end }
+/* På startplatsen står nissen mitt i den lediga rutan, under instruktionen. */
+.wyr-piece[data-start] { justify-self: center; align-self: end }
 .wyr-piece[aria-pressed=true] { outline: 3px solid #ffd36b; outline-offset: 1px }
-.wyr-piece .wyr-portrait { position: absolute; inset: 0 }
+.wyr-piece .wyr-portrait { position: absolute; inset: 0; width: auto }
 /* Höjden styr, så att även breda nissar blir lika stora. Det som sticker ut tar inga klick. */
 .wyr-piece svg { position: absolute; left: 50%; translate: -50%; display: block; width: auto; height: 100%; pointer-events: none }
 #root:has(.wyr-mobile) { overflow-x: clip }
 .wyr-mobile button:focus-visible { outline: 3px dashed #fff7db; outline-offset: 0 }
 .wyr-waiting { text-align: center; font-size: 1.2rem; color: #ffb347 }
-.wyr-main { min-height: 48px; padding: .35rem; font-size: 1.2rem; background: #ffd36b; border: none; color: #142c50; box-shadow: none }
+.wyr-main { min-height: 48px; padding: .35rem; font-size: 1.2rem }
 @media (prefers-reduced-motion: no-preference) { .wyr-standing-elf { animation: wyr-pop .35s ease-out } }
 @keyframes wyr-pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
 /* TV: hela bredden, fyra rutor i rad så att allt ryms på 1080p-ytan utan att skymma alven nere till vänster. */

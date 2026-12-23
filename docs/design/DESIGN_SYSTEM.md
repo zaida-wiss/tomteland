@@ -33,7 +33,7 @@ Paletten nedan används med fasta roller. Kontrast är uträknad (WCAG-relativ l
 
 | Roll | Färg | Används för | Mäts mot | Kontrast |
 |---|---|---|---|---|
-| Uppmärksamhet | guld `#FFD36B` (ljus) | Nedräkning, ”din tur”, vald vinnare, huvudknapp | natt `#142C50` | 9,8:1 |
+| Uppmärksamhet | guld `#FFD36B` (ljus) | Nedräkning, ”din tur”, vald vinnare | natt `#142C50` | 9,8:1 |
 | Brödtext på mörkt | varm vit `#FFF7DB` | Text på natt, trä och röd | natt / trä / röd | 13,0 / 10,0 / 8,5:1 |
 | Text på skylt | trä `#59351F` | Text på pergament | pergament `#F3DEB3` | 8,1:1 |
 | Rubrik på skylt | julröd `#8B1E20` | Rubriker på pergament | pergament | 6,9:1 |
@@ -77,19 +77,19 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
-| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, grön/röd cirkel för anslutning, 🪙-siffra för tomtepengar. Spelarlistan är en container med fast bredd; spelarkorten krymper efter antalet spelare och kan gå till två rader. Vid många spelare får den stora panelen läggas ner för att ge två eller tre rader spelarkort (beslut 2026-12-23, #429). Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 anslutningsprick före namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |
+| Uppe i mitten | Kompakt spelarlista (alltid synlig) | Porträtt, namn, 🪙-siffra för tomtepengar. Ramen runt porträttet är grön när spelaren är ansluten och röd, med kryss och grå bild, när anslutningen är tappad. Fler än åtta spelare: högst tio per rad, bara spelarens namn och inga tomtepengar, två rader till och med 20 och sedan tre; panelen tar högst en tredjedel av höjden (beslut 2026-12-23, #591). Spelarlistan är en container med fast bredd; spelarkorten krymper efter antalet spelare och kan gå till två rader. Vid många spelare får den stora panelen läggas ner för att ge två eller tre rader spelarkort (beslut 2026-12-23, #429). Den stora spelarpanelen med större porträtt visas bara i lobbyn och mellan minispel och döljs under pågående minispel (beslut 2026-12-20). Med upp till 30 spelare syns alla hela tiden som små porträtt i ett rutnät som växer med antalet (beslut 2026-12-20); placeringsnummer står i kanten av varje rad så att man förstår hur raderna går, och spelaren med mest tomtepengar står överst (poängställningen räknas i tomtepengar); varje spelare visar också om hen har gissat och hur många gissningar som är kvar (beslut 2026-12-20). Varje spelare är ett stående kort: rad 1 en större profilbild så att man ser vilken nisse det är, rad 2 namnet, rad 3 tomtepengar (mynt med siffra) och antal gissningar kvar som en symbol med siffran i mitten; har spelaren inga gissningar kvar är symbolen grånad (släckt). Saldot syns för alla; storlekar och siffror vid många spelare är inte avgjorda. |
 | Nere till vänster | Berättaren | Alven. Står fast hela spelet. Det hon säger står bredvid henne i nedre marginalen, i en liten ruta av frostat glas, och skrivs ut medan hon pratar (beslut 2026-12-23). |
 | Mitten | Innehåll | Berättelse, minispel, nedräkning, val |
 
 **Spelbrädet** (spelarlistan) är ett frostat glasband från kant till kant ovanpå himlen, minst en femtedel av höjden och likadant genom hela spelet. Bakgrunden har alltid skärmens bredd och står på nederkanten; är skärmen högre fyller brädet ovanför (beslut 2026-12-22, #378).
 
-Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
+Ram: frostat glas utan tjock ram. Snö och lyktor finns i bakgrundsbilderna, inte som ramdekor. Skyltar och paneler är frostat glas (inte pergament eller trä). Nissarna sitter i runda guldramar, utom i TV:ns spelarpanel där ramen visar anslutningen. (Beslut 2026-12-20, ersätter tecknat trä och pergamentskyltar.)
 
 ### Ramens placering (TV)
-Uppe till vänster: anslutningsskylten i miniatyr och prickarna under den. Uppe i mitten: spelarna (porträtt, namn, anslutningsprick, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. I lobbyn: QR-kod med rumsnummer och webbadress under, som en skylt framför berättaren, och spelarnissarna står på marken bredvid (beslut 2026-12-22). Nissenamnet under dem står på en rad (beslut 2026-12-22, #305). Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
+Uppe till vänster: anslutningsskylten i miniatyr och prickarna under den. Uppe i mitten: spelarna (porträtt med ram för anslutning, namn, mynt med siffra). Uppe till höger: TV:ns knappar (symboler med förklaring vid hovring). Nere till vänster: berättaren. I lobbyn: QR-kod med rumsnummer och webbadress under, som en skylt framför berättaren, och spelarnissarna står på marken bredvid (beslut 2026-12-22). Nissenamnet under dem står på en rad (beslut 2026-12-22, #305). Allt är fast mot skärmen, inte mot någon panel, och ligger på samma ställe genom hela spelet.
 
 ## Mobil
-Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i guld, med kort text (till exempel ”Klar” eller ”Nästa”). Detektivboken öppnas med en diskret ikon uppe till vänster, och i finalen görs slutgissningen i den (beslut 2026-12-22, #330). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
+Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i glas med röd kant, med kort text (till exempel ”Klar” eller ”Nästa”). Detektivboken öppnas med en diskret ikon uppe till vänster, och i finalen görs slutgissningen i den (beslut 2026-12-22, #330). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
 
 ### Tyst mobil medan TV:n berättar (beslut 2026-12-20, ändrat 2026-12-23)
 När TV:n går igenom spelregler eller berättaren (alven) talar står det ”Titta på TV:n” på mobilen, som annars är så tom som möjligt. Spelaren kan ändå byta vy, till exempel öppna detektivboken. TV:n visar det som sägs i en liten ruta bredvid berättaren. Den som gått ifrån ska inte ha missat något när den kommer tillbaka, så texten sparas i detektivboken. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
@@ -99,7 +99,7 @@ Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, v
 
 ## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
 - Fokus nu: tunn röd kant. Det gäller allt som ska få uppmärksamhet, på alla skärmar (upprepat av ägaren 2026-12-23). Obligatoriska val och fält får den först när man försöker gå vidare utan att ha fyllt i dem (beslut 2026-12-23). Inga stora röda knappar eller block som tar fokus hela tiden.
-- Uppmärksamhet efteråt: svag gul kant eller text.
+- Uppmärksamhet i andra hand: gul kant eller text. Rött används bara till kanten på knappen för nästa steg.
 - Kanten kombineras alltid med symbol eller text. Färg är aldrig ensam signal.
 
 ## Tom skärm (beslut 2026-12-22, ägaren)
@@ -112,7 +112,7 @@ Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksa
 - I TV:ns väntrum före spelstart finns Avsluta kvar, med bekräftelse, så att rummet går att stänga (#376). Bekräftelsen lyder: ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Den gäller även Avsluta under spelet (#391).
 - Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. I alla minispel är det samma nissröst med telefonljud som i Julcharader (beslut 2026-12-23). Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
 - Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
-- Det som rör hela spelet ligger uppe till höger i marginalen.
+- Det som rör hela spelet ligger uppe till höger i marginalen, utom detektivboken, som ligger uppe till vänster (beslut 2026-12-23, #609).
 - Det som bara rör det som händer just nu ligger som små symboler i marginalen.
 - Barn klickar gärna på allt som syns. Inget som lämnar spelet eller på annat sätt gör något oavsett avsikt får hända av ett enda klick.
 
@@ -148,7 +148,12 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 Delas upp i små ärenden, se ärende #49.
 
 ## Frostat glas (beslut 2026-12-19)
-Paneler är frostat glas: `rgba(13, 32, 62, .28–.46)`, `backdrop-filter: blur(14–18px)`, tunn ljus kant (`#ffffff38`), ingen tjock ram. Text är ljus (`#fff7db`), rubriker guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
+All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .46)`, `blur(16px) brightness(.5)` (dämpar ljusa bakgrunder), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. Ingen ruta ligger inuti en annan ruta, och text som bara upprepar något som redan syns tas bort. Undantag är det man trycker på eller skriver i.
+
+- **Knappar:** genomskinligt glas med tunn ljus kant. Knappen till nästa steg har klarröd kant (`#ff3b3b`, 3 px, klassen `nasta`), högst två per skärm. Aldrig ifyllda.
+- **Mobilen:** nissen, namnet, tomtepengarna och lobbyn ligger fritt på bakgrunden med snövit text, utan ruta. Mobilen visar inte om andra är anslutna. `e2e/glas.spec.ts` mäter det i alla vyer.
+
+Paneler är samma glas, utan tjock ram. Rubriker är guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
 
 
 ## Visuell referens för Tomteland

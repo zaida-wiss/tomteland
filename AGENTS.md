@@ -85,7 +85,7 @@ Flera sessioner kan arbeta samtidigt. Därför:
 2. För varje nytt beteende, skriv ett test från kraven. Verifiera att det fallerar av rätt skäl. Skriv minsta kod som gör det grönt. Skriv aldrig test och implementation parallellt för samma beteende.
 3. Bara en förväntning som uttryckligen ersatts av ett godkänt beslut får ändras. Behåll minst samma täckning.
 4. Refaktorera med gröna tester. Granska mot krav och standarder. Kör hela sviten före merge till `dev` och redovisa vad som kördes och vad som saknades.
-5. Vid synliga ändringar, läs [designsystemet](docs/design/DESIGN_SYSTEM.md), kryssa [checklistan](docs/design/CHECKLIST.md) i PR och kör tillgänglighets- och TV-ramstester. Avvikelser kräver först beslut och uppdaterad spec.
+5. Vid synliga ändringar, läs [designsystemet](docs/design/DESIGN_SYSTEM.md), kryssa [checklistan](docs/design/CHECKLIST.md) i PR och kör tillgänglighets- och TV-ramstester. Visa ägaren skärmbilder före och efter, på TV och mobil, innan ändringen mergas. Avvikelser kräver först beslut och uppdaterad spec.
 
 ## Leverera
 

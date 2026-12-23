@@ -4,6 +4,9 @@
 ## Mysterium
 Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; diskreta ledtrådar på TV och mobil, även före avslöjandet och i minispel. Efter sjätte minispelet ska en tidig gissning vara en chansning på cirka 10 %; ledtrådarna utan gissningsrespons får inte ge entydig lösning före tionde minispelet, oavsett slumpad ordning. Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
 
+## Ledtrådar om nissarna
+Ledtrådar om nissarna visas bara när spelarna lär känna dem: när berättaren intervjuar en nisse eller när nissen pratar själv. Mellan platserna står inga sådana ledtrådar på skärmen (beslut 2026-12-23, [#587](https://github.com/zaida-wiss/tomteland/issues/587)).
+
 ## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
 Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet senast i runda fem utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
 

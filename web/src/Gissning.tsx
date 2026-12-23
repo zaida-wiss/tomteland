@@ -29,14 +29,14 @@ export function Gissning({ guess, names, profiles, send }: Props) {
       <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
       {open && !confirming && (
         <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
-          <button className="gissning-huvud" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
+          <button className="gissning-huvud nasta" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
         </GissningsVal>
       )}
       {open && confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
           <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
           <div className="gissning-rad">
-            <button className="gissning-huvud" aria-label="Skicka gissningen" onClick={() => {
+            <button className="gissning-huvud nasta" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)
               setConfirming(false)
               setOpen(false)
