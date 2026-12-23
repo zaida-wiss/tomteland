@@ -22,3 +22,12 @@ it('finns kvar efter återanslutning, men bara för samma rum', () => {
   expect(berattarlogg(l, 'rum1').las()).toEqual(['Välkomna till Tomteland.'])
   expect(berattarlogg(l, 'rum2').las()).toEqual([])
 })
+
+it('rensas när spelaren lämnar spelet, och bara för det rummet', () => {
+  const l = lager()
+  berattarlogg(l, 'rum1').lagg('Välkomna till Tomteland.')
+  berattarlogg(l, 'rum2').lagg('Annat spel.')
+  berattarlogg(l, 'rum1').rensa()
+  expect(berattarlogg(l, 'rum1').las()).toEqual([])
+  expect(berattarlogg(l, 'rum2').las()).toEqual(['Annat spel.'])
+})

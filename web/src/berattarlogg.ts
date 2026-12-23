@@ -12,6 +12,7 @@ export function berattarlogg(lager: Lager, rum: string) {
       const repliker = las()
       if (repliker[repliker.length - 1] === text) return
       forsok(undefined, () => lager.setItem(nyckel, JSON.stringify([...repliker, text])))
-    }
+    },
+    rensa: () => forsok(undefined, () => lager.removeItem(nyckel))
   }
 }

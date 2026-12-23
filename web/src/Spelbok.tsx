@@ -39,7 +39,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
           <div role="tablist" className="spelbok-flikar">
             <button role="tab" aria-selected={flik === 'anteckningar'} onClick={() => setFlik('anteckningar')}>✏️ Anteckningar</button>
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>
-            <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')}>🎙️ Berättaren</button>
+            <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')} aria-label="Berättaren" title="Berättaren">🎙️</button>
           </div>
           {flik === 'berattaren' ? <ReplikLista replikor={logg.las()} /> : flik === 'anteckningar' ? (
             <label>

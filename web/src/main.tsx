@@ -114,8 +114,8 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
-      {game.narrationText && !game.paused && !castStage && !game.wyr && (
-        <NarrationCaption text={game.narrationText} progress={narrationProgress} />
+      {tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
+        <NarrationCaption text={game.narrationText} progress={narrationProgress} tv={!!tv} />
       )}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>

@@ -25,8 +25,8 @@ export function Transcript({ text, progress }: { text: string, progress: number 
 }
 
 // Texten nere på skärmen. På TV:n skrivs den ut med klippet, i mobilen visas den direkt (progress 1) (#346).
-export function NarrationCaption({ text, progress = 1 }: { text: string, progress?: number }) {
-  return <div className="narration-caption"><Transcript text={text} progress={progress} /></div>
+export function NarrationCaption({ text, progress = 1, tv = false }: { text: string, progress?: number, tv?: boolean }) {
+  return <div className={'narration-caption' + (tv ? ' tv' : '')}><Transcript text={text} progress={progress} /></div>
 }
 
 // Spelar berättarens klipp när TV:n byter vy. Följer TV:ns ljudknapp och startar av sig själv.
