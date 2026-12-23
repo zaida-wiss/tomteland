@@ -21,6 +21,8 @@ På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till näst
 
 Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
+Sammanställningen presenteras kategori för kategori, en i taget (beslut 2026-12-23, #155). För varje klarat uppdrag visar TV:n namnet och vad uppdraget var. Uppdrag som avslöjades eller aldrig startades visas inte.
+
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
 
 **Uppdragen i en egen panel (beslut 2026-12-23, #462).** Den som tar uppdrag hittar dem i en likadan utdragbar panel som [fördelarnas](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462). Där samlas uppdragen som ska utföras innan man lämnar platsen. Uppdragen är hemliga och syns bara på den egna mobilen. De två handtagen sitter på olika ställen i marginalen längst ner på mobilen. Uppdragens handtag har en liten ikon för uppdrag bredvid pilen.
