@@ -3,8 +3,8 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-23 – 140 uppdrag från start (godkänt av ägaren, grillsession #155)
-140 korta, ofarliga uppdrag finns med på ägarens begäran. De slumpas, och samma uppdrag kommer bara en gång per spel. Se [uppdragen](specs/UPPDRAG_LISTA.md).
+## 2026-12-23 – 200 uppdrag från start (godkänt av ägaren, grillsession #155)
+200 korta, ofarliga uppdrag finns med på ägarens begäran. De slumpas, och samma uppdrag kommer bara en gång per spel. Se [uppdragen](specs/UPPDRAG_LISTA.md).
 
 ## 2026-12-23 – Sammanställningen visas en kategori i taget (ägaren, grillsession #155)
 Platsens sammanställning på TV:n presenteras kategori för kategori, en i taget. För varje klarat uppdrag visas namnet och vad uppdraget var. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22).

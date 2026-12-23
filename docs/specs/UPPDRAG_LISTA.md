@@ -147,3 +147,63 @@ Uppdragen slumpas. Man ser inte vad uppdraget är förrän man startar det, och 
 138. Låtsas att du har snö i skon.
 139. Få någon att säga ”det var bättre förr”.
 140. Tacka publiken som om du just hade uppträtt.
+141. Få någon att säga ”pepparkaksgubbe” så fort det går.
+142. Fråga någon om hen också hörde bjällror.
+143. Låtsas att du skriver en önskelista i luften.
+144. Få någon att visa hur en uggla ser ut.
+145. Säg ”det där har jag väntat på hela året” om något litet.
+146. Få två spelare att diskutera om tomten har skägg även på sommaren.
+147. Prata som en tidning som läses upp i radio, i tre meningar.
+148. Få någon att låtsas kasta en snöboll.
+149. Låtsas att du tappar en osynlig kontaktlins och letar en stund.
+150. Få någon att säga vilken dag det är i morgon.
+151. Hälsa på någon som om ni aldrig hade träffats.
+152. Få någon att härma en ångvissla.
+153. Berätta att du är expert på knäckebröd.
+154. Få någon att nämna en sak som är grön.
+155. Räkna dina fingrar högt och bli förvånad över resultatet.
+156. Få någon att säga vad hen skulle ta med till Nordpolen.
+157. Nicka i takt med en låt som bara du hör.
+158. Få någon att fråga vad du håller på med.
+159. Säg ”enligt tomtens regler” två gånger.
+160. Få någon att visa hur hen ser ut när hen får en tråkig present.
+161. Låtsas att du måste viska eftersom en nisse sover.
+162. Få någon att säga ett ord som börjar på bokstaven Ö.
+163. Ge en lång och allvarlig förklaring till varför snö är vit.
+164. Få någon att härma en ren som är hungrig.
+165. Låtsas att du får en idé genom att hålla upp ett finger, tre gånger.
+166. Få någon att säga vad hen skulle göra med hundra pepparkakor.
+167. Prata om en vanlig sak som om den vore magisk.
+168. Få någon att knacka tre gånger på något.
+169. Säg att du är säker på att klockan går baklänges.
+170. Få två spelare att peka på samma sak.
+171. Låtsas att du styr en radiostyrd släde.
+172. Få någon att säga en sak som är mjuk.
+173. Berätta början på en saga och sluta mitt i en mening.
+174. Få någon att beskriva hur en tomteverkstad luktar.
+175. Sucka djupt tills någon frågar hur det är.
+176. Få någon att säga ”jag vet inte”.
+177. Presentera någon annan som en världskändis.
+178. Få någon att låtsas sätta stjärnan i granens topp.
+179. Säg samma mening två gånger som om du inte hade sagt den förut.
+180. Få någon att gissa hur många renar tomten har.
+181. Låtsas att du torkar svetten ur pannan efter hårt nissearbete.
+182. Få någon att säga vad hens första julminne är.
+183. Fråga någon vad en pepparkaka skulle säga om den kunde prata.
+184. Få någon att forma ett hjärta med händerna.
+185. Prata med så få ord som möjligt tills någon undrar varför.
+186. Få någon att säga vilken superkraft hen vill ha.
+187. Låtsas att du ser norrsken i taket.
+188. Få någon att säga ordet ”lussekatt”.
+189. Håll ett mycket kort tal till julgranens ära.
+190. Få någon att visa hur man går på hal is, sittande.
+191. Säg att du har ett viktigt möte med en snögubbe.
+192. Få någon att säga vad som är bäst med vintern.
+193. Låtsas att du drar igen en osynlig dörr eftersom det blåser.
+194. Få någon att hitta på ett nytt julgodis.
+195. Säg ”stopp, vad var det?” och låtsas lyssna.
+196. Få någon att säga två ord som rimmar.
+197. Låtsas att du signerar autografer.
+198. Få någon att välja vem som skulle bli bäst på att köra släden.
+199. Berätta att du nästan blev en ren en gång.
+200. Få hela gruppen att vara tyst i tre sekunder.
