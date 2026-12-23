@@ -119,8 +119,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [id, current] of rooms) {
       const game = current.session.game
       const round = game?.minigame
-      // Ett pågående fönster går före minispelets klocka.
-      const closes = game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.sorting ? sortingCloses(game.sorting) : round && !round.finished ? closesAt(round) : Infinity
+      // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
+      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.sorting ? sortingCloses(game.sorting) : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
