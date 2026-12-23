@@ -4,10 +4,10 @@
 Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
 
 ## Beslutat
-Inget utöver de gemensamma reglerna än.
+- Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
-1. Spelar man i lag eller var för sig?
+1. Hur lagen delas in.
 2. Körsätt: var ritar man, och vad ser de andra?
 3. Tidsgräns och antal omgångar.
 4. Hur bedöms gissningen, och vem får belöningen?
