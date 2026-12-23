@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Den utpekade gör uppgiften eller betalar dyrt (ägaren, grillsession #462)
+Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala ännu mer för att slippa. Ersätter beslutet 2026-12-22 att man inte kan betala sig fri. Priset är inte beslutat. Se [Peka ut](specs/PEKA_UT_SPEC.md).
+
 ## 2026-12-23 – Peka ut visas stort på TV:n (ägaren, grillsession #462)
 Så fort någon har använt Peka ut visas det stort på TV:n med en symbol. När spelaren sedan har valt vem som ska göra uppgiften visas även det namnet, och den utpekade får en notis på sin mobil. Se [Peka ut](specs/PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462).
 
