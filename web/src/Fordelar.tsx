@@ -59,7 +59,7 @@ export function Fordelar({ advantages = [], usable: allowed = false, use }: { ad
         data-open={open || pulled !== undefined} style={{ height: pulled }}>
         {advantages.length > 0
           ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
-            <Icon name={kind} />{NAMES[kind]}
+            <Icon name={kind} /><span>{NAMES[kind]}</span>
             <button type="button" disabled={!allowed} onClick={() => use(id)}><Icon name="use" />Använd</button>
           </li>)}</ul>
           : <p className="fordelar-tom">Inga fördelar</p>}

@@ -79,8 +79,9 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
 
   await swipe(few, -60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'true')
-  await expect(drawer(few).getByRole('listitem')).toHaveText(names)
-  await expect(drawer(few).locator('li svg')).toHaveCount(5)
+  // Varje fördel har också en Använd-knapp (#632), så namnen och symbolerna läses direkt under li.
+  await expect(drawer(few).locator('li > span')).toHaveText(names)
+  await expect(drawer(few).locator('li > svg')).toHaveCount(5)
   await swipe(few, 60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'false')
   await expect(drawer(few)).toBeHidden()
