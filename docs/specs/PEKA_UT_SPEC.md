@@ -20,10 +20,13 @@ Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#n�
 
 Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala för att slippa. Det kostar dubbelt så mycket som priset för Peka ut, alltså 100 tomtepengar när Peka ut kostar 50 (beslut 2026-12-23). Tolkning: den som inte har råd måste göra uppgiften.
 
+När någon har betalat för att slippa väljer den som använde Peka ut en ny spelare. Den som har betalat kan inte väljas igen i samma minispel (beslut 2026-12-23).
+
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
 ## Öppna frågor (grilla en i taget)
-1. Vem gör uppgiften när den utpekade har betalat för att slippa?
+1. Ska Peka ut ha fast pris eller säljas på bud, och hur många kan köpa den per auktion?
+2. Vad händer om flera använder Peka ut inför samma minispel?
 
 ## Grillhistorik
 - 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.
