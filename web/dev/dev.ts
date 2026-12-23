@@ -8,7 +8,9 @@ type Place = Parameters<ClientEvents['devJump']>[0]
 const places: [Place, string][] = [
   ['lobby', 'Lobbyn'], ['intro', 'Introt'], ['wyr', 'Would you rather'],
   ['charades-start', 'Julcharader: start'], ['charades-play', 'Julcharader: pågår'], ['charades-result', 'Julcharader: resultat'],
-  ['guess', 'Gissningen'], ['final', 'Finalen']
+  ['guess', 'Gissningen'],
+  ...Array.from({ length: 9 }, (_, i): [Place, string] => [`round-${i + 2}` as Place, `Runda ${i + 2}`]),
+  ['final', 'Finalen']
 ]
 
 const frame = (id: string) => document.getElementById(id) as HTMLIFrameElement

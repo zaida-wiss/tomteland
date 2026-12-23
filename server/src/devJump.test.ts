@@ -41,3 +41,16 @@ it('kräver två spelare utom för lobbyn', () => {
   expect(devJump(newGame(), ['a'], 'intro', 1000)).toBeUndefined()
   expect(devJump(newGame(), [], 'lobby', 1000)).toEqual(newGame())
 })
+
+it('går till varje runda från två till tio, så att platsen är den som väljs', () => {
+  for (let round = 2; round <= 10; round++) {
+    const place = `round-${round}` as DevPlace
+    expect(DEV_PLACES).toContain(place)
+    expect(jump(place).phase).toBe(place)
+  }
+})
+
+it('har en plats för lobbyn, introt, varje runda och finalen', () => {
+  const expected = ['lobby', 'intro', ...Array.from({ length: 9 }, (_, i) => `round-${i + 2}`), 'final']
+  for (const place of expected) expect(DEV_PLACES).toContain(place)
+})
