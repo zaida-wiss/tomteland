@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Mobilen visar inte andra spelares status eller tomtepengar (godkänt av ägaren, muntligt)
+I mobilvyn visas inte tillgänglighetsstatus (klar, väntar, uppkopplad eller liknande) och inte tomtepengar för andra spelare. Det gäller även när spelarlistan skrollar. Tolkning: 'tillgänglighetsstatus' omfattar både klar/väntar-status och uppkopplad-status. Gäller bara mobilen. Gemensamma uppgifter visas på TV:n. Ersätter inget tidigare beslut. Besvarar en av de öppna frågorna i [#474](https://github.com/zaida-wiss/tomteland/issues/474) (vilken information per spelare på mobilen).
+
 ## 2026-12-23 – Mobilen skrollar när det är många spelare, och hålls ren (godkänt av ägaren, muntligt)
 Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrätt eller lodrätt. Mobilen ska hållas ren, så att man bara ser det man ska använda just nu. Det gemensamma, som hela gruppens läge, visas på TV:n, och mobilen behöver inte visa det. Ersätter inget tidigare beslut. Kompletterar spelarlistan på TV:n (2026-12-20, grillrunda) och detektivboken (#438).
 
