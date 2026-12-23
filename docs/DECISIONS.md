@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Kvinnlig berättarröst på TV:n, med texten bredvid henne (ägaren, ärende #582)
+Berättaren på TV:n får en kvinnlig röst i stället för dagens. Det hon säger står bredvid henne i TV:ns nedre marginal och skrivs ut i realtid medan hon pratar. Vilken röst det blir är öppet tills ägaren har lyssnat. Tolkning: berättaren är alltid den kvinnliga alven från #260, så fyra slumpade alvar med egna röster (2026-12-19) gäller inte längre.
+
 ## 2026-12-23 – Samma nissröst i telefonen i alla minispel (ägaren, #166, #510)
 Rösten som läser upp i Julcharader, med samma telefonljud, används på mobilen i alla minispel. Den är som en liten nisse som hjälper till när man behöver. Klippen skapas i förväg med det gratis röstskriptet ([så här](../scripts/README.md)). Ersätter att Rita-gissa skulle ha rösten utan telefonljud, och att röstvalet i Would you rather var öppet. Tolkning: berättaren på TV:n och bybornas samtal påverkas inte.
 
