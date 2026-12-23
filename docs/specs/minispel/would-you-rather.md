@@ -42,6 +42,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 - Tomtepengar (50 till båda vid träff), köp av nackdelar.
 
 ## Öppet (måste avgöras)
+- Ägarens idé (2026-12-23, #240), ej beslutat: varje gång ska det finnas en fråga om en situation där man står i centrum och allas blickar är på en, och vad man tycker om det. Grupp 1 handlar redan om att stå i centrum och dras alltid, men svaren säger inte rakt ut vad man tycker om det.
 - Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
