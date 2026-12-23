@@ -1,6 +1,6 @@
 # Peka ut
 Gemensamma regler för alla fördelar: [Fördelar](FORDELAR_SPEC.md).
-Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hanteras som andra fördelar (2026-12-23, ägaren). Utseende och synlighet är öppna. Ärende: [#462](https://github.com/zaida-wiss/tomteland/issues/462).
+Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hanteras som andra fördelar (2026-12-23, ägaren). Ärende: [#462](https://github.com/zaida-wiss/tomteland/issues/462).
 
 ## Beslutat
 - Peka ut säljs på bud på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), i ett exemplar per auktion, som de andra fördelarna ([beslut 2026-12-23](../DECISIONS.md)).
@@ -22,11 +22,14 @@ Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala f�
 
 När någon har betalat för att slippa väljer den som använde Peka ut en ny spelare. Den som har betalat kan inte väljas igen i samma minispel (beslut 2026-12-23).
 
+Bara den första som använder Peka ut före ett minispel gäller. De andra kan inte använda sin just då, men har den kvar till ett senare minispel (beslut 2026-12-23).
+
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
-## Öppna frågor (grilla en i taget)
-1. Vad händer om flera använder Peka ut inför samma minispel?
+## Öppna frågor
+Inga. Grillningen är klar.
 
 ## Grillhistorik
 - 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.
 - 2026-12-23: visningen för ägaren är besvarad. De öppna frågorna är omnumrerade.
+- 2026-12-23: ägaren, grillsession #462. Synlighet, pris, att slippa och flera samtidiga är besvarade. Inga frågor kvar.

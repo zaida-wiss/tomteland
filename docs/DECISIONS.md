@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-23 – Peka ut säljs på bud (ägaren, grillsession #462)
-Peka ut säljs på bud i ett exemplar per auktion, precis som de andra fördelarna. Ersätter fast pris 50 (2026-12-22). Se [Peka ut](specs/PEKA_UT_SPEC.md).
+Peka ut säljs på bud i ett exemplar per auktion, precis som de andra fördelarna. Bara den första som använder Peka ut före ett minispel gäller, och de andra har sin kvar till senare. Ersätter fast pris 50 (2026-12-22). Se [Peka ut](specs/PEKA_UT_SPEC.md).
 
 ## 2026-12-23 – Den utpekade gör uppgiften eller betalar dyrt (ägaren, grillsession #462)
 Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa. Då väljer den som använde Peka ut en ny spelare, och den som har betalat kan inte väljas igen i samma minispel. Ersätter beslutet 2026-12-22 att man inte kan betala sig fri. Se [Peka ut](specs/PEKA_UT_SPEC.md).
