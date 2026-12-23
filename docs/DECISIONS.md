@@ -3,11 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – All text står på samma frostade glas (ägaren, ärende #585)
+Berättarens glasruta är förlaga för all text som ska läsas, på TV och mobil och genom hela spelet. Annars finns det risk att text inte syns mot bakgrunden. Ersätter att charadkortet är grönt och att andra paneler har egna färger. Tolkning: knappar, runda-märket och QR-koden behåller sina färger.
+
 ## 2026-12-23 – Mobilen säger ”Titta på TV:n” medan berättaren pratar (ägaren, ärende #583)
 Man kan ändå klicka runt och byta vy, till exempel öppna detektivboken. Ersätter att mobilen är utan knappar medan berättaren pratar (2026-12-20) och, som tolkning, att berättarens text visas i mobilen (#346). Texten sparas fortfarande i detektivboken.
 
 ## 2026-12-23 – Kvinnlig berättarröst på TV:n, med texten bredvid henne (ägaren, ärende #582)
-Berättaren på TV:n får en kvinnlig röst i stället för dagens. Det hon säger står bredvid henne i TV:ns nedre marginal och skrivs ut i realtid medan hon pratar. Rösten är den gratis Piper-rösten Alma i långsamt tempo, vald av ägaren efter lyssning. Upphovspersonen anges på TV:n när spelet är slut (CC BY 4.0). Texten syns i en liten ruta av frostat glas, exakt som i Lovable-prototypen, varje gång något sägs, utan att ta över skärmen. Tolkning: berättaren är alltid den kvinnliga alven från #260, så fyra slumpade alvar med egna röster (2026-12-19) gäller inte längre.
+Berättaren på TV:n får en kvinnlig röst i stället för dagens. Det hon säger står bredvid henne i TV:ns nedre marginal och skrivs ut i realtid medan hon pratar. Rösten är den gratis Piper-rösten Alma i långsamt tempo, vald av ägaren. Hen ska lyssna på den i spelet (#569). Upphovspersonen anges på TV:n när spelet är slut (CC BY 4.0). Texten syns i en liten ruta av frostat glas, exakt som i Lovable-prototypen, varje gång något sägs, utan att ta över skärmen. Tolkning: berättaren är alltid den kvinnliga alven från #260, så fyra slumpade alvar med egna röster (2026-12-19) gäller inte längre.
 
 ## 2026-12-23 – Samma nissröst i telefonen i alla minispel (ägaren, #166, #510)
 Rösten som läser upp i Julcharader, med samma telefonljud, används på mobilen i alla minispel. Den är som en liten nisse som hjälper till när man behöver. Klippen skapas i förväg med det gratis röstskriptet ([så här](../scripts/README.md)). Ersätter att Rita-gissa skulle ha rösten utan telefonljud, och att röstvalet i Would you rather var öppet. Tolkning: berättaren på TV:n och bybornas samtal påverkas inte.
