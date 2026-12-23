@@ -10,12 +10,18 @@ function run(game: Game | undefined, ...commands: Command[]) {
 }
 
 describe('start', () => {
-  it('startar introduktionen med 2–4 spelare och avvisar fler eller färre', () => {
+  it('startar introduktionen med 2–30 spelare och avvisar fler eller färre', () => {
     expect(play(newGame(), { type: 'start', players: ['a'] })).toBeUndefined()
-    expect(play(newGame(), { type: 'start', players: ['a', 'b', 'c', 'd', 'e'] })).toBeUndefined()
+    expect(play(newGame(), { type: 'start', players: Array.from({ length: 31 }, (_, i) => 'p' + i) })).toBeUndefined()
     const game = run(newGame(), { type: 'start', players: ['a', 'b'] })
     expect(game?.phase).toBe('intro')
     expect(play(game!, { type: 'start', players: ['a', 'b'] })).toBeUndefined()
+  })
+
+  it('startar med 30 spelare, det högsta antalet', () => {
+    const game = run(newGame(), { type: 'start', players: Array.from({ length: 30 }, (_, i) => 'p' + i) })
+    expect(game?.phase).toBe('intro')
+    expect(game?.players).toHaveLength(30)
   })
 })
 

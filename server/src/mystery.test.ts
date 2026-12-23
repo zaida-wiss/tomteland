@@ -97,7 +97,7 @@ it('underkänner saknade block, dubbla ID:n och ogiltiga spelargrupper innan nå
     [{ ...base, clues: [...base.clues, base.clues[0]] }], [{ ...base, alarm: '' }]]) {
     expect(createMystery({ ...sampleCatalogue, packs }, config)).toMatchObject({ ok: false })
   }
-  for (const bad of [[profiles[0]], [profiles[0], profiles[0]], [...profiles, { player: 'e' }]]) {
+  for (const bad of [[profiles[0]], [profiles[0], profiles[0]], [...profiles, ...Array.from({ length: 27 }, (_, i) => ({ player: 'p' + i }))]]) {
     expect(createMystery(sampleCatalogue, { tone: 'family', profiles: bad })).toMatchObject({ ok: false })
   }
 })

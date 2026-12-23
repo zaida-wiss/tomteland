@@ -131,7 +131,7 @@ export function Profiles({ shared, profiles, game, choose, remove, rename, setPh
       <div role="region" aria-label="Spelpanel" className="roster">
         <h2>{lobby ? 'Väntar på spelare' : 'Nisselandet'}</h2>
         <div aria-live="polite">
-          {profiles.length === 0 && <p>Samla 2–4 nissar för att börja.</p>}
+          {profiles.length === 0 && <p>Samla 2–30 nissar för att börja.</p>}
           <div className={'elves' + (lobby ? ' queue-' + queueSize(count) : '')} style={{ '--name-size': nameSize(profiles) } as React.CSSProperties}>
             {profiles.map((elf, index) => <Profile key={elf.seat} elf={elf} remove={remove} stand={lobby}
               view={!lobby ? 'face' : queueSize(count) === 'crowd' ? 'head' : 'full'}
