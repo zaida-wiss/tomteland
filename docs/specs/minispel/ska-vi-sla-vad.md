@@ -17,7 +17,7 @@ Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en s
   - **Fysiskt:** man ska klara något med kroppen.
 - Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest.
 - De andra slår vad på mobilen: Ja eller Nej, och 5, 10 eller 20 tomtepengar. Rätt ger dubbelt tillbaka, fel och satsningen är borta. Man kan aldrig satsa mer än man har (2026-12-23). Tolkning: den eller det lag som gör utmaningen slår inte vad om sig själv, och man får avstå.
-- Spelet bestämmer utmaningen och antalet. Barn har egna, lättare utmaningar. När det är ens tur väljer man själv Lätt eller Svår på mobilen, så ingen behöver uppge sin ålder (2026-12-23). Tolkning: valet visas för de andra innan de slår vad, och i lag väljer laget gemensamt.
+- Spelet bestämmer utmaningen och antalet. Barn har egna, lättare utmaningar. När det är ens tur kommer det alltid upp två alternativ på mobilen, en lätt och en svår utmaning, och man väljer själv. Då behöver ingen uppge sin ålder (2026-12-23). Tolkning: valet visas för de andra innan de slår vad, och i lag väljer laget gemensamt.
 
 ## Grillhistorik
 Inga.
