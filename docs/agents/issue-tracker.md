@@ -19,7 +19,7 @@ Följ [arbetssättet](../../AGENTS.md) och använd exakt en [statusetikett](../P
 | något som måste provas på en riktig enhet | skapa ärende med `testa på enhet` |
 | inte värd att göra | stryk den och säg varför |
 
-Ett grillärende har etiketterna `question` och `status: blockers` och aldrig `ready-for-agent`. Registrera det som ”blockeras av” bara på de byggen som inte går att göra utan svaret, och ta bort deras `ready-for-agent`. Att något kommer sent i spelet är inget skäl. Ägaren startar med ”grilla #N”. Efter svaren: spara beslutet, stäng grillärendet och släpp byggena.
+Ett grillärende har etiketterna `question`, `grill` och `status: blockers` och aldrig `ready-for-agent`. Varje ärende som ska grillas får `grill`, även om det inte är ett ”Grilla: …”-ärende. Registrera det som ”blockeras av” bara på de byggen som inte går att göra utan svaret, och ta bort deras `ready-for-agent`. Att något kommer sent i spelet är inget skäl. Ägaren startar med ”grilla #N”. Efter svaren: spara beslutet, stäng grillärendet och släpp byggena.
 
 ## Hjälp att prioritera
 
