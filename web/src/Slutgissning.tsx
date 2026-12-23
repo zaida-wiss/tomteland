@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView } from '@tomteland/shared'
 import { complete, nisseName, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
@@ -57,8 +57,21 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
 }
 
 // Finalens klocka på TV:n (#367). Diskussionen har en fråga; betänketiden visar bara nedräkningen.
-export function FinalClock({ clock }: { clock: NonNullable<Final['clock']> }) {
-  const total = Math.ceil(clock.remaining / 1000)
+// Servern äger tiden (#567). Här räknas bara visningen ned mellan två vyer, och står still under paus.
+function useFinalCountdown(remaining: number, paused: boolean) {
+  const [ms, setMs] = useState(remaining)
+  useEffect(() => {
+    setMs(remaining)
+    if (paused) return
+    const end = Date.now() + remaining
+    const timer = window.setInterval(() => setMs(Math.max(0, end - Date.now())), 200)
+    return () => window.clearInterval(timer)
+  }, [remaining, paused])
+  return ms
+}
+
+export function FinalClock({ clock, paused = false }: { clock: NonNullable<Final['clock']>, paused?: boolean }) {
+  const total = Math.ceil(useFinalCountdown(clock.remaining, paused) / 1000)
   const time = Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
   return (
     <div className="final-clock">
