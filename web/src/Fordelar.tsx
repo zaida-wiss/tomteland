@@ -3,7 +3,7 @@ import type { Advantage } from '@tomteland/shared'
 import { Icon } from './Icon'
 import './fordelar.css'
 
-const NAMES: Record<Advantage['kind'], string> = {
+export const NAMES: Record<Advantage['kind'], string> = {
   reveal: 'Avslöja uppdrag', peek: 'Tjuvkika', pass: 'Friköp', hacker: 'Hacker', point: 'Peka ut'
 }
 /** Så långt behöver man dra för att lådan ska öppnas eller stängas. */
