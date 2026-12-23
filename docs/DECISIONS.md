@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Fast marginal och alltid samma symboler, mobil och TV (muntligt av ägaren, ärende #441)
+En marginal finns på mobil och TV och är densamma genom hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolen för misstankar (förstoringsglas) och symbolen för förseglad gissning (ett brev som skickas in) finns alltid i den marginalen, på samma plats. Symbolerna har samma stil och färg som stopp, paus och börja om. Löser riktningen för [#429](https://github.com/zaida-wiss/tomteland/issues/429). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler).
+
 ## 2026-12-23 – Detektivboken visar upp till 30 spelare i ett kompakt rutnät (godkänt av ägaren, ärende #438)
 Med upp till 30 spelare visas alla i detektivbokens misstänkt-kolumn, i kategorierna och i relationskartan. Varje spelare är bara sin symbol i rutnätet, och rutnätet scrollar. Kolumnrubrikerna står fast, så att man alltid ser vilken kategori man är i. Ett beprövat sätt. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivboken-upp-till-30-spelare-beslut-2026-12-23).
 
