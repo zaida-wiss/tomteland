@@ -14,3 +14,6 @@ main:not(.tv):has(.gissatiden) {
   & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border-radius: 50%; font-size: 2.6rem }
   & .gissatiden-stopp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
+.gissatiden-rad { display: grid; justify-items: center; gap: .15rem }
+.gissatiden-tid, .gissatiden-pris { font-variant-numeric: tabular-nums }
+.gissatiden-vinnare { font-weight: 700; color: #ffd36b }

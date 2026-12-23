@@ -21,7 +21,46 @@ function Countdown({ remaining }: { remaining: number }) {
   return <strong role="timer" className="countdown" aria-label="Nedräkning">{useCountdown(remaining)}</strong>
 }
 
-// TV:n: nedräkningen, sedan bara vilka som har stoppat, i ordning.
+type Reveal = NonNullable<Timing['reveal']>
+
+// Steg 0 visar tiderna, steg 1 vinnaren och steg 2 platserna. Servern säger hur långt det är kvar, så att omladdning ger samma steg.
+function useReveal(reveal: Reveal) {
+  const [step, setStep] = useState(reveal.step)
+  const { next } = reveal
+  useEffect(() => {
+    setStep(reveal.step)
+    if (next === undefined) return
+    const timer = window.setTimeout(() => setStep(Math.min(2, reveal.step + 1) as 0 | 1 | 2), next)
+    return () => window.clearTimeout(timer)
+  }, [reveal.step, next])
+  return step
+}
+
+// Tid i minuter, sekunder och tiondelar: 1:29,0.
+const clock = (ms: number) => {
+  const tenths = Math.round(ms / 100)
+  return Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2, '0') + ',' + (tenths % 10)
+}
+
+function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
+  const step = useReveal(reveal)
+  // Stoppordningen till steg 2, sedan efter plats.
+  const rows = step === 2 ? [...reveal.results].sort((a, b) => a.place - b.place) : reveal.results
+  return (
+    <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
+      {rows.map(row => (
+        <li key={row.seat} className="gissatiden-rad">
+          <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>
+          {step >= 1 && row.winner && <span className="gissatiden-vinnare"><span aria-hidden="true">★ </span>Vinnare</span>}
+          <span className="gissatiden-tid">{row.late ? clock(row.time) + ' (för sent)' : clock(row.time)}</span>
+          {step === 2 && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// TV:n: nedräkningen, sedan bara vilka som har stoppat, i ordning. När alla har stoppat: tiderna, vinnaren och tomtepengarna.
 export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string[] }) {
   return (
     <div className="gissatiden">
@@ -33,7 +72,7 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
           <p>Tryck på Stopp när du tror att två minuter har gått.</p>
         </>
       ) : <p className="gissatiden-text">{timing.stage === 'done' ? 'Klart!' : 'Känn efter. Tryck på Stopp när du tror att två minuter har gått.'}</p>}
-      {timing.stage !== 'countdown' && (
+      {timing.reveal ? <Reveal reveal={timing.reveal} names={names} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}
         </ol>

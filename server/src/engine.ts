@@ -4,7 +4,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
-import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
+import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, GameView, Phase } from '@tomteland/shared'
 
@@ -99,7 +99,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncTiming(judge(applied))
+  const updated = payTiming(game, syncTiming(judge(applied), context?.now))
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)

@@ -130,6 +130,9 @@ Fem platser var lediga, och nu återstår fyra. Alla flyttar 5 muggar var med ba
 ## 2026-12-23 – I Sorteringskampen räcker det att trycka på Stopp (ägaren, grillsession #478)
 Man trycker själv på Stopp när bollarna har bytt plats. Ingen protest och ingen domare. Blir ingen klar inom 10 minuter får ingen några tomtepengar. Är en mobil offline fortsätter tiden på TV:n och kan stoppas där. Bara TV:n och spelarens egen mobil visar tiden. Se [Sorteringskampen](specs/minispel/sorteringskampen.md).
 
+## 2026-12-23 – Gissa tiden: pott, delad plats och sortering (ägaren, ärende #515)
+Potten är 50 tomtepengar per deltagare och delas alltid ut i sin helhet. Andelarna följer Sorteringskampens andelstabell för antalet spelare som klarade tiden. Den som stoppade efter 6 minuter får 0, hamnar sist, och dess andel fördelas därmed mellan dem som stoppade i tid. Delad plats delar andelarna lika. Tre eller fler delade ettor ger en kort utslagsomgång, som ännu inte är byggd. Efter att alla har stoppat visas tiderna i stoppordning, efter 5 sekunder markeras vinnaren och efter ytterligare 5 sekunder sorteras listan efter avstånd till två minuter. Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
 ## 2026-12-23 – Tvåminuterskänslan heter Gissa tiden och slutar efter sex minuter (ägaren, grillsession #478)
 Den som inte har tryckt på Stopp 6 minuter efter start får veta att gränsen är passerad, hamnar sist och får inga tomtepengar. Ersätter förslaget om fem minuter. Tappar en mobil nätet fortsätter klockan för alla, som undantag från att nätavbrott pausar. Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 

@@ -57,8 +57,13 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-name').allInnerTexts()
   await expect(order).toHaveCount(3)
-  expect((await order.allInnerTexts()).map(text => text.replace(/^\W+/, ''))).toEqual([names[1], names[0], names[2]])
+  for (const [index, name] of [names[1], names[0], names[2]].entries()) await expect(order.nth(index)).toContainText(name)
   await expect(tv.getByText('Klart!')).toBeVisible()
+  // Tiderna först, sedan vinnaren efter fem sekunder (#515).
+  await expect(tv.getByText('Vinnare')).toHaveCount(0)
+  await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+  expect(await violations(tv)).toEqual([])
+  await expectNothingCut(tv, 'TV vinnare')
   await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
   // Berättarens textruta får inte ligga över listan.
