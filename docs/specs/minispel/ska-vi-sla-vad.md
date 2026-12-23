@@ -9,14 +9,14 @@ Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en s
 1. Hur satsar man, och hur mycket får man vinna eller förlora?
 2. Vad får den som gör utmaningen?
 3. Vem bedömer om utmaningen är klarad?
-4. Tidsgräns per runda. Alla ska få en runda var, så med många spelare blir det långt.
+4. Tidsgräns per runda.
 5. Vilka utmaningar ska finnas?
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
   - **Kunskap:** man ska kunna, prata, säga eller rabbla upp saker. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
   - **Fysiskt:** man ska klara något med kroppen.
-- Varje spelare får göra en runda var i båda spelen (2026-12-23).
+- Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest.
 
 ## Grillhistorik
 Inga.
