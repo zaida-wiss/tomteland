@@ -25,6 +25,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 - Minispelen ska störas så lite som möjligt. Fördelar går inte att använda medan ett minispel pågår.
 - Spelarna får först veta vad nästa minispel går ut på. Sedan kan de använda fördelar, innan minispelet börjar. Tolkning: det sker i förberedelsen ”Snart minispel”, innan alla är redo ([minispelsreglerna](minispel/README.md)).
 - Varje plats avslutas med en sammanställning på TV:n, innan man går vidare till nästa plats. Där står alltid vilka fördelar som har använts, av vem, och hur utfallet blev. Inget minispel kan ta bort den. Vad Tjuvkika visade berättas aldrig för de andra.
+- Det finns ingen fördel för att stå över ett minispel.
 
 ## Fördelarna
 | Fördel | Pris | Källa |
@@ -38,9 +39,8 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Ska det finnas en fördel för att hoppa över ett minispel? Ägaren nämnde det som exempel (2026-12-23), men frikort togs bort 2026-12-22 och Friköp skickar bara vidare uppgiften.
-2. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
+1. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
-- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång, och man bekräftar med Använd. De öppna frågorna är omnumrerade.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. En fördel används en gång, och man bekräftar med Använd. Ingen fördel för att stå över ett minispel. De öppna frågorna är omnumrerade.
