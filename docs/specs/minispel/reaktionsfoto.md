@@ -10,11 +10,13 @@ Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som ha
 2. Hur röstar man, och vem får belöningen?
 3. Vad händer för den som inte vill vara med på bild eller vars kamera inte fungerar?
 4. Vilka fraser?
+5. Pyntar spelet bilderna självt, eller får spelarna pynta sin egen bild?
 
 ## Beslut
 - Reaktionsfoto är ett av de tio minispelen (2026-12-23).
 - Bilderna försvinner direkt när minitävlingen är över (2026-12-23). Tolkning: de sparas aldrig på disk, i databasen eller i loggar, och finns bara i minnet medan spelet pågår.
 - Alla tävlar samtidigt och var för sig. TV:n visar en rolig fras och räknar ner, och varje mobil tar en bild på sin egen spelare (2026-12-23).
+- Bilderna visas på TV:n som ett kreativt, pampigt och juligt collage med klistermärken, glitter och pärlor. Alla bilder rullar fram (2026-12-23).
 
 ## Grillhistorik
 Inga.
