@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Samma arbetsgång för alla AI-modeller när vi grillar (ägaren)
+En grillsession går från grillning till avstämd spec, små vertikala ärenden förberedda för TDD och till sist `ready-for-agent`. Ersätter inget tidigare beslut. Se [grillsessionen](agents/skills.md#grillsession-från-fråga-till-ready-for-agent).
+
 ## 2026-12-23 – Gissningar öppnas efter sjätte minispelet, ikonen blir gul (godkänt av ägaren, muntligt)
 Gissningarna öppnas först efter det sjätte minispelet. Före dess är gissningsikonen grå. Efter det blir den gul. Ersätter tolkningen att gissningarna står fast efter varje minispel i beslutet om fasta moment samma dag. Ikonens läge visas också med form eller text, inte bara färg (krav 5). Se [spelordningen](specs/SPELORDNING_SPEC.md).
 
