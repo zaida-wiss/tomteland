@@ -19,6 +19,7 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Alla i laget får samma poäng (beslut 2026-12-23).
 - Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. Alla ritar två gånger, och flest poäng vinner. Den som ritar markerar vem som gissade rätt. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23).
 - Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
+- 300 ord slumpas: 200 vardagsord och 100 julord, som barn förstår och som är någorlunda lätta att rita ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel (beslut 2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
-1. Vilka ord som ingår och hur svåra de är.
+1. Vilka ritverktyg som finns: färger, sudda och börja om.
