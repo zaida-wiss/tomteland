@@ -12,6 +12,8 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 - Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
 - Alla ser på TV:n vem som köper vad under auktionen. Bara det första budet är dolt, tills alla har lagt sina ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)). Efter auktionen visas det inte någon mer gång, varken som lista eller historik. De andra får själva komma ihåg vem som har vad.
 - Fördelarna ligger i en liten panel som är infälld nere på mobilen. Det som syns är en liten flik med en pil upp, så att man ser att det går att dra ut den.
+- Fliken syns alltid, även när man inte har någon fördel. Då är panelen tom och går bara att dra ut en kort bit.
+- Panelen fungerar ungefär som ett kassaskrin med en låda som man drar ut. Ju fler fördelar man har, desto längre går den att dra ut.
 - Man sveper upp fliken för att se fördelarna. Fliken går också att trycka på, eftersom allt som dras även ska gå att klicka (WCAG 2.2 AA, 2.5.7, krav 7).
 
 ## Fördelarna
@@ -26,10 +28,9 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
 
 ## Öppna frågor (grilla en i taget)
-1. Syns fliken även när man inte har någon fördel?
-2. Hur aktiverar man en fördel i panelen, och vad ser de andra då?
-3. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
+1. Hur aktiverar man en fördel i panelen, och vad ser de andra då?
+2. Varför är Peka ut fast pris medan Friköp och Hacker säljs på bud? Ägaren har inte sagt något om det.
 
 ## Grillhistorik
 - 2026-12-23: samlad från beslut och [mobilspecen](MOBIL_SPEC.md). Frågorna 1–3 är inte besvarade.
-- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen.
+- 2026-12-23: ägaren, grillsession #462. Bara ägaren ser sina fördelar, i en utdragbar panel med flik och pil upp på mobilen. Fliken syns alltid, och panelen blir längre ju fler fördelar man har. De öppna frågorna är omnumrerade.
