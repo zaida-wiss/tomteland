@@ -6,7 +6,9 @@ Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning 
 Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor
-Inga om reglerna.
+1. Eget namn? [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) är ett sällskapsspel från Tactic med samma grundidé (hittat 2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Utmaningarna här är egna.
+2. Ska några muntliga utmaningar vara samtal mellan två?
+3. Godkänna muntligt nr 31–40.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
