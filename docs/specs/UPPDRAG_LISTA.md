@@ -15,8 +15,6 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 8. Få någon att säga ordet ”snö” utan att säga det själv.
 9. Gäspa så att någon annan också gäspar.
 10. Viska något till Berättaren på TV:n.
-
-## Förslag, väntar på ägaren
 11. Få någon att titta upp i taket.
 12. Prata med extra mörk röst i tre meningar.
 13. Avsluta tre meningar med ”ho ho ho”.
@@ -27,3 +25,15 @@ Krav på alla uppdrag: ofarliga, barnvänliga, går att göra sittande på mindr
 18. Berätta om en påhittad jultradition som om den vore sann.
 19. Få någon att räkna till tio.
 20. Kalla någon vid fel nissenamn två gånger.
+
+## Förslag, väntar på ägaren
+21. Få någon att säga ”god jul”.
+22. Rätta till en osynlig tomteluva på ditt huvud tre gånger.
+23. Få någon att härma ett djur.
+24. Svara på en fråga genom att sjunga.
+25. Få någon att berätta vad hen helst äter på jul.
+26. Räkna högt baklänges från fem, utan att förklara varför.
+27. Få någon annan att klappa händerna.
+28. Säg ”det luktar gröt” och få någon att lukta efter.
+29. Prata om dig själv som ”nissen” i tre meningar.
+30. Få två spelare att säga samma ord direkt efter varandra.
