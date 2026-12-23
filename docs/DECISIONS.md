@@ -24,6 +24,17 @@ Lägsta bud är 1 tomtepeng. Ordningen avslöjanden → auktion och 3 minuter ef
 ## 2026-12-23 – Detektivboken uppe till vänster (ägaren, grillärende #609)
 Detektivboken öppnas med sin ikon uppe till vänster, och inte uppe till höger. Det som rör hela spelet ligger kvar uppe till höger i marginalen, men inte detektivboken. Bekräftar beslutet 2026-12-22 (#330). Ersätter raden i DESIGN_SYSTEM.md om att allt som rör hela spelet ligger uppe till höger, som saknade undantaget. Specen: [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-23 – Spelboken: alla nissar, personlighet som låses upp (ägaren, #589, #330)
+Spelboken är en egen bok, skild från detektivboken. Den öppnas med en symbol uppe till vänster i marginalen (#330). Den visar alla 30 nissar med bild, namn och roll. Rollen får alla spelare veta direkt, redan i starten, också för nissar utan spelare.
+
+Nissens personlighetstext är låst från start och låses upp för alla spelare samtidigt, på ett av två sätt:
+- Berättaren intervjuar nissen på TV:n.
+- Ett privat telefonsamtal med nissen.
+
+Ledtrådarna från privata telefonsamtal är personliga och gäller bara den spelare som tar emot samtalet. Personligheten är inte personlig (ägaren 2026-12-23).
+
+Ägaren bekräftade 2026-12-23 att spelbokens personlighetstext inte är samma sak som Would you rather-profilen i PERSONALITY_SPEC. Den profilen är fortfarande dold till finalen. Ärende: #589.
+
 ## 2026-12-23 – 30 nissar på TV:n (ägaren, ärende #591)
 Med fler än åtta spelare offras nissenamnet: under bilden står bara det riktiga namnet. Den som inte har skrivit något namn visar sitt nissenamn. Tomtepengarna visas inte heller i panelen då, utan bara på den egna mobilen. Tolkning: med högst åtta spelare finns pengarna kvar på TV:n. Nissarna står i två rader, och i tre när de är fler än tjugo. TV:ns symboler får ingen egen rad.
 
