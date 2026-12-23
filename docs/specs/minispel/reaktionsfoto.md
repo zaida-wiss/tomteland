@@ -6,8 +6,7 @@ Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning 
 Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som hade bäst reaktion på bilden. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor (grilla en i taget)
-1. Vilka fraser?
-2. Pyntar spelet bilderna självt, eller får spelarna pynta sin egen bild?
+1. Godkänna [fraserna](REAKTIONSFOTO_FRASER.md).
 
 ## Beslut
 - Reaktionsfoto är ett av de tio minispelen (2026-12-23).
@@ -18,6 +17,7 @@ Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som ha
 - Först visar TV:n bilderna en i taget, så att varje spelare är i fokus i 2 sekunder. Därefter rullar alla bilder fram i ett kreativt, pampigt och juligt collage med klistermärken, glitter och pärlor, medan man röstar (2026-12-23). Med 30 spelare tar genomgången 1 minut per fras.
 - Var och en röstar på sin egen mobil medan collaget visas på TV:n. Mobilen visar bara listan på spelare, inga foton, och man kan inte rösta på sig själv. Varje röst är ett poäng, och poängen från de tre fraserna läggs ihop. Potten delas efter placering enligt de gemensamma reglerna (2026-12-23).
 - Den som inte vill vara med på bild, eller vars kamera inte fungerar, visas inte alls i den frasen (2026-12-23). Tolkning: personen finns då inte i röstlistan men får rösta på de andra. Ingen text på TV:n pekar ut vem som saknas.
+- Pyntet är färdigt i spelet, som en bakgrundsbild eller liknande. Spelarna pyntar inte själva (2026-12-23). Ägaren lät AI föreslå utseendet. Förslag: mörkröd sammet med granris, pärlband och guldglitter i kanterna. Varje foto sitter i en guldram med ett klistermärke i ett hörn (tomteluva, pepparkaka, polkagris, snöflinga eller stjärna), aldrig över ansiktet. Ramarna slumpas så att två foton intill varandra ser olika ut.
 - Bilderna tonas snyggt in och ut med mjuka, härliga övergångar (2026-12-23). Tolkning: den som har valt minskad rörelse på sin enhet får enkla toningar utan rullning.
 
 ## Grillhistorik
