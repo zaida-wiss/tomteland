@@ -29,3 +29,13 @@ Samma för alla AI-modeller. Finns en skill med samma namn från ett annat håll
 6. PR mot `stage`, merge först när obligatoriska kontroller är gröna.
 
 Bygg inte på antaganden som ägaren inte godkänt.
+
+### Grillsession: från fråga till ready-for-agent
+
+Så går steg 1–3 till när ägaren vill grilla. Målet är ärenden som en AI kan bygga utan att fråga. Ingen kod byggs i sessionen.
+
+1. **Grilla.** En fråga i taget, även om skillen ställer flera per runda. Spara varje svar innan nästa fråga. Fortsätt tills inga beslut är öppna och ägaren har bekräftat att ni är överens.
+2. **Stäm av specen.** Skriv in besluten och kontrollera att specarna stämmer med grillärendet och alla ärenden som berörs, i [ordningen för beslut](issue-tracker.md#grillning-av-minispel). Lyft motsägelser till ägaren i stället för att gissa.
+3. **Dela upp i små vertikala ärenden.** Varje ärende ger ett beteende som går att visa eller prova från början till slut, inte ett tekniskt lager. Sök dubbletter först och registrera beroenden.
+4. **Förbered för TDD.** Varje ärende har klart-kriterier, ett beteende i taget, och anger vilket test som skrivs först och på vilken nivå. [Reglerna för TDD](../../AGENTS.md#implementera-och-granska) gäller när det byggs.
+5. **Sätt `ready-for-agent`** på ärenden som uppfyller [kraven](issue-tracker.md#ready-for-agent). Berätta för ägaren vilka som inte gör det och vilket beslut som saknas.
