@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Efter Would you rather slumpas minispelen i ordning (godkänt av ägaren, muntligt)
+Would you rather (personlighetstestet) är alltid först. Efter det slumpas ordningen på de övriga minispelen. Tolkning: varje minispel spelas en gång per spel, i slumpad ordning. Ersätter att de övriga platserna slumpas utan närmare regel. Se [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
 ## 2026-12-23 – Spelarkorten i spelpanelen finns bara på TV:n (godkänt av ägaren, muntligt)
 Att alla spelare visas som kort uppe i spelpanelen gäller bara TV:n. Mobilen visar inga andra spelarkort där, varken i spelpanelen eller på annat ställe. Mobilen visar bara den egna nissen. Ersätter inget tidigare beslut. Bekräftar och förtydligar [beslutet om mobilen](#2026-12-23--mobilen-visar-inte-andra-spelares-status-eller-tomtepengar-godkänt-av-ägaren-muntligt) och [#474](https://github.com/zaida-wiss/tomteland/issues/474).
 
