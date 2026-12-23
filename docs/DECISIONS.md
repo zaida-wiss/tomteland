@@ -3,11 +3,48 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – En spelbar första version kommer först (ägaren)
+Nya idéer sparas som ärenden men byggs efter att en första version går att spela från start till slut ([#19](https://github.com/zaida-wiss/tomteland/issues/19)). Första exemplet: en ikon bredvid detektivboken med alla nissar ([#589](https://github.com/zaida-wiss/tomteland/issues/589)).
+
+## 2026-12-23 – Mobilen visar inte om de andra är anslutna (ägaren, ärende #585)
+Anslutningen syns bara på TV:n. Mobilen visar bara den egna nissen.
+
+## 2026-12-23 – Glasknappar med röd kant bara på nästa steg (ägaren, ärende #585)
+Alla knappar är genomskinligt frostat glas, så att bakgrunden syns. Bara kanten är klarröd, och bara på knappen som leder till nästa steg. Ersätter röda, gröna och gula knappar, också guld på huvudknappen. Tolkning: det valda i en grupp (till exempel misstankegraden) får vara gult.
+
+I mobilen ligger nissen, namnet, tomtepengarna och hela lobbyn fritt på bakgrunden med snövit text, utan ruta. Ersätter glas bakom just de texterna.
+
+## 2026-12-23 – Röd kant för nästa steg, gul för det i andra hand (ägaren, ärende #585)
+Bara knappen för nästa steg har röd kant. Det man ska se i andra hand får vara gult som regel. Allt annat har en tunn ljus kant. Därför är TV:ns skylt uppe till vänster samma frostade glas och inte röd. (Tolkning av röstmeddelande: ”djur” är ”gul”.)
+
+## 2026-12-23 – Would you rather: instruktionen står i den lediga rutan (ägaren, ärende #585)
+På mobilen står bara frågan eller påståendet överst. I den lediga rutan står ”Placera din nisse” och när det är gjort ”Placera din nissekompis” med namnet, ovanför nissen. Både text och nisse är centrerade i rutan. Svarets symbol står framför texten, så att bildytan är tom tills en nisse placeras där. Räknaren ”Fråga 1 av 8” syns på TV:n och finns kvar för skärmläsare på mobilen.
+
+## 2026-12-23 – All text går att få uppläst (ägaren, ärende #604)
+Allt som står i spelet ska också gå att lyssna på, med en liten diskret ljudknapp. Rösten är densamma som redan är beslutad för alla minispel. Byggs i egna ärenden.
+
+## 2026-12-23 – Blandad ordning i alla minispel (ägaren, ärende #592)
+Valen på mobilen ligger i blandad ordning på varje telefon i alla minispel, även när alla har samma val. Ingen ska kunna se på var någon trycker vad hen väljer. Would you rather gör redan så.
+
+## 2026-12-23 – Mobilens lobby: stor nisse, riktigt namn överst och små tärningar till höger (ägaren, ärende #585)
+Efter QR-koden: man passar in ansiktet och tar bilden, skriver sitt förnamn och går vidare. Då upptar nissen halva skärmen. Under står det riktiga namnet, och under det nissenamnet med mycket mindre text och citattecken. Små tärningar utan bakgrund står till höger om nissen och nissenamnet. Knappen ”Prova exempelbild” och antalet mobiler tas bort, och det enda beskedet är en liten ”Titta på TV:n” längst ner. Tolkning: på mobiler lägre än 640 px är nissen lite mindre, så att allt ryms utan skroll. Vuxen eller barn ingår i steget med namnet ([#544](https://github.com/zaida-wiss/tomteland/issues/544)), och barnens nissar är mindre men med nästan lika stort ansikte ([#590](https://github.com/zaida-wiss/tomteland/issues/590)).
+
+## 2026-12-23 – Bilder före och efter vid synliga ändringar (ägaren)
+Ägaren får se skärmbilder före och efter innan en synlig ändring mergas. Se [arbetssättet](../AGENTS.md#implementera-och-granska).
+
+## 2026-12-23 – Inga ledtrådar om nissarna mellan platserna (ägaren, ärende #587)
+Mellan platserna står inga ledtrådar om nissarna på skärmen. De kommer bara när vi lär känna nissarna i byn: berättaren intervjuar dem, eller så pratar de själva. Se [mysteriet](specs/MYSTERY_SPEC.md#ledtrådar-om-nissarna). Tolkning: privata anonyma tips i mobilen ändras inte.
+
+## 2026-12-23 – All text står på samma frostade glas (ägaren, ärende #585)
+Berättarens glasruta är förlaga för all text som ska läsas, på TV och mobil och genom hela spelet. Annars finns det risk att text inte syns mot bakgrunden. Ersätter att charadkortet är grönt och att andra paneler har egna färger. Tolkning: runda-märket och QR-koden behåller sina färger.
+
+Samma dag: inga onödiga textrutor och inga rutor på rutor. Tolkning: spelets namn syns bara i lobbyn och på startsidan, och TV:n upprepar inte rundans namn under rundmärket. Båda finns kvar för skärmläsare.
+
 ## 2026-12-23 – Mobilen säger ”Titta på TV:n” medan berättaren pratar (ägaren, ärende #583)
 Man kan ändå klicka runt och byta vy, till exempel öppna detektivboken. Ersätter att mobilen är utan knappar medan berättaren pratar (2026-12-20) och, som tolkning, att berättarens text visas i mobilen (#346). Texten sparas fortfarande i detektivboken.
 
 ## 2026-12-23 – Kvinnlig berättarröst på TV:n, med texten bredvid henne (ägaren, ärende #582)
-Berättaren på TV:n får en kvinnlig röst i stället för dagens. Det hon säger står bredvid henne i TV:ns nedre marginal och skrivs ut i realtid medan hon pratar. Rösten är den gratis Piper-rösten Alma i långsamt tempo, vald av ägaren efter lyssning. Upphovspersonen anges på TV:n när spelet är slut (CC BY 4.0). Texten syns i en liten ruta av frostat glas, exakt som i Lovable-prototypen, varje gång något sägs, utan att ta över skärmen. Tolkning: berättaren är alltid den kvinnliga alven från #260, så fyra slumpade alvar med egna röster (2026-12-19) gäller inte längre.
+Berättaren på TV:n får en kvinnlig röst i stället för dagens. Det hon säger står bredvid henne i TV:ns nedre marginal och skrivs ut i realtid medan hon pratar. Rösten är den gratis Piper-rösten Alma i långsamt tempo, vald av ägaren. Hen ska lyssna på den i spelet (#569). Upphovspersonen anges på TV:n när spelet är slut (CC BY 4.0). Texten syns i en liten ruta av frostat glas, exakt som i Lovable-prototypen, varje gång något sägs, utan att ta över skärmen. Tolkning: berättaren är alltid den kvinnliga alven från #260, så fyra slumpade alvar med egna röster (2026-12-19) gäller inte längre.
 
 ## 2026-12-23 – Samma nissröst i telefonen i alla minispel (ägaren, #166, #510)
 Rösten som läser upp i Julcharader, med samma telefonljud, används på mobilen i alla minispel. Den är som en liten nisse som hjälper till när man behöver. Klippen skapas i förväg med det gratis röstskriptet ([så här](../scripts/README.md)). Ersätter att Rita-gissa skulle ha rösten utan telefonljud, och att röstvalet i Would you rather var öppet. Tolkning: berättaren på TV:n och bybornas samtal påverkas inte.

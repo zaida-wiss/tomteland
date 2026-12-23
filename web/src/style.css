@@ -8,6 +8,16 @@
   ascent-override: 90%; descent-override: 26%; line-gap-override: 0%; size-adjust: 96%;
 }
 :root { --script: Kalam, 'Segoe Print', cursive }
+/* Frostat glas (#585): samma platta bakom all text, på TV och mobil. Filtret dämpar ljusa bakgrunder, så att texten alltid syns. */
+:root {
+  --glas: rgba(13, 32, 62, .46);
+  --glas-kant: #ffffff38;
+  --glas-filter: blur(16px) brightness(.5);
+  --glas-text: #fff7db;
+  --fokus: #ff3b3b;
+}
+/* Äldre webbläsare utan suddning får en tätare platta. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: rgba(13, 32, 62, .85) } }
 * { box-sizing: border-box }
 body {
   margin: 0;
@@ -56,11 +66,12 @@ h1 {
   text-shadow: 0 4px #59351f, 0 6px 12px #0d203e;
 }
 header p {
-  margin: 1rem auto 1.7rem;
+  margin: .3rem auto;
   font-weight: 600;
   text-shadow: 0 2px 6px #0d203e;
 }
-/* Frostat glas: delvis genomskinligt så att bakgrundsbilden syns, med mjuk kant. Ingen tung ram. */
+/* Spelets namn står på en egen liten platta. */
+header { width: fit-content; max-width: 100%; margin: 0 auto .6rem; padding: .2rem 1.2rem; border-radius: 1.3rem; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
 section {
   display: flex;
   align-items: center;
@@ -70,10 +81,10 @@ section {
   padding: clamp(1.2rem, 4vw, 2.5rem);
   border-radius: 1.75rem;
   color: #fff7db;
-  background: rgba(13, 32, 62, .46);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, .26);
+  background: var(--glas);
+  backdrop-filter: var(--glas-filter);
+  -webkit-backdrop-filter: var(--glas-filter);
+  border: 1px solid var(--glas-kant);
   box-shadow: 0 10px 40px rgba(6, 25, 45, .35);
 }
 h2 { color: #ffd98a; font: 400 1.75rem/1.2 var(--script) }
@@ -95,18 +106,19 @@ dd {
   color: #ffd98a;
   font: 400 3.5rem/1.2 var(--script);
 }
+/* Knappar är genomskinligt glas. Bara den som leder till nästa steg har röd kant (#585). */
 button {
-  background: linear-gradient(#ae3032, #8b1e20);
-  color: #fff8df;
-  border: 2px solid #8b1e20;
-  box-shadow: 0 4px #531215;
+  background: var(--glas);
+  color: var(--glas-text);
+  border: 1px solid #fff7db99;
   border-radius: 2rem;
   padding: .8rem 1.2rem;
   font: inherit;
   font-weight: bold;
   cursor: pointer;
 }
-button:active { transform: translateY(3px); box-shadow: none }
+button.nasta:not(:disabled) { border: 3px solid var(--fokus) }
+button:active { transform: translateY(2px) }
 button:disabled { opacity: .6; cursor: wait }
 code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
 
@@ -117,14 +129,15 @@ code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
   margin: .4rem auto;
   font: bold clamp(1.25rem, 5vw, 1.65rem) monospace;
   letter-spacing: .08em;
-  color: #142c50;
+  color: #fff;
 }
 form input {
   text-align: center;
   text-transform: uppercase;
   width: min(100%, 14ch);
   padding: .5rem;
-  border: 2px solid #8b632f;
+  background: var(--glas);
+  border: 2px solid #fff7db99;
   border-radius: .5rem;
 }
 .game-card, form {
@@ -138,9 +151,8 @@ form input {
 .game-card { padding: 1rem .6rem; color: #fff7db }
 .game-card h1 { font-size: clamp(3rem, 9vw, 5rem) }
 .start-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem }
-.start-actions .how { background: linear-gradient(#35694a, #234b35); border-color: #234b35; box-shadow: 0 4px #132b1e }
 .how-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem }
-.greeting { margin: .75rem auto 0; padding: .5rem 1rem; max-width: max-content; border-radius: 1rem; background: rgba(13, 32, 62, .75); color: #fff7db; text-align: center }
+.greeting { margin: .75rem auto 0; padding: .5rem 1rem; max-width: max-content; border-radius: 1rem; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: var(--glas-text); text-align: center }
 .home-tools { position: fixed; top: .5rem; right: .5rem; z-index: 4 }
 .home-tools button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #fff7dbb3 }
 .home-tools button:hover, .home-tools button:focus-visible { background: #fff7db1f; color: #fff7db }
@@ -152,12 +164,13 @@ form input {
   margin: .35rem auto;
   padding: .6rem 1rem;
   font: inherit;
-  color: #142c50;
-  background: #fff8df;
-  border: 2px solid #8b632f;
+  color: var(--glas-text);
+  background: var(--glas);
+  border: 1px solid #fff7db99;
   border-radius: .75rem;
   max-width: 100%;
 }
+option { color: #fff7db; background: #142c50 }
 
 video.awake {
   position: fixed;
@@ -172,8 +185,6 @@ video.awake {
   display: grid;
   gap: .75rem;
   justify-items: center;
-  background: rgba(255, 255, 255, .12);
-  border-radius: 1rem;
   padding: 1rem;
 }
 .gather p[aria-live] { font-weight: bold; color: #fff7db }
@@ -183,8 +194,11 @@ video.awake {
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
 .story h3 { margin: 0 0 .45rem; color: #ffd98a; font: 400 1.5rem var(--script) }
 .story p:first-of-type { margin-bottom: .6rem }
+/* Inga onödiga textrutor (#585): spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare. */
 [data-playing=true] header p { display: none }
-[data-playing=true] header h1 { font-size: 2rem; margin-bottom: .65rem }
+main[data-playing=true] > header, .tv[data-playing=true] [data-testid=phase] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+/* En panel utan något synligt innehåll ritas inte. */
+.tv[data-playing=true] section:not(:has(.game > :not([data-testid=phase]), .hint)) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 [data-playing=true] .elf-portrait { max-width: 5rem }
 [data-playing=true] .roster { padding: .8rem }
 [data-playing=true] .game { margin-top: .75rem; gap: .55rem }
@@ -202,10 +216,11 @@ video.awake {
   padding: .35rem 1rem;
   color: #fff7db;
   font: 400 1.1rem var(--script);
-  background: linear-gradient(#a62a2c, #7d1a1c);
-  border: 2px solid #d4a64a;
+  background: var(--glas);
+  border: 1px solid var(--glas-kant);
   border-radius: .6rem;
-  box-shadow: 0 3px #3b0d0e;
+  backdrop-filter: var(--glas-filter);
+  -webkit-backdrop-filter: var(--glas-filter);
 }
 .tv .host-bar { position: fixed; top: 1.4rem; right: 2rem; z-index: 4; display: flex; gap: .1rem; margin: 0 }
 /* Diskreta val: bara symbolen, som tänds när man pekar eller tabbar dit. */
@@ -226,8 +241,8 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .4rem 1rem;
   /* Spelbrädet: samma band över himlen hela spelet. Det fyller ovanför bilden (16:9) när skärmen är högre (#378). */
   box-sizing: border-box; min-height: max(20vh, 100vh - 56.25vw); padding: .5rem 13.5rem;
-  background: #0d203ebf; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid #fff7db40;
+  background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter);
+  border-bottom: 1px solid var(--glas-kant);
 }
 .player-bar li { position: relative; display: flex; flex: 1 1 0; max-width: 9rem; flex-direction: column; align-items: center; gap: .1rem; min-width: clamp(3rem, 6vw, 7rem); color: #fff7db; font-size: .95rem; text-shadow: 0 1px 3px #06192d }
 .player-bar li.gone { opacity: .5 }
@@ -266,7 +281,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   & .panel { display: flex; flex-direction: column; align-items: center; gap: .6rem }
   & .panel dl, & .game { margin: 0 }
   & .panel dt { color: #fff7db }
-  & .game button { background: #ffd36b; color: #142c50 }
+  & .game button { backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
   /* Kön står i snön mellan skylten och portalen. */
   & .roster { position: fixed; left: calc(var(--sw) * .265); width: calc(var(--sw) * .36); bottom: calc(var(--sh) * .045); z-index: 2; padding: 0 }
   & .roster .balance { display: none }
@@ -300,7 +315,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   & .narrator { left: 0; bottom: 0; width: calc(var(--sw) * .105) }
   & .narrator-elf { width: 100%; height: auto; max-height: none }
 }
-.tv .nisse-name::before, .tv .nisse-name::after { content: '”' }
+:is(.tv, .own) .nisse-name::before, :is(.tv, .own) .nisse-name::after { content: '”' }
 .portal { margin: 0 }
 .portal h3 {
   position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
@@ -321,7 +336,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   20% { opacity: 1 }
 }
 @media (prefers-reduced-motion: reduce) { .tv .elf, .portal .portal-nisse { animation: none !important } }
-/* Inbjudan är ett upplyst kort på träskylten. */
+/* Inbjudan är en upplyst glasskylt. */
 .tv .invite {
   position: fixed;
   z-index: 6;
@@ -338,11 +353,11 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   text-align: center;
   padding: calc(var(--sh) * .004);
   color: #fff7db;
-  /* Skylten lyser. */
-  background: radial-gradient(ellipse at 50% 40%, #6b4019e6, #3a2210f2);
+  /* Samma glas som annan text. Den gula kanten lyser, så att alla hittar koden. */
+  background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter);
   border: 2px solid #ffd36b;
   border-radius: .6rem;
-  box-shadow: 0 0 calc(var(--sh) * .04) #ffd36baa, inset 0 0 calc(var(--sh) * .02) #ffd36b55;
+  box-shadow: 0 0 calc(var(--sh) * .04) #ffd36baa, inset 0 0 calc(var(--sh) * .02) #ffd36b33;
 
   & h2 { display: none }
   & p { margin: 0; font-size: calc(var(--sh) * .016); line-height: 1.2 }

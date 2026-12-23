@@ -1,21 +1,19 @@
 .spelbok { display: grid; gap: .5rem; width: 100%; justify-items: center }
-.spelbok-knapp { background: rgba(255, 255, 255, .12); border: 1px solid #ffffff38; box-shadow: none; color: #fff7db }
 .spelbok label { display: grid; gap: .25rem; width: 100%; text-align: left }
 .spelbok textarea {
   width: 100%; font: inherit; color: #fff7db; resize: vertical;
-  background: rgba(13, 32, 62, .35); border: 1px solid #ffffff38; border-radius: 1rem; padding: .75rem;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--glas); border: 1px solid var(--glas-kant); border-radius: 1rem; padding: .75rem;
 }
 .spelbok textarea::placeholder { color: #fff7dbb3 }
 .spelbok-flikar { display: flex; gap: .5rem; width: 100% }
-.spelbok-flikar button { flex: 1; min-height: 48px; background: rgba(255, 255, 255, .08); border: 1px solid #ffffff38; box-shadow: none; color: #fff7db }
+.spelbok-flikar button { flex: 1 1 auto; min-height: 48px; border-color: #ffffff66 }
 .spelbok-flikar button[aria-selected="true"] { background: rgba(255, 211, 107, .22); border-color: #ffd36b }
 .misstankar { display: grid; gap: .5rem; width: 100%; text-align: left }
-.misstankar-rad { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem .5rem; align-items: center; padding: .5rem; border-radius: 1rem; background: rgba(13, 32, 62, .35); border: 1px solid #ffffff38; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+.misstankar-rad { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem .5rem; align-items: center; padding: .5rem }
 .misstankar-bild { width: 2.5rem; display: block }
 .misstankar-namn { grid-column: 2; color: #fff7db }
 .misstankar-nivaer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem }
-.misstankar-nivaer button { flex: 1; min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; background: rgba(255, 255, 255, .08); border: 1px solid #ffffff38; box-shadow: none; color: #fff7db }
+.misstankar-nivaer button { flex: 1; min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; border-color: #ffffff66 }
 .misstankar-nivaer button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
 .misstankar-rad[data-fri="true"] { opacity: .6; filter: grayscale(1) }
 .misstankar-rad[data-fri="true"] .misstankar-nivaer button[aria-pressed="true"] { background: #c9c9c9; border-color: #c9c9c9 }

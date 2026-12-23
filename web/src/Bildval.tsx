@@ -73,7 +73,7 @@ export function Bildval({ label, options, selected, close }: Props) {
     </button>}
     <div className="gissning-rad">
       <SymbolButton name="back" label="Tillbaka" onClick={() => close()} />
-      <button className="gissning-huvud" onClick={() => close(value)}>Välj</button>
+      <button className="gissning-huvud nasta" onClick={() => close(value)}>Välj</button>
     </div>
   </div>
 }

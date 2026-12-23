@@ -33,7 +33,7 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
       <p>{confirming.length === 0 ? 'Vill du avstå från att gissa?'
         : confirming.length === 1 ? 'Försegla din gissning?' : 'Försegla båda gissningarna?'} Det går inte att ändra.</p>
       <div className="gissning-rad">
-        <button className="gissning-huvud" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
+        <button className="gissning-huvud nasta" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
         <button className="gissning-knapp" onClick={() => setConfirming(undefined)}>✕ Ändra</button>
       </div>
     </div></div>
@@ -43,7 +43,7 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
     <button className="gissning-knapp" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden="true">🔎</span> Slutgissning</button>
     {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} names={names}>
       {first && <p>Gissning 1: {nisseName(first.seat, names)} är sparad.</p>}
-      <button className="gissning-huvud" disabled={!complete(val)}
+      <button className="gissning-huvud nasta" disabled={!complete(val)}
         onClick={() => setConfirming([...first ? [first] : [], answer(val)])}>Försegla</button>
       <div className="gissning-rad">
         {!first && me.attemptsLeft > 1

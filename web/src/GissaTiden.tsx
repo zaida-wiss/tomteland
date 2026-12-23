@@ -51,7 +51,7 @@ export function GissaTidenMobil({ timing, stop }: { timing: Timing, stop: () => 
         : me.late ? <p role="status">Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.</p>
         : me.stopped ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p>
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
-        : <button className="gissatiden-stopp" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
+        : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
     </div>
   )
 }
