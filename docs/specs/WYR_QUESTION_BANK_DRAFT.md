@@ -29,7 +29,7 @@ Drag: **Ö** Öppenhet, **P** Plikttrogenhet, **E** Extraversion, **V** Vänligh
 
 - **Poäng:** antal gånger spelaren valt varje drag, 0 till 8, summan är 8.
 - **Olikhet för lagen:** summan av skillnaderna mellan två spelares poäng på de fem dragen. Lagen blandas så att varje lag får stor olikhet.
-- **Skydd (ingen tvingas visa upp sig):** för att uppträda inför andra räknas bara att spelaren valde Extraversion-rutan i fråga 1 eller 2. Valde hen den inte, tas hen inte ut slumpmässigt till uppträdande. Det kan missa den som gärna uppträder men valde en annan ruta, men misstaget går åt det trygga hållet. En enda direkt fråga om uppträdande vore bättre mätt, men ger fyra rutor mindre till de andra dragen.
+- **Skydd (ingen tvingas visa upp sig):** den som inte valde Extraversion-rutan i någon av de åtta frågorna tas inte ut slumpmässigt till uppträdande (beslut 2026-12-23, #240, ersätter förslaget om bara fråga 1 och 2). Det kan missa den som gärna uppträder men valde en annan ruta, men misstaget går åt det trygga hållet. En enda direkt fråga om uppträdande vore bättre mätt, men ger fyra rutor mindre till de andra dragen.
 - Svaren är synliga för alla på TV:n enligt tidigare beslut, så frågorna är lätta och har inget om hälsa, familj eller pengar.
 
 ## När frågorna ställs och vad de ska täcka
@@ -150,7 +150,7 @@ Jag har kontrollerat alla 32 frågor mot beslutsloggen (grenen för PR 157, sena
 
 1. Godkänner du fem rutor i stället för fyra? Det ändrar beslutet 2026-12-20.
 2. Är fördelen med tvingat val (alla fem svar är fina) värd att den ger sämre jämförelse mellan personer?
-3. Ska skyddet för uppträdande bygga på fråga 1 och 2, eller vill du en egen direkt fråga?
+3. Avgjort 2026-12-23: skyddet för uppträdande bygger på alla åtta frågorna (#240).
 
 ## Källor
 

@@ -6,12 +6,12 @@
 Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till final.
 
 - **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm) (beslut 2026-12-22).
-- **Berättarens text (beslut 2026-12-22, #346).** Varje gång berättaren talar visas samma text tyst i mobilen som på TV:n. Ljudet spelas bara på TV:n. Visningen är en smal rad med början av texten. Ett tryck visar hela texten, så att mobilvyn ryms utan skroll. Allt som berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning.
+- **Medan berättaren talar (beslut 2026-12-23, #583).** På mobilen står det ”Titta på TV:n”. Spelaren kan ändå byta vy, till exempel öppna detektivboken. Ljudet spelas bara på TV:n, där texten också står. Allt som berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ersätter raden med berättarens text i mobilen (#346).
 - **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
 - **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
 
-### Tre minuter före och efter varje minispel (beslut 2026-12-22)
+### Tre minuter efter varje minispel (beslut 2026-12-22)
 
 På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till nästa plats finns 3 minuters detektivläge, efter [auktionen](#nisseauktionen-beslut-2026-12-22); det ersätter tiden före minispelet ([#314](https://github.com/zaida-wiss/tomteland/issues/314)). Under båda kan man:
 
@@ -19,13 +19,27 @@ På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till näst
 - köpa och utföra uppdrag för att tjäna mer tomtepengar
 - fylla i detektivboken med ledtrådar
 
-Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22).
+Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
+
+Sammanställningen presenteras kategori för kategori, en i taget (beslut 2026-12-23, #155). För varje klarat uppdrag visar TV:n namnet och vad uppdraget var. Uppdrag som avslöjades eller aldrig startades visas inte.
 
 Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. Lyckas man får man 100.
 
-**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
+**Uppdragen i en egen panel (beslut 2026-12-23, #462).** Den som tar uppdrag hittar dem i en likadan utdragbar panel som [fördelarnas](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462). Där samlas uppdragen som ska utföras innan man lämnar platsen. Uppdragen är hemliga och syns bara på den egna mobilen. De två handtagen sitter på olika ställen i marginalen längst ner på mobilen. Uppdragens handtag har en liten ikon för uppdrag bredvid pilen.
 
-Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
+- Ett köpt uppdrag ligger i panelen som bara en uppdragssymbol, tills man trycker igång det. Det kan ligga kvar till en senare plats.
+- När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra ([uppdragen](UPPDRAG_LISTA.md)). En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
+- Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars försvinner det ur panelen. Man får inga 100 och inte tillbaka de 50 man betalade (bekräftat av ägaren).
+- Bara aktiverade uppdrag kan avslöjas. Väljer någon en spelare vars uppdrag inte är aktiverat är det fel gissning, och uppdraget ligger kvar (beslut 2026-12-23, #155).
+- Man har klarat uppdraget om ingen har avslöjat en, varken med Misstänkt eller Avslöja uppdrag. Man måste också kunna redovisa vad man har gjort (beslut 2026-12-23, #155). Uppdraget måste göras i rummet inför minst en annan spelare, så att det finns vittnen ([uppdragen](UPPDRAG_LISTA.md)). Redovisningen är muntlig, och spelarna sköter den själva. Därefter kan de protestera.
+- **Protest (beslut 2026-12-23, #155).** Efter varje plats minispel, i sammanställningen, har spelarna 10 sekunder på sig att trycka på Protestera, om de menar att ingen har sett ett uppdrag bli gjort. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in: var och en kryssar på sin egen mobil för namnen det gäller. Trycker ingen går spelet vidare. Protesterar en majoritet mot ett uppdrag räknas det inte, och spelaren får inga 100. Tolkning: majoriteten är mer än hälften av de andra anslutna spelarna, man kan inte protestera mot sitt eget uppdrag, det kostar inget, och TV:n visar inte vem som protesterade. Spelet väntar på alla anslutna spelares röster, även den som inte kryssar för något, men aldrig på frånkopplade.
+- Tolkning: handtaget syns alltid, precis som fördelarnas, eftersom panelerna ska vara likadana.
+
+**Välja en spelare (beslut 2026-12-23, [#474](https://github.com/zaida-wiss/tomteland/issues/474)).** Listan med alla spelare visas bara på TV:n. När man ska välja någon på mobilen, till exempel rösta, peka ut eller markera vem som gissade rätt, visas ett rutnät med tre nissar i bredd. Varje ruta visar bara ansikte och namn. Ryms inte alla skrollar rutnätet nedåt. Den man väljer får en tydlig ram och en bock.
+
+**Detektivboken upp till 30 spelare (beslut 2026-12-23, #438).** Alla spelare syns i misstänkt-kolumnen, i kategorierna och i relationskartan. Varje spelare är en symbol i ett kompakt rutnät som scrollar. Undantag: misstankarna är en lista (ägaren 2026-12-23, #565, se [speldetaljer](SPELDETALJER_SPEC.md)). Kolumnrubrikerna står fast. Ingen layout är bekräftad i pixlar än.
+
+Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett aktiverat uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
 Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
 
@@ -33,7 +47,7 @@ Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om mis
 
 ### Anonyma samtal (beslut 2026-12-22)
 
-Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång under [de 3 minuterna före eller efter minispelet](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där får man detaljer om nissarna bara när Berättaren pratar med nissarna.
+Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång under [de 3 minuterna efter minispelet](#tre-minuter-efter-varje-minispel-beslut-2026-12-22) eller i detektivläget. De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där får man detaljer om nissarna bara när Berättaren pratar med nissarna.
 
 1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
 2. Spelaren sätter luren mot örat.
@@ -50,15 +64,15 @@ Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../.
 Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla fördelar.
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
-- Alla fördelar kan sparas och aktiveras när man vill under spelet, på valfri plats. En köpt fördel gäller hela spelet, inte bara en utmaning.
+- Alla fördelar kan sparas och aktiveras när man vill, på valfri plats, men [inte medan ett minispel pågår](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462). En köpt fördel kan sparas hela spelet men används bara en gång. Sedan får man köpa en ny (beslut 2026-12-23, #462).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
-- Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp och på Hacker. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
+- Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
 - Det hålls en auktion vid varje förflyttning mellan två platser. Ordningen är: avslöjandena från platsen man lämnar (vem som gjorde vad och vem som klarade vad), auktionen och sedan 3 minuter i detektivläge, då det ringer och man skriver ner sina misstankar och funderar på mysteriet. Efter den sista platsen hålls ingen auktion.
-- Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla ett dolt bud. Sedan blir det öppen budgivning för den som vill fortsätta. TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv.
-- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Något annat friköp, som att betala 200 %, finns inte.
+- Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla som vill ett dolt bud. Buden visas på TV:n först när alla har lagt sina. Sedan blir det öppen budgivning, men bara de som lade ett dolt bud på saken får fortsätta buda på den (beslut 2026-12-23, #462). TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv.
+- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Det gäller även den som lottas till att visa en charad ([Julcharader](minispel/julcharader.md#lag-och-omgångar), beslut 2026-12-23). Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
-- Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-före-och-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
-- Peka ut säljs för fast 50 och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
+- Avslöja uppdrag är skilt från [Misstänkt-knappen](#tre-minuter-efter-varje-minispel-beslut-2026-12-22): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
+- Peka ut säljs på bud och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
 
 ### Presentationsrundan
 

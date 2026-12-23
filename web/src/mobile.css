@@ -53,6 +53,13 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .gather { padding: .4rem; gap: .4rem }
   & .gather h2 { font-size: 1.4rem }
 }
+/* Korta mobiler (under 600 px): runda 2 med fyra spelare ryms utan skroll (beslut 2026-12-23, #429). Texten ändras inte. */
+@media (max-height: 600px) {
+  main:not(.tv, :has(.wyr-mobile)) header { padding-block: 0 }
+  main:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.25rem; line-height: 1.1 }
+  main:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .25rem }
+  main:not(.tv, :has(.wyr-mobile)) section { padding-block: .25rem }
+}
 /* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
 main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .panel > :not(.own), & .own > :not(.photo-editor) { display: none }
@@ -98,6 +105,8 @@ main:not(.tv):has(.gissning-val) {
   main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather p { margin: 0 }
   main[data-playing=true]:not(.tv, :has(.wyr-mobile)) section { padding: .25rem; gap: .25rem }
   main[data-playing=true]:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.4rem; line-height: 1.1 }
+  /* Några nissar har högre luva (N28–N30). Alla får samma höjd, så att fördelslådans flik också ryms (#449). */
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .own .elf-portrait.face svg { width: auto; height: 2.6rem; margin: 0 auto }
 }
 
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */

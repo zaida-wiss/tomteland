@@ -22,6 +22,12 @@ it('går till julcharadens start, pågående spel och resultat', () => {
   expect(jump('charades-result').minigame).toMatchObject({ finished: true })
 })
 
+it('går till Gissa tiden, där nedräkningen har börjat', () => {
+  const game = jump('timing')
+  expect(game.phase).toBe('round-2')
+  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, stopped: [] })
+})
+
 it('går till gissningen med pengar nog att gissa', () => {
   const game = jump('guess')
   expect(game.phase).toBe('round-7')
@@ -40,4 +46,17 @@ it('går att hoppa bakåt från vilket ställe som helst', () => {
 it('kräver två spelare utom för lobbyn', () => {
   expect(devJump(newGame(), ['a'], 'intro', 1000)).toBeUndefined()
   expect(devJump(newGame(), [], 'lobby', 1000)).toEqual(newGame())
+})
+
+it('går till varje runda från två till tio, så att platsen är den som väljs', () => {
+  for (let round = 2; round <= 10; round++) {
+    const place = `round-${round}` as DevPlace
+    expect(DEV_PLACES).toContain(place)
+    expect(jump(place).phase).toBe(place)
+  }
+})
+
+it('har en plats för lobbyn, introt, varje runda och finalen', () => {
+  const expected = ['lobby', 'intro', ...Array.from({ length: 9 }, (_, i) => `round-${i + 2}`), 'final']
+  for (const place of expected) expect(DEV_PLACES).toContain(place)
 })

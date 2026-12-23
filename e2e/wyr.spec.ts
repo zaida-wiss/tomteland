@@ -36,6 +36,21 @@ async function expectWholeElf(phone: Page, piece: Locator) {
   expect(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
 
+// Beslut 2026-12-23 (#585): instruktionen står i den lediga rutan, ovanför nissen, och båda är centrerade i rutan.
+async function expectCenteredInSlot(phone: Page, piece: Locator) {
+  const slot = phone.getByTestId('wyr-slot')
+  const text = slot.getByRole('heading', { level: 3 })
+  await expect(text).toBeVisible()
+  const [box, words, elf] = [(await slot.boundingBox())!, (await text.boundingBox())!, (await piece.locator('svg').first().boundingBox())!]
+  const middle = (b: typeof box) => b.x + b.width / 2
+  expect(Math.abs(middle(words) - middle(box))).toBeLessThan(3)
+  expect(Math.abs(middle(elf) - middle(box))).toBeLessThan(3)
+  await expect(text).toHaveCSS('text-align', 'center')
+  expect(words.y).toBeGreaterThanOrEqual(box.y - 1)
+  expect(words.y + words.height).toBeLessThanOrEqual(elf.y + 1)
+  expect(elf.y + elf.height).toBeLessThanOrEqual(box.y + box.height + 1)
+}
+
 // Texten ska ligga över nissen om de möts. Texten tvingas över hela rutan, så att mötet alltid sker, oavsett teckensnitt.
 async function expectTextAboveElf(phone: Page, piece: Locator) {
   const size = phone.viewportSize()!
@@ -52,6 +67,7 @@ async function expectTextAboveElf(phone: Page, piece: Locator) {
     // Rutan är förankring för texten, så att den täcker just den rutan. Annars täcker den hela spelytan och mätningen beror på scroll.
     cell.style.position = 'relative'
     text.style.position = 'absolute'
+    text.style.gridRow = '1 / -1'
     text.style.inset = '0'
     const box = text.getBoundingClientRect()
     const hit = document.elementFromPoint(x, y)
@@ -103,7 +119,26 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     // #380: först syns bara din egen nisse och bara instruktionen om att placera den.
     await expect(friend).toHaveCount(0)
     await expect(mine).toHaveAccessibleName(/startplats/)
-    await expect(phone.getByRole('heading', { level: 3 })).toHaveText('Ställ din nisse')
+    await expect(phone.getByRole('heading', { level: 3 })).toHaveText('Placera din nisse')
+    await expectCenteredInSlot(phone, mine)
+    // Symbolen står framför svarstexten, inte där nissen ska stå.
+    for (const [symbol, words] of await phone.locator('[data-option]').evaluateAll(cells => cells.map(cell => {
+      const range = document.createRange()
+      range.selectNodeContents([...cell.querySelectorAll('span')].at(-1)!)
+      return [cell.querySelector('.wyr-symbol')!, range].map(part => { const r = part.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom } })
+    }))) {
+      expect(symbol.right).toBeLessThanOrEqual(words.left + 1)
+      expect(symbol.top).toBeGreaterThanOrEqual(words.top - 8)
+    }
+    // Frågan har luft omkring sig och går inte under marginalens symboler.
+    const asked = (await phone.locator('.wyr-question').evaluate(e => { const range = document.createRange(); range.selectNodeContents(e); const r = range.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom } }))
+    expect(asked.top).toBeGreaterThanOrEqual(6)
+    for (const symbol of await phone.locator('main button:not(.wyr button), body > button').all()) {
+      const r = await symbol.boundingBox()
+      if (r && r.y < asked.bottom) expect(r.x >= asked.right || r.x + r.width <= asked.left, 'frågan krockar med en symbol').toBe(true)
+    }
+    // Ovanför rutorna syns bara frågan. Räknaren finns kvar för skärmläsare.
+    expect(await phone.locator('.wyr-mobile > :not(.wyr-board, .wyr-main)').evaluateAll(all => all.filter(e => e.getBoundingClientRect().height > 1).map(e => e.className))).toEqual(['wyr-question'])
     await expect(phone.getByRole('group', { name: /gissning/ })).toHaveCount(0)
     await expectWholeElf(phone, mine)
     await expect(klar).toBeInViewport({ ratio: 1 })
@@ -122,7 +157,8 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
       // Nu kommer den andra nissen, på startplatsen, tillsammans med sin instruktion.
       await expect(friend).toBeEnabled()
       await expect(friend).toHaveAccessibleName(/startplats/)
-      await expect(phone.getByRole('heading', { level: 3 })).toHaveText(/^Var står .+\?$/)
+      await expect(phone.getByRole('heading', { level: 3 })).toHaveText(/^Placera din nissekompis .+/)
+      await expectCenteredInSlot(phone, friend)
       await expectWholeElf(phone, friend)
       await expectTextAboveElf(phone, mine)
       await expect(klar).toBeDisabled()

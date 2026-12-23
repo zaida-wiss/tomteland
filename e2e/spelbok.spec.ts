@@ -16,8 +16,8 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
-  // Inte i introt: där tittar alla på alven.
-  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  // Redan i introt, medan berättaren pratar (beslut 2026-12-23, #583).
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toBeVisible()
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 

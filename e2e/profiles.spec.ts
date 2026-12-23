@@ -30,14 +30,15 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
     expect(await phone.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
   }
   await skipJoinSteps(phones[0])
-  await phones[0].getByRole('button', { name: 'Prova exempelbild' }).click()
-  await expect(panel.getByRole('img', { name: names[0] + ' med exempelbild' })).toBeVisible()
-  await expect(panel.getByRole('img', { name: names[1] + ' med standardprofil' })).toBeVisible()
-  await phones[0].getByRole('button', { name: 'Använd standardprofil' }).click()
-  await expect(panel.getByRole('img', { name: names[0] + ' med standardprofil' })).toBeVisible()
+  // Lobbyn i mobilen: ingen exempelbild, inget antal mobiler, bara en liten hänvisning till TV:n (#585).
+  for (const name of names) await expect(panel.getByRole('img', { name: name + ' med standardprofil' })).toBeVisible()
+  await expect(phones[0].getByRole('button', { name: /exempelbild|standardprofil/ })).toHaveCount(0)
+  await expect(phones[0].getByText('Titta på TV:n', { exact: true })).toBeVisible()
+  const hint = (await phones[0].getByText('Titta på TV:n', { exact: true }).boundingBox())!
+  expect(hint.y + hint.height).toBeGreaterThan(800 - 40)
+  await expect(phones[0].getByText(/Vänta på|Se till att/)).toHaveCount(0)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
-  await expect(phones[0].getByRole('button', { name: 'Prova exempelbild' })).toHaveCount(0)
   await phones[1].close()
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Frånkopplad' })).toBeVisible()
   await phones[0].close()

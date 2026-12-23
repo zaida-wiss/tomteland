@@ -27,7 +27,9 @@ Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet,
 
 
 ## Spelarens bild
-Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Bilden tas bort från telefonen när spelet slutar.
+Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Bilden tas bort från telefonen när en vinnare är utsedd eller när någon trycker på Avsluta på TV:n (beslut 2026-12-23).
+
+Alla andra bilder på spelare tas bort så fort de inte längre behövs, redan under spelets gång (beslut 2026-12-23).
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.
