@@ -5,6 +5,7 @@
 
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
 - Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Tiden är hur länge man har på sig. Ska man hålla något en viss tid är utmaningen klarad när tiden är slut, och då behövs inget Stopp.
+- Antalet beror på hur vanligt ämnet är i vardagen: 8–10 för sådant de flesta kan, 5–7 för det mindre vanliga och 2–4 för det ovanliga. Det behöver alltså inte alltid vara tio (beslut 2026-12-23). Justera efter provspel.
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan man väljer.
 - Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
 
@@ -12,36 +13,36 @@
 
 | Nr | Vuxenalternativ | Tid | Barnalternativ (bara för barn) | Tid |
 |---|---|---|---|---|
-| 1 | Säg 10 sminkprodukter | 30 s | Säg 5 saker man har i badrummet | 30 s |
-| 2 | Säg 12 huvudstäder | 30 s | Säg 5 djur | 30 s |
+| 1 | Säg 6 sminkprodukter | 30 s | Säg 5 saker man har i badrummet | 30 s |
+| 2 | Säg 7 huvudstäder | 30 s | Säg 5 djur | 30 s |
 | 3 | Säg 10 svenska städer | 30 s | Säg 5 färger | 30 s |
-| 4 | Säg 8 kryddor | 30 s | Säg 5 frukter | 30 s |
-| 5 | Säg 10 bilmärken | 30 s | Säg 4 saker som har hjul | 30 s |
-| 6 | Säg 10 saker som finns i en kökslåda | 30 s | Säg 5 saker man kan äta till frukost | 30 s |
-| 7 | Säg 10 julsånger | 60 s | Säg 3 julsånger | 30 s |
-| 8 | Säg 7 av tomtens renar på valfritt språk | 60 s | Säg 4 saker som finns i en julstrumpa | 30 s |
-| 9 | Säg 10 saker på julbordet | 30 s | Säg 5 sorters godis | 30 s |
+| 4 | Säg 6 kryddor | 30 s | Säg 5 frukter | 30 s |
+| 5 | Säg 7 bilmärken | 30 s | Säg 4 saker som har hjul | 30 s |
+| 6 | Säg 8 saker som finns i en kökslåda | 30 s | Säg 5 saker man kan äta till frukost | 30 s |
+| 7 | Säg 6 julsånger | 60 s | Säg 3 julsånger | 30 s |
+| 8 | Säg 4 av tomtens renar på valfritt språk | 60 s | Säg 4 saker som finns i en julstrumpa | 30 s |
+| 9 | Säg 8 saker på julbordet | 30 s | Säg 5 sorters godis | 30 s |
 | 10 | Rabbla alfabetet baklänges | 60 s | Säg alfabetet | 60 s |
-| 11 | Räkna baklänges från 100 med 7 i taget, fem steg | 60 s | Räkna baklänges från 10 | 30 s |
-| 12 | Säg 10 ord som börjar på K | 30 s | Säg 4 ord som börjar på S | 30 s |
-| 13 | Säg 8 blommor | 30 s | Säg 4 saker som växer | 30 s |
+| 11 | Räkna baklänges från 100 med 7 i taget, tre steg | 60 s | Räkna baklänges från 10 | 30 s |
+| 12 | Säg 8 ord som börjar på K | 30 s | Säg 4 ord som börjar på S | 30 s |
+| 13 | Säg 6 blommor | 30 s | Säg 4 saker som växer | 30 s |
 | 14 | Säg 10 länder i Europa | 30 s | Säg 3 länder | 30 s |
-| 15 | Säg 8 instrument | 30 s | Säg 4 saker som låter | 30 s |
-| 16 | Säg 6 ord som rimmar på hatt | 30 s | Säg 2 ord som rimmar på katt | 30 s |
-| 17 | Säg 10 yrken som slutar på -are | 30 s | Säg 4 yrken | 30 s |
-| 18 | Säg 8 sorters fisk | 30 s | Säg 4 djur som kan simma | 30 s |
-| 19 | Säg 10 sporter | 30 s | Säg 4 lekar | 30 s |
+| 15 | Säg 7 instrument | 30 s | Säg 4 saker som låter | 30 s |
+| 16 | Säg 4 ord som rimmar på hatt | 30 s | Säg 2 ord som rimmar på katt | 30 s |
+| 17 | Säg 5 yrken som slutar på -are | 30 s | Säg 4 yrken | 30 s |
+| 18 | Säg 5 sorters fisk | 30 s | Säg 4 djur som kan simma | 30 s |
+| 19 | Säg 8 sporter | 30 s | Säg 4 lekar | 30 s |
 | 20 | Säg årets månader baklänges | 30 s | Säg veckans dagar | 30 s |
-| 21 | Säg 6 planeter | 30 s | Säg 4 saker man ser på himlen | 30 s |
-| 22 | Säg 8 svenska kungar eller drottningar | 60 s | Säg 4 sagofigurer | 30 s |
-| 23 | Säg 10 verktyg | 30 s | Säg 4 saker i ett klassrum eller på förskolan | 30 s |
-| 24 | Säg 8 brädspel eller kortspel | 30 s | Säg 4 leksaker | 30 s |
-| 25 | Säg 12 kläder | 30 s | Säg 5 kläder man har på vintern | 30 s |
+| 21 | Säg 5 planeter | 30 s | Säg 4 saker man ser på himlen | 30 s |
+| 22 | Säg 3 svenska kungar eller drottningar | 60 s | Säg 4 sagofigurer | 30 s |
+| 23 | Säg 6 verktyg | 30 s | Säg 4 saker i ett klassrum eller på förskolan | 30 s |
+| 24 | Säg 5 brädspel eller kortspel | 30 s | Säg 4 leksaker | 30 s |
+| 25 | Säg 10 kläder | 30 s | Säg 5 kläder man har på vintern | 30 s |
 | 26 | Säg ”sex laxar i en laxask” fem gånger utan fel | 30 s | Säg ”tomten tappar tofflan” tre gånger utan fel | 30 s |
 | 27 | Säg 5 dansstilar | 30 s | Säg 4 saker man kan göra i snö | 30 s |
-| 28 | Säg 7 ord för att gå | 30 s | Härma 4 olika djurläten | 30 s |
-| 29 | Säg 10 maträtter från andra länder | 30 s | Säg 4 maträtter | 30 s |
-| 30 | Säg 5 huvudstäder som börjar på samma bokstav | 60 s | Säg namnen på 5 personer i rummet | 30 s |
+| 28 | Säg 3 andra ord för att gå | 30 s | Härma 4 olika djurläten | 30 s |
+| 29 | Säg 6 maträtter från andra länder | 30 s | Säg 4 maträtter | 30 s |
+| 30 | Säg 2 huvudstäder som börjar på samma bokstav | 60 s | Säg namnen på 5 personer i rummet | 30 s |
 
 ## Fysiskt (20 par)
 
