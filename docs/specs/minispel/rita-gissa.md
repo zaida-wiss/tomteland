@@ -1,0 +1,14 @@
+[Gemensamma regler](README.md)
+
+# Rita-gissa (Pictionary)
+Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
+
+## Beslutat
+Inget utöver de gemensamma reglerna än.
+
+## Öppna frågor (grilla en i taget)
+1. Spelar man i lag eller var för sig?
+2. Körsätt: var ritar man, och vad ser de andra?
+3. Tidsgräns och antal omgångar.
+4. Hur bedöms gissningen, och vem får belöningen?
+5. Vad man ritar, och hur barn som inte läser får veta det.
