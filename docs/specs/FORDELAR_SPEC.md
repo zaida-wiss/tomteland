@@ -18,7 +18,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Öppet: visning, och hur v
 
 ## Så används en fördel (beslut 2026-12-23, #462)
 1. Man trycker på fördelen i panelen och ser kort vad den gör.
-2. Man väljer en spelare, om fördelen kräver det.
+2. Man väljer en spelare, om fördelen kräver det. Vid [Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462) väljer man spelare efter att man har tryckt på Använd.
 3. Fördelen används först när man trycker på Använd. Fäller man in panelen innan dess händer ingenting, och fördelen är kvar.
 
 ## När fördelar får användas (beslut 2026-12-23, #462)

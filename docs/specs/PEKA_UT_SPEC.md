@@ -10,9 +10,18 @@ Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hantera
 - Visas för ägaren som alla andra fördelar, i [panelen på mobilen](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462) (beslut 2026-12-23).
 - Se även [Nisseauktionen i mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22) och [Would you rather](minispel/would-you-rather.md), som har en regel om att Peka ut kan köpas.
 
+## Så syns Peka ut (beslut 2026-12-23, #462)
+Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+
+1. Så fort någon har använt Peka ut visas det stort på TV:n, med symbol och texten ”Peka ut”.
+2. Sedan väljer den som använde fördelen vem som ska göra uppgiften. Då visas även det namnet på TV:n.
+3. Skickar den utpekade uppgiften vidare med Friköp visas det nya namnet på samma sätt (tolkning).
+4. Vem som pekade ut visas i sammanställningen innan man lämnar platsen.
+
+Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
+
 ## Öppna frågor (grilla en i taget)
-1. Hur syns den utpekade? Ser hen att hen är utpekad, eller bara att något ska hända?
-2. Vad händer om den utpekade inte kan eller vill göra uppgiften?
+1. Vad händer om den utpekade inte kan eller vill göra uppgiften?
 
 ## Grillhistorik
 - 2026-12-23: ägaren, grillsession #462. Peka ut finns kvar. Hanteras som andra fördelar. Frågorna 1–3 är inte besvarade.
