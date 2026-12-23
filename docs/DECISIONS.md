@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Inga ledtrådar om nissarna mellan platserna (ägaren, ärende #587)
+Mellan platserna står inga ledtrådar om nissarna på skärmen. De kommer bara när vi lär känna nissarna i byn: berättaren intervjuar dem, eller så pratar de själva. Se [mysteriet](specs/MYSTERY_SPEC.md#ledtrådar-om-nissarna). Tolkning: privata anonyma tips i mobilen ändras inte.
+
 ## 2026-12-23 – All text står på samma frostade glas (ägaren, ärende #585)
 Berättarens glasruta är förlaga för all text som ska läsas, på TV och mobil och genom hela spelet. Annars finns det risk att text inte syns mot bakgrunden. Ersätter att charadkortet är grönt och att andra paneler har egna färger. Tolkning: knappar, runda-märket och QR-koden behåller sina färger.
 
