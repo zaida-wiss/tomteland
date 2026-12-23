@@ -8,6 +8,7 @@ Två tävlingar i ”Säker på det?”. Spelarna satsar tomtepengar på om en s
 ## Öppna frågor
 1. Ska några muntliga utmaningar vara samtal mellan två?
 2. Godkänna muntligt nr 31–47.
+3. Ska sångerna (muntligt nr 39 och 47, fysiskt nr 19) vara utan klocka? Ägaren undrade det 2026-12-23. Förslag: ingen klocka syns, man är klar när sången är slut, och efter 2 minuter avslutar spelet utmaningen så att det inte fastnar.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
