@@ -1,12 +1,13 @@
-# Ska vi slå vad (arbetsnamn)
+# Våga betta
 Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456), inte byggt. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
-Två tävlingar i ”Ska vi slå vad”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
+Två tävlingar i ”Våga betta”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor
-Inga om reglerna.
+1. Ska några muntliga utmaningar vara samtal mellan två?
+2. Godkänna muntligt nr 31–47.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
@@ -18,7 +19,8 @@ Inga om reglerna.
 - Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
 - Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
 - Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
-- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–40 (2026-12-23).
+- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–47 (2026-12-23).
+- Minispelen heter Våga betta: muntligt och Våga betta: fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
 ## Grillhistorik
 Inga.
