@@ -2,7 +2,7 @@ import { HostBar, HostControls, SoundButton } from './HostControls'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
-import { Narrator, NarrationCaption } from './Narrator'
+import { Narrator, NarrationCaption, NarrationStrip } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
@@ -116,7 +116,10 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
-        <NarrationCaption text={game.narrationText} progress={narrationProgress} tv={!!tv} />
+        <NarrationCaption text={game.narrationText} progress={narrationProgress} tv={true} />
+      )}
+      {!tv && game.narrationText && !game.paused && !castStage && !game.wyr && (
+        <NarrationStrip key={game.narrationText} text={game.narrationText} />
       )}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
