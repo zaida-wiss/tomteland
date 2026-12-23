@@ -20,6 +20,14 @@ function krockar(a: Awaited<ReturnType<typeof rutor>>, b: typeof a) {
 async function panelen(tv: Page, vy: string, antal: number, rader: number) {
   await expect(tv.locator('.player-bar > li')).toHaveCount(antal)
   await settle(tv)
+  // Namn och kort kan fortfarande ändras en stund efter att de syns (#631). Mät först när panelens höjd har slutat ändras.
+  let forra = -1
+  await expect.poll(async () => {
+    const hojd = (await tv.getByRole('list', { name: 'Spelare' }).boundingBox())!.height
+    const stilla = hojd === forra
+    forra = hojd
+    return stilla
+  }, { message: `${vy}: panelens höjd stabiliseras`, timeout: 5000, intervals: [100] }).toBe(true)
   const kort = await rutor(tv, '.player-bar > li')
   expect(kort, vy).toHaveLength(antal)
   expect(new Set(kort.map(k => Math.round(k.y))).size, `${vy}: rader`).toBe(rader)
