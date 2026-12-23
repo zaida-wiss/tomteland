@@ -1,11 +1,11 @@
 [Bokstavsgröten](bokstavsgroten.md)
 
 # Ord och meningar
-Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). Alla ord och meningar är godkända av ägaren (2026-12-23, #547, #548 och #549).
+Ärende: [#543](https://github.com/zaida-wiss/tomteland/issues/543). Alla ord och meningar är godkända av ägaren (2026-12-23, #547, #548 och #549). Det behöver inte vara julord, vinterord går lika bra (ägaren 2026-12-23).
 
 - I en mening ligger orden på sin plats, och det är bokstäverna i varje ord som är blandade.
 - Bokstäverna får aldrig ligga rätt från början.
-- Några barnord kan också bli ett annat riktigt ord: gran (garn, rang), ren (ner), röd (dör) och ängel (länge). Då säger spelet ”Det är också ett ord! Vilket julord kan det bli?” och räknar det inte som fel.
+- Några barnord kan också bli ett annat riktigt ord: gran (garn, rang), ren (ner), röd (dör) och ängel (länge). Då säger spelet ”Det är också ett ord! Vilket jul- eller vinterord kan det bli?” och räknar det inte som fel.
 
 ## Vuxna: långa julord (50, godkända)
 

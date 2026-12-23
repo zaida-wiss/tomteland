@@ -17,7 +17,7 @@ De nedfällda ska försvinna ur fokus: vid grad 0 blir raden lite utgråad och h
 Alla föremål, platser och motiv finns i listorna från början. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
 ## 2026-12-23 – Alla ord och meningar i Bokstavsgröten är godkända (ägaren, ärende #547, #548 och #549)
-De 50 orden och 20 korta meningarna för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används, och de 43 barnorden. I barnorden byts ”skinn” mot ”skägg”, som är ett tydligare julord.
+De 50 orden och 20 korta meningarna för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används, och de 43 barnorden. I barnorden byts ”skinn” mot ”skägg”. Orden behöver inte vara julord, vinterord går lika bra.
 
 ## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
 Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).

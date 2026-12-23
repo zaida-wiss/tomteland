@@ -3,7 +3,7 @@ Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i
 Gemensamma regler: [minispelsreglerna](README.md).
 
 ## Idé
-Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt plats tills ordet blir rätt.
+Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem till rätt plats tills ordet blir rätt.
 
 ## Beslut
 - Vuxna får långa julord eller en kort mening. Barn får ord på två till fem bokstäver (2026-12-23, ersätter tre eller fyra). Tolkning: orden kommer med det kortaste först, så att det börjar lätt.
