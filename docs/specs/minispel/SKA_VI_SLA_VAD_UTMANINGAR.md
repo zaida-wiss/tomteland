@@ -1,17 +1,17 @@
 [Säker på det?](ska-vi-sla-vad.md)
 
 # Utmaningar
-Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Godkända av ägaren 2026-12-23, utom delar av muntligt nr 31–47.
+Ärende: [#456](https://github.com/zaida-wiss/tomteland/issues/456). Alla är godkända av ägaren 2026-12-23.
 
 - Varje rad är ett par: ett vuxenalternativ och ett barnalternativ. Spelet slumpar ett par, och samma par kommer bara en gång per spel.
-- Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Ska man prata om något bestämt är det 30 sekunder utan avbrott. En paus på mer än 2 sekunder är ett avbrott (beslut 2026-12-23). Tolkning: det gäller alla utmaningar där man ska prata utan att pausa, och gruppen avgör med protest. Prata fritt kan vara 1 minut (beslut 2026-12-23). Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
+- Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Undantag: sånger har ingen klocka, utan är klara när sången är slut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Ska man prata om något bestämt är det 30 sekunder utan avbrott. En paus på mer än 2 sekunder är ett avbrott (beslut 2026-12-23). Tolkning: det gäller alla utmaningar där man ska prata utan att pausa, och gruppen avgör med protest. Prata fritt kan vara 1 minut (beslut 2026-12-23). Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
 - Antalet beror på hur vanligt ämnet är i vardagen: 8–10 för sådant de flesta kan, 5–7 för det mindre vanliga och 2–4 för det ovanliga. Det behöver alltså inte alltid vara tio (beslut 2026-12-23). Justera efter provspel.
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan de andra slår vad.
 - Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
 
 ## Muntligt (47 par)
 
-Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 och i-språket är ägarens egna idéer (2026-12-23), de andra är förslag som ägaren inte har godkänt än.
+Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 och i-språket är ägarens egna idéer. Alla är godkända (2026-12-23).
 
 | Nr | Vuxenalternativ | Tid | Barnalternativ (bara för barn) | Tid |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 oc
 | 36 | Håll ett tacktal till en stekpanna utan att pausa | 30 s | Säg tre snälla saker till en stol | 30 s |
 | 37 | Prata som en sportkommentator om det som händer i rummet, utan att pausa | 30 s | Prata som en robot | 30 s |
 | 38 | Håll en ton utan att andas in | 30 s | Säg ”hohoho” 10 gånger utan att skratta | 30 s |
-| 39 | Sjung en julsång med bara ordet ”mjau” så att någon känner igen den | 60 s | Sjung en julsång som en katt | 30 s |
+| 39 | Sjung en julsång med bara ordet ”mjau” så att någon känner igen den | ingen klocka | Sjung en julsång som en katt | ingen klocka |
 | 40 | Viska en mening så att någon tvärs över rummet kan upprepa den | 30 s | Säg en mening med stängd mun så att någon förstår den | 30 s |
 | 41 | Prata oavbrutet om potatis | 30 s | Prata om din favoritmat | 30 s |
 | 42 | Förklara en brödrost utan att säga bröd, rosta eller varm | 30 s | Förklara en banan utan att säga gul eller frukt | 30 s |
@@ -61,7 +61,7 @@ Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 oc
 | 44 | Berätta en hemsk nyhet med jätteglad röst | 30 s | Säg ”jag är jättearg” med jätteglad röst | 30 s |
 | 45 | Prata utan att säga ett ord som börjar på S | 30 s | Prata utan att säga ”jag” | 30 s |
 | 46 | Berätta om din dag på i-språket: byt alla vokaler mot i | 30 s | Säg ”tomten äter gröt” på i-språket: ”timtin itir grit” | 30 s |
-| 47 | Sjung första versen av en julsång på i-språket | 60 s | Säg namnen på 3 personer i rummet på i-språket | 30 s |
+| 47 | Sjung första versen av en julsång på i-språket | ingen klocka | Säg namnen på 3 personer i rummet på i-språket | 30 s |
 
 ## Fysiskt (20 par)
 
@@ -85,5 +85,5 @@ Nr 1–30 handlar mest om vad man kan. Nr 31–47 handlar om att prata. Nr 31 oc
 | 16 | Bygg ett torn av 6 muggar och ta ner det igen | 30 s | Bygg ett torn av 3 muggar | 30 s |
 | 17 | Plocka upp 10 russin med två pennor | 60 s | Plocka upp 5 russin med fingrarna i vantar | 60 s |
 | 18 | Gå baklänges runt bordet utan att nudda något | 30 s | Gå som en pingvin runt bordet | 30 s |
-| 19 | Vissla en hel julsång så att någon känner igen den | 60 s | Nynna en julsång så att någon känner igen den | 60 s |
+| 19 | Vissla en hel julsång så att någon känner igen den | ingen klocka | Nynna en julsång så att någon känner igen den | ingen klocka |
 | 20 | Skriv ditt namn läsligt med fel hand | 30 s | Rita en stjärna med ögonen stängda | 30 s |

@@ -9,7 +9,7 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 1. Introduktion.
 2. Would you rather. Alltid först, alltid samma.
 3. För varje minispelplats, i slumpad ordning bland de minispel som ingår:
-   - `[Minispel]`, med tre minuters väntan före och efter (se [mobilspecen](MOBIL_SPEC.md)).
+   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22) och detektivläge före nästa plats.
    - Auktion (fast).
    - Detektivstuga (fast).
    - Gissningar. Öppnas först efter det sjätte minispelet, se öppet.
@@ -25,7 +25,7 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 
 ## Placeholder
 
-Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Det gäller även för de sex platserna som inte är namngivna. Ett riktigt minispel byts in utan att ordningen ändras.
+Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Platsernas namn är bekräftade och står i [gissning och final](GISSNING_FINAL_SPEC.md). Ett riktigt minispel byts in utan att ordningen ändras.
 
 | Plats | Innehåll | Status |
 |---|---|---|
@@ -34,5 +34,4 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Det 
 
 ## Öppet
 
-- Namnen på de platser som inte är bekräftade.
 - Första fel efter sista minispelet, och utslagsminispel vid lika saldo (se GAME_ENGINE_SPEC).

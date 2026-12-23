@@ -3,7 +3,7 @@ Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i
 Gemensamma regler: [minispelsreglerna](README.md).
 
 ## Idé
-Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt plats tills ordet blir rätt.
+Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem till rätt plats tills ordet blir rätt.
 
 ## Beslut
 - Vuxna får långa julord eller en kort mening. Barn får ord på två till fem bokstäver (2026-12-23, ersätter tre eller fyra). Tolkning: orden kommer med det kortaste först, så att det börjar lätt.
@@ -15,5 +15,8 @@ Bokstäverna i ett julord ligger huller om buller. Man flyttar dem till rätt pl
 - Tolkning: tomtepengarna delas ut efter placering enligt de vanliga reglerna för vinstsumman, eftersom ägaren inte har sagt något annat.
 - Tolkning: vuxna får fyra långa ord och sedan en kort mening. Alla vuxna får samma ord och alla barn får samma ord, så att det är rättvist. De långa orden kommer i olika ordning, så att det inte hjälper att tjuvkika.
 
+- Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
+- Mobilen har en ljudknapp. Trycker man på den säger rösten: ”Flytta på bokstäverna. Vilket ord ska det bli?” (2026-12-23). Tolkning: alla får knappen, den säger aldrig svaret, och rösten är inspelad i förväg.
+
 ## Öppna frågor (grilla en i taget)
-1. Godkänna de korta meningarna och barnorden i [ordlistan](BOKSTAVSGROTEN_ORD.md). De 50 långa orden för vuxna är godkända (2026-12-23).
+Inga. Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).

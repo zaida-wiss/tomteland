@@ -6,8 +6,7 @@ Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning 
 Två tävlingar i ”Säker på det?”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
 ## Öppna frågor
-1. Ska några muntliga utmaningar vara samtal mellan två?
-2. Godkänna muntligt nr 31–47.
+Inga.
 
 ## Beslut
 - Det blir två av de tio minispelen (2026-12-23).
@@ -19,7 +18,8 @@ Två tävlingar i ”Säker på det?”. Spelarna satsar tomtepengar på om en s
 - Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
 - Klarar man utmaningen får man 50 tomtepengar, annars inget. Beloppet är detsamma för vuxna och barn, eftersom vuxna inte kan ta den lätta vägen. I lag får alla i laget 50 var (2026-12-23, svaret var otydligt i rösten och tolkat som ja).
 - Kan man inte göra utmaningen byter spelledaren till ett nytt par åt spelaren eller laget (2026-12-23).
-- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är godkända, utom muntligt nr 31–47 (2026-12-23).
+- En muntlig utmaning görs alltid ensam, aldrig som ett samtal mellan två. Från 7 spelare görs den i lag som förut (2026-12-23).
+- Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. Sånger har ingen klocka: ingen tid syns, och man trycker på Stopp när sången är slut. Efter Stopp kan de andra protestera som vanligt. Har ingen tryckt efter 2 minuter avslutas utmaningen och räknas som inte klarad (2026-12-23; att den räknas som inte klarad är en tolkning). [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är alla godkända (2026-12-23).
 - Minispelen heter Säker på det? Muntligt och Säker på det? Fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
 ## Grillhistorik

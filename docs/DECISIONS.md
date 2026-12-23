@@ -3,6 +3,21 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Rita-gissa: de 300 orden är godkända (ägaren, ärende #552)
+200 vardagsord och 100 julord. Mandel, tärna, mistel och julros är svåra att rita och byts mot öronmuffar, snöbollskrig, skidlift och kakburk. Se [orden](specs/minispel/RITA_GISSA_ORD.md).
+
+## 2026-12-23 – Säker på det?: alla utmaningar är godkända (ägaren, ärende #552)
+Även muntligt nr 31–47, där man pratar, sjunger och hittar på. Muntliga utmaningar görs alltid ensam, aldrig som samtal mellan två. Lagen från 7 spelare är kvar. Se [utmaningarna](specs/minispel/SKA_VI_SLA_VAD_UTMANINGAR.md).
+
+## 2026-12-23 – Säker på det?: sånger har ingen klocka (ägaren, ärende #552)
+Den som sjunger, visslar eller nynnar trycker på Stopp när sången är slut. Ingen tid syns. Efter 2 minuter avslutar spelet utmaningen, så att det inte fastnar. Undantag från att varje utmaning har 30 sekunder eller 1 minut.
+
+## 2026-12-23 – De tio platserna är bekräftade (ägaren, ärende #467)
+Torget i byn (start och final), Gamla biblioteket, Skogsstigen, Tomteverkstaden, Frusna sjön, Kyrkan, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret. De fem som saknar bakgrund får det i #580.
+
+## 2026-12-23 – Bokstavsgröten: ingen text på mobilen (ägaren, grillsession #543)
+Mobilen visar bara bokstäverna att dra. TV:n säger vad man ska göra. Mobilen har en ljudknapp som säger: ”Flytta på bokstäverna. Vilket ord ska det bli?” Den säger aldrig svaret. Ersätter texten ”Det är också ett ord! Vilket julord kan det bli?”.
+
 ## 2026-12-23 – Would you rather: 10 tomtepengar när bara den andra gissade rätt (ägaren, ärende #578)
 Den som blev rätt gissad men själv gissade fel får 10 tomtepengar i stället för 50. Den som gissar rätt får 50 som förut. Ersätter beloppet till den gissade i beslutet 2026-12-20 (50 till båda). Är båda gissningarna rätt blir det 60 i stället för 100.
 
@@ -16,8 +31,8 @@ Varje kategori är en lista, inte ett bräde: en liten bild och namnet, med miss
 De nedfällda ska försvinna ur fokus: vid grad 0 blir raden lite utgråad och hamnar längst ner i listan. Den fälls inte ihop, utan misstankegraden syns kvar och går snabbt att höja igen. Då blir fotot vanligt och raden flyttar upp. Tolkning: namnet går hela tiden att läsa. Byggs i #575 och #576.
 Alla föremål, platser och motiv finns i listorna från början. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
-## 2026-12-23 – De långa julorden i Bokstavsgröten är godkända (ägaren, ärende #547)
-De 50 orden för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Meningarna och barnorden är inte godkända än.
+## 2026-12-23 – Alla ord och meningar i Bokstavsgröten är godkända (ägaren, ärende #547, #548 och #549)
+De 50 orden och 20 korta meningarna för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används, och de 43 barnorden. I barnorden byts ”skinn” mot ”skägg”. Orden behöver inte vara julord, vinterord går lika bra.
 
 ## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
 Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
@@ -32,7 +47,7 @@ TV:n visar en liten prick per plats, där den aktuella är större, fylld och ly
 Alla bilder tas bort redan under spelets gång, så fort spelet inte behöver dem. Profilbilder och annat som behövs genom hela spelet tas bort när spelet är slut: i finalen, eller när någon trycker på Avsluta på TV:n. Tolkning: i finalen betyder när en vinnare är utsedd, eftersom spelet fortsätter om ingen löser mysteriet. I Reaktionsfoto tas bilder som inte valts bort direkt, och de valda när frasens röstning är klar. Det ersätter att de finns kvar tills hela minispelet är slut (2026-12-23, #455). Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild) och [#572](https://github.com/zaida-wiss/tomteland/issues/572).
 
 ## 2026-12-23 – Julcharader får fler fraser, och barn får egna (ägaren, grillsession #558)
-Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. [Förslaget](specs/minispel/JULCHARADER_FRASER.md) granskas av ägaren i #552.
+Minst 30 fraser per jargong i stället för fem, och egna, lättare fraser till barn. De 120 [fraserna](specs/minispel/JULCHARADER_FRASER.md) är godkända av ägaren (2026-12-23, #552).
 
 ## 2026-12-23 – Egen bild tas alltid med kameran (ägaren, grillsession #482)
 Man ska inte kunna välja en gammal bild. Fotoknapparna behåller den korta texten ”Ta foto” (tolkning av svaret). Ersätter att man kan välja en sparad bild (2026-12-19 och 2026-12-22). Man kan zooma in och ut medan kameran är igång, så att ansiktet passar i ovalen. Zoomen gäller överallt där spelet använder kameran, även i Reaktionsfoto. Se [Nissar](specs/NISSAR_SPEC.md) och [#559](https://github.com/zaida-wiss/tomteland/issues/559).

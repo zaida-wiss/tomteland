@@ -1,7 +1,7 @@
 # Julcharader: fraser
 [Till Julcharader](julcharader.md)
 
-**Status: förslag, inte granskat av ägaren** ([#552](https://github.com/zaida-wiss/tomteland/issues/552)). Beslut 2026-12-23 (#558): minst 30 fraser per jargong, och barn får egna, lättare fraser. De fem första i varje jargong finns redan i spelet. Tolkning: barnens fraser är desamma i alla jargonger.
+**Status: godkända av ägaren 2026-12-23** ([#552](https://github.com/zaida-wiss/tomteland/issues/552)). Beslut 2026-12-23 (#558): minst 30 fraser per jargong, och barn får egna, lättare fraser. De fem första i varje jargong finns redan i spelet. Tolkning: barnens fraser är desamma i alla jargonger.
 
 Varje fras ska gå att visa utan ord. Inga mörka eller farliga motiv.
 

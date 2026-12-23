@@ -1,7 +1,7 @@
 [Rita-gissa](rita-gissa.md)
 
 # Ord att rita
-Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Ägaren har beställt 200 vardagsord och 100 julord (beslut 2026-12-23). Orden nedan är ett förslag som ägaren inte har gått igenom än.
+Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Ägaren har beställt 200 vardagsord och 100 julord (beslut 2026-12-23). Orden är godkända av ägaren (2026-12-23).
 
 - Orden ska ett barn förstå, och de ska vara någorlunda lätta att rita.
 - Orden slumpas ur båda listorna tillsammans. Samma ord kommer bara en gång per spel.
@@ -247,7 +247,7 @@
 33. Kakform
 34. Lussekatt
 35. Gröt
-36. Mandel
+36. Öronmuffar
 37. Julskinka
 38. Köttbulle
 39. Prinskorv
@@ -268,7 +268,7 @@
 54. Luciatåg
 55. Stjärngosse
 56. Stjärngossestrut
-57. Tärna
+57. Snöbollskrig
 58. Ljus
 59. Tändsticka
 60. Brasa
@@ -310,5 +310,5 @@
 96. Domherre
 97. Gran
 98. Kotte
-99. Mistel
-100. Julros
+99. Skidlift
+100. Kakburk
