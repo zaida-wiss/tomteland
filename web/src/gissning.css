@@ -1,10 +1,9 @@
 .gissning { display: grid; gap: .5rem; width: 100%; justify-items: center }
 .gissning-knapp { background: rgba(255, 255, 255, .12); border: 1px solid #ffffff38; box-shadow: none; color: #fff7db; min-height: 48px }
 .gissning-knapp:disabled { opacity: 1; color: #fff7dbb3; border-style: dashed }
-.gissning-val { display: grid; gap: .5rem; width: 100%; padding: .75rem; border-radius: 1rem; text-align: left;
-  background: rgba(13, 32, 62, .35); border: 1px solid #ffffff38; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) }
+.gissning-val { display: grid; gap: .5rem; width: 100%; padding: .75rem; border-radius: 1rem; text-align: left; }
 .gissning-val label { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: .5rem }
-.gissning-val select { width: 100%; min-height: 48px; font: inherit; color: #fff7db; background: rgba(13, 32, 62, .55); border: 1px solid #ffffff38; border-radius: .75rem; padding: 0 .75rem }
+.gissning-val select { width: 100%; min-height: 48px; font: inherit; color: #fff7db; background: var(--glas); border: 1px solid var(--glas-kant); border-radius: .75rem; padding: 0 .75rem }
 .gissning-huvud { min-height: 48px; background: #ffd36b; color: #142c50; font-weight: 700 }
 .gissning-rad { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem }
 .gissning-rad button { min-height: 48px }

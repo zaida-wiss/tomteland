@@ -10,10 +10,6 @@ main.tv { width: min(100%, 80rem) }
 .panel > h2 { font-size: 1.15rem }
 .panel > code { font-size: .9rem; margin-bottom: .8rem }
 .roster {
-  background: rgba(13, 32, 62, .28);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid #ffffff38;
   border-radius: 1.5rem;
   padding: 1rem;
   color: #fff7db;
@@ -71,9 +67,12 @@ main.tv { width: min(100%, 80rem) }
 .own .dice::before { content: '🎲' }
 /* Fotot och namnet ligger direkt på bakgrunden; lobbyn bakom syns inte förrän stegen är klara. */
 main:not(.tv):has(.join-step) :is(header, .panel > :not(.own), .own > :not(.join-step)) { opacity: 0 }
-main:not(.tv) section:has(.own) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+/* Mobilens panel är en glasplatta. Den ligger på ::before, eftersom suddning på panelen skulle flytta knapparna i hörnet. */
+main:not(.tv) section:has(.own) { position: relative; isolation: isolate; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+main:not(.tv) section:has(.own)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
+main:not(.tv):has(.join-step) section::before { display: none }
 .hidden-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-/* Så mycket bakgrund som möjligt: inga ramar eller plattor, bara texten med skugga. */
+/* Nissarna står direkt i bilden. Bara texten har platta. */
 .roster, .tv section:has(> dl) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 .roster :is(h2, strong, .nisse-line, .balance, p), .player-bar li { text-shadow: 0 2px 4px #06192d, 0 0 8px #06192d }
 .own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
@@ -93,7 +92,7 @@ main:not(.tv) section:has(.own) { background: none; border: 0; box-shadow: none;
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 /* Stående oval att passa in huvudet i. */
 .photo-camera { width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
-label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }
+label.button { display: inline-block; padding: .4rem .8rem; border-radius: .7rem; cursor: pointer; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }
 .player-bar .answered[data-done="true"] { color: #6fd07f }
@@ -105,19 +104,12 @@ label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid cu
 .own .name-field:has(input) { padding-inline: 0 }
 .own .name-field:has(input) .dice { display: none }
 
-/* Lobbyn (WCAG): genomskinligt frostat glas, bara så stort som texten, med svart text. */
-.tv:has(> .invite) :is(.roster .elf-info :is(strong, .nisse-line), .portal h3, .portal figcaption, .panel dl),
-main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p, .join-step p) {
-  width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem;
-  background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  color: #000; text-shadow: none; border-radius: .7rem;
+/* I lobbyn och i stegen efter QR-koden finns ingen panel. Där står varje text på eget glas, bara så stort som texten. */
+.tv:has(> .invite) :is(.roster .elf-info :is(strong, .nisse-line), .portal h3, .portal figcaption, .panel dl), .join-step p {
+  width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem; border-radius: .7rem;
+  background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: var(--glas-text);
 }
-.tv:has(> .invite) :is(.roster .elf-info, .portal figcaption, .panel dl) :is(strong, span, b, dt, dd),
-main:not(.tv):has(.own .reroll, .join-step) :is(header, .own .elf-info, .panel > dl) :is(h1, p, strong, span, b, dt, dd) { color: #000; text-shadow: none }
 .tv:has(> .invite) .roster .elf-info { align-content: start }
-/* Oskärpa gör plattan till referens för tärningen: i egna kortet räcker den genomskinliga ytan. */
-main:not(.tv) .own .elf-info :is(strong, .nisse-line) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-block: 0 }
-@media (max-height: 700px) { main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p) { padding-block: 0 } }
 /* Pricken och namnet på samma rad, även när namnet är långt. Till vänster finns plats för tärningen. */
 .own .elf-info strong { display: flex; justify-content: center; align-items: center; padding-inline: 3.4rem .2rem }
 .own .elf-info strong .name-field { flex: 0 1 auto; min-width: 0; padding: 0 }

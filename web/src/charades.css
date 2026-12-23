@@ -4,17 +4,12 @@
   padding: 1rem;
   border-radius: 1rem;
   color: #fff7db;
-  background: #234b35;
-  border: 3px double #d4a64a;
 }
 .charade h3 { margin: 0; font: 400 1.65rem var(--script) }
 .charade [role="timer"] { font-weight: bold; font-variant-numeric: tabular-nums }
 .charade strong {
   overflow-wrap: anywhere;
-  color: #142c50;
-  background: #fff7db;
-  border-radius: .6rem;
-  padding: .8rem;
+  color: #ffd98a;
   font-size: 1.25rem;
 }
 .charade button { border-color: #fff7db }

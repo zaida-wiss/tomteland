@@ -6,8 +6,7 @@
 .wyr-option, .wyr-choices button {
   display: grid; gap: .4rem; align-content: start; justify-items: center; text-align: center;
   min-height: 48px; padding: .9rem; border-radius: 1.2rem; color: #fff7db; font: inherit;
-  background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; box-shadow: none;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: var(--glas); border: 1px solid var(--glas-kant); box-shadow: none;
 }
 .wyr-symbol { font-size: 2.2rem; color: #ffd98a }
 .wyr-text { font-size: 1.15rem }
@@ -15,13 +14,13 @@
 .wyr-standing-elf { display: grid; justify-items: center; width: 4.5rem; font-size: .9rem }
 .wyr-portrait { display: block; width: 3.5rem }
 .wyr-hits { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; font-size: 1.1rem }
-.wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 2rem; background: rgba(13, 32, 62, .38); border: 1px solid #ffffff38; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px) }
+.wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 2rem; background: var(--glas); border: 1px solid var(--glas-kant) }
 .wyr-hits .wyr-portrait { width: 2.4rem }
 .wyr-calm { margin: 0; text-align: center; opacity: .8 }
-.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: #000; color: #fff; font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
+.wyr-name { padding: .1rem .6rem; border-radius: 1rem; background: var(--glas); color: var(--glas-text); font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
 .wyr-name > span { display: block }
 .wyr-key { display: flex; gap: .5rem; justify-content: center }
-.wyr-key span { flex: 1; background: #000; border-radius: .7rem; padding: .4rem; font-weight: bold; text-align: center }
+.wyr-key span { flex: 1; background: var(--glas); border-radius: .7rem; padding: .4rem; font-weight: bold; text-align: center }
 .wyr [data-result="🔍"] { color: #a7e4ff }
 .wyr [data-result="🎯"] { color: #ffd36b }
 .wyr [data-result="🔍🎯"] { color: #adffbc }
@@ -45,13 +44,12 @@ section:has(.wyr-mobile) { padding: .5rem; border: none }
   padding: 0; gap: 0; grid-template-rows: minmax(58px, 1fr) auto; align-items: center;
   font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.15; border-color: #fff7db99;
 }
-/* Texten ligger över nissen, så att den alltid går att läsa. Suddningen skulle stänga in den bakom nissen. */
-.wyr-choices button { backdrop-filter: none; -webkit-backdrop-filter: none }
-.wyr-choices button > :last-child { position: relative; z-index: 2; width: 100%; padding: .22rem; background: #0d203ecc; border-radius: 0 0 1.2rem 1.2rem }
-.wyr-slot { background: black; border-radius: 1rem }
+/* Texten ligger över nissen, på eget glas, så att den alltid går att läsa. */
+.wyr-choices button > :last-child { position: relative; z-index: 2; width: 100%; padding: .22rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
+.wyr-slot { background: var(--glas); border-radius: 1rem }
 .wyr-choices .wyr-symbol {
   width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.4rem;
-  background: #142c50; border-radius: 1.2rem 1.2rem 0 0;
+  border-radius: 1.2rem 1.2rem 0 0;
 }
 .wyr-choices button[aria-pressed="true"] { border-color: #ffd36b }
 /* Hela nissen, två tredjedelar av rutan (#380). Smal nog att rutans mitt går att klicka. */

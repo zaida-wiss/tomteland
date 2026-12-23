@@ -148,7 +148,7 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 Delas upp i små ärenden, se ärende #49.
 
 ## Frostat glas (beslut 2026-12-19)
-All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .46)`, `blur(16px)`, kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Knappar behåller sina färger.
+All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .46)`, `blur(16px) brightness(.7)` (dämpar ljusa bakgrunder), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Knappar behåller sina färger. Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. `e2e/glas.spec.ts` mäter det i alla vyer.
 
 Paneler är samma glas, utan tjock ram. Rubriker är guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
 
