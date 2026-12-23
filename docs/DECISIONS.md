@@ -3,6 +3,10 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-23 – Misstankar i fyra kategorier med samma system (ägaren, grillsession #565)
+Misstankarna i detektivboken har fyra kategorier: vem, föremål, plats och motiv. Alla fungerar och ser likadana ut. Varje sak får en egen misstankegrad, och det mest misstänkta ligger alltid överst i listan. Tolkning: skalan är fortfarande 0–5 enligt #330, där 0 betyder fri från misstanke. Ägaren sa ”1 till 5”.
+Öppet i #565: listans form, och om man också ska kunna flytta saker upp och ner i den. Regler: [speldetaljer](specs/SPELDETALJER_SPEC.md).
+
 ## 2026-12-23 – De långa julorden i Bokstavsgröten är godkända (ägaren, ärende #547)
 De 50 orden för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används. Meningarna och barnorden är inte godkända än.
 
