@@ -14,7 +14,7 @@ Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hantera
 Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
 
 1. Så fort någon har använt Peka ut visas det stort på TV:n, med symbol och texten ”Peka ut”.
-2. Sedan väljer den som använde fördelen vem som ska göra uppgiften. Då visas även det namnet på TV:n.
+2. Sedan väljer den som använde fördelen vem som ska göra uppgiften. Då visas även det namnet på TV:n, och den utpekades mobil visar meddelandet ”Du har blivit utpekad”.
 3. Skickar den utpekade uppgiften vidare med Friköp visas det nya namnet på samma sätt (tolkning).
 4. Vem som pekade ut visas i sammanställningen innan man lämnar platsen.
 
