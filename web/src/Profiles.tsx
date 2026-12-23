@@ -186,7 +186,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
   if (editing) return <PhotoEditor id={id} face={face} cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
   return (
     <div className="photo-controls">
-      <button onClick={() => setEditing(true)}>📷 {photo ? 'Byt bild' : 'Egen bild'}</button>
+      <button onClick={() => setEditing(true)}>📷 Ta foto</button>
       {photo && <button onClick={() => { if (confirm('Ta bort din bild?')) setPhoto?.(null) }} aria-label="Ta bort egen bild">🗑</button>}
     </div>
   )
