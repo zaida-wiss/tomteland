@@ -8,7 +8,7 @@ import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
-import { Slutgissning, Slutgissningar } from './Slutgissning'
+import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { enableBell } from './sound'
@@ -158,9 +158,11 @@ function Game({ game, players, mySeat, profiles, narrationProgress, castStage, i
               <button disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
+          {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} />}
           {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+            discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}

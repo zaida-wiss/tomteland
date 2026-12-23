@@ -58,7 +58,9 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
     game = players.reduce((g, player) => play(g, { type: 'done', player } as Command)!, game)
     game = play(game, { type: 'next', player: players[0] })!
   }
-  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])) }
+  // Finalen i betänketid (#367), med en klocka i verklig tid så att tickarna inte flyttar fasen under testet.
+  const thinking = phase === 'final' ? { finalClock: { stage: 'thinking' as const, deadline: Date.now() + 600000 } } : {}
+  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])), ...thinking }
   await store.save({ ...session, game, version: session.version + 1 })
   store.close()
   await start()
@@ -141,7 +143,8 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
   phones[0].emit('seal', [right])
   phones[0].emit('seal', [right])
   await pause(300)
-  expect(seen[0].games.at(-1)?.final).toEqual({ closed: false, sealed: [1], waiting: [2, 3] })
+  expect(seen[0].games.at(-1)?.final).toMatchObject({ closed: false, sealed: [1], waiting: [2, 3] })
+  expect(seen[0].games.at(-1)?.final?.clock?.stage).toBe('thinking')
   phones[1].emit('seal', [])
   phones[2].emit('seal', [{ ...right, item: 'fel' }])
   await pause(300)
