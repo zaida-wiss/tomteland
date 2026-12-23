@@ -9,9 +9,10 @@ Status: idé under grillning. Ärende: [#468](https://github.com/zaida-wiss/tomt
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (beslut 2026-12-23).
 - Lagen ritar ett i taget. TV:n visar en enda stor teckning, och de andra lagen tittar på (beslut 2026-12-23).
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 1 minut per teckning (beslut 2026-12-23).
+- Varje lag ritar två gånger, med en ny person som ritar andra gången (beslut 2026-12-23).
 
 ## Öppna frågor (grilla en i taget)
 1. Hur lagen delas in.
-2. Antal omgångar.
+2. Antal omgångar när man är 2 eller 3 och spelar var för sig.
 3. Hur bedöms gissningen, och vem får belöningen?
 4. Vad man ritar, och hur barn som inte läser får veta det.
