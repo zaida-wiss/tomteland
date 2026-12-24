@@ -37,7 +37,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await expectMobileFit(phone)
     await field.press('Enter')
     await phone.setViewportSize(viewport)
-    await phone.getByRole('button', { name: /Egen bild/ }).click()
+    await phone.getByRole('button', { name: '📷 Ta foto' }).click()
     await expectMobileFit(phone)
     await phone.close()
   })

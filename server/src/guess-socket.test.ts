@@ -88,12 +88,11 @@ it('en gissning från en mobil är gratis, ger antal rätt till alla', async () 
   const seen = [tv, phones[1]].map(collect)
   const seat = players.indexOf(game.mystery!.solution.culprit) + 1
   phones[0].emit('guess', seat, 'fel', 'fel', 'fel')
-  await pause(300)
   for (const { games, rejections } of seen) {
+    await expect.poll(() => games.at(-1)?.guessResults, answered).toEqual([{ seat: 1, correct: 1 }])
     expect(rejections).toEqual([])
-    expect(games.at(-1)?.guessResults).toEqual([{ seat: 1, correct: 1 }])
   }
-  expect(seen[0].rosters.at(-1)?.map(p => p.coins)).toEqual([50, 50, 50])
+  await expect.poll(() => seen[0].rosters.at(-1)?.map(p => p.coins), answered).toEqual([50, 50, 50])
 })
 
 it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet', async () => {
@@ -104,9 +103,10 @@ it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet
   phones[0].emit('guess', 1, 42, 'x', 'x')
   phones[0].emit('guess', '1', 'x', 'x', 'x')
   tv.emit('guess', 1, 'x', 'x', 'x')
+  await expect.poll(() => asPhone.rejections, answered).toHaveLength(3)
+  await expect.poll(() => asTv.rejections, answered).toHaveLength(1)
+  // Negativt: ingen gissning ska ha registrerats. Väntan här ger de ogiltiga gissningarna tid att felaktigt slå igenom.
   await pause(300)
-  expect(asPhone.rejections).toHaveLength(3)
-  expect(asTv.rejections).toHaveLength(1)
   expect(asPhone.games.at(-1)?.guessResults).toBeUndefined()
 })
 
@@ -116,10 +116,12 @@ it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning',
   const screen = collect(tv)
   phones[0].emit('guess', 2, 'x', 'x', 'x')
   phones[0].emit('guess', 2, 'x', 'x', 'x')
+  await expect.poll(() => screen.games.at(-1)?.guessResults, answered).toHaveLength(1)
+  // Negativt: det andra klicket ska inte ge en gissning till. Väntan här ger det tid att felaktigt slå igenom.
   await pause(300)
   expect(phone.rejections).toEqual([])
   expect(screen.games.at(-1)?.guessResults).toHaveLength(1)
-  expect(screen.rosters.at(-1)?.map(p => p.coins)).toEqual([50, 50, 50])
+  await expect.poll(() => screen.rosters.at(-1)?.map(p => p.coins), answered).toEqual([50, 50, 50])
 })
 
 it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdatering', async () => {
@@ -127,11 +129,9 @@ it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdaterin
   const seen = [tv, ...phones].map(collect)
   const { solution } = game.mystery!
   phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
-  await pause(300)
   for (const { games, rejections } of seen) {
+    await expect.poll(() => games.at(-1), answered).toMatchObject({ phase: 'final', winner: 2 })
     expect(rejections).toEqual([])
-    const last = games.at(-1)
-    expect(last).toMatchObject({ phase: 'final', winner: 2 })
     // Ingen tidigare uppdatering har röjt vinnaren.
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
@@ -162,8 +162,9 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
   const answer = { seat: 1, item: 'x', place: 'x', motive: 'x' }
   for (const bad of ['x', [null], [{ ...answer, seat: 9 }], [{ ...answer, item: 4 }], [answer, answer, answer]]) phones[0].emit('seal', bad)
   tv.emit('seal', [answer])
+  await expect.poll(() => phone.rejections.length, answered).toBeGreaterThanOrEqual(4)
+  await expect.poll(() => screen.rejections, answered).toHaveLength(1)
+  // Negativt: ingen försegling ska ha registrerats. Väntan här ger de ogiltiga försegligarna tid att felaktigt slå igenom.
   await pause(300)
-  expect(phone.rejections.length).toBeGreaterThanOrEqual(4)
-  expect(screen.rejections).toHaveLength(1)
   expect(phone.games.at(-1)?.final?.sealed ?? []).toEqual([])
 })
