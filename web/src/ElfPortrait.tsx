@@ -3,14 +3,16 @@ import { holeFor, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, typ
 
 // Nissen är en färdig bild med ett hål. Fotot (eller ett illustrerat ansikte) ritas under bilden och syns genom hålet.
 // view 'full' visar hela nissen, 'face' zoomar från axlarna upp till luvspetsen.
-export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, face?: 'smile', photo?: string, view?: View }) {
+export function ElfPortrait({ id, face, photo, view = 'face', crop }: { id: string, face?: 'smile', photo?: string, view?: View, crop?: 'left' | 'right' }) {
   // Fem pannluggar, tre glasögonval och två fräkningsmönster.
   const index = Number(id.slice(1)) - 1
   const fringe = index % 5
   const glasses = Math.floor(index / 5) % 3
   const uid = useId()
   const hole = holeFor(id)
-  const box = viewBoxFor(id, view)
+  // crop: bara en remsa av nissens vänstra eller högra sida, till grannen i svepet (#246).
+  const whole = viewBoxFor(id, view)
+  const box = crop ? { ...whole, x: whole.x + whole.width * (crop === 'left' ? .18 : .62), width: whole.width * .2 } : whole
   // Klippet är något större än hålet; bildens täta kant döljer överlappet.
   const clip = { ...hole, rx: hole.rx * 1.03, ry: hole.ry * 1.03 }
   const frame = photoFrame(clip)

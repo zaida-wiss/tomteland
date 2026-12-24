@@ -81,7 +81,7 @@ function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introd
       {browse ? (
         <div className="figure-swipe" {...swipeFigure}>
           {near?.map((id, index) => (
-            <span key={index} className={'peek ' + (index ? 'next' : 'prev')} aria-hidden="true"><ElfPortrait id={id} view="full" /></span>
+            <span key={index} className={'peek ' + (index ? 'next' : 'prev')} aria-hidden="true"><ElfPortrait id={id} view="full" crop={index ? 'left' : 'right'} /></span>
           ))}
           {figure}
           <Arrows what="nissefigur" browse={step => browse('figure', step)} />
