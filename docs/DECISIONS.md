@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Gissa tiden hoppas över i glastestet mot dev (godkänt av ägaren, ärende #641)
+Kontrollen av Gissa tiden i `e2e/glas.spec.ts` hoppas över när testerna körs mot driftsatt dev, tills minispelet ligger i spelordningen (#476). Dev kan inte nå minispelet utan en testgenväg i den driftsatta servern. Kontrollen körs fortfarande lokalt och före `dev` och `main`, och de andra kontrollerna i filen körs även mot dev.
+
+## 2026-12-24 – Namn och Vuxen/Barn krävs före lobbyn (ägaren, skriftligt, ärende #544)
+Man kommer inte till lobbyn förrän namnet är skrivet och Vuxen eller Barn är valt. Klar är grå tills allt är ifyllt. Trycker man på den grå knappen får det som saknas en röd kant. Är rummet fullt nekas nya spelare direkt när de skannar QR-koden. Tolkning: bilden går fortfarande att hoppa över, det som saknas visas också med en kort text, och den som inte är klar när TV:n startar spelet är inte med. Ersätter att namnsteget gick att hoppa över. Se [nissar](specs/NISSAR_SPEC.md).
+
+## 2026-12-24 – Flera PR:er får vara öppna samtidigt (ägaren, skriftligt)
+Spärren på en öppen PR per målgren tas bort, eftersom den blev en flaskhals. Tolkning: bara PR:er som beror på varandra går i ordning, märkta med `Blockeras av #N`. Underlag: av 347 kontrollerade sammanslagningar 2026-12-19 till 2026-12-24 krockade 19, varav 12 i den här filen och 4 i kod eller tester. Ersätter ”PR-kö per målgren” från 2026-12-23 och ”en i taget i kö” i #430. Att senaste `stage` dras in före PR gäller fortfarande. Se [leveransreglerna](../AGENTS.md#leverera).
+
 ## 2026-12-24 – Spelarlistans sidomarginal är 13,5 rem (godkänt av ägaren, ärende #626)
 Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. Ärendet #622 är löst av #473, och grenen med 13 rem tas inte vidare. Se [designsystemet](design/DESIGN_SYSTEM.md).
 

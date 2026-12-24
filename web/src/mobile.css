@@ -73,9 +73,10 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
-  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) }
-  & .misstankar-bild { width: 1.6rem }
-  & .misstankar-nivaer button { min-width: 32px; min-height: 36px; padding: 0 }
+  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) auto }
+  & .misstankar-bild { width: 1.6rem; min-height: 0 }
+  & .misstankar-falla { min-width: 32px; min-height: 32px; padding: 0 }
+  & .misstankar-markor button { min-width: 32px; min-height: 36px; padding: 0 }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }

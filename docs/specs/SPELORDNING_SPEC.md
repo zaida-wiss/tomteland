@@ -32,6 +32,12 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Plat
 | 1 | Would you rather | finns |
 | 2–10 | `[Minispel]` (slumpas) | placeholder |
 
+## I koden (#476)
+
+Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel som är klart läggs till på en rad i `BUILT` och spelas då på sin lottade plats.
+
+Tills dess spelas julcharader på placeholder-platserna, som före #476. Gissa tiden är en placeholder tills resultat och tomtepengar är byggda (#515). Auktion och detektivstuga är inte med i spelets gång förrän de är byggda.
+
 ## Öppet
 
 - Första fel efter sista minispelet, och utslagsminispel vid lika saldo (se GAME_ENGINE_SPEC).

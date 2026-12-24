@@ -117,8 +117,10 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-button.nasta:not(:disabled) { border: 3px solid var(--fokus) }
+button.nasta:not(:disabled, [aria-disabled="true"]) { border: 3px solid var(--fokus) }
 button:active { transform: translateY(2px) }
+/* Grå knapp som ändå svarar: ett tryck visar vad som saknas (#544). */
+button.nasta[aria-disabled="true"] { border: 3px dashed #c9c9c9; color: #c9c9c9 }
 button:disabled { opacity: .6; cursor: wait }
 code { display: block; margin-top: .6rem; overflow-wrap: anywhere }
 

@@ -73,7 +73,6 @@
 - Reaktionsfoto, minispelet med delarna #529–#531 – [#528](https://github.com/zaida-wiss/tomteland/issues/528)
 - Säker på det?, två minispel: muntligt och fysiskt – [#533](https://github.com/zaida-wiss/tomteland/issues/533)
 - Bokstavsgröten, det tionde minispelet: flytta bokstäver till julord – [#546](https://github.com/zaida-wiss/tomteland/issues/546)
-- Välj vuxen eller barn när man skapar sin nisse – [#544](https://github.com/zaida-wiss/tomteland/issues/544)
 - Utslagsomspel vid delad förstaplats – [#511](https://github.com/zaida-wiss/tomteland/issues/511)
 - Berättarens text nere på TV:n och tyst i mobilen – [#346](https://github.com/zaida-wiss/tomteland/issues/346)
 - Startsidan enligt målbilden – [#354](https://github.com/zaida-wiss/tomteland/issues/354)

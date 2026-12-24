@@ -68,7 +68,7 @@ describe('förseglad slutgissning', () => {
     const context = { now: 0, online: ['a'] }
     const sealed = play(final, seal('a', final.mystery!.solution), context)!
     expect(sealed.solved).toBeUndefined()
-    expect(run(sealed, { type: 'host', action: 'skip' }).solved).toEqual(['a'])
+    expect(run(sealed, { type: 'host', action: 'skip', step: 'thinking' }).solved).toEqual(['a'])
   })
 
   it('en spelare som lämnar väntas inte in och kan inte vinna', () => {
@@ -86,9 +86,9 @@ describe('förseglad slutgissning', () => {
   })
 
   it('en bedömd final tar inte emot fler gissningar', () => {
-    const closed = run(reach('final'), { type: 'host', action: 'skip' })
+    const closed = run(reach('final'), { type: 'host', action: 'skip', step: 'thinking' })
     expect(play(closed, seal('a', wrong))).toBeUndefined()
-    expect(play(closed, { type: 'host', action: 'skip' })).toBeUndefined()
+    expect(play(closed, { type: 'host', action: 'skip', step: 'thinking' })).toBeUndefined()
   })
 })
 

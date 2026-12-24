@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
+import { joinGame } from './intro.js'
 
 test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe genom hela spelet', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
@@ -11,7 +12,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -63,7 +64,7 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

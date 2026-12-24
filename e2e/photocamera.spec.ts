@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipJoinSteps } from './intro.js'
+import { joinGame } from './intro.js'
 
 test.use({ launchOptions: {
   executablePath: process.env.CHROMIUM_PATH,
@@ -11,8 +11,7 @@ async function editor(browser: Browser, tv: Page) {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 }, baseURL: undefined })
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   return phone
 }
