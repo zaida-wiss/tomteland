@@ -187,5 +187,9 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(4)
   await expectMobileFit(phones[0])
+  // #685: även med en rad utfälld skrollar bara listan, aldrig sidan.
+  await phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first().click()
+  await expect(phones[0].getByRole('region')).toBeVisible()
+  await expectMobileFit(phones[0])
   for (const screen of phones) await screen.close()
 })

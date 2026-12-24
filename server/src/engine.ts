@@ -1,5 +1,5 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast } from './presentation.js'
+import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
@@ -72,6 +72,8 @@ export type Game = {
   missionsUsed?: number[]
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
+  /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
+  found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när spelet har en vinnare: en helt rätt tidig gissning, eller finalens bedömning (#126). */
@@ -778,6 +780,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
+    ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...own && callView(game, player) && { call: callView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },

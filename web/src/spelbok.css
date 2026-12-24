@@ -21,6 +21,10 @@
 .misstankar-rad .misstankar-bild { padding: 0; border: 0 }
 .misstankar-namn { color: #fff7db }
 .misstankar-falla { min-width: 48px; min-height: 48px; padding: 0; font-size: 1rem; border-color: #ffffff66 }
+.misstankar-rad:has(.misstankar-ut) { grid-template-columns: 48px minmax(0, 1fr) 48px 48px 48px }
+.misstankar-rad .misstankar-ut { min-width: 48px; min-height: 48px; padding: 0; border-color: #ffffff66 }
+.misstankar-utfallt { grid-column: 1 / -1; display: flex; gap: .5rem; align-items: center; color: #fff7db }
+.misstankar-utfallt ul { flex: 1; margin: 0; padding: 0; list-style: none }
 .misstankar-falla[aria-pressed="true"] { background: #c9c9c9; border-color: #c9c9c9; color: #142c50 }
 .misstankar-markor { grid-column: 1 / -1; display: flex; gap: .25rem; touch-action: pan-y; user-select: none }
 .misstankar-markor button { flex: 1 1 0; min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; border-color: #ffffff66 }

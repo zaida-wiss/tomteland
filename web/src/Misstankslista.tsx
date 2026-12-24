@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Framkommet } from '@tomteland/shared'
 import { sortera, type Grad } from './misstankar'
 import { LyssnaKnapp } from './Valslista'
 
 // #575: en lista av rader med bild, namn och fem märken för misstankegraden. Listan vet inte vad raderna är.
 // Grad 0 (nedfälld) gör raden grå och flyttar den längst ner, men märkena finns kvar. Sorteringen sker här.
-export type Post = { id: string, namn: string, grad: Grad, bild?: ReactNode }
+export type Post = { id: string, namn: string, grad: Grad, bild?: ReactNode, framkommet?: Framkommet[] }
 
 const MARKEN = [1, 2, 3, 4, 5] as const
 
 export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id: string, grad: Grad) => void }) {
   const [stor, setStor] = useState<string | null>(null)
+  // Dragspel (#685): en rad i taget är utfälld.
+  const [ute, setUte] = useState<string | null>(null)
   const lista = useRef<HTMLDivElement>(null)
   // Vilken knapp som ska få fokus efter nästa uppdatering, eftersom raden flyttar sig när graden ändras.
   const fokus = useRef<string | null>(null)
@@ -48,18 +51,34 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
   return (
     <div ref={lista} className="misstankar">
       {ordning.map(plats => {
-        const { id, namn, grad, bild } = poster[plats]
+        const { id, namn, grad, bild, framkommet } = poster[plats]
         return (
           <div key={id} role="group" aria-label={namn} data-rad={id} data-fri={grad === 0 ? 'true' : undefined} className="misstankar-rad">
             <button type="button" className="misstankar-bild" aria-label={`Visa ${namn} stort`} data-fokus={`bild:${id}`}
               onClick={() => { fokus.current = 'tillbaka'; setStor(id) }}>{bild}</button>
             <span className="misstankar-namn">{namn}</span>
             <LyssnaKnapp namn={namn} />
+            {framkommet && <button type="button" className="misstankar-ut" aria-expanded={ute === id}
+              aria-label={`Vad som framkommit om ${namn}`} title={`Vad som framkommit om ${namn}`}
+              onClick={() => setUte(ute === id ? null : id)}>{ute === id ? '▲' : '▼'}</button>}
             <Falla id={id} grad={grad} namn={namn} satt={satt} />
             <Markor id={id} grad={grad} namn={namn} satt={satt} />
+            {framkommet && ute === id && <Utfallt namn={namn} framkommet={framkommet} />}
           </div>
         )
       })}
+    </div>
+  )
+}
+
+function Utfallt({ namn, framkommet }: { namn: string, framkommet: Framkommet[] }) {
+  const rader = framkommet.length
+    ? framkommet.map(f => (f.private ? 'Bara du vet: ' : '') + f.text)
+    : ['Inget har framkommit än.']
+  return (
+    <div className="misstankar-utfallt" role="region" aria-label={`Framkommet om ${namn}`}>
+      <ul>{rader.map((rad, index) => <li key={index}>{rad}</li>)}</ul>
+      <LyssnaKnapp namn={rader.join(' ')} />
     </div>
   )
 }

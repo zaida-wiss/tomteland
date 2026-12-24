@@ -31,7 +31,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void }) {
+export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla, framkommet }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [egen, setEgen] = useState(false)
@@ -53,8 +53,8 @@ export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla 
     return profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} view="head" />
   }
   // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
-  const alternativ: { namn: string, bild?: ReactNode }[] = kategori === 'culprit'
-    ? names.map((namn, plats) => ({ namn, bild: portratt(plats) }))
+  const alternativ: { namn: string, bild?: ReactNode, framkommet?: Post['framkommet'] }[] = kategori === 'culprit'
+    ? names.map((namn, plats) => ({ namn, bild: portratt(plats), framkommet: framkommet?.[plats + 1] }))
     : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
   const grader = bedomning.las(alternativ.length, kategori)
   const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))

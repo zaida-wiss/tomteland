@@ -53,7 +53,12 @@ export interface Mission {
   clip?: string
 }
 
+/** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
+export type Framkommet = { text: string, private?: true }
+
 export interface GameView {
+  /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
+  framkommet?: Record<number, Framkommet[]>
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */

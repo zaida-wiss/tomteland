@@ -255,7 +255,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </>
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
-      {me && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices}
+      {me && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(
