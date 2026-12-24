@@ -19,7 +19,7 @@ Kör Playwright med tre isolerade webbläsarkontexter för TV, mobil A och mobil
 | --- | --- | --- |
 | S1 | Vitest, testa återstart efter paus med 2, 3 och 4 spelare, varav en frånkopplad. | Det krävs 2, 2 respektive 3 olika röster. Dubbeltryck ger en röst. |
 | S2 | Integration, koppla ned en av fyra under ett minispel. Låt två trycka Starta. Låt sedan den fjärde spelaren lämna frivilligt i ett separat fall med tre kvarvarande. | Avbrott pausar alla. Två röster räcker vid tre kvarvarande, aldrig vid fyra. |
-| S3 | Integration med styrd klocka, spara framsteg, stäng alla klienter och starta om servern. Testa separata sessioner efter 71 och 73 timmar från senaste spelaktivitet. Skicka bara ping i det senare fallet. | Framsteg kan återställas efter 71 timmar. Efter 73 timmar är sessionen otillgänglig trots ping. Kontrollera även rensning av sessionen. |
+| S3 | Integration med styrd klocka, spara framsteg, stäng alla klienter och starta om servern. Testa separata sessioner efter 13 och 15 dagar från senaste spelaktivitet. Skicka bara ping i det senare fallet. | Framsteg kan återställas efter 13 dagar. Efter 15 dagar är sessionen otillgänglig trots ping. Kontrollera även rensning av sessionen. |
 | S4 | Integration, avsluta först en delrunda och sedan hela spelet. | Spelarens egen bild finns kvar efter delrundan, skickas till servern, syns på TV:n och tas bort vid spelets slut (beslut 2026-12-24). |
 | S5 | Integration, avsluta ett spel och lämna ett annat orört i över 14 dagar, kör sedan nattrensningen. | Avslutade spels bilder är borta direkt, och det orörda sparade spelets bilder och data tas bort i nattrensningen. Spel som lämnats eller pausats men är yngre än 14 dagar finns kvar (beslut 2026-12-24). |
 
