@@ -17,6 +17,9 @@ const icons = {
   peek: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
   pass: 'M13 5a8 8 0 1 0 0 14M9 12h12m-4-4 4 4-4 4',
   hacker: 'M3 9a6 6 0 1 0 12 0A6 6 0 1 0 3 9Zm14 0a6 6 0 1 1-8 8',
+  // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
+  lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
+  unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',
   point: 'M9 12V4.5a1.5 1.5 0 0 1 3 0V10l5.5 1.2a2 2 0 0 1 1.5 2.3L18 20H10l-5-6a1.6 1.6 0 0 1 2.4-2Z'
 }
 export const Icon = ({ name }: { name: keyof typeof icons }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
