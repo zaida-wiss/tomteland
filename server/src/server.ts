@@ -9,6 +9,7 @@ import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
+import { lastMidnight } from './midnight.js'
 
 // Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
 const KEPT = 14 * 86400000
@@ -98,11 +99,22 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       for (const player of room.players.values()) player.emit('rejected')
     }
   }
-  const cleanup = setInterval(expire, 60000).unref()
-  http.once('close', () => clearInterval(cleanup))
-
   // One authoritative process. Serialize admission and writes before publishing.
   let pending = Promise.resolve()
+  // Nattrensningen körs en gång efter varje midnatt, och vid start eftersom en gratis server kan ha sovit då.
+  let purged: number | undefined
+  function purge() {
+    const midnight = lastMidnight(now())
+    if (midnight === purged) return
+    pending = pending.then(async () => {
+      await db.purge(new Date(now()), midnight, [...rooms.keys()])
+      purged = midnight
+    }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
+  }
+  purge()
+  const cleanup = setInterval(() => { expire(); purge() }, 60000).unref()
+  http.once('close', () => clearInterval(cleanup))
+
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
     const playing = online(room)
@@ -117,7 +129,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Riktiga namn raderas när spelet är slut.
     const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
     const villagers = started ? roundProfiles(session) : session.villagers
-    const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline() : session.expires, version: session.version + 1 }
+    const finishedAt = game.winner || game.solved?.length ? session.finishedAt ?? now() : undefined
+    const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
     // Den som inte hann välja är inte med och får veta det.
