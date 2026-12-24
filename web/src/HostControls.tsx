@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ClientEvents, FinalStep, GameView } from '@tomteland/shared'
+import type { ClientEvents, GameView, HostStep } from '@tomteland/shared'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Icon } from './Icon'
 
@@ -28,7 +28,7 @@ export function SoundButton() {
 export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.'
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
-export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: FinalStep) => void, end: () => void }) {
+export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
   const timing = !!game.timing && game.timing.stage !== 'done'
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
   // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
@@ -52,6 +52,9 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       )}
       {game.wait && (
         <button onClick={() => sure('Hoppa över väntetiden?', () => host('skip'))} aria-label="Hoppa över väntetiden" title="Hoppa över väntetiden"><Icon name="skip" /></button>
+      )}
+      {game.preparation && !game.paused && (
+        <button onClick={() => sure('Sluta vänta på Redo? Minispelet startar med dem som är redo. Är de färre än två hoppas det över.', () => host('skip', 'preparation'))} aria-label="Sluta vänta på Redo" title="Sluta vänta på Redo"><Icon name="skip" /></button>
       )}
       {game.final && !game.final.closed && !game.paused && game.final.clock?.stage === 'discussion' && (
         <button onClick={() => sure('Börja betänketiden nu? Då kan de förseglas.', () => host('skip', 'discussion'))} aria-label="Börja betänketiden" title="Börja betänketiden"><Icon name="skip" /></button>

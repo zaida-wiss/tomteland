@@ -3,6 +3,8 @@ export type Tone = 'family' | 'traditional' | 'playful'
 export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
 /** Finalens två steg (#367): öppen diskussion, sedan betänketid. */
 export type FinalStep = 'discussion' | 'thinking'
+/** Steget TV:n visade när den hoppade över. Snart minispel heter 'preparation' (#731). */
+export type HostStep = FinalStep | 'preparation'
 
 export interface MinigameView {
   actor: number
@@ -171,7 +173,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | FinalStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | HostStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

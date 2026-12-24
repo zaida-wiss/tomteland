@@ -7,7 +7,7 @@ import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, 
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
+import type { Advantage, FinalStep, GameView, HostStep, Phase } from '@tomteland/shared'
 
 export type { Phase, RoundContext }
 
@@ -23,6 +23,8 @@ export type Game = {
   starters: string[]
   ready?: string[]
   overrides?: string[]
+  /** Rundan vars minispel TV:n hoppade över från Snart minispel (#731). */
+  skipped?: Phase
   minigame?: Charade
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
@@ -74,7 +76,7 @@ export type Command =
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: HostStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -327,6 +329,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
   if (command.action === 'skip') {
+    if (command.step === 'preparation') return skipPreparation(game, context)
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
@@ -339,6 +342,16 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   }
 }
 
+// En mobil som inte svarar får inte stoppa sällskapet (#731): de anslutna som är redo spelar, är de färre än två går spelet vidare.
+function skipPreparation(game: Game, context?: RoundContext): Game | undefined {
+  if (!context || !game.ready || game.paused) return
+  const { ready } = connectedVotes(game, context.online)
+  const cleared = { ...game, ready: undefined, overrides: undefined }
+  return ready.length >= 2
+    ? startMinigame(cleared, { ...context, online: ready })
+    : { ...cleared, minigame: undefined, skipped: game.phase }
+}
+
 // Strict majority of every remaining player, disconnected ones included.
 function settle(game: Game): Game {
   const remaining = game.players.length - game.left.length
@@ -349,7 +362,7 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.minigame)?.finished)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || !!(game.timing ?? game.minigame)?.finished))
 }
 
 function finalOpen(game: Game) {
