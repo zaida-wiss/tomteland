@@ -45,6 +45,7 @@ it('pausar när den som är på tur tappar anslutningen medan klockan går', asy
   for (const phone of [first, second]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   const ready = seen(tv, bet => bet.stage === 'ready')
   tv.emit('devJump', 'bet')
+  second.emit('wager', 'abstain', 0)
   await ready
   const running = seen(tv, bet => bet.stage === 'running')
   first.emit('begin')
@@ -68,6 +69,7 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
 
   const ready = seen(tv, bet => bet.stage === 'ready')
   tv.emit('devJump', 'bet')
+  second.emit('wager', 'abstain', 0)
   const shown = (await ready).bet!.challenge!.text
   expect(ORAL_PAIRS.map(p => p.child.text)).toContain(shown)
 
@@ -103,8 +105,12 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   expect(await coins).toBe(50)
 
   // Efter resultatet går turen vidare av sig själv.
-  const next = seen(second, bet => bet.stage === 'ready')
+  const next = seen(second, bet => bet.stage === 'betting')
   now += 6000
   expect((await next).bet).toMatchObject({ actor: 2, mine: true })
+  // Den som är barn tittar nu och avstår, så att klockan kan starta för den andra.
+  const cleared = seen(second, bet => bet.stage === 'ready')
+  first.emit('wager', 'abstain', 0)
+  await cleared
   expect(rejected).toBe(false)
 })

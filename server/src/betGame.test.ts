@@ -13,7 +13,10 @@ const run = (game: Game, command: Command, now = 1000) => {
   expect(next, JSON.stringify(command)).toBeDefined()
   return next!
 }
-const start = () => startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!
+// Satsningen (#535) öppnar innan klockan. De som tittar avstår, så att klockan kan starta.
+const open = (game: Game, now = 1000) => game.bet?.stage !== 'betting' ? game
+  : players.filter(p => p !== game.bet!.queue[0]).reduce((next, player) => run(next, { type: 'wager', player, pick: 'abstain', amount: 0 }, now), game)
+const start = () => open(startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!)
 const HALF_MINUTE = ORAL_PAIRS.findIndex(p => p.adult.text === 'Säg 6 sminkprodukter')
 const HOLD = ORAL_PAIRS.findIndex(p => p.adult.text.startsWith('Prata ensam i 1 minut'))
 const SONG = ORAL_PAIRS.findIndex(p => p.adult.text.includes('mjau'))
@@ -77,13 +80,14 @@ it('avslutar när tiden tar slut, och går sedan vidare till nästa i tur', () =
   expect(tv(game)).toMatchObject({ stage: 'result', cleared: false })
   expect(play(game, { type: 'timeout' }, at(32000 + 5999))).toBeUndefined()
   game = run(game, { type: 'timeout' }, 32000 + 6000)
-  expect(tv(game)).toMatchObject({ stage: 'ready', actor: 2 })
+  expect(tv(game)).toMatchObject({ stage: 'betting', actor: 2 })
 })
 
 it('låter alla göra en utmaning var, utan samma par två gånger, och öppnar sedan väntetiden', () => {
   let game = start()
   let now = 1000
   for (const player of players) {
+    game = open(game, now)
     game = run(game, { type: 'begin', player }, now += 1000)
     game = run(game, { type: 'host', action: 'pause' }, now)
     game = run(game, { type: 'host', action: 'resume' }, now)
@@ -121,7 +125,7 @@ it('låter spelledaren byta par innan klockan har startat, men inte efter', () =
 })
 
 it('går vidare när den som är på tur lämnar eller tas bort', () => {
-  expect(tv(run(begun(), { type: 'leave', player: 'a' }))).toMatchObject({ stage: 'ready', actor: 2 })
+  expect(tv(run(begun(), { type: 'leave', player: 'a' }))).toMatchObject({ stage: 'betting', actor: 2 })
   expect(tv(run(start(), { type: 'host', action: 'remove', seat: 1 }))).toMatchObject({ actor: 2 })
   const later = run(start(), { type: 'leave', player: 'b' })
   expect(tv(later).actor).toBe(1)
@@ -145,7 +149,7 @@ it('kan hoppas över av spelledaren', () => {
 
 it('nås från utvecklingsvyn med barnversionen för den som valt barn', () => {
   const game = devJump(newGame(), players, 'bet', 1000, ['a'])!
-  expect(tv(game)).toMatchObject({ stage: 'ready', actor: 1 })
+  expect(tv(game)).toMatchObject({ stage: 'betting', actor: 1 })
   expect(tv(game).challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
 })
 
@@ -153,6 +157,7 @@ it('tinar klockan även när en väntande spelare lämnar så att pausen upphör
   const four = ['a', 'b', 'c', 'd']
   const step = (game: Game, command: Command, now: number) => play(game, command, { now, online: four })!
   let game = startBet(devJump(newGame(), four, 'charades-start', 1000)!, { now: 1000, online: four })!
+  game = ['b', 'c', 'd'].reduce((next, player) => step(next, { type: 'wager', player, pick: 'abstain', amount: 0 }, 1000), game)
   game = step(withPair(game, HALF_MINUTE), { type: 'begin', player: 'a' }, 2000)
   game = step(game, { type: 'host', action: 'pause' }, 12000)
   game = step(step(game, { type: 'resume', player: 'b' }, 50000), { type: 'resume', player: 'c' }, 50000)

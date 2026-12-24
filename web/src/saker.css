@@ -7,6 +7,15 @@
 .tv .saker-vem { font-size: 1.8rem }
 .tv .saker-text { max-width: 30ch; font-size: 2.4rem }
 .saker-resultat { font-size: 1.6rem }
+/* Satsningen på Ja eller Nej (#535) och lagen (#537). Det som ska väljas härnäst är det enda som syns tydligt. */
+.saker-lag, .saker-satsningar { padding: 0; list-style: none; margin: 0; display: grid; gap: .25rem }
+.saker-satsa, .saker-val-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
+.saker-val { min-height: 2.75rem; min-width: 2.75rem; padding: .25rem .75rem; border: 2px solid #ffd98a; border-radius: .5rem; background: transparent; color: #fff7db; font-size: 1.1rem }
+.saker-val[aria-pressed="true"] { background: #ffd98a; color: #2b1d05 }
+.saker-val:disabled { opacity: .5 }
+.saker-satsa-knapp { min-height: 3rem; padding: .25rem 1.5rem; border-radius: .5rem; font-size: 1.3rem; font-weight: bold }
+.saker-satsa-knapp:disabled { opacity: .5 }
+.saker-val:focus-visible, .saker-satsa-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 3px }
 /* Mobilen visar bara utmaningen och knappen. */
 main:not(.tv):has(.saker) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
