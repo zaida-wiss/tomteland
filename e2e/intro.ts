@@ -16,8 +16,21 @@ export async function finishNameStep(phone: Page, name = 'Kim', level: 'Vuxen' |
 
 /** Öppnar länken från QR-koden och går igenom stegen till lobbyn. */
 export async function joinGame(phone: Page, url: string, name?: string) {
+  await answerCalls(phone)
   await phone.goto(url)
   await finishJoinSteps(phone, name)
+}
+
+// Det anonyma tipset (#212) ringer vid en slumpad tid efter minispelet och täcker mobilen. Spelaren svarar, lyssnar och
+// lägger på innan testet fortsätter. samtal.spec.ts provar själva samtalet och går med utan den här hjälpen.
+async function answerCalls(phone: Page) {
+  const call = phone.locator('.anonymous-call')
+  await phone.addLocatorHandler(call, async () => {
+    // Efter en återanslutning ringer ett obesvarat samtal om från början.
+    await call.getByRole('button', { name: 'Svara' }).click()
+    await call.getByRole('button', { name: 'Jag är redo' }).click()
+    await call.getByRole('button', { name: 'Lägg på' }).click()
+  })
 }
 
 // Tar ett foto med kameran (Chromium har en låtsaskamera). Egen bild finns bara som kamera (#559).

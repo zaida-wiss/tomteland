@@ -1,0 +1,26 @@
+/* Samtalet (#323, #212) täcker mobilen som en egen skärm. Resten finns kvar bakom och kommer tillbaka när man lägger på. */
+main:not(.tv):has(> .anonymous-call) > :not(.anonymous-call) { display: none }
+main:not(.tv) > .anonymous-call {
+  flex-direction: column; flex-wrap: nowrap; justify-content: space-evenly; gap: .5rem;
+  min-height: calc(100dvh - 2 * clamp(4px, 1dvh, 12px)); padding: 1rem;
+}
+/* Fördelarnas flik är gömd under samtalet, så dess marginal behövs inte. */
+main:not(.tv):has(> .anonymous-call):has(.fordelar) { padding-bottom: 0 }
+.anonymous-call-avatar { flex: none; width: clamp(64px, 25dvh, 160px); height: auto }
+.anonymous-call-message { padding-inline: .75rem; font-size: 1.4rem }
+/* Den som inte läser behöver hitta uppläsningen direkt. */
+main:not(.tv) .anonymous-call .read-aloud button { width: 64px; height: 64px; margin: 0 auto; & .icon { width: 2.2rem; height: 2.2rem } }
+.anonymous-call-buttons { display: flex; justify-content: space-evenly; width: 100% }
+main:not(.tv) :is(.call-answer, .call-decline) {
+  display: grid; place-items: center; width: 80px; height: 80px; padding: 0; border-radius: 50%;
+  & .icon { width: 2.4rem; height: 2.4rem; fill: currentColor; stroke: none }
+}
+/* Grön lur svarar, röd lur lägger på. Formen skiljer dem åt: den röda luren ligger ner. */
+main:not(.tv) .call-answer { color: #6fd07f; border: 3px solid #6fd07f }
+main:not(.tv) .call-decline { color: #ff6b5e; & .icon { transform: rotate(135deg) } }
+main:not(.tv) .call-decline:disabled { cursor: default }
+@media (max-height: 400px) { main:not(.tv) :is(.call-answer, .call-decline) { width: 56px; height: 56px } }
+@media (prefers-reduced-motion: no-preference) {
+  .call-answer .icon { animation: ringer 1s ease-in-out infinite }
+  @keyframes ringer { 0%, 50%, 100% { transform: none } 10%, 30% { transform: rotate(-14deg) } 20%, 40% { transform: rotate(14deg) } }
+}

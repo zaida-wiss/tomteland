@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test'
+import { skipIntro, skipWait, violations } from './helpers.js'
+import { cutText } from './inget-kapas.js'
+import { finishJoinSteps } from './intro.js'
+import { expectMobileFit } from './mobileFit.js'
+
+// #212: det anonyma tipset i spelet, på TV och två små mobiler. Tiden lottas på servern, så TV:n hoppar över
+// väntetiden och då ringer det så fort auktionen är klar.
+test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns aldrig på TV:n', async ({ browser, page: tv }) => {
+  test.slow()
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 } })).newPage()
+    await phone.addInitScript(() => {
+      const played: string[] = []
+      Object.assign(window, { played, Audio: class {
+        src = ''
+        play() { played.push(this.src); return Promise.resolve() }
+        pause() {}
+      } })
+    })
+    await phone.goto(url!)
+    await finishJoinSteps(phone)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  const [phone, other] = phones
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipWait(tv)
+
+  const ringing = phone.getByRole('heading', { name: 'Anonym Nisse ringer' })
+  // Auktionen (#491) öppnar när väntetiden är slut. Tipset ringer först när alla har bjudit eller avstått.
+  await expect(phone.getByRole('button', { name: 'Avstå', exact: true })).toBeVisible()
+  await expect(ringing).toHaveCount(0)
+  for (const each of phones) await each.getByRole('button', { name: 'Avstå', exact: true }).click()
+  await expect(ringing).toBeVisible()
+  await expect(other.getByRole('heading', { name: 'Anonym Nisse ringer' })).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: 'Lägg på' })).toBeDisabled()
+  const fits = async (where: string) => {
+    await expectMobileFit(phone)
+    expect(await cutText(phone), where).toEqual([])
+    expect(await violations(phone), where).toEqual([])
+  }
+  await fits('ringer')
+
+  await phone.getByRole('button', { name: 'Svara' }).click()
+  await phone.getByRole('button', { name: 'Jag är redo' }).click()
+  const message = phone.locator('.anonymous-call-message')
+  const text = await message.innerText()
+  await fits('meddelandet')
+  await phone.getByRole('button', { name: 'Läs upp' }).click()
+  expect(await phone.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([expect.stringMatching(/^\/audio\/anonymt-tips-prov-\d+\.mp3$/)])
+  await expect(tv.locator('body')).not.toContainText(text)
+  await expect(tv.locator('body')).not.toContainText('Anonym')
+
+  // Obesvarat tills man lägger på: efter en omladdning ringer samma samtal om.
+  await phone.reload()
+  await expect(ringing).toBeVisible()
+  await phone.getByRole('button', { name: 'Svara' }).click()
+  await phone.getByRole('button', { name: 'Jag är redo' }).click()
+  await expect(message).toHaveText(text)
+  await phone.getByRole('button', { name: 'Lägg på' }).click()
+  await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
+  await expect(ringing).toHaveCount(0)
+  await phone.reload()
+  await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
+  await expect(ringing).toHaveCount(0)
+  await expect(other.getByRole('heading', { name: 'Anonym Nisse ringer' })).toBeVisible()
+  for (const each of phones) await each.close()
+})

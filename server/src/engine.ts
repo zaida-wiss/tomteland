@@ -12,6 +12,7 @@ import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, sk
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
+import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
 import { randomInt } from 'node:crypto'
@@ -56,6 +57,8 @@ export type Game = {
   drawingMatch?: Match
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
+  /** Anonyma tips (#212). Var och en får bara se sitt eget, när det ringer. */
+  tips?: Tip[]
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
   lastQuestionIds?: string[]
@@ -131,6 +134,8 @@ export type Command =
   | { type: 'pass', player: string }
   | { type: 'call', player: string, villager: string }
   | { type: 'hangup', player: string }
+  /** Spelaren har hört det anonyma tipset och lägger på. */
+  | { type: 'tipheard', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: HostStep }
   /** TV:n: berättarens klipp är slut. */
@@ -298,6 +303,7 @@ function syncWait(previous: Game, game: Game, context: RoundContext): Game {
     || (matchActive(previous) && game.drawingMatch?.result)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
+  if (ended) game = dealTips(game, WAIT_TIME)
   if (game.paused && wait.frozen === undefined) {
     return { ...game, wait: { ...wait, frozen: Math.max(0, wait.deadline - context.now) } }
   }
@@ -439,6 +445,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const call = game.calls?.[player]
     return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
   }
+  if (command.type === 'tipheard') return context && hangUp(game, player, command.id, context.now)
   if (game.paused || game.wyr || timed(game) || betActive(game) || matchActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -749,6 +756,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
   const spoken = narration(game, now)
+  const tip = own && tipView(game, player, now)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
@@ -788,6 +796,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player) },
+    ...tip && { tip },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

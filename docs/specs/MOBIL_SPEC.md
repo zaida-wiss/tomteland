@@ -56,6 +56,8 @@ Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma t
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
 5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
 
+Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
+
 ### Köpta samtal (beslut 2026-12-22)
 
 Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.

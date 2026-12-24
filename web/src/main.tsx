@@ -568,6 +568,9 @@ function App() {
           </>
         )}
       </section>
+      {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
+      {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
+        onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
