@@ -3,6 +3,24 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Taket på 10 dagar från spelstart tas bort (godkänt av ägaren, ärende #691)
+Sparade spel rensas 14 dagar efter senaste aktivitet. Det finns inget tak räknat från när spelet skapades. Ersätter taket från #178.
+
+## 2026-12-24 – Julcharader: det rätta svaret visas direkt efter gissningen, i gul text (godkänt av ägaren, ärende #667)
+Alla ser vad det rätta svaret var, inte bara vem som gissade rätt. Gul text, enligt uppmärksamhet i andra hand i [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Står i [julcharader](specs/minispel/julcharader.md).
+
+## 2026-12-24 – Spelbok uppe till vänster, Gissa uppe till höger; symboler utan text (godkänt av ägaren, ärende #441)
+Spelbok och Gissa är fasta symboler högst upp på mobilen under hela spelet, utan text, i samma stil. Spelbok ligger uppe till vänster och Gissa uppe till höger. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
+## 2026-12-24 – #341 är paraply för köp av samtal och uppdrag; #217, #219 och #220 är barn (godkänt av ägaren, ärende #617)
+Nisseauktionen #341 samlar köp av samtal och uppdrag. #217, #219 och #220 behålls som egna ärenden tills de är byggda eller sorterade ut.
+
+## 2026-12-24 – #15 och #16 behålls; pekare till #204 och #205 (godkänt av ägaren, ärende #618)
+Ärendena slås inte ihop. #15 och #204 får pekare till varandra, och #16 och #205 likaså, så att det syns vilket som är vilket.
+
+## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
+Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
 
@@ -60,7 +78,7 @@ Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. �
 Skippet bär med sig det steg TV:n visade när man tryckte (”diskussion” eller ”betänketid”). Ett skip för ett annat steg än det aktuella gör ingenting, så ett steg som redan bytt till betänketid lämnas ifred. Se [slutgissning](specs/GISSNING_FINAL_SPEC.md).
 
 ## 2026-12-24 – Drift, grenskydd och mobilpreview verifierade (godkänt av ägaren, ärende #615)
-Ägaren har kryssat i checklistan i #615: gratisdrift och keep-alive för Render och Atlas (#3), äldre enheter och TV-visning (#4), och tester, merge och mobilpreview (#5). Grenskyddet är ett aktivt ruleset, `quality`, på dev, main och stage. Det kräver PR och statuskontroller och förbjuder radering och force-push. #238 och #239 bekräftas separat av ägaren. Se [drift](DRIFT.md).
+Ägaren har kryssat i checklistan i #615: gratisdrift och keep-alive för Render och Atlas (#3), äldre enheter och TV-visning (#4), och tester, merge och mobilpreview (#5). Grenskyddet är ett aktivt ruleset, `quality`, på dev, main och stage. Det kräver PR och statuskontroller och förbjuder radering och force-push. #238 och #239 bekräftas separat av ägaren. Kryssrutorna om Render och Atlas kontrolleras av ägaren med checklistan i kommentaren på #615, inte av en agent. Se [drift](DRIFT.md).
 
 ## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
 Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
@@ -180,7 +198,7 @@ Alla föremål, platser och motiv finns i listorna från början. Regler: [speld
 De 50 orden och 20 korta meningarna för vuxna i [ordlistan](specs/minispel/BOKSTAVSGROTEN_ORD.md) används, och de 43 barnorden. I barnorden byts ”skinn” mot ”skägg”. Orden behöver inte vara julord, vinterord går lika bra.
 
 ## 2026-12-23 – Svep mellan stora bilder (ägaren, grillsession #565 och #246)
-Man sveper åt sidan när man avslöjar hemligheten (nisse, föremål, plats, motiv) och när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
+Gissningens val (misstänkt, föremål, plats, motiv) är borttagna från svepet 2026-12-24 (#684), som är listor nu. Kvar: man sveper åt sidan när man väljer egen nisse (figur och namn var för sig). Pilar och tärning finns kvar, och bara lediga figurer och namn visas. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
 ## 2026-12-23 – Mobilen: välj spelare i ett rutnät med tre i bredd (ägaren, grillsession #474)
 Rutnätet skrollar nedåt när alla inte ryms. Varje ruta visar bara ansikte och namn, och den valda får en ram och en bock. Se [mobilspecen](specs/MOBIL_SPEC.md).

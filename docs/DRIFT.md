@@ -47,6 +47,11 @@ utgående IP-intervall i Atlas. Lägg aldrig anslutningssträngar i Git.
 Servern skapar index för unik ägare och automatisk rensning vid utgång.
 Den vägrar starta på Render utan databasanslutning.
 
+Utgångna data tas bort utan betald cron-tjänst: MongoDB:s TTL-index tar
+utgångna spel även när servern sover, och servern kör själv en nattrensning
+efter midnatt (svensk tid) samt vid start. Nattrensningen tar också bort spel
+som avslutats före midnatt.
+
 Lokalt används SQLite om `MONGODB_URI` saknas. Både SQLite och MongoDB
 avvisar föråldrade uppdateringar via `Store.save`. Testet i
 `server/src/store.test.ts` verifierar att den senast sparade versionen
