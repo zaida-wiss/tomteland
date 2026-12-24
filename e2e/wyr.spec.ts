@@ -52,6 +52,27 @@ async function expectCenteredInSlot(phone: Page, piece: Locator) {
   expect(elf.y + elf.height).toBeLessThanOrEqual(box.y + box.height + 1)
 }
 
+// Beslut 2026-12-24 (#747): det man ska läsa först är gult och fet stil, och texterna har luft ned och in i sina rutor.
+async function expectFocusText(phone: Page) {
+  const heading = phone.getByTestId('wyr-slot').getByRole('heading', { level: 3 })
+  const yellow = 'rgb(255, 211, 107)'
+  await expect(heading).toHaveCSS('color', yellow)
+  // Bara en gul text i vyn: frågan är ljus medan man väljer.
+  await expect(phone.locator('.wyr-question')).not.toHaveCSS('color', yellow)
+  // Färgen är inte ensam signal: instruktionen är också fet, till skillnad från svaren.
+  const weight = (target: Locator) => target.evaluate(e => Number(getComputedStyle(e).fontWeight))
+  expect(await weight(heading)).toBeGreaterThan(await weight(phone.locator('.wyr-answer').first()))
+  const air = await phone.locator('.wyr-slot h3, .wyr-answer').evaluateAll(all => all.map(element => {
+    const box = (element.closest('.wyr-slot') ?? element).getBoundingClientRect()
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    const words = range.getBoundingClientRect()
+    const answer = element.matches('.wyr-answer')
+    return Math.min(words.top - box.top, words.left - box.left, box.right - words.right, answer ? box.bottom - words.bottom : Infinity)
+  }))
+  for (const space of air) expect(space).toBeGreaterThanOrEqual(6)
+}
+
 // Texten ska ligga över nissen om de möts. Texten tvingas över hela rutan, så att mötet alltid sker, oavsett teckensnitt.
 async function expectTextAboveElf(phone: Page, piece: Locator) {
   const size = phone.viewportSize()!
@@ -122,6 +143,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     await expect(mine).toHaveAccessibleName(/startplats/)
     await expect(phone.getByRole('heading', { level: 3 })).toHaveText('Placera din nisse')
     await expectCenteredInSlot(phone, mine)
+    await expectFocusText(phone)
     // Symbolen står framför svarstexten, inte där nissen ska stå.
     for (const [symbol, words] of await phone.locator('[data-option]').evaluateAll(cells => cells.map(cell => {
       const range = document.createRange()
@@ -160,6 +182,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
       await expect(friend).toHaveAccessibleName(/startplats/)
       await expect(phone.getByRole('heading', { level: 3 })).toHaveText(/^Placera din nissekompis .+/)
       await expectCenteredInSlot(phone, friend)
+      await expectFocusText(phone)
       await expectWholeElf(phone, friend)
       await expectTextAboveElf(phone, mine)
       await expect(klar).toBeDisabled()

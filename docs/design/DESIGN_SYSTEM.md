@@ -100,6 +100,7 @@ Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, v
 
 ## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
 - Fokus nu: tunn röd kant. Det gäller allt som ska få uppmärksamhet, på alla skärmar (upprepat av ägaren 2026-12-23). Obligatoriska val och fält får den först när man försöker gå vidare utan att ha fyllt i dem (beslut 2026-12-23). Inga stora röda knappar eller block som tar fokus hela tiden.
+- Texten man ska läsa först är gul `#FFD36B` (9,8:1 mot natt), till exempel ”Placera din nisse” (beslut 2026-12-24, #747). Högst en sådan text per vy, och den är också fet eller större än texten omkring, så att färgen inte är ensam signal. Texter i rutor är centrerade med luft ned och in i rutan.
 - Uppmärksamhet i andra hand: gul kant eller text. Rött används bara till kanten på knappen för nästa steg.
 - Kanten kombineras alltid med symbol eller text. Färg är aldrig ensam signal.
 
