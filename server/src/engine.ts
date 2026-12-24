@@ -645,7 +645,9 @@ function auctionView(game: Game, auction: Auction, player?: string): NonNullable
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || !!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result))
+  // Före start och i förberedelsen ligger förra platsens avslutade minispel kvar. Det räknas inte.
+  const notStarted = !!game.ready || (!!game.wait && !game.wait.after)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || (!notStarted && (!!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result))))
 }
 
 function finalOpen(game: Game) {

@@ -15,6 +15,7 @@ import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { iMarginalen } from './marginal'
 import { gissaLage } from './gissalage'
+import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
@@ -202,6 +203,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
+          {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
