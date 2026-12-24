@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { joinGame } from './intro.js'
 
 // #178, startsida och webbläsarlager: bara den avslutade sessionens nycklar ska försvinna.
 async function start(tv: Page) {
@@ -13,7 +14,7 @@ test('avslut rensar TV och mobil i alla flikar men bevarar andra spel och instä
   const url = await start(tv)
   const context = await browser.newContext()
   const phone = await context.newPage()
-  await phone.goto(url)
+  await joinGame(phone, url)
   await expect(phone.getByTestId('private')).toBeVisible()
   await phone.evaluate(() => {
     localStorage.setItem('tomteland:ljud', 'på')
@@ -35,8 +36,8 @@ test('bekräftat lämnande rensar enbart den egna telefonen', async ({ page: tv,
   const url = await start(tv)
   const phone = await browser.newPage()
   const other = await browser.newPage()
-  await phone.goto(url)
-  await other.goto(url)
+  await joinGame(phone, url)
+  await joinGame(other, url)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   phone.once('dialog', dialog => dialog.accept())
   await phone.getByRole('button', { name: 'Lämna spelet' }).click()

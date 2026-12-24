@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps, takePhoto, typeNisseName } from './intro.js'
+import { joinGame, takePhoto, typeNisseName } from './intro.js'
 
 // Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
 test.use({ launchOptions: {
@@ -16,8 +16,7 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   const sent: string[] = []
   phone.on('websocket', socket => socket.on('framesent', frame => sent.push(String(frame.payload))))
   phone.on('request', request => sent.push(request.postData() ?? ''))
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const lotted = (await field.innerText()).trim()
   expect(lotted).toMatch(/nisse$/i)
@@ -58,7 +57,6 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   // Bilden finns kvar efter omladdning, men når varken servern eller TV:n.
   await phone.reload()
   await expect(own.first()).toBeAttached()
-  await phone.getByRole('dialog', { name: 'Ditt namn' }).getByRole('button', { name: 'Hoppa över' }).click()
   await expect(own).toHaveCount(1)
   // Ett nytt namn når TV:n, så allt som skickats före det har hunnit fram.
   await typeNisseName(phone, 'Pia')
@@ -75,8 +73,9 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
   await expect(own).toHaveCount(0)
   await phone.reload()
-  // Utan sparad bild börjar telefonen om vid fotosteget.
-  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toBeVisible()
+  // Namnet och valet är gjorda, så fotosteget kommer inte tillbaka (beslut 2026-12-23, #544).
+  await expect(phone.getByRole('button', { name: '📷 Ta foto' })).toBeVisible()
+  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Ta bort egen bild' })).toHaveCount(0)
   await expect(own).toHaveCount(0)
   await phone.close()
@@ -87,8 +86,7 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
@@ -107,19 +105,24 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   let show: ((change: object) => void) | undefined
+  // Ett sent svar från servern får inte skriva över den påhittade vyn.
+  let faked = false
   await phone.routeWebSocket(/socket\.io/, socket => {
     const server = socket.connectToServer()
     server.onMessage(message => {
       const text = String(message)
       if (text.startsWith('42["game",')) {
         const [, view] = JSON.parse(text.slice(2)) as [string, object]
-        show = change => socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        if (faked) return
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
       }
       socket.send(message)
     })
   })
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
@@ -145,13 +148,11 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const first = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await first.goto(url!)
-  await skipJoinSteps(first)
+  await joinGame(first, url!)
   await typeNisseName(first, 'Pelle')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await second.goto(url!)
-  await skipJoinSteps(second)
+  await joinGame(second, url!)
   const field = second.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const before = (await field.innerText()).trim()
   await typeNisseName(second, 'pelle')
@@ -167,8 +168,7 @@ test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', asyn
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   for (const width of [320, 390]) {
     const phone = await browser.newPage({ viewport: { width, height: 800 } })
-    await phone.goto(url!)
-    await skipJoinSteps(phone)
+    await joinGame(phone, url!)
     const panel = phone.getByRole('region', { name: 'Din nisse' })
     const right = async (name: string) => { const box = (await panel.getByRole('button', { name }).boundingBox())!; return box.x + box.width }
     const margin = await panel.evaluate(el => el.getBoundingClientRect().right
@@ -185,7 +185,7 @@ test('inget sken bakom nissen', async ({ browser, page: tv }) => {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage()
-  await phone.goto(url!)
+  await joinGame(phone, url!)
   for (const portrait of [phone.locator('.elf-portrait'), tv.locator('.elf-portrait')]) {
     await expect(portrait).toHaveCSS('background-image', 'none')
   }

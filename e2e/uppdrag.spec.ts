@@ -2,6 +2,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test'
 import { giveMissions } from './uppdrag.js'
 import { violations } from './helpers.js'
 import { cutText } from './inget-kapas.js'
+import { joinGame } from './intro.js'
 
 // #496: köpta uppdrag ligger i en låda längst ner till höger, och ett ostartat uppdrag är bara en symbol.
 async function start(browser: Browser, tv: Page) {
@@ -11,9 +12,9 @@ async function start(browser: Browser, tv: Page) {
   const context = () => browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
   const phone = await (await context()).newPage()
   await giveMissions(phone, [{ id: 'm1' }, { id: 'm2' }])
-  await phone.goto(url!)
+  await joinGame(phone, url!)
   await expect(tv.getByTestId('players')).toHaveText('1')
-  await (await context()).newPage().then(other => other.goto(url!))
+  await joinGame(await (await context()).newPage(), url!)
   await expect(tv.getByTestId('players')).toHaveText('2')
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
