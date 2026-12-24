@@ -897,6 +897,9 @@ Det fysiska spelet kräver material och byggs inte i MVP. Tills materialet finns
 ## 2026-12-24 – Lovable-layouten är med i MVP (godkänt av ägaren, ärende #200)
 Layouten från Lovable-repot, till exempel auktionen, är med i MVP. Filer och bilder läggs inte in i repot, enligt AGENTS.md. Bara nisseracet är flexmål (#459).
 
+## 2026-12-24 – Mobiler vibrerar samtidigt när alla får information (godkänt av ägaren, ärende #163)
+När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](specs/GAME_SPEC.md).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
