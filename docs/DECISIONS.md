@@ -865,6 +865,9 @@ QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
 Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
 
+## 2026-12-24 – Resultat och poäng syns innan man går vidare (ägaren, ärende #760 och #495)
+Efter varje runda i ett minispel och efter varje minispel framgår resultat och poäng tydligt, på TV och mobil, innan man går vidare till nästa plats. Där står också vem som har använt fördelar och vem som har köpt nissesamtal. Bara vem och vilken sorts sak blir offentligt, aldrig mål, samtalets mottagare eller innehåll, ledtrådar eller något saldo som inte redan visas. Ersätter att TV:n bara visar hur många samtal som köpts, och att bara TV:n visar sammanställningen. Gratis anonyma tips räknas inte som ett använt samtal (tolkning). Står i [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

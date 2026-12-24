@@ -17,6 +17,7 @@ import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, m
 import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
 import { randomInt } from 'node:crypto'
 import { MISSIONS } from './missions.js'
+import { addEarned, resultView } from './result.js'
 import { hasActed, openAuction, passAuction, placeBid, winningBids, type Auction, type Kind } from './auction.js'
 
 export type { Phase, RoundContext }
@@ -73,6 +74,10 @@ export type Game = {
   missions?: Record<string, { id: string, task?: number }[]>
   /** Radnummer i uppdragslistan som redan har kommit i det här spelet. */
   missionsUsed?: number[]
+  /** Tomtepengar som tjänats på platsen, per spelare (#760). */
+  earned?: Record<string, number>
+  /** Fördelar som har använts på platsen (#495). Aldrig mot vem. */
+  used?: { player: string, kind: Kind }[]
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
   /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
@@ -162,7 +167,8 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   if (command.type === 'narrated') {
     return command.clip !== game.told && command.clip === narration(game, context?.now) ? { ...game, told: command.clip } : undefined
   }
-  const played = playOn(game, command, context)
+  const applied = playOn(game, command, context)
+  const played = applied && addEarned(game, applied)
   return played?.told && played.told !== narration(played, context?.now) ? { ...played, told: undefined } : played
 }
 
@@ -496,7 +502,8 @@ function useAdvantage(game: Game, player: string, id: string, target?: number): 
   if (busy || !game.ready || !used) return
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
-  return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
+  return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) },
+    used: [...game.used ?? [], { player, kind: used.kind }] }
 }
 
 // Ett köp per spelare och plats stoppar också dubbeltryck (#220).
@@ -544,7 +551,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, missions: game.missions && withoutStarted(game.missions) }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions) }
   if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -782,6 +789,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.drawing && { drawing: { ...drawingView(game.drawing, player, now),
       ...game.drawingMatch && { match: matchView(game.drawingMatch, game.drawing, game.players, game.left, player) } } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
+    ...resultView(game) && { result: resultView(game) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).
     ...player === undefined && game.winner && { reveal: revealView(game) },
