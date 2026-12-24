@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Lobbyskylten efter ägarens förlaga (ägaren, ärende #441)
+”Såhär ska qr skylten se ut. Byt ut till detta.” ”Välkommen till Tomteland” står på en träbräda på skylten. Därunder, i den mörka rutan med guldkant: QR-koden, ordet ”Spelnummer”, numret stort, adressen och ”Gå med”. Ersätter halveringen av lobbyskylten. Hörnskylten under spelet är kvar halverad. Brädan är ett undantag från att all text står på frostat glas. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Lovable-profilerna används inte (ägaren, ärende #204)
 Projektets egna nisseprofiler gäller: [NISSE_PERSONLIGHET](design/NISSE_PERSONLIGHET.md) (#646). Lovable-projektets profiler används inte, och underlag som säger annat gäller inte.
 

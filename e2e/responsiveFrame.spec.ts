@@ -40,8 +40,7 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
       const box = nisse.getBoundingClientRect()
       return box.left >= 0 && box.right <= right! && box.bottom <= bottom!
     }), [width, height])).toBe(true)
-    // Ägaren 2026-12-24 (#441): halverad text, dock aldrig under 12 px. Förut h/40.
-    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.max(12, Math.min(height, width * 9 / 16) / 80))
+    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.min(height, width * 9 / 16) / 40)
     expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(13, 32, 62, 0.46)')
     if (await start.isEnabled()) expect(await start.evaluate(el => getComputedStyle(el).borderTopColor)).toBe('rgb(255, 59, 59)')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

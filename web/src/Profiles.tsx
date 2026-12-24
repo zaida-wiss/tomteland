@@ -112,7 +112,7 @@ function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introd
 function Portal({ elf, turn }: { elf?: ElfProfile, turn: number }) {
   return (
     <figure className="portal" aria-label="Tomtelandet">
-      <h3>Välkommen till Tomteland</h3>
+      <h3>Välkommen till <br />Tomteland</h3>
       {elf && (
         <>
           <div className="portal-nisse" key={turn} {...childLabel(elf) && { role: 'img', 'aria-label': elf.name + childLabel(elf) }}>
