@@ -125,3 +125,12 @@ it.each([[{}, true], [{ baraCharader: true }, undefined]] as const)('servern kop
     rmSync(directory, { recursive: true, force: true })
   }
 })
+
+it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från platsen innan', (id, state) => {
+  const before = ready(preparing('julcharader'))
+  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, teams: before.teams })
+  expect(state(game)).toBeDefined()
+  expect(game.minigame).toBeUndefined()
+  expect(game.teams).toBeUndefined()
+  expect(view(game, undefined, 1000).minigame).toBeUndefined()
+})

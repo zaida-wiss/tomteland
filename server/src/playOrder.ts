@@ -74,5 +74,8 @@ export function aboutMinigame(game: Game, present: number): string {
 /** Startar platsens minispel. En placeholder spelas tills vidare som julcharader, precis som före #476. */
 export function startMinigame(game: Game, context: RoundContext, start = built(game)): Game {
   const id = minigameAt(game)
-  return (id && start[id]?.(game, context)) ?? charades(game, context) ?? { ...game, minigame: undefined }
+  const other = id && id !== 'julcharader' ? start[id]?.(game, context) : undefined
+  // En julcharad från platsen innan får inte ligga kvar och synas bredvid det nya minispelet.
+  if (other) return { ...other, minigame: undefined, teams: undefined }
+  return charades(game, context) ?? { ...game, minigame: undefined }
 }
