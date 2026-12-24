@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // #14 – hela sällskapet ser kallelsen och majoriteten måste välja att gå vidare.
 test('två redo av tre behöver två aktiva röster för att starta ändå', async ({ browser, page: tv }) => {
@@ -9,7 +10,7 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
   const phones = []
   for (let i = 1; i <= 3; i++) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(i))
     phones.push(phone)
   }

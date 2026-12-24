@@ -1,6 +1,8 @@
 export type Tone = 'family' | 'traditional' | 'playful'
 /** `round-N` är minispel N. Minispel 1 är Would you rather, som spelas i fasen `intro`. */
 export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
+/** Finalens två steg (#367): öppen diskussion, sedan betänketid. */
+export type FinalStep = 'discussion' | 'thinking'
 
 export interface MinigameView {
   actor: number
@@ -69,6 +71,8 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
+  /** Alltid med: om tidig gissning är öppen (efter sjätte minispelet). Styr gissningsikonen i marginalen, grå och låst före, gul och öppen efter. */
+  guessOpen: boolean
   /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     canGuess: boolean, attemptsLeft: number
@@ -79,7 +83,7 @@ export interface GameView {
   final?: {
     closed: boolean, sealed: number[], waiting: number[]
     /** Nedräkningen i finalen (#367): först öppen diskussion, sedan betänketid. */
-    clock?: { stage: 'discussion' | 'thinking', remaining: number }
+    clock?: { stage: FinalStep, remaining: number }
     me?: { attemptsLeft: number, sealed: boolean, options?: NonNullable<GameView['guess']>['options'] }
   }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
@@ -97,14 +101,18 @@ export interface GameView {
   me?: { done: boolean, started: boolean, left: boolean }
 }
 
+export type Level = 'adult' | 'child'
+
 export interface ElfProfile {
   id: string
   seat: number
   name: string
   /** Spelarens riktiga namn. Tas bort när spelet är slut. */
   playerName?: string
+  /** Vuxen eller barn (#544). Styr hur svåra minispelens uppgifter är. Saknas tills spelaren har valt och när spelet är slut. */
+  level?: Level
   face?: 'smile'
-  /** Egen bild. Läggs bara till på spelarens egen telefon och skickas aldrig. */
+  /** Egen bild. Kommer i händelsen `photos` och läggs på i klienten (#683). */
   photo?: string
   status: 'online' | 'offline' | 'left'
   coins: number
@@ -113,6 +121,8 @@ export interface ElfProfile {
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
+  /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
+  photos: (changes: Record<number, string | null>) => void
   lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -135,8 +145,12 @@ export interface ClientEvents {
   /** Finalens förseglade slutgissning: 0–2 gissningar. */
   seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
   portrait: (value: 'smile' | 'standard') => void
+  /** Spelarens egen bild som nedskalad jpeg (data-adress). Sparas bara i serverns minne. */
+  photo: (value: string | null) => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
+  /** Vuxen eller barn. Spelaren räknas och syns först när valet är gjort. `ok` är false om värdet saknas eller är ogiltigt. */
+  level: (value: Level, acknowledge?: (ok: boolean) => void) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
   create: () => void
@@ -156,7 +170,8 @@ export interface ClientEvents {
   pause: () => void
   resume: () => void
   leave: () => void
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
+  /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | FinalStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

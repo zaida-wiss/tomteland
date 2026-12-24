@@ -198,8 +198,8 @@ it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', ()
 
 it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen är slut', () => {
   const online = ['a', 'b', 'c']
-  const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
+    const prompts = new Set<string>()
     const context = { now: 1000, online }
     let game = play(newGame(), { type: 'start', players: online, tone })!
     for (let turn = 0; turn < 9; turn++) {
@@ -217,8 +217,9 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       // Förbi de tre minuterna efter minispelet.
       game = play(game, { type: 'host', action: 'skip' }, context)!
     }
+    // Ingen fras kommer tillbaka i samma spel, och nio rundor ryms i jargongens 30 fraser.
+    expect(prompts.size).toBe(9)
   }
-  expect(prompts.size).toBe(15)
 })
 
 it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
@@ -260,7 +261,7 @@ it('har ett manus för varje uppläsningsbart klipp, med uppdragets exakta text'
     expect(manuscript[id]).toBeTruthy()
   }
   expect(manuscript[actor.speech![1]]).toBe(actor.prompt)
-  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(15)
+  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(120)
   for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng/i)
 })
 

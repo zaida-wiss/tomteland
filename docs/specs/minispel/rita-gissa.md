@@ -23,8 +23,11 @@ Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomte
 - 300 ord slumpas: 200 vardagsord och 100 julord, som barn förstår och som är någorlunda lätta att rita ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel (beslut 2026-12-23).
 - När turen är slut har de andra lagen 10 sekunder på sig att trycka på Protestera, till exempel om den som ritade skrev bokstäver eller tryckte på Rätt för ett fel svar. Då pausas spelet, och de andra lagen kryssar för orden det gäller. Säger mer än hälften av dem ja räknas ordet inte (beslut 2026-12-23, samma regel som för [uppdragen](../MOBIL_SPEC.md)). Tolkning: TV:n visar ”Protest pågår”, men inte vem som protesterade. Vid 2 spelare finns ingen protest, eftersom den som ritar och den som gissar får samma poäng.
 
+## Streck och anslutning
+Strecket syns på TV:n medan man ritar, inte först när fingret lyfts (#732). Klockan pausar när den som ritar tappar anslutningen (#733). Beslut enligt rekommendation, delegerat av ägaren 2026-12-24.
+
 ## Öppna frågor
 Inga. [Orden](RITA_GISSA_ORD.md) är godkända av ägaren (2026-12-23).
 
 ## Storlek och ordet (beslut 2026-12-23)
-En teckning får högst 500 punkter per streck och 10 000 per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [beslutet](../DECISIONS.md).
+En teckning får högst 500 punkter per streck och 10 000 per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [beslutet](../../DECISIONS.md).

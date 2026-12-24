@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { rutaIRuta, skrikigaKnappar, svagText, tomRuta, utanGlas } from './glas.js'
 import { jump } from './hopp.js'
-import { skipJoinSteps } from './intro.js'
+import { finishNameStep, joinGame } from './intro.js'
 
 // #585: all text står på samma frostade glas och går att läsa, på TV och mobil, genom hela spelet.
 async function granska(page: Page, vy: string) {
@@ -16,7 +16,7 @@ async function granska(page: Page, vy: string) {
   expect.soft(svag, `${vy}: låg kontrast`).toEqual([])
 }
 
-async function spel(browser: import('@playwright/test').Browser, tv: Page) {
+async function spel(browser: import('@playwright/test').Browser, tv: Page, steps = false) {
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
   await granska(tv, 'startsida tv')
@@ -25,17 +25,22 @@ async function spel(browser: import('@playwright/test').Browser, tv: Page) {
   const phones: Page[] = []
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    if (steps && count === 1) await phone.goto(url!)
+    else await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(steps ? count - 1 : count))
     phones.push(phone)
   }
   return phones
 }
 
 test('startsidan och lobbyn', async ({ browser, page: tv }) => {
-  const phones = await spel(browser, tv)
+  const phones = await spel(browser, tv, true)
   await granska(phones[0], 'anslut mobil')
-  await skipJoinSteps(phones[0])
+  await phones[0].getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await phones[0].getByRole('button', { name: 'Klar' }).click({ force: true })
+  await granska(phones[0], 'namnsteget med det som saknas')
+  await finishNameStep(phones[0])
+  await expect(tv.getByTestId('players')).toHaveText('3')
   await granska(phones[0], 'lobby mobil')
   for (const text of ['.own .elf-info strong', '.own .balance', '.own button']) {
     const fri = phones[0].locator(text).first()
@@ -54,13 +59,16 @@ test('startsidan och lobbyn', async ({ browser, page: tv }) => {
 for (const [namn, platser] of [
   ['introt och Would you rather', ['intro', 'wyr']],
   ['charaden', ['charades-start', 'charades-play', 'charades-result']],
-  ['Gissa tiden, gissningen och finalen', ['timing', 'guess', 'final']]
+  ['Gissa tiden', ['timing']],
+  ['gissningen och finalen', ['guess', 'final']]
 ] as const) {
   test(namn, async ({ browser, page: tv }) => {
+    // Ägarens beslut 2026-12-24 (#641). Ta bort raden när minispelet ligger i spelordningen (#476).
+    test.skip(process.env.TEST_DEV === '1' && namn === 'Gissa tiden', 'Gissa tiden ligger inte i spelordningen än, så dev kan inte nå det.')
     test.setTimeout(90000)
     const phones = await spel(browser, tv)
     for (const plats of platser) {
-      await jump(tv, plats)
+      await jump(tv, plats, phones)
       await expect(phones[0].getByTestId('phase').or(phones[0].locator('.wyr-mobile')).first()).toBeAttached()
       await granska(tv, plats + ' tv')
       // Spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare.
@@ -76,8 +84,11 @@ for (const [namn, platser] of [
         await phones[0].getByRole('button', { name: /Spelbok/ }).click()
       }
       if (plats === 'guess') {
-        await phones[0].getByRole('button', { name: /Gissa/ }).first().click()
+        const gissa = phones[0].getByRole('button', { name: /Gissa/ }).first()
+        await gissa.click()
         await granska(phones[0], 'gissning mobil')
+        // Rutan stängs igen, så att den inte täcker knapparna på vägen till finalen.
+        await gissa.click()
       }
     }
     for (const phone of phones) await phone.close()

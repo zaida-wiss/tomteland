@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl } from './elfHole'
+import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl, faceOval } from './elfHole'
 
 // Publikt gränssnitt som testas (beslutet 2026-12-19, "Ansiktet anpassas till ett hål i nissen"):
 //   nisseIds           -> alla nissebilder, unika (inga dubletter)
@@ -100,7 +100,12 @@ describe('bildfilernas mått', () => {
     for (const id of nisseIds) expect(await webpSize(id)).toEqual({ w: imageWidth, h: imageHeight(id) })
   })
 
-  test('de 27 nya nissarna N01–N27 har samma hål', () => {
-    for (let i = 2; i <= 27; i++) expect(holeFor('N' + String(i).padStart(2, '0'))).toEqual(holeFor('N01'))
+  // Ägaren 2026-12-24 (#687): hålet är avlångt som ramen i fotosteget, placerat och skalat per nisse.
+  test('N01–N27 har ett avlångt hål i samma form som ramen i fotosteget', () => {
+    expect(faceOval).toEqual({ width: 3, height: 4 })
+    for (let i = 1; i <= 27; i++) {
+      const hole = holeFor('N' + String(i).padStart(2, '0'))
+      expect(hole.rx / hole.ry).toBeCloseTo(faceOval.width / faceOval.height, 5)
+    }
   })
 })

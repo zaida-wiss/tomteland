@@ -73,22 +73,19 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
-  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) }
-  & .misstankar-bild { width: 1.6rem }
-  & .misstankar-nivaer button { min-width: 32px; min-height: 36px; padding: 0 }
+  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) auto }
+  & .misstankar-bild { width: 1.6rem; min-height: 0 }
+  & .misstankar-falla { min-width: 32px; min-height: 32px; padding: 0 }
+  & .misstankar-markor button { min-width: 32px; min-height: 36px; padding: 0 }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
   & .charade p { margin: 0 }
-  & .guessers { gap: .25rem }
 }
 @media (max-height: 700px) {
   main:not(.tv):has(.charade) {
     & .own, & header { display: none }
     & .charade strong { font-size: 1.15rem }
-    & .guesser { flex: 1; min-width: 0; padding: .2rem; font-size: .95rem }
-    & .guesser svg { width: 2.5rem; height: 2.5rem }
-    & .guesser span { max-width: 100% }
   }
 }
 main:not(.tv):has(.gissning-val) {

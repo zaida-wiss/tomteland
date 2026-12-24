@@ -1,5 +1,5 @@
 import { MAX_PLAYERS } from './limits.js'
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, withoutPlayerNames, nextOutfit } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -9,6 +9,10 @@ import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
+import { lastMidnight } from './midnight.js'
+
+// Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
+const KEPT = 14 * 86400000
 
 function gameCode() {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -20,7 +24,15 @@ type Room = {
   session: Session
   tv?: Client
   players: Map<string, Client>
+  // Spelarnas egna bilder (#683). Bara i minnet: aldrig i databasen eller i loggar.
+  photos: Map<string, { data: string, version: number }>
 }
+
+// 240 pixlar bred jpeg från fotoredigeraren ryms med god marginal.
+const MAX_PHOTO_LENGTH = 100_000
+const isPhoto = (value: unknown): value is string => typeof value === 'string' && value.length <= MAX_PHOTO_LENGTH &&
+  /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
+const finished = (game?: Game) => !!game?.winner || !!game?.solved?.length
 
 export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
@@ -55,34 +67,56 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map() }
+    return { session, players: new Map(), photos: new Map() }
   }
 
-  function publish(room: Room) {
-    room.tv?.emit('roster', roster(room.session, room.players))
+  const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
+
+  // Varje anslutning får bara det som är nytt, så att bilderna inte skickas om vid varje tryck.
+  const sentPhotos = new WeakMap<Client, Map<number, number>>()
+  let photoVersion = 0
+  function sendPhotos(room: Room, client: Client) {
+    const visible = new Map([...room.photos].filter(([member]) => isPlayer(room.session, member))
+      .map(([member, photo]) => [room.session.profiles![member].seat, photo]))
+    const sent = sentPhotos.get(client) ?? new Map<number, number>()
+    const changes: Record<number, string | null> = {}
+    for (const seat of sent.keys()) if (!visible.has(seat)) changes[seat] = null
+    for (const [seat, photo] of visible) if (sent.get(seat) !== photo.version) changes[seat] = photo.data
+    if (!Object.keys(changes).length) return
+    client.emit('photos', changes)
+    sentPhotos.set(client, new Map([...visible].map(([seat, photo]) => [seat, photo.version])))
+  }
+
+  function publish(room: Room, only?: Client) {
+    // Spelet är slut: bilderna raderas ur minnet direkt (beslut 2026-12-24).
+    if (finished(room.session.game)) room.photos.clear()
+    const tv = only ? undefined : room.tv
+    const receivers = [...room.players].filter(([, client]) => !only || client === only)
+    tv?.emit('roster', roster(room.session, room.players))
     const peers = roster(room.session, room.players).map(({ seat, id, name, face }) => ({
       seat, id, name, ...face && { face }
     }))
-    for (const [member, client] of room.players) {
+    for (const [member, client] of receivers) {
       client.emit('roster', roster(room.session, room.players, member))
       client.emit('peers', peers)
     }
-    const state = { players: room.players.size, rings: room.session.rings }
-    for (const client of [room.tv, ...room.players.values()]) {
+    const playing = online(room)
+    const state = { players: playing.length, rings: room.session.rings }
+    for (const client of [tv, ...receivers.map(([, client]) => client)]) {
       client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
       client?.emit('state', state)
+      if (client) sendPhotos(room, client)
     }
     const game = room.session.game ?? newGame()
     const timestamp = now()
-    const online = [...room.players.keys()]
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
-    const names = Object.entries(room.session.profiles ?? {}).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
-    room.tv?.emit('game', view(game, undefined, timestamp, names, online))
-    for (const [member, client] of room.players) client.emit('game', view(game, member, timestamp, names, online))
+    const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
+    tv?.emit('game', view(game, undefined, timestamp, names, playing))
+    for (const [member, client] of receivers) client.emit('game', view(game, member, timestamp, names, playing))
   }
 
-  const deadline = (session: Session) => new Date(Math.min(now() + 72 * 3600000,
-    session.createdAt === undefined ? session.expires.getTime() : session.createdAt + 10 * 86400000))
+  // Räknas från senaste aktiviteten, aldrig från skapandet.
+  const deadline = () => new Date(now() + KEPT)
   function expire() {
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
@@ -91,26 +125,45 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       for (const player of room.players.values()) player.emit('rejected')
     }
   }
-  const cleanup = setInterval(expire, 60000).unref()
-  http.once('close', () => clearInterval(cleanup))
-
   // One authoritative process. Serialize admission and writes before publishing.
   let pending = Promise.resolve()
+  // Nattrensningen körs en gång efter varje midnatt, och vid start eftersom en gratis server kan ha sovit då.
+  let purged: number | undefined
+  function purge() {
+    const midnight = lastMidnight(now())
+    if (midnight === purged) return
+    pending = pending.then(async () => {
+      await db.purge(new Date(now()), midnight, [...rooms.keys()])
+      purged = midnight
+    }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
+  }
+  purge()
+  const cleanup = setInterval(() => { expire(); purge() }, 60000).unref()
+  http.once('close', () => clearInterval(cleanup))
+
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
-    const game = play(session.game ?? newGame(), order, { now: now(), online: [...room.players.keys()] })
+    const playing = online(room)
+    const child = playing.filter(member => session.profiles?.[member]?.level === 'child')
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
   }
   async function commit(room: Room, game: Game, started: boolean, activity = true) {
-    const session = room.session
+    const session = started ? onlyPlayers(room.session) : room.session
     // Riktiga namn raderas när spelet är slut.
-    const profiles = game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles
+    const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
     const villagers = started ? roundProfiles(session) : session.villagers
-    const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
+    const finishedAt = game.winner || game.solved?.length ? session.finishedAt ?? now() : undefined
+    const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
+    // Den som inte hann välja är inte med och får veta det.
+    for (const [member, client] of room.players) if (!(member in updated.members)) {
+      room.players.delete(member)
+      client.emit('rejected')
+    }
     publish(room)
   }
   // Expiry uses the same serialized commands as a tap arriving at the deadline.
@@ -149,7 +202,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, createdAt: now(), expires: new Date(now() + 72 * 3600000), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, expires: deadline(), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
@@ -210,9 +263,23 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       active.players.set(memberKey, socket)
       previous?.disconnect(true)
       socket.emit('private', secret)
-      publish(active)
+      // Den som inte har valt nivå syns inte för de andra än.
+      publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
       return true
     }
+
+    // Spelarens egen bild visas för alla (beslut 2026-12-24). `null` tar bort den.
+    socket.on('photo', value => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+      if (!room.session.profiles?.[memberKey] || finished(room.session.game)) return
+      if (value === null) {
+        if (!room.photos.delete(memberKey)) return
+      } else {
+        if (!isPhoto(value) || room.photos.get(memberKey)?.data === value) return
+        room.photos.set(memberKey, { data: value, version: ++photoVersion })
+      }
+      publish(room)
+    }))
 
     // Development accepts a fictional face selector only, never uploaded images.
     socket.on('portrait', face => enqueue(async () => {
@@ -224,13 +291,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (face === (profile.face ?? 'standard')) return
       const updatedProfile = face === 'smile' ? { ...profile, face } : { ...profile, face: undefined }
       const profiles = { ...session.profiles, [memberKey]: updatedProfile }
-      const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
+      const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
     }))
 
-    // Eget namn och figur ändras bara i lobbyn. Spelarens bild kommer aldrig till servern.
+    // Eget namn och figur ändras bara i lobbyn.
     function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
       acknowledge?: (ok: boolean) => void) {
       return enqueue(async () => {
@@ -243,7 +310,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (typeof acknowledge === 'function') acknowledge(next !== false)
         if (!next) return
         const profiles = { ...session.profiles, [memberKey]: { ...profile, ...next } }
-        const updated = { ...session, profiles, expires: deadline(session), version: session.version + 1 }
+        const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
         await db.save(updated)
         room.session = updated
         publish(room)
@@ -261,6 +328,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const playerName = cleanName(value)
       return playerName === profile.playerName ? undefined : { playerName }
     }))
+    socket.on('level', (value, acknowledge) => void changeProfile(profile => {
+      if (value !== 'adult' && value !== 'child') return false
+      return value === profile.level ? undefined : { level: value }
+    }, acknowledge))
     // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
     socket.on('outfit', () => void changeProfile(profile => ({
       id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
@@ -269,13 +340,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
       const session = room.session
-      const updated = { ...session, rings: session.rings + 1, expires: deadline(session), version: session.version + 1 }
+      const updated = { ...session, rings: session.rings + 1, expires: deadline(), version: session.version + 1 }
       await db.save(updated)
       room.session = updated
       publish(room)
     }))
 
-    // Every accepted game command counts as game activity for the 72 hours.
+    // Every accepted game command counts as game activity for the 14 days.
     function command(build: () => Command | undefined) {
       enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room) return reject()
@@ -291,7 +362,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('start', selected => command(() => {
       const tone = selected ?? 'family'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
-      return { type: 'start', tone, players: Object.keys(room.session.members) }
+      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members) }
     }))
     // Avsluta: spelet och spelarnas profiler (inklusive bilder) tas bort och rummet stängs.
     socket.on('end', () => enqueue(async () => {
@@ -301,12 +372,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const session = current.session
       await db.save({ ...session, game: undefined, villagers: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
       rooms.delete(session._id)
+      current.photos.clear()
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
-    socket.on('host', (action, seat) => command(() => {
+    socket.on('host', (action, target) => command(() => {
       if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
-      return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
+      if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking') && { step: target } }
+      return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))
     // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
     socket.on('narrated', clip => command(() => room?.tv === socket && typeof clip === 'string' ? { type: 'narrated', clip } : undefined))
@@ -345,7 +418,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
-      const game = devJump(room.session.game ?? newGame(), [...room.players.keys()], place, now())
+      const game = devJump(room.session.game ?? newGame(), online(room), place, now())
       if (game) await commit(room, game, true)
     }))
 

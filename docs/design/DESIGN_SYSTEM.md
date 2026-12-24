@@ -50,7 +50,8 @@ Källor: [WCAG 2.2 – vad är nytt](https://w3.org/WAI/standards-guidelines/wca
 - **Ikoner, ramar och knappkanter:** minst 3:1 mot angränsande färg (1.4.11).
 - **Tryckytor:** minst 24×24 CSS-pixlar (WCAG 2.2, 2.5.8). Målet i spelet är mycket större: minst 48 px på mobil och stora ytor på TV.
 - **Färg ensam:** aldrig. Alltid symbol eller form.
-- **Svep mellan bilder:** där man väljer med en stor bild i taget sveper man åt sidan, på samma sätt överallt: nisse, föremål, plats och motiv i gissningen, och figur och namn för den egna nissen. Kanten av nästa bild sticker fram. Små pilar ‹ › finns för den som hellre trycker (ägaren 2026-12-23, [#565](https://github.com/zaida-wiss/tomteland/issues/565)).
+- **Listor i gissningen:** misstänkt, föremål, plats och motiv visas som en lista som scrollas neråt, med samma design i alla fyra. Ett tryck på en rad väljer den. Rader och bilder är minst 48 px på mobil, och varje rad har en ljudknapp (ägaren 2026-12-24, [#684](https://github.com/zaida-wiss/tomteland/issues/684)). Det finns inget svep åt sidan i gissningen.
+- **Svep mellan bilder:** där man väljer egen nisse sveper man åt sidan, figur och namn var för sig. Kanten av nästa bild sticker fram. Små pilar ‹ › finns för den som hellre trycker (ägaren 2026-12-23, [#565](https://github.com/zaida-wiss/tomteland/issues/565)).
 - **Kameran:** överallt där spelet använder kameran går det att zooma in och ut medan den är igång: nyp, eller tryck på de diskreta symbolerna − och + (ägaren 2026-12-23, [#560](https://github.com/zaida-wiss/tomteland/issues/560)).
 - **Symboler:** alla har tillgängligt namn (`aria-label`). Synlig text är kort.
 - **Rörelse:** respektera `prefers-reduced-motion`. Blinkande eller rörligt får inte vara enda signalen.
@@ -73,7 +74,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 
 | Plats | Del | Innehåll |
 |---|---|---|
-| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). |
+| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). Förstoringsglaset (misstankar) och brevet (gissning) ligger ovanför QR-koden, till vänster, i samma stil som stopp, börja om och lämna spelet (beslut 2026-12-24, se [beslut](../DECISIONS.md)). |
 | Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
@@ -95,7 +96,7 @@ Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp län
 När TV:n går igenom spelregler eller berättaren (alven) talar står det ”Titta på TV:n” på mobilen, som annars är så tom som möjligt. Spelaren kan ändå byta vy, till exempel öppna detektivboken. TV:n visar det som sägs i en liten ruta bredvid berättaren. Den som gått ifrån ska inte ha missat något när den kommer tillbaka, så texten sparas i detektivboken. Text som är lika för alla står på TV:n och läses upp; mobilen upprepar den inte. Det gäller också medan ett minispel pågår: gissning på mysteriet är då stängd. Undantag: Pausa och Lämna finns kvar som pyttesmå symbolknappar (med tillgängligt namn), och Lämna kräver en bekräftelseruta (kontrollfråga) innan spelaren lämnar. Under ett pågående minispel finns ingen Pausa, bara Lämna.
 
 ## Fast marginal och alltid samma symboler (beslut 2026-12-23, #441)
-Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. I marginalen finns alltid förstoringsglaset (misstankar) och brevsymbolen (förseglad gissning), på samma plats. De är lätta symboler med konturer, i samma stil som övriga knappar i marginalen, och mjukt gula för att de behöver extra uppmärksamhet. Inte samma färg som ▶ ⏸ ↻ ⏹. Ingen layout är gjord än.
+Mobil och TV har en marginal som är densamma hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. I marginalen finns alltid förstoringsglaset (misstankar) och brevsymbolen (förseglad gissning), på samma plats. De är lätta symboler med konturer, i samma stil som övriga knappar i marginalen, och mjukt gula för att de behöver extra uppmärksamhet. Inte samma färg som ▶ ⏸ ↻ ⏹. På mobilen ligger Spelbok uppe till vänster och Gissa uppe till höger, båda som symboler utan text, i samma stil och fasta under hela spelet (beslut 2026-12-24). Någon layout i övrigt är inte gjord än.
 
 ## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
 - Fokus nu: tunn röd kant. Det gäller allt som ska få uppmärksamhet, på alla skärmar (upprepat av ägaren 2026-12-23). Obligatoriska val och fält får den först när man försöker gå vidare utan att ha fyllt i dem (beslut 2026-12-23). Inga stora röda knappar eller block som tar fokus hela tiden.
@@ -124,7 +125,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
 - **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
 - Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
-- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm). Misstankeskalan kan till exempel stegas med tryck.
+- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm-beslut-2026-12-22-ägaren). Misstankeskalan kan till exempel stegas med tryck.
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
@@ -172,4 +173,4 @@ Kvadratiskt original, målat ut till alla kanter. Håll motivet centralt så att
 Tomteland. Cinematic, softly painted realistic Scandinavian Christmas storybook illustration. Warm golden lantern and window glow, deep night blue #142C50, pine green #234B35, Christmas red #8B1E20, warm gold #D4A64A, dark wood #59351F and cream #F3DEB3. Cozy, playful, slightly mysterious. Match the reference. For the main character use a young beardless Swedish tomte child with expressive face, pointed ears, tall red fur-trimmed hat, patterned winter coat and scarf. Scene: [motif]. Square 1:1, one clear action, strong silhouette readable at thumbnail size. Keep key details near the center, with a quiet painted lower edge for cropping. Full bleed color to every edge. No lettering, no captions, no white margins, no frame.
 
 ## Fast mobilvy
-Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Undantaget är långa listor och rutnät (gissningen, misstankarna, spelboken), som får skrollas neråt (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #174. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.

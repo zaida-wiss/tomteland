@@ -10,14 +10,15 @@ export type Session = {
   _id: string
   code?: string
   owner: string
-  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'playerName'>>
+  profiles?: Record<string, Pick<ElfProfile, 'id' | 'seat' | 'face' | 'name' | 'playerName' | 'level'>>
   villagers?: Villager[]
   rings: number
   members: Record<string, string>
-  createdAt?: number
   expires: Date
   version: number
   game?: Game
+  // När spelet blev avslutat. Nattrensningen tar bort det efter nästa midnatt.
+  finishedAt?: number
 }
 
 export interface Store {
@@ -25,6 +26,8 @@ export interface Store {
   save(session: Session): Promise<void>
   countFailures(device: string, now: Date): Promise<number>
   recordFailure(device: string, expires: Date): Promise<void>
+  // Nattrensningen: utgångna spel, och spel avslutade före `finishedBefore` som inte har ett öppet rum.
+  purge(now: Date, finishedBefore: number, open: string[]): Promise<void>
   close(): void
 }
 
@@ -69,6 +72,12 @@ export function localStore(path: string): Store {
     async recordFailure(device, expires) {
       db.prepare('INSERT INTO failures VALUES (?,?)').run(device, expires.getTime())
     },
+    async purge(now, finishedBefore, open) {
+      remove.run(now.getTime())
+      db.prepare('DELETE FROM failures WHERE expires <= ?').run(now.getTime())
+      db.prepare(`DELETE FROM sessions WHERE json_extract(data, '$.finishedAt') < ?
+        AND id NOT IN (SELECT value FROM json_each(?))`).run(finishedBefore, JSON.stringify(open))
+    },
     close: () => db.close()
   }
 }
@@ -101,6 +110,13 @@ export async function mongoStore(uri: string): Promise<Store> {
     countFailures: (device, now) => failures.countDocuments({ device, expires: { $gt: now } }),
     async recordFailure(device, expires) {
       await failures.insertOne({ device, expires })
+    },
+    async purge(now, finishedBefore, open) {
+      // TTL-indexen tar utgångna dokument även när servern sover. Detta är samma sak utan fördröjning.
+      await failures.deleteMany({ expires: { $lte: now } })
+      await sessions.deleteMany({ $or: [
+        { expires: { $lte: now } }, { finishedAt: { $lt: finishedBefore }, _id: { $nin: open } }
+      ] })
     },
     close: () => { void client.close() }
   }
