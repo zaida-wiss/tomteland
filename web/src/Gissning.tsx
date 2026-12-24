@@ -10,37 +10,32 @@ type Props = {
   profiles: Profiles
   names?: string[]
   send: (seat: number, item: string, place: string, motive: string) => void
+  /** Marginalens Gissa-symbol öppnar och stänger. */
+  open: boolean
+  close?: () => void
 }
 
-// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse.
-export function Gissning({ guess, names, profiles, send }: Props) {
-  const [open, setOpen] = useState(false)
+// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse. Valen finns kvar när den stängs.
+export function Gissning({ guess, names, profiles, send, open, close }: Props) {
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
-  if (!guess.canGuess) {
-    return (
-      <div className="gissning">
-        <button className="gissning-knapp" disabled>🔎 Inga försök kvar</button>
-      </div>
-    )
-  }
+  if (!open || !guess.canGuess) return null
   return (
     <div className="gissning">
-      <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
-      {open && !confirming && (
+      {!confirming && (
         <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
           <button className="gissning-huvud nasta" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
         </GissningsVal>
       )}
-      {open && confirming && (
+      {confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
           <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
           <div className="gissning-rad">
             <button className="gissning-huvud nasta" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)
               setConfirming(false)
-              setOpen(false)
               setVal({})
+              close?.()
             }}>✓ Skicka</button>
             <SymbolButton name="close" label="Ändra gissningen" onClick={() => setConfirming(false)} />
           </div>

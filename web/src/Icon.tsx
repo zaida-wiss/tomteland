@@ -24,6 +24,8 @@ const icons = {
   mission: 'M7 3h10v18H7Zm2 5h6M9 12h6M9 16h4',
   // Använd en köpt fördel (#632): en bock.
   use: 'M5 12.5 10 17.5 19 7',
+  // Marginalen (#441): detektivboken.
+  book: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',
@@ -32,9 +34,9 @@ const icons = {
 export const Icon = ({ name }: { name: keyof typeof icons }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
 
 // Sekundär åtgärd i ett moment: en symbol med tillgängligt namn, ingen synlig text (#289).
-export function SymbolButton({ name, glyph, label, className, onClick }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void }) {
+export function SymbolButton({ name, glyph, label, className, onClick, expanded, disabled }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void, expanded?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} onClick={onClick}>
+    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} aria-expanded={expanded} disabled={disabled} onClick={onClick}>
       {name ? <Icon name={name} /> : <span aria-hidden="true">{glyph}</span>}
     </button>
   )

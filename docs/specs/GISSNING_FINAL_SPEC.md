@@ -43,3 +43,6 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 
 ## Gissningsikonen (beslut 2026-12-23)
 Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](../DECISIONS.md).
+
+## Marginalen (ägaren 2026-12-24, #441)
+Symbolen ligger uppe till vänster på mobilen, bredvid Spelbok (ersätter platsen ovan). Upplåst gissning går att öppna i alla faser, även under minispel. Röd kant och prick när gissningen har öppnat och spelaren inte har tittat, och när slutgissningen väntar. Se [besluten](../DECISIONS.md).

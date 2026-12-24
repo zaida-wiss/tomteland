@@ -353,11 +353,14 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 .tv .invite {
   position: fixed;
   z-index: 6;
-  left: calc(var(--sw) * .1175);
-  bottom: calc(var(--sh) * .2);
+  /* Halverad (ägaren 2026-12-24, #441), med samma mittpunkt som förut. */
+  left: calc(var(--sw) * .1725);
+  bottom: calc(var(--sh) * .329);
+  translate: -50% 50%;
   box-sizing: border-box;
-  width: calc(var(--sw) * .11);
-  height: calc(var(--sh) * .25);
+  width: max-content;
+  min-width: calc(var(--sw) * .055);
+  max-width: calc(var(--sw) * .11);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -373,17 +376,20 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   box-shadow: 0 0 calc(var(--sh) * .04) #ffd36baa, inset 0 0 calc(var(--sh) * .02) #ffd36b33;
 
   & h2 { display: none }
-  & p { margin: 0; font-size: calc(var(--sh) * .016); line-height: 1.2 }
-  & svg { width: auto; height: calc(var(--sh) * .128); border-radius: .3rem }
-  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: calc(var(--sh) * .026); letter-spacing: 0; line-height: 1.1 }
-  & a { color: #ffe294; padding: 0; font-size: calc(var(--sh) * .018); line-height: 1.2 }
+  /* Golv: 12 px text, och 2 px per modul (82 px) så att koden går att skanna. */
+  /* Ordet ”Spelnummer” finns för skärmläsare, som i hörnet, så att skylten ryms på träskylten. */
+  & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  & p { margin: 0; font-size: min(calc(var(--sh) * .016), 12px); line-height: 1.1 }
+  & svg { width: auto; height: max(calc(var(--sh) * .064), 82px); border-radius: .3rem }
+  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: max(calc(var(--sh) * .013), 12px); letter-spacing: 0; line-height: 1.1 }
+  & a { color: #ffe294; padding: 0; font-size: max(calc(var(--sh) * .009), 12px); line-height: 1.1 }
 }
 
 /* Samma skylt i miniatyr när spelet har startat: uppe till vänster, ovanför rundmärket. Ryms till vänster om spelarlistan, även med 30 spelare (#564). */
 .tv .invite-mini {
   position: fixed;
   z-index: 6;
-  top: 1.6rem;
+  top: .5rem;
   left: 1rem;
   box-sizing: border-box;
   width: 10.5rem;
@@ -396,16 +402,32 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   text-align: center;
   color: #fff7db;
   background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter);
-  border: 1px solid var(--glas-kant);
+  border: 0;
   border-radius: .6rem;
 
   & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   /* Rubriken och ordet ”Spelnummer” finns för skärmläsare; numret och länken syns. */
   & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  & p { margin: 0; font-size: 1rem; line-height: 1.1 }
-  & svg { width: 6.5rem; height: auto; border-radius: .3rem }
-  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 1.3rem; letter-spacing: 0; line-height: 1.1 }
-  & a { color: #ffe294; padding: 0; font-size: 1rem; line-height: 1.1 }
+  & p { margin: 0; font-size: 12px; line-height: 1.1 }
+  & > svg { width: 3.25rem; height: auto; border-radius: .3rem }
+  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 12px; letter-spacing: 0; line-height: 1.1 }
+  & a { color: #ffe294; padding: 0; font-size: 12px; line-height: 1.1 }
+}
+/* Lågt spelbräde: texten står bredvid koden, så att skylten ryms på brädet (#441). */
+html[data-brada=lag] .tv .invite-mini {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  width: 11rem;
+  gap: .1rem .3rem;
+  padding: .2rem .3rem;
+  align-content: start;
+  align-items: center;
+  & > svg { grid-column: 1; grid-row: 1 / span 3 }
+  & p:not(:first-of-type) { grid-column: 2 }
+  & .number, & a { grid-column: 2 }
+  & .number { grid-row: 1 }
+  & p:last-of-type { grid-row: 2 }
+  & a { grid-row: 3 }
 }
 /* Rundmärket ligger under skylten i miniatyr (#564). Prickarna (#563) ligger också där. */
 #root:has(.tv > .invite-mini) .frame-badge { top: 13.6rem }

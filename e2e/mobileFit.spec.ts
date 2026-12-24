@@ -115,7 +115,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
     if (round === 7) {
-      const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
+      const guess = phone.getByRole('button', { name: /^Gissningar/ })
       await guess.click()
       const portrait = tv.locator('.player-bar [data-nisse]').first()
       const selectedId = await portrait.getAttribute('data-nisse')

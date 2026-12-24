@@ -411,6 +411,18 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   }
   if (command.type === 'mission') return context && startMission(game, player, command.id, context)
   if (command.type === 'use') return useAdvantage(game, player, command.advantage, command.target)
+  if (command.type === 'guess') {
+    // Gissningen går att lämna från marginalen även medan ett minispel pågår (#441). Paus stoppar allt.
+    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
+    if (game.paused || game.wyr || game.winner || !guessOpen(game)) return
+    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
+    if (game.guesses?.some(g => g.player === player)) return
+    const { solution } = game.mystery!
+    const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
+    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
+    // En helt rätt tidig gissning avslutar spelet i förtid, med det som pågick, och gissaren vinner.
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
+  }
   if (game.paused || game.wyr || timed(game) || betActive(game) || matchActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -436,17 +448,6 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const left = attemptsLeft(game, player)
     if (!left || command.guesses.length > left) return
     return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
-  }
-  if (command.type === 'guess') {
-    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
-    if (!guessOpen(game)) return
-    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
-    if (game.guesses?.some(g => g.player === player)) return
-    const { solution } = game.mystery!
-    const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
-    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
-    // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
-    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined } : guessed
   }
   if (command.type === 'done') {
     if (game.done.includes(player)) return

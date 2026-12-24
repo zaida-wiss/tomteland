@@ -102,7 +102,7 @@ test('TV och mobil följer tillgänglighetsreglerna i tidig gissning (runda 7)',
   await expect(tv.getByTestId('phase')).toHaveText('Runda 7')
   expect(await violations(tv), 'TV tidig gissning').toEqual([])
   const phone = phones[0]
-  await phone.getByRole('button', { name: 'Gissa vem som gjorde det' }).click()
+  await phone.getByRole('button', { name: /^Gissningar/ }).click()
   await expect(phone.getByRole('button', { name: 'Misstänkt', exact: true })).toBeVisible()
   expect(await violations(phone), 'mobil tidig gissning').toEqual([])
   for (const p of phones) await p.close()

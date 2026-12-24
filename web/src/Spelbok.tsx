@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { SymbolButton } from './Icon'
+import { iMarginalen } from './marginal'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
 import { misstankar, type Grad, type Kategori } from './misstankar'
@@ -29,10 +31,12 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [], choices }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'] }) {
+export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
-  const [open, setOpen] = useState(false)
+  const [egen, setEgen] = useState(false)
+  // Spelet styr när spelboken och gissningen delar skärm: bara en är öppen.
+  const open = oppen ?? egen
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar' | 'berattaren'>('anteckningar')
   const logg = berattarlogg(localStorage, rum)
   const [text, setText] = useState(() => {
@@ -56,7 +60,7 @@ export function Spelbok({ rum, names = [], profiles = [], choices }: { rum: stri
   const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))
   return (
     <div className="spelbok">
-      <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
+      {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
           <div role="tablist" className="spelbok-flikar">

@@ -84,7 +84,7 @@ for (const [namn, platser] of [
         await phones[0].getByRole('button', { name: /Spelbok/ }).click()
       }
       if (plats === 'guess') {
-        const gissa = phones[0].getByRole('button', { name: /Gissa/ }).first()
+        const gissa = phones[0].getByRole('button', { name: /^Gissningar/ })
         await gissa.click()
         await granska(phones[0], 'gissning mobil')
         // Rutan stängs igen, så att den inte täcker knapparna på vägen till finalen.
