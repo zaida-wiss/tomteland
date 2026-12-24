@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { charadeManuscript } from './charades.js'
+import { charadeManuscript, startCharade } from './charades.js'
 import { newGame, play, view } from './engine.js'
 
 function firstRound(players: string[]) {
@@ -74,59 +74,71 @@ const picked = () => {
   return { online, game, context, award, picked: play(game, award, context)! }
 }
 
-// Tre spelare ger en enda charad med två röstande (fyra eller fler spelar i lag, se charades-teams.test.ts).
-const third = () => {
-  const online = ['a', 'b', 'c']
+// Fyra spelare spelar i lag (#554, charades-teams.test.ts). Röstningsreglerna gäller varje omgång med tre
+// röstande, så här sätts en enda charad med alla fyra upp direkt, utan lagindelning.
+function singleRound(online: string[]) {
   const game = firstRound(online)
+  return { ...game, teams: undefined, minigame: startCharade({ ...game, minigame: undefined }, { now: 1000, online }) }
+}
+
+const fourth = () => {
+  const online = ['a', 'b', 'c', 'd']
+  const game = singleRound(online)
   const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
   return { online, award, p: play(game, award, { now: 20000, online })! }
 }
 
 it('en protest startar en omröstning där alla utom den som visade kan rösta', () => {
-  const { online, p } = third()
+  const { online, p } = fourth()
   const protest = { type: 'protest', phase: p.phase } as const
   expect(view(p, 'c', 20000).minigame).toMatchObject({ pick: 2, protest: true, pickRemaining: 10000 })
   for (const who of ['a', undefined]) expect(view(p, who, 20000).minigame).not.toHaveProperty('protest')
   expect(play(p, { ...protest, player: 'a' }, { now: 21000, online })).toBeUndefined()
   expect(play(p, { ...protest, player: 'c' }, { now: 30000, online })).toBeUndefined()
   const voting = play(p, { ...protest, player: 'c' }, { now: 25000, online })!
-  expect(view(voting, 'b', 25000).minigame).toMatchObject({ pick: 2, voting: true, canVote: true, pickRemaining: 10000 })
+  expect(view(voting, 'd', 25000).minigame).toMatchObject({ pick: 2, voting: true, canVote: true, pickRemaining: 10000 })
   expect(view(voting, 'c', 25000).minigame).toMatchObject({ voting: true })
   expect(view(voting, 'c', 25000).minigame).not.toHaveProperty('canVote')
   expect(view(voting, 'a', 25000).minigame).toMatchObject({ voting: true })
   expect(view(voting, 'a', 25000).minigame).not.toHaveProperty('canVote')
-  expect(view(voting, 'b', 25000).minigame).not.toHaveProperty('protest')
-  expect(play(voting, { ...protest, player: 'b' }, { now: 25000, online })).toBeUndefined()
+  expect(view(voting, 'd', 25000).minigame).not.toHaveProperty('protest')
+  expect(play(voting, { ...protest, player: 'd' }, { now: 25000, online })).toBeUndefined()
   const vote = { type: 'vote', phase: p.phase, agree: false } as const
   expect(play(voting, { ...vote, player: 'a' }, { now: 26000, online })).toBeUndefined()
-  expect(play(voting, { ...vote, player: 'b' }, { now: 36000, online })).toBeUndefined()
-  expect(play(p, { ...vote, player: 'b' }, { now: 26000, online })).toBeUndefined()
+  expect(play(voting, { ...vote, player: 'd' }, { now: 36000, online })).toBeUndefined()
+  expect(play(p, { ...vote, player: 'd' }, { now: 26000, online })).toBeUndefined()
 })
 
 it('omröstningen underkänner valet vid majoritet mot, och då väljer den som visade igen med slutgiltigt val', () => {
-  const { online, p, award } = third()
+  const { online, p, award } = fourth()
   const protest = { type: 'protest', phase: p.phase, player: 'c' } as const
-  const game = play(p, protest, { now: 25000, online })!
+  const vote = (player: string, agree: boolean) => ({ type: 'vote', phase: p.phase, player, agree }) as const
+  let game = play(p, protest, { now: 25000, online })!
+  game = play(game, vote('b', true), { now: 26000, online })!
+  expect(play(game, vote('b', false), { now: 26500, online })).toBeUndefined()
+  expect(view(game, 'b', 26000).minigame).not.toHaveProperty('canVote')
   expect(view(game, 'a', 26000).minigame).toMatchObject({ voting: true, pick: 2 })
   expect(game.coins).toBeUndefined()
-  // Protesten och en röst mot är majoritet mot, så valet underkänns när alla har röstat.
-  const rejected = play(game, { type: 'vote', phase: p.phase, player: 'b', agree: false }, { now: 27000, online })!
-  expect(view(rejected, 'a', 27000).minigame).toMatchObject({ finished: false, choosing: true })
-  expect(view(rejected, 'a', 27000).minigame).not.toHaveProperty('pick')
-  expect(view(rejected, 'a', 27000).minigame).not.toHaveProperty('voting')
-  expect(play(rejected, { type: 'protest', phase: p.phase, player: 'b' }, { now: 27000, online })).toBeUndefined()
-  const second = play(rejected, { ...award, winner: 3 }, { now: 28000, online })!
+  game = play(game, vote('d', false), { now: 27000, online })!
+  expect(view(game, 'a', 27000).minigame).toMatchObject({ finished: false, choosing: true })
+  expect(view(game, 'a', 27000).minigame).not.toHaveProperty('pick')
+  expect(view(game, 'a', 27000).minigame).not.toHaveProperty('voting')
+  expect(play(game, { type: 'protest', phase: p.phase, player: 'd' }, { now: 27000, online })).toBeUndefined()
+  const second = play(game, { ...award, winner: 3 }, { now: 28000, online })!
   expect(view(second).minigame).toMatchObject({ finished: true, winner: 3 })
   expect(second.coins).toEqual({ c: 1 })
 })
 
 it('omröstningen låter valet stå vid oavgjort eller majoritet för, även när alla inte hunnit rösta', () => {
-  const { online, p } = third()
+  const { online, p } = fourth()
   const protest = { type: 'protest', phase: p.phase, player: 'c' } as const
-  // Protesten mot och en röst för ger oavgjort, och valet står.
-  const tie = play(play(p, protest, { now: 25000, online })!, { type: 'vote', phase: p.phase, player: 'b', agree: true }, { now: 26000, online })!
-  expect(view(tie).minigame).toMatchObject({ finished: true, winner: 2 })
-  expect(tie.coins).toEqual({ b: 1 })
+  const vote = (player: string, agree: boolean) => ({ type: 'vote', phase: p.phase, player, agree }) as const
+  const tie = play(play(p, { ...protest, player: 'c' }, { now: 25000, online })!, vote('b', true), { now: 26000, online })!
+  const tied = play(tie, { type: 'timeout' }, { now: 35000, online })!
+  expect(view(tied).minigame).toMatchObject({ finished: true, winner: 2 })
+  expect(tied.coins).toEqual({ b: 1 })
+  const more = play(tie, vote('d', true), { now: 27000, online })!
+  expect(view(more).minigame).toMatchObject({ finished: true, winner: 2 })
   const alone = play(p, protest, { now: 25000, online })!
   expect(play(alone, { type: 'timeout' }, { now: 34999, online })).toBeUndefined()
   const rejected = play(alone, { type: 'timeout' }, { now: 35000, online })!
@@ -134,16 +146,16 @@ it('omröstningen låter valet stå vid oavgjort eller majoritet för, även nä
 })
 
 it('fryser omröstningen vid paus', () => {
-  const { online, p } = third()
+  const { online, p } = fourth()
   const voting = play(p, { type: 'protest', phase: p.phase, player: 'c' }, { now: 25000, online })!
   const paused = play(voting, { type: 'pause', player: 'b' }, { now: 28000, online })!
-  expect(view(paused, 'b', 90000).minigame).toMatchObject({ voting: true, pickRemaining: 7000 })
+  expect(view(paused, 'd', 90000).minigame).toMatchObject({ voting: true, pickRemaining: 7000 })
   const context = { now: 90000, online }
   let resumed = paused
-  for (const player of ['a', 'b']) resumed = play(resumed, { type: 'resume', player }, context)!
+  for (const player of ['a', 'b', 'c']) resumed = play(resumed, { type: 'resume', player }, context)!
   expect(view(resumed, 'c', 91000).minigame).toMatchObject({ voting: true, pickRemaining: 6000 })
   expect(view(resumed, 'c', 91000).minigame).not.toHaveProperty('canVote')
-  expect(view(resumed, 'b', 91000).minigame).toMatchObject({ canVote: true })
+  expect(view(resumed, 'd', 91000).minigame).toMatchObject({ canVote: true })
 })
 
 it('efter timern får den som visade tid att välja innan spelet går vidare och utan val får ingen pris', () => {
@@ -183,18 +195,18 @@ it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
 })
 
 it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', () => {
-  const online = ['a', 'b', 'c']
-  const game = play(firstRound(online), { type: 'leave', player: 'b' }, { now: 2100, online })!
-  expect(view(game, 'a', 2100).minigame).toMatchObject({ seat: 1, guessers: [3] })
-  expect(view(game, 'c', 2100).minigame).toMatchObject({ seat: 3 })
-  expect(view(game, 'c', 2100).minigame).not.toHaveProperty('guessers')
+  const online = ['a', 'b', 'c', 'd']
+  const game = play(singleRound(online), { type: 'leave', player: 'b' }, { now: 2100, online })!
+  expect(view(game, 'a', 2100).minigame).toMatchObject({ seat: 1, guessers: [3, 4] })
+  expect(view(game, 'd', 2100).minigame).toMatchObject({ seat: 4 })
+  expect(view(game, 'd', 2100).minigame).not.toHaveProperty('guessers')
   expect(view(game).minigame).not.toHaveProperty('seat')
 })
 
 it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen är slut', () => {
   const online = ['a', 'b', 'c']
-  const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
+    const prompts = new Set<string>()
     const context = { now: 1000, online }
     let game = play(newGame(), { type: 'start', players: online, tone })!
     for (let turn = 0; turn < 9; turn++) {
@@ -212,8 +224,9 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       // Förbi de tre minuterna efter minispelet.
       game = play(game, { type: 'host', action: 'skip' }, context)!
     }
+    // Ingen fras kommer tillbaka i samma spel, och nio rundor ryms i jargongens 30 fraser.
+    expect(prompts.size).toBe(9)
   }
-  expect(prompts.size).toBe(15)
 })
 
 it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
@@ -255,7 +268,7 @@ it('har ett manus för varje uppläsningsbart klipp, med uppdragets exakta text'
     expect(manuscript[id]).toBeTruthy()
   }
   expect(manuscript[actor.speech![1]]).toBe(actor.prompt)
-  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(15)
+  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(120)
   for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng/i)
 })
 

@@ -57,12 +57,12 @@ it('mobilens privata kod överlever omstart och delas inte med en annan mobil', 
   const owner = randomUUID()
   const player = randomUUID()
   const [id] = await once(connect(owner).emit('create'), 'room')
-  const [secret] = await once(connect(player).emit('join', id), 'private')
+  const [secret] = await once(connect(player).emit('join', id).emit('level', 'adult'), 'private')
   await server.io.close()
   await start()
   await once(connect(owner).emit('create'), 'room')
-  expect(await once(connect(player).emit('join', id), 'private')).toEqual([secret])
-  expect(await once(connect(randomUUID()).emit('join', id), 'private')).not.toEqual([secret])
+  expect(await once(connect(player).emit('join', id).emit('level', 'adult'), 'private')).toEqual([secret])
+  expect(await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'private')).not.toEqual([secret])
 })
 
 it('72 timmar räknas från klocksignalen, inte från återanslutning', async () => {
@@ -120,12 +120,12 @@ it('fyra unika nissar på TV, en egen nisse per mobil även efter serveromstart'
   for (const token of tokens) {
     const phone = connect(token)
     const updated = once(tv, 'roster')
-    const [mine] = await once(phone.emit('join', id), 'roster')
+    const [mine] = await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
     expect(mine).toEqual([{
       id: expect.stringMatching(/^N(0[1-9]|[12][0-9]|30)$/),
       seat: elves.length + 1, name: expect.stringMatching(/^(?!Nisse \d*$).+/), coins: 0, status: 'online'
     }])
-    elves.push((mine as unknown[])[0])
+    elves.push({ ...(mine as object[])[0], level: 'adult' })
     expect(await updated).toEqual([elves])
   }
   expect(new Set(elves.map(elf => (elf as { id: string }).id)).size).toBe(4)
@@ -133,7 +133,7 @@ it('fyra unika nissar på TV, en egen nisse per mobil även efter serveromstart'
   await server.io.close()
   await start()
   const returning = connect(tokens[1])
-  expect(await once(returning.emit('join', id), 'roster')).toEqual([[elves[1]]])
+  expect(await once(returning.emit('join', id).emit('level', 'adult'), 'roster')).toEqual([[elves[1]]])
 })
 
 it('TV särskiljer tillfälligt avbrott och utträde men visar nissarna i båda fallen', async () => {
@@ -144,8 +144,8 @@ it('TV särskiljer tillfälligt avbrott och utträde men visar nissarna i båda 
   await ready
   const first = connect(randomUUID())
   const second = connect(randomUUID())
-  await Promise.all([once(tv, 'roster'), once(first.emit('join', id), 'roster')])
-  await Promise.all([once(tv, 'roster'), once(second.emit('join', id), 'roster')])
+  await Promise.all([once(tv, 'roster'), once(first.emit('join', id).emit('level', 'adult'), 'roster')])
+  await Promise.all([once(tv, 'roster'), once(second.emit('join', id).emit('level', 'adult'), 'roster')])
   const [original] = await once(tv.emit('start'), 'roster') as [{ id: string }[]]
   const offline = once(tv, 'roster')
   first.close()
@@ -171,6 +171,7 @@ it('frivilligt exempelansikte följer bara den egna nissen, kan tas bort och lö
   async function change(client: Socket, event: string, value?: unknown) {
     const next = once(tv, 'roster')
     client.emit(event, value)
+    if (event === 'join') client.emit('level', 'adult')
     const [players] = await next
     return players as unknown[]
   }
@@ -186,7 +187,7 @@ it('frivilligt exempelansikte följer bara den egna nissen, kan tas bort och lö
   const paused = await change(other, 'pause')
   expect(paused[0]).toMatchObject({ face: 'smile' })
   now += 72 * 3600000
-  await once(connect(randomUUID()).emit('join', id), 'rejected')
+  await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'rejected')
   expect(await once(connect(owner).emit('create'), 'roster')).toEqual([[]])
 })
 
@@ -195,7 +196,7 @@ it('varje nisse får sitt sparade saldo vid återinträde efter ett minispel', a
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID()]
   const [id] = await once(connect(owner).emit('create'), 'room')
-  for (const token of tokens) await once(connect(token).emit('join', id), 'roster')
+  for (const token of tokens) await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   await server.io.close()
 
   // Resume a session already awarded two different balances by the game engine.
@@ -211,14 +212,14 @@ it('varje nisse får sitt sparade saldo vid återinträde efter ett minispel', a
   expect(await once(connect(owner).emit('create'), 'roster')).toMatchObject([[
     { seat: 1, coins: 3 }, { seat: 2, coins: 7 }
   ]])
-  expect(await once(connect(tokens[1]).emit('join', id), 'roster')).toMatchObject([[{ seat: 2, coins: 7 }]])
+  expect(await once(connect(tokens[1]).emit('join', id).emit('level', 'adult'), 'roster')).toMatchObject([[{ seat: 2, coins: 7 }]])
 })
 
 it('kräver färska Redo-svar när ett rum hämtas efter processbyte', async () => {
   await start()
   const owner = randomUUID()
   const [id] = await once(connect(owner).emit('create'), 'room')
-  for (let i = 0; i < 3; i++) await once(connect(randomUUID()).emit('join', id), 'roster')
+  for (let i = 0; i < 3; i++) await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'roster')
   await server.io.close()
   const store = localStore(join(directory, 'sessions.sqlite'))
   const session = await store.find({ _id: String(id) }, new Date(now))
@@ -238,7 +239,7 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
   const owner = randomUUID()
   const [id] = await once(connect(owner).emit('create'), 'room')
   const phone = connect(randomUUID())
-  await once(phone.emit('join', id), 'roster')
+  await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   now += 3600000
   phone.emit('portrait', 'standard')
   // An extra create on this occupied socket is rejected after the profile request.
@@ -256,13 +257,14 @@ function watch(tv: Socket) {
   return async function change(client: Socket, event: string, ...value: unknown[]) {
     const before = latest
     client.emit(event, ...value)
+    if (event === 'join') client.emit('level', 'adult')
     for (let i = 0; i < 100 && latest === before; i++) await new Promise(resolve => setTimeout(resolve, 20))
     await new Promise(resolve => setTimeout(resolve, 30))
     return current as { name: string, photo?: string }[]
   }
 }
 
-it('spelaren byter namn, och en bild som skickas till servern når varken TV eller medspelare', async () => {
+it('spelaren byter namn, och en egen bild når både TV och medspelare', async () => {
   await start()
   const tv = connect(randomUUID())
   const [id] = await once(tv.emit('create'), 'room')
@@ -275,7 +277,7 @@ it('spelaren byter namn, och en bild som skickas till servern når varken TV ell
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
   expect((await change(phone, 'nickname', '   ')).map(p => p.name)[0]).toMatch(/nisse$/i)
-  // Beslut 2026-12-22 (#235): bilden stannar på telefonen. Servern tar inte emot någon bild, inte ens en giltig.
+  // Beslut 2026-12-24 (#683, ersätter 2026-12-22): bilden skickas till servern och visas för alla, skild från spelarlistan.
   const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
   const sent: unknown[] = []
   for (const client of [tv, other, phone]) client.onAny((...message) => sent.push(message))
@@ -283,7 +285,9 @@ it('spelaren byter namn, och en bild som skickas till servern når varken TV ell
   const after = await change(phone, 'nickname', 'Pia')
   expect(after[0]).toMatchObject({ name: 'Pia' })
   expect(after[0]).not.toHaveProperty('photo')
-  expect(JSON.stringify(sent)).not.toContain('data:image')
+  const shown = sent.filter(message => (message as unknown[])[0] === 'photos')
+  expect(shown).toEqual([['photos', { 1: photo }], ['photos', { 1: photo }], ['photos', { 1: photo }]])
+  expect(JSON.stringify(sent.filter(message => !shown.includes(message)))).not.toContain('data:image')
   // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
   const started = once(tv, 'game')
   tv.emit('start')
@@ -297,7 +301,7 @@ it('spelaren byter namn, och en bild som skickas till servern når varken TV ell
   tv.emit('end')
   await ended
   const back = connect(randomUUID())
-  await once(back.emit('join', id), 'rejected')
+  await once(back.emit('join', id).emit('level', 'adult'), 'rejected')
 })
 
 it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', async () => {
@@ -349,8 +353,8 @@ it('låser byns profiler vid spelstart utan att publicera privata egenskaper', a
   const token = randomUUID()
   const tv = connect(owner)
   const [id] = await once(tv.emit('create'), 'room')
-  await once(connect(token).emit('join', id), 'roster')
-  await once(connect(randomUUID()).emit('join', id), 'roster')
+  await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
+  await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'roster')
   const intro = new Promise<void>(resolve => tv.on('game', game => {
     if (game.phase === 'intro') resolve()
   }))
@@ -371,7 +375,7 @@ it('låser byns profiler vid spelstart utan att publicera privata egenskaper', a
   expect(players).toMatchObject(first!.slice(0, 2).map(({ id, name }) => ({ id, name })))
   await start()
   await once(connect(owner).emit('create'), 'roster')
-  await once(connect(token).emit('join', id), 'roster')
+  await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   expect(await saved()).toEqual(first)
 })
 
@@ -383,10 +387,10 @@ it('tar emot 30 spelare och avvisar den 31:a (2–30 spelare, beslut 2026-12-20)
   await ready
   for (let count = 1; count <= 30; count++) {
     const player = connect(randomUUID())
-    await Promise.all([once(tv, 'roster'), once(player.emit('join', id), 'roster')])
+    await Promise.all([once(tv, 'roster'), once(player.emit('join', id).emit('level', 'adult'), 'roster')])
   }
   const extra = connect(randomUUID())
-  extra.emit('join', id)
+  extra.emit('join', id).emit('level', 'adult')
   const update = await Promise.race([
     once(tv, 'roster').then(() => 'roster'),
     new Promise(resolve => setTimeout(() => resolve('ingen'), 300)),
@@ -400,7 +404,7 @@ it('visar ägarens fördelar efter serveromstart och återanslutning, men inte f
   const [owner, first, second] = [randomUUID(), randomUUID(), randomUUID()]
   const tv = connect(owner)
   const [id] = await once(tv.emit('create'), 'room')
-  for (const token of [first, second]) await once(connect(token).emit('join', id), 'roster')
+  for (const token of [first, second]) await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   const intro = new Promise<void>(resolve => tv.on('game', game => { if (game.phase === 'intro') resolve() }))
   tv.emit('start')
   await intro
@@ -417,11 +421,11 @@ it('visar ägarens fördelar efter serveromstart och återanslutning, men inte f
   await start()
   const views = []
   views.push((await once(connect(owner).emit('create'), 'game'))[0])
-  views.push((await once(connect(second).emit('join', id), 'game'))[0])
+  views.push((await once(connect(second).emit('join', id).emit('level', 'adult'), 'game'))[0])
   for (const view of views) expect(view).not.toHaveProperty('advantages')
   for (const attempt of [1, 2]) {
     const phone = connect(first)
-    const [view] = await once(phone.emit('join', id), 'game')
+    const [view] = await once(phone.emit('join', id).emit('level', 'adult'), 'game')
     expect(view, `anslutning ${attempt}`).toMatchObject({ advantages })
     phone.close()
   }

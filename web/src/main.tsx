@@ -7,6 +7,7 @@ import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
+import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -91,12 +92,28 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
 const ROUND_TOTAL = 10
 
 // Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
+// Under spelet: tio prickar, en per plats, och en stjärna för finalen. Ingen synlig text (#563).
 function RoundBadge({ game }: { game: GameView | undefined }) {
   // Would you rather är minispel 1.
   const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
-  const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
-    : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
-  return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  if (!game || game.phase === 'lobby' || (!round && game.phase !== 'final')) {
+    const text = !game || game.phase === 'lobby' ? 'Väntar på spelare' : PHASES[game.phase]
+    return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  }
+  const final = game.phase === 'final'
+  const name = final ? 'Final' : `Plats ${round} av ${ROUND_TOTAL}`
+  return (
+    <div className="frame-badge frame-prickar" role="group" aria-label={name}>
+      {Array.from({ length: ROUND_TOTAL }, (_, i) => {
+        const plats = i + 1
+        const state = final || plats < round ? 'besokt' : plats === round ? 'nu' : 'kommande'
+        return <span key={plats} className="prick" data-state={state} aria-hidden="true" />
+      })}
+      <svg className="stjarna" data-state={final ? 'final' : 'kommande'} viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" />
+      </svg>
+    </div>
+  )
 }
 
 function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
@@ -175,6 +192,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
+          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -200,11 +218,15 @@ function App() {
   const changePhoto = useCallback((value: string | null) => {
     if (currentRoom()) keepPhoto(currentRoom()!, value)
     setPhoto(value ?? undefined)
+    if (socket.connected) socket.emit('photo', value)
   }, [])
-  // Bara den egna nissen på den egna telefonen får bilden. TV:n och andra visar nissen utan.
-  const ownSeat = profiles[0]?.seat
-  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] =>
-    tv || !photo ? list : list.map(p => p.seat === ownSeat ? { ...p, photo } : p)
+  // Allas bilder från servern. Den egna på den egna telefonen syns direkt, utan att vänta på servern.
+  const [photos, setPhotos] = useState<Record<number, string>>({})
+  const ownSeat = tv ? undefined : profiles[0]?.seat
+  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] => list.map(p => {
+    const picture = p.seat === ownSeat && photo || photos[p.seat]
+    return picture ? { ...p, photo: picture } : p
+  })
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -247,6 +269,7 @@ function App() {
       setGame(undefined)
       setProfiles([])
       setPeers([])
+      setPhotos({})
       setInvite('')
       setNumber('')
       setPersonal('')
@@ -271,6 +294,11 @@ function App() {
     document.addEventListener('visibilitychange', reportVisibility)
     document.addEventListener('visibilitychange', check)
     window.addEventListener('pageshow', check)
+    // Servern håller bilderna bara i minnet, så telefonen skickar sin igen varje gång.
+    const sendPhoto = (room: string) => {
+      const saved = savedPhoto(room)
+      if (saved) socket.emit('photo', saved)
+    }
     socket.on('connect', () => {
       check()
       if (closed) return
@@ -279,7 +307,10 @@ function App() {
       setReplaced(false)
       const roomId = currentRoom()
       if (tv) socket.emit('create')
-      else if (roomId) socket.emit('join', roomId)
+      else if (roomId) {
+        socket.emit('join', roomId)
+        sendPhoto(roomId)
+      }
       else if (!manual) setRejected(true)
     })
     if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
@@ -287,12 +318,23 @@ function App() {
     socket.on('code', setNumber)
     socket.on('joined', id => {
       history.replaceState(null, '', '/join/' + id)
-      if (!tv) setPhoto(savedPhoto(id))
+      if (!tv) {
+        setPhoto(savedPhoto(id))
+        sendPhoto(id)
+      }
       setRejected(false)
       setEntering(false)
     })
     socket.on('roster', setProfiles)
     socket.on('peers', setPeers)
+    socket.on('photos', changes => setPhotos(now => {
+      const next = { ...now }
+      for (const [seat, value] of Object.entries(changes)) {
+        if (value === null) delete next[Number(seat)]
+        else next[Number(seat)] = value
+      }
+      return next
+    }))
     socket.on('private', setPersonal)
     socket.on('lifetime', (remaining, room) => {
       if (closed) return
@@ -326,6 +368,7 @@ function App() {
       setInvite('')
       setProfiles([])
       setPeers([])
+      setPhotos({})
       setPersonal('')
     })
     if (expiredOnLoad && (tv || currentRoom())) finish()
@@ -344,9 +387,9 @@ function App() {
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
+      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
-        host={action => { if (socket.connected) socket.emit('host', action) }}
+        host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
@@ -407,6 +450,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
@@ -428,7 +472,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
@@ -438,8 +482,9 @@ function App() {
       </section>
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
-    {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
-      <div className="invite">
+    {tv && invite && state && !ended && !replaced && !entering && !rejected && (
+      // Efter start blir skylten en miniatyr uppe till vänster (#564).
+      <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />

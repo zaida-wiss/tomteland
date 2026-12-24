@@ -47,7 +47,7 @@ it('tärningen byter figur för en mobil i lobbyn', async () => {
   const once = (socket: Socket, event: string) => new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
   const [id] = await once(connect().emit('create'), 'room')
   const phone = connect()
-  const [[before]] = await once(phone.emit('join', id), 'roster') as [ElfProfile[]]
+  const [[before]] = await once(phone.emit('join', id).emit('level', 'adult'), 'roster') as [ElfProfile[]]
   const [[after]] = await once(phone.emit('outfit'), 'roster') as [ElfProfile[]]
   expect(picture(after.id)).not.toBe(picture(before.id))
   expect(after.name).toBe(before.name)

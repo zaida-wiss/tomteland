@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
 
 test('TV och två privata mobiler delar klocksignal', async ({ browser, page: tv }) => {
   await tv.goto('/?klocka')
@@ -9,7 +10,7 @@ test('TV och två privata mobiler delar klocksignal', async ({ browser, page: tv
   const phones = await Promise.all([360, 390].map(width =>
     browser.newPage({ viewport: { width, height: 800 } })
   ))
-  await Promise.all(phones.map(phone => phone.goto(url + '?klocka')))
+  await Promise.all(phones.map(phone => joinGame(phone, url + '?klocka')))
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByTestId('players')).toHaveText('2')
     await expect(screen.getByTestId('rings')).toHaveText('0')

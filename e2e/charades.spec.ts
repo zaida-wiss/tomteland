@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -8,7 +9,7 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -47,7 +48,7 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
   const phones = []
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
