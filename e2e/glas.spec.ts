@@ -63,6 +63,8 @@ for (const [namn, platser] of [
   ['gissningen och finalen', ['guess', 'final']]
 ] as const) {
   test(namn, async ({ browser, page: tv }) => {
+    // Ägarens beslut 2026-12-24 (#641). Ta bort raden när minispelet ligger i spelordningen (#476).
+    test.skip(process.env.TEST_DEV === '1' && namn === 'Gissa tiden', 'Gissa tiden ligger inte i spelordningen än, så dev kan inte nå det.')
     test.setTimeout(90000)
     const phones = await spel(browser, tv)
     for (const plats of platser) {

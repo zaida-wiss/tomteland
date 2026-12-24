@@ -1,6 +1,8 @@
 export type Tone = 'family' | 'traditional' | 'playful'
 /** `round-N` är minispel N. Minispel 1 är Would you rather, som spelas i fasen `intro`. */
 export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
+/** Finalens två steg (#367): öppen diskussion, sedan betänketid. */
+export type FinalStep = 'discussion' | 'thinking'
 
 export interface MinigameView {
   actor: number
@@ -79,7 +81,7 @@ export interface GameView {
   final?: {
     closed: boolean, sealed: number[], waiting: number[]
     /** Nedräkningen i finalen (#367): först öppen diskussion, sedan betänketid. */
-    clock?: { stage: 'discussion' | 'thinking', remaining: number }
+    clock?: { stage: FinalStep, remaining: number }
     me?: { attemptsLeft: number, sealed: boolean, options?: NonNullable<GameView['guess']>['options'] }
   }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
@@ -162,7 +164,8 @@ export interface ClientEvents {
   pause: () => void
   resume: () => void
   leave: () => void
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number) => void
+  /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | FinalStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

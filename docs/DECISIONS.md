@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Gissa tiden hoppas över i glastestet mot dev (godkänt av ägaren, ärende #641)
+Kontrollen av Gissa tiden i `e2e/glas.spec.ts` hoppas över när testerna körs mot driftsatt dev, tills minispelet ligger i spelordningen (#476). Dev kan inte nå minispelet utan en testgenväg i den driftsatta servern. Kontrollen körs fortfarande lokalt och före `dev` och `main`, och de andra kontrollerna i filen körs även mot dev.
+
 ## 2026-12-24 – Namn och Vuxen/Barn krävs före lobbyn (ägaren, skriftligt, ärende #544)
 Man kommer inte till lobbyn förrän namnet är skrivet och Vuxen eller Barn är valt. Klar är grå tills allt är ifyllt. Trycker man på den grå knappen får det som saknas en röd kant. Är rummet fullt nekas nya spelare direkt när de skannar QR-koden. Tolkning: bilden går fortfarande att hoppa över, det som saknas visas också med en kort text, och den som inte är klar när TV:n startar spelet är inte med. Ersätter att namnsteget gick att hoppa över. Se [nissar](specs/NISSAR_SPEC.md).
 

@@ -59,10 +59,35 @@ describe('finalens klocka', () => {
 
   it('att TV:n hoppar över diskussionen går till betänketiden, och att hoppa över betänketiden bedömer', () => {
     const final = reach('final')
-    const thinking = play(final, { type: 'host', action: 'skip' }, { now: MINUTE, online })!
+    const thinking = play(final, { type: 'host', action: 'skip', step: 'discussion' }, { now: MINUTE, online })!
     expect(thinking.finalClock?.stage).toBe('thinking')
     expect(thinking.solved).toBeUndefined()
-    const judged = play(thinking, { type: 'host', action: 'skip' }, { now: 2 * MINUTE, online })!
+    const judged = play(thinking, { type: 'host', action: 'skip', step: 'thinking' }, { now: 2 * MINUTE, online })!
     expect(judged.solved).toEqual([])
+  })
+
+  // #620: skippet gäller bara det steg TV:n visade när man tryckte.
+  it('ett skip för diskussionen gör ingenting när betänketiden redan har börjat', () => {
+    const thinking = play(reach('final'), { type: 'timeout' }, { now: 5 * MINUTE, online })!
+    expect(play(thinking, { type: 'host', action: 'skip', step: 'discussion' }, { now: 5 * MINUTE, online })).toBeUndefined()
+  })
+
+  it('ett skip för betänketiden gör ingenting under diskussionen', () => {
+    expect(play(reach('final'), { type: 'host', action: 'skip', step: 'thinking' }, { now: MINUTE, online })).toBeUndefined()
+  })
+
+  it('ett skip utan steg gör ingenting i finalen', () => {
+    const final = reach('final')
+    const thinking = play(final, { type: 'timeout' }, { now: 5 * MINUTE, online })!
+    for (const game of [final, thinking]) {
+      expect(play(game, { type: 'host', action: 'skip' }, { now: 5 * MINUTE, online })).toBeUndefined()
+    }
+  })
+
+  it('ett skip för ett av finalens steg gör ingenting utanför finalen', () => {
+    const intro = run(newGame(), { type: 'start', players })
+    const wyr = play(intro, { type: 'host', action: 'introdone' }, { now: 0, online })!
+    expect(play(wyr, { type: 'host', action: 'skip' }, { now: 0, online })).toBeDefined()
+    expect(play(wyr, { type: 'host', action: 'skip', step: 'thinking' }, { now: 0, online })).toBeUndefined()
   })
 })

@@ -318,9 +318,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
-    socket.on('host', (action, seat) => command(() => {
+    socket.on('host', (action, target) => command(() => {
       if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
-      return { type: 'host', action, ...Number.isInteger(seat) && { seat } }
+      if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking') && { step: target } }
+      return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))
     // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
     socket.on('narrated', clip => command(() => room?.tv === socket && typeof clip === 'string' ? { type: 'narrated', clip } : undefined))
