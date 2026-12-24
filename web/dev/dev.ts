@@ -32,14 +32,21 @@ function item(label: string, run: () => void) {
   list.append(button)
 }
 for (const [place, label] of places) {
-  item(label, () => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin))
+  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin) })
 }
 // Lagspel i julcharader (#554) kräver fyra spelare. Två extra utan egen mobilruta går med i lobbyn, sedan startar charaden.
 let room: string | undefined
 let extras: Promise<unknown> | undefined
+const sockets: Socket<ServerEvents, ClientEvents>[] = []
+// De två extra spelarna kan inte trycka på något. Andra knappar kopplar därför från dem, så att spelet bara väntar på de två mobilerna.
+function dropExtras() {
+  for (const socket of sockets.splice(0)) socket.disconnect()
+  extras = undefined
+}
 function extra() {
   return new Promise<void>(resolve => {
     const socket: Socket<ServerEvents, ClientEvents> = io({ auth: { token: crypto.randomUUID() } })
+    sockets.push(socket)
     socket.once('private', () => socket.emit('level', 'adult', () => resolve()))
     socket.once('connect', () => socket.emit('join', room!))
   })
