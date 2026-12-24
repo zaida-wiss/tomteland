@@ -6,6 +6,7 @@ import { frontScale, isMany, queuePosition, queueSize } from './lobbyQueue'
 import { LevelChoice } from './LevelChoice'
 import { NameStep } from './NameStep'
 import { PhotoEditor } from './PhotoEditor'
+import { useSwipe } from './useSwipe'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
@@ -46,20 +47,46 @@ function Editable({ value, label, commit, nisse }: { value: string, label: strin
   )
 }
 
-function Profile({ elf, remove, view, reroll, stand, queue, rename, introduce }: { rename?: (name: string, acknowledge?: (ok: boolean) => void) => void, introduce?: (playerName: string) => void, queue?: { position: number, count: number, away: boolean }, elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void, stand?: boolean }) {
+type Browse = (what: 'figure' | 'name', step: 1 | -1) => void
+
+function Arrows({ what, browse }: { what: string, browse: (step: 1 | -1) => void }) {
+  return (
+    <>
+      <button className="step prev" aria-label={'Föregående ' + what} onClick={() => browse(-1)}>‹</button>
+      <button className="step next" aria-label={'Nästa ' + what} onClick={() => browse(1)}>›</button>
+    </>
+  )
+}
+
+function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introduce, browse }: { near?: [string, string], browse?: Browse, rename?: (name: string, acknowledge?: (ok: boolean) => void) => void, introduce?: (playerName: string) => void, queue?: { position: number, count: number, away: boolean }, elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void, stand?: boolean }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
+  // Figur och namn sveps var för sig (beslut 2026-12-23, #246).
+  const swipeFigure = useSwipe(browse && (step => browse('figure', step)))
+  const swipeName = useSwipe(browse && (step => browse('name', step)))
+  const figure = (
+    <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
+      <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} />
+    </div>
+  )
   const nisse = rename && (
-    <span className="name-field">
+    <span className="name-field" {...swipeName}>
+      {browse && <Arrows what="nissenamn" browse={step => browse('name', step)} />}
       <button className="dice" aria-label="Slumpa nytt nissenamn" onClick={() => rename('')} />
       <Editable nisse label="Ditt nissenamn" value={name} commit={rename} />
     </span>
   )
   return (
     <div className={'elf' + (queue?.away ? ' in-portal' : '')} style={queue && { order: queue.position, '--front': frontScale(queue.position, queue.count) } as React.CSSProperties}>
-      <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
-        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} />
-      </div>
+      {browse ? (
+        <div className="figure-swipe" {...swipeFigure}>
+          {near?.map((id, index) => (
+            <span key={index} className={'peek ' + (index ? 'next' : 'prev')} aria-hidden="true"><ElfPortrait id={id} view="full" crop={index ? 'left' : 'right'} /></span>
+          ))}
+          {figure}
+          <Arrows what="nissefigur" browse={step => browse('figure', step)} />
+        </div>
+      ) : figure}
       {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
       <div className="elf-info">
         {/* Har spelaren skrivit sitt namn står det stort, med nissenamnet litet under. */}
@@ -103,7 +130,9 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce, choose }: {
+export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce, choose, browse, near }: {
+  near?: [string, string]
+  browse?: Browse
   choose?: (level: Level) => void
   introduce?: (playerName: string) => void
   reroll?: () => void
@@ -150,7 +179,7 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
   const step = !lobby || mine.level ? null : !mine.photo && !photoStepDone ? 'photo' : 'name'
   return (
     <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined}
+      <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby ? browse : undefined} near={near}
         rename={lobby ? rename : undefined} introduce={lobby ? introduce : undefined} />
       {step === 'photo' && <PhotoEditor first id={mine.id} face={mine.face} cancel={() => setPhotoStepDone(true)}
         save={value => { setPhoto?.(value); setPhotoStepDone(true) }} />}

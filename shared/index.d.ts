@@ -258,6 +258,8 @@ export interface ElfProfile {
 
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
+  /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
+  near: (ids: [string, string]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
   /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
   photos: (changes: Record<number, string | null>) => void
@@ -295,6 +297,8 @@ export interface ClientEvents {
   level: (value: Level, acknowledge?: (ok: boolean) => void) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
+  /** Svep eller pil: nästa (1) eller föregående (-1) lediga figur eller nissenamn. */
+  browse: (what: 'figure' | 'name', step: 1 | -1) => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void
