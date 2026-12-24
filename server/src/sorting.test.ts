@@ -7,7 +7,7 @@ const players = ['a', 'b', 'c']
 const five = ['a', 'b', 'c', 'd', 'e']
 const COUNTDOWN_AT = 61000
 const START = 71000
-const LIMIT = START + 600000
+const LIMIT = START + 360000
 const at = (now: number, online = players) => ({ now, online })
 const run = (game: Game, command: Command, now: number, online = players) => {
   const next = play(game, command, at(now, online))
@@ -71,7 +71,7 @@ it('klockan fortsätter för alla när en mobil tappar nätet, och den som komme
   expect(view(stop(game, 'b', 200000), 'b', 200000).sorting?.me).toEqual({ stopped: true, ms: 129000, amount: 30 })
 })
 
-it('stoppar den som är kvar efter tio minuter, och räknar den som ”Inte klar”', () => {
+it('stoppar den som är kvar efter sex minuter, och räknar den som ”Inte klar”', () => {
   const game = stop(running(), 'b', 100000)
   expect(play(game, { type: 'timeout' }, at(LIMIT - 1))).toBeUndefined()
   for (const command of [{ type: 'timeout' }, { type: 'stop', player: 'c' }] as const) {

@@ -34,7 +34,7 @@ export type Sorting = {
 
 export const PREPARATION = 60000
 const COUNTDOWN = 10000
-export const LIMIT = 600000
+export const LIMIT = 360000
 
 export const sortingActive = (game: Game) => !!game.sorting && !game.sorting.finished
 
