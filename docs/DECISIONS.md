@@ -868,6 +868,9 @@ Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentar
 ## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
 Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare spelas charaden i två lag, och från 9 spelare i tre lag. Varje lag får bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ersätter för charader delen av beslutet 2026-12-23 (#240) om tre lag från 6. Ärendet #771 bygger detta.
 
+## 2026-12-24 – Lovable-utseende och bilder: flexmål, inte MVP (godkänt av ägaren, ärende #200)
+Att ta över utseende och bilder från Lovable-repot är ett flexmål, inte en del av MVP. Profilerna från Lovable används inte (se beslutet 2026-12-24 om egna nisseprofiler, #765). Ärendet ligger i backlog och byggs efter MVP.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
