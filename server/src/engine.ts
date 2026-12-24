@@ -737,7 +737,7 @@ function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['w
   const question = currentQuestion(wyr)
   const revealed = wyr.stage === 'reveal'
   return {
-    question: wyr.index + 1, total: questionCount(wyr), text: question.text, options: question.options, stage: wyr.stage,
+    question: wyr.index + 1, total: questionCount(wyr), questionId: wyr.questionIds?.[wyr.index], text: question.text, options: question.options, stage: wyr.stage,
     // Före avslöjandet: vem som har svarat. Efter: vem som är klar för nästa fråga. Aldrig vad någon valde.
     answered: (revealed ? wyr.ready : Object.keys(wyr.picks)).map(seat).sort((a, b) => a - b),
     ...player && player in wyr.buddies && { me: { buddy: seat(wyr.buddies[player]), answered: revealed ? wyr.ready.includes(player) : player in wyr.picks } },

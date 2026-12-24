@@ -55,3 +55,11 @@ export const legacyQuestions: Pick<Question, 'text' | 'options'>[] = [
   { text: 'Du får en hemsk julklapp. Vad gör du?', options: ['Undrar vad den kan bli till', 'Skriver ner vem som gav den', 'Visar upp den för alla', 'Tackar och blir glad ändå', 'Skakar på axlarna'] },
   { text: 'Hur vill du fira nyår i byn?', options: ['Prova något jag aldrig gjort', 'Med en plan i god tid', 'Med fest och många vänner', 'Med familjen och grannarna', 'Med en tyst, lugn kväll'] }
 ]
+
+// Manus för uppläsningen (#168): ett klipp per fråga och ett per svar, med svarets ursprungliga position (0–4).
+export function wyrManuscript(): Record<string, string> {
+  return Object.fromEntries(QUESTIONS.flatMap(question => [
+    [`wyr-fraga-${question.id}`, question.text],
+    ...question.options.map((text, option) => [`wyr-svar-${question.id}-${option}`, text])
+  ]))
+}

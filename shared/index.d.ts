@@ -198,6 +198,8 @@ export interface GameView {
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
+    /** Frågans id i banken (till exempel 1A). Saknas i äldre spel. Används för uppläsningsklippen. */
+    questionId?: string
     /** Platser som redan har svarat (före avslöjandet) eller är klara för nästa fråga (efter). Aldrig vad någon valde. */
     answered: number[]
     me?: { buddy: number, answered: boolean }
