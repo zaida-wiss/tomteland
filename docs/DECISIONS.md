@@ -909,8 +909,8 @@ De borttagna punkterna räknas inte mot turens gräns på 10 000 punkter. Turen 
 ## 2026-12-24 – Lobbyskyltens text ”Välkommen till Tomteland” ligger i bakgrundsbilden (godkänt av ägaren, ärende #441)
 Texten ”Välkommen till Tomteland” tas bort ur skylten. Den ska stå i bakgrundsbilden i stället. Resten av skylten (QR-koden, spelnumret, adressen och ”Gå med”) är oförändrat.
 
-## 2026-12-24 – Lobbybilden: ägarens bild som bakgrund, QR-skylten som förut (godkänt av ägaren, ärende #441)
-Lobbyns bakgrund är ägarens bild med vinterlandskapet, norrskenet och skylten med välkomsttexten. Välkomsttexten ligger i bilden och är lika dekorativ som där. QR-skylten (QR-koden, spelnumret, adressen och ”Gå med”) ligger ovanpå skylten i bilden, på samma sätt som innan. QR-koden och spelnumret är levande och får aldrig vara inbakade i bilden.
+## 2026-12-24 – Lobbyn: bara skylten från ägarens bild (godkänt av ägaren, ärende #441)
+Från ägarens bild används bara skylten med välkomsttexten, och den är lika dekorativ som i bilden. Resten av lobbyns bakgrund är oförändrad. QR-skylten (QR-koden, spelnumret, adressen och ”Gå med”) ligger ovanpå skylten, på samma sätt som innan. QR-koden och spelnumret är levande och får aldrig vara inbakade i bilden.
 
 ## Historik
 
