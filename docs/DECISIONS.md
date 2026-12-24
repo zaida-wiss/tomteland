@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Taket på 10 dagar från spelstart tas bort (godkänt av ägaren, ärende #691)
+Sparade spel rensas 14 dagar efter senaste aktivitet. Det finns inget tak räknat från när spelet skapades. Ersätter taket från #178.
+
 ## 2026-12-24 – Julcharader: det rätta svaret visas direkt efter gissningen, i gul text (godkänt av ägaren, ärende #667)
 Alla ser vad det rätta svaret var, inte bara vem som gissade rätt. Gul text, enligt uppmärksamhet i andra hand i [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Står i [julcharader](specs/minispel/julcharader.md).
 
