@@ -14,7 +14,6 @@ export type Session = {
   villagers?: Villager[]
   rings: number
   members: Record<string, string>
-  createdAt?: number
   expires: Date
   version: number
   game?: Game
