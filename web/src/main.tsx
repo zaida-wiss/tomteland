@@ -7,6 +7,7 @@ import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
+import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -199,6 +200,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
+          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -224,11 +226,15 @@ function App() {
   const changePhoto = useCallback((value: string | null) => {
     if (currentRoom()) keepPhoto(currentRoom()!, value)
     setPhoto(value ?? undefined)
+    if (socket.connected) socket.emit('photo', value)
   }, [])
-  // Bara den egna nissen på den egna telefonen får bilden. TV:n och andra visar nissen utan.
-  const ownSeat = profiles[0]?.seat
-  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] =>
-    tv || !photo ? list : list.map(p => p.seat === ownSeat ? { ...p, photo } : p)
+  // Allas bilder från servern. Den egna på den egna telefonen syns direkt, utan att vänta på servern.
+  const [photos, setPhotos] = useState<Record<number, string>>({})
+  const ownSeat = tv ? undefined : profiles[0]?.seat
+  const withPhoto = <T extends { seat: number }>(list: T[]): (T & { photo?: string })[] => list.map(p => {
+    const picture = p.seat === ownSeat && photo || photos[p.seat]
+    return picture ? { ...p, photo: picture } : p
+  })
   const [personal, setPersonal] = useState('')
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
@@ -271,6 +277,7 @@ function App() {
       setGame(undefined)
       setProfiles([])
       setPeers([])
+      setPhotos({})
       setInvite('')
       setNumber('')
       setPersonal('')
@@ -295,6 +302,11 @@ function App() {
     document.addEventListener('visibilitychange', reportVisibility)
     document.addEventListener('visibilitychange', check)
     window.addEventListener('pageshow', check)
+    // Servern håller bilderna bara i minnet, så telefonen skickar sin igen varje gång.
+    const sendPhoto = (room: string) => {
+      const saved = savedPhoto(room)
+      if (saved) socket.emit('photo', saved)
+    }
     socket.on('connect', () => {
       check()
       if (closed) return
@@ -303,7 +315,10 @@ function App() {
       setReplaced(false)
       const roomId = currentRoom()
       if (tv) socket.emit('create')
-      else if (roomId) socket.emit('join', roomId)
+      else if (roomId) {
+        socket.emit('join', roomId)
+        sendPhoto(roomId)
+      }
       else if (!manual) setRejected(true)
     })
     if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
@@ -311,12 +326,23 @@ function App() {
     socket.on('code', setNumber)
     socket.on('joined', id => {
       history.replaceState(null, '', '/join/' + id)
-      if (!tv) setPhoto(savedPhoto(id))
+      if (!tv) {
+        setPhoto(savedPhoto(id))
+        sendPhoto(id)
+      }
       setRejected(false)
       setEntering(false)
     })
     socket.on('roster', setProfiles)
     socket.on('peers', setPeers)
+    socket.on('photos', changes => setPhotos(now => {
+      const next = { ...now }
+      for (const [seat, value] of Object.entries(changes)) {
+        if (value === null) delete next[Number(seat)]
+        else next[Number(seat)] = value
+      }
+      return next
+    }))
     socket.on('private', setPersonal)
     socket.on('lifetime', (remaining, room) => {
       if (closed) return
@@ -350,6 +376,7 @@ function App() {
       setInvite('')
       setProfiles([])
       setPeers([])
+      setPhotos({})
       setPersonal('')
     })
     if (expiredOnLoad && (tv || currentRoom())) finish()
@@ -368,9 +395,9 @@ function App() {
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
+      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
-        host={action => { if (socket.connected) socket.emit('host', action) }}
+        host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
@@ -431,6 +458,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
@@ -452,7 +480,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={tv ? profiles : withPhoto(peers)} castStage={castStage} introDone={introDone} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} />}
               {sleepy && playing && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

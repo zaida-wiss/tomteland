@@ -35,6 +35,16 @@ it('går till gissningen med pengar nog att gissa', () => {
   expect(view(game, 'b').guess?.canGuess).toBe(true)
 })
 
+it('går till auktionen efter första minispelet, där alla har pengar att bjuda (#491)', () => {
+  const game = jump('auction')
+  expect(game.phase).toBe('round-2')
+  for (const player of players) {
+    const auction = view(game, player, 1000).auction
+    expect(auction).toMatchObject({ resolved: false, acted: [] })
+    expect(auction!.me!.balance).toBeGreaterThan(0)
+  }
+})
+
 it('går till finalen', () => {
   expect(jump('final').phase).toBe('final')
 })

@@ -3,6 +3,7 @@ import { violations } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
+import { joinGame } from './intro.js'
 
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
@@ -15,7 +16,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   const phones = []
   for (const count of [1, 2, 3]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -32,8 +33,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp, den lilla symbolen för att lämna och fördelslådans flik, som alltid syns (#449).
-  await expect(first.getByRole('button')).toHaveCount(3)
+  // Bara Stopp, den lilla symbolen för att lämna, fördelslådans flik och gissningsikonen, som alltid syns (#449, #477).
+  await expect(first.getByRole('button')).toHaveCount(4)
   for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
   const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
@@ -56,7 +57,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
     await expect(screen.getByText(/\d:\d\d|sekund/).and(screen.locator(':not(.invite-mini, .invite-mini *)'))).toHaveCount(0)
   }
   await stop(third).click()
-  const names = await tv.locator('.player-bar .mini-name').allInnerTexts()
+  const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()
   await expect(order).toHaveCount(3)
   expect((await order.allInnerTexts()).map(text => text.replace(/^\W+/, ''))).toEqual([names[1], names[0], names[2]])
   await expect(tv.getByText('Klart!')).toBeVisible()

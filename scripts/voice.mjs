@@ -1,20 +1,23 @@
 // Skapar förinspelade nissröster från manuset med Piper (gratis, lokalt) och ffmpeg.
-// Kör: npm run build && npm run voice            (skapar saknade klipp i web/public/audio)
+// Kör: npm run build && npm run voice            (skapar saknade och inaktuella klipp i web/public/audio)
 //      npm run voice -- --lista                  (skriver manuset som en lista att läsa in själv)
 // Miljövariabler: PIPER (kommando, standard piper), VOICE_MODEL (sökväg till .onnx), PITCH (standard 1.25),
 // TEMPO (standard 0.95), PHONE (standard 1, telefonband 300–3400 Hz; 0 stänger av), VOLUME (standard 0.5, hälften så starkt, eftersom iPhone ignorerar webbens volymreglage), AUDIO_DIR.
 // Berättaren: NARRATOR_MODEL (sökväg till .onnx), NARRATOR_LENGTH (standard 1.35, högre är långsammare), NARRATOR_PAUSE (sekunder mellan meningar, standard 0.45). Inga nycklar behövs.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { narrationManuscript } from '../server/dist/narration.js'
+import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
+import { behoverSkapas } from './voice-klipp.mjs'
 
-// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst).
+// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) är nissröst.
 const nisse = charadeManuscript()
 const narrator = narrationManuscript()
-const manuscript = { ...nisse, ...narrator }
+const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
+const manuscript = { ...nisse, ...rita, ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)
@@ -43,11 +46,15 @@ if (missing.length && (!narratorModel || !existsSync(narratorModel))) {
 }
 mkdirSync(outDir, { recursive: true })
 const work = mkdtempSync(join(tmpdir(), 'tomteland-voice-'))
+// Vilken text varje charadklipp lästes in från. Klippen heter efter plats i listan, så ett klipp
+// skapas om när texten har ändrats (#706).
+const recordedFile = join(outDir, 'charad-klipp.json')
+const recorded = existsSync(recordedFile) ? JSON.parse(readFileSync(recordedFile, 'utf8')) : {}
 let made = 0
 try {
   for (const [id, text] of Object.entries(manuscript)) {
     const target = join(outDir, `${id}.mp3`)
-    if (existsSync(target)) continue
+    if (id in nisse ? !behoverSkapas(existsSync(target), recorded[id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
     const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
     const speak = spawnSync(piper, [...voice, '-f', wav], { input: text, encoding: 'utf8' })
@@ -58,10 +65,12 @@ try {
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)
+    if (id in nisse) recorded[id] = text
     made++
     console.log(`Skapade ${target}`)
   }
 } finally {
+  writeFileSync(recordedFile, `${JSON.stringify(recorded, null, 2)}\n`)
   rmSync(work, { recursive: true, force: true })
 }
 console.log(`${made} nya klipp, ${Object.keys(manuscript).length - made} fanns redan.`)

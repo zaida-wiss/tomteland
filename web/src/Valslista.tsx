@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { SymbolButton } from './Icon'
 
 const scenes: Record<string, string> = {
@@ -29,11 +29,15 @@ const marks: Record<string, [string, string]> = {
   misstag: ['#674735', 'M50 12L90 82H10ZM50 39V57M50 68v1']
 }
 
+function markOf(value: string) {
+  const key = value === 'bus' ? 'Ville bara busa' : value === 'avund' ? 'Var avundsjuk' : value
+  return marks[key]
+}
+
 export function Picture({ value }: { value: string }) {
   const name = caption(value)
-  if (scenes[value]) return <img alt={name} src={'/bakgrunder/' + scenes[value] + '.webp'} />
-  const key = value === 'bus' ? 'Ville bara busa' : value === 'avund' ? 'Var avundsjuk' : value
-  const mark = marks[key]
+  if (scenes[value]) return <img alt={name} src={'/bakgrunder/' + scenes[value] + '.webp'} draggable={false} />
+  const mark = markOf(value)
   if (!mark) return null
   return <svg viewBox="0 0 100 100" role="img" aria-label={name}>
     <circle cx="50" cy="50" r="49" fill={mark[0]} />
@@ -41,39 +45,41 @@ export function Picture({ value }: { value: string }) {
   </svg>
 }
 
+export type Rad = { value: string, namn: string, bild: ReactNode }
+
 type Props = {
   label: string
-  options: string[]
-  selected?: string
+  rader: Rad[]
+  valt?: string
+  /** Ett tryck på en rad väljer den och stänger listan. Utan värde stängs den utan byte. */
   close: (value?: string) => void
 }
 
-export function Bildval({ label, options, selected, close }: Props) {
-  const [index, setIndex] = useState(Math.max(0, options.indexOf(selected ?? '')))
-  const value = options[index]
-  const text = caption(value)
-  const speech = window.speechSynthesis
-  useEffect(() => () => speech?.cancel(), [speech, value])
-  function listen() {
-    speech.cancel()
+// Beslut 2026-12-24 (#684): samma lista för misstänkt, plats, föremål och motiv. Den scrollas neråt, utan svep.
+export function Valslista({ label, rader, valt, close }: Props) {
+  // Allt som står i spelet ska gå att lyssna på (se beslut i DECISIONS.md). Knappen visas bara där ljud kan spelas.
+  const canSpeak = typeof window !== 'undefined' && !!window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined'
+  const listen = (text: string) => {
+    window.speechSynthesis.cancel()
     const message = new SpeechSynthesisUtterance(text)
     message.lang = 'sv-SE'
-    speech.speak(message)
+    window.speechSynthesis.speak(message)
   }
-  return <div className="gissning-val bildval" role="group" aria-label={'Välj ' + label.toLowerCase()}>
-    <div className="bildval-rad">
-      <button aria-label="Föregående" onClick={() => setIndex((index + options.length - 1) % options.length)}>‹</button>
-      <Picture value={value} />
-      <button aria-label="Nästa" onClick={() => setIndex((index + 1) % options.length)}>›</button>
+  // Tillbaka ligger utanför den scrollande listan, så att den syns hela tiden.
+  return <div className="valslista-ram" role="group" aria-label={label}>
+    <div className="valslista">
+      {rader.map(rad => <div key={rad.value} className="valslista-post">
+        <button type="button" className="valslista-rad" aria-pressed={rad.value === valt} onClick={() => close(rad.value)}>
+          <span className="valslista-bild" aria-hidden="true">{rad.bild}</span>
+          <span className="valslista-namn">{rad.namn}</span>
+          <span aria-hidden="true" className="valslista-markering">{rad.value === valt ? '✓' : ''}</span>
+        </button>
+        {canSpeak && <button type="button" className="valslista-lyssna" aria-label={`Lyssna på ${rad.namn}`}
+          onClick={() => listen(rad.namn)}>
+          <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8H6L12 3V19L6 14H2ZM16 7Q20 11 16 15M20 3Q28 11 20 19" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
+        </button>}
+      </div>)}
     </div>
-    <output>{text}</output>
-    <span>{index + 1} / {options.length} {selected === value && '✓'}</span>
-    {speech && typeof SpeechSynthesisUtterance !== 'undefined' && <button aria-label="Lyssna" onClick={listen}>
-      <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8H6L12 3V19L6 14H2ZM16 7Q20 11 16 15M20 3Q28 11 20 19" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
-    </button>}
-    <div className="gissning-rad">
-      <SymbolButton name="back" label="Tillbaka" onClick={() => close()} />
-      <button className="gissning-huvud nasta" onClick={() => close(value)}>Välj</button>
-    </div>
+    <SymbolButton name="back" label="Tillbaka" onClick={() => close()} />
   </div>
 }

@@ -1,8 +1,9 @@
 // Utvecklingsläget: flytta spelet direkt till ett ställe (#245). Aldrig påslaget i drift.
+import { AUCTION_ITEMS } from './auction.js'
 import { startTiming } from './timing.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'guess',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'auction', 'guess',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
@@ -38,6 +39,14 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     prepare()
     if (place === 'charades-result') skip()
     return game
+  }
+  if (place === 'auction') {
+    prepare()
+    skip()
+    // Nisseauktionen öppnar när de tre minuterna efter minispelet tar slut (#491).
+    game = play(game, { type: 'host', action: 'skip' }, { ...context, auction: AUCTION_ITEMS }) ?? game
+    // Hoppet går förbi det som ger pengar, så att alla får något att bjuda med.
+    return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
   }
   if (place === 'guess') {
     while (game.phase !== 'round-7') nextRound()
