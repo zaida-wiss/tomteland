@@ -69,3 +69,46 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
   }
   for (const phone of phones) await phone.close()
 })
+
+test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och välja i rutnätet', async ({ browser, page: tv }) => {
+  test.setTimeout(240000)
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (let count = 1; count <= 30; count++) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
+    await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  await expect(tv.getByText(/slår larm/)).toBeVisible()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
+  const guesses = phones[0].getByRole('button', { name: /gissade rätt$/ })
+  await expect(guesses.first()).toBeVisible()
+  const count = await guesses.count()
+  expect(count).toBeGreaterThan(3)
+  const sideways = await phones[0].evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+  expect(sideways).toBe(false)
+  const scrolls = await phones[0].locator('.elf-picker').evaluate(el => el.scrollHeight > el.clientHeight)
+  expect(scrolls).toBe(true)
+  // Tryckytor på mobil är minst 48 × 48 CSS-pixlar (beslut 2026-12-24).
+  const smallest = await guesses.evaluateAll(els => Math.min(...els.flatMap(el => {
+    const style = getComputedStyle(el), box = el.getBoundingClientRect()
+    return [parseFloat(style.minWidth), parseFloat(style.minHeight), box.width, box.height]
+  })))
+  expect(smallest).toBeGreaterThanOrEqual(48)
+  // Ansiktena är minst lika stora som före rutnätet (64 px), så att man känner igen nissen.
+  const face = await phones[0].locator('.elf-picker svg').first().boundingBox()
+  expect(Math.min(face!.width, face!.height)).toBeGreaterThanOrEqual(64)
+  const last = guesses.last()
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport()
+  const winner = (await last.innerText()).replace(/ gissade rätt$/, '')
+  await last.click()
+  await expect(tv.getByText(winner + ' gissade rätt först!')).toBeVisible()
+  for (const phone of phones) await phone.close()
+})

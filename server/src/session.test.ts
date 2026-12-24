@@ -262,7 +262,7 @@ function watch(tv: Socket) {
   }
 }
 
-it('spelaren byter namn, och en bild som skickas till servern når varken TV eller medspelare', async () => {
+it('spelaren byter namn, och en egen bild når både TV och medspelare', async () => {
   await start()
   const tv = connect(randomUUID())
   const [id] = await once(tv.emit('create'), 'room')
@@ -275,7 +275,7 @@ it('spelaren byter namn, och en bild som skickas till servern når varken TV ell
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
   expect((await change(phone, 'nickname', '   ')).map(p => p.name)[0]).toMatch(/nisse$/i)
-  // Beslut 2026-12-22 (#235): bilden stannar på telefonen. Servern tar inte emot någon bild, inte ens en giltig.
+  // Beslut 2026-12-24 (#683, ersätter 2026-12-22): bilden skickas till servern och visas för alla, skild från spelarlistan.
   const photo = 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
   const sent: unknown[] = []
   for (const client of [tv, other, phone]) client.onAny((...message) => sent.push(message))
@@ -283,7 +283,9 @@ it('spelaren byter namn, och en bild som skickas till servern når varken TV ell
   const after = await change(phone, 'nickname', 'Pia')
   expect(after[0]).toMatchObject({ name: 'Pia' })
   expect(after[0]).not.toHaveProperty('photo')
-  expect(JSON.stringify(sent)).not.toContain('data:image')
+  const shown = sent.filter(message => (message as unknown[])[0] === 'photos')
+  expect(shown).toEqual([['photos', { 1: photo }], ['photos', { 1: photo }], ['photos', { 1: photo }]])
+  expect(JSON.stringify(sent.filter(message => !shown.includes(message)))).not.toContain('data:image')
   // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
   const started = once(tv, 'game')
   tv.emit('start')
