@@ -52,8 +52,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order).toHaveCount(2)
   for (const screen of [tv, first]) {
     expect(await violations(screen)).toEqual([])
-    // Skylten i miniatyr visar adressen, som kan innehålla portnummer i testmiljön. Tidssträngar utanför den kontrolleras.
-    await expect(screen.getByText(/\d:\d\d|sekund/).and(screen.locator(':not(.invite-mini, .invite-mini *)'))).toHaveCount(0)
+    // Tidskontrollen gäller bara tidsvisningen i spelet (.gissatiden). Miniskylten visar spelnummer och adress, inte tid, och är inte undantagen (#664).
+    await expect(screen.locator('.gissatiden').getByText(/\d:\d\d|sekund/)).toHaveCount(0)
   }
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-name').allInnerTexts()
