@@ -36,9 +36,9 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Plat
 
 ## I koden (#476)
 
-Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel som är klart läggs till på en rad i `BUILT` och spelas då på sin lottade plats.
+Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
 
-Tills dess spelas julcharader på placeholder-platserna, som före #476. Gissa tiden är en placeholder tills resultat och tomtepengar är byggda (#515). Auktion och detektivstuga är inte med i spelets gång förrän de är byggda.
+Tills dess spelas julcharader på placeholder-platserna, som före #476. Gissa tiden är en placeholder tills den är inkopplad (#723). Auktion och detektivstuga är inte med i spelets gång förrän de är byggda.
 
 ## Öppet
 

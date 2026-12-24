@@ -8,6 +8,7 @@ Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automat
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
 
 ## Lag och omgångar
+- Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #554.
 - Två lag vid 4 och 5 spelare, tre lag från 6. Aldrig fler än tre: är man många blir lagen större (beslut 2026-12-23, #240). Vid 2 och 3 spelare spelar man var för sig, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Då visar alla två charader var, även den som inte gärna står i centrum. Både den som visar och den som gissar rätt först får ett poäng, och flest poäng vinner. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23, #240).
 - Lagen slumpas så lika stora som möjligt, och så att varje lag får minst en som är okej med att visa. De som inte gärna står i centrum sprids så jämnt som möjligt mellan lagen. Ägaren: lagindelningen är väldigt viktig (beslut 2026-12-23, #240).
 - Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
