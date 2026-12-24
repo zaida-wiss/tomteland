@@ -33,6 +33,12 @@ const MAX_PHOTO_LENGTH = 100_000
 const isPhoto = (value: unknown): value is string => typeof value === 'string' && value.length <= MAX_PHOTO_LENGTH &&
   /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
 const finished = (game?: Game) => !!game?.winner || !!game?.solved?.length
+// Ett streck är en lista punkter, färg och tjocklek. Att punkterna ligger mellan 0 och 1 kontrolleras i drawing.ts.
+function isStroke(value: unknown): value is { points: [number, number][], color: string, width: number } {
+  if (!value || typeof value !== 'object') return false
+  const { points, color, width } = value as Record<string, unknown>
+  return Array.isArray(points) && typeof color === 'string' && typeof width === 'number'
+}
 
 export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
@@ -172,7 +178,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -353,7 +359,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'drawready' || order?.type === 'stroke'
             || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
           return reject()
         }
@@ -410,6 +416,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
+    // Rita-gissa (#503): regler och gränser ligger i engine och drawing.ts. Här bara formen på det som kommer in.
+    // En telefon kan inte starta en tur. Det gör spelet, och än så länge bara utvecklingsvyns hopp.
+    socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))
+    socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
+      ? { type: 'stroke', player: memberKey, stroke } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))

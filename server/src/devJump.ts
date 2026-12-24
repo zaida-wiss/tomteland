@@ -2,7 +2,7 @@
 import { startTiming } from './timing.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'guess',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'guess',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
@@ -30,6 +30,11 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
+  // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
+  if (place === 'drawing') {
+    run({ type: 'drawstart', player: players[0] })
+    return game
+  }
   // Förbi de tre minuterna före minispelet.
   skip()
   if (place === 'charades-start' || place === 'round-2') return game

@@ -9,6 +9,7 @@ const places: [Place, string][] = [
   ['lobby', 'Lobbyn'], ['intro', 'Introt'], ['wyr', 'Would you rather'],
   ['charades-start', 'Julcharader: start'], ['charades-play', 'Julcharader: pågår'], ['charades-result', 'Julcharader: resultat'],
   ['timing', 'Gissa tiden'],
+  ['drawing', 'Rita-gissa'],
   ['guess', 'Gissningen'],
   ...Array.from({ length: 9 }, (_, i): [Place, string] => [`round-${i + 2}` as Place, `Runda ${i + 2}`]),
   ['final', 'Finalen']
@@ -27,12 +28,6 @@ function item(label: string, run: () => void) {
 for (const [place, label] of places) {
   item(label, () => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin))
 }
-// Minispel som ännu inte finns: inaktiv knapp märkt ”saknas” (#484, beslut 2026-12-23). Blir aktiv när minispelet byggs.
-const missing = document.createElement('button')
-missing.textContent = 'Rita-gissa: saknas'
-missing.disabled = true
-list.append(missing)
-
 const saved = 'tomteland:dev:tv'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('')
 item('Nytt spel', () => { localStorage.removeItem(saved); location.reload() })

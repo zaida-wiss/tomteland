@@ -35,5 +35,6 @@ Logga datum, commit, fall, modell, OS, webbläsarversion, resultat och avvikelse
 - `e2e/wyr.spec.ts` följer åtta frågor med TV och två mobiler, placering, omplacering, hemliga val, belöning och saldo. `e2e/responsiveFrame.spec.ts` mäter QR-kodens och startknappens placering vid 720p, 1080p och 1024 × 768.
 - `e2e/readaloud.spec.ts` kontrollerar att charaden öppnas först efter ett eget tryck, skyddas igen vid omladdning och inte läses upp i högtalaren. Gemensamma övergångar har samma korta vibration.
 - `e2e/expiration.spec.ts` och `e2e/cleanup.spec.ts` täcker återöppning, frånkoppling, bekräftat utträde och avslut över flikar. Serverns 14 dagar från senaste aktivitet provas i `server/src/session.test.ts`.
+- `e2e/rita-gissa.spec.ts` följer en tur i Rita-gissa på 320 × 568: ordet syns bara för ritaren, strecket syns på TV:n, pennans knappar är minst 48 px och hela teckningen syns i 720p och 1080p. Reglerna provas i `server/src/drawing.test.ts` och `engine-drawing.test.ts`.
 
 Även gissning och final mäts vid 320 × 568. Kvar att verifiera är fysiska tangentbord och skärmläsare, verkliga iOS- och Android-enheter samt installation som webbapp.

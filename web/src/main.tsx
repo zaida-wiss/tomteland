@@ -9,6 +9,7 @@ import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
+import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
@@ -126,7 +127,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
     )
   }
   const timing = !!game.timing && game.timing.stage !== 'done'
-  const playing = timing || (game.minigame && !game.minigame.finished)
+  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
+  const playing = timing || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
@@ -137,7 +139,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
-      {game.story && game.phase !== 'intro' && !game.paused && !playing && (
+      {game.story && game.phase !== 'intro' && !game.paused && !playing && !game.drawing && (
         <div className="story">
           {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
@@ -148,6 +150,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
+      {game.drawing && (tv
+        ? <DrawingTv drawing={game.drawing} />
+        : <DrawingMobile paused={game.paused} drawing={game.drawing}
+            ready={() => { if (socket.connected) socket.emit('drawready') }}
+            send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -156,10 +163,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       ) : (
         <>
-          {game.preparation && <Preparation game={game} choose={action => {
+          {game.preparation && !game.drawing && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.wait && <Wait wait={game.wait} />}
+          {game.wait && !game.drawing && <Wait wait={game.wait} />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
@@ -167,8 +174,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !game.drawing && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -186,7 +193,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
+          {me && !playing && !game.wyr && !game.drawing && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
         </>
       )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
