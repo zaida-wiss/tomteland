@@ -181,3 +181,36 @@ it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker va
   expect(call(buying, 'a', 61000)).toBeUndefined()
   expect(call({ ...buying, calls: { a: { ...buying.calls.a, done: true } } }, 'a', 61000)).toBeDefined()
 })
+
+// #213: olika tips till alla spelare på samma plats, även med 2, 10 och 30 mottagare.
+const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
+const dealtFor = (count: number) => dealTips({ ...newGame(), phase: 'round-2', players: names(count) }, WAIT_TIME).tips!
+
+it.each([2, 10])('%i mottagare på samma plats får var sin provtext', count => {
+  const dealt = dealtFor(count)
+  expect(new Set(dealt.map(tip => tip.text)).size).toBe(count)
+})
+
+it('trettio mottagare på samma plats delar texterna jämnt, aldrig fler än tre per provtext', () => {
+  const dealt = dealtFor(30)
+  const counts = Object.keys(tipManuscript()).map((_, i) => dealt.filter(tip => tip.text === i).length)
+  expect(counts).toEqual(Array(10).fill(3))
+})
+
+it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => {
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(30), tips: dealtFor(30) }
+  const timeOpen = WAIT_TIME + 1000
+  for (const player of names(30)) {
+    const own = game.tips!.find(tip => tip.player === player)!
+    const shown = view(game, player, timeOpen).tip
+    expect(shown?.message).toBe(Object.values(tipManuscript())[own.text])
+    expect(shown?.id).toBe('round-2')
+  }
+})
+
+it('återanslutning ger samma tips och lottar inte om', () => {
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(10), tips: dealtFor(10) }
+  const before = view(game, 'p3', WAIT_TIME + 1000).tip
+  expect(dealTips(game, WAIT_TIME)).toBe(game)
+  expect(view(game, 'p3', WAIT_TIME + 1000).tip).toEqual(before)
+})
