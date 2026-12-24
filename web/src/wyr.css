@@ -52,6 +52,11 @@ section:has(.wyr-mobile) { padding: 0; border: none }
 .wyr-answer { grid-row: 2; display: flex; gap: .25rem; align-items: center; justify-content: center; position: relative; z-index: 2; width: 100%; padding: .5rem .4rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
 .wyr-choices .wyr-symbol { font-size: 1.1em; line-height: 1 }
 .wyr-choices button[aria-pressed="true"] { border-color: #ffd36b }
+/* Låg skärm: nissens yta och svarens luft krymper, så att Klar ryms ovanför flikarna även med de längsta frågorna. */
+@media (max-height: 640px) {
+  .wyr-choices button { grid-template-rows: minmax(44px, 1fr) auto }
+  .wyr-answer { padding-block: .3rem }
+}
 /* Hela nissen, två tredjedelar av rutan (#380). Smal nog att rutans mitt går att klicka. */
 .wyr-piece {
   touch-action: pinch-zoom; user-select: none; cursor: grab;

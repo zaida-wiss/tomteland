@@ -29,9 +29,12 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     const elf = await inPicture(page.getByRole('img', { name: 'Berättaren, en alv' }))
     expect(elf.left).toBeGreaterThanOrEqual(-1)
     expect(elf.right).toBeLessThanOrEqual(invite.left)
+    // Innehållet flyttas ner när spelarlistans höjd har mätts om, en bildruta efter storleksbytet.
+    await expect.poll(async () => {
+      const list = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!
+      return (await start.boundingBox())!.y - list.y - list.height
+    }, `spelstart under spelarlistan ${width}×${height}`).toBeGreaterThan(0)
     const play = (await start.boundingBox())!
-    const players = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!
-    expect(play.y).toBeGreaterThan(players.y + players.height)
     expect(play.x + play.width / 2).toBeCloseTo(width / 2, -1)
     await expect.poll(() => page.locator('.elf-portrait.full').evaluateAll((nisses, [right, bottom]) => nisses.every(nisse => {
       const box = nisse.getBoundingClientRect()
