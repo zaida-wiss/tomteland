@@ -14,6 +14,7 @@ import { newGame, play, type Command, type Game } from './engine.js'
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
 let directory: string
+let tvRoom: unknown
 
 async function start() {
   directory ??= mkdtempSync(join(tmpdir(), 'tomteland-guess-'))
@@ -70,6 +71,7 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
   const phones = tokens.map(token => connect(token))
   await once(tv.emit('create'), 'room')
   for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
+  tvRoom = id
   return { tv, phones, game, players }
 }
 
@@ -170,4 +172,18 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
   // Negativt: ingen försegling ska ha registrerats. Väntan här ger de ogiltiga försegligarna tid att felaktigt slå igenom.
   await pause(300)
   expect(phone.games.at(-1)?.final?.sealed ?? []).toEqual([])
+})
+
+// #691: nattrensningen behöver veta när ett spel blev avslutat.
+it('ett avslutat spel sparas med tidpunkten då det blev klart', async () => {
+  const { tv, phones, game, players } = await roundSeven()
+  const screen = collect(tv)
+  const { solution } = game.mystery!
+  const before = Date.now()
+  phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
+  await expect.poll(() => screen.games.at(-1)?.winner, answered).toBe(2)
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const saved = await store.find({ _id: String(tvRoom) }, new Date())
+  store.close()
+  expect(saved?.finishedAt).toBeGreaterThanOrEqual(before)
 })
