@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { NAMES } from './Fordelar'
 import './resultat.css'
@@ -13,6 +13,11 @@ export function usePoangvy(over: boolean, delay: number) {
     return () => window.clearTimeout(timer)
   }, [over, delay])
   return over && visa
+}
+
+// Bara TV:n döljer minispelet. Mobilen får inget extra lager, så att dess layout är orörd.
+export function Minispelvy({ tv, hidden, children }: { tv: boolean, hidden: boolean, children: ReactNode }) {
+  return tv ? <div className="minispelvy" hidden={hidden}>{children}</div> : <>{children}</>
 }
 
 // Samma vy på TV och mobil, när en runda eller ett minispel är slut (#760).
