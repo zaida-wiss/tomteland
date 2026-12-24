@@ -3,7 +3,8 @@ import { presentation, cast } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
+import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
@@ -12,6 +13,8 @@ export type { Phase, RoundContext }
 
 export type Game = {
   mystery?: Mystery
+  /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
+  order?: Minigame[]
   phase: Phase
   players: string[]
   left: string[]
@@ -122,8 +125,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
       return { ...updated, ready, overrides }
     }
-    const minigame = startCharade(updated, { ...context, online: ready })
-    return { ...updated, ready: undefined, overrides: undefined, minigame }
+    return startMinigame({ ...updated, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
 }
@@ -184,7 +186,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...game, phase: 'intro', players, mystery }
+    return { ...game, phase: 'intro', players, mystery, order: drawOrder() }
   }
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
