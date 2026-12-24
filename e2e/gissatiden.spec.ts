@@ -52,7 +52,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order).toHaveCount(2)
   for (const screen of [tv, first]) {
     expect(await violations(screen)).toEqual([])
-    await expect(screen.getByText(/\d:\d\d|sekund/)).toHaveCount(0)
+    // Skylten i miniatyr visar adressen, som kan innehålla portnummer i testmiljön. Tidssträngar utanför den kontrolleras.
+    await expect(screen.getByText(/\d:\d\d|sekund/).and(screen.locator(':not(.invite-mini, .invite-mini *)'))).toHaveCount(0)
   }
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-name').allInnerTexts()

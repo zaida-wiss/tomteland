@@ -98,3 +98,66 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await expect(phones[1].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
   for (const phone of phones) await phone.close()
 })
+
+// #575: en nedfälld nisse (grad 0) blir grå och hamnar längst ner, märkena finns kvar, och en grad höjer den igen.
+test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även efter omladdning', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  let frames = 0
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
+    await phone.goto(url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  const rader = phones[0].getByRole('group')
+  await expect(rader).toHaveCount(2)
+  const [forst, sist] = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
+  const forstRad = rader.filter({ has: phones[0].getByText(forst, { exact: true }) })
+  const sistRad = rader.filter({ has: phones[0].getByText(sist, { exact: true }) })
+  const innan = frames
+
+  // Fälls ner: raden är grå och sist, och märkena står kvar.
+  await forstRad.getByRole('button', { name: 'Fri från misstanke' }).click()
+  await expect(rader.last()).toHaveAttribute('aria-label', forst)
+  await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  await expect(forstRad.getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(0)
+  await expect(forstRad.getByRole('button', { name: 'Misstankegrad 1' })).toBeVisible()
+
+  // Höjs till grad 4: raden är vanlig, ligger överst, och fokus stannar på knappen.
+  await forstRad.getByRole('button', { name: 'Misstankegrad 4' }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', forst)
+  await expect(rader.first()).not.toHaveAttribute('data-fri', 'true')
+  await expect(forstRad.getByRole('button', { name: 'Misstankegrad 4' })).toBeFocused()
+  expect(frames).toBe(innan)
+
+  await phones[0].reload()
+  await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', forst)
+  await expect(rader.first().getByRole('button', { name: 'Misstankegrad 4', pressed: true })).toHaveCount(1)
+  await expect(rader.first()).not.toHaveAttribute('data-fri', 'true')
+
+  // Dra över märkena: sist går upp till grad 5 och ligger överst, så att raden under den inte flyttar sig när man drar i den.
+  await sistRad.getByRole('button', { name: 'Misstankegrad 5' }).click()
+  await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  const mark = (grad: number) => forstRad.getByRole('button', { name: 'Misstankegrad ' + grad }).boundingBox()
+  const tre = await mark(3)
+  const ett = await mark(1)
+  await phones[0].mouse.move(tre!.x + tre!.width / 2, tre!.y + tre!.height / 2)
+  await phones[0].mouse.down()
+  await phones[0].mouse.move(ett!.x + ett!.width / 2, ett!.y + ett!.height / 2, { steps: 5 })
+  await phones[0].mouse.up()
+  await expect(forstRad.getByRole('button', { name: 'Misstankegrad 1', pressed: true })).toHaveCount(1)
+  await expect(rader.last()).toHaveAttribute('aria-label', forst)
+  for (const phone of phones) await phone.close()
+})
