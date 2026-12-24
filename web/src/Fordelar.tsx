@@ -12,9 +12,9 @@ const KINDS: Record<Advantage['kind'], { name: string, text: string, picks?: boo
   hacker: { name: 'Hacker', text: 'Välj en spelare. Du står över minispelet och får dubbelt så många tomtepengar som hen tjänar.', picks: true },
   point: { name: 'Peka ut', text: 'Bestäm vem som får göra en uppgift.' }
 }
-/** Fördelar används bara i förberedelsen före ett minispel, och aldrig medan spelet är pausat (#632). */
+/** Fördelar används bara i förberedelsen ”Snart minispel”, och aldrig medan spelet är pausat (#632). */
 export function usable(game: GameView) {
-  return !game.paused && (!!game.preparation || (!!game.wait && !game.wait.after))
+  return !game.paused && !!game.preparation
 }
 
 /** Så långt behöver man dra för att lådan ska öppnas eller stängas. */
@@ -35,7 +35,7 @@ export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, t
       <h3><Icon name={kind} />{name}</h3>
       <p>{text}</p>
       {picks && <ElfPicker label="Välj en spelare" choices={choices} selected={target} onPick={pick} />}
-      {!allowed && <p>Går att använda före nästa minispel.</p>}
+      {!allowed && <p>Går att använda när det står Snart minispel.</p>}
       <button type="button" className="fordelar-anvand" disabled={!allowed || (picks && !chosen)}
         onClick={() => use(id, picks ? target : undefined)}><Icon name="use" />Använd</button>
     </div>
@@ -59,6 +59,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
   // Höjden medan fingret drar. Annars styr innehållet.
   const [pulled, setPulled] = useState<number>()
   const drawer = useRef<HTMLDivElement>(null)
+  const flik = useRef<HTMLButtonElement>(null)
   const drag = useRef<{ id: number, y: number, moved: boolean } | null>(null)
 
   function start(event: PointerEvent<HTMLButtonElement>) {
@@ -88,7 +89,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
 
   return (
     <div className="fordelar">
-      <button type="button" className="fordelar-flik" aria-label="Dina fördelar" title="Dina fördelar" aria-expanded={open} aria-controls="fordelar"
+      <button ref={flik} type="button" className="fordelar-flik" aria-label="Dina fördelar" title="Dina fördelar" aria-expanded={open} aria-controls="fordelar"
         onPointerDown={start} onPointerMove={move} onPointerUp={drop} onLostPointerCapture={() => setPulled(undefined)}
         // Ett drag avslutas också med ett klick. Tangentbordet har inget drag.
         onClick={event => { if (!event.detail || !drag.current?.moved) setOpen(!open) }}>
@@ -97,7 +98,8 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
       <div ref={drawer} id="fordelar" className="fordelar-lada" role="region" aria-label="Dina fördelar"
         data-open={open || pulled !== undefined} style={{ height: pulled }}>
         {advantage
-          ? <FordelVal advantage={advantage} choices={choices} usable={allowed} target={target} pick={setTarget} back={() => choose()} use={use} />
+          ? <FordelVal advantage={advantage} choices={choices} usable={allowed} target={target} pick={setTarget} back={() => { flik.current?.focus(); choose() }}
+            use={(id, seat) => { flik.current?.focus(); use(id, seat) }} />
           : advantages.length > 0
             ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
               <button type="button" onClick={() => choose(id)}><Icon name={kind} /><span>{KINDS[kind].name}</span></button>

@@ -281,13 +281,12 @@ const CHOOSES_PLAYER: Advantage['kind'][] = ['reveal', 'peek', 'hacker']
 // Platserna (från 1) för de andra spelarna som är kvar.
 const targets = (game: Game, player: string) => game.players.flatMap((p, index) => p !== player && !game.left.includes(p) ? [index + 1] : [])
 
-// Fördelar används bara i förberedelsen före ett minispel, inte under ett minispel eller när spelet är pausat (#632).
+// Fördelar används bara i förberedelsen ”Snart minispel”, när spelarna vet vad minispelet går ut på, och inte under paus (#632).
 function useAdvantage(game: Game, player: string, id: string, target?: number): Game | undefined {
-  const preparing = !!game.ready || (!!game.wait && !game.wait.after)
   const busy = game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)
   const owned = game.advantages?.[player] ?? []
   const used = owned.find(advantage => advantage.id === id)
-  if (busy || !preparing || !used) return
+  if (busy || !game.ready || !used) return
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
   return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }

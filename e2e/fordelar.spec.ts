@@ -153,6 +153,13 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  // Väntetiden före minispelet: ingen vet ännu vad det går ut på.
+  await region.getByRole('button', { name: 'Friköp' }).click()
+  await expect(use).toBeDisabled()
+  await region.getByRole('button', { name: 'Tillbaka' }).click()
+  await expect(tab(phone)).toBeFocused()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   await region.getByRole('button', { name: 'Tjuvkika' }).click()
   await expect(use).toBeDisabled()
   await region.getByRole('group', { name: 'Välj en spelare' }).getByRole('button').click()

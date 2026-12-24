@@ -44,15 +44,15 @@ it.each(['pass', 'point'] as const)('%s: inget val av spelare', kind => {
 })
 
 // #632: fördelar används bara i förberedelsen före ett minispel, och aldrig när spelet är pausat.
-it('användning är tillåten i förberedelsen och i fönstret före minispelet', () => {
+it('användning är tillåten i förberedelsen Snart minispel', () => {
   expect(usable(view({ preparation: { missing: [], votes: 0, voted: false, ready: false } }))).toBe(true)
-  expect(usable(view({ wait: { after: false, remaining: 1000 } }))).toBe(true)
 })
 
 it('användning är inte tillåten under minispel, efter minispel, under Would you rather eller när spelet är pausat', () => {
   expect(usable(view({ minigame: {} as GameView['minigame'] }))).toBe(false)
   expect(usable(view({ wait: { after: true, remaining: 1000 } }))).toBe(false)
   expect(usable(view({ wyr: {} as GameView['wyr'] }))).toBe(false)
-  expect(usable(view({ wait: { after: false, remaining: 1000 }, paused: true }))).toBe(false)
+  expect(usable(view({ wait: { after: false, remaining: 1000 } }))).toBe(false)
+  expect(usable(view({ preparation: { missing: [], votes: 0, voted: false, ready: false }, paused: true }))).toBe(false)
   expect(usable(view({}))).toBe(false)
 })

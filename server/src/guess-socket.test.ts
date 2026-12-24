@@ -173,7 +173,7 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
 it('en köpt fördel används från mobilen och försvinner, och TV:n får aldrig se den', async () => {
   const advantage = { id: 'f1', kind: 'peek' as const, price: 40 }
   const { tv, phones, players } = await roundSeven('round-7', ([first]) => ({
-    wait: { after: false, deadline: Date.now() + 600000 }, advantages: { [first]: [advantage] }
+    ready: [], advantages: { [first]: [advantage] }
   }))
   const phone = collect(phones[0])
   const screen = collect(tv)
