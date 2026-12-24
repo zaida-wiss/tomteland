@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { Misstankslista } from './Misstankslista'
+
+// #575: listan vet inte att raderna är nissar. Den får bara namn, bild och grad, och visar högst misstanke överst.
+// Grad 0 är nedfälld: raden blir utgråad och hamnar längst ner, men märkena finns kvar.
+const poster = [
+  { id: 'a', namn: 'Bo', grad: 3 },
+  { id: 'b', namn: 'Ada', grad: 0 },
+  { id: 'c', namn: 'Cia', grad: 5 }
+]
+
+it('raderna är i ordning efter grad, med nedfällda längst ner', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={poster} onSatt={() => {}} />)
+  const ordning = [...html.matchAll(/data-rad="([a-c])"/g)].map(m => m[1])
+  expect(ordning).toEqual(['c', 'a', 'b'])
+})
+
+it('en nedfälld rad är markerad och utgråad men namnet och märkena finns kvar', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={poster} onSatt={() => {}} />)
+  expect(html).toMatch(/data-rad="b"[^>]*data-fri="true"/)
+  expect(html).toContain('Ada')
+  expect(html).toContain('aria-label="Misstankegrad 1"')
+  expect(html).toContain('aria-label="Misstankegrad 5"')
+})
+
+it('varje rad har fem märken, och graden syns som antal fyllda märken, inte bara som färg', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 3 }]} onSatt={() => {}} />)
+  expect(html.match(/aria-label="Misstankegrad \d"/g)).toHaveLength(5)
+  expect(html.replace(/<[^>]+>/g, '').match(/●/g)).toHaveLength(3)
+  expect(html.replace(/<[^>]+>/g, '').match(/○/g)).toHaveLength(2)
+})
+
+it('en nedfällning är en symbol med tillgängligt namn, och den är nedtryckt vid grad 0', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={poster} onSatt={() => {}} />)
+  expect(html).toMatch(/aria-label="Fri från misstanke"[^>]*aria-pressed="true"/)
+  expect(html).toMatch(/aria-label="Fri från misstanke"[^>]*aria-pressed="false"/)
+})
+
+it('en bild visas stor när man trycker på den, och knappen har ett tillgängligt namn', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 3, bild: <span>bild</span> }]} onSatt={() => {}} />)
+  expect(html).toContain('aria-label="Visa Bo stort"')
+})
