@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { inPicture } from './scene.js'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 test('nissarna turas om i portalen och köar i snön', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
@@ -12,7 +13,7 @@ test('nissarna turas om i portalen och köar i snön', async ({ browser, page: t
   for (let i = 0; i < 2; i++) {
     const phone = await browser.newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(i + 1))
+    await expectPlayers(tv, i + 1)
     phones.push(phone)
   }
   const portal = tv.getByRole('figure', { name: 'Tomtelandet' })
@@ -72,7 +73,7 @@ test('nissarna köar i snön: den främsta är störst och få nissar är stora'
   for (let i = 0; i < 4; i++) {
     const phone = await browser.newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(i + 1))
+    await expectPlayers(tv, i + 1)
     phones.push(phone)
   }
   const figure = (n: number) => tv.locator('.roster .elf').nth(n).locator('.elf-portrait svg')

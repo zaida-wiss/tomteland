@@ -7,7 +7,7 @@ import { startTiming } from './timing.js'
 import { startSorting } from './sorting.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
@@ -24,6 +24,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     prepare()
     skip()
     skip()
+    // Platsens anonyma tips besvaras, så att de inte ringer på platsen man hoppar till.
+    for (const player of players) run({ type: 'tipheard', player, id: game.phase })
     for (const player of players) run({ type: 'done', player })
     run({ type: 'next', player: players[0] })
   }
@@ -35,6 +37,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
+  // Fönstret före första minispelet, med pengar nog för ett samtal (#217).
+  if (place === 'call') return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
   // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
   if (place === 'drawing') {
     run({ type: 'drawstart', player: players[0] })

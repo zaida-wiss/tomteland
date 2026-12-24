@@ -42,6 +42,14 @@ describe('platsens resultat', () => {
     expect(view(finished(used)).result?.advantages).toEqual([{ seat: 1, kind: 'peek' }])
   })
 
+  it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
+    const done = { ...finished(preparing()), coins: { b: 60 } }
+    const after = run(done, { type: 'call', player: 'b', villager: 'hemlig-bybo' }, 12100)
+    expect(view(after).result?.calls).toEqual([2])
+    expect(JSON.stringify(view(after).result)).not.toContain('hemlig-bybo')
+    expect(view(after, 'a').result).toEqual(view(after).result)
+  })
+
   it('börjar tomt på nästa plats', () => {
     let game = finished(run(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 3 }))
     game = run(game, { type: 'host', action: 'skip' }, 12100)

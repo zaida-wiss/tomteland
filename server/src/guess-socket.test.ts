@@ -23,9 +23,15 @@ async function start() {
   await nodeOnce(server.http, 'listening')
 }
 
+const buffered = new WeakMap<Socket, GameView[]>()
+
 function connect(token: string) {
   const { port } = server.http.address() as AddressInfo
   const socket = io('http://127.0.0.1:' + port, { auth: { token }, reconnection: false })
+  // Vyerna sparas från start: en vy kan komma direkt efter anslutningen, innan testet hunnit lyssna (#761).
+  const early: GameView[] = []
+  socket.on('game', (game: GameView) => early.push(game))
+  buffered.set(socket, early)
   clients.push(socket)
   return socket
 }
@@ -76,10 +82,9 @@ async function roundSeven(phase: Game['phase'] = 'round-7', extra: (players: str
 }
 
 function collect(socket: Socket) {
-  const games: GameView[] = []
+  const games = buffered.get(socket)!
   const rosters: ElfProfile[][] = []
   const rejections: number[] = []
-  socket.on('game', (game: GameView) => games.push(game))
   socket.on('roster', (roster: ElfProfile[]) => rosters.push(roster))
   socket.on('rejected', () => rejections.push(1))
   return { games, rosters, rejections }
@@ -200,14 +205,15 @@ it('en köpt fördel används från mobilen och försvinner, och TV:n får aldri
   }))
   const phone = collect(phones[0])
   const screen = collect(tv)
-  await pause(300)
-  expect(phone.games.at(-1)?.advantages).toEqual([advantage])
+  await expect.poll(() => phone.games.at(-1)?.advantages, answered).toEqual([advantage])
   expect(phone.games.at(-1)?.targets).toEqual([2, 3])
   phones[0].emit('use', 'finns-inte', 2)
   phones[0].emit('use', 42)
   phones[0].emit('use', 'f1', 'b')
   phones[0].emit('use', 'f1', 2)
   phones[0].emit('use', 'f1', 2)
+  await expect.poll(() => phone.games.at(-1)?.advantages, answered).toEqual([])
+  // Kort väntan så att dubbeltrycket också hunnit besvaras.
   await pause(300)
   // Felaktig indata avvisas. En fördel som inte längre finns är ett dubbeltryck och kastar ingen ur spelet.
   expect(phone.rejections).toHaveLength(2)

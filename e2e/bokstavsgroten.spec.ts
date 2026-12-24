@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -50,7 +50,7 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first, second] = phones

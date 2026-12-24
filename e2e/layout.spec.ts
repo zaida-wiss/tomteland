@@ -1,5 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { joinGame, typeNisseName } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 async function lobby(browser: Browser, tv: Page, names: string[]) {
   await tv.goto('/')
@@ -9,7 +10,7 @@ async function lobby(browser: Browser, tv: Page, names: string[]) {
   for (const [index, name] of names.entries()) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    await expectPlayers(tv, index + 1)
     await typeNisseName(phone, name)
     await expect(tv.getByRole('region', { name: 'Spelpanel' }).getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { inPicture } from './scene.js'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #176–177: kontrollera TV:ns synliga innehåll, läsbarhet och tryckytor i webbläsaren.
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {
@@ -15,7 +16,7 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     const phone = await browser.newPage()
     phones.push(phone)
     await joinGame(phone, url!)
-    await expect(page.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(page, count)
   }
   for (const [width, height] of [[960, 540], [820, 600], [1280, 720], [1920, 1080], [1024, 768]]) {
     await page.setViewportSize({ width, height })
@@ -28,15 +29,19 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     const elf = await inPicture(page.getByRole('img', { name: 'Berättaren, en alv' }))
     expect(elf.left).toBeGreaterThanOrEqual(-1)
     expect(elf.right).toBeLessThanOrEqual(invite.left)
+    // Innehållet flyttas ner när spelarlistans höjd har mätts om, en bildruta efter storleksbytet.
+    await expect.poll(async () => {
+      const list = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!
+      return (await start.boundingBox())!.y - list.y - list.height
+    }, `spelstart under spelarlistan ${width}×${height}`).toBeGreaterThan(0)
     const play = (await start.boundingBox())!
-    const players = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!
-    expect(play.y).toBeGreaterThan(players.y + players.height)
     expect(play.x + play.width / 2).toBeCloseTo(width / 2, -1)
     await expect.poll(() => page.locator('.elf-portrait.full').evaluateAll((nisses, [right, bottom]) => nisses.every(nisse => {
       const box = nisse.getBoundingClientRect()
       return box.left >= 0 && box.right <= right! && box.bottom <= bottom!
     }), [width, height])).toBe(true)
-    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.min(height, width * 9 / 16) / 40)
+    // Ägaren 2026-12-24 (#441): halverad text, dock aldrig under 12 px. Förut h/40.
+    expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.max(12, Math.min(height, width * 9 / 16) / 80))
     expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(13, 32, 62, 0.46)')
     if (await start.isEnabled()) expect(await start.evaluate(el => getComputedStyle(el).borderTopColor)).toBe('rgb(255, 59, 59)')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

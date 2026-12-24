@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -17,7 +17,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [drawer, guesser] = phones

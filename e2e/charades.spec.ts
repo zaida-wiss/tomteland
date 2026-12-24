@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 
 test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
@@ -11,7 +11,7 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -52,7 +52,7 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -82,7 +82,7 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   for (let count = 1; count <= 30; count++) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

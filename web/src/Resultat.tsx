@@ -33,6 +33,9 @@ export function Resultat({ result, names }: { result: NonNullable<GameView['resu
       {result.advantages && <p>{result.advantages.length
         ? 'Använda fördelar: ' + result.advantages.map(used => `${name(used.seat)} (${NAMES[used.kind]})`).join(', ')
         : 'Inga fördelar användes'}</p>}
+      {result.calls && <p>{result.calls.length
+        ? 'Nissesamtal: ' + result.calls.map(name).join(', ')
+        : 'Inga nissesamtal köptes'}</p>}
     </div>
   )
 }

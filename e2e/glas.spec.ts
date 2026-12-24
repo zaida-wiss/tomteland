@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { rutaIRuta, skrikigaKnappar, svagText, tomRuta, utanGlas } from './glas.js'
 import { jump } from './hopp.js'
 import { finishNameStep, joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #585: all text står på samma frostade glas och går att läsa, på TV och mobil, genom hela spelet.
 async function granska(page: Page, vy: string) {
@@ -27,7 +28,7 @@ async function spel(browser: import('@playwright/test').Browser, tv: Page, steps
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
     if (steps && count === 1) await phone.goto(url!)
     else await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(steps ? count - 1 : count))
+    await expectPlayers(tv, steps ? count - 1 : count)
     phones.push(phone)
   }
   return phones
@@ -40,7 +41,7 @@ test('startsidan och lobbyn', async ({ browser, page: tv }) => {
   await phones[0].getByRole('button', { name: 'Klar' }).click({ force: true })
   await granska(phones[0], 'namnsteget med det som saknas')
   await finishNameStep(phones[0])
-  await expect(tv.getByTestId('players')).toHaveText('3')
+  await expectPlayers(tv, 3)
   await granska(phones[0], 'lobby mobil')
   for (const text of ['.own .elf-info strong', '.own .balance', '.own button']) {
     const fri = phones[0].locator(text).first()
@@ -84,7 +85,7 @@ for (const [namn, platser] of [
         await phones[0].getByRole('button', { name: /Spelbok/ }).click()
       }
       if (plats === 'guess') {
-        const gissa = phones[0].getByRole('button', { name: /Gissa/ }).first()
+        const gissa = phones[0].getByRole('button', { name: /^Gissningar/ })
         await gissa.click()
         await granska(phones[0], 'gissning mobil')
         // Rutan stängs igen, så att den inte täcker knapparna på vägen till finalen.

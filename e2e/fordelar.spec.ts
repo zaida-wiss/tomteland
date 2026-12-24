@@ -1,17 +1,21 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
-import { joinGame } from './intro.js'
+import { joinGame, typeNisseName } from './intro.js'
+import { QUESTIONS } from '../server/src/wyrQuestions.js'
 
 // #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
 const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
 const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
-async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = []) {
+// Det längsta lottade nissenamnet. Lottas det, ska det varken delas eller knuffa ut något (#758).
+const LONGEST = 'Mjölkmustasch-Nisse'
+
+async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = [], names: (string | undefined)[] = []) {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -20,7 +24,12 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
     if (count) await giveAdvantages(phone, some(count), targets)
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    await expectPlayers(tv, index + 1)
+    const name = names[index]
+    if (name) {
+      await typeNisseName(phone, name)
+      await expect(tv.getByRole('list', { name: 'Spelare' }).getByText(name, { exact: true })).toBeVisible()
+    }
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
@@ -110,7 +119,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
 
 test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
   test.slow()
-  const phones = await start(browser, tv, [0, 0])
+  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Lussekatts-Nisse'])
   const clear = async (phone: Page, name: string) => {
     const button = (await phone.getByRole('button', { name, exact: true }).boundingBox())!
     const flik = (await tab(phone).boundingBox())!
@@ -121,19 +130,30 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
   }
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await expect(phones[0].locator('.wyr-choices button')).toHaveCount(5)
+  // Frågan lottas, så alla frågor provas: även den längsta ska rymmas ovanför fliken.
+  for (const question of QUESTIONS) {
+    const covered = await phones[0].evaluate(({ text, options }) => {
+      document.querySelector('.wyr-question')!.textContent = text
+      document.querySelectorAll('.wyr-answer').forEach((answer, i) => { answer.lastChild!.textContent = options[i]! })
+      const done = [...document.querySelectorAll('button')].find(button => button.textContent === 'Klar')!
+      return done.getBoundingClientRect().bottom - document.querySelector('[aria-controls=fordelar]')!.getBoundingClientRect().top
+    }, question)
+    expect(covered, `Klar under fliken vid fråga ${question.id}`).toBeLessThanOrEqual(0)
+  }
   await clear(phones[0], 'Klar')
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
-  await clear(phones[0], '📖 Spelbok')
+  await clear(phones[0], 'Spelbok')
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
-  await clear(phones[0], '📖 Spelbok')
+  await clear(phones[0], 'Spelbok')
   for (const phone of phones) await phone.close()
 })
 
 // #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
 test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
-  const [phone, other] = await start(browser, tv, [5, 0], [2])
+  const [phone, other] = await start(browser, tv, [5, 0], [2], [undefined, LONGEST])
   const region = drawer(phone)
   const use = region.getByRole('button', { name: 'Använd', exact: true })
   const check = async (view: string) => {

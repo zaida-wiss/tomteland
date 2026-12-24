@@ -34,7 +34,11 @@ export function resultView(game: Game): GameView['result'] {
   return {
     rows: game.players.filter(p => !game.left.includes(p))
       .map(p => ({ seat: seat(p), earned: game.earned?.[p] ?? 0, total: game.coins?.[p] ?? 0 })),
-    // Would you rather kommer före första auktionen och har inga fördelar att redovisa.
-    ...!game.wyr && { advantages: (game.used ?? []).map(({ player, kind }) => ({ seat: seat(player), kind })) }
+    // Would you rather kommer före första auktionen och har inga fördelar eller köpta samtal att redovisa.
+    ...!game.wyr && {
+      advantages: (game.used ?? []).map(({ player, kind }) => ({ seat: seat(player), kind })),
+      // Bara vem som köpte ett samtal på platsen (#217), aldrig av vem eller vad som sades.
+      calls: game.players.flatMap(p => game.calls?.[p]?.phase === game.phase ? [seat(p)] : [])
+    }
   }
 }

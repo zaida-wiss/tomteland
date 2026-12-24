@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -18,7 +18,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   for (const count of [1, 2, 3]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first, second, third] = phones
@@ -34,9 +34,9 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp, den lilla symbolen för att lämna, lådornas två flikar och gissningsikonen, som alltid syns (#449, #477, #496).
-  await expect(first.getByRole('button')).toHaveCount(5)
-  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar', 'Dina uppdrag']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
+  // Bara Stopp, den lilla symbolen för att lämna, lådornas två flikar och spelarens egna symboler, som alltid syns (#449, #477, #496, #441).
+  await expect(first.getByRole('button')).toHaveCount(6)
+  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar', 'Dina uppdrag', 'Spelbok']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
   const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina uppdrag')).y)
@@ -55,8 +55,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order).toHaveCount(2)
   for (const screen of [tv, first]) {
     expect(await violations(screen)).toEqual([])
-    // Skylten i miniatyr visar adressen, som kan innehålla portnummer i testmiljön. Tidssträngar utanför den kontrolleras.
-    await expect(screen.getByText(/\d:\d\d|sekund/).and(screen.locator(':not(.invite-mini, .invite-mini *)'))).toHaveCount(0)
+    // Tidskontrollen gäller bara tidsvisningen i spelet (.gissatiden). Miniskylten visar spelnummer och adress, inte tid, och är inte undantagen (#664).
+    await expect(screen.locator('.gissatiden').getByText(/\d:\d\d|sekund/)).toHaveCount(0)
   }
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()

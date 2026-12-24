@@ -11,8 +11,12 @@ import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
+import { BoughtCall, CallShop } from './BoughtCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
+import { iMarginalen } from './marginal'
+import { gissaLage } from './gissalage'
+import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
@@ -129,6 +133,13 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const me = game.me
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
+  const [vy, setVy] = useState<'spelbok' | 'gissning'>()
+  const vaxla = (ny: 'spelbok' | 'gissning') => setVy(vy === ny ? undefined : ny)
+  // Den röda kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
+  const room = currentRoom()
+  const seddNyckel = room && 'tomteland:gissa-sedd:' + roomKey(room)
+  const [oppnad, setOppnad] = useState(false)
+  const sedd = oppnad || !!(seddNyckel && localStorage.getItem(seddNyckel))
   if (game.phase === 'lobby') {
     return tv ? (
       <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
@@ -140,8 +151,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
   const letters = !!game.letters && !game.letters.finished
-  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
-  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || !!game.drawing
+  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
+  const drawing = !!game.drawing && !game.drawing.match?.result
+  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
@@ -182,15 +194,21 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       ) : (
         <>
-          {game.preparation && !game.drawing && <Preparation game={game} choose={action => {
+          {game.preparation && !drawing && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.wait && !game.drawing && <Wait wait={game.wait} />}
+          {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
             : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }} />)}
+          {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
+            buy={villager => { if (socket.connected) socket.emit('call', villager) }} />}
+          {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
+            portrait={profiles.find(p => p.id === game.call!.active!.villager)}
+            onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
+          {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
           <Minispelvy tv={tv} hidden={poang}>
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
@@ -221,8 +239,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
           </Minispelvy>
           {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && !game.drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -239,18 +257,31 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             : game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
-          {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
+          {me && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
+              open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
         </>
       )}
-      {/* Under paus går spelboken alltid att öppna, också mitt i ett minispel (#316). */}
-      {me && (game.paused || (!playing && !game.wyr && !game.drawing)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} />}
+      {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
+      {me && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet}
+        oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
+      {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
+      {me && iMarginalen(
+        <div className="egna-saker">
+          <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
+            // I finalen finns slutgissningen redan på skärmen.
+            if (game.final) return document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()
+            if (seddNyckel) localStorage.setItem(seddNyckel, '1')
+            setOppnad(true)
+            vaxla('gissning')
+          }} />
+        </div>
+      )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
-      {me && (
+      {me && iMarginalen(
         <div className="game-tools">
-          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && !reaction && !letters && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -264,7 +295,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
 }
 
 let token = device(host) ?? randomId()
-const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
+const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false,
+  // Webbläsartesterna ber om julcharader på alla minispelsplatser, så att de går likadant varje gång.
+  auth: { token, ...document.cookie.includes('tomteland-bara-charader=1') && { baraCharader: true } } })
 
 function App() {
   const [entering, setEntering] = useState(manual)
@@ -292,6 +325,7 @@ function App() {
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState<'left' | 'ended'>()
   const [narrationProgress, setNarrationProgress] = useState(0)
+  const [near, setNear] = useState<[string, string]>()
   const [castStage, setCastStage] = useState(false)
   const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
   // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
@@ -384,6 +418,7 @@ function App() {
       setEntering(false)
     })
     socket.on('roster', setProfiles)
+    socket.on('near', setNear)
     socket.on('peers', setPeers)
     socket.on('photos', changes => setPhotos(now => {
       const next = { ...now }
@@ -508,16 +543,19 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                browse={(what, step) => { if (socket.connected) socket.emit('browse', what, step) }}
+                near={near}
                 choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
-              <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
-                <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
+              {/* TV:n visar spelarnas bilder i stället för antalet mobiler (#688). */}
+              {(!tv || bell) && <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
+                {!tv && <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>}
                 {bell && <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>}
-              </dl>
+              </dl>}
               {tv ? (
                 bell && <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
                   Ring i klockan
@@ -538,6 +576,9 @@ function App() {
           </>
         )}
       </section>
+      {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
+      {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
+        onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)

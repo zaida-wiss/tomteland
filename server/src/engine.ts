@@ -1,19 +1,20 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast } from './presentation.js'
+import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
 import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
-import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
+import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, FinalStep, GameView, Mission, Phase } from '@tomteland/shared'
+import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
 import { randomInt } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { addEarned, resultView } from './result.js'
@@ -22,6 +23,8 @@ import { hasActed, openAuction, passAuction, placeBid, winningBids, type Auction
 export type { Phase, RoundContext }
 
 export type Game = {
+  /** Låses vid start: minispelen spelas på sina lottade platser (#720). */
+  wired?: true
   mystery?: Mystery
   /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
   order?: Minigame[]
@@ -33,6 +36,8 @@ export type Game = {
   starters: string[]
   ready?: string[]
   overrides?: string[]
+  /** Rundan vars minispel TV:n hoppade över från Snart minispel (#731). */
+  skipped?: Phase
   minigame?: Charade
   /** Lagen i julcharader (#554). Finns bara under minispelet. */
   teams?: Teams
@@ -53,12 +58,16 @@ export type Game = {
   drawingMatch?: Match
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
+  /** Anonyma tips (#212). Var och en får bara se sitt eget, när det ringer. */
+  tips?: Tip[]
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
   wyr?: Wyr
   lastQuestionIds?: string[]
   /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
   traits?: Record<string, number[]>
   coins?: Record<string, number>
+  /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
+  calls?: Record<string, { villager: string, phase: Phase, done?: boolean }>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
   /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
@@ -71,6 +80,8 @@ export type Game = {
   used?: { player: string, kind: Kind }[]
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
+  /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
+  found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när spelet har en vinnare: en helt rätt tidig gissning, eller finalens bedömning (#126). */
@@ -95,6 +106,9 @@ export const ATTEMPTS = 2
 /** Gissningen öppnas när det här minispelet är slut. */
 const GUESS_AFTER = 6
 export const WAIT_TIME = 180000
+export const CALL_PRICE = 50
+// Provtext tills ledtrådarna från mysteriet finns (#11).
+const SAMPLE_CLUE = 'Provledtråd: jag såg fotspår i snön bakom bageriet.'
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone }
@@ -123,11 +137,17 @@ export type Command =
   | { type: 'use', player: string, advantage: string, target?: number }
   | { type: 'bid', player: string, kind: Kind, amount: number }
   | { type: 'pass', player: string }
+  | { type: 'call', player: string, villager: string }
+  | { type: 'hangup', player: string }
+  /** Spelaren har hört det anonyma tipset och lägger på. */
+  | { type: 'tipheard', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: HostStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
+// Lagspelet i Rita-gissa pågår tills det har fått ett resultat.
+const matchActive = (game: Game) => !!game.drawingMatch && !game.drawingMatch.result
 const timed = (game: Game) => timingActive(game) || sortingActive(game) || reactionActive(game) || lettersActive(game)
 
 export function newGame(): Game {
@@ -286,8 +306,10 @@ function syncWait(previous: Game, game: Game, context: RoundContext): Game {
     || (reactionActive(previous) && game.reaction?.finished)
     || (betActive(previous) && game.bet?.finished)
     || (lettersActive(previous) && game.letters?.finished)
+    || (matchActive(previous) && game.drawingMatch?.result)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
+  if (ended) game = dealTips(game, WAIT_TIME)
   if (game.paused && wait.frozen === undefined) {
     return { ...game, wait: { ...wait, frozen: Math.max(0, wait.deadline - context.now) } }
   }
@@ -342,7 +364,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...game, phase: 'intro', players, mystery, order: drawOrder() }
+    return { ...game, phase: 'intro', players, mystery, order: drawOrder(), ...context?.wired && { wired: true } }
   }
   if (command.type === 'sync') return game.wyr || lettersActive(game) || game.auction ? game : undefined
   if (command.type === 'drop') return lettersActive(game) && !game.paused ? { ...game, paused: true, starters: [] } : undefined
@@ -412,7 +434,25 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   }
   if (command.type === 'mission') return context && startMission(game, player, command.id, context)
   if (command.type === 'use') return useAdvantage(game, player, command.advantage, command.target)
-  if (game.paused || game.wyr || timed(game) || betActive(game) || (game.minigame && !game.minigame.finished)) return
+  if (command.type === 'guess') {
+    // Gissningen går att lämna från marginalen även medan ett minispel pågår (#441). Paus stoppar allt.
+    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
+    if (game.paused || game.wyr || game.winner || !guessOpen(game)) return
+    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
+    if (game.guesses?.some(g => g.player === player)) return
+    const { solution } = game.mystery!
+    const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
+    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
+    // En helt rätt tidig gissning avslutar spelet i förtid, med det som pågick, och gissaren vinner.
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
+  }
+  if (command.type === 'call') return buyCall(game, player, command.villager)
+  if (command.type === 'hangup') {
+    const call = game.calls?.[player]
+    return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
+  }
+  if (command.type === 'tipheard') return context && hangUp(game, player, command.id, context.now)
+  if (game.paused || game.wyr || timed(game) || betActive(game) || matchActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
   if (command.type === 'ready') {
@@ -438,17 +478,6 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!left || command.guesses.length > left) return
     return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
   }
-  if (command.type === 'guess') {
-    // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
-    if (!guessOpen(game)) return
-    // Ett tidigt försök per spelare; det andra är finalens slutgissning.
-    if (game.guesses?.some(g => g.player === player)) return
-    const { solution } = game.mystery!
-    const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
-    const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
-    // En helt rätt tidig gissning avslutar spelet i förtid och gissaren vinner.
-    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined } : guessed
-  }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
     return { ...game, done: [...game.done, player] }
@@ -467,7 +496,7 @@ const targets = (game: Game, player: string) => game.players.flatMap((p, index) 
 
 // Fördelar används bara i förberedelsen ”Snart minispel”, när spelarna vet vad minispelet går ut på, och inte under paus (#632).
 function useAdvantage(game: Game, player: string, id: string, target?: number): Game | undefined {
-  const busy = game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)
+  const busy = game.paused || game.wyr || timed(game) || matchActive(game) || (game.minigame && !game.minigame.finished)
   const owned = game.advantages?.[player] ?? []
   const used = owned.find(advantage => advantage.id === id)
   if (busy || !game.ready || !used) return
@@ -475,6 +504,30 @@ function useAdvantage(game: Game, player: string, id: string, target?: number): 
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
   return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) },
     used: [...game.used ?? [], { player, kind: used.kind }] }
+}
+
+// Ett köp per spelare och plats stoppar också dubbeltryck (#220).
+function canCall(game: Game, player: string) {
+  return !!game.wait && !game.paused && !game.winner && game.calls?.[player]?.phase !== game.phase
+}
+
+function buyCall(game: Game, player: string, villager: string): Game | undefined {
+  const coins = game.coins?.[player] ?? 0
+  if (!canCall(game, player) || coins < CALL_PRICE) return
+  return {
+    ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
+    calls: { ...game.calls, [player]: { villager, phase: game.phase } }
+  }
+}
+
+function callView(game: Game, player: string): GameView['call'] {
+  const call = game.calls?.[player]
+  const active = call && !call.done && call.phase === game.phase ? call : undefined
+  if (game.left.includes(player) || game.winner || (!game.wait && !active)) return
+  return {
+    price: CALL_PRICE, coins: game.coins?.[player] ?? 0, open: canCall(game, player),
+    ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
+  }
 }
 
 // De spelare som Would you rather väntar på: kvar i spelet och anslutna.
@@ -498,7 +551,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions) }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions) }
   if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -541,6 +594,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   }
   if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
+    if (command.step === 'preparation') return skipPreparation(game, context)
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
@@ -554,12 +608,24 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (reactionActive(game)) return { ...game, reaction: { ...game.reaction!, finished: true } }
     if (betActive(game)) return { ...game, bet: { ...game.bet!, finished: true } }
     if (lettersActive(game)) return skipLetters(game)
+    // Hela matchen hoppas över: ingen vinner och ingen får någon pott.
+    if (matchActive(game)) return { ...game, drawing: { ...game.drawing!, stage: 'finished', deadline: undefined }, drawingMatch: { ...game.drawingMatch!, result: { winners: [], share: 0 } } }
     const round = game.minigame
     // Hela minispelet hoppas över: i lagspel återstår inga omgångar och ingen får någon pott.
     return round && !round.finished
       ? { ...game, minigame: { ...round, finished: true }, ...game.teams && { teams: { ...game.teams, done: true } } }
       : undefined
   }
+}
+
+// En mobil som inte svarar får inte stoppa sällskapet (#731): de anslutna som är redo spelar, är de färre än två går spelet vidare.
+function skipPreparation(game: Game, context?: RoundContext): Game | undefined {
+  if (!context || !game.ready || game.paused) return
+  const { ready } = connectedVotes(game, context.online)
+  const cleared = { ...game, ready: undefined, overrides: undefined }
+  return ready.length >= 2
+    ? startMinigame(cleared, { ...context, online: ready })
+    : { ...cleared, minigame: undefined, skipped: game.phase }
 }
 
 // Strict majority of every remaining player, disconnected ones included.
@@ -593,7 +659,9 @@ function auctionView(game: Game, auction: Auction, player?: string): NonNullable
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished)
+  // Före start och i förberedelsen ligger förra platsens avslutade minispel kvar. Det räknas inte.
+  const notStarted = !!game.ready || (!!game.wait && !game.wait.after)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || (!notStarted && (!!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result))))
 }
 
 function finalOpen(game: Game) {
@@ -695,6 +763,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
   const spoken = narration(game, now)
+  const tip = own && tipView(game, player, now)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
@@ -704,6 +773,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     phase: game.phase, paused: game.paused, players: remaining,
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...game.ready && { preparation: {
+      about: aboutMinigame(game, present?.length ?? remaining),
       missing: game.players.flatMap((p, index) => !game.left.includes(p) && !game.ready!.includes(p) ? [index + 1] : []),
       votes: game.overrides?.length ?? 0,
       voted: own && !!game.overrides?.includes(player),
@@ -728,9 +798,13 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
+    ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
+    ...own && callView(game, player) && { call: callView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
+    ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player) },
+    ...tip && { tip },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

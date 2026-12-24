@@ -80,6 +80,35 @@ export function viewBoxFor(id: string, view: View) {
   return { x: 0, y: 0, width: imageWidth, height }
 }
 
+// Barnets nisse (#590): två tredjedelar så hög, huvudet nästan i full storlek och fötterna på samma linje.
+// Bilden ritas i vågräta band: huvudet lika i båda led, sedan en mjuk övergång till en kortare och smalare kropp.
+export type Band = { from: number, to: number, y: number, height: number, sx: number }
+
+const childHeight = 2 / 3
+const childHead = .9
+const childWidth = .72
+const steps = 8
+
+export function childBands(id: string): Band[] {
+  const hole = holeFor(id)
+  const [top, feet] = figures[Number(known(id).slice(1)) - 1]
+  const neck = hole.cy + hole.ry * 1.15
+  const blend = hole.ry
+  const total = (feet - top) * childHeight
+  const body = (total - childHead * (neck - top + blend / 2)) / (feet - neck - blend / 2)
+  const bands: Band[] = [{ from: 0, to: neck, y: feet - total - childHead * top, height: neck * childHead, sx: childHead }]
+  const add = (to: number, sy: number, sx: number) => {
+    const above = bands[bands.length - 1]
+    bands.push({ from: above.to, to, y: above.y + above.height, height: (to - above.to) * sy, sx })
+  }
+  for (let i = 0; i < steps; i++) {
+    const part = (i + .5) / steps
+    add(neck + blend * (i + 1) / steps, childHead + (body - childHead) * part, childHead + (childWidth - childHead) * part)
+  }
+  add(imageHeight(id), body, childWidth)
+  return bands
+}
+
 // Fotot fyller hålets omslutande ruta och klipps sedan till hålets form.
 export function photoFrame(hole: Hole) {
   return { x: hole.cx - hole.rx, y: hole.cy - hole.ry, width: 2 * hole.rx, height: 2 * hole.ry }
