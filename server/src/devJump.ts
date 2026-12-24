@@ -5,14 +5,32 @@ import { startLettersGame } from './letters.js'
 import { AUCTION_ITEMS } from './auction.js'
 import { startTiming } from './timing.js'
 import { startSorting } from './sorting.js'
-import { newGame, play, type Command, type Game } from './engine.js'
+import { newGame, play, WAIT_TIME, type Command, type Game } from './engine.js'
 
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
+// Steg inom en plats (#734): väntan efter minispelet, eller detektivläget före platsen.
+export type DevStep = 'after' | 'detective'
+const MINIGAME_PLACES: DevPlace[] = ['charades-play', 'timing', 'sorting', 'balloons', 'reaction', 'bet', 'letters']
+
 // Spelar sig fram med spelets egna kommandon, så att läget alltid är ett som spelet kan hamna i.
-export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = []): Game | undefined {
+export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = [], step?: DevStep): Game | undefined {
+  const context = { now, online: players, child }
+  const game = arrive(current, players, place, now, child, step)
+  if (!game || step !== 'after' || !MINIGAME_PLACES.includes(place)) return game
+  // Spelet avslutas med sina egna timeout-kommandon, så att fönstret efter minispelet öppnas som vanligt.
+  let after = game
+  let clock = now
+  for (let tries = 0; tries < 200 && !after.wait?.after; tries++) {
+    clock += 60_000
+    after = play(after, { type: 'timeout' }, { ...context, now: clock }) ?? after
+  }
+  return after.wait ? { ...after, wait: { after: true, deadline: now + WAIT_TIME } } : after
+}
+
+function arrive(current: Game, players: string[], place: DevPlace, now: number, child: string[], step: DevStep | undefined): Game | undefined {
   if (place === 'lobby') return newGame()
   const context = { now, online: players, child }
   let game = newGame()
@@ -44,7 +62,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     run({ type: 'drawstart', player: players[0] })
     return game
   }
-  // Förbi de tre minuterna före minispelet.
+  // Detektivläget före platsen är de tre minuterna före minispelet, och det stannar här.
+  if (step === 'detective') return game
   skip()
   if (place === 'charades-start' || place === 'round-2') return game
   if (place === 'timing') return startTiming(game, context)

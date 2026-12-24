@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { devJump, DEV_PLACES, type DevPlace } from './devJump.js'
-import { newGame, view } from './engine.js'
+import { newGame, play, view } from './engine.js'
 
 const players = ['a', 'b']
 const jump = (place: DevPlace, from = newGame()) => devJump(from, players, place, 1000)!
@@ -79,4 +79,29 @@ it('går till varje runda från två till tio, så att platsen är den som välj
 it('har en plats för lobbyn, introt, varje runda och finalen', () => {
   const expected = ['lobby', 'intro', ...Array.from({ length: 9 }, (_, i) => `round-${i + 2}`), 'final']
   for (const place of expected) expect(DEV_PLACES).toContain(place)
+})
+
+// Steg inom en plats (#734): väntan efter minispelet och detektivläget före platsen.
+it('stannar i väntan efter minispelet, där avslöjandena och auktionen väntar', () => {
+  for (const place of ['timing', 'sorting', 'reaction', 'bet', 'letters'] as const) {
+    const game = devJump(newGame(), players, place, 1000, [], 'after')!
+    expect(game.wait).toMatchObject({ after: true })
+  }
+})
+
+it('väntan efter minispelet öppnar auktionen när fönstret tar slut', () => {
+  const game = devJump(newGame(), players, 'timing', 1000, [], 'after')!
+  const later = play(game, { type: 'timeout' }, { now: 1000 + 180_000 + 1, online: players })!
+  expect(later.auction).toBeDefined()
+})
+
+it('stannar i detektivläget före platsen, med tre minuter kvar', () => {
+  for (const place of ['round-2', 'timing', 'bet'] as const) {
+    const game = devJump(newGame(), players, place, 1000, [], 'detective')!
+    expect(game.wait).toMatchObject({ after: false })
+  }
+})
+
+it('ett steg som inte finns på platsen ger platsen utan steg', () => {
+  expect(devJump(newGame(), players, 'intro', 1000, [], 'after')).toMatchObject({ phase: 'intro' })
 })
