@@ -27,4 +27,4 @@ Antaganden som ägaren kan ändra:
 - Varje moment har tills vidare bara en Klar-knapp. Minispel och berättelse fyller momenten i senare ärenden.
 - Starta-markeringar nollställs när spelet återupptas. Om ett utträde gör att de kvarvarande markeringarna räcker till majoritet återupptas spelet direkt.
 - Automatisk paus vid nätavbrott under minispel ingår i minispelsärendet (#14), eftersom minispel saknas ännu.
-- Alla spelkommandon räknas som spelaktivitet och förlänger sessionens 72 timmar.
+- Alla spelkommandon räknas som spelaktivitet och förlänger sessionens 14 dagar.
