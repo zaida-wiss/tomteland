@@ -1,10 +1,10 @@
 # Session och synkronisering
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR, länk eller spelnummer. TV och 2–30 mobiler/surfplattor. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar från senaste spelaktivitet även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR, länk eller spelnummer. TV och 2–30 mobiler/surfplattor. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Sparade spel som inte avslutats finns kvar i 14 dagar, även om alla enheter stängs av (beslut 2026-12-24). Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
 Vid nätavbrott under tävling pausas alla, återstart kräver att en strikt majoritet av samtliga kvarvarande spelare väljer Starta, inklusive frånkopplade i totalen. Återvändare följer som åskådare tills tävlingen slutar, med rättvisa undantag per minispel. Medspelare berättar missad gemensam information. Fysisk förflyttning är inte frånkoppling. TV kan återansluta.
 ## Acceptans
 Testa avbrott, omladdning, återanslutning, identitet, privat dataisolering, samtidiga kommandon, sparad session och paus. Äldre iOS/Android och surfplattor. Kostnadsfri drift, mobilpreview före merge.
 ## Öppet
-Hosting, lagring, identitetsmekanism, 72h aktivitetsdefinition, utgång, missade belöningar och testmatris. Teknik ej låst.
+Hosting, lagring, identitetsmekanism, aktivitetsdefinition, utgång, missade belöningar och testmatris. Teknik ej låst.
 
 
 ## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
@@ -23,7 +23,7 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 
 
 ## 2026-12-18 – Sessionens livslängd
-Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet, även om samtliga enheter stängts av. Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
+Sessionen ska kunna återupptas inom 14 dagar från senaste aktivitet i spelet, även om samtliga enheter stängts av (beslut 2026-12-24). Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
 
 
 ## Spelarens bild

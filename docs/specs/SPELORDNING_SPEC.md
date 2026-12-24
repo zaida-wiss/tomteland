@@ -9,11 +9,13 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 1. Introduktion.
 2. Would you rather. Alltid först, alltid samma.
 3. För varje minispelplats, i slumpad ordning bland de minispel som ingår:
-   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22) och detektivläge före nästa plats.
-   - Auktion (fast).
-   - Detektivstuga (fast).
+   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+   - Avslöjanden från platsen (fast).
+   - Auktion (fast), vid förflyttningen till nästa plats.
+   - Detektivläge i tre minuter (fast), efter auktionen. Detektivstugan i [mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
    - Gissningar. Öppnas först efter det sjätte minispelet, se öppet.
-4. Final. Alltid sist.
+4. Efter sista platsen: avslöjanden och tre minuters detektivläge, men ingen auktion ([beslut 2026-12-22](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
+5. Final. Alltid sist.
 
 ## Regler
 
