@@ -66,6 +66,18 @@ export interface GameView {
       results: { seat: number, time: number, late?: true, winner?: true, place: number, amount: number }[]
     }
   }
+  /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */
+  sorting?: {
+    stage: 'preparation' | 'countdown' | 'running' | 'done'
+    /** Bara under förberedelsen och nedräkningen: tid kvar i millisekunder. */
+    remaining?: number
+    /** Bara TV:n: tid sedan start i millisekunder, medan klockan går. */
+    clock?: number
+    /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
+    times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]
+    /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
+    me?: { stopped: boolean, ms?: number, missed?: true }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
@@ -187,10 +199,10 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | FinalStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop', target?: number | FinalStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

@@ -3,6 +3,7 @@ import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
+import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -126,7 +127,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       <TittaPaTv />
     )
   }
-  const timing = !!game.timing && game.timing.stage !== 'done'
+  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
   const playing = timing || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
@@ -170,6 +171,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+          {game.sorting && (tv
+            ? <SorteringskampenTv sorting={game.sorting} names={game.names}
+                stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }} />
+            : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}

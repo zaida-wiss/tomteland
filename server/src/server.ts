@@ -8,6 +8,7 @@ import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { timingCloses } from './timing.js'
+import { sortingCloses } from './sorting.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 import { lastMidnight } from './midnight.js'
 
@@ -178,7 +179,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
+      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : game?.sorting ? sortingCloses(game.sorting) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -360,7 +361,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
           if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'drawready' || order?.type === 'stroke'
-            || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
+            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting))) return publish(room)
           return reject()
         }
       })
@@ -383,7 +384,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop'].includes(action)) return
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking') && { step: target } }
       return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))

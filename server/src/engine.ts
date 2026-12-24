@@ -7,6 +7,7 @@ import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, 
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
+import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
 
@@ -30,6 +31,8 @@ export type Game = {
   /** Rita-gissa (#503): turen som pågår, och de ord som redan använts i spelet. Ordet lämnar aldrig servern här. */
   drawing?: Turn
   drawingWords?: string[]
+  /** Sorteringskampen (#518). Tiderna lämnar aldrig servern före start. */
+  sorting?: Sorting
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -80,9 +83,11 @@ export type Command =
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
+
+const timed = (game: Game) => timingActive(game) || sortingActive(game)
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
@@ -108,7 +113,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = payTiming(game, syncDrawing(syncTiming(judge(applied), context?.now), context))
+  const updated = payTiming(game, syncDrawing(syncSorting(syncTiming(judge(applied), context?.now)), context))
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -164,6 +169,7 @@ function syncDrawing(game: Game, context?: RoundContext): Game {
 function syncWait(previous: Game, game: Game, context: RoundContext): Game {
   const ended = (previous.minigame && !previous.minigame.finished && game.minigame?.finished)
     || (timingActive(previous) && game.timing?.finished)
+    || (sortingActive(previous) && game.sorting?.finished)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
   if (game.paused && wait.frozen === undefined) {
@@ -226,6 +232,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (drawn && drawn !== game) return drawn
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
+    if (sortingActive(game)) return timeoutSorting(game, context)
     if (!game.wait) return timeout(game, context)
     return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
@@ -235,7 +242,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   const active = game.players.filter(p => !game.left.includes(p))
   if (command.type === 'leave') return removePlayer(game, player)
   if (command.type === 'pause') {
-    if (game.paused || timingActive(game)) return
+    if (game.paused || timed(game)) return
     return { ...game, paused: true, starters: [] }
   }
   if (command.type === 'resume') {
@@ -265,9 +272,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!wyr) return
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
-  if (command.type === 'stop') return context && stopTiming(game, player, context)
+  if (command.type === 'stop') return context && (stopTiming(game, player, context) ?? stopSorting(game, player, context))
   if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke') return drawing(game, command, context)
-  if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
+  if (game.paused || game.wyr || timed(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
   if (command.type === 'ready') {
@@ -328,7 +335,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined }
   if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -350,7 +357,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (game.phase === 'lobby') return
   // Alven har pratat klart: alla går vidare utan att trycka Klar.
   if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
-  if (command.action === 'pause') return game.paused || timingActive(game) ? undefined : { ...game, paused: true, starters: [] }
+  if (command.action === 'pause') return game.paused || timed(game) ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
   if (command.action === 'restart') {
     return { ...newGame(), lastQuestionIds: game.lastQuestionIds }
@@ -360,6 +367,11 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     const player = Number.isInteger(seat) ? game.players[seat! - 1] : undefined
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
+  // Mobilen är offline eller urladdad: TV:n stoppar tiden för just den nissen (#518).
+  if (command.action === 'stop') {
+    const player = Number.isInteger(command.seat) ? game.players[command.seat! - 1] : undefined
+    return player && context ? stopSorting(game, player, context) : undefined
+  }
   if (command.action === 'skip') {
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
@@ -368,6 +380,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     if (game.wait) return endWait(game)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
+    if (sortingActive(game)) return { ...game, sorting: { ...game.sorting!, finished: true } }
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -383,7 +396,7 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.minigame)?.finished)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.sorting ?? game.minigame)?.finished)
 }
 
 function finalOpen(game: Game) {
@@ -483,8 +496,9 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.sorting && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
+    ...game.sorting && { sorting: sortingView(game, game.sorting, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.drawing && { drawing: drawingView(game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },

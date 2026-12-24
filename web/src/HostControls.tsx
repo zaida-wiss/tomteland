@@ -29,7 +29,7 @@ export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckni
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
 export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: FinalStep) => void, end: () => void }) {
-  const timing = !!game.timing && game.timing.stage !== 'done'
+  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
   // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
   useEffect(() => {

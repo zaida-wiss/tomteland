@@ -17,7 +17,7 @@ function useCountdown(remaining: number) {
   return seconds
 }
 
-function Countdown({ remaining }: { remaining: number }) {
+export function Countdown({ remaining }: { remaining: number }) {
   return <strong role="timer" className="countdown" aria-label="Nedräkning">{useCountdown(remaining)}</strong>
 }
 

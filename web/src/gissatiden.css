@@ -27,3 +27,7 @@ main:not(.tv):has(.gissatiden) {
 .manga .gissatiden-rad > :first-child { flex-basis: 100%; text-align: center }
 /* Vinnarens rad får samma höjd som de andra. */
 .manga .gissatiden-rad:has(.gissatiden-vinnare) > :first-child { flex-basis: auto }
+
+/* Sorteringskampen (#518): listan står i platsordning, inte efter tid, så den numreras inte. Stoppsymbolen är reserven för en död mobil. */
+.sorteringskampen .gissatiden-ordning li::before { content: none }
+.sorteringskampen .symbol-button { margin-left: .6rem; vertical-align: middle }

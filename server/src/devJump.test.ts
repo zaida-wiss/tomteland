@@ -26,6 +26,12 @@ it('går till Rita-gissa, där den första spelaren har startat en tur', () => {
   expect(jump('drawing').drawing).toMatchObject({ drawer: 'a', stage: 'waiting' })
 })
 
+it('går till Sorteringskampen, där förberedelsen har börjat', () => {
+  const game = jump('sorting')
+  expect(game.phase).toBe('round-2')
+  expect(view(game, undefined, 1000).sorting).toMatchObject({ stage: 'preparation', remaining: 60000 })
+})
+
 it('går till Gissa tiden, där nedräkningen har börjat', () => {
   const game = jump('timing')
   expect(game.phase).toBe('round-2')
