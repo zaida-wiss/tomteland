@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { GameView } from '@tomteland/shared'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
 import { misstankar, type Grad } from './misstankar'
@@ -19,7 +20,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names?: string[], profiles?: Profil[] }) {
+export function Spelbok({ rum, names = [], profiles = [], framkommet }: { rum: string, names?: string[], profiles?: Profil[], framkommet?: GameView['framkommet'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [open, setOpen] = useState(false)
@@ -34,7 +35,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad); setNiva(bedomning.las(names.length)) }
   const poster: Post[] = names.map((namn, plats) => {
     const profil = profiles.find(p => p.seat === plats + 1)
-    return { id: String(plats), namn, grad: niva[plats], bild: profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /> }
+    return { id: String(plats), namn, grad: niva[plats], bild: profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} />, framkommet: framkommet?.[plats + 1] }
   })
   return (
     <div className="spelbok">

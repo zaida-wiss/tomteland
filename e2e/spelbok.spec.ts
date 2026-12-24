@@ -70,6 +70,14 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     }
   }
   await egetPortratt()
+  // #685: utfällningen visar det alla fått veta. Den finns bara i telefonen, aldrig på TV:n.
+  const forsta = phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first()
+  await forsta.click()
+  await expect(forsta).toHaveAttribute('aria-expanded', 'true')
+  await expect(phones[0].getByRole('region', { name: /Framkommet om/ })).toHaveText(/(Hjälper till hos|Är granne med) /)
+  await expect(tv.getByText(/Hjälper till hos|Är granne med/)).toHaveCount(0)
+  await forsta.click()
+  await expect(phones[0].getByRole('region', { name: /Framkommet om/ })).toHaveCount(0)
   const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
   const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
   expect(namn).toEqual(alfabetiskt)
@@ -80,6 +88,9 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await rader.filter({ has: phones[0].getByText(forst, { exact: true }) }).getByRole('button', { name: 'Fri från misstanke' }).click()
   await expect(rader.first()).toHaveAttribute('aria-label', sist)
   await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  // Även den som inte längre är misstänkt går att fälla ut.
+  await rader.last().getByRole('button', { name: /Vad som framkommit om/ }).click()
+  await expect(rader.last().getByRole('region')).toBeVisible()
   // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
   expect(frames).toBe(innan)
   await phones[0].reload()

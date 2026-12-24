@@ -186,7 +186,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
+          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} framkommet={game.framkommet} />}
         </>
       )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}

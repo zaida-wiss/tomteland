@@ -33,7 +33,12 @@ export interface Advantage {
   price: number
 }
 
+/** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
+export type Framkommet = { text: string, private?: true }
+
 export interface GameView {
+  /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
+  framkommet?: Record<number, Framkommet[]>
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */

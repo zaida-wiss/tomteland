@@ -1,5 +1,5 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast } from './presentation.js'
+import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
@@ -36,6 +36,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
+  /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
+  found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
@@ -458,6 +460,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
+    ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

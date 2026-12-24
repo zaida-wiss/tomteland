@@ -41,3 +41,15 @@ it('en bild visas stor när man trycker på den, och knappen har ett tillgängli
   const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 3, bild: <span>bild</span> }]} onSatt={() => {}} />)
   expect(html).toContain('aria-label="Visa Bo stort"')
 })
+
+// #685: varje nisse kan fällas ut, även den som inte längre är misstänkt. Infälld från början.
+it('rader med framkommet har en infälld utfällningsknapp, även den nedfällda', () => {
+  const html = renderToStaticMarkup(<Misstankslista poster={poster.map(p => ({ ...p, framkommet: [{ text: 'Hemlis' }] }))} onSatt={() => {}} />)
+  for (const { namn } of poster) expect(html).toContain(`aria-label="Vad som framkommit om ${namn}"`)
+  expect(html.match(/aria-expanded="false"/g)).toHaveLength(3)
+  expect(html).not.toContain('Hemlis')
+})
+
+it('rader utan framkommet, som inte är nissar, har ingen utfällningsknapp', () => {
+  expect(renderToStaticMarkup(<Misstankslista poster={poster} onSatt={() => {}} />)).not.toContain('aria-expanded')
+})
