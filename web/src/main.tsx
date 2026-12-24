@@ -7,6 +7,7 @@ import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
+import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -91,12 +92,28 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
 const ROUND_TOTAL = 10
 
 // Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
+// Under spelet: tio prickar, en per plats, och en stjärna för finalen. Ingen synlig text (#563).
 function RoundBadge({ game }: { game: GameView | undefined }) {
   // Would you rather är minispel 1.
   const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
-  const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
-    : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
-  return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  if (!game || game.phase === 'lobby' || (!round && game.phase !== 'final')) {
+    const text = !game || game.phase === 'lobby' ? 'Väntar på spelare' : PHASES[game.phase]
+    return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  }
+  const final = game.phase === 'final'
+  const name = final ? 'Final' : `Plats ${round} av ${ROUND_TOTAL}`
+  return (
+    <div className="frame-badge frame-prickar" role="group" aria-label={name}>
+      {Array.from({ length: ROUND_TOTAL }, (_, i) => {
+        const plats = i + 1
+        const state = final || plats < round ? 'besokt' : plats === round ? 'nu' : 'kommande'
+        return <span key={plats} className="prick" data-state={state} aria-hidden="true" />
+      })}
+      <svg className="stjarna" data-state={final ? 'final' : 'kommande'} viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" />
+      </svg>
+    </div>
+  )
 }
 
 function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
@@ -157,7 +174,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
             </div>
           )}
-          {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} />}
+          {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
           {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
@@ -175,6 +192,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
+          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -346,7 +364,7 @@ function App() {
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
-        host={action => { if (socket.connected) socket.emit('host', action) }}
+        host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
@@ -407,6 +425,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
@@ -439,8 +458,9 @@ function App() {
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
         use={id => { if (socket.connected) socket.emit('use', id) }} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
-    {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
-      <div className="invite">
+    {tv && invite && state && !ended && !replaced && !entering && !rejected && (
+      // Efter start blir skylten en miniatyr uppe till vänster (#564).
+      <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />

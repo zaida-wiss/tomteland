@@ -49,14 +49,14 @@ it.runIf(process.env.TEST_MONGO === '1')('ny server utan lokal disk återställe
     const room = await next(tv.emit('create'), 'room')
     await ready
     await next(tv.emit('ring'), 'state')
-    const secret = await next(connect(player).emit('join', room), 'private')
+    const secret = await next(connect(player).emit('join', room).emit('level', 'adult'), 'private')
     await stop()
     await start()
     const resumed = connect(owner)
     const state = next(resumed, 'state')
     expect(await next(resumed.emit('create'), 'room')).toBe(room)
     expect(await state).toEqual({ players: 0, rings: 1 })
-    expect(await next(connect(player).emit('join', room), 'private')).toBe(secret)
+    expect(await next(connect(player).emit('join', room).emit('level', 'adult'), 'private')).toBe(secret)
   } finally {
     await stop()
   }

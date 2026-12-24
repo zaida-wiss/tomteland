@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { expectMobileFit } from './mobileFit.js'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // Klippen tar slut när testet säger till, så att det går att se skärmarna både medan berättaren pratar och efteråt.
 const fake = () => {
@@ -33,7 +34,7 @@ test('medan berättaren pratar säger mobilen Titta på TV:n, men spelboken går
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

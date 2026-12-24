@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { inPicture } from './scene.js'
+import { joinGame } from './intro.js'
 
 test('nissarna turas om i portalen och köar i snön', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
@@ -10,7 +11,7 @@ test('nissarna turas om i portalen och köar i snön', async ({ browser, page: t
   const phones = []
   for (let i = 0; i < 2; i++) {
     const phone = await browser.newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(i + 1))
     phones.push(phone)
   }
@@ -44,10 +45,7 @@ test('spelarens namn står under nissen, stort ovanför det lilla nissenamnet, m
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await phone.goto(url!)
-  await phone.getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
-  await phone.getByRole('textbox', { name: 'Ditt namn' }).fill('Kim')
-  await phone.getByRole('textbox', { name: 'Ditt namn' }).press('Enter')
+  await joinGame(phone, url!)
   const card = tv.locator('.roster .elf').first()
   const real = card.locator('strong')
   const nisse = card.locator('.nisse-line')
@@ -73,7 +71,7 @@ test('nissarna köar i snön: den främsta är störst och få nissar är stora'
   const phones = []
   for (let i = 0; i < 4; i++) {
     const phone = await browser.newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(i + 1))
     phones.push(phone)
   }

@@ -5,3 +5,5 @@
 .cast figcaption { font: 400 2.2rem/1.3 var(--script) }
 @keyframes cast-in { from { opacity: 0; transform: translateY(.6rem) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .cast figure { animation: none } }
+.tv .cast svg { height: min(18rem, 26vh) }
+@media (max-height: 800px) { .tv .cast svg { height: min(18rem, 20vh) } .tv .cast figcaption { font-size: 1.8rem } }

@@ -4,7 +4,7 @@
 ## Gissning och vinst
 Högst två försök per spelare fram till och med finalen (se [ingen löste mysteriet](#ingen-löste-mysteriet-i-finalen)). Gissningar är gratis (beslut 2026-12-20). Första försöket öppnas efter sjätte minispelet; det andra är finalens förseglade slutgissning. Korrekt tidig gissning avslutar spelet. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Ett fel tidigt utesluter varken finalgissningen eller deltagande i minispel och tomtepengar. Efter tionde minispelet får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Löser ingen mysteriet i finalen fortsätter spelet (nedan). Om alla förbrukat försök spelas ändå tionde minispelet klart.
 
-Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats.
+Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats. Hoppa över gäller bara det steg TV:n visade när man tryckte (beslut 2026-12-24, #620): ett skip för ett annat steg än det aktuella gör ingenting.
 
 ## Ingen löste mysteriet i finalen
 Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning för 100 tomtepengar. Köpet är låst tills finalen har avgjorts utan lösning. De nya gissningarna lämnas i hemlighet och rättas samtidigt. Har flera rätt vinner den med mest tomtepengar; vid lika saldo gäller utslagsminispelet. Högst en köpt gissning per spelare efter varje extra minispel, utan gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
@@ -36,3 +36,6 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 - Spelarnas svar är hemliga tills en vinnare är utsedd. Vinnaren avslöjar det rätta svaret. Mysteriets sanning förklaras i finalen, enligt ovan.
 - Placeringslistan har en kolumn per kategori (VEM, VAD, VAR, VARFÖR) och en rad per spelare. Rätt svar markeras med en bock som symbol, inte bara med färg (designsystemet). Svar som avviker från det rätta visas med röd text: spelarens svar står i cellen (ägaren, muntligt). Inget kryss. Svarets text är själv signalen, så färgen är inte ensam signal enligt [AGENTS.md](../../AGENTS.md) krav 5.
 - Placeringslistan är tillgänglig för alla samtidigt, se [spelarantal](SPELARANTAL_SPEC.md).
+
+## Gissningsikonen (beslut 2026-12-23)
+Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](../DECISIONS.md).

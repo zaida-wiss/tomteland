@@ -32,7 +32,7 @@ async function room(devTools: boolean) {
   const tv = connect()
   const [id] = await once(tv.emit('create'), 'room')
   const phones = [connect(), connect()]
-  for (const phone of phones) await once(phone.emit('join', id), 'roster')
+  for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   return { tv, phones }
 }
 

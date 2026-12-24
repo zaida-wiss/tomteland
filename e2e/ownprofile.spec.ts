@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
+import { joinGame, takePhoto, typeNisseName } from './intro.js'
 
+// Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
+test.use({ launchOptions: {
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+} })
 
 test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stannar på telefonen', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -11,8 +16,7 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   const sent: string[] = []
   phone.on('websocket', socket => socket.on('framesent', frame => sent.push(String(frame.payload))))
   phone.on('request', request => sent.push(request.postData() ?? ''))
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const lotted = (await field.innerText()).trim()
   expect(lotted).toMatch(/nisse$/i)
@@ -25,10 +29,9 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   await expect(field).not.toHaveText('Pelle')
   await expect(field).toHaveText(/nisse$/i)
 
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  // Mönstrad bild, så att flytt och vridning syns i resultatet.
-  const pattern = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/><circle cx="140" cy="60" r="30" fill="blue"/><rect y="150" width="200" height="20"/></svg>')
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: pattern })
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  // Kamerans bild, så att flytt och vridning syns i resultatet.
+  await takePhoto(phone)
   const image = phone.locator('.photo-stage image[href^="data:"]')
   await expect(image).toHaveCount(1)
   await expect(phone.locator('input[type="range"]')).toHaveCount(0)
@@ -54,7 +57,6 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   // Bilden finns kvar efter omladdning, men når varken servern eller TV:n.
   await phone.reload()
   await expect(own.first()).toBeAttached()
-  await phone.getByRole('dialog', { name: 'Ditt namn' }).getByRole('button', { name: 'Hoppa över' }).click()
   await expect(own).toHaveCount(1)
   // Ett nytt namn når TV:n, så allt som skickats före det har hunnit fram.
   await typeNisseName(phone, 'Pia')
@@ -71,8 +73,9 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
   await expect(own).toHaveCount(0)
   await phone.reload()
-  // Utan sparad bild börjar telefonen om vid fotosteget.
-  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toBeVisible()
+  // Namnet och valet är gjorda, så fotosteget kommer inte tillbaka (beslut 2026-12-23, #544).
+  await expect(phone.getByRole('button', { name: '📷 Ta foto' })).toBeVisible()
+  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Ta bort egen bild' })).toHaveCount(0)
   await expect(own).toHaveCount(0)
   await phone.close()
@@ -83,10 +86,9 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await joinGame(phone, url!)
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
   const photos = () => phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:photo:')).length)
   await expect.poll(photos).toBe(1)
@@ -103,21 +105,26 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   let show: ((change: object) => void) | undefined
+  // Ett sent svar från servern får inte skriva över den påhittade vyn.
+  let faked = false
   await phone.routeWebSocket(/socket\.io/, socket => {
     const server = socket.connectToServer()
     server.onMessage(message => {
       const text = String(message)
       if (text.startsWith('42["game",')) {
         const [, view] = JSON.parse(text.slice(2)) as [string, object]
-        show = change => socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        if (faked) return
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
       }
       socket.send(message)
     })
   })
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await joinGame(phone, url!)
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
   await typeNisseName(phone, 'Pia')
   await expect.poll(() => !!show).toBe(true)
@@ -141,13 +148,11 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const first = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await first.goto(url!)
-  await skipJoinSteps(first)
+  await joinGame(first, url!)
   await typeNisseName(first, 'Pelle')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await second.goto(url!)
-  await skipJoinSteps(second)
+  await joinGame(second, url!)
   const field = second.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const before = (await field.innerText()).trim()
   await typeNisseName(second, 'pelle')
@@ -163,8 +168,7 @@ test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', asyn
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   for (const width of [320, 390]) {
     const phone = await browser.newPage({ viewport: { width, height: 800 } })
-    await phone.goto(url!)
-    await skipJoinSteps(phone)
+    await joinGame(phone, url!)
     const panel = phone.getByRole('region', { name: 'Din nisse' })
     const right = async (name: string) => { const box = (await panel.getByRole('button', { name }).boundingBox())!; return box.x + box.width }
     const margin = await panel.evaluate(el => el.getBoundingClientRect().right
@@ -181,7 +185,7 @@ test('inget sken bakom nissen', async ({ browser, page: tv }) => {
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage()
-  await phone.goto(url!)
+  await joinGame(phone, url!)
   for (const portrait of [phone.locator('.elf-portrait'), tv.locator('.elf-portrait')]) {
     await expect(portrait).toHaveCSS('background-image', 'none')
   }

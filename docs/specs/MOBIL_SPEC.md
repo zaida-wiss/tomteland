@@ -5,7 +5,7 @@
 
 Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till final.
 
-- **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm) (beslut 2026-12-22).
+- **Inkommande samtal.** Bybosamtal ska se ut och kännas som ett vanligt inkommande telefonsamtal i Tomtelands stil, med en tydlig svarsknapp, ringsignal och vibration när den är aktiverad och stöds. Telefonen ringer som på riktigt och någon är i luren: när man svarar hörs rösten direkt, utan [ljudsymbolen för uppläsning](../design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren) (beslut 2026-12-22).
 - **Medan berättaren talar (beslut 2026-12-23, #583).** På mobilen står det ”Titta på TV:n”. Spelaren kan ändå byta vy, till exempel öppna detektivboken. Ljudet spelas bara på TV:n, där texten också står. Allt som berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ersätter raden med berättarens text i mobilen (#346).
 - **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
@@ -87,3 +87,9 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
 
 Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarfält och öppet tangentbord där text matas in. Anpassa layouten efter tillgänglig yta. Dölj inget innehåll för att slippa skrollning och behåll tillgänglig förstoring.
+
+## Spelboken (beslut 2026-12-23)
+Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Personlighetstexten är låst från start och låses upp för alla spelare när berättaren intervjuat nissen eller i ett privat telefonsamtal med nissen. Ledtrådar från privata samtal är personliga och gäller bara den spelare som tar emot samtalet. Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
+
+## Lägsta bud på auktionen (beslut 2026-12-23)
+Lägsta bud är 1 tomtepeng. Se [beslutet](../DECISIONS.md).

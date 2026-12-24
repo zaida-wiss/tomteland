@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { violations } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // #289 – docs/design/DESIGN_SYSTEM.md, Tom skärm.
 test('inget enskilt klick på TV:n lämnar spelet eller hoppar över något', async ({ browser, page: tv }) => {
@@ -15,9 +16,9 @@ test('inget enskilt klick på TV:n lämnar spelet eller hoppar över något', as
   expect(tv.context().pages()).toHaveLength(1)
 
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await phone.goto(url)
+  await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await second.goto(url)
+  await joinGame(second, url)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   const skip = tv.getByRole('button', { name: 'Hoppa över introt' })
   await skip.click()
@@ -33,9 +34,9 @@ test('mobilens val för hela spelet är små symboler uppe till höger', async (
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!
   const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
-  await phone.goto(url)
+  await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  await second.goto(url)
+  await joinGame(second, url)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   for (const name of ['Pausa', 'Lämna spelet']) {
     const button = phone.getByRole('button', { name, exact: true })

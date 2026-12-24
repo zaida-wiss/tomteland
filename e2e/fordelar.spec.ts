@@ -4,6 +4,7 @@ import { giveAdvantages } from './fordelar.js'
 import { violations } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
+import { joinGame } from './intro.js'
 
 // #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
 const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
@@ -18,7 +19,7 @@ async function start(browser: Browser, tv: Page, counts: number[]) {
   for (const [index, count] of counts.entries()) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
     if (count) await giveAdvantages(phone, some(count))
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
     phones.push(phone)
   }

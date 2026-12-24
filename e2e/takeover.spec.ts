@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
 
 test('den tidigare fliken visar att en ny flik tagit över utan att behålla privat kod', async ({page: tv, browser}) => {
   await tv.goto('/')
@@ -6,7 +7,7 @@ test('den tidigare fliken visar att en ny flik tagit över utan att behålla pri
   const url = await tv.getByRole('link', {name:'Gå med'}).getAttribute('href')
   const context = await browser.newContext()
   const phone = await context.newPage()
-  await phone.goto(url!)
+  await joinGame(phone, url!)
   const code = await phone.getByTestId('private').innerText()
   const replacement = await phone.context().newPage()
   await replacement.goto(url!)

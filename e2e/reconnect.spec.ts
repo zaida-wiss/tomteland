@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
 
 test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', async ({page: tv, browser}) => {
   await tv.goto('/?klocka')
@@ -7,7 +8,7 @@ test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', 
   await expect(link).toBeVisible()
   const url = (await link.getAttribute('href'))!
   const phone = await browser.newPage()
-  await phone.goto(url + '?klocka')
+  await joinGame(phone, url + '?klocka')
   const code = phone.getByTestId('private')
   const original = await code.innerText()
   await tv.getByRole('button', {name:'Ring i klockan'}).click()
