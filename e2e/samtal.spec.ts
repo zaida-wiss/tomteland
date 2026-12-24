@@ -5,7 +5,7 @@ import { finishJoinSteps } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
 
 // #212: det anonyma tipset i spelet, på TV och två små mobiler. Tiden lottas på servern, så TV:n hoppar över
-// väntetiden och då ringer det direkt.
+// väntetiden och då ringer det så fort auktionen är klar.
 test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns aldrig på TV:n', async ({ browser, page: tv }) => {
   test.slow()
   await tv.goto('/')
@@ -36,6 +36,10 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await skipWait(tv)
 
   const ringing = phone.getByRole('heading', { name: 'Anonym Nisse ringer' })
+  // Auktionen (#491) öppnar när väntetiden är slut. Tipset ringer först när alla har bjudit eller avstått.
+  await expect(phone.getByRole('button', { name: 'Avstå', exact: true })).toBeVisible()
+  await expect(ringing).toHaveCount(0)
+  for (const each of phones) await each.getByRole('button', { name: 'Avstå', exact: true }).click()
   await expect(ringing).toBeVisible()
   await expect(other.getByRole('heading', { name: 'Anonym Nisse ringer' })).toBeVisible()
   await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
