@@ -61,6 +61,7 @@
 - Friköp och betala dubbelt – [#494](https://github.com/zaida-wiss/tomteland/issues/494)
 - Sammanställning av använda fördelar på varje plats – [#495](https://github.com/zaida-wiss/tomteland/issues/495)
 - Uppdragslådan – [#496](https://github.com/zaida-wiss/tomteland/issues/496)
+- Ljudklipp för de hemliga uppdragen – [#698](https://github.com/zaida-wiss/tomteland/issues/698)
 - Tjuvkika – [#497](https://github.com/zaida-wiss/tomteland/issues/497)
 - Avslöja uppdrag – [#498](https://github.com/zaida-wiss/tomteland/issues/498)
 - Protestera mot uppdrag som ingen har sett – [#501](https://github.com/zaida-wiss/tomteland/issues/501)
