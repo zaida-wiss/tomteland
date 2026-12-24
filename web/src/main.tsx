@@ -192,7 +192,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
-          <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />
+          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
