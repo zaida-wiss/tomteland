@@ -29,6 +29,8 @@ Sessionen ska kunna återupptas inom 14 dagar från senaste aktivitet i spelet, 
 ## Spelarens bild
 Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild skickas till servern så att den syns genom hela spelet, i portalen, i kön och på TV:n. Den visas aldrig som tillfällig platshållare (beslut 2026-12-24, ersätter beslutet 2026-12-22). Bilden tas bort från telefonen när en vinnare är utsedd eller när någon trycker på Avsluta på TV:n (beslut 2026-12-23).
 
+Så här ([#683](https://github.com/zaida-wiss/tomteland/issues/683)): telefonen skickar en nedskalad jpeg. Servern håller den bara i rummets minne, aldrig i databasen eller loggar, och raderar den när spelet är slut. Telefonen skickar den igen vid varje anslutning, så att den kommer tillbaka efter att servern startat om.
+
 Alla andra bilder på spelare tas bort så fort de inte längre behövs, redan under spelets gång (beslut 2026-12-23).
 
 Bildrensning (beslut 2026-12-24): när man har tryckt Avsluta eller finalen har visats och svaret är löst, raderas bilderna från minnet direkt. Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder (beslut 2026-12-24).
