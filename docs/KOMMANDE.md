@@ -7,6 +7,7 @@
 - Rapporter om ärenden säger kort vad varje ärende gör för projektet – [#419](https://github.com/zaida-wiss/tomteland/issues/419)
 - Lovable-filerna flyttade till Lovable-repot – [#309](https://github.com/zaida-wiss/tomteland/issues/309)
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)
+- Would you rather på mobilen: instruktionen du ska läsa först är gul, och texterna har luft i sina rutor – [#747](https://github.com/zaida-wiss/tomteland/issues/747)
 - TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Svep åt sidan för att välja nisse, föremål och plats i gissningen – [#566](https://github.com/zaida-wiss/tomteland/issues/566)
