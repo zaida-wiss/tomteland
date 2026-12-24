@@ -903,6 +903,9 @@ När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, me
 ## 2026-12-24 – Spelbrädan visas bara på TV:n (godkänt av ägaren)
 Spelbrädan visas alltid på TV:n och aldrig på mobilen. Alla andra val om skärmen följer rekommendationerna. Rita-gissa: på mobilen döljs spelarlistan och den övre raden medan ritaren ritar, så att verktygen får plats på 320×568 (ärende #732 och #506).
 
+## 2026-12-24 – Ångra i Rita-gissa har ingen punktgräns (godkänt av ägaren, ärende #507)
+De borttagna punkterna räknas inte mot turens gräns på 10 000 punkter. Turen begränsas av tidsgränsen, och det räcker. Ärendet #507 bygger detta.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
