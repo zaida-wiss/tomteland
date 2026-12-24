@@ -3,6 +3,7 @@ import type { MinigameView, Tone } from '@tomteland/shared'
 import type { Game } from './engine.js'
 import { splitTeams, teamCount } from './teams.js'
 import type { Kind } from './auction.js'
+import { TRAITS } from './wyr.js'
 
 export type RoundContext = {
   now: number
@@ -122,7 +123,7 @@ export function startCharades(game: Game, context: RoundContext): Game {
   const count = teamCount(participants.length)
   // Lagen från en tidigare runda ska inte följa med till den här.
   if (!count) return { ...game, teams: undefined, minigame: startCharade(game, context) }
-  const members = splitTeams(participants)
+  const members = splitTeams(participants, undefined, stillsam(game))
   const turns = turnOrder(count)
   // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
   return nextTurn({
@@ -144,8 +145,10 @@ function nextTurn(game: Game, context: RoundContext): Game {
   // Den som lottas visar inte två gånger i rad om laget har fler kvar. Lotten väljer bland de andra först.
   const online = players.filter(p => context.online.includes(p))
   const candidates = online.length ? online : players
+  // Stillsamma (#556) lottas bara om ingen annan i laget som inte visat än är okej med att visa.
   const fresh = candidates.filter(p => !teams.shown.includes(p))
-  const pool = fresh.length ? fresh : candidates
+  const bold = fresh.filter(p => !stillsam(game)(p))
+  const pool = bold.length ? bold : fresh.length ? fresh : candidates
   const actor = pool[randomInt(pool.length)]
   // En omgång som börjar under paus, när den som visade lämnade, fryses direkt.
   return syncCharade({
@@ -155,6 +158,10 @@ function nextTurn(game: Game, context: RoundContext): Game {
     minigame: prompted(game, actor, players, context, team)
   }, context)
 }
+
+// Stillsam är den som har 0 poäng för Extraversion i Would you rather (#555, #556). Saknas poäng är man okej med att visa.
+const extraversion = TRAITS.indexOf('Extraversion')
+const stillsam = (game: Game) => (player: string) => game.traits?.[player]?.[extraversion] === 0
 
 // Efter varje omgång: lagets rätta gissning räknas, och nästa omgång startar eller potten delas ut.
 export function advanceTeams(game: Game, context: RoundContext): Game {

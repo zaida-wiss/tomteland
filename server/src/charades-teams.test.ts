@@ -7,7 +7,7 @@ const names = ['a', 'b', 'c', 'd', 'e', 'f']
 // Nio spelare ger tre lag (#771). Fler än sex ger tre lag, så tretal används där det behövs.
 const nine = [...names, 'g', 'h', 'i']
 
-function started(players: string[]): { game: Game, now: number } {
+function started(players: string[], traits?: Record<string, number[]>): { game: Game, now: number } {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = { now: 1000, online: players }
@@ -15,6 +15,8 @@ function started(players: string[]): { game: Game, now: number } {
   // Would you rather och det tre minuter långa fönstret före minispelet hoppas över.
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Poängen från Would you rather ligger bara internt. Tester som behöver dem sätter dem här (#555, #556).
+  if (traits) game = { ...game, traits }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000 }
 }
@@ -249,3 +251,39 @@ describe('mellan omgångar och rundor', () => {
     expect(game.paused).toBe(true)
   })
 })
+
+// Stillsamma spelare (0 poäng för Extraversion) sprids mellan lagen och lottas inte så länge någon annan i laget är okej (#555, #556).
+describe('stillsamma i lagspel', () => {
+  // Extraversion är nummer tre i TRAITS. Fyra stillsamma och två som är okej med att visa, två lag om tre.
+  const quiet = (players: string[], bold: string[]) => Object.fromEntries(
+    players.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])
+  )
+  const six = names
+  const bold = ['e', 'f']
+
+  it('sprider de stillsamma så jämnt som möjligt mellan lagen (#555)', () => {
+    const { game, now } = started(six, quiet(six, bold))
+    const teams = view(game, undefined, now).minigame!.teams!
+    const quietPerTeam = teams.map(team => team.filter(seat => !bold.includes(six[seat - 1])).length)
+    expect(Math.max(...quietPerTeam) - Math.min(...quietPerTeam)).toBeLessThanOrEqual(1)
+    for (const team of teams) expect(team.some(seat => bold.includes(six[seat - 1]))).toBe(true)
+  })
+
+  it.each([1, 2, 3, 4, 5, 6])('lottar aldrig en stillsam först i ett lag som har en som är okej, körning %i (#556)', () => {
+    const { game: start, now: startNow } = started(six, quiet(six, bold))
+    const teams = view(start, undefined, startNow).minigame!.teams!
+    let { game, now } = { game: start, now: startNow }
+    const firstActors: Record<number, string> = {}
+    while (!view(game).minigame!.finished) {
+      const actor = actorOf(game, now, six)
+      const team = teamOf(game, actor, now)
+      firstActors[team] ??= actor
+      ;({ game, now } = playTurn(game, now, six, false))
+    }
+    for (const team of [1, 2]) {
+      expect(bold).toContain(firstActors[team])
+      expect(teams[team - 1].some(seat => bold.includes(six[seat - 1]))).toBe(true)
+    }
+  })
+})
+
