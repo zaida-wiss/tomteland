@@ -90,9 +90,11 @@ function results(timing: Timing): Result[] {
     while (to < ordered.length && distance(timing, ordered[to]) === distance(timing, ordered[from])) to++
     const sum = prize.slice(from, to).reduce((total, value) => total + value, 0)
     const each = Math.floor(sum / (to - from))
-    ordered.slice(from, to).forEach((stop, index) => placed.set(stop.player, { place: from + 1, amount: each + (index === 0 ? sum - each * (to - from) : 0) }))
+    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each })
     from = to
   }
+  const winner = ordered[0] && placed.get(ordered[0].player)!
+  if (winner) winner.amount += prize.reduce((total, value) => total + value, 0) - [...placed.values()].reduce((total, row) => total + row.amount, 0)
   let last = inTime.length
   return timing.stops.map(stop => {
     const won = placed.get(stop.player) ?? { place: ++last, amount: 0 }
@@ -109,8 +111,9 @@ export function finishTiming(timing: Timing, now: number): Timing {
 export function syncTiming(game: Game, now: number | undefined): Game {
   const { timing } = game
   if (!timing) return game
+  // Överhoppade spel och spel som var klara innan utfallet fanns får inget utfall i efterhand.
+  if (timing.finished) return game
   const fallback = timing.stops.at(-1)?.at ?? timing.start
-  if (timing.finished) return timing.results ? game : { ...game, timing: finishTiming(timing, now ?? fallback) }
   const participants = timing.participants.filter(p => !game.left.includes(p))
   const stops = timing.stops.filter(stop => participants.includes(stop.player))
   const next = { ...timing, participants, stops }
@@ -135,7 +138,7 @@ function reveal(game: Game, timing: Timing, now: number): NonNullable<NonNullabl
     place: result.place,
     amount: result.amount,
     ...result.late && { late: true as const },
-    ...result.place === 1 && { winner: true as const }
+    ...result.place === 1 && !result.late && { winner: true as const }
   }))
   return { step, ...step < 2 && { next: (step + 1) * SHOW - elapsed }, results }
 }

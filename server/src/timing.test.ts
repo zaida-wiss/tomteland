@@ -154,3 +154,29 @@ it('betalar potten en gång, och ett nytt tryck eller omladdning ger ingen ny ut
   expect(game.coins).toEqual({ a: 40, b: 60 })
   expect(reveal(game, START + 400000)?.step).toBe(2)
 })
+
+it('ingen blir vinnare när ingen har stoppat i tid', () => {
+  const game = run(duo(), { type: 'timeout' }, START + 360000, ['a', 'b'])
+  expect(reveal(game, START + 370000)?.results.map(row => [row.amount, row.winner])).toEqual([[0, undefined], [0, undefined]])
+})
+
+it('att hoppa över minispelet ger inget utfall och inga tomtepengar', () => {
+  let game = run(running(), { type: 'stop', player: 'a' }, START + 3000)
+  game = run(game, { type: 'host', action: 'skip' }, START + 4000)
+  expect(game.coins ?? {}).toEqual({})
+  expect(reveal(game, START + 20000)).toBeUndefined()
+})
+
+it('ett spel som var klart före utfallet infördes får inget utfall i efterhand', () => {
+  const old = run(running(), { type: 'host', action: 'skip' }, START + 4000)
+  const game = run(old, { type: 'host', action: 'pause' }, START + 5000)
+  expect(reveal(game, START + 5000)).toBeUndefined()
+})
+
+it('avrundningen vid delad andraplats går till vinnaren', () => {
+  let game = run(begin(), { type: 'timeout' }, START)
+  game = run(game, { type: 'stop', player: 'a' }, START + 110000)
+  game = run(game, { type: 'stop', player: 'b' }, START + 120000)
+  game = run(game, { type: 'stop', player: 'c' }, START + 130000)
+  expect(game.coins).toEqual({ a: 37, b: 76, c: 37 })
+})

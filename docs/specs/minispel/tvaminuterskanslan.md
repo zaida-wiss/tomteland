@@ -19,10 +19,9 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 - Fem sekunder efter tidsvisningen markeras vinnaren.
 - Ytterligare fem sekunder senare sorteras listan efter absolut avvikelse från 120 sekunder, närmast först, oavsett om stoppet skedde före eller efter måltiden.
 - Avståndet räknas lika på båda sidor om 120 sekunder. Närmast först. Lika avstånd delar plats.
-- Potten är 50 tomtepengar per deltagare och delas ut i sin helhet, en gång, när alla har stoppat eller lämnat. Andelarna följer Sorteringskampens andelstabell för antalet som stoppade i tid (2 spelare 60/40, 3 spelare 50/30/20, 4 spelare 40/30/20/10, 5–30 spelare: plats 1 får 50 % och resten linjärt). Den som stoppades efter sex minuter får 0 och hamnar sist; dess andel fördelas därmed mellan dem som stoppade i tid. Med en enda i tid får hen hela potten. Avrundning hamnar hos vinnaren. Lika plats delar andelarna lika.
+- Potten är 50 tomtepengar per deltagare och delas ut i sin helhet, en gång, när alla har stoppat eller lämnat. Andelarna följer Sorteringskampens andelstabell för antalet som stoppade i tid (2 spelare 60/40, 3 spelare 50/30/20, 4 spelare 40/30/20/10, 5–30 spelare: plats 1 får 50 % och resten linjärt). Den som stoppades efter sex minuter får 0 och hamnar sist; dess andel fördelas därmed mellan dem som stoppade i tid. Med en enda i tid får hen hela potten. Stoppar ingen i tid blir det ingen vinnare. Hoppar värden över minispelet delas ingenting ut. Avrundning hamnar hos vinnaren. Lika plats delar andelarna lika.
 - Tre eller fler delade ettor ger en kort utslagsomgång. Den är inte byggd än.
 - Därefter gäller det gemensamma avslutningsflödet med belöningsutdelning och uppdaterad spelpanel.
-
 
 ## Acceptans
 Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
