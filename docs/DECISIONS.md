@@ -872,7 +872,7 @@ Den text man ska fokusera på först är gul, till exempel ”Placera din nisse�
 QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
-Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
+Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](DRIFT.md).
 
 ## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
 Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare spelas charaden i två lag, och från 9 spelare i tre lag. Varje lag får bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ersätter för charader delen av beslutet 2026-12-23 (#240) om tre lag från 6. Ärendet #771 bygger detta.
@@ -898,7 +898,7 @@ Det fysiska spelet kräver material och byggs inte i MVP. Tills materialet finns
 Layouten från Lovable-repot, till exempel auktionen, är med i MVP. Filer och bilder läggs inte in i repot, enligt AGENTS.md. Bara nisseracet är flexmål (#459).
 
 ## 2026-12-24 – Mobiler vibrerar samtidigt när alla får information (godkänt av ägaren, ärende #163)
-När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](specs/GAME_SPEC.md).
+När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](../GAME_SPEC.md).
 
 ## 2026-12-24 – Spelbrädan visas bara på TV:n (godkänt av ägaren)
 Spelbrädan visas alltid på TV:n och aldrig på mobilen. Alla andra val om skärmen följer rekommendationerna. Rita-gissa: på mobilen döljs spelarlistan och den övre raden medan ritaren ritar, så att verktygen får plats på 320×568 (ärende #732 och #506).
