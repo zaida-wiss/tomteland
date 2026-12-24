@@ -188,7 +188,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </>
       )}
       {/* Under paus går spelboken alltid att öppna, också mitt i ett minispel (#316). */}
-      {me && (game.paused || (!playing && !game.wyr)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
+      {me && (game.paused || (!playing && !game.wyr)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} />}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">

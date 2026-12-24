@@ -71,6 +71,8 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
+  /** Alla föremål, platser och motiv till spelbokens misstankar, från att spelet börjar. Bara för spelarna. Säger aldrig vilket som är rätt. */
+  choices?: { item: string[], place: string[], motive: string[] }
   /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     canGuess: boolean, attemptsLeft: number

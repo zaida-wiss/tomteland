@@ -50,6 +50,47 @@ describe('misstankar', () => {
   })
 })
 
+// #576: samma bok för föremål, plats och motiv. Kategorin är sista argumentet till las och satt, och är nissarna när den saknas.
+describe('fyra kategorier', () => {
+  test('en grad på ett föremål ändrar inte nissen på samma plats i listan', () => {
+    const lager = minneslager()
+    const bok = misstankar(lager, 'rum1')
+    bok.satt(1, 5, 'item')
+    expect(misstankar(lager, 'rum1').las(2, 'item')).toEqual([3, 5])
+    for (const kategori of ['culprit', 'place', 'motive'] as const) expect(bok.las(2, kategori)).toEqual([3, 3])
+    expect(bok.las(2)).toEqual([3, 3])
+  })
+
+  test('redan sparade grader för nissar finns kvar när andra kategorier får grader', () => {
+    const lager = minneslager()
+    lager.setItem('tomteland:misstankar:rum1', JSON.stringify({ 0: 5, 2: 0 }))
+    const bok = misstankar(lager, 'rum1')
+    expect(bok.las(3)).toEqual([5, 3, 0])
+    bok.satt(0, 1, 'place')
+    expect(bok.las(3)).toEqual([5, 3, 0])
+    expect(bok.las(1, 'place')).toEqual([1])
+  })
+
+  test('grad 3 överallt lämnar inget kvar, och rensa tar alla kategorier', () => {
+    const lager = minneslager()
+    const bok = misstankar(lager, 'rum1')
+    bok.satt(0, 5, 'motive'); bok.satt(0, 3, 'motive')
+    expect(lager.data.size).toBe(0)
+    bok.satt(0, 5); bok.satt(0, 1, 'motive'); bok.rensa()
+    expect(lager.data.size).toBe(0)
+  })
+
+  test('trasig sparad kategori ignoreras och går att skriva över', () => {
+    const lager = minneslager()
+    lager.setItem('tomteland:misstankar:rum1', JSON.stringify({ 0: 4, item: 7, place: null, motive: { 0: 9 } }))
+    const bok = misstankar(lager, 'rum1')
+    for (const kategori of ['item', 'place', 'motive'] as const) expect(bok.las(1, kategori)).toEqual([3])
+    bok.satt(0, 2, 'item')
+    expect(bok.las(1, 'item')).toEqual([2])
+    expect(bok.las(1)).toEqual([4])
+  })
+})
+
 describe('sortera', () => {
   test('högst grad först och alfabetiskt inom samma grad, med fria (0) sist', () => {
     const namn = ['Östen', 'Åsa', 'Bo', 'Cia', 'Ada', 'Dan']

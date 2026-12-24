@@ -105,7 +105,9 @@ describe('finalvyn', () => {
     expect(view(sealed, 'b').final?.me?.options).toBeUndefined()
     const closed = run(sealed, seal('a'), seal('c'))
     for (const player of [undefined, ...players]) {
-      const seen = JSON.stringify({ ...view(closed, player), final: view(closed, player).final })
+      // `choices` listar hela utbudet med flit (beslut 2026-12-23, #576) och är lika före och efter bedömningen.
+      expect(view(closed, player).choices).toEqual(view(final, player).choices)
+      const seen = JSON.stringify({ ...view(closed, player), choices: undefined })
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
     const settled = { ...view(closed).final!, clock: undefined }

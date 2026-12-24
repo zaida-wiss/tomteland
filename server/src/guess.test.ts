@@ -84,8 +84,8 @@ describe('gissningsvyn', () => {
     expect(view(game).guessResults).toEqual(expected)
     expect(view(game, 'a').guessResults).toEqual(expected)
     expect(view(game, 'b').guessResults).toEqual(expected)
-    // Valen i `guess` listar hela utbudet med flit; allt annat får inte innehålla lösningen.
-    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined })
+    // Valen i `guess` och `choices` (beslut 2026-12-23, #576) listar hela utbudet med flit; allt annat får inte innehålla lösningen.
+    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined, choices: undefined })
     const everything = JSON.stringify([view(game), view(game, 'a'), view(game, 'b')].map(withoutOptions))
     for (const secret of [solution.item, solution.place, solution.motive]) expect(everything).not.toContain(secret)
     expect(everything).not.toContain('"solution"')
@@ -139,7 +139,9 @@ describe('vinnaren i vyn', () => {
       expect(v.phase).toBe('final')
       expect(v.guess).toBeUndefined()
       expect(v.guessResults).toBeUndefined()
-      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(v)).not.toContain(secret)
+      // `choices` listar hela utbudet med flit (beslut 2026-12-23, #576) och är lika före och efter vinsten.
+      expect(v.choices).toEqual(v.me && view(base, 'a').choices)
+      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify({ ...v, choices: undefined })).not.toContain(secret)
     }
   })
 })
@@ -170,4 +172,29 @@ it('startar utan valt tonläge med barnvänlig ton och barnmotiv', () => {
   expect(game.mystery!.tone).toBe('family')
   expect(game.mystery!.plan[3].motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
     'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+})
+
+// #576: `choices` i vyn är alternativen till misstankarna, från att spelet börjar. Aldrig vilket som är rätt.
+describe('alternativ till misstankarna', () => {
+  it('finns för spelarna från att spelet börjar, utan att öppna gissningen', () => {
+    expect(view(newGame(), 'a').choices).toBeUndefined()
+    const game = reach('intro')
+    const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+    expect(view(game, 'a').choices).toEqual({ item: pack.items, place: pack.places, motive: pack.motives })
+    expect(view(game, 'a').guess).toBeUndefined()
+    expect(view(game).choices).toBeUndefined()
+    expect(view(game, 'främling').choices).toBeUndefined()
+  })
+
+  it.each(['intro', 'round-2', 'round-7', 'final'] as const)('vyn i %s är densamma vilken lösningen än är', phase => {
+    const game = reach(phase)
+    const { item, place, motive } = view(game, 'a').choices!
+    const views = item.flatMap((_, i) => players.map(culprit => {
+      const solution = { culprit, item: item[i], place: place[i], motive: motive[i] }
+      return JSON.stringify(view({ ...game, mystery: { ...game.mystery!, solution } }, 'a', 0))
+    }))
+    expect(views.length).toBeGreaterThan(1)
+    expect(new Set(views).size).toBe(1)
+    expect(views[0]).not.toContain('solution')
+  })
 })

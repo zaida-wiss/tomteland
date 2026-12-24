@@ -206,3 +206,59 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
   await expect(phones[0].getByRole('group').first().getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
   for (const phone of phones) await phone.close()
 })
+
+// #576: vem, föremål, plats och motiv ser likadana ut och fungerar likadant, från att spelet börjar.
+test('misstankar har fyra kategorier som sparas var för sig och ryms på liten mobil', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  let frames = 0
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
+    await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  const [phone] = phones
+  const oppna = async () => {
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('tab', { name: /Misstankar/ }).click()
+  }
+  const rader = phone.getByRole('group')
+  const kategori = (namn: string) => phone.getByRole('tab', { name: namn, exact: true })
+  await oppna()
+  await expect(kategori('Vem')).toHaveAttribute('aria-selected', 'true')
+  await expect(rader).toHaveCount(2)
+  const innan = frames
+  const valda: Record<string, string> = {}
+  for (const namn of ['Föremål', 'Plats', 'Motiv']) {
+    await kategori(namn).click()
+    await expect(kategori(namn)).toHaveAttribute('aria-selected', 'true')
+    expect(await rader.count()).toBeGreaterThan(1)
+    await expect(phone.getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(await rader.count())
+    // Varje rad har en synlig bild. Listan får skrolla, men sidan ryms (beslut 2026-12-23, #565).
+    for (const bild of await phone.locator('.misstankar-bild').all()) expect((await bild.boundingBox())!.height).toBeGreaterThanOrEqual(24)
+    const lista = (await phone.locator('.misstankar').boundingBox())!
+    expect(lista.y + lista.height).toBeLessThanOrEqual(568)
+    expect(await phone.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([320, 568])
+    expect(await phone.locator('.misstankar').evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
+    valda[namn] = (await rader.last().getAttribute('aria-label'))!
+    await rader.last().getByRole('button', { name: 'Misstankegrad 5' }).click()
+    await expect(rader.first()).toHaveAttribute('aria-label', valda[namn])
+  }
+  await kategori('Vem').click()
+  await expect(phone.getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
+  expect(frames).toBe(innan)
+
+  await phone.reload()
+  await oppna()
+  for (const [namn, vald] of Object.entries(valda)) {
+    await kategori(namn).click()
+    await expect(rader.first()).toHaveAttribute('aria-label', vald)
+    await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
+  }
+  for (const screen of phones) await screen.close()
+})
