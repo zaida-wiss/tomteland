@@ -23,7 +23,15 @@ type Room = {
   players: Map<string, Client>
   /** Reaktionsfotona (#529): bara i minnet, aldrig i sessionen, på disk eller i loggar. */
   vault: Vault
+  // Spelarnas egna bilder (#683). Bara i minnet: aldrig i databasen eller i loggar.
+  photos: Map<string, { data: string, version: number }>
 }
+
+// 240 pixlar bred jpeg från fotoredigeraren ryms med god marginal.
+const MAX_PHOTO_LENGTH = 100_000
+const isPhoto = (value: unknown): value is string => typeof value === 'string' && value.length <= MAX_PHOTO_LENGTH &&
+  /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
+const finished = (game?: Game) => !!game?.winner || !!game?.solved?.length
 
 export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
@@ -58,12 +66,29 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map(), vault: newVault() }
+    return { session, players: new Map(), photos: new Map(), vault: newVault() }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
 
+  // Varje anslutning får bara det som är nytt, så att bilderna inte skickas om vid varje tryck.
+  const sentPhotos = new WeakMap<Client, Map<number, number>>()
+  let photoVersion = 0
+  function sendPhotos(room: Room, client: Client) {
+    const visible = new Map([...room.photos].filter(([member]) => isPlayer(room.session, member))
+      .map(([member, photo]) => [room.session.profiles![member].seat, photo]))
+    const sent = sentPhotos.get(client) ?? new Map<number, number>()
+    const changes: Record<number, string | null> = {}
+    for (const seat of sent.keys()) if (!visible.has(seat)) changes[seat] = null
+    for (const [seat, photo] of visible) if (sent.get(seat) !== photo.version) changes[seat] = photo.data
+    if (!Object.keys(changes).length) return
+    client.emit('photos', changes)
+    sentPhotos.set(client, new Map([...visible].map(([seat, photo]) => [seat, photo.version])))
+  }
+
   function publish(room: Room, only?: Client) {
+    // Spelet är slut: bilderna raderas ur minnet direkt (beslut 2026-12-24).
+    if (finished(room.session.game)) room.photos.clear()
     const tv = only ? undefined : room.tv
     const receivers = [...room.players].filter(([, client]) => !only || client === only)
     tv?.emit('roster', roster(room.session, room.players))
@@ -79,6 +104,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const client of [tv, ...receivers.map(([, client]) => client)]) {
       client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
       client?.emit('state', state)
+      if (client) sendPhotos(room, client)
     }
     const game = room.session.game ?? newGame()
     const timestamp = now()
@@ -231,6 +257,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       return true
     }
 
+    // Spelarens egen bild visas för alla (beslut 2026-12-24). `null` tar bort den.
+    socket.on('photo', value => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
+      if (!room.session.profiles?.[memberKey] || finished(room.session.game)) return
+      if (value === null) {
+        if (!room.photos.delete(memberKey)) return
+      } else {
+        if (!isPhoto(value) || room.photos.get(memberKey)?.data === value) return
+        room.photos.set(memberKey, { data: value, version: ++photoVersion })
+      }
+      publish(room)
+    }))
+
     // Development accepts a fictional face selector only, never uploaded images.
     socket.on('portrait', face => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
@@ -247,7 +286,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
 
-    // Eget namn och figur ändras bara i lobbyn. Spelarens bild kommer aldrig till servern.
+    // Eget namn och figur ändras bara i lobbyn.
     function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
       acknowledge?: (ok: boolean) => void) {
       return enqueue(async () => {
@@ -323,6 +362,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       await db.save({ ...session, game: undefined, villagers: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
       rooms.delete(session._id)
       current.vault.clear()
+      current.photos.clear()
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
