@@ -27,4 +27,4 @@ Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomte
 Inga. [Orden](RITA_GISSA_ORD.md) är godkända av ägaren (2026-12-23).
 
 ## Storlek och ordet (beslut 2026-12-23)
-En teckning får högst 500 punkter per streck och 10 000 per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [beslutet](../DECISIONS.md).
+En teckning får högst 500 punkter per streck och 10 000 per tur. Ritaren ser ordet hela turen. När ritaren avbryter visas ordet för alla. Se [beslutet](../../DECISIONS.md).
