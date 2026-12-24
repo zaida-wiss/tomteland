@@ -78,7 +78,10 @@ export interface GameView {
   cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
-  preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
+  preparation?: {
+    /** Vad det kommande minispelet går ut på. */
+    about: string
+    missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {

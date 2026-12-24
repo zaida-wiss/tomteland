@@ -137,8 +137,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
   const letters = !!game.letters && !game.letters.finished
-  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
-  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || !!game.drawing
+  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
+  const drawing = !!game.drawing && !game.drawing.match?.result
+  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
@@ -177,10 +178,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       ) : (
         <>
-          {game.preparation && !game.drawing && <Preparation game={game} choose={action => {
+          {game.preparation && !drawing && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.wait && !game.drawing && <Wait wait={game.wait} />}
+          {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
             : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
@@ -213,8 +214,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && !game.drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -238,7 +239,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </>
       )}
       {/* Under paus går spelboken alltid att öppna, också mitt i ett minispel (#316). */}
-      {me && (game.paused || (!playing && !game.wyr && !game.drawing)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} />}
+      {me && (game.paused || (!playing && !game.wyr && !drawing)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} />}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">

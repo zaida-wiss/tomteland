@@ -47,7 +47,7 @@ function isStroke(value: unknown): value is { points: [number, number][], color:
   return Array.isArray(points) && typeof color === 'string' && typeof width === 'number'
 }
 
-export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
+export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false, minigames = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
   const http = createHttpServer((request, response) => {
     if (request.url?.split('?')[0] === '/revision.txt') {
@@ -160,7 +160,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = room.session
     const playing = online(room)
     const child = children(room, playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, auction: devTools ? AUCTION_ITEMS : [] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true

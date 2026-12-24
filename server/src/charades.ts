@@ -7,6 +7,8 @@ import type { Kind } from './auction.js'
 export type RoundContext = {
   now: number
   online: string[]
+  /** Sant när de byggda minispelen ska spelas på sina platser. Annars julcharader överallt. */
+  wired?: boolean
   /** Slumpar ett tal från 0 till size - 1. Tester styr utfallet med den. */
   draw?: (size: number) => number
   /** Fördelarna som får säljas på nästa auktion (#491). Tom eller saknad: ingen auktion. */
