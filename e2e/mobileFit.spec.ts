@@ -1,7 +1,18 @@
-import { test, expect } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
+import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
+
+// Svep med musen, som pekarhändelser: dx < 0 drar åt vänster.
+async function swipe(phone: Page, target: Locator, dx: number) {
+  const box = (await target.boundingBox())!
+  const y = box.y + box.height / 2
+  const x = box.x + box.width / 2
+  await phone.mouse.move(x, y)
+  await phone.mouse.down()
+  await phone.mouse.move(x + dx, y, { steps: 8 })
+  await phone.mouse.up()
+}
 
 for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }]) {
   test('Anslutning och nisse ryms på mobilen ' + viewport.width, async ({ browser, page: tv }) => {
@@ -14,7 +25,8 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
     await phone.goto(url!)
     await expectMobileFit(phone)
-    await skipJoinSteps(phone)
+    await finishJoinSteps(phone)
+    await expectMobileFit(phone)
     await phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name').click()
     const field = phone.getByLabel('Ditt nissenamn')
     await field.fill('Mjölkmustaschmannen')
@@ -41,7 +53,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   const viewport = { width: 320, height: 568 }
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -84,7 +96,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -122,6 +134,17 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       await phone.evaluate(() => {
         window.speechSynthesis.speak = utterance => { document.body.dataset.spoken = utterance.text }
       })
+      // Svep (#566): ett svep byter bild men väljer inget. Det går tillbaka med ett svep åt andra hållet.
+      await phone.getByRole('button', { name: 'Plats', exact: true }).click()
+      const swipeChoice = phone.getByRole('group', { name: 'Välj plats' })
+      const firstPlace = await swipeChoice.locator('output').innerText()
+      const spar = swipeChoice.locator('.bildval-spar')
+      await swipe(phone, spar, -150)
+      await expect(swipeChoice.locator('output')).not.toHaveText(firstPlace)
+      await swipe(phone, spar, 150)
+      await expect(swipeChoice.locator('output')).toHaveText(firstPlace)
+      await swipeChoice.getByRole('button', { name: 'Tillbaka' }).click()
+      await expect(phone.getByRole('button', { name: 'Plats', exact: true })).toBeVisible()
       const places = new Set<string>()
       for (let i = 0; i < 10; i++) {
         await phone.getByRole('button', { name: /^Plats(:|$)/ }).click()
@@ -168,8 +191,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   const phones = []
   for (const name of ['Vintermustaschmannen', 'Pepparkaksmästaren', 'Midvintermörkret', 'Mjölkmustaschmannen']) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
-    await skipJoinSteps(phone)
+    await joinGame(phone, url!)
     await typeNisseName(phone, name)
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)

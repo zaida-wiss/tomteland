@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { violations } from './helpers.js'
 import { jump } from './hopp.js'
+import { joinGame } from './intro.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -16,7 +17,7 @@ test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar all
   const phones = []
   for (const count of [1, 2, 3]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -43,4 +44,11 @@ test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar all
   await stop(second).click()
   await expect(tv.getByRole('list', { name: 'Tider' }).locator('li').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(2)
   for (const screen of [tv, first, second]) expect(await violations(screen)).toEqual([])
+
+  // Den tredje mobilen går offline: tiden fortsätter på TV:n, och den stoppas där.
+  await phones[2].context().close()
+  await expectNothingCut(tv, 'TV en kvar')
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: /^Stoppa tiden för / }).click()
+  await expect(tv.getByRole('list', { name: 'Tider' }).locator('li').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(3)
 })

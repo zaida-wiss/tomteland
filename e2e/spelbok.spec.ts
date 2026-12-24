@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
 test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till servern', async ({ browser, page: tv }) => {
@@ -11,7 +12,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -44,7 +45,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -109,7 +110,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

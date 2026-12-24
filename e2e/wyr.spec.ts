@@ -1,5 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { joinGame } from './intro.js'
 
 const rules = ['button-name', 'image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr', 'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'color-contrast']
 async function violations(page: Page) {
@@ -91,7 +92,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

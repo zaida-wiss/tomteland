@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
+import type { Game } from './engine.js'
 import type { Session } from './store.js'
 
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
@@ -34,15 +35,31 @@ export function assignProfiles(session: Session) {
   return profiles
 }
 
+/** I lobbyn räknas man först när man har valt vuxen eller barn (#544). När spelet har startat är alla medlemmar med. */
+export function isPlayer(session: Session, member: string) {
+  return !!session.profiles?.[member]?.level || (!!session.game && session.game.phase !== 'lobby')
+}
+
+/** Vid start: den som inte har valt är inte med. Platserna numreras om från 1, som i spelet. */
+export function onlyPlayers(session: Session): Session {
+  const chosen = Object.keys(session.members).filter(member => session.profiles?.[member]?.level)
+  return {
+    ...session,
+    members: Object.fromEntries(chosen.map(member => [member, session.members[member]])),
+    profiles: Object.fromEntries(chosen.map((member, index) => [member, { ...session.profiles![member], seat: index + 1 }]))
+  }
+}
+
 export function roster(session: Session, online: ReadonlyMap<string, unknown>, only?: string): ElfProfile[] {
   const game = session.game
   return Object.entries(session.profiles ?? {})
-    .filter(([member]) => !only || only === member)
+    .filter(([member]) => only ? only === member : isPlayer(session, member))
     .map(([member, profile]) => ({
       id: profile.id,
       seat: profile.seat,
       name: profile.name,
       ...(profile.playerName && { playerName: profile.playerName }),
+      ...(profile.level && { level: profile.level }),
       ...(profile.face && { face: profile.face }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
       status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
@@ -62,6 +79,16 @@ export function withoutPlayerNames(profiles: Session['profiles']): Session['prof
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
     const { playerName, ...rest } = profile
     void playerName
+    return [member, rest]
+  }))
+}
+
+/** Valet vuxen eller barn sparas inte efter att spelet är slut. Löste ingen mysteriet fortsätter spelet, och då behövs det. */
+export function withoutLevels(profiles: Session['profiles'], game: Game): Session['profiles'] {
+  if (!profiles || (!game.winner && !game.solved?.length)) return profiles
+  return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
+    const { level, ...rest } = profile
+    void level
     return [member, rest]
   }))
 }

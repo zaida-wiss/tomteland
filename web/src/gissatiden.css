@@ -14,3 +14,7 @@ main:not(.tv):has(.gissatiden) {
   & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border-radius: 50%; font-size: 2.6rem }
   & .gissatiden-stopp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
+
+/* Sorteringskampen (#518): listan står i platsordning, inte efter tid, så den numreras inte. Stoppsymbolen är reserven för en död mobil. */
+.sorteringskampen .gissatiden-ordning li::before { content: none }
+.sorteringskampen .symbol-button { margin-left: .6rem; vertical-align: middle }

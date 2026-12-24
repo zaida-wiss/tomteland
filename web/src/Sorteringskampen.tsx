@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Countdown } from './GissaTiden'
+import { SymbolButton } from './Icon'
 import './gissatiden.css'
 
 type Sorting = NonNullable<GameView['sorting']>
@@ -25,7 +26,7 @@ function useClock(base: number, live: boolean) {
 }
 
 // TV:n: instruktionerna och nedräkningen, sedan klockan och vem som har stoppat, med tid.
-export function SorteringskampenTv({ sorting, names }: { sorting: Sorting, names?: string[] }) {
+export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void }) {
   const clock = useClock(sorting.clock ?? 0, sorting.stage === 'running')
   const showTimes = sorting.stage === 'running' || sorting.stage === 'done'
   return (
@@ -51,6 +52,10 @@ export function SorteringskampenTv({ sorting, names }: { sorting: Sorting, names
                 {time.stopped ? <><span aria-hidden="true">✓</span> {name} {clockText(time.ms ?? 0)}</>
                   : time.missed ? <>{name}: Inte klar</>
                     : <>{name}: pågår</>}
+                {/* Reserven när mobilen inte går att använda. Diskret, och bekräftas så att inget barn stoppar av misstag. */}
+                {stop && sorting.stage === 'running' && !time.stopped && !time.missed && (
+                  <SymbolButton name="stop" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
+                )}
               </li>
             )
           })}

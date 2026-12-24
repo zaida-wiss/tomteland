@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 test('två mobiler spelar från introduktion till minispel 2, pausar och startar igen', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -8,7 +9,7 @@ test('två mobiler spelar från introduktion till minispel 2, pausar och startar
   await expect(link).toBeVisible()
   const url = new URL((await link.getAttribute('href'))!, tv.url()).href
   const phones = await Promise.all([0, 1].map(() => browser.newPage({ viewport: { width: 375, height: 800 } })))
-  await Promise.all(phones.map(phone => phone.goto(url)))
+  await Promise.all(phones.map(phone => joinGame(phone, url)))
   await expect(tv.getByTestId('players')).toHaveText('2')
 
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

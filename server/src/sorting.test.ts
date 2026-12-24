@@ -100,3 +100,12 @@ it('går inte att pausa eller lämna platsen medan klockan går, men TV:n kan ho
     { type: 'next', player: 'a' }] as const) expect(play(game, command, at(50000)), JSON.stringify(command)).toBeUndefined()
   expect(view(run(game, { type: 'host', action: 'skip' }, 50000), undefined, 50000).sorting?.stage).toBe('done')
 })
+
+it('TV:n kan stoppa tiden för just en spelare vars mobil inte går att använda', () => {
+  const game = run(running(), { type: 'host', action: 'stop', seat: 2 }, 100000, ['a', 'c'])
+  expect(view(game, undefined, 100000).sorting?.times).toEqual([{ seat: 1 }, { seat: 2, stopped: true, ms: 29000 }, { seat: 3 }])
+  expect(view(game, 'b', 100000).sorting?.me).toEqual({ stopped: true, ms: 29000 })
+  // Bara en gång, bara för någon som finns, och aldrig innan klockan går.
+  for (const seat of [2, 4, undefined]) expect(play(game, { type: 'host', action: 'stop', seat }, at(101000))).toBeUndefined()
+  expect(play(begin(), { type: 'host', action: 'stop', seat: 1 }, at(START - 1))).toBeUndefined()
+})

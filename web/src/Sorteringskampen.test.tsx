@@ -68,3 +68,12 @@ it('den som inte är med tittar på TV:n', () => {
   expect(html).toContain('Titta på TV:n')
   expect(html).not.toContain('<button')
 })
+
+it('TV:n har en liten stoppsymbol bara för den vars tid går', () => {
+  const html = renderToStaticMarkup(<SorteringskampenTv names={names} stop={() => {}}
+    sorting={{ stage: 'running', clock: 5000, times: [{ seat: 1 }, { seat: 2, stopped: true, ms: 4000 }, { seat: 3 }] }} />)
+  expect(html.match(/<button/g)).toHaveLength(2)
+  expect(html).toContain('aria-label="Stoppa tiden för Kanel"')
+  expect(html).toContain('aria-label="Stoppa tiden för Gran"')
+  expect(tv({ stage: 'done', clock: 5000, times: [{ seat: 1, missed: true }] })).not.toContain('<button')
+})
