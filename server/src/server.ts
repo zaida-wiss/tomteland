@@ -10,6 +10,7 @@ import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game 
 import { betActive, betCloses } from './bet.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
+import { lettersActive } from './letters.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 import { lastMidnight } from './midnight.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
@@ -186,7 +187,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
+      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -367,8 +368,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'drawready' || order?.type === 'stroke'
-            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting))) return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'lettersmove' || order?.type === 'lettersskip'
+            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
           return reject()
         }
       })
@@ -430,6 +431,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))
     socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
       ? { type: 'stroke', player: memberKey, stroke } : undefined))
+    socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
+      && Number.isInteger(from) && Number.isInteger(to) && typeof seen === 'string'
+      ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'lettersskip', player: memberKey } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'begin', 'missed'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
@@ -511,6 +517,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
           // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (game && lettersActive(game)) {
+          // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
+          const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
+          if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)

@@ -17,6 +17,8 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-charad-val':
       'Tiden är slut. Den som visade väljer nu vem som gissade rätt, genom att trycka på nissens bild. ' +
       'Tycker ni att valet är fel kan ni protestera, och sedan röstar ni. Demokrati i nissebyn. Så rörande.',
+    'berattare-bokstavsgroten':
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
     'berattare-larm':
       'Hör ni det? Någon slår larm. Läs vad som har hänt på skärmen, och håll huvudet kallt. Eller varmt. Det beror på nissen.',
     'berattare-pausat':
@@ -39,6 +41,9 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   // Tyst medan fotona tas och visas (#529).
   if (game.reaction && (!game.reaction.finished || game.wait)) return
   if (game.bet && (!game.bet.finished || game.wait)) return
+  if (game.letters && !game.letters.finished) return 'berattare-bokstavsgroten'
+  // Tyst medan resultatet visas.
+  if (game.letters && game.wait) return
   const round = game.minigame
   if (round && !round.finished) {
     return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'

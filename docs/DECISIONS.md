@@ -20,6 +20,8 @@ Nisseauktionen #341 samlar köp av samtal och uppdrag. #217, #219 och #220 behå
 
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
+## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
+Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).

@@ -100,6 +100,16 @@ export interface GameView {
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
   }
+  /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
+  letters?: {
+    /** Millisekunder kvar. */
+    remaining: number
+    finished: boolean
+    /** Efter slutet i placeringsordning, med plats och tomtepengar. */
+    scores: { seat: number, solved: number, place?: number, amount?: number }[]
+    /** Bara för deltagaren själv: det aktuella ordets blandade bokstäver och de egna lösta orden. */
+    me?: { tiles: string[], solved: string[] }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
@@ -213,37 +223,30 @@ export interface ClientEvents {
   wyrnext: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
+  /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
+  /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
+  lettersMove: (from: number, to: number, seen: string) => void
+  lettersSkip: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
-<<<<<<< HEAD
   /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
   reactionPhoto: (photo: string, acknowledge: (ok: boolean) => void) => void
   /** Reaktionsfoto: bara TV:n i samma spel får något annat än en tom lista. */
   reactionPhotos: (acknowledge: (photos: { seat: number, photo: string }[]) => void) => void
-=======
   /** Säker på det?: den som är på tur startar klockan. */
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */
   missed: () => void
->>>>>>> origin/feature/534-batch
   done: () => void
   next: () => void
   pause: () => void
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-<<<<<<< HEAD
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop', target?: number | FinalStep) => void
-=======
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'swap', target?: number | FinalStep) => void
->>>>>>> origin/feature/534-batch
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | FinalStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-<<<<<<< HEAD
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'reaction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
-=======
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'bet' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
->>>>>>> origin/feature/534-batch
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }
