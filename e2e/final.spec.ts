@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro, skipWait, violations } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
+import { joinGame } from './intro.js'
 
 async function fill(phone: Page) {
   await phone.getByLabel('Skyldig', { exact: true }).selectOption('1')
@@ -24,7 +25,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   const phones = []
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

@@ -18,6 +18,7 @@ export async function fyll(tv: Page, namn: (string | undefined)[]) {
       socket.once('rejected', () => reject(new Error('nekad')))
       socket.emit('join', room)
     })
+    socket.emit('level', 'adult')
     if (name) socket.emit('playerName', name)
     spelare.push(socket)
   }

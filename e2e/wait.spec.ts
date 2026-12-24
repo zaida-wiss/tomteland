@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { expectMobileFit } from './mobileFit.js'
+import { joinGame } from './intro.js'
 
 // #322: TV och mobil visar fönstret före minispelet. Testet väntar inte på tiden utan TV:n hoppar över.
 test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboken går att använda', async ({ browser, page: tv }) => {
@@ -9,7 +10,7 @@ test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboke
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

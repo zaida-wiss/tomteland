@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { jump } from './hopp.js'
+import { joinGame } from './intro.js'
 
 // #582: glasrutan täcker aldrig text, bilder eller knappar i spelet, inte ens med många spelare, och går att läsa.
 test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({ browser, page: tv }) => {
@@ -11,7 +12,7 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   const phones = []
   for (let count = 1; count <= 8; count++) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }

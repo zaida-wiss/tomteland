@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Namn och Vuxen/Barn krävs före lobbyn (ägaren, skriftligt, ärende #544)
+Man kommer inte till lobbyn förrän namnet är skrivet och Vuxen eller Barn är valt. Klar är grå tills allt är ifyllt. Trycker man på den grå knappen får det som saknas en röd kant. Är rummet fullt nekas nya spelare direkt när de skannar QR-koden. Tolkning: bilden går fortfarande att hoppa över, det som saknas visas också med en kort text, och den som inte är klar när TV:n startar spelet är inte med. Ersätter att namnsteget gick att hoppa över. Se [nissar](specs/NISSAR_SPEC.md).
+
 ## 2026-12-24 – Flera PR:er får vara öppna samtidigt (ägaren, skriftligt)
 Spärren på en öppen PR per målgren tas bort, eftersom den blev en flaskhals. Tolkning: bara PR:er som beror på varandra går i ordning, märkta med `Blockeras av #N`. Underlag: av 347 kontrollerade sammanslagningar 2026-12-19 till 2026-12-24 krockade 19, varav 12 i den här filen och 4 i kod eller tester. Ersätter ”PR-kö per målgren” från 2026-12-23 och ”en i taget i kö” i #430. Att senaste `stage` dras in före PR gäller fortfarande. Se [leveransreglerna](../AGENTS.md#leverera).
 
