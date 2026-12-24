@@ -8,7 +8,8 @@ import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } f
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
-import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
+import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
+import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -42,6 +43,8 @@ export type Game = {
   bet?: Bet
   /** Bokstavsgröten (#547). Orden lämnar aldrig servern medan spelet pågår. */
   letters?: Letters
+  /** Rita-gissa i lag (#505), från fyra spelare. */
+  drawingMatch?: Match
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -95,6 +98,8 @@ export type Command =
   | { type: 'lettersskip', player: string }
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
   | { type: 'drop' }
+  /** `nr` är ordet som trycket gäller. */
+  | { type: 'drawright' | 'drawskip', player: string, nr: number }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -154,17 +159,28 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
   return syncFinalClock(syncWait(game, syncLetters(syncCharade(updated, context), context), context), context)
 }
 
-// Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Paus fryser klockan.
-function drawing(game: Game, command: Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' }>, context?: RoundContext): Game | undefined {
+// Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Rätt och Hoppa över ger ett nytt ord.
+type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'drawright' | 'drawskip' }>
+function drawing(game: Game, command: DrawingCommand, context?: RoundContext): Game | undefined {
   if (!context || game.paused || game.wyr) return
   if (command.type === 'drawstart') {
-    if (game.drawing && game.drawing.stage !== 'finished') return
+    if (game.drawing && game.drawing.stage !== 'finished' || game.drawingMatch && !game.drawingMatch.result) return
+    const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
+    if (players.length >= TEAM_PLAYERS) {
+      const state = startMatch(players, game.drawingWords ?? [], context.online)
+      return state && { ...game, drawing: state.turn, drawingMatch: state.match, drawingWords: state.used }
+    }
     const turn = startTurn(command.player, game.drawingWords ?? [])
-    return turn && { ...game, drawing: turn, drawingWords: [...game.drawingWords ?? [], turn.word] }
+    return turn && { ...game, drawing: turn, drawingMatch: undefined, drawingWords: [...game.drawingWords ?? [], turn.word] }
   }
   if (!game.drawing) return
   // Klockan går före kommandot, så att ett streck efter att tiden tagit slut avvisas.
   const current = tickTurn(game.drawing, context.now)
+  if (command.type === 'drawright' || command.type === 'drawskip') {
+    const used = game.drawingWords ?? []
+    const next = (command.type === 'drawright' ? rightTurn : skipTurn)(current, command.player, command.nr, used, context.now)
+    return next && { ...game, drawing: next, drawingWords: next.word === current.word ? used : [...used, next.word] }
+  }
   const turn = command.type === 'stroke'
     ? strokeTurn(current, command.player, command.stroke, context.now)
     : readyTurn(current, command.player, context.now)
@@ -175,7 +191,27 @@ function drawing(game: Game, command: Extract<Command, { type: 'drawstart' | 'dr
 function syncDrawing(game: Game, context?: RoundContext): Game {
   if (!game.drawing || !context) return game
   const turn = game.paused ? pauseTurn(game.drawing, context.now) : tickTurn(resumeTurn(game.drawing, context.now), context.now)
-  return turn === game.drawing ? game : { ...game, drawing: turn }
+  return syncMatch(turn === game.drawing ? game : { ...game, drawing: turn }, context)
+}
+
+// Lagspelet (#505): efter en avslutad tur väntar spelet en stund, sedan står nästa lag på tur eller så delas potten ut.
+function syncMatch(game: Game, context: RoundContext): Game {
+  const { drawing: turn, drawingMatch: match, drawingWords: used = [] } = game
+  if (!turn || !match || match.result || game.paused) return game
+  if (turn.stage === 'waiting' && game.left.includes(turn.drawer)) {
+    const state = replaceDrawer(match, used, game.left, context.online)
+    // Ingen kvar att ge turen till: den avslutas, så att matchen kan avgöras.
+    return state ? { ...game, drawing: state.turn, drawingMatch: state.match, drawingWords: state.used }
+      : { ...game, drawing: { ...turn, stage: 'finished', deadline: context.now + BETWEEN_TIME } }
+  }
+  if (turn.stage !== 'finished') return game
+  if (turn.deadline === undefined) return { ...game, drawing: { ...turn, deadline: context.now + BETWEEN_TIME } }
+  if (turn.deadline > context.now) return game
+  const state = advanceMatch(match, turn, used, game.left, context.online)
+  const coins = { ...game.coins }
+  for (const [player, amount] of Object.entries(state.payout)) coins[player] = (coins[player] ?? 0) + amount
+  const next = state.match.result ? { ...turn, deadline: undefined } : state.turn
+  return { ...game, coins, drawing: next, drawingMatch: state.match, drawingWords: state.used }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -297,7 +333,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (betActive(game)) return betTap(game, player, command.type, context)
     return command.type === 'stop' ? stopTiming(game, player, context) ?? stopSorting(game, player, context) : undefined
   }
-  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke') return drawing(game, command, context)
+  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip') return drawing(game, command, context)
   if (command.type === 'lettersmove' || command.type === 'lettersskip') {
     if (!context || game.paused || !game.letters) return
     // Ett drag mot en gammal ordning skulle flytta en annan bokstav än den man tog i.
@@ -381,7 +417,9 @@ function removePlayer(game: Game, player: string): Game {
   delete coins[player]
   const advantages = game.advantages && { ...game.advantages }
   delete advantages?.[player]
-  return settle({ ...game, coins, ...advantages && { advantages }, ...game.drawing && { drawing: leaveTurn(game.drawing, player) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  // I lagspelet tar en annan i laget över en tur som inte har börjat (syncMatch).
+  const takenOver = game.drawingMatch && game.drawing?.stage === 'waiting'
+  return settle({ ...game, coins, ...advantages && { advantages }, ...game.drawing && !takenOver && { drawing: leaveTurn(game.drawing, player) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -539,7 +577,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now) },
     ...game.letters && { letters: lettersView(game, game.letters, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
-    ...game.drawing && { drawing: drawingView(game.drawing, player, now) },
+    ...game.drawing && { drawing: { ...drawingView(game.drawing, player, now),
+      ...game.drawingMatch && { match: matchView(game.drawingMatch, game.drawing, game.players, game.left, player) } } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },

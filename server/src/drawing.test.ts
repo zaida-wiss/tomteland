@@ -153,7 +153,7 @@ describe('paus och avbrott', () => {
 })
 
 describe('Rita-gissa: strecket tar bara med det som behövs', () => {
-  const turn = { drawer: 'a', word: 'Haj', stage: 'drawing' as const, deadline: 100000, strokes: [] }
+  const turn = { drawer: 'a', word: 'Haj', stage: 'drawing' as const, deadline: 100000, strokes: [], nr: 1, solved: [], spent: 0 }
   const line = { points: [[0.1, 0.1]] as [number, number][], color: 'svart', width: 7 }
 
   it('sparar bara punkter, färg och tjocklek', () => {

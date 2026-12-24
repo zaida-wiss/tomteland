@@ -40,7 +40,7 @@
 
 .drawing-word {
   margin: 0;
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 4.5vh, 2rem);
   font-weight: 700;
 }
 
@@ -51,11 +51,49 @@
   border-radius: 999px;
 }
 
+.drawing-score {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Rätt svar visas kort medan nästa teckning börjar. Ingen rörelse, det bara försvinner. */
+.drawing-right {
+  animation: drawing-right-gone 0s 5s forwards;
+}
+
+@keyframes drawing-right-gone {
+  to { visibility: hidden; }
+}
+
+.drawing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.8rem;
+}
+
+.drawing-skip {
+  margin-left: 0.4rem;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
 .drawing-tools {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
+}
+
+/* Pennans knappar radbryts tillsammans med Hoppa över, som står sist. */
+.drawing-pen {
+  display: contents;
 }
 
 .drawing-color,
@@ -82,4 +120,37 @@
   background: #161616;
   border-radius: 999px;
   min-height: 2px;
+}
+
+/* Lagen (#505): form och nummer skiljer dem åt, och det lag som har turen får en ram. */
+.drawing-team {
+  margin: 0;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.drawing-teams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.3rem;
+}
+
+.drawing-teams li {
+  max-width: 28rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+
+.drawing-teams li[data-current] {
+  border-color: currentColor;
+}
+
+.drawing-teams span {
+  display: block;
 }

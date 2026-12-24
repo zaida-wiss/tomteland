@@ -158,10 +158,12 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.drawing && (tv
-        ? <DrawingTv drawing={game.drawing} />
+        ? <DrawingTv drawing={game.drawing} names={game.names} />
         : <DrawingMobile paused={game.paused} drawing={game.drawing}
             ready={() => { if (socket.connected) socket.emit('drawready') }}
-            send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }} />)}
+            send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
+            right={nr => { if (socket.connected) socket.emit('drawright', nr) }}
+            skip={nr => { if (socket.connected) socket.emit('drawskip', nr) }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>

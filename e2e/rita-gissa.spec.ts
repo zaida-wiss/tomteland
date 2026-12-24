@@ -40,6 +40,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Tio sekunder att läsa, sedan går klockan och det går att rita.
   const board = drawer.locator('.drawing-board[data-interactive]')
   await expect(board).toBeVisible({ timeout: 20000 })
+  // Ordet slumpas, så layouten provas med det längsta: det får inte trycka ner pennan.
+  await drawer.getByTestId('drawing-word').evaluate(el => { el.textContent = 'Adventsljusstake' })
   // Pennans knappar är tryckytor på minst 48×48 px (beslut 2026-12-24), och inget kapas medan man ritar.
   const tools = drawer.getByRole('group', { name: 'Penna' }).getByRole('button')
   await expect(tools).toHaveCount(8)
@@ -54,6 +56,10 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   }
   expect(await violations(drawer)).toEqual([])
   await expectNothingCut(drawer, 'mobil ritar')
+  for (const name of ['Rätt', 'Hoppa över ordet']) {
+    const size = (await drawer.getByRole('button', { name, exact: true }).boundingBox())!
+    expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
+  }
   // Färgen är aldrig ensam signal: valet syns på bocken (även på svart) och på en ljus ring mot den mörka plattan.
   for (const color of ['svart', 'gult', 'rött', 'vitt', 'blått', 'svart']) {
     const button = drawer.getByRole('button', { name: color, exact: true })
@@ -89,6 +95,30 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   expect(Math.min(...drawn.map(([, y]) => y!))).toBeGreaterThan(0.15)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')
+  // #504: överhoppet ger ett nytt ord utan poäng, och finns bara en gång per tur.
+  const shown = drawer.getByTestId('drawing-word')
+  await drawer.getByRole('button', { name: 'Hoppa över ordet' }).click()
+  await expect(shown).not.toHaveText(word)
+  await expect(lines).toHaveCount(0)
+  await expect(drawer.getByRole('button', { name: 'Hoppa över ordet' })).toHaveCount(0)
+  await expect(tv.getByText('Laget har klarat 0 ord')).toBeVisible()
+  await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
+
+  // Rätt: svaret visas på TV:n, pappret töms och nästa ord kommer direkt.
+  const second = (await shown.innerText()).trim()
+  // Ett tryck inom en sekund efter ordbytet räknas som en studs från förra ordet.
+  await drawer.waitForTimeout(1100)
+  await drawer.getByRole('button', { name: 'Rätt', exact: true }).dblclick()
+  await expect(shown).not.toHaveText(second)
+  await expect(tv.getByText('Laget har klarat 1 ord')).toBeVisible()
+  await expect(tv.locator('.drawing-right')).toHaveText(`Rätt svar: ${second}`)
+  await expect(tv.locator('.drawing-right')).toBeHidden({ timeout: 10000 })
+  await expect(guesser.getByRole('button', { name: 'Rätt', exact: true })).toHaveCount(0)
+
+  // Teckningen ligger kvar för måtten nedan.
+  await board.click()
+  await expect(lines).toHaveCount(1)
+
   // Hela teckningen syns på TV:n, både i 1080p och 720p.
   for (const size of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }]) {
     await tv.setViewportSize(size)

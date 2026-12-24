@@ -120,6 +120,26 @@ export interface GameView {
     /** Finns bara hos ritaren. */
     drawer?: boolean
     strokes: { points: [number, number][], color: string, width: number }[]
+    /** Numret på ordet i turen, från 1, och hur många ord laget har klarat (#504). */
+    nr: number
+    solved: number
+    /** Senaste rätta svaret, som TV:n visar kort. */
+    answer?: string
+    /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
+    match?: {
+      teams: number[][]
+      /** Laget och spelaren som har turen. */
+      team: number, drawer: number
+      /** Rätta ord per lag. */
+      scores: number[]
+      /** Mottagarens eget lag. */
+      mine?: number
+      /** Vinnande lag och tomtepengar till var och en i dem. */
+      result?: { winners: number[], share: number }
+    }
+    /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
+    skipped?: boolean
+    spent?: number
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
@@ -229,6 +249,9 @@ export interface ClientEvents {
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   lettersMove: (from: number, to: number, seen: string) => void
   lettersSkip: () => void
+  /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
+  drawright: (nr: number) => void
+  drawskip: (nr: number) => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
