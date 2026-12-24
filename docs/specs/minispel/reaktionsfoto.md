@@ -1,5 +1,5 @@
 # Reaktionsfoto (arbetsnamn)
-Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#455](https://github.com/zaida-wiss/tomteland/issues/455), inte byggt. Bygget: [#528](https://github.com/zaida-wiss/tomteland/issues/528).
+Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#455](https://github.com/zaida-wiss/tomteland/issues/455). En fras med foton och visning är byggd ([#529](https://github.com/zaida-wiss/tomteland/issues/529)); röstning, tre fraser, collage och uppläsning saknas. Bygget: [#528](https://github.com/zaida-wiss/tomteland/issues/528).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
@@ -21,6 +21,12 @@ Inga om reglerna.
 - Den som inte vill vara med på bild, eller vars kamera inte fungerar, visas inte alls i den frasen (2026-12-23). Tolkning: personen finns då inte i röstlistan men får rösta på de andra. Ingen text på TV:n pekar ut vem som saknas.
 - Pyntet är färdigt i spelet, som en bakgrundsbild eller liknande. Spelarna pyntar inte själva (2026-12-23). Utseendet är godkänt av ägaren: mörkröd sammet med granris, pärlband och guldglitter i kanterna. Varje foto sitter i en guldram med ett klistermärke i ett hörn (tomteluva, pepparkaka, polkagris, snöflinga eller stjärna), aldrig över ansiktet. Ramarna slumpas så att två foton intill varandra ser olika ut.
 - Bilderna tonas snyggt in och ut med mjuka, härliga övergångar (2026-12-23). Tolkning: den som har valt minskad rörelse på sin enhet får enkla toningar utan rullning.
+
+## Så fungerar en fras i bygget (#529)
+- Tio sekunders nedräkning, sedan 40 sekunder. TV:n visar sedan varje foto i 2 sekunder och raderar dem. Röstningen (#530) ska flytta raderingen till efter rösterna.
+- Valet skickas av sig självt två sekunder innan tiden går ut, så att det hinner fram.
+- Frasen går inte att pausa. TV:n kan hoppa över den, börja om eller avsluta, och då raderas fotona direkt.
+- Spelet startas bara med utvecklingsknappen. Det läggs i spelordningen (#476) när hela minispelet är klart.
 
 ## Grillhistorik
 Inga.

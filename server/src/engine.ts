@@ -8,6 +8,7 @@ import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
+import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
 
@@ -33,6 +34,8 @@ export type Game = {
   drawingWords?: string[]
   /** Sorteringskampen (#518). Tiderna lämnar aldrig servern före start. */
   sorting?: Sorting
+  /** Reaktionsfoto (#529). Fotona finns aldrig här, bara vilka som har skickat ett. */
+  reaction?: Reaction
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -87,7 +90,7 @@ export type Command =
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
-const timed = (game: Game) => timingActive(game) || sortingActive(game)
+const timed = (game: Game) => timingActive(game) || sortingActive(game) || reactionActive(game)
 
 export function newGame(): Game {
   return { phase: 'lobby', players: [], left: [], done: [], paused: false, starters: [] }
@@ -113,7 +116,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = payTiming(game, syncDrawing(syncSorting(syncTiming(judge(applied), context?.now)), context))
+  const updated = payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(applied), context?.now))), context))
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -170,6 +173,7 @@ function syncWait(previous: Game, game: Game, context: RoundContext): Game {
   const ended = (previous.minigame && !previous.minigame.finished && game.minigame?.finished)
     || (timingActive(previous) && game.timing?.finished)
     || (sortingActive(previous) && game.sorting?.finished)
+    || (reactionActive(previous) && game.reaction?.finished)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
   if (game.paused && wait.frozen === undefined) {
@@ -233,6 +237,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
     if (sortingActive(game)) return timeoutSorting(game, context)
+    if (reactionActive(game)) return timeoutReaction(game, context)
     if (!game.wait) return timeout(game, context)
     return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
@@ -335,7 +340,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined }
   if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -381,6 +386,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (game.wait) return endWait(game)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
     if (sortingActive(game)) return { ...game, sorting: { ...game.sorting!, finished: true } }
+    if (reactionActive(game)) return { ...game, reaction: { ...game.reaction!, finished: true } }
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -396,7 +402,7 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.sorting ?? game.minigame)?.finished)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.reaction ?? game.timing ?? game.sorting ?? game.minigame)?.finished)
 }
 
 function finalOpen(game: Game) {
@@ -496,9 +502,10 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.sorting && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.sorting && !game.reaction && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
     ...game.sorting && { sorting: sortingView(game, game.sorting, player, now) },
+    ...game.reaction && { reaction: reactionView(game.reaction, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.drawing && { drawing: drawingView(game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },

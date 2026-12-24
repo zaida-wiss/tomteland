@@ -4,6 +4,7 @@ import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
+import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -128,8 +129,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
     )
   }
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
+  const reaction = !!game.reaction && game.reaction.stage !== 'done'
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
-  const playing = timing || (game.minigame && !game.minigame.finished) || !!game.drawing
+  const playing = timing || reaction || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
@@ -175,6 +177,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             ? <SorteringskampenTv sorting={game.sorting} names={game.names}
                 stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }} />
             : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+          {game.reaction && (tv || reaction) && (tv
+            ? <ReaktionTv reaction={game.reaction} names={game.names}
+                fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
+            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
+                send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
@@ -205,7 +212,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {me && (
         <div className="game-tools">
           {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
-          {!game.paused && !game.wyr && !timing && (
+          {!game.paused && !game.wyr && !timing && !reaction && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {

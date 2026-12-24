@@ -10,6 +10,8 @@ const places: [Place, string][] = [
   ['charades-start', 'Julcharader: start'], ['charades-play', 'Julcharader: pågår'], ['charades-result', 'Julcharader: resultat'],
   ['timing', 'Gissa tiden'],
   ['drawing', 'Rita-gissa'],
+  ['sorting', 'Sorteringskampen'],
+  ['reaction', 'Reaktionsfoto'],
   ['guess', 'Gissningen'],
   ...Array.from({ length: 9 }, (_, i): [Place, string] => [`round-${i + 2}` as Place, `Runda ${i + 2}`]),
   ['final', 'Finalen']

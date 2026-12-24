@@ -78,6 +78,15 @@ export interface GameView {
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
     me?: { stopped: boolean, ms?: number, missed?: true }
   }
+  /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
+  reaction?: {
+    stage: 'countdown' | 'photos' | 'showing' | 'done'
+    phrase: string
+    /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
+    remaining?: number
+    /** Bara för deltagare. */
+    me?: { sent: boolean }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
@@ -193,6 +202,10 @@ export interface ClientEvents {
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
+  /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
+  reactionPhoto: (photo: string, acknowledge: (ok: boolean) => void) => void
+  /** Reaktionsfoto: bara TV:n i samma spel får något annat än en tom lista. */
+  reactionPhotos: (acknowledge: (photos: { seat: number, photo: string }[]) => void) => void
   done: () => void
   next: () => void
   pause: () => void
@@ -204,5 +217,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'reaction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }
