@@ -48,7 +48,8 @@ test('lobbyns texter står på frostat glas och går att läsa', async ({ browse
   await expect(phone.locator('.own .elf-info strong').first()).toBeVisible()
   expect(await svagText(phone)).toEqual([])
   // Genomskinligt frostat glas, samma som i resten av spelet, och inte bredare än texten behöver.
-  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.portal h3', '.portal figcaption']) {
+  // Välkomsten står på en träbräda (ägarens förlaga 2026-12-24), inte på glas. Kontrasten mäts ovan.
+  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.portal figcaption']) {
     const plate = await tv.locator(text).first().evaluate(node => ({
       alpha: Number(getComputedStyle(node).backgroundColor.match(/[\d.]+/g)![3] ?? 1),
       blur: getComputedStyle(node).backdropFilter, spare: node.clientWidth,
