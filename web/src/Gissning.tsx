@@ -20,13 +20,13 @@ export function Gissning({ guess, names, profiles, send }: Props) {
   if (!guess.canGuess) {
     return (
       <div className="gissning">
-        <button className="gissning-knapp" disabled>🔎 Inga försök kvar</button>
+        <SymbolButton glyph="🔎" label="Inga försök kvar" className="gissning-knapp" disabled />
       </div>
     )
   }
   return (
     <div className="gissning">
-      <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
+      <SymbolButton glyph="🔎" label="Gissa vem som gjorde det" className="gissning-knapp" expanded={open} onClick={() => { setOpen(!open); setConfirming(false) }} />
       {open && !confirming && (
         <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
           <button className="gissning-huvud nasta" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>

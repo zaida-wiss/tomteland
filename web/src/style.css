@@ -394,14 +394,14 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   text-align: center;
   color: #fff7db;
   background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter);
-  border: 1px solid var(--glas-kant);
+  border: 0;
   border-radius: .6rem;
 
   & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   /* Rubriken och ordet ”Spelnummer” finns för skärmläsare; numret och länken syns. */
   & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   & p { margin: 0; font-size: 1rem; line-height: 1.1 }
-  & svg { width: 6.5rem; height: auto; border-radius: .3rem }
+  & svg { width: 3.25rem; height: auto; border-radius: .3rem }
   & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 1.3rem; letter-spacing: 0; line-height: 1.1 }
   & a { color: #ffe294; padding: 0; font-size: 1rem; line-height: 1.1 }
 }

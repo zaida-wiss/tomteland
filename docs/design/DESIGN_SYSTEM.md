@@ -112,7 +112,7 @@ Skärmen är så tom som möjligt, så att det som ska få fokus får uppmärksa
 - I TV:ns väntrum före spelstart finns Avsluta kvar, med bekräftelse, så att rummet går att stänga (#376). Bekräftelsen lyder: ”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Den gäller även Avsluta under spelet (#391).
 - Uppläsning av text startas med en liten diskret ljudsymbol som man trycker på. Inget annat reglage för uppläsningen. I alla minispel är det samma nissröst med telefonljud som i Julcharader (beslut 2026-12-23). Undantag: [samtal i spelet](../specs/MOBIL_SPEC.md), där rösten hörs direkt när man svarar.
 - Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst.
-- Det som rör hela spelet ligger uppe till höger i marginalen, utom detektivboken, som ligger uppe till vänster (beslut 2026-12-23, #609).
+- Det som rör hela spelet ligger uppe till höger i marginalen, utom detektivboken (Spelbok), som ligger uppe till vänster (beslut 2026-12-23, #609). Båda är symboler utan text, i samma stil, fasta under hela spelet (beslut 2026-12-24, #441).
 - Det som bara rör det som händer just nu ligger som små symboler i marginalen.
 - Barn klickar gärna på allt som syns. Inget som lämnar spelet eller på annat sätt gör något oavsett avsikt får hända av ett enda klick.
 

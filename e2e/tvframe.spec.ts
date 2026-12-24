@@ -80,9 +80,9 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
   expect(skylt.y + skylt.height).toBeLessThanOrEqual(badge.y)
   const forsta = (await tv.locator('.player-bar li').first().boundingBox())!
   expect(skylt.x + skylt.width).toBeLessThanOrEqual(forsta.x)
-  // QR-koden går att avkoda i 1280×720: den är stor nog och har kvar sin ljusa marginal.
+  // QR-koden är halverad i miniatyren (beslut 2026-12-24, #441). Den ska vara synlig och ha kvar sin ljusa marginal.
   const qr = (await mini.locator('svg').boundingBox())!
-  expect(qr.height).toBeGreaterThanOrEqual(100)
+  expect(qr.height).toBeGreaterThanOrEqual(50)
   await expect(tv.getByTestId('number')).toBeVisible()
   await expect(tv.getByRole('link', { name: 'Gå med' })).toBeVisible()
   for (const phone of phones) await phone.close()

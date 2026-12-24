@@ -66,6 +66,7 @@
 - Protestera mot uppdrag som ingen har sett – [#501](https://github.com/zaida-wiss/tomteland/issues/501)
 - Rita-gissa, minispelet med delarna #503–#510 – [#502](https://github.com/zaida-wiss/tomteland/issues/502)
 - Julcharader i lag, med delarna #554–#557 och #561 – [#553](https://github.com/zaida-wiss/tomteland/issues/553)
+- Julcharader: visa det rätta svaret, inte bara vem som gissade rätt (grilla först) – [#667](https://github.com/zaida-wiss/tomteland/issues/667)
 - Gissa tiden, minispelet med delarna #514–#516 – [#513](https://github.com/zaida-wiss/tomteland/issues/513)
 - Sorteringskampen, minispelet med delarna #518–#522 – [#517](https://github.com/zaida-wiss/tomteland/issues/517)
 - Ballongtävlingen, minispelet – [#524](https://github.com/zaida-wiss/tomteland/issues/524)

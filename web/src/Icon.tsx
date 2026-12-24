@@ -22,9 +22,9 @@ const icons = {
 export const Icon = ({ name }: { name: keyof typeof icons }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
 
 // Sekundär åtgärd i ett moment: en symbol med tillgängligt namn, ingen synlig text (#289).
-export function SymbolButton({ name, glyph, label, className, onClick }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void }) {
+export function SymbolButton({ name, glyph, label, className, onClick, expanded, disabled }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void, expanded?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} onClick={onClick}>
+    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} aria-expanded={expanded} disabled={disabled} onClick={onClick}>
       {name ? <Icon name={name} /> : <span aria-hidden="true">{glyph}</span>}
     </button>
   )

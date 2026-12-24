@@ -676,6 +676,18 @@ Den gamla sexlistan från 2026-07 i server/src/story-blocks.ts och web/src/Bildv
 ## 2026-12-24 – #341 till backlog; #362 kvar i blockers (godkänt av ägaren, ärende #614)
 Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. Hacker-fördelen (#362) ligger kvar i blockers tills ett beslut finns.
 
+## 2026-12-24 – QR-koden i TV:ns miniatyrskylt halveras, utan ram (godkänt av ägaren, ärende #441)
+QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
+Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
+
+## 2026-12-24 – Julcharader: det rätta svaret visas direkt efter gissningen, i gul text (godkänt av ägaren, ärende #667)
+Alla ser vad det rätta svaret var, inte bara vem som gissade rätt. Gul text, enligt uppmärksamhet i andra hand i [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Står i [julcharader](specs/minispel/julcharader.md).
+
+## 2026-12-24 – Spelbok uppe till vänster, Gissa uppe till höger; symboler utan text (godkänt av ägaren, ärende #441)
+Spelbok (detektivboken) och Gissa är fasta symboler högst upp på mobilen under hela spelet, utan text, i samma stil. Spelbok ligger uppe till vänster och Gissa uppe till höger. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

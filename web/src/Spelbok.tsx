@@ -1,3 +1,4 @@
+import { SymbolButton } from './Icon'
 import { useState } from 'react'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
@@ -33,7 +34,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, grad); setNiva(bedomning.las(names.length)) }
   return (
     <div className="spelbok">
-      <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
+      <SymbolButton glyph="📖" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={() => setOpen(!open)} />
       {open && (
         <>
           <div role="tablist" className="spelbok-flikar">
