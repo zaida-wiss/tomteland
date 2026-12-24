@@ -95,3 +95,4 @@
 - Spelordning: slumpade minispelplatser med fasta moment och placeholder – [#476](https://github.com/zaida-wiss/tomteland/issues/476)
 - Gissningar öppnas efter sjätte minispelet, grå ikon blir gul – [#477](https://github.com/zaida-wiss/tomteland/issues/477)
 - Mobil: välj spelare i ett rutnät som skrollar, upp till 30 – [#474](https://github.com/zaida-wiss/tomteland/issues/474)
+- Inget slumpat ansikte när spelaren har en egen bild – [#709](https://github.com/zaida-wiss/tomteland/issues/709)

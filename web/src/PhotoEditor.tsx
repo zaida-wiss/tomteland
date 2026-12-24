@@ -6,8 +6,8 @@ import { gesture, start, wheel, zoomed, type Point, type Transform } from './pho
 const width = 240
 
 // Kameran är enda vägen till en egen bild -> flytta, zooma och vrid direkt på nissens ansikte.
-export function PhotoEditor({ id, face, save, cancel, first }: {
-  id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void, first?: boolean
+export function PhotoEditor({ id, face, photo, save, cancel, first }: {
+  id: string, face?: 'smile', photo?: string, save: (photo: string) => void, cancel: () => void, first?: boolean
 }) {
   const frame = photoFrame(holeFor(id))
   // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
@@ -179,7 +179,8 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
           setTransform(now => gesture(now, before, after, k))
         }}
         onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift}>
-        <ElfPortrait id={id} face={face} photo={preview} />
+        {/* Tills en ny bild är tagen syns den nuvarande, aldrig exempelansiktet (#709). */}
+        <ElfPortrait id={id} face={face} photo={preview ?? photo} />
       </div>
       {source && !camera && (
         <>
