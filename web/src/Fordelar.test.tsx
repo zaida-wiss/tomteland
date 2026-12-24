@@ -1,21 +1,46 @@
 import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { GameView } from '@tomteland/shared'
-import { Fordelar, usable } from './Fordelar'
+import type { Advantage, GameView } from '@tomteland/shared'
+import { Fordelar, FordelVal, usable } from './Fordelar'
 
-const peek = { id: 'f1', kind: 'peek' as const, price: 40 }
+const advantage = (kind: Advantage['kind']) => ({ id: 'f1', kind, price: 40 })
+const choices = [{ seat: 2, name: 'Glimma' }, { seat: 3, name: 'Pontus' }]
 const view = (extra: Partial<GameView>) => ({ phase: 'round-2', paused: false, players: 3, done: 0, starters: 0, needed: 2, ...extra }) as GameView
+const detail = (kind: Advantage['kind'], props: { usable?: boolean, target?: number } = {}) => renderToStaticMarkup(
+  <FordelVal advantage={advantage(kind)} choices={choices} usable={props.usable ?? true} target={props.target}
+    pick={() => {}} back={() => {}} use={() => {}} />)
+const useButton = (html: string) => html.match(/<button[^>]*class="fordelar-anvand"[^>]*>/)![0]
 
-// #632: Använd-knappen finns på varje köpt fördel, med symbol och text. Den är avstängd när fördelen inte får användas.
-it('en köpt fördel har en Använd-knapp med symbol och text', () => {
-  const html = renderToStaticMarkup(<Fordelar advantages={[peek]} usable use={() => {}} />)
-  expect(html).toMatch(/<button[^>]*>(?:(?!<\/button>).)*<svg[^>]*class="icon"(?:(?!<\/button>).)*Använd<\/button>/)
-  expect(html).not.toContain('disabled')
+// #632: i lådan trycker man först på fördelen. Ingenting används av det.
+it('varje fördel i lådan är en knapp med symbol och namn', () => {
+  const html = renderToStaticMarkup(<Fordelar advantages={[advantage('peek')]} use={() => {}} />)
+  expect(html).toMatch(/<li><button[^>]*><svg[^>]*class="icon"(?:(?!<\/button>).)*<span>Tjuvkika<\/span><\/button><\/li>/)
+  expect(html).not.toContain('Använd')
+})
+
+it('den valda fördelen visar vad den gör och en Använd-knapp med symbol och text', () => {
+  const html = detail('pass')
+  expect(html).toContain('Skicka uppgiften vidare när du blir utpekad.')
+  expect(html).toMatch(/<button[^>]*class="fordelar-anvand"[^>]*><svg[^>]*class="icon"(?:(?!<\/button>).)*Använd<\/button>/)
+  expect(useButton(html)).not.toContain('disabled')
 })
 
 it('Använd är avstängd när fördelen inte får användas nu', () => {
-  const html = renderToStaticMarkup(<Fordelar advantages={[peek]} use={() => {}} />)
-  expect(html).toMatch(/<button[^>]*disabled=""[^>]*>(?:(?!<\/button>).)*Använd<\/button>/)
+  expect(useButton(detail('pass', { usable: false }))).toContain('disabled')
+})
+
+// Beslut 2026-12-24: man väljer spelare före Använd, utom vid Peka ut där valet kommer efter.
+it.each(['reveal', 'peek', 'hacker'] as const)('%s: man väljer en spelare före Använd', kind => {
+  expect(detail(kind)).toContain('Glimma')
+  expect(useButton(detail(kind))).toContain('disabled')
+  expect(useButton(detail(kind, { target: 2 }))).not.toContain('disabled')
+  // Den valda har lämnat spelet.
+  expect(useButton(detail(kind, { target: 4 }))).toContain('disabled')
+})
+
+it.each(['pass', 'point'] as const)('%s: inget val av spelare', kind => {
+  expect(detail(kind)).not.toContain('Glimma')
+  expect(useButton(detail(kind))).not.toContain('disabled')
 })
 
 // #632: fördelar används bara i förberedelsen före ett minispel, och aldrig när spelet är pausat.

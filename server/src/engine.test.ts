@@ -157,20 +157,20 @@ describe('använd en fördel', () => {
   const preparing = () => ({ ...started(), phase: 'round-2' as const, ready: [], advantages: { a: own } })
 
   it('används en gång och försvinner ur spelarens fördelar, medan de andra ligger kvar', () => {
-    const game = play(beforeMinigame(), { type: 'use', player: 'a', advantage: 'f1' }, context())!
+    const game = play(beforeMinigame(), { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())!
     expect(view(game, 'a').advantages).toEqual([own[1]])
-    expect(play(game, { type: 'use', player: 'a', advantage: 'f1' }, context())).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
   it('används också under förberedelsen när alla ska trycka redo', () => {
-    const game = play(preparing(), { type: 'use', player: 'a', advantage: 'f2' }, context())!
+    const game = play(preparing(), { type: 'use', player: 'a', advantage: 'f2', target: 3 }, context())!
     expect(game.advantages?.a).toEqual([own[0]])
   })
 
   it('avvisar en fördel som spelaren inte äger, och en spelare som inte är med', () => {
-    expect(play(beforeMinigame(), { type: 'use', player: 'a', advantage: 'finns-inte' }, context())).toBeUndefined()
-    expect(play(beforeMinigame(), { type: 'use', player: 'b', advantage: 'f1' }, context())).toBeUndefined()
-    expect(play(beforeMinigame(), { type: 'use', player: 'x', advantage: 'f1' }, context())).toBeUndefined()
+    expect(play(beforeMinigame(), { type: 'use', player: 'a', advantage: 'finns-inte', target: 2 }, context())).toBeUndefined()
+    expect(play(beforeMinigame(), { type: 'use', player: 'b', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play(beforeMinigame(), { type: 'use', player: 'x', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
   it('avvisar användning medan ett minispel pågår', () => {
@@ -178,13 +178,38 @@ describe('använd en fördel', () => {
     game = play(game, { type: 'ready', phase: 'round-2', player: 'b' }, context())!
     game = play(game, { type: 'ready', phase: 'round-2', player: 'c' }, context())!
     expect(game.minigame?.finished).toBe(false)
-    expect(play(game, { type: 'use', player: 'a', advantage: 'f1' }, context())).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
   it('avvisar användning efter minispelet, på introt och i pausat läge', () => {
     const afterMinigame = { ...beforeMinigame(), wait: { after: true, deadline: 300000 } }
-    expect(play(afterMinigame, { type: 'use', player: 'a', advantage: 'f1' }, context())).toBeUndefined()
-    expect(play({ ...started(), advantages: { a: own } }, { type: 'use', player: 'a', advantage: 'f1' }, context())).toBeUndefined()
-    expect(play({ ...beforeMinigame(), paused: true }, { type: 'use', player: 'a', advantage: 'f1' }, context())).toBeUndefined()
+    expect(play(afterMinigame, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play({ ...started(), advantages: { a: own } }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play({ ...beforeMinigame(), paused: true }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  })
+
+  // Kräver fördelen en spelare väljs hen före Använd (beslut 2026-12-24). Platser räknas från 1.
+  it.each(['reveal', 'peek', 'hacker'] as const)('%s kräver en annan spelare som är kvar i spelet', kind => {
+    const game = { ...beforeMinigame(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
+    const use = (target?: number, left: string[] = []) => play({ ...game, left }, { type: 'use', player: 'a', advantage: 'f', target }, context())
+    expect(use()).toBeUndefined()
+    expect(use(1)).toBeUndefined()
+    expect(use(4)).toBeUndefined()
+    expect(use(2, ['b'])).toBeUndefined()
+    expect(use(2)?.advantages?.a).toEqual([])
+  })
+
+  // Vid Peka ut väljer man efter Använd (#493), och Friköp gäller en själv.
+  it.each(['pass', 'point'] as const)('%s används utan att någon spelare är vald', kind => {
+    const game = { ...beforeMinigame(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f', target: 2 }, context())).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context())?.advantages?.a).toEqual([])
+  })
+
+  it('bara ägaren får veta vilka platser som går att välja: de andra som är kvar', () => {
+    const game = { ...beforeMinigame(), left: ['b'] }
+    expect(view(game, 'a').targets).toEqual([3])
+    expect(view(game, 'c').targets).toBeUndefined()
+    expect(view(game).targets).toBeUndefined()
   })
 })

@@ -36,6 +36,8 @@ export interface Advantage {
 export interface GameView {
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
+  /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
+  targets?: number[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
@@ -162,7 +164,8 @@ export interface ClientEvents {
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
-  use: (advantage: string) => void
+  /** `target` är platsen för den valda spelaren, när fördelen kräver det. */
+  use: (advantage: string, target?: number) => void
   done: () => void
   next: () => void
   pause: () => void

@@ -456,7 +456,15 @@ function App() {
         )}
       </section>
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
-        use={id => { if (socket.connected) socket.emit('use', id) }} />}
+        choices={(game.targets ?? []).map(seat => {
+          const elf = withPhoto(peers).find(p => p.seat === seat)
+          return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+        })}
+        use={(id, target) => {
+          if (!socket.connected) return
+          if (target === undefined) socket.emit('use', id)
+          else socket.emit('use', id, target)
+        }} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (
       // Efter start blir skylten en miniatyr uppe till vänster (#564).
