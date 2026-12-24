@@ -58,6 +58,13 @@ export interface GameView {
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
+    /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
+    reveal?: {
+      step: 0 | 1 | 2
+      /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
+      next?: number
+      results: { seat: number, time: number, late?: true, winner?: true, place: number, amount: number }[]
+    }
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }

@@ -66,6 +66,6 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   const done = seen(tv, timing => timing.stage === 'done')
   now += 270000
   expect((await late).timing?.me).toEqual({ stopped: true, late: true })
-  expect((await done).timing).toEqual({ stage: 'done', stopped: [1, 2] })
+  expect((await done).timing).toEqual({ stage: 'done', stopped: [1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 90000, place: 1, amount: 100, winner: true }, { seat: 2, time: 360000, place: 2, amount: 0, late: true }] } })
   expect(rejected).toBe(false)
 })
