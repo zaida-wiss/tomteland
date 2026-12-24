@@ -155,7 +155,7 @@ Tryckytor på mobil är minst 48×48 CSS-pixlar, enligt målet i [designsystemet
 Varje misstänkt nisse kan fällas ut med en knapp, som ett dragspel, och visa det som framkommit om nissen hittills. Det som framkommit för alla visas för alla. Det som bara framkommit för en spelare visas bara för den spelaren. Man får fälla ut även nissar som inte längre är misstänkta. Utfällningen visas inte på TV:n.
 
 ## 2026-12-24 – Ljudklippen med nissrösten godkänns (godkänt av ägaren, ärende #168)
-Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR.
+Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR. Gjort: ägaren har lyssnat och godkänt dem 2026-12-24 ("klippen låter bra") och bett om merge.
 
 ## 2026-12-24 – Ljudknapp på varje rad i listan, och ett tryck väljer och stänger (godkänt av ägaren, ärende #684)
 Varje rad i listan över misstänkta, platser, föremål och motiv har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Ett tryck på en rad väljer den och stänger listan. Det finns en pil tillbaka utan att byta.
@@ -873,6 +873,9 @@ QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras 
 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
 Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
+
+## 2026-12-24 – Resultat och poäng syns innan man går vidare (ägaren, ärende #760 och #495)
+Efter varje runda i ett minispel och efter varje minispel framgår resultat och poäng tydligt, på TV och mobil, innan man går vidare till nästa plats. Där står också vem som har använt fördelar och vem som har köpt nissesamtal. Bara vem och vilken sorts sak blir offentligt, aldrig mål, samtalets mottagare eller innehåll, ledtrådar eller något saldo som inte redan visas. Ersätter att TV:n bara visar hur många samtal som köpts, och att bara TV:n visar sammanställningen. Gratis anonyma tips räknas inte som ett använt samtal (tolkning). Står i [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
 
 ## Historik
 

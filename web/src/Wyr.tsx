@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { blandaOrdning } from './wyrOrder'
+import { WyrReadAloud, type Reading } from './WyrReadAloudButton'
 import './wyr.css'
 
 type Wyr = NonNullable<GameView['wyr']>
@@ -93,6 +94,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
   const board = useRef<HTMLDivElement>(null)
   const drag = useRef<{ id: number, x: number, y: number, moved: boolean } | null>(null)
   const [active, setActive] = useState<Piece>('mine')
+  const [reading, setReading] = useState<Reading>(null)
   // Ny komponent per fråga. Samma blandning gäller för båda nissarna.
   const [order] = useState(() => blandaOrdning(wyr.options.length))
   if (!wyr.me || !mySeat) return <p role="status">Titta på TV:n.</p>
@@ -148,7 +150,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
   return (
     <div className="wyr wyr-mobile" data-stage={wyr.stage}>
       <small className="wyr-sr">Fråga {wyr.question} av {wyr.total}</small>
-      <h2 className="wyr-question">{wyr.text}</h2>
+      <h2 className="wyr-question" data-reading={reading === 'fråga' || undefined}>{wyr.text}</h2>
       {reveal ? (
         <>
           <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
@@ -162,10 +164,11 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
           </>
       ) : (
         <>
+          {wyr.questionId && <WyrReadAloud questionId={wyr.questionId} order={order} onReading={setReading} />}
           <div ref={board} className="wyr-board">
             <div role="group" aria-label={pick === undefined ? 'Din plats' : `Din plats · Din gissning om ${buddyName}`} className="wyr-choices">
               {order.map(option => (
-                <button key={option} data-option={option} aria-pressed={(active === 'mine' ? pick : guess) === option}
+                <button key={option} data-option={option} data-reading={reading === option || undefined} aria-pressed={(active === 'mine' ? pick : guess) === option}
                   onClick={() => place(active, option)}>
                   <span className="wyr-answer">
                     <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>

@@ -5,6 +5,7 @@ import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
+import { Minispelvy, Resultat, usePoangvy } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
@@ -130,6 +131,8 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 
 function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
+  // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
+  const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
   const [vy, setVy] = useState<'spelbok' | 'gissning'>()
   const vaxla = (ny: 'spelbok' | 'gissning') => setVy(vy === ny ? undefined : ny)
   // Den röda kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
@@ -169,6 +172,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       )}
       {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
+      <Minispelvy tv={tv} hidden={poang && !game.paused}>
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
@@ -181,6 +185,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
             right={nr => { if (socket.connected) socket.emit('drawright', nr) }}
             skip={nr => { if (socket.connected) socket.emit('drawskip', nr) }} />)}
+      </Minispelvy>
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -204,6 +209,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
           {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
+          <Minispelvy tv={tv} hidden={poang}>
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
@@ -231,6 +237,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
+          </Minispelvy>
+          {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
           {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">

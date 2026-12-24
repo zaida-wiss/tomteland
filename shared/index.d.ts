@@ -57,6 +57,14 @@ export interface Mission {
 export type Framkommet = { text: string, private?: true }
 
 export interface GameView {
+  /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
+  result?: {
+    rows: { seat: number, earned: number, total: number }[]
+    /** Vem som har använt vilken fördel på platsen (#495). Aldrig mot vem eller vad den gav för hemlighet. */
+    advantages?: { seat: number, kind: Advantage['kind'] }[]
+    /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
+    calls?: number[]
+  }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
@@ -198,6 +206,8 @@ export interface GameView {
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
     question: number, total: number, text: string, options: string[], stage: 'placing' | 'reveal'
+    /** Frågans id i banken (till exempel 1A). Saknas i äldre spel. Används för uppläsningsklippen. */
+    questionId?: string
     /** Platser som redan har svarat (före avslöjandet) eller är klara för nästa fråga (efter). Aldrig vad någon valde. */
     answered: number[]
     me?: { buddy: number, answered: boolean }
