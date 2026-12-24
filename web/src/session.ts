@@ -19,7 +19,7 @@ export function sessionKey(host: string | null, room?: string) {
   return host ? tvPrefix + host : room ? roomPrefix + roomKey(room) : mobile
 }
 
-// Spelarens egen bild stannar på telefonen, en per rum, och går aldrig till servern.
+// Spelarens egen bild sparas på telefonen, en per rum, och skickas till servern igen vid varje anslutning (#683).
 export function savedPhoto(room: string) {
   try {
     return localStorage.getItem(photoPrefix + roomKey(room)) ?? undefined
