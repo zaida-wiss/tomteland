@@ -40,6 +40,8 @@ export type Turn = {
   spent: number
   /** Ritaren är frånkopplad. Klockan står still tills hen är tillbaka (#733). */
   away?: true
+  /** Strecket som ritas just nu, så att TV:n kan visa det (#732). Ersätts vid varje uppdatering och tas bort när strecket är klart. */
+  live?: Stroke
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
@@ -67,7 +69,7 @@ const pointCount = (strokes: Stroke[]) => strokes.reduce((sum, stroke) => sum + 
 /** Tömmer teckningen och ger ett nytt ord. Är orden slut tar turen slut. */
 function nextWord(turn: Turn, used: string[], now: number, draw?: (limit: number) => number): Turn {
   const word = pickWord(used, draw)
-  const cleared = { ...turn, changed: now, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
+  const cleared = { ...turn, changed: now, nr: turn.nr + 1, strokes: [], live: undefined, spent: turn.spent + pointCount(turn.strokes) }
   return word === undefined ? { ...cleared, stage: 'finished', deadline: undefined } : { ...cleared, word }
 }
 
@@ -102,6 +104,7 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
     ...word !== undefined && { word },
     ...turn.away && { away: true },
+    ...turn.live && { live: turn.live },
     ...player === turn.drawer && turn.stage !== 'waiting' && { clip: drawingClip(turn.word) }
   }
 }
@@ -116,9 +119,8 @@ export const MAX_POINTS_PER_TURN = 10000
 const COLORS = ['rött', 'gult', 'blått', 'svart', 'vitt']
 const MAX_WIDTH = 14
 
-/** Ett streck från ritaren, medan klockan går. Punkterna är tal mellan 0 och 1, så det ser lika ut på mobil och TV. */
-export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
-  if (turn.stage !== 'drawing' || player !== turn.drawer || turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
+// Ett streck får inte ha fler punkter, eller fler i turen, än gränserna tillåter. Returnerar bara de fält som sparas.
+function checkStroke(turn: Turn, stroke: Stroke): Stroke | undefined {
   if (!Array.isArray(stroke.points) || stroke.points.length === 0 || stroke.points.length > MAX_POINTS_PER_STROKE) return
   const drawn = turn.spent + pointCount(turn.strokes)
   if (drawn + stroke.points.length > MAX_POINTS_PER_TURN) return
@@ -126,7 +128,25 @@ export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: numb
   const { points, color, width } = stroke
   if (!COLORS.includes(color) || !(width >= 1 && width <= MAX_WIDTH)) return
   // Bara de tre fälten sparas och skickas vidare, inget annat en ändrad klient lagt till.
-  return { ...turn, strokes: [...turn.strokes, { points, color, width }] }
+  return { points, color, width }
+}
+
+// Ritaren kan rita bara medan klockan går, och inte under paus.
+const accepting = (turn: Turn, player: string, now: number) =>
+  turn.stage === 'drawing' && player === turn.drawer && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now
+
+/** Ett streck från ritaren, medan klockan går. Punkterna är tal mellan 0 och 1, så det ser lika ut på mobil och TV. */
+export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
+  if (!accepting(turn, player, now)) return
+  const checked = checkStroke(turn, stroke)
+  return checked && { ...turn, strokes: [...turn.strokes, checked], live: undefined }
+}
+
+/** Det pågående strecket visas på TV:n medan fingret rör sig (#732). Ersätter det förra pågående strecket. */
+export function liveTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
+  if (!accepting(turn, player, now)) return
+  const checked = checkStroke(turn, stroke)
+  return checked && { ...turn, live: checked }
 }
 
 // Ångra och börja om: bara ritaren, medan klockan går, och bara på sitt eget ord. Punkterna räknas kvar mot turens gräns (#507).
@@ -137,13 +157,13 @@ const drawingNow = (turn: Turn, player: string, nr: number, now: number) =>
 export function undoTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
   const last = turn.strokes[turn.strokes.length - 1]
   if (!last || !drawingNow(turn, player, nr, now)) return
-  return { ...turn, strokes: turn.strokes.slice(0, -1), spent: turn.spent + last.points.length }
+  return { ...turn, strokes: turn.strokes.slice(0, -1), live: undefined, spent: turn.spent + last.points.length }
 }
 
 /** Ritaren börjar om: teckningen töms, men punkterna räknas kvar. */
 export function clearTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
   if (turn.strokes.length === 0 || !drawingNow(turn, player, nr, now)) return
-  return { ...turn, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
+  return { ...turn, strokes: [], live: undefined, spent: turn.spent + pointCount(turn.strokes) }
 }
 
 /** Paus: klockan står still tills spelet fortsätter. */

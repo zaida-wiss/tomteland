@@ -126,3 +126,11 @@ it('TV:n säger att man väntar när ritaren är frånkopplad', () => {
   expect(html).toContain('Väntar på ritaren')
   expect(html).toContain('⏸')
 })
+
+// #732: strecket syns på TV:n innan fingret lyfts.
+it('TV:n visar ett pågående streck innan det är klart', () => {
+  const live = { points: [[0.1, 0.1], [0.5, 0.5]] as [number, number][], color: 'blått', width: 7 }
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, solved: 0, live }} />)
+  expect(html).toContain('<polyline')
+  expect(html).toContain('#1f5bd6')
+})

@@ -211,3 +211,46 @@ describe('Rita-gissa: frånkopplad ritare', () => {
     expect(play(game, { type: 'stroke', player: 'a', stroke }, { now: 30000, online: ['b', 'c'] })).toBeUndefined()
   })
 })
+
+// #732: ett pågående streck syns på TV:n medan fingret rör sig. Det ersätts av det färdiga strecket.
+describe('Rita-gissa: pågående streck', () => {
+  const online3 = ['a', 'b', 'c']
+  const at = { now: 20000, online: online3 }
+  const drawingNow = () => {
+    let game = play(started(), { type: 'drawstart', player: 'a' }, { now: 1000, online: online3 })!
+    game = play(game, { type: 'drawready', player: 'a' }, { now: 1000, online: online3 })!
+    return play(game, { type: 'timeout' }, { now: 11000, online: online3 })!
+  }
+  const partial = { ...stroke, points: [[0.1, 0.1], [0.5, 0.5]] as [number, number][] }
+
+  it('TV:n ser det pågående strecket, och det ersätts när strecket är klart', () => {
+    let game = play(drawingNow(), { type: 'strokelive', player: 'a', stroke: partial }, at)!
+    expect(view(game, undefined, 20000).drawing).toMatchObject({ live: partial, strokes: [] })
+    expect(view(game, 'b', 20000).drawing).toMatchObject({ live: partial })
+    const longer = { ...partial, points: [...partial.points, [0.9, 0.2] as [number, number]] }
+    game = play(game, { type: 'strokelive', player: 'a', stroke: longer }, at)!
+    expect(view(game, undefined, 20000).drawing).toMatchObject({ live: longer })
+    game = play(game, { type: 'stroke', player: 'a', stroke: longer }, at)!
+    expect(view(game, undefined, 20000).drawing).toMatchObject({ strokes: [longer] })
+    expect(view(game, undefined, 20000).drawing).not.toHaveProperty('live')
+  })
+
+  it('pågående streck följer serverns gränser, och bara ritaren kan skicka dem under klockan', () => {
+    const drawing = drawingNow()
+    const many = { ...stroke, points: Array.from({ length: 501 }, () => [0.5, 0.5] as [number, number]) }
+    expect(play(drawing, { type: 'strokelive', player: 'a', stroke: many }, at)).toBeUndefined()
+    expect(play(drawing, { type: 'strokelive', player: 'b', stroke: partial }, at)).toBeUndefined()
+    expect(play(drawing, { type: 'strokelive', player: 'a', stroke: partial }, { now: 131000, online: online3 })).toBeUndefined()
+    expect(play(drawing, { type: 'strokelive', player: 'a', stroke: { ...partial, color: 'grön' } }, at)).toBeUndefined()
+  })
+
+  it('ett pågående streck räknas mot turens gräns', () => {
+    const many = { ...stroke, points: Array.from({ length: 500 }, () => [0.5, 0.5] as [number, number]) }
+    let game = drawingNow()
+    for (let i = 0; i < 19; i++) game = play(game, { type: 'stroke', player: 'a', stroke: many }, at)!
+    // 19 * 500 = 9500 använda. Ett pågående streck på 500 punkter får precis plats, men inte ett streck till efter det.
+    expect(play(game, { type: 'strokelive', player: 'a', stroke: many }, at)).toBeDefined()
+    game = play(game, { type: 'stroke', player: 'a', stroke: many }, at)!
+    expect(play(game, { type: 'strokelive', player: 'a', stroke: partial }, at)).toBeUndefined()
+  })
+})

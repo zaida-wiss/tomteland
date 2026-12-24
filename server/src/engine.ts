@@ -8,7 +8,7 @@ import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } f
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
-import { clearTurn, drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, setAway, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn, undoTurn } from './drawing.js'
+import { clearTurn, drawingView, leaveTurn, liveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, setAway, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn, undoTurn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
@@ -125,7 +125,7 @@ export type Command =
   | { type: 'wyrnext', player: string }
   | { type: 'stop' | 'begin' | 'missed', player: string }
   | { type: 'drawstart' | 'drawready', player: string }
-  | { type: 'stroke', player: string, stroke: Stroke }
+  | { type: 'stroke' | 'strokelive', player: string, stroke: Stroke }
   | { type: 'lettersmove', player: string, from: number, to: number, seen?: string }
   | { type: 'lettersskip', player: string }
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
@@ -204,7 +204,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
 }
 
 // Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Rätt och Hoppa över ger ett nytt ord.
-type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'drawright' | 'drawskip' | 'undo' | 'clear' }>
+type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'strokelive' | 'drawright' | 'drawskip' | 'undo' | 'clear' }>
 function drawing(game: Game, command: DrawingCommand, context?: RoundContext): Game | undefined {
   if (!context || game.paused || game.wyr) return
   if (command.type === 'drawstart') {
@@ -227,6 +227,10 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
   }
   if (command.type === 'undo' || command.type === 'clear') {
     const next = (command.type === 'undo' ? undoTurn : clearTurn)(current, command.player, command.nr, context.now)
+    return next && { ...game, drawing: next }
+  }
+  if (command.type === 'strokelive') {
+    const next = liveTurn(current, command.player, command.stroke, context.now)
     return next && { ...game, drawing: next }
   }
   const turn = command.type === 'stroke'
@@ -429,7 +433,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (betActive(game)) return betTap(game, player, command.type, context)
     return command.type === 'stop' ? stopTiming(game, player, context) ?? stopSorting(game, player, context) : undefined
   }
-  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip' || command.type === 'undo' || command.type === 'clear') return drawing(game, command, context)
+  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip' || command.type === 'undo' || command.type === 'clear' || command.type === 'strokelive') return drawing(game, command, context)
   if (command.type === 'lettersmove' || command.type === 'lettersskip') {
     if (!context || game.paused || !game.letters) return
     // Ett drag mot en gammal ordning skulle flytta en annan bokstav än den man tog i.

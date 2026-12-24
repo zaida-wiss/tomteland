@@ -183,6 +183,8 @@ export interface GameView {
     drawer?: boolean
     /** Ritaren är frånkopplad, och klockan står still (#733). */
     away?: boolean
+    /** Strecket som ritas just nu (#732). */
+    live?: { points: [number, number][], color: string, width: number }
     /** Ljudklippet för ordet (#509). Finns bara hos ritaren, efter Jag är redo. */
     clip?: string
     strokes: { points: [number, number][], color: string, width: number }[]
@@ -327,6 +329,8 @@ export interface ClientEvents {
   wyrnext: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
+  /** Det pågående strecket, så att TV:n kan visa det medan fingret rör sig (#732). */
+  strokelive: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   lettersMove: (from: number, to: number, seen: string) => void

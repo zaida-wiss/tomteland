@@ -98,7 +98,7 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
       <p className="drawing-status" role="status">{match && `${teamName(match.team)} · `}{drawing.away ? <span>⏸ Väntar på ritaren</span> : STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
-      <Board strokes={drawing.strokes} />
+      <Board strokes={drawing.strokes} live={drawing.live} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
       {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.solved} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
       {drawing.stage === 'finished' && drawing.word && <p className="drawing-answer">Ordet var: <strong>{drawing.word}</strong></p>}
@@ -107,8 +107,8 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
 }
 
 // Mobilen: ritaren trycker på Jag är redo, ser ordet och ritar med fingret. Andra ser bara att de ska titta på TV:n.
-export function DrawingMobile({ drawing, ready, send, right, skip, undo, clear, paused }: {
-  drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void,
+export function DrawingMobile({ drawing, ready, send, preview, right, skip, undo, clear, paused }: {
+  drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void, preview?: (stroke: Stroke) => void,
   right: (nr: number) => void, skip: (nr: number) => void, undo: (nr: number) => void, clear: (nr: number) => void, paused?: boolean
 }) {
   const [color, setColor] = useState(DEFAULT_COLOR)
@@ -119,6 +119,8 @@ export function DrawingMobile({ drawing, ready, send, right, skip, undo, clear, 
   // Ett streck hör till ordet det påbörjades på. Byts ordet under tiden hamnar det inte på den nya teckningen.
   const startedOn = useRef(drawing.nr)
   const [live, setLive] = useState<Point[] | null>(null)
+  // Det pågående strecket skickas högst var tionde millisekund, så att TV:n följer med utan att översvämmas (#732).
+  const lastPreview = useRef(0)
   const { match } = drawing
   if (match?.result) {
     const won = match.mine !== undefined && match.result.winners.includes(match.mine)
@@ -160,6 +162,11 @@ export function DrawingMobile({ drawing, ready, send, right, skip, undo, clear, 
     if (current.current.length >= limit) return finish()
     current.current = [...current.current, point(event)]
     setLive(current.current)
+    const now = Date.now()
+    if (preview && now - lastPreview.current >= 100) {
+      lastPreview.current = now
+      preview({ points: current.current, color: COLORS[color].name, width: WIDTHS[width].px })
+    }
   }
 
   return (
