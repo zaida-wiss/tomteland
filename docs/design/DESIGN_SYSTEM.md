@@ -50,7 +50,8 @@ Källor: [WCAG 2.2 – vad är nytt](https://w3.org/WAI/standards-guidelines/wca
 - **Ikoner, ramar och knappkanter:** minst 3:1 mot angränsande färg (1.4.11).
 - **Tryckytor:** minst 24×24 CSS-pixlar (WCAG 2.2, 2.5.8). Målet i spelet är mycket större: minst 48 px på mobil och stora ytor på TV.
 - **Färg ensam:** aldrig. Alltid symbol eller form.
-- **Svep mellan bilder:** där man väljer med en stor bild i taget sveper man åt sidan, på samma sätt överallt: nisse, föremål, plats och motiv i gissningen, och figur och namn för den egna nissen. Kanten av nästa bild sticker fram. Små pilar ‹ › finns för den som hellre trycker (ägaren 2026-12-23, [#565](https://github.com/zaida-wiss/tomteland/issues/565)).
+- **Listor i gissningen:** misstänkt, föremål, plats och motiv visas som en lista som scrollas neråt, med samma design i alla fyra. Ett tryck på en rad väljer den. Rader och bilder är minst 48 px på mobil, och varje rad har en ljudknapp (ägaren 2026-12-24, [#684](https://github.com/zaida-wiss/tomteland/issues/684)). Det finns inget svep åt sidan i gissningen.
+- **Svep mellan bilder:** där man väljer egen nisse sveper man åt sidan, figur och namn var för sig. Kanten av nästa bild sticker fram. Små pilar ‹ › finns för den som hellre trycker (ägaren 2026-12-23, [#565](https://github.com/zaida-wiss/tomteland/issues/565)).
 - **Kameran:** överallt där spelet använder kameran går det att zooma in och ut medan den är igång: nyp, eller tryck på de diskreta symbolerna − och + (ägaren 2026-12-23, [#560](https://github.com/zaida-wiss/tomteland/issues/560)).
 - **Symboler:** alla har tillgängligt namn (`aria-label`). Synlig text är kort.
 - **Rörelse:** respektera `prefers-reduced-motion`. Blinkande eller rörligt får inte vara enda signalen.
@@ -73,7 +74,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 
 | Plats | Del | Innehåll |
 |---|---|---|
-| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). |
+| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). Förstoringsglaset (misstankar) och brevet (gissning) ligger ovanför QR-koden, till vänster, i samma stil som stopp, börja om och lämna spelet (beslut 2026-12-24, se [beslut](../DECISIONS.md)). |
 | Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
@@ -124,7 +125,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
 - **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
 - Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
-- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm). Misstankeskalan kan till exempel stegas med tryck.
+- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm-beslut-2026-12-22-ägaren). Misstankeskalan kan till exempel stegas med tryck.
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)

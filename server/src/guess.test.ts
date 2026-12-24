@@ -67,6 +67,14 @@ describe('tidig gissning', () => {
 })
 
 describe('gissningsvyn', () => {
+  it('skickar alltid läget guessOpen, även när gissningen är stängd, till spelare och åskådare', () => {
+    expect(view(newGame(), 'a').guessOpen).toBe(false)
+    expect(view(reach('round-6'), 'a').guessOpen).toBe(false)
+    expect(view(reach('round-6')).guessOpen).toBe(false)
+    expect(view(reach('round-7'), 'a').guessOpen).toBe(true)
+    expect(view(reach('round-7')).guessOpen).toBe(true)
+  })
+
   it('visas först när gissning är öppen, om spelaren kan gissa och försök kvar, utan kostnad', () => {
     expect(view(reach('round-6'), 'a').guess).toBeUndefined()
     expect(view(reach('round-7'), 'a').guess).toMatchObject({ canGuess: true, attemptsLeft: 1 })

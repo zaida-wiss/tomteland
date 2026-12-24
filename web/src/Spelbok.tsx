@@ -6,7 +6,7 @@ import { misstankar, type Grad, type Kategori } from './misstankar'
 import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
-import { caption, Picture } from './Bildval'
+import { caption, Picture } from './Valslista'
 import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }

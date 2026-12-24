@@ -35,4 +35,4 @@ Inga. Grillningen är klar.
 - 2026-12-23: ägaren, grillsession #462. Synlighet, pris, att slippa och flera samtidiga är besvarade. Inga frågor kvar.
 
 ## Avbrott när valet pågår (beslut 2026-12-23)
-Lämnar eller tappar den som väljer anslutningen medan valet pågår, är fördelen förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [beslutet](DECISIONS.md).
+Lämnar eller tappar den som väljer anslutningen medan valet pågår, är fördelen förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [beslutet](../DECISIONS.md).
