@@ -7,7 +7,7 @@
 }
 
 .drawing-board {
-  width: min(88vw, 40vh);
+  width: min(88vw, 35vh);
   aspect-ratio: 1;
   border: 3px solid #161616;
   border-radius: 12px;
@@ -25,7 +25,7 @@
 }
 
 .drawing-tv .drawing-board {
-  width: min(70vh, 80vw);
+  width: min(56vh, 80vw);
 }
 
 .drawing-status {
@@ -60,8 +60,8 @@
 
 .drawing-color,
 .drawing-width {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 48px;
+  min-height: 48px;
   border: 2px solid #161616;
   border-radius: 50%;
   background: #fff;
@@ -71,7 +71,7 @@
 
 .drawing-color[aria-pressed="true"],
 .drawing-width[aria-pressed="true"] {
-  outline: 3px solid #161616;
+  outline: 3px solid #fff7db;
   outline-offset: 2px;
 }
 

@@ -30,7 +30,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
   skip()
-  // Rita-gissa startas av första spelaren. Utvecklingsvyns knapp för det kommer i #484.
+  // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
   if (place === 'drawing') {
     run({ type: 'drawstart', player: players[0] })
     return game

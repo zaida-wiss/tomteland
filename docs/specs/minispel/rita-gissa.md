@@ -1,7 +1,7 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
+Status: beslutat, delvis byggt: en tur kan spelas från utvecklingsvyn ([#503](https://github.com/zaida-wiss/tomteland/issues/503)). Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
 
 ## Beslutat
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
@@ -21,8 +21,6 @@ Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomte
 - Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. Alla ritar två gånger, och flest poäng vinner. Den som ritar markerar vem som gissade rätt. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23).
 - Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
 - 300 ord slumpas: 200 vardagsord och 100 julord, som barn förstår och som är någorlunda lätta att rita ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel (beslut 2026-12-23).
-- En teckning får högst 500 punkter per streck och 10 000 punkter per tur. Servern avvisar fler (beslut 2026-12-23).
-- Ritaren ser ordet hela turen, från ”Jag är redo” till turen är slut. När ritaren avbryter visas ordet för alla (beslut 2026-12-23).
 - När turen är slut har de andra lagen 10 sekunder på sig att trycka på Protestera, till exempel om den som ritade skrev bokstäver eller tryckte på Rätt för ett fel svar. Då pausas spelet, och de andra lagen kryssar för orden det gäller. Säger mer än hälften av dem ja räknas ordet inte (beslut 2026-12-23, samma regel som för [uppdragen](../MOBIL_SPEC.md)). Tolkning: TV:n visar ”Protest pågår”, men inte vem som protesterade. Vid 2 spelare finns ingen protest, eftersom den som ritar och den som gissar får samma poäng.
 
 ## Öppna frågor

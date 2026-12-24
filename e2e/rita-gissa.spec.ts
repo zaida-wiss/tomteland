@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { violations } from './helpers.js'
+import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -15,7 +16,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   const phones = []
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -39,6 +40,38 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Tio sekunder att läsa, sedan går klockan och det går att rita.
   const board = drawer.locator('.drawing-board[data-interactive]')
   await expect(board).toBeVisible({ timeout: 20000 })
+  // Pennans knappar är tryckytor på minst 48×48 px (beslut 2026-12-24), och inget kapas medan man ritar.
+  const tools = drawer.getByRole('group', { name: 'Penna' }).getByRole('button')
+  await expect(tools).toHaveCount(8)
+  for (const tool of await tools.all()) {
+    const size = (await tool.boundingBox())!
+    expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
+    // Hela knappen går att trycka på: inget ligger över den, till exempel fliken längst ned.
+    expect(await tool.evaluate(button => {
+      const box = button.getBoundingClientRect()
+      return box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 6))
+    })).toBe(true)
+  }
+  expect(await violations(drawer)).toEqual([])
+  await expectNothingCut(drawer, 'mobil ritar')
+  // Färgen är aldrig ensam signal: valet syns på bocken (även på svart) och på en ljus ring mot den mörka plattan.
+  for (const color of ['svart', 'gult', 'rött', 'vitt', 'blått', 'svart']) {
+    const button = drawer.getByRole('button', { name: color, exact: true })
+    await button.click()
+    await expect(button).toHaveText('✓')
+    const contrast = await button.evaluate(el => {
+      const light = (css: string) => {
+        const [r, g, b] = css.match(/\d+/g)!.slice(0, 3).map(n => Number(n) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! + 0.05
+      }
+      const ratio = (a: string, b: string) => Math.max(light(a), light(b)) / Math.min(light(a), light(b))
+      const style = getComputedStyle(el)
+      // Plattan bakom pennan är mörkblå.
+      return { check: ratio(style.color, style.backgroundColor), ring: ratio(style.outlineColor, 'rgb(20, 30, 50)') }
+    })
+    expect(contrast.check, `bocken på ${color}`).toBeGreaterThanOrEqual(3)
+    expect(contrast.ring, `ringen runt ${color}`).toBeGreaterThanOrEqual(3)
+  }
   const box = (await board.boundingBox())!
   await drawer.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2)
   await drawer.mouse.down()
@@ -49,5 +82,11 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expect(lines).toHaveCount(1)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')
+  // Hela teckningen syns på TV:n, både i 1080p och 720p.
+  for (const size of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }]) {
+    await tv.setViewportSize(size)
+    await expect.poll(() => tv.locator('.drawing-tv .drawing-board').evaluate(el => Math.ceil(el.getBoundingClientRect().bottom) - innerHeight),
+      { message: `teckningen i ${size.height}p` }).toBeLessThanOrEqual(0)
+  }
   for (const phone of phones) await phone.close()
 })

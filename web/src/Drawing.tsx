@@ -13,11 +13,11 @@ const MAX_POINTS_PER_TURN = 10000
 
 // Färgerna har namn, så att skärmläsare och den som inte ser färgerna kan välja.
 export const COLORS = [
-  { name: 'rött', css: '#d62828' },
-  { name: 'gult', css: '#f2c200' },
-  { name: 'blått', css: '#1f5bd6' },
-  { name: 'svart', css: '#161616' },
-  { name: 'vitt', css: '#ffffff' }
+  { name: 'rött', css: '#d62828', check: '#ffffff' },
+  { name: 'gult', css: '#f2c200', check: '#161616' },
+  { name: 'blått', css: '#1f5bd6', check: '#ffffff' },
+  { name: 'svart', css: '#161616', check: '#ffffff' },
+  { name: 'vitt', css: '#ffffff', check: '#161616' }
 ]
 // Tre tjocklekar, i pixlar på skärmen. Svart mellantjock penna är förvald.
 export const WIDTHS = [{ name: 'tunn', px: 3 }, { name: 'mellan', px: 7 }, { name: 'tjock', px: 14 }]
@@ -121,7 +121,7 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
       {drawingNow && <div className="drawing-tools" role="group" aria-label="Penna">
         {COLORS.map((item, index) => (
           <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
-            style={{ background: item.css }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
+            style={{ background: item.css, color: item.check }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
         ))}
         {WIDTHS.map((item, index) => (
           <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
