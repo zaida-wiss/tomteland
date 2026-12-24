@@ -44,7 +44,16 @@ export interface Advantage {
   price: number
 }
 
+/** Ett köpt uppdrag. Texten och klippet finns bara när uppdraget har startats, och bara i ägarens vy (#496). */
+export interface Mission {
+  id: string
+  text?: string
+  clip?: string
+}
+
 export interface GameView {
+  /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
+  missions?: Mission[]
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
@@ -273,6 +282,8 @@ export interface ClientEvents {
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */
   missed: () => void
+  /** Uppdrag: starta ett eget köpt uppdrag (#496). */
+  mission: (id: string) => void
   done: () => void
   next: () => void
   pause: () => void

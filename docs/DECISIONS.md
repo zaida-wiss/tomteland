@@ -3,9 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren, ersätter en PR i taget per målgren för stage)
+## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren)
 
-Ägaren: ”ingen flaskhalsregel”. PR-grenar mot `stage` samlas i samlingsgrenar med riktiga merge-commits, så att varje PR räknas som mergad. Krockarna löses en gång, kontrollerna körs en gång och samlingen mergas när CI är grön. Grenskydd och repoinställningar ändras inte.
+Ägaren: ”ingen flaskhalsregel”. PR-grenar mot `stage` samlas i samlingsgrenar med riktiga merge-commits, så att varje PR räknas som mergad. Krockarna löses en gång, kontrollerna körs en gång och samlingen mergas när CI är grön. Grenskydd och repoinställningar ändras inte. Kompletterar beslutet samma dag att spärren på en öppen PR per målgren tas bort.
 
 ## 2026-12-24 – PR:er mot stage mergas när CI är grönt, utan skärmbilder (ägaren)
 

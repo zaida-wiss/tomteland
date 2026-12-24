@@ -13,7 +13,9 @@ import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
+import type { Advantage, FinalStep, GameView, Mission, Phase } from '@tomteland/shared'
+import { randomInt } from 'node:crypto'
+import { MISSIONS } from './missions.js'
 
 export type { Phase, RoundContext }
 
@@ -57,6 +59,10 @@ export type Game = {
   coins?: Record<string, number>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
+  /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
+  missions?: Record<string, { id: string, task?: number }[]>
+  /** Radnummer i uppdragslistan som redan har kommit i det här spelet. */
+  missionsUsed?: number[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
   /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
@@ -102,6 +108,7 @@ export type Command =
   | { type: 'drop' }
   /** `nr` är ordet som trycket gäller. */
   | { type: 'drawright' | 'drawskip', player: string, nr: number }
+  | { type: 'mission', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -214,6 +221,27 @@ function syncMatch(game: Game, context: RoundContext): Game {
   for (const [player, amount] of Object.entries(state.payout)) coins[player] = (coins[player] ?? 0) + amount
   const next = state.match.result ? { ...turn, deadline: undefined } : state.turn
   return { ...game, coins, drawing: next, drawingMatch: state.match, drawingWords: state.used }
+}
+
+// Startar ett köpt uppdrag: en slumpad rad från listan, utan att samma rad kommer igen i samma spel.
+function startMission(game: Game, player: string, id: string, context: RoundContext): Game | undefined {
+  const owned = game.missions?.[player] ?? []
+  const mission = owned.find(m => m.id === id)
+  if (!mission || mission.task !== undefined || game.left.includes(player)) return
+  const used = game.missionsUsed ?? []
+  const free = MISSIONS.map((_, index) => index).filter(index => !used.includes(index))
+  const pool = free.length ? free : MISSIONS.map((_, index) => index)
+  const task = pool[(context.draw ?? randomInt)(pool.length)]
+  const started = owned.map(m => m.id === id ? { ...m, task } : m)
+  return { ...game, missions: { ...game.missions, [player]: started }, missionsUsed: free.length ? [...used, task] : [task] }
+}
+
+function withoutStarted(missions: NonNullable<Game['missions']>): NonNullable<Game['missions']> {
+  return Object.fromEntries(Object.entries(missions).map(([player, owned]) => [player, owned.filter(m => m.task === undefined)]))
+}
+
+function missionView({ id, task }: { id: string, task?: number }): Mission {
+  return task === undefined ? { id } : { id, text: MISSIONS[task], clip: 'uppdrag-' + task }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -344,6 +372,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
       ? { type: 'move', player, from: command.from, to: command.to } : { type: 'skip', player }, context.now)
     return letters && { ...game, letters }
   }
+  if (command.type === 'mission') return context && startMission(game, player, command.id, context)
   if (game.paused || game.wyr || timed(game) || betActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -405,7 +434,8 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined }
+  // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, missions: game.missions && withoutStarted(game.missions) }
   if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -419,9 +449,11 @@ function removePlayer(game: Game, player: string): Game {
   delete coins[player]
   const advantages = game.advantages && { ...game.advantages }
   delete advantages?.[player]
+  const missions = game.missions && { ...game.missions }
+  delete missions?.[player]
   // I lagspelet tar en annan i laget över en tur som inte har börjat (syncMatch).
   const takenOver = game.drawingMatch && game.drawing?.stage === 'waiting'
-  return settle({ ...game, coins, ...advantages && { advantages }, ...game.drawing && !takenOver && { drawing: leaveTurn(game.drawing, player) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  return settle({ ...game, coins, ...advantages && { advantages }, ...missions && { missions }, ...game.drawing && !takenOver && { drawing: leaveTurn(game.drawing, player) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -591,6 +623,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
+    ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
 }

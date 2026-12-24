@@ -6,6 +6,8 @@ import { splitTeams, teamCount } from './teams.js'
 export type RoundContext = {
   now: number
   online: string[]
+  /** Slumpar ett tal från 0 till size - 1. Tester styr utfallet med den. */
+  draw?: (size: number) => number
   // Spelare som har valt barn (#544). De får barnfraser i stället för jargongens.
   child?: string[]
 }

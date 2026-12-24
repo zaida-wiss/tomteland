@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { MISSIONS } from './missions.js'
 
 function run(game: Game | undefined, ...commands: Command[]) {
   for (const command of commands) {
@@ -145,5 +146,70 @@ describe('fördelar', () => {
     expect(game.advantages).toEqual({ b: others })
     expect(view(game, 'a')).not.toHaveProperty('advantages')
     expect(view(game, 'b').advantages).toEqual(others)
+  })
+})
+
+describe('uppdrag (#496)', () => {
+  const ctx = (draw?: (size: number) => number) => ({ now: 0, online: ['a', 'b', 'c'], draw })
+
+  it('syns bara i ägarens egen vy som en symbol utan text, aldrig hos TV:n eller någon annan', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }] } }
+    expect(view(game, 'a').missions).toEqual([{ id: 'm1' }])
+    expect(view(game, 'b')).not.toHaveProperty('missions')
+    expect(view(game)).not.toHaveProperty('missions')
+  })
+
+  it('startar ett uppdrag som visar texten bara för ägaren', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }] } }
+    const played = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    expect(view(played, 'a').missions?.[0].text).toBe(MISSIONS[0])
+    expect(view(played, 'b')).not.toHaveProperty('missions')
+    expect(JSON.stringify(view(played)).includes(MISSIONS[0])).toBe(false)
+  })
+
+  it('avvisar start av ett uppdrag som inte är köpt eller redan är startat', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1', task: 0 }] } }
+    expect(play(game, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))).toBeUndefined()
+    expect(play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))).toBeUndefined()
+  })
+
+  it('ett startat uppdrag är borta efter platsbytet, och ett som inte har startats är kvar', () => {
+    const game = { ...started(), phase: 'intro' as const, missions: { a: [{ id: 'm1', task: 0 }, { id: 'm2' }] } }
+    const next = play(game, { type: 'host', action: 'introdone' })!
+    expect(next.phase).not.toBe('intro')
+    expect(next.missions?.a).toEqual([{ id: 'm2' }])
+  })
+
+  it('ett startat uppdrag är kvar när introt går över i Would you rather, för det är samma plats', () => {
+    const game = { ...started(), phase: 'intro' as const, missions: { a: [{ id: 'm1', task: 0 }] } }
+    const next = play(game, { type: 'host', action: 'introdone' }, ctx(() => 0))!
+    expect(next.wyr).toBeDefined()
+    expect(next.missions?.a).toEqual([{ id: 'm1', task: 0 }])
+    const left = play(next, { type: 'host', action: 'skip' }, ctx(() => 0))!
+    expect(left.phase).not.toBe('intro')
+    expect(left.missions?.a).toEqual([])
+  })
+
+  it('samma uppdrag kommer bara en gång per spel', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }, { id: 'm2' }] } }
+    const first = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    const second = play(first, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))!
+    const texts = view(second, 'a').missions!.map(mission => mission.text)
+    expect(new Set(texts).size).toBe(2)
+    expect(second.missionsUsed).toHaveLength(2)
+  })
+
+  it('börjar listan om när den tagit slut', () => {
+    const used = MISSIONS.map((_, index) => index).filter(index => index !== 5)
+    const game = { ...started(), missionsUsed: used, missions: { a: [{ id: 'm1' }, { id: 'm2' }] } }
+    const first = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    expect(view(first, 'a').missions?.[0].text).toBe(MISSIONS[5])
+    const second = play(first, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))!
+    expect(second.missionsUsed).toHaveLength(1)
+  })
+
+  it('försvinner när spelaren lämnar', () => {
+    const game = run({ ...started(), missions: { a: [{ id: 'm1' }], b: [{ id: 'm2' }] } }, { type: 'leave', player: 'a' })!
+    expect(game.missions).toEqual({ b: [{ id: 'm2' }] })
   })
 })
