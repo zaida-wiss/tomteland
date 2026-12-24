@@ -82,6 +82,10 @@ export interface GameView {
   advantages?: Advantage[]
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
+  /** Peka ut (#493): `{}` medan någon väljer, `seat` när valet är gjort. Syns för alla. */
+  pointing?: { seat?: number }
+  /** Sant för den som har blivit utpekad, till meddelandet ”Du har blivit utpekad”. */
+  pointed?: boolean
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
   /** Klipp-id för berättarrösten. Bara TV:n får det. */

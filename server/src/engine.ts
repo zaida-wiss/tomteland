@@ -80,6 +80,10 @@ export type Game = {
   used?: { player: string, kind: Kind }[]
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
+  /** Peka ut är använd och spelaren som använde den väljer nu vem (#493). Minispelet väntar på valet. */
+  pointing?: { player: string }
+  /** Den utpekade spelaren, som gör charaden i nästa minispel (#493). Glöms när minispelet startar. */
+  pointed?: string
   /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
   found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
@@ -135,6 +139,8 @@ export type Command =
   | { type: 'mission', player: string, id: string }
   /** Använder en köpt fördel (#632). Den försvinner ur spelarens fördelar. */
   | { type: 'use', player: string, advantage: string, target?: number }
+  /** Väljer vem Peka ut gäller, efter att fördelen använts (#493). `target` är platsen. */
+  | { type: 'point', player: string, target: number }
   | { type: 'bid', player: string, kind: Kind, amount: number }
   | { type: 'pass', player: string }
   | { type: 'call', player: string, villager: string }
@@ -175,7 +181,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context)
+  const updated = syncPointing(syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -192,7 +198,8 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     return !settled.paused && everyoneReady(wyr, required) ? moveOn(settled, context) : settled
   }
   if (!context) return updated
-  if (updated.ready && !updated.paused) {
+  // Minispelet väntar medan den som använde Peka ut väljer.
+  if (updated.ready && !updated.paused && !updated.pointing) {
     const active = updated.players.filter(p => !updated.left.includes(p))
     const { ready, overrides } = connectedVotes(updated, context.online)
     if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
@@ -455,6 +462,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (game.paused || game.wyr || timed(game) || betActive(game) || matchActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
+  if (command.type === 'point') return choosePointed(game, player, command.target)
   if (command.type === 'ready') {
     if (!context || !game.ready || game.phase !== command.phase || game.ready.includes(player)) return
     return { ...game, ready: [...game.ready, player] }
@@ -499,11 +507,26 @@ function useAdvantage(game: Game, player: string, id: string, target?: number): 
   const busy = game.paused || game.wyr || timed(game) || matchActive(game) || (game.minigame && !game.minigame.finished)
   const owned = game.advantages?.[player] ?? []
   const used = owned.find(advantage => advantage.id === id)
-  if (busy || !game.ready || !used) return
+  // Bara en Peka ut per minispel. Medan någon väljer väntar spelet.
+  if (busy || !game.ready || !used || game.pointing || game.pointed) return
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
   return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) },
-    used: [...game.used ?? [], { player, kind: used.kind }] }
+    used: [...game.used ?? [], { player, kind: used.kind }],
+    ...used.kind === 'point' && { pointing: { player } } }
+}
+
+// Den som använde Peka ut väljer vem som ska göra charaden. Platsen räknas som för andra fördelar.
+function choosePointed(game: Game, player: string, target: number): Game | undefined {
+  if (game.pointing?.player !== player || !targets(game, player).includes(target)) return
+  return { ...game, pointing: undefined, pointed: game.players[target - 1] }
+}
+
+// Lämnar eller tappar den som väljer anslutningen medan valet pågår, är fördelen förbrukad utan utpekning.
+function syncPointing(game: Game, context?: RoundContext): Game {
+  if (!context || !game.pointing) return game
+  const { player } = game.pointing
+  return game.left.includes(player) || !context.online.includes(player) ? { ...game, pointing: undefined } : game
 }
 
 // Ett köp per spelare och plats stoppar också dubbeltryck (#220).
@@ -621,8 +644,10 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
 // En mobil som inte svarar får inte stoppa sällskapet (#731): de anslutna som är redo spelar, är de färre än två går spelet vidare.
 function skipPreparation(game: Game, context?: RoundContext): Game | undefined {
   if (!context || !game.ready || game.paused) return
+  // Medan en ansluten spelare väljer med Peka ut får minispelet inte startas av TV:n.
+  if (game.pointing && context.online.includes(game.pointing.player)) return
   const { ready } = connectedVotes(game, context.online)
-  const cleared = { ...game, ready: undefined, overrides: undefined }
+  const cleared = { ...game, ready: undefined, overrides: undefined, pointing: undefined }
   return ready.length >= 2
     ? startMinigame(cleared, { ...context, online: ready })
     : { ...cleared, minigame: undefined, skipped: game.phase }
@@ -804,6 +829,11 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player) },
+    // Peka ut: TV:n och alla mobiler ser att den används, och vilken plats den gäller när valet är gjort. Bara den som använde den får platserna.
+    ...game.pointing && { pointing: {} },
+    ...game.pointed && { pointing: { seat: game.players.indexOf(game.pointed) + 1 } },
+    ...game.pointed === player && { pointed: true },
+    ...own && game.pointing?.player === player && { targets: targets(game, player) },
     ...tip && { tip },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

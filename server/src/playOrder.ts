@@ -74,5 +74,7 @@ export function aboutMinigame(game: Game, present: number): string {
 /** Startar platsens minispel. En placeholder spelas tills vidare som julcharader, precis som före #476. */
 export function startMinigame(game: Game, context: RoundContext, start = built(game)): Game {
   const id = minigameAt(game)
-  return (id && start[id]?.(game, context)) ?? charades(game, context) ?? { ...game, minigame: undefined }
+  const started = (id && start[id]?.(game, context)) ?? charades(game, context) ?? { ...game, minigame: undefined }
+  // Peka ut gäller bara julcharaden, som den utpekade gör. Den är förbrukad när minispelet startat (#493).
+  return { ...started, pointed: undefined }
 }

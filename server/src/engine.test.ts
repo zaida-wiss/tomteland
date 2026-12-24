@@ -266,8 +266,8 @@ describe('använd en fördel', () => {
   })
 
   // Vid Peka ut väljer man efter Använd (#493), och Friköp gäller en själv.
-  it.each(['pass', 'point'] as const)('%s används utan att någon spelare är vald', kind => {
-    const game = { ...preparing(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
+  it('Friköp används utan att någon spelare är vald', () => {
+    const game = { ...preparing(), advantages: { a: [{ id: 'f', kind: 'pass' as const, price: 10 }] } }
     expect(play(game, { type: 'use', player: 'a', advantage: 'f', target: 2 }, context())).toBeUndefined()
     expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context())?.advantages?.a).toEqual([])
   })
@@ -277,5 +277,108 @@ describe('använd en fördel', () => {
     expect(view(game, 'a').targets).toEqual([3])
     expect(view(game, 'c').targets).toBeUndefined()
     expect(view(game).targets).toBeUndefined()
+  })
+})
+
+// #493: Peka ut används före minispelet. Man trycker på Använd, väljer sedan spelare, och den valda gör charaden.
+describe('Peka ut (#493)', () => {
+  const point = { id: 'p1', kind: 'point' as const, price: 50 }
+  const context = (online = ['a', 'b', 'c']) => ({ now: 1000, online })
+  const preparing = (advantages = { a: [point] }) => ({ ...started(), phase: 'round-2' as const, ready: [], advantages })
+  const allReady = (game: Game) => run(game, { type: 'ready', phase: 'round-2', player: 'a' }, { type: 'ready', phase: 'round-2', player: 'b' }, { type: 'ready', phase: 'round-2', player: 'c' })
+
+  it('Använd tar bort fördelen och väntar på att en spelare väljs, utan att peka ut än', () => {
+    const game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    expect(game.advantages?.a).toEqual([])
+    expect(game.pointing).toEqual({ player: 'a' })
+    expect(game.pointed).toBeUndefined()
+    expect(view(game).pointing).toEqual({})
+  })
+
+  it('Använd med en spelare redan vald avvisas, eftersom valet görs efter Använd', () => {
+    expect(play(preparing(), { type: 'use', player: 'a', advantage: 'p1', target: 2 }, context())).toBeUndefined()
+  })
+
+  it('den valda spelaren pekas ut: TV:n visar platsen, och fördelen är borta', () => {
+    let game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    game = play(game, { type: 'point', player: 'a', target: 2 }, context())!
+    expect(game.pointing).toBeUndefined()
+    expect(game.pointed).toBe('b')
+    expect(game.advantages?.a).toEqual([])
+    expect(view(game).pointing).toEqual({ seat: 2 })
+    expect(view(game, 'b').pointed).toBe(true)
+    expect(view(game, 'c').pointed).toBeUndefined()
+  })
+
+  it('bara den som använde fördelen väljer, och bara en spelare som är kvar', () => {
+    const pending = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    expect(play(pending, { type: 'point', player: 'b', target: 2 }, context())).toBeUndefined()
+    expect(play(pending, { type: 'point', player: 'a', target: 1 }, context())).toBeUndefined()
+    expect(play(pending, { type: 'point', player: 'a', target: 4 }, context())).toBeUndefined()
+    expect(play({ ...pending, left: ['b'] }, { type: 'point', player: 'a', target: 2 }, context())).toBeUndefined()
+  })
+
+  it('valet kan inte göras utan att fördelen använts', () => {
+    expect(play(preparing(), { type: 'point', player: 'a', target: 2 }, context())).toBeUndefined()
+  })
+
+  it('minispelet startar inte medan valet pågår, utan först när en spelare är vald', () => {
+    let game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    game = allReady(game)
+    expect(game.minigame).toBeUndefined()
+    expect(game.ready).toEqual(['a', 'b', 'c'])
+    game = play(game, { type: 'point', player: 'a', target: 3 }, context())!
+    expect(game.minigame?.actor).toBe('c')
+    expect(game.pointed).toBeUndefined()
+  })
+
+  it('den utpekade gör charaden i stället för den som skulle ha kommit', () => {
+    // Utan Peka ut börjar den som är efter senaste visaren, här plats 1. Med Peka ut visar plats 2.
+    const plain = allReady(preparing({ a: [] }))
+    expect(plain.minigame?.actor).toBe('a')
+    let game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    game = play(game, { type: 'point', player: 'a', target: 2 }, context())!
+    game = allReady(game)
+    expect(game.minigame?.actor).toBe('b')
+  })
+
+  it('bara den första Peka ut gäller före ett minispel, och den andra ligger kvar', () => {
+    const second = { id: 'p2', kind: 'point' as const, price: 50 }
+    let game = play(preparing({ a: [point, second] }), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    expect(play(game, { type: 'use', player: 'a', advantage: 'p2' }, context())).toBeUndefined()
+    game = play(game, { type: 'point', player: 'a', target: 2 }, context())!
+    game = allReady(game)
+    expect(game.minigame?.actor).toBe('b')
+    expect(game.advantages?.a).toEqual([second])
+  })
+
+  it('den som väljer tappar anslutningen: fördelen är förbrukad utan utpekning och spelet startar i vanlig ordning', () => {
+    let game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    game = allReady(game)
+    // a är frånkopplad och väljer inte. TV:n hoppar över förberedelsen med de anslutna.
+    const skipped = play(game, { type: 'host', action: 'skip', step: 'preparation' }, context(['b', 'c']))
+    expect(skipped?.pointing).toBeUndefined()
+    expect(skipped?.pointed).toBeUndefined()
+    expect(skipped?.minigame?.actor).toBe('b')
+    expect(skipped?.advantages?.a).toEqual([])
+  })
+
+  it('TV:n kan inte hoppa över förberedelsen medan valet pågår och den som väljer är ansluten', () => {
+    const game = allReady(play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!)
+    expect(play(game, { type: 'host', action: 'skip', step: 'preparation' }, context())).toBeUndefined()
+  })
+
+  it('en utpekad som har lämnat spelet påverkar inte startordningen', () => {
+    let game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    game = play(game, { type: 'point', player: 'a', target: 2 }, context())!
+    game = { ...game, left: ['b'] }
+    game = allReady(game)
+    expect(game.minigame?.actor).toBe('a')
+  })
+
+  it('TV:n och andra mobiler ser inte vem som väljer, bara platsen efter valet', () => {
+    const game = play(preparing(), { type: 'use', player: 'a', advantage: 'p1' }, context())!
+    expect(view(game, 'b').pointing).toEqual({})
+    expect(view(game).pointing).toEqual({})
   })
 })

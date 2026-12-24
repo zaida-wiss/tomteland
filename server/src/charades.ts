@@ -42,6 +42,8 @@ export type Teams = {
   index: number
   scores: number[]
   shown: string[]
+  /** Den utpekade med Peka ut (#493), tills dess lags omgång startar. */
+  pointed?: string
   done?: boolean
   winners?: number[]
   // Utdelning per plats (0-baserat), satt när lagspelet är slut.
@@ -94,9 +96,10 @@ const playTime = 120000
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
+  // Den utpekade med Peka ut gör charaden, om hen är kvar (#493). Annars följer ordningen.
   const offset = game.minigame ? game.players.indexOf(game.minigame.actor) + 1 : 0
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
-  const actor = order.find(p => participants.includes(p))!
+  const actor = game.pointed && participants.includes(game.pointed) ? game.pointed : order.find(p => participants.includes(p))!
   return prompted(game, actor, participants, context)
 }
 
@@ -127,7 +130,7 @@ export function startCharades(game: Game, context: RoundContext): Game {
   // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
   return nextTurn({
     ...game,
-    teams: { members, turns, index: 0, scores: members.map(() => 0), shown: [] }
+    teams: { members, turns, index: 0, scores: members.map(() => 0), shown: [], ...game.pointed && { pointed: game.pointed } }
   }, context)
 }
 
@@ -146,12 +149,14 @@ function nextTurn(game: Game, context: RoundContext): Game {
   const candidates = online.length ? online : players
   const fresh = candidates.filter(p => !teams.shown.includes(p))
   const pool = fresh.length ? fresh : candidates
-  const actor = pool[randomInt(pool.length)]
+  // Den utpekade visar i det lag hen tillhör, och gör då charaden i stället för lotten (#493).
+  const pointed = teams.pointed && players.includes(teams.pointed) ? teams.pointed : undefined
+  const actor = pointed ?? pool[randomInt(pool.length)]
   // En omgång som börjar under paus, när den som visade lämnade, fryses direkt.
   return syncCharade({
     ...game,
     ...online.length < minPresent && !game.paused && { paused: true, starters: [] },
-    teams: { ...teams, index, shown: [...teams.shown, actor] },
+    teams: { ...teams, index, shown: [...teams.shown, actor], pointed: pointed ? undefined : teams.pointed },
     minigame: prompted(game, actor, players, context, team)
   }, context)
 }
