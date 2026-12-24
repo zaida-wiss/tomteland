@@ -67,3 +67,35 @@ it('paus fryser finalens klocka, och den fortsätter där den var', async () => 
   now += 4 * MINUTE
   await later
 }, 20000)
+
+// #620: skippet bär med sig steget TV:n visade.
+it('ett sent skip för diskussionen lämnar betänketiden ifred, och rätt steg går vidare', async () => {
+  const { tv } = await finalRoom()
+  const views: GameView[] = []
+  tv.on('game', (game: GameView) => views.push(game))
+  const thinking = seen(tv, game => game.final?.clock?.stage === 'thinking')
+  tv.emit('host', 'skip', 'discussion')
+  await thinking
+  // Paus efteråt visar att servern har hanterat skippen före den.
+  const paused = seen(tv, game => game.paused)
+  tv.emit('host', 'skip', 'discussion')
+  tv.emit('host', 'skip')
+  tv.emit('host', 'pause')
+  expect((await paused).final).toMatchObject({ closed: false, clock: { stage: 'thinking' } })
+  expect(views.some(game => game.final?.closed)).toBe(false)
+
+  const resumed = seen(tv, game => !game.paused)
+  tv.emit('host', 'resume')
+  await resumed
+  const closed = seen(tv, game => game.final?.closed === true)
+  tv.emit('host', 'skip', 'thinking')
+  await closed
+}, 20000)
+
+it('ett skip utan steg eller med ett ogiltigt steg gör ingenting i finalen', async () => {
+  const { tv } = await finalRoom()
+  const paused = seen(tv, game => game.paused)
+  for (const step of [undefined, null, 'thinking', 'fel', 1, {}, ['discussion']]) tv.emit('host', 'skip', step)
+  tv.emit('host', 'pause')
+  expect((await paused).final).toMatchObject({ closed: false, clock: { stage: 'discussion' } })
+}, 20000)
