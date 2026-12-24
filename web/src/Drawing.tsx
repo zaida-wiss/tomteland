@@ -25,8 +25,8 @@ const DEFAULT_COLOR = 3
 const DEFAULT_WIDTH = 1
 
 /** Hur många punkter nästa streck får ha: högst 500, och inte mer än vad som återstår av turen. */
-export function strokeLimit(strokes: Stroke[]) {
-  const drawn = strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)
+export function strokeLimit(strokes: Stroke[], spent = 0) {
+  const drawn = strokes.reduce((sum, stroke) => sum + stroke.points.length, spent)
   return Math.max(0, Math.min(MAX_POINTS_PER_STROKE, MAX_POINTS_PER_TURN - drawn))
 }
 
@@ -56,30 +56,36 @@ function Board({ strokes, live, interactive, onPointerDown, onPointerMove, onPoi
   )
 }
 
-// TV:n: en stor teckning i mitten. Ordet visas först när tiden är slut.
+// TV:n: en stor teckning i mitten. Rätt svar visas kort, och ordet som inte hanns med när tiden är slut.
 export function DrawingTv({ drawing }: { drawing: Drawing }) {
   const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
       <p className="drawing-status" role="status">{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
+      {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
+      {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.nr} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
       {drawing.stage === 'finished' && drawing.word && <p className="drawing-answer">Ordet var: <strong>{drawing.word}</strong></p>}
     </section>
   )
 }
 
 // Mobilen: ritaren trycker på Jag är redo, ser ordet och ritar med fingret. Andra ser bara att de ska titta på TV:n.
-export function DrawingMobile({ drawing, ready, send, paused }: {
-  drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void, paused?: boolean
+export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
+  drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void,
+  right: (nr: number) => void, skip: (nr: number) => void, paused?: boolean
 }) {
   const [color, setColor] = useState(DEFAULT_COLOR)
   const [width, setWidth] = useState(DEFAULT_WIDTH)
   const current = useRef<Point[] | null>(null)
   // Bara fingret som började strecket får fortsätta och avsluta det.
   const finger = useRef<number | null>(null)
+  // Ett streck hör till ordet det påbörjades på. Byts ordet under tiden hamnar det inte på den nya teckningen.
+  const startedOn = useRef(drawing.nr)
   const [live, setLive] = useState<Point[] | null>(null)
   if (!drawing.drawer) return <p role="status">Titta på TV:n.</p>
-  const limit = strokeLimit(drawing.strokes)
+  const limit = strokeLimit(drawing.strokes, drawing.spent)
   const drawingNow = drawing.stage === 'drawing' && !paused
 
   function point(event: PointerEvent<SVGSVGElement>): Point {
@@ -92,19 +98,20 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
     const points = current.current
     current.current = null
     setLive(null)
-    if (points && points.length) send({ points, color: COLORS[color].name, width: WIDTHS[width].px })
+    if (points && points.length && startedOn.current === drawing.nr) send({ points, color: COLORS[color].name, width: WIDTHS[width].px })
   }
 
   function down(event: PointerEvent<SVGSVGElement>) {
     if (!drawingNow || !event.isPrimary || limit === 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
     finger.current = event.pointerId
+    startedOn.current = drawing.nr
     current.current = [point(event)]
     setLive(current.current)
   }
 
   function move(event: PointerEvent<SVGSVGElement>) {
-    if (!current.current || event.pointerId !== finger.current) return
+    if (!current.current || event.pointerId !== finger.current || startedOn.current !== drawing.nr) return
     if (current.current.length >= limit) return finish()
     current.current = [...current.current, point(event)]
     setLive(current.current)
@@ -118,18 +125,25 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
       </>}
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
-      {drawing.word && <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>}
-      <Board strokes={drawing.strokes} live={live && { points: live, color: COLORS[color].name, width: WIDTHS[width].px }}
+      {/* Rätt står bredvid ordet, så att allt ryms på 320×568. */}
+      {drawing.word && <div className="drawing-head">
+        <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>
+        {drawingNow && <button className="drawing-main" onClick={() => right(drawing.nr)}>Rätt</button>}
+      </div>}
+      <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}
         interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />
-      {drawingNow && <div className="drawing-tools" role="group" aria-label="Penna">
-        {COLORS.map((item, index) => (
-          <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
-            style={{ background: item.css, color: item.check }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
-        ))}
-        {WIDTHS.map((item, index) => (
-          <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
-            onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
-        ))}
+      {drawingNow && <div className="drawing-tools">
+        <div className="drawing-pen" role="group" aria-label="Penna">
+          {COLORS.map((item, index) => (
+            <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
+              style={{ background: item.css, color: item.check }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
+          ))}
+          {WIDTHS.map((item, index) => (
+            <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
+              onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
+          ))}
+        </div>
+        {!drawing.skipped && <button className="drawing-skip" aria-label="Hoppa över ordet" title="Hoppa över ordet" onClick={() => skip(drawing.nr)}>⏭</button>}
       </div>}
     </section>
   )

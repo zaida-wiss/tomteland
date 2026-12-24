@@ -24,12 +24,22 @@ export type Turn = {
   /** Tiden som återstår när pausen började. Klockan står still så länge. */
   frozen?: number
   strokes: Stroke[]
+  /** Numret på ordet i turen, från 1. Följer med Rätt och Hoppa över, så att ett dubbeltryck inte räknas två gånger (#504). */
+  nr: number
+  /** Ord som laget har klarat under turen, det senaste sist. */
+  solved: string[]
+  /** Rätt svar att visa på TV:n medan nästa teckning börjar. */
+  answer?: string
+  /** Ritaren har använt turens enda överhopp. */
+  skipped?: boolean
+  /** Punkter i teckningar som redan tömts. Gränsen gäller hela turen. */
+  spent: number
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
 export function startTurn(drawer: string, used: string[], draw?: (limit: number) => number): Turn | undefined {
   const word = pickWord(used, draw)
-  return word === undefined ? undefined : { drawer, word, stage: 'waiting', strokes: [] }
+  return word === undefined ? undefined : { drawer, word, stage: 'waiting', strokes: [], nr: 1, solved: [], spent: 0 }
 }
 
 /** Ritaren trycker på ”Jag är redo”. Bara ritaren kan göra det, och bara en gång. */
@@ -46,6 +56,31 @@ export function tickTurn(turn: Turn, now: number): Turn {
   return turn
 }
 
+const pointCount = (strokes: Stroke[]) => strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)
+
+/** Tömmer teckningen och ger ett nytt ord. Är orden slut tar turen slut. */
+function nextWord(turn: Turn, used: string[], draw?: (limit: number) => number): Turn {
+  const word = pickWord(used, draw)
+  const cleared = { ...turn, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
+  return word === undefined ? { ...cleared, stage: 'finished', deadline: undefined } : { ...cleared, word }
+}
+
+// Rätt och Hoppa över gäller bara ritarens ord nummer `nr`, medan klockan går.
+const onWord = (turn: Turn, player: string, nr: number, now: number) =>
+  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now
+
+/** Laget har gissat rätt: ordet räknas, och ritaren får ett nytt. */
+export function rightTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
+  if (!onWord(turn, player, nr, now)) return
+  return nextWord({ ...turn, solved: [...turn.solved, turn.word], answer: turn.word }, used, draw)
+}
+
+/** Ritaren hoppar över ordet, en gång per tur. Det räknas inte och visas inte. */
+export function skipTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
+  if (!onWord(turn, player, nr, now) || turn.skipped) return
+  return nextWord({ ...turn, skipped: true, answer: undefined }, used, draw)
+}
+
 /** Vad en spelare får se. Ordet visas bara för ritaren, efter ”Jag är redo”. */
 export function drawingView(turn: Turn, player: string | undefined, now: number) {
   // När tiden är slut får alla veta vad det var.
@@ -54,7 +89,10 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     stage: turn.stage,
     ...turn.deadline !== undefined && { remaining: turn.frozen ?? Math.max(0, turn.deadline - now) },
     strokes: turn.strokes,
-    ...player === turn.drawer && { drawer: true },
+    nr: turn.nr,
+    solved: turn.solved.length,
+    ...turn.answer !== undefined && { answer: turn.answer },
+    ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
     ...word !== undefined && { word }
   }
 }
@@ -73,7 +111,7 @@ const MAX_WIDTH = 14
 export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
   if (turn.stage !== 'drawing' || player !== turn.drawer || turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
   if (!Array.isArray(stroke.points) || stroke.points.length === 0 || stroke.points.length > MAX_POINTS_PER_STROKE) return
-  const drawn = turn.strokes.reduce((sum, earlier) => sum + earlier.points.length, 0)
+  const drawn = turn.spent + pointCount(turn.strokes)
   if (drawn + stroke.points.length > MAX_POINTS_PER_TURN) return
   if (!stroke.points.every(point => Array.isArray(point) && point.length === 2 && point.every(isUnit))) return
   const { points, color, width } = stroke

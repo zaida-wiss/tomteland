@@ -68,4 +68,70 @@ describe('Rita-gissa i spelmotorn', () => {
     game = play(game, { type: 'leave', player: 'a' }, { now: 2000, online })!
     expect(view(game, 'b', 2000).drawing).toMatchObject({ stage: 'finished', word })
   })
+
+  // #504: rätt gissning ger ett nytt ord.
+  const ready = () => {
+    let game = play(started(), { type: 'drawstart', player: 'a' }, { now: 1000, online })!
+    game = play(game, { type: 'drawready', player: 'a' }, { now: 1000, online })!
+    return play(game, { type: 'stroke', player: 'a', stroke }, { now: 11000, online })!
+  }
+  const later = { now: 20000, online }
+
+  it('Rätt ger ett poäng och ett nytt ord, tömmer teckningen och visar svaret på TV:n', () => {
+    const before = ready()
+    const word = before.drawing!.word
+    const game = play(before, { type: 'drawright', player: 'a', nr: 1 }, later)!
+    expect(view(game, undefined, 20000).drawing).toMatchObject({ stage: 'drawing', nr: 2, solved: 1, answer: word, strokes: [] })
+    expect(game.drawing!.word).not.toBe(word)
+    expect(view(game, 'a', 20000).drawing).toMatchObject({ word: game.drawing!.word })
+    expect(JSON.stringify(view(game, undefined, 20000))).not.toContain(`"${game.drawing!.word}"`)
+    expect(game.drawingWords).toEqual([word, game.drawing!.word])
+  })
+
+  it('ett dubbeltryck på Rätt räknas en gång, och bara ritaren kan trycka', () => {
+    const before = ready()
+    const game = play(before, { type: 'drawright', player: 'a', nr: 1 }, later)!
+    expect(play(game, { type: 'drawright', player: 'a', nr: 1 }, later)).toBeUndefined()
+    expect(play(before, { type: 'drawright', player: 'b', nr: 1 }, later)).toBeUndefined()
+  })
+
+  it('ritaren får hoppa över ett ord en gång per tur, utan poäng', () => {
+    const before = ready()
+    const word = before.drawing!.word
+    const game = play(before, { type: 'drawskip', player: 'a', nr: 1 }, later)!
+    expect(view(game, undefined, 20000).drawing).toMatchObject({ nr: 2, solved: 0, strokes: [] })
+    expect(view(game, undefined, 20000).drawing).not.toHaveProperty('answer')
+    expect(JSON.stringify(view(game, undefined, 20000))).not.toContain(`"${word}"`)
+    expect(view(game, 'a', 20000).drawing).toMatchObject({ skipped: true })
+    expect(play(game, { type: 'drawskip', player: 'a', nr: 2 }, later)).toBeUndefined()
+    expect(play(before, { type: 'drawskip', player: 'b', nr: 1 }, later)).toBeUndefined()
+  })
+
+  it('efter tiden, under läsningen och under paus går det inte att trycka på Rätt eller hoppa över', () => {
+    const before = ready()
+    const reading = play(play(started(), { type: 'drawstart', player: 'a' }, later)!, { type: 'drawready', player: 'a' }, later)!
+    const paused = play(before, { type: 'host', action: 'pause' }, later)!
+    for (const type of ['drawright', 'drawskip'] as const) {
+      expect(play(before, { type, player: 'a', nr: 1 }, { now: 131000, online })).toBeUndefined()
+      expect(play(reading, { type, player: 'a', nr: 1 }, later)).toBeUndefined()
+      expect(play(paused, { type, player: 'a', nr: 1 }, later)).toBeUndefined()
+    }
+  })
+
+  it('när tiden är slut visar TV:n det ord som inte hanns med och hur många som klarades', () => {
+    const solved = play(ready(), { type: 'drawright', player: 'a', nr: 1 }, later)!
+    const game = play(solved, { type: 'timeout' }, { now: 131000, online })!
+    expect(view(game, undefined, 131000).drawing).toMatchObject({ stage: 'finished', solved: 1, word: game.drawing!.word })
+  })
+
+  it('teckningens gräns gäller hela turen, även efter att pappret har tömts', () => {
+    const many = { ...stroke, points: Array.from({ length: 500 }, () => [0.5, 0.5] as [number, number]) }
+    let game = ready()
+    for (let i = 0; i < 19; i++) game = play(game, { type: 'stroke', player: 'a', stroke: many }, later)!
+    game = play(game, { type: 'drawright', player: 'a', nr: 1 }, later)!
+    // 2 + 19 * 500 = 9502 punkter är använda.
+    expect(view(game, 'a', 20000).drawing).toMatchObject({ spent: 9502 })
+    expect(play(game, { type: 'stroke', player: 'a', stroke: many }, later)).toBeUndefined()
+    expect(play(game, { type: 'stroke', player: 'a', stroke }, later)).toBeDefined()
+  })
 })

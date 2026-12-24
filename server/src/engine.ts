@@ -6,7 +6,7 @@ import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
-import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
+import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
 
@@ -79,6 +79,8 @@ export type Command =
   | { type: 'stop', player: string }
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
+  /** `nr` är ordet som trycket gäller. */
+  | { type: 'drawright' | 'drawskip', player: string, nr: number }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -136,8 +138,9 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
 }
 
-// Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Paus fryser klockan.
-function drawing(game: Game, command: Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' }>, context?: RoundContext): Game | undefined {
+// Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Rätt och Hoppa över ger ett nytt ord.
+type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'drawright' | 'drawskip' }>
+function drawing(game: Game, command: DrawingCommand, context?: RoundContext): Game | undefined {
   if (!context || game.paused || game.wyr) return
   if (command.type === 'drawstart') {
     if (game.drawing && game.drawing.stage !== 'finished') return
@@ -147,6 +150,11 @@ function drawing(game: Game, command: Extract<Command, { type: 'drawstart' | 'dr
   if (!game.drawing) return
   // Klockan går före kommandot, så att ett streck efter att tiden tagit slut avvisas.
   const current = tickTurn(game.drawing, context.now)
+  if (command.type === 'drawright' || command.type === 'drawskip') {
+    const used = game.drawingWords ?? []
+    const next = (command.type === 'drawright' ? rightTurn : skipTurn)(current, command.player, command.nr, used, context.now)
+    return next && { ...game, drawing: next, drawingWords: next.word === current.word ? used : [...used, next.word] }
+  }
   const turn = command.type === 'stroke'
     ? strokeTurn(current, command.player, command.stroke, context.now)
     : readyTurn(current, command.player, context.now)
@@ -266,7 +274,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'stop') return context && stopTiming(game, player, context)
-  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke') return drawing(game, command, context)
+  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip') return drawing(game, command, context)
   if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return

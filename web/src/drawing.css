@@ -40,7 +40,7 @@
 
 .drawing-word {
   margin: 0;
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 4.5vh, 2rem);
   font-weight: 700;
 }
 
@@ -51,11 +51,49 @@
   border-radius: 999px;
 }
 
+.drawing-score {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Rätt svar visas kort medan nästa teckning börjar. Ingen rörelse, det bara försvinner. */
+.drawing-right {
+  animation: drawing-right-gone 0s 5s forwards;
+}
+
+@keyframes drawing-right-gone {
+  to { visibility: hidden; }
+}
+
+.drawing-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.8rem;
+}
+
+.drawing-skip {
+  margin-left: 0.4rem;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
 .drawing-tools {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
+}
+
+/* Pennans knappar radbryts tillsammans med Hoppa över, som står sist. */
+.drawing-pen {
+  display: contents;
 }
 
 .drawing-color,

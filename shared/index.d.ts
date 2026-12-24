@@ -67,6 +67,14 @@ export interface GameView {
     /** Finns bara hos ritaren. */
     drawer?: boolean
     strokes: { points: [number, number][], color: string, width: number }[]
+    /** Numret på ordet i turen, från 1, och hur många ord laget har klarat (#504). */
+    nr: number
+    solved: number
+    /** Senaste rätta svaret, som TV:n visar kort. */
+    answer?: string
+    /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
+    skipped?: boolean
+    spent?: number
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
@@ -172,6 +180,9 @@ export interface ClientEvents {
   wyrnext: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
+  /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
+  drawright: (nr: number) => void
+  drawskip: (nr: number) => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   done: () => void
