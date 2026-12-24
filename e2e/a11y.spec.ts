@@ -94,10 +94,9 @@ test('mobil foto, redigerare och kamera följer tillgänglighetsreglerna', async
 
 // #395: tidig gissning i runda 7, på TV och mobil.
 test('TV och mobil följer tillgänglighetsreglerna i tidig gissning (runda 7)', async ({ browser, page: tv }) => {
-  test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
   const phones = await room(browser, tv)
   for (const phone of phones) await skipJoinSteps(phone)
-  await jump(tv, 'guess')
+  await jump(tv, 'guess', phones)
   await expect(tv.getByTestId('phase')).toHaveText('Runda 7')
   expect(await violations(tv), 'TV tidig gissning').toEqual([])
   const phone = phones[0]

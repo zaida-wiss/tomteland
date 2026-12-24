@@ -54,13 +54,14 @@ test('startsidan och lobbyn', async ({ browser, page: tv }) => {
 for (const [namn, platser] of [
   ['introt och Would you rather', ['intro', 'wyr']],
   ['charaden', ['charades-start', 'charades-play', 'charades-result']],
-  ['Gissa tiden, gissningen och finalen', ['timing', 'guess', 'final']]
+  ['Gissa tiden', ['timing']],
+  ['gissningen och finalen', ['guess', 'final']]
 ] as const) {
   test(namn, async ({ browser, page: tv }) => {
     test.setTimeout(90000)
     const phones = await spel(browser, tv)
     for (const plats of platser) {
-      await jump(tv, plats)
+      await jump(tv, plats, phones)
       await expect(phones[0].getByTestId('phase').or(phones[0].locator('.wyr-mobile')).first()).toBeAttached()
       await granska(tv, plats + ' tv')
       // Spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare.
@@ -76,8 +77,11 @@ for (const [namn, platser] of [
         await phones[0].getByRole('button', { name: /Spelbok/ }).click()
       }
       if (plats === 'guess') {
-        await phones[0].getByRole('button', { name: /Gissa/ }).first().click()
+        const gissa = phones[0].getByRole('button', { name: /Gissa/ }).first()
+        await gissa.click()
         await granska(phones[0], 'gissning mobil')
+        // Rutan stängs igen, så att den inte täcker knapparna på vägen till finalen.
+        await gissa.click()
       }
     }
     for (const phone of phones) await phone.close()
