@@ -4,10 +4,10 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-24 – TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster (ägaren)
-Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-24 – Marginalen: #289 och #441 kvar, #445 eget ärende som väntar (ägaren, grillärende #619)
-#289 och #441 är båda kvar. #289 är principen för tom skärm och diskreta symboler, och #441 är den fasta marginalen med förstoringsglas och brev. Ingen av dem stängs som dublett. #445 slås inte ihop med #289. Regelmodalen och uppläsningen i #445 har inget beslut och väntar på ett eget beslut om regelmodalen. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+#289 och #441 är båda kvar. #289 är principen för tom skärm och diskreta symboler, och #441 är den fasta marginalen med förstoringsglas och brev. Ingen av dem stängs som dublett. #445 slås inte ihop med #289. Regelmodalen och uppläsningen i #445 har inget beslut och väntar på ett eget beslut om regelmodalen. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-24 – Gissa tiden hoppas över i glastestet mot dev (godkänt av ägaren, ärende #641)
 Kontrollen av Gissa tiden i `e2e/glas.spec.ts` hoppas över när testerna körs mot driftsatt dev, tills minispelet ligger i spelordningen (#476). Dev kan inte nå minispelet utan en testgenväg i den driftsatta servern. Kontrollen körs fortfarande lokalt och före `dev` och `main`, och de andra kontrollerna i filen körs även mot dev.
@@ -309,13 +309,13 @@ Inom varje plats får avslöjandena, auktionen och detektivläget varsin knapp, 
 Bara en öppen PR per målgren åt gången. Olika målgrenar (till exempel `stage` och `dev`) får ha varsin öppen PR samtidigt. Det ska alltid finnas något färdigt som väntar på PR. Ersätter regeln "bara en PR mot stage åt gången" från 2026-12-23 (#430). Se [leveransreglerna](../AGENTS.md#leverera).
 
 ## 2026-12-23 – Kanter visar fokus och uppmärksamhet, aldrig ensamma (godkänt av ägaren, muntligt)
-Det som ska få fokus nu får en tunn röd kant. Det som behöver uppmärksamhet efteråt får en svag gul kant eller text. Inga stora röda knappar. Kanten kombineras alltid med symbol eller text, eftersom färg aldrig är ensam signal. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet).
+Det som ska få fokus nu får en tunn röd kant. Det som behöver uppmärksamhet efteråt får en svag gul kant eller text. Inga stora röda knappar. Kanten kombineras alltid med symbol eller text, eftersom färg aldrig är ensam signal. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
 
 ## 2026-12-23 – Fast marginal och alltid samma symboler, mobil och TV (muntligt av ägaren, ärende #441)
-En marginal finns på mobil och TV och är densamma genom hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolen för misstankar (förstoringsglas) och symbolen för förseglad gissning (ett brev som skickas in) finns alltid i den marginalen, på samma plats. Symbolerna är lätta, med konturer, i samma stil som övriga knappar i marginalen. Färgen är mjukt gul, för att de behöver extra uppmärksamhet, och inte samma färg som paus och börja om. Löser riktningen för [#429](https://github.com/zaida-wiss/tomteland/issues/429). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler).
+En marginal finns på mobil och TV och är densamma genom hela spelet. Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolen för misstankar (förstoringsglas) och symbolen för förseglad gissning (ett brev som skickas in) finns alltid i den marginalen, på samma plats. Symbolerna är lätta, med konturer, i samma stil som övriga knappar i marginalen. Färgen är mjukt gul, för att de behöver extra uppmärksamhet, och inte samma färg som paus och börja om. Löser riktningen för [#429](https://github.com/zaida-wiss/tomteland/issues/429). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
 
 ## 2026-12-23 – Detektivboken visar upp till 30 spelare i ett kompakt rutnät (godkänt av ägaren, ärende #438)
-Med upp till 30 spelare visas alla i detektivbokens misstänkt-kolumn, i kategorierna och i relationskartan. Varje spelare är bara sin symbol i rutnätet, och rutnätet scrollar. Kolumnrubrikerna står fast, så att man alltid ser vilken kategori man är i. Ett beprövat sätt. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivboken-upp-till-30-spelare-beslut-2026-12-23).
+Med upp till 30 spelare visas alla i detektivbokens misstänkt-kolumn, i kategorierna och i relationskartan. Varje spelare är bara sin symbol i rutnätet, och rutnätet scrollar. Kolumnrubrikerna står fast, så att man alltid ser vilken kategori man är i. Ett beprövat sätt. Se [mobilspecen](specs/SPELDETALJER_SPEC.md#privat-detektivbok-och-socialt-spel).
 
 ## 2026-12-23 – Spelarlistan är en fast container med krympande spelarkort (muntligt av ägaren, ärende #429)
 Test och verklighet ska bygga på samma sak. Spelarlistan är en container med fast bredd, och spelarkorten är flexbara objekt som krymper efter antalet spelare. Vid många spelare får listan gå till två rader, och den stora panelen ovanför får läggas ner för att få två eller tre rader med spelarkort. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-fast-ram-på-samma-ställe-genom-hela-spelet).
@@ -496,7 +496,7 @@ Telefonen ringer och vibrerar tills man svarar, skärmen ser ut som ett samtal p
 
 ## 2026-12-22 – Tom skärm och diskreta symboler (godkänt av ägaren)
 Den som vill få en text uppläst trycker på en liten diskret ljudsymbol. Undantag: vid samtal i spelet ringer telefonen som på riktigt och någon är i luren.
-Skärmen hålls så tom som möjligt. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm). Preciserar ”en gest är aldrig enda sättet”: klick och dra är utgångsläget, och alternativen är diskreta symboler.
+Skärmen hålls så tom som möjligt. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren). Preciserar ”en gest är aldrig enda sättet”: klick och dra är utgångsläget, och alternativen är diskreta symboler.
 
 ## 2026-12-22 – Fasta krav överst i AGENTS.md (godkänt av ägaren, [#267](https://github.com/zaida-wiss/tomteland/issues/267))
 En kort lista överst i [AGENTS.md](../AGENTS.md) med både spelkrav och arbetsregler, med länkar ner till grenarna där detaljerna står. De tretton kraven står i listan, bland dem tillgänglighet: alla ska kunna delta och få stöd när något är svårt (WCAG 2.2 nivå AA), all text går alltid att läsa, och högst en eller två knappar väcker uppmärksamhet (ersätter ”aldrig mer än ett i taget” i designsystemet). Färg, form, storlek och symboler används för att små barn ska kunna spela själva och hjärntrötta snabbt se vad som ska få fokus. Varje uppgift avslutas med att först bekräfta om ärendet är klart. Spelkraven 1–7 ska bevakas av automatiska tester, i ett eget ärende.
@@ -662,13 +662,13 @@ Texten står nere på TV:n och visas även tyst i mobilen, så att den som gått
 Allt berättaren sagt kan läsas om i boken. Står i [speldetaljer](specs/SPELDETALJER_SPEC.md).
 
 ## 2026-12-22 – Ingen inställningsknapp än (godkänt av ägaren, ärende #376)
-Startsidan får ingen inställningsknapp förrän det finns något att ställa in. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+Startsidan får ingen inställningsknapp förrän det finns något att ställa in. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-22 – Avsluta finns kvar i TV:ns väntrum (godkänt av ägaren, ärende #376)
-Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsidan före rummet har ingen sådan knapp. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+Före spelstart går rummet att stänga med Avsluta, med bekräftelse. Startsidan före rummet har ingen sådan knapp. Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-22 – Bekräftelsen vid Avsluta säger vad som raderas (godkänt av ägaren, ärende #391)
-”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+”Avsluta spelet? Spelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.” Står i [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-23 – Lagspel från 4 spelare (godkänt av ägaren, grillning av spelarantal)
 Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
