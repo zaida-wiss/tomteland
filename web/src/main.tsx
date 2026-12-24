@@ -10,7 +10,6 @@ import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { iMarginalen } from './marginal'
 import { gissaLage } from './gissalage'
-import { TvSymboler } from './TvSymboler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -510,7 +509,6 @@ function App() {
       // Efter start blir skylten en miniatyr uppe till vänster (#564).
       <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
-        {game && game.phase !== 'lobby' && <TvSymboler />}
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />
         <p>Spelnummer</p>

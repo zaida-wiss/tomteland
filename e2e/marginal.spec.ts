@@ -32,7 +32,10 @@ test('Spelbok och Gissa ligger kvar i marginalen och gissningen går att öppna 
   await iHornet(bok)
   await iHornet(gissa)
   await expect(gissa).toHaveAccessibleName('Gissningar. Öppnas efter sjätte minispelet')
-  for (const name of ['Misstankar', 'Gissning']) await expect(tv.locator('.invite-mini').getByRole('img', { name })).toBeVisible()
+  // Ägaren 2026-12-24: ”spelbok och gissa symbolerna ska endast vara i mobilen”.
+  await expect(tv.locator('.invite-mini')).toBeVisible()
+  await expect(tv.getByRole('img', { name: /^(Misstankar|Gissning|Spelbok|Gissningar)/ })).toHaveCount(0)
+  await expect(tv.getByRole('button', { name: /^(Spelbok|Gissningar)/ })).toHaveCount(0)
 
   await jump(tv, 'guess', phones)
   await iHornet(gissa)

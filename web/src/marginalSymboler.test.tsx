@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Gissning } from './Gissning'
 import { GissningarKnapp } from './GissningarKnapp'
 import { Spelbok } from './Spelbok'
-import { TvSymboler } from './TvSymboler'
 
 const text = (html: string) => html.replace(/<[^>]+>/g, '').trim()
 const guess = (canGuess: boolean) => ({ canGuess, attemptsLeft: 1, options: { culprit: [], item: [], place: [], motive: [] } }) as unknown as Parameters<typeof Gissning>[0]['guess']
@@ -33,14 +32,6 @@ it('Spelbok är en konturritad symbol utan synlig text', () => {
   expect(html).toContain('<svg class="icon"')
   expect(text(html)).toBe('')
   vi.unstubAllGlobals()
-})
-
-it('TV:n visar förstoringsglaset och brevet som symboler med namn, inte som knappar', () => {
-  const html = renderToStaticMarkup(<TvSymboler />)
-  expect(html).toContain('aria-label="Misstankar"')
-  expect(html).toContain('aria-label="Gissning"')
-  expect(html).not.toContain('<button')
-  expect(text(html)).toBe('')
 })
 
 it('röd kant kommer med en prick och namnet säger varför, så att färgen aldrig är ensam signal', () => {

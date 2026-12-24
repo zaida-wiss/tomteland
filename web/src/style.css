@@ -410,8 +410,6 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   & p { margin: 0; font-size: 12px; line-height: 1.1 }
   & > svg { width: 3.25rem; height: auto; border-radius: .3rem }
-  /* Symbolerna ovanför QR-koden, till vänster, mjukt gula (#441). */
-  & .tv-symboler { align-self: flex-start; display: flex; gap: .75rem; color: #ffd36b }
   & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 12px; letter-spacing: 0; line-height: 1.1 }
   & a { color: #ffe294; padding: 0; font-size: 12px; line-height: 1.1 }
 }
@@ -424,13 +422,12 @@ html[data-brada=lag] .tv .invite-mini {
   padding: .2rem .3rem;
   align-content: start;
   align-items: center;
-  & .tv-symboler { grid-column: 1; grid-row: 1 }
-  & > svg { grid-column: 1; grid-row: 2 / span 3 }
+  & > svg { grid-column: 1; grid-row: 1 / span 3 }
   & p:not(:first-of-type) { grid-column: 2 }
   & .number, & a { grid-column: 2 }
-  & .number { grid-row: 2 }
-  & p:last-of-type { grid-row: 3 }
-  & a { grid-row: 4 }
+  & .number { grid-row: 1 }
+  & p:last-of-type { grid-row: 2 }
+  & a { grid-row: 3 }
 }
 /* Rundmärket ligger under skylten i miniatyr (#564). Prickarna (#563) ligger också där. */
 #root:has(.tv > .invite-mini) .frame-badge { top: 13.6rem }

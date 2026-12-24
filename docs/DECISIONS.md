@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Spelbok och Gissa finns bara på mobilen (ägaren, ärende #441)
+”Spelbok och gissa symbolerna ska endast vara i mobilen.” Förstoringsglaset och brevet ovanför QR-koden på TV:n tas bort. Ersätter ”TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster” och TV-delen av ”Fast marginal och alltid samma symboler”.
+
 ## 2026-12-24 – Anslutningsskylten halveras och ryms i marginalen (ägaren, ärende #441)
 ”QR koden och dess text måste vara bara hälften så stor” och ”den ska rymmas i maarginalen och texten ändrar placering utifrån om spelbrädan är hög eller lååg”. Skylten i hörnet ligger helt på spelbrädet: texten står under koden när brädet är högt och bredvid när det är lågt (under 180 px). Halveringen gäller så långt det går: lobbyns QR-kod blir aldrig under 82 px (2 px per modul) och texten aldrig under 12 px, eller dagens storlek om den är mindre. Det är under designsystemets förslag om cirka 28 px vid 1080p. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -144,6 +147,7 @@ Spelarens egen bild tas bort när vinnaren är utsedd (beslut 2026-12-23). När 
 Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder. Det hindrar att databasen fylls av spel som aldrig avslutas. Spelarens regler ändras inte.
 
 ## 2026-12-24 – TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster (ägaren)
+Ersatt samma dag: symbolerna finns bara på mobilen.
 Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-24 – Marginalen: #289 och #441 kvar, #445 eget ärende som väntar (ägaren, grillärende #619)
