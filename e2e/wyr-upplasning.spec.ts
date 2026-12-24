@@ -53,6 +53,11 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
     // Rutornas ordning på just denna telefon: vänster till höger och uppifrån ned.
     const cells = await phone.locator('[data-option]').evaluateAll(list => list.map(cell => cell.getAttribute('data-option')))
     expect(cells).toHaveLength(5)
+    // Tryckytor på mobil är minst 48 × 48 CSS-pixlar (beslut 2026-12-24): knappen och svarsrutorna.
+    for (const target of [listen, ...await phone.locator('[data-option]').all()]) {
+      const box = (await target.boundingBox())!
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48)
+    }
     await listen.click()
     await expect(phone.getByRole('button', { name: 'Stoppa uppläsning' })).toBeVisible()
     const clips = await played(phone)
