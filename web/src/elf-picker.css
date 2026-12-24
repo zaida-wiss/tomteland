@@ -25,10 +25,12 @@
   cursor: pointer;
 }
 /* Sidornas allmänna knappar har bred luft, som annars tar namnets plats (#758). */
-.elf-picker .elf-picker-ruta { margin: 0; padding: .35rem 0; min-width: 48px }
+.elf-picker .elf-picker-ruta { margin: 0; padding: .35rem 0; min-width: 48px; border: 0 }
+/* Ramen för den valda ritas inåt, så att den inte tar namnets plats. */
+.elf-picker .elf-picker-ruta.valt { box-shadow: inset 0 0 0 3px #ffd98a }
 .elf-picker-ruta svg { width: 4rem; height: 4rem }
 /* Namnet krymper med rutan, så att de längsta nissenamnen bara bryts vid bindestrecket (#758). */
-.elf-picker-namn { font-size: clamp(.75rem, 4cqi, .9rem); text-align: center; hyphens: auto; overflow-wrap: anywhere; min-width: 0 }
+.elf-picker-namn { font-size: clamp(.75rem, 4cqi, .9rem); text-align: center; hyphens: auto; overflow-wrap: anywhere; min-width: 0; align-self: stretch }
 .elf-picker-ruta.valt { border-color: #ffd98a; background: rgba(255, 217, 138, .2) }
 .elf-picker-bock {
   position: absolute;
