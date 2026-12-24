@@ -40,6 +40,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Tio sekunder att läsa, sedan går klockan och det går att rita.
   const board = drawer.locator('.drawing-board[data-interactive]')
   await expect(board).toBeVisible({ timeout: 20000 })
+  // Ordet slumpas, så layouten provas med det längsta: det får inte trycka ner pennan.
+  await drawer.getByTestId('drawing-word').evaluate(el => { el.textContent = 'Adventsljusstake' })
   // Pennans knappar är tryckytor på minst 48×48 px (beslut 2026-12-24), och inget kapas medan man ritar.
   const tools = drawer.getByRole('group', { name: 'Penna' }).getByRole('button')
   await expect(tools).toHaveCount(8)
