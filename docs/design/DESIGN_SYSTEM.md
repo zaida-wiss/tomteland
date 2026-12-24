@@ -73,7 +73,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 
 | Plats | Del | Innehåll |
 |---|---|---|
-| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). |
+| Uppe till vänster | Anslutningsskylten i miniatyr | När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). Symbolerna ovanför QR-koden, till vänster, har samma stil som stopp, börja om och lämna spelet (beslut 2026-12-24). Vilka symboler det är står som öppen fråga i [beslut](../DECISIONS.md). |
 | Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
