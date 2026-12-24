@@ -22,6 +22,10 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await field.press('Enter')
     await expect(phone.getByText('Mjölkmustaschmannen', { exact: true })).toBeVisible()
     await expectMobileFit(phone)
+    // Andra plattformar ritar texten några pixlar högre (Linux i CI: 11). Det måste finnas utrymme för det.
+    const taller = await phone.addStyleTag({ content: '.own .nisse-line { padding-bottom: 12px }' })
+    await expectMobileFit(phone)
+    await taller.evaluate(element => (element as Element).remove())
     await phone.locator('.name-text.nisse-name').click()
     await phone.setViewportSize({ width: viewport.width, height: 300 })
     await expectMobileFit(phone)

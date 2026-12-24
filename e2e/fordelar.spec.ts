@@ -189,6 +189,13 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   await region.getByRole('group', { name: 'Välj en spelare' }).getByRole('button').click()
   await expect(use).toBeEnabled()
   await check('vald fördel med val av spelare')
+  // Linux i CI ritar texten någon pixel bredare. Det längsta ordet i namnet ska ha minst 4 px till godo (#758).
+  expect(await region.locator('.elf-picker-namn').evaluate(name => {
+    const word = document.createRange()
+    word.setStart(name.firstChild!, 0)
+    word.setEnd(name.firstChild!, name.textContent!.indexOf('-') + 1)
+    return name.clientWidth - word.getBoundingClientRect().width
+  })).toBeGreaterThanOrEqual(4)
   await region.getByRole('button', { name: 'Tillbaka' }).click()
   await expect(region.getByRole('listitem')).toHaveCount(5)
   for (const screen of [phone, other]) await screen.close()
