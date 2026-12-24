@@ -101,7 +101,7 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
   }
   await expect(tv.getByText('fråga 1 av 8')).toBeVisible()
   await expect(phone.getByRole('button', { name: 'Läs upp', exact: true })).toHaveCount(0)
-  expect(await phone.evaluate(() => (window as unknown as { pauses: number }).pauses)).toBeGreaterThan(pausesBefore)
+  await expect.poll(() => phone.evaluate(() => (window as unknown as { pauses: number }).pauses)).toBeGreaterThan(pausesBefore)
   await advance(phone)
   expect(await played(phone)).toHaveLength(before)
 })
