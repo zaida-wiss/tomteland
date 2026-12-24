@@ -95,6 +95,12 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   expect(sideways).toBe(false)
   const scrolls = await phones[0].locator('.elf-picker').evaluate(el => el.scrollHeight > el.clientHeight)
   expect(scrolls).toBe(true)
+  // Tryckytor på mobil är minst 48 × 48 CSS-pixlar (beslut 2026-12-24).
+  const smallest = await guesses.evaluateAll(els => Math.min(...els.flatMap(el => {
+    const style = getComputedStyle(el), box = el.getBoundingClientRect()
+    return [parseFloat(style.minWidth), parseFloat(style.minHeight), box.width, box.height]
+  })))
+  expect(smallest).toBeGreaterThanOrEqual(48)
   const last = guesses.last()
   await last.scrollIntoViewIfNeeded()
   await expect(last).toBeInViewport()
