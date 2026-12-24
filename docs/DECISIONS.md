@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Anslutningsskylten halveras och ryms i marginalen (ägaren, ärende #441)
+”QR koden och dess text måste vara bara hälften så stor” och ”den ska rymmas i maarginalen och texten ändrar placering utifrån om spelbrädan är hög eller lååg”. Skylten i hörnet ligger helt på spelbrädet: texten står under koden när brädet är högt och bredvid när det är lågt (under 180 px). Halveringen gäller så långt det går: lobbyns QR-kod blir aldrig under 82 px (2 px per modul) och texten aldrig under 12 px, eller dagens storlek om den är mindre. Det är under designsystemets förslag om cirka 28 px vid 1080p. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Spelbok, information och gissning uppe till vänster på mobilen (ägaren, ärende #441)
 ”Spelbok, information och gissning ska finnas som symboler uppe i vänster hörn på mobilen. Där når man sina sådana grejer när som helst under spelets gång. Så aldrig några onödiga knappar mitt i mobilvyn.” Ersätter ”Gissa uppe till höger” (samma dag). Symbolerna har inga synliga texter och minst 48 px tryckyta. Vad informationssymbolen visar beslutas i [#445](https://github.com/zaida-wiss/tomteland/issues/445). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
 

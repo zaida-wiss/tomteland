@@ -188,9 +188,14 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
   useEffect(() => {
     const element = bar.current!
     const root = document.documentElement.style
-    const observer = new ResizeObserver(() => root.setProperty('--spelare-botten', `${element.getBoundingClientRect().bottom}px`))
+    const observer = new ResizeObserver(() => {
+      const botten = element.getBoundingClientRect().bottom
+      root.setProperty('--spelare-botten', `${botten}px`)
+      // Under 180 px ryms inte anslutningsskyltens text under QR-koden (#441).
+      document.documentElement.dataset.brada = botten < 180 ? 'lag' : 'hog'
+    })
     observer.observe(element)
-    return () => { observer.disconnect(); root.removeProperty('--spelare-botten') }
+    return () => { observer.disconnect(); root.removeProperty('--spelare-botten'); delete document.documentElement.dataset.brada }
   }, [])
   return (
     <ul ref={bar} className={'player-bar' + (many ? ' many' : '')} aria-label="Spelare"
