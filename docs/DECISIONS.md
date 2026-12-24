@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Spelarlistans sidomarginal är 13,5 rem (godkänt av ägaren, ärende #626)
+Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. Ärendet #622 är löst av #473, och grenen med 13 rem tas inte vidare. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Hoppa över i finalen gäller bara det steg som visades (godkänt av ägaren, ärende #620)
 Skippet bär med sig det steg TV:n visade när man tryckte (”diskussion” eller ”betänketid”). Ett skip för ett annat steg än det aktuella gör ingenting, så ett steg som redan bytt till betänketid lämnas ifred. Se [slutgissning](specs/GISSNING_FINAL_SPEC.md).
 
