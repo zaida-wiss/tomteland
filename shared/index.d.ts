@@ -71,6 +71,8 @@ export interface GameView {
     positions?: Record<number, number>
     hits?: { guesser: number, buddy: number }[]
   }
+  /** Alltid med: om tidig gissning är öppen (efter sjätte minispelet). Styr gissningsikonen i marginalen, grå och låst före, gul och öppen efter. */
+  guessOpen: boolean
   /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     canGuess: boolean, attemptsLeft: number
@@ -110,7 +112,7 @@ export interface ElfProfile {
   /** Vuxen eller barn (#544). Styr hur svåra minispelens uppgifter är. Saknas tills spelaren har valt och när spelet är slut. */
   level?: Level
   face?: 'smile'
-  /** Egen bild. Läggs bara till på spelarens egen telefon och skickas aldrig. */
+  /** Egen bild. Kommer i händelsen `photos` och läggs på i klienten (#683). */
   photo?: string
   status: 'online' | 'offline' | 'left'
   coins: number
@@ -119,6 +121,8 @@ export interface ElfProfile {
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
+  /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
+  photos: (changes: Record<number, string | null>) => void
   lifetime: (remaining: number, room: string) => void
   room: (id: string) => void
   code: (value: string) => void
@@ -141,6 +145,8 @@ export interface ClientEvents {
   /** Finalens förseglade slutgissning: 0–2 gissningar. */
   seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
   portrait: (value: 'smile' | 'standard') => void
+  /** Spelarens egen bild som nedskalad jpeg (data-adress). Sparas bara i serverns minne. */
+  photo: (value: string | null) => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
   /** Vuxen eller barn. Spelaren räknas och syns först när valet är gjort. `ok` är false om värdet saknas eller är ogiltigt. */

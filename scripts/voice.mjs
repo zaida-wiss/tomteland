@@ -10,11 +10,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { narrationManuscript } from '../server/dist/narration.js'
+import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
 
-// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst).
+// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) är nissröst.
 const nisse = charadeManuscript()
 const narrator = narrationManuscript()
-const manuscript = { ...nisse, ...narrator }
+const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
+const manuscript = { ...nisse, ...rita, ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)

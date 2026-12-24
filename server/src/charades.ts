@@ -1,10 +1,12 @@
 import { randomInt } from 'node:crypto'
-import type { MinigameView } from '@tomteland/shared'
+import type { MinigameView, Tone } from '@tomteland/shared'
 import type { Game } from './engine.js'
 
 export type RoundContext = {
   now: number
   online: string[]
+  // Spelare som har valt barn (#544). De får barnfraser i stället för jargongens.
+  child?: string[]
 }
 
 export type Charade = {
@@ -23,15 +25,17 @@ export type Charade = {
   retry?: number
 }
 
-const prompts = {
-  family: ['Kasta en snöboll', 'Klä en julgran', 'Åka pulka', 'Öppna ett paket', 'Bygga en snögubbe'],
-  traditional: ['En ren drar en tung släde', 'Hänga en stjärna i grantoppen', 'Doppa en pepparkaka i mjölk',
-    'Sätta en morotsnäsa på en snögubbe', 'Tomten klättrar upp ur skorstenen'],
-  playful: ['Halka på en pepparkaka', 'Fånga en flygande julskinka', 'En ren nyser i tomtens skägg',
-    'En nisse trasslar in sig i julgransglitter', 'Bada i en skål med gröt']
+// Fraserna står i docs/specs/minispel/JULCHARADER_FRASER.md (godkända 2026-12-23, #552). Ändra båda.
+export const charadePrompts: Record<Tone, string[]> = {
+  family: ['Kasta en snöboll', 'Klä en julgran', 'Åka pulka', 'Öppna ett paket', 'Bygga en snögubbe', 'Baka pepparkakor', 'Tända ett adventsljus', 'Åka skridskor', 'Slå in ett paket', 'Hänga upp en julstrumpa', 'Dansa runt granen', 'Skotta snö', 'Dricka varm choklad', 'Bära hem en gran', 'Öppna en lucka i julkalendern', 'Göra en snöängel', 'Skriva önskelista till tomten', 'Knäcka en nöt', 'Rulla köttbullar', 'Lägga pussel', 'Klappa en ren', 'Sjunga i ett luciatåg', 'Smyga på tomten', 'Åka skidor', 'Ta på sig för många tröjor', 'Vänta på att få öppna paketen', 'Bygga ett pepparkakshus', 'Titta på tv i soffan med en filt', 'Skala en apelsin', 'Ta ett familjefoto framför granen'],
+  traditional: ['En ren drar en tung släde', 'Hänga en stjärna i grantoppen', 'Doppa en pepparkaka i mjölk', 'Sätta en morotsnäsa på en snögubbe', 'Tomten klättrar upp ur skorstenen', 'Lucia går med ljus i håret', 'Röra i en stor grötgryta', 'Hitta mandeln i gröten', 'Ställa ut gröt till gårdstomten', 'Doppa bröd i julgrytan', 'Stöpa ljus', 'Hugga en gran i skogen', 'Åka släde med bjällror', 'Griljera en julskinka', 'Binda en krans av granris', 'Tomten delar ut klappar', 'Läsa ett julklappsrim', 'Koka knäck', 'Fläta en julgranskorg', 'Kasta ut granen på tjugondag Knut', 'Tomten kammar sitt skägg', 'Hänga upp en kärve till fåglarna', 'Baka lussekatter', 'Tända fyra ljus i adventsstaken', 'En stjärngosse tappar sin strut', 'Bära in ved till spisen', 'Spela julpsalm på orgel', 'Tomten läser en lång önskelista', 'Lägga in sill', 'Dansa långdans genom hela huset'],
+  playful: ['Halka på en pepparkaka', 'Fånga en flygande julskinka', 'En ren nyser i tomtens skägg', 'En nisse trasslar in sig i julgransglitter', 'Bada i en skål med gröt', 'Tomten fastnar i skorstenen', 'En snögubbe får solsting', 'Dansa tango med en julgran', 'En nisse åker rutschkana i sås', 'Jaga en köttbulle som rullar iväg', 'En ren försöker köra bil', 'Tomten har glömt byxorna', 'Tugga knäck så att tänderna fastnar', 'Slå in en katt som inte vill', 'En nisse gömmer sig i en strumpa', 'Granen ramlar gång på gång', 'Låtsas gilla en ful julklapp', 'En pepparkaksgubbe rymmer från plåten', 'Tomten provar för små skor', 'Sjunga julsång med munnen full av lussekatt', 'En snögubbe letar efter sin näsa', 'Åka slalom på en ostbricka', 'En nisse kittlar tomten', 'Brottas med en julgransfot', 'En ren vill sova i din säng', 'Äta glögg med gaffel', 'Öppna ett paket med för mycket tejp', 'Tomten övar på sitt hoho', 'En nisse blåser upp en jättestor ballong', 'Äta julmat som smakar konstigt']
 }
 
-const allPrompts = Object.values(prompts).flat()
+// Barn får egna, lättare fraser i alla jargonger (beslut 2026-12-23, #558).
+export const childPrompts: string[] = ['Tomten', 'En ren', 'En snögubbe', 'En nisse som smyger', 'En katt', 'En pingvin', 'En isbjörn', 'En fågel som flyger', 'En hare som hoppar', 'En ängel', 'Kasta snöboll', 'En björn som sover', 'Åka tåg', 'Klappa en hund', 'Titta i ett paket', 'Äta gröt', 'Borsta tänderna', 'Sova', 'Frysa', 'Dansa', 'Rulla en stor snöboll', 'Baka en kaka', 'Blåsa ut ett ljus', 'Ta på sig mössa och vantar', 'Dricka saft', 'Fånga snöflingor', 'Bära ett tungt paket', 'Klä granen', 'Halka på isen', 'Vinka hejdå']
+
+const allPrompts = [...new Set([...Object.values(charadePrompts).flat(), ...childPrompts])]
 
 // Manus för förinspelade nissröster. Bara speltext som krävs för uppdraget, aldrig status.
 export function charadeManuscript(): Record<string, string> {
@@ -60,10 +64,11 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
   const actor = order.find(p => participants.includes(p))!
   const played = game.minigame?.played ?? []
-  // Kortleken börjar om när uppdragen är slut, men aldrig med det nyss spelade.
-  const all = prompts[game.mystery?.tone ?? 'family']
-  const used = [...played.slice(played.length - played.length % all.length), ...played.slice(-1)]
-  const deck = all.filter(prompt => !used.includes(prompt))
+  // Den visande får barnfraser om hen har valt barn, annars spelets jargong. Ingen fras upprepas
+  // i spelet så länge det finns oanvända kvar. När de är slut börjar det om, men aldrig med det nyss spelade.
+  const all = context.child?.includes(actor) ? childPrompts : charadePrompts[game.mystery?.tone ?? 'family']
+  const unused = all.filter(prompt => !played.includes(prompt))
+  const deck = unused.length ? unused : all.filter(prompt => prompt !== played.at(-1))
   const prompt = deck[randomInt(deck.length)]
   return {
     actor, participants,

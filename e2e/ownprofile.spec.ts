@@ -7,15 +7,11 @@ test.use({ launchOptions: {
   args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 } })
 
-test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stannar på telefonen', async ({ browser, page: tv }) => {
+test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som visas för alla', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-  // Allt som telefonen skickar, så att bilden aldrig lämnar den (#235).
-  const sent: string[] = []
-  phone.on('websocket', socket => socket.on('framesent', frame => sent.push(String(frame.payload))))
-  phone.on('request', request => sent.push(request.postData() ?? ''))
   await joinGame(phone, url!)
   const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const lotted = (await field.innerText()).trim()
@@ -54,16 +50,17 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   await phone.getByRole('button', { name: /Använd/ }).click()
   const own = phone.locator('.elf-portrait image[href^="data:"]')
   await expect(own).toHaveAttribute('href', /^data:image\/jpeg;base64,/)
-  // Bilden finns kvar efter omladdning, men når varken servern eller TV:n.
+  // Beslut 2026-12-24 (#683): TV:n visar bilden, både i ramen och i spelpanelen, och den finns kvar efter omladdning.
+  const shown = tv.locator('.elf-portrait image[href^="data:"], .mini-portrait image[href^="data:"]')
+  await expect(shown.first()).toBeAttached()
   await phone.reload()
   await expect(own.first()).toBeAttached()
   await expect(own).toHaveCount(1)
-  // Ett nytt namn når TV:n, så allt som skickats före det har hunnit fram.
   await typeNisseName(phone, 'Pia')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pia', { exact: true })).toBeVisible()
-  await expect(tv.locator('.elf-portrait image[href^="data:"]')).toHaveCount(0)
-  expect(sent.join()).toContain('Pia')
-  expect(sent.join()).not.toContain('data:image')
+  await expect(tv.getByRole('list', { name: 'Spelare' }).locator('image[href^="data:"]')).toHaveCount(1)
+  await tv.reload()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).locator('image[href^="data:"]')).toHaveCount(1)
 
   // #289: ett enda klick tar inte bort bilden.
   phone.once('dialog', dialog => void dialog.dismiss())
@@ -72,6 +69,7 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   phone.once('dialog', dialog => void dialog.accept())
   await phone.getByRole('button', { name: 'Ta bort egen bild' }).click()
   await expect(own).toHaveCount(0)
+  await expect(tv.locator('image[href^="data:"]')).toHaveCount(0)
   await phone.reload()
   // Namnet och valet är gjorda, så fotosteget kommer inte tillbaka (beslut 2026-12-23, #544).
   await expect(phone.getByRole('button', { name: '📷 Ta foto' })).toBeVisible()
@@ -105,13 +103,19 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   let show: ((change: object) => void) | undefined
+  // Ett sent svar från servern får inte skriva över den påhittade vyn.
+  let faked = false
   await phone.routeWebSocket(/socket\.io/, socket => {
     const server = socket.connectToServer()
     server.onMessage(message => {
       const text = String(message)
       if (text.startsWith('42["game",')) {
         const [, view] = JSON.parse(text.slice(2)) as [string, object]
-        show = change => socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        if (faked) return
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
       }
       socket.send(message)
     })
