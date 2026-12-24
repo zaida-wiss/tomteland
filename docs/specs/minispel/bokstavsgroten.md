@@ -20,3 +20,9 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 
 ## Öppna frågor (grilla en i taget)
 Inga. Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).
+
+## Barnord, mening och noll ord
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-24:
+- Den som inte har löst något ord får inga tomtepengar.
+- Barn får fyra ord av varje längd från två till fem bokstäver, kortast först (#549).
+- Vuxnas korta mening kommer efter vart femte ord (#548).
