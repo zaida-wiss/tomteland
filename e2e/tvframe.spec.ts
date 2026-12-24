@@ -180,3 +180,30 @@ test('anslutningsskylten är halverad i lobbyn och i hörnet, inom golven för s
   for (const px of mini.text) expect(px).toBeCloseTo(12, 0)
   for (const phone of phones) await phone.close()
 })
+
+// Den driftsatta adressen är mycket längre än den lokala. Skylten ska rymmas ändå (#564, #441).
+for (const [width, height] of [[1280, 720], [1920, 1080], [1280, 600]]) {
+  test(`anslutningsskylten i miniatyr ryms med driftens långa värdnamn på ${width}×${height}`, async ({ browser, page: tv }) => {
+    await tv.setViewportSize({ width, height })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+    const phones = []
+    for (const count of [1, 2]) {
+      const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+      await joinGame(phone, url!)
+      await expectPlayers(tv, count)
+      phones.push(phone)
+    }
+    await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    const mini = tv.locator('.invite-mini')
+    await expect(mini).toBeVisible()
+    await mini.locator('p').last().evaluate(node => { node.textContent = 'tomteland-dev.vercel.app' })
+    const skylt = (await mini.boundingBox())!
+    const badge = (await tv.getByRole('group', { name: 'Var i spelet' }).boundingBox())!
+    expect(skylt.y + skylt.height).toBeLessThanOrEqual(badge.y)
+    const forsta = (await tv.locator('.player-bar li').first().boundingBox())!
+    expect(skylt.x + skylt.width).toBeLessThanOrEqual(forsta.x)
+    for (const phone of phones) await phone.close()
+  })
+}
