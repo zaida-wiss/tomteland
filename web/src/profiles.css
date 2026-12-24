@@ -103,7 +103,14 @@ main:not(.tv) .panel > .game::before { content: ''; position: absolute; inset: 0
 .photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 /* Stående oval att passa in huvudet i. */
-.photo-camera { width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
+.photo-camera { display: block; width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; }
+.photo-viewfinder { position: relative; touch-action: none; user-select: none; }
+/* Kamerans ström behöver finnas i sidan, men det man ser är den ritade bilden. */
+.photo-viewfinder video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+/* Diskreta symboler i ovalens tomma hörn. */
+.photo-viewfinder button { position: absolute; bottom: 0; width: 48px; height: 48px; min-height: 0; padding: 0; border-radius: 50%; background: #06192dcc; font-size: 1.6rem; }
+.photo-viewfinder .ut { left: -2rem; }
+.photo-viewfinder .in { right: -2rem; }
 label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; background: var(--glas); border: 1px solid #fff7db99 }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }
