@@ -9,11 +9,13 @@ Ett spel går alltid i den här ordningen. Platsen med `[Minispel]` är en plats
 1. Introduktion.
 2. Would you rather. Alltid först, alltid samma.
 3. För varje minispelplats, i slumpad ordning bland de minispel som ingår:
-   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22) och detektivläge före nästa plats.
-   - Auktion (fast).
-   - Detektivstuga (fast).
+   - `[Minispel]`, med [tre minuter efter](MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+   - Avslöjanden från platsen (fast).
+   - Auktion (fast), vid förflyttningen till nästa plats.
+   - Detektivläge i tre minuter (fast), efter auktionen. Detektivstugan i [mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
    - Gissningar. Öppnas först efter det sjätte minispelet, se öppet.
-4. Final. Alltid sist.
+4. Efter sista platsen: avslöjanden och tre minuters detektivläge, men ingen auktion ([beslut 2026-12-22](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
+5. Final. Alltid sist.
 
 ## Regler
 
@@ -31,6 +33,12 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Plat
 |---|---|---|
 | 1 | Would you rather | finns |
 | 2–10 | `[Minispel]` (slumpas) | placeholder |
+
+## I koden (#476)
+
+Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
+
+Tills dess spelas julcharader på placeholder-platserna, som före #476. Gissa tiden är en placeholder tills den är inkopplad (#723). Auktion och detektivstuga är inte med i spelets gång förrän de är byggda.
 
 ## Öppet
 

@@ -24,7 +24,7 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
 
 ## Öppet
-exakt lika avvikelse enligt befintliga utslagsregler, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
+Verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
 
 ## Pott, delad plats och sortering (beslut 2026-12-23)
-Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och tre eller fler delade ettor ger en kort utslagsomgång. Listan sorteras efter 5 sekunder. Se [beslutet](../DECISIONS.md).
+Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och tre eller fler delade ettor ger en kort utslagsomgång: Gissa tiden igen för bara dem, högst 60 sekunder (#633). Andelen från en sen stoppare fördelas med tabellen för antalet i tid, ensam i tid får hela potten och avrundningsresten går till vinnaren (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #515. Listan sorteras efter 5 sekunder. Se [beslutet](../../DECISIONS.md).

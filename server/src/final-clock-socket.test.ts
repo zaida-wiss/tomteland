@@ -1,6 +1,9 @@
 import { once as nodeOnce } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { randomUUID } from 'node:crypto'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
@@ -22,20 +25,24 @@ const seen = (socket: Socket, check: (game: GameView) => boolean) => new Promise
   socket.on('game', (game: GameView) => { if (check(game)) resolve(game) })
 })
 
-async function finalRoom() {
-  server = createServer(':memory:', () => now, { devTools: true })
+async function startServer(source = ':memory:') {
+  server = createServer(source, () => now, { devTools: true })
   server.http.listen(0, '127.0.0.1')
   await nodeOnce(server.http, 'listening')
   const { port } = server.http.address() as AddressInfo
-  const connect = () => {
-    const socket = io('http://127.0.0.1:' + port, { auth: { token: randomUUID() }, reconnection: false })
+  return (token: string = randomUUID()) => {
+    const socket = io('http://127.0.0.1:' + port, { auth: { token }, reconnection: false, forceNew: true })
     clients.push(socket)
     return socket
   }
-  const tv = connect()
+}
+
+async function finalRoom(source?: string, token?: string) {
+  const connect = await startServer(source)
+  const tv = connect(token)
   const [id] = await once(tv.emit('create'), 'room')
   const phones = [connect(), connect()]
-  for (const phone of phones) await once(phone.emit('join', id), 'roster')
+  for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   const final = seen(tv, game => game.phase === 'final' && game.final?.clock?.stage === 'discussion')
   tv.emit('devJump', 'final')
   await final
@@ -66,4 +73,72 @@ it('paus fryser finalens klocka, och den fortsätter där den var', async () => 
   const later = seen(tv, game => game.final?.clock?.stage === 'thinking')
   now += 4 * MINUTE
   await later
+}, 20000)
+
+// #620: skippet bär med sig steget TV:n visade.
+it('ett sent skip för diskussionen lämnar betänketiden ifred, och rätt steg går vidare', async () => {
+  const { tv } = await finalRoom()
+  const views: GameView[] = []
+  tv.on('game', (game: GameView) => views.push(game))
+  const thinking = seen(tv, game => game.final?.clock?.stage === 'thinking')
+  tv.emit('host', 'skip', 'discussion')
+  await thinking
+  // Paus efteråt visar att servern har hanterat skippen före den.
+  const paused = seen(tv, game => game.paused)
+  tv.emit('host', 'skip', 'discussion')
+  tv.emit('host', 'skip')
+  tv.emit('host', 'pause')
+  expect((await paused).final).toMatchObject({ closed: false, clock: { stage: 'thinking' } })
+  expect(views.some(game => game.final?.closed)).toBe(false)
+
+  const resumed = seen(tv, game => !game.paused)
+  tv.emit('host', 'resume')
+  await resumed
+  const closed = seen(tv, game => game.final?.closed === true)
+  tv.emit('host', 'skip', 'thinking')
+  await closed
+}, 20000)
+
+it('ett skip utan steg eller med ett ogiltigt steg gör ingenting i finalen', async () => {
+  const { tv } = await finalRoom()
+  const paused = seen(tv, game => game.paused)
+  for (const step of [undefined, null, 'thinking', 'fel', 1, {}, ['discussion']]) tv.emit('host', 'skip', step)
+  tv.emit('host', 'pause')
+  expect((await paused).final).toMatchObject({ closed: false, clock: { stage: 'discussion' } })
+}, 20000)
+
+it.each([
+  { name: 'utan paus går den vidare medan servern är nere', paused: false, left: 3 * MINUTE },
+  { name: 'under paus står den still', paused: true, left: 4 * MINUTE }
+])('finalens klocka fortsätter rätt efter omstart av servern och återansluten TV: $name', async ({ paused, left }) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tomteland-final-'))
+  try {
+    const source = join(directory, 'sessions.sqlite')
+    const token = randomUUID()
+    const { tv } = await finalRoom(source, token)
+    now += MINUTE
+    if (paused) {
+      const frozen = seen(tv, game => game.paused)
+      tv.emit('host', 'pause')
+      await frozen
+    }
+    for (const socket of clients.splice(0)) socket.close()
+    await server.io.close()
+    now += MINUTE
+
+    const back = (await startServer(source))(token)
+    const restored = seen(back, game => game.phase === 'final')
+    back.emit('create')
+    expect(await restored).toMatchObject({ paused, final: { clock: { stage: 'discussion', remaining: left } } })
+    if (paused) {
+      const resumed = seen(back, game => !game.paused)
+      back.emit('host', 'resume')
+      expect((await resumed).final?.clock).toEqual({ stage: 'discussion', remaining: left })
+    }
+    const thinking = seen(back, game => game.final?.clock?.stage === 'thinking')
+    now += left
+    expect((await thinking).final?.clock).toEqual({ stage: 'thinking', remaining: 5 * MINUTE })
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
 }, 20000)

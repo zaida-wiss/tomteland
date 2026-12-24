@@ -38,4 +38,4 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 - Placeringslistan är tillgänglig för alla samtidigt, se [spelarantal](SPELARANTAL_SPEC.md).
 
 ## Gissningsikonen (beslut 2026-12-23)
-Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](DECISIONS.md).
+Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](../DECISIONS.md).
