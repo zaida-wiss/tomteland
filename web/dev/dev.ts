@@ -27,6 +27,11 @@ function item(label: string, run: () => void) {
 for (const [place, label] of places) {
   item(label, () => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin))
 }
+// Minispel som ännu inte finns: inaktiv knapp märkt ”saknas” (#484, beslut 2026-12-23). Blir aktiv när minispelet byggs.
+const missing = document.createElement('button')
+missing.textContent = 'Rita-gissa: saknas'
+missing.disabled = true
+list.append(missing)
 
 const saved = 'tomteland:dev:tv'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('')

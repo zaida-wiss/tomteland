@@ -5,3 +5,5 @@ Antydningar får stärka eller minska misstankar men inte ensamma identifiera en
 Testa små grupper, unika och delade svar, sekretess, matchning och finalavslöjande. Validator kontrollerar ledtrådsprogression.
 ## Öppet
 Matchningsalgoritm och exakt presentation. Inga verkliga personlighetsslutsatser.
+
+Spelbokens personlighetstext (ägaren 2026-12-23, #589) är en annan text och påverkas inte av denna spec. Se [beslut](../DECISIONS.md).
