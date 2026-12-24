@@ -19,7 +19,7 @@ På varje plats finns 3 minuter efter minispelet. Vid förflyttningen till näst
 - köpa och utföra uppdrag för att tjäna mer tomtepengar
 - fylla i detektivboken med ledtrådar
 
-Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, hur många samtal som köpts, hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
+Innan gruppen lämnar platsen avslöjas utfallet av uppdragen. Då visar TV:n bara hur många ledtrådar som delats ut som anonyma tips, vem som har köpt samtal (aldrig vem de ringde eller vad som sades, beslut 2026-12-24, #760), hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
 Sammanställningen presenteras kategori för kategori, en i taget (beslut 2026-12-23, #155). För varje klarat uppdrag visar TV:n namnet och vad uppdraget var. Uppdrag som avslöjades eller aldrig startades visas inte.
 
@@ -55,6 +55,8 @@ Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma t
 3. Den som ringer säger varken namn eller roll.
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
 5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
+
+Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 
 ### Köpta samtal (beslut 2026-12-22)
 
@@ -93,6 +95,9 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 
 ## Spelboken (beslut 2026-12-23)
 Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Personlighetstexten är låst från start och låses upp för alla spelare när berättaren intervjuat nissen eller i ett privat telefonsamtal med nissen. Ledtrådar från privata samtal är personliga och gäller bara den spelare som tar emot samtalet. Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
+
+## Utfällning av misstänkta (beslut 2026-12-24)
+Varje nisse i misstankelistan kan fällas ut, även den som inte längre är misstänkt, och visar det som framkommit om nissen ([beslut](../DECISIONS.md), [#685](https://github.com/zaida-wiss/tomteland/issues/685)). En rad i taget är utfälld. Det alla fått veta står för alla, det bara en spelare fått veta står bara för den spelaren, märkt ”Bara du vet”. TV:n får ingenting av det. I dag har bara släktskapet från introt framkommit; mottagna ledtrådar tillkommer med [#215](https://github.com/zaida-wiss/tomteland/issues/215).
 
 ## Lägsta bud på auktionen (beslut 2026-12-23)
 Lägsta bud är 1 tomtepeng. Se [beslutet](../DECISIONS.md).

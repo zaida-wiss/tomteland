@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #582: glasrutan täcker aldrig text, bilder eller knappar i spelet, inte ens med många spelare, och går att läsa.
 test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({ browser, page: tv }) => {
@@ -13,12 +14,21 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   for (let count = 1; count <= 8; count++) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const ruta = tv.locator('.narration-caption .transcript')
   for (const place of ['intro', 'charades-start', 'charades-play', 'charades-result', 'final'] as const) {
     await jump(tv, place, phones)
+    // Sagan är slut först när gissningarna är bedömda (#718). Under diskussionen säger berättaren inget.
+    if (place === 'final') {
+      await expect(tv.getByText('Diskussion.')).toBeVisible()
+      await expect(ruta).toHaveCount(0)
+      for (const name of ['Börja betänketiden', 'Avsluta slutgissningen']) {
+        tv.once('dialog', dialog => void dialog.accept())
+        await tv.getByRole('button', { name }).click()
+      }
+    }
     await expect(ruta).toBeVisible()
     const covered = await ruta.evaluate(box => {
       const a = box.getBoundingClientRect()

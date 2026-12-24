@@ -59,3 +59,11 @@ it('mobilerna får samma berättartext tyst, utan ljudklippet', () => {
   expect(phone.narrationText).toBe(narrationManuscript()['berattare-intro'])
   expect(phone).not.toHaveProperty('narration')
 })
+
+// #718: finalen börjar med diskussion och betänketid. Sagan är inte slut förrän spelet är avgjort.
+it('säger inte att sagan är slut förrän gissningarna är bedömda eller en vinnare är utsedd', () => {
+  const final = { ...started(), phase: 'final' as const }
+  expect(narration(final)).toBeUndefined()
+  expect(narration({ ...final, solved: [] })).toBe('berattare-slut')
+  expect(narration({ ...final, winner: 'a' })).toBe('berattare-slut')
+})

@@ -56,6 +56,12 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som visa
   await phone.reload()
   await expect(own.first()).toBeAttached()
   await expect(own).toHaveCount(1)
+  // #709: när en ny bild ska tas visas den nuvarande, inte det slumpade ansiktet.
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  const editor = phone.getByRole('dialog', { name: 'Egen bild' })
+  await expect(editor.locator('image[href^="data:"]')).toHaveCount(1)
+  await expect(editor.locator('[data-features]')).toHaveCount(0)
+  await editor.getByRole('button', { name: 'Avbryt' }).click()
   await typeNisseName(phone, 'Pia')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pia', { exact: true })).toBeVisible()
   await expect(tv.getByRole('list', { name: 'Spelare' }).locator('image[href^="data:"]')).toHaveCount(1)
@@ -97,7 +103,7 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
 })
 
 // Lösningen är hemlig, så en vinnare går inte att spela fram här. Testet ändrar serverns spelbild på vägen till telefonen (#572).
-test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är utsedd', async ({ browser, page: tv }) => {
+test('bilden är kvar på vinnarvyn och tas bort vid Avsluta', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -135,7 +141,14 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   await expect(own.first()).toBeAttached()
   expect(await photos()).toBe(1)
 
+  // Beslut 2026-12-24 (#700): även på vinnarvyn, tills någon trycker Avsluta.
   show!({ phase: 'final', winner: 1 })
+  await expect(phone.getByText(/löste mysteriet/)).toBeVisible()
+  await expect(own.first()).toBeAttached()
+  expect(await photos()).toBe(1)
+
+  tv.once('dialog', dialog => dialog.accept())
+  await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
   await expect.poll(photos).toBe(0)
   await expect(own).toHaveCount(0)
   await phone.close()

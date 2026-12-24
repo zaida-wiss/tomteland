@@ -23,5 +23,10 @@
 .slutgissningar li:has(.klar) { font-weight: 700 }
 
 /* Gissningsikonen i marginalen: grå och låst före sjätte minispelet, gul och öppen efter (beslut 2026-12-23). */
-main:not(.tv) .game-tools .gissningar-knapp { color: #b8b8b8 }
-main:not(.tv) .game-tools .gissningar-knapp.gissningar-oppen { color: #ffd36b }
+main:not(.tv) .egna-saker .gissningar-knapp { color: #b8b8b8 }
+main:not(.tv) .egna-saker .gissningar-knapp.gissningar-oppen { color: #ffd36b }
+
+/* Reglerna före första gissningen (#129): lugn text, inga knappar. */
+.gissningsregler { width: 100%; box-sizing: border-box; padding: .5rem .75rem; text-align: left; color: #fff7db; background: var(--glas); border: 1px solid var(--glas-kant); border-radius: .75rem }
+.gissningsregler h3 { margin: 0; font-size: 1rem }
+.gissningsregler ul { margin: .25rem 0 0; padding-left: 1.25rem }

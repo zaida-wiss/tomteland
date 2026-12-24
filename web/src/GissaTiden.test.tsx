@@ -48,3 +48,30 @@ it('den som inte är med tittar på TV:n', () => {
   expect(html).toContain('Titta på TV:n')
   expect(html).not.toContain('<button')
 })
+
+// Utfallet (#515): tiderna först, sedan vinnaren, sedan platserna och tomtepengarna.
+it('när alla har stoppat visar TV:n tiderna i stoppordning, utan vinnare och tomtepengar', () => {
+  const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 0, next: 5000, results: [{ seat: 3, time: 89000, place: 2, amount: 40 }, { seat: 1, time: 129000, place: 1, amount: 60 }] } })
+  expect(html).toMatch(/Gran.*1:29,0.*Kanel.*2:09,0/)
+  expect(html).not.toContain('Vinnare')
+  expect(html).not.toContain('tomtepeng')
+})
+
+it('vinnaren markeras med text och symbol, inte bara med färg', () => {
+  const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 1, next: 5000, results: [{ seat: 3, time: 89000, place: 2, amount: 40 }, { seat: 1, time: 129000, place: 1, amount: 60, winner: true }] } })
+  expect(html).toMatch(/Kanel.*Vinnare/)
+  expect(html).not.toContain('tomtepeng')
+})
+
+it('i sista steget sorteras listan efter plats och visar tomtepengarna', () => {
+  const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 2, results: [
+    { seat: 1, time: 129000, place: 1, amount: 60, winner: true }, { seat: 3, time: 89000, place: 2, amount: 40 }] } })
+  expect(html).toMatch(/Kanel.*60 tomtepeng.*Gran.*40 tomtepeng/)
+  expect(html).not.toMatch(/Gran.*Kanel/)
+})
+
+it('i sista steget visas platserna i ordning efter plats, även när stoppordningen var annan', () => {
+  const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 2, results: [
+    { seat: 3, time: 89000, place: 2, amount: 40 }, { seat: 1, time: 129000, place: 1, amount: 60, winner: true }] } })
+  expect(html).toMatch(/Kanel.*Gran/)
+})

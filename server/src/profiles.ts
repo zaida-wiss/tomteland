@@ -50,6 +50,31 @@ export function onlyPlayers(session: Session): Session {
   }
 }
 
+// Bläddring (svep och pilar, #246): nästa lediga i listan, runt i ring. Står den man har inte i listan börjar man i en ände.
+function stepFree(list: string[], current: number, taken: Set<string>, step: 1 | -1) {
+  let index = current < 0 ? (step === 1 ? -1 : 0) : current
+  for (let i = 0; i < list.length; i++) {
+    index = (index + step + list.length) % list.length
+    if (!taken.has(list[index].toLowerCase())) return list[index]
+  }
+}
+
+export function stepOutfit(current: string, taken: string[], step: 1 | -1) {
+  return stepFree(outfits, outfits.indexOf(current), new Set(taken.map(id => id.toLowerCase())), step) ?? current
+}
+
+export function stepName(current: string, taken: string[], step: 1 | -1) {
+  return stepFree(silly, silly.indexOf(current), new Set(taken.map(name => name.toLowerCase())), step) ?? current
+}
+
+/** Föregående och nästa lediga figur, så att kanten av dem kan visas i svepet. */
+export function nearOutfits(session: Session, member: string): [string, string] | undefined {
+  const profile = session.profiles?.[member]
+  if (!profile || (session.game && session.game.phase !== 'lobby')) return
+  const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== member).map(([, p]) => p.id)
+  return [stepOutfit(profile.id, taken, -1), stepOutfit(profile.id, taken, 1)]
+}
+
 export function roster(session: Session, online: ReadonlyMap<string, unknown>, only?: string): ElfProfile[] {
   const game = session.game
   return Object.entries(session.profiles ?? {})

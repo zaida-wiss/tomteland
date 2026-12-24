@@ -4,9 +4,12 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Spelbok, information och gissning uppe till vänster på mobilen, med röd kant när man behöver titta där – [#441](https://github.com/zaida-wiss/tomteland/issues/441)
+- Informationssymbol i marginalen som visar och läser upp instruktionerna – [#445](https://github.com/zaida-wiss/tomteland/issues/445)
 - Rapporter om ärenden säger kort vad varje ärende gör för projektet – [#419](https://github.com/zaida-wiss/tomteland/issues/419)
 - Lovable-filerna flyttade till Lovable-repot – [#309](https://github.com/zaida-wiss/tomteland/issues/309)
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)
+- Would you rather på mobilen: instruktionen du ska läsa först är gul, och texterna har luft i sina rutor – [#747](https://github.com/zaida-wiss/tomteland/issues/747)
 - TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
 - Nissarna N28–N30: avlångt ansiktshål som de övriga – [#710](https://github.com/zaida-wiss/tomteland/issues/710)
@@ -62,6 +65,7 @@
 - Friköp och betala dubbelt – [#494](https://github.com/zaida-wiss/tomteland/issues/494)
 - Sammanställning av använda fördelar på varje plats – [#495](https://github.com/zaida-wiss/tomteland/issues/495)
 - Uppdragslådan – [#496](https://github.com/zaida-wiss/tomteland/issues/496)
+- Ljudklipp för de hemliga uppdragen – [#698](https://github.com/zaida-wiss/tomteland/issues/698)
 - Tjuvkika – [#497](https://github.com/zaida-wiss/tomteland/issues/497)
 - Avslöja uppdrag – [#498](https://github.com/zaida-wiss/tomteland/issues/498)
 - Protestera mot uppdrag som ingen har sett – [#501](https://github.com/zaida-wiss/tomteland/issues/501)
@@ -94,3 +98,5 @@
 - Spelordning: slumpade minispelplatser med fasta moment och placeholder – [#476](https://github.com/zaida-wiss/tomteland/issues/476)
 - Gissningar öppnas efter sjätte minispelet, grå ikon blir gul – [#477](https://github.com/zaida-wiss/tomteland/issues/477)
 - Mobil: välj spelare i ett rutnät som skrollar, upp till 30 – [#474](https://github.com/zaida-wiss/tomteland/issues/474)
+- Inget slumpat ansikte när spelaren har en egen bild – [#709](https://github.com/zaida-wiss/tomteland/issues/709)
+- Tydligt resultat och poäng efter varje runda och minispel, och vem som använt fördelar och nissesamtal – [#760](https://github.com/zaida-wiss/tomteland/issues/760)

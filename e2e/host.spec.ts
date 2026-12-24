@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #63 – TV:n har egna val för pausa, fortsätta, börja om och avsluta. Telefonerna har dem inte.
 test('TV:n kan pausa, fortsätta, börja om och avsluta spelet', async ({ browser, page: tv }) => {
@@ -10,7 +11,7 @@ test('TV:n kan pausa, fortsätta, börja om och avsluta spelet', async ({ browse
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

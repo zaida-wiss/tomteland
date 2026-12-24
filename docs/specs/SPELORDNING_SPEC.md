@@ -38,7 +38,7 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Plat
 
 Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
 
-Tills dess spelas julcharader på placeholder-platserna, som före #476. Gissa tiden är en placeholder tills den är inkopplad (#723). Auktion och detektivstuga är inte med i spelets gång förrän de är byggda.
+Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (lagspel från fyra spelare). Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre spelare är inte byggda, så där spelas julcharader. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
 
 ## Öppet
 

@@ -17,10 +17,20 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-charad-val':
       'Tiden är slut. Den som visade väljer nu vem som gissade rätt, genom att trycka på nissens bild. ' +
       'Tycker ni att valet är fel kan ni protestera, och sedan röstar ni. Demokrati i nissebyn. Så rörande.',
+    'berattare-bokstavsgroten':
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
     'berattare-larm':
       'Hör ni det? Någon slår larm. Läs vad som har hänt på skärmen, och håll huvudet kallt. Eller varmt. Det beror på nissen.',
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
+    // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
+    'berattare-ballong':
+      'Blås upp ballongen i muggen så att muggen följer med. Flytta muggen med ballongen och bara med den. ' +
+      'Tappar du en mugg fortsätter du där den hamnade. Snabbast med alla fem muggarna vinner. Stoppa din tid på mobilen. ' +
+      'Spelansvarig bestämmer banan. Den ska vara lika för alla. ' +
+      'Ni kan komma överens om lättare regler för barnen, till exempel hälften av muggarna. ' +
+      'Var och en har sin egen ballong. Barn under 8 år kan kvävas av ballonger som inte är uppblåsta eller har gått sönder. ' +
+      'Barn under 8 år ska ha en vuxen bredvid sig. Plocka bort trasiga ballonger direkt.',
     'berattare-slut':
       'Och så är sagan slut. Tack för att ni spelade. Ni var, ska jag säga, rätt underhållande. Ses nästa jul.'
   }
@@ -29,12 +39,20 @@ export function narrationManuscript(): Record<string, string> {
 export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
-  if (game.phase === 'final') return 'berattare-slut'
+  // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
+  if (game.phase === 'final') return game.winner || game.solved ? 'berattare-slut' : undefined
   // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
   if (game.timing && (!game.timing.finished || game.wait)) return
+  if (game.sorting && (!game.sorting.finished || game.wait)) return
+  // Tyst medan fotona tas och visas (#529).
+  if (game.reaction && (!game.reaction.finished || game.wait)) return
+  if (game.bet && (!game.bet.finished || game.wait)) return
+  if (game.letters && !game.letters.finished) return 'berattare-bokstavsgroten'
+  // Tyst medan resultatet visas.
+  if (game.letters && game.wait) return
   const round = game.minigame
   if (round && !round.finished) {
     return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'

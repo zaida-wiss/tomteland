@@ -66,6 +66,28 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   const done = seen(tv, timing => timing.stage === 'done')
   now += 270000
   expect((await late).timing?.me).toEqual({ stopped: true, late: true })
-  expect((await done).timing).toEqual({ stage: 'done', stopped: [1, 2] })
+  expect((await done).timing).toEqual({ stage: 'done', stopped: [1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 90000, place: 1, amount: 100, winner: true }, { seat: 2, time: 360000, place: 2, amount: 0, late: true }] } })
+  expect(rejected).toBe(false)
+})
+
+it('ett dubbeltryck på ett uppdrag kastar inte ut spelaren', async () => {
+  server = createServer(':memory:', () => now, { devTools: true })
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+  const tv = connect()
+  const [id] = await once(tv.emit('create'), 'room')
+  const first = connect()
+  const second = connect()
+  for (const phone of [first, second]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
+  const running = seen(first, timing => timing.stage === 'countdown')
+  tv.emit('devJump', 'timing')
+  await running
+
+  let rejected = false
+  first.on('rejected', () => { rejected = true })
+  // Andra trycket träffar ett uppdrag som redan är startat: servern säger nej men behåller spelaren.
+  const answer = once(first, 'game')
+  first.emit('mission', 'm1')
+  await answer
   expect(rejected).toBe(false)
 })

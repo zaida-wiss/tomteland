@@ -1,6 +1,7 @@
 import { test, expect, type Locator } from '@playwright/test'
 import { svagText } from './glas.js'
 import { joinGame, typeNisseName } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // WCAG: bakgrundsbilden kan vara vad som helst, så plattan måste räcka både över svart och över vitt.
 async function contrast(locator: Locator) {
@@ -33,21 +34,22 @@ test('lobbyns texter står på frostat glas och går att läsa', async ({ browse
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 375, height: 720 } })
   await joinGame(phone, url!)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   // Det längsta slumpnamnet varje gång (#305), så att slumpen inte avgör om plattan prövas.
   await typeNisseName(phone, 'Mjölkmustasch-Nisse')
   // Spelarens eget namn står överst och nissenamnet på raden under (#544: alla har skrivit sitt namn).
   const name = tv.locator('.roster .elf-info .nisse-line')
   await expect(name).toHaveText('Mjölkmustasch-Nisse')
   expect(await name.evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length }), 'namnet på en rad').toBe(1)
-  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.player-bar .mini-name', '.portal h3', '.portal figcaption', '.panel dt']) {
+  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.player-bar .mini-name', '.portal h3', '.portal figcaption']) {
     expect(await contrast(tv.locator(text)), 'TV ' + text).toBeGreaterThanOrEqual(4.5)
   }
   // Mobilens lobby har ingen platta: texten mäts mot den verkliga bakgrunden.
   await expect(phone.locator('.own .elf-info strong').first()).toBeVisible()
   expect(await svagText(phone)).toEqual([])
   // Genomskinligt frostat glas, samma som i resten av spelet, och inte bredare än texten behöver.
-  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.portal h3', '.portal figcaption']) {
+  // Välkomsten står på en träbräda (ägarens förlaga 2026-12-24), inte på glas. Kontrasten mäts ovan.
+  for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.portal figcaption']) {
     const plate = await tv.locator(text).first().evaluate(node => ({
       alpha: Number(getComputedStyle(node).backgroundColor.match(/[\d.]+/g)![3] ?? 1),
       blur: getComputedStyle(node).backdropFilter, spare: node.clientWidth,

@@ -1,0 +1,16 @@
+/* Säker på det? (#534): lugn skärm, utmaningen i fokus. */
+.saker { display: grid; gap: .75rem; justify-items: center; align-content: center; text-align: center; color: #fff7db }
+.saker p { margin: 0 }
+.saker .countdown { color: #ffd36b }
+.saker-vem { font-size: 1.4rem }
+.saker-text { overflow-wrap: anywhere; color: #ffd98a; font-size: 1.5rem; font-weight: bold }
+.tv .saker-vem { font-size: 1.8rem }
+.tv .saker-text { max-width: 30ch; font-size: 2.4rem }
+.saker-resultat { font-size: 1.6rem }
+/* Mobilen visar bara utmaningen och knappen. */
+main:not(.tv):has(.saker) {
+  & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
+  & .saker-knapp { width: min(70vw, 40dvh, 16rem); aspect-ratio: 1; padding: .5rem; border-radius: 50%; font-size: 1.8rem }
+  & .saker-knapp[aria-disabled="true"] { opacity: .6 }
+  & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
+}

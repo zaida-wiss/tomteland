@@ -1,5 +1,5 @@
 import { MAX_PLAYERS } from './limits.js'
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -7,9 +7,15 @@ import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { betActive, betCloses } from './bet.js'
+import { AUCTION_ITEMS, type Kind } from './auction.js'
+import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
+import { sortingCloses } from './sorting.js'
+import { lettersActive } from './letters.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 import { lastMidnight } from './midnight.js'
+import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
 // Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
 const KEPT = 14 * 86400000
@@ -24,17 +30,26 @@ type Room = {
   session: Session
   tv?: Client
   players: Map<string, Client>
+  /** Reaktionsfotona (#529): bara i minnet, aldrig i sessionen, på disk eller i loggar. */
+  vault: Vault
   // Spelarnas egna bilder (#683). Bara i minnet: aldrig i databasen eller i loggar.
   photos: Map<string, { data: string, version: number }>
+  /** Samtalet som senast skickades till varje mobil (#212). */
+  tips: Map<string, string | undefined>
 }
 
 // 240 pixlar bred jpeg från fotoredigeraren ryms med god marginal.
 const MAX_PHOTO_LENGTH = 100_000
 const isPhoto = (value: unknown): value is string => typeof value === 'string' && value.length <= MAX_PHOTO_LENGTH &&
   /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
-const finished = (game?: Game) => !!game?.winner || !!game?.solved?.length
+// Ett streck är en lista punkter, färg och tjocklek. Att punkterna ligger mellan 0 och 1 kontrolleras i drawing.ts.
+function isStroke(value: unknown): value is { points: [number, number][], color: string, width: number } {
+  if (!value || typeof value !== 'object') return false
+  const { points, color, width } = value as Record<string, unknown>
+  return Array.isArray(points) && typeof color === 'string' && typeof width === 'number'
+}
 
-export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
+export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false, minigames = false } = {}) {
   const db = typeof source === 'string' ? localStore(source) : source
   const http = createHttpServer((request, response) => {
     if (request.url?.split('?')[0] === '/revision.txt') {
@@ -67,11 +82,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map(), photos: new Map() }
+    return { session, players: new Map(), photos: new Map(), vault: newVault(), tips: new Map() }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
+  const children = (room: Room, members: string[]) => members.filter(member => room.session.profiles?.[member]?.level === 'child')
 
+  // Bilderna från ett avslutat spel raderas senast vid midnatt, om ingen har tryckt Avsluta (#700).
+  const overnight = ({ finishedAt }: Session) => finishedAt !== undefined && finishedAt < lastMidnight(now())
   // Varje anslutning får bara det som är nytt, så att bilderna inte skickas om vid varje tryck.
   const sentPhotos = new WeakMap<Client, Map<number, number>>()
   let photoVersion = 0
@@ -88,8 +106,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
 
   function publish(room: Room, only?: Client) {
-    // Spelet är slut: bilderna raderas ur minnet direkt (beslut 2026-12-24).
-    if (finished(room.session.game)) room.photos.clear()
+    if (overnight(room.session)) room.photos.clear()
     const tv = only ? undefined : room.tv
     const receivers = [...room.players].filter(([, client]) => !only || client === only)
     tv?.emit('roster', roster(room.session, room.players))
@@ -99,6 +116,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of receivers) {
       client.emit('roster', roster(room.session, room.players, member))
       client.emit('peers', peers)
+      const near = nearOutfits(room.session, member)
+      if (near) client.emit('near', near)
     }
     const playing = online(room)
     const state = { players: playing.length, rings: room.session.rings }
@@ -112,7 +131,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
     tv?.emit('game', view(game, undefined, timestamp, names, playing))
-    for (const [member, client] of receivers) client.emit('game', view(game, member, timestamp, names, playing))
+    const villagers = room.session.villagers?.map(({ id, name }) => ({ id, name }))
+    for (const [member, client] of receivers) {
+      const own = view(game, member, timestamp, names, playing)
+      room.tips.set(member, own.tip?.id)
+      if (own.call?.open) own.call.villagers = villagers
+      if (own.call?.active) own.call.active.name = villagers?.find(v => v.id === own.call!.active!.villager)?.name ?? ''
+      client.emit('game', own)
+    }
   }
 
   // Räknas från senaste aktiviteten, aldrig från skapandet.
@@ -121,6 +147,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
       rooms.delete(id)
+      room.vault.clear()
       room.tv?.emit('rejected')
       for (const player of room.players.values()) player.emit('rejected')
     }
@@ -138,14 +165,17 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
   }
   purge()
-  const cleanup = setInterval(() => { expire(); purge() }, 60000).unref()
+  function purgePhotos() {
+    for (const room of rooms.values()) if (room.photos.size && overnight(room.session)) publish(room)
+  }
+  const cleanup = setInterval(() => { expire(); purge(); purgePhotos() }, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
     const playing = online(room)
-    const child = playing.filter(member => session.profiles?.[member]?.level === 'child')
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child })
+    const child = children(room, playing)
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
@@ -159,6 +189,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
+    pruneVault(game, room.vault)
     // Den som inte hann välja är inte med och får veta det.
     for (const [member, client] of room.players) if (!(member in updated.members)) {
       room.players.delete(member)
@@ -170,9 +201,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const tick = setInterval(() => {
     for (const [id, current] of rooms) {
       const game = current.session.game
+      // Bara mobilen som ska ringa får en uppdatering. De andra märker inget.
+      if (game?.tips) for (const [member, client] of current.players) {
+        if (tipView(game, member, now())?.id !== current.tips.get(member)) publish(current, client)
+      }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -271,7 +306,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Spelarens egen bild visas för alla (beslut 2026-12-24). `null` tar bort den.
     socket.on('photo', value => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
-      if (!room.session.profiles?.[memberKey] || finished(room.session.game)) return
+      if (!room.session.profiles?.[memberKey] || overnight(room.session)) return
       if (value === null) {
         if (!room.photos.delete(memberKey)) return
       } else {
@@ -337,6 +372,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
     })))
 
+    // Svep och pilar: nästa eller föregående lediga figur eller namn, var för sig.
+    socket.on('browse', (what, step) => void changeProfile((profile, taken) => {
+      if (step !== 1 && step !== -1) return false
+      if (what === 'name') {
+        const name = stepName(profile.name, taken, step)
+        return name === profile.name ? undefined : { name }
+      }
+      if (what !== 'figure') return false
+      const others = Object.entries(room!.session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.id)
+      const id = stepOutfit(profile.id, others, step)
+      return id === profile.id ? undefined : { id }
+    }))
+
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return
       const session = room.session
@@ -353,8 +401,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
-            || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
+            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
           return reject()
         }
       })
@@ -372,13 +420,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const session = current.session
       await db.save({ ...session, game: undefined, villagers: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
       rooms.delete(session._id)
+      current.vault.clear()
       current.photos.clear()
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
-      if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking') && { step: target } }
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap'].includes(action)) return
+      if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking' || target === 'preparation') && { step: target } }
       return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))
     // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
@@ -408,17 +457,78 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       return { type: 'seal', player: memberKey,
         guesses: guesses.map(({ seat, item, place, motive }) => ({ culprit: players[seat - 1], item, place, motive })) }
     }))
+    // Mobilen startar ett köpt uppdrag (#496). Bara spelarens egna uppdrag kan startas.
+    socket.on('mission', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
+      ? { type: 'mission', player: memberKey, id } : undefined))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
+    socket.on('tipheard', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
+      ? { type: 'tipheard', player: memberKey, id } : undefined))
+    // Rita-gissa (#503): regler och gränser ligger i engine och drawing.ts. Här bara formen på det som kommer in.
+    // En telefon kan inte starta en tur. Det gör spelet, och än så länge bara utvecklingsvyns hopp.
+    socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))
+    socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
+      ? { type: 'stroke', player: memberKey, stroke } : undefined))
+    socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
+      && Number.isInteger(from) && Number.isInteger(to) && typeof seen === 'string'
+      ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'lettersskip', player: memberKey } : undefined))
+    // Köpt fördel (#632). Mobilen anger fördel och vald plats; servern kontrollerar båda.
+    socket.on('use', (advantage, target) => command(() => room?.players.get(memberKey) === socket && typeof advantage === 'string'
+      && (target === undefined || Number.isInteger(target))
+      ? { type: 'use', player: memberKey, advantage, ...target !== undefined && { target } } : undefined))
+    // Bara en bybo i det här spelet går att ringa.
+    socket.on('call', villager => {
+      if (!room?.session.villagers?.some(v => v.id === villager)) return
+      command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
+    })
+    for (const type of ['drawright', 'drawskip'] as const) {
+      socket.on(type, nr => command(() => room?.players.get(memberKey) === socket && Number.isInteger(nr)
+        ? { type, player: memberKey, nr } : undefined))
+    }
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'begin', 'missed', 'hangup'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
 
+    // Reaktionsfoto (#529): fotot går till rummets minne. Spelet får bara veta att ett har skickats.
+    socket.on('reactionPhoto', (photo, acknowledge) => {
+      if (typeof acknowledge !== 'function') return
+      enqueue(async () => {
+        const current = room
+        const game = current?.session.game
+        if (!current || rooms.get(current.session._id) !== current || current.players.get(memberKey) !== socket
+          || !game?.reaction || typeof photo !== 'string') return acknowledge(false)
+        const reaction = acceptPhoto(game.reaction, current.vault, memberKey, photo, now())
+        if (!reaction) return acknowledge(false)
+        try {
+          await commit(current, { ...game, reaction }, false)
+        } catch (error) {
+          current.vault.delete(memberKey)
+          throw error
+        }
+        acknowledge(true)
+      })
+    })
+    socket.on('reactionPhotos', acknowledge => {
+      if (typeof acknowledge !== 'function') return
+      enqueue(async () => {
+        const game = room?.session.game
+        if (!room || rooms.get(room.session._id) !== room || !game?.reaction) return acknowledge([])
+        const photos = fetchPhotos(game.reaction, room.vault, { tv: room.tv === socket }, now())
+        acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
+      })
+    })
+    // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
+    socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
+      ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
+    socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
+
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
-      const game = devJump(room.session.game ?? newGame(), online(room), place, now())
+      const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)))
       if (game) await commit(room, game, true)
     }))
 
@@ -447,8 +557,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (tvLeft && game?.wait && !game.paused) {
-          // Utan TV ska ingen förlora tid för samtal och uppdrag, inte ens när fliken legat i bakgrunden (#338).
+        if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
+          // Utan TV ska ingen förlora tid för samtal, uppdrag och utmaningar, inte ens när fliken legat i bakgrunden (#338).
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
         } else if (!tvLeft && game?.ready?.includes(memberKey)) {
           const session = current.session
@@ -459,6 +569,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           await db.save(updated)
           current.session = updated
           publish(current)
+        } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
+          // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
+          await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (game && lettersActive(game)) {
+          // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
+          const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
+          if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)

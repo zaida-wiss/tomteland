@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
@@ -22,6 +22,10 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await field.press('Enter')
     await expect(phone.getByText('Mjölkmustaschmannen', { exact: true })).toBeVisible()
     await expectMobileFit(phone)
+    // Andra plattformar ritar texten några pixlar högre (Linux i CI: 11). Det måste finnas utrymme för det.
+    const taller = await phone.addStyleTag({ content: '.own .nisse-line { padding-bottom: 12px }' })
+    await expectMobileFit(phone)
+    await taller.evaluate(element => (element as Element).remove())
     await phone.locator('.name-text.nisse-name').click()
     await phone.setViewportSize({ width: viewport.width, height: 300 })
     await expectMobileFit(phone)
@@ -43,7 +47,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
@@ -86,7 +90,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -111,9 +115,11 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait()
+    // Nisseauktionen efter minispelet, utom det sista (#491). Dialogen godkänns redan ovan.
+    if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
     if (round === 7) {
-      const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
+      const guess = phone.getByRole('button', { name: /^Gissningar/ })
       await guess.click()
       const portrait = tv.locator('.player-bar [data-nisse]').first()
       const selectedId = await portrait.getAttribute('data-nisse')
@@ -136,8 +142,26 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
         await expect(phone.getByRole('button', { name: `Plats: ${name}`, exact: true })).toBeVisible()
       }
       expect(places.size).toBe(10)
-      await phone.getByRole('button', { name: /^Motiv(:|$)/ }).click()
-      await phone.getByRole('group', { name: 'Välj motiv' }).locator('.valslista-rad').nth(0).click()
+      // Alla tio motiv (#222) i samma lista (#684): egen bild, samma ord i uppläsningen, och valet ryms på knappen.
+      await phone.evaluate(() => { window.speechSynthesis.speak = message => { document.body.dataset.spoken = message.text } })
+      const motives = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        await phone.getByRole('button', { name: /^Motiv(:|$)/ }).click()
+        const why = phone.getByRole('group', { name: 'Välj motiv' })
+        await expect(why.locator('.valslista-rad')).toHaveCount(10)
+        const row = why.locator('.valslista-rad').nth(i)
+        const name = await row.locator('.valslista-namn').innerText()
+        motives.add(name)
+        await expect(row.locator('.valslista-bild > *')).toHaveAttribute('aria-label', name)
+        await why.getByRole('button', { name: `Lyssna på ${name}`, exact: true }).click()
+        await expect(phone.locator('body')).toHaveAttribute('data-spoken', name)
+        await expectMobileFit(phone)
+        await row.click()
+        // Namnet som läses upp bär både fältet och det synliga ordet (#357).
+        await expect(phone.getByRole('button', { name: `Motiv: ${name}`, exact: true })).toContainText(name)
+        await expectMobileFit(phone)
+      }
+      expect(motives.size).toBe(10)
       await expectMobileFit(phone)
       await guess.click()
     }
@@ -166,6 +190,10 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(4)
+  await expectMobileFit(phones[0])
+  // #685: även med en rad utfälld skrollar bara listan, aldrig sidan.
+  await phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first().click()
+  await expect(phones[0].getByRole('region')).toBeVisible()
   await expectMobileFit(phones[0])
   for (const screen of phones) await screen.close()
 })

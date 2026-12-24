@@ -5,7 +5,7 @@ export function Preparation({ game, choose }: { game: GameView, choose: (action:
   return (
     <div className="gather">
       <h2>Snart minispel</h2>
-      <p>En nisse visar en julfras utan ord. Ni andra gissar högt.</p>
+      <p>{waiting.about}</p>
       <p aria-live="polite">Väntar på {waiting.missing.length > 6 ? waiting.missing.length + ' nissar' : waiting.missing.map(seat => game.names?.[seat - 1] ?? 'Nisse ' + seat).join(', ')}</p>
       {game.me && (!waiting.ready
         ? <button className="nasta" onClick={() => choose('ready')}>Redo</button>

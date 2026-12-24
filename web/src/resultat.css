@@ -1,0 +1,9 @@
+/* Upp till 30 spelare ska rymmas utan att kapas: brickorna radbryts. */
+.resultat { text-align: center; color: #fff7db; }
+.resultat h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.resultat ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.resultat p { margin: .25rem 0 0; }
+.tv .resultat { font-size: 1.2rem; }
+.tv .resultat h3 { font-size: 1.8rem; }
+.minispelvy { display: contents; }
+.minispelvy[hidden] { display: none; }

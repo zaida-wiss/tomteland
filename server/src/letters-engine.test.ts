@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest'
+import { devJump } from './devJump.js'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+import { LETTERS_TIME } from './letters.js'
+import { narration } from './narration.js'
+
+// Testgräns (#547): play() och view() för Bokstavsgröten i spelet. Orden läses ur serverns läge bara för att bygga rätt flyttar.
+const players = ['a', 'b', 'c']
+const now = 1000
+const context = { now, online: players }
+const started = () => devJump(newGame(), players, 'letters', now)!
+const run = (game: Game, command: Command, at = context) => {
+  const next = play(game, command, at)
+  expect(next, JSON.stringify(command)).toBeDefined()
+  return next!
+}
+function solve(game: Game, player: string, at = context) {
+  const solved = game.letters!.players[player].solved.length
+  const word = game.letters!.words[game.letters!.players[player].queue[0]]
+  for (let i = 0; i < word.length && game.letters!.players[player].solved.length === solved; i++) {
+    const tiles = view(game, player, at.now).letters!.me!.tiles
+    const from = tiles.indexOf(word[i], i)
+    if (from !== i) game = run(game, { type: 'lettersmove', player, from, to: i }, at)
+  }
+  return game
+}
+const timeout = (game: Game, at = now + LETTERS_TIME) => run(game, { type: 'timeout' }, { now: at, online: players })
+const coins = (game: Game) => players.map(player => game.coins?.[player] ?? 0)
+
+describe('Bokstavsgröten i spelet', () => {
+  it('startar i en runda, och TV:n ser klockan och antal men varken ord eller bokstäver', () => {
+    const game = started()
+    const tv = view(game, undefined, now)
+    expect(tv.letters).toEqual({ remaining: LETTERS_TIME, finished: false, scores: [1, 2, 3].map(seat => ({ seat, solved: 0 })) })
+    expect(tv.minigame).toBeUndefined()
+    expect(JSON.stringify(tv)).not.toContain(game.letters!.words[0])
+    expect(view(game, 'a', now).letters!.me).toMatchObject({ solved: [] })
+    expect(view(game, 'a', now).letters!.me!.tiles).toHaveLength(game.letters!.words[0].length)
+  })
+
+  it('ett löst ord syns bara för spelaren själv, och TV:n räknar upp', () => {
+    const before = started()
+    const word = before.letters!.words[0]
+    const game = solve(before, 'a')
+    expect(view(game, 'a', now).letters!.me!.solved).toEqual([word])
+    expect(view(game, 'b', now).letters!.me!.solved).toEqual([])
+    expect(view(game, undefined, now).letters!.scores[0]).toEqual({ seat: 1, solved: 1 })
+  })
+
+  it('flest lösta vinner, den utan lösta ord får inget och potten delas ut en enda gång', () => {
+    let game = solve(solve(started(), 'b'), 'b')
+    game = timeout(solve(game, 'a'))
+    expect(coins(game)).toEqual([60, 90, 0])
+    expect(view(game, undefined, now).letters).toMatchObject({ finished: true, scores: [
+      { seat: 2, solved: 2, place: 1, amount: 90 }, { seat: 1, solved: 1, place: 2, amount: 60 }, { seat: 3, solved: 0, place: 3, amount: 0 }] })
+    expect(play(game, { type: 'timeout' }, { now: now + 2 * LETTERS_TIME, online: players })?.coins).not.toEqual({ a: 120, b: 180 })
+    expect(coins(run(game, { type: 'done', player: 'a' }))).toEqual([60, 90, 0])
+  })
+
+  it('löser ingen något delas inget ut', () => {
+    expect(coins(timeout(started()))).toEqual([0, 0, 0])
+  })
+
+  it('väntar in tiden, och sedan följer tre minuter efter minispelet och nästa runda går att starta', () => {
+    const game = started()
+    expect(play(game, { type: 'timeout' }, context)).toBeUndefined()
+    expect(play(game, { type: 'done', player: 'a' }, context)).toBeUndefined()
+    const done = timeout(game)
+    expect(done.wait).toMatchObject({ after: true })
+    expect(play(done, { type: 'lettersmove', player: 'a', from: 0, to: 1 }, context)).toBeUndefined()
+  })
+
+  it('går inte att pausa för hand, men ett nätavbrott fryser tiden', () => {
+    const game = started()
+    expect(play(game, { type: 'pause', player: 'a' }, context)).toBeUndefined()
+    expect(play(game, { type: 'host', action: 'pause' }, context)).toBeUndefined()
+    let paused = run(game, { type: 'drop' }, { now: now + 1000, online: players })
+    expect(paused.paused).toBe(true)
+    expect(play(paused, { type: 'lettersskip', player: 'a' }, context)).toBeUndefined()
+    expect(play(paused, { type: 'timeout' }, { now: now + 2 * LETTERS_TIME, online: players })).toBeUndefined()
+    paused = run(paused, { type: 'host', action: 'resume' }, { now: now + 500000, online: players })
+    expect(view(paused, undefined, now + 500000).letters!.remaining).toBe(LETTERS_TIME - 1000)
+  })
+
+  it('slutar när alla anslutna är klara, och den som har lämnat räknas inte', () => {
+    let game = run(started(), { type: 'leave', player: 'c' })
+    expect(view(game, undefined, now).letters!.scores.map(score => score.seat)).toEqual([1, 2])
+    game = { ...game, letters: { ...game.letters!, players: { ...game.letters!.players, a: { ...game.letters!.players.a, queue: game.letters!.players.a.queue.slice(0, 1) } } } }
+    game = solve(game, 'a')
+    expect(game.letters!.finished).toBe(false)
+    game = run(game, { type: 'sync' }, { now, online: ['a'] })
+    expect(game.letters!.finished).toBe(true)
+  })
+
+  it('TV:ns Hoppa över avslutar spelet, och berättaren säger vad man ska göra så länge det pågår', () => {
+    const game = started()
+    expect(narration(game, now)).toBe('berattare-bokstavsgroten')
+    const skipped = run(game, { type: 'host', action: 'skip' })
+    expect(skipped.letters!.finished).toBe(true)
+    expect(narration(skipped, now)).toBeUndefined()
+  })
+
+  it('ett drag som gjordes mot en gammal ordning flyttar ingenting', () => {
+    const game = started()
+    const seen = view(game, 'a', now).letters!.me!.tiles.join('')
+    const moved = run(game, { type: 'lettersmove', player: 'a', from: 0, to: 1, seen })
+    // Två lika bokstäver intill varandra ger samma ordning. Då är draget inte gammalt.
+    if (view(moved, 'a', now).letters!.me!.tiles.join('') === seen) return
+    expect(play(moved, { type: 'lettersmove', player: 'a', from: 2, to: 0, seen }, context)).toBeUndefined()
+  })
+
+  it('sparar bara bokstäver för ord som spelaren har kommit till', () => {
+    expect(Object.keys(started().letters!.players.a.tiles)).toHaveLength(1)
+    expect(Object.keys(solve(started(), 'a').letters!.players.a.tiles)).toHaveLength(2)
+  })
+})

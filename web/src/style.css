@@ -200,7 +200,7 @@ video.awake {
 [data-playing=true] header p { display: none }
 main[data-playing=true] > header, .tv[data-playing=true] [data-testid=phase] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 /* En panel utan något synligt innehåll ritas inte. */
-.tv[data-playing=true] section:not(:has(.game > :not([data-testid=phase]), .hint)) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+.tv[data-playing=true] section:not(:has(.game > :not([data-testid=phase], .minispelvy), .minispelvy > *, .hint)) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 [data-playing=true] .elf-portrait { max-width: 5rem }
 [data-playing=true] .roster { padding: .8rem }
 [data-playing=true] .game { margin-top: .75rem; gap: .55rem }
@@ -330,9 +330,13 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 }
 :is(.tv, .own) .nisse-name::before, :is(.tv, .own) .nisse-name::after { content: '”' }
 .portal { margin: 0 }
+/* Välkomsten står på en bräda på träskylten, ovanför rutan med QR-koden (ägarens förlaga 2026-12-24). */
 .portal h3 {
-  position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
-  font: 400 calc(var(--sh) * .045)/1.15 var(--script); color: #ffe294; text-align: center; text-shadow: 0 2px 4px #06192d, 0 0 12px #06192d;
+  position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .1725); translate: -50%; bottom: calc(var(--sh) * .46);
+  box-sizing: border-box; width: calc(var(--sw) * .145); padding: calc(var(--sh) * .012) .2em;
+  font: 400 calc(var(--sh) * .032)/1.2 var(--script); color: #ffe7b0; text-align: center; text-wrap: balance; text-shadow: 0 2px 3px #1c0d04;
+  background: linear-gradient(#6b3f1f, #4a2912) #5a3418; border: 2px solid #ffd36b; border-radius: .5rem;
+  box-shadow: inset 0 0 0 3px #4a2912, inset 0 0 0 4px #c99a4a, 0 4px 10px #0008;
 }
 /* Storbild inne i portalens ljus. Tonar in och ut inom sina sju sekunder. */
 .portal .portal-nisse { position: fixed; z-index: 3; left: calc(var(--sw) * .695); width: calc(var(--sw) * .15); bottom: calc(var(--sh) * .25); animation: portal-fade 7s both }
@@ -383,7 +387,7 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 .tv .invite-mini {
   position: fixed;
   z-index: 6;
-  top: 1.6rem;
+  top: .5rem;
   left: 1rem;
   box-sizing: border-box;
   width: 10.5rem;
@@ -396,16 +400,32 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   text-align: center;
   color: #fff7db;
   background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter);
-  border: 1px solid var(--glas-kant);
+  border: 0;
   border-radius: .6rem;
 
   & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   /* Rubriken och ordet ”Spelnummer” finns för skärmläsare; numret och länken syns. */
   & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  & p { margin: 0; font-size: 1rem; line-height: 1.1 }
-  & svg { width: 6.5rem; height: auto; border-radius: .3rem }
-  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 1.3rem; letter-spacing: 0; line-height: 1.1 }
-  & a { color: #ffe294; padding: 0; font-size: 1rem; line-height: 1.1 }
+  & p { margin: 0; font-size: 12px; line-height: 1.1 }
+  & > svg { width: 3.25rem; height: auto; border-radius: .3rem }
+  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: 12px; letter-spacing: 0; line-height: 1.1 }
+  & a { color: #ffe294; padding: 0; font-size: 12px; line-height: 1.1 }
+}
+/* Lågt spelbräde: texten står bredvid koden, så att skylten ryms på brädet (#441). */
+html[data-brada=lag] .tv .invite-mini {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  width: 11rem;
+  gap: .1rem .3rem;
+  padding: .2rem .3rem;
+  align-content: start;
+  align-items: center;
+  & > svg { grid-column: 1; grid-row: 1 / span 3 }
+  & p:not(:first-of-type) { grid-column: 2 }
+  & .number, & a { grid-column: 2 }
+  & .number { grid-row: 1 }
+  & p:last-of-type { grid-row: 2 }
+  & a { grid-row: 3 }
 }
 /* Rundmärket ligger under skylten i miniatyr (#564). Prickarna (#563) ligger också där. */
 #root:has(.tv > .invite-mini) .frame-badge { top: 13.6rem }

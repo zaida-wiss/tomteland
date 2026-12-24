@@ -1,0 +1,13 @@
+/* Nisseauktionen (#491): ett fokus per skärm, texten bär betydelsen och symbolerna står bredvid namnen. */
+.auktion { display: grid; gap: .8rem; color: #fff7db; width: 100% }
+.auktion h2 { margin: 0; font: 400 1.6rem/1.25 var(--script); color: #ffd36b; text-align: center }
+.auktion p { margin: 0; text-align: center }
+.auktion-saker, .auktion-bud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center }
+.auktion-saker li, .auktion-bud li { display: flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 1rem; background: var(--glas); border: 1px solid var(--glas-kant) }
+.auktion-bud li[data-won="true"] { font-weight: bold }
+.auktion-val { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem }
+.auktion-val button { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; border-radius: 1.2rem; color: #fff7db; font: inherit; background: var(--glas); border: 1px solid var(--glas-kant) }
+.auktion-val button[aria-pressed="true"] { border: 3px solid #ffd36b }
+.auktion label { display: flex; align-items: center; justify-content: center; gap: .5rem }
+.auktion input { width: 6rem; min-height: 44px; font: inherit }
+.auktion-vantar { opacity: .85 }

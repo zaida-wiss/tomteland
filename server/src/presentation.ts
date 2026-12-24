@@ -26,3 +26,13 @@ export function cast(game: Game): GameView['cast'] {
     byborna: [...mystery.villagers]
   }
 }
+
+// Det som framkommit om varje nisse, sett av en spelare (#685). Släktskapet har alla hört i introt.
+export function framkommet(game: Game, player: string): NonNullable<GameView['framkommet']> {
+  return Object.fromEntries(game.players.map((about, index) => [index + 1, [
+    ...game.mystery!.relations.filter(r => r.player === about)
+      .map(({ role, villager }) => ({ text: `${role[0].toUpperCase()}${role.slice(1)} ${villager}.` })),
+    ...(game.found ?? []).filter(f => f.about === about && (!f.player || f.player === player))
+      .map(f => ({ text: f.text, ...f.player && { private: true as const } }))
+  ]]))
+}

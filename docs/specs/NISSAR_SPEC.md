@@ -74,7 +74,7 @@ En nisse kan ringa oavsett om den är skyldig eller oskyldig. Samtalen följer s
 
 ## Byta figur i lobbyn
 
-Spelaren sveper mellan lediga nissefigurer på mobilen eller slumpar med en tärning (beslut 2026-12-23, [#246](https://github.com/zaida-wiss/tomteland/issues/246)). Namnet fungerar likadant, för sig. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.
+Spelaren sveper mellan lediga nissefigurer på mobilen eller slumpar med en tärning (beslut 2026-12-23, [#246](https://github.com/zaida-wiss/tomteland/issues/246)). Namnet fungerar likadant, för sig. Små pilar ‹ › finns för den som hellre trycker. Bara lediga figurer och namn visas, och efter det sista börjar listan om. Ingen får samma bild som en annan spelare. Figuren kan inte bytas när spelet har startat.
 
 ## Vuxen eller barn (beslut 2026-12-23)
 Ett barns nisse är två tredjedelar av en vuxens höjd, med huvudet i nästan full storlek och fötterna på samma linje (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #590.
