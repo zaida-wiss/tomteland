@@ -1,5 +1,5 @@
 import { MAX_PLAYERS } from './limits.js'
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -99,6 +99,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of receivers) {
       client.emit('roster', roster(room.session, room.players, member))
       client.emit('peers', peers)
+      const near = nearOutfits(room.session, member)
+      if (near) client.emit('near', near)
     }
     const playing = online(room)
     const state = { players: playing.length, rings: room.session.rings }
@@ -336,6 +338,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('outfit', () => void changeProfile(profile => ({
       id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
     })))
+
+    // Svep och pilar: nästa eller föregående lediga figur eller namn, var för sig.
+    socket.on('browse', (what, step) => void changeProfile((profile, taken) => {
+      if (step !== 1 && step !== -1) return false
+      if (what === 'name') {
+        const name = stepName(profile.name, taken, step)
+        return name === profile.name ? undefined : { name }
+      }
+      if (what !== 'figure') return false
+      const others = Object.entries(room!.session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.id)
+      const id = stepOutfit(profile.id, others, step)
+      return id === profile.id ? undefined : { id }
+    }))
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return

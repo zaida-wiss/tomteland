@@ -234,6 +234,7 @@ function App() {
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState<'left' | 'ended'>()
   const [narrationProgress, setNarrationProgress] = useState(0)
+  const [near, setNear] = useState<[string, string]>()
   const [castStage, setCastStage] = useState(false)
   const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
   // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
@@ -326,6 +327,7 @@ function App() {
       setEntering(false)
     })
     socket.on('roster', setProfiles)
+    socket.on('near', setNear)
     socket.on('peers', setPeers)
     socket.on('photos', changes => setPhotos(now => {
       const next = { ...now }
@@ -450,6 +452,8 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                browse={(what, step) => { if (socket.connected) socket.emit('browse', what, step) }}
+                near={near}
                 choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
