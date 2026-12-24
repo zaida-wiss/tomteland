@@ -19,8 +19,9 @@ Kör Playwright med tre isolerade webbläsarkontexter för TV, mobil A och mobil
 | --- | --- | --- |
 | S1 | Vitest, testa återstart efter paus med 2, 3 och 4 spelare, varav en frånkopplad. | Det krävs 2, 2 respektive 3 olika röster. Dubbeltryck ger en röst. |
 | S2 | Integration, koppla ned en av fyra under ett minispel. Låt två trycka Starta. Låt sedan den fjärde spelaren lämna frivilligt i ett separat fall med tre kvarvarande. | Avbrott pausar alla. Två röster räcker vid tre kvarvarande, aldrig vid fyra. |
-| S3 | Integration med styrd klocka, spara framsteg, stäng alla klienter och starta om servern. Testa separata sessioner efter 71 och 73 timmar från senaste spelaktivitet. Skicka bara ping i det senare fallet. | Framsteg kan återställas efter 71 timmar. Efter 73 timmar är sessionen otillgänglig trots ping. Kontrollera även rensning av sessionen. |
-| S4 | Integration, avsluta först en delrunda och sedan hela spelet. | Fiktivt foto finns kvar på mobilen efter delrundan, skickas aldrig till servern och tas bort vid spelets slut. |
+| S3 | Integration med styrd klocka, spara framsteg, stäng alla klienter och starta om servern. Testa separata sessioner efter 13 och 15 dagar från senaste spelaktivitet. Skicka bara ping i det senare fallet. | Framsteg kan återställas efter 13 dagar. Efter 15 dagar är sessionen otillgänglig trots ping. Kontrollera även rensning av sessionen. |
+| S4 | Integration, avsluta först en delrunda och sedan hela spelet. | Spelarens egen bild finns kvar efter delrundan, skickas till servern, syns på TV:n och tas bort vid spelets slut (beslut 2026-12-24). |
+| S5 | Integration, avsluta ett spel och lämna ett annat orört i över 14 dagar, kör sedan nattrensningen. | Avslutade spels bilder är borta direkt, och det orörda sparade spelets bilder och data tas bort i nattrensningen. Spel som lämnats eller pausats men är yngre än 14 dagar finns kvar (beslut 2026-12-24). |
 
 ## Fysiska enheter
 
@@ -33,6 +34,6 @@ Logga datum, commit, fall, modell, OS, webbläsarversion, resultat och avvikelse
 - `e2e/mobileFit.spec.ts` mäter både sidan och inre paneler vid anslutning, namnbyte, foto, intro, förberedelse, spelbok, charad och omröstning. Testet använder 320 × 568 och 430 × 932 vid anslutning och simulerar 300 pixlars höjd vid textinmatning. Använd `expectMobileFit` från `e2e/mobileFit.ts` när nya privata vyer införs.
 - `e2e/wyr.spec.ts` följer åtta frågor med TV och två mobiler, placering, omplacering, hemliga val, belöning och saldo. `e2e/responsiveFrame.spec.ts` mäter QR-kodens och startknappens placering vid 720p, 1080p och 1024 × 768.
 - `e2e/readaloud.spec.ts` kontrollerar att charaden öppnas först efter ett eget tryck, skyddas igen vid omladdning och inte läses upp i högtalaren. Gemensamma övergångar har samma korta vibration.
-- `e2e/expiration.spec.ts` och `e2e/cleanup.spec.ts` täcker återöppning, frånkoppling, bekräftat utträde och avslut över flikar. Serverns tiodygnstak provas i `server/src/session.test.ts`.
+- `e2e/expiration.spec.ts` och `e2e/cleanup.spec.ts` täcker återöppning, frånkoppling, bekräftat utträde och avslut över flikar. Serverns 14 dagar från senaste aktivitet provas i `server/src/session.test.ts`.
 
 Även gissning och final mäts vid 320 × 568. Kvar att verifiera är fysiska tangentbord och skärmläsare, verkliga iOS- och Android-enheter samt installation som webbapp.

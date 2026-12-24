@@ -15,17 +15,16 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Frågebank om 40 frågor** (ägaren 2026-12-20, ändrar 32 till 40): åtta frågetyper (grupper) med **fem varianter** var (A–E), fem svar per fråga; **en variant per grupp dras** per spel, alltså åtta frågor. Alla fem svar i en fråga testar ett drag var. Texterna står i `WYR_QUESTIONS.md`. Varje frågetyp mäter en viss sak. 
-10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
-11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
-13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
+10. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
+11. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Från svar till lag och roller
 
 Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
 
 - Varje gång man spelar ska minst en fråga handla om att stå i centrum med allas blickar på sig (beslut 2026-12-23, #240). Det uppfylls av grupp 1 i [frågebanken](../WYR_QUESTIONS.md), eftersom en fråga ur varje grupp alltid dras. Ingen extra fråga läggs till.
-- Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
+- Bara Extraversion används ur profilen, för att skydda den som absolut inte vill uppträda, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 - Peka ut kan köpas för uppgifter som kräver socialt mod, och den utpekade kan passa vidare med Friköp ([auktionens utbud](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
 
 Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
@@ -35,7 +34,6 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 
 ## Återstod efter #165
 - Symboler som passar varje svar (designarbete, inte valda).
-- Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
@@ -43,7 +41,6 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 
 ## Öppet (måste avgöras)
 - Uppläsning (inte längre öppet): nissrösten från Julcharader, skapad i förväg med röstskriptet (beslut 2026-12-23). 240 korta klipp: 40 frågor och 200 svar. Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
-- Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
 - Taket "upp till 30" spelare (koden tillåter 2–30 sedan #234; TV-panelen är inte provad över 4 än, se #435).
@@ -53,7 +50,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 1. Frågebank och dragning #165.
 2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
 3. Uppläsning #168 är byggd (klippen är skapade med röstskriptet).
-4. Beslut om lag #164 och lagbygge #167.
+4. Bara Extraversion används ur profilen, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.

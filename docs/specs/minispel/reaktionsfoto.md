@@ -22,5 +22,7 @@ Inga om reglerna.
 - Pyntet är färdigt i spelet, som en bakgrundsbild eller liknande. Spelarna pyntar inte själva (2026-12-23). Utseendet är godkänt av ägaren: mörkröd sammet med granris, pärlband och guldglitter i kanterna. Varje foto sitter i en guldram med ett klistermärke i ett hörn (tomteluva, pepparkaka, polkagris, snöflinga eller stjärna), aldrig över ansiktet. Ramarna slumpas så att två foton intill varandra ser olika ut.
 - Bilderna tonas snyggt in och ut med mjuka, härliga övergångar (2026-12-23). Tolkning: den som har valt minskad rörelse på sin enhet får enkla toningar utan rullning.
 
+- Röstningen slutar när alla anslutna har röstat, eller efter 40 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #530.
+
 ## Grillhistorik
 Inga.

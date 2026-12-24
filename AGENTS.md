@@ -13,8 +13,8 @@ Spelet:
 3. Driften ska vara kostnadsfri. [Drift](docs/DRIFT.md)
 4. Man spelar utan konto. [Spelregler](GAME_SPEC.md)
 5. Färg, form, storlek och symboler visar vad som ska få fokus, så att små barn kan spela själva och hjärntrötta snabbt ser det. Färg är aldrig ensam signal. [Designsystemet](docs/design/DESIGN_SYSTEM.md)
-6. Skärmen är så tom som möjligt. Klick och dra räcker, utan reglage. Behövs andra knappar är de diskreta symboler i marginalen. Ett barn som klickar på allt ska inte kunna lämna spelet av misstag. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm)
-7. Tillgängligt: alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA. All text går alltid att läsa. Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm)
+6. Skärmen är så tom som möjligt. Klick och dra räcker, utan reglage. Behövs andra knappar är de diskreta symboler i marginalen. Ett barn som klickar på allt ska inte kunna lämna spelet av misstag. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren)
+7. Tillgängligt: alla ska kunna delta och få stöd när något är svårt, enligt WCAG 2.2 nivå AA. All text går alltid att läsa. Högst en eller två knappar väcker uppmärksamhet, och bara för det som ska väljas härnäst. [Designsystemet](docs/design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren)
 
 Arbetet:
 

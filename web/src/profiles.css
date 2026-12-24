@@ -102,8 +102,8 @@ main:not(.tv) .panel > .game::before { content: ''; position: absolute; inset: 0
 .photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
 .photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-/* Stående oval att passa in huvudet i. */
-.photo-camera { width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
+/* Stående oval att passa in huvudet i. Formen (faceOval) delas med nissens ansiktshål. */
+.photo-camera { width: 12rem; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
 label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; background: var(--glas); border: 1px solid #fff7db99 }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }

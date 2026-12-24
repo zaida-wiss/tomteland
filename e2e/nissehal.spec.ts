@@ -1,7 +1,7 @@
 import { test, expect, chromium, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
+import { nisseIds, holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
 import { joinGame, takePhoto } from './intro.js'
 
 // Fiktiv, enfärgad testbild (ingen riktig person): magenta låtsaskamera-film i YUV4MPEG2, en bildruta.
@@ -79,5 +79,32 @@ test.describe('fotot syns bara genom nissens hål', () => {
       expect(photoArea).toBeGreaterThan(holeArea * 0.7) // vissa målade hål är inte perfekta ellipser
       await camera.close()
     })
+  }
+})
+
+// Ägaren 2026-12-24 (#687): det genomskinliga ansiktet ryms i den avlånga ovalen, så att fotot syns överallt i hålet.
+test('varje nisses genomskinliga ansikte ryms i ovalen', async ({ page }) => {
+  await page.goto('/')
+  for (const id of nisseIds.slice(0, 27)) {
+    const clear = await page.evaluate(async url => {
+      const image = new Image()
+      image.src = url
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width; canvas.height = image.height
+      const ctx = canvas.getContext('2d')!
+      ctx.drawImage(image, 0, 0)
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+      const points: [number, number][] = []
+      // Ansiktets kärna; utanför den ligger hår och glipor mot bakgrunden.
+      for (let y = 280; y < 480; y += 2) for (let x = 220; x < 365; x += 2) {
+        if (((x - 292) / 70) ** 2 + ((y - 385) / 88) ** 2 <= 1 && data[4 * (y * canvas.width + x) + 3] < 128) points.push([x, y])
+      }
+      return points
+    }, `/nissar/${id}.webp`)
+    const hole = holeFor(id)
+    const clip = { ...hole, rx: hole.rx * 1.03, ry: hole.ry * 1.03 }
+    expect(clear.length).toBeGreaterThan(3500)
+    expect({ id, outside: clear.filter(([x, y]) => !holeContains(clip, x, y)).slice(0, 3) }).toEqual({ id, outside: [] })
   }
 })
