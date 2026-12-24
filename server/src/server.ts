@@ -128,7 +128,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   let pending = Promise.resolve()
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
-    const game = play(session.game ?? newGame(), order, { now: now(), online: online(room) })
+    const playing = online(room)
+    const child = playing.filter(member => session.profiles?.[member]?.level === 'child')
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
