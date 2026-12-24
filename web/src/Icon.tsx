@@ -7,6 +7,8 @@ const icons = {
   skip: 'M5 5v14l11-7Zm14 0v14',
   restart: 'M4 4v6h6M4.5 10a8 8 0 1 1 0 5',
   stop: 'M6 6h12v12H6Z',
+  // Stoppa en nisses tid (#518). Får inte se ut som ”Avsluta spelet”.
+  stopwatch: 'M12 6a8 8 0 1 0 0 16 8 8 0 1 0 0-16Zm0 4v4l3 2M9 2h6',
   leave: 'M14 4H5v16h9M10 12h11m-4-4 4 4-4 4',
   close: 'M6 6l12 12M18 6 6 18',
   back: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',

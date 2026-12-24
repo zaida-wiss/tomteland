@@ -9,6 +9,8 @@ export type Sorting = {
   countdown: number
   /** När klockan startar, efter nedräkningen. */
   start: number
+  /** Sätts när servern har sagt till att förberedelsen är slut. */
+  counting?: true
   running: boolean
   /** I den ordning de stoppade. `missed` är den som inte blev klar inom tidsgränsen. */
   stops: { player: string, at: number, missed?: true }[]
@@ -29,9 +31,9 @@ export function startSorting(game: Game, context: RoundContext): Game | undefine
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, sorting }
 }
 
-/** När servern själv ska agera: då klockan startar och vid tidsgränsen. */
+/** När servern själv ska agera: då nedräkningen börjar, då klockan startar och vid tidsgränsen. */
 export function sortingCloses(sorting: Sorting): number {
-  return sorting.finished ? Infinity : sorting.running ? sorting.start + LIMIT : sorting.start
+  return sorting.finished ? Infinity : sorting.running ? sorting.start + LIMIT : sorting.counting ? sorting.start : sorting.countdown
 }
 
 export function stopSorting(game: Game, player: string, context: RoundContext): Game | undefined {
@@ -45,7 +47,8 @@ export function stopSorting(game: Game, player: string, context: RoundContext): 
 export function timeoutSorting(game: Game, context: RoundContext): Game | undefined {
   const sorting = game.sorting!
   if (sortingCloses(sorting) > context.now) return
-  return context.now >= sorting.start + LIMIT ? expire(game, sorting) : { ...game, sorting: { ...sorting, running: true } }
+  if (context.now >= sorting.start + LIMIT) return expire(game, sorting)
+  return { ...game, sorting: { ...sorting, ...context.now < sorting.start ? { counting: true as const } : { running: true } } }
 }
 
 // Tidsgränsen är nådd: de som är kvar räknas som ”Inte klar”.
@@ -72,7 +75,7 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
   if (stage === 'countdown') view.remaining = sorting.start - now
   if (player === undefined) {
     // TV:n: klockan och alla deltagare i ordning från plats 1. Ingen tid visas för den som inte har stoppat.
-    if (stage === 'running' || stage === 'done') view.clock = elapsed(now)
+    if (stage === 'running') view.clock = elapsed(now)
     view.times = game.players.flatMap((p, index) => {
       if (game.left.includes(p) || !sorting.participants.includes(p)) return []
       const seat = index + 1

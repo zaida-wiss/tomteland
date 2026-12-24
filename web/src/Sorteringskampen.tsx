@@ -42,7 +42,7 @@ export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting,
           <Countdown remaining={sorting.remaining ?? 0} />
         </>
       )}
-      {showTimes && <p className="gissatiden-text">Klockan: {clockText(clock)}</p>}
+      {sorting.stage === 'running' && <p className="gissatiden-text">Klockan: {clockText(clock)}</p>}
       {showTimes && (
         <ol className="gissatiden-ordning" aria-label="Tider">
           {(sorting.times ?? []).map(time => {
@@ -54,7 +54,7 @@ export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting,
                     : <>{name}: pågår</>}
                 {/* Reserven när mobilen inte går att använda. Diskret, och bekräftas så att inget barn stoppar av misstag. */}
                 {stop && sorting.stage === 'running' && !time.stopped && !time.missed && (
-                  <SymbolButton name="stop" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
+                  <SymbolButton name="stopwatch" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
                 )}
               </li>
             )

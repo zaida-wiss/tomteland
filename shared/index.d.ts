@@ -64,7 +64,7 @@ export interface GameView {
     stage: 'preparation' | 'countdown' | 'running' | 'done'
     /** Bara under förberedelsen och nedräkningen: tid kvar i millisekunder. */
     remaining?: number
-    /** Bara TV:n: tid sedan start i millisekunder, när klockan går eller är klar. */
+    /** Bara TV:n: tid sedan start i millisekunder, medan klockan går. */
     clock?: number
     /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
     times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]

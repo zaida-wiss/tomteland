@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
-import { startSorting } from './sorting.js'
+import { sortingCloses, startSorting } from './sorting.js'
 
 // Testgräns (#518): spelmotorns play() och view() med styrd klocka. Förberedelse från 1000, nedräkning från 61000, start vid 71000.
 const players = ['a', 'b', 'c']
@@ -29,7 +29,8 @@ it('förbereder i en minut, räknar sedan ner från tio, och ingen kan stoppa in
   expect(view(game, undefined, 1000).sorting).toEqual({ stage: 'preparation', remaining: 60000, times: [{ seat: 1 }, { seat: 2 }, { seat: 3 }] })
   expect(view(game, undefined, COUNTDOWN_AT).sorting).toMatchObject({ stage: 'countdown', remaining: 10000 })
   expect(play(game, { type: 'stop', player: 'a' }, at(START - 1))).toBeUndefined()
-  expect(play(game, { type: 'timeout' }, at(START - 1))).toBeUndefined()
+  expect(play(game, { type: 'timeout' }, at(COUNTDOWN_AT - 1))).toBeUndefined()
+  expect(play(run(game, { type: 'timeout' }, COUNTDOWN_AT), { type: 'timeout' }, at(START - 1))).toBeUndefined()
   expect(view(running(), undefined, START).sorting).toEqual({ stage: 'running', clock: 0, times: [{ seat: 1 }, { seat: 2 }, { seat: 3 }] })
 })
 
@@ -108,4 +109,19 @@ it('TV:n kan stoppa tiden för just en spelare vars mobil inte går att använda
   // Bara en gång, bara för någon som finns, och aldrig innan klockan går.
   for (const seat of [2, 4, undefined]) expect(play(game, { type: 'host', action: 'stop', seat }, at(101000))).toBeUndefined()
   expect(play(begin(), { type: 'host', action: 'stop', seat: 1 }, at(START - 1))).toBeUndefined()
+})
+
+it('servern säger till när nedräkningen börjar, och först därefter när klockan går', () => {
+  const game = begin()
+  expect(sortingCloses(game.sorting!)).toBe(COUNTDOWN_AT)
+  const counting = run(game, { type: 'timeout' }, COUNTDOWN_AT)
+  expect(view(counting, undefined, COUNTDOWN_AT).sorting).toMatchObject({ stage: 'countdown', remaining: 10000 })
+  expect(sortingCloses(counting.sorting!)).toBe(START)
+  expect(view(run(counting, { type: 'timeout' }, START), undefined, START).sorting?.stage).toBe('running')
+})
+
+it('TV:ns klocka fortsätter inte att räkna efter att spelet är klart', () => {
+  let game = running()
+  for (const player of players) game = stop(game, player, 100000)
+  expect(view(game, undefined, 220000).sorting).not.toHaveProperty('clock')
 })

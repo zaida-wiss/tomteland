@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { GameView } from '@tomteland/shared'
+import { Icon } from './Icon'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 
 type Sorting = NonNullable<GameView['sorting']>
@@ -76,4 +77,10 @@ it('TV:n har en liten stoppsymbol bara för den vars tid går', () => {
   expect(html).toContain('aria-label="Stoppa tiden för Kanel"')
   expect(html).toContain('aria-label="Stoppa tiden för Gran"')
   expect(tv({ stage: 'done', clock: 5000, times: [{ seat: 1, missed: true }] })).not.toContain('<button')
+})
+
+it('den färdiga listan har ingen klocka, och stoppsymbolen ser inte ut som ”Avsluta spelet”', () => {
+  expect(tv({ stage: 'done', times: [{ seat: 1, stopped: true, ms: 9000 }] })).not.toContain('Klockan')
+  const html = renderToStaticMarkup(<SorteringskampenTv names={names} stop={() => {}} sorting={{ stage: 'running', times: [{ seat: 1 }] }} />)
+  expect(html).not.toContain(renderToStaticMarkup(<Icon name="stop" />))
 })

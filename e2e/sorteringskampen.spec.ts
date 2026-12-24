@@ -31,7 +31,8 @@ test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar all
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
   await expectNothingCut(tv, 'TV förberedelse')
 
-  await expect(stop(first)).toBeEnabled({ timeout: 90000 })
+  await expect(tv.getByText('Vänd mobilen med baksidan uppåt.')).toBeVisible({ timeout: 70000 })
+  await expect(stop(first)).toBeEnabled({ timeout: 20000 })
   await expect(first.getByRole('list', { name: 'Tider' })).toHaveCount(0)
   await expectNothingCut(tv, 'TV tävling')
   await expect(tv.getByRole('list', { name: 'Tider' }).getByRole('listitem')).toHaveCount(3)
