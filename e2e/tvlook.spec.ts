@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
 
 test('startskärmen säger hur man spelar och visar berättaren', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
@@ -17,7 +18,7 @@ test('spelarpanelen visar bara ansikten och TV:ns val är diskreta', async ({ br
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage()
-  await phone.goto(url!)
+  await joinGame(phone, url!)
   const players = tv.getByRole('list', { name: 'Spelare' })
   await expect(players.locator('[data-nisse]')).toHaveAttribute('data-view', 'head')
   // Spelbrädet är ett frostat glasband över himlen (#378): samma genomskinliga yta och oskärpa.

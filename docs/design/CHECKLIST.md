@@ -31,4 +31,4 @@ De [fasta kraven](../../AGENTS.md#fasta-krav) 1–7 och hur de vaktas. Enhetstes
 | 4 | Utan konto | `e2e/join.spec.ts` | – |
 | 5 | Färg aldrig ensam signal | – | Ett test kan inte avgöra om en färg bär ett besked. Se ”Färgroller” ovan. |
 | 6 | Tom skärm, inget lämna av misstag | `server/src/game.test.ts`: dubbla tryck kastar ingen ur spelet | Att skärmen är tom och att ett barns klick inte lämnar spelet bedöms på varje ny vy. |
-| 7 | Tillgängligt, WCAG 2.2 AA | `e2e/a11y.spec.ts`, `e2e/contrast.spec.ts`, `e2e/inget-kapas.spec.ts` | axe körs nu i startsidan, namnvyn, intro, charad, Would you rather, väntevyn, spelboken och finalen. Ej täckt än: tidig gissning (runda 7) och foto-vyn (#395). Testerna täcker inte alla AA-kriterier, och inte hur många knappar som väcker uppmärksamhet. |
+| 7 | Tillgängligt, WCAG 2.2 AA | `e2e/a11y.spec.ts`, `e2e/contrast.spec.ts`, `e2e/inget-kapas.spec.ts` | axe körs nu i startsidan, foto-vyn (egen bild, redigerare, kamera), namnvyn, intro, charad, Would you rather, tidig gissning (runda 7), väntevyn, spelboken och finalen (#395). Testerna täcker inte alla AA-kriterier, och inte hur många knappar som väcker uppmärksamhet. |

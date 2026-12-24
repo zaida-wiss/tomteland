@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
-import { misstankar, sortera, GRADER, type Grad } from './misstankar'
+import { misstankar, type Grad } from './misstankar'
+import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
 import './spelbok.css'
@@ -30,7 +31,11 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
     return bok.las()
   })
   const [niva, setNiva] = useState(() => bedomning.las(names.length))
-  const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, grad); setNiva(bedomning.las(names.length)) }
+  const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad); setNiva(bedomning.las(names.length)) }
+  const poster: Post[] = names.map((namn, plats) => {
+    const profil = profiles.find(p => p.seat === plats + 1)
+    return { id: String(plats), namn, grad: niva[plats], bild: profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /> }
+  })
   return (
     <div className="spelbok">
       <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
@@ -48,25 +53,10 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
                 onChange={event => { setText(event.target.value); bok.skriv(event.target.value) }} />
             </label>
           ) : (
-            <div className="misstankar">
-              <small>Bara i din telefon. Högst misstanke överst, ✖ betyder fri.</small>
-              {sortera(names, niva).map(plats => {
-                const namn = names[plats]
-                const profil = profiles.find(p => p.seat === plats + 1)
-                return (
-                  <div key={plats} role="group" aria-label={namn} className="misstankar-rad" data-fri={niva[plats] === 0}>
-                    {profil && <span className="misstankar-bild"><ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /></span>}
-                    <span className="misstankar-namn">{namn}</span>
-                    <span className="misstankar-nivaer">
-                      {GRADER.map(grad => (
-                        <button key={grad.varde} aria-label={grad.namn} aria-pressed={niva[plats] === grad.varde}
-                          onClick={() => satt(plats, grad.varde)}>{grad.varde === 0 ? '✖' : grad.varde}</button>
-                      ))}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+            <>
+              <small>Bara i din telefon. Högst misstanke överst. ✖ fäller ner den som inte är misstänkt.</small>
+              <Misstankslista poster={poster} onSatt={satt} />
+            </>
           )}
         </>
       )}

@@ -122,7 +122,7 @@ label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem;
   background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: var(--glas-text);
 }
 .tv:has(> .invite) .roster .elf-info { align-content: start }
-.tv:has(> .invite) .roster .elf-info :is(strong, .nisse-line) { color: #fff }
+.tv:has(> .invite) .roster .elf-info :is(strong, .nisse-line) { color: #fff; opacity: 1 }
 /* Pricken och namnet på samma rad, även när namnet är långt. Till vänster finns plats för tärningen. */
 .own .elf-info strong { display: flex; justify-content: center; align-items: center; padding-inline: 46px }
 .own .elf-info strong:has(.name-field) { padding-inline: 0 }
@@ -130,3 +130,13 @@ label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem;
 .own .elf-info strong:has(input) { padding-inline: 0 }
 .own .elf-info strong .name-field:has(input) { flex: 1 }
 @media (max-height: 640px) { main:not(.tv) .panel > .game { padding: .25rem } }
+
+/* Vuxen eller barn (#544). Symbol, text, bock och ljus platta visar valet. Röd kant bara när något saknas. */
+.level-choice { display: flex; gap: .5rem; justify-content: center; margin: .3rem auto; padding: .25rem; width: fit-content; border: 2px solid transparent; border-radius: 1.2rem }
+main:not(.tv) .own .level-choice button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .2rem; min-width: 6rem; min-height: 44px; margin: 0; padding: .4rem .8rem; border: 2px solid #fff7db99; border-radius: 1rem; background: var(--glas); color: #fff }
+main:not(.tv) .own .level-choice button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
+.level-choice svg { fill: currentColor }
+main:not(.tv) .own > .level-choice button { flex-direction: row; justify-content: center; min-width: 5rem; padding: .2rem .7rem }
+main:not(.tv) .own > .level-choice svg { height: 1.4rem }
+main:not(.tv) .own > .level-choice button + button svg { height: 1rem }
+.level-choice.missing, .join-step input[aria-invalid="true"] { border: 3px solid var(--fokus) }

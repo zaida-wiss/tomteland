@@ -106,13 +106,13 @@ export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar'
   return wyr.index + 1 >= questionCount(wyr) ? 'klar' : startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores)
 }
 
-/** En spelare kan både gissa rätt och bli rätt gissad. */
+/** En spelare kan både gissa rätt och bli rätt gissad. Gissa rätt ger 50, bli rätt gissad ger 10 (#578). */
 export function rewards(wyr: Wyr): Record<string, number> {
   const amounts: Record<string, number> = {}
   if (wyr.stage === 'reveal') {
     for (const { guesser, buddy } of hits(wyr)) {
       amounts[guesser] = (amounts[guesser] ?? 0) + 50
-      amounts[buddy] = (amounts[buddy] ?? 0) + 50
+      amounts[buddy] = (amounts[buddy] ?? 0) + 10
     }
   }
   return amounts
