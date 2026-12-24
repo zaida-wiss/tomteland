@@ -906,6 +906,12 @@ Spelbrädan visas alltid på TV:n och aldrig på mobilen. Alla andra val om skä
 ## 2026-12-24 – Ångra i Rita-gissa har ingen punktgräns (godkänt av ägaren, ärende #507)
 De borttagna punkterna räknas inte mot turens gräns på 10 000 punkter. Turen begränsas av tidsgränsen, och det räcker. Ärendet #507 bygger detta.
 
+## 2026-12-24 – Lobbyskyltens text ”Välkommen till Tomteland” ligger i bakgrundsbilden (godkänt av ägaren, ärende #441)
+Texten ”Välkommen till Tomteland” tas bort ur skylten. Den ska stå i bakgrundsbilden i stället. Resten av skylten (QR-koden, spelnumret, adressen och ”Gå med”) är oförändrat.
+
+## 2026-12-24 – Lobbyn: bara skylten från ägarens bild (godkänt av ägaren, ärende #441)
+Från ägarens bild används bara skylten med välkomsttexten, och den är lika dekorativ som i bilden. Resten av lobbyns bakgrund är oförändrad. QR-skylten (QR-koden, spelnumret, adressen och ”Gå med”) ligger ovanpå skylten, på samma sätt som innan. QR-koden och spelnumret är levande och får aldrig vara inbakade i bilden.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.

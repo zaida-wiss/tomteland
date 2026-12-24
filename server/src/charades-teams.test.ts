@@ -4,8 +4,10 @@ import { newGame, play, view, type Game } from './engine.js'
 // Testgräns: play() och view() för julcharader med lag (#554, regler i julcharader.md "Lag och omgångar").
 // Lagen slumpas, så testerna läser indelningen ur vyn i stället för att förutsätta den.
 const names = ['a', 'b', 'c', 'd', 'e', 'f']
+// Nio spelare ger tre lag (#771). Fler än sex ger tre lag, så tretal används där det behövs.
+const nine = [...names, 'g', 'h', 'i']
 
-function started(players: string[]): { game: Game, now: number } {
+function started(players: string[], traits?: Record<string, number[]>): { game: Game, now: number } {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = { now: 1000, online: players }
@@ -13,6 +15,8 @@ function started(players: string[]): { game: Game, now: number } {
   // Would you rather och det tre minuter långa fönstret före minispelet hoppas över.
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Poängen från Would you rather ligger bara internt. Tester som behöver dem sätter dem här (#555, #556).
+  if (traits) game = { ...game, traits }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000 }
 }
@@ -45,9 +49,11 @@ describe('lag i julcharader', () => {
   it.each([
     [4, [2, 2]],
     [5, [3, 2]],
-    [6, [2, 2, 2]]
+    [6, [3, 3]],
+    [8, [4, 4]],
+    [9, [3, 3, 3]]
   ])('delar in %i spelare i lag som TV:n visar före start', (count, sizes) => {
-    const players = names.slice(0, count)
+    const players = nine.slice(0, count)
     const { game, now } = started(players)
     const teams = view(game, undefined, now).minigame!.teams!
     expect(teams.map(team => team.length)).toEqual(sizes)
@@ -69,33 +75,33 @@ describe('lag i julcharader', () => {
     expect(play(game, { type: 'award', phase: game.phase, player: actor, winner: outsider }, ctx(now + 1000))).toBeUndefined()
   })
 
-  it('spelar sex omgångar i ordningen lag 1, 2, 3, 1, 2, 3 och delar 300 tomtepengar till vinnarlaget', () => {
-    let { game, now } = started(names)
+  it('spelar sex omgångar i ordningen lag 1, 2, 3, 1, 2, 3 och delar 450 tomtepengar till vinnarlaget', () => {
+    let { game, now } = started(nine)
     const seen: number[] = []
     let winning: number | undefined
     for (let turn = 1; turn <= 6; turn++) {
-      const team = teamOf(game, actorOf(game, now, names), now)
+      const team = teamOf(game, actorOf(game, now, nine), now)
       seen.push(team)
       winning ??= team
-      ;({ game, now } = playTurn(game, now, names, team === winning))
+      ;({ game, now } = playTurn(game, now, nine, team === winning))
       expect(view(game).minigame!.finished).toBe(turn === 6)
     }
     expect(seen).toEqual([1, 2, 3, 1, 2, 3])
     expect(seen.filter(team => team === winning)).toHaveLength(2)
     const teams = view(game).minigame!.teams!
-    const winners = teams[winning! - 1].map(seat => names[seat - 1])
-    expect(winners.map(player => game.coins?.[player])).toEqual([150, 150])
+    const winners = teams[winning! - 1].map(seat => nine[seat - 1])
+    expect(winners.map(player => game.coins?.[player])).toEqual([150, 150, 150])
     expect(Object.keys(game.coins ?? {}).sort()).toEqual([...winners].sort())
     expect(view(game).minigame).toMatchObject({ winners: [winning], scores: expect.any(Array) })
-    expect(view(game).minigame!.payouts).toEqual(names.map(p => (winners.includes(p) ? 150 : 0)))
+    expect(view(game).minigame!.payouts).toEqual(nine.map(p => (winners.includes(p) ? 150 : 0)))
   })
 
   it('ger samma utdelning en gång, även när tillståndet läses på nytt', () => {
-    let { game, now } = started(names)
-    const teamOne = teamOf(game, actorOf(game, now, names), now)
+    let { game, now } = started(nine)
+    const teamOne = teamOf(game, actorOf(game, now, nine), now)
     for (let turn = 1; turn <= 6; turn++) {
-      const team = teamOf(game, actorOf(game, now, names), now)
-      ;({ game, now } = playTurn(game, now, names, team === teamOne))
+      const team = teamOf(game, actorOf(game, now, nine), now)
+      ;({ game, now } = playTurn(game, now, nine, team === teamOne))
     }
     const paid = game.coins
     expect(paid).toBeDefined()
@@ -118,13 +124,11 @@ describe('lag i julcharader', () => {
     for (const seat of winners) expect(game.coins?.[five[seat - 1]]).toBe(share)
   })
 
-  it('fortsätter laget när någon lämnar, och hoppar över omgångar för ett lag utan kvar', () => {
+  it('fortsätter laget när någon lämnar, så att båda lagen spelar sina fyra omgångar', () => {
     let { game, now } = started(names)
     const actor = actorOf(game, now, names)
-    const actorTeam = teamOf(game, actor, now)
     const partner = view(game, actor, now).minigame!.guessers![0]
-    const partnerName = names[partner - 1]
-    game = play(game, { type: 'leave', player: partnerName }, ctx(now + 1000))!
+    game = play(game, { type: 'leave', player: names[partner - 1] }, ctx(now + 1000))!
     now += 1000
     expect(view(game).minigame!.finished).toBe(false)
     let turns = 0
@@ -135,6 +139,24 @@ describe('lag i julcharader', () => {
       ;({ game, now } = playTurn(game, now, names, false))
     }
     expect(turns).toBe(4)
+    expect(teamsSeen.filter(team => team === 1)).toHaveLength(2)
+    expect(teamsSeen.filter(team => team === 2)).toHaveLength(2)
+  })
+
+  it('hoppar över omgångarna för ett lag som bara har en kvar', () => {
+    const four = names.slice(0, 4)
+    let { game, now } = started(four)
+    const actor = actorOf(game, now, four)
+    const actorTeam = teamOf(game, actor, now)
+    const partner = view(game, actor, now).minigame!.guessers![0]
+    game = play(game, { type: 'leave', player: four[partner - 1] }, ctx(now + 1000, four))!
+    now += 1000
+    const teamsSeen: number[] = []
+    while (!view(game).minigame!.finished) {
+      teamsSeen.push(teamOf(game, actorOf(game, now, four), now))
+      ;({ game, now } = playTurn(game, now, four, false))
+    }
+    expect(teamsSeen.length).toBe(2)
     expect(teamsSeen).not.toContain(actorTeam)
   })
 })
@@ -151,9 +173,9 @@ describe('turer i lagspel', () => {
 
   // Mobilen behöver se att en ny omgång har börjat, så att uppdraget döljs tills man är redo.
   it('numrerar omgångarna i vyn', () => {
-    let { game, now } = started(names)
+    let { game, now } = started(nine)
     expect(view(game, undefined, now).minigame).toMatchObject({ turn: 1, turns: 6 })
-    ;({ game, now } = playTurn(game, now, names, false))
+    ;({ game, now } = playTurn(game, now, nine, false))
     expect(view(game, undefined, now).minigame).toMatchObject({ turn: 2, turns: 6 })
   })
 
@@ -229,3 +251,39 @@ describe('mellan omgångar och rundor', () => {
     expect(game.paused).toBe(true)
   })
 })
+
+// Stillsamma spelare (0 poäng för Extraversion) sprids mellan lagen och lottas inte så länge någon annan i laget är okej (#555, #556).
+describe('stillsamma i lagspel', () => {
+  // Extraversion är nummer tre i TRAITS. Fyra stillsamma och två som är okej med att visa, två lag om tre.
+  const quiet = (players: string[], bold: string[]) => Object.fromEntries(
+    players.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])
+  )
+  const six = names
+  const bold = ['e', 'f']
+
+  it('sprider de stillsamma så jämnt som möjligt mellan lagen (#555)', () => {
+    const { game, now } = started(six, quiet(six, bold))
+    const teams = view(game, undefined, now).minigame!.teams!
+    const quietPerTeam = teams.map(team => team.filter(seat => !bold.includes(six[seat - 1])).length)
+    expect(Math.max(...quietPerTeam) - Math.min(...quietPerTeam)).toBeLessThanOrEqual(1)
+    for (const team of teams) expect(team.some(seat => bold.includes(six[seat - 1]))).toBe(true)
+  })
+
+  it.each([1, 2, 3, 4, 5, 6])('lottar aldrig en stillsam först i ett lag som har en som är okej, körning %i (#556)', () => {
+    const { game: start, now: startNow } = started(six, quiet(six, bold))
+    const teams = view(start, undefined, startNow).minigame!.teams!
+    let { game, now } = { game: start, now: startNow }
+    const firstActors: Record<number, string> = {}
+    while (!view(game).minigame!.finished) {
+      const actor = actorOf(game, now, six)
+      const team = teamOf(game, actor, now)
+      firstActors[team] ??= actor
+      ;({ game, now } = playTurn(game, now, six, false))
+    }
+    for (const team of [1, 2]) {
+      expect(bold).toContain(firstActors[team])
+      expect(teams[team - 1].some(seat => bold.includes(six[seat - 1]))).toBe(true)
+    }
+  })
+})
+
