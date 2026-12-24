@@ -1,7 +1,7 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
 import { skipIntro } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
+import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
 // Svep med musen, som pekarhändelser: dx < 0 drar åt vänster.
 async function swipe(phone: Page, target: Locator, dx: number) {
@@ -25,7 +25,8 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
     await phone.goto(url!)
     await expectMobileFit(phone)
-    await skipJoinSteps(phone)
+    await finishJoinSteps(phone)
+    await expectMobileFit(phone)
     await phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name').click()
     const field = phone.getByLabel('Ditt nissenamn')
     await field.fill('Mjölkmustaschmannen')
@@ -52,7 +53,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   const viewport = { width: 320, height: 568 }
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -95,7 +96,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -190,8 +191,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   const phones = []
   for (const name of ['Vintermustaschmannen', 'Pepparkaksmästaren', 'Midvintermörkret', 'Mjölkmustaschmannen']) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
-    await phone.goto(url!)
-    await skipJoinSteps(phone)
+    await joinGame(phone, url!)
     await typeNisseName(phone, name)
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)

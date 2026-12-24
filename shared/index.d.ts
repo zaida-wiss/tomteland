@@ -97,12 +97,16 @@ export interface GameView {
   me?: { done: boolean, started: boolean, left: boolean }
 }
 
+export type Level = 'adult' | 'child'
+
 export interface ElfProfile {
   id: string
   seat: number
   name: string
   /** Spelarens riktiga namn. Tas bort när spelet är slut. */
   playerName?: string
+  /** Vuxen eller barn (#544). Styr hur svåra minispelens uppgifter är. Saknas tills spelaren har valt och när spelet är slut. */
+  level?: Level
   face?: 'smile'
   /** Egen bild. Läggs bara till på spelarens egen telefon och skickas aldrig. */
   photo?: string
@@ -137,6 +141,8 @@ export interface ClientEvents {
   portrait: (value: 'smile' | 'standard') => void
   nickname: (value: string, acknowledge?: (ok: boolean) => void) => void
   playerName: (value: string) => void
+  /** Vuxen eller barn. Spelaren räknas och syns först när valet är gjort. `ok` är false om värdet saknas eller är ogiltigt. */
+  level: (value: Level, acknowledge?: (ok: boolean) => void) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
   create: () => void

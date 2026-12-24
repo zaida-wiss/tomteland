@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { rutaIRuta, skrikigaKnappar, svagText, tomRuta, utanGlas } from './glas.js'
 import { jump } from './hopp.js'
-import { skipJoinSteps } from './intro.js'
+import { finishNameStep, joinGame } from './intro.js'
 
 // #585: all text står på samma frostade glas och går att läsa, på TV och mobil, genom hela spelet.
 async function granska(page: Page, vy: string) {
@@ -16,7 +16,7 @@ async function granska(page: Page, vy: string) {
   expect.soft(svag, `${vy}: låg kontrast`).toEqual([])
 }
 
-async function spel(browser: import('@playwright/test').Browser, tv: Page) {
+async function spel(browser: import('@playwright/test').Browser, tv: Page, steps = false) {
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
   await granska(tv, 'startsida tv')
@@ -25,17 +25,22 @@ async function spel(browser: import('@playwright/test').Browser, tv: Page) {
   const phones: Page[] = []
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    if (steps && count === 1) await phone.goto(url!)
+    else await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(steps ? count - 1 : count))
     phones.push(phone)
   }
   return phones
 }
 
 test('startsidan och lobbyn', async ({ browser, page: tv }) => {
-  const phones = await spel(browser, tv)
+  const phones = await spel(browser, tv, true)
   await granska(phones[0], 'anslut mobil')
-  await skipJoinSteps(phones[0])
+  await phones[0].getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await phones[0].getByRole('button', { name: 'Klar' }).click({ force: true })
+  await granska(phones[0], 'namnsteget med det som saknas')
+  await finishNameStep(phones[0])
+  await expect(tv.getByTestId('players')).toHaveText('3')
   await granska(phones[0], 'lobby mobil')
   for (const text of ['.own .elf-info strong', '.own .balance', '.own button']) {
     const fri = phones[0].locator(text).first()

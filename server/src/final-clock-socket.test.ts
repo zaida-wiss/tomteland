@@ -35,7 +35,7 @@ async function finalRoom() {
   const tv = connect()
   const [id] = await once(tv.emit('create'), 'room')
   const phones = [connect(), connect()]
-  for (const phone of phones) await once(phone.emit('join', id), 'roster')
+  for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   const final = seen(tv, game => game.phase === 'final' && game.final?.clock?.stage === 'discussion')
   tv.emit('devJump', 'final')
   await final

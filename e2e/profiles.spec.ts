@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps } from './intro.js'
+import { joinGame } from './intro.js'
 
 // #15 – public presentation on the TV, private profile controls on the phone.
 test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn', async ({ browser, page: tv }) => {
@@ -14,9 +14,9 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
   for (const seat of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phones.push(phone)
-    await phone.goto(url!)
+    await joinGame(phone, url!, 'Nisse ' + seat)
     const mine = phone.getByRole('region', { name: 'Din nisse' })
-    const name = (await mine.locator('strong').innerText()).trim()
+    const name = (await mine.locator('.name-text.nisse-name').innerText()).trim()
     expect(name).toMatch(/nisse$/i)
     names.push(name)
     await expect(mine.getByRole('img', { name: 'Ansluten' })).toBeVisible()
@@ -29,7 +29,6 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
     expect(await mine.innerText()).not.toMatch(/tomtepeng/i)
     expect(await phone.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
   }
-  await skipJoinSteps(phones[0])
   // Lobbyn i mobilen: ingen exempelbild, inget antal mobiler, bara en liten hänvisning till TV:n (#585).
   for (const name of names) await expect(panel.getByRole('img', { name: name + ' med standardprofil' })).toBeVisible()
   await expect(phones[0].getByRole('button', { name: /exempelbild|standardprofil/ })).toHaveCount(0)

@@ -18,7 +18,7 @@ it('återanslutning ersätter en gammal mobilanslutning även när alla fyra pla
     return new Promise<string>(resolve => {
       client.once('private', resolve)
       client.once('rejected', () => resolve('avvisad'))
-      client.emit('join', id)
+      client.emit('join', id).emit('level', 'adult')
     })
   }
   try {

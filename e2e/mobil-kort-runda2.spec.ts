@@ -1,7 +1,7 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
 import { skipWait } from './helpers.js'
 import { nisseIds, viewBoxFor } from '../web/src/elfHole.js'
+import { joinGame, typeNisseName } from './intro.js'
 
 // #473/#429: på en kort mobil (320×568) med fyra spelare ryms hela rundan utan att sidan skrollar,
 // och spelbok-knappen i marginalen syns hela vägen ner.
@@ -17,9 +17,8 @@ async function join(browser: Browser, tv: Page) {
   const phones: Page[] = []
   for (const [index, name] of names.entries()) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
-    await skipJoinSteps(phone)
     await typeNisseName(phone, name)
     phones.push(phone)
   }
