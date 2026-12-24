@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro, skipWait, violations } from './helpers.js'
+import { skipAuction, skipIntro, skipWait, violations } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -42,9 +42,12 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait(tv)
+    if (round < 10) await skipAuction(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
     await first.getByRole('button', { name: 'Nästa', exact: true }).click()
   }
+  // Ingen gammal auktion får ligga kvar på mobilen när den är avslutad (#491).
+  for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
   const list = tv.getByRole('list', { name: 'Slutgissningar' })
   await expect(list.getByText('Väntar')).toHaveCount(2)
   await expect(tv.getByTestId('ready')).toHaveCount(0)

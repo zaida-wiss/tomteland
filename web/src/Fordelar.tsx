@@ -18,6 +18,8 @@ export function usable(game: GameView) {
   return !game.paused && !!game.preparation
 }
 
+export const NAMES = Object.fromEntries(Object.entries(KINDS).map(([kind, { name }]) => [kind, name])) as Record<Advantage['kind'], string>
+
 type ValProps = {
   advantage: Advantage, choices: Choice[], usable: boolean, target?: number
   pick: (seat: number) => void, back: () => void, use: (id: string, target?: number) => void

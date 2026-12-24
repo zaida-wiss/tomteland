@@ -54,6 +54,15 @@ export interface Mission {
 export interface GameView {
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
+  /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
+  auction?: {
+    items: Advantage['kind'][]
+    /** Sant när buden har visats och vinnarna betalat. Mobilen får bara veta det, inte buden. */
+    resolved: boolean
+    acted: number[]
+    results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
+    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number } }
+  }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
@@ -246,6 +255,10 @@ export interface ClientEvents {
   guess: (seat: number, item: string, place: string, motive: string) => void
   /** Finalens förseglade slutgissning: 0–2 gissningar. */
   seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
+  /** Auktionen (#491): ett dolt bud på en sak i utbudet, minst 1 och högst det man har. */
+  bid: (kind: Advantage['kind'], amount: number) => void
+  /** Auktionen (#491): avstå från att bjuda. */
+  pass: () => void
   portrait: (value: 'smile' | 'standard') => void
   /** Spelarens egen bild som nedskalad jpeg (data-adress). Sparas bara i serverns minne. */
   photo: (value: string | null) => void
@@ -300,5 +313,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

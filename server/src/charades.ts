@@ -2,12 +2,15 @@ import { randomInt } from 'node:crypto'
 import type { MinigameView, Tone } from '@tomteland/shared'
 import type { Game } from './engine.js'
 import { splitTeams, teamCount } from './teams.js'
+import type { Kind } from './auction.js'
 
 export type RoundContext = {
   now: number
   online: string[]
   /** Slumpar ett tal från 0 till size - 1. Tester styr utfallet med den. */
   draw?: (size: number) => number
+  /** Fördelarna som får säljas på nästa auktion (#491). Tom eller saknad: ingen auktion. */
+  auction?: Kind[]
   // Spelare som har valt barn (#544). De får barnfraser i stället för jargongens.
   child?: string[]
 }

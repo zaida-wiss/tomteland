@@ -8,6 +8,7 @@ import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { betActive, betCloses } from './bet.js'
+import { AUCTION_ITEMS, type Kind } from './auction.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
@@ -159,7 +160,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = room.session
     const playing = online(room)
     const child = children(room, playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
@@ -480,6 +481,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
       })
     })
+    // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
+    socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
+      ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
+    socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
 
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {

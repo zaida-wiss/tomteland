@@ -111,6 +111,8 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait()
+    // Nisseauktionen efter minispelet, utom det sista (#491). Dialogen godkänns redan ovan.
+    if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
     if (round === 7) {
       const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })

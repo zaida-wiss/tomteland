@@ -20,6 +20,7 @@ import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, s
 import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
 import { Uppdrag } from './Uppdrag'
+import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
@@ -139,6 +140,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
+  // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
+  const bidding = !!game.auction && !game.auction.resolved
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
@@ -177,6 +180,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && !game.drawing && <Wait wait={game.wait} />}
+          {game.auction && (tv
+            ? <AuktionTv auction={game.auction} names={game.names ?? []} />
+            : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
+                send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
+                pass={() => { if (socket.connected) socket.emit('pass') }} />)}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
@@ -204,8 +212,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && !game.drawing && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !game.drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
