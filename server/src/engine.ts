@@ -13,7 +13,7 @@ import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, FinalStep, GameView, Mission, Phase } from '@tomteland/shared'
+import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
 import { randomInt } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { hasActed, openAuction, passAuction, placeBid, winningBids, type Auction, type Kind } from './auction.js'
@@ -34,6 +34,8 @@ export type Game = {
   starters: string[]
   ready?: string[]
   overrides?: string[]
+  /** Rundan vars minispel TV:n hoppade över från Snart minispel (#731). */
+  skipped?: Phase
   minigame?: Charade
   /** Lagen i julcharader (#554). Finns bara under minispelet. */
   teams?: Teams
@@ -128,7 +130,7 @@ export type Command =
   | { type: 'call', player: string, villager: string }
   | { type: 'hangup', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: HostStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -576,6 +578,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   }
   if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
+    if (command.step === 'preparation') return skipPreparation(game, context)
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
@@ -597,6 +600,16 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
       ? { ...game, minigame: { ...round, finished: true }, ...game.teams && { teams: { ...game.teams, done: true } } }
       : undefined
   }
+}
+
+// En mobil som inte svarar får inte stoppa sällskapet (#731): de anslutna som är redo spelar, är de färre än två går spelet vidare.
+function skipPreparation(game: Game, context?: RoundContext): Game | undefined {
+  if (!context || !game.ready || game.paused) return
+  const { ready } = connectedVotes(game, context.online)
+  const cleared = { ...game, ready: undefined, overrides: undefined }
+  return ready.length >= 2
+    ? startMinigame(cleared, { ...context, online: ready })
+    : { ...cleared, minigame: undefined, skipped: game.phase }
 }
 
 // Strict majority of every remaining player, disconnected ones included.
@@ -630,7 +643,7 @@ function auctionView(game: Game, auction: Auction, player?: string): NonNullable
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || !!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result))
 }
 
 function finalOpen(game: Game) {
