@@ -39,7 +39,7 @@ Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` oc
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
 ## 2026-12-24 – Så sorteras Backlog (godkänt av ägaren, ärende #616)
-Först det spelarna märker, sedan det andra ärenden väntar på, sedan resten.
+Ägaren: ”ja, sortera så”. Först det spelarna märker, sedan det andra ärenden väntar på, sedan resten. Ersätter att det andra ärenden väntar på står allra överst (prioordningen nedan).
 
 ## 2026-12-24 – Driftrutorna kryssas bara så långt #615 täcker (godkänt av ägaren, ärende #679 punkt 14)
 Driftrutorna i #3, #4 och #5 kryssas bara för det som godkändes i #615. Gjort, och ärendena är stängda.
@@ -852,7 +852,7 @@ Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal]
 Hela finalen visas på TV:n, och alla ser placeringarna samtidigt. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
 
 ## 2026-12-24 – Prioordning hösten: det andra ärenden väntar på först (godkänt av ägaren, ärende #616)
-Backlog sorteras så att ärenden som andra väntar på står överst, med en spelbar helhet som villkor. Grillningarna #610–#620 ligger överst i den gruppen, eftersom ingen kan bygga det som inte är beslutat. Ändrat samma dag: #204 och #544 ligger överst före grillningarna, eftersom ingen av dem kräver grillning (ägaren, röstsamtal). Ordningen för resten av Backlog är inte beslutad än. Står i [ärendehanteringen](agents/issue-tracker.md#hjälp-att-prioritera).
+Backlog sorteras så att ärenden som andra väntar på står överst, med en spelbar helhet som villkor. Grillningarna #610–#620 ligger överst i den gruppen, eftersom ingen kan bygga det som inte är beslutat. Ändrat samma dag: #204 och #544 ligger överst före grillningarna, eftersom ingen av dem kräver grillning (ägaren, röstsamtal). Ordningen för resten beslutades senare, se ”Så sorteras Backlog”. Står i [ärendehanteringen](agents/issue-tracker.md#hjälp-att-prioritera).
 
 ## 2026-12-24 – Referensbilden 2–4 spelare är inte bindande (godkänt av ägaren, ärende #611)
 Texten "2–4 spelare" i startsida-tv.png är inaktuell. Gällande är MVP:n 2–30 spelare, som ägaren har beslutat efter att referensbilden lades in. Referensen är en bild, inte en regel. Står i [designreferenserna](design/referens/README.md).
