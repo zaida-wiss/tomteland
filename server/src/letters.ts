@@ -3,7 +3,6 @@ import { randomInt } from 'node:crypto'
 // Bokstavsgröten: serverns regler. Varje spelare får samma fem ord i egen ordning och med egna blandade bokstäver.
 // Rätt ordning avgörs här, och tiden kommer från `now`. Ordet lämnar aldrig servern medan spelet pågår.
 export const LETTERS_TIME = 180000
-export const ROUND_WORDS = 5
 
 /** De 50 långa julorden för vuxna (ägaren 2026-12-23), se docs/specs/minispel/BOKSTAVSGROTEN_ORD.md. */
 export const ADULT_WORDS: string[] = [
@@ -82,15 +81,19 @@ function scramble(word: string, draw: Draw): string[] {
   return tiles
 }
 
+/** Stegvis ordning: kortast först. Inbördes ordning inom samma längd blandas. Inget fast antal ord. */
+function stepwise(words: string[], draw: Draw): string[] {
+  return shuffle(words, draw).sort((a, b) => a.length - b.length)
+}
+
 export function startLetters(players: string[], now: number, draw: Draw = randomInt, words: string[] = ADULT_WORDS): Letters {
-  const pool = [...words]
-  const chosen = Array.from({ length: ROUND_WORDS }, () => pool.splice(draw(pool.length), 1)[0])
+  const ordered = stepwise(words, draw)
   const state = Object.fromEntries(players.map(player => [player, {
-    queue: shuffle(chosen.map((_, i) => i), draw),
-    tiles: Object.fromEntries(chosen.map((word, i) => [i, scramble(word, draw)])),
+    queue: ordered.map((_, i) => i),
+    tiles: Object.fromEntries(ordered.map((word, i) => [i, scramble(word, draw)])),
     solved: [],
   }]))
-  return { deadline: now + LETTERS_TIME, words: chosen, players: state }
+  return { deadline: now + LETTERS_TIME, words: ordered, players: state }
 }
 
 const isIndex = (n: number, length: number) => Number.isInteger(n) && n >= 0 && n < length

@@ -3,7 +3,7 @@ import { LETTERS_TIME, play, ranking, over, startLetters, view, type Letters } f
 
 // Testgräns: play(), view(), ranking() och over() i Bokstavsgröten. Ordlistan injiceras så att testerna är små.
 // Ordet är serverns hemlighet: testerna läser det ur spelet bara för att bygga rätt flyttar.
-const words = ['ab', 'abc', 'cab', 'bad', 'dab']
+const words = ['abc', 'cab', 'bad', 'dab', 'bca']
 const zero = () => 0
 const players = ['a', 'b']
 const start = 1000
@@ -66,10 +66,20 @@ describe('Bokstavsgröten: start', () => {
     }
   })
 
-  it('alla får samma fem ord, bara i olika ordning', () => {
-    const game = startLetters(players, start, zero, words)
-    expect(game.words).toHaveLength(5)
-    expect([...game.words].sort()).toEqual([...words].sort())
+  it('alla får samma ord i stegvis ordning, kortast först, och inget fast antal', () => {
+    const mixed = ['abcd', 'ab', 'abc', 'cab', 'bad']
+    const game = startLetters(players, start, zero, mixed)
+    expect([...game.words].sort()).toEqual([...mixed].sort())
+    const lengths = game.words.map(word => word.length)
+    expect(lengths).toEqual([...lengths].sort((a, b) => a - b))
+  })
+
+  it('en spelare kan lösa fler ord än fem inom tiden', () => {
+    const many = ['ab', 'abc', 'cab', 'bad', 'dab', 'bacd', 'abcd', 'dcba']
+    let game = startLetters(players, start, zero, many)
+    for (let n = 0; n < many.length; n++) game = solveCurrent(game, 'a', start)
+    expect((view(game, 'a', start) as { solved: string[] }).solved).toHaveLength(many.length)
+    expect(over(game, start, players)).toBe(false)
   })
 })
 
@@ -113,7 +123,7 @@ describe('Bokstavsgröten: play', () => {
 describe('Bokstavsgröten: resultat och slut', () => {
   it('flest lösta ord vinner, och vid lika den som blev klar först', () => {
     let game = fresh()
-    for (let n = 0; n < 5; n++) {
+    for (let n = 0; n < words.length; n++) {
       game = solveCurrent(game, 'a', start + 1000)
       game = solveCurrent(game, 'b', start + 2000)
     }
