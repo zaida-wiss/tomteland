@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Gissatiden: tidskontrollen gäller bara tidsvisningen tills vidare (godkänt av ägaren, ärende #664)
+Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` och undantar inte längre miniskylten. Det är smalare än tidigare. Den bredare kontrollen ligger i ärende #681 (underärende till #664).
+
 ## 2026-12-24 – Spelarlistans sidomarginal är 13,5 rem (godkänt av ägaren, ärende #626)
 Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. Ärendet #622 är löst av #473, och grenen med 13 rem tas inte vidare. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
