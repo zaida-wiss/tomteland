@@ -6,11 +6,11 @@
 
 Samma webbläsarprofil återansluter med en tillfällig identitet. Den som
 öppnar samma rum i en ny flik tar över anslutningen. De fyra platserna
-reserveras även under avbrott. Rummet löper ut efter 72 timmar utan
-spelaktivitet och senast tio dygn efter att det skapades. Äldre rum som
-saknar skapandetid behåller sin befintliga sista giltighetstid. Omladdning, ping och
-återanslutning förlänger inte tiden. Blockerad webbläsarlagring begränsar
-återanslutning till den öppna fliken.
+reserveras även under avbrott. Ett ej avslutat spel sparas i 14 dagar från
+senaste spelaktivitet, inte från skapandet
+([beslut 2026-12-24](DECISIONS.md)). Omladdning, ping och återanslutning
+förlänger inte tiden. Blockerad webbläsarlagring begränsar återanslutning
+till den öppna fliken.
 
 ## Lokal lagring och rensning (#178)
 

@@ -14,9 +14,6 @@
 }
 .read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem }
 .countdown { font-size: 5rem; text-align: center; display: block; }
-.guessers { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
-.guesser { display: flex; flex-direction: column; align-items: center; width: 6rem; padding: .4rem; }
-.guesser svg { width: 4rem; height: 4rem; }
 .protest { font-size: 1rem; opacity: .9; padding: .2rem .6rem; background: transparent; }
 .vote { display: flex; gap: .5rem; align-items: center; justify-content: center; }
 

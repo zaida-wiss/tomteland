@@ -65,7 +65,7 @@ it('mobilens privata kod överlever omstart och delas inte med en annan mobil', 
   expect(await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'private')).not.toEqual([secret])
 })
 
-it('72 timmar räknas från klocksignalen, inte från återanslutning', async () => {
+it('ett orört spel finns kvar i 14 dagar och är borta därefter, oavsett återanslutning', async () => {
   await start()
   const owner = randomUUID()
   const hour = 3600000
@@ -73,10 +73,8 @@ it('72 timmar räknas från klocksignalen, inte från återanslutning', async ()
   const ready = once(tv, 'state')
   const [id] = await once(tv.emit('create'), 'room')
   await ready
-  now += 2 * hour
-  await once(tv.emit('ring'), 'state')
   await server.io.close()
-  now += 71 * hour
+  now += 14 * 24 * hour - hour
   await start()
   expect(await once(connect(owner).emit('create'), 'room')).toEqual([id])
   await server.io.close()
@@ -186,7 +184,7 @@ it('frivilligt exempelansikte följer bara den egna nissen, kan tas bort och lö
   await change(tv, 'start')
   const paused = await change(other, 'pause')
   expect(paused[0]).toMatchObject({ face: 'smile' })
-  now += 72 * 3600000
+  now += 14 * 86400000
   await once(connect(randomUUID()).emit('join', id).emit('level', 'adult'), 'rejected')
   expect(await once(connect(owner).emit('create'), 'roster')).toEqual([[]])
 })
@@ -244,7 +242,7 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
   phone.emit('portrait', 'standard')
   // An extra create on this occupied socket is rejected after the profile request.
   await once(phone.emit('create'), 'rejected')
-  now += 71 * 3600000
+  now += 14 * 86400000 - 3600000
   expect(await once(connect(owner).emit('create'), 'room')).not.toEqual([id])
 })
 
@@ -324,8 +322,8 @@ it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', 
   expect(await answer(phone, 'Pelle')).toBe(true)
 })
 
-// #178, Socket.IO: verklig aktivitet förnyar 72-timmarsfristen men aldrig tio dygn från skapandet.
-it('livslängden stannar vid tio dygn även med aktivitet och återanslutning', async () => {
+// #691, Socket.IO: tiden räknas från senaste aktiviteten, aldrig från skapandet (beslut 2026-12-24).
+it('aktivitet förnyar de 14 dagarna även långt efter att spelet skapades', async () => {
   await start()
   const owner = randomUUID()
   const tv = connect(owner)
@@ -334,12 +332,15 @@ it('livslängden stannar vid tio dygn även med aktivitet och återanslutning', 
   await ready
   const day = 86400000
   for (let i = 1; i <= 4; i++) {
-    now += 2 * day
+    now += 10 * day
     await once(tv.emit('ring'), 'state')
   }
-  now += day
   const [remaining] = await once(tv.emit('ring'), 'lifetime')
-  expect(remaining).toBe(day)
+  expect(remaining).toBe(14 * day)
+  await server.io.close()
+  now += 13 * day
+  await start()
+  expect(await once(connect(owner).emit('create'), 'room')).toEqual([id])
   await server.io.close()
   now += day
   await start()
