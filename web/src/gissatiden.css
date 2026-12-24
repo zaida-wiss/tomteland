@@ -14,6 +14,14 @@ main:not(.tv):has(.gissatiden) {
   & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border-radius: 50%; font-size: 2.6rem }
   & .gissatiden-stopp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
-.gissatiden-rad { display: grid; justify-items: center; gap: .15rem }
+.gissatiden-ordning li.gissatiden-rad { display: grid; justify-items: center; align-content: start; gap: 0; padding-block: 0; font-size: 1.15rem; line-height: 1.25 }
+/* Stoppnumret står på namnets rad. I den sorterade listan säger ”Plats” ordningen, även vid delad plats. */
+.gissatiden-ordning li.gissatiden-rad::before { content: none }
+.gissatiden-rad > :first-child::before { content: counter(plats) '. ' }
+.gissatiden-ordning.sorterad .gissatiden-rad > :first-child::before { content: none }
 .gissatiden-tid, .gissatiden-pris { font-variant-numeric: tabular-nums }
 .gissatiden-vinnare { font-weight: 700; color: #ffd36b }
+/* Många spelare (#515): namnet på en rad och resten på nästa, så att alla ryms på TV:n. */
+.gissatiden-ordning.manga { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: .2rem .25rem }
+.gissatiden-ordning.manga li.gissatiden-rad { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0 .4rem; padding-inline: .4rem; font-size: 1rem }
+.manga .gissatiden-rad > :first-child { flex-basis: 100%; text-align: center }

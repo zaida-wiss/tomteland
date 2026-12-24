@@ -23,15 +23,19 @@ function Countdown({ remaining }: { remaining: number }) {
 
 type Reveal = NonNullable<Timing['reveal']>
 
+const STEP = 5000
+
 // Steg 0 visar tiderna, steg 1 vinnaren och steg 2 platserna. Servern säger hur långt det är kvar, så att omladdning ger samma steg.
+// Servern skickar ingen ny vy vid stegbytena, så båda räknas ned här.
 function useReveal(reveal: Reveal) {
   const [step, setStep] = useState(reveal.step)
   const { next } = reveal
   useEffect(() => {
     setStep(reveal.step)
     if (next === undefined) return
-    const timer = window.setTimeout(() => setStep(Math.min(2, reveal.step + 1) as 0 | 1 | 2), next)
-    return () => window.clearTimeout(timer)
+    const timers = ([1, 2] as const).filter(to => to > reveal.step)
+      .map((to, index) => window.setTimeout(() => setStep(to), next + index * STEP))
+    return () => timers.forEach(timer => window.clearTimeout(timer))
   }, [reveal.step, next])
   return step
 }
@@ -47,7 +51,7 @@ function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
   // Stoppordningen till steg 2, sedan efter plats.
   const rows = step === 2 ? [...reveal.results].sort((a, b) => a.place - b.place) : reveal.results
   return (
-    <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
+    <ol className={'gissatiden-ordning' + (step === 2 ? ' sorterad' : '') + (rows.length > 6 ? ' manga' : '')} aria-label="Har stoppat" aria-live="polite">
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
           <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>

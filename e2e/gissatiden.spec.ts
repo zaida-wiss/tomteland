@@ -4,6 +4,7 @@ import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
+import { fyll } from './manga.js'
 
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
@@ -66,6 +67,10 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV vinnare')
+  // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).
+  await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
+  await expect(order.first()).toContainText('tomtepengar')
+  await expectNothingCut(tv, 'TV sorterad lista')
   await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
   // Berättarens textruta får inte ligga över listan.
@@ -73,3 +78,29 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expectMobileFit(third)
   for (const phone of phones) await phone.close()
 })
+
+// Utfallet ryms på TV:n även med många spelare (#515).
+for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as const) {
+  test(`${antal} spelares utfall ryms på TV:n ${width}×${height}`, async ({ page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    test.setTimeout(60000)
+    await tv.setViewportSize({ width, height })
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: antal }, () => undefined))
+    await jump(tv, 'timing')
+    const nedrakning = tv.getByRole('timer', { name: 'Nedräkning' })
+    await expect(nedrakning).toBeVisible()
+    await expect(nedrakning).toHaveCount(0, { timeout: 15000 })
+    for (const socket of spelare) socket.emit('stop')
+    const order = tv.getByRole('list', { name: 'Har stoppat' }).getByRole('listitem')
+    await expect(order).toHaveCount(antal)
+    await expectNothingCut(tv, 'TV tiderna')
+    await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+    await expectNothingCut(tv, 'TV vinnaren')
+    await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
+    await expectNothingCut(tv, 'TV sorterad lista')
+    for (const socket of spelare) socket.disconnect()
+  })
+}
