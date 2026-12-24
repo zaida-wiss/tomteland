@@ -42,7 +42,6 @@ type Room = {
 const MAX_PHOTO_LENGTH = 100_000
 const isPhoto = (value: unknown): value is string => typeof value === 'string' && value.length <= MAX_PHOTO_LENGTH &&
   /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
-const finished = (game?: Game) => !!game?.winner || !!game?.solved?.length
 // Ett streck är en lista punkter, färg och tjocklek. Att punkterna ligger mellan 0 och 1 kontrolleras i drawing.ts.
 function isStroke(value: unknown): value is { points: [number, number][], color: string, width: number } {
   if (!value || typeof value !== 'object') return false
@@ -89,6 +88,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
   const children = (room: Room, members: string[]) => members.filter(member => room.session.profiles?.[member]?.level === 'child')
 
+  // Bilderna från ett avslutat spel raderas senast vid midnatt, om ingen har tryckt Avsluta (#700).
+  const overnight = ({ finishedAt }: Session) => finishedAt !== undefined && finishedAt < lastMidnight(now())
   // Varje anslutning får bara det som är nytt, så att bilderna inte skickas om vid varje tryck.
   const sentPhotos = new WeakMap<Client, Map<number, number>>()
   let photoVersion = 0
@@ -105,8 +106,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
 
   function publish(room: Room, only?: Client) {
-    // Spelet är slut: bilderna raderas ur minnet direkt (beslut 2026-12-24).
-    if (finished(room.session.game)) room.photos.clear()
+    if (overnight(room.session)) room.photos.clear()
     const tv = only ? undefined : room.tv
     const receivers = [...room.players].filter(([, client]) => !only || client === only)
     tv?.emit('roster', roster(room.session, room.players))
@@ -165,7 +165,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
   }
   purge()
-  const cleanup = setInterval(() => { expire(); purge() }, 60000).unref()
+  function purgePhotos() {
+    for (const room of rooms.values()) if (room.photos.size && overnight(room.session)) publish(room)
+  }
+  const cleanup = setInterval(() => { expire(); purge(); purgePhotos() }, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
   async function applyCommand(room: Room, order: Command, activity = true) {
@@ -303,7 +306,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Spelarens egen bild visas för alla (beslut 2026-12-24). `null` tar bort den.
     socket.on('photo', value => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
-      if (!room.session.profiles?.[memberKey] || finished(room.session.game)) return
+      if (!room.session.profiles?.[memberKey] || overnight(room.session)) return
       if (value === null) {
         if (!room.photos.delete(memberKey)) return
       } else {

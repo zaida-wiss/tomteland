@@ -38,6 +38,9 @@ Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` oc
 
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+## 2026-12-24 – Spelarens bild är kvar tills man trycker Avsluta (godkänt av ägaren, ärende #700)
+Ägaren: ”behåll bilden tills man trycker Avsluta”. Bilden syns även på vinnarvyn och i avslöjandet, och raderas när TV:n trycker Avsluta. Ersätter radering när vinnaren är utsedd (2026-12-23) och när finalen är löst (2026-12-24), bara i den delen. Midnatt och 14 dagar gäller oförändrat. Tolkning: trycker ingen Avsluta raderas ett avslutat spels bilder ur serverns minne senast vid midnatt, eller tidigare när alla kopplar från. Telefonens egen kopia tas bort vid Avsluta, eller när sidan öppnas efter att rummets 14 dagar gått ut. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
+
 ## 2026-12-24 – Inget slumpat ansikte när spelaren har en egen bild (godkänt av ägaren, ärende #709)
 Har spelaren en egen bild visas aldrig det slumpade ansiktet på tomten, i någon vy. Preciserar beslutet samma dag om att bilden syns i hela spelet. När bilden raderas är oförändrat ([#700](https://github.com/zaida-wiss/tomteland/issues/700)).
 
@@ -164,7 +167,7 @@ Varje gren som inte är klar ska ha en subagent som följer den tills den är av
 Frågor som rör skärmen, design och utseende tas i ett senare skede. Spelmotor, logik och att funktionerna finns går före. Design kan ändras efteråt. Därför väntar frågan om uppläsningsknappen för fraser utan ljudklipp (#561), och den byggs inte om nu.
 
 ## 2026-12-24 – Bilder raderas när spelet är avslutat, annars sparas de i 14 dagar (godkänt av ägaren)
-Spelarens egen bild tas bort när vinnaren är utsedd (beslut 2026-12-23). När man har tryckt Avsluta eller finalen har visats och svaret är löst, raderas bilderna från minnet direkt. Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
+När man har tryckt Avsluta raderas bilderna från minnet direkt. Radering när vinnaren är utsedd eller finalen löst är ersatt ([#700](https://github.com/zaida-wiss/tomteland/issues/700), se ovan). Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
 
 Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder. Det hindrar att databasen fylls av spel som aldrig avslutas. Spelarens regler ändras inte.
 
