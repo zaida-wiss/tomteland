@@ -169,7 +169,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
   id: string, face?: 'smile', photo?: string, setPhoto?: (photo: string | null) => void,
   editing: boolean, setEditing: (editing: boolean) => void
 }) {
-  if (editing) return <PhotoEditor id={id} face={face} cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
+  if (editing) return <PhotoEditor id={id} face={face} photo={photo} cancel={() => setEditing(false)} save={value => { setPhoto?.(value); setEditing(false) }} />
   return (
     <div className="photo-controls">
       <button onClick={() => setEditing(true)}>📷 Ta foto</button>

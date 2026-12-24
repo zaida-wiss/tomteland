@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Inget slumpat ansikte när spelaren har en egen bild (godkänt av ägaren, ärende #709)
+Har spelaren en egen bild visas aldrig det slumpade ansiktet på tomten, i någon vy. Preciserar beslutet samma dag om att bilden syns i hela spelet. När bilden raderas är oförändrat ([#700](https://github.com/zaida-wiss/tomteland/issues/700)).
+
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
 
