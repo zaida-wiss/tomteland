@@ -59,7 +59,8 @@ function useJustSolved(solved: string[]) {
 }
 
 // Bokstäverna flyttas genom att dra, eller genom att trycka på en bokstav och sedan på platsen.
-function Tiles({ tiles, move }: { tiles: string[], move: (from: number, to: number) => void }) {
+// `groups` är antal bokstäver i varje ord. Orden står för sig, så att de inte bryts mitt i.
+function Tiles({ tiles, groups, move }: { tiles: string[], groups: number[], move: (from: number, to: number) => void }) {
   const [picked, setPicked] = useState<number>()
   const drag = useRef<{ from: number, x: number, y: number } | undefined>(undefined)
   const dragged = useRef(false)
@@ -84,30 +85,40 @@ function Tiles({ tiles, move }: { tiles: string[], move: (from: number, to: numb
     if (under) place(start.from, Number(under.dataset.tile))
   }
 
+  let offset = 0
+  const rows = groups.map(length => {
+    const start = offset
+    offset += length
+    return tiles.slice(start, offset).map((letter, i) => ({ letter, index: start + i }))
+  })
   return (
     <div className="bokstav-rad" role="group" aria-label="Bokstäver">
-      {tiles.map((letter, index) => (
-        <button key={index} type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
-          onPointerDown={event => {
-            // Bara det första fingret drar. Ett andra som vilar på skärmen får inte ta över.
-            if (!event.isPrimary) return
-            dragged.current = false
-            drag.current = { from: index, x: event.clientX, y: event.clientY }
-            event.currentTarget.setPointerCapture(event.pointerId)
-          }}
-          onPointerMove={event => {
-            if (!event.isPrimary) return
-            const start = drag.current
-            if (start) event.currentTarget.style.transform = `translate(${event.clientX - start.x}px, ${event.clientY - start.y}px)`
-          }}
-          onPointerUp={up}
-          onPointerCancel={event => { if (!event.isPrimary) return; drag.current = undefined; event.currentTarget.style.transform = '' }}
-          onClick={() => {
-            // Ett drag ger också ett klick. Det räknas inte en gång till.
-            if (dragged.current) { dragged.current = false; return }
-            if (picked === undefined) setPicked(index)
-            else place(picked, index)
-          }}>{letter}</button>
+      {rows.map((row, w) => (
+        <div className="bokstav-ord" key={w}>
+          {row.map(({ letter, index }) => (
+          <button key={index} type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
+            onPointerDown={event => {
+              // Bara det första fingret drar. Ett andra som vilar på skärmen får inte ta över.
+              if (!event.isPrimary) return
+              dragged.current = false
+              drag.current = { from: index, x: event.clientX, y: event.clientY }
+              event.currentTarget.setPointerCapture(event.pointerId)
+            }}
+            onPointerMove={event => {
+              if (!event.isPrimary) return
+              const start = drag.current
+              if (start) event.currentTarget.style.transform = `translate(${event.clientX - start.x}px, ${event.clientY - start.y}px)`
+            }}
+            onPointerUp={up}
+            onPointerCancel={event => { if (!event.isPrimary) return; drag.current = undefined; event.currentTarget.style.transform = '' }}
+            onClick={() => {
+              // Ett drag ger också ett klick. Det räknas inte en gång till.
+              if (dragged.current) { dragged.current = false; return }
+              if (picked === undefined) setPicked(index)
+              else place(picked, index)
+            }}>{letter}</button>
+          ))}
+        </div>
       ))}
     </div>
   )
@@ -124,14 +135,14 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   const solved = letters.me?.solved ?? []
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
-  const { tiles } = letters.me
+  const { tiles, groups } = letters.me
   if (letters.finished || !tiles.length) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
   }
   return (
     <div className="bokstavsgroten">
       <p role="status" className="bokstav-ratt">{fresh && <><span aria-hidden="true">✓</span> {fresh}</>}</p>
-      <Tiles tiles={tiles} move={move} />
+      <Tiles tiles={tiles} groups={groups} move={move} />
       <div className="bokstav-val">
         <button type="button" className="symbol-button" aria-label="Lyssna" title="Lyssna" onClick={listen}><Icon name="sound" /></button>
         <SymbolButton name="skip" label="Hoppa över ordet" onClick={skip} />

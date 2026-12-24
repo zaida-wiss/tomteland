@@ -171,8 +171,8 @@ export interface GameView {
     finished: boolean
     /** Efter slutet i placeringsordning, med plats och tomtepengar. */
     scores: { seat: number, solved: number, place?: number, amount?: number }[]
-    /** Bara för deltagaren själv: det aktuella ordets blandade bokstäver och de egna lösta orden. */
-    me?: { tiles: string[], solved: string[] }
+    /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord, och de egna lösta orden. */
+    me?: { tiles: string[], groups: number[], solved: string[] }
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
