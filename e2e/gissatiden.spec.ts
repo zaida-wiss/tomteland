@@ -101,6 +101,12 @@ for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as cons
     await expectNothingCut(tv, 'TV vinnaren')
     await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
     await expectNothingCut(tv, 'TV sorterad lista')
+    // Inom TV:ns säkra yta, de innersta 90 procenten.
+    for (const row of await order.all()) {
+      const box = (await row.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual(height * 0.95)
+    }
+    expect(await violations(tv)).toEqual([])
     for (const socket of spelare) socket.disconnect()
   })
 }

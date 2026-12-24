@@ -22,6 +22,8 @@ main:not(.tv):has(.gissatiden) {
 .gissatiden-tid, .gissatiden-pris { font-variant-numeric: tabular-nums }
 .gissatiden-vinnare { font-weight: 700; color: #ffd36b }
 /* Många spelare (#515): namnet på en rad och resten på nästa, så att alla ryms på TV:n. */
-.gissatiden-ordning.manga { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: .2rem .25rem }
-.gissatiden-ordning.manga li.gissatiden-rad { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0 .4rem; padding-inline: .4rem; font-size: 1rem }
+.gissatiden-ordning.manga { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: .1rem .25rem }
+.gissatiden-ordning.manga li.gissatiden-rad { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0 .3rem; padding-inline: 0; font-size: .95rem; line-height: 1.15 }
 .manga .gissatiden-rad > :first-child { flex-basis: 100%; text-align: center }
+/* Vinnarens rad får samma höjd som de andra. */
+.manga .gissatiden-rad:has(.gissatiden-vinnare) > :first-child { flex-basis: auto }
