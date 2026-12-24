@@ -2,6 +2,8 @@
 
 `npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Inget körs under spelet och inga nycklar behövs.
 
+Orden i Rita-gissa (#510) läses ur `docs/specs/minispel/RITA_GISSA_ORD.md` och får samma nissröst, som `rita-vardag-N.mp3` och `rita-jul-N.mp3`. N är ordets plats i listan, så ändras ett ord eller ordningen ska de berörda filerna tas bort och skapas på nytt.
+
 ## Engångsinställning (på din dator)
 1. Installera Piper och ffmpeg: `pip install piper-tts`, och ffmpeg från din pakethanterare.
 2. Hämta den svenska rösten `sv_SE-nst-medium.onnx` och `sv_SE-nst-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium och lägg dem i samma mapp.
