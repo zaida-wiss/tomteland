@@ -39,7 +39,8 @@ export function narrationManuscript(): Record<string, string> {
 export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
-  if (game.phase === 'final') return 'berattare-slut'
+  // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
+  if (game.phase === 'final') return game.winner || game.solved ? 'berattare-slut' : undefined
   // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'
