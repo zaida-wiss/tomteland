@@ -1,5 +1,5 @@
 # Ballongtävling (arbetsnamn)
-Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#457](https://github.com/zaida-wiss/tomteland/issues/457), inte byggt. Bygget: [#524](https://github.com/zaida-wiss/tomteland/issues/524).
+Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#457](https://github.com/zaida-wiss/tomteland/issues/457). Tidtagningen och TV:ns förberedelsevy är byggda (#525, #526) och nås från utvecklingsvyn. Resultatlista och pott väntar på [#519](https://github.com/zaida-wiss/tomteland/issues/519). Bygget: [#524](https://github.com/zaida-wiss/tomteland/issues/524).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé
@@ -17,6 +17,9 @@ Inga om reglerna.
 - Gruppen får komma överens om lättare regler för barnen, till exempel att de bara flyttar hälften av muggarna (2026-12-23). Tolkning: ni kommer överens muntligt och spelet behöver ingen inställning. TV:n tipsar om det före start.
 - Barnen är också med och blåser upp ballongen själva (2026-12-23).
 - Tolkning, inte bekräftad: alla har varsin ballong, och TV:n påminner före start om att barn under 8 år behöver ha en vuxen bredvid sig och att trasiga ballonger ska plockas bort direkt. Skälet är kvävningsrisken, som ballonger säljs med varning för i EU. Kontrollera ordalydelsen mot varningstexten på förpackningen före bygget.
+
+## Säkerhetstextens källa
+EU-kommissionen återger varningen för latexballonger: ”Warning! Children under eight years can choke or suffocate on uninflated or broken balloons. Adult supervision required. Keep uninflated balloons from children. Discard broken balloons at once.” ([källa](https://ec.europa.eu/newsroom/growth/items/45486/), läst 2026-12-24). Den svenska texten på TV:n är vår egen översättning och är inte jämförd med en förpackning. Texten står i `web/src/Ballongtavling.tsx` och läses upp av klippet `berattare-ballong`; ändras den ska klippet tas bort och skapas på nytt.
 
 ## Grillhistorik
 Inga.

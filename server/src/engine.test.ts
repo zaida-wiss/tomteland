@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { MISSIONS } from './missions.js'
 
 function run(game: Game | undefined, ...commands: Command[]) {
   for (const command of commands) {
@@ -145,5 +146,136 @@ describe('fördelar', () => {
     expect(game.advantages).toEqual({ b: others })
     expect(view(game, 'a')).not.toHaveProperty('advantages')
     expect(view(game, 'b').advantages).toEqual(others)
+  })
+})
+
+describe('uppdrag (#496)', () => {
+  const ctx = (draw?: (size: number) => number) => ({ now: 0, online: ['a', 'b', 'c'], draw })
+
+  it('syns bara i ägarens egen vy som en symbol utan text, aldrig hos TV:n eller någon annan', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }] } }
+    expect(view(game, 'a').missions).toEqual([{ id: 'm1' }])
+    expect(view(game, 'b')).not.toHaveProperty('missions')
+    expect(view(game)).not.toHaveProperty('missions')
+  })
+
+  it('startar ett uppdrag som visar texten bara för ägaren', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }] } }
+    const played = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    expect(view(played, 'a').missions?.[0].text).toBe(MISSIONS[0])
+    expect(view(played, 'b')).not.toHaveProperty('missions')
+    expect(JSON.stringify(view(played)).includes(MISSIONS[0])).toBe(false)
+  })
+
+  it('avvisar start av ett uppdrag som inte är köpt eller redan är startat', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1', task: 0 }] } }
+    expect(play(game, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))).toBeUndefined()
+    expect(play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))).toBeUndefined()
+  })
+
+  it('ett startat uppdrag är borta efter platsbytet, och ett som inte har startats är kvar', () => {
+    const game = { ...started(), phase: 'intro' as const, missions: { a: [{ id: 'm1', task: 0 }, { id: 'm2' }] } }
+    const next = play(game, { type: 'host', action: 'introdone' })!
+    expect(next.phase).not.toBe('intro')
+    expect(next.missions?.a).toEqual([{ id: 'm2' }])
+  })
+
+  it('ett startat uppdrag är kvar när introt går över i Would you rather, för det är samma plats', () => {
+    const game = { ...started(), phase: 'intro' as const, missions: { a: [{ id: 'm1', task: 0 }] } }
+    const next = play(game, { type: 'host', action: 'introdone' }, ctx(() => 0))!
+    expect(next.wyr).toBeDefined()
+    expect(next.missions?.a).toEqual([{ id: 'm1', task: 0 }])
+    const left = play(next, { type: 'host', action: 'skip' }, ctx(() => 0))!
+    expect(left.phase).not.toBe('intro')
+    expect(left.missions?.a).toEqual([])
+  })
+
+  it('samma uppdrag kommer bara en gång per spel', () => {
+    const game = { ...started(), missions: { a: [{ id: 'm1' }, { id: 'm2' }] } }
+    const first = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    const second = play(first, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))!
+    const texts = view(second, 'a').missions!.map(mission => mission.text)
+    expect(new Set(texts).size).toBe(2)
+    expect(second.missionsUsed).toHaveLength(2)
+  })
+
+  it('börjar listan om när den tagit slut', () => {
+    const used = MISSIONS.map((_, index) => index).filter(index => index !== 5)
+    const game = { ...started(), missionsUsed: used, missions: { a: [{ id: 'm1' }, { id: 'm2' }] } }
+    const first = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!
+    expect(view(first, 'a').missions?.[0].text).toBe(MISSIONS[5])
+    const second = play(first, { type: 'mission', player: 'a', id: 'm2' }, ctx(() => 0))!
+    expect(second.missionsUsed).toHaveLength(1)
+  })
+
+  it('försvinner när spelaren lämnar', () => {
+    const game = run({ ...started(), missions: { a: [{ id: 'm1' }], b: [{ id: 'm2' }] } }, { type: 'leave', player: 'a' })!
+    expect(game.missions).toEqual({ b: [{ id: 'm2' }] })
+  })
+})
+
+// #632: en köpt fördel används en gång, och bara när spelet tillåter det (före minispelet, inte under det).
+describe('använd en fördel', () => {
+  const own = [{ id: 'f1', kind: 'peek' as const, price: 40 }, { id: 'f2', kind: 'hacker' as const, price: 100 }]
+  const context = (online = ['a', 'b', 'c']) => ({ now: 1000, online })
+  // Förberedelsen ”Snart minispel”, där spelarna har fått veta vad minispelet går ut på och ska trycka redo.
+  const preparing = () => ({ ...started(), phase: 'round-2' as const, ready: [], advantages: { a: own } })
+
+  it('används en gång och försvinner ur spelarens fördelar, medan de andra ligger kvar', () => {
+    const game = play(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())!
+    expect(view(game, 'a').advantages).toEqual([own[1]])
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  })
+
+  // I tre minuters fönster före dess vet ingen ännu vad minispelet går ut på (FORDELAR_SPEC).
+  it('avvisar användning i väntetiden före förberedelsen', () => {
+    const waiting = { ...started(), phase: 'round-2' as const, wait: { after: false, deadline: 300000 }, advantages: { a: own } }
+    expect(play(waiting, { type: 'use', player: 'a', advantage: 'f2', target: 3 }, context())).toBeUndefined()
+  })
+
+  it('avvisar en fördel som spelaren inte äger, och en spelare som inte är med', () => {
+    expect(play(preparing(), { type: 'use', player: 'a', advantage: 'finns-inte', target: 2 }, context())).toBeUndefined()
+    expect(play(preparing(), { type: 'use', player: 'b', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play(preparing(), { type: 'use', player: 'x', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  })
+
+  it('avvisar användning medan ett minispel pågår', () => {
+    let game = play(preparing(), { type: 'ready', phase: 'round-2', player: 'a' }, context())!
+    game = play(game, { type: 'ready', phase: 'round-2', player: 'b' }, context())!
+    game = play(game, { type: 'ready', phase: 'round-2', player: 'c' }, context())!
+    expect(game.minigame?.finished).toBe(false)
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  })
+
+  it('avvisar användning efter minispelet, på introt och i pausat läge', () => {
+    const afterMinigame = { ...started(), phase: 'round-2' as const, wait: { after: true, deadline: 300000 }, advantages: { a: own } }
+    expect(play(afterMinigame, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play({ ...started(), advantages: { a: own } }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play({ ...preparing(), paused: true }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  })
+
+  // Kräver fördelen en spelare väljs hen före Använd (beslut 2026-12-24). Platser räknas från 1.
+  it.each(['reveal', 'peek', 'hacker'] as const)('%s kräver en annan spelare som är kvar i spelet', kind => {
+    const game = { ...preparing(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
+    const use = (target?: number, left: string[] = []) => play({ ...game, left }, { type: 'use', player: 'a', advantage: 'f', target }, context())
+    expect(use()).toBeUndefined()
+    expect(use(1)).toBeUndefined()
+    expect(use(4)).toBeUndefined()
+    expect(use(2, ['b'])).toBeUndefined()
+    expect(use(2)?.advantages?.a).toEqual([])
+  })
+
+  // Vid Peka ut väljer man efter Använd (#493), och Friköp gäller en själv.
+  it.each(['pass', 'point'] as const)('%s används utan att någon spelare är vald', kind => {
+    const game = { ...preparing(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f', target: 2 }, context())).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context())?.advantages?.a).toEqual([])
+  })
+
+  it('bara ägaren får veta vilka platser som går att välja: de andra som är kvar', () => {
+    const game = { ...preparing(), left: ['b'] }
+    expect(view(game, 'a').targets).toEqual([3])
+    expect(view(game, 'c').targets).toBeUndefined()
+    expect(view(game).targets).toBeUndefined()
   })
 })

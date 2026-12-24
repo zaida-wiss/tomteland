@@ -19,6 +19,15 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   const ruta = tv.locator('.narration-caption .transcript')
   for (const place of ['intro', 'charades-start', 'charades-play', 'charades-result', 'final'] as const) {
     await jump(tv, place, phones)
+    // Sagan är slut först när gissningarna är bedömda (#718). Under diskussionen säger berättaren inget.
+    if (place === 'final') {
+      await expect(tv.getByText('Diskussion.')).toBeVisible()
+      await expect(ruta).toHaveCount(0)
+      for (const name of ['Börja betänketiden', 'Avsluta slutgissningen']) {
+        tv.once('dialog', dialog => void dialog.accept())
+        await tv.getByRole('button', { name }).click()
+      }
+    }
     await expect(ruta).toBeVisible()
     const covered = await ruta.evaluate(box => {
       const a = box.getBoundingClientRect()

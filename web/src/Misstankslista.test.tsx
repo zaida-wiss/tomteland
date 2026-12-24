@@ -1,4 +1,5 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Misstankslista } from './Misstankslista'
 
@@ -40,4 +41,27 @@ it('en nedfällning är en symbol med tillgängligt namn, och den är nedtryckt 
 it('en bild visas stor när man trycker på den, och knappen har ett tillgängligt namn', () => {
   const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 3, bild: <span>bild</span> }]} onSatt={() => {}} />)
   expect(html).toContain('aria-label="Visa Bo stort"')
+})
+
+// Beslut 2026-12-24 (#684): samma listdesign som i gissningen, i alla fyra kategorier.
+it('varje rad har samma ljudknapp som i gissningens lista', () => {
+  vi.stubGlobal('window', { speechSynthesis: {} })
+  vi.stubGlobal('SpeechSynthesisUtterance', class {})
+  const html = renderToStaticMarkup(<Misstankslista poster={poster} onSatt={() => {}} />)
+  vi.unstubAllGlobals()
+  for (const { namn } of poster) expect(html).toMatch(new RegExp(`class="valslista-lyssna"[^>]*aria-label="Lyssna på ${namn}"`))
+})
+
+it('bilder och alla tryckytor i listan är minst 48 px', () => {
+  const css = readFileSync(new URL('./spelbok.css', import.meta.url), 'utf8')
+  const mobil = readFileSync(new URL('./mobile.css', import.meta.url), 'utf8')
+  const regel = (väljare: string) => css.match(new RegExp(väljare.replace(/\./g, '\\.') + '\\s*\\{([^}]*)\\}'))?.[1] ?? ''
+  expect(regel('.misstankar-bild')).toMatch(/width:\s*48px/)
+  for (const väljare of ['.misstankar-falla', '.misstankar-markor button', '.misstankar-tillbaka']) {
+    expect(regel(väljare)).toMatch(/min-height:\s*48px/)
+  }
+  // Mobilreglerna får inte göra något i listan mindre.
+  const mindre = [...mobil.matchAll(/(\.misstankar[^{\n]*)\{([^}]*)\}/g)]
+    .filter(([, , r]) => /(width|height):\s*([0-3]?\d|4[0-7])px|width:\s*[0-2](\.\d+)?rem/.test(r))
+  expect(mindre.map(m => m[1].trim())).toEqual([])
 })

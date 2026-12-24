@@ -5,8 +5,11 @@ const icons = {
   play: 'M7 4v16l13-8Z',
   pause: 'M8 5v14M16 5v14',
   skip: 'M5 5v14l11-7Zm14 0v14',
+  swap: 'M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4',
   restart: 'M4 4v6h6M4.5 10a8 8 0 1 1 0 5',
   stop: 'M6 6h12v12H6Z',
+  // Stoppa en nisses tid (#518). Får inte se ut som ”Avsluta spelet”.
+  stopwatch: 'M12 6a8 8 0 1 0 0 16 8 8 0 1 0 0-16Zm0 4v4l3 2M9 2h6',
   leave: 'M14 4H5v16h9M10 12h11m-4-4 4 4-4 4',
   close: 'M6 6l12 12M18 6 6 18',
   back: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
@@ -17,6 +20,10 @@ const icons = {
   peek: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
   pass: 'M13 5a8 8 0 1 0 0 14M9 12h12m-4-4 4 4-4 4',
   hacker: 'M3 9a6 6 0 1 0 12 0A6 6 0 1 0 3 9Zm14 0a6 6 0 1 1-8 8',
+  // Uppdragen (#496): en lapp med rader.
+  mission: 'M7 3h10v18H7Zm2 5h6M9 12h6M9 16h4',
+  // Använd en köpt fördel (#632): en bock.
+  use: 'M5 12.5 10 17.5 19 7',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',

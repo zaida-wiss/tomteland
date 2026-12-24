@@ -1,5 +1,5 @@
 # Säker på det?
-Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456), inte byggt. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
+Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456). Muntligt för en spelare i taget är byggt ([#534](https://github.com/zaida-wiss/tomteland/issues/534)) och nås bara från utvecklingsvyn. Vad, protest, lag och fysiskt saknas. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
 ## Idé

@@ -56,6 +56,12 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som visa
   await phone.reload()
   await expect(own.first()).toBeAttached()
   await expect(own).toHaveCount(1)
+  // #709: när en ny bild ska tas visas den nuvarande, inte det slumpade ansiktet.
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  const editor = phone.getByRole('dialog', { name: 'Egen bild' })
+  await expect(editor.locator('image[href^="data:"]')).toHaveCount(1)
+  await expect(editor.locator('[data-features]')).toHaveCount(0)
+  await editor.getByRole('button', { name: 'Avbryt' }).click()
   await typeNisseName(phone, 'Pia')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pia', { exact: true })).toBeVisible()
   await expect(tv.getByRole('list', { name: 'Spelare' }).locator('image[href^="data:"]')).toHaveCount(1)

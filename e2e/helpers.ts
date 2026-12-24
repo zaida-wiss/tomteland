@@ -18,6 +18,14 @@ export async function skipWait(tv: Page) {
   await button.click()
 }
 
+// Efter de tre minuterna efter ett minispel, utom det sista, öppnar Nisseauktionen i utvecklingsläget (#491).
+export async function skipAuction(tv: Page) {
+  const button = tv.getByRole('button', { name: 'Hoppa över auktionen' })
+  await button.waitFor()
+  tv.once('dialog', dialog => void dialog.accept())
+  await button.click()
+}
+
 // Designspecens tillgänglighetsregler (docs/design/DESIGN_SYSTEM.md): knappar och bilder har namn, ARIA är giltig,
 // formulärfält har etiketter, språk är satt. Kontrast kontrolleras separat när den tecknade stilen (#83) är på plats.
 const rules = ['button-name', 'image-alt', 'input-image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr',

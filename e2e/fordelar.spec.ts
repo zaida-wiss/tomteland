@@ -11,14 +11,14 @@ const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
 const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
-async function start(browser: Browser, tv: Page, counts: number[]) {
+async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = []) {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
   for (const [index, count] of counts.entries()) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
-    if (count) await giveAdvantages(phone, some(count))
+    if (count) await giveAdvantages(phone, some(count), targets)
     await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
     phones.push(phone)
@@ -95,6 +95,10 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
   await tab(few).click()
   await tab(many).click()
   await expect(drawer(many).getByRole('listitem')).toHaveCount(9)
+  // Lådan tar hela bredden och visar tre i bredd, även när uppdragens låda finns bredvid (#496).
+  expect((await drawer(many).boundingBox())!.width).toBeCloseTo(320, 0)
+  const rows = await drawer(many).getByRole('listitem').evaluateAll(items => items.map(item => item.getBoundingClientRect().y))
+  expect(rows.filter(y => y === rows[0])).toHaveLength(3)
   expect(await height(many)).toBeGreaterThan(await height(few))
   for (const phone of [few, many]) {
     await expectNothingCut(phone, 'fördelslådan')
@@ -125,4 +129,47 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
   await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   await clear(phones[0], '📖 Spelbok')
   for (const phone of phones) await phone.close()
+})
+
+// #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
+test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
+  const [phone, other] = await start(browser, tv, [5, 0], [2])
+  const region = drawer(phone)
+  const use = region.getByRole('button', { name: 'Använd', exact: true })
+  const check = async (view: string) => {
+    await expectNothingCut(phone, view)
+    await expectMobileFit(phone)
+    expect(await violations(phone)).toEqual([])
+  }
+
+  await tab(phone).click()
+  await region.getByRole('button', { name: 'Friköp' }).click()
+  await expect(region).toContainText('Skicka uppgiften vidare när du blir utpekad.')
+  // Introt pågår: det går inte att använda något än.
+  await expect(use).toBeDisabled()
+  await check('vald fördel utan val av spelare')
+  // Fälls lådan in har ingenting hänt, och man börjar om från listan.
+  await tab(phone).click()
+  await tab(phone).click()
+  await expect(region.getByRole('listitem')).toHaveCount(5)
+
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  // Väntetiden före minispelet: ingen vet ännu vad det går ut på.
+  await region.getByRole('button', { name: 'Friköp' }).click()
+  await expect(use).toBeDisabled()
+  await region.getByRole('button', { name: 'Tillbaka' }).click()
+  await expect(tab(phone)).toBeFocused()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
+  await region.getByRole('button', { name: 'Tjuvkika' }).click()
+  await expect(use).toBeDisabled()
+  await region.getByRole('group', { name: 'Välj en spelare' }).getByRole('button').click()
+  await expect(use).toBeEnabled()
+  await check('vald fördel med val av spelare')
+  await region.getByRole('button', { name: 'Tillbaka' }).click()
+  await expect(region.getByRole('listitem')).toHaveCount(5)
+  for (const screen of [phone, other]) await screen.close()
 })

@@ -1,7 +1,7 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: beslutat, inte byggt. Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
+Status: beslutat, delvis byggt: en tur kan spelas från utvecklingsvyn ([#503](https://github.com/zaida-wiss/tomteland/issues/503)). Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
 
 ## Beslutat
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).

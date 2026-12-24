@@ -1,0 +1,99 @@
+import { randomInt } from 'node:crypto'
+import { startTurn, type Turn } from './drawing.js'
+
+// Rita-gissa i lag (#505) som ren logik: lagen, turordningen och potten. Turen själv finns i drawing.ts.
+
+/** Lagspel från så här många (beslut 2026-12-23). Under det spelas en enstaka tur (#506). */
+export const TEAM_PLAYERS = 4
+/** Väntan efter en tur, innan nästa lag står på tur eller resultatet visas. */
+export const BETWEEN_TIME = 10000
+const POT_PER_PLAYER = 50
+const TURNS_PER_TEAM = 2
+
+export type Match = {
+  teams: string[][]
+  /** Turens nummer från 0. Lagen ritar ett i taget: lag 1, 2, 3, 1, 2, 3. */
+  turn: number
+  /** De som redan har fått rita. */
+  drawn: string[]
+  /** Rätta ord per lag i avslutade turer. */
+  scores: number[]
+  pot: number
+  /** Vinnande lag och vad var och en i dem fick. Finns när matchen är slut. */
+  result?: { winners: number[], share: number }
+}
+
+export type MatchState = { match: Match, turn: Turn, used: string[] }
+type Draw = (limit: number) => number
+
+/** Två lag vid 4 och 5 spelare, tre från 6, slumpade så lika stora som möjligt. */
+export function splitTeams(players: string[], draw: Draw = randomInt): string[][] {
+  const deck = [...players]
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = draw(i + 1)
+    ;[deck[i], deck[j]] = [deck[j]!, deck[i]!]
+  }
+  const count = players.length >= 6 ? 3 : 2
+  return Array.from({ length: count }, (_, team) => deck.filter((_, i) => i % count === team))
+}
+
+// Den som ritar lottas i laget: helst en ansluten som inte har ritat än. Lämnade ritar aldrig.
+function pickDrawer(team: string[], drawn: string[], left: string[], online: string[], draw: Draw): string | undefined {
+  const remaining = team.filter(p => !left.includes(p))
+  const connected = remaining.filter(p => online.includes(p))
+  const pool = connected.length ? connected : remaining
+  const fresh = pool.filter(p => !drawn.includes(p))
+  const choice = fresh.length ? fresh : pool
+  return choice.length ? choice[draw(choice.length)] : undefined
+}
+
+// Ger tur nummer `from`, eller nästa lag som har någon kvar. Är turerna slut får man inget.
+function turnFrom(match: Match, from: number, used: string[], left: string[], online: string[], draw: Draw): MatchState | undefined {
+  for (let number = from; number < match.teams.length * TURNS_PER_TEAM; number++) {
+    const drawer = pickDrawer(match.teams[number % match.teams.length]!, match.drawn, left, online, draw)
+    const turn = drawer === undefined ? undefined : startTurn(drawer, used, draw)
+    if (turn) return { match: { ...match, turn: number, drawn: [...match.drawn, turn.drawer] }, turn, used: [...used, turn.word] }
+  }
+}
+
+export function startMatch(players: string[], used: string[], online: string[], draw: Draw = randomInt): MatchState | undefined {
+  const teams = splitTeams(players, draw)
+  const match = { teams, turn: 0, drawn: [], scores: teams.map(() => 0), pot: POT_PER_PLAYER * players.length }
+  return turnFrom(match, 0, used, [], online, draw)
+}
+
+/** Ritaren lämnade innan hen var redo: en annan i laget tar över turen. */
+export function replaceDrawer(match: Match, used: string[], left: string[], online: string[], draw: Draw = randomInt): MatchState | undefined {
+  return turnFrom(match, match.turn, used, left, online, draw)
+}
+
+/** Efter en avslutad tur: orden räknas, och nästa lag står på tur eller så avgörs matchen. */
+export function advanceMatch(match: Match, turn: Turn, used: string[], left: string[], online: string[], draw: Draw = randomInt) {
+  const playing = match.turn % match.teams.length
+  const scores = match.scores.map((score, team) => team === playing ? score + turn.solved.length : score)
+  const counted = { ...match, scores }
+  const next = turnFrom(counted, match.turn + 1, used, left, online, draw)
+  if (next) return { ...next, payout: {} as Record<string, number> }
+  // Flest rätta ord vinner. Lag utan någon kvar räknas inte. Lika delar lika, avrundat nedåt.
+  const present = match.teams.map(team => team.filter(p => !left.includes(p)))
+  const best = Math.max(...scores.filter((_, team) => present[team]!.length))
+  const winners = scores.map((_, team) => team).filter(team => present[team]!.length && scores[team] === best)
+  const members = winners.flatMap(team => present[team]!)
+  const share = members.length ? Math.floor(match.pot / members.length) : 0
+  const payout: Record<string, number> = Object.fromEntries(members.map(member => [member, share]))
+  return { match: { ...counted, result: { winners, share } }, turn, used, payout }
+}
+
+/** Vad en spelare får veta om lagen. Spelare anges med plats från 1. */
+export function matchView(match: Match, turn: Turn, players: string[], left: string[], player?: string) {
+  const playing = match.turn % match.teams.length
+  const mine = match.teams.findIndex(team => player !== undefined && team.includes(player))
+  return {
+    teams: match.teams.map(team => team.filter(p => !left.includes(p)).map(p => players.indexOf(p) + 1)),
+    team: playing,
+    drawer: players.indexOf(turn.drawer) + 1,
+    scores: match.scores.map((score, team) => !match.result && team === playing ? score + turn.solved.length : score),
+    ...mine >= 0 && { mine },
+    ...match.result && { result: match.result }
+  }
+}

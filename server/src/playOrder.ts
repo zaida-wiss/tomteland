@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { startCharade } from './charades.js'
+import { startCharades } from './charades.js'
 import type { Game, RoundContext } from './engine.js'
 import { startTiming } from './timing.js'
 
@@ -12,7 +12,7 @@ export type Minigame = typeof MINIGAMES[number]
 type Start = typeof startTiming
 type Built = Partial<Record<Minigame, Start>>
 
-const charades: Start = (game, context) => ({ ...game, minigame: startCharade(game, context) })
+const charades: Start = (game, context) => startCharades(game, context)
 
 /** Minispelen som går att spela på sin plats. Lägg till en rad när ett minispel är klart; ordningen påverkas inte. */
 const BUILT: Built = { julcharader: charades }

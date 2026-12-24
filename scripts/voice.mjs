@@ -9,12 +9,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { charadeManuscript } from '../server/dist/charades.js'
+import { lettersManuscript } from '../server/dist/letters.js'
 import { narrationManuscript } from '../server/dist/narration.js'
 import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
 import { behoverSkapas } from './voice-klipp.mjs'
 
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) är nissröst.
-const nisse = charadeManuscript()
+const nisse = { ...charadeManuscript(), ...lettersManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
 const manuscript = { ...nisse, ...rita, ...narrator }

@@ -22,6 +22,16 @@ it('går till julcharadens start, pågående spel och resultat', () => {
   expect(jump('charades-result').minigame).toMatchObject({ finished: true })
 })
 
+it('går till Rita-gissa, där den första spelaren har startat en tur', () => {
+  expect(jump('drawing').drawing).toMatchObject({ drawer: 'a', stage: 'waiting' })
+})
+
+it('går till Sorteringskampen, där förberedelsen har börjat', () => {
+  const game = jump('sorting')
+  expect(game.phase).toBe('round-2')
+  expect(view(game, undefined, 1000).sorting).toMatchObject({ stage: 'preparation', remaining: 60000 })
+})
+
 it('går till Gissa tiden, där nedräkningen har börjat', () => {
   const game = jump('timing')
   expect(game.phase).toBe('round-2')
@@ -33,6 +43,16 @@ it('går till gissningen med pengar nog att gissa', () => {
   expect(game.phase).toBe('round-7')
   expect(view(game, 'a').guess?.canGuess).toBe(true)
   expect(view(game, 'b').guess?.canGuess).toBe(true)
+})
+
+it('går till auktionen efter första minispelet, där alla har pengar att bjuda (#491)', () => {
+  const game = jump('auction')
+  expect(game.phase).toBe('round-2')
+  for (const player of players) {
+    const auction = view(game, player, 1000).auction
+    expect(auction).toMatchObject({ resolved: false, acted: [] })
+    expect(auction!.me!.balance).toBeGreaterThan(0)
+  }
 })
 
 it('går till finalen', () => {

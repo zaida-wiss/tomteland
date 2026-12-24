@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { sortera, type Grad } from './misstankar'
+import { LyssnaKnapp } from './Valslista'
 
 // #575: en lista av rader med bild, namn och fem märken för misstankegraden. Listan vet inte vad raderna är.
 // Grad 0 (nedfälld) gör raden grå och flyttar den längst ner, men märkena finns kvar. Sorteringen sker här.
@@ -33,6 +34,7 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
         <div className="misstankar-stor" role="group" aria-label={post.namn} data-fri={post.grad === 0 ? 'true' : undefined}>
           <span className="misstankar-stor-bild">{post.bild}</span>
           <span className="misstankar-namn">{post.namn}</span>
+          <LyssnaKnapp namn={post.namn} />
           <Markor id={post.id} grad={post.grad} namn={post.namn} satt={satt} />
           <Falla id={post.id} grad={post.grad} namn={post.namn} satt={satt} />
           <button type="button" className="misstankar-tillbaka" aria-label="Tillbaka till listan" data-fokus="tillbaka"
@@ -52,6 +54,7 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
             <button type="button" className="misstankar-bild" aria-label={`Visa ${namn} stort`} data-fokus={`bild:${id}`}
               onClick={() => { fokus.current = 'tillbaka'; setStor(id) }}>{bild}</button>
             <span className="misstankar-namn">{namn}</span>
+            <LyssnaKnapp namn={namn} />
             <Falla id={id} grad={grad} namn={namn} satt={satt} />
             <Markor id={id} grad={grad} namn={namn} satt={satt} />
           </div>

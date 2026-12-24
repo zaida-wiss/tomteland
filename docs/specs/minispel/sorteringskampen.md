@@ -1,5 +1,5 @@
 # Sorteringskampen
-Status: godkända spelregler 2026-12-20; implementation återstår. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
+Status: godkända spelregler 2026-12-20; grundläget, där alla tävlar samtidigt, är byggt (#518). Resultat, material, grupper och omstart återstår. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
 
 ## Syfte och material
 En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara bollar. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
@@ -24,6 +24,8 @@ Detta gäller när ett minispel har lagläge; innebär inte att Sorteringskampen
 ## TV och mobil
 TV visar material, tydliga visuella instruktioner, start- och målläge, valt tävlingsläge, nedräkning och resultat. Läs upp instruktionerna med berättarrösten enligt befintlig ljudspec; erbjud repetition. Mobilen visar relevant uppgift, egen tid och stoppkontroll när deltagaren är aktiv.
 Instruktionsmanus (klipp-id föreslaget: sorting.instructions): ”Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.”
+
+Byggt i #518: TV:n har en liten stoppsymbol vid var och en vars tid går, och valet bekräftas så att ingen stoppar av misstag.
 
 ## Acceptans och test
 - Standardläge alla samtidigt; val av enskilt läge och gruppstorlek synkroniseras före start.
