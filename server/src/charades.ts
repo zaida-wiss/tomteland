@@ -43,6 +43,15 @@ export type Teams = {
 
 const potPerPlayer = 50
 
+// Tre tolkningar som ägaren inte har beslutat än (#554). Var och en ändras på ett ställe:
+// 1. Ordningen mellan lagen: lag 1, 2, 3, 1, 2, 3.
+const turnOrder = (teams: number) => [0, 1].flatMap(() => Array.from({ length: teams }, (_, team) => team))
+// 2. Ett lag med bara en kvar hoppar över sina omgångar, eftersom ingen kan gissa.
+const minPresent = 2
+// 3. Andelen räknas på lagets medlemmar vid start, så en lämnad spelares andel går förlorad.
+//    (Ska de kvarvarande dela hela potten filtreras de lämnade bort här.)
+const sharers = (members: string[]) => members
+
 // Fraserna står i docs/specs/minispel/JULCHARADER_FRASER.md (godkända 2026-12-23, #552). Ändra båda.
 export const charadePrompts: Record<Tone, string[]> = {
   family: ['Kasta en snöboll', 'Klä en julgran', 'Åka pulka', 'Öppna ett paket', 'Bygga en snögubbe', 'Baka pepparkakor', 'Tända ett adventsljus', 'Åka skridskor', 'Slå in ett paket', 'Hänga upp en julstrumpa', 'Dansa runt granen', 'Skotta snö', 'Dricka varm choklad', 'Bära hem en gran', 'Öppna en lucka i julkalendern', 'Göra en snöängel', 'Skriva önskelista till tomten', 'Knäcka en nöt', 'Rulla köttbullar', 'Lägga pussel', 'Klappa en ren', 'Sjunga i ett luciatåg', 'Smyga på tomten', 'Åka skidor', 'Ta på sig för många tröjor', 'Vänta på att få öppna paketen', 'Bygga ett pepparkakshus', 'Titta på tv i soffan med en filt', 'Skala en apelsin', 'Ta ett familjefoto framför granen'],
@@ -104,33 +113,40 @@ function prompted(game: Game, actor: string, participants: string[], context: Ro
 export function startCharades(game: Game, context: RoundContext): Game {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   const count = teamCount(participants.length)
-  if (!count) return { ...game, minigame: startCharade(game, context) }
+  // Lagen från en tidigare runda ska inte följa med till den här.
+  if (!count) return { ...game, teams: undefined, minigame: startCharade(game, context) }
   const members = splitTeams(participants)
-  const turns = [0, 1].flatMap(() => Array.from({ length: count }, (_, team) => team))
+  const turns = turnOrder(count)
+  // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
   return nextTurn({
-    ...game, minigame: undefined,
+    ...game,
     teams: { members, turns, index: 0, scores: members.map(() => 0), shown: [] }
   }, context)
 }
 
-// Startar nästa omgång. Lag med färre än två kvar hoppar över sina omgångar. När alla är spelade betalas potten ut.
+// Startar nästa omgång. Lag med färre än två kvar i spelet hoppar över sina omgångar. När alla är spelade betalas potten ut.
+// Har laget tappat nätet pausas spelet i stället, så att omgången finns kvar när de är tillbaka.
 function nextTurn(game: Game, context: RoundContext): Game {
   const teams = game.teams!
-  const present = (team: number) => teams.members[team].filter(p => !game.left.includes(p) && context.online.includes(p))
+  const present = (team: number) => teams.members[team].filter(p => !game.left.includes(p))
   let index = teams.index
-  while (index < teams.turns.length && present(teams.turns[index]).length < 2) index++
+  while (index < teams.turns.length && present(teams.turns[index]).length < minPresent) index++
   if (index >= teams.turns.length) return payout({ ...game, teams: { ...teams, index, done: true } })
   const team = teams.turns[index]
   const players = present(team)
   // Den som lottas visar inte två gånger i rad om laget har fler kvar. Lotten väljer bland de andra först.
-  const fresh = players.filter(p => !teams.shown.includes(p))
-  const pool = fresh.length ? fresh : players
+  const online = players.filter(p => context.online.includes(p))
+  const candidates = online.length ? online : players
+  const fresh = candidates.filter(p => !teams.shown.includes(p))
+  const pool = fresh.length ? fresh : candidates
   const actor = pool[randomInt(pool.length)]
-  return {
+  // En omgång som börjar under paus, när den som visade lämnade, fryses direkt.
+  return syncCharade({
     ...game,
+    ...online.length < minPresent && !game.paused && { paused: true, starters: [] },
     teams: { ...teams, index, shown: [...teams.shown, actor] },
     minigame: prompted(game, actor, players, context, team)
-  }
+  }, context)
 }
 
 // Efter varje omgång: lagets rätta gissning räknas, och nästa omgång startar eller potten delas ut.
@@ -154,7 +170,7 @@ function payout(game: Game): Game {
   const payouts = game.players.map(() => 0)
   for (const team of winners) {
     const members = teams.members[team]
-    const share = Math.floor(pot / winners.length / members.length)
+    const share = Math.floor(pot / winners.length / sharers(members).length)
     for (const player of members) {
       const seat = game.players.indexOf(player)
       payouts[seat] = share
@@ -269,6 +285,8 @@ function lagView(game: Game, teams: Teams, player: string | undefined) {
   return {
     teams: teams.members.map(members => members.map(p => game.players.indexOf(p) + 1)),
     scores: teams.scores,
+    turn: Math.min(teams.index + 1, teams.turns.length),
+    turns: teams.turns.length,
     ...own >= 0 && { team: own + 1 },
     ...teams.winners && { winners: teams.winners.map(team => team + 1) },
     ...teams.payouts && { payouts: teams.payouts }

@@ -337,7 +337,10 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (game.wait) return endWait(game)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
     const round = game.minigame
-    return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
+    // Hela minispelet hoppas över: i lagspel återstår inga omgångar och ingen får någon pott.
+    return round && !round.finished
+      ? { ...game, minigame: { ...round, finished: true }, ...game.teams && { teams: { ...game.teams, done: true } } }
+      : undefined
   }
 }
 

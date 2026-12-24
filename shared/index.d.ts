@@ -28,6 +28,9 @@ export interface MinigameView {
   team?: number
   scores?: number[]
   winners?: number[]
+  /** Omgångens nummer (1-baserat) och antalet omgångar. */
+  turn?: number
+  turns?: number
   /** Utdelning per plats, när lagspelet är slut. */
   payouts?: number[]
   prompt?: string

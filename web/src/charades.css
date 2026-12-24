@@ -25,3 +25,12 @@
 .tv .winner svg { width: 9rem }
 .winner strong { font-size: 1.3rem }
 .tv .winner strong { font-size: 2.4rem }
+
+/* Lagspel (#554). Det visande laget har ram och texten "Visar nu", inte bara färg. */
+.omgang, .eget-lag { margin: 0 }
+.lag-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem; text-align: center }
+.lag-lista li { display: grid; align-content: start; gap: .15rem; padding: .4rem .6rem; border: .15rem solid rgb(255 247 219 / .3); border-radius: .75rem }
+.lag-lista li[data-visar] { border: .3rem double #ffd98a }
+.lag-namn { overflow-wrap: anywhere }
+.lag-resultat { display: grid; gap: .3rem; text-align: center }
+.lag-resultat p { margin: 0 }

@@ -138,3 +138,94 @@ describe('lag i julcharader', () => {
     expect(teamsSeen).not.toContain(actorTeam)
   })
 })
+
+describe('turer i lagspel', () => {
+  it.each([4, 6])('visar uppdraget bara för den som visar, bland %i spelare', count => {
+    const players = names.slice(0, count)
+    const { game, now } = started(players)
+    const actor = actorOf(game, now, players)
+    for (const player of [undefined, ...players]) {
+      expect(!!view(game, player, now).minigame!.prompt).toBe(player === actor)
+    }
+  })
+
+  // Mobilen behöver se att en ny omgång har börjat, så att uppdraget döljs tills man är redo.
+  it('numrerar omgångarna i vyn', () => {
+    let { game, now } = started(names)
+    expect(view(game, undefined, now).minigame).toMatchObject({ turn: 1, turns: 6 })
+    ;({ game, now } = playTurn(game, now, names, false))
+    expect(view(game, undefined, now).minigame).toMatchObject({ turn: 2, turns: 6 })
+  })
+
+  it('fryser nästa omgång direkt när den börjar under paus', () => {
+    const { now, ...start } = started(names)
+    let { game } = start
+    game = play(game, { type: 'host', action: 'pause' }, ctx(now))!
+    game = play(game, { type: 'leave', player: actorOf(game, now, names) }, ctx(now))!
+    expect(view(game, undefined, now).minigame).toMatchObject({ finished: false, turn: 2 })
+    expect(view(game, undefined, now + 60000).minigame).toMatchObject({ countdown: 3000, remaining: 120000 })
+  })
+
+  // TV:ns knapp heter Hoppa över minispelet. Då slutar alla omgångar, utan utdelning, liksom i spel utan lag.
+  it('avslutar hela lagspelet utan utdelning när TV:n hoppar över minispelet', () => {
+    const { now, ...start } = started(names)
+    let { game } = start
+    game = play(game, { type: 'host', action: 'skip' }, ctx(now))!
+    expect(view(game).minigame).toMatchObject({ finished: true })
+    expect(view(game).minigame).not.toHaveProperty('winners')
+    expect(game.coins).toBeUndefined()
+    expect(view(game, undefined, now).wait).toMatchObject({ after: true })
+  })
+})
+
+// Spelar klart alla lagomgångar och går vidare till nästa rundas julcharad med de spelare som är anslutna.
+function nextCharade(game: Game, now: number, players: string[], online: string[]) {
+  while (!view(game).minigame!.finished) ({ game, now } = playTurn(game, now, players, false))
+  game = play(game, { type: 'host', action: 'skip' }, ctx(now, players))!
+  for (const player of online) game = play(game, { type: 'done', player })!
+  game = play(game, { type: 'next', player: online[0] }, ctx(now, online))!
+  game = play(game, { type: 'host', action: 'skip' }, ctx(now, online))!
+  for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, ctx(now, online))!
+  return { game, now }
+}
+
+describe('mellan omgångar och rundor', () => {
+  it('lämnar inga lag kvar när nästa julcharad spelas utan lag', () => {
+    const players = names.slice(0, 4)
+    let { game, now } = started(players)
+    game = play(game, { type: 'leave', player: 'd' }, ctx(now, players))!
+    ;({ game, now } = nextCharade(game, now, players, ['a', 'b', 'c']))
+    const tv = view(game, undefined, now).minigame!
+    expect(tv).toMatchObject({ finished: false, reward: 1 })
+    for (const key of ['teams', 'winners', 'payouts', 'turn']) expect(tv).not.toHaveProperty(key)
+  })
+
+  it('upprepar ingen fras från förra rundans lagspel', () => {
+    const players = names.slice(0, 4)
+    let { game, now } = started(players)
+    ;({ game, now } = nextCharade(game, now, players, players))
+    // Fyra omgångar i förra rundan och den som just börjat.
+    expect(new Set(game.minigame!.played).size).toBe(5)
+  })
+
+  // Frånkoppling pausar spelet (julcharader.md). Ett lag som väntar på sin tur förlorar den inte av det.
+  it('pausar i stället för att hoppa över ett lag som tappat nätet', () => {
+    const players = names.slice(0, 4)
+    let { game, now } = started(players)
+    const first = teamOf(game, actorOf(game, now, players), now)
+    const other = view(game, undefined, now).minigame!.teams![2 - first]
+    const online = players.filter(p => p !== players[other[0] - 1])
+    game = play(game, { type: 'host', action: 'pause' }, ctx(now, players))!
+    game = play(game, { type: 'leave', player: actorOf(game, now, players) }, ctx(now, online))!
+    expect(view(game, undefined, now).minigame).toMatchObject({ finished: false, turn: 2, countdown: 3000, remaining: 120000 })
+    expect(teamOf(game, players[other[1] - 1], now)).toBe(3 - first)
+
+    ;({ game, now } = started(players))
+    const starter = teamOf(game, actorOf(game, now, players), now)
+    const waiting = view(game, undefined, now).minigame!.teams![2 - starter]
+    const without = players.filter(p => p !== players[waiting[0] - 1])
+    game = play(game, { type: 'timeout' }, ctx(now + 148000, without))!
+    expect(view(game, undefined, now + 148000).minigame).toMatchObject({ finished: false, turn: 2 })
+    expect(game.paused).toBe(true)
+  })
+})
