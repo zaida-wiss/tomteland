@@ -21,3 +21,7 @@
 .slutgissningar { list-style: none; margin: .5rem 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; color: #fff7db }
 .slutgissningar li { padding: .25rem .75rem }
 .slutgissningar li:has(.klar) { font-weight: 700 }
+
+/* Gissningsikonen i marginalen: grå och låst före sjätte minispelet, gul och öppen efter (beslut 2026-12-23). */
+main:not(.tv) .game-tools .gissningar-knapp { color: #b8b8b8 }
+main:not(.tv) .game-tools .gissningar-knapp.gissningar-oppen { color: #ffd36b }
