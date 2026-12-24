@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Countdown } from './GissaTiden'
+import { BallongInstruktioner } from './Ballongtavling'
 import { SymbolButton } from './Icon'
 import './gissatiden.css'
 
@@ -28,11 +29,13 @@ function useClock(base: number, live: boolean) {
 // TV:n: instruktionerna och nedräkningen, sedan klockan och vem som har stoppat, med tid.
 export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void }) {
   const clock = useClock(sorting.clock ?? 0, sorting.stage === 'running')
+  const balloons = sorting.kind === 'balloons'
   const showTimes = sorting.stage === 'running' || sorting.stage === 'done'
   return (
     <div className="gissatiden sorteringskampen">
-      <h2>Sorteringskampen</h2>
-      {sorting.stage === 'preparation' && (
+      <h2>{balloons ? 'Ballongtävlingen' : 'Sorteringskampen'}</h2>
+      {sorting.stage === 'preparation' && balloons && <BallongInstruktioner participants={sorting.times?.length ?? 0} />}
+      {sorting.stage === 'preparation' && !balloons && (
         <p className="gissatiden-text">Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.</p>
       )}
       {sorting.stage === 'preparation' && <Countdown remaining={sorting.remaining ?? 0} />}

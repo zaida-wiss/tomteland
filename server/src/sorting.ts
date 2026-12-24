@@ -3,7 +3,10 @@ import type { Game, RoundContext } from './engine.js'
 
 // Sorteringskampen (#518): alla startar samtidigt och stoppar var sin tid på mobilen.
 // Reglerna står i docs/specs/minispel/sorteringskampen.md. Tiderna lämnar aldrig servern före start.
+// Ballongtävlingen (#525) har samma tidtagning, stopp och tidsgräns, och skiljs bara åt av `kind`.
 export type Sorting = {
+  /** Saknas i Sorteringskampen. */
+  kind?: 'balloons'
   participants: string[]
   /** När nedräkningen börjar, efter förberedelsen. */
   countdown: number
@@ -23,11 +26,11 @@ export const LIMIT = 600000
 
 export const sortingActive = (game: Game) => !!game.sorting && !game.sorting.finished
 
-export function startSorting(game: Game, context: RoundContext): Game | undefined {
+export function startSorting(game: Game, context: RoundContext, kind?: Sorting['kind']): Game | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
   const countdown = context.now + PREPARATION
-  const sorting: Sorting = { participants, countdown, start: countdown + COUNTDOWN, running: false, stops: [], finished: false }
+  const sorting: Sorting = { ...kind && { kind }, participants, countdown, start: countdown + COUNTDOWN, running: false, stops: [], finished: false }
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, sorting }
 }
 
@@ -70,7 +73,7 @@ export function syncSorting(game: Game): Game {
 export function sortingView(game: Game, sorting: Sorting, player: string | undefined, now: number): NonNullable<GameView['sorting']> {
   const stage = sorting.finished ? 'done' : sorting.running ? 'running' : now < sorting.countdown ? 'preparation' : 'countdown'
   const elapsed = (at: number) => at - sorting.start
-  const view: NonNullable<GameView['sorting']> = { stage }
+  const view: NonNullable<GameView['sorting']> = { ...sorting.kind && { kind: sorting.kind }, stage }
   if (stage === 'preparation') view.remaining = sorting.countdown - now
   if (stage === 'countdown') view.remaining = sorting.start - now
   if (player === undefined) {

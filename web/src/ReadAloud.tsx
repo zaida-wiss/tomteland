@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
 
-export function ReadAloud({ clip }: { clip: string }) {
+// `shared`: uppläsningen är för hela rummet, på TV:n, så hörlurstipset behövs inte.
+export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const [missing, setMissing] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -36,9 +37,9 @@ export function ReadAloud({ clip }: { clip: string }) {
 
   return (
     <div className="read-aloud">
-      <small>Använd hörlurar så att andra inte hör.</small>
+      {!shared && <small>Använd hörlurar så att andra inte hör.</small>}
       <button onClick={toggle} aria-label={label} title={label}><Icon name={playing ? 'stop' : 'sound'} /></button>
-      {missing && <small role="status">Kunde inte spela upp. Läs uppdraget på skärmen.</small>}
+      {missing && <small role="status">Kunde inte spela upp. {shared ? 'Läs texten' : 'Läs uppdraget'} på skärmen.</small>}
     </div>
   )
 }

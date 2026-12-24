@@ -1,0 +1,9 @@
+/* Ballongtävlingen (#526): två bilder sida vid sida, så att allt får plats på TV:n under förberedelsen. */
+.ballong { display: grid; gap: .4rem; justify-items: center; max-width: 60rem; text-align: center; line-height: 1.35 }
+.tv .ballong { font-size: 1.15rem }
+.ballong .ballong-material { font-size: 1.25em }
+.ballong-steg { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem }
+.ballong-steg figure { margin: 0; display: grid; justify-items: center; align-content: start; gap: .25rem }
+.ballong-bild { height: clamp(3rem, 9vh, 7rem) }
+.ballong-sakerhet { border: 2px solid #ffd36b; border-radius: .75rem; padding: .3rem 1rem }
+.sorteringskampen:has(.ballong) .countdown { font-size: 3rem; line-height: 1.1 }

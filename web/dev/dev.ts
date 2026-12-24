@@ -11,6 +11,7 @@ const places: [Place, string][] = [
   ['timing', 'Gissa tiden'],
   ['drawing', 'Rita-gissa'],
   ['sorting', 'Sorteringskampen'],
+  ['balloons', 'Ballongtävlingen'],
   ['reaction', 'Reaktionsfoto'],
   ['bet', 'Säker på det? Muntligt'],
   ['letters', 'Bokstavsgröten'],
