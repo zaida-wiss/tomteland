@@ -16,3 +16,9 @@ test('utvecklingsvyn visar Rita-gissa som inaktiv knapp märkt saknas', async ({
   await expect(button).toBeVisible()
   await expect(button).toBeDisabled()
 })
+
+// #554: lagspelet kräver fyra spelare, så knappen hämtar två extra och startar julcharaderna.
+test('utvecklingsvyn har en knapp för julcharader i lag', async ({ page }) => {
+  await page.goto('/dev/')
+  await expect(page.getByRole('button', { name: 'Julcharader: lag', exact: true })).toBeEnabled()
+})
