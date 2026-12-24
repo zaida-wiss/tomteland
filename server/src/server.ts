@@ -10,6 +10,9 @@ import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game 
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
+// Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
+const KEPT = 14 * 86400000
+
 function gameCode() {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
   return Array.from(randomBytes(10), byte => alphabet[byte % 32]).join('')
@@ -85,7 +88,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of receivers) client.emit('game', view(game, member, timestamp, names, playing))
   }
 
-  const deadline = (session: Session) => new Date(Math.min(now() + 72 * 3600000,
+  const deadline = (session: Session) => new Date(Math.min(now() + KEPT,
     session.createdAt === undefined ? session.expires.getTime() : session.createdAt + 10 * 86400000))
   function expire() {
     for (const [id, room] of rooms) {
@@ -160,7 +163,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))
       if (!session) {
-        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, createdAt: now(), expires: new Date(now() + 72 * 3600000), version: 0 }
+        session = { _id: randomUUID(), code: gameCode(), owner: key, rings: 0, members: {}, createdAt: now(), expires: new Date(now() + KEPT), version: 0 }
         await db.save(session)
       }
       const existing = rooms.get(session._id)
@@ -291,7 +294,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
 
-    // Every accepted game command counts as game activity for the 72 hours.
+    // Every accepted game command counts as game activity for the 14 days.
     function command(build: () => Command | undefined) {
       enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room) return reject()
