@@ -61,6 +61,8 @@ export interface GameView {
   }
   /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */
   sorting?: {
+    /** Ballongtävlingen (#525) använder samma tidtagning. Saknas i Sorteringskampen. */
+    kind?: 'balloons'
     stage: 'preparation' | 'countdown' | 'running' | 'done'
     /** Bara under förberedelsen och nedräkningen: tid kvar i millisekunder. */
     remaining?: number
@@ -188,5 +190,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'sorting' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'sorting' | 'balloons' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

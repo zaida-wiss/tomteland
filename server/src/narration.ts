@@ -21,6 +21,14 @@ export function narrationManuscript(): Record<string, string> {
       'Hör ni det? Någon slår larm. Läs vad som har hänt på skärmen, och håll huvudet kallt. Eller varmt. Det beror på nissen.',
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
+    // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
+    'berattare-ballong':
+      'Blås upp ballongen i muggen så att muggen följer med. Flytta muggen med ballongen och bara med den. ' +
+      'Tappar du en mugg fortsätter du där den hamnade. Snabbast med alla fem muggarna vinner. Stoppa din tid på mobilen. ' +
+      'Spelansvarig bestämmer banan. Den ska vara lika för alla. ' +
+      'Ni kan komma överens om lättare regler för barnen, till exempel hälften av muggarna. ' +
+      'Var och en har sin egen ballong. Barn under 8 år kan kvävas av ballonger som inte är uppblåsta eller har gått sönder. ' +
+      'Barn under 8 år ska ha en vuxen bredvid sig. Plocka bort trasiga ballonger direkt.',
     'berattare-slut':
       'Och så är sagan slut. Tack för att ni spelade. Ni var, ska jag säga, rätt underhållande. Ses nästa jul.'
   }
