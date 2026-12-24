@@ -23,6 +23,8 @@ describe('Would you rather i spelmotorn', () => {
     expect(tv.phase).toBe('intro')
     expect(tv.wyr).toMatchObject({ question: 1, total: 8, stage: 'placing', answered: [] })
     expect(tv.wyr!.options).toHaveLength(5)
+    // Frågans id styr vilka uppläsningsklipp telefonen spelar (#168).
+    expect(tv.wyr!.questionId).toMatch(/^[1-8][A-E]$/)
     expect(tv.preparation).toBeUndefined()
   })
 

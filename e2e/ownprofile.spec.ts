@@ -103,7 +103,7 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
 })
 
 // Lösningen är hemlig, så en vinnare går inte att spela fram här. Testet ändrar serverns spelbild på vägen till telefonen (#572).
-test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är utsedd', async ({ browser, page: tv }) => {
+test('bilden är kvar på vinnarvyn och tas bort vid Avsluta', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -141,7 +141,14 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   await expect(own.first()).toBeAttached()
   expect(await photos()).toBe(1)
 
+  // Beslut 2026-12-24 (#700): även på vinnarvyn, tills någon trycker Avsluta.
   show!({ phase: 'final', winner: 1 })
+  await expect(phone.getByText(/löste mysteriet/)).toBeVisible()
+  await expect(own.first()).toBeAttached()
+  expect(await photos()).toBe(1)
+
+  tv.once('dialog', dialog => dialog.accept())
+  await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
   await expect.poll(photos).toBe(0)
   await expect(own).toHaveCount(0)
   await phone.close()

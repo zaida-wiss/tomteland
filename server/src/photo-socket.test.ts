@@ -1,10 +1,10 @@
 // #683 (beslut 2026-12-24): spelarens egen bild skickas till servern och visas för alla.
-// Den finns bara i rummets minne och tas bort när spelet är slut.
+// Den finns bara i rummets minne och tas bort vid Avsluta (#700), senast vid midnatt när spelet är slut.
 import { once as nodeOnce } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { randomUUID } from 'node:crypto'
 import { io, type Socket } from 'socket.io-client'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createServer } from './server.js'
 import { localStore, type Store, type Session } from './store.js'
 import { newGame, play, type Command, type Game } from './engine.js'
@@ -16,22 +16,26 @@ let server: ReturnType<typeof createServer>
 let store: Store
 let saved: string[]
 const clients: Socket[] = []
+// Flyttar serverns klocka framåt.
+let later = 0
 const seen = new Map<Socket, Record<number, string>>()
 
 async function start() {
-  server = createServer({ ...store, close: () => {} })
+  server = createServer({ ...store, close: () => {} }, () => Date.now() + later)
   server.http.listen(0, '127.0.0.1')
   await nodeOnce(server.http, 'listening')
 }
 
 beforeEach(async () => {
   saved = []
+  later = 0
   const inner = localStore(':memory:')
   store = { ...inner, save: (session: Session) => { saved.push(JSON.stringify(session)); return inner.save(session) } }
   await start()
 })
 
 afterEach(async () => {
+  vi.useRealTimers()
   for (const socket of clients.splice(0)) socket.close()
   await server.io.close()
   seen.clear()
@@ -138,22 +142,58 @@ async function resumed(phase: Game['phase']) {
   }
   await has(tv, { 1: photo, 2: other })
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { tv, phones, answer: { seat: players.indexOf(culprit) + 1, item, place, motive } }
+  return { tv, phones, id, tokens, answer: { seat: players.indexOf(culprit) + 1, item, place, motive } }
 }
 
-it('tar bort alla bilder när en vinnare är utsedd och tar inte emot nya', async () => {
-  const { tv, phones, answer } = await resumed('round-7')
+const winner = (socket: Socket) => new Promise<void>(resolve => socket.on('game', (game: { winner?: number, final?: { closed: boolean } }) => {
+  if (game.winner || game.final?.closed) resolve()
+}))
+
+// Beslut 2026-12-24 (#700): bilden är kvar på vinnarvyn tills någon trycker Avsluta.
+it('behåller bilderna när en vinnare är utsedd, även för den som ansluter igen, tills Avsluta', async () => {
+  const { tv, phones, answer, id, tokens } = await resumed('round-7')
+  const decided = winner(tv)
   phones[0].emit('guess', answer.seat, answer.item, answer.place, answer.motive)
+  await decided
+  await flush(phones[0])
+  for (const socket of [tv, ...phones]) await has(socket, { 1: photo, 2: other })
+
+  // Telefonen skickar sin bild igen när den ansluter på nytt, och den tas emot.
+  phones[0].close()
+  const again = connect(tokens[0])
+  again.emit('join', id).emit('photo', other)
+  await has(tv, { 1: other, 2: other })
+  expect(saved.join()).not.toContain('data:image')
+
+  const ended = once(again, 'ended')
+  tv.emit('end')
+  await ended
+  const after = connect(tokens[1])
+  await once(after.emit('join', id), 'missingRoom')
+  expect(seen.get(after)).toEqual({})
+})
+
+it('behåller bilderna när finalen är löst', async () => {
+  const { tv, phones, answer } = await resumed('final')
+  const decided = winner(tv)
+  phones[0].emit('seal', [answer])
+  phones[1].emit('seal', [answer])
+  await decided
+  await flush(phones[0])
+  for (const socket of [tv, ...phones]) await has(socket, { 1: photo, 2: other })
+})
+
+it('tar bort ett avslutat spels bilder vid midnatt om ingen trycker Avsluta', async () => {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+  const { tv, phones, answer } = await resumed('round-7')
+  const decided = winner(tv)
+  phones[0].emit('guess', answer.seat, answer.item, answer.place, answer.motive)
+  await decided
+
+  later = 25 * 3600000
+  await vi.advanceTimersByTimeAsync(60000)
   for (const socket of [tv, ...phones]) await has(socket, {})
   phones[0].emit('photo', photo)
   await flush(phones[0])
   expect(seen.get(tv)).toEqual({})
-  expect(saved.join()).not.toContain('data:image')
-})
-
-it('tar bort alla bilder när finalen är löst', async () => {
-  const { tv, phones, answer } = await resumed('final')
-  phones[0].emit('seal', [answer])
-  phones[1].emit('seal', [answer])
-  for (const socket of [tv, ...phones]) await has(socket, {})
 })
