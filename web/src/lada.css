@@ -18,8 +18,8 @@ main:not(.tv) .lada-flik:focus-visible { outline: 3px solid #fff7db; outline-off
 }
 .lada-panel[data-open=false] { display: none }
 .fordelar .lada-panel ul { list-style: none; margin: 0; padding: .75rem .5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem .5rem }
-.fordelar .lada-panel li { display: grid; justify-items: center; align-content: start; gap: .25rem; font-size: 1rem; line-height: 1.2; text-align: center }
-.fordelar .lada-panel li .icon { width: 2.5rem; height: 2.5rem; color: #ffd98a }
+.fordelar .lada-panel li { display: grid; align-content: start }
+.fordelar .lada-panel .icon { width: 2.5rem; height: 2.5rem; color: #ffd98a }
 .uppdrag-lista { list-style: none; margin: 0; padding: .75rem .5rem; display: grid; gap: .75rem }
 .uppdrag-lista li { display: grid; gap: .25rem; font-size: 1rem; line-height: 1.3 }
 .uppdrag-lista small { font-size: .85rem }

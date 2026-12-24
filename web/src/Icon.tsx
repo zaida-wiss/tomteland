@@ -22,6 +22,8 @@ const icons = {
   hacker: 'M3 9a6 6 0 1 0 12 0A6 6 0 1 0 3 9Zm14 0a6 6 0 1 1-8 8',
   // Uppdragen (#496): en lapp med rader.
   mission: 'M7 3h10v18H7Zm2 5h6M9 12h6M9 16h4',
+  // Använd en köpt fördel (#632): en bock.
+  use: 'M5 12.5 10 17.5 19 7',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',

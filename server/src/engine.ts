@@ -109,6 +109,8 @@ export type Command =
   /** `nr` är ordet som trycket gäller. */
   | { type: 'drawright' | 'drawskip', player: string, nr: number }
   | { type: 'mission', player: string, id: string }
+  /** Använder en köpt fördel (#632). Den försvinner ur spelarens fördelar. */
+  | { type: 'use', player: string, advantage: string, target?: number }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -373,6 +375,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return letters && { ...game, letters }
   }
   if (command.type === 'mission') return context && startMission(game, player, command.id, context)
+  if (command.type === 'use') return useAdvantage(game, player, command.advantage, command.target)
   if (game.paused || game.wyr || timed(game) || betActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -412,6 +415,21 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (game.phase === 'final' || game.wait || !waitFor.every(p => game.done.includes(p))) return
     return advance(game, context)
   }
+}
+
+const CHOOSES_PLAYER: Advantage['kind'][] = ['reveal', 'peek', 'hacker']
+// Platserna (från 1) för de andra spelarna som är kvar.
+const targets = (game: Game, player: string) => game.players.flatMap((p, index) => p !== player && !game.left.includes(p) ? [index + 1] : [])
+
+// Fördelar används bara i förberedelsen ”Snart minispel”, när spelarna vet vad minispelet går ut på, och inte under paus (#632).
+function useAdvantage(game: Game, player: string, id: string, target?: number): Game | undefined {
+  const busy = game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)
+  const owned = game.advantages?.[player] ?? []
+  const used = owned.find(advantage => advantage.id === id)
+  if (busy || !game.ready || !used) return
+  // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
+  if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
+  return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
 }
 
 // De spelare som Would you rather väntar på: kvar i spelet och anslutna.
@@ -622,7 +640,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
-    ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
+    ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }

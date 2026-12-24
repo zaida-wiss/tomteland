@@ -18,7 +18,7 @@ import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
-import { Fordelar } from './Fordelar'
+import { Fordelar, usable } from './Fordelar'
 import { Uppdrag } from './Uppdrag'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
@@ -517,7 +517,16 @@ function App() {
           </>
         )}
       </section>
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
+        choices={(game.targets ?? []).map(seat => {
+          const elf = withPhoto(peers).find(p => p.seat === seat)
+          return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+        })}
+        use={(id, target) => {
+          if (!socket.connected) return
+          if (target === undefined) socket.emit('use', id)
+          else socket.emit('use', id, target)
+        }} />}
       {!tv && playing && game.me && <Uppdrag missions={game.missions} start={id => { if (socket.connected) socket.emit('mission', id) }} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (
