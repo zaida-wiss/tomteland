@@ -15,3 +15,8 @@ export function complete(val: Val) {
 export function winnerText(winner: number, names?: string[]) {
   return `${nisseName(winner, names)} löste mysteriet!`
 }
+
+export function tiebreakText(tied: number[], names?: string[]) {
+  const all = tied.map(seat => nisseName(seat, names))
+  return `Lika! ${all.slice(0, -1).join(', ')} och ${all.at(-1)} löste mysteriet. Ett utslag avgör.`
+}

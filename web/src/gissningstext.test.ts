@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resultText, nisseName, complete, winnerText } from './gissningstext'
+import { resultText, nisseName, complete, winnerText, tiebreakText } from './gissningstext'
 
 describe('gissning', () => {
   it('beskriver ett offentligt resultat med nissens namn och antal rätt', () => {
@@ -23,5 +23,12 @@ describe('vinnartext', () => {
   it('namnger vinnaren, med platsnummer när namnet saknas', () => {
     expect(winnerText(2, ['Kalle', 'Lisa'])).toBe('Lisa löste mysteriet!')
     expect(winnerText(4, undefined)).toBe('Nisse 4 löste mysteriet!')
+  })
+})
+
+describe('utslag (#126)', () => {
+  it('nämner alla som ligger lika', () => {
+    expect(tiebreakText([1, 2], ['Kalle', 'Lisa'])).toBe('Lika! Kalle och Lisa löste mysteriet. Ett utslag avgör.')
+    expect(tiebreakText([1, 2, 4], ['Kalle', 'Lisa'])).toBe('Lika! Kalle, Lisa och Nisse 4 löste mysteriet. Ett utslag avgör.')
   })
 })

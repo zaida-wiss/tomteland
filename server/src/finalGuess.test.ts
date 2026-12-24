@@ -92,6 +92,56 @@ describe('förseglad slutgissning', () => {
   })
 })
 
+describe('vinnaren i finalen (#126)', () => {
+  const sealAll = (coins: Game['coins'], ...right: string[]) => {
+    const final = { ...reach('final'), coins }
+    return run(final, ...players.map(player => seal(player, right.includes(player) ? final.mystery!.solution : wrong)))
+  }
+
+  it('den enda med rätt lösning vinner, oavsett saldo', () => {
+    const judged = sealAll({ a: 0, b: 90, c: 90 }, 'a')
+    expect(judged.winner).toBe('a')
+    expect(view(judged).winner).toBe(1)
+    expect(view(judged).final?.tiebreak).toBeUndefined()
+  })
+
+  it('av flera rätta vinner den med högst kvarvarande saldo', () => {
+    const judged = sealAll({ a: 10, b: 30, c: 90 }, 'a', 'b')
+    expect(judged.winner).toBe('b')
+    expect(judged.tiebreak).toBeUndefined()
+  })
+
+  it('lika högsta saldo ger ingen vinnare utan signalerar utslag mellan just dem', () => {
+    const judged = sealAll({ a: 30, c: 30, b: 10 }, 'a', 'b', 'c')
+    expect(judged.winner).toBeUndefined()
+    expect(judged.tiebreak).toEqual(['a', 'c'])
+    for (const player of [undefined, ...players]) {
+      expect(view(judged, player).winner).toBeUndefined()
+      expect(view(judged, player).final?.tiebreak).toEqual([1, 3])
+    }
+  })
+
+  it('utan rätt lösning finns varken vinnare eller utslag', () => {
+    const judged = sealAll({ a: 90 })
+    expect(judged.winner).toBeUndefined()
+    expect(judged.tiebreak).toBeUndefined()
+    expect(view(judged).final?.tiebreak).toBeUndefined()
+  })
+
+  it('vinnaren står fast även om saldot ändras eller någon lämnar efteråt', () => {
+    const judged = sealAll({ a: 10, b: 30 }, 'a', 'b')
+    expect(run(judged, { type: 'leave', player: 'c' }).winner).toBe('b')
+  })
+
+  it('röjs inte före den gemensamma bedömningen', () => {
+    const final = reach('final')
+    const sealed = run(final, seal('a', final.mystery!.solution))
+    expect(sealed.winner).toBeUndefined()
+    expect(view(sealed).winner).toBeUndefined()
+    expect(run(sealed, { type: 'host', action: 'skip', step: 'thinking' }).winner).toBe('a')
+  })
+})
+
 describe('finalvyn', () => {
   it('visar vem som har förseglat, aldrig något svar eller vem som hade rätt', () => {
     const final = reach('final')

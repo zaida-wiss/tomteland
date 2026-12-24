@@ -38,12 +38,14 @@ export type Game = {
   advantages?: Record<string, Advantage[]>
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
-  /** Satt när en helt rätt tidig gissning har avslutat spelet i förtid. */
+  /** Satt när spelet har en vinnare: en helt rätt tidig gissning, eller finalens bedömning (#126). */
   winner?: string
   /** Förseglade slutgissningar per spelare. Lämnar aldrig servern. */
   sealed?: Record<string, Answer[]>
-  /** Satt när inlämningen är avslutad och bedömd: de som hade rätt lösning (vinnaren utses i #126). */
+  /** Satt när inlämningen är avslutad och bedömd: de som hade rätt lösning. Tom när ingen löste mysteriet. */
   solved?: string[]
+  /** Rätta lösare med lika högsta saldo: ett utslag (#127) måste skilja dem åt. */
+  tiebreak?: string[]
   /** Finalens klocka (#367): öppen diskussion först, sedan betänketid. `frozen` är tiden som återstår under paus. */
   finalClock?: { stage: FinalStep, deadline: number, frozen?: number }
   /** Klippet som berättaren har pratat klart (#583). Glöms när berättaren byter klipp eller tystnar. */
@@ -368,7 +370,16 @@ function judge(game: Game, closed = false): Game {
   if (!closed && active.some(p => attemptsLeft(game, p) > 0 && !game.sealed?.[p])) return game
   const { solution } = game.mystery!
   const solved = active.filter(p => game.sealed?.[p]?.some(answer => ANSWER_KEYS.every(key => answer[key] === solution[key])))
-  return { ...game, solved }
+  return decide({ ...game, solved })
+}
+
+// Högst en vinnare: den rätta lösaren med mest tomtepengar. Lika högst avgörs av ett utslag, aldrig delad vinst.
+function decide(game: Game): Game {
+  const balance = (p: string) => game.coins?.[p] ?? 0
+  const highest = Math.max(...game.solved!.map(balance))
+  const [winner, ...tied] = game.solved!.filter(p => balance(p) === highest)
+  if (winner === undefined) return game
+  return tied.length ? { ...game, tiebreak: [winner, ...tied] } : { ...game, winner }
 }
 
 // Offentligt före bedömningen: vem som har förseglat och vem som väntas in. Aldrig något svar.
@@ -379,6 +390,7 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
   const clock = game.finalClock && { stage: game.finalClock.stage, remaining: game.finalClock.frozen ?? Math.max(0, game.finalClock.deadline - now) }
   const view = {
     closed,
+    ...game.tiebreak && { tiebreak: game.tiebreak.map(p => game.players.indexOf(p) + 1) },
     ...clock && { clock },
     sealed: seats(p => !!game.sealed?.[p]),
     waiting: closed ? [] : seats(p => attemptsLeft(game, p) > 0 && !game.sealed?.[p])
@@ -457,7 +469,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...guessResults(game) && { guessResults: guessResults(game) },
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
-    ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
+    ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
