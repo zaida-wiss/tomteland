@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Spelarlistans sidomarginal är 13,5 rem (godkänt av ägaren, ärende #626)
+Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. Ärendet #622 är löst av #473, och grenen med 13 rem tas inte vidare. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-24 – Hoppa över i finalen gäller bara det steg som visades (godkänt av ägaren, ärende #620)
+Skippet bär med sig det steg TV:n visade när man tryckte (”diskussion” eller ”betänketid”). Ett skip för ett annat steg än det aktuella gör ingenting, så ett steg som redan bytt till betänketid lämnas ifred. Se [slutgissning](specs/GISSNING_FINAL_SPEC.md).
+
+## 2026-12-24 – Drift, grenskydd och mobilpreview verifierade (godkänt av ägaren, ärende #615)
+Ägaren har kryssat i checklistan i #615: gratisdrift och keep-alive för Render och Atlas (#3), äldre enheter och TV-visning (#4), och tester, merge och mobilpreview (#5). Grenskyddet är ett aktivt ruleset, `quality`, på dev, main och stage. Det kräver PR och statuskontroller och förbjuder radering och force-push. #238 och #239 bekräftas separat av ägaren. Se [drift](DRIFT.md).
+
 ## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
 Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
 
@@ -23,6 +32,20 @@ Lägsta bud är 1 tomtepeng. Ordningen avslöjanden → auktion och 3 minuter ef
 
 ## 2026-12-23 – Detektivboken uppe till vänster (ägaren, grillärende #609)
 Detektivboken öppnas med sin ikon uppe till vänster, och inte uppe till höger. Det som rör hela spelet ligger kvar uppe till höger i marginalen, men inte detektivboken. Bekräftar beslutet 2026-12-22 (#330). Ersätter raden i DESIGN_SYSTEM.md om att allt som rör hela spelet ligger uppe till höger, som saknade undantaget. Specen: [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-23 – Spelboken: alla nissar, personlighet som låses upp (ägaren, #589, #330)
+Spelboken är en egen bok, skild från detektivboken. Den öppnas med en symbol uppe till vänster i marginalen (#330). Den visar alla 30 nissar med bild, namn och roll. Rollen får alla spelare veta direkt, redan i starten, också för nissar utan spelare.
+
+Nissens personlighetstext är låst från start och låses upp för alla spelare samtidigt, på ett av två sätt:
+- Berättaren intervjuar nissen på TV:n.
+- Ett privat telefonsamtal med nissen.
+
+Ledtrådarna från privata telefonsamtal är personliga och gäller bara den spelare som tar emot samtalet. Personligheten är inte personlig (ägaren 2026-12-23).
+
+Ägaren bekräftade 2026-12-23 att spelbokens personlighetstext inte är samma sak som Would you rather-profilen i PERSONALITY_SPEC. Den profilen är fortfarande dold till finalen. Ärende: #589.
+
+## 2026-12-23 – Personlighetstexter för de 30 nissarna (ägaren, #646)
+Ägaren godkände utkastet med fem ändringar: N12, N15, N18, N20 och N26 (texter som kunde läsas som tid, plats, händelse eller löfte). Texterna ligger i [Nissarnas personligheter](design/NISSE_PERSONLIGHET.md). De visas i spelboken, se [Mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23). Ärende: #589.
 
 ## 2026-12-23 – 30 nissar på TV:n (ägaren, ärende #591)
 Med fler än åtta spelare offras nissenamnet: under bilden står bara det riktiga namnet. Den som inte har skrivit något namn visar sitt nissenamn. Tomtepengarna visas inte heller i panelen då, utan bara på den egna mobilen. Tolkning: med högst åtta spelare finns pengarna kvar på TV:n. Nissarna står i två rader, och i tre när de är fler än tjugo. TV:ns symboler får ingen egen rad.
@@ -637,6 +660,21 @@ Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal]
 
 ## 2026-12-23 – Finalen visar placeringarna för alla samtidigt (godkänt av ägaren, grillning av spelarantal)
 Hela finalen visas på TV:n, och alla ser placeringarna samtidigt. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
+
+## 2026-12-24 – Prioordning hösten: det andra ärenden väntar på först (godkänt av ägaren, ärende #616)
+Backlog sorteras så att ärenden som andra väntar på står överst, med en spelbar helhet som villkor. Grillningarna #610–#620 ligger överst i den gruppen, eftersom ingen kan bygga det som inte är beslutat. Ändrat samma dag: #204 och #544 ligger överst före grillningarna, eftersom ingen av dem kräver grillning (ägaren, röstsamtal). Ordningen för resten av Backlog är inte beslutad än. Står i [ärendehanteringen](agents/issue-tracker.md#hjälp-att-prioritera).
+
+## 2026-12-24 – Referensbilden 2–4 spelare är inte bindande (godkänt av ägaren, ärende #611)
+Texten "2–4 spelare" i startsida-tv.png är inaktuell. Gällande är MVP:n 2–30 spelare, som ägaren har beslutat efter att referensbilden lades in. Referensen är en bild, inte en regel. Står i [designreferenserna](design/referens/README.md).
+
+## 2026-12-24 – E2e körs på dev, inte på stage; tvåspelarlistan körs på dev (godkänt av ägaren, ärende #612)
+Stage kör inte e2e, enligt [leveransreglerna](../AGENTS.md#leverera). Tvåspelarlista-testet körs på dev. Det 2 px-långa felet mot hörnet löses först. Står i [leveransreglerna](../AGENTS.md#leverera).
+
+## 2026-12-24 – #222 tar de tio godkända motiven nu (godkänt av ägaren, ärende #613)
+Den gamla sexlistan från 2026-07 i server/src/story-blocks.ts och web/src/Bildval.tsx ersätts av de tio godkända motiven i [finalspecen](specs/GISSNING_FINAL_SPEC.md). Var avundsjuk står inte med i den godkända listan. Ärende #222 bygger detta.
+
+## 2026-12-24 – #341 till backlog; #362 kvar i blockers (godkänt av ägaren, ärende #614)
+Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. Hacker-fördelen (#362) ligger kvar i blockers tills ett beslut finns.
 
 ## Historik
 

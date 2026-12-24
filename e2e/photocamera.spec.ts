@@ -13,7 +13,7 @@ async function editor(browser: Browser, tv: Page) {
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 }, baseURL: undefined })
   await phone.goto(url!)
   await skipJoinSteps(phone)
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   return phone
 }
 
@@ -45,10 +45,42 @@ test('ett foto från kameran går att flytta som en vald bild', async ({ browser
   await phone.close()
 })
 
+test('egen bild är bara kameran: inget filval, och knappen heter Ta foto', async ({ browser, page: tv }) => {
+  const phone = await editor(browser, tv)
+  const dialog = phone.getByRole('dialog', { name: 'Egen bild' })
+  await expect(dialog.locator('input[type="file"]')).toHaveCount(0)
+  await expect(phone.getByLabel('Välj bild')).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: '📷 Ta foto' })).toBeVisible()
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
+  await expect(phone.locator('.photo-stage image[href^="data:"]')).toHaveCount(1)
+  await expect(phone.getByLabel('Byt bild')).toHaveCount(0)
+  await expect(phone.getByLabel('Välj ny bild')).toHaveCount(0)
+  await expect(dialog.locator('input[type="file"]')).toHaveCount(0)
+  await phone.close()
+})
+
+test('nekas kameran visas ett begripligt meddelande och man kan fortsätta utan egen bild', async ({ browser, page: tv }) => {
+  const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  await phone.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('Nekad', 'NotAllowedError'))
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  await phone.goto(url!)
+  // Första steget startar kameran direkt, och den är nekad.
+  await expect(phone.getByRole('alert')).toContainText('Kameran')
+  await expect(phone.getByRole('alert')).not.toContainText('Välj')
+  await phone.getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+  await expect(phone.getByRole('dialog', { name: 'Egen bild' })).toHaveCount(0)
+  await phone.close()
+})
+
 test('mus och styrplatta zoomar och vrider bilden', async ({ browser, page: tv }) => {
   const phone = await editor(browser, tv)
-  const pattern = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/><circle cx="140" cy="60" r="30" fill="blue"/><rect y="150" width="200" height="20"/></svg>')
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: pattern })
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
   const image = phone.locator('.photo-stage image[href^="data:"]')
   await expect(image).toHaveCount(1)
   const stage = phone.locator('.photo-stage')

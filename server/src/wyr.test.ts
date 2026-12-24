@@ -169,5 +169,19 @@ describe('fem svarsrutor, en per Big Five-drag', () => {
 it('räknar frågans belöningar för egen träff, kompisens träff, båda och ingen', () => {
   let wyr: ReturnType<typeof startWyr> = { ...startWyr(players), buddies: { a: 'b', b: 'c', c: 'd', d: 'a' } }
   for (const player of players) wyr = answer(wyr, player, 0, 'ab'.includes(player) ? 0 : 1, players)!
-  expect(rewards(wyr)).toEqual({ a: 50, b: 100, c: 50 })
+  expect(rewards(wyr)).toEqual({ a: 50, b: 60, c: 10 })
+})
+
+it('den som blev rätt gissad men själv gissade fel får 10 tomtepengar, och den som gissade rätt 50', () => {
+  let wyr: ReturnType<typeof startWyr> = { ...startWyr(['a', 'b']), buddies: { a: 'b', b: 'a' } }
+  wyr = answer(wyr, 'a', 0, 1, ['a', 'b'])!
+  wyr = answer(wyr, 'b', 2, 0, ['a', 'b'])!
+  expect(rewards(wyr)).toEqual({ a: 10, b: 50 })
+})
+
+it('båda gissningarna rätt ger 60 tomtepengar var', () => {
+  let wyr: ReturnType<typeof startWyr> = { ...startWyr(['a', 'b']), buddies: { a: 'b', b: 'a' } }
+  wyr = answer(wyr, 'a', 0, 2, ['a', 'b'])!
+  wyr = answer(wyr, 'b', 2, 0, ['a', 'b'])!
+  expect(rewards(wyr)).toEqual({ a: 60, b: 60 })
 })

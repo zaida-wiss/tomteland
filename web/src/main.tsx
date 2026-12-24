@@ -92,12 +92,28 @@ function send(event: 'done' | 'next' | 'pause' | 'resume' | 'leave') {
 const ROUND_TOTAL = 10
 
 // Rundmärket i TV:ns ram. Sitter alltid uppe till vänster, även i lobbyn och finalen.
+// Under spelet: tio prickar, en per plats, och en stjärna för finalen. Ingen synlig text (#563).
 function RoundBadge({ game }: { game: GameView | undefined }) {
   // Would you rather är minispel 1.
   const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
-  const text = !game || game.phase === 'lobby' ? 'Väntar på spelare'
-    : round ? `Runda ${round} av ${ROUND_TOTAL}` : PHASES[game.phase]
-  return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  if (!game || game.phase === 'lobby' || (!round && game.phase !== 'final')) {
+    const text = !game || game.phase === 'lobby' ? 'Väntar på spelare' : PHASES[game.phase]
+    return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
+  }
+  const final = game.phase === 'final'
+  const name = final ? 'Final' : `Plats ${round} av ${ROUND_TOTAL}`
+  return (
+    <div className="frame-badge frame-prickar" role="group" aria-label={name}>
+      {Array.from({ length: ROUND_TOTAL }, (_, i) => {
+        const plats = i + 1
+        const state = final || plats < round ? 'besokt' : plats === round ? 'nu' : 'kommande'
+        return <span key={plats} className="prick" data-state={state} aria-hidden="true" />
+      })}
+      <svg className="stjarna" data-state={final ? 'final' : 'kommande'} viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" />
+      </svg>
+    </div>
+  )
 }
 
 function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
@@ -446,8 +462,9 @@ function App() {
       </section>
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
-    {tv && invite && state && !ended && !replaced && !entering && !rejected && (!game || game.phase === 'lobby') && (
-      <div className="invite">
+    {tv && invite && state && !ended && !replaced && !entering && !rejected && (
+      // Efter start blir skylten en miniatyr uppe till vänster (#564).
+      <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />

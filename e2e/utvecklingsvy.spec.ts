@@ -8,3 +8,11 @@ test('utvecklingsvyn har en knapp för varje plats', async ({ page }) => {
   await page.goto('/dev/')
   for (const name of places) await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
 })
+
+// #484: Rita-gissa finns med som inaktiv knapp märkt ”saknas” tills minispelet byggs (beslut 2026-12-23).
+test('utvecklingsvyn visar Rita-gissa som inaktiv knapp märkt saknas', async ({ page }) => {
+  await page.goto('/dev/')
+  const button = page.getByRole('button', { name: 'Rita-gissa: saknas', exact: true })
+  await expect(button).toBeVisible()
+  await expect(button).toBeDisabled()
+})

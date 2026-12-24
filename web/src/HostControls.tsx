@@ -6,7 +6,8 @@ import { Icon } from './Icon'
 export function HostControls({ players, start }: { players: number, start: () => void }) {
   return (
     <div className="game">
-      <button className="nasta" disabled={players < 2 || players > 4}
+      {/* 2–30 nissar överallt (beslut 2026-12-22, #640). Samma gränser som server/src/limits.ts. */}
+      <button className="nasta" disabled={players < 2 || players > 30}
         onClick={start}>Starta spelet</button>
     </div>
   )
