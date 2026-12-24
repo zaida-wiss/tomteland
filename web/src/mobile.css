@@ -108,7 +108,7 @@ main:not(.tv):has(.gissning-val) {
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */
 @media (max-height: 640px) {
   main:not(.tv):has(.misstankar) {
-    --ovan-listan: 12rem;
+    --ovan-listan: 13.25rem;
     & section { padding: .25rem }
     & .game { margin: 0 }
     & .spelbok, & .misstankar { gap: .2rem }

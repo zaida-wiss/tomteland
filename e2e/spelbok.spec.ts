@@ -245,9 +245,11 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     for (const knapp of [...await rader.first().getByRole('button').all(), ...await phone.getByRole('tab').all()]) {
       const ruta = (await knapp.boundingBox())!
       expect(ruta.height).toBeGreaterThanOrEqual(47.9)
-      expect(ruta.width).toBeGreaterThanOrEqual(47.9)
+      expect(ruta.width, await knapp.evaluate(e => e.textContent + e.className)).toBeGreaterThanOrEqual(47.9)
     }
     for (const bild of await phone.locator('.misstankar-bild').all()) expect((await bild.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+    // Själva bilden, inte bara knappen, är 48 px så att den känns igen.
+    for (const bild of await phone.locator('.misstankar-bild > :is(svg, img, .elf-portrait)').all()) expect((await bild.boundingBox())!.width).toBeGreaterThanOrEqual(47.9)
     const lista = (await phone.locator('.misstankar').boundingBox())!
     expect(lista.y + lista.height).toBeLessThanOrEqual(568)
     expect(await phone.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([320, 568])
