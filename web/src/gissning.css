@@ -21,3 +21,19 @@
 .slutgissningar { list-style: none; margin: .5rem 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; color: #fff7db }
 .slutgissningar li { padding: .25rem .75rem }
 .slutgissningar li:has(.klar) { font-weight: 700 }
+
+/* Gissningsikonen i marginalen: grå och låst före sjätte minispelet, gul och öppen efter (beslut 2026-12-23). */
+main:not(.tv) .game-tools .gissningar-knapp { color: #b8b8b8 }
+main:not(.tv) .game-tools .gissningar-knapp.gissningar-oppen { color: #ffd36b }
+.bildval-spar { position: relative; overflow: hidden; container-type: inline-size; touch-action: pan-y; user-select: none; min-width: 0; height: min(27dvh, 12rem) }
+.bildval-band { display: flex; gap: 2cqw; height: 100% }
+.bildval-band.drar { transition: none }
+.bildval-band.glid { animation: bildval-glid .25s ease-out }
+.bildval-band { transition: transform .2s ease-out }
+.bildval-bild { flex: 0 0 76cqw; width: 76cqw; height: 100% }
+.bildval-bild > * { display: block }
+.bildval-kant { flex: 0 0 10cqw; height: 100%; background: no-repeat center / 76cqw auto }
+.bildval-kant.vanster { background-position: right center }
+.bildval-kant.hoger { background-position: left center }
+@keyframes bildval-glid { from { transform: translateX(calc(var(--dir) * 78cqw)) } }
+@media (prefers-reduced-motion: reduce) { .bildval-band, .bildval-band.glid { animation: none; transition: none } }

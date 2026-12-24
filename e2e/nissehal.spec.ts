@@ -1,8 +1,8 @@
 import { test, expect, chromium, type Page } from '@playwright/test'
-import { skipJoinSteps, takePhoto } from './intro.js'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
+import { joinGame, takePhoto } from './intro.js'
 
 // Fiktiv, enfärgad testbild (ingen riktig person): magenta låtsaskamera-film i YUV4MPEG2, en bildruta.
 // Kameran är enda vägen till en egen bild (#559), så Chromiums låtsaskamera matar magenta i stället för en fil.
@@ -25,8 +25,7 @@ async function openEditor(tv: Page, phone: Page) {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
-  await phone.goto(url!)
-  await skipJoinSteps(phone)
+  await joinGame(phone, url!)
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
 }
 

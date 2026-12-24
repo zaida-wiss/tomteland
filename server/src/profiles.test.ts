@@ -9,10 +9,15 @@ function session(members: string[]): Session {
   }
 }
 
+// Man räknas först när man har valt vuxen eller barn (#544).
+function chosen(profiles: ReturnType<typeof assignProfiles>) {
+  return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => [member, { ...profile, level: 'adult' as const }]))
+}
+
 it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nummer', () => {
   const members = ['a', 'b', 'c', 'd']
   const full = session(members)
-  full.profiles = assignProfiles(full)
+  full.profiles = chosen(assignProfiles(full))
   const names = roster(full, new Map()).map(profile => profile.name)
   expect(new Set(names).size).toBe(4)
   for (const name of names) {
@@ -25,7 +30,7 @@ it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nu
 it('har 20 olika tokiga nissenamn, ett för varje nisse', () => {
   const members = Array.from({ length: 20 }, (_, i) => 'm' + i)
   const full = session(members)
-  full.profiles = assignProfiles(full)
+  full.profiles = chosen(assignProfiles(full))
   const names = roster(full, new Map()).map(profile => profile.name)
   expect(new Set(names).size).toBe(20)
   for (const name of names) expect(name).toMatch(/^[^-]+-Nisse$/)
@@ -41,7 +46,7 @@ it('rensar ett eget namn: trimmar, tar bort styrtecken och begränsar längden',
 
 it('tar bort de riktiga namnen men behåller nissenamn och nissar när spelet är slut', () => {
   const full = session(['a', 'b'])
-  full.profiles = assignProfiles(full)
+  full.profiles = chosen(assignProfiles(full))
   full.profiles.a = { ...full.profiles.a, playerName: 'Kim' }
   const cleared = withoutPlayerNames(full.profiles)!
   expect(cleared.a).not.toHaveProperty('playerName')
@@ -53,7 +58,7 @@ it('tar bort de riktiga namnen men behåller nissenamn och nissar när spelet ä
 // #204 – publika spelarprofiler ska behålla identiteten vid återanslutning.
 it.each([2, 30])('behåller unika namn och porträtt för %i spelare', count => {
   const full = session(Array.from({ length: count }, (_, i) => 'm' + i))
-  full.profiles = assignProfiles(full)
+  full.profiles = chosen(assignProfiles(full))
   full.profiles.m0.name = 'Snöflinga'
   const first = roster(full, new Map())
   expect(new Set(first.map(p => p.id)).size).toBe(count)
@@ -65,7 +70,7 @@ it.each([2, 30])('behåller unika namn och porträtt för %i spelare', count => 
 // #202/#204 – omgångens privata profiltabell, före presentationen.
 it.each([2, 30])('låser 30 profiler inklusive bybor vid %i deltagare', count => {
   const full = session(Array.from({ length: count }, (_, i) => 'm' + i))
-  full.profiles = assignProfiles(full)
+  full.profiles = chosen(assignProfiles(full))
   full.profiles.m0.name = full.profiles.m0.name.toLowerCase()
   const rows = roundProfiles(full)
   expect(rows).toHaveLength(30)
