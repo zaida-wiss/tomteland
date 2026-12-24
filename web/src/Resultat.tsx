@@ -20,7 +20,7 @@ export function Resultat({ result, names }: { result: NonNullable<GameView['resu
   const name = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const rows = [...result.rows].sort((a, b) => b.earned - a.earned || b.total - a.total)
   return (
-    <section className="resultat" aria-label="Resultat och poäng">
+    <div className="resultat" role="region" aria-label="Resultat och poäng">
       <h3>Resultat och poäng</h3>
       <ol>
         {rows.map(row => <li key={row.seat}><b>{name(row.seat)}</b> +{row.earned} · totalt {row.total}</li>)}
@@ -28,6 +28,6 @@ export function Resultat({ result, names }: { result: NonNullable<GameView['resu
       {result.advantages && <p>{result.advantages.length
         ? 'Använda fördelar: ' + result.advantages.map(used => `${name(used.seat)} (${NAMES[used.kind]})`).join(', ')
         : 'Inga fördelar användes'}</p>}
-    </section>
+    </div>
   )
 }
