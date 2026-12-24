@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro, violations } from './helpers.js'
 import { joinGame } from './intro.js'
+import { fyll } from './manga.js'
+import { jump } from './hopp.js'
 
 // Lagspel i julcharader (#554). Fyra mobiler ger två lag om två. Lagen lottas, så testet läser dem på skärmarna.
 async function join(browser: import('@playwright/test').Browser, tv: Page) {
@@ -84,3 +86,19 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten'
   expect(await violations(tv), 'TV lagresultat').toEqual([])
   for (const phone of phones) await phone.close()
 })
+
+// Lagen ska gå att läsa hela vägen även med 30 spelare: innanför TV-bilden och ovanför berättarens textrad.
+for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
+  test(`laglistan ryms med 30 spelare på TV ${width}×${height}`, async ({ page: tv }) => {
+    await tv.setViewportSize({ width, height })
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const players = await fyll(tv, Array.from({ length: 30 }, (_, i) => i % 2 ? 'Mjölkmustaschmannen' : undefined))
+    await jump(tv, 'charades-play')
+    const list = (await tv.getByRole('list', { name: 'Lagen' }).boundingBox())!
+    const caption = (await tv.locator('.narration-caption').boundingBox())!
+    expect(list.y + list.height).toBeLessThanOrEqual(Math.min(caption.y, height))
+    for (const socket of players) socket.disconnect()
+  })
+}

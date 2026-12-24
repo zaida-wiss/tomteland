@@ -21,9 +21,9 @@ export function TeamList({ round, nisse }: Props) {
         const team = index + 1
         return (
           <li key={team} data-visar={team === playing || undefined}>
-            <b><TeamName team={team} /></b>
+            <b><TeamName team={team} /></b>{' · '}
             <span>{points(round.scores![index])}{team === playing && ' · Visar nu'}</span>
-            <span className="lag-namn">{seats.map(nisse).join(', ')}</span>
+            <span className="lag-namn">: {seats.map(nisse).join(', ')}</span>
           </li>
         )
       })}
@@ -44,7 +44,7 @@ export function OwnTeam({ round, nisse }: Props) {
 }
 
 /** Efter sista omgången: vinnarlagen och vad var och en får. På mobilen det egna beloppet. */
-export function TeamResult({ round, nisse, tv }: Props & { tv: boolean }) {
+export function TeamResult({ round, tv }: { round: MinigameView, tv: boolean }) {
   const { winners, payouts } = round
   if (!winners || !payouts) return <strong role="status">Julcharaderna är slut. Ingen fick pris den här gången.</strong>
   const share = (team: number) => payouts[round.teams![team - 1][0] - 1]
@@ -61,7 +61,6 @@ export function TeamResult({ round, nisse, tv }: Props & { tv: boolean }) {
         ))}
         {!tv && <p>{own ? `Du får ${own} tomtepengar.` : 'Du får inga tomtepengar den här gången.'}</p>}
       </div>
-      {tv && <TeamList round={round} nisse={nisse} />}
     </>
   )
 }

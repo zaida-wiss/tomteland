@@ -75,7 +75,7 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
-  const phones = []
+  const phones: import('@playwright/test').Page[] = []
   for (let count = 1; count <= 30; count++) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)

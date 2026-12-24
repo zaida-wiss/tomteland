@@ -106,11 +106,11 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
       <h3>Julcharader</h3>
       {round.teams && !round.finished && (
         <>
-          <p className="omgang">Omgång {round.turn} av {round.turns}</p>
+          <p className="omgang">Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Bara det egna laget gissar.`}</p>
           <OwnTeam round={round} nisse={nisse} />
         </>
       )}
-      {round.finished && round.teams ? <TeamResult round={round} nisse={nisse} tv={tv} />
+      {round.finished && round.teams ? <TeamResult round={round} tv={tv} />
       : round.finished ? (
         <strong aria-live="polite">{round.winner
           ? `${nisse(round.winner)} vinner ${round.reward} tomtepeng!`
@@ -147,9 +147,8 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
           ) : (
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
-              <p>{nisse(round.actor)} visar en charad. {!round.teams ? 'Försök gissa vad som händer.'
-                : tv ? 'Bara det egna laget gissar.'
-                  : round.spectator ? 'Ett annat lag gissar.' : 'Ditt lag gissar. Försök gissa vad som händer.'}</p>
+              {!(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams ? 'Försök gissa vad som händer.'
+                : round.spectator ? 'Ett annat lag gissar.' : 'Ditt lag gissar. Försök gissa vad som händer.'}</p>}
               {round.protest && canAppeal && <SymbolButton glyph="✋" label="Överklaga" className="protest" onClick={protest} />}
               {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
               {round.canVote && (
@@ -161,7 +160,8 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
               )}
               {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
-                : <p>{round.teams ? 'Rätt gissning ger laget ett poäng.' : `Första rätta svaret ger ${round.reward} tomtepeng.`}</p>}
+                // TV:n visar lagen med poäng i stället, så att alla namn får plats.
+                : !(tv && round.teams) && <p>{round.teams ? 'Rätt gissning ger laget ett poäng.' : `Första rätta svaret ger ${round.reward} tomtepeng.`}</p>}
               {tv && round.teams && <TeamList round={round} nisse={nisse} />}
             </>
           )}
