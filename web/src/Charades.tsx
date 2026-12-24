@@ -6,6 +6,7 @@ import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { SymbolButton } from './Icon'
 import { OwnTeam, TeamList, TeamResult } from './CharadeTeams'
+import { ElfPicker } from './ElfPicker'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -135,18 +136,11 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
               {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : 'Väntar på om någon överklagar …'}</p> : (
                 <>
                   <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
-                  <div className="guessers">
-                    {round.guessers?.map(seat => {
+                  <ElfPicker label="Vem gissade rätt?" describe={name => name + ' gissade rätt'} onPick={award}
+                    choices={(round.guessers ?? []).map(seat => {
                       const elf = profiles?.find(p => p.seat === seat)
-                      return (
-                        <button key={seat} className="guesser" aria-label={nisse(seat) + ' gissade rätt'}
-                          onClick={() => award(seat)}>
-                          {elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />}
-                          <span>{nisse(seat)}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                      return { seat, name: nisse(seat), id: elf?.id, face: elf?.face, photo: elf?.photo }
+                    })} />
                 </>
               )}
             </>
