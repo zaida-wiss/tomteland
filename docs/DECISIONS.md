@@ -868,8 +868,8 @@ Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentar
 ## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
 Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare spelas charaden i två lag, och från 9 spelare i tre lag. Varje lag får bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ersätter för charader delen av beslutet 2026-12-23 (#240) om tre lag från 6. Ärendet #771 bygger detta.
 
-## 2026-12-24 – Miljöbilder från Lovable: flexmål, inte MVP (godkänt av ägaren, ärende #200)
-Miljöbilderna (utseende och bilder) ska tas från Lovable-repot, men det är ett flexmål och inte en del av MVP. Ärendet ligger i backlog och byggs efter MVP. Nissarnas profiler påverkas inte av detta, de följer beslutet 2026-12-24 om egna nisseprofiler (#765). Öppet: AGENTS.md säger att Lovable-projektets filer inte ska läggas i det här repot. Ägaren avgör hur det löses innan bygget.
+## 2026-12-24 – Layout från Lovable: flexmål, inte MVP (godkänt av ägaren, ärende #200)
+Layout får tas från Lovable-repot, till exempel auktionen. Lovable-projektets filer och bilder läggs inte in i det här repot, enligt AGENTS.md. Arbetet är ett flexmål och inte en del av MVP. Ärendet ligger i backlog och byggs efter MVP. Nissarnas profiler påverkas inte av detta, de följer beslutet 2026-12-24 om egna nisseprofiler (#765).
 
 ## Historik
 
