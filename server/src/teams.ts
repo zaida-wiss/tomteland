@@ -2,10 +2,10 @@ import { randomInt } from 'node:crypto'
 
 // Lagindelning för lagspel (#554, återanvänds av Rita-gissa #505). Regler: julcharader.md, "Lag och omgångar".
 
-/** Antal lag: inga under fyra spelare, två lag vid 4–5, tre lag från 6. Aldrig fler. */
+/** Antal lag: inga under fyra spelare, två lag från 4 till 8, tre lag från 9. Aldrig fler (beslut 2026-12-24, #771). */
 export function teamCount(players: number): number {
   if (players < 4) return 0
-  return players < 6 ? 2 : 3
+  return players < 9 ? 2 : 3
 }
 
 /** Slumpar in spelarna i lag så lika stora som möjligt. `draw(limit)` ger ett heltal från 0 till limit - 1. */

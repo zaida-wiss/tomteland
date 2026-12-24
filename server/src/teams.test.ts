@@ -8,20 +8,20 @@ describe('teamCount', () => {
     expect([0, 1, 2, 3].map(teamCount)).toEqual([0, 0, 0, 0])
   })
 
-  it('två lag vid fyra och fem spelare, tre lag från sex, aldrig fler', () => {
-    expect([4, 5, 6, 7, 12, 30].map(teamCount)).toEqual([2, 2, 3, 3, 3, 3])
+  it('två lag från fyra till åtta spelare, tre lag från nio, aldrig fler', () => {
+    expect([4, 5, 6, 7, 8, 9, 12, 30].map(teamCount)).toEqual([2, 2, 2, 2, 2, 3, 3, 3])
   })
 })
 
 describe('splitTeams', () => {
-  it.each([4, 5, 6, 7, 30])('delar in %i spelare så att varje spelare finns i exakt ett lag', count => {
+  it.each([4, 5, 6, 8, 9, 30])('delar in %i spelare så att varje spelare finns i exakt ett lag', count => {
     const players = names(count)
     const teams = splitTeams(players)
     expect(teams).toHaveLength(teamCount(count))
     expect(teams.flat().sort()).toEqual([...players].sort())
   })
 
-  it.each([4, 5, 6, 7, 30])('gör lagen så lika stora som möjligt vid %i spelare', count => {
+  it.each([4, 5, 6, 8, 9, 30])('gör lagen så lika stora som möjligt vid %i spelare', count => {
     const sizes = splitTeams(names(count)).map(team => team.length)
     expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1)
   })
