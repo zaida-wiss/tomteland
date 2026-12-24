@@ -12,6 +12,8 @@ export function pickWord(used: string[], draw: (limit: number) => number = rando
 /** Läsning av ordet efter ”Jag är redo”, och sedan klockan för teckningen. */
 export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
+// Så snabbt efter ett ordbyte är ett tryck en studs från förra ordet: mobilen har redan ritat om knappen.
+const DOUBLE_TAP = 1000
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -28,6 +30,8 @@ export type Turn = {
   nr: number
   /** Ord som laget har klarat under turen, det senaste sist. */
   solved: string[]
+  /** När ordet byttes senast. */
+  changed?: number
   /** Rätt svar att visa på TV:n medan nästa teckning börjar. */
   answer?: string
   /** Ritaren har använt turens enda överhopp. */
@@ -59,26 +63,27 @@ export function tickTurn(turn: Turn, now: number): Turn {
 const pointCount = (strokes: Stroke[]) => strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)
 
 /** Tömmer teckningen och ger ett nytt ord. Är orden slut tar turen slut. */
-function nextWord(turn: Turn, used: string[], draw?: (limit: number) => number): Turn {
+function nextWord(turn: Turn, used: string[], now: number, draw?: (limit: number) => number): Turn {
   const word = pickWord(used, draw)
-  const cleared = { ...turn, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
+  const cleared = { ...turn, changed: now, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
   return word === undefined ? { ...cleared, stage: 'finished', deadline: undefined } : { ...cleared, word }
 }
 
 // Rätt och Hoppa över gäller bara ritarens ord nummer `nr`, medan klockan går.
 const onWord = (turn: Turn, player: string, nr: number, now: number) =>
-  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now
+  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now &&
+  (turn.changed === undefined || now - turn.changed >= DOUBLE_TAP)
 
 /** Laget har gissat rätt: ordet räknas, och ritaren får ett nytt. */
 export function rightTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
   if (!onWord(turn, player, nr, now)) return
-  return nextWord({ ...turn, solved: [...turn.solved, turn.word], answer: turn.word }, used, draw)
+  return nextWord({ ...turn, solved: [...turn.solved, turn.word], answer: turn.word }, used, now, draw)
 }
 
 /** Ritaren hoppar över ordet, en gång per tur. Det räknas inte och visas inte. */
 export function skipTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
   if (!onWord(turn, player, nr, now) || turn.skipped) return
-  return nextWord({ ...turn, skipped: true, answer: undefined }, used, draw)
+  return nextWord({ ...turn, skipped: true }, used, now, draw)
 }
 
 /** Vad en spelare får se. Ordet visas bara för ritaren, efter ”Jag är redo”. */

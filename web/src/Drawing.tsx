@@ -65,7 +65,7 @@ export function DrawingTv({ drawing }: { drawing: Drawing }) {
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
-      {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.nr} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
+      {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.solved} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
       {drawing.stage === 'finished' && drawing.word && <p className="drawing-answer">Ordet var: <strong>{drawing.word}</strong></p>}
     </section>
   )

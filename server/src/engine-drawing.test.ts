@@ -95,6 +95,18 @@ describe('Rita-gissa i spelmotorn', () => {
     expect(play(before, { type: 'drawright', player: 'b', nr: 1 }, later)).toBeUndefined()
   })
 
+  // Första trycket hinner ritas om på mobilen innan det andra, som då bär det nya numret.
+  it('ett andra tryck strax efter ordbytet räknas inte, och rätt svar ligger kvar vid överhopp', () => {
+    const before = ready()
+    const word = before.drawing!.word
+    const game = play(before, { type: 'drawright', player: 'a', nr: 1 }, later)!
+    for (const type of ['drawright', 'drawskip'] as const) {
+      expect(play(game, { type, player: 'a', nr: 2 }, { now: 20300, online })).toBeUndefined()
+    }
+    const skipped = play(game, { type: 'drawskip', player: 'a', nr: 2 }, { now: 21000, online })!
+    expect(view(skipped, undefined, 21000).drawing).toMatchObject({ nr: 3, solved: 1, answer: word })
+  })
+
   it('ritaren får hoppa över ett ord en gång per tur, utan poäng', () => {
     const before = ready()
     const word = before.drawing!.word

@@ -104,6 +104,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
 
   // Rätt: svaret visas på TV:n, pappret töms och nästa ord kommer direkt.
   const second = (await shown.innerText()).trim()
+  // Ett tryck inom en sekund efter ordbytet räknas som en studs från förra ordet.
+  await drawer.waitForTimeout(1100)
   await drawer.getByRole('button', { name: 'Rätt', exact: true }).dblclick()
   await expect(shown).not.toHaveText(second)
   await expect(tv.getByText('Laget har klarat 1 ord')).toBeVisible()
