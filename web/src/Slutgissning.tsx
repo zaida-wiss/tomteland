@@ -26,7 +26,7 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
   if (me.sealed) return <p className="forseglad" role="status"><span aria-hidden="true">✓</span> Förseglad</p>
   if (!me.options) {
     if (me.attemptsLeft === 0) return <p className="forseglad" role="status">Inga försök kvar</p>
-    return discussion ? <p role="status">Slutgissningen öppnas när betänketiden börjar.</p> : null
+    return discussion ? <p role="status">Du har {me.attemptsLeft} försök kvar. Slutgissningen öppnas när betänketiden börjar. I finalen får du inget svar.</p> : null
   }
   if (confirming) return (
     <div className="gissning"><div className="gissning-val" role="group" aria-label="Bekräfta slutgissningen">

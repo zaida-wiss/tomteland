@@ -1,13 +1,19 @@
 import { useEffect, useReducer, useRef } from 'react'
-import { beep } from './sound'
+import { Icon } from './Icon'
+import { ReadAloud } from './ReadAloud'
+import { beep, enableBell } from './sound'
 import { start, step, type CallState } from './callSequence'
+import './anonymousCall.css'
 
 // Anonymt tips på mobilen (#323). Skärmen ser ut som ett samtal och visar aldrig vem som ringer.
-export function CallView({ state, message, onAnswer, onReady }: {
+export function CallView({ state, message, clip, onAnswer, onReady, onHangup }: {
   state: CallState
   message: string
+  /** Röstklippet med samma ord som meddelandet. */
+  clip?: string
   onAnswer: () => void
   onReady: () => void
+  onHangup?: () => void
 }) {
   return (
     <section className="anonymous-call" aria-live="polite">
@@ -19,20 +25,24 @@ export function CallView({ state, message, onAnswer, onReady }: {
       <h2>Anonym Nisse ringer</h2>
       {state.phase === 'ringing' && (
         <div className="anonymous-call-buttons">
-          <button type="button" className="call-answer" aria-label="Svara" onClick={onAnswer}>📞</button>
-          <button type="button" className="call-decline" aria-label="Lägg på" disabled>📵</button>
+          <button type="button" className="call-decline" aria-label="Lägg på" disabled><Icon name="phone" /></button>
+          <button type="button" className="call-answer" aria-label="Svara" onClick={onAnswer}><Icon name="phone" /></button>
         </div>
       )}
       {state.phase === 'waiting' && (
         <button type="button" className="call-ready nasta" onClick={onReady}>Jag är redo</button>
       )}
-      {state.phase === 'message' && <p className="anonymous-call-message">{message}</p>}
+      {state.phase === 'message' && <>
+        <p className="anonymous-call-message">{message}</p>
+        {clip && <ReadAloud clip={clip} />}
+        {onHangup && <button type="button" className="call-decline nasta" aria-label="Lägg på" onClick={onHangup}><Icon name="phone" /></button>}
+      </>}
     </section>
   )
 }
 
 // Tiderna och ljuden: ringer och vibrerar tills svar, sedan paus, småljud och meddelande.
-export function AnonymousCall({ message }: { message: string }) {
+export function AnonymousCall({ message, clip, onHangup }: { message: string, clip?: string, onHangup?: () => void }) {
   const [state, dispatch] = useReducer(step, undefined, start)
   const cuedOnce = useRef(false)
 
@@ -64,8 +74,13 @@ export function AnonymousCall({ message }: { message: string }) {
     <CallView
       state={state}
       message={message}
-      onAnswer={() => dispatch({ type: 'answer' })}
+      clip={clip}
+      onAnswer={() => {
+        enableBell()
+        dispatch({ type: 'answer' })
+      }}
       onReady={() => dispatch({ type: 'ready' })}
+      onHangup={onHangup}
     />
   )
 }

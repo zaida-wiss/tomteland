@@ -10,6 +10,8 @@ export default defineConfig({
   timeout: live ? 90000 : 30000,
   use: {
     baseURL,
+    // Testerna spelar julcharader på alla minispelsplatser, så att de går likadant varje gång. Gäller även mot dev.
+    storageState: { cookies: [{ name: 'tomteland-bara-charader', value: '1', domain: new URL(baseURL).hostname, path: '/', expires: -1, httpOnly: false, secure: false, sameSite: 'Lax' }], origins: [] },
     launchOptions: { executablePath: process.env.CHROMIUM_PATH }
   },
   webServer: live ? undefined : [

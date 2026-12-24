@@ -4,7 +4,14 @@
 ## Gissning och vinst
 Högst två försök per spelare fram till och med finalen (se [ingen löste mysteriet](#ingen-löste-mysteriet-i-finalen)). Gissningar är gratis (beslut 2026-12-20). Första försöket öppnas efter sjätte minispelet; det andra är finalens förseglade slutgissning. Korrekt tidig gissning avslutar spelet. Vid fel offentliggörs antal rätta delar, aldrig kombinationen. Ett fel tidigt utesluter varken finalgissningen eller deltagande i minispel och tomtepengar. Efter tionde minispelet får berättigade spelare lämna alla återstående gissningar (0–2) hemligt före samtidig bedömning. Högst en vinnare: korrekt lösning, därefter högsta kvarvarande saldo vid flera korrekta slutgissningar, därefter utslagsminispel vid lika saldo. Löser ingen mysteriet i finalen fortsätter spelet (nedan). Om alla förbrukat försök spelas ändå tionde minispelet klart.
 
+Så avgörs finalen i koden (#126): vinnaren utses vid den gemensamma bedömningen, bland de rätta med mest tomtepengar då. Vid lika högsta saldo utses ingen; TV:n och mobilerna visar vilka som ligger lika och att ett utslag avgör ([#127](https://github.com/zaida-wiss/tomteland/issues/127)). Fortsättningen när ingen har rätt byggs i [#312](https://github.com/zaida-wiss/tomteland/issues/312).
+
+Avslöjandet i koden ([#128](https://github.com/zaida-wiss/tomteland/issues/128)): lösningen lämnar servern först när en vinnare är utsedd, och bara till TV:n. TV:n visar ett steg i taget i beslutad ordning (vinnaren, lösningen, sambanden, alla nissar). Sambanden är en platshållare tills berättelsepaketet finns ([#11](https://github.com/zaida-wiss/tomteland/issues/11)).
+
 Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats. Hoppa över gäller bara det steg TV:n visade när man tryckte (beslut 2026-12-24, #620): ett skip för ett annat steg än det aktuella gör ingenting.
+
+## Regler i förväg och påminnelse (ärende #129)
+Före första möjliga gissningen, det vill säga under plats sex tills gissningen öppnas, visar mobilen ”Så gissar du”: gissningen är gratis och öppnas efter sjätte minispelet, en tidig felgissning ger antal rätt, en tidig gissning kan ge försprång och i finalen ges inget svar. Under finalens diskussion påminner mobilen om hur många försök som är kvar.
 
 ## Ingen löste mysteriet i finalen
 Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning för 100 tomtepengar. Köpet är låst tills finalen har avgjorts utan lösning. De nya gissningarna lämnas i hemlighet och rättas samtidigt. Har flera rätt vinner den med mest tomtepengar; vid lika saldo gäller utslagsminispelet. Högst en köpt gissning per spelare efter varje extra minispel, utan gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
@@ -39,3 +46,6 @@ I finalen efter tionde minispelet får varje spelare använda samtliga återstå
 
 ## Gissningsikonen (beslut 2026-12-23)
 Symbolknappen i marginalen, på samma plats som förstoringsglaset, med namnet ”Gissningar”. Grå med lås och inaktiv före sjätte minispelet, gul med öppet lås och aktiv efter. Formen bär signalen. Servern skickar läget även när gissningen är stängd. Se [beslutet](../DECISIONS.md).
+
+## Marginalen (ägaren 2026-12-24, #441)
+Symbolen ligger uppe till vänster på mobilen, bredvid Spelbok (ersätter platsen ovan). Upplåst gissning går att öppna i alla faser, även under minispel. Röd kant och prick när gissningen har öppnat och spelaren inte har tittat, och när slutgissningen väntar. Se [besluten](../DECISIONS.md).

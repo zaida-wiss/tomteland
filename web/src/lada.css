@@ -1,0 +1,35 @@
+/* Lådorna längst ner på mobilen: fördelarna har sin flik till vänster (#449) och uppdragen till höger (#496). Båda tar hela bredden.
+   Den stängda lådan ligger överst, så att dess flik går att nå när den andra är utdragen. */
+.lada { position: fixed; inset: auto 0 0; z-index: 6; display: grid; pointer-events: none }
+.lada:has([aria-expanded=true]) { z-index: 5 }
+.lada-left { justify-items: start }
+.lada-right { justify-items: end }
+main:not(.tv) .lada-flik {
+  display: grid; place-items: center; grid-auto-flow: column; gap: .25rem; width: 96px; height: var(--flik); min-height: 0; margin: 0; padding: 0;
+  color: var(--glas-text); background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border: 1px solid #fff7db99; border-bottom: 0; border-radius: 1rem 1rem 0 0; box-shadow: none;
+  touch-action: none; pointer-events: auto;
+}
+main:not(.tv) .lada-flik:active { transform: none }
+main:not(.tv) .lada-flik:focus-visible { outline: 3px solid #fff7db; outline-offset: -4px }
+.lada-flik .icon { width: 1.25rem; height: 1.25rem }
+.lada-panel {
+  width: 100%; max-height: calc(100dvh - var(--flik)); box-sizing: border-box; padding-bottom: var(--flik); overflow: hidden auto; pointer-events: auto;
+  color: var(--glas-text); background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-top: 1px solid var(--glas-kant);
+}
+.lada-panel[data-open=false] { display: none }
+.fordelar .lada-panel ul { list-style: none; margin: 0; padding: .75rem .5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem .5rem }
+.fordelar .lada-panel li { display: grid; align-content: start }
+.fordelar .lada-panel .icon { width: 2.5rem; height: 2.5rem; color: #ffd98a }
+.uppdrag-lista { list-style: none; margin: 0; padding: .75rem .5rem; display: grid; gap: .75rem }
+.uppdrag-lista li { display: grid; gap: .25rem; font-size: 1rem; line-height: 1.3 }
+.uppdrag-lista small { font-size: .85rem }
+.uppdrag-symbol { justify-self: start; display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0; padding: 0; color: #ffd98a; background: none; border: 2px solid #ffd98a; border-radius: 50%; box-shadow: none }
+.uppdrag-symbol .icon { width: 1.5rem; height: 1.5rem }
+.uppdrag-symbol:focus-visible { outline: 3px solid #fff7db; outline-offset: 2px }
+/* Tom låda: bara en kort bit. Texten är till för skärmläsare. */
+.lada-panel:has(.lada-tom) { height: calc(2rem + var(--flik)); position: relative }
+.lada-tom { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%) }
+/* Fliken har en egen marginal, så att den aldrig täcker spelet. */
+#root:has(.lada) { --flik: 28px }
+main:not(.tv):has(.lada) { padding-bottom: var(--flik) }
+@media (min-height: 700px) { #root:has(.lada) { --flik: 44px } }

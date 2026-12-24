@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // #168: uppläsningen på telefonen. Frågan och svaren läses i den ordning rutorna visas, markeringen följer med,
@@ -39,7 +40,7 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
     const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await fakeAudio(phone)
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -57,6 +58,13 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
     for (const target of [listen, ...await phone.locator('[data-option]').all()]) {
       const box = (await target.boundingBox())!
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48)
+    }
+    // Knappen täcks inte av symbolerna i marginalen (#441) och täcker ingen svarsruta.
+    const mine = (await listen.boundingBox())!
+    for (const other of await phone.locator('.spelbok-knapp, .egna-saker button, [data-option]').all()) {
+      const box = (await other.boundingBox())!
+      const overlap = mine.x < box.x + box.width && box.x < mine.x + mine.width && mine.y < box.y + box.height && box.y < mine.y + mine.height
+      expect(overlap).toBe(false)
     }
     await listen.click()
     await expect(phone.getByRole('button', { name: 'Stoppa uppläsning' })).toBeVisible()

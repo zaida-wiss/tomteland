@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
-import { complete, resultText, winnerText, type Val } from './gissningstext'
+import { complete, resultText, tiebreakText, winnerText, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
 import { SymbolButton } from './Icon'
 import './gissning.css'
@@ -10,37 +10,32 @@ type Props = {
   profiles: Profiles
   names?: string[]
   send: (seat: number, item: string, place: string, motive: string) => void
+  /** Marginalens Gissa-symbol öppnar och stänger. */
+  open: boolean
+  close?: () => void
 }
 
-// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse.
-export function Gissning({ guess, names, profiles, send }: Props) {
-  const [open, setOpen] = useState(false)
+// Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse. Valen finns kvar när den stängs.
+export function Gissning({ guess, names, profiles, send, open, close }: Props) {
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
-  if (!guess.canGuess) {
-    return (
-      <div className="gissning">
-        <button className="gissning-knapp" disabled>🔎 Inga försök kvar</button>
-      </div>
-    )
-  }
+  if (!open || !guess.canGuess) return null
   return (
     <div className="gissning">
-      <button className="gissning-knapp" aria-expanded={open} aria-label="Gissa vem som gjorde det" onClick={() => { setOpen(!open); setConfirming(false) }}>🔎 Gissa</button>
-      {open && !confirming && (
+      {!confirming && (
         <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
           <button className="gissning-huvud nasta" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
         </GissningsVal>
       )}
-      {open && confirming && (
+      {confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
           <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
           <div className="gissning-rad">
             <button className="gissning-huvud nasta" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)
               setConfirming(false)
-              setOpen(false)
               setVal({})
+              close?.()
             }}>✓ Skicka</button>
             <SymbolButton name="close" label="Ändra gissningen" onClick={() => setConfirming(false)} />
           </div>
@@ -62,4 +57,9 @@ export function GissningsResultat({ results, names }: { results: NonNullable<Gam
 // Spelet är avgjort i förtid. Syns samtidigt på TV:n och i alla telefoner.
 export function Vinnare({ winner, names }: { winner: number, names?: string[] }) {
   return <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+}
+
+// Flera rätta med lika högsta saldo: ingen vinner förrän utslaget (#127) är spelat.
+export function Lika({ tied, names }: { tied: number[], names?: string[] }) {
+  return <p className="vinnare" role="status"><span aria-hidden="true">⚖️</span> {tiebreakText(tied, names)}</p>
 }

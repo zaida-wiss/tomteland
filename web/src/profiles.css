@@ -51,7 +51,7 @@ main.tv { width: min(100%, 80rem) }
 .own .elf-info :is(strong, .nisse-line) { width: 100% }
 /* Små tärningar i en kolumn till höger: en vid figuren och en vid nissenamnet. Ytan att trycka på är större än symbolen. */
 .own .reroll, .own .dice { position: absolute; right: 0; width: 44px; min-height: 44px; margin: 0; padding: 0; font-size: 1.05rem; line-height: 1 }
-.own .reroll { top: 40% }
+.own .reroll { top: 8% }
 .own .dice { top: 50%; translate: 0 -50% }
 .own .name-field:has(.dice) { min-height: 44px }
 .own .name-field { position: relative; margin: 0; padding-inline: 46px; flex-wrap: wrap; align-items: center }
@@ -81,6 +81,24 @@ main:not(.tv) .own .elf-portrait.full { width: auto; max-width: calc(100% - 96px
 main:not(.tv) .own .elf-portrait.full svg { width: auto; max-width: 100%; height: 50dvh; margin: 0 auto }
 main:not(.tv) .own .reroll ~ .elf-info strong { font-size: 2rem }
 main:not(.tv) .own .reroll ~ .elf-info :is(.nisse-line, strong > .name-field) { font-size: 1rem; opacity: 1 }
+/* Svep och pilar för figur och namn (#246). Kanten av grannfiguren sticker fram vid sidorna. */
+.own .figure-swipe { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-drag: none }
+.own .figure-swipe image { -webkit-user-drag: none; pointer-events: none }
+.own .figure-swipe .peek { position: absolute; top: 0; bottom: 0; width: 40px; opacity: .45; display: flex; align-items: center; pointer-events: none }
+.own .figure-swipe .peek.prev { left: 0 }
+.own .figure-swipe .peek.next { right: 0 }
+main:not(.tv) .own .figure-swipe .peek svg { width: 100%; height: 100% }
+.own .step { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 44px; min-height: 44px; margin: 0; padding: 0; font-size: 1.8rem; line-height: 1 }
+.own .figure-swipe .step.prev { left: 0 }
+.own .figure-swipe .step.next { right: 0 }
+/* Tärningen står kvar längst ut till höger. Pilarna ligger under namnet, så att långa namn inte delas. */
+.own .name-field:has(.step) { padding: 0 46px 44px; touch-action: pan-y; user-select: none }
+.own .name-field:has(.step) .dice { top: calc((100% - 44px) / 2) }
+.own .name-field .step { top: auto; bottom: 0; translate: -50% 0 }
+.own .name-field .step.prev { left: calc(50% - 30px) }
+.own .name-field .step.next { left: calc(50% + 30px) }
+.own .name-field:has(input) .step { display: none }
+.own .elf-info :is(strong, .nisse-line) .name-field:has(input) { padding-inline: 0 }
 @media (max-height: 640px) { main:not(.tv) .own .elf-portrait.full svg { height: 38dvh } }
 main:not(.tv) .panel > .game { position: relative; isolation: isolate; padding: .5rem; border-radius: 1.5rem }
 main:not(.tv) .panel > .game::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
@@ -102,8 +120,15 @@ main:not(.tv) .panel > .game::before { content: ''; position: absolute; inset: 0
 .photo-editor { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .5rem 0; }
 .photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-/* Stående oval att passa in huvudet i. Formen (faceOval) delas med nissens ansiktshål. */
-.photo-camera { width: 12rem; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
+/* Stående oval att passa in huvudet i. */
+.photo-camera { display: block; width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; }
+.photo-viewfinder { position: relative; touch-action: none; user-select: none; }
+/* Kamerans ström behöver finnas i sidan, men det man ser är den ritade bilden. */
+.photo-viewfinder video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+/* Diskreta symboler i ovalens tomma hörn. */
+.photo-viewfinder button { position: absolute; bottom: 0; width: 48px; height: 48px; min-height: 0; padding: 0; border-radius: 50%; background: #06192dcc; font-size: 1.6rem; }
+.photo-viewfinder .ut { left: -2rem; }
+.photo-viewfinder .in { right: -2rem; }
 label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; background: var(--glas); border: 1px solid #fff7db99 }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }

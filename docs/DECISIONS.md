@@ -3,8 +3,37 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren)
+
+Ägaren: ”ingen flaskhalsregel”. PR-grenar mot `stage` samlas i samlingsgrenar med riktiga merge-commits, så att varje PR räknas som mergad. Krockarna löses en gång, kontrollerna körs en gång och samlingen mergas när CI är grön. Grenskydd och repoinställningar ändras inte. Kompletterar beslutet samma dag att spärren på en öppen PR per målgren tas bort.
+
+## 2026-12-24 – PR:er mot stage mergas när CI är grönt, utan skärmbilder (ägaren)
+
+Ägaren: ”strunta i skärmbilder, nu litar jag på dig. Kör klart spelet utifrån specarna.” Gäller merge till `stage`: en öppen PR mergas när CI är grön, och skärmbilder före och efter behöver varken tas eller väntas in. Tester, tillgänglighet och designchecklistan gäller som förut. En PR med öppen fråga om kostnad, personuppgifter eller när bilder raderas mergas inte. Inget mergas till `dev` eller `main` med stöd av detta. I [#718](https://github.com/zaida-wiss/tomteland/issues/718) täcker förtroendet även den ändrade testförväntningen som följer av felrättningen.
+
+## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
+Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+## 2026-12-24 – Spelbok och Gissa finns bara på mobilen (ägaren, ärende #441)
+”Spelbok och gissa symbolerna ska endast vara i mobilen.” Förstoringsglaset och brevet ovanför QR-koden på TV:n tas bort. Ersätter ”TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster” och TV-delen av ”Fast marginal och alltid samma symboler”.
+
+## 2026-12-24 – Anslutningsskylten halveras och ryms i marginalen (ägaren, ärende #441)
+”QR koden och dess text måste vara bara hälften så stor” och ”den ska rymmas i maarginalen och texten ändrar placering utifrån om spelbrädan är hög eller lååg”. Skylten i hörnet ligger helt på spelbrädet: texten står under koden när brädet är högt och bredvid när det är lågt (under 180 px). Halveringen gäller så långt det går: lobbyns QR-kod blir aldrig under 82 px (2 px per modul) och texten aldrig under 12 px, eller dagens storlek om den är mindre. Det är under designsystemets förslag om cirka 28 px vid 1080p. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-24 – Spelbok, information och gissning uppe till vänster på mobilen (ägaren, ärende #441)
+”Spelbok, information och gissning ska finnas som symboler uppe i vänster hörn på mobilen. Där når man sina sådana grejer när som helst under spelets gång. Så aldrig några onödiga knappar mitt i mobilvyn.” Ersätter ”Gissa uppe till höger” (samma dag). Symbolerna har inga synliga texter och minst 48 px tryckyta. Vad informationssymbolen visar beslutas i [#445](https://github.com/zaida-wiss/tomteland/issues/445). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
+## 2026-12-24 – Röd kant på en marginalsymbol när man behöver titta där (ägaren, ärende #441)
+”Markera med röd boarder när man behöver titta där.” Kanten är tjockare och har en prick, och symbolens namn säger varför, så att färgen aldrig är ensam signal. Just nu gäller det gissningen: när den har öppnat och spelaren inte har tittat, och när slutgissningen väntar. Utökar regeln att rött bara används på knappen för nästa steg. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
+
+## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
+Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
+## 2026-12-24 – Gissatiden: tidskontrollen gäller bara tidsvisningen tills vidare (godkänt av ägaren, ärende #664)
+Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` och undantar inte längre miniskylten. Det är smalare än tidigare. Den bredare kontrollen ligger i ärende #681 (underärende till #664).
+
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+## 2026-12-24 – Inget slumpat ansikte när spelaren har en egen bild (godkänt av ägaren, ärende #709)
+Har spelaren en egen bild visas aldrig det slumpade ansiktet på tomten, i någon vy. Preciserar beslutet samma dag om att bilden syns i hela spelet. När bilden raderas är oförändrat ([#700](https://github.com/zaida-wiss/tomteland/issues/700)).
 
 ## 2026-12-24 – Ett färdigt minispel läggs in i spelordningen direkt (godkänt av ägaren, ärende #720)
 Varje minispel läggs in i spelet så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget litet ärende: #723–#730. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
@@ -95,6 +124,8 @@ Nisseauktionen #341 samlar köp av samtal och uppdrag. #217, #219 och #220 behå
 
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
+## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
+Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
@@ -109,7 +140,7 @@ Tryckytor på mobil är minst 48×48 CSS-pixlar, enligt målet i [designsystemet
 Varje misstänkt nisse kan fällas ut med en knapp, som ett dragspel, och visa det som framkommit om nissen hittills. Det som framkommit för alla visas för alla. Det som bara framkommit för en spelare visas bara för den spelaren. Man får fälla ut även nissar som inte längre är misstänkta. Utfällningen visas inte på TV:n.
 
 ## 2026-12-24 – Ljudklippen med nissrösten godkänns (godkänt av ägaren, ärende #168)
-Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR.
+Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR. Gjort: ägaren har lyssnat och godkänt dem 2026-12-24 ("klippen låter bra") och bett om merge.
 
 ## 2026-12-24 – Ljudknapp på varje rad i listan, och ett tryck väljer och stänger (godkänt av ägaren, ärende #684)
 Varje rad i listan över misstänkta, platser, föremål och motiv har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Ett tryck på en rad väljer den och stänger listan. Det finns en pil tillbaka utan att byta.
@@ -132,6 +163,7 @@ Spelarens egen bild tas bort när vinnaren är utsedd (beslut 2026-12-23). När 
 Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder. Det hindrar att databasen fylls av spel som aldrig avslutas. Spelarens regler ändras inte.
 
 ## 2026-12-24 – TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster (ägaren)
+Ersatt samma dag: symbolerna finns bara på mobilen.
 Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
 ## 2026-12-24 – Marginalen: #289 och #441 kvar, #445 eget ärende som väntar (ägaren, grillärende #619)
@@ -818,6 +850,14 @@ Den gamla sexlistan från 2026-07 i server/src/story-blocks.ts och web/src/Bildv
 
 ## 2026-12-24 – #341 till backlog; #362 kvar i blockers (godkänt av ägaren, ärende #614)
 Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. Hacker-fördelen (#362) ligger kvar i blockers tills ett beslut finns.
+
+## 2026-12-24 – Texten man ska läsa först är gul (ägaren, ärende #747)
+Den text man ska fokusera på först är gul, till exempel ”Placera din nisse”. Högst en sådan text per vy, och den är också fet så att färgen inte är ensam signal. I Would you rather är texterna i rutorna centrerade med luft ned och in i rutan. Under valet på mobilen är frågan därför ljus. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
+## 2026-12-24 – QR-koden i TV:ns miniatyrskylt halveras, utan ram (godkänt av ägaren, ärende #441)
+QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
+Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
 
 ## Historik
 
