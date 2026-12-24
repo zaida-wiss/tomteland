@@ -25,6 +25,9 @@ Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så 
 
 Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Alla tio står i tabellen ovan. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
 
+## Valens ordning
+Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma funktion som i Would you rather (ägaren 2026-12-23). Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #592.
+
 ## TV och mobil
 TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
 
@@ -35,10 +38,10 @@ Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera 
 Detaljerade tävlingsregler, styrning, belopp, lika resultat och sensorfallback.
 
 ## 2026-12-18 – Kort utslagsomspel
-Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Exakt tidsgräns fastställs senare. Minispelet slumpas bland de befintliga (beslut 2026-12-20).
+Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsminispelet, aldrig ett helt ordinarie spel eller ett helt minispel i full längd. Endast kvarvarande förstaplacerade deltar. Minimera väntetiden för övriga spelare. Utslag efter ett minispel spelas i samma minispel, högst 60 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #511. Utslaget i [finalen](../GAME_ENGINE_SPEC.md#utslagsminispel) slumpas bland de befintliga minispelen (beslut 2026-12-20).
 
 
-Vid fortsatt oavgjort slumpas ett nytt minispel. Inget särskilt utslagsspel byggs.
+Vid fortsatt oavgjort görs ett nytt utslag. Inget särskilt utslagsspel byggs.
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
 
