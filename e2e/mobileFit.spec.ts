@@ -1,7 +1,18 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { skipJoinSteps, typeNisseName } from './intro.js'
 import { skipIntro } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
+
+// Svep med musen, som pekarhändelser: dx < 0 drar åt vänster.
+async function swipe(phone: Page, target: Locator, dx: number) {
+  const box = (await target.boundingBox())!
+  const y = box.y + box.height / 2
+  const x = box.x + box.width / 2
+  await phone.mouse.move(x, y)
+  await phone.mouse.down()
+  await phone.mouse.move(x + dx, y, { steps: 8 })
+  await phone.mouse.up()
+}
 
 for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }]) {
   test('Anslutning och nisse ryms på mobilen ' + viewport.width, async ({ browser, page: tv }) => {
@@ -122,6 +133,17 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       await phone.evaluate(() => {
         window.speechSynthesis.speak = utterance => { document.body.dataset.spoken = utterance.text }
       })
+      // Svep (#566): ett svep byter bild men väljer inget. Det går tillbaka med ett svep åt andra hållet.
+      await phone.getByRole('button', { name: 'Plats', exact: true }).click()
+      const swipeChoice = phone.getByRole('group', { name: 'Välj plats' })
+      const firstPlace = await swipeChoice.locator('output').innerText()
+      const spar = swipeChoice.locator('.bildval-spar')
+      await swipe(phone, spar, -150)
+      await expect(swipeChoice.locator('output')).not.toHaveText(firstPlace)
+      await swipe(phone, spar, 150)
+      await expect(swipeChoice.locator('output')).toHaveText(firstPlace)
+      await swipeChoice.getByRole('button', { name: 'Tillbaka' }).click()
+      await expect(phone.getByRole('button', { name: 'Plats', exact: true })).toBeVisible()
       const places = new Set<string>()
       for (let i = 0; i < 10; i++) {
         await phone.getByRole('button', { name: /^Plats(:|$)/ }).click()
