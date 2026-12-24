@@ -27,6 +27,7 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 
 **Uppdragen i en egen panel (beslut 2026-12-23, #462).** Den som tar uppdrag hittar dem i en likadan utdragbar panel som [fördelarnas](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462). Där samlas uppdragen som ska utföras innan man lämnar platsen. Uppdragen är hemliga och syns bara på den egna mobilen. De två handtagen sitter på olika ställen i marginalen längst ner på mobilen. Uppdragens handtag har en liten ikon för uppdrag bredvid pilen.
 
+- Ett uppdrag får startas även under paus och medan ett minispel pågår (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #496.
 - Ett köpt uppdrag ligger i panelen som bara en uppdragssymbol, tills man trycker igång det. Det kan ligga kvar till en senare plats.
 - När man trycker på symbolen aktiveras uppdraget och man läser ett meddelande om vad man ska göra ([uppdragen](UPPDRAG_LISTA.md)). En ljudikon läser upp texten. Tolkning: bara när man trycker på den, eftersom uppdraget är hemligt.
 - Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars försvinner det ur panelen. Man får inga 100 och inte tillbaka de 50 man betalade (bekräftat av ägaren).
@@ -59,11 +60,13 @@ Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma t
 
 Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
 
+Ett samtal som köps under tre minuter efter minispelet eller i detektivläget startar direkt vid köpet. Varje spelare får göra högst ett köp, samtal eller uppdrag, per plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #217 och #220.
+
 ### Nisseauktionen (beslut 2026-12-22)
 
 Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla fördelar.
 
-- [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Man behöver inte använda dem direkt, utan aktiverar dem på en plats när man vill.
+- [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Uppdrag behöver inte användas direkt, utan aktiveras på en plats när man vill. Ett köpt samtal ringer direkt (se [köpta samtal](#köpta-samtal-beslut-2026-12-22)).
 - Alla fördelar kan sparas och aktiveras när man vill, på valfri plats, men [inte medan ett minispel pågår](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462). En köpt fördel kan sparas hela spelet men används bara en gång. Sedan får man köpa en ny (beslut 2026-12-23, #462).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
@@ -82,7 +85,7 @@ Gå igenom reglerna innan första samtalet. Förslag på berättarreplik
 
 ## Fast mobilvy i hela spelet
 
-Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela den aktuella vyn ska rymmas på skärmen. Spelaren ska kunna se all nödvändig information och nå alla val och kontroller utan att skrolla i sidled eller höjdled. Det gäller även inne i paneler. När innehållet blir omfattande delas det upp i flikar. I spelboken växlar spelaren exempelvis mellan Anteckningar, Misstänkta och Relationer. Bevara inmatning vid flikbyte.
+Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela den aktuella vyn ska rymmas på skärmen. Spelaren ska kunna se all nödvändig information och nå alla val och kontroller utan att skrolla i sidled eller höjdled. Det gäller även inne i paneler. Undantaget är långa listor och rutnät (gissningen, misstankarna, spelboken), som får skrollas neråt (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #174. När innehållet blir omfattande delas det upp i flikar. I spelboken växlar spelaren exempelvis mellan Anteckningar, Misstänkta och Relationer. Bevara inmatning vid flikbyte.
 
 I Would you rather ska frågan, fem svar, den svarta startplatsen, båda nissarna och Klar synas på samma yta. Båda nissarna dras till samma fem svar. Att dra en nisse får aldrig flytta sidan. Använd inga separata flikar för placeringarna.
 
