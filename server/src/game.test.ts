@@ -57,7 +57,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   expect(await lobby).toMatchObject({ phase: 'lobby' })
   const phones = tokens.map(token => connect(token))
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
 
   const lobbyStart = rejected(phones[0])
   phones[0].emit('start')
@@ -73,7 +73,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
     me: { done: false, started: false, left: false } })
   const late = connect()
   const full = rejected(late)
-  late.emit('join', id)
+  late.emit('join', id).emit('level', 'adult')
   await full
 
   // En frånkopplad nisse som inte har lämnat spelet stoppar aldrig övergången,
@@ -95,7 +95,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   await new Promise(resolve => tvAgain.once('room', resolve).emit('create'))
   const returning = connect(tokens[2])
   const resumedView = view(returning)
-  returning.emit('join', id)
+  returning.emit('join', id).emit('level', 'adult')
   expect(await resumedView).toMatchObject({ phase: 'intro', done: 0, present: 1, me: { done: false } })
   const round = view(tvAgain, game => game.phase === 'round-2')
   const wyr = view(tvAgain, game => !!game.wyr)
@@ -114,7 +114,7 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   await first
   const playing = view(tvAgain, game => !game.paused)
   const other = connect(tokens[0])
-  other.emit('join', id)
+  other.emit('join', id).emit('level', 'adult')
   await view(other)
   other.emit('resume')
   expect(await playing).toMatchObject({ phase: 'round-2', starters: 0 })
@@ -125,7 +125,7 @@ it('en spelare som lämnar räknas inte längre och kan inte agera', async () =>
   const tv = connect()
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = [connect(), connect(), connect()]
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = view(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro
@@ -150,7 +150,7 @@ async function charade(tokens: string[], now = Date.now) {
   const tv = connect()
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = tokens.map(token => connect(token))
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = view(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro
@@ -195,7 +195,7 @@ it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdra
   expect(await paused).toMatchObject({ paused: true })
   const actor = connect(tokens[0])
   const returned = view(actor)
-  actor.emit('join', id)
+  actor.emit('join', id).emit('level', 'adult')
   expect((await returned).minigame).not.toHaveProperty('prompt')
   const resumed = view(actor, g => !g.paused)
   actor.emit('resume')
@@ -212,7 +212,7 @@ it('fortsätter en julcharad under appbyte och låter spelaren komma tillbaka di
   expect(await changed).toMatchObject({ paused: false })
   const guest = connect(tokens[1])
   const returned = view(guest)
-  guest.emit('join', id)
+  guest.emit('join', id).emit('level', 'adult')
   expect((await returned).minigame).toMatchObject({ spectator: false, finished: false })
 })
 
@@ -229,7 +229,7 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   const tv = connect()
   const id = await new Promise<string>(resolve => tv.once('room', resolve).emit('create'))
   const phones = [connect(), connect()]
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = view(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro
@@ -258,7 +258,7 @@ async function hostedGame() {
   const tv = connect(randomUUID())
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = [connect(), connect(), connect()]
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = view(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro
@@ -302,7 +302,7 @@ it('TV:n kan avsluta hela spelet så att telefonerna får besked och ingen kan g
 
   const late = connect()
   const refused = rejected(late)
-  late.emit('join', id)
+  late.emit('join', id).emit('level', 'adult')
   await refused
 })
 

@@ -91,11 +91,10 @@ Flera sessioner kan arbeta samtidigt. Därför:
 
 - Flytta `stage` vidare till `dev` först när ägaren ber om det.
 - Kör alltid lint, typkontroll, bygge, enhetstester och de berörda webbläsartesterna lokalt innan PR. Då fastnar inget i CI i onödan.
-- Fastnar en PR (CI rött, väntar på merge eller kö) tar sessionen nästa PR i turordning på grenen och fortsätter så länge det går. PR-kön per målgren står i [beslut](docs/DECISIONS.md).
+- Fastnar en PR (CI rött eller väntar på en annan PR) fortsätter sessionen med nästa så länge det går.
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Innan PR mot `stage` dras senaste `origin/stage` in i grenen (`git fetch origin` och `git merge origin/stage`, eller uppdatera PR:en). Kontrollerna körs mot det som faktiskt ska mergas.
-- Bara en öppen PR per målgren åt gången (`stage`, `dev` eller `main`). Olika målgrenar får ha varsin öppen PR samtidigt. Övriga PR:er för samma målgren väntar i kö och körs en i taget: nästa startar först när föregående är mergad eller stängd, och då dras målgrenen in på nytt. Beslut 2026-12-23, se [beslut](docs/DECISIONS.md).
-- Det ska alltid finnas något färdigt som väntar på PR: en gren med klar, testad ändring, redo att öppnas när föregående PR mergats.
+- Flera PR:er får vara öppna samtidigt mot samma målgren. Bara de som beror på varandra går i ordning: skriv `Blockeras av #N` i den som ska vänta. Krockar två PR:er löser den som mergas sist krocken i sin egen gren. Krockar `docs/DECISIONS.md` behålls båda besluten. Beslut 2026-12-24, se [beslut](docs/DECISIONS.md).
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
 
 ### Radera grenen efter merge

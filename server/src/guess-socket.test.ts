@@ -49,7 +49,7 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID(), randomUUID()]
   const [id] = await once(connect(owner).emit('create'), 'room')
-  for (const token of tokens) await once(connect(token).emit('join', id), 'roster')
+  for (const token of tokens) await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   await server.io.close()
   const store = localStore(join(directory, 'sessions.sqlite'))
   const session = await store.find({ _id: String(id) }, new Date())
@@ -69,7 +69,7 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
   const tv = connect(owner)
   const phones = tokens.map(token => connect(token))
   await once(tv.emit('create'), 'room')
-  for (const phone of phones) await once(phone.emit('join', id), 'roster')
+  for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
   return { tv, phones, game, players }
 }
 

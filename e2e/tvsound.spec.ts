@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // Fejkad AudioContext som räknar startade pip, eftersom ljud inte kan höras i testet.
 const fake = () => {
@@ -25,7 +26,7 @@ async function startCharade(browser: import('@playwright/test').Browser, tv: imp
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
@@ -54,7 +55,7 @@ test('TV:n är tyst när ljudet är avstängt', async ({ browser, page: tv }) =>
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
