@@ -72,6 +72,18 @@ export interface GameView {
     solved: number
     /** Senaste rätta svaret, som TV:n visar kort. */
     answer?: string
+    /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
+    match?: {
+      teams: number[][]
+      /** Laget och spelaren som har turen. */
+      team: number, drawer: number
+      /** Rätta ord per lag. */
+      scores: number[]
+      /** Mottagarens eget lag. */
+      mine?: number
+      /** Vinnande lag och tomtepengar till var och en i dem. */
+      result?: { winners: number[], share: number }
+    }
     /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean
     spent?: number

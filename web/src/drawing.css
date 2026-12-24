@@ -121,3 +121,36 @@
   border-radius: 999px;
   min-height: 2px;
 }
+
+/* Lagen (#505): form och nummer skiljer dem åt, och det lag som har turen får en ram. */
+.drawing-team {
+  margin: 0;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.drawing-teams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.3rem;
+}
+
+.drawing-teams li {
+  max-width: 28rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+
+.drawing-teams li[data-current] {
+  border-color: currentColor;
+}
+
+.drawing-teams span {
+  display: block;
+}

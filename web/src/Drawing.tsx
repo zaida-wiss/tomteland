@@ -56,12 +56,46 @@ function Board({ strokes, live, interactive, onPointerDown, onPointerMove, onPoi
   )
 }
 
+type Match = NonNullable<Drawing['match']>
+// Varje lag har en egen form och ett nummer, så att färg aldrig behövs för att skilja dem åt.
+const teamName = (team: number) => `${['▲', '●', '■'][team]} Lag ${team + 1}`
+
+// Lagen med sina spelare, före start och i resultatet.
+function Teams({ match, names = [], scores }: { match: Match, names?: string[], scores?: boolean }) {
+  return (
+    <ul className="drawing-teams">
+      {match.teams.map((seats, team) => (
+        <li key={team} data-current={!scores && team === match.team || undefined}>
+          <strong>{teamName(team)}</strong>{scores && <> · {match.scores[team]} ord</>}
+          <span>{seats.map(seat => names[seat - 1]).join(', ')}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 // TV:n: en stor teckning i mitten. Rätt svar visas kort, och ordet som inte hanns med när tiden är slut.
-export function DrawingTv({ drawing }: { drawing: Drawing }) {
+export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string[] }) {
+  const { match } = drawing
+  if (match?.result) return (
+    <section className="drawing drawing-tv" data-stage="result" aria-label="Rita-gissa">
+      <p className="drawing-answer" role="status">
+        <strong>{match.result.winners.map(teamName).join(' och ')} vinner</strong> · {match.result.share} tomtepengar var
+      </p>
+      <Teams match={match} names={names} scores />
+    </section>
+  )
+  // Före varje tur visas lagen och vem som står på tur.
+  if (match && drawing.stage === 'waiting') return (
+    <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
+      <p className="drawing-answer" role="status">{names?.[match.drawer - 1]} ritar för {teamName(match.team)}</p>
+      <Teams match={match} names={names} />
+    </section>
+  )
   const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
-      <p className="drawing-status" role="status">{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      <p className="drawing-status" role="status">{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
@@ -84,7 +118,17 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
   // Ett streck hör till ordet det påbörjades på. Byts ordet under tiden hamnar det inte på den nya teckningen.
   const startedOn = useRef(drawing.nr)
   const [live, setLive] = useState<Point[] | null>(null)
-  if (!drawing.drawer) return <p role="status">Titta på TV:n.</p>
+  const { match } = drawing
+  if (match?.result) {
+    const won = match.mine !== undefined && match.result.winners.includes(match.mine)
+    return (
+      <p className="drawing-team" role="status">
+        {won ? `Ditt lag vann! Du får ${match.result.share} tomtepengar.` : `${match.result.winners.map(teamName).join(' och ')} vann.`}
+      </p>
+    )
+  }
+  const team = match?.mine !== undefined && <p className="drawing-team">Du är med i {teamName(match.mine)}</p>
+  if (!drawing.drawer) return <div className="drawing">{team}<p role="status">Titta på TV:n.</p></div>
   const limit = strokeLimit(drawing.strokes, drawing.spent)
   const drawingNow = drawing.stage === 'drawing' && !paused
 
@@ -120,6 +164,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
   return (
     <section className="drawing drawing-mobile" data-stage={drawing.stage} aria-label="Rita-gissa">
       {drawing.stage === 'waiting' && <>
+        {team}
         <p role="status">Du ritar. Tryck när du är redo.</p>
         <button className="drawing-main" onClick={ready}>Jag är redo</button>
       </>}

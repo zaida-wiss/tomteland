@@ -70,3 +70,33 @@ it('ritaren har Rätt och Hoppa över medan klockan går, och överhoppet försv
     expect(mobile({ stage })).not.toContain('Hoppa över')
   }
 })
+
+// #505: lag, turordning och vinnare. Färg är aldrig ensam signal: varje lag har en egen form och ett nummer.
+const names = ['Ada', 'Bo', 'Cia', 'Dan']
+const match = { teams: [[1, 3], [2, 4]], team: 1, drawer: 2, scores: [1, 0] }
+const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match, ...extra }} />)
+const mobileHtml = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match: { ...match, mine: 0 }, ...extra }} ready={none} send={none} right={none} skip={none} />)
+
+it('TV:n visar lagen före start och vem som ritar härnäst', () => {
+  const html = tvHtml({})
+  for (const text of ['▲ Lag 1', 'Ada, Cia', '● Lag 2', 'Bo, Dan', 'Bo ritar för ● Lag 2']) expect(html).toContain(text)
+})
+
+it('TV:n visar resultatet och hur många tomtepengar var och en får', () => {
+  const html = tvHtml({ stage: 'finished', match: { ...match, scores: [3, 1], result: { winners: [0], share: 100 } } })
+  expect(html).toContain('▲ Lag 1 vinner')
+  expect(html).toContain('100 tomtepengar var')
+  expect(html).toContain('3 ord')
+  expect(html).not.toContain('ritar för')
+})
+
+it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () => {
+  expect(mobileHtml({})).toContain('Du är med i ▲ Lag 1')
+  expect(mobileHtml({ drawer: true })).toContain('Du är med i ▲ Lag 1')
+  const won = mobileHtml({ stage: 'finished', match: { ...match, mine: 0, result: { winners: [0], share: 100 } } })
+  expect(won).toContain('Ditt lag vann')
+  expect(won).toContain('100 tomtepengar')
+  const lost = mobileHtml({ stage: 'finished', match: { ...match, mine: 1, result: { winners: [0], share: 100 } } })
+  expect(lost).toContain('▲ Lag 1 vann')
+  expect(lost).not.toContain('Ditt lag vann')
+})
