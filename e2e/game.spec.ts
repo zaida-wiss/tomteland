@@ -13,7 +13,9 @@ test('två mobiler spelar från introduktion till minispel 2, pausar och startar
 
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Introduktion')
-  await expect(tv.getByRole('link', { name: 'Gå med' })).toBeHidden()
+  // Efter start ligger skylten i miniatyr uppe till vänster, med länken kvar (beslut 2026-12-23, #464).
+  await expect(tv.locator('.invite')).toHaveCount(0)
+  await expect(tv.locator('.invite-mini').getByRole('link', { name: 'Gå med' })).toBeVisible()
 
   await expect(phones[0].getByRole('button', { name: 'Klar' })).toHaveCount(0)
   await skipIntro(tv)

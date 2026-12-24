@@ -57,21 +57,23 @@ async function expectTextAboveElf(phone: Page, piece: Locator) {
   await phone.setViewportSize({ width: 320, height: 568 })
   const covered = await piece.evaluate(button => {
     const elf = button.getBoundingClientRect()
-    // Rutan där nissen står. Svaren ligger i slumpad ordning.
-    const cell = [...button.closest('.wyr-board')!.querySelectorAll('[data-option]')].find(option => {
-      const r = option.getBoundingClientRect()
-      const x = elf.left + elf.width / 2, y = elf.top + elf.height / 2
-      return x > r.left && x < r.right && y > r.top && y < r.bottom
-    })!
+    const x = elf.left + elf.width / 2, y = elf.top + elf.height / 2
+    // Rutan där nissen står, inte första rutan i DOM: alternativen slumpas på telefonen (#413).
+    const cell = [...button.closest('.wyr-board')!.querySelectorAll<HTMLElement>('[data-option]')]
+      .find(option => { const r = option.getBoundingClientRect(); return r.left <= x && x <= r.right && r.top <= y && y <= r.bottom })!
     const text = cell.lastElementChild as HTMLElement
     const own = text.getAttribute('style')
+    const cellOwn = cell.getAttribute('style')
+    // Rutan är förankring för texten, så att den täcker just den rutan. Annars täcker den hela spelytan och mätningen beror på scroll.
+    cell.style.position = 'relative'
     text.style.position = 'absolute'
     text.style.gridRow = '1 / -1'
     text.style.inset = '0'
     const box = text.getBoundingClientRect()
-    const hit = document.elementFromPoint(elf.left + elf.width / 2, elf.top + elf.height / 2)
+    const hit = document.elementFromPoint(x, y)
     const result = { overlap: elf.bottom - box.top, onTop: !!hit && text.contains(hit) }
     text.setAttribute('style', own ?? '')
+    cell.setAttribute('style', cellOwn ?? '')
     return result
   })
   expect(covered.overlap).toBeGreaterThan(3)
@@ -202,9 +204,9 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     // Efter avslöjandet visar panelen vem som är klar för nästa fråga.
     await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(0)
     await expect(tv.getByTestId('wyr-hits').locator('li')).toHaveCount(2)
-    await expect(tv.locator('.wyr-standing-elf').getByText(/\+100/)).toHaveCount(2)
+    await expect(tv.locator('.wyr-standing-elf').getByText(/\+60/)).toHaveCount(2)
     await expect(tv.locator('.wyr-key')).toBeInViewport({ ratio: 1 })
-    await expect(panel.getByRole('img', { name: (100 * question) + ' tomtepengar', exact: true })).toHaveCount(2)
+    await expect(panel.getByRole('img', { name: (60 * question) + ' tomtepengar', exact: true })).toHaveCount(2)
     // Nissarna tonar in; kontrasten mäts när animationen är klar.
     if (question === 1) await tv.waitForTimeout(600)
     if (question === 1) for (const screen of [tv, phones[1]]) expect(await violations(screen)).toEqual([])

@@ -18,8 +18,8 @@ function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: P
 
 const outcomes = [
   { symbol: '🔍', text: 'Bara min gissning var rätt', amount: 50 },
-  { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 50 },
-  { symbol: '🔍🎯', text: 'Jag gissade rätt och någon gissade rätt om mig', amount: 100 }
+  { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 10 },
+  { symbol: '🔍🎯', text: 'Jag gissade rätt och någon gissade rätt om mig', amount: 60 }
 ]
 
 function ResultName({ seat, name, hits = [] }: { seat: number, name: string, hits: Wyr['hits'] }) {
