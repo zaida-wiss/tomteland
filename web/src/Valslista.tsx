@@ -60,16 +60,23 @@ type Props = {
   close: (value?: string) => void
 }
 
-// Beslut 2026-12-24 (#684): samma lista för misstänkt, plats, föremål och motiv. Den scrollas neråt, utan svep.
-export function Valslista({ label, rader, valt, close }: Props) {
-  // Allt som står i spelet ska gå att lyssna på (se beslut i DECISIONS.md). Knappen visas bara där ljud kan spelas.
-  const canSpeak = typeof window !== 'undefined' && !!window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined'
-  const listen = (text: string) => {
+// Allt som står i spelet ska gå att lyssna på (se beslut i DECISIONS.md). Knappen visas bara där ljud kan spelas.
+// Delas av gissningens lista och misstankarnas lista.
+export function LyssnaKnapp({ namn }: { namn: string }) {
+  if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return null
+  const listen = () => {
     window.speechSynthesis.cancel()
-    const message = new SpeechSynthesisUtterance(text)
+    const message = new SpeechSynthesisUtterance(namn)
     message.lang = 'sv-SE'
     window.speechSynthesis.speak(message)
   }
+  return <button type="button" className="valslista-lyssna" aria-label={`Lyssna på ${namn}`} onClick={listen}>
+    <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8H6L12 3V19L6 14H2ZM16 7Q20 11 16 15M20 3Q28 11 20 19" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
+  </button>
+}
+
+// Beslut 2026-12-24 (#684): samma lista för misstänkt, plats, föremål och motiv. Den scrollas neråt, utan svep.
+export function Valslista({ label, rader, valt, close }: Props) {
   // Tillbaka ligger utanför den scrollande listan, så att den syns hela tiden.
   return <div className="valslista-ram" role="group" aria-label={label}>
     <div className="valslista">
@@ -79,10 +86,7 @@ export function Valslista({ label, rader, valt, close }: Props) {
           <span className="valslista-namn">{rad.namn}</span>
           <span aria-hidden="true" className="valslista-markering">{rad.value === valt ? '✓' : ''}</span>
         </button>
-        {canSpeak && <button type="button" className="valslista-lyssna" aria-label={`Lyssna på ${rad.namn}`}
-          onClick={() => listen(rad.namn)}>
-          <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 8H6L12 3V19L6 14H2ZM16 7Q20 11 16 15M20 3Q28 11 20 19" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
-        </button>}
+        <LyssnaKnapp namn={rad.namn} />
       </div>)}
     </div>
     <SymbolButton name="back" label="Tillbaka" onClick={() => close()} />

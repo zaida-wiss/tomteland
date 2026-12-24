@@ -240,7 +240,14 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     expect(await rader.count()).toBeGreaterThan(1)
     await expect(phone.getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(await rader.count())
     // Varje rad har en synlig bild. Listan får skrolla, men sidan ryms (beslut 2026-12-23, #565).
-    for (const bild of await phone.locator('.misstankar-bild').all()) expect((await bild.boundingBox())!.height).toBeGreaterThanOrEqual(24)
+    // Samma design som gissningens lista (#684): ljudknapp på varje rad, och bild och tryckytor minst 48 px.
+    await expect(rader.getByRole('button', { name: /^Lyssna på / })).toHaveCount(await rader.count())
+    for (const knapp of [...await rader.first().getByRole('button').all(), ...await phone.getByRole('tab').all()]) {
+      const ruta = (await knapp.boundingBox())!
+      expect(ruta.height).toBeGreaterThanOrEqual(47.9)
+      expect(ruta.width).toBeGreaterThanOrEqual(47.9)
+    }
+    for (const bild of await phone.locator('.misstankar-bild').all()) expect((await bild.boundingBox())!.height).toBeGreaterThanOrEqual(48)
     const lista = (await phone.locator('.misstankar').boundingBox())!
     expect(lista.y + lista.height).toBeLessThanOrEqual(568)
     expect(await phone.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([320, 568])

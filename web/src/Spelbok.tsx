@@ -7,6 +7,7 @@ import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
 import { caption, Picture } from './Valslista'
+import './gissning.css'
 import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }
