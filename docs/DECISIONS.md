@@ -38,6 +38,12 @@ Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` oc
 
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+## 2026-12-24 – Så sorteras Backlog (godkänt av ägaren, ärende #616)
+Först det spelarna märker, sedan det andra ärenden väntar på, sedan resten.
+
+## 2026-12-24 – Driftrutorna kryssas bara så långt #615 täcker (godkänt av ägaren, ärende #679 punkt 14)
+Driftrutorna i #3, #4 och #5 kryssas bara för det som godkändes i #615. Gjort, och ärendena är stängda.
+
 ## 2026-12-24 – Spelarens bild är kvar tills man trycker Avsluta (godkänt av ägaren, ärende #700)
 Ägaren: ”behåll bilden tills man trycker Avsluta”. Bilden syns även på vinnarvyn och i avslöjandet, och raderas när TV:n trycker Avsluta. Ersätter radering när vinnaren är utsedd (2026-12-23) och när finalen är löst (2026-12-24), bara i den delen. Midnatt och 14 dagar gäller oförändrat. Tolkning: trycker ingen Avsluta raderas ett avslutat spels bilder ur serverns minne senast vid midnatt, eller tidigare när alla kopplar från. Telefonens egen kopia tas bort vid Avsluta, eller när sidan öppnas efter att rummets 14 dagar gått ut. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
 
