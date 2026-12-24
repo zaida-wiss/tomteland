@@ -1,17 +1,18 @@
 // Utvecklingsläget: flytta spelet direkt till ett ställe (#245). Aldrig påslaget i drift.
 import { startReactionGame } from './reaction.js'
+import { startBet } from './bet.js'
 import { startTiming } from './timing.js'
 import { startSorting } from './sorting.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'reaction', 'guess',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'reaction', 'bet', 'guess',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 
 // Spelar sig fram med spelets egna kommandon, så att läget alltid är ett som spelet kan hamna i.
-export function devJump(current: Game, players: string[], place: DevPlace, now: number): Game | undefined {
+export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = []): Game | undefined {
   if (place === 'lobby') return newGame()
-  const context = { now, online: players }
+  const context = { now, online: players, child }
   let game = newGame()
   const run = (command: Command) => { game = play(game, command, context) ?? game }
   const prepare = () => { for (const player of players) run({ type: 'ready', phase: game.phase, player }) }
@@ -43,6 +44,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'timing') return startTiming(game, context)
   if (place === 'sorting') return startSorting(game, context)
   if (place === 'reaction') return startReactionGame(game, context)
+  if (place === 'bet') return startBet(game, context)
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
     if (place === 'charades-result') skip()

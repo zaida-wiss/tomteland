@@ -38,6 +38,7 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.sorting && (!game.sorting.finished || game.wait)) return
   // Tyst medan fotona tas och visas (#529).
   if (game.reaction && (!game.reaction.finished || game.wait)) return
+  if (game.bet && (!game.bet.finished || game.wait)) return
   const round = game.minigame
   if (round && !round.finished) {
     return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'

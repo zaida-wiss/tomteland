@@ -5,6 +5,7 @@ const icons = {
   play: 'M7 4v16l13-8Z',
   pause: 'M8 5v14M16 5v14',
   skip: 'M5 5v14l11-7Zm14 0v14',
+  swap: 'M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4',
   restart: 'M4 4v6h6M4.5 10a8 8 0 1 1 0 5',
   stop: 'M6 6h12v12H6Z',
   // Stoppa en nisses tid (#518). Får inte se ut som ”Avsluta spelet”.

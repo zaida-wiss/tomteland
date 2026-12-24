@@ -15,7 +15,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
 | [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), en fras byggd (#529) |
-| [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), delvis byggt (#534) |
 | [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |

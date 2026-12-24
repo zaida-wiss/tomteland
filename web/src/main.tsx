@@ -5,6 +5,7 @@ import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
+import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -130,15 +131,16 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   }
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
+  const betting = !!game.bet && game.bet.stage !== 'done'
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
-  const playing = timing || reaction || (game.minigame && !game.minigame.finished) || !!game.drawing
+  const playing = timing || reaction || betting || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -182,6 +184,12 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
             : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
                 send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
+          {game.bet && (tv || betting) && (tv
+            ? <SakerPaDetTv bet={game.bet} names={game.names} />
+            : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
+                begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
+                stop={() => { if (socket.connected) socket.emit('stop') }}
+                missed={() => { if (socket.connected) socket.emit('missed') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
