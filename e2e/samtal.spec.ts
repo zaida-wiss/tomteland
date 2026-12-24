@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, skipWait, violations } from './helpers.js'
+import { expectPlayers, skipIntro, skipWait, violations } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { finishJoinSteps } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -24,7 +24,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     })
     await phone.goto(url!)
     await finishJoinSteps(phone)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [phone, other] = phones

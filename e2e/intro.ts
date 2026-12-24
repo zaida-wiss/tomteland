@@ -24,7 +24,8 @@ export async function joinGame(phone: Page, url: string, name?: string) {
 // Det anonyma tipset (#212) ringer vid en slumpad tid efter minispelet och täcker mobilen. Spelaren svarar, lyssnar och
 // lägger på innan testet fortsätter. samtal.spec.ts provar själva samtalet och går med utan den här hjälpen.
 async function answerCalls(phone: Page) {
-  const call = phone.locator('.anonymous-call')
+  // Det köpta samtalet (#217) delar utseende men är inte det anonyma tipset.
+  const call = phone.locator('.anonymous-call:not(.call-sheet)')
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
     await call.getByRole('button', { name: 'Svara' }).click()

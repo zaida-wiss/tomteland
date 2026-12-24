@@ -96,9 +96,12 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const players = await fyll(tv, Array.from({ length: 30 }, (_, i) => i % 2 ? 'Mjölkmustaschmannen' : undefined))
     await jump(tv, 'charades-play')
-    const list = (await tv.getByRole('list', { name: 'Lagen' }).boundingBox())!
-    const caption = (await tv.locator('.narration-caption').boundingBox())!
-    expect(list.y + list.height).toBeLessThanOrEqual(Math.min(caption.y, height))
+    // Innehållet flyttas först en bildruta efter att spelarlistans höjd har mätts, så en lastad maskin får vänta in det.
+    await expect.poll(async () => {
+      const list = (await tv.getByRole('list', { name: 'Lagen' }).boundingBox())!
+      const caption = (await tv.locator('.narration-caption').boundingBox())!
+      return list.y + list.height - Math.min(caption.y, height)
+    }).toBeLessThanOrEqual(0)
     for (const socket of players) socket.disconnect()
   })
 }
