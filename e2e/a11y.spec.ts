@@ -103,7 +103,7 @@ test('TV och mobil följer tillgänglighetsreglerna i tidig gissning (runda 7)',
   expect(await violations(tv), 'TV tidig gissning').toEqual([])
   const phone = phones[0]
   await phone.getByRole('button', { name: 'Gissa vem som gjorde det' }).click()
-  await expect(phone.getByLabel('Skyldig', { exact: true })).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Misstänkt', exact: true })).toBeVisible()
   expect(await violations(phone), 'mobil tidig gissning').toEqual([])
   for (const p of phones) await p.close()
 })
