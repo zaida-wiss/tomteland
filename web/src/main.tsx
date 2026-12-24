@@ -7,6 +7,7 @@ import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
+import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
@@ -198,6 +199,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
+          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -369,7 +371,7 @@ function App() {
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={profiles} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
-        host={action => { if (socket.connected) socket.emit('host', action) }}
+        host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={game?.phase} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
@@ -430,6 +432,7 @@ function App() {
             <div className="panel">
               {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
+                choose={level => { if (socket.connected) socket.emit('level', level) }}
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}

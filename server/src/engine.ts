@@ -3,16 +3,19 @@ import { presentation, cast } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, award, protest, vote, timeout, startCharade, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
+import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
-import type { Advantage, GameView, Phase } from '@tomteland/shared'
+import type { Advantage, FinalStep, GameView, Phase } from '@tomteland/shared'
 
 export type { Phase, RoundContext }
 
 export type Game = {
   mystery?: Mystery
+  /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
+  order?: Minigame[]
   phase: Phase
   players: string[]
   left: string[]
@@ -46,7 +49,7 @@ export type Game = {
   /** Satt när inlämningen är avslutad och bedömd: de som hade rätt lösning (vinnaren utses i #126). */
   solved?: string[]
   /** Finalens klocka (#367): öppen diskussion först, sedan betänketid. `frozen` är tiden som återstår under paus. */
-  finalClock?: { stage: 'discussion' | 'thinking', deadline: number, frozen?: number }
+  finalClock?: { stage: FinalStep, deadline: number, frozen?: number }
   /** Klippet som berättaren har pratat klart (#583). Glöms när berättaren byter klipp eller tystnar. */
   told?: string
 }
@@ -77,7 +80,7 @@ export type Command =
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -128,8 +131,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     if (ready.length < active.length && active.length >= 2 && overrides.length * 2 <= active.length) {
       return { ...updated, ready, overrides }
     }
-    const minigame = startCharade(updated, { ...context, online: ready })
-    return { ...updated, ready: undefined, overrides: undefined, minigame }
+    return startMinigame({ ...updated, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
   return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
 }
@@ -214,7 +216,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...game, phase: 'intro', players, mystery }
+    return { ...game, phase: 'intro', players, mystery, order: drawOrder() }
   }
   if (command.type === 'sync') return game.wyr ? game : undefined
   if (command.type === 'timeout') {
@@ -359,6 +361,8 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
   if (command.action === 'skip') {
+    // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
+    if (command.step !== game.finalClock?.stage) return
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
     if (finalOpen(game)) return game.finalClock?.stage === 'discussion' ? startThinking(game, context?.now ?? 0) : judge(game, true)
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
@@ -486,6 +490,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
+    guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },

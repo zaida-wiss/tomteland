@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties, type PointerEvent } from 'react'
 import { SymbolButton } from './Icon'
 
 const scenes: Record<string, string> = {
@@ -29,16 +29,36 @@ const marks: Record<string, [string, string]> = {
   misstag: ['#674735', 'M50 12L90 82H10ZM50 39V57M50 68v1']
 }
 
+// Svep så långt i pixlar att det räknas som ett byte. Kortare svep går tillbaka.
+const SWIPE_PX = 50
+
+export function swipeStep(dx: number): -1 | 0 | 1 {
+  return dx <= -SWIPE_PX ? 1 : dx >= SWIPE_PX ? -1 : 0
+}
+
+function markOf(value: string) {
+  const key = value === 'bus' ? 'Ville bara busa' : value === 'avund' ? 'Var avundsjuk' : value
+  return marks[key]
+}
+
 export function Picture({ value }: { value: string }) {
   const name = caption(value)
-  if (scenes[value]) return <img alt={name} src={'/bakgrunder/' + scenes[value] + '.webp'} />
-  const key = value === 'bus' ? 'Ville bara busa' : value === 'avund' ? 'Var avundsjuk' : value
-  const mark = marks[key]
+  if (scenes[value]) return <img alt={name} src={'/bakgrunder/' + scenes[value] + '.webp'} draggable={false} />
+  const mark = markOf(value)
   if (!mark) return null
   return <svg viewBox="0 0 100 100" role="img" aria-label={name}>
     <circle cx="50" cy="50" r="49" fill={mark[0]} />
     <path d={mark[1]} stroke="#fff7db" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
+}
+
+// Kanten av grannbilden i svepet. Bakgrund, så att kanten inte räknas som ett eget element utanför.
+function kantbild(value: string): CSSProperties | undefined {
+  if (scenes[value]) return { backgroundImage: `url(/bakgrunder/${scenes[value]}.webp)` }
+  const mark = markOf(value)
+  if (!mark) return undefined
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="${mark[0]}"/><path d="${mark[1]}" fill="none" stroke="#fff7db" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  return { backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` }
 }
 
 type Props = {
@@ -50,10 +70,36 @@ type Props = {
 
 export function Bildval({ label, options, selected, close }: Props) {
   const [index, setIndex] = useState(Math.max(0, options.indexOf(selected ?? '')))
+  // Riktningen för senaste bytet (-1 eller 1) styr glidningen. 0 betyder ingen glidning.
+  const [riktning, setRiktning] = useState<-1 | 0 | 1>(0)
+  const [drag, setDrag] = useState<{ start: number; dx: number }>()
   const value = options[index]
   const text = caption(value)
+  const count = options.length
+  const prev = options[(index + count - 1) % count]
+  const next = options[(index + 1) % count]
   const speech = window.speechSynthesis
   useEffect(() => () => speech?.cancel(), [speech, value])
+  function go(step: -1 | 1) {
+    if (count < 2) return
+    setRiktning(step)
+    setIndex((index + step + count) % count)
+  }
+  function down(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setDrag({ start: event.clientX, dx: 0 })
+  }
+  function slide(event: PointerEvent<HTMLDivElement>) {
+    if (drag) setDrag({ start: drag.start, dx: event.clientX - drag.start })
+  }
+  function release() {
+    if (!drag) return
+    const step = swipeStep(drag.dx)
+    setDrag(undefined)
+    if (step) go(step)
+    else setRiktning(0)
+  }
   function listen() {
     speech.cancel()
     const message = new SpeechSynthesisUtterance(text)
@@ -62,9 +108,17 @@ export function Bildval({ label, options, selected, close }: Props) {
   }
   return <div className="gissning-val bildval" role="group" aria-label={'Välj ' + label.toLowerCase()}>
     <div className="bildval-rad">
-      <button aria-label="Föregående" onClick={() => setIndex((index + options.length - 1) % options.length)}>‹</button>
-      <Picture value={value} />
-      <button aria-label="Nästa" onClick={() => setIndex((index + 1) % options.length)}>›</button>
+      <button aria-label="Föregående" onClick={() => go(-1)}>‹</button>
+      <div className="bildval-spar" onPointerDown={down} onPointerMove={slide} onPointerUp={release} onPointerCancel={() => setDrag(undefined)}>
+        {/* Kanten av föregående och nästa bild sticker fram. Allt ryms inom svepytan när man inte drar. */}
+        <div key={index} className={'bildval-band' + (drag ? ' drar' : riktning ? ' glid' : '')}
+          style={{ '--dir': riktning, transform: drag ? `translateX(${drag.dx}px)` : undefined } as CSSProperties}>
+          <div className="bildval-kant vanster" aria-hidden="true" style={count > 1 ? kantbild(prev) : undefined} />
+          <div className="bildval-bild"><Picture value={value} /></div>
+          <div className="bildval-kant hoger" aria-hidden="true" style={count > 1 ? kantbild(next) : undefined} />
+        </div>
+      </div>
+      <button aria-label="Nästa" onClick={() => go(1)}>›</button>
     </div>
     <output>{text}</output>
     <span>{index + 1} / {options.length} {selected === value && '✓'}</span>

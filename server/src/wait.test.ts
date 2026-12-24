@@ -121,7 +121,7 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   const tv = connect(owner)
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = tokens.map(connect)
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = next(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro
@@ -136,7 +136,7 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   phones[0].close()
   const phone = connect(tokens[0])
   const again = next(phone, game => !!game.wait)
-  phone.emit('join', id)
+  phone.emit('join', id).emit('level', 'adult')
   expect((await again).wait).toEqual({ after: false, remaining: 120000 })
 
   const open = next(tv, game => !!game.preparation)
@@ -172,7 +172,7 @@ it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async (
   const tv = connect(owner)
   const [id] = await new Promise<string[]>(resolve => tv.once('room', (...a) => resolve(a)).emit('create'))
   const phones = [connect(randomUUID()), connect(randomUUID())]
-  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id))
+  for (const phone of phones) await new Promise(resolve => phone.once('private', resolve).emit('join', id).emit('level', 'adult'))
   const intro = next(tv, game => game.phase === 'intro')
   tv.emit('start')
   await intro

@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { io, type Socket } from 'socket.io-client'
 import { randomUUID } from 'node:crypto'
-import { API_PORT } from './ports.js'
+import { BACKEND } from './ports.js'
 
 type Spelare = Socket<ServerEvents, ClientEvents>
 
@@ -11,13 +11,14 @@ export async function fyll(tv: Page, namn: (string | undefined)[]) {
   const room = (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!.match(/\/join\/([^/?]+)/)![1]
   const spelare: Spelare[] = []
   for (const name of namn) {
-    const socket: Spelare = io(`http://127.0.0.1:${API_PORT}`, { auth: { token: randomUUID() }, reconnection: false })
+    const socket: Spelare = io(BACKEND, { auth: { token: randomUUID() }, reconnection: false })
     await new Promise<void>((resolve, reject) => {
       socket.once('connect_error', reject)
       socket.once('roster', () => resolve())
       socket.once('rejected', () => reject(new Error('nekad')))
       socket.emit('join', room)
     })
+    socket.emit('level', 'adult')
     if (name) socket.emit('playerName', name)
     spelare.push(socket)
   }
