@@ -200,7 +200,7 @@ video.awake {
 [data-playing=true] header p { display: none }
 main[data-playing=true] > header, .tv[data-playing=true] [data-testid=phase] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 /* En panel utan något synligt innehåll ritas inte. */
-.tv[data-playing=true] section:not(:has(.game > :not([data-testid=phase]), .hint)) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+.tv[data-playing=true] section:not(:has(.game > :not([data-testid=phase], .minispelvy), .minispelvy > *, .hint)) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 [data-playing=true] .elf-portrait { max-width: 5rem }
 [data-playing=true] .roster { padding: .8rem }
 [data-playing=true] .game { margin-top: .75rem; gap: .55rem }
