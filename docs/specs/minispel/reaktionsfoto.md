@@ -27,6 +27,7 @@ Inga om reglerna.
 - Valet skickas av sig självt två sekunder innan tiden går ut, så att det hinner fram.
 - Frasen går inte att pausa. TV:n kan hoppa över den, börja om eller avsluta, och då raderas fotona direkt.
 - Spelet startas bara med utvecklingsknappen. Det läggs i spelordningen (#476) när hela minispelet är klart.
+- Röstningen slutar när alla anslutna har röstat, eller efter 40 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #530.
 
 ## Grillhistorik
 Inga.
