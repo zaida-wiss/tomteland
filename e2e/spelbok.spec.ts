@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 import { joinGame } from './intro.js'
+import { expectMobileFit } from './mobileFit.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
 test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till servern', async ({ browser, page: tv }) => {
@@ -160,5 +161,48 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
   await phones[0].mouse.up()
   await expect(forstRad.getByRole('button', { name: 'Misstankegrad 1', pressed: true })).toHaveCount(1)
   await expect(rader.last()).toHaveAttribute('aria-label', forst)
+  for (const phone of phones) await phone.close()
+})
+
+// #316: under paus kan varje spelare öppna spelboken och ändra sina misstankar, också mitt i ett minispel.
+test('misstankar går att ändra under paus och finns kvar när spelet fortsätter', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  // Charaden pågår: då är spelboken stängd tills någon pausar.
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(phones[0].locator('.charade')).toBeVisible()
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  await tv.getByRole('button', { name: 'Pausa' }).click()
+
+  for (const phone of phones) {
+    await expect(phone.getByText('Pausat', { exact: true })).toBeVisible()
+    await expect(phone.getByRole('button', { name: /Spelbok/ })).toBeVisible()
+    await expectMobileFit(phone)
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('tab', { name: /Misstankar/ }).click()
+    await phone.getByRole('group').first().getByRole('button', { name: 'Misstankegrad 5' }).click()
+    await expect(phone.getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
+    await expectMobileFit(phone)
+    // Boken stängs, och Starta går att nå igen.
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('button', { name: 'Starta', exact: true }).click()
+  }
+  await expect(phones[0].getByText('Pausat', { exact: true })).toHaveCount(0)
+
+  // Nästa paus: samma grad finns kvar.
+  await tv.getByRole('button', { name: 'Pausa' }).click()
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(phones[0].getByRole('group').first().getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
   for (const phone of phones) await phone.close()
 })

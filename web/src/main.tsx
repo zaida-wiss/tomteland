@@ -185,9 +185,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
         </>
       )}
+      {/* Under paus går spelboken alltid att öppna, också mitt i ett minispel (#316). */}
+      {me && (game.paused || (!playing && !game.wyr)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
