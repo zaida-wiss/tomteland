@@ -349,7 +349,9 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.minigame)?.finished)
+  // Före start och i förberedelsen ligger förra platsens avslutade minispel kvar. Det räknas inte.
+  const notStarted = !!game.ready || (!!game.wait && !game.wait.after)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !notStarted && !!(game.timing ?? game.minigame)?.finished)
 }
 
 function finalOpen(game: Game) {

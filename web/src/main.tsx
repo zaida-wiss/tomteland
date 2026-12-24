@@ -8,6 +8,7 @@ import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
+import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -160,6 +161,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && <Wait wait={game.wait} />}
+          {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
