@@ -21,11 +21,16 @@ const marks: Record<string, [string, string]> = {
   stallet: ['#573825', 'M34 41L18 26L16 11M20 28L32 16M66 41L82 26L84 11M80 28L68 16M31 45Q50 30 69 45Q70 83 50 85Q30 83 31 45ZM33 45L13 39Q14 53 31 56M67 45L87 39Q86 53 69 56M41 54v2M59 54v2M42 70Q50 63 58 70Q50 82 42 70Z'],
   julpostkontoret: ['#8b1e20', 'M12 25H88V76H12ZM12 25L50 56L88 25M12 76L39 48M88 76L61 48'],
   'Hade bråttom': ['#85421c', 'M50 19a33 33 0 1 0 .1 0M50 33V52L67 60M39 10H61M50 10V19'],
-  'Ville bara busa': ['#673479', 'M14 32Q50 48 86 32Q85 75 50 84Q15 75 14 32ZM28 49L40 54M60 54L72 49M36 64Q50 79 64 64'],
+  'Bus som gick fel': ['#673479', 'M14 32Q50 48 86 32Q85 75 50 84Q15 75 14 32ZM28 49L40 54M60 54L72 49M34 70Q42 60 50 68T66 66'],
   'Ville få en kompis': ['#8b1e42', 'M50 83L17 48C-1 20 35 6 50 31C65 6 101 20 83 48Z'],
+  'Ville ha samma sak': ['#1f5c5e', 'M15 43H45V73H15ZM30 43V73M30 43Q13 37 19 26Q29 24 30 43Q31 24 41 26Q47 37 30 43M55 43H85V73H55ZM70 43V73M70 43Q53 37 59 26Q69 24 70 43Q71 24 81 26Q87 37 70 43'],
   'Var avundsjuk': ['#236048', 'M10 50Q50 -2 90 50Q50 102 10 50ZM50 35a15 15 0 1 0 .1 0M50 48v4'],
   'Ville hjälpa till': ['#245782', 'M38 13H62V38H87V62H62V87H38V62H13V38H38Z'],
   'Var nyfiken': ['#453783', 'M41 15a26 26 0 1 0 .1 0M60 60L84 84M28 39Q30 30 39 28'],
+  'Ville överraska': ['#87296f', 'M27 54H73V84H27ZM27 54L12 43M73 54L88 43M50 12L54 23L66 24L57 31L60 43L50 36L40 43L43 31L34 24L46 23Z'],
+  'Blev rädd': ['#3d4a5c', 'M50 18a32 32 0 1 0 .1 0M38 38a6 7 0 1 0 .1 0M62 38a6 7 0 1 0 .1 0M50 60a7 8 0 1 0 .1 0M10 38Q5 50 10 62M90 38Q95 50 90 62'],
+  'Blev arg': ['#9c2a12', 'M50 27a29 29 0 1 0 .1 0M33 44L44 51M67 44L56 51M40 57v1M60 57v1M37 74Q50 62 63 74M31 22L26 15M69 22L74 15M42 17L40 10M58 17L60 10'],
+  'Förstod fel': ['#4a5a1c', 'M16 27H55V52H37L27 62V52H16ZM35 33a6 6 0 1 0 .1 0M64 43H85V70H75V81L64 70H44V63M66 51L73 62H59Z'],
   misstag: ['#674735', 'M50 12L90 82H10ZM50 39V57M50 68v1']
 }
 
@@ -37,7 +42,7 @@ export function swipeStep(dx: number): -1 | 0 | 1 {
 }
 
 function markOf(value: string) {
-  const key = value === 'bus' ? 'Ville bara busa' : value === 'avund' ? 'Var avundsjuk' : value
+  const key = value === 'bus' || value === 'Ville bara busa' ? 'Bus som gick fel' : value === 'avund' ? 'Var avundsjuk' : value
   return marks[key]
 }
 

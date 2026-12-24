@@ -172,6 +172,22 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       await why.getByRole('button', { name: 'Lyssna' }).click()
       await expect(phone.locator('body')).toHaveAttribute('data-spoken', await why.locator('output').innerText())
       await why.getByRole('button', { name: 'Tillbaka' }).click()
+      // Alla tio motiv (#222): egen bild, samma ord i uppläsningen, och valet ryms på knappen.
+      const motives = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        await motive.click()
+        await why.getByRole('button', { name: 'Nästa' }).click()
+        const name = await why.locator('output').innerText()
+        motives.add(name)
+        await expect(why.getByRole('img', { name, exact: true })).toBeVisible()
+        await why.getByRole('button', { name: 'Lyssna' }).click()
+        await expect(phone.locator('body')).toHaveAttribute('data-spoken', name)
+        await expectMobileFit(phone)
+        await why.getByRole('button', { name: 'Välj', exact: true }).click()
+        await expect(phone.getByRole('button', { name: `Motiv: ${name}`, exact: true })).toContainText(name)
+        await expectMobileFit(phone)
+      }
+      expect(motives.size).toBe(10)
       await expect(motive).toHaveText(original, { useInnerText: true })
       await expectMobileFit(phone)
       await guess.click()

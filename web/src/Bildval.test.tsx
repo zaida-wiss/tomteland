@@ -11,8 +11,8 @@ it('byter bild först när svepet är tillräckligt långt, annars går det till
 })
 
 it('skiljer barnmotiv med olika former även utan färg', () => {
-  const values = ['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-    'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken']
+  const values = ['Hade bråttom', 'Bus som gick fel', 'Ville få en kompis', 'Ville ha samma sak',
+    'Ville hjälpa till', 'Var nyfiken', 'Ville överraska', 'Blev rädd', 'Blev arg', 'Förstod fel']
   const pictures = values.map(value => {
     const svg = renderToStaticMarkup(<Picture value={value} />)
     expect(svg).toContain('aria-label="' + caption(value) + '"')
@@ -22,5 +22,13 @@ it('skiljer barnmotiv med olika former även utan färg', () => {
     const details = pictures.map(svg => svg.match(pattern)?.[1])
     expect(details.every(Boolean)).toBe(true)
     expect(new Set(details).size).toBe(values.length)
+  }
+})
+
+it('visar bild även för motiven i äldre sparade spel', () => {
+  for (const value of ['Ville bara busa', 'Var avundsjuk', 'bus', 'avund', 'misstag']) {
+    const svg = renderToStaticMarkup(<Picture value={value} />)
+    expect(svg).toContain('aria-label="' + caption(value) + '"')
+    expect(svg).toContain('<path ')
   }
 })

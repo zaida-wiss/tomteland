@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 import { sampleCatalogue } from './story-blocks.js'
+import { createMystery } from './mystery.js'
 
 const players = ['a', 'b', 'c']
 
@@ -155,6 +156,26 @@ it('visar tio platser med exakt ett rätt svar och bevarar alternativen', () => 
   expect(view(JSON.parse(JSON.stringify(game)), 'a').guess!.options).toEqual(options)
 })
 
+// De tio godkända motiven (docs/specs/GISSNING_FINAL_SPEC.md, #222).
+const motiven = ['Hade bråttom', 'Bus som gick fel', 'Ville få en kompis', 'Ville ha samma sak',
+  'Ville hjälpa till', 'Var nyfiken', 'Ville överraska', 'Blev rädd', 'Blev arg', 'Förstod fel']
+
+it('visar tio motiv med exakt ett rätt svar, lika för alla lösningar', () => {
+  const rätta = new Set<string>()
+  for (const [i] of motiven.entries()) {
+    const result = createMystery(sampleCatalogue, {
+      tone: 'family', profiles: [{ player: 'a' }, { player: 'b' }]
+    }, size => size === motiven.length ? i : 0)
+    if (!result.ok) throw new Error(result.rule)
+    const game = reach('round-7')
+    const { motive } = view({ ...game, mystery: result.mystery }, 'a').guess!.options
+    expect(motive).toEqual(motiven)
+    expect(motive.filter(m => m === result.mystery.solution.motive)).toHaveLength(1)
+    rätta.add(result.mystery.solution.motive)
+  }
+  expect([...rätta]).toEqual(motiven)
+})
+
 it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => {
   const game = reach('round-7')
   const saved = structuredClone(game)
@@ -162,16 +183,14 @@ it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => 
   saved.mystery!.plan[3].motives = motives
   expect(view(saved, 'a').guess!.options.motive).toEqual(motives)
   for (const pack of sampleCatalogue.packs.filter(p => p.tone === 'family')) {
-    expect(pack.motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-      'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+    expect(pack.motives).toEqual(motiven)
   }
 })
 
 it('startar utan valt tonläge med barnvänlig ton och barnmotiv', () => {
   const game = play(newGame(), { type: 'start', players: ['a', 'b'] })!
   expect(game.mystery!.tone).toBe('family')
-  expect(game.mystery!.plan[3].motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-    'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+  expect(game.mystery!.plan[3].motives).toEqual(motiven)
 })
 
 // #576: `choices` i vyn är alternativen till misstankarna, från att spelet börjar. Aldrig vilket som är rätt.
