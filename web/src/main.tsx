@@ -165,7 +165,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.wait && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
-            : !game.auction.resolved && <AuktionMobil key={game.phase} auction={game.auction}
+            : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }} />)}
           {game.timing && (tv
