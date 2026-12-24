@@ -57,7 +57,7 @@ Det går inte att pausa under ett pågående minispel; där finns bara Lämna (b
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
 
 ## Resultat och poäng (beslut 2026-12-24)
-Efter varje runda och efter varje minispel visar TV och mobil resultatet och poängen (tomtepengar) tydligt, innan man går vidare till nästa plats. Samma vy används på båda. Efter ett minispel står den kvar tills spelet går vidare till nästa plats, med varje spelares tomtepengar från minispelet och totalt. Den döljs medan auktionens bud pågår.
+Efter varje runda och efter varje minispel visar TV och mobil resultatet och poängen (tomtepengar) tydligt, innan man går vidare till nästa plats. Samma vy används på båda. Efter ett minispel står den kvar tills spelet går vidare till nästa plats, med varje spelares tomtepengar från minispelet och totalt. Den döljs medan auktionens bud pågår. TV:n rymmer inte minispelets utfall och poängen samtidigt, så den visar utfallet först och byter en gång till poängen efter 20 sekunder, i Would you rather efter 8 (tolkning). Mobilen visar båda.
 
 Vyn säger också vem som har använt vilken fördel och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
 

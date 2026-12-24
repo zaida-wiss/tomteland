@@ -52,6 +52,12 @@ export interface Mission {
 }
 
 export interface GameView {
+  /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
+  result?: {
+    rows: { seat: number, earned: number, total: number }[]
+    /** Vem som har använt vilken fördel på platsen (#495). Aldrig mot vem eller vad den gav för hemlighet. */
+    advantages?: { seat: number, kind: Advantage['kind'] }[]
+  }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */

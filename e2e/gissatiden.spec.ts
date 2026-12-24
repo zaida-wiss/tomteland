@@ -107,6 +107,10 @@ for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as cons
       const box = (await row.boundingBox())!
       expect(box.y + box.height).toBeLessThanOrEqual(height * 0.95)
     }
+    // Därefter tar resultat och poäng över, med alla spelare och utan att något kapas (#760).
+    const resultat = tv.getByRole('region', { name: 'Resultat och poäng' })
+    await expect(resultat.getByRole('listitem')).toHaveCount(antal, { timeout: 25000 })
+    await expectNothingCut(tv, 'TV resultat och poäng')
     expect(await violations(tv)).toEqual([])
     for (const socket of spelare) socket.disconnect()
   })

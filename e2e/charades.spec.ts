@@ -3,6 +3,7 @@ import { skipIntro } from './helpers.js'
 import { joinGame } from './intro.js'
 
 test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+  test.setTimeout(90000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -37,6 +38,8 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   await expect(tv.getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible({ timeout: 15000 })
+    // Poäng och använda fördelar (#760). Mobilen visar dem direkt, TV:n efter en stund.
+    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +1 · totalt 1', { timeout: 25000 })
   }
   for (const phone of phones) await phone.close()
 })
