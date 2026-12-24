@@ -124,7 +124,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - **Placera** genom att dra och släppa, till exempel nissar i svarsrutor, strykning i detektivboken, bud.
 - **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
 - Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
-- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm). Misstankeskalan kan till exempel stegas med tryck.
+- **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm-beslut-2026-12-22-ägaren). Misstankeskalan kan till exempel stegas med tryck.
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)
