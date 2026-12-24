@@ -9,6 +9,7 @@ import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { betActive, betCloses } from './bet.js'
 import { AUCTION_ITEMS, type Kind } from './auction.js'
+import { callView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
@@ -33,6 +34,8 @@ type Room = {
   vault: Vault
   // Spelarnas egna bilder (#683). Bara i minnet: aldrig i databasen eller i loggar.
   photos: Map<string, { data: string, version: number }>
+  /** Samtalet som senast skickades till varje mobil (#212). */
+  calls: Map<string, string | undefined>
 }
 
 // 240 pixlar bred jpeg från fotoredigeraren ryms med god marginal.
@@ -80,7 +83,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map(), photos: new Map(), vault: newVault() }
+    return { session, players: new Map(), photos: new Map(), vault: newVault(), calls: new Map() }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
@@ -126,7 +129,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
     tv?.emit('game', view(game, undefined, timestamp, names, playing))
-    for (const [member, client] of receivers) client.emit('game', view(game, member, timestamp, names, playing))
+    for (const [member, client] of receivers) {
+      const own = view(game, member, timestamp, names, playing)
+      room.calls.set(member, own.call?.id)
+      client.emit('game', own)
+    }
   }
 
   // Räknas från senaste aktiviteten, aldrig från skapandet.
@@ -186,6 +193,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const tick = setInterval(() => {
     for (const [id, current] of rooms) {
       const game = current.session.game
+      // Bara mobilen som ska ringa får en uppdatering. De andra märker inget.
+      if (game?.tips) for (const [member, client] of current.players) {
+        if (callView(game, member, now())?.id !== current.calls.get(member)) publish(current, client)
+      }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
       const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity)
@@ -369,7 +380,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'hangup'
             || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
           return reject()
         }
@@ -430,6 +441,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'mission', player: memberKey, id } : undefined))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
+    socket.on('hangup', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
+      ? { type: 'hangup', player: memberKey, id } : undefined))
     // Rita-gissa (#503): regler och gränser ligger i engine och drawing.ts. Här bara formen på det som kommer in.
     // En telefon kan inte starta en tur. Det gör spelet, och än så länge bara utvecklingsvyns hopp.
     socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))

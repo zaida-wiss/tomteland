@@ -178,6 +178,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       ) : (
         <>
           {game.preparation && !game.drawing && <Preparation game={game} choose={action => {
+            enableBell()
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && !game.drawing && <Wait wait={game.wait} />}
@@ -530,6 +531,9 @@ function App() {
           </>
         )}
       </section>
+      {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
+      {!tv && playing && game.call && <AnonymousCall key={game.call.id} message={game.call.message} clip={game.call.clip}
+        onHangup={() => { if (game.call && socket.connected) socket.emit('hangup', game.call.id) }} />}
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)

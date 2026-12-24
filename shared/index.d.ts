@@ -67,6 +67,8 @@ export interface GameView {
   advantages?: Advantage[]
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
+  /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
+  call?: { id: string, message: string, clip: string }
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
@@ -308,6 +310,8 @@ export interface ClientEvents {
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
   /** `target` är platsen för den valda spelaren, när fördelen kräver det. */
   use: (advantage: string, target?: number) => void
+  /** Lägg på efter det anonyma tipset. `id` är samtalets. */
+  hangup: (id: string) => void
   done: () => void
   next: () => void
   pause: () => void

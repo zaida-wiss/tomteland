@@ -18,6 +18,17 @@ it('den röda luren är märkt som inaktiv och gör ingenting', () => {
   expect(html).toMatch(/<button[^>]*aria-label="Lägg på"[^>]*disabled=""/)
 })
 
+// #212: ett barn som inte läser kan lyssna, och samtalet avslutas först med ett eget tryck.
+it('meddelandet kan läsas upp och samtalet avslutas med röda luren', () => {
+  const props = { message: 'Hej', clip: 'anonymt-tips-prov-1', onAnswer: () => {}, onReady: () => {}, onHangup: () => {} }
+  const waiting = renderToStaticMarkup(<CallView {...props} state={{ phase: 'waiting', elapsed: 3000, cued: true }} />)
+  expect(waiting).not.toContain('Läs upp')
+  expect(waiting).not.toContain('Lägg på')
+  const message = renderToStaticMarkup(<CallView {...props} state={{ phase: 'message', elapsed: 3000, cued: true }} />)
+  expect(message).toContain('aria-label="Läs upp"')
+  expect(message).toMatch(/<button(?![^>]*disabled)[^>]*aria-label="Lägg på"/)
+})
+
 it('visar meddelandet som text först när spelaren har tryckt på Jag är redo', () => {
   const waiting = { phase: 'waiting' as const, elapsed: 3000, cued: true }
   const beforeReady = renderToStaticMarkup(<CallView state={waiting} message="Hej" onAnswer={() => {}} onReady={() => {}} />)

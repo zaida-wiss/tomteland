@@ -24,6 +24,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     prepare()
     skip()
     skip()
+    // Platsens anonyma tips besvaras, så att de inte ringer på platsen man hoppar till.
+    for (const player of players) run({ type: 'hangup', player, id: game.phase })
     for (const player of players) run({ type: 'done', player })
     run({ type: 'next', player: players[0] })
   }
