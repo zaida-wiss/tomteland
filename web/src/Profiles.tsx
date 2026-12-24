@@ -9,6 +9,8 @@ import { PhotoEditor } from './PhotoEditor'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
+// Skärmläsaren säger när nissen är ett barn (#590).
+const childLabel = (elf: ElfProfile) => elf.level === 'child' ? ', barn' : ''
 
 function Coins({ amount }: { amount: number }) {
   return (
@@ -57,8 +59,8 @@ function Profile({ elf, remove, view, reroll, stand, queue, rename, introduce }:
   )
   return (
     <div className={'elf' + (queue?.away ? ' in-portal' : '')} style={queue && { order: queue.position, '--front': frontScale(queue.position, queue.count) } as React.CSSProperties}>
-      <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
-        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} />
+      <div role="img" aria-label={name + ' med ' + portrait + childLabel(elf)} className={'elf-portrait ' + view}>
+        <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} child={elf.level === 'child'} />
       </div>
       {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
       <div className="elf-info">
@@ -86,7 +88,9 @@ function Portal({ elf, turn }: { elf?: ElfProfile, turn: number }) {
       <h3>Välkommen till Tomteland</h3>
       {elf && (
         <>
-          <div className="portal-nisse" key={turn}><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="stand" /></div>
+          <div className="portal-nisse" key={turn} {...childLabel(elf) && { role: 'img', 'aria-label': elf.name + childLabel(elf) }}>
+            <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="stand" child={elf.level === 'child'} />
+          </div>
           <figcaption>
             {elf.playerName && <b><span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />{elf.playerName}</b>}
             <span className="nisse-name">{elf.name}</span>
