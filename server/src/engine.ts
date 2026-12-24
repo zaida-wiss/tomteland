@@ -455,6 +455,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     ...guessResults(game) && { guessResults: guessResults(game) },
+    guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && !game.winner && { final: finalView(game, player, now) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player] },
