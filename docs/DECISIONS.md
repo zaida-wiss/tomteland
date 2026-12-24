@@ -146,7 +146,7 @@ Tryckytor på mobil är minst 48×48 CSS-pixlar, enligt målet i [designsystemet
 Varje misstänkt nisse kan fällas ut med en knapp, som ett dragspel, och visa det som framkommit om nissen hittills. Det som framkommit för alla visas för alla. Det som bara framkommit för en spelare visas bara för den spelaren. Man får fälla ut även nissar som inte längre är misstänkta. Utfällningen visas inte på TV:n.
 
 ## 2026-12-24 – Ljudklippen med nissrösten godkänns (godkänt av ägaren, ärende #168)
-Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR.
+Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR. Gjort: ägaren har lyssnat och godkänt dem 2026-12-24 ("klippen låter bra") och bett om merge.
 
 ## 2026-12-24 – Ljudknapp på varje rad i listan, och ett tryck väljer och stänger (godkänt av ägaren, ärende #684)
 Varje rad i listan över misstänkta, platser, föremål och motiv har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Ett tryck på en rad väljer den och stänger listan. Det finns en pil tillbaka utan att byta.
