@@ -7,6 +7,7 @@ import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
+import { betActive, betCloses } from './bet.js'
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
 
@@ -67,6 +68,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
+  const children = (room: Room, members: string[]) => members.filter(member => room.session.profiles?.[member]?.level === 'child')
 
   // Varje anslutning får bara det som är nytt, så att bilderna inte skickas om vid varje tryck.
   const sentPhotos = new WeakMap<Client, Map<number, number>>()
@@ -129,7 +131,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
     const playing = online(room)
-    const child = playing.filter(member => session.profiles?.[member]?.level === 'child')
+    const child = children(room, playing)
     const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
@@ -156,7 +158,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.bet ? betCloses(game.bet) : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -337,7 +339,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed'
             || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
           return reject()
         }
@@ -361,7 +363,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone'].includes(action)) return
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'swap'].includes(action)) return
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking') && { step: target } }
       return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))
@@ -394,7 +396,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'begin', 'missed'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
@@ -402,7 +404,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
-      const game = devJump(room.session.game ?? newGame(), online(room), place, now())
+      const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)))
       if (game) await commit(room, game, true)
     }))
 
@@ -431,8 +433,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (tvLeft && game?.wait && !game.paused) {
-          // Utan TV ska ingen förlora tid för samtal och uppdrag, inte ens när fliken legat i bakgrunden (#338).
+        if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
+          // Utan TV ska ingen förlora tid för samtal, uppdrag och utmaningar, inte ens när fliken legat i bakgrunden (#338).
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
         } else if (!tvLeft && game?.ready?.includes(memberKey)) {
           const session = current.session
@@ -443,6 +445,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           await db.save(updated)
           current.session = updated
           publish(current)
+        } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
+          // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
+          await applyCommand(current, { type: 'host', action: 'pause' }, false)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)

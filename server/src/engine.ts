@@ -4,6 +4,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
+import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } from './bet.js'
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -26,6 +27,8 @@ export type Game = {
   minigame?: Charade
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
+  /** Säker på det? (#534). */
+  bet?: Bet
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -72,9 +75,9 @@ export type Command =
   | { type: 'seal', player: string, guesses: Answer[] }
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
-  | { type: 'stop', player: string }
+  | { type: 'stop' | 'begin' | 'missed', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'swap', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -102,7 +105,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncTiming(judge(applied))
+  const updated = syncBet(syncTiming(judge(applied)), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -134,6 +137,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
 function syncWait(previous: Game, game: Game, context: RoundContext): Game {
   const ended = (previous.minigame && !previous.minigame.finished && game.minigame?.finished)
     || (timingActive(previous) && game.timing?.finished)
+    || (betActive(previous) && game.bet?.finished)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
   if (game.paused && wait.frozen === undefined) {
@@ -193,6 +197,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!context) return
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
+    if (betActive(game)) return timeoutBet(game, context)
     if (!game.wait) return timeout(game, context)
     return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
@@ -232,8 +237,12 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!wyr) return
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
-  if (command.type === 'stop') return context && stopTiming(game, player, context)
-  if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
+  if (command.type === 'stop' || command.type === 'begin' || command.type === 'missed') {
+    if (!context) return
+    if (betActive(game)) return betTap(game, player, command.type, context)
+    return command.type === 'stop' ? stopTiming(game, player, context) : undefined
+  }
+  if (game.paused || game.wyr || timingActive(game) || betActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
   if (command.type === 'ready') {
@@ -294,7 +303,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, bet: undefined }
   if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -326,6 +335,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     const player = Number.isInteger(seat) ? game.players[seat! - 1] : undefined
     return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
   }
+  if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
@@ -334,6 +344,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     if (game.wait) return endWait(game)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
+    if (betActive(game)) return { ...game, bet: { ...game.bet!, finished: true } }
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -349,7 +360,7 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.minigame)?.finished)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.bet ?? game.timing ?? game.minigame)?.finished)
 }
 
 function finalOpen(game: Game) {
@@ -449,8 +460,9 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.bet && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
+    ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },

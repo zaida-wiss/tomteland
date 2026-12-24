@@ -59,6 +59,19 @@ export interface GameView {
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
   }
+  /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
+  bet?: {
+    stage: 'ready' | 'running' | 'result' | 'done'
+    actor?: number
+    /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
+    challenge?: { text: string, seconds: number | null, hold: boolean }
+    /** Millisekunder kvar. Saknas för sånger. */
+    remaining?: number
+    cleared?: boolean
+    reward?: number
+    /** Bara på mobilen: om det är den egna turen. */
+    mine?: boolean
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
@@ -165,16 +178,20 @@ export interface ClientEvents {
   wyrnext: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
+  /** Säker på det?: den som är på tur startar klockan. */
+  begin: () => void
+  /** Säker på det?: Jag missade, när man gör något hela tiden. */
+  missed: () => void
   done: () => void
   next: () => void
   pause: () => void
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', target?: number | FinalStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'swap', target?: number | FinalStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'bet' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }
