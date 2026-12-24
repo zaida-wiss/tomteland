@@ -1,5 +1,6 @@
 // Säker på det? Muntligt (#534): reglerna för en utmaning. Spelet bestämmer paret, och klockan styrs av servern.
 // Reglerna står i docs/specs/minispel/ska-vi-sla-vad.md. Vuxen- och barnversionen väljs av spelarens profil (#544).
+// Satsningen på Ja eller Nej (#535) är öppen innan klockan startar. Från sju spelare görs utmaningen i lag (#537).
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import { ORAL_PAIRS } from './betChallenges.js'
@@ -8,6 +9,14 @@ import type { Game, RoundContext } from './engine.js'
 export const REWARD = 50
 /** Sånger har ingen klocka. Efter två minuter utan Stopp är utmaningen inte klarad. */
 export const SONG_LIMIT = 120000
+/** Satsningen är öppen i högst 20 sekunder, eller tills alla anslutna som tittar har satsat eller avstått. */
+export const WAGER_TIME = 20000
+/** Insatserna. Ingen annan summa går att satsa. */
+export const STAKES = [5, 10, 20]
+/** Från så många spelare görs utmaningen i lag. */
+export const TEAMS_FROM = 7
+/** Högst så många lag. */
+export const MAX_TEAMS = 6
 
 export type Version = 'adult' | 'child'
 export type Challenge = {
@@ -30,6 +39,9 @@ export type Attempt = {
 }
 
 export type Event = { type: 'stop' | 'timeout' | 'missed', now: number }
+
+/** Ett vad på om utmaningen klaras. Insatsen betalas ut eller förloras först när utmaningen är avgjord. */
+export type Wager = { player: string, pick: 'yes' | 'no', amount: number }
 
 /** Drar ett par som inte har kommit förut. Undefined när alla par har använts. */
 export function drawPair(pairs: Pair[], used: number[], random: () => number): number | undefined {
@@ -55,20 +67,27 @@ const RESULT_TIME = 6000
 const DOUBLE_TAP = 1000
 
 export type Bet = {
-  /** De som inte har gjort sin utmaning än, i turordning. Den första är på tur. */
+  /** De som gör utmaningen, i turordning. Den första är på tur. I lag är det lagets ledare. */
   queue: string[]
   /** De som har valt barn, sparat vid start så att versionen inte beror på vem som är ansluten. */
   children: string[]
   /** Paren som har visats. Inget kommer två gånger. */
   used: number[]
   pair: number
-  stage: 'ready' | 'running' | 'result'
+  /** Satsningen (`betting`) är öppen innan klockan startar. */
+  stage: 'betting' | 'ready' | 'running' | 'result'
   attempt?: Attempt
-  /** Till när resultatet visas. */
+  /** Till när satsningen är öppen, eller resultatet visas. */
   until?: number
   /** Satt under paus. */
   frozenAt?: number
   finished: boolean
+  /** Satsningarna på den här utmaningen. Syns bara för spelaren själv tills den är avgjord. Saknas i spel som startats före detta. */
+  wagers?: Wager[]
+  /** De som har avstått på den här utmaningen. */
+  passed?: string[]
+  /** Lagen (#537), från sju spelare. Saknas när spelarna gör utmaningarna var för sig. */
+  groups?: string[][]
 }
 
 export const betActive = (game: Game) => !!game.bet && !game.bet.finished
@@ -76,38 +95,68 @@ export const betActive = (game: Game) => !!game.bet && !game.bet.finished
 const draw = (used: number[]) => drawPair(ORAL_PAIRS, used, () => randomInt(1_000_000) / 1_000_000)
 
 // Ger den första i kön ett nytt par. Utan någon kvar, eller utan oanvända par, är spelet slut.
-function turn(bet: Bet, queue: string[]): Bet {
-  const rest = { queue, children: bet.children, used: bet.used, pair: bet.pair }
+// Satsningen öppnar när `now` är känd. Annars fylls tiden i när spelet nästa gång får en tid.
+function turn(bet: Bet, queue: string[], now?: number): Bet {
+  const rest = { queue, children: bet.children, used: bet.used, pair: bet.pair, wagers: [], passed: [], groups: bet.groups }
   const pair = queue.length ? draw(bet.used) : undefined
   return pair === undefined ? { ...rest, stage: 'result', finished: true }
-    : { ...rest, pair, used: [...bet.used, pair], stage: 'ready', finished: false }
+    : { ...rest, pair, used: [...bet.used, pair], stage: 'betting', until: now === undefined ? undefined : now + WAGER_TIME, finished: false }
+}
+
+// Shuffles the players and splits them into at most MAX_TEAMS teams whose sizes differ by at most one.
+function teamsOf(players: string[]): string[][] {
+  const shuffled = [...players]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1)
+    ;[shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!]
+  }
+  const count = Math.min(MAX_TEAMS, shuffled.length)
+  const groups: string[][] = Array.from({ length: count }, () => [])
+  shuffled.forEach((player, index) => groups[index % count]!.push(player))
+  return groups
+}
+
+/** Laget som spelaren tillhör i utmaningen. Utan lag är man ensam i sin grupp. */
+const groupOf = (bet: Bet, player: string) => bet.groups?.find(group => group.includes(player)) ?? [player]
+
+const acted = (bet: Bet, player: string) => (bet.passed ?? []).includes(player) || (bet.wagers ?? []).some(wager => wager.player === player)
+
+/** De som får satsa: anslutna, inte med i laget som gör utmaningen, och inte redan satsat eller avstått. */
+function eligible(game: Game, bet: Bet, online: string[]) {
+  const group = groupOf(bet, bet.queue[0]!)
+  return game.players.filter(p => !game.left.includes(p) && !group.includes(p) && online.includes(p) && !acted(bet, p))
 }
 
 export function startBet(game: Game, context: RoundContext): Game | undefined {
   const queue = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || queue.length < 2) return
   const children = queue.filter(p => context.child?.includes(p))
-  const bet = turn({ queue, children, used: [], pair: 0, stage: 'ready', finished: false }, queue)
+  const groups = queue.length >= TEAMS_FROM ? teamsOf(queue) : undefined
+  const order = groups ? groups.map(group => group[0]!) : queue
+  const bet = turn({ queue: order, children, used: [], pair: 0, stage: 'betting', finished: false, wagers: [], passed: [], groups }, order, context.now)
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, bet }
 }
 
 const version = (bet: Bet): Version => bet.children.includes(bet.queue[0]!) ? 'child' : 'adult'
 const limit = (attempt: Attempt) => attempt.seconds === null ? SONG_LIMIT : attempt.seconds * 1000
 
-/** När servern själv ska agera: då tiden tar slut och då resultatet har visats. */
+/** När servern själv ska agera: då satsningen stänger, då tiden tar slut och då resultatet har visats. */
 export function betCloses(bet: Bet): number {
   if (bet.finished) return Infinity
   if (bet.stage === 'running') return bet.attempt!.startedAt + limit(bet.attempt!)
+  if (bet.stage === 'betting') return bet.until ?? Infinity
   return bet.stage === 'result' ? bet.until! : Infinity
 }
 
-// Avgör utmaningen och betalar ut en gång.
+// Avgör utmaningen och betalar ut en gång: vinsten till varje i laget, och satsningarna efter utfallet.
 function decide(game: Game, event: Event): Game | undefined {
   const bet = game.bet!
   const attempt = settle(bet.attempt!, event)
   if (!attempt) return
-  const actor = bet.queue[0]!
-  const coins = attempt.reward ? { ...game.coins, [actor]: (game.coins?.[actor] ?? 0) + attempt.reward } : game.coins
+  const coins = { ...game.coins }
+  const pay = (player: string, amount: number) => { coins[player] = (coins[player] ?? 0) + amount }
+  if (attempt.reward) for (const player of groupOf(bet, bet.queue[0]!)) if (!game.left.includes(player)) pay(player, attempt.reward)
+  for (const wager of bet.wagers ?? []) if (!game.left.includes(wager.player)) pay(wager.player, attempt.cleared === (wager.pick === 'yes') ? wager.amount : -wager.amount)
   return { ...game, coins, bet: { ...bet, stage: 'result', attempt, until: event.now + RESULT_TIME } }
 }
 
@@ -126,14 +175,33 @@ export function betTap(game: Game, player: string, tap: 'begin' | 'stop' | 'miss
   return decide(game, { type: tap, now: context.now })
 }
 
+/** Satsningen på Ja eller Nej: ett vad per spelare, på en insats som spelaren har råd med. Avstå är också ett val. */
+export function placeWager(game: Game, player: string, pick: 'yes' | 'no' | 'abstain', amount: number, context: RoundContext): Game | undefined {
+  const { bet } = game
+  if (!bet || bet.finished || bet.stage !== 'betting' || game.paused || !eligible(game, bet, context.online).includes(player)) return
+  if (pick === 'abstain') return { ...game, bet: { ...bet, passed: [...(bet.passed ?? []), player] } }
+  if ((pick !== 'yes' && pick !== 'no') || !STAKES.includes(amount) || amount > (game.coins?.[player] ?? 0)) return
+  return { ...game, bet: { ...bet, wagers: [...(bet.wagers ?? []), { player, pick, amount }] } }
+}
+
+/** Stänger satsningen när alla som får satsa har gjort det, eller när alla har lämnat. Öppnar den om tiden ännu inte är satt. */
+export function syncWagers(game: Game, context?: RoundContext): Game {
+  const { bet } = game
+  if (!context || !bet || bet.finished || bet.stage !== 'betting' || game.paused) return game
+  if (bet.until === undefined) return { ...game, bet: { ...bet, until: context.now + WAGER_TIME } }
+  if (eligible(game, bet, context.online).length) return game
+  return { ...game, bet: { ...bet, stage: 'ready', until: undefined } }
+}
+
 export function timeoutBet(game: Game, context: RoundContext): Game | undefined {
   const bet = game.bet!
   if (game.paused || betCloses(bet) > context.now) return
   if (bet.stage === 'running') return decide(game, { type: 'timeout', now: context.now })
+  if (bet.stage === 'betting') return { ...game, bet: { ...bet, stage: 'ready', until: undefined } }
   // Den som inte är ansluten väntar till sist, så att ingen blir stående på en tur.
   const rest = bet.queue.slice(1)
   const online = (player: string) => context.online.includes(player)
-  return { ...game, bet: turn(bet, [...rest.filter(online), ...rest.filter(p => !online(p))]) }
+  return { ...game, bet: turn(bet, [...rest.filter(online), ...rest.filter(p => !online(p))], context.now) }
 }
 
 /** Spelledaren byter till ett nytt par innan klockan har startat. */
@@ -144,14 +212,14 @@ export function swapPair(game: Game): Game | undefined {
   return pair === undefined ? undefined : { ...game, bet: { ...bet, pair, used: [...bet.used, pair] } }
 }
 
-/** Tar bort den som har lämnat och fryser tiden under paus. */
+/** Tar bort den som har lämnat och fryser tiden under paus. I lag tar nästa i laget över. */
 export function syncBet(game: Game, context?: RoundContext): Game {
   const { bet } = game
   if (!bet || bet.finished) return game
-  const queue = bet.queue.filter(p => !game.left.includes(p))
+  const queue = bet.queue.flatMap(p => game.left.includes(p) ? groupOf(bet, p).filter(m => m !== p && !game.left.includes(m)).slice(0, 1) : [p])
   if (queue[0] !== bet.queue[0]) return { ...game, bet: turn(bet, queue) }
   // Någon annan i kön kan ha lämnat samtidigt som pausen upphörde, så frysningen hanteras även då.
-  const current = queue.length === bet.queue.length ? game : { ...game, bet: { ...bet, queue } }
+  const current = queue.length === bet.queue.length && queue.every((p, i) => p === bet.queue[i]) ? game : { ...game, bet: { ...bet, queue } }
   if (!context) return current
   if (game.paused) return bet.frozenAt === undefined ? { ...current, bet: { ...current.bet!, frozenAt: context.now } } : current
   if (bet.frozenAt === undefined) return current
@@ -161,19 +229,35 @@ export function syncBet(game: Game, context?: RoundContext): Game {
   return { ...current, bet: { ...current.bet!, ...attempt && { attempt }, ...until !== undefined && { until }, frozenAt: undefined } }
 }
 
-/** Utmaningen syns på TV:n och på den egna mobilen, i en enda version. */
+/** Utmaningen syns på TV:n och på den egna mobilen. Satsningar syns bara för den som satsade, tills de är avgjorda. */
 export function betView(game: Game, bet: Bet, player: string | undefined, now: number): NonNullable<GameView['bet']> {
   if (bet.finished) return { stage: 'done' }
   const actor = bet.queue[0]!
   const mine = player === actor
   const { text, seconds, hold } = ORAL_PAIRS[bet.pair]![version(bet)]
   const attempt = bet.attempt
+  const seat = (p: string) => game.players.indexOf(p) + 1
+  const decided = bet.stage === 'result'
+  const wager = player === undefined ? undefined : (bet.wagers ?? []).find(w => w.player === player)
+  const team = bet.groups?.findIndex(group => group.includes(player ?? actor))
   return {
     stage: bet.stage,
-    actor: game.players.indexOf(actor) + 1,
-    ...(player === undefined || mine) && { challenge: { text, seconds, hold } },
+    actor: seat(actor),
+    ...(player === undefined || mine || bet.stage === 'betting') && { challenge: { text, seconds, hold } },
     ...bet.stage === 'running' && seconds !== null && { remaining: Math.max(0, attempt!.startedAt + seconds * 1000 - (bet.frozenAt ?? now)) },
-    ...bet.stage === 'result' && { cleared: !!attempt!.cleared, reward: attempt!.reward ?? 0 },
-    ...player !== undefined && { mine }
+    ...bet.stage === 'betting' && bet.until !== undefined && { remaining: Math.max(0, bet.until - (bet.frozenAt ?? now)) },
+    ...bet.stage === 'betting' && { acted: [...(bet.wagers ?? []).map(w => w.player), ...(bet.passed ?? [])].map(seat).sort((a, b) => a - b) },
+    ...decided && { cleared: !!attempt!.cleared, reward: attempt!.reward ?? 0 },
+    ...decided && player === undefined && { wagers: (bet.wagers ?? []).map(w => ({ seat: seat(w.player), pick: w.pick, amount: w.amount, won: attempt!.cleared === (w.pick === 'yes') })) },
+    ...player !== undefined && { mine },
+    ...player !== undefined && (bet.stage === 'betting' || decided) && { me: {
+      balance: game.coins?.[player] ?? 0,
+      may: bet.stage === 'betting' && !game.left.includes(player) && !groupOf(bet, actor).includes(player) && !acted(bet, player),
+      ...wager && { stake: { pick: wager.pick, amount: wager.amount } },
+      ...(bet.passed ?? []).includes(player) && { passed: true },
+      ...decided && wager && { won: attempt!.cleared === (wager.pick === 'yes') }
+    } },
+    ...bet.groups && team !== undefined && team >= 0 && { team: team + 1 },
+    ...bet.groups && player === undefined && { teams: bet.groups.map(group => group.map(seat)) }
   }
 }

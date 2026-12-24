@@ -46,3 +46,47 @@ it('resultatet säger med tecken och text om utmaningen klarades', () => {
 it('säger klart när alla har gjort sin utmaning', () => {
   expect(tv({ stage: 'done', actor: undefined, challenge: undefined })).toContain('Klart!')
 })
+
+// Satsningen på Ja eller Nej (#535) och lagen (#537).
+const wagering = (bet: Partial<Bet>) => renderToStaticMarkup(
+  <SakerPaDetMobil bet={{ stage: 'betting', actor: 1, challenge, mine: false, ...bet }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} wager={() => {}} />)
+
+it('den som tittar kan satsa Ja eller Nej med 5, 10 eller 20, eller avstå', () => {
+  const html = wagering({ me: { balance: 50, may: true } })
+  for (const label of ['Ja', 'Nej', '5', '10', '20', 'Satsa', 'Avstå']) expect(html).toContain('>' + label + '</button>')
+  expect(html).toContain('Du har 50 tomtepengar')
+})
+
+it('den som inte får satsa, till exempel i laget som gör utmaningen, ser ingen knapp för det', () => {
+  const html = wagering({ me: { balance: 50, may: false } })
+  expect(html).not.toMatch(/<button/)
+  expect(html).toContain('Titta på TV:n')
+})
+
+it('den som har satsat ser sin insats och väntar, och den på tur väntar på satsningarna', () => {
+  expect(wagering({ me: { balance: 40, may: false, stake: { pick: 'yes', amount: 10 } } })).toMatch(/Du har satsat.*Väntar/s)
+  expect(wagering({ me: { balance: 50, may: false, passed: true } })).toContain('Du avstod')
+  expect(wagering({ mine: true, challenge, me: { balance: 0, may: false } })).toContain('Väntar på satsningarna')
+})
+
+it('mobilen säger vilket lag man är med i', () => {
+  expect(wagering({ team: 3, me: { balance: 0, may: false } })).toContain('Du är i lag 3.')
+  expect(mine({ team: 2 })).toContain('Du är i lag 2.')
+})
+
+it('efter utfallet säger mobilen med text vad man satsade och vad det gav', () => {
+  const won = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: true, reward: 50, me: { balance: 60, may: false, stake: { pick: 'yes', amount: 10 }, won: true } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
+  expect(won).toMatch(/Du satsade 10 på Ja: rätt, \+10 tomtepengar/)
+  const lost = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: false, reward: 0, me: { balance: 40, may: false, stake: { pick: 'no', amount: 10 }, won: false } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
+  expect(lost).toMatch(/Du satsade 10 på Nej: fel, −10 tomtepengar/)
+})
+
+it('TV:n visar satsningarna först när utmaningen är avgjord, och lagen', () => {
+  expect(tv({ stage: 'betting', acted: [2] })).toMatch(/1 har satsat eller avstått/)
+  const decided = tv({ stage: 'result', cleared: true, reward: 50, wagers: [{ seat: 2, pick: 'yes', amount: 10, won: true }, { seat: 1, pick: 'no', amount: 5, won: false }] })
+  expect(decided).toContain('Snöa satsade 10 på Ja: rätt, får tillbaka dubbelt')
+  expect(decided).toContain('Kanel satsade 5 på Nej: fel, förlorat')
+  const teamed = tv({ team: 2, teams: [[1], [2]] })
+  expect(teamed).toMatch(/Lag 2: Snöa/)
+  expect(teamed).toMatch(/Lag 1: Kanel/)
+})
