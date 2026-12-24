@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
+import { skipJoinSteps, takePhoto, typeNisseName } from './intro.js'
 
+// Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
+test.use({ launchOptions: {
+  executablePath: process.env.CHROMIUM_PATH,
+  args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+} })
 
 test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stannar på telefonen', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -25,10 +30,9 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som stan
   await expect(field).not.toHaveText('Pelle')
   await expect(field).toHaveText(/nisse$/i)
 
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  // Mönstrad bild, så att flytt och vridning syns i resultatet.
-  const pattern = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/><circle cx="140" cy="60" r="30" fill="blue"/><rect y="150" width="200" height="20"/></svg>')
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: pattern })
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  // Kamerans bild, så att flytt och vridning syns i resultatet.
+  await takePhoto(phone)
   const image = phone.locator('.photo-stage image[href^="data:"]')
   await expect(image).toHaveCount(1)
   await expect(phone.locator('input[type="range"]')).toHaveCount(0)
@@ -85,8 +89,8 @@ test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, p
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await phone.goto(url!)
   await skipJoinSteps(phone)
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
   const photos = () => phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:photo:')).length)
   await expect.poll(photos).toBe(1)
@@ -116,8 +120,8 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   })
   await phone.goto(url!)
   await skipJoinSteps(phone)
-  await phone.getByRole('button', { name: /Egen bild/ }).click()
-  await phone.getByLabel('Välj bild').setInputFiles({ name: 'ansikte.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100" height="100" fill="red"/></svg>') })
+  await phone.getByRole('button', { name: '📷 Ta foto' }).click()
+  await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
   await typeNisseName(phone, 'Pia')
   await expect.poll(() => !!show).toBe(true)
