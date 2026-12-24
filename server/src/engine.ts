@@ -60,6 +60,8 @@ export type Game = {
   /** Poäng per Big Five-drag efter Would you rather (ordning enligt TRAITS). Bara internt, aldrig i vyn. */
   traits?: Record<string, number[]>
   coins?: Record<string, number>
+  /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
+  calls?: Record<string, { villager: string, phase: Phase, done?: boolean }>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
   /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
@@ -92,6 +94,9 @@ export const ATTEMPTS = 2
 /** Gissningen öppnas när det här minispelet är slut. */
 const GUESS_AFTER = 6
 export const WAIT_TIME = 180000
+export const CALL_PRICE = 50
+// Provtext tills ledtrådarna från mysteriet finns (#11).
+const SAMPLE_CLUE = 'Provledtråd: jag såg fotspår i snön bakom bageriet.'
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone }
@@ -120,6 +125,8 @@ export type Command =
   | { type: 'use', player: string, advantage: string, target?: number }
   | { type: 'bid', player: string, kind: Kind, amount: number }
   | { type: 'pass', player: string }
+  | { type: 'call', player: string, villager: string }
+  | { type: 'hangup', player: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -423,6 +430,11 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // En helt rätt tidig gissning avslutar spelet i förtid, med det som pågick, och gissaren vinner.
     return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
   }
+  if (command.type === 'call') return buyCall(game, player, command.villager)
+  if (command.type === 'hangup') {
+    const call = game.calls?.[player]
+    return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
+  }
   if (game.paused || game.wyr || timed(game) || betActive(game) || matchActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
@@ -474,6 +486,30 @@ function useAdvantage(game: Game, player: string, id: string, target?: number): 
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
   return { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
+}
+
+// Ett köp per spelare och plats stoppar också dubbeltryck (#220).
+function canCall(game: Game, player: string) {
+  return !!game.wait && !game.paused && !game.winner && game.calls?.[player]?.phase !== game.phase
+}
+
+function buyCall(game: Game, player: string, villager: string): Game | undefined {
+  const coins = game.coins?.[player] ?? 0
+  if (!canCall(game, player) || coins < CALL_PRICE) return
+  return {
+    ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
+    calls: { ...game.calls, [player]: { villager, phase: game.phase } }
+  }
+}
+
+function callView(game: Game, player: string): GameView['call'] {
+  const call = game.calls?.[player]
+  const active = call && !call.done && call.phase === game.phase ? call : undefined
+  if (game.left.includes(player) || game.winner || (!game.wait && !active)) return
+  return {
+    price: CALL_PRICE, coins: game.coins?.[player] ?? 0, open: canCall(game, player),
+    ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
+  }
 }
 
 // De spelare som Would you rather väntar på: kvar i spelet och anslutna.
@@ -729,6 +765,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
+    ...own && callView(game, player) && { call: callView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...game.auction && { auction: auctionView(game, game.auction, player) },

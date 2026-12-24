@@ -83,6 +83,17 @@ export interface GameView {
     about: string
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */
+  call?: {
+    price: number
+    coins: number
+    /** Man kan köpa nu: ett fönster är öppet och man har inte redan köpt på platsen. */
+    open: boolean
+    /** Alla 30 bybor att välja bland. Fylls i av servern. */
+    villagers?: { id: string, name: string }[]
+    /** Det egna samtalet som pågår. */
+    active?: { villager: string, name: string, clue: string }
+  }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
     stage: 'countdown' | 'running' | 'done'
@@ -296,6 +307,9 @@ export interface ClientEvents {
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
+  /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
+  call: (villager: string) => void
+  hangup: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
@@ -322,5 +336,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }
