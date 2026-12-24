@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #178: webbläsarens återöppning och återgång använder samma tidsgräns som servern.
 test('start och återgång från bakgrunden städar förfallna rum även offline', async ({ page }) => {
@@ -32,7 +33,7 @@ test('en frånkopplad mobil som återvänder till ett avslutat rum återställer
   await upgraded
   await expect(phone.getByTestId('private')).toBeVisible()
   await phone.close()
-  await expect(tv.getByTestId('players')).toHaveText('0')
+  await expectPlayers(tv, 0)
   tv.once('dialog', dialog => dialog.accept())
   await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
   await expect(tv.getByRole('button', { name: 'Nytt spel' })).toBeVisible()

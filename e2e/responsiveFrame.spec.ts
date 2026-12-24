@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { inPicture } from './scene.js'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #176–177: kontrollera TV:ns synliga innehåll, läsbarhet och tryckytor i webbläsaren.
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {
@@ -15,7 +16,7 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     const phone = await browser.newPage()
     phones.push(phone)
     await joinGame(phone, url!)
-    await expect(page.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(page, count)
   }
   for (const [width, height] of [[960, 540], [820, 600], [1280, 720], [1920, 1080], [1024, 768]]) {
     await page.setViewportSize({ width, height })

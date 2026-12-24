@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', async ({page: tv, browser}) => {
   await tv.goto('/?klocka')
@@ -17,7 +18,7 @@ test('mobil och TV återfår privata och gemensamma framsteg efter omladdning', 
   await expect(code).toHaveText(original)
   await tv.reload()
   await expect(link).toHaveAttribute('href', url)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   await expect(phone.getByTestId('rings')).toHaveText('1')
   await expect(code).toHaveText(original)
   await phone.close()

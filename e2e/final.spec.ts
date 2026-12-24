@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipAuction, skipIntro, skipWait, violations } from './helpers.js'
+import { skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -29,7 +29,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first, second] = phones

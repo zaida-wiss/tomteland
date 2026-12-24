@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -14,7 +14,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -47,7 +47,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   // Facit: vilken nisse som hör till vilket namn, avläst i lobbyn.
@@ -112,7 +112,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

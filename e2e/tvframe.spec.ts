@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
@@ -13,7 +13,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const lobbyBadge = tv.getByRole('group', { name: 'Var i spelet' })
@@ -65,7 +65,7 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await expect(tv.locator('.invite')).toBeVisible()

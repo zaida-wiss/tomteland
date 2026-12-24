@@ -1,8 +1,9 @@
-import { expect, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { io, type Socket } from 'socket.io-client'
 import { randomUUID } from 'node:crypto'
 import { BACKEND } from './ports.js'
+import { expectPlayers } from './helpers.js'
 
 type Spelare = Socket<ServerEvents, ClientEvents>
 
@@ -22,6 +23,6 @@ export async function fyll(tv: Page, namn: (string | undefined)[]) {
     if (name) socket.emit('playerName', name)
     spelare.push(socket)
   }
-  await expect(tv.getByTestId('players')).toHaveText(String(namn.length))
+  await expectPlayers(tv, namn.length)
   return spelare
 }
