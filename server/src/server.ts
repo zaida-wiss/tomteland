@@ -483,7 +483,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!room?.session.villagers?.some(v => v.id === villager)) return
       command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
     })
-    for (const type of ['drawright', 'drawskip'] as const) {
+    for (const type of ['drawright', 'drawskip', 'undo', 'clear'] as const) {
       socket.on(type, nr => command(() => room?.players.get(memberKey) === socket && Number.isInteger(nr)
         ? { type, player: memberKey, nr } : undefined))
     }

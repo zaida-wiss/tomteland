@@ -171,7 +171,7 @@ describe('Rita-gissa: strecket tar bara med det som behövs', () => {
 // #509: bara ritaren får klippets namn, så att andra spelares vyer inte avslöjar ordet.
 describe('ljudklippet i vyn', () => {
   it('ritaren får klippet för ordet efter Jag är redo, och andra får inget klipp', () => {
-    const turn = { ...startTurn(drawer, []), stage: 'drawing' as const, deadline: 50000, nr: 1 }
+    const turn = { ...startTurn(drawer, [])!, stage: 'drawing' as const, deadline: 50000, nr: 1 }
     const clip = drawingClip(turnWord)
     expect(drawingView({ ...turn, word: turnWord }, drawer, 1000)).toMatchObject({ clip: drawingClip(turnWord) })
     expect(JSON.stringify(drawingView({ ...turn, word: turnWord }, 'Pelle', 1000))).not.toContain(clip!)

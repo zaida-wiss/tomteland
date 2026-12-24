@@ -147,3 +147,67 @@ describe('Rita-gissa i spelmotorn', () => {
     expect(play(game, { type: 'stroke', player: 'a', stroke }, later)).toBeDefined()
   })
 })
+
+// #507: ångra tar bort senaste strecket, och börja om tömmer teckningen. Punkterna räknas kvar mot turens gräns.
+describe('Rita-gissa: ångra och börja om', () => {
+  const ready = () => {
+    let game = play(started(), { type: 'drawstart', player: 'a' }, { now: 1000, online })!
+    game = play(game, { type: 'drawready', player: 'a' }, { now: 1000, online })!
+    return play(game, { type: 'stroke', player: 'a', stroke }, { now: 11000, online })!
+  }
+  const later = { now: 20000, online }
+  const red = { ...stroke, color: 'rött', width: 7 }
+  const second = () => play(ready(), { type: 'stroke', player: 'a', stroke: red }, later)!
+
+  it('ångra tar bort det senaste strecket, och bara ritaren kan göra det på sitt eget ord under klockan', () => {
+    const drawing = second()
+    const undone = play(drawing, { type: 'undo', player: 'a', nr: 1 }, later)!
+    expect(view(undone, undefined, 20000).drawing).toMatchObject({ strokes: [stroke], nr: 1 })
+    expect(view(undone, 'a', 20000).drawing).toMatchObject({ spent: 2 })
+    expect(play(drawing, { type: 'undo', player: 'b', nr: 1 }, later)).toBeUndefined()
+    expect(play(drawing, { type: 'undo', player: 'a', nr: 2 }, later)).toBeUndefined()
+    expect(play(drawing, { type: 'undo', player: 'a', nr: 1 }, { now: 131000, online })).toBeUndefined()
+    expect(play(ready(), { type: 'undo', player: 'a', nr: 1 }, later)!.drawing!.strokes).toEqual([])
+  })
+
+  it('börja om tömmer teckningen, men ritaren har ändå inte fler punkter än turens gräns', () => {
+    const cleared = play(second(), { type: 'clear', player: 'a', nr: 1 }, later)!
+    expect(view(cleared, undefined, 20000).drawing).toMatchObject({ stage: 'drawing', nr: 1, strokes: [] })
+    expect(view(cleared, 'a', 20000).drawing).toMatchObject({ spent: 4 })
+    expect(play(second(), { type: 'clear', player: 'b', nr: 1 }, later)).toBeUndefined()
+    expect(play(second(), { type: 'clear', player: 'a', nr: 2 }, later)).toBeUndefined()
+  })
+
+  it('en okänd färg eller tjocklek avvisas, och ett streck kan inte bli en ogiltig teckning', () => {
+    const drawing = ready()
+    expect(play(drawing, { type: 'stroke', player: 'a', stroke: { ...stroke, color: 'grön' } }, later)).toBeUndefined()
+    expect(play(drawing, { type: 'stroke', player: 'a', stroke: { ...stroke, width: 99 } }, later)).toBeUndefined()
+  })
+})
+
+// #733: klockan pausar när den som ritar tappar anslutningen, och fortsätter där den stod.
+describe('Rita-gissa: frånkopplad ritare', () => {
+  it('klockan står still medan ritaren är frånkopplad, och fortsätter från samma tid när hen är tillbaka', () => {
+    let game = play(started(), { type: 'drawstart', player: 'a' }, { now: 1000, online })!
+    game = play(game, { type: 'drawready', player: 'a' }, { now: 1000, online })!
+    // Ritaren tappar anslutningen efter 3 sekunder av läsningen, och väntar i 40 sekunder.
+    const away = ['b', 'c']
+    game = play(game, { type: 'timeout' }, { now: 4000, online: away })!
+    expect(view(game, 'b', 4000).drawing).toMatchObject({ stage: 'reading', remaining: 7000, away: true })
+    expect(view(game, 'b', 44000).drawing).toMatchObject({ stage: 'reading', remaining: 7000, away: true })
+    // Tillbaka: klockan går vidare från 7 sekunder kvar.
+    game = play(game, { type: 'timeout' }, { now: 44000, online })!
+    expect(view(game, 'b', 44000).drawing).toMatchObject({ remaining: 7000 })
+    expect(view(game, 'b', 44000).drawing).not.toHaveProperty('away')
+    expect(game.drawing!.deadline).toBe(51000)
+  })
+
+  it('en frånkopplad ritare kan inte skicka streck under klockan', () => {
+    let game = play(started(), { type: 'drawstart', player: 'a' }, { now: 1000, online })!
+    game = play(game, { type: 'drawready', player: 'a' }, { now: 1000, online })!
+    game = play(game, { type: 'timeout' }, { now: 11000, online })!
+    game = play(game, { type: 'timeout' }, { now: 20000, online: ['b', 'c'] })!
+    expect(view(game, 'b', 20000).drawing).toMatchObject({ stage: 'drawing', remaining: 111000, away: true })
+    expect(play(game, { type: 'stroke', player: 'a', stroke }, { now: 30000, online: ['b', 'c'] })).toBeUndefined()
+  })
+})

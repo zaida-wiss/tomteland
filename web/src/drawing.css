@@ -91,6 +91,25 @@
   gap: 0.4rem;
 }
 
+/* Ångra och börja om (#507) står bredvid Hoppa över, med samma storlek. */
+.drawing-edit {
+  display: contents;
+}
+
+.drawing-tool {
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.drawing-tool:disabled {
+  opacity: 0.45;
+}
+
 /* Pennans knappar radbryts tillsammans med Hoppa över, som står sist. */
 .drawing-pen {
   display: contents;

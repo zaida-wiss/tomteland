@@ -96,7 +96,7 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
   const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
-      <p className="drawing-status" role="status">{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      <p className="drawing-status" role="status">{match && `${teamName(match.team)} · `}{drawing.away ? <span>⏸ Väntar på ritaren</span> : STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
@@ -107,9 +107,9 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
 }
 
 // Mobilen: ritaren trycker på Jag är redo, ser ordet och ritar med fingret. Andra ser bara att de ska titta på TV:n.
-export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
+export function DrawingMobile({ drawing, ready, send, right, skip, undo, clear, paused }: {
   drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void,
-  right: (nr: number) => void, skip: (nr: number) => void, paused?: boolean
+  right: (nr: number) => void, skip: (nr: number) => void, undo: (nr: number) => void, clear: (nr: number) => void, paused?: boolean
 }) {
   const [color, setColor] = useState(DEFAULT_COLOR)
   const [width, setWidth] = useState(DEFAULT_WIDTH)
@@ -189,6 +189,10 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
             <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
               onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
           ))}
+        </div>
+        <div className="drawing-edit" role="group" aria-label="Ångra och börja om">
+          <button className="drawing-tool" aria-label="Ångra" title="Ångra" disabled={drawing.strokes.length === 0} onClick={() => undo(drawing.nr)}>↶</button>
+          <button className="drawing-tool" aria-label="Börja om" title="Börja om" disabled={drawing.strokes.length === 0} onClick={() => clear(drawing.nr)}>↻</button>
         </div>
         {!drawing.skipped && <button className="drawing-skip" aria-label="Hoppa över ordet" title="Hoppa över ordet" onClick={() => skip(drawing.nr)}>⏭</button>}
       </div>}

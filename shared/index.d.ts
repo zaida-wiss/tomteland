@@ -181,6 +181,8 @@ export interface GameView {
     stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
     /** Finns bara hos ritaren. */
     drawer?: boolean
+    /** Ritaren är frånkopplad, och klockan står still (#733). */
+    away?: boolean
     /** Ljudklippet för ordet (#509). Finns bara hos ritaren, efter Jag är redo. */
     clip?: string
     strokes: { points: [number, number][], color: string, width: number }[]
@@ -332,6 +334,9 @@ export interface ClientEvents {
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
+  /** Ritaren ångrar senaste strecket, eller börjar om (#507). `nr` är ordet som trycket gäller. */
+  undo: (nr: number) => void
+  clear: (nr: number) => void
   /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
   call: (villager: string) => void
   hangup: () => void

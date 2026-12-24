@@ -8,7 +8,7 @@ import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } f
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
-import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
+import { clearTurn, drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, setAway, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn, undoTurn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
@@ -131,7 +131,7 @@ export type Command =
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
   | { type: 'drop' }
   /** `nr` är ordet som trycket gäller. */
-  | { type: 'drawright' | 'drawskip', player: string, nr: number }
+  | { type: 'drawright' | 'drawskip' | 'undo' | 'clear', player: string, nr: number }
   | { type: 'mission', player: string, id: string }
   /** Använder en köpt fördel (#632). Den försvinner ur spelarens fördelar. */
   | { type: 'use', player: string, advantage: string, target?: number }
@@ -204,7 +204,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
 }
 
 // Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Rätt och Hoppa över ger ett nytt ord.
-type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'drawright' | 'drawskip' }>
+type DrawingCommand = Extract<Command, { type: 'drawstart' | 'drawready' | 'stroke' | 'drawright' | 'drawskip' | 'undo' | 'clear' }>
 function drawing(game: Game, command: DrawingCommand, context?: RoundContext): Game | undefined {
   if (!context || game.paused || game.wyr) return
   if (command.type === 'drawstart') {
@@ -225,6 +225,10 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
     const next = (command.type === 'drawright' ? rightTurn : skipTurn)(current, command.player, command.nr, used, context.now)
     return next && { ...game, drawing: next, drawingWords: next.word === current.word ? used : [...used, next.word] }
   }
+  if (command.type === 'undo' || command.type === 'clear') {
+    const next = (command.type === 'undo' ? undoTurn : clearTurn)(current, command.player, command.nr, context.now)
+    return next && { ...game, drawing: next }
+  }
   const turn = command.type === 'stroke'
     ? strokeTurn(current, command.player, command.stroke, context.now)
     : readyTurn(current, command.player, context.now)
@@ -234,7 +238,9 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
 // Klockan för Rita-gissa fryser under paus, och går annars vidare från där den stod.
 function syncDrawing(game: Game, context?: RoundContext): Game {
   if (!game.drawing || !context) return game
-  const turn = game.paused ? pauseTurn(game.drawing, context.now) : tickTurn(resumeTurn(game.drawing, context.now), context.now)
+  // Är ritaren frånkopplad står klockan still, precis som vid paus (#733).
+  const marked = setAway(game.drawing, !context.online.includes(game.drawing.drawer))
+  const turn = game.paused || marked.away ? pauseTurn(marked, context.now) : tickTurn(resumeTurn(marked, context.now), context.now)
   return syncMatch(turn === game.drawing ? game : { ...game, drawing: turn }, context)
 }
 
@@ -423,7 +429,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (betActive(game)) return betTap(game, player, command.type, context)
     return command.type === 'stop' ? stopTiming(game, player, context) ?? stopSorting(game, player, context) : undefined
   }
-  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip') return drawing(game, command, context)
+  if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip' || command.type === 'undo' || command.type === 'clear') return drawing(game, command, context)
   if (command.type === 'lettersmove' || command.type === 'lettersskip') {
     if (!context || game.paused || !game.letters) return
     // Ett drag mot en gammal ordning skulle flytta en annan bokstav än den man tog i.

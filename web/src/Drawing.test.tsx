@@ -19,16 +19,16 @@ it('TV:n visar ordet när tiden är slut', () => {
 })
 
 it('ritaren ser Jag är redo före läsningen och ordet under hela turen', () => {
-  const waiting = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, drawer: true }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const waiting = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, drawer: true }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} undo={() => undefined} clear={() => undefined} />)
   expect(waiting).toContain('Jag är redo')
   expect(waiting).not.toContain('Katt')
-  const drawing = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt' }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const drawing = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt' }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} undo={() => undefined} clear={() => undefined} />)
   expect(drawing).toContain('Katt')
   expect(drawing).toContain('<svg')
 })
 
 it('andra på mobilen ser inte ordet och kan inte trycka på Jag är redo', () => {
-  const html = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [stroke], nr: 1, solved: 0 }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const html = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [stroke], nr: 1, solved: 0 }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} undo={() => undefined} clear={() => undefined} />)
   expect(html).not.toContain('Jag är redo')
   expect(html).toContain('Titta på TV:n')
 })
@@ -45,7 +45,7 @@ it('räknar hur många punkter som får ritas i nästa streck', () => {
 
 // #504: rätt gissning ger ett nytt ord.
 const none = () => undefined
-const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', strokes: [], nr: 2, solved: 1, drawer: true, word: 'Hund', ...extra }} ready={none} send={none} right={none} skip={none} />)
+const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', strokes: [], nr: 2, solved: 1, drawer: true, word: 'Hund', ...extra }} ready={none} send={none} right={none} skip={none} undo={none} clear={none} />)
 
 it('TV:n visar rätt svar och hur många ord laget har klarat', () => {
   const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', strokes: [], nr: 2, solved: 1, answer: 'Katt' }} />)
@@ -75,7 +75,7 @@ it('ritaren har Rätt och Hoppa över medan klockan går, och överhoppet försv
 const names = ['Ada', 'Bo', 'Cia', 'Dan']
 const match = { teams: [[1, 3], [2, 4]], team: 1, drawer: 2, scores: [1, 0] }
 const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match, ...extra }} />)
-const mobileHtml = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match: { ...match, mine: 0 }, ...extra }} ready={none} send={none} right={none} skip={none} />)
+const mobileHtml = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match: { ...match, mine: 0 }, ...extra }} ready={none} send={none} right={none} skip={none} undo={none} clear={none} />)
 
 it('TV:n visar lagen före start och vem som ritar härnäst', () => {
   const html = tvHtml({})
@@ -104,8 +104,25 @@ it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () =>
 // #509: bara ritaren har ljudknappen, och bara medan ordet är synligt för ritaren.
 it('ritaren har ljudknappen under turen, och andra har den inte', () => {
   const drawing = { stage: 'drawing' as const, remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt', clip: 'rita-vardag-1' }
-  const props = { ready: () => undefined, send: () => undefined, right: () => undefined, skip: () => undefined }
+  const props = { ready: () => undefined, send: () => undefined, right: () => undefined, skip: () => undefined, undo: () => undefined, clear: () => undefined }
   expect(renderToStaticMarkup(<DrawingMobile drawing={drawing} {...props} />)).toContain('aria-label="Läs upp"')
   expect(renderToStaticMarkup(<DrawingMobile drawing={{ ...drawing, drawer: undefined, word: undefined, clip: undefined }} {...props} />)).not.toContain('Läs upp')
   expect(renderToStaticMarkup(<DrawingMobile drawing={{ ...drawing, stage: 'finished' }} {...props} />)).not.toContain('Läs upp')
+})
+
+// #507: ångra och börja om finns för ritaren, med namn, och syns inte för andra.
+it('ritaren har Ångra och Börja om i marginalen, och andra har dem inte', () => {
+  const drawing = { stage: 'drawing' as const, remaining: 100000, strokes: [stroke], nr: 1, solved: 0, drawer: true, word: 'Katt' }
+  const props = { ready: () => undefined, send: () => undefined, right: () => undefined, skip: () => undefined, undo: () => undefined, clear: () => undefined }
+  const html = renderToStaticMarkup(<DrawingMobile drawing={drawing} {...props} />)
+  expect(html).toContain('aria-label="Ångra"')
+  expect(html).toContain('aria-label="Börja om"')
+  expect(renderToStaticMarkup(<DrawingMobile drawing={{ ...drawing, drawer: undefined, word: undefined }} {...props} />)).not.toContain('Ångra')
+})
+
+// #733: TV:n visar med symbol och text att man väntar på ritaren, och klockan står still.
+it('TV:n säger att man väntar när ritaren är frånkopplad', () => {
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, solved: 0, away: true }} />)
+  expect(html).toContain('Väntar på ritaren')
+  expect(html).toContain('⏸')
 })

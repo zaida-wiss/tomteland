@@ -38,6 +38,8 @@ export type Turn = {
   skipped?: boolean
   /** Punkter i teckningar som redan tömts. Gränsen gäller hela turen. */
   spent: number
+  /** Ritaren är frånkopplad. Klockan står still tills hen är tillbaka (#733). */
+  away?: true
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
@@ -99,6 +101,7 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     ...turn.answer !== undefined && { answer: turn.answer },
     ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
     ...word !== undefined && { word },
+    ...turn.away && { away: true },
     ...player === turn.drawer && turn.stage !== 'waiting' && { clip: drawingClip(turn.word) }
   }
 }
@@ -126,10 +129,33 @@ export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: numb
   return { ...turn, strokes: [...turn.strokes, { points, color, width }] }
 }
 
+// Ångra och börja om: bara ritaren, medan klockan går, och bara på sitt eget ord. Punkterna räknas kvar mot turens gräns (#507).
+const drawingNow = (turn: Turn, player: string, nr: number, now: number) =>
+  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now
+
+/** Ritaren ångrar senaste strecket. */
+export function undoTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
+  const last = turn.strokes[turn.strokes.length - 1]
+  if (!last || !drawingNow(turn, player, nr, now)) return
+  return { ...turn, strokes: turn.strokes.slice(0, -1), spent: turn.spent + last.points.length }
+}
+
+/** Ritaren börjar om: teckningen töms, men punkterna räknas kvar. */
+export function clearTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
+  if (turn.strokes.length === 0 || !drawingNow(turn, player, nr, now)) return
+  return { ...turn, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
+}
+
 /** Paus: klockan står still tills spelet fortsätter. */
 export function pauseTurn(turn: Turn, now: number): Turn {
   if (turn.deadline === undefined || turn.frozen !== undefined) return turn
   return { ...turn, frozen: Math.max(0, turn.deadline - now) }
+}
+
+/** Markerar att ritaren är frånkopplad eller tillbaka (#733). */
+export function setAway(turn: Turn, away: boolean): Turn {
+  if (!!turn.away === away) return turn
+  return away ? { ...turn, away: true } : { ...turn, away: undefined }
 }
 
 /** Spelet fortsätter: klockan går från där den stod. */
