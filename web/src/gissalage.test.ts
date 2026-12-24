@@ -13,7 +13,7 @@ it('Gissa får röd kant när gissningen har öppnats och spelaren inte har titt
 })
 
 it('Gissa får röd kant i finalen tills slutgissningen är lämnad', () => {
-  expect(gissaLage(game(final({ options: {} })), true)).toEqual({ open: true, titta: 'Lämna din slutgissning' })
+  expect(gissaLage(game(final({ options: {} })), true)).toEqual({ open: true, titta: 'Ditt sista svar väntar' })
   expect(gissaLage(game(final({ sealed: true })), true)).not.toHaveProperty('titta')
 })
 

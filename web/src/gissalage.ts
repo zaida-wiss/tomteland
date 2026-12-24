@@ -8,7 +8,7 @@ export function gissaLage(game: GameView, sedd: boolean): GissaLage {
   if (game.winner) return { open: false, explanation: 'Spelet är avgjort' }
   if (game.paused) return { open: false, explanation: 'Stängd under pausen' }
   if (game.final) {
-    return game.final.me?.options ? { open: true, titta: 'Lämna din slutgissning' } : { open: false, explanation: 'Slutgissningen är inte öppen' }
+    return game.final.me?.options ? { open: true, titta: 'Ditt sista svar väntar' } : { open: false, explanation: 'Slutgissningen är inte öppen' }
   }
   if (game.guess && !game.guess.canGuess) return { open: false, explanation: 'Inga försök kvar' }
   if (!game.guessOpen) return { open: false }
