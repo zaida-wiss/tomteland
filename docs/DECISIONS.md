@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-24 – Lovable-profilerna används inte (ägaren, ärende #204)
-Nisseprofilerna och deras bilder hämtas inte från Lovable-projektet. Underlag som säger annat gäller inte.
+Projektets egna nisseprofiler gäller: [NISSE_PERSONLIGHET](design/NISSE_PERSONLIGHET.md) (#646). Lovable-projektets profiler används inte, och underlag som säger annat gäller inte.
 
 ## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren)
 
