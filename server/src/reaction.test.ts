@@ -65,3 +65,49 @@ describe('foto', () => {
     expect(reactionStage(reaction, WINDOW_END + 5000)).toBe('done')
   })
 })
+
+// Röstning och tre fraser (#530).
+import { REACTION_OF, PHRASES } from './reactionPhrases.js'
+import { drawPhrases, placements, voteOrder } from './reaction.js'
+
+describe('tre fraser', () => {
+  it('har olika väntade reaktioner i samma spel', () => {
+    for (let seed = 0; seed < 20; seed++) {
+      let calls = seed
+      const phrases = drawPhrases(size => (calls++ * 7 + seed) % size)
+      expect(phrases).toHaveLength(3)
+      expect(new Set(phrases.map(phrase => REACTION_OF[PHRASES.indexOf(phrase)])).size).toBe(3)
+    }
+  })
+})
+
+describe('röstlistan', () => {
+  it('innehåller alla med foto utom röstaren själv, i blandad ordning', () => {
+    const candidates = ['a', 'b', 'c', 'd']
+    const orders = new Set<string>()
+    for (let i = 0; i < 60; i++) {
+      const order = voteOrder(candidates, 'a')
+      expect([...order].sort()).toEqual(['b', 'c', 'd'])
+      orders.add(order.join(','))
+    }
+    expect(orders.size).toBeGreaterThan(1)
+  })
+})
+
+describe('placeringar', () => {
+  it('flest röster efter tre fraser ger första plats, och potten delas efter placering', () => {
+    expect(placements(['a', 'b', 'c'], { a: 4, b: 3, c: 2 })).toEqual([
+      { player: 'a', votes: 4, place: 1, amount: 75 },
+      { player: 'b', votes: 3, place: 2, amount: 45 },
+      { player: 'c', votes: 2, place: 3, amount: 30 }
+    ])
+  })
+
+  it('lika röster delar sina platser lika, och det som blir över går till den första av dem', () => {
+    expect(placements(['a', 'b', 'c'], { a: 1, b: 1 })).toEqual([
+      { player: 'a', votes: 1, place: 1, amount: 60 },
+      { player: 'b', votes: 1, place: 1, amount: 60 },
+      { player: 'c', votes: 0, place: 3, amount: 30 }
+    ])
+  })
+})

@@ -40,6 +40,7 @@ export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reactio
       {stage !== 'done' && <p className={'reaktion-fras' + (stage === 'showing' ? ' liten' : '')} data-testid="fras">{phrase}</p>}
       {stage === 'countdown' && <Countdown remaining={remaining ?? 0} label="Nedräkning" />}
       {stage === 'photos' && <><p>Visa reaktionen. Ta en bild med mobilen.</p><Countdown remaining={remaining ?? 0} label="Sekunder kvar" /></>}
+      {stage === 'voting' && <><p>Rösta på mobilen.</p><Countdown remaining={remaining ?? 0} label="Sekunder kvar att rösta" /></>}
       {shown && (
         <figure key={shown.seat} className="reaktion-foto">
           <img src={shown.photo} alt={`${name}s reaktion`} />
@@ -51,9 +52,28 @@ export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reactio
   )
 }
 
+// Röstlistan på mobilen: bara namn, aldrig foton. Man kan inte rösta på sig själv, och bara en röst gäller.
+function Ballot({ reaction, names, vote }: { reaction: Reaction, names?: string[], vote: (seat: number) => void }) {
+  const [picked, setPicked] = useState(false)
+  const voted = picked || !!reaction.me?.voted
+  if (voted) return <div className="reaktion"><p role="status"><span aria-hidden="true">✓</span> Din röst är skickad. Titta på TV:n.</p></div>
+  return (
+    <div className="reaktion">
+      <p><Countdown remaining={reaction.remaining ?? 0} label="Sekunder kvar att rösta" /> Vem reagerade bäst?</p>
+      <div className="reaktion-rost" role="group" aria-label="Rösta på en spelare">
+        {(reaction.me?.candidates ?? []).map(seat => (
+          <button key={seat} onClick={() => { setPicked(true); vote(seat) }}>{names?.[seat - 1] ?? 'Nisse ' + seat}</button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // Mobilen: egna bilder stannar här. Bara den valda skickas, och sedan finns ingen kvar.
-export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (photo: string) => Promise<boolean> }) {
+export function ReaktionMobil({ reaction, names, send, vote }: { reaction: Reaction, names?: string[], send: (photo: string) => Promise<boolean>, vote: (seat: number) => void }) {
   const { stage, remaining, me } = reaction
+  if (stage === 'voting' && me?.candidates) return <Ballot reaction={reaction} names={names} vote={vote} />
+
   const [camera, setCamera] = useState<MediaStream>()
   const [rolling, setRolling] = useState(false)
   const [photos, setPhotos] = useState<string[]>([])

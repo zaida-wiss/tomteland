@@ -37,3 +37,43 @@ export const PHRASES = [
   'Nissen bjuder på en bulle, fnissar och backar långsamt ut ur rummet.',
   'Paketet har ditt namn på sig. Det morrar.'
 ]
+
+// Den väntade reaktionen för varje fras, i samma ordning som PHRASES. Tre fraser i ett spel får olika reaktioner (#530).
+export const REACTION_OF = [
+  "Jätteglad",
+  "Jätteglad",
+  "Jätteglad",
+  "Jätteglad",
+  "Rädd",
+  "Rädd",
+  "Rädd",
+  "Rädd",
+  "Äcklad",
+  "Äcklad",
+  "Äcklad",
+  "Äcklad",
+  "Förvånad",
+  "Förvånad",
+  "Förvånad",
+  "Förvånad",
+  "Ledsen",
+  "Ledsen",
+  "Ledsen",
+  "Arg",
+  "Arg",
+  "Arg",
+  "Trött",
+  "Trött",
+  "Jättekallt",
+  "Jättekallt",
+  "Surt eller starkt",
+  "Surt eller starkt",
+  "Har ont",
+  "Hålla sig för skratt",
+  "Generad",
+  "Generad",
+  "Generad",
+  "Misstänksam",
+  "Misstänksam",
+  "Misstänksam"
+]

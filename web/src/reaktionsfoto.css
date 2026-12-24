@@ -26,3 +26,4 @@ main:not(.tv):has(.reaktion) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .reaktion button:not(.reaktion-kamera button, .reaktion-bilder button) { min-height: 48px; padding-block: .4rem }
 }
+.reaktion-rost { display: grid; gap: .5rem; width: 100%; max-width: 24rem; margin-inline: auto }

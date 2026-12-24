@@ -76,9 +76,10 @@ it('bara TV:n i samma spel får fotona, bara under frasen, och de sparas aldrig'
   expect(await fetchPhotos(second)).toEqual([])
   expect(await fetchPhotos(otherTv)).toEqual([])
 
-  const done = stage(tv, 'done')
+  // Bara ett foto: ingen röstning (#530), och nästa fras börjar. Fotona är borta.
+  const nextPhrase = stage(tv, 'countdown')
   now += 5000
-  await done
+  await nextPhrase
   expect(await fetchPhotos(tv)).toEqual([])
   expect(saved.join('')).not.toContain('base64')
 })
@@ -90,5 +91,23 @@ it('raderar fotot direkt när TV:n hoppar över minispelet', async () => {
   const done = stage(tv, 'done')
   tv.emit('host', 'skip')
   await done
+  expect(await fetchPhotos(tv)).toEqual([])
+})
+
+it('röstningen går via mobilen: man ser bara de andra med foto, och bara den egna rösten', async () => {
+  const { tv, first, second } = await game([])
+  expect(await sendPhoto(first, PHOTO)).toBe(true)
+  expect(await sendPhoto(second, PHOTO)).toBe(true)
+  const voting = stage(first, 'voting')
+  now += 40000 + 4000 + 1000
+  const open = await voting
+  expect(open.reaction).toMatchObject({ stage: 'voting', me: { sent: true, voted: false, candidates: [2] } })
+  expect(JSON.stringify(open.reaction)).not.toContain('base64')
+  // Man kan inte rösta på sig själv. Första rösten gäller, och den andra får ingen effekt.
+  first.emit('reactionvote', 1)
+  first.emit('reactionvote', 2)
+  const next = stage(tv, 'countdown')
+  second.emit('reactionvote', 1)
+  await next
   expect(await fetchPhotos(tv)).toEqual([])
 })

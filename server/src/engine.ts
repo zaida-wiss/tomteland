@@ -11,7 +11,7 @@ import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingV
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
-import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
+import { castVote, reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
@@ -128,6 +128,8 @@ export type Command =
   | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'lettersmove', player: string, from: number, to: number, seen?: string }
   | { type: 'lettersskip', player: string }
+  /** Röst i Reaktionsfoto (#530): `seat` är platsen för den som röstas på. */
+  | { type: 'reactionvote', player: string, seat: number }
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
   | { type: 'drop' }
   /** `nr` är ordet som trycket gäller. */
@@ -175,7 +177,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context)
+  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now)), context), context)), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -407,6 +409,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!context || game.paused || command.phase !== game.phase) return
     return vote(game, player, command.agree, context)
   }
+  if (command.type === 'reactionvote') return context && !game.paused ? castVote(game, player, command.seat, context) : undefined
   if (command.type === 'wyr') {
     if (!game.wyr || game.paused) return
     const wyr = answer(game.wyr, player, command.pick, command.guess, waitingFor(game, context))
@@ -782,7 +785,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.sorting && !game.reaction && !game.bet && !game.letters && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
     ...game.sorting && { sorting: sortingView(game, game.sorting, player, now) },
-    ...game.reaction && { reaction: reactionView(game.reaction, player, now) },
+    ...game.reaction && { reaction: reactionView(game.reaction, player, now, game.players) },
     ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now) },
     ...game.letters && { letters: lettersView(game, game.letters, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },

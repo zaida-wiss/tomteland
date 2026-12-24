@@ -511,6 +511,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(true)
       })
     })
+    // Röst i Reaktionsfoto (#530): platsen för den man röstar på. Avvisas för sig själv och utan foto på servern.
+    socket.on('reactionvote', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
+      ? { type: 'reactionvote', player: memberKey, seat } : undefined))
     socket.on('reactionPhotos', acknowledge => {
       if (typeof acknowledge !== 'function') return
       enqueue(async () => {

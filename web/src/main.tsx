@@ -220,8 +220,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={game.names}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
-            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
-                send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
+            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction} names={game.names}
+                send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)}
+                vote={seat => { if (socket.connected) socket.emit('reactionvote', seat) }} />)}
           {game.bet && (tv || betting) && (tv
             ? <SakerPaDetTv bet={game.bet} names={game.names} />
             : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}

@@ -144,12 +144,12 @@ export interface GameView {
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
-    stage: 'countdown' | 'photos' | 'showing' | 'done'
+    stage: 'countdown' | 'photos' | 'showing' | 'voting' | 'done'
     phrase: string
-    /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
+    /** Millisekunder kvar av nedräkningen, av tiden att ta bilder eller av röstningen. */
     remaining?: number
-    /** Bara för deltagare. */
-    me?: { sent: boolean }
+    /** Bara för deltagare. `candidates` är platserna med foto, i den egna blandade ordningen, utan en själv. Bara under röstningen. */
+    me?: { sent: boolean, voted?: boolean, candidates?: number[] }
   }
   /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
   bet?: {
@@ -339,6 +339,7 @@ export interface ClientEvents {
   reactionPhoto: (photo: string, acknowledge: (ok: boolean) => void) => void
   /** Reaktionsfoto: bara TV:n i samma spel får något annat än en tom lista. */
   reactionPhotos: (acknowledge: (photos: { seat: number, photo: string }[]) => void) => void
+  reactionvote: (seat: number) => void
   /** Säker på det?: den som är på tur startar klockan. */
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */

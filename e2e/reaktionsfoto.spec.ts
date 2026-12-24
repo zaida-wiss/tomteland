@@ -84,7 +84,7 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   await expect(first.getByText('Din bild är skickad')).toBeVisible()
   await expect(first.locator('.reaktion video, .reaktion img')).toHaveCount(0)
 
-  // Den andra tar en bild men trycker aldrig på Skicka. Den tredje gör ingenting.
+  // Den andra tar en bild och trycker inte på Skicka: mobilen skickar den av sig själv före tiden. Den tredje gör ingenting.
   await second.getByRole('button', { name: 'Starta kameran' }).click()
   await second.getByRole('button', { name: 'Ta bilden' }).click()
 
@@ -96,9 +96,23 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV foto')
   await expect.poll(() => photo.getAttribute('alt'), { timeout: 4000 }).not.toBe(one)
-  await expect(tv.getByText('Klart!')).toBeVisible({ timeout: 6000 })
+  // Två foton (den andra skickades av sig själv): nu röstar alla tre på sin egen mobil (#530). Den som saknar foto får också rösta.
+  await expect(tv.getByText('Rösta på mobilen.')).toBeVisible({ timeout: 15000 })
   await expect(tv.locator('img[src^="data:"]')).toHaveCount(0)
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
+  const ballot = (phone: typeof first) => phone.getByRole('group', { name: 'Rösta på en spelare' }).getByRole('button')
+  // Man kan inte rösta på sig själv: den första ser bara den andra, och den tredje ser båda.
+  await expect(ballot(first)).toHaveCount(1)
+  await expect(ballot(third)).toHaveCount(2)
+  expect(await violations(first)).toEqual([])
+  await expectNothingCut(first, 'mobil röstlista')
+  await expectMobileFit(first)
+  await ballot(first).click()
+  await expect(first.getByText('Din röst är skickad')).toBeVisible()
+  await ballot(second).click()
+  await ballot(third).first().click()
+  // Alla anslutna har röstat, så nästa av de tre fraserna börjar direkt.
+  await expect(tv.getByRole('timer', { name: 'Nedräkning' })).toBeVisible({ timeout: 6000 })
+  await expect(tv.locator('img[src^="data:"]')).toHaveCount(0)
   for (const screen of [tv, first, second]) {
     expect(await screen.evaluate(() => Object.values(localStorage).join() + Object.values(sessionStorage).join())).not.toContain('data:image/jpeg')
   }
