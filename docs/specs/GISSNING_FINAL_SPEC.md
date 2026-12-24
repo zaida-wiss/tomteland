@@ -6,6 +6,8 @@ Högst två försök per spelare fram till och med finalen (se [ingen löste mys
 
 Så avgörs finalen i koden (#126): vinnaren utses vid den gemensamma bedömningen, bland de rätta med mest tomtepengar då. Vid lika högsta saldo utses ingen; TV:n och mobilerna visar vilka som ligger lika och att ett utslag avgör ([#127](https://github.com/zaida-wiss/tomteland/issues/127)). Fortsättningen när ingen har rätt byggs i [#312](https://github.com/zaida-wiss/tomteland/issues/312).
 
+Avslöjandet i koden ([#128](https://github.com/zaida-wiss/tomteland/issues/128)): lösningen lämnar servern först när en vinnare är utsedd, och bara till TV:n. TV:n visar ett steg i taget i beslutad ordning (vinnaren, lösningen, sambanden, alla nissar). Sambanden är en platshållare tills berättelsepaketet finns ([#11](https://github.com/zaida-wiss/tomteland/issues/11)).
+
 Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats. Hoppa över gäller bara det steg TV:n visade när man tryckte (beslut 2026-12-24, #620): ett skip för ett annat steg än det aktuella gör ingenting.
 
 ## Ingen löste mysteriet i finalen

@@ -136,7 +136,7 @@ describe('rätt tidig gissning', () => {
 })
 
 describe('vinnaren i vyn', () => {
-  it('syns för alla (även TV:n) först när spelet har avslutats, utan lösning', () => {
+  it('syns för alla (även TV:n) först när spelet har avslutats; lösningen når inga mobiler', () => {
     const base = reach('round-7')
     const { solution } = base.mystery!
     const early = run(base, { type: 'guess', player: 'a', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
@@ -147,8 +147,12 @@ describe('vinnaren i vyn', () => {
       expect(v.phase).toBe('final')
       expect(v.guess).toBeUndefined()
       expect(v.guessResults).toBeUndefined()
-      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(v)).not.toContain(secret)
+      // TV:ns avslöjande (#128) är enda stället lösningen får finnas, och först nu när vinnaren är utsedd.
+      const shown = { ...v, reveal: undefined }
+      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(shown)).not.toContain(secret)
     }
+    for (const v of [view(game, 'a'), view(game, 'b')]) expect(v.reveal).toBeUndefined()
+    for (const v of [view(early), view(early, 'a')]) expect(v.reveal).toBeUndefined()
   })
 })
 
