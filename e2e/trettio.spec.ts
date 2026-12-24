@@ -20,6 +20,14 @@ function krockar(a: Awaited<ReturnType<typeof rutor>>, b: typeof a) {
 async function panelen(tv: Page, vy: string, antal: number, rader: number) {
   await expect(tv.locator('.player-bar > li')).toHaveCount(antal)
   await settle(tv)
+  // Namn och kort kan fortfarande ändras en stund efter att de syns (#631). Mät först när panelens höjd har slutat ändras.
+  let forra = -1
+  await expect.poll(async () => {
+    const hojd = (await tv.getByRole('list', { name: 'Spelare' }).boundingBox())!.height
+    const stilla = hojd === forra
+    forra = hojd
+    return stilla
+  }, { message: `${vy}: panelens höjd stabiliseras`, timeout: 5000, intervals: [100] }).toBe(true)
   const kort = await rutor(tv, '.player-bar > li')
   expect(kort, vy).toHaveLength(antal)
   expect(new Set(kort.map(k => Math.round(k.y))).size, `${vy}: rader`).toBe(rader)
@@ -85,3 +93,17 @@ test('tjugo nissar står i två rader', async ({ page: tv }) => {
   await panelen(tv, 'lobby', 20, 2)
   for (const socket of spelare) socket.disconnect()
 })
+
+// Nissenamnen lottas. Här syns alla 30 samtidigt, och sedan breda egna namn, så att höjden aldrig beror på lotten.
+for (const [vad, namn] of [['alla nissenamn', [undefined]], ['breda egna namn', ['Wilhelmina', 'Gammelmamma', 'Mamma Emma', 'Emma-Wilma', 'Mjölkmustaschmannen']]] as const) {
+  test('panelen ryms med ' + vad, async ({ page: tv }) => {
+    await tv.setViewportSize({ width: 1280, height: 720 })
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: 30 }, (_, i) => namn[i % namn.length]))
+    await expect(tv.locator('.player-bar .nisse-name')).toHaveCount(namn[0] ? 0 : 30)
+    await panelen(tv, vad, 30, 3)
+    for (const socket of spelare) socket.disconnect()
+  })
+}
