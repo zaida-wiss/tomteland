@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { holeFor, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, type View } from './elfHole'
+import { faceFrame, imageHeight, imageUrl, imageWidth, outlineFor, viewBoxFor, type View } from './elfHole'
 
 // Nissen är en färdig bild med ett hål. Fotot (eller ett illustrerat ansikte) ritas under bilden och syns genom hålet.
 // view 'full' visar hela nissen, 'face' zoomar från axlarna upp till luvspetsen.
@@ -9,16 +9,14 @@ export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, fa
   const fringe = index % 5
   const glasses = Math.floor(index / 5) % 3
   const uid = useId()
-  const hole = holeFor(id)
   const box = viewBoxFor(id, view)
-  // Klippet är något större än hålet; bildens täta kant döljer överlappet.
-  const clip = { ...hole, rx: hole.rx * 1.03, ry: hole.ry * 1.03 }
-  const frame = photoFrame(clip)
-  const { cx, cy, rx, ry } = hole
+  // Fotot klipps efter nissens egen kontur; bildens täta kant döljer överlappet.
+  const frame = faceFrame(id)
+  const rx = frame.width / 2, ry = frame.height / 2, cx = frame.x + rx, cy = frame.y + ry
   return (
     <svg viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} width="100%" aria-hidden="true" focusable="false" data-nisse={id} data-view={view}>
       <defs>
-        <clipPath id={uid + 'photo'}><ellipse cx={cx} cy={cy} rx={clip.rx} ry={clip.ry}/></clipPath>
+        <clipPath id={uid + 'photo'}><polygon points={outlineFor(id).join(' ')}/></clipPath>
         <radialGradient id={uid + 'skin'} cx=".4" cy=".35" r=".7">
           <stop stopColor="#ffe7bd"/><stop offset=".6" stopColor="#f7b981"/><stop offset="1" stopColor="#c07a52"/>
         </radialGradient>
@@ -28,7 +26,7 @@ export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, fa
           <image href={photo} x={frame.x} y={frame.y} width={frame.width} height={frame.height} preserveAspectRatio="xMidYMid slice"/>
         ) : (
           <>
-            <ellipse cx={cx} cy={cy} rx={clip.rx} ry={clip.ry} fill={`url(#${uid}skin)`}/>
+            <rect {...frame} fill={`url(#${uid}skin)`}/>
             {[-1, 1].map(side => (
               <g key={side}>
                 <ellipse cx={cx + side * rx * .36} cy={cy - ry * .1} rx={rx * .09} ry={ry * .11} fill="#251922"/>
@@ -42,11 +40,11 @@ export function ElfPortrait({ id, face, photo, view = 'face' }: { id: string, fa
               fill={face ? '#832035' : 'none'} stroke="#6c2c26" strokeWidth={rx * .05} strokeLinecap="round"/>
             <g data-features="" transform={`translate(${cx} ${cy}) scale(${rx / 100} ${ry / 100})`}>
               <path fill="#713e27" d={[
-                'M-95 -100H95V-58Q30 -80 -55 -42L-43 -60L-95 -34Z',
-                'M-95 -100H95V-30Q55 -40 0 -76Q-35 -43 -95 -36Z',
-                'M-95 -100H95V-45Q62 -21 38 -54Q0 -17 -31 -52Q-58 -24 -95 -45Z',
-                'M-95 -100H95V-33L45 -56L54 -35Q-5 -81 -95 -49Z',
-                'M-95 -100H95V-60L60 -39L40 -54L20 -37L0 -53L-20 -37L-40 -54L-60 -39L-95 -60Z'
+                'M-110 -140H110V-58Q30 -80 -55 -42L-43 -60L-95 -34Z',
+                'M-110 -140H110V-30Q55 -40 0 -76Q-35 -43 -95 -36Z',
+                'M-110 -140H110V-45Q62 -21 38 -54Q0 -17 -31 -52Q-58 -24 -95 -45Z',
+                'M-110 -140H110V-33L45 -56L54 -35Q-5 -81 -95 -49Z',
+                'M-110 -140H110V-60L60 -39L40 -54L20 -37L0 -53L-20 -37L-40 -54L-60 -39L-95 -60Z'
               ][fringe]}/>
               {glasses > 0 && <path fill="none" stroke="#432939" strokeWidth="5" d="M-11 -10Q0 -16 11 -10"/>}
               {[-1, 1].map(side => <path key={side} transform={`scale(${side} 1)`} fill="none" stroke="#432939" strokeWidth="5" strokeLinecap="round"

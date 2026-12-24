@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Ansiktshålet följer varje nisses kontur (godkänt av ägaren, ärende #687, ersätter samma ellips för N01–N27)
+Det genomskinliga följer nissens egen kontur, justerat per bild: hår, luva och skägg är kvar och bara ansiktshuden är genomskinlig. Fotot klipps efter samma kontur. Mellanrum mellan ben och armar är genomskinliga. N28–N30 får en egen referens i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
 

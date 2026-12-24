@@ -3,11 +3,11 @@
 Status: designutkast. Individuella namn och detaljer är förslag att granska visuellt.
 
 ## Hål för ansiktet (beslut 2026-12-19)
-Varje nisse är en färdig bild med ett avlångt hål för ansiktet. Spelarens foto fyller hålets omslutande ruta och klipps till hålets form, så det syns bara genom hålet och aldrig hamnar över luva, öron eller krage.
-- Varje nisse är en helkroppsbild (transparent WebP, 600 px bred) i `web/public/nissar/N01.webp` …. Hålet är data per nisse i `web/src/elfHole.ts`: `{ shape: 'ellipse', cx, cy, rx, ry }` i bildens pixlar. Fler nissar läggs till med en bildfil och en rad i tabellen; ingen annan kod ändras.
+Varje nisse är en färdig bild med ett hål för ansiktet som följer nissens egen kontur (beslut 2026-12-24, #687). Spelarens foto fyller konturens omslutande ruta och klipps efter konturen, så det syns bara genom hålet och aldrig hamnar över luva, öron eller krage.
+- Varje nisse är en helkroppsbild (transparent WebP, 600 px bred) i `web/public/nissar/N01.webp` …. Konturen är data per nisse i `web/src/elfOutlines.ts`, i bildens pixlar. `web/src/elfHole.ts` har en ellips `{ shape: 'ellipse', cx, cy, rx, ry }` som styr utsnitten, och som klipper fotot om nissen saknar egen kontur. Fler nissar läggs till med en bildfil och en rad i tabellen; ingen annan kod ändras.
 - Två vyer: `full` (hela nissen, ofta i spelet, till exempel lobbyn) och `face` (från axlarna upp till luvspetsen, i TV-marginalen under spelet och i listor). Alla nissar zoomas på samma sätt.
 - Testat i `web/src/elfHole.test.ts` (unika id, hålets läge, vyerna) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet).
-- Status 2026-12-22: 30 egna bilder finns (N01–N30). N01–N27 är nya, med transparent bakgrund, hela figuren synlig och samma hål (mitt 292,380, rx 76, ry 83) på duken 600×1240. N28–N30 är äldre Leonardo-bilder med eget hål. Ägaren vill byta ut de äldre allt eftersom nya unika nissar skapas; liknande frisyrer och strumpbyxor är tillåtna, men kläderna ska vara olika. Klädbeskrivningarna i tabellen nedan gäller de äldre bilderna och är inte uppdaterade.
+- Status 2026-12-22: 30 egna bilder finns (N01–N30). N01–N27 är nya, med transparent bakgrund, hela figuren synlig, samma utsnittsellips (mitt 292,380, rx 76, ry 83) på duken 600×1240 och var sin kontur. N28–N30 är äldre Leonardo-bilder med eget hål och utan kontur ([#710](https://github.com/zaida-wiss/tomteland/issues/710)). Ägaren vill byta ut de äldre allt eftersom nya unika nissar skapas; liknande frisyrer och strumpbyxor är tillåtna, men kläderna ska vara olika. Klädbeskrivningarna i tabellen nedan gäller de äldre bilderna och är inte uppdaterade.
 
 ## Gemensamma regler
 - 30 unika färdiga karaktärer (20 klara), slumpas utan dubbletter; MVP har 2–30 spelare.

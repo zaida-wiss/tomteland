@@ -1,6 +1,8 @@
 // Varje nisse är en färdig bild med ett hål för ansiktet (beslutet 2026-12-19).
 // Hålets form och läge är data per nisse, så fler bilder kan läggas till utan kodändring.
 // Alla mått är pixlar i helkroppsbilden (600 px bred) i web/public/nissar/<id>.webp.
+import { outlines } from './elfOutlines.js'
+
 export type Hole = { shape: 'ellipse', cx: number, cy: number, rx: number, ry: number }
 export type View = 'full' | 'face' | 'head' | 'stand'
 
@@ -74,6 +76,30 @@ export function viewBoxFor(id: string, view: View) {
   }
   const height = view === 'full' ? imageHeight(id) : Math.round(hole.cy + hole.ry * 1.7)
   return { x: 0, y: 0, width: imageWidth, height }
+}
+
+// Ansiktets kontur. Utan egen kontur (N28–N30) används ellipsen, lite större än hålet.
+export function outlineFor(id: string): [number, number][] {
+  const own = outlines[known(id)]
+  if (own) return own
+  const { cx, cy, rx, ry } = holeFor(id)
+  return Array.from({ length: 48 }, (_, i) => {
+    const turn = i / 48 * 2 * Math.PI
+    return [Math.round(cx + rx * 1.03 * Math.cos(turn)), Math.round(cy + ry * 1.03 * Math.sin(turn))]
+  })
+}
+
+export function outlineContains(outline: [number, number][], x: number, y: number) {
+  return outline.reduce((inside, [x1, y1], i) => {
+    const [x2, y2] = outline.at(i - 1)!
+    return (y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1) ? !inside : inside
+  }, false)
+}
+
+export function faceFrame(id: string) {
+  const xs = outlineFor(id).map(([x]) => x), ys = outlineFor(id).map(([, y]) => y)
+  const x = Math.min(...xs), y = Math.min(...ys)
+  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
 }
 
 // Fotot fyller hålets omslutande ruta och klipps sedan till hålets form.

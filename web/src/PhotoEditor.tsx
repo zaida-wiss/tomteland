@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { ElfPortrait } from './ElfPortrait'
-import { holeFor, photoFrame, viewBoxFor } from './elfHole'
+import { faceFrame, viewBoxFor } from './elfHole'
 import { gesture, start, wheel, zoomed, type Point, type Transform } from './photoGesture'
 
 const width = 240
@@ -9,7 +9,7 @@ const width = 240
 export function PhotoEditor({ id, face, save, cancel, first }: {
   id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void, first?: boolean
 }) {
-  const frame = photoFrame(holeFor(id))
+  const frame = faceFrame(id)
   // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
   const height = Math.round(width * frame.height / frame.width)
   const faceShare = frame.width / viewBoxFor(id, 'face').width
