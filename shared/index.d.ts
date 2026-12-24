@@ -170,7 +170,8 @@ export interface ClientEvents {
   wyr: (pick: number, guess: number) => void
   wyrnext: () => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
-  lettersMove: (from: number, to: number) => void
+  /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
+  lettersMove: (from: number, to: number, seen: string) => void
   lettersSkip: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void

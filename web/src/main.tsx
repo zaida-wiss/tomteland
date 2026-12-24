@@ -168,7 +168,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
             : <BokstavsgrotenMobil letters={game.letters}
-                move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to) }}
+                move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}

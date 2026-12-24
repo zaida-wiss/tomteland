@@ -76,7 +76,7 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
-  | { type: 'lettersmove', player: string, from: number, to: number }
+  | { type: 'lettersmove', player: string, from: number, to: number, seen?: string }
   | { type: 'lettersskip', player: string }
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
   | { type: 'drop' }
@@ -245,6 +245,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'stop') return context && stopTiming(game, player, context)
   if (command.type === 'lettersmove' || command.type === 'lettersskip') {
     if (!context || game.paused || !game.letters) return
+    // Ett drag mot en gammal ordning skulle flytta en annan bokstav än den man tog i.
+    if (command.type === 'lettersmove' && command.seen !== undefined && command.seen !== lettersView(game, game.letters, player, context.now).me?.tiles.join('')) return
     const letters = playLetters(game.letters, command.type === 'lettersmove'
       ? { type: 'move', player, from: command.from, to: command.to } : { type: 'skip', player }, context.now)
     return letters && { ...game, letters }

@@ -100,6 +100,15 @@ describe('Bokstavsgröten i spelet', () => {
     expect(narration(skipped, now)).toBeUndefined()
   })
 
+  it('ett drag som gjordes mot en gammal ordning flyttar ingenting', () => {
+    const game = started()
+    const seen = view(game, 'a', now).letters!.me!.tiles.join('')
+    const moved = run(game, { type: 'lettersmove', player: 'a', from: 0, to: 1, seen })
+    // Två lika bokstäver intill varandra ger samma ordning. Då är draget inte gammalt.
+    if (view(moved, 'a', now).letters!.me!.tiles.join('') === seen) return
+    expect(play(moved, { type: 'lettersmove', player: 'a', from: 2, to: 0, seen }, context)).toBeUndefined()
+  })
+
   it('sparar bara bokstäver för ord som spelaren har kommit till', () => {
     expect(Object.keys(started().letters!.players.a.tiles)).toHaveLength(1)
     expect(Object.keys(solve(started(), 'a').letters!.players.a.tiles)).toHaveLength(2)

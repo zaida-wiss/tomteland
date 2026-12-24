@@ -72,6 +72,7 @@ function Tiles({ tiles, move }: { tiles: string[], move: (from: number, to: numb
     if (from !== to) move(from, to)
   }
   function up(event: PointerEvent<HTMLButtonElement>) {
+    if (!event.isPrimary) return
     const start = drag.current
     drag.current = undefined
     event.currentTarget.style.transform = ''
@@ -88,16 +89,19 @@ function Tiles({ tiles, move }: { tiles: string[], move: (from: number, to: numb
       {tiles.map((letter, index) => (
         <button key={index} type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
           onPointerDown={event => {
+            // Bara det första fingret drar. Ett andra som vilar på skärmen får inte ta över.
+            if (!event.isPrimary) return
             dragged.current = false
             drag.current = { from: index, x: event.clientX, y: event.clientY }
             event.currentTarget.setPointerCapture(event.pointerId)
           }}
           onPointerMove={event => {
+            if (!event.isPrimary) return
             const start = drag.current
             if (start) event.currentTarget.style.transform = `translate(${event.clientX - start.x}px, ${event.clientY - start.y}px)`
           }}
           onPointerUp={up}
-          onPointerCancel={event => { drag.current = undefined; event.currentTarget.style.transform = '' }}
+          onPointerCancel={event => { if (!event.isPrimary) return; drag.current = undefined; event.currentTarget.style.transform = '' }}
           onClick={() => {
             // Ett drag ger också ett klick. Det räknas inte en gång till.
             if (dragged.current) { dragged.current = false; return }

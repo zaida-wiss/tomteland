@@ -73,6 +73,24 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   await first.getByRole('button', { name: 'Lyssna' }).click()
   await sound
 
+  // Ett andra finger som vilar på en bokstav stör inte det första som drar.
+  const resting = await letters(first)
+  const touch = await first.context().newCDPSession(first)
+  const point = async (index: number, id: number) => {
+    const box = (await tiles(first).nth(index).boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, id }
+  }
+  const [from, to, other] = [await point(0, 1), await point(2, 1), await point(4, 2)]
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from, other] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to, other] })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  const dragged = [...resting]
+  dragged.splice(2, 0, ...dragged.splice(0, 1))
+  await expect.poll(() => letters(first)).toEqual(dragged)
+  await first.reload()
+  await expect(tiles(first).first()).toBeVisible()
+
   const word = await solve(first)
   await expect(first.getByRole('status').filter({ hasText: word })).toContainText('✓')
   const row = tv.getByRole('list', { name: 'Lösta ord' }).getByRole('listitem')

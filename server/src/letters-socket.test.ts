@@ -45,13 +45,13 @@ it('flyttar en bokstav, hoppar över ett ord och har kvar ordningen efter återa
   const { phones, tokens, id, connect, first } = await room()
   const tiles = first.letters!.me!.tiles
   const moved = view(phones[0], game => game.letters!.me!.tiles.join('') !== tiles.join(''))
-  phones[0].emit('lettersMove', 0, tiles.findIndex(tile => tile !== tiles[0]))
+  phones[0].emit('lettersMove', 0, tiles.findIndex(tile => tile !== tiles[0]), tiles.join(''))
   await moved
   const skipped = view(phones[0], game => game.letters!.me!.tiles.length > 0)
   phones[0].emit('lettersSkip')
   const current = (await skipped).letters!.me!
   // Skräp från en klient kopplar inte ner någon.
-  phones[0].emit('lettersMove', -1, 99)
+  phones[0].emit('lettersMove', -1, 99, '')
   phones[0].emit('visibility', true)
   await new Promise(resolve => phones[0].emit('visibility', true, resolve))
   phones[0].close()

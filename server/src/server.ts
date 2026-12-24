@@ -355,8 +355,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
-    socket.on('lettersMove', (from, to) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(from) && Number.isInteger(to)
-      ? { type: 'lettersmove', player: memberKey, from, to } : undefined))
+    socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
+      && Number.isInteger(from) && Number.isInteger(to) && typeof seen === 'string'
+      ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
