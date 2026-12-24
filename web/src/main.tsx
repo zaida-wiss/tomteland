@@ -6,6 +6,7 @@ import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
+import { BoughtCall, CallShop } from './BoughtCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
@@ -160,6 +161,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && <Wait wait={game.wait} />}
+          {game.call && <CallShop call={game.call} profiles={profiles}
+            buy={villager => { if (socket.connected) socket.emit('call', villager) }} />}
+          {game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
+            portrait={profiles.find(p => p.id === game.call!.active!.villager)}
+            onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}

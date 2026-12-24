@@ -37,3 +37,4 @@ Logga datum, commit, fall, modell, OS, webbläsarversion, resultat och avvikelse
 - `e2e/expiration.spec.ts` och `e2e/cleanup.spec.ts` täcker återöppning, frånkoppling, bekräftat utträde och avslut över flikar. Serverns 14 dagar från senaste aktivitet provas i `server/src/session.test.ts`.
 
 Även gissning och final mäts vid 320 × 568. Kvar att verifiera är fysiska tangentbord och skärmläsare, verkliga iOS- och Android-enheter samt installation som webbapp.
+- `server/src/call.test.ts`, `web/src/BoughtCall.test.tsx`, `web/src/boughtCallSequence.test.ts` och `e2e/samtal-kop.spec.ts` täcker köpta samtal (#217): pris, saldo, ett köp per plats, bara köparen, väntetiderna och att det ryms på 320 × 568.

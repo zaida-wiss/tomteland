@@ -1,0 +1,27 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, it } from 'vitest'
+import { BoughtCallView, CallShop } from './BoughtCall'
+
+// #217: priset syns före köpet, man kan avstå, och för lågt saldo stoppar.
+const active = { villager: 'N05', name: 'Pyret', clue: 'En provledtråd.' }
+const view = (phase: 'declined' | 'ringing' | 'talking' | 'clue') => renderToStaticMarkup(
+  <BoughtCallView call={active} phase={phase} onAnswer={() => {}} onHangUp={() => {}} />)
+
+it('visar priset innan man har öppnat och stoppar vid för lågt saldo', () => {
+  const rich = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: true }} profiles={[]} buy={() => {}} />)
+  expect(rich).toContain('Köp ett samtal · 50 tomtepengar')
+  expect(rich).not.toContain('disabled')
+  const poor = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: true }} profiles={[]} buy={() => {}} />)
+  expect(poor).toContain('disabled')
+  expect(poor).toContain('Du har 20')
+  expect(renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: false }} profiles={[]} buy={() => {}} />)).toBe('')
+})
+
+it('avvisar, ringer upp med bild, presenterar sig och ger sedan ledtråden', () => {
+  expect(view('declined')).toContain('Jag är upptagen, kan jag ringa upp om en stund?')
+  expect(view('ringing')).toContain('data-nisse="N05"')
+  expect(view('ringing')).toContain('aria-label="Svara"')
+  expect(view('talking')).toContain('Hej, det är Pyret')
+  expect(view('talking')).not.toContain(active.clue)
+  expect(view('clue')).toContain(active.clue)
+})

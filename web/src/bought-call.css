@@ -1,0 +1,13 @@
+.call-shop { display: grid; justify-items: center; gap: .3rem }
+.call-shop > p { margin: 0 }
+/* Listan och samtalet täcker hela skärmen. Över fördelslådans flik och symbolerna. */
+.call-sheet {
+  position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+  gap: .5rem; padding: .75rem; margin: 0; overflow-y: auto; background: #142c50; color: #fff7db; text-align: center; border: 0; border-radius: 0;
+}
+main:has(.call-sheet) .fordelar { display: none }
+.call-sheet h2, .call-sheet p { margin: 0 }
+.call-sheet .elf-picker-wrap { max-width: 24rem }
+.call-sheet-val { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
+.call-bild { width: min(10rem, 30dvh) }
+.call-sheet .call-answer { min-width: 4rem; min-height: 4rem; border-radius: 50%; font-size: 1.8rem; background: #2e7d32 }

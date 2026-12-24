@@ -112,7 +112,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
     tv?.emit('game', view(game, undefined, timestamp, names, playing))
-    for (const [member, client] of receivers) client.emit('game', view(game, member, timestamp, names, playing))
+    const villagers = room.session.villagers?.map(({ id, name }) => ({ id, name }))
+    for (const [member, client] of receivers) {
+      const own = view(game, member, timestamp, names, playing)
+      if (own.call?.open) own.call.villagers = villagers
+      if (own.call?.active) own.call.active.name = villagers?.find(v => v.id === own.call!.active!.villager)?.name ?? ''
+      client.emit('game', own)
+    }
   }
 
   // Räknas från senaste aktiviteten, aldrig från skapandet.
@@ -353,7 +359,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'call' || order?.type === 'hangup'
             || (order?.type === 'pause' && room.session.game?.timing)) return publish(room)
           return reject()
         }
@@ -410,7 +416,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
-    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop'] as const) {
+    // Bara en bybo i det här spelet går att ringa.
+    socket.on('call', villager => {
+      if (!room?.session.villagers?.some(v => v.id === villager)) return
+      command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
+    })
+    for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'hangup'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
