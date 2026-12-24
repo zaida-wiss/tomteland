@@ -882,6 +882,21 @@ Layout får tas från Lovable-repot, till exempel auktionen. Lovable-projektets 
 ## 2026-12-24 – Resultat och poäng syns innan man går vidare (ägaren, ärende #760 och #495)
 Efter varje runda i ett minispel och efter varje minispel framgår resultat och poäng tydligt, på TV och mobil, innan man går vidare till nästa plats. Där står också vem som har använt fördelar och vem som har köpt nissesamtal. Bara vem och vilken sorts sak blir offentligt, aldrig mål, samtalets mottagare eller innehåll, ledtrådar eller något saldo som inte redan visas. Ersätter att TV:n bara visar hur många samtal som köpts, och att bara TV:n visar sammanställningen. Gratis anonyma tips räknas inte som ett använt samtal (tolkning). Står i [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
 
+## 2026-12-24 – Poäng på TV:n direkt efter varje runda (godkänt av ägaren, ärende #760)
+TV:n visar poängen direkt när en runda är klar, i stället för efter 20 sekunder (8 i Would you rather). Rundans utfall på TV:n görs mindre, så att båda ryms. Ärendet #760 bygger detta.
+
+## 2026-12-24 – Utfall per fördel visas (godkänt av ägaren, ärende #495)
+Efter att en fördel använts visas vad den gav, till exempel "Peka ut: träffade", på TV:n och mobilen. Ärendet #495 bygger detta.
+
+## 2026-12-24 – Rita-gissa med 2–3 spelare blir julcharader (godkänt av ägaren, ärende #725)
+Rita-gissa kräver minst fyra spelare. Med två eller tre spelare spelas julcharader i stället.
+
+## 2026-12-24 – Säker på det fysiskt utgår från MVP (godkänt av ägaren, ärende #538)
+Det fysiska spelet kräver material och byggs inte i MVP. Tills materialet finns spelas julcharader i stället, enligt beslutet om Rita-gissa ovan.
+
+## 2026-12-24 – Lovable-layouten är med i MVP (godkänt av ägaren, ärende #200)
+Layouten från Lovable-repot, till exempel auktionen, är med i MVP. Filer och bilder läggs inte in i repot, enligt AGENTS.md. Bara nisseracet är flexmål (#459).
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
