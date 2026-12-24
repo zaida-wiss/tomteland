@@ -153,7 +153,10 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
   for (const { games, rejections } of seen) {
     await expect.poll(() => games.at(-1)?.final, answered).toMatchObject({ closed: true, waiting: [] })
     expect(rejections).toEqual([])
-    expect(games.at(-1)?.winner).toBeUndefined()
+    // Bara den första hade rätt och vinner (#126). Vyn bär aldrig någons svar eller lösningen.
+    expect(games.at(-1)?.winner).toBe(1)
+    for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(games.at(-1)?.final)).not.toContain(secret)
+    expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
 })
 

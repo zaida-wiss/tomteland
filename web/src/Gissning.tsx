@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
-import { complete, resultText, winnerText, type Val } from './gissningstext'
+import { complete, resultText, tiebreakText, winnerText, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
 import { SymbolButton } from './Icon'
 import './gissning.css'
@@ -62,4 +62,9 @@ export function GissningsResultat({ results, names }: { results: NonNullable<Gam
 // Spelet är avgjort i förtid. Syns samtidigt på TV:n och i alla telefoner.
 export function Vinnare({ winner, names }: { winner: number, names?: string[] }) {
   return <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+}
+
+// Flera rätta med lika högsta saldo: ingen vinner förrän utslaget (#127) är spelat.
+export function Lika({ tied, names }: { tied: number[], names?: string[] }) {
+  return <p className="vinnare" role="status"><span aria-hidden="true">⚖️</span> {tiebreakText(tied, names)}</p>
 }

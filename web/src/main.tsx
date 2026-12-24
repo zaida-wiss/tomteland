@@ -14,7 +14,7 @@ import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
-import { Gissning, GissningsResultat, Vinnare } from './Gissning'
+import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
@@ -226,6 +226,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
+          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}

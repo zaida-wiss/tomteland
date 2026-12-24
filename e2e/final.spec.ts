@@ -80,3 +80,49 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await expect(second.getByRole('button', { name: 'Försegla', exact: true })).toHaveCount(0)
   for (const phone of phones) await phone.close()
 })
+
+// Vinnaren (#126). Ingen klient känner lösningen, så bedömningens vy skickas in här. Reglerna testas i finalGuess.test.ts.
+test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', async ({ browser, page: tv }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true })
+  const phone = await context.newPage()
+  const show: ((change: object) => void)[] = []
+  for (const screen of [tv, phone]) await screen.routeWebSocket(/socket\.io/, socket => {
+    const server = socket.connectToServer()
+    let faked = false
+    server.onMessage(message => {
+      const text = String(message)
+      if (text.startsWith('42["game",')) {
+        if (faked) return
+        const [, view] = JSON.parse(text.slice(2)) as [string, object]
+        show[screen === tv ? 0 : 1] = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
+      }
+      socket.send(message)
+    })
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
+  await expect.poll(() => show.filter(Boolean).length).toBe(2)
+  const judged = { closed: true, sealed: [1, 2], waiting: [] }
+  const all = (change: object) => show.forEach(send => send(change))
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], final: { ...judged, tiebreak: [1, 2] } })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lika! Kalle och Lisa löste mysteriet. Ett utslag avgör.')).toBeVisible()
+    expect(await violations(screen)).toEqual([])
+  }
+  await expectMobileFit(phone)
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
+    await expect(screen.getByText(/utslag/)).toHaveCount(0)
+    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    expect(await violations(screen)).toEqual([])
+  }
+  await expectMobileFit(phone)
+  await context.close()
+})

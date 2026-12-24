@@ -193,13 +193,15 @@ export interface GameView {
   /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
   final?: {
     closed: boolean, sealed: number[], waiting: number[]
+    /** Efter bedömningen (#126): rätta lösare med lika högsta saldo, som ett utslag måste skilja åt. */
+    tiebreak?: number[]
     /** Nedräkningen i finalen (#367): först öppen diskussion, sedan betänketid. */
     clock?: { stage: FinalStep, remaining: number }
     me?: { attemptsLeft: number, sealed: boolean, options?: NonNullable<GameView['guess']>['options'] }
   }
   /** Offentligt för alla: vem som gissat fel och hur många delar som var rätt, aldrig vilka. */
   guessResults?: { seat: number, correct: number }[]
-  /** Platsnumret för den som vann genom en helt rätt tidig gissning. Finns först när spelet har avslutats. */
+  /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   phase: Phase
   paused: boolean
