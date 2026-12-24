@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Nisseprofilerna i första steget använder Lovable-bilderna (godkänt av ägaren, ärende #204)
+De 30 nisseprofilerna per omgång använder bilderna från Lovable i första steget, enligt beslutet i #200. Nya bilder kan bytas in senare utan att något annat ändras. Se [nissar](specs/NISSAR_SPEC.md).
+
 ## 2026-12-24 – Spelarlistans sidomarginal är 13,5 rem (godkänt av ägaren, ärende #626)
 Sidomarginalen i TV-ramen är 13,5 rem, som redan ligger på stage sedan #473. Ärendet #622 är löst av #473, och grenen med 13 rem tas inte vidare. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
