@@ -101,6 +101,9 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
     return [parseFloat(style.minWidth), parseFloat(style.minHeight), box.width, box.height]
   })))
   expect(smallest).toBeGreaterThanOrEqual(48)
+  // Ansiktena är minst lika stora som före rutnätet (64 px), så att man känner igen nissen.
+  const face = await phones[0].locator('.elf-picker svg').first().boundingBox()
+  expect(Math.min(face!.width, face!.height)).toBeGreaterThanOrEqual(64)
   const last = guesses.last()
   await last.scrollIntoViewIfNeeded()
   await expect(last).toBeInViewport()

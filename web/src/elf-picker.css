@@ -24,8 +24,8 @@
   font: inherit;
   cursor: pointer;
 }
-.elf-picker-ruta svg { width: 3.25rem; height: 3.25rem }
-.elf-picker-namn { font-size: .9rem; text-align: center; overflow-wrap: anywhere; min-width: 0 }
+.elf-picker-ruta svg { width: 4rem; height: 4rem }
+.elf-picker-namn { font-size: .9rem; text-align: center; hyphens: auto; overflow-wrap: anywhere; min-width: 0 }
 .elf-picker-ruta.valt { border-color: #ffd98a; background: rgba(255, 217, 138, .2) }
 .elf-picker-bock {
   position: absolute;
