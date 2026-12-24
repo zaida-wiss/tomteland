@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro } from './helpers.js'
 import { joinGame } from './intro.js'
+import { expectMobileFit } from './mobileFit.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
 test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till servern', async ({ browser, page: tv }) => {
@@ -172,4 +173,112 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
   await expect(forstRad.getByRole('button', { name: 'Misstankegrad 1', pressed: true })).toHaveCount(1)
   await expect(rader.last()).toHaveAttribute('aria-label', forst)
   for (const phone of phones) await phone.close()
+})
+
+// #316: under paus kan varje spelare öppna spelboken och ändra sina misstankar, också mitt i ett minispel.
+test('misstankar går att ändra under paus och finns kvar när spelet fortsätter', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await skipIntro(tv)
+  // Charaden pågår: då är spelboken stängd tills någon pausar.
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(phones[0].locator('.charade')).toBeVisible()
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  await tv.getByRole('button', { name: 'Pausa' }).click()
+
+  for (const phone of phones) {
+    await expect(phone.getByText('Pausat', { exact: true })).toBeVisible()
+    await expect(phone.getByRole('button', { name: /Spelbok/ })).toBeVisible()
+    await expectMobileFit(phone)
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('tab', { name: /Misstankar/ }).click()
+    await phone.getByRole('group').first().getByRole('button', { name: 'Misstankegrad 5' }).click()
+    await expect(phone.getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
+    await expectMobileFit(phone)
+    // Boken stängs, och Starta går att nå igen.
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('button', { name: 'Starta', exact: true }).click()
+  }
+  await expect(phones[0].getByText('Pausat', { exact: true })).toHaveCount(0)
+
+  // Nästa paus: samma grad finns kvar.
+  await tv.getByRole('button', { name: 'Pausa' }).click()
+  await phones[0].getByRole('button', { name: /Spelbok/ }).click()
+  await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
+  await expect(phones[0].getByRole('group').first().getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
+  for (const phone of phones) await phone.close()
+})
+
+// #576: vem, föremål, plats och motiv ser likadana ut och fungerar likadant, från att spelet börjar.
+test('misstankar har fyra kategorier som sparas var för sig och ryms på liten mobil', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  let frames = 0
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
+    phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
+    await joinGame(phone, url!)
+    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  const [phone] = phones
+  const oppna = async () => {
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    await phone.getByRole('tab', { name: /Misstankar/ }).click()
+  }
+  const rader = phone.getByRole('group')
+  const kategori = (namn: string) => phone.getByRole('tab', { name: namn, exact: true })
+  await oppna()
+  await expect(kategori('Vem')).toHaveAttribute('aria-selected', 'true')
+  await expect(rader).toHaveCount(2)
+  const innan = frames
+  const valda: Record<string, string> = {}
+  for (const namn of ['Föremål', 'Plats', 'Motiv']) {
+    await kategori(namn).click()
+    await expect(kategori(namn)).toHaveAttribute('aria-selected', 'true')
+    expect(await rader.count()).toBeGreaterThan(1)
+    await expect(phone.getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(await rader.count())
+    // Varje rad har en synlig bild. Listan får skrolla, men sidan ryms (beslut 2026-12-23, #565).
+    // Samma design som gissningens lista (#684): ljudknapp på varje rad, och bild och tryckytor minst 48 px.
+    await expect(rader.getByRole('button', { name: /^Lyssna på / })).toHaveCount(await rader.count())
+    for (const knapp of [...await rader.first().getByRole('button').all(), ...await phone.getByRole('tab').all()]) {
+      const ruta = (await knapp.boundingBox())!
+      expect(ruta.height).toBeGreaterThanOrEqual(47.9)
+      expect(ruta.width, await knapp.evaluate(e => e.textContent + e.className)).toBeGreaterThanOrEqual(47.9)
+    }
+    for (const bild of await phone.locator('.misstankar-bild').all()) expect((await bild.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+    // Själva bilden, inte bara knappen, är 48 px så att den känns igen.
+    for (const bild of await phone.locator('.misstankar-bild > :is(svg, img, .elf-portrait)').all()) expect((await bild.boundingBox())!.width).toBeGreaterThanOrEqual(47.9)
+    const lista = (await phone.locator('.misstankar').boundingBox())!
+    expect(lista.y + lista.height).toBeLessThanOrEqual(568)
+    expect(await phone.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([320, 568])
+    expect(await phone.locator('.misstankar').evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
+    valda[namn] = (await rader.last().getAttribute('aria-label'))!
+    await rader.last().getByRole('button', { name: 'Misstankegrad 5' }).click()
+    await expect(rader.first()).toHaveAttribute('aria-label', valda[namn])
+  }
+  await kategori('Vem').click()
+  await expect(phone.getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(0)
+  expect(frames).toBe(innan)
+
+  await phone.reload()
+  await oppna()
+  for (const [namn, vald] of Object.entries(valda)) {
+    await kategori(namn).click()
+    await expect(rader.first()).toHaveAttribute('aria-label', vald)
+    await expect(rader.first().getByRole('button', { name: 'Misstankegrad 5', pressed: true })).toHaveCount(1)
+  }
+  for (const screen of phones) await screen.close()
 })

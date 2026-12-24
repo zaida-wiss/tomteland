@@ -3,17 +3,25 @@ import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
+import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
+import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
+import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
+import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { WyrMobile, WyrTv } from './Wyr'
-import { Gissning, GissningsResultat, Vinnare } from './Gissning'
+import { DrawingMobile, DrawingTv } from './Drawing'
+import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
+import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
-import { Fordelar } from './Fordelar'
+import { Fordelar, usable } from './Fordelar'
+import { Uppdrag } from './Uppdrag'
+import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
@@ -125,19 +133,25 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       <TittaPaTv />
     )
   }
-  const timing = !!game.timing && game.timing.stage !== 'done'
-  const playing = timing || (game.minigame && !game.minigame.finished)
+  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
+  const reaction = !!game.reaction && game.reaction.stage !== 'done'
+  const betting = !!game.bet && game.bet.stage !== 'done'
+  const letters = !!game.letters && !game.letters.finished
+  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel.
+  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || !!game.drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
+  // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
+  const bidding = !!game.auction && !game.auction.resolved
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
-      {game.story && game.phase !== 'intro' && !game.paused && !playing && (
+      {game.story && game.phase !== 'intro' && !game.paused && !playing && !game.drawing && (
         <div className="story">
           {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
         </div>
@@ -148,6 +162,13 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
+      {game.drawing && (tv
+        ? <DrawingTv drawing={game.drawing} names={game.names} />
+        : <DrawingMobile paused={game.paused} drawing={game.drawing}
+            ready={() => { if (socket.connected) socket.emit('drawready') }}
+            send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
+            right={nr => { if (socket.connected) socket.emit('drawright', nr) }}
+            skip={nr => { if (socket.connected) socket.emit('drawskip', nr) }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -156,19 +177,44 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       ) : (
         <>
-          {game.preparation && <Preparation game={game} choose={action => {
+          {game.preparation && !game.drawing && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
-          {game.wait && <Wait wait={game.wait} />}
+          {game.wait && !game.drawing && <Wait wait={game.wait} />}
+          {game.auction && (tv
+            ? <AuktionTv auction={game.auction} names={game.names ?? []} />
+            : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
+                send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
+                pass={() => { if (socket.connected) socket.emit('pass') }} />)}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
-          {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
+          {game.sorting && (tv
+            ? <SorteringskampenTv sorting={game.sorting} names={game.names}
+                stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }} />
+            : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+          {game.reaction && (tv || reaction) && (tv
+            ? <ReaktionTv reaction={game.reaction} names={game.names}
+                fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
+            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
+                send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
+          {game.bet && (tv || betting) && (tv
+            ? <SakerPaDetTv bet={game.bet} names={game.names} />
+            : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
+                begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
+                stop={() => { if (socket.connected) socket.emit('stop') }}
+                missed={() => { if (socket.connected) socket.emit('missed') }} />)}
+          {game.letters && (tv
+            ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
+            : <BokstavsgrotenMobil letters={game.letters}
+                move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
+                skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
+          {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !game.final && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !game.drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !game.drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -180,20 +226,24 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
-          {game.winner && <Vinnare winner={game.winner} names={game.names} />}
+          {tv && game.winner && game.reveal
+            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} profiles={profiles} />
+            : game.winner && <Vinnare winner={game.winner} names={game.names} />}
+          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} framkommet={game.framkommet} />}
         </>
       )}
+      {/* Under paus går spelboken alltid att öppna, också mitt i ett minispel (#316). */}
+      {me && (game.paused || (!playing && !game.wyr && !game.drawing)) && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet} />}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && (
         <div className="game-tools">
           {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
-          {!game.paused && !game.wyr && !timing && (
+          {!game.paused && !game.wyr && !timing && !reaction && !letters && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -480,7 +530,17 @@ function App() {
           </>
         )}
       </section>
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} />}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
+        choices={(game.targets ?? []).map(seat => {
+          const elf = withPhoto(peers).find(p => p.seat === seat)
+          return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+        })}
+        use={(id, target) => {
+          if (!socket.connected) return
+          if (target === undefined) socket.emit('use', id)
+          else socket.emit('use', id, target)
+        }} />}
+      {!tv && playing && game.me && <Uppdrag missions={game.missions} start={id => { if (socket.connected) socket.emit('mission', id) }} />}
       {home && entering && !ended && <p className="greeting">Välkomna till Tomteland. Slå er ner, så börjar mysteriet snart.</p>}
     {tv && invite && state && !ended && !replaced && !entering && !rejected && (
       // Efter start blir skylten en miniatyr uppe till vänster (#564).

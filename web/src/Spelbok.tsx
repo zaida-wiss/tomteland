@@ -1,14 +1,23 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
-import { misstankar, type Grad } from './misstankar'
+import { misstankar, type Grad, type Kategori } from './misstankar'
 import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
+import { caption, Picture } from './Valslista'
+import './gissning.css'
 import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }
+
+const KATEGORIER: { id: Kategori, symbol: string, namn: string }[] = [
+  { id: 'culprit', symbol: '👤', namn: 'Vem' },
+  { id: 'item', symbol: '🎁', namn: 'Föremål' },
+  { id: 'place', symbol: '📍', namn: 'Plats' },
+  { id: 'motive', symbol: '💭', namn: 'Motiv' }
+]
 
 // Berättarens repliker i ordning. Man kan bläddra bakåt i listan (#346).
 export function ReplikLista({ replikor }: { replikor: string[] }) {
@@ -20,7 +29,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [], framkommet }: { rum: string, names?: string[], profiles?: Profil[], framkommet?: GameView['framkommet'] }) {
+export function Spelbok({ rum, names = [], profiles = [], choices, framkommet }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], framkommet?: GameView['framkommet'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [open, setOpen] = useState(false)
@@ -31,12 +40,20 @@ export function Spelbok({ rum, names = [], profiles = [], framkommet }: { rum: s
     if (import.meta.env.DEV) exempelbok(bok, window.parent !== window)
     return bok.las()
   })
-  const [niva, setNiva] = useState(() => bedomning.las(names.length))
-  const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad); setNiva(bedomning.las(names.length)) }
-  const poster: Post[] = names.map((namn, plats) => {
+  const [kategori, setKategori] = useState<Kategori>('culprit')
+  // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
+  const [, ritaOm] = useState(0)
+  const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
+  const portratt = (plats: number) => {
     const profil = profiles.find(p => p.seat === plats + 1)
-    return { id: String(plats), namn, grad: niva[plats], bild: profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} />, framkommet: framkommet?.[plats + 1] }
-  })
+    return profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} view="head" />
+  }
+  // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
+  const alternativ: { namn: string, bild?: ReactNode }[] = kategori === 'culprit'
+    ? names.map((namn, plats) => ({ namn, bild: portratt(plats) }))
+    : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
+  const grader = bedomning.las(alternativ.length, kategori)
+  const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats], framkommet: kategori === 'culprit' ? framkommet?.[plats + 1] : undefined }))
   return (
     <div className="spelbok">
       <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
@@ -55,8 +72,15 @@ export function Spelbok({ rum, names = [], profiles = [], framkommet }: { rum: s
             </label>
           ) : (
             <>
-              <small>Bara i din telefon. Högst misstanke överst. ✖ fäller ner den som inte är misstänkt.</small>
-              <Misstankslista poster={poster} onSatt={satt} />
+              <div role="tablist" aria-label="Kategori" className="spelbok-flikar misstankar-kategorier">
+                {KATEGORIER.map(({ id, symbol, namn }) => (
+                  <button key={id} role="tab" aria-selected={kategori === id} onClick={() => setKategori(id)}>
+                    <span aria-hidden="true">{symbol}</span>{namn}
+                  </button>
+                ))}
+              </div>
+              <small>Bara i din telefon. ✖ = inte misstänkt</small>
+              <Misstankslista key={kategori} poster={poster} onSatt={satt} />
             </>
           )}
         </>

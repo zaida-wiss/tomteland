@@ -1,5 +1,6 @@
 // Utvecklingsvyn: mobil, TV, mobil. Serveras bara av Vite lokalt och byggs aldrig (#244, #245).
-import type { ClientEvents } from '@tomteland/shared'
+import { io, type Socket } from 'socket.io-client'
+import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 
 // Mobil 2 behöver egen lagring för att bli en egen spelare, därför 127.0.0.1.
 if (location.hostname !== 'localhost') location.hostname = 'localhost'
@@ -9,6 +10,13 @@ const places: [Place, string][] = [
   ['lobby', 'Lobbyn'], ['intro', 'Introt'], ['wyr', 'Would you rather'],
   ['charades-start', 'Julcharader: start'], ['charades-play', 'Julcharader: pågår'], ['charades-result', 'Julcharader: resultat'],
   ['timing', 'Gissa tiden'],
+  ['drawing', 'Rita-gissa'],
+  ['sorting', 'Sorteringskampen'],
+  ['balloons', 'Ballongtävlingen'],
+  ['reaction', 'Reaktionsfoto'],
+  ['bet', 'Säker på det? Muntligt'],
+  ['letters', 'Bokstavsgröten'],
+  ['auction', 'Nisseauktionen'],
   ['guess', 'Gissningen'],
   ...Array.from({ length: 9 }, (_, i): [Place, string] => [`round-${i + 2}` as Place, `Runda ${i + 2}`]),
   ['final', 'Finalen']
@@ -25,23 +33,40 @@ function item(label: string, run: () => void) {
   list.append(button)
 }
 for (const [place, label] of places) {
-  item(label, () => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin))
+  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin) })
 }
-// Minispel som ännu inte finns: inaktiv knapp märkt ”saknas” (#484, beslut 2026-12-23). Blir aktiv när minispelet byggs.
-const missing = document.createElement('button')
-missing.textContent = 'Rita-gissa: saknas'
-missing.disabled = true
-list.append(missing)
+// Lagspel i julcharader (#554) kräver fyra spelare. Två extra utan egen mobilruta går med i lobbyn, sedan startar charaden.
+let room: string | undefined
+let extras: Promise<unknown> | undefined
+const sockets: Socket<ServerEvents, ClientEvents>[] = []
+// De två extra spelarna kan inte trycka på något. Andra knappar kopplar därför från dem, så att spelet bara väntar på de två mobilerna.
+function dropExtras() {
+  for (const socket of sockets.splice(0)) socket.disconnect()
+  extras = undefined
+}
+function extra() {
+  return new Promise<void>(resolve => {
+    const socket: Socket<ServerEvents, ClientEvents> = io({ auth: { token: crypto.randomUUID() } })
+    sockets.push(socket)
+    socket.once('private', () => socket.emit('level', 'adult', () => resolve()))
+    socket.once('connect', () => socket.emit('join', room!))
+  })
+}
+const jump = (place: Place) => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin)
+item('Julcharader: lag', () => {
+  if (!room) return
+  if (!extras) jump('lobby')
+  extras ??= Promise.all([extra(), extra()])
+  void extras.then(() => jump('charades-play'))
+})
 
 const saved = 'tomteland:dev:tv'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('')
 item('Nytt spel', () => { localStorage.removeItem(saved); location.reload() })
 
-let joined = false
 addEventListener('message', event => {
-  const room = event.data?.tomtelandRoom
-  if (!room || joined || event.source !== tv.contentWindow) return
-  joined = true
+  if (room || !event.data?.tomtelandRoom || event.source !== tv.contentWindow) return
+  room = event.data.tomtelandRoom as string
   frame('phone1').src = `/join/${room}`
   frame('phone2').src = `http://127.0.0.1:${location.port}/join/${room}`
 })

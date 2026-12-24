@@ -29,7 +29,10 @@ export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckni
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
 export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: FinalStep) => void, end: () => void }) {
-  const timing = !!game.timing && game.timing.stage !== 'done'
+  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
+  const reaction = !!game.reaction && game.reaction.stage !== 'done'
+  const betting = !!game.bet && game.bet.stage !== 'done'
+  const letters = !!game.letters && !game.letters.finished
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
   // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
   useEffect(() => {
@@ -43,7 +46,7 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       <SoundButton />
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet"><Icon name="play" /></button>
-        : !timing && <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}
+        : !timing && !reaction && !letters && <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}
       {game.phase === 'intro' && !game.paused && !game.wyr && (
         <button onClick={() => sure('Hoppa över introt?', () => host('introdone'))} aria-label="Hoppa över introt" title="Hoppa över introt"><Icon name="skip" /></button>
       )}
@@ -53,13 +56,19 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       {game.wait && (
         <button onClick={() => sure('Hoppa över väntetiden?', () => host('skip'))} aria-label="Hoppa över väntetiden" title="Hoppa över väntetiden"><Icon name="skip" /></button>
       )}
+      {game.auction && !game.auction.resolved && !game.paused && (
+        <button onClick={() => sure('Hoppa över auktionen? Buden som finns räknas.', () => host('skip'))} aria-label="Hoppa över auktionen" title="Hoppa över auktionen"><Icon name="skip" /></button>
+      )}
       {game.final && !game.final.closed && !game.paused && game.final.clock?.stage === 'discussion' && (
         <button onClick={() => sure('Börja betänketiden nu? Då kan de förseglas.', () => host('skip', 'discussion'))} aria-label="Börja betänketiden" title="Börja betänketiden"><Icon name="skip" /></button>
       )}
       {game.final && !game.final.closed && !game.paused && game.final.clock?.stage !== 'discussion' && (
         <button onClick={() => sure('Avsluta slutgissningen? De som inte har förseglat får inte gissa.', () => host('skip', game.final?.clock?.stage))} aria-label="Avsluta slutgissningen" title="Avsluta slutgissningen"><Icon name="skip" /></button>
       )}
-      {(timing || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
+      {game.bet?.stage === 'ready' && !game.paused && (
+        <button onClick={() => sure('Byta till en ny utmaning?', () => host('swap'))} aria-label="Byt utmaning" title="Byt utmaning"><Icon name="swap" /></button>
+      )}
+      {(timing || reaction || betting || letters || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}
       {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}

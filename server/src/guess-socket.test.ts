@@ -45,7 +45,7 @@ const answered = { timeout: 4000 }
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 // Ett rum med TV och tre mobiler, sparat mitt i minispel 7 med 50 tomtepengar var.
-async function roundSeven(phase: Game['phase'] = 'round-7') {
+async function roundSeven(phase: Game['phase'] = 'round-7', extra: (players: string[]) => Partial<Game> = () => ({})) {
   await start()
   const owner = randomUUID()
   const tokens = [randomUUID(), randomUUID(), randomUUID()]
@@ -63,7 +63,7 @@ async function roundSeven(phase: Game['phase'] = 'round-7') {
   }
   // Finalen i betänketid (#367), med en klocka i verklig tid så att tickarna inte flyttar fasen under testet.
   const thinking = phase === 'final' ? { finalClock: { stage: 'thinking' as const, deadline: Date.now() + 600000 } } : {}
-  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])), ...thinking }
+  game = { ...game, coins: Object.fromEntries(players.map(p => [p, 50])), ...thinking, ...extra(players) }
   await store.save({ ...session, game, version: session.version + 1 })
   store.close()
   await start()
@@ -153,8 +153,15 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
   for (const { games, rejections } of seen) {
     await expect.poll(() => games.at(-1)?.final, answered).toMatchObject({ closed: true, waiting: [] })
     expect(rejections).toEqual([])
-    expect(games.at(-1)?.winner).toBeUndefined()
+    // Bara den första hade rätt och vinner (#126). Vyn bär aldrig någons svar eller lösningen.
+    expect(games.at(-1)?.winner).toBe(1)
+    for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(games.at(-1)?.final)).not.toContain(secret)
+    // Lösningen når ingen klient före vinnaren (#128).
+    expect(games.slice(0, -1).filter(g => g.reveal !== undefined)).toEqual([])
+    expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
+  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.seat, item: right.item, place: right.place, motive: right.motive })
+  for (const phone of seen.slice(1)) expect(phone.games.at(-1)?.reveal).toBeUndefined()
 })
 
 it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
@@ -183,4 +190,28 @@ it('ett avslutat spel sparas med tidpunkten då det blev klart', async () => {
   const saved = await store.find({ _id: String(tvRoom) }, new Date())
   store.close()
   expect(saved?.finishedAt).toBeGreaterThanOrEqual(before)
+})
+
+// #632: en köpt fördel används från mobilen i förberedelsen före minispelet, och försvinner ur spelarens panel.
+it('en köpt fördel används från mobilen och försvinner, och TV:n får aldrig se den', async () => {
+  const advantage = { id: 'f1', kind: 'peek' as const, price: 40 }
+  const { tv, phones, players } = await roundSeven('round-7', ([first]) => ({
+    ready: [], advantages: { [first]: [advantage] }
+  }))
+  const phone = collect(phones[0])
+  const screen = collect(tv)
+  await pause(300)
+  expect(phone.games.at(-1)?.advantages).toEqual([advantage])
+  expect(phone.games.at(-1)?.targets).toEqual([2, 3])
+  phones[0].emit('use', 'finns-inte', 2)
+  phones[0].emit('use', 42)
+  phones[0].emit('use', 'f1', 'b')
+  phones[0].emit('use', 'f1', 2)
+  phones[0].emit('use', 'f1', 2)
+  await pause(300)
+  // Felaktig indata avvisas. En fördel som inte längre finns är ett dubbeltryck och kastar ingen ur spelet.
+  expect(phone.rejections).toHaveLength(2)
+  expect(phone.games.at(-1)?.advantages).toEqual([])
+  expect(screen.games.every(g => !('advantages' in g) && !('targets' in g))).toBe(true)
+  expect(players).toHaveLength(3)
 })

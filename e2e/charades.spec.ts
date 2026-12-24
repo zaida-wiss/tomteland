@@ -75,7 +75,7 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
-  const phones = []
+  const phones: import('@playwright/test').Page[] = []
   for (let count = 1; count <= 30; count++) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
@@ -86,14 +86,24 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   await skipIntro(tv)
   await expect(tv.getByText(/slår larm/)).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
-  const guesses = phones[0].getByRole('button', { name: /gissade rätt$/ })
+  // 30 spelare spelar i lag (#554): den som visar lottas, så mobilen letas upp. Laget har tio, alltså nio att välja.
+  let actor = phones[0]
+  await expect.poll(async () => {
+    for (const phone of phones) {
+      if (!await phone.getByRole('button', { name: 'Jag är redo' }).isVisible()) continue
+      actor = phone
+      return true
+    }
+    return false
+  }, { timeout: 30000 }).toBe(true)
+  await actor.getByRole('button', { name: 'Jag är redo' }).click()
+  const guesses = actor.getByRole('button', { name: /gissade rätt$/ })
   await expect(guesses.first()).toBeVisible()
   const count = await guesses.count()
   expect(count).toBeGreaterThan(3)
-  const sideways = await phones[0].evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+  const sideways = await actor.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
   expect(sideways).toBe(false)
-  const scrolls = await phones[0].locator('.elf-picker').evaluate(el => el.scrollHeight > el.clientHeight)
+  const scrolls = await actor.locator('.elf-picker').evaluate(el => el.scrollHeight > el.clientHeight)
   expect(scrolls).toBe(true)
   // Tryckytor på mobil är minst 48 × 48 CSS-pixlar (beslut 2026-12-24).
   const smallest = await guesses.evaluateAll(els => Math.min(...els.flatMap(el => {
@@ -102,7 +112,7 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
   })))
   expect(smallest).toBeGreaterThanOrEqual(48)
   // Ansiktena är minst lika stora som före rutnätet (64 px), så att man känner igen nissen.
-  const face = await phones[0].locator('.elf-picker svg').first().boundingBox()
+  const face = await actor.locator('.elf-picker svg').first().boundingBox()
   expect(Math.min(face!.width, face!.height)).toBeGreaterThanOrEqual(64)
   const last = guesses.last()
   await last.scrollIntoViewIfNeeded()

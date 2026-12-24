@@ -4,6 +4,7 @@ import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
+import { fyll } from './manga.js'
 
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
@@ -33,11 +34,12 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp, den lilla symbolen för att lämna, fördelslådans flik och gissningsikonen, som alltid syns (#449, #477).
-  await expect(first.getByRole('button')).toHaveCount(4)
-  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
+  // Bara Stopp, den lilla symbolen för att lämna, lådornas två flikar och gissningsikonen, som alltid syns (#449, #477, #496).
+  await expect(first.getByRole('button')).toHaveCount(5)
+  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar', 'Dina uppdrag']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
   const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
+  expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina uppdrag')).y)
   await expect(tv.getByRole('button', { name: 'Pausa spelet' })).toHaveCount(0)
   await expectMobileFit(first)
   await expectNothingCut(first, 'mobil klockan går')
@@ -59,8 +61,17 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()
   await expect(order).toHaveCount(3)
-  expect((await order.allInnerTexts()).map(text => text.replace(/^\W+/, ''))).toEqual([names[1], names[0], names[2]])
+  for (const [index, name] of [names[1], names[0], names[2]].entries()) await expect(order.nth(index)).toContainText(name)
   await expect(tv.getByText('Klart!')).toBeVisible()
+  // Tiderna först, sedan vinnaren efter fem sekunder (#515).
+  await expect(tv.getByText('Vinnare')).toHaveCount(0)
+  await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+  expect(await violations(tv)).toEqual([])
+  await expectNothingCut(tv, 'TV vinnare')
+  // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).
+  await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
+  await expect(order.first()).toContainText('tomtepengar')
+  await expectNothingCut(tv, 'TV sorterad lista')
   await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
   // Berättarens textruta får inte ligga över listan.
@@ -68,3 +79,35 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expectMobileFit(third)
   for (const phone of phones) await phone.close()
 })
+
+// Utfallet ryms på TV:n även med många spelare (#515).
+for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as const) {
+  test(`${antal} spelares utfall ryms på TV:n ${width}×${height}`, async ({ page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    test.setTimeout(60000)
+    await tv.setViewportSize({ width, height })
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: antal }, () => undefined))
+    await jump(tv, 'timing')
+    const nedrakning = tv.getByRole('timer', { name: 'Nedräkning' })
+    await expect(nedrakning).toBeVisible()
+    await expect(nedrakning).toHaveCount(0, { timeout: 15000 })
+    for (const socket of spelare) socket.emit('stop')
+    const order = tv.getByRole('list', { name: 'Har stoppat' }).getByRole('listitem')
+    await expect(order).toHaveCount(antal)
+    await expectNothingCut(tv, 'TV tiderna')
+    await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+    await expectNothingCut(tv, 'TV vinnaren')
+    await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
+    await expectNothingCut(tv, 'TV sorterad lista')
+    // Inom TV:ns säkra yta, de innersta 90 procenten.
+    for (const row of await order.all()) {
+      const box = (await row.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual(height * 0.95)
+    }
+    expect(await violations(tv)).toEqual([])
+    for (const socket of spelare) socket.disconnect()
+  })
+}

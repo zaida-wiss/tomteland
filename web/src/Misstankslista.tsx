@@ -37,6 +37,7 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
         <div className="misstankar-stor" role="group" aria-label={post.namn} data-fri={post.grad === 0 ? 'true' : undefined}>
           <span className="misstankar-stor-bild">{post.bild}</span>
           <span className="misstankar-namn">{post.namn}</span>
+          <LyssnaKnapp namn={post.namn} />
           <Markor id={post.id} grad={post.grad} namn={post.namn} satt={satt} />
           <Falla id={post.id} grad={post.grad} namn={post.namn} satt={satt} />
           <button type="button" className="misstankar-tillbaka" aria-label="Tillbaka till listan" data-fokus="tillbaka"
@@ -55,10 +56,14 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
           <div key={id} role="group" aria-label={namn} data-rad={id} data-fri={grad === 0 ? 'true' : undefined} className="misstankar-rad">
             <button type="button" className="misstankar-bild" aria-label={`Visa ${namn} stort`} data-fokus={`bild:${id}`}
               onClick={() => { fokus.current = 'tillbaka'; setStor(id) }}>{bild}</button>
-            <span className="misstankar-namn">{namn}</span>
-            {framkommet && <button type="button" className="misstankar-ut" aria-expanded={ute === id}
-              aria-label={`Vad som framkommit om ${namn}`} title={`Vad som framkommit om ${namn}`}
-              onClick={() => setUte(ute === id ? null : id)}>{ute === id ? '▲' : '▼'}</button>}
+            {framkommet
+              ? <button type="button" className="misstankar-ut" aria-expanded={ute === id}
+                  aria-label={`Vad som framkommit om ${namn}`} title={`Vad som framkommit om ${namn}`}
+                  onClick={() => setUte(ute === id ? null : id)}>
+                  <span className="misstankar-namn">{namn}</span><span aria-hidden="true">{ute === id ? '▲' : '▼'}</span>
+                </button>
+              : <span className="misstankar-namn">{namn}</span>}
+            <LyssnaKnapp namn={namn} />
             <Falla id={id} grad={grad} namn={namn} satt={satt} />
             <Markor id={id} grad={grad} namn={namn} satt={satt} />
             {framkommet && ute === id && <Utfallt namn={namn} framkommet={framkommet} />}
