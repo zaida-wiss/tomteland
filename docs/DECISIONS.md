@@ -27,6 +27,8 @@ Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avg
 
 ## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
 Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
+## 2026-12-24 – Gissatiden: tidskontrollen gäller bara tidsvisningen tills vidare (godkänt av ägaren, ärende #664)
+Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` och undantar inte längre miniskylten. Det är smalare än tidigare. Den bredare kontrollen ligger i ärende #681 (underärende till #664).
 
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
