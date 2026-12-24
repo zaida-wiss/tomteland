@@ -105,13 +105,19 @@ test('bilden är kvar i en final utan vinnare och tas bort när vinnaren är uts
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   let show: ((change: object) => void) | undefined
+  // Ett sent svar från servern får inte skriva över den påhittade vyn.
+  let faked = false
   await phone.routeWebSocket(/socket\.io/, socket => {
     const server = socket.connectToServer()
     server.onMessage(message => {
       const text = String(message)
       if (text.startsWith('42["game",')) {
         const [, view] = JSON.parse(text.slice(2)) as [string, object]
-        show = change => socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        if (faked) return
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
       }
       socket.send(message)
     })
