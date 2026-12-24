@@ -1,4 +1,13 @@
+import { once as nodeOnce } from 'node:events'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { randomUUID } from 'node:crypto'
+import type { AddressInfo } from 'node:net'
+import { io, type Socket } from 'socket.io-client'
 import { describe, expect, it } from 'vitest'
+import { createServer } from './server.js'
+import { localStore } from './store.js'
 import { newGame, play, view, type Command, type Game, type RoundContext } from './engine.js'
 import type { Minigame } from './playOrder.js'
 
@@ -83,4 +92,36 @@ it('paus och Klar går inte medan Rita-gissa pågår', () => {
   const game = ready(preparing('rita-gissa'))
   expect(play(game, { type: 'done', player: 'a' }, context())).toBeUndefined()
   expect(play(game, { type: 'next', player: 'a' }, context())).toBeUndefined()
+})
+
+// Webbläsartesterna spelar julcharader överallt, även mot den driftsatta dev-miljön: TV:n säger till när den ansluter.
+it.each([[{}, true], [{ baraCharader: true }, undefined]] as const)('servern kopplar in minispelen om inte TV:n ber om julcharader (%o)', async (extra, wired) => {
+  const directory = mkdtempSync(join(tmpdir(), 'tomteland-inkoppling-'))
+  const path = join(directory, 'spel.sqlite')
+  const server = createServer(path, Date.now, { minigames: true })
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+  const clients: Socket[] = []
+  const connect = (auth: object) => {
+    const socket = io('http://127.0.0.1:' + (server.http.address() as AddressInfo).port, { auth: { token: randomUUID(), ...auth }, reconnection: false })
+    clients.push(socket)
+    return socket
+  }
+  const once = (socket: Socket, event: string) => new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
+  try {
+    const tv = connect(extra)
+    const [id] = await once(tv.emit('create'), 'room') as [string]
+    for (const phone of [connect({}), connect({})]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
+    const intro = new Promise<void>(resolve => { tv.on('game', game => { if (game.phase === 'intro') resolve() }) })
+    tv.emit('start')
+    await intro
+    const store = localStore(path)
+    const session = await store.find({ _id: String(id) }, new Date())
+    store.close()
+    expect(session?.game?.wired).toBe(wired)
+  } finally {
+    for (const socket of clients) socket.close()
+    await server.io.close()
+    rmSync(directory, { recursive: true, force: true })
+  }
 })

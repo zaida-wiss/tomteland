@@ -160,7 +160,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = room.session
     const playing = online(room)
     const child = children(room, playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames, auction: devTools ? AUCTION_ITEMS : [] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true

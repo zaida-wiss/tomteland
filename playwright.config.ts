@@ -10,6 +10,8 @@ export default defineConfig({
   timeout: live ? 90000 : 30000,
   use: {
     baseURL,
+    // Testerna spelar julcharader på alla minispelsplatser, så att de går likadant varje gång. Gäller även mot dev.
+    storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'tomteland-bara-charader', value: '1' }] }] },
     launchOptions: { executablePath: process.env.CHROMIUM_PATH }
   },
   webServer: live ? undefined : [
@@ -17,7 +19,7 @@ export default defineConfig({
       command: 'npm start',
       url: `http://127.0.0.1:${API_PORT}/health`,
       // Utvecklingsläget låter testerna hoppa till minispel som inte ligger i spelordningen än (#514).
-      env: { PORT: String(API_PORT), TEST_WEB_PORT: String(WEB_PORT), TOMTELAND_DEV: '1', TOMTELAND_BARA_CHARADER: '1' }
+      env: { PORT: String(API_PORT), TEST_WEB_PORT: String(WEB_PORT), TOMTELAND_DEV: '1' }
     },
     { command: `npx vite preview web --host 127.0.0.1 --strictPort --port ${WEB_PORT}`, url: baseURL }
   ]

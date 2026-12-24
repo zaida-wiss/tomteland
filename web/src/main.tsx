@@ -257,7 +257,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
 }
 
 let token = device(host) ?? randomId()
-const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false, auth: { token } })
+const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false,
+  // Webbläsartesterna ber om julcharader på alla minispelsplatser, så att de går likadant varje gång.
+  auth: { token, ...localStorage.getItem('tomteland-bara-charader') === '1' && { baraCharader: true } } })
 
 function App() {
   const [entering, setEntering] = useState(manual)
