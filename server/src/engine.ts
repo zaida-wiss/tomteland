@@ -182,7 +182,9 @@ function syncMatch(game: Game, context: RoundContext): Game {
   if (!turn || !match || match.result || game.paused) return game
   if (turn.stage === 'waiting' && game.left.includes(turn.drawer)) {
     const state = replaceDrawer(match, used, game.left, context.online)
-    return state ? { ...game, drawing: state.turn, drawingMatch: state.match, drawingWords: state.used } : game
+    // Ingen kvar att ge turen till: den avslutas, så att matchen kan avgöras.
+    return state ? { ...game, drawing: state.turn, drawingMatch: state.match, drawingWords: state.used }
+      : { ...game, drawing: { ...turn, stage: 'finished', deadline: context.now + BETWEEN_TIME } }
   }
   if (turn.stage !== 'finished') return game
   if (turn.deadline === undefined) return { ...game, drawing: { ...turn, deadline: context.now + BETWEEN_TIME } }

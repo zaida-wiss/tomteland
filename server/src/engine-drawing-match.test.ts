@@ -107,4 +107,12 @@ describe('Rita-gissa: lag', () => {
     m.wait(10000)
     expect(m.seen().match!.team).toBe(2)
   })
+
+  it('lämnar hela laget före matchens sista tur avgörs matchen ändå', () => {
+    const m = match()
+    for (let i = 0; i < 5; i++) { m.turn(i % 3 === 0 ? 1 : 0); m.wait(10000) }
+    for (const seat of m.seen().match!.teams[2]!) m.run({ type: 'leave', player: six[seat - 1]! })
+    m.wait(10000)
+    expect(m.seen().match!.result).toEqual({ winners: [0], share: 150 })
+  })
 })
