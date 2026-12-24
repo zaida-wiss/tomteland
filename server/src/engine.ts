@@ -10,7 +10,7 @@ import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOr
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
-import { sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
+import { moveWaiting, setSortingSize, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -142,7 +142,7 @@ export type Command =
   /** Spelaren har hört det anonyma tipset och lägger på. */
   | { type: 'tipheard', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', seat?: number, step?: HostStep }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', seat?: number, step?: HostStep, size?: number, to?: number }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -175,7 +175,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context)
+  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now), context?.now)), context)), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -592,6 +592,9 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     const player = Number.isInteger(command.seat) ? game.players[command.seat! - 1] : undefined
     return player && context ? stopSorting(game, player, context) : undefined
   }
+  // Sorteringskampen (#521): TV:n väljer gruppstorlek och flyttar väntande deltagare före start.
+  if (command.action === 'sortsize') return context && command.size !== undefined ? setSortingSize(game, command.size, context) : undefined
+  if (command.action === 'sortmove') return context && command.seat !== undefined && command.to !== undefined ? moveWaiting(game, command.seat, command.to, context) : undefined
   if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
     if (command.step === 'preparation') return skipPreparation(game, context)

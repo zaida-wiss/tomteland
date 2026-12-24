@@ -84,3 +84,35 @@ it('den färdiga listan har ingen klocka, och stoppsymbolen ser inte ut som ”A
   const html = renderToStaticMarkup(<SorteringskampenTv names={names} stop={() => {}} sorting={{ stage: 'running', times: [{ seat: 1 }] }} />)
   expect(html).not.toContain(renderToStaticMarkup(<Icon name="stop" />))
 })
+
+// #520: materiallistan och instruktionerna på TV:n.
+it('TV:n säger hur mycket material som behövs för dem som tävlar samtidigt', () => {
+  const html = tv({ stage: 'preparation', remaining: 60000, materials: { bowls: 8 }, size: 4 })
+  expect(html).toContain('Ni behöver 8 skålar')
+  expect(html).toContain('två olika sorter')
+})
+
+it('TV:n kan läsa upp instruktionen igen, och texten finns kvar', () => {
+  const html = tv({ stage: 'preparation', remaining: 60000, materials: { bowls: 4 }, size: 2 })
+  expect(html).toContain('aria-label="Läs upp"')
+  expect(html).toContain('Flytta två bollar samtidigt, en i varje hand')
+})
+
+// #521: startordningen och valet av gruppstorlek syns och kan ändras på TV:n före start.
+it('TV:n visar startordningen med knappar för att flytta den som väntar', () => {
+  const html = renderToStaticMarkup(<SorteringskampenTv sorting={{ stage: 'preparation', remaining: 60000, size: 2, materials: { bowls: 4 }, order: [3, 1, 2] }} names={names} arrange={{ size: () => {}, move: () => {} }} />)
+  expect(html).toContain('Startordning')
+  expect(html).toContain('Flytta Gran ner')
+  expect(html).toContain('Flytta Snöa upp')
+})
+
+it('TV:n visar vilken omgång det är när fler än en omgång återstår', () => {
+  const html = tv({ stage: 'preparation', remaining: 60000, size: 2, round: 2, rounds: 3, materials: { bowls: 4 }, order: [3, 1] })
+  expect(html).toContain('Omgång 2 av 3')
+})
+
+// #519: tomtepengar syns när spelet är klart.
+it('TV:n visar tomtepengarna för dem som blev klara', () => {
+  const html = tv({ stage: 'done', times: [{ seat: 2, stopped: true, ms: 29000, amount: 150 }, { seat: 1, missed: true, amount: 0 }] })
+  expect(html).toMatch(/Snöa.*150 tomtepengar/)
+})

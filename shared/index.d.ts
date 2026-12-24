@@ -137,10 +137,19 @@ export interface GameView {
     remaining?: number
     /** Bara TV:n: tid sedan start i millisekunder, medan klockan går. */
     clock?: number
-    /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
-    times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]
+    /** Bara TV:n. `stopped` har sin tid i `ms`, snabbast först. `missed` räknas som ”Inte klar” och står sist. Efter omgången: tomtepengar i `amount`. */
+    times?: { seat: number, round?: number, stopped?: true, ms?: number, missed?: true, amount?: number }[]
+    /** Hur många som tävlar samtidigt (#521). Synligt på alla skärmar. */
+    size?: number
+    /** Omgång och antal omgångar. Saknas när alla tävlar samtidigt. */
+    round?: number
+    rounds?: number
+    /** Förberedelse och nedräkning: materiallistan för dem som tävlar nu (två skålar per person). */
+    materials?: { bowls: number }
+    /** Bara TV:n före start: startordningen som platsnummer. Den som tävlar nu står först. */
+    order?: number[]
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
-    me?: { stopped: boolean, ms?: number, missed?: true }
+    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
@@ -356,7 +365,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | HostStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
