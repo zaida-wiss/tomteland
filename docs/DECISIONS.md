@@ -865,6 +865,9 @@ QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
 Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
 
+## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
+Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare, när det finns tre lag, får varje lag bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ärendet #771 bygger detta.
+
 ## Historik
 
 Äldre beslut kan vara ersatta. Läs delarna i ordning inom samma datum.
