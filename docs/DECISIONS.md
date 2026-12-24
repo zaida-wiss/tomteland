@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2026-12-24 – TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster (ägaren)
-Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Vilka symboler det är har ägaren inte svarat på än, och det är en öppen fråga, inte ett beslut. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
+Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
 
 ## 2026-12-24 – Marginalen: #289 och #441 kvar, #445 eget ärende som väntar (ägaren, grillärende #619)
 #289 och #441 är båda kvar. #289 är principen för tom skärm och diskreta symboler, och #441 är den fasta marginalen med förstoringsglas och brev. Ingen av dem stängs som dublett. #445 slås inte ihop med #289. Regelmodalen och uppläsningen i #445 har inget beslut och väntar på ett eget beslut om regelmodalen. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm).
