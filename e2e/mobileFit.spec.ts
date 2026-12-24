@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
@@ -43,7 +43,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
@@ -86,7 +86,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

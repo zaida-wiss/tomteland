@@ -456,10 +456,11 @@ function App() {
                 setPhoto={changePhoto}
                 remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
-              <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
-                <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>
+              {/* TV:n visar spelarnas bilder i stället för antalet mobiler (#688). */}
+              {(!tv || bell) && <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
+                {!tv && <div><dt>Mobiler</dt><dd data-testid="players">{state.players}</dd></div>}
                 {bell && <div><dt>Klockslag</dt><dd data-testid="rings">{state.rings}</dd></div>}
-              </dl>
+              </dl>}
               {tv ? (
                 bell && <button onClick={() => { if (socket.connected) socket.emit('ring') }}>
                   Ring i klockan

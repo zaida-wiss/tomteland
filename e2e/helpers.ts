@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+
+// TV:n har inget antal mobiler (#688): anslutna spelare syns som bilder med grön ram.
+export async function expectPlayers(tv: Page, count: number) {
+  await expect(tv.locator('.player-bar .ring.on')).toHaveCount(count)
+}
 
 // Efter introt spelas Would you rather. De flesta tester gäller första rundan, så TV:n hoppar över introt och Would you rather.
 export async function skipIntro(tv: Page) {

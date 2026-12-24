@@ -1,7 +1,7 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -20,7 +20,7 @@ async function start(browser: Browser, tv: Page, counts: number[]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
     if (count) await giveAdvantages(phone, some(count))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    await expectPlayers(tv, index + 1)
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)

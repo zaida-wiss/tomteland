@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 
 test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan fält', async ({ browser, page: tv }) => {
@@ -90,7 +90,7 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     await expect(next).toHaveAttribute('aria-disabled', 'true')
     await next.click({ force: true })
     await expect(step).toBeVisible()
-    await expect(tv.getByTestId('players')).toHaveText('0')
+    await expectPlayers(tv, 0)
     await expect(tv.locator('.player-bar > li')).toHaveCount(0)
     await child.click()
     await expect(child).toHaveAttribute('aria-pressed', 'true')
@@ -100,7 +100,7 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     await expect(next).toHaveCSS('border-top-color', red)
     await next.click()
     await expect(step).toHaveCount(0)
-    await expect(tv.getByTestId('players')).toHaveText('1')
+    await expectPlayers(tv, 1)
 
     // I lobbyn syns valet och går att ändra. Det finns kvar efter omladdning, utan att stegen kommer tillbaka.
     const mine = phone.getByRole('region', { name: 'Din nisse' })

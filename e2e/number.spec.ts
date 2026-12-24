@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { finishJoinSteps } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // #26 – den synliga inbjudan och mobilens formulär, inklusive rättning och omladdning.
 test('gå med via spelnummer från TV:n', async ({ browser, page: tv }) => {
@@ -17,7 +18,7 @@ test('gå med via spelnummer från TV:n', async ({ browser, page: tv }) => {
   await field.fill((await number.innerText()).toLowerCase())
   await submit.click()
   await finishJoinSteps(phone)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   const secret = await phone.getByTestId('private').innerText()
   await phone.reload()
   await expect(phone.getByTestId('private')).toHaveText(secret)
@@ -40,7 +41,7 @@ test('två öppna flikar på mobilen använder samma plats vid anslutning med sp
   await second.getByRole('button', { name: 'Gå med' }).click()
   await expect(second.getByTestId('private')).toHaveText(secret)
   await finishJoinSteps(second)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   await context.close()
 })
 

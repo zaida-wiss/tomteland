@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 test('samma inbjudan med avslutande snedstreck återanvänder spelarens plats', async ({page: tv, browser}) => {
   await tv.goto('/')
@@ -10,6 +11,6 @@ test('samma inbjudan med avslutande snedstreck återanvänder spelarens plats', 
   const code = await phone.getByTestId('private').innerText()
   await phone.goto(url + '/')
   await expect(phone.getByTestId('private')).toHaveText(code)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   await phone.close()
 })

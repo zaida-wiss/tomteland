@@ -1,6 +1,7 @@
 import { test, expect, type BrowserContext } from '@playwright/test'
 import { settle } from './settle.js'
 import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // Beslut 2026-12-23 (#435): spelarlistan är en container med fast bredd. Korten krymper efter antalet
 // spelare, och listan får inte gå över hörnsymbolerna (rundmärke, TV:ns val).
@@ -23,7 +24,7 @@ async function measureCards(context: BrowserContext, delayFont: boolean) {
   for (let count = 1; count <= 8; count++) {
     const phone = await context.browser()!.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await settle(tv)

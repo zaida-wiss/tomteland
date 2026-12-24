@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
-import { skipIntro, violations } from './helpers.js'
+import { skipIntro, violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { finishNameStep, joinGame } from './intro.js'
 
@@ -19,7 +19,7 @@ async function room(browser: Browser, tv: Page, steps = false) {
     const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     if (steps && count === 1) await phone.goto(url!)
     else await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(steps ? count - 1 : count))
+    await expectPlayers(tv, steps ? count - 1 : count)
     phones.push(phone)
   }
   return phones
@@ -58,7 +58,7 @@ test('TV och mobil följer tillgänglighetsreglerna i startsidan, namnvyn, Would
   await expect(phones[0].getByRole('dialog', { name: 'Ditt namn' })).toBeVisible()
   expect(await violations(phones[0]), 'mobil namn').toEqual([])
   await finishNameStep(phones[0])
-  await expect(tv.getByTestId('players')).toHaveText('2')
+  await expectPlayers(tv, 2)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   tv.once('dialog', dialog => void dialog.accept())
