@@ -9,6 +9,7 @@ import { closesAt } from './charades.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { timingCloses } from './timing.js'
 import { devJump, DEV_PLACES } from './devJump.js'
+import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
 function gameCode() {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -20,6 +21,8 @@ type Room = {
   session: Session
   tv?: Client
   players: Map<string, Client>
+  /** Reaktionsfotona (#529): bara i minnet, aldrig i sessionen, på disk eller i loggar. */
+  vault: Vault
 }
 
 export function createServer(source: string | Store = ':memory:', now = Date.now, { devTools = false } = {}) {
@@ -55,7 +58,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map() }
+    return { session, players: new Map(), vault: newVault() }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
@@ -91,6 +94,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [id, room] of rooms) {
       if (room.session.expires.getTime() > now()) continue
       rooms.delete(id)
+      room.vault.clear()
       room.tv?.emit('rejected')
       for (const player of room.players.values()) player.emit('rejected')
     }
@@ -117,6 +121,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const updated = { ...session, villagers, ...profiles && { profiles }, game, expires: activity ? deadline(session) : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
+    pruneVault(game, room.vault)
     // Den som inte hann välja är inte med och får veta det.
     for (const [member, client] of room.players) if (!(member in updated.members)) {
       room.players.delete(member)
@@ -130,7 +135,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = current.session.game
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing ? timingCloses(game.timing) : round && !round.finished ? closesAt(round) : Infinity
+      const closes = game?.finalClock ? game.finalClock.deadline : game?.wait ? game.wait.deadline : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : round && !round.finished ? closesAt(round) : Infinity
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -317,6 +322,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const session = current.session
       await db.save({ ...session, game: undefined, villagers: undefined, profiles: undefined, members: {}, expires: new Date(now()), version: session.version + 1 })
       rooms.delete(session._id)
+      current.vault.clear()
       for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
@@ -358,6 +364,35 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
         ? { type, player: memberKey } : undefined))
     }
+
+    // Reaktionsfoto (#529): fotot går till rummets minne. Spelet får bara veta att ett har skickats.
+    socket.on('reactionPhoto', (photo, acknowledge) => {
+      if (typeof acknowledge !== 'function') return
+      enqueue(async () => {
+        const current = room
+        const game = current?.session.game
+        if (!current || rooms.get(current.session._id) !== current || current.players.get(memberKey) !== socket
+          || !game?.reaction || typeof photo !== 'string') return acknowledge(false)
+        const reaction = acceptPhoto(game.reaction, current.vault, memberKey, photo, now())
+        if (!reaction) return acknowledge(false)
+        try {
+          await commit(current, { ...game, reaction }, false)
+        } catch (error) {
+          current.vault.delete(memberKey)
+          throw error
+        }
+        acknowledge(true)
+      })
+    })
+    socket.on('reactionPhotos', acknowledge => {
+      if (typeof acknowledge !== 'function') return
+      enqueue(async () => {
+        const game = room?.session.game
+        if (!room || rooms.get(room.session._id) !== room || !game?.reaction) return acknowledge([])
+        const photos = fetchPhotos(game.reaction, room.vault, { tv: room.tv === socket }, now())
+        acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
+      })
+    })
 
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
     if (devTools) socket.on('devJump', place => enqueue(async () => {

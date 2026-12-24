@@ -59,6 +59,15 @@ export interface GameView {
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
   }
+  /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
+  reaction?: {
+    stage: 'countdown' | 'photos' | 'showing' | 'done'
+    phrase: string
+    /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
+    remaining?: number
+    /** Bara för deltagare. */
+    me?: { sent: boolean }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
@@ -161,6 +170,10 @@ export interface ClientEvents {
   wyrnext: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
+  /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
+  reactionPhoto: (photo: string, acknowledge: (ok: boolean) => void) => void
+  /** Reaktionsfoto: bara TV:n i samma spel får något annat än en tom lista. */
+  reactionPhotos: (acknowledge: (photos: { seat: number, photo: string }[]) => void) => void
   done: () => void
   next: () => void
   pause: () => void
@@ -172,5 +185,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'reaction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }
