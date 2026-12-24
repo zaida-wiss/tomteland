@@ -39,7 +39,7 @@ export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting:
   return (
     <div className="gissatiden sorteringskampen">
       <h2>{balloons ? 'Ballongtävlingen' : 'Sorteringskampen'}</h2>
-      {sorting.stage === 'preparation' && balloons && <BallongInstruktioner participants={sorting.times?.length ?? 0} />}
+      {sorting.stage === 'preparation' && balloons && <BallongInstruktioner participants={sorting.size ?? 0} />}
       {sorting.stage === 'countdown' && (
         <>
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
