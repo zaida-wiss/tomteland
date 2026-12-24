@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Hoppa över i finalen gäller bara det steg som visades (godkänt av ägaren, ärende #620)
+Skippet bär med sig det steg TV:n visade när man tryckte (”diskussion” eller ”betänketid”). Ett skip för ett annat steg än det aktuella gör ingenting, så ett steg som redan bytt till betänketid lämnas ifred. Se [slutgissning](specs/GISSNING_FINAL_SPEC.md).
+
 ## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
 Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
 
@@ -651,6 +654,21 @@ Vid 2 och 3 spelare spelas det individuellt, aldrig i lag. Står i [spelarantal]
 
 ## 2026-12-23 – Finalen visar placeringarna för alla samtidigt (godkänt av ägaren, grillning av spelarantal)
 Hela finalen visas på TV:n, och alla ser placeringarna samtidigt. Står i [spelarantal](specs/SPELARANTAL_SPEC.md).
+
+## 2026-12-24 – Prioordning hösten: det andra ärenden väntar på först (godkänt av ägaren, ärende #616)
+Backlog sorteras så att ärenden som andra väntar på står överst, med en spelbar helhet som villkor. Grillningarna #610–#620 ligger överst i den gruppen, eftersom ingen kan bygga det som inte är beslutat. Ändrat samma dag: #204 och #544 ligger överst före grillningarna, eftersom ingen av dem kräver grillning (ägaren, röstsamtal). Ordningen för resten av Backlog är inte beslutad än. Står i [ärendehanteringen](agents/issue-tracker.md#hjälp-att-prioritera).
+
+## 2026-12-24 – Referensbilden 2–4 spelare är inte bindande (godkänt av ägaren, ärende #611)
+Texten "2–4 spelare" i startsida-tv.png är inaktuell. Gällande är MVP:n 2–30 spelare, som ägaren har beslutat efter att referensbilden lades in. Referensen är en bild, inte en regel. Står i [designreferenserna](design/referens/README.md).
+
+## 2026-12-24 – E2e körs på dev, inte på stage; tvåspelarlistan körs på dev (godkänt av ägaren, ärende #612)
+Stage kör inte e2e, enligt [leveransreglerna](../AGENTS.md#leverera). Tvåspelarlista-testet körs på dev. Det 2 px-långa felet mot hörnet löses först. Står i [leveransreglerna](../AGENTS.md#leverera).
+
+## 2026-12-24 – #222 tar de tio godkända motiven nu (godkänt av ägaren, ärende #613)
+Den gamla sexlistan från 2026-07 i server/src/story-blocks.ts och web/src/Bildval.tsx ersätts av de tio godkända motiven i [finalspecen](specs/GISSNING_FINAL_SPEC.md). Var avundsjuk står inte med i den godkända listan. Ärende #222 bygger detta.
+
+## 2026-12-24 – #341 till backlog; #362 kvar i blockers (godkänt av ägaren, ärende #614)
+Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. Hacker-fördelen (#362) ligger kvar i blockers tills ett beslut finns.
 
 ## Historik
 
