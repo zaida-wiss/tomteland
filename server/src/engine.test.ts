@@ -180,6 +180,16 @@ describe('uppdrag (#496)', () => {
     expect(next.missions?.a).toEqual([{ id: 'm2' }])
   })
 
+  it('ett startat uppdrag är kvar när introt går över i Would you rather, för det är samma plats', () => {
+    const game = { ...started(), phase: 'intro' as const, missions: { a: [{ id: 'm1', task: 0 }] } }
+    const next = play(game, { type: 'host', action: 'introdone' }, ctx(() => 0))!
+    expect(next.wyr).toBeDefined()
+    expect(next.missions?.a).toEqual([{ id: 'm1', task: 0 }])
+    const left = play(next, { type: 'host', action: 'skip' }, ctx(() => 0))!
+    expect(left.phase).not.toBe('intro')
+    expect(left.missions?.a).toEqual([])
+  })
+
   it('samma uppdrag kommer bara en gång per spel', () => {
     const game = { ...started(), missions: { a: [{ id: 'm1' }, { id: 'm2' }] } }
     const first = play(game, { type: 'mission', player: 'a', id: 'm1' }, ctx(() => 0))!

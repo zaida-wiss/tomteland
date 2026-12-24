@@ -95,6 +95,10 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
   await tab(few).click()
   await tab(many).click()
   await expect(drawer(many).getByRole('listitem')).toHaveCount(9)
+  // Lådan tar hela bredden och visar tre i bredd, även när uppdragens låda finns bredvid (#496).
+  expect((await drawer(many).boundingBox())!.width).toBeCloseTo(320, 0)
+  const rows = await drawer(many).getByRole('listitem').evaluateAll(items => items.map(item => item.getBoundingClientRect().y))
+  expect(rows.filter(y => y === rows[0])).toHaveLength(3)
   expect(await height(many)).toBeGreaterThan(await height(few))
   for (const phone of [few, many]) {
     await expectNothingCut(phone, 'fördelslådan')

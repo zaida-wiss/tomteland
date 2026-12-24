@@ -41,7 +41,7 @@ export function Lada({ name, side, label, badge, empty, children }: {
   }
 
   return (
-    <div className={`lada lada-${side}`}>
+    <div className={`lada lada-${side} ${name}`}>
       <button type="button" className={`lada-flik ${name}-flik`} aria-label={label} title={label} aria-expanded={open} aria-controls={name}
         onPointerDown={start} onPointerMove={move} onPointerUp={drop} onLostPointerCapture={() => setPulled(undefined)}
         // Ett drag avslutas också med ett klick. Tangentbordet har inget drag.
