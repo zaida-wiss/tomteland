@@ -15,6 +15,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
 Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
 
+## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
+Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+
 ## 2026-12-24 – Ett färdigt minispel läggs in i spelordningen direkt (godkänt av ägaren, ärende #720)
 Varje minispel läggs in i spelet så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget litet ärende: #723–#730. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
 
