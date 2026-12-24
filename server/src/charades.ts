@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { MinigameView, Tone } from '@tomteland/shared'
 import type { Game } from './engine.js'
+import { splitTeams, teamCount } from './teams.js'
 
 export type RoundContext = {
   now: number
@@ -23,7 +24,33 @@ export type Charade = {
   pick?: { seat: number, until: number, remaining?: number, votes?: Record<string, boolean> }
   // Efter protest: den som visade väljer igen före `retry`, och valet är slutgiltigt.
   retry?: number
+  // Lagspel (#554): lagets index i `Teams.members`. Saknas i spel utan lag.
+  team?: number
 }
+
+// Lagspel (#554): lagen slumpas vid start, omgångarna spelas ett lag i taget och poängen räknas per lag.
+export type Teams = {
+  members: string[][]
+  turns: number[]
+  index: number
+  scores: number[]
+  shown: string[]
+  done?: boolean
+  winners?: number[]
+  // Utdelning per plats (0-baserat), satt när lagspelet är slut.
+  payouts?: number[]
+}
+
+const potPerPlayer = 50
+
+// Tre tolkningar som ägaren inte har beslutat än (#554). Var och en ändras på ett ställe:
+// 1. Ordningen mellan lagen: lag 1, 2, 3, 1, 2, 3.
+const turnOrder = (teams: number) => [0, 1].flatMap(() => Array.from({ length: teams }, (_, team) => team))
+// 2. Ett lag med bara en kvar hoppar över sina omgångar, eftersom ingen kan gissa.
+const minPresent = 2
+// 3. Andelen räknas på lagets medlemmar vid start, så en lämnad spelares andel går förlorad.
+//    (Ska de kvarvarande dela hela potten filtreras de lämnade bort här.)
+const sharers = (members: string[]) => members
 
 // Fraserna står i docs/specs/minispel/JULCHARADER_FRASER.md (godkända 2026-12-23, #552). Ändra båda.
 export const charadePrompts: Record<Tone, string[]> = {
@@ -63,6 +90,11 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const offset = game.minigame ? game.players.indexOf(game.minigame.actor) + 1 : 0
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
   const actor = order.find(p => participants.includes(p))!
+  return prompted(game, actor, participants, context)
+}
+
+// Ett uppdrag ur kortleken. Kortleken börjar om när uppdragen är slut, men aldrig med det nyss spelade.
+function prompted(game: Game, actor: string, participants: string[], context: RoundContext, team?: number): Charade {
   const played = game.minigame?.played ?? []
   // Den visande får barnfraser om hen har valt barn, annars spelets jargong. Ingen fras upprepas
   // i spelet så länge det finns oanvända kvar. När de är slut börjar det om, men aldrig med det nyss spelade.
@@ -72,8 +104,80 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   const prompt = deck[randomInt(deck.length)]
   return {
     actor, participants,
-    prompt, played: [...played, prompt], deadline: context.now + countdownTime + readingTime + playTime, finished: false
+    prompt, played: [...played, prompt], deadline: context.now + countdownTime + readingTime + playTime, finished: false,
+    ...team !== undefined && { team }
   }
+}
+
+// Vid fyra spelare eller fler delas man in i lag och spelar två omgångar per lag, ett lag i taget (julcharader.md).
+export function startCharades(game: Game, context: RoundContext): Game {
+  const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
+  const count = teamCount(participants.length)
+  // Lagen från en tidigare runda ska inte följa med till den här.
+  if (!count) return { ...game, teams: undefined, minigame: startCharade(game, context) }
+  const members = splitTeams(participants)
+  const turns = turnOrder(count)
+  // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
+  return nextTurn({
+    ...game,
+    teams: { members, turns, index: 0, scores: members.map(() => 0), shown: [] }
+  }, context)
+}
+
+// Startar nästa omgång. Lag med färre än två kvar i spelet hoppar över sina omgångar. När alla är spelade betalas potten ut.
+// Har laget tappat nätet pausas spelet i stället, så att omgången finns kvar när de är tillbaka.
+function nextTurn(game: Game, context: RoundContext): Game {
+  const teams = game.teams!
+  const present = (team: number) => teams.members[team].filter(p => !game.left.includes(p))
+  let index = teams.index
+  while (index < teams.turns.length && present(teams.turns[index]).length < minPresent) index++
+  if (index >= teams.turns.length) return payout({ ...game, teams: { ...teams, index, done: true } })
+  const team = teams.turns[index]
+  const players = present(team)
+  // Den som lottas visar inte två gånger i rad om laget har fler kvar. Lotten väljer bland de andra först.
+  const online = players.filter(p => context.online.includes(p))
+  const candidates = online.length ? online : players
+  const fresh = candidates.filter(p => !teams.shown.includes(p))
+  const pool = fresh.length ? fresh : candidates
+  const actor = pool[randomInt(pool.length)]
+  // En omgång som börjar under paus, när den som visade lämnade, fryses direkt.
+  return syncCharade({
+    ...game,
+    ...online.length < minPresent && !game.paused && { paused: true, starters: [] },
+    teams: { ...teams, index, shown: [...teams.shown, actor] },
+    minigame: prompted(game, actor, players, context, team)
+  }, context)
+}
+
+// Efter varje omgång: lagets rätta gissning räknas, och nästa omgång startar eller potten delas ut.
+export function advanceTeams(game: Game, context: RoundContext): Game {
+  const teams = game.teams
+  const round = game.minigame
+  if (!teams || teams.done || !round?.finished || round.team === undefined) return game
+  const scores = [...teams.scores]
+  if (round.winner !== undefined) scores[round.team]++
+  return nextTurn({ ...game, teams: { ...teams, scores, index: teams.index + 1 } }, context)
+}
+
+// Potten är 50 per deltagare vid start. Den delas lika mellan vinnarlagen och varje medlem får det nedåt avrundade beloppet.
+// Lämnade spelare får ingen andel. Sker en gång, när alla omgångar är spelade.
+function payout(game: Game): Game {
+  const teams = game.teams!
+  const top = Math.max(...teams.scores)
+  const winners = teams.scores.flatMap((score, team) => score === top ? [team] : [])
+  const pot = potPerPlayer * teams.members.flat().length
+  const coins = { ...game.coins }
+  const payouts = game.players.map(() => 0)
+  for (const team of winners) {
+    const members = teams.members[team]
+    const share = Math.floor(pot / winners.length / sharers(members).length)
+    for (const player of members) {
+      const seat = game.players.indexOf(player)
+      payouts[seat] = share
+      if (!game.left.includes(player)) coins[player] = (coins[player] ?? 0) + share
+    }
+  }
+  return { ...game, coins, teams: { ...teams, done: true, winners, payouts } }
 }
 
 export function syncCharade(game: Game, context: RoundContext): Game {
@@ -131,6 +235,8 @@ function finalize(game: Game, round: Charade, context: RoundContext): Game {
     return { ...game, minigame: { ...round, pick: undefined, retry: context.now + chooseTime } }
   }
   if (!winner) return { ...game, minigame: { ...rest, finished: true } }
+  // I lagspel ger en rätt gissning poäng åt laget, och utdelningen kommer först när alla omgångar är spelade.
+  if (round.team !== undefined) return { ...game, minigame: { ...rest, finished: true, winner: round.pick!.seat } }
   return {
     ...game,
     minigame: { ...rest, finished: true, winner: round.pick!.seat },
@@ -173,6 +279,20 @@ export function award(game: Game, player: string, seat: number, context: RoundCo
   return { ...game, minigame: { ...round, pick: { seat, until: context.now + protestTime } } }
 }
 
+// Lagens delar i vyn: TV:n ser alla lag, och den egna mobilen ser sitt lag och poängen. Platserna är 1-baserade.
+function lagView(game: Game, teams: Teams, player: string | undefined) {
+  const own = player ? teams.members.findIndex(members => members.includes(player)) : -1
+  return {
+    teams: teams.members.map(members => members.map(p => game.players.indexOf(p) + 1)),
+    scores: teams.scores,
+    turn: Math.min(teams.index + 1, teams.turns.length),
+    turns: teams.turns.length,
+    ...own >= 0 && { team: own + 1 },
+    ...teams.winners && { winners: teams.winners.map(team => team + 1) },
+    ...teams.payouts && { payouts: teams.payouts }
+  }
+}
+
 export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
   const total = round.finished ? 0 : round.frozen ?? Math.max(0, round.deadline - now)
   const visible = !game.paused && !round.finished
@@ -192,8 +312,9 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
       ...player && voters(round).includes(player) && (round.pick.votes
         ? !(player in round.pick.votes) && { canVote: true } : { protest: true })
     },
-    reward,
+    ...round.team === undefined && { reward },
     ...round.winner && { winner: round.winner },
+    ...game.teams && lagView(game, game.teams, player),
     ...player && !game.left.includes(player) && {
       balance: game.coins?.[player] ?? 0,
       seat: game.players.indexOf(player) + 1

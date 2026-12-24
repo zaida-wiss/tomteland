@@ -199,7 +199,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             : <BokstavsgrotenMobil letters={game.letters}
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
-          {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
+          {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}

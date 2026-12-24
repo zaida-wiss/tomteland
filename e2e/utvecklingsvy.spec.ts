@@ -15,3 +15,9 @@ test('utvecklingsvyn har en aktiv knapp för Rita-gissa', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Rita-gissa', exact: true })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Rita-gissa: saknas' })).toHaveCount(0)
 })
+
+// #554: lagspelet kräver fyra spelare, så knappen hämtar två extra och startar julcharaderna.
+test('utvecklingsvyn har en knapp för julcharader i lag', async ({ page }) => {
+  await page.goto('/dev/')
+  await expect(page.getByRole('button', { name: 'Julcharader: lag', exact: true })).toBeEnabled()
+})

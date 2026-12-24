@@ -3,7 +3,7 @@ import { presentation, cast } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
+import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
 import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
@@ -30,6 +30,8 @@ export type Game = {
   ready?: string[]
   overrides?: string[]
   minigame?: Charade
+  /** Lagen i julcharader (#554). Finns bara under minispelet. */
+  teams?: Teams
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
   /** Rita-gissa (#503): turen som pågår, och de ord som redan använts i spelet. Ordet lämnar aldrig servern här. */
@@ -156,7 +158,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     }
     return startMinigame({ ...updated, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
-  return syncFinalClock(syncWait(game, syncLetters(syncCharade(updated, context), context), context), context)
+  return syncFinalClock(syncWait(game, syncLetters(advanceTeams(syncCharade(updated, context), context), context), context), context)
 }
 
 // Rita-gissa: ritaren startar en tur, trycker på Jag är redo och ritar medan klockan går. Rätt och Hoppa över ger ett nytt ord.
@@ -261,7 +263,7 @@ function startThinking(game: Game, now: number): Game {
 function endWait(game: Game): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   if (game.wait!.after) return { ...game, wait: undefined }
-  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined }
+  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, teams: undefined }
 }
 
 function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -404,11 +406,11 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined }
-  if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
+  if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
-  return { ...next, minigame: undefined }
+  return { ...next, minigame: undefined, teams: undefined }
 }
 
 function removePlayer(game: Game, player: string): Game {
@@ -456,7 +458,10 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (betActive(game)) return { ...game, bet: { ...game.bet!, finished: true } }
     if (lettersActive(game)) return skipLetters(game)
     const round = game.minigame
-    return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
+    // Hela minispelet hoppas över: i lagspel återstår inga omgångar och ingen får någon pott.
+    return round && !round.finished
+      ? { ...game, minigame: { ...round, finished: true }, ...game.teams && { teams: { ...game.teams, done: true } } }
+      : undefined
   }
 }
 

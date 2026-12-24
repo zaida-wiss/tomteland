@@ -17,11 +17,22 @@ export interface MinigameView {
   voting?: boolean
   canVote?: boolean
   winner?: number
-  reward: number
+  /** Bara i spel utan lag. */
+  reward?: number
   balance?: number
   spectator?: boolean
   seat?: number
   guessers?: number[]
+  /** Lagspel (#554): lagens platser (1-baserade), din lagnummer (1-baserat), poäng per lag och vinnarlagen (1-baserade). */
+  teams?: number[][]
+  team?: number
+  scores?: number[]
+  winners?: number[]
+  /** Omgångens nummer (1-baserat) och antalet omgångar. */
+  turn?: number
+  turns?: number
+  /** Utdelning per plats, när lagspelet är slut. */
+  payouts?: number[]
   prompt?: string
   speech?: string[]
 }

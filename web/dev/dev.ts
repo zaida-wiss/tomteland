@@ -1,5 +1,6 @@
 // Utvecklingsvyn: mobil, TV, mobil. Serveras bara av Vite lokalt och byggs aldrig (#244, #245).
-import type { ClientEvents } from '@tomteland/shared'
+import { io, type Socket } from 'socket.io-client'
+import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 
 // Mobil 2 behöver egen lagring för att bli en egen spelare, därför 127.0.0.1.
 if (location.hostname !== 'localhost') location.hostname = 'localhost'
@@ -33,15 +34,31 @@ function item(label: string, run: () => void) {
 for (const [place, label] of places) {
   item(label, () => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin))
 }
+// Lagspel i julcharader (#554) kräver fyra spelare. Två extra utan egen mobilruta går med i lobbyn, sedan startar charaden.
+let room: string | undefined
+let extras: Promise<unknown> | undefined
+function extra() {
+  return new Promise<void>(resolve => {
+    const socket: Socket<ServerEvents, ClientEvents> = io({ auth: { token: crypto.randomUUID() } })
+    socket.once('private', () => socket.emit('level', 'adult', () => resolve()))
+    socket.once('connect', () => socket.emit('join', room!))
+  })
+}
+const jump = (place: Place) => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin)
+item('Julcharader: lag', () => {
+  if (!room) return
+  if (!extras) jump('lobby')
+  extras ??= Promise.all([extra(), extra()])
+  void extras.then(() => jump('charades-play'))
+})
+
 const saved = 'tomteland:dev:tv'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('')
 item('Nytt spel', () => { localStorage.removeItem(saved); location.reload() })
 
-let joined = false
 addEventListener('message', event => {
-  const room = event.data?.tomtelandRoom
-  if (!room || joined || event.source !== tv.contentWindow) return
-  joined = true
+  if (room || !event.data?.tomtelandRoom || event.source !== tv.contentWindow) return
+  room = event.data.tomtelandRoom as string
   frame('phone1').src = `/join/${room}`
   frame('phone2').src = `http://127.0.0.1:${location.port}/join/${room}`
 })
