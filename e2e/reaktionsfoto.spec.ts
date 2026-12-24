@@ -1,5 +1,5 @@
 import { test, expect, type Browser } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -34,7 +34,7 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   const phones = []
   for (const count of [1, 2, 3]) {
     phones.push(await mobile(browser, url))
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
   }
   const [first, second, third] = phones
   const asked = (phone: typeof first) => phone.evaluate(() => (window as unknown as { cameraAsked: number }).cameraAsked)

@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait } from './helpers.js'
+import { skipWait, expectPlayers } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame, typeNisseName } from './intro.js'
 
@@ -23,7 +23,7 @@ async function join(browser: Browser, tv: Page) {
   for (const [index, name] of names.entries()) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    await expectPlayers(tv, index + 1)
     await typeNisseName(phone, name)
     phones.push(phone)
   }

@@ -229,3 +229,35 @@ describe('alternativ till misstankarna', () => {
     expect(views[0]).not.toContain('solution')
   })
 })
+
+// #441: gissningen går alltid att öppna från marginalen när den är upplåst, även medan något pågår.
+describe('gissning medan något pågår (#441)', () => {
+  const guess = { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' } as const
+  const minigame = { actor: 'b', participants: players, prompt: 'x', played: [], deadline: 0, finished: false }
+  const under: [string, Partial<Game>][] = [
+    ['ett pågående minispel', { minigame }],
+    ['förberedelsen', { ready: [] }],
+    ['väntan före minispelet', { wait: { deadline: 1, after: false } }]
+  ]
+
+  it.each(under)('tas emot under %s och det som pågår fortsätter', (_, pagar) => {
+    const game = { ...reach('round-7'), ...pagar }
+    const guessed = run(game, guess)
+    expect(guessed).toEqual({ ...game, guesses: [expect.objectContaining({ player: 'a' })] })
+  })
+
+  it.each(under)('en helt rätt gissning under %s avslutar spelet och det som pågick', (_, pagar) => {
+    const game = { ...reach('round-7'), ...pagar }
+    const guessed = run(game, { type: 'guess', player: 'a', ...game.mystery!.solution })
+    expect(guessed).toMatchObject({ phase: 'final', winner: 'a' })
+    for (const kvar of ['minigame', 'ready', 'wait', 'timing'] as const) expect(guessed[kvar]).toBeUndefined()
+  })
+
+  it('är fortfarande stängd under paus', () => {
+    expect(play({ ...reach('round-7'), paused: true }, guess)).toBeUndefined()
+  })
+
+  it('är fortfarande stängd under sjätte minispelet', () => {
+    expect(play({ ...reach('round-6'), minigame }, guess)).toBeUndefined()
+  })
+})

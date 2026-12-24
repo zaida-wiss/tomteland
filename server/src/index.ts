@@ -11,4 +11,4 @@ const source = process.env.MONGODB_URI
   : process.env.SESSION_DB ?? ".data/sessions.sqlite"
 // Utvecklingsläget slås bara på lokalt, aldrig i drift.
 const devTools = process.env.TOMTELAND_DEV === '1' && !process.env.RENDER && process.env.NODE_ENV !== 'production'
-createServer(source, Date.now, { devTools }).http.listen(port)
+createServer(source, Date.now, { devTools, minigames: true }).http.listen(port)

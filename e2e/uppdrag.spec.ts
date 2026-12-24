@@ -1,6 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { giveMissions } from './uppdrag.js'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame } from './intro.js'
 
@@ -13,9 +13,9 @@ async function start(browser: Browser, tv: Page) {
   const phone = await (await context()).newPage()
   await giveMissions(phone, [{ id: 'm1' }, { id: 'm2' }, { id: 'm3', text: 'Säg pepparkaka tre gånger.', clip: 'uppdrag-3' }])
   await joinGame(phone, url!)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   await joinGame(await (await context()).newPage(), url!)
-  await expect(tv.getByTestId('players')).toHaveText('2')
+  await expectPlayers(tv, 2)
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   return phone

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
@@ -43,7 +43,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   for (const count of [1, 2, 3]) {
     const phone = await browser.newPage({ viewport, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
@@ -86,7 +86,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -115,7 +115,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
     await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
     if (round === 7) {
-      const guess = phone.getByRole('button', { name: 'Gissa vem som gjorde det' })
+      const guess = phone.getByRole('button', { name: /^Gissningar/ })
       await guess.click()
       const portrait = tv.locator('.player-bar [data-nisse]').first()
       const selectedId = await portrait.getAttribute('data-nisse')
@@ -186,6 +186,10 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(4)
+  await expectMobileFit(phones[0])
+  // #685: även med en rad utfälld skrollar bara listan, aldrig sidan.
+  await phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first().click()
+  await expect(phones[0].getByRole('region')).toBeVisible()
   await expectMobileFit(phones[0])
   for (const screen of phones) await screen.close()
 })

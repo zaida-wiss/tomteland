@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
@@ -13,7 +13,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const lobbyBadge = tv.getByRole('group', { name: 'Var i spelet' })
@@ -65,7 +65,7 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await expect(tv.locator('.invite')).toBeVisible()
@@ -81,9 +81,9 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
   expect(skylt.y + skylt.height).toBeLessThanOrEqual(badge.y)
   const forsta = (await tv.locator('.player-bar li').first().boundingBox())!
   expect(skylt.x + skylt.width).toBeLessThanOrEqual(forsta.x)
-  // QR-koden går att avkoda i 1280×720: den är stor nog och har kvar sin ljusa marginal.
-  const qr = (await mini.locator('svg').boundingBox())!
-  expect(qr.height).toBeGreaterThanOrEqual(100)
+  // QR-koden är halverad i miniatyren (beslut 2026-12-24, #441). Den ska vara synlig och ha kvar sin ljusa marginal.
+  const qr = (await mini.locator('> svg').boundingBox())!
+  expect(qr.height).toBeGreaterThanOrEqual(50)
   await expect(tv.getByTestId('number')).toBeVisible()
   await expect(tv.getByRole('link', { name: 'Gå med' })).toBeVisible()
   for (const phone of phones) await phone.close()
@@ -100,6 +100,9 @@ for (const antal of [2, 30]) {
     if (antal > 4) await jump(tv, 'charades-start')
     else await tv.getByRole('button', { name: 'Starta spelet' }).click()
     const skylt = (await tv.locator('.invite-mini').boundingBox())!
+    // Skylten ryms i marginalen, på spelbrädet, utan att gå in på spelytan (ägaren 2026-12-24, #441).
+    const brada = (await tv.locator('.player-bar').boundingBox())!
+    await expect.poll(async () => (await tv.locator('.invite-mini').boundingBox())!.y + (await tv.locator('.invite-mini').boundingBox())!.height).toBeLessThanOrEqual(brada.y + brada.height)
     for (const kort of await tv.locator('.player-bar > li').all()) {
       const ruta = (await kort.boundingBox())!
       const krockar = skylt.x < ruta.x + ruta.width && skylt.x + skylt.width > ruta.x
@@ -107,5 +110,100 @@ for (const antal of [2, 30]) {
       expect(krockar, `skylt ${JSON.stringify(skylt)} kort ${JSON.stringify(ruta)}`).toBe(false)
     }
     for (const socket of spelare) socket.disconnect()
+  })
+}
+
+// Ägaren 2026-12-24 (#441): ”den ska rymmas i marginalen och texten ändrar placering utifrån om spelbrädan är hög eller låg”.
+test('anslutningsskylten ryms på spelbrädet, med texten under koden när brädet är högt och bredvid när det är lågt', async ({ browser, page: tv }) => {
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  const mini = tv.locator('.invite-mini')
+  for (const [width, height, bredvid] of [[1280, 720, true], [1920, 1080, false], [1920, 1200, false], [1920, 700, true]] as const) {
+    await tv.setViewportSize({ width, height })
+    await expect(async () => {
+      const box = async (l: ReturnType<typeof tv.locator>) => (await l.boundingBox())!
+      const skylt = await box(mini), brada = await box(tv.locator('.player-bar')), qr = await box(mini.locator('> svg'))
+      const forsta = await box(tv.locator('.player-bar li').first())
+      expect(skylt.y + skylt.height).toBeLessThanOrEqual(brada.y + brada.height)
+      expect(skylt.x + skylt.width).toBeLessThanOrEqual(forsta.x)
+      for (const text of [tv.getByTestId('number'), mini.getByRole('link', { name: 'Gå med' })]) {
+        const t = await box(text)
+        expect(t.x + t.width).toBeLessThanOrEqual(skylt.x + skylt.width + 1)
+        if (bredvid) expect(t.x).toBeGreaterThanOrEqual(qr.x + qr.width)
+        else expect(t.y).toBeGreaterThanOrEqual(qr.y + qr.height)
+      }
+    }, `${width}x${height}`).toPass({ timeout: 5000 })
+  }
+  for (const phone of phones) await phone.close()
+})
+
+// Ägaren 2026-12-24 (#441): QR-koden och dess text halveras. Golv: 2 px per modul för lobbyns kod
+// (den man skannar från) och 12 px text, eller dagens storlek om den redan är mindre.
+test('anslutningsskylten är halverad i lobbyn och i hörnet, inom golven för skanning och läsning (#441)', async ({ browser, page: tv }) => {
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const sizes = (selector: string) => tv.locator(selector).evaluate(skylt => {
+    const qr = skylt.querySelector(':scope > svg')!
+    return {
+      modul: qr.getBoundingClientRect().height / Number(qr.getAttribute('viewBox')!.split(' ')[3]),
+      qr: qr.getBoundingClientRect().height,
+      text: [...skylt.querySelectorAll('.number, p:last-of-type, a')].map(e => parseFloat(getComputedStyle(e).fontSize))
+    }
+  })
+  const lobby = await sizes('.invite')
+  expect(lobby.modul).toBeGreaterThanOrEqual(1.99)
+  expect(lobby.qr).toBeLessThan(92)
+  for (const px of lobby.text) { expect(px).toBeGreaterThanOrEqual(11.5); expect(px).toBeLessThanOrEqual(12.1) }
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
+    phones.push(phone)
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.locator('.invite-mini')).toBeVisible()
+  const mini = await sizes('.invite-mini')
+  expect(mini.qr).toBeCloseTo(52, 0)
+  for (const px of mini.text) expect(px).toBeCloseTo(12, 0)
+  for (const phone of phones) await phone.close()
+})
+
+// Den driftsatta adressen är mycket längre än den lokala. Skylten ska rymmas ändå (#564, #441).
+for (const [width, height] of [[1280, 720], [1920, 1080], [1280, 600]]) {
+  test(`anslutningsskylten i miniatyr ryms med driftens långa värdnamn på ${width}×${height}`, async ({ browser, page: tv }) => {
+    await tv.setViewportSize({ width, height })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+    const phones = []
+    for (const count of [1, 2]) {
+      const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+      await joinGame(phone, url!)
+      await expectPlayers(tv, count)
+      phones.push(phone)
+    }
+    await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    const mini = tv.locator('.invite-mini')
+    await expect(mini).toBeVisible()
+    await mini.locator('p').last().evaluate(node => { node.textContent = 'tomteland-dev.vercel.app' })
+    const skylt = (await mini.boundingBox())!
+    const badge = (await tv.getByRole('group', { name: 'Var i spelet' }).boundingBox())!
+    expect(skylt.y + skylt.height).toBeLessThanOrEqual(badge.y)
+    const forsta = (await tv.locator('.player-bar li').first().boundingBox())!
+    expect(skylt.x + skylt.width).toBeLessThanOrEqual(forsta.x)
+    for (const phone of phones) await phone.close()
   })
 }

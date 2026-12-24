@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // #14 – hela sällskapet ser kallelsen och majoriteten måste välja att gå vidare.
@@ -11,7 +11,7 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
   for (let i = 1; i <= 3; i++) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(i))
+    await expectPlayers(tv, i)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

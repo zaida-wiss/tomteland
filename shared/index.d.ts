@@ -3,6 +3,8 @@ export type Tone = 'family' | 'traditional' | 'playful'
 export type Phase = 'lobby' | 'intro' | `round-${2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}` | 'final'
 /** Finalens två steg (#367): öppen diskussion, sedan betänketid. */
 export type FinalStep = 'discussion' | 'thinking'
+/** Steget TV:n visade när den hoppade över. Snart minispel heter 'preparation' (#731). */
+export type HostStep = FinalStep | 'preparation'
 
 export interface MinigameView {
   actor: number
@@ -51,7 +53,12 @@ export interface Mission {
   clip?: string
 }
 
+/** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
+export type Framkommet = { text: string, private?: true }
+
 export interface GameView {
+  /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
+  framkommet?: Record<number, Framkommet[]>
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
@@ -67,6 +74,8 @@ export interface GameView {
   advantages?: Advantage[]
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
+  /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
+  tip?: { id: string, message: string, clip: string }
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
@@ -78,8 +87,22 @@ export interface GameView {
   cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
-  preparation?: { missing: number[], ready: boolean, votes: number, voted: boolean }
+  preparation?: {
+    /** Vad det kommande minispelet går ut på. */
+    about: string
+    missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */
+  call?: {
+    price: number
+    coins: number
+    /** Man kan köpa nu: ett fönster är öppet och man har inte redan köpt på platsen. */
+    open: boolean
+    /** Alla 30 bybor att välja bland. Fylls i av servern. */
+    villagers?: { id: string, name: string }[]
+    /** Det egna samtalet som pågår. */
+    active?: { villager: string, name: string, clue: string }
+  }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
     stage: 'countdown' | 'running' | 'done'
@@ -237,6 +260,8 @@ export interface ElfProfile {
 
 export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
+  /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
+  near: (ids: [string, string]) => void
   peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
   /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
   photos: (changes: Record<number, string | null>) => void
@@ -274,6 +299,8 @@ export interface ClientEvents {
   level: (value: Level, acknowledge?: (ok: boolean) => void) => void
   /** Slumpa ny nissefigur (kläder och kropp) i lobbyn. */
   outfit: () => void
+  /** Svep eller pil: nästa (1) eller föregående (-1) lediga figur eller nissenamn. */
+  browse: (what: 'figure' | 'name', step: 1 | -1) => void
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void
@@ -293,6 +320,9 @@ export interface ClientEvents {
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
+  /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
+  call: (villager: string) => void
+  hangup: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   /** Reaktionsfoto: det valda fotot, förminskat. `ok` är false om det inte togs emot. */
@@ -308,16 +338,18 @@ export interface ClientEvents {
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
   /** `target` är platsen för den valda spelaren, när fördelen kräver det. */
   use: (advantage: string, target?: number) => void
+  /** Lägg på efter det anonyma tipset. `id` är samtalets. */
+  tipheard: (id: string) => void
   done: () => void
   next: () => void
   pause: () => void
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | FinalStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | HostStep) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

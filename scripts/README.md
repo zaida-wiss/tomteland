@@ -1,6 +1,6 @@
 # Röstskript
 
-`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Inget körs under spelet och inga nycklar behövs.
+`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts` och `tipManuscript()` i `server/src/tips.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Inget körs under spelet och inga nycklar behövs.
 
 Orden i Rita-gissa (#510) läses ur `docs/specs/minispel/RITA_GISSA_ORD.md` och får samma nissröst, som `rita-vardag-N.mp3` och `rita-jul-N.mp3`. N är ordets plats i listan, så ändras ett ord eller ordningen ska de berörda filerna tas bort och skapas på nytt.
 

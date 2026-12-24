@@ -38,3 +38,4 @@ Logga datum, commit, fall, modell, OS, webbläsarversion, resultat och avvikelse
 - `e2e/rita-gissa.spec.ts` följer en tur i Rita-gissa på 320 × 568: ordet syns bara för ritaren, strecket syns på TV:n, pennans knappar är minst 48 px och hela teckningen syns i 720p och 1080p. Samma test provar Rätt och Hoppa över (#504). Reglerna provas i `server/src/drawing.test.ts` och `engine-drawing.test.ts`. Lagspelet (#505) provas i `engine-drawing-match.test.ts` och `e2e/rita-gissa-lag.spec.ts`.
 
 Även gissning och final mäts vid 320 × 568. Kvar att verifiera är fysiska tangentbord och skärmläsare, verkliga iOS- och Android-enheter samt installation som webbapp.
+- `server/src/call.test.ts`, `web/src/BoughtCall.test.tsx`, `web/src/boughtCallSequence.test.ts` och `e2e/samtal-kop.spec.ts` täcker köpta samtal (#217): pris, saldo, ett köp per plats, bara köparen, väntetiderna och att det ryms på 320 × 568.

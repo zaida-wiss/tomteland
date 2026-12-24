@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -17,7 +17,7 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   for (const count of [1, 2, 3, 4]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await jump(tv, 'drawing')

@@ -11,6 +11,7 @@ const icons = {
   // Stoppa en nisses tid (#518). Får inte se ut som ”Avsluta spelet”.
   stopwatch: 'M12 6a8 8 0 1 0 0 16 8 8 0 1 0 0-16Zm0 4v4l3 2M9 2h6',
   leave: 'M14 4H5v16h9M10 12h11m-4-4 4 4-4 4',
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1Z',
   close: 'M6 6l12 12M18 6 6 18',
   back: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   up: 'm5 15 7-7 7 7',
@@ -24,6 +25,8 @@ const icons = {
   mission: 'M7 3h10v18H7Zm2 5h6M9 12h6M9 16h4',
   // Använd en köpt fördel (#632): en bock.
   use: 'M5 12.5 10 17.5 19 7',
+  // Marginalen (#441): detektivboken.
+  book: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',
@@ -32,9 +35,9 @@ const icons = {
 export const Icon = ({ name }: { name: keyof typeof icons }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>
 
 // Sekundär åtgärd i ett moment: en symbol med tillgängligt namn, ingen synlig text (#289).
-export function SymbolButton({ name, glyph, label, className, onClick }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void }) {
+export function SymbolButton({ name, glyph, label, className, onClick, expanded, disabled }: { name?: keyof typeof icons, glyph?: string, label: string, className?: string, onClick?: () => void, expanded?: boolean, disabled?: boolean }) {
   return (
-    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} onClick={onClick}>
+    <button type="button" className={'symbol-button ' + (className ?? '')} aria-label={label} title={label} aria-expanded={expanded} disabled={disabled} onClick={onClick}>
       {name ? <Icon name={name} /> : <span aria-hidden="true">{glyph}</span>}
     </button>
   )

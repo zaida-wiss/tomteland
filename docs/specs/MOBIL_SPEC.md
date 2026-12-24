@@ -56,6 +56,8 @@ Samtalen får ringa hos enskilda spelare. De ger bara små ledtrådar (anonyma t
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
 5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
 
+Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
+
 ### Köpta samtal (beslut 2026-12-22)
 
 Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
@@ -93,6 +95,9 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 
 ## Spelboken (beslut 2026-12-23)
 Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Personlighetstexten är låst från start och låses upp för alla spelare när berättaren intervjuat nissen eller i ett privat telefonsamtal med nissen. Ledtrådar från privata samtal är personliga och gäller bara den spelare som tar emot samtalet. Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
+
+## Utfällning av misstänkta (beslut 2026-12-24)
+Varje nisse i misstankelistan kan fällas ut, även den som inte längre är misstänkt, och visar det som framkommit om nissen ([beslut](../DECISIONS.md), [#685](https://github.com/zaida-wiss/tomteland/issues/685)). En rad i taget är utfälld. Det alla fått veta står för alla, det bara en spelare fått veta står bara för den spelaren, märkt ”Bara du vet”. TV:n får ingenting av det. I dag har bara släktskapet från introt framkommit; mottagna ledtrådar tillkommer med [#215](https://github.com/zaida-wiss/tomteland/issues/215).
 
 ## Lägsta bud på auktionen (beslut 2026-12-23)
 Lägsta bud är 1 tomtepeng. Se [beslutet](../DECISIONS.md).

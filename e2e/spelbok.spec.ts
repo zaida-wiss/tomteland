@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro } from './helpers.js'
+import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -14,7 +14,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -47,7 +47,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   // Facit: vilken nisse som hör till vilket namn, avläst i lobbyn.
@@ -71,6 +71,14 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
     }
   }
   await egetPortratt()
+  // #685: utfällningen visar det alla fått veta. Den finns bara i telefonen, aldrig på TV:n.
+  const forsta = phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first()
+  await forsta.click()
+  await expect(forsta).toHaveAttribute('aria-expanded', 'true')
+  await expect(phones[0].getByRole('region', { name: /Framkommet om/ })).toHaveText(/(Hjälper till hos|Är granne med) /)
+  await expect(tv.getByText(/Hjälper till hos|Är granne med/)).toHaveCount(0)
+  await forsta.click()
+  await expect(phones[0].getByRole('region', { name: /Framkommet om/ })).toHaveCount(0)
   const namn = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
   const alfabetiskt = [...namn].sort((a, b) => a.localeCompare(b, 'sv'))
   expect(namn).toEqual(alfabetiskt)
@@ -81,6 +89,9 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await rader.filter({ has: phones[0].getByText(forst, { exact: true }) }).getByRole('button', { name: 'Fri från misstanke' }).click()
   await expect(rader.first()).toHaveAttribute('aria-label', sist)
   await expect(rader.last()).toHaveAttribute('data-fri', 'true')
+  // Även den som inte längre är misstänkt går att fälla ut.
+  await rader.last().getByRole('button', { name: /Vad som framkommit om/ }).click()
+  await expect(rader.last().getByRole('region')).toBeVisible()
   // Att markera skickar ingenting till servern (en omladdning gör det, så mät före den).
   expect(frames).toBe(innan)
   await phones[0].reload()
@@ -112,7 +123,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -173,7 +184,7 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -181,7 +192,8 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
   // Charaden pågår: då är spelboken stängd tills någon pausar.
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0].locator('.charade')).toBeVisible()
-  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  // Symbolen ligger kvar i marginalen hela spelet, även under minispel (beslut 2026-12-24, #441).
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(1)
   await tv.getByRole('button', { name: 'Pausa' }).click()
 
   for (const phone of phones) {
@@ -218,7 +230,7 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
