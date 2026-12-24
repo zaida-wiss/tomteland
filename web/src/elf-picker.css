@@ -1,0 +1,52 @@
+.elf-picker-wrap { position: relative; width: 100%; min-width: 0 }
+.elf-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  max-height: min(16rem, 46vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: .2rem;
+}
+.elf-picker-ruta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .35rem .2rem;
+  border: 3px solid transparent;
+  border-radius: .75rem;
+  background: rgba(255, 247, 219, .08);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.elf-picker-ruta svg { width: 3.25rem; height: 3.25rem }
+.elf-picker-namn { font-size: .9rem; text-align: center; overflow-wrap: anywhere; min-width: 0 }
+.elf-picker-ruta.valt { border-color: #ffd98a; background: rgba(255, 217, 138, .2) }
+.elf-picker-bock {
+  position: absolute;
+  top: .15rem;
+  right: .15rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #ffd98a;
+  color: #1d1a14;
+  font-weight: bold;
+}
+.elf-picker-mer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.3rem;
+  text-align: center;
+  color: #ffd98a;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
