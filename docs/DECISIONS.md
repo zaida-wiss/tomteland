@@ -3,6 +3,41 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
+Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
+
+## 2026-12-24 – Misstänkta, platser, föremål och motiv visas som en lista som scrollas neråt (godkänt av ägaren, ersätter svepet i stora bilder)
+Misstänkta, platser, föremål och motiv visas som en lista som scrollas neråt, inte som svep mellan stora bilder. Svepet åt sidan tas bort (bekräftat av ägaren 2026-12-24). Samma design i alla flikar och kategorier. Skärmbilderna i #678 godkändes inte, så #678 mergas inte förrän listan är gjord.
+
+## 2026-12-24 – Tryckytor är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen (godkänt av ägaren)
+Tryckytor på mobil är minst 48×48 CSS-pixlar, enligt målet i [designsystemet](design/DESIGN_SYSTEM.md). Det är över WCAG-minimum på 24 px. Bilder i listor och rutor är tillräckligt stora för att man ska se vad de föreställer. Gäller bland annat [#684](https://github.com/zaida-wiss/tomteland/issues/684), [#474](https://github.com/zaida-wiss/tomteland/issues/474) och [#168](https://github.com/zaida-wiss/tomteland/issues/168), där bygget hittills är 44 px.
+
+## 2026-12-24 – Utfällning av misstänkta: allt som framkommit, för alla eller för den egna spelaren (godkänt av ägaren, ärende #685)
+Varje misstänkt nisse kan fällas ut med en knapp, som ett dragspel, och visa det som framkommit om nissen hittills. Det som framkommit för alla visas för alla. Det som bara framkommit för en spelare visas bara för den spelaren. Man får fälla ut även nissar som inte längre är misstänkta. Utfällningen visas inte på TV:n.
+
+## 2026-12-24 – Ljudklippen med nissrösten godkänns (godkänt av ägaren, ärende #168)
+Ägaren godkänner rösterna i ljudklippen för Would you rather. Klippen med långa svar ska provlyssnas innan PR.
+
+## 2026-12-24 – Ljudknapp på varje rad i listan, och ett tryck väljer och stänger (godkänt av ägaren, ärende #684)
+Varje rad i listan över misstänkta, platser, föremål och motiv har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Ett tryck på en rad väljer den och stänger listan. Det finns en pil tillbaka utan att byta.
+
+## 2026-12-24 – Skärmbilderna för listan i #684 godkänns (godkänt av ägaren)
+Efter-bilderna för listan över misstänkta, på mobil och TV, är godkända. #684 kan gå till PR när kön tillåter det.
+
+## 2026-12-24 – 14 dagar för sparade spel, inte 72 timmar (godkänt av ägaren, ersätter 72 timmar i SPELDETALJER och TECH_SPEC)
+Sparade spel som inte avslutats finns kvar i 14 dagar. Det ersätter tidigare 72 timmar. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
+
+## 2026-12-24 – Ingen tom gren utan en subagent som följer den (godkänt av ägaren)
+Varje gren som inte är klar ska ha en subagent som följer den tills den är avklarad. Tomma grenar, som inte arbetas på av någon, ska inte finnas kvar. Gäller grenar som väntar på PR-kön också.
+
+## 2026-12-24 – Spelmotor och logik först, skärmfrågor senare (godkänt av ägaren)
+Frågor som rör skärmen, design och utseende tas i ett senare skede. Spelmotor, logik och att funktionerna finns går före. Design kan ändras efteråt. Därför väntar frågan om uppläsningsknappen för fraser utan ljudklipp (#561), och den byggs inte om nu.
+
+## 2026-12-24 – Bilder raderas när spelet är avslutat, annars sparas de i 14 dagar (godkänt av ägaren)
+Spelarens egen bild tas bort när vinnaren är utsedd (beslut 2026-12-23). När man har tryckt Avsluta eller finalen har visats och svaret är löst, raderas bilderna från minnet direkt. Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Se [sessionen](specs/SESSION_SPEC.md#spelarens-bild).
+
+Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder. Det hindrar att databasen fylls av spel som aldrig avslutas. Spelarens regler ändras inte.
+
 ## 2026-12-24 – TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster (ägaren)
 Symbolerna ligger ovanför QR-koden i miniatyrskylten, till vänster, i samma stil som stopp, börja om och lämna spelet. Symbolerna är förstoringsglaset (misstankar) och brevet (gissning), samma som i den fasta marginalen i #441. Se [designsystemet](design/DESIGN_SYSTEM.md#tom-skärm-beslut-2026-12-22-ägaren).
 
