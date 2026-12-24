@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Lovable-profilerna används inte (ägaren, ärende #204)
+Projektets egna nisseprofiler gäller: [NISSE_PERSONLIGHET](design/NISSE_PERSONLIGHET.md) (#646). Lovable-projektets profiler används inte, och underlag som säger annat gäller inte.
+
 ## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren)
 
 Ägaren: ”ingen flaskhalsregel”. PR-grenar mot `stage` samlas i samlingsgrenar med riktiga merge-commits, så att varje PR räknas som mergad. Krockarna löses en gång, kontrollerna körs en gång och samlingen mergas när CI är grön. Grenskydd och repoinställningar ändras inte. Kompletterar beslutet samma dag att spärren på en öppen PR per målgren tas bort.
