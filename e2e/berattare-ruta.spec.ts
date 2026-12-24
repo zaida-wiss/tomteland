@@ -17,7 +17,7 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   }
   const ruta = tv.locator('.narration-caption .transcript')
   for (const place of ['intro', 'charades-start', 'charades-play', 'charades-result', 'final'] as const) {
-    await jump(tv, place)
+    await jump(tv, place, phones)
     await expect(ruta).toBeVisible()
     const covered = await ruta.evaluate(box => {
       const a = box.getBoundingClientRect()
