@@ -10,9 +10,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { narrationManuscript } from '../server/dist/narration.js'
+import { wyrManuscript } from '../server/dist/wyrQuestions.js'
 
-// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst).
-const nisse = charadeManuscript()
+// Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Would you rather-frågorna och svaren läses av nissen (#168).
+const nisse = { ...charadeManuscript(), ...wyrManuscript() }
 const narrator = narrationManuscript()
 const manuscript = { ...nisse, ...narrator }
 if (process.argv.includes('--lista')) {

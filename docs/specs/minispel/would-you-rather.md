@@ -31,12 +31,11 @@ Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse oc
 Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
 
 ## Byggt vid #158 och #165
-Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
+Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare. Uppläsning (#168): en knapp i marginalen till vänster om frågan läser frågan och svaren i rutornas ordning på telefonen, markerar det som läses, går att trycka om och avbryts när frågan byts. 240 förinspelade klipp i `web/public/audio/wyr-*`.
 
 ## Återstod efter #165
 - Symboler som passar varje svar (designarbete, inte valda).
 - Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
-- Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
@@ -53,7 +52,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
 2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
-3. Uppläsning #168. Röstvalet #166 är klart.
+3. Uppläsning #168 är byggd (klippen är skapade med röstskriptet).
 4. Beslut om lag #164 och lagbygge #167.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.

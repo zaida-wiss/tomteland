@@ -1,6 +1,6 @@
 # Röstskript
 
-`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Inget körs under spelet och inga nycklar behövs.
+`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Det gäller också Would you rather-klippen (`wyrManuscript()` i `server/src/wyrQuestions.ts`, 40 frågor och 200 svar, #168). Inget körs under spelet och inga nycklar behövs.
 
 ## Engångsinställning (på din dator)
 1. Installera Piper och ffmpeg: `pip install piper-tts`, och ffmpeg från din pakethanterare.

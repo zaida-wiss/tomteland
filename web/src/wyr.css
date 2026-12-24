@@ -33,7 +33,11 @@
 main:has(.wyr-mobile) header, .panel:has(.wyr-mobile) .own, .game:has(.wyr-mobile) > h2 { display: none }
 section:has(.wyr-mobile) { padding: 0; border: none }
 .panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
-.wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
+.wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; position: relative }
+/* Uppläsningsknappen ligger i marginalen till vänster om frågan (#168). Inget eget utrymme i kolumnen. */
+.wyr-listen { position: absolute; top: 0; left: 0; width: 0; height: 0 }
+.wyr-listen > button { position: absolute; top: 4px; left: 4px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: #ffd36b; font-size: 1.1rem; cursor: pointer }
+.wyr-listen-failed { position: absolute; top: 52px; left: 0; width: max-content; max-width: 14rem; padding: .25rem .5rem; border-radius: 6px; background: #000; color: #fff; font-size: .9rem }
 .wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto 1fr auto }
 .wyr-mobile .wyr-question { min-height: 48px; padding-inline: 48px; display: grid; place-content: center; font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
 .wyr-mobile h3 { margin: 0; font-size: clamp(.8rem, 2dvh, 1rem); line-height: 1.1; text-align: center }
@@ -49,6 +53,8 @@ section:has(.wyr-mobile) { padding: 0; border: none }
 .wyr-answer { grid-row: 2; display: flex; gap: .35rem; align-items: center; justify-content: center; position: relative; z-index: 2; width: 100%; padding: .22rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
 .wyr-choices .wyr-symbol { font-size: 1.1em; line-height: 1 }
 .wyr-choices button[aria-pressed="true"] { border-color: #ffd36b }
+/* Uppläsningen: tjock ram runt det som läses just nu, så att det syns även utan färg. */
+.wyr-question[data-reading], .wyr-choices button[data-reading] { outline: 4px solid currentColor; outline-offset: 3px; font-weight: 700 }
 /* Hela nissen, två tredjedelar av rutan (#380). Smal nog att rutans mitt går att klicka. */
 .wyr-piece {
   touch-action: pinch-zoom; user-select: none; cursor: grab;
