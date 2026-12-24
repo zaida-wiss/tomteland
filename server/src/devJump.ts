@@ -48,7 +48,6 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'reaction') return startReactionGame(game, context)
   if (place === 'bet') return startBet(game, context)
   if (place === 'letters') return startLettersGame(game, context)
-  if (place === 'balloons') return startSorting(game, context, 'balloons')
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
     if (place === 'charades-result') skip()
