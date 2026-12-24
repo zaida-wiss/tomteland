@@ -6,6 +6,78 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
 
+## 2026-12-24 – Ett färdigt minispel läggs in i spelordningen direkt (godkänt av ägaren, ärende #720)
+Varje minispel läggs in i spelet så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget litet ärende: #723–#730. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
+
+## 2026-12-24 – TV:n kan gå förbi Snart minispel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #721)
+TV:n har samma hoppa över-symbol som i övriga lägen, med bekräftelse. Den startar minispelet med dem som har tryckt Redo, och hoppar över det om de är färre än två. Bygget är #731. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-24 – TV:n startar spelet, ingen omröstning (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #674)
+TV:n startar spelet. Spelarna röstar inte om ”Börja spelet”, så #208 stängs. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-24 – Ett köpt samtal ringer direkt, och ett köp per spelare och plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #217)
+Ett samtal som köps under tre minuter efter minispelet eller i detektivläget startar direkt vid köpet och sparas inte. Samtalet går till som förut (nissen avvisar och ringer upp efter 1–10 sekunder). Det ersätter för dessa köp att samtal inte behöver användas direkt; uppdrag och fördelar sparas som förut. Varje spelare får göra högst ett köp (samtal eller uppdrag) per plats (#220). Står i [mobilspecen](specs/MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22).
+
+## 2026-12-24 – Ljud före ledtråd följer mobilspecen (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #218)
+Mobilspecen gäller för nisseljudet: vid ett köpt samtal presenterar sig bybon och ledtråden kommer tre sekunder senare; vid ett anonymt tips gäller pauserna och småljudet. Kravet på en sekunds tystnad i #218 och #202 utgår.
+
+## 2026-12-24 – Uppdrag får startas under paus och minispel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #496)
+Ett köpt uppdrag kan startas både under paus och medan ett minispel pågår. Fördelar går fortfarande inte att använda under minispel. Står i [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-24 – Fördelar används i Snart minispel, och förklaringstexterna godkänns (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #632)
+Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+
+## 2026-12-24 – Julcharader i lag: turordning, ensam i laget och förlorad andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #554)
+Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar).
+
+## 2026-12-24 – Utslag i ett minispel spelas i samma minispel, 60 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #511)
+Delar flera förstaplatsen spelar de ett kort utslag i samma minispel, högst 60 sekunder. Blir det lika igen görs ett nytt. Det ersätter för utslag i ett minispel att minispelet slumpas (2026-12-18 och 2026-12-20). Utslaget i finalen slumpas fortfarande bland minispelen. Gäller #511 och #633. Står i [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-24 – Gissa tiden: pott och avrundning (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #515)
+En sen stoppares andel fördelas med andelstabellen för antalet som stoppade i tid. Är bara en i tid får hen hela potten. Avrundningsresten går till vinnaren. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-24 – Rita-gissa: strecket syns direkt och klockan pausar (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #503)
+Strecket syns på TV:n medan man ritar (#732). Klockan pausar när den som ritar tappar anslutningen (#733). Står i [Rita-gissa](specs/minispel/rita-gissa.md).
+
+## 2026-12-24 – Sorteringskampen: stoppbekräftelsen på TV:n behålls (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #518)
+TV:n frågar om bekräftelse innan den stoppar en spelares tid, även om det tar en sekund. Står i [Sorteringskampen](specs/minispel/sorteringskampen.md).
+
+## 2026-12-24 – Bokstavsgröten: noll utan lösta ord, barnord och meningarnas plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #547)
+Den som inte har löst något ord får inga tomtepengar. Barn får fyra ord av varje längd från två till fem bokstäver, kortast först (#549). Vuxnas korta mening kommer efter vart femte ord (#548). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-24 – Reaktionsfoto 40 sekunder, Säker på det 20 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #530)
+Röstningen i Reaktionsfoto slutar senast efter 40 sekunder (#530). Klockan i Säker på det? startar senast efter 20 sekunder, när man har satsat (#535). Tidigare förslag, nu beslut.
+
+## 2026-12-24 – Valen blandas, skalor gör det inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #592)
+Hemliga val ligger i blandad ordning på varje telefon. Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte. Står i [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-24 – Barnets nisse är två tredjedelar så hög (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #590)
+Ett barns nisse är två tredjedelar av en vuxens höjd, med huvudet i nästan full storlek. Står i [nissar](specs/NISSAR_SPEC.md#vuxen-eller-barn-beslut-2026-12-23).
+
+## 2026-12-24 – 30 nissekroppar (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #231)
+Spelet ska ha 30 unika nissekroppar, inte 40.
+
+## 2026-12-24 – Åtta föremål (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #221)
+Gissningen har åtta föremål. ”30 föremål” i #206 och #221 ersätts, och #601 gäller åtta bilder.
+
+## 2026-12-24 – Långa listor får skrolla (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #174)
+Mobilvyn ligger still i alla lägen. Undantaget är långa listor och rutnät (gissningen, misstankarna, spelboken), som får skrollas neråt. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-mobilvy).
+
+## 2026-12-24 – Steg i utvecklingsvyn nås med ett steg-argument (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #453)
+`devJump` får ett steg-argument som spelar fram till platsen och stannar vid steget. Bygget är #734.
+
+## 2026-12-24 – Uppläsning: först en lista över vyerna, inga namn (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #604)
+Först listas alla vyer och om texten går att få uppläst (#735). Namn som skapas under spelet läses inte upp.
+
+## 2026-12-24 – Would you rather-profilen: bara Extraversion används (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #164)
+Ur profilen används bara Extraversion, enligt reglerna för julcharader (#555, #556). Inga andra lag byggs ur de övriga dragen. #164 och #167 stängs.
+
+## 2026-12-24 – Lovable-utseendet: svarsbilderna först (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #200)
+När utseende tas över ur Lovable-projektet kommer svarsbilderna först. Vilka bilder som får användas avgörs för sig.
+
+## 2026-12-24 – Misstankar: svepet i stora bilden utgår (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #677)
+Listan ersätter svepet även i Misstankar. #677 stängs.
+
 ## 2026-12-24 – Taket på 10 dagar från spelstart tas bort (godkänt av ägaren, ärende #691)
 Sparade spel rensas 14 dagar efter senaste aktivitet. Det finns inget tak räknat från när spelet skapades. Ersätter taket från #178.
 
