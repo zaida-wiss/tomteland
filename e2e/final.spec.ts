@@ -3,14 +3,17 @@ import { skipIntro, skipWait, violations } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
+// Beslut 2026-12-24 (#684): varje val är en lista som scrollas neråt. Ett tryck på en rad väljer den.
 async function fill(phone: Page) {
-  await phone.getByLabel('Skyldig', { exact: true }).selectOption('1')
-  await phone.getByLabel('Föremål', { exact: true }).selectOption({ index: 1 })
+  await phone.getByRole('button', { name: 'Misstänkt', exact: true }).click()
+  await phone.getByRole('group', { name: 'Välj misstänkt' }).locator('.valslista-rad').nth(0).click()
+  await phone.getByRole('button', { name: 'Föremål', exact: true }).click()
+  await phone.getByRole('group', { name: 'Välj föremål' }).locator('.valslista-rad').nth(1).click()
   for (const [field, group] of [['Plats', 'Välj plats'], ['Motiv', 'Välj motiv']]) {
     await phone.getByRole('button', { name: field, exact: true }).click()
-    const choice = phone.getByRole('group', { name: group })
-    const word = await choice.locator('output').innerText()
-    await choice.getByRole('button', { name: 'Välj', exact: true }).click()
+    const row = phone.getByRole('group', { name: group }).locator('.valslista-rad').nth(1)
+    const word = await row.locator('.valslista-namn').innerText()
+    await row.click()
     // Namnet som läses upp bär både fältet och det synliga ordet (#357).
     await expect(phone.getByRole('button', { name: `${field}: ${word}`, exact: true })).toBeVisible()
   }
