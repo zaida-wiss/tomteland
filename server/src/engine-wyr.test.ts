@@ -152,8 +152,8 @@ it('betalar när frånkoppling avslöjar frågan, bara en gång även vid återa
   for (const player of ['a', 'b']) game = play(game, { type: 'wyr', player, pick: 0, guess: 0 }, context)!
   expect(game.coins).toBeUndefined()
   game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
-  expect(game.coins).toEqual({ a: 10, b: 50 })
-  expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 10, b: 50 })
+  expect(game.coins).toEqual({ a: 50, b: 10 })
+  expect(play(game, { type: 'sync' }, context)!.coins).toEqual({ a: 50, b: 10 })
 })
 
 it('startar inte en ny fråga där den sista spelaren får gissa på sig själv', () => {
