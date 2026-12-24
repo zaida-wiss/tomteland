@@ -130,3 +130,12 @@ main:not(.tv) .game-tools { position: fixed; top: 2px; right: 2px; z-index: 4; d
 .symbol-button { display: inline-grid; place-items: center; width: 44px; min-height: 44px; margin: 0; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; box-shadow: none; color: inherit }
 .symbol-button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
 .symbol-button .icon { width: 1.3rem; height: 1.3rem }
+
+/* Spelarens egna saker uppe till vänster: först Spelbok, sedan Gissa. Ingen knapp för dem mitt i vyn (#441). */
+main:not(.tv) > .spelbok-knapp { position: fixed; top: 2px; left: 2px; z-index: 4; width: 48px; min-height: 48px; border: 0; color: #ffd36b }
+main:not(.tv) > .egna-saker { position: fixed; top: 2px; left: 52px; z-index: 4; display: flex }
+main:not(.tv) > .egna-saker button { position: relative; display: grid; place-items: center; width: 48px; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none }
+main:not(.tv) > .egna-saker button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+/* Titta här: röd kant och en prick, så att färgen aldrig är ensam signal. */
+main:not(.tv) > .egna-saker button.gissningar-titta { border: 3px solid #ff5a5a }
+.titta-prick { position: absolute; top: 4px; right: 4px; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor }

@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Spelbok, information och gissning uppe till vänster på mobilen (ägaren, ärende #441)
+”Spelbok, information och gissning ska finnas som symboler uppe i vänster hörn på mobilen. Där når man sina sådana grejer när som helst under spelets gång. Så aldrig några onödiga knappar mitt i mobilvyn.” Ersätter ”Gissa uppe till höger” (samma dag). Symbolerna har inga synliga texter och minst 48 px tryckyta. Vad informationssymbolen visar beslutas i [#445](https://github.com/zaida-wiss/tomteland/issues/445). Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
+## 2026-12-24 – Röd kant på en marginalsymbol när man behöver titta där (ägaren, ärende #441)
+”Markera med röd boarder när man behöver titta där.” Kanten är tjockare och har en prick, och symbolens namn säger varför, så att färgen aldrig är ensam signal. Just nu gäller det gissningen: när den har öppnat och spelaren inte har tittat, och när slutgissningen väntar. Utökar regeln att rött bara används på knappen för nästa steg. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
+
+## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
+Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
+
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
 

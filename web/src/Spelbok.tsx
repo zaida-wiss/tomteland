@@ -1,4 +1,5 @@
 import { SymbolButton } from './Icon'
+import { iMarginalen } from './marginal'
 import { useState } from 'react'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
@@ -20,10 +21,12 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names?: string[], profiles?: Profil[] }) {
+export function Spelbok({ rum, names = [], profiles = [], oppen, vaxla }: { rum: string, names?: string[], profiles?: Profil[], oppen?: boolean, vaxla?: () => void }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
-  const [open, setOpen] = useState(false)
+  const [egen, setEgen] = useState(false)
+  // Spelet styr när spelboken och gissningen delar skärm: bara en är öppen.
+  const open = oppen ?? egen
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar' | 'berattaren'>('anteckningar')
   const logg = berattarlogg(localStorage, rum)
   const [text, setText] = useState(() => {
@@ -39,7 +42,7 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
   })
   return (
     <div className="spelbok">
-      <SymbolButton glyph="📖" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={() => setOpen(!open)} />
+      {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
           <div role="tablist" className="spelbok-flikar">

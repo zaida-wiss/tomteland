@@ -17,6 +17,10 @@ const icons = {
   peek: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
   pass: 'M13 5a8 8 0 1 0 0 14M9 12h12m-4-4 4 4-4 4',
   hacker: 'M3 9a6 6 0 1 0 12 0A6 6 0 1 0 3 9Zm14 0a6 6 0 1 1-8 8',
+  // Marginalen (#441): detektivboken, förstoringsglaset och brevet.
+  book: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14',
+  search: 'M4 10a6 6 0 1 0 12 0A6 6 0 1 0 4 10Zm10.5 4.5L21 21',
+  letter: 'M3 6h18v12H3Zm0 0 9 7 9-7',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',

@@ -8,6 +8,9 @@ import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
+import { iMarginalen } from './marginal'
+import { gissaLage } from './gissalage'
+import { TvSymboler } from './TvSymboler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { Gissning, GissningsResultat, Vinnare } from './Gissning'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
@@ -118,6 +121,13 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 
 function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
+  const [vy, setVy] = useState<'spelbok' | 'gissning'>()
+  const vaxla = (ny: 'spelbok' | 'gissning') => setVy(vy === ny ? undefined : ny)
+  // Den röda kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
+  const room = currentRoom()
+  const seddNyckel = room && 'tomteland:gissa-sedd:' + roomKey(room)
+  const [oppnad, setOppnad] = useState(false)
+  const sedd = oppnad || !!(seddNyckel && localStorage.getItem(seddNyckel))
   if (game.phase === 'lobby') {
     return tv ? (
       <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
@@ -182,17 +192,31 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {game.winner && <Vinnare winner={game.winner} names={game.names} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
-          {me && !playing && !game.preparation && !(game.wait && !game.wait.after) && game.guess && (
+          {me && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
+              open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
-          {me && !playing && !game.wyr && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} />}
         </>
       )}
+      {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
+      {me && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles}
+        oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
+      {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
+      {me && iMarginalen(
+        <div className="egna-saker">
+          <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
+            // I finalen finns slutgissningen redan på skärmen.
+            if (game.final) return document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()
+            if (seddNyckel) localStorage.setItem(seddNyckel, '1')
+            setOppnad(true)
+            vaxla('gissning')
+          }} />
+        </div>
+      )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
-      {me && (
+      {me && iMarginalen(
         <div className="game-tools">
-          {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
           {!game.paused && !game.wyr && !timing && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
@@ -486,6 +510,7 @@ function App() {
       // Efter start blir skylten en miniatyr uppe till vänster (#564).
       <div className={game && game.phase !== 'lobby' ? 'invite-mini' : 'invite'}>
         <h2>Skanna med mobilen</h2>
+        {game && game.phase !== 'lobby' && <TvSymboler />}
         <QRCodeSVG value={invite} size={256} marginSize={4}
           fgColor="#142c50" title="QR-kod för att gå med" />
         <p>Spelnummer</p>
