@@ -123,3 +123,56 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   await expectMobileFit(phone)
   await context.close()
 })
+
+// Avslöjandet (#128). Ordningen är beslutad 2026-12-20: vinnaren, lösningen, sambanden, sist alla profiler.
+test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar', async ({ browser, page: tv }) => {
+  let show: (change: object) => void = () => {}
+  let ready = false
+  await tv.routeWebSocket(/socket\.io/, socket => {
+    const server = socket.connectToServer()
+    let faked = false
+    server.onMessage(message => {
+      const text = String(message)
+      if (text.startsWith('42["game",')) {
+        if (faked) return
+        const [, view] = JSON.parse(text.slice(2)) as [string, object]
+        ready = true
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
+      }
+      socket.send(message)
+    })
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true })
+  const phone = await context.newPage()
+  await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
+  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expect.poll(() => ready).toBe(true)
+
+  show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
+    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken' } })
+  const reveal = tv.getByRole('group', { name: 'Avslöjandet' })
+  const next = reveal.getByRole('button', { name: 'Nästa', exact: true })
+  await expect(reveal.getByText('Kalle löste mysteriet!')).toBeVisible()
+  await expect(reveal.getByText('lykta', { exact: false })).toHaveCount(0)
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('term')).toHaveText(['Vem', 'Vad', 'Var', 'Varför'])
+  await expect(reveal.getByRole('definition')).toContainText(['Kalle', 'Lykta', 'Tomteverkstaden', 'Var nyfiken'])
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('heading', { name: 'Så hänger det ihop' })).toBeVisible()
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('list', { name: 'Alla nissar' }).getByRole('listitem')).toHaveText(['Kalle'])
+  await expect(next).toHaveCount(0)
+  expect(await violations(tv)).toEqual([])
+  await context.close()
+})

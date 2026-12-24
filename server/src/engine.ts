@@ -402,6 +402,11 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
   return { ...view, me: { attemptsLeft: left, sealed, ...!closed && !sealed && left > 0 && open && { options: guessOptions(game) } } }
 }
 
+function revealView(game: Game): NonNullable<GameView['reveal']> {
+  const { culprit, item, place, motive } = game.mystery!.solution
+  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive }
+}
+
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
 function guessResults(game: Game) {
   const results = (game.guesses ?? []).filter(g => g.correct < 4)
@@ -466,6 +471,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
+    // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).
+    ...player === undefined && game.winner && { reveal: revealView(game) },
     ...guessResults(game) && { guessResults: guessResults(game) },
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },

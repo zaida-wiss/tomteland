@@ -156,8 +156,12 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
     // Bara den första hade rätt och vinner (#126). Vyn bär aldrig någons svar eller lösningen.
     expect(games.at(-1)?.winner).toBe(1)
     for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(games.at(-1)?.final)).not.toContain(secret)
+    // Lösningen når ingen klient före vinnaren (#128).
+    expect(games.slice(0, -1).filter(g => g.reveal !== undefined)).toEqual([])
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
+  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.seat, item: right.item, place: right.place, motive: right.motive })
+  for (const phone of seen.slice(1)) expect(phone.games.at(-1)?.reveal).toBeUndefined()
 })
 
 it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {

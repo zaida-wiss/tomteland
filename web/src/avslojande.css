@@ -1,0 +1,10 @@
+.avslojande { display: grid; gap: 1rem; justify-items: center; color: #fff7db; text-align: center }
+.avslojande h3, .avslojande p { margin: .25rem 0 }
+.losning { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0 }
+.avslojande .losning > div { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start }
+.losning dt { font-weight: 700; color: #ffd36b }
+.losning dd { display: grid; gap: .5rem; justify-items: center; align-content: start; margin: .5rem 0 0; font-size: 1.25rem }
+.losning dd > svg, .losning-bild, .losning-bild > * { display: block; width: 8rem; height: 8rem; object-fit: cover; border-radius: .75rem; font-size: 5rem; line-height: 8rem }
+.nissar { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: min(80rem, 100%) }
+.nissar li { display: grid; justify-items: center; width: 6.5rem; overflow-wrap: anywhere }
+.nissar li > svg { width: 5rem; height: 5rem }

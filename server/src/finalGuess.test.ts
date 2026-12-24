@@ -155,7 +155,10 @@ describe('finalvyn', () => {
     expect(view(sealed, 'b').final?.me?.options).toBeUndefined()
     const closed = run(sealed, seal('a'), seal('c'))
     for (const player of [undefined, ...players]) {
-      const seen = JSON.stringify({ ...view(closed, player), final: view(closed, player).final })
+      // Undantaget är TV:ns avslöjande när vinnaren är utsedd (#128); mobilerna får inte heller det.
+      const { reveal, ...shown } = view(closed, player)
+      if (player) expect(reveal).toBeUndefined()
+      const seen = JSON.stringify(shown)
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
     const settled = { ...view(closed).final!, clock: undefined }
@@ -165,5 +168,36 @@ describe('finalvyn', () => {
   it('finns inte efter en rätt tidig gissning', () => {
     const won = { ...reach('final'), winner: 'a' }
     expect(view(won, 'a').final).toBeUndefined()
+  })
+})
+
+describe('avslöjandet (#128)', () => {
+  const sealAll = (coins: Game['coins'], ...right: string[]) => {
+    const final = { ...reach('final'), coins }
+    return run(final, ...players.map(player => seal(player, right.includes(player) ? final.mystery!.solution : wrong)))
+  }
+  const truth = (game: Game) => {
+    const { culprit, item, place, motive } = game.mystery!.solution
+    return { culprit: players.indexOf(culprit) + 1, item, place, motive }
+  }
+
+  it('TV:n får lösningen när en vinnare är utsedd, mobilerna aldrig', () => {
+    const judged = sealAll({}, 'a')
+    expect(view(judged).reveal).toEqual(truth(judged))
+    for (const player of players) expect(view(judged, player).reveal).toBeUndefined()
+  })
+
+  it('lösningen stannar på servern före bedömningen, vid utslag och när ingen har rätt', () => {
+    const final = reach('final')
+    expect(view(final).reveal).toBeUndefined()
+    expect(view(run(final, seal('a', final.mystery!.solution))).reveal).toBeUndefined()
+    expect(view(sealAll({}, 'a', 'b')).reveal).toBeUndefined()
+    expect(view(sealAll({})).reveal).toBeUndefined()
+  })
+
+  it('en rätt tidig gissning utser en vinnare och avslöjar också', () => {
+    const open = { ...reach('round-7'), coins: { a: 20 } }
+    const won = run(open, { type: 'guess', player: 'a', ...open.mystery!.solution })
+    expect(view(won).reveal).toEqual(truth(won))
   })
 })

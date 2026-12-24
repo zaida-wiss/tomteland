@@ -92,6 +92,8 @@ export interface GameView {
   guessResults?: { seat: number, correct: number }[]
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
+  /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
+  reveal?: { culprit: number, item: string, place: string, motive: string }
   phase: Phase
   paused: boolean
   players: number
