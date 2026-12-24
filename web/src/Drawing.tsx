@@ -75,6 +75,8 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
   const [color, setColor] = useState(DEFAULT_COLOR)
   const [width, setWidth] = useState(DEFAULT_WIDTH)
   const current = useRef<Point[] | null>(null)
+  // Bara fingret som började strecket får fortsätta och avsluta det.
+  const finger = useRef<number | null>(null)
   const [live, setLive] = useState<Point[] | null>(null)
   if (!drawing.drawer) return <p role="status">Titta på TV:n.</p>
   const limit = strokeLimit(drawing.strokes)
@@ -96,12 +98,13 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
   function down(event: PointerEvent<SVGSVGElement>) {
     if (!drawingNow || !event.isPrimary || limit === 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
+    finger.current = event.pointerId
     current.current = [point(event)]
     setLive(current.current)
   }
 
   function move(event: PointerEvent<SVGSVGElement>) {
-    if (!current.current) return
+    if (!current.current || event.pointerId !== finger.current) return
     if (current.current.length >= limit) return finish()
     current.current = [...current.current, point(event)]
     setLive(current.current)
@@ -117,7 +120,7 @@ export function DrawingMobile({ drawing, ready, send, paused }: {
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
       {drawing.word && <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>}
       <Board strokes={drawing.strokes} live={live && { points: live, color: COLORS[color].name, width: WIDTHS[width].px }}
-        interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={() => { if (current.current) finish() }} />
+        interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />
       {drawingNow && <div className="drawing-tools" role="group" aria-label="Penna">
         {COLORS.map((item, index) => (
           <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}

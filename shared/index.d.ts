@@ -166,7 +166,6 @@ export interface ClientEvents {
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
   wyr: (pick: number, guess: number) => void
   wyrnext: () => void
-  drawstart: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Gissa tiden: stoppa den egna tiden. */

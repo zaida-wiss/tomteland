@@ -75,11 +75,18 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   const box = (await board.boundingBox())!
   await drawer.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2)
   await drawer.mouse.down()
+  // Ett andra finger på pappret får varken dra iväg linjen eller avsluta den.
+  const other = { pointerId: 99, isPrimary: false, clientX: box.x + box.width * 0.95, clientY: box.y + box.height * 0.05, bubbles: true }
+  await board.dispatchEvent('pointermove', other)
+  await board.dispatchEvent('pointerup', other)
   await drawer.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.7, { steps: 10 })
   await drawer.mouse.up()
 
   const lines = tv.locator('.drawing-tv polyline')
   await expect(lines).toHaveCount(1)
+  const drawn = (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
+  expect(drawn.at(-1)![0]).toBeCloseTo(0.8, 1)
+  expect(Math.min(...drawn.map(([, y]) => y!))).toBeGreaterThan(0.15)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')
   // Hela teckningen syns på TV:n, både i 1080p och 720p.

@@ -151,3 +151,19 @@ describe('paus och avbrott', () => {
     expect(leaveTurn(drawing, drawer)).toMatchObject({ stage: 'finished' })
   })
 })
+
+describe('Rita-gissa: strecket tar bara med det som behövs', () => {
+  const turn = { drawer: 'a', word: 'Haj', stage: 'drawing' as const, deadline: 100000, strokes: [] }
+  const line = { points: [[0.1, 0.1]] as [number, number][], color: 'svart', width: 7 }
+
+  it('sparar bara punkter, färg och tjocklek', () => {
+    const next = strokeTurn(turn, 'a', { ...line, skrap: 'x'.repeat(1000) } as Stroke, 1000)!
+    expect(next.strokes).toEqual([line])
+  })
+
+  it('avvisar en okänd färg och en orimlig tjocklek', () => {
+    for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'rosa' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
+      expect(strokeTurn(turn, 'a', { ...line, ...bad }, 1000)).toBeUndefined()
+    }
+  })
+})

@@ -65,6 +65,10 @@ const isUnit = (value: unknown): value is number => typeof value === 'number' &&
 export const MAX_POINTS_PER_STROKE = 500
 export const MAX_POINTS_PER_TURN = 10000
 
+// Samma fem färger som i mobilvyn. Tjockleken är i skärmpunkter.
+const COLORS = ['rött', 'gult', 'blått', 'svart', 'vitt']
+const MAX_WIDTH = 14
+
 /** Ett streck från ritaren, medan klockan går. Punkterna är tal mellan 0 och 1, så det ser lika ut på mobil och TV. */
 export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: number): Turn | undefined {
   if (turn.stage !== 'drawing' || player !== turn.drawer || turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
@@ -72,7 +76,10 @@ export function strokeTurn(turn: Turn, player: string, stroke: Stroke, now: numb
   const drawn = turn.strokes.reduce((sum, earlier) => sum + earlier.points.length, 0)
   if (drawn + stroke.points.length > MAX_POINTS_PER_TURN) return
   if (!stroke.points.every(point => Array.isArray(point) && point.length === 2 && point.every(isUnit))) return
-  return { ...turn, strokes: [...turn.strokes, stroke] }
+  const { points, color, width } = stroke
+  if (!COLORS.includes(color) || !(width >= 1 && width <= MAX_WIDTH)) return
+  // Bara de tre fälten sparas och skickas vidare, inget annat en ändrad klient lagt till.
+  return { ...turn, strokes: [...turn.strokes, { points, color, width }] }
 }
 
 /** Paus: klockan står still tills spelet fortsätter. */
