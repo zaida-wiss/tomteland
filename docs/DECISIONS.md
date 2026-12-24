@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-24 – Hoppa över i finalen gäller bara det steg som visades (godkänt av ägaren, ärende #620)
 Skippet bär med sig det steg TV:n visade när man tryckte (”diskussion” eller ”betänketid”). Ett skip för ett annat steg än det aktuella gör ingenting, så ett steg som redan bytt till betänketid lämnas ifred. Se [slutgissning](specs/GISSNING_FINAL_SPEC.md).
 
+## 2026-12-24 – Drift, grenskydd och mobilpreview verifierade (godkänt av ägaren, ärende #615)
+Ägaren har kryssat i checklistan i #615: gratisdrift och keep-alive för Render och Atlas (#3), äldre enheter och TV-visning (#4), och tester, merge och mobilpreview (#5). Grenskyddet är ett aktivt ruleset, `quality`, på dev, main och stage. Det kräver PR och statuskontroller och förbjuder radering och force-push. #238 och #239 bekräftas separat av ägaren. Se [drift](DRIFT.md).
+
 ## 2026-12-23 – Peka ut när valet avbryts (godkänt av ägaren, ärende #493)
 Lämnar eller tappar den som väljer anslutningen medan valet pågår, är Peka ut förbrukad utan utpekning, och minispelet startar i vanlig ordning. TV:n visar att ingen valdes. Man får peka ut sig själv. Se [Peka ut](specs/PEKA_UT_SPEC.md).
 
