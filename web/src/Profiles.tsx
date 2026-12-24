@@ -10,6 +10,8 @@ import { useSwipe } from './useSwipe'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
+// Skärmläsaren säger när nissen är ett barn (#590).
+const childLabel = (elf: ElfProfile) => elf.level === 'child' ? ', barn' : ''
 
 function Coins({ amount }: { amount: number }) {
   return (
@@ -65,8 +67,8 @@ function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introd
   const swipeFigure = useSwipe(browse && (step => browse('figure', step)))
   const swipeName = useSwipe(browse && (step => browse('name', step)))
   const figure = (
-    <div role="img" aria-label={name + ' med ' + portrait} className={'elf-portrait ' + view}>
-      <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} />
+    <div role="img" aria-label={name + ' med ' + portrait + childLabel(elf)} className={'elf-portrait ' + view}>
+      <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={stand ? 'stand' : view} child={elf.level === 'child'} />
     </div>
   )
   const nisse = rename && (
@@ -113,7 +115,9 @@ function Portal({ elf, turn }: { elf?: ElfProfile, turn: number }) {
       <h3>Välkommen till Tomteland</h3>
       {elf && (
         <>
-          <div className="portal-nisse" key={turn}><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="stand" /></div>
+          <div className="portal-nisse" key={turn} {...childLabel(elf) && { role: 'img', 'aria-label': elf.name + childLabel(elf) }}>
+            <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="stand" child={elf.level === 'child'} />
+          </div>
           <figcaption>
             {elf.playerName && <b><span role="img" aria-label={connection[elf.status]} className={'dot ' + (elf.status === 'online' ? 'on' : 'off')} />{elf.playerName}</b>}
             <span className="nisse-name">{elf.name}</span>
