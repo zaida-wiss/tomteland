@@ -8,12 +8,20 @@
 .spelbok-flikar { display: flex; gap: .5rem; width: 100% }
 .spelbok-flikar button { flex: 1 1 auto; min-height: 48px; border-color: #ffffff66 }
 .spelbok-flikar button[aria-selected="true"] { background: rgba(255, 211, 107, .22); border-color: #ffd36b }
-.misstankar { display: grid; gap: .5rem; width: 100%; text-align: left }
-.misstankar-rad { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem .5rem; align-items: center; padding: .5rem }
-.misstankar-bild { width: 2.5rem; display: block }
-.misstankar-namn { grid-column: 2; color: #fff7db }
-.misstankar-nivaer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem }
-.misstankar-nivaer button { flex: 1; min-width: 48px; min-height: 48px; padding: 0; font-size: 1.25rem; border-color: #ffffff66 }
-.misstankar-nivaer button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
-.misstankar-rad[data-fri="true"] { opacity: .6; filter: grayscale(1) }
-.misstankar-rad[data-fri="true"] .misstankar-nivaer button[aria-pressed="true"] { background: #c9c9c9; border-color: #c9c9c9 }
+.misstankar { display: grid; gap: .5rem; width: 100%; text-align: left; max-height: 70vh; overflow-y: auto; padding: .25rem }
+.misstankar-rad { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: .25rem .5rem; align-items: center; padding: .35rem .5rem; border-radius: 1rem }
+.misstankar-bild { width: 2.5rem; min-height: 0; height: auto; padding: 0; background: none; border: 0; display: block; transition: filter .2s }
+.misstankar-namn { color: #fff7db }
+.misstankar-falla { min-width: 32px; min-height: 32px; padding: 0; font-size: 1rem; border-color: #ffffff66 }
+.misstankar-falla[aria-pressed="true"] { background: #c9c9c9; border-color: #c9c9c9; color: #142c50 }
+.misstankar-markor { grid-column: 1 / -1; display: flex; gap: .25rem; touch-action: pan-y; user-select: none }
+.misstankar-markor button { flex: 1 1 0; min-width: 32px; min-height: 40px; padding: 0; font-size: 1.25rem; border-color: #ffffff66 }
+.misstankar-markor button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
+.misstankar-rad[data-fri="true"] { background: rgba(0, 0, 0, .25) }
+.misstankar-rad[data-fri="true"] .misstankar-bild { filter: grayscale(1) }
+.misstankar-stor { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: center; padding: .5rem }
+.misstankar-stor-bild { grid-column: 1 / -1; display: block; width: 8rem; justify-self: center }
+.misstankar-stor .misstankar-markor { grid-column: 1 / -1 }
+.misstankar-tillbaka { min-width: 40px; min-height: 40px; padding: 0 }
+.misstankar-stor[data-fri="true"] .misstankar-stor-bild { filter: grayscale(1) }
+@media (prefers-reduced-motion: reduce) { .misstankar-bild { transition: none } }
