@@ -1,7 +1,7 @@
 import { test, expect, chromium, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { nisseIds, viewBoxFor, outlineFor, outlineContains } from '../web/src/elfHole.js'
+import { nisseIds, holeFor, viewBoxFor, holeContains } from '../web/src/elfHole.js'
 import { joinGame, takePhoto } from './intro.js'
 
 // Fiktiv, enfärgad testbild (ingen riktig person): magenta låtsaskamera-film i YUV4MPEG2, en bildruta.
@@ -65,26 +65,25 @@ test.describe('fotot syns bara genom nissens hål', () => {
       await takePhoto(phone)
       await expect(phone.locator('.photo-stage image[href^="data:"]')).toHaveCount(1)
       const id = await phone.locator('.photo-stage svg').getAttribute('data-nisse')
-      const outline = outlineFor(id!)
+      const hole = holeFor(id!)
       const portraitBox = viewBoxFor(id!, 'face')
       const pixels = await photoPixels(phone, '.photo-stage svg', portraitBox)
       expect(pixels.length).toBeGreaterThan(200)
       const slack = 8 // kantutjämning (bilden är 600 px bred)
-      const near = [[0, 0], [slack, 0], [-slack, 0], [0, slack], [0, -slack], [slack, slack], [-slack, -slack], [slack, -slack], [-slack, slack]]
-      const outside = pixels.filter(p => !near.some(([dx, dy]) => outlineContains(outline, p.x + dx, p.y + dy)))
+      const outside = pixels.filter(p => !holeContains({ ...hole, rx: hole.rx + slack, ry: hole.ry + slack }, p.x, p.y))
       expect({ id, n: outside.length, sample: outside.slice(0, 3) }).toEqual({ id, n: 0, sample: [] })
       // Hålet är fyllt: ytan av fotopixlar är nästan lika stor som hålet.
-      const holeArea = Math.abs(outline.reduce((sum, [x, y], i) => sum + outline.at(i - 1)![0] * y - x * outline.at(i - 1)![1], 0)) / 2
+      const holeArea = Math.PI * hole.rx * hole.ry
       const k = portraitBox.width / (await phone.locator('.photo-stage svg').boundingBox())!.width
       const photoArea = pixels.length * k * k
-      expect(photoArea).toBeGreaterThan(holeArea * 0.7) // hår täcker delar av konturen
+      expect(photoArea).toBeGreaterThan(holeArea * 0.7) // vissa målade hål är inte perfekta ellipser
       await camera.close()
     })
   }
 })
 
-// Ägaren 2026-12-24 (#687): det genomskinliga ansiktet följer varje nisses kontur och ryms i den, så att fotot syns överallt i hålet.
-test('varje nisses genomskinliga ansikte ryms i konturen', async ({ page }) => {
+// Ägaren 2026-12-24 (#687): det genomskinliga ansiktet ryms i den avlånga ovalen, så att fotot syns överallt i hålet.
+test('varje nisses genomskinliga ansikte ryms i ovalen', async ({ page }) => {
   await page.goto('/')
   for (const id of nisseIds.slice(0, 27)) {
     const clear = await page.evaluate(async url => {
@@ -103,7 +102,9 @@ test('varje nisses genomskinliga ansikte ryms i konturen', async ({ page }) => {
       }
       return points
     }, `/nissar/${id}.webp`)
+    const hole = holeFor(id)
+    const clip = { ...hole, rx: hole.rx * 1.03, ry: hole.ry * 1.03 }
     expect(clear.length).toBeGreaterThan(3500)
-    expect({ id, outside: clear.filter(([x, y]) => !outlineContains(outlineFor(id), x, y)).slice(0, 3) }).toEqual({ id, outside: [] })
+    expect({ id, outside: clear.filter(([x, y]) => !holeContains(clip, x, y)).slice(0, 3) }).toEqual({ id, outside: [] })
   }
 })

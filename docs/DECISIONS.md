@@ -3,8 +3,8 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-24 – Ansiktshålet följer varje nisses kontur (godkänt av ägaren, ärende #687, ersätter samma ellips för N01–N27)
-Det genomskinliga följer nissens egen kontur, justerat per bild: hår, luva och skägg är kvar och bara ansiktshuden är genomskinlig. Fotot klipps efter samma kontur. Mellanrum mellan ben och armar är genomskinliga. N28–N30 får en egen referens i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
+Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
 
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).

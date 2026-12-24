@@ -9,7 +9,7 @@
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)
 - TV: prickar och en stjärna i stället för ”Runda 3 av 10” – [#563](https://github.com/zaida-wiss/tomteland/issues/563)
 - TV: anslutningsskylten i miniatyr uppe till vänster under spelet – [#564](https://github.com/zaida-wiss/tomteland/issues/564)
-- Nissarna N28–N30: ansiktshålet följer konturen, med egen referens – [#710](https://github.com/zaida-wiss/tomteland/issues/710)
+- Nissarna N28–N30: avlångt ansiktshål som de övriga – [#710](https://github.com/zaida-wiss/tomteland/issues/710)
 - Svep åt sidan för att välja nisse, föremål och plats i gissningen – [#566](https://github.com/zaida-wiss/tomteland/issues/566)
 - All text på samma frostade glas – [#585](https://github.com/zaida-wiss/tomteland/issues/585)
 - Inga ledtrådar om nissarna på skärmen mellan platserna, bara när de intervjuas eller pratar – [#587](https://github.com/zaida-wiss/tomteland/issues/587)

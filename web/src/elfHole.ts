@@ -1,41 +1,43 @@
 // Varje nisse är en färdig bild med ett hål för ansiktet (beslutet 2026-12-19).
 // Hålets form och läge är data per nisse, så fler bilder kan läggas till utan kodändring.
 // Alla mått är pixlar i helkroppsbilden (600 px bred) i web/public/nissar/<id>.webp.
-import { outlines } from './elfOutlines.js'
-
 export type Hole = { shape: 'ellipse', cx: number, cy: number, rx: number, ry: number }
 export type View = 'full' | 'face' | 'head' | 'stand'
 
 export const imageWidth = 600
 
+// Ramen i fotosteget och hålet på nissen har samma avlånga form (ägaren 2026-12-24, #687).
+export const faceOval = { width: 3, height: 4 }
+const oval = (cx: number, cy: number, ry: number): Hole => ({ shape: 'ellipse', cx, cy, rx: ry * faceOval.width / faceOval.height, ry })
+
 const nissar: Record<string, { height: number, hole: Hole }> = {
-  N01: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N02: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N03: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N04: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N05: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N06: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N07: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N08: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N09: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N10: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N11: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N12: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N13: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N14: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N15: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N16: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N17: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N18: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N19: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N20: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N21: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N22: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N23: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N24: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N25: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N26: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
-  N27: { height: 1240, hole: { shape: 'ellipse', cx: 292.0, cy: 380.0, rx: 76.0, ry: 83.0 } },
+  N01: { height: 1240, hole: oval(292, 380, 104) },
+  N02: { height: 1240, hole: oval(292, 380, 104) },
+  N03: { height: 1240, hole: oval(293, 397, 112) },
+  N04: { height: 1240, hole: oval(291, 387, 108) },
+  N05: { height: 1240, hole: oval(292, 390, 108) },
+  N06: { height: 1240, hole: oval(293, 385, 104) },
+  N07: { height: 1240, hole: oval(292, 380, 104) },
+  N08: { height: 1240, hole: oval(292, 386, 112) },
+  N09: { height: 1240, hole: oval(292, 384, 104) },
+  N10: { height: 1240, hole: oval(292, 382, 104) },
+  N11: { height: 1240, hole: oval(292, 375, 108) },
+  N12: { height: 1240, hole: oval(293, 373, 108) },
+  N13: { height: 1240, hole: oval(293, 367, 104) },
+  N14: { height: 1240, hole: oval(293, 376, 104) },
+  N15: { height: 1240, hole: oval(291, 386, 108) },
+  N16: { height: 1240, hole: oval(292, 388, 108) },
+  N17: { height: 1240, hole: oval(292, 385, 104) },
+  N18: { height: 1240, hole: oval(291, 389, 108) },
+  N19: { height: 1240, hole: oval(292, 380, 104) },
+  N20: { height: 1240, hole: oval(293, 378, 104) },
+  N21: { height: 1240, hole: oval(290, 383, 104) },
+  N22: { height: 1240, hole: oval(292, 380, 104) },
+  N23: { height: 1240, hole: oval(292, 380, 104) },
+  N24: { height: 1240, hole: oval(292, 380, 104) },
+  N25: { height: 1240, hole: oval(292, 380, 104) },
+  N26: { height: 1240, hole: oval(292, 380, 104) },
+  N27: { height: 1240, hole: oval(294, 381, 104) },
   N28: { height: 1411, hole: { shape: 'ellipse', cx: 287.5, cy: 495.0, rx: 128.0, ry: 125.5 } },
   N29: { height: 1563, hole: { shape: 'ellipse', cx: 296.5, cy: 627.5, rx: 111.0, ry: 114.0 } },
   N30: { height: 1555, hole: { shape: 'ellipse', cx: 280.5, cy: 590.0, rx: 121.0, ry: 110.5 } },
@@ -71,35 +73,11 @@ export function viewBoxFor(id: string, view: View) {
   }
   const hole = holeFor(id)
   if (view === 'head') {
-    const side = Math.round(Math.max(hole.rx, hole.ry) * 3.8)
+    const side = Math.round(Math.max(hole.rx * 3.8, hole.ry * 3.3))
     return { x: hole.cx - side / 2, y: hole.cy - side * .62, width: side, height: side }
   }
-  const height = view === 'full' ? imageHeight(id) : Math.round(hole.cy + hole.ry * 1.7)
+  const height = view === 'full' ? imageHeight(id) : Math.round(hole.cy + Math.min(hole.ry * 1.7, hole.rx * 1.86))
   return { x: 0, y: 0, width: imageWidth, height }
-}
-
-// Ansiktets kontur. Utan egen kontur (N28–N30) används ellipsen, lite större än hålet.
-export function outlineFor(id: string): [number, number][] {
-  const own = outlines[known(id)]
-  if (own) return own
-  const { cx, cy, rx, ry } = holeFor(id)
-  return Array.from({ length: 48 }, (_, i) => {
-    const turn = i / 48 * 2 * Math.PI
-    return [Math.round(cx + rx * 1.03 * Math.cos(turn)), Math.round(cy + ry * 1.03 * Math.sin(turn))]
-  })
-}
-
-export function outlineContains(outline: [number, number][], x: number, y: number) {
-  return outline.reduce((inside, [x1, y1], i) => {
-    const [x2, y2] = outline.at(i - 1)!
-    return (y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1) ? !inside : inside
-  }, false)
-}
-
-export function faceFrame(id: string) {
-  const xs = outlineFor(id).map(([x]) => x), ys = outlineFor(id).map(([, y]) => y)
-  const x = Math.min(...xs), y = Math.min(...ys)
-  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
 }
 
 // Fotot fyller hålets omslutande ruta och klipps sedan till hålets form.
