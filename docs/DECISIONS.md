@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
+Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
 ## 2026-12-24 – Spelarens egen bild syns i hela spelet, även på TV och i portalen (godkänt av ägaren, ersätter beslutet 2026-12-22)
 Spelarens egen bild skickas till servern, så att andra kan se den. Den visas genom hela spelet, i portalen och i kön, och aldrig som tillfällig platshållare. Ersätter beslutet "Spelarens bild stannar på telefonen" från 2026-12-22. Berörs av [#655](https://github.com/zaida-wiss/tomteland/issues/655).
 

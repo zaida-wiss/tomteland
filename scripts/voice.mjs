@@ -9,10 +9,11 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { charadeManuscript } from '../server/dist/charades.js'
+import { lettersManuscript } from '../server/dist/letters.js'
 import { narrationManuscript } from '../server/dist/narration.js'
 
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst).
-const nisse = charadeManuscript()
+const nisse = { ...charadeManuscript(), ...lettersManuscript() }
 const narrator = narrationManuscript()
 const manuscript = { ...nisse, ...narrator }
 if (process.argv.includes('--lista')) {

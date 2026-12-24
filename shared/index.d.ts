@@ -59,6 +59,16 @@ export interface GameView {
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
   }
+  /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
+  letters?: {
+    /** Millisekunder kvar. */
+    remaining: number
+    finished: boolean
+    /** Efter slutet i placeringsordning, med plats och tomtepengar. */
+    scores: { seat: number, solved: number, place?: number, amount?: number }[]
+    /** Bara för deltagaren själv: det aktuella ordets blandade bokstäver och de egna lösta orden. */
+    me?: { tiles: string[], solved: string[] }
+  }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
@@ -159,6 +169,9 @@ export interface ClientEvents {
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
   wyr: (pick: number, guess: number) => void
   wyrnext: () => void
+  /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
+  lettersMove: (from: number, to: number) => void
+  lettersSkip: () => void
   /** Gissa tiden: stoppa den egna tiden. */
   stop: () => void
   done: () => void
@@ -172,5 +185,5 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'letters' | 'guess' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

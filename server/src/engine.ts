@@ -4,6 +4,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, charadeView, type Charade, type RoundContext } from './charades.js'
+import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -26,6 +27,8 @@ export type Game = {
   minigame?: Charade
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
+  /** Bokstavsgröten (#547). Orden lämnar aldrig servern medan spelet pågår. */
+  letters?: Letters
   /** Tre minuter före eller efter minispelet (#314). `frozen` är tiden som återstår under paus. */
   wait?: { after: boolean, deadline: number, frozen?: number }
   /** Would you rather efter introt, innan första rundan. Fasen är fortfarande 'intro'. */
@@ -73,6 +76,10 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop', player: string }
+  | { type: 'lettersmove', player: string, from: number, to: number }
+  | { type: 'lettersskip', player: string }
+  /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
+  | { type: 'drop' }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone', seat?: number, step?: FinalStep }
   /** TV:n: berättarens klipp är slut. */
@@ -127,13 +134,14 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     }
     return startMinigame({ ...updated, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
-  return syncFinalClock(syncWait(game, syncCharade(updated, context), context), context)
+  return syncFinalClock(syncWait(game, syncLetters(syncCharade(updated, context), context), context), context)
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
 function syncWait(previous: Game, game: Game, context: RoundContext): Game {
   const ended = (previous.minigame && !previous.minigame.finished && game.minigame?.finished)
     || (timingActive(previous) && game.timing?.finished)
+    || (lettersActive(previous) && game.letters?.finished)
   const wait = ended ? { after: true, deadline: context.now + WAIT_TIME } : game.wait
   if (!wait) return game
   if (game.paused && wait.frozen === undefined) {
@@ -188,11 +196,13 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const { mystery } = result
     return { ...game, phase: 'intro', players, mystery, order: drawOrder() }
   }
-  if (command.type === 'sync') return game.wyr ? game : undefined
+  if (command.type === 'sync') return game.wyr || lettersActive(game) ? game : undefined
+  if (command.type === 'drop') return lettersActive(game) && !game.paused ? { ...game, paused: true, starters: [] } : undefined
   if (command.type === 'timeout') {
     if (!context) return
     if (game.finalClock) return turnFinal(game, context)
     if (timingActive(game)) return timeoutTiming(game, context)
+    if (lettersActive(game)) return timeoutLetters(game, context)
     if (!game.wait) return timeout(game, context)
     return !game.paused && game.wait.deadline <= context.now ? endWait(game) : undefined
   }
@@ -202,7 +212,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   const active = game.players.filter(p => !game.left.includes(p))
   if (command.type === 'leave') return removePlayer(game, player)
   if (command.type === 'pause') {
-    if (game.paused || timingActive(game)) return
+    if (game.paused || timingActive(game) || lettersActive(game)) return
     return { ...game, paused: true, starters: [] }
   }
   if (command.type === 'resume') {
@@ -233,7 +243,13 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'stop') return context && stopTiming(game, player, context)
-  if (game.paused || game.wyr || timingActive(game) || (game.minigame && !game.minigame.finished)) return
+  if (command.type === 'lettersmove' || command.type === 'lettersskip') {
+    if (!context || game.paused || !game.letters) return
+    const letters = playLetters(game.letters, command.type === 'lettersmove'
+      ? { type: 'move', player, from: command.from, to: command.to } : { type: 'skip', player }, context.now)
+    return letters && { ...game, letters }
+  }
+  if (game.paused || game.wyr || timingActive(game) || lettersActive(game) || (game.minigame && !game.minigame.finished)) return
   // Spelet har avslutats i förtid: inget mer att gissa eller gå vidare med.
   if (game.winner) return
   if (command.type === 'ready') {
@@ -294,7 +310,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const wyr = startWyr(active, game.lastQuestionIds)
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], done: [], timing: undefined, letters: undefined }
   if (next.phase === 'final') return { ...next, minigame: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -316,7 +332,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (game.phase === 'lobby') return
   // Alven har pratat klart: alla går vidare utan att trycka Klar.
   if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr ? advance(game, context) : undefined
-  if (command.action === 'pause') return game.paused || timingActive(game) ? undefined : { ...game, paused: true, starters: [] }
+  if (command.action === 'pause') return game.paused || timingActive(game) || lettersActive(game) ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
   if (command.action === 'restart') {
     return { ...newGame(), lastQuestionIds: game.lastQuestionIds }
@@ -334,6 +350,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     if (game.wait) return endWait(game)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
+    if (lettersActive(game)) return skipLetters(game)
     const round = game.minigame
     return round && !round.finished ? { ...game, minigame: { ...round, finished: true } } : undefined
   }
@@ -349,7 +366,7 @@ function settle(game: Game): Game {
 function guessOpen(game: Game) {
   if (!game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
-  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.minigame)?.finished)
+  return number > GUESS_AFTER || (number === GUESS_AFTER && !!(game.timing ?? game.letters ?? game.minigame)?.finished)
 }
 
 function finalOpen(game: Game) {
@@ -449,8 +466,9 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       voted: own && !!game.overrides?.includes(player),
       ready: own && game.ready.includes(player)
     } },
-    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
+    ...!game.ready && !(game.wait && !game.wait.after) && !game.timing && !game.letters && game.minigame && { minigame: charadeView(game, game.minigame, player, now) },
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
+    ...game.letters && { letters: lettersView(game, game.letters, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },

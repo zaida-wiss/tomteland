@@ -3,6 +3,7 @@ import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
+import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -126,14 +127,15 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
     )
   }
   const timing = !!game.timing && game.timing.stage !== 'done'
-  const playing = timing || (game.minigame && !game.minigame.finished)
+  const letters = !!game.letters && !game.letters.finished
+  const playing = timing || letters || (game.minigame && !game.minigame.finished)
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   return (
     <div className="game">
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -163,6 +165,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+          {game.letters && (tv
+            ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
+            : <BokstavsgrotenMobil letters={game.letters}
+                move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to) }}
+                skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.minigame && <Charades key={game.phase} round={game.minigame} names={game.names} profiles={profiles}
             award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
             protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
@@ -193,7 +200,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
       {me && (
         <div className="game-tools">
           {!game.wyr && <GissningarKnapp open={game.guessOpen} onOpen={() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()} />}
-          {!game.paused && !game.wyr && !timing && (
+          {!game.paused && !game.wyr && !timing && !letters && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
