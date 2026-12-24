@@ -330,9 +330,13 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 }
 :is(.tv, .own) .nisse-name::before, :is(.tv, .own) .nisse-name::after { content: '”' }
 .portal { margin: 0 }
+/* Välkomsten står på en bräda på träskylten, ovanför rutan med QR-koden (ägarens förlaga 2026-12-24). */
 .portal h3 {
-  position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .16); translate: -50%; white-space: nowrap; bottom: calc(var(--sh) * .58);
-  font: 400 calc(var(--sh) * .045)/1.15 var(--script); color: #ffe294; text-align: center; text-shadow: 0 2px 4px #06192d, 0 0 12px #06192d;
+  position: fixed; z-index: 3; margin: 0; left: calc(var(--sw) * .1725); translate: -50%; bottom: calc(var(--sh) * .46);
+  box-sizing: border-box; width: calc(var(--sw) * .145); padding: calc(var(--sh) * .012) .2em;
+  font: 400 calc(var(--sh) * .032)/1.2 var(--script); color: #ffe7b0; text-align: center; text-wrap: balance; text-shadow: 0 2px 3px #1c0d04;
+  background: linear-gradient(#6b3f1f, #4a2912) #5a3418; border: 2px solid #ffd36b; border-radius: .5rem;
+  box-shadow: inset 0 0 0 3px #4a2912, inset 0 0 0 4px #c99a4a, 0 4px 10px #0008;
 }
 /* Storbild inne i portalens ljus. Tonar in och ut inom sina sju sekunder. */
 .portal .portal-nisse { position: fixed; z-index: 3; left: calc(var(--sw) * .695); width: calc(var(--sw) * .15); bottom: calc(var(--sh) * .25); animation: portal-fade 7s both }
@@ -353,14 +357,11 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
 .tv .invite {
   position: fixed;
   z-index: 6;
-  /* Halverad (ägaren 2026-12-24, #441), med samma mittpunkt som förut. */
-  left: calc(var(--sw) * .1725);
-  bottom: calc(var(--sh) * .329);
-  translate: -50% 50%;
+  left: calc(var(--sw) * .1175);
+  bottom: calc(var(--sh) * .2);
   box-sizing: border-box;
-  width: max-content;
-  min-width: calc(var(--sw) * .055);
-  max-width: calc(var(--sw) * .11);
+  width: calc(var(--sw) * .11);
+  height: calc(var(--sh) * .25);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -376,13 +377,10 @@ html:has(main.tv) { font-size: clamp(11px, min(2.222vh, 1.5625vw), 100%) }
   box-shadow: 0 0 calc(var(--sh) * .04) #ffd36baa, inset 0 0 calc(var(--sh) * .02) #ffd36b33;
 
   & h2 { display: none }
-  /* Golv: 12 px text, och 2 px per modul (82 px) så att koden går att skanna. */
-  /* Ordet ”Spelnummer” finns för skärmläsare, som i hörnet, så att skylten ryms på träskylten. */
-  & p:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  & p { margin: 0; font-size: min(calc(var(--sh) * .016), 12px); line-height: 1.1 }
-  & svg { width: auto; height: max(calc(var(--sh) * .064), 82px); border-radius: .3rem }
-  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: max(calc(var(--sh) * .013), 12px); letter-spacing: 0; line-height: 1.1 }
-  & a { color: #ffe294; padding: 0; font-size: max(calc(var(--sh) * .009), 12px); line-height: 1.1 }
+  & p { margin: 0; font-size: calc(var(--sh) * .016); line-height: 1.2 }
+  & svg { width: auto; height: calc(var(--sh) * .128); border-radius: .3rem }
+  & .number { color: #fff7db; border: 0; margin: 0; padding: 0; font-size: calc(var(--sh) * .026); letter-spacing: 0; line-height: 1.1 }
+  & a { color: #ffe294; padding: 0; font-size: calc(var(--sh) * .018); line-height: 1.2 }
 }
 
 /* Samma skylt i miniatyr när spelet har startat: uppe till vänster, ovanför rundmärket. Ryms till vänster om spelarlistan, även med 30 spelare (#564). */

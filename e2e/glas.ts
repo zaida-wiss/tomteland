@@ -6,6 +6,7 @@ const GLAS = 'rgba(13, 32, 62, 0.46)'
 export function utanGlas(page: Page) {
   return page.evaluate(glas => {
     // Mobilen: nissen, namnet, tomtepengarna och lobbyn ligger fritt på bakgrunden.
+    // TV:n: välkomsten står på lobbyskyltens träbräda (ägarens förlaga 2026-12-24, #441).
     const FRITT = 'main:not(.tv) .own, main:not(.tv) .panel > :not(.game), main:not(.tv):has(.own) > header'
     const found: string[] = []
     const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT)
@@ -13,7 +14,7 @@ export function utanGlas(page: Page) {
       const node = walker.currentNode
       const text = node.textContent!.trim()
       const parent = node.parentElement!
-      if (!/[\p{L}\p{N}]/u.test(text) || parent.closest('button, a, input, select, textarea, label.button, svg, title, .overgang, ' + FRITT)) continue
+      if (!/[\p{L}\p{N}]/u.test(text) || parent.closest('button, a, input, select, textarea, label.button, svg, title, .overgang, .portal h3, ' + FRITT)) continue
       if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue
       const range = document.createRange()
       range.selectNodeContents(node)

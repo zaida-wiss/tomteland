@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-24 – Lobbyskylten efter ägarens förlaga (ägaren, ärende #441)
+”Såhär ska qr skylten se ut. Byt ut till detta.” ”Välkommen till Tomteland” står på en träbräda på skylten. Därunder, i den mörka rutan med guldkant: QR-koden, ordet ”Spelnummer”, numret stort, adressen och ”Gå med”. Ersätter halveringen av lobbyskylten. Hörnskylten under spelet är kvar halverad. Brädan är ett undantag från att all text står på frostat glas. Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Färdiga PR:er samlas och mergas tillsammans till stage (ägaren)
 
 Ägaren: ”ingen flaskhalsregel”. PR-grenar mot `stage` samlas i samlingsgrenar med riktiga merge-commits, så att varje PR räknas som mergad. Krockarna löses en gång, kontrollerna körs en gång och samlingen mergas när CI är grön. Grenskydd och repoinställningar ändras inte. Kompletterar beslutet samma dag att spärren på en öppen PR per målgren tas bort.
