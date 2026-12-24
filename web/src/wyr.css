@@ -35,7 +35,8 @@ section:has(.wyr-mobile) { padding: 0; border: none }
 .panel .game:has(.wyr-mobile) { margin: 0; gap: 0; position: relative; grid-template-columns: minmax(0, 1fr) }
 .wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
 .wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto 1fr auto }
-.wyr-mobile .wyr-question { min-height: 48px; padding-inline: 48px; display: grid; place-content: center; font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
+/* Plats för Spelbok och Gissa till vänster och Lämna till höger (#441). */
+.wyr-mobile .wyr-question { min-height: 48px; padding-inline: 100px 44px; display: grid; place-content: center; font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
 .wyr-mobile h3 { margin: 0; font-size: clamp(.8rem, 2dvh, 1rem); line-height: 1.1; text-align: center }
 .wyr-board {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: .4rem;

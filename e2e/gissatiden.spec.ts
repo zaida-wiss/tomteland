@@ -33,8 +33,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp, den lilla symbolen för att lämna, fördelslådans flik och gissningsikonen, som alltid syns (#449, #477).
-  await expect(first.getByRole('button')).toHaveCount(4)
+  // Bara Stopp, den lilla symbolen för att lämna, fördelslådans flik och spelarens egna symboler, som alltid syns (#449, #477, #441).
+  await expect(first.getByRole('button')).toHaveCount(5)
   for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
   const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
