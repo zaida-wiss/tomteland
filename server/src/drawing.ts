@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { DRAWING_WORDS } from './drawingWords.js'
+import { DRAWING_WORDS, drawingClip } from './drawingWords.js'
 
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
 
@@ -98,7 +98,8 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     solved: turn.solved.length,
     ...turn.answer !== undefined && { answer: turn.answer },
     ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
-    ...word !== undefined && { word }
+    ...word !== undefined && { word },
+    ...player === turn.drawer && turn.stage !== 'waiting' && { clip: drawingClip(turn.word) }
   }
 }
 

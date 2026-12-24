@@ -301,3 +301,12 @@ export const DRAWING_WORDS: readonly string[] = [
   'Skidlift',
   'Kakburk',
 ]
+
+const EVERYDAY_WORDS = 200
+
+/** Ljudklippet för ordet, med samma nummer som i specens lista: rita-vardag-N eller rita-jul-N (#509). */
+export function drawingClip(word: string): string | undefined {
+  const index = DRAWING_WORDS.indexOf(word)
+  if (index < 0) return undefined
+  return index < EVERYDAY_WORDS ? `rita-vardag-${index + 1}` : `rita-jul-${index - EVERYDAY_WORDS + 1}`
+}

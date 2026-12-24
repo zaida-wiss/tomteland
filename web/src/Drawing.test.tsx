@@ -100,3 +100,12 @@ it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () =>
   expect(lost).toContain('▲ Lag 1 vann')
   expect(lost).not.toContain('Ditt lag vann')
 })
+
+// #509: bara ritaren har ljudknappen, och bara medan ordet är synligt för ritaren.
+it('ritaren har ljudknappen under turen, och andra har den inte', () => {
+  const drawing = { stage: 'drawing' as const, remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt', clip: 'rita-vardag-1' }
+  const props = { ready: () => undefined, send: () => undefined, right: () => undefined, skip: () => undefined }
+  expect(renderToStaticMarkup(<DrawingMobile drawing={drawing} {...props} />)).toContain('aria-label="Läs upp"')
+  expect(renderToStaticMarkup(<DrawingMobile drawing={{ ...drawing, drawer: undefined, word: undefined, clip: undefined }} {...props} />)).not.toContain('Läs upp')
+  expect(renderToStaticMarkup(<DrawingMobile drawing={{ ...drawing, stage: 'finished' }} {...props} />)).not.toContain('Läs upp')
+})

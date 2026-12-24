@@ -1,6 +1,7 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import './drawing.css'
+import { ReadAloud } from './ReadAloud'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
 export type Drawing = NonNullable<GameView['drawing']>
@@ -173,6 +174,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
       {/* Rätt står bredvid ordet, så att allt ryms på 320×568. */}
       {drawing.word && <div className="drawing-head">
         <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>
+        {drawing.clip && (drawing.stage === 'reading' || drawing.stage === 'drawing') && <ReadAloud key={drawing.clip} clip={drawing.clip} />}
         {drawingNow && <button className="drawing-main" onClick={() => right(drawing.nr)}>Rätt</button>}
       </div>}
       <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}

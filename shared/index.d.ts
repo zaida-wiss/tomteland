@@ -181,6 +181,8 @@ export interface GameView {
     stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
     /** Finns bara hos ritaren. */
     drawer?: boolean
+    /** Ljudklippet för ordet (#509). Finns bara hos ritaren, efter Jag är redo. */
+    clip?: string
     strokes: { points: [number, number][], color: string, width: number }[]
     /** Numret på ordet i turen, från 1, och hur många ord laget har klarat (#504). */
     nr: number

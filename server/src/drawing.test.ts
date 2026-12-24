@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DRAWING_WORDS } from './drawingWords.js'
+import { DRAWING_WORDS, drawingClip } from './drawingWords.js'
 import { DRAWING_TIME, READING_TIME, drawingView, pickWord, readyTurn, startTurn, strokeTurn, tickTurn, pauseTurn, resumeTurn, leaveTurn, type Stroke } from './drawing.js'
 
 // Testgräns: Rita-gissa som ren logik. pickWord() slumpar ett ord som inte använts tidigare i spelet.
@@ -165,5 +165,16 @@ describe('Rita-gissa: strecket tar bara med det som behövs', () => {
     for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'rosa' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
       expect(strokeTurn(turn, 'a', { ...line, ...bad }, 1000)).toBeUndefined()
     }
+  })
+})
+
+// #509: bara ritaren får klippets namn, så att andra spelares vyer inte avslöjar ordet.
+describe('ljudklippet i vyn', () => {
+  it('ritaren får klippet för ordet efter Jag är redo, och andra får inget klipp', () => {
+    const turn = { ...startTurn(drawer, []), stage: 'drawing' as const, deadline: 50000, nr: 1 }
+    const clip = drawingClip(turnWord)
+    expect(drawingView({ ...turn, word: turnWord }, drawer, 1000)).toMatchObject({ clip: drawingClip(turnWord) })
+    expect(JSON.stringify(drawingView({ ...turn, word: turnWord }, 'Pelle', 1000))).not.toContain(clip!)
+    expect(drawingView({ ...turn, word: turnWord, stage: 'waiting' }, drawer, 1000)).not.toHaveProperty('clip')
   })
 })
