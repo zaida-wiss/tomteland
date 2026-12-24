@@ -37,7 +37,7 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   const token = randomUUID()
   const first = connect()
   const second = connect(token)
-  for (const phone of [first, second]) await once(phone.emit('join', id), 'roster')
+  for (const phone of [first, second]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
 
   const running = Promise.all([tv, first, second].map(socket => seen(socket, timing => timing.stage === 'running')))
   tv.emit('devJump', 'timing')
@@ -59,7 +59,7 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   expect(await gone).toMatchObject({ paused: false, timing: { stage: 'running', stopped: [1] } })
   const back = connect(token)
   const resumed = seen(back, () => true)
-  back.emit('join', id)
+  back.emit('join', id).emit('level', 'adult')
   expect((await resumed).timing).toEqual({ stage: 'running', stopped: [1], me: { stopped: false } })
 
   const late = seen(back, timing => timing.stage === 'done')

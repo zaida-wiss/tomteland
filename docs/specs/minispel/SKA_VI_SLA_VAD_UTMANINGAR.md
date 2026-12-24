@@ -7,7 +7,7 @@
 - Varje utmaning har en bestämd tid, antingen 30 sekunder eller 1 minut (beslut 2026-12-23). Undantag: sånger har ingen klocka, utan är klara när sången är slut (beslut 2026-12-23). Vilken man får beror på vilken utmaning som slumpas. Ska man prata om något bestämt är det 30 sekunder utan avbrott. En paus på mer än 2 sekunder är ett avbrott (beslut 2026-12-23). Tolkning: det gäller alla utmaningar där man ska prata utan att pausa, och gruppen avgör med protest. Prata fritt kan vara 1 minut (beslut 2026-12-23). Tiden är hur länge man har på sig. Ska man göra något hela tiden, som att prata utan att pausa eller stå på ett ben, är utmaningen klarad när tiden är slut. Då finns knappen Jag missade i stället för Stopp.
 - Antalet beror på hur vanligt ämnet är i vardagen: 8–10 för sådant de flesta kan, 5–7 för det mindre vanliga och 2–4 för det ovanliga. Det behöver alltså inte alltid vara tio (beslut 2026-12-23). Justera efter provspel.
 - De fysiska utmaningarna görs på golvet eller vid bordet. Inget hoppas, klättras eller lyfts. Saker man behöver visas på TV:n innan de andra slår vad.
-- Kan man inte göra någon av utmaningarna byter spelledaren till ett nytt par på TV:n (beslut 2026-12-23).
+- Kan man inte göra någon av utmaningarna byter spelansvarig till ett nytt par på TV:n (beslut 2026-12-23).
 
 ## Muntligt (47 par)
 

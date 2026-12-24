@@ -31,4 +31,4 @@ Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjand
 kort utslagsomgång vid tre eller fler delade ettor (ej byggd), exakt lika avvikelse enligt befintliga utslagsregler, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
 
 ## Pott, delad plats och sortering (beslut 2026-12-23)
-Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och tre eller fler delade ettor ger en kort utslagsomgång. Listan sorteras efter 5 sekunder. Se [beslutet](../DECISIONS.md).
+Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och tre eller fler delade ettor ger en kort utslagsomgång. Listan sorteras efter 5 sekunder. Se [beslutet](../../DECISIONS.md).

@@ -1,8 +1,10 @@
-import type { ElfProfile, GameView } from '@tomteland/shared'
+import type { ElfProfile, GameView, Level } from '@tomteland/shared'
 import { useEffect, useRef, useState } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { View } from './elfHole'
 import { frontScale, isMany, queuePosition, queueSize } from './lobbyQueue'
+import { LevelChoice } from './LevelChoice'
+import { NameStep } from './NameStep'
 import { PhotoEditor } from './PhotoEditor'
 import './profiles.css'
 
@@ -101,7 +103,8 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce }: {
+export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce, choose }: {
+  choose?: (level: Level) => void
   introduce?: (playerName: string) => void
   reroll?: () => void
   remove?: (seat: number) => void
@@ -114,7 +117,6 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
   const lobby = game.phase === 'lobby'
   const [editing, setEditing] = useState(false)
   const [photoStepDone, setPhotoStepDone] = useState(false)
-  const [nameStepDone, setNameStepDone] = useState(false)
   // Sju sekunder var i portalen, i den ordning de kom.
   const [turn, setTurn] = useState(0)
   const count = profiles.length
@@ -144,38 +146,22 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
   }
   const mine = profiles[0]
   if (!mine) return null
-  // Efter QR-koden: först fotot, sedan namnet. Båda går att hoppa över.
-  const step = !lobby || mine.playerName ? null
-    : !mine.photo && !photoStepDone ? 'photo' : !nameStepDone ? 'name' : null
+  // Efter QR-koden: först fotot, som går att hoppa över, sedan namnet och valet Vuxen eller Barn, som är obligatoriska (#544).
+  const step = !lobby || mine.level ? null : !mine.photo && !photoStepDone ? 'photo' : 'name'
   return (
     <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
       <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined}
         rename={lobby ? rename : undefined} introduce={lobby ? introduce : undefined} />
       {step === 'photo' && <PhotoEditor first id={mine.id} face={mine.face} cancel={() => setPhotoStepDone(true)}
         save={value => { setPhoto?.(value); setPhotoStepDone(true) }} />}
-      {step === 'name' && <NameStep introduce={introduce} done={() => setNameStepDone(true)} />}
+      {step === 'name' && <NameStep name={mine.playerName} done={(name, level) => { introduce?.(name); choose?.(level) }} />}
       {lobby && !step && (
         <>
-          {!mine.playerName && <button onClick={() => setNameStepDone(false)}>✏️ Skriv ditt namn</button>}
+          <LevelChoice level={mine.level} choose={level => choose?.(level)} />
           <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} editing={editing} setEditing={setEditing} />
         </>
       )}
     </div>
-  )
-}
-
-function NameStep({ introduce, done }: { introduce?: (playerName: string) => void, done: () => void }) {
-  const [text, setText] = useState('')
-  return (
-    <form className="join-step" role="dialog" aria-label="Ditt namn"
-      onSubmit={event => { event.preventDefault(); if (text.trim()) introduce?.(text); done() }}>
-      <div className="name-field">
-        <input value={text} maxLength={20} placeholder="Ditt namn" aria-label="Ditt namn" autoComplete="given-name" autoFocus
-          onChange={event => setText(event.target.value)} />
-      </div>
-      <button className="nasta">Klar</button>
-      <button type="button" className="skip" aria-label="Hoppa över" title="Hoppa över" onClick={done} />
-    </form>
   )
 }
 

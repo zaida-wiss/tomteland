@@ -15,10 +15,9 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Frågebank om 40 frågor** (ägaren 2026-12-20, ändrar 32 till 40): åtta frågetyper (grupper) med **fem varianter** var (A–E), fem svar per fråga; **en variant per grupp dras** per spel, alltså åtta frågor. Alla fem svar i en fråga testar ett drag var. Texterna står i `WYR_QUESTIONS.md`. Varje frågetyp mäter en viss sak. 
-10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
-11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
-13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
+10. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
+11. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Från svar till lag och roller
 

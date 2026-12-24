@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro } from './helpers.js'
+import { joinGame } from './intro.js'
 
 // #163 – webbläsaren kan inte garantera en privat ljudutgång.
 test('privat läsning kräver eget tryck även efter återanslutning och uppläsning kräver separat tryck', async ({ browser, page: tv }) => {
@@ -31,7 +32,7 @@ test('privat läsning kräver eget tryck även efter återanslutning och uppläs
       }
       ;(window as unknown as { Audio: unknown }).Audio = FakeAudio
     })
-    await phone.goto(url!)
+    await joinGame(phone, url!)
     await expect(tv.getByTestId('players')).toHaveText(String(count))
     phones.push(phone)
   }
