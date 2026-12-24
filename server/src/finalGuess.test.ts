@@ -158,7 +158,8 @@ describe('finalvyn', () => {
       // Undantaget är TV:ns avslöjande när vinnaren är utsedd (#128); mobilerna får inte heller det.
       const { reveal, ...shown } = view(closed, player)
       if (player) expect(reveal).toBeUndefined()
-      const seen = JSON.stringify(shown)
+      expect(view(closed, player).choices).toEqual(view(final, player).choices)
+      const seen = JSON.stringify({ ...shown, choices: undefined })
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
     const settled = { ...view(closed).final!, clock: undefined }

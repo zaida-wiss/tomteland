@@ -656,11 +656,12 @@ function guessView(game: Game, player: string) {
 
 // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
 function guessOptions(game: Game) {
-  const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
-  return {
-    culprit: game.players.map((_, index) => index + 1),
-    item: pack.items, place: pack.places, motive: game.mystery!.plan[3].motives
-  }
+  return { culprit: game.players.map((_, index) => index + 1), ...choices(game.mystery!) }
+}
+
+function choices(mystery: Mystery) {
+  const pack = sampleCatalogue.packs.find(p => p.id === mystery.packId)!
+  return { item: pack.items, place: pack.places, motive: mystery.plan[3].motives }
 }
 
 function wyrView(game: Game, wyr: Wyr, player?: string): NonNullable<GameView['wyr']> {
@@ -715,6 +716,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).
     ...player === undefined && game.winner && { reveal: revealView(game) },
     ...guessResults(game) && { guessResults: guessResults(game) },
+    ...own && game.mystery && { choices: choices(game.mystery) },
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },

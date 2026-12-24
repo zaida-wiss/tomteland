@@ -67,16 +67,15 @@ main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .photo-editor { gap: .3rem; margin: 0 }
 }
 
-/* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. */
+/* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. Den börjar överst, så att flikarna ligger still när innehållet byts. */
+#root:has(> main:not(.tv) .spelbok-knapp[aria-expanded=true]) { align-content: start; align-items: start }
 main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
-  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) auto }
-  & .misstankar-bild { width: 1.6rem; min-height: 0 }
-  & .misstankar-falla { min-width: 32px; min-height: 32px; padding: 0 }
-  & .misstankar-markor button { min-width: 32px; min-height: 36px; padding: 0 }
+  /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
+  & .misstankar { max-height: max(6rem, calc(100dvh - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
@@ -109,12 +108,11 @@ main:not(.tv):has(.gissning-val) {
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */
 @media (max-height: 640px) {
   main:not(.tv):has(.misstankar) {
+    --ovan-listan: 13.25rem;
     & section { padding: .25rem }
     & .game { margin: 0 }
     & .spelbok, & .misstankar { gap: .2rem }
-    & .spelbok-knapp, & .spelbok-flikar button { min-height: 40px; padding: .1rem }
-    & .misstankar-rad { padding: .15rem; row-gap: .1rem }
-    & .misstankar-bild svg { display: block; width: 100%; height: 1.6rem }
+    & .spelbok-knapp, & .spelbok-flikar button { padding: .1rem }
   }
 }
 

@@ -138,8 +138,26 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
         await expect(phone.getByRole('button', { name: `Plats: ${name}`, exact: true })).toBeVisible()
       }
       expect(places.size).toBe(10)
-      await phone.getByRole('button', { name: /^Motiv(:|$)/ }).click()
-      await phone.getByRole('group', { name: 'Välj motiv' }).locator('.valslista-rad').nth(0).click()
+      // Alla tio motiv (#222) i samma lista (#684): egen bild, samma ord i uppläsningen, och valet ryms på knappen.
+      await phone.evaluate(() => { window.speechSynthesis.speak = message => { document.body.dataset.spoken = message.text } })
+      const motives = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        await phone.getByRole('button', { name: /^Motiv(:|$)/ }).click()
+        const why = phone.getByRole('group', { name: 'Välj motiv' })
+        await expect(why.locator('.valslista-rad')).toHaveCount(10)
+        const row = why.locator('.valslista-rad').nth(i)
+        const name = await row.locator('.valslista-namn').innerText()
+        motives.add(name)
+        await expect(row.locator('.valslista-bild > *')).toHaveAttribute('aria-label', name)
+        await why.getByRole('button', { name: `Lyssna på ${name}`, exact: true }).click()
+        await expect(phone.locator('body')).toHaveAttribute('data-spoken', name)
+        await expectMobileFit(phone)
+        await row.click()
+        // Namnet som läses upp bär både fältet och det synliga ordet (#357).
+        await expect(phone.getByRole('button', { name: `Motiv: ${name}`, exact: true })).toContainText(name)
+        await expectMobileFit(phone)
+      }
+      expect(motives.size).toBe(10)
       await expectMobileFit(phone)
       await guess.click()
     }
