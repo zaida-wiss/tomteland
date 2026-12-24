@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
+import { expectPlayers } from './helpers.js'
 
 // #441: Spelbok och Gissa uppe till vänster (ägaren 2026-12-24), på samma plats hela spelet.
 async function iHornet(button: Locator) {
@@ -20,7 +21,7 @@ test('Spelbok och Gissa ligger kvar i marginalen och gissningen går att öppna 
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const phone = phones[0]
@@ -57,6 +58,8 @@ test('Spelbok och Gissa ligger kvar i marginalen och gissningen går att öppna 
   // Förberedelsen och det pågående minispelet i runda 8.
   tv.on('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
+  // Auktionen (#491). Dialogen godtas redan av lyssnaren ovan.
+  await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
   for (const screen of phones) await screen.getByRole('button', { name: 'Klar', exact: true }).click()
   await phone.getByRole('button', { name: 'Nästa', exact: true }).click()
   await expect(phone.getByTestId('phase')).toHaveText('Runda 8')

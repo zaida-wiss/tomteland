@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -18,7 +18,7 @@ test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar all
   for (const count of [1, 2, 3]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first, second] = phones

@@ -153,7 +153,7 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true })
   const phone = await context.newPage()
   await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
-  await expect(tv.getByTestId('players')).toHaveText('1')
+  await expectPlayers(tv, 1)
   await expect.poll(() => ready).toBe(true)
 
   show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },

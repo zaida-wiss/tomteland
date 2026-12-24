@@ -91,10 +91,12 @@ main:not(.tv) .own .figure-swipe .peek svg { width: 100%; height: 100% }
 .own .step { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 44px; min-height: 44px; margin: 0; padding: 0; font-size: 1.8rem; line-height: 1 }
 .own .figure-swipe .step.prev { left: 0 }
 .own .figure-swipe .step.next { right: 0 }
-/* Namnraden: ‹ namnet › och tärningen längst ut till höger. */
-.own .name-field:has(.step) { padding-inline: 88px; touch-action: pan-y; user-select: none }
-.own .name-field .step.prev { left: 44px }
-.own .name-field .step.next { right: 44px }
+/* Tärningen står kvar längst ut till höger. Pilarna ligger under namnet, så att långa namn inte delas. */
+.own .name-field:has(.step) { padding: 0 46px 44px; touch-action: pan-y; user-select: none }
+.own .name-field:has(.step) .dice { top: calc((100% - 44px) / 2) }
+.own .name-field .step { top: auto; bottom: 0; translate: -50% 0 }
+.own .name-field .step.prev { left: calc(50% - 30px) }
+.own .name-field .step.next { left: calc(50% + 30px) }
 .own .name-field:has(input) .step { display: none }
 .own .elf-info :is(strong, .nisse-line) .name-field:has(input) { padding-inline: 0 }
 @media (max-height: 640px) { main:not(.tv) .own .elf-portrait.full svg { height: 38dvh } }

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro, violations } from './helpers.js'
+import { skipIntro, violations, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
@@ -13,7 +13,7 @@ async function join(browser: import('@playwright/test').Browser, tv: Page) {
   for (const count of [1, 2, 3, 4]) {
     const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

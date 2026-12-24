@@ -198,9 +198,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }} />)}
-          {game.call && <CallShop call={game.call} profiles={profiles}
+          {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
             buy={villager => { if (socket.connected) socket.emit('call', villager) }} />}
-          {game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
+          {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
           {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
@@ -289,7 +289,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
 let token = device(host) ?? randomId()
 const socket: Socket<ServerEvents, ClientEvents> = io(endpoint, { autoConnect: false,
   // Webbläsartesterna ber om julcharader på alla minispelsplatser, så att de går likadant varje gång.
-  auth: { token, ...localStorage.getItem('tomteland-bara-charader') === '1' && { baraCharader: true } } })
+  auth: { token, ...document.cookie.includes('tomteland-bara-charader=1') && { baraCharader: true } } })
 
 function App() {
   const [entering, setEntering] = useState(manual)

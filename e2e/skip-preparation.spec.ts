@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, violations } from './helpers.js'
+import { skipIntro, violations, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // #731 – TV:n går förbi Snart minispel när en mobil inte svarar.
@@ -12,7 +12,7 @@ test('TV:n hoppar över Snart minispel först efter bekräftelse, och de redo sp
   for (let i = 1; i <= 3; i++) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 740 } })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(i))
+    await expectPlayers(tv, i)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

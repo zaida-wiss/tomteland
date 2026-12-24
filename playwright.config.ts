@@ -11,7 +11,7 @@ export default defineConfig({
   use: {
     baseURL,
     // Testerna spelar julcharader på alla minispelsplatser, så att de går likadant varje gång. Gäller även mot dev.
-    storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'tomteland-bara-charader', value: '1' }] }] },
+    storageState: { cookies: [{ name: 'tomteland-bara-charader', value: '1', domain: new URL(baseURL).hostname, path: '/', expires: -1, httpOnly: false, secure: false, sameSite: 'Lax' }], origins: [] },
     launchOptions: { executablePath: process.env.CHROMIUM_PATH }
   },
   webServer: live ? undefined : [

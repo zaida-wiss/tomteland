@@ -184,7 +184,7 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
@@ -192,7 +192,8 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
   // Charaden pågår: då är spelboken stängd tills någon pausar.
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0].locator('.charade')).toBeVisible()
-  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(0)
+  // Symbolen ligger kvar i marginalen hela spelet, även under minispel (beslut 2026-12-24, #441).
+  await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toHaveCount(1)
   await tv.getByRole('button', { name: 'Pausa' }).click()
 
   for (const phone of phones) {
@@ -229,7 +230,7 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     phone.on('websocket', socket => socket.on('framesent', () => { frames++ }))
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

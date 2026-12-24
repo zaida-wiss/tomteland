@@ -70,12 +70,14 @@ main:not(.tv):has(.photo-editor:not(.join-step)) {
 /* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. Den börjar överst, så att flikarna ligger still när innehållet byts. */
 #root:has(> main:not(.tv) .spelbok-knapp[aria-expanded=true]) { align-content: start; align-items: start }
 main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
+  /* Symbolerna i marginalen ligger kvar överst, så vyn börjar under dem (#441). */
+  padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
   /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
-  & .misstankar { max-height: max(6rem, calc(100dvh - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
+  & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
@@ -88,6 +90,7 @@ main:not(.tv):has(.charade) {
   }
 }
 main:not(.tv):has(.gissning-val) {
+  padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.gissning) { display: none }
   & .gissning-val label { grid-template-columns: 2rem minmax(0, 1fr) }
   & .gissning-val select { min-width: 0 }

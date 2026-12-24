@@ -2,7 +2,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { GameView } from '@tomteland/shared'
 import { giveView } from './spelvy.js'
 import { joinGame } from './intro.js'
-import { violations } from './helpers.js'
+import { violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -19,7 +19,7 @@ async function room(browser: Browser, tv: Page, phones: { balance: number }[]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
     await giveView(phone, { auction: open(balance) })
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
+    await expectPlayers(tv, index + 1)
     pages.push(phone)
   }
   return pages

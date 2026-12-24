@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, skipWait, violations } from './helpers.js'
+import { skipIntro, skipWait, violations, expectPlayers, skipAuction } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -13,7 +13,7 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first] = phones
@@ -32,6 +32,8 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait(tv)
+    // Auktionen öppnar i utvecklingsläget efter varje minispel utom det sista (#491).
+    if (round < 10) await skipAuction(tv)
     // Gissningen är öppen: reglerna har gjort sitt.
     if (round === 6) await expect(rules).toHaveCount(0)
     for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
