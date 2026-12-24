@@ -22,5 +22,7 @@ Inga.
 - Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. Sånger har ingen klocka: ingen tid syns, och man trycker på Stopp när sången är slut. Efter Stopp kan de andra protestera som vanligt. Har ingen tryckt efter 2 minuter avslutas utmaningen och räknas som inte klarad (2026-12-23; att den räknas som inte klarad är en tolkning). [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är alla godkända (2026-12-23).
 - Minispelen heter Säker på det? Muntligt och Säker på det? Fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
+- Klockan startar när alla anslutna har satsat eller avstått, eller efter 20 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #535.
+
 ## Grillhistorik
 Inga.
