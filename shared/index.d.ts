@@ -127,7 +127,7 @@ export interface GameView {
       step: 0 | 1 | 2
       /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
       next?: number
-      results: { seat: number, time: number, late?: true, winner?: true, place: number, amount: number }[]
+      results: { seat: number, time: number, late?: true, winner?: true, shared?: true, place: number, amount: number }[]
     }
   }
   /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */

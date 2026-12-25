@@ -3,7 +3,7 @@ import type { Game, RoundContext } from './engine.js'
 
 // Gissa tiden (#513): alla startar tillsammans och trycker på Stopp när de tror att två minuter har gått.
 // Reglerna står i docs/specs/minispel/tvaminuterskanslan.md. Tiderna lämnar aldrig servern här.
-export type Result = { player: string, time: number, place: number, amount: number, late?: true }
+export type Result = { player: string, time: number, place: number, amount: number, late?: true, shared?: true }
 export type Timing = {
   participants: string[]
   /** När klockan börjar gå, efter nedräkningen. */
@@ -25,6 +25,8 @@ const LIMIT = 6 * 60000
 const TARGET = 120000
 const SHOW = 5000
 const POT = 50
+// Mellansteget (tider, vinnare, platser) visas i två steg innan omspelets nedräkning börjar (beslut 2026-12-25, #633).
+const INTERMISSION = 2 * SHOW
 
 export const timingActive = (game: Game) => !!game.timing && !game.timing.finished
 
@@ -86,13 +88,13 @@ function results(timing: Timing, pot: number): Result[] {
   const inTime = timing.stops.filter(stop => !stop.late)
   const ordered = [...inTime].sort((a, b) => distance(timing, a) - distance(timing, b))
   const prize = prizes(pot, inTime.length)
-  const placed = new Map<string, { place: number, amount: number }>()
+  const placed = new Map<string, { place: number, amount: number, shared?: true }>()
   for (let from = 0; from < ordered.length;) {
     let to = from
     while (to < ordered.length && distance(timing, ordered[to]) === distance(timing, ordered[from])) to++
     const sum = prize.slice(from, to).reduce((total, value) => total + value, 0)
     const each = Math.floor(sum / (to - from))
-    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each })
+    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each, ...to - from > 1 && { shared: true as const } })
     from = to
   }
   const winner = ordered[0] && placed.get(ordered[0].player)!
@@ -109,8 +111,9 @@ export function finishTiming(timing: Timing, now: number): Timing {
   const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
   const tied = timing.replay ? [] : outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
   if (tied.length >= 3) {
+    // Mellansteget visas med utfallet först, sedan startar omspelets nedräkning.
     const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
-    return { participants: tied, start: now + COUNTDOWN, running: false, stops: [], finished: false, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) } }
+    return { participants: tied, start: now + INTERMISSION + COUNTDOWN, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) } }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
@@ -146,6 +149,7 @@ function reveal(game: Game, timing: Timing, now: number): NonNullable<NonNullabl
     place: result.place,
     amount: result.amount,
     ...result.late && { late: true as const },
+    ...result.shared && { shared: true as const },
     ...result.place === 1 && !result.late && { winner: true as const }
   }))
   return { step, ...step < 2 && { next: (step + 1) * SHOW - elapsed }, results }
@@ -158,7 +162,8 @@ export function timingView(game: Game, timing: Timing, player: string | undefine
     stage,
     ...stage === 'countdown' && { countdown: Math.max(0, timing.start - now) },
     stopped: timing.stops.map(stop => game.players.indexOf(stop.player) + 1),
-    ...timing.results && { reveal: reveal(game, timing, now) },
+    // Under omspelet, när klockan går, visas inte första omgångens utfall. Det är bara mellansteget före nedräkningen.
+    ...timing.results && (timing.finished || !timing.running) && { reveal: reveal(game, timing, now) },
     ...timing.replay && !timing.finished && { replay: true as const },
     ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true } } }
   }

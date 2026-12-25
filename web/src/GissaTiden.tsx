@@ -55,7 +55,7 @@ function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
           <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>
-          {step >= 1 && row.winner && <span className="gissatiden-vinnare"><span aria-hidden="true">★ </span>Vinnare</span>}
+          {step >= 1 && (row.winner || row.shared) && <span className="gissatiden-vinnare"><span aria-hidden="true">♛ </span>{row.shared ? 'Delad plats ' + row.place : 'Vinnare'}</span>}
           <span className="gissatiden-tid">{row.late ? clock(row.time) + ' (för sent)' : clock(row.time)}</span>
           {step === 2 && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
         </li>
