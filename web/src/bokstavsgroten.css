@@ -9,10 +9,12 @@
 .bokstav-ratt { min-height: 1.5em; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; text-align: center }
 .bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; max-width: 100% }
 /* Ett ord står samlat, och två ord bryts mellan sig. Bokstäverna krymper på smala skärmar, så att en mening på 320 px inte kapas. */
-.bokstav-ord { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; max-width: 100% }
+.bokstav-ord { display: flex; flex-wrap: nowrap; justify-content: center; gap: .25rem; max-width: 100% }
+/* Varje bokstav sitter på ett understreck. Ordet ryms på en rad: bokstäverna krymper med antalet bokstäver. */
+.bokstav-plats { display: grid; justify-items: center; border-bottom: 3px solid #fff7db; padding-bottom: .2rem; min-width: 0 }
 main:not(.tv) .bokstavsgroten .bokstav {
-  width: clamp(2rem, 8.5vw, 3rem); height: clamp(2.3rem, 9.5vw, 3.5rem); min-width: 0; margin: 0; padding: 0; border: 2px solid #142c50; border-radius: .6rem;
-  background: #fff7db; color: #142c50; font-size: clamp(1.4rem, 5vw, 1.8rem); font-weight: 700; text-transform: uppercase;
+  width: min(clamp(2rem, 8.5vw, 3rem), calc((100vw - 2.5rem) / var(--n, 1) - .25rem)); height: min(clamp(2.3rem, 9.5vw, 3.5rem), calc((100vw - 2.5rem) / var(--n, 1) * 1.15)); min-width: 0; margin: 0; padding: 0; border: 2px solid #142c50; border-radius: .6rem;
+  background: #fff7db; color: #142c50; font-size: min(clamp(1.4rem, 5vw, 1.8rem), calc((100vw - 2.5rem) / var(--n, 1) * .5)); font-weight: 700; text-transform: uppercase;
   touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab
 }
 /* Vald bokstav lyfts och får en streckad ram, så att färgen inte är ensam signal. */

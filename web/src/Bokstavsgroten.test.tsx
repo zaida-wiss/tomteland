@@ -48,3 +48,11 @@ it('mobilen samlar bokstäverna i ord, så att varje ord står för sig och inge
   expect(html.match(/data-tile/g)).toHaveLength(10)
   expect(html.replace(/<[^>]*>/g, '')).toBe('omtentaerg')
 })
+
+it('varje bokstav sitter på ett eget understreck, och ett ord står på en enda rad', () => {
+  const html = mobile(mine(['o', 'm', 't', 'e', 'n', 't', 'a', 'e', 'r', 'g'], [], false, [6, 4]))
+  expect(html.match(/class="bokstav-plats"/g)).toHaveLength(10)
+  expect(html.match(/class="bokstav-plats"><button[^>]*data-tile/g)).toHaveLength(10)
+  expect(html.match(/class="bokstav-ord" style="--n:6"/g)).toHaveLength(1)
+  expect(html.match(/class="bokstav-ord" style="--n:4"/g)).toHaveLength(1)
+})
