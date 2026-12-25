@@ -16,7 +16,7 @@ export type Timing = {
   ends?: number
   /** Utfallet i stoppordning, med platser och tomtepengar. Betalas ut en gång när spelet blir klart. */
   results?: Result[]
-  /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från första omgången, `pot` är det de delade. */
+  /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från tidigare omgångar, `pot` är det de delade. */
   replay?: { previous: Result[], pot: number }
   /** Medan omspelet väntar på Redo (#633): de delade ettorna som har tryckt. Klockan startar först när alla berörda har tryckt. */
   redo?: string[]
@@ -124,14 +124,15 @@ function results(timing: Timing, pot: number): Result[] {
   })
 }
 
-/** Gör spelet klart: beräknar utfallet en gång. Delar tre eller fler första plats, startar omspelet för dem (en chans var). Frånkopplade har redan lämnat listan. */
+/** Gör spelet klart: beräknar utfallet en gång. Delar två eller fler första plats, startar omspelet för dem (en chans var, upprepas tills en vinnare finns). Frånkopplade har redan lämnat listan. */
 export function finishTiming(timing: Timing, now: number): Timing {
   const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
-  const tied = timing.replay ? [] : outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
-  if (tied.length >= 3) {
+  const tied = outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
+  if (tied.length >= 2) {
     // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
     const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
-    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) }, redo: [] }
+    const previous = [...timing.replay?.previous ?? [], ...outcome.filter(row => !tied.includes(row.player))]
+    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [] }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }

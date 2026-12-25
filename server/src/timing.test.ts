@@ -129,12 +129,12 @@ it('visar tiderna, platserna och vinnaren i stoppordning, och stegen följer ser
   expect(reveal(game, done + 2 * SHOW)).toEqual({ step: 2, results })
 })
 
-it('räknar avståndet till två minuter lika på båda sidor, och delar lika vid lika avstånd', () => {
+it('två som ligger lika nära två minuter delar inte första plats: de spelar om', () => {
   let game = run(duo(), { type: 'stop', player: 'a' }, START + 100000, ['a', 'b'])
   game = run(game, { type: 'stop', player: 'b' }, START + 140000, ['a', 'b'])
-  expect(reveal(game, START + 140000 + 2 * SHOW)?.results.map(row => [row.seat, row.place, row.amount])).toEqual([[1, 1, 50], [2, 1, 50]])
+  expect(view(game, undefined, START + 140000 + 2 * SHOW).timing).toMatchObject({ stage: 'ready', redo: { missing: [1, 2], open: true } })
+  expect(game.coins ?? {}).toEqual({})
 })
-
 it('den som stoppas efter sex minuter hamnar sist utan tomtepengar, och resten delar hela potten', () => {
   let game = run(begin(), { type: 'timeout' }, START)
   game = run(game, { type: 'stop', player: 'a' }, START + 100000)
@@ -183,7 +183,7 @@ it('avrundningen vid delad andraplats går till vinnaren', () => {
   expect(game.coins).toEqual({ a: 37, b: 76, c: 37 })
 })
 
-// Omspelet (#633): tre eller fler delade ettor spelar om, bara de, en chans var. Pottens del för dem är det de skulle ha delat.
+// Omspelet (#633): två eller fler delar första plats spelar om, bara de, en chans var och upprepas tills en vinnare finns. Pottens del för dem är det de skulle ha delat.
 const COUNTDOWN_MS = 10000
 const tie = () => {
   let game = run(begin(), { type: 'timeout' }, START)
@@ -257,17 +257,25 @@ it('omspelet ger pottens del efter placering, närmast två minuter först', () 
   expect(play(game, { type: 'stop', player: 'a' }, at(REPLAY + 200000))).toBeUndefined()
 })
 
-it('lika placering i omspelet delar lika, och det blir inget tredje omspel', () => {
+it('lika första plats i omspelet ger ett nytt omspel för dem, och det upprepas tills en vinnare finns', () => {
   let game = run(replaying(), { type: 'timeout' }, REPLAY)
   game = run(game, { type: 'stop', player: 'b' }, REPLAY + 100000)
   game = run(game, { type: 'stop', player: 'a' }, REPLAY + 120000)
   game = run(game, { type: 'stop', player: 'c' }, REPLAY + 120000)
-  expect(view(game, undefined, REPLAY + 120000).timing?.stage).toBe('done')
-  expect(game.coins).toEqual({ a: 60, b: 30, c: 60 })
-  expect(reveal(game, REPLAY + 120000 + 2 * SHOW)?.results).toEqual([
-    { seat: 2, time: 100000, place: 3, amount: 30 },
-    { seat: 1, time: 120000, place: 1, amount: 60, winner: true, shared: true },
-    { seat: 3, time: 120000, place: 1, amount: 60, winner: true, shared: true }
+  // a och c delar första plats i omspelet: bara de spelar om, och mellansteget visas först (beslut 2026-12-25).
+  const again = REPLAY + 120000 + 2 * SHOW
+  expect(view(game, undefined, again).timing).toMatchObject({ stage: 'ready', redo: { missing: [1, 3], open: true } })
+  expect(game.coins ?? {}).toEqual({})
+  game = redone(game, ['a', 'c'], again)
+  game = run(game, { type: 'stop', player: 'a' }, again + COUNTDOWN_MS + 110000)
+  game = run(game, { type: 'stop', player: 'c' }, again + COUNTDOWN_MS + 140000)
+  // Den ensamma vinnaren får sin del av pottens resterande del. Potten betalas en gång, och ingen tredje omgång startar.
+  expect(view(game, undefined, again + COUNTDOWN_MS + 140000 + 2 * SHOW).timing?.stage).toBe('done')
+  expect(game.coins).toEqual({ a: 72, c: 48, b: 30 })
+  expect(reveal(game, again + COUNTDOWN_MS + 140000 + 2 * SHOW)?.results).toEqual([
+    { seat: 1, time: 110000, place: 1, amount: 72, winner: true },
+    { seat: 3, time: 140000, place: 2, amount: 48 },
+    { seat: 2, time: 100000, place: 3, amount: 30 }
   ])
 })
 
