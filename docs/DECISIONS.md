@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-25 – Gissa tiden: vinnarplatsen får inte delas, de som delar första plats gör upp tills en vinnare finns (ägaren, ärende #633, ersätter ”tre eller fler delar första plats spelar om en gång”)
 Bara vinnarplatsen får inte vara delad. Delar två eller fler första plats spelar de om, bara de, och upprepar tills en vinnare finns. Lägre delade placeringar står kvar som delad plats. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
+## 2026-12-25 – Två lägen efter portalen: ett långt spel, eller bara minispel (ägaren, ärende #816)
+Efter portalen väljer den som styr TV:n ett av två lägen, och valet låses för kvällen. A: ett långt spel där minispelen blandas i ett mysterium. B: bara minispel som korta rundor utan mysterium. I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet. Står i [Spelordning](specs/SPELORDNING_SPEC.md#två-lägen-efter-portalen-beslut-2026-12-25-816).
+
 ## 2026-12-25 – Gissa tiden: mellansteget varar tio sekunder och fortsätter först när de berörda har tryckt Redo (ägaren, ärende #633, ersätter ”omspelet startar direkt”)
 Mellansteget visar tider, vinnare och platser i tio sekunder. Därefter fortsätter spelet först när de berörda deltagarna har tryckt på knappen Redo. Omspelet startar alltså inte av sig självt. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
