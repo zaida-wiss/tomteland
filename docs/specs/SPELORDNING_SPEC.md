@@ -40,6 +40,13 @@ Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrd
 
 Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (lagspel från fyra spelare). Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre spelare är inte byggda, så där spelas julcharader. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
 
+## Två lägen efter portalen (beslut 2026-12-25, #816)
+- Efter portalen, när alla har skannat koden eller kommit in utan PIN, väljer den som styr TV:n ett av två lägen. Valet låses för kvällen.
+- **A, långt spel:** minispelen blandas i ett mysterium, som i dag.
+- **B, bara minispel:** korta rundor utan mysterium.
+- I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet.
+- Hur läge B byggs in i spelordningen och i skärmarna är inte beslutat än. Se ärende [#816](https://github.com/zaida-wiss/tomteland/issues/816).
+
 ## Öppet
 
 - Första fel efter sista minispelet, och utslagsminispel vid lika saldo (se GAME_ENGINE_SPEC).
