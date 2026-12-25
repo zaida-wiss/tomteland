@@ -6,7 +6,7 @@ import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 
 // Ballongtävlingen (#525, #526): Sorteringskampens tidtagning med eget namn, material och instruktioner.
 type Sorting = NonNullable<GameView['sorting']>
-const preparation: Sorting = { kind: 'balloons', stage: 'preparation', remaining: 60000, times: [{ seat: 1 }, { seat: 2 }, { seat: 3 }, { seat: 4 }] }
+const preparation: Sorting = { kind: 'balloons', stage: 'preparation', remaining: 60000, size: 4 }
 const tv = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenTv sorting={sorting} />)
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 

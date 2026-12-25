@@ -3,6 +3,7 @@ import type { GameView } from '@tomteland/shared'
 import { Countdown } from './GissaTiden'
 import { BallongInstruktioner } from './Ballongtavling'
 import { SymbolButton } from './Icon'
+import { ReadAloud } from './ReadAloud'
 import './gissatiden.css'
 
 type Sorting = NonNullable<GameView['sorting']>
@@ -27,23 +28,65 @@ function useClock(base: number, live: boolean) {
 }
 
 // TV:n: instruktionerna och nedräkningen, sedan klockan och vem som har stoppat, med tid.
-export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void }) {
+// TV:n före start: gruppstorlek och startordningen. Den som väntar kan flyttas med knapparna.
+export type Arrange = { size: (count: number) => void, move: (seat: number, to: number) => void }
+
+export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void, arrange?: Arrange }) {
+  const nameOf = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const clock = useClock(sorting.clock ?? 0, sorting.stage === 'running')
   const balloons = sorting.kind === 'balloons'
   const showTimes = sorting.stage === 'running' || sorting.stage === 'done'
   return (
     <div className="gissatiden sorteringskampen">
       <h2>{balloons ? 'Ballongtävlingen' : 'Sorteringskampen'}</h2>
-      {sorting.stage === 'preparation' && balloons && <BallongInstruktioner participants={sorting.times?.length ?? 0} />}
-      {sorting.stage === 'preparation' && !balloons && (
-        <p className="gissatiden-text">Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.</p>
-      )}
-      {sorting.stage === 'preparation' && <Countdown remaining={sorting.remaining ?? 0} />}
+      {sorting.stage === 'preparation' && balloons && <BallongInstruktioner participants={sorting.size ?? 0} />}
       {sorting.stage === 'countdown' && (
         <>
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
           <Countdown remaining={sorting.remaining ?? 0} />
         </>
+      )}
+      {sorting.stage === 'preparation' && (
+        <div className="sorteringskampen-forberedelse">
+          <div className="sorteringskampen-vanster">
+            {!balloons && (
+              <>
+                {sorting.materials && <p className="sorteringskampen-liten">Ni behöver {sorting.materials.bowls} skålar: två per person, med en matsked föremål i varje. Använd två olika sorter, som skiljer sig både i färg och i form.</p>}
+                <p className="gissatiden-text">Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.</p>
+              </>
+            )}
+          </div>
+          <div className="sorteringskampen-hoger">
+            <Countdown remaining={sorting.remaining ?? 0} />
+            {sorting.round !== undefined && sorting.rounds !== undefined && (
+              <p className="sorteringskampen-liten">Omgång {sorting.round} av {sorting.rounds}</p>
+            )}
+            {!balloons && arrange && (
+              <label className="sorteringskampen-liten">Tävlar samtidigt{' '}
+                <select value={sorting.size ?? 1} onChange={event => arrange.size(Number(event.target.value))}>
+                  {(sorting.order ?? []).map((_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
+                </select>
+              </label>
+            )}
+            {!balloons && sorting.order && sorting.order.length > 0 && (
+              <ol className="gissatiden-ordning sorteringskampen-startordning" aria-label="Startordning">
+                {sorting.order.map((seat, index) => (
+                  <li key={seat}>
+                    {index < (sorting.size ?? 0) && <span className="sorteringskampen-liten">Tävlar nu: </span>}
+                    {nameOf(seat)}
+                    {arrange && (
+                      <>
+                        {index > 0 && <SymbolButton glyph="▲" label={'Flytta ' + nameOf(seat) + ' upp'} onClick={() => arrange.move(seat, index - 1)} />}
+                        {index < sorting.order!.length - 1 && <SymbolButton glyph="▼" label={'Flytta ' + nameOf(seat) + ' ner'} onClick={() => arrange.move(seat, index + 1)} />}
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {!balloons && <ReadAloud clip="sorteringskampen-instruktion" shared />}
+          </div>
+        </div>
       )}
       {sorting.stage === 'running' && <p className="gissatiden-text">Klockan: {clockText(clock)}</p>}
       {showTimes && (
@@ -55,6 +98,7 @@ export function SorteringskampenTv({ sorting, names, stop }: { sorting: Sorting,
                 {time.stopped ? <><span aria-hidden="true">✓</span> {name} {clockText(time.ms ?? 0)}</>
                   : time.missed ? <>{name}: Inte klar</>
                     : <>{name}: pågår</>}
+                {time.amount !== undefined && sorting.stage === 'done' && <> · {time.amount} tomtepengar</>}
                 {/* Reserven när mobilen inte går att använda. Diskret, och bekräftas så att inget barn stoppar av misstag. */}
                 {stop && sorting.stage === 'running' && !time.stopped && !time.missed && (
                   <SymbolButton name="stopwatch" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
