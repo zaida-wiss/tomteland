@@ -57,10 +57,30 @@ it('när alla har stoppat visar TV:n tiderna i stoppordning, utan vinnare och to
   expect(html).not.toContain('tomtepeng')
 })
 
-it('vinnaren markeras med text och symbol, inte bara med färg', () => {
+it('vinnaren markeras med guld, symbolen ♛ och texten Vinnare, inte bara med färg', () => {
   const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 1, next: 5000, results: [{ seat: 3, time: 89000, place: 2, amount: 40 }, { seat: 1, time: 129000, place: 1, amount: 60, winner: true }] } })
-  expect(html).toMatch(/Kanel.*Vinnare/)
+  expect(html).toMatch(/Kanel.*♛.*Vinnare/)
   expect(html).not.toContain('tomtepeng')
+})
+
+it('den som delar första plats markeras med samma ♛ och guld, men kallas inte vinnare', () => {
+  const html = tv({ stage: 'done', stopped: [1, 3, 2], reveal: { step: 1, next: 5000, results: [
+    { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 3, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 2, time: 130000, place: 1, amount: 50, winner: true, shared: true }] } })
+  expect(html.match(/♛/g)).toHaveLength(3)
+  expect(html.match(/Delad plats 1/g)).toHaveLength(3)
+  expect(html).not.toContain('Vinnare')
+})
+
+it('den som delar en lägre plats får samma symbol och text, men ingen vinnarmarkering', () => {
+  const html = tv({ stage: 'done', stopped: [2, 1, 3], reveal: { step: 1, next: 5000, results: [
+    { seat: 1, time: 100000, place: 2, amount: 37, shared: true },
+    { seat: 2, time: 110000, place: 1, amount: 76, winner: true },
+    { seat: 3, time: 140000, place: 2, amount: 37, shared: true }] } })
+  expect(html.match(/♛/g)).toHaveLength(3)
+  expect(html).toMatch(/Kanel.*♛.*Delad plats 2/)
+  expect(html).toMatch(/Snöa.*♛.*Vinnare/)
 })
 
 it('i sista steget sorteras listan efter plats och visar tomtepengarna', () => {
@@ -80,4 +100,16 @@ it('i omspelet säger TV:n vad det är, och vilka som spelar', () => {
   const html = tv({ stage: 'countdown', countdown: 10000, stopped: [], replay: true })
   expect(html).toContain('Omspel: de delade ettorna spelar igen. En chans var.')
   expect(tv({ stage: 'countdown', countdown: 10000, stopped: [] })).not.toContain('Omspel')
+})
+
+// Mellansteget visas även när omspelet följer (beslut 2026-12-25, #633): tiderna och platserna står kvar under nedräkningen.
+it('i omspelet visas mellansteget med de delade ettorna markerade, tillsammans med nedräkningen', () => {
+  const html = tv({ stage: 'countdown', countdown: 20000, stopped: [], replay: true, reveal: { step: 0, next: 5000, results: [
+    { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 3, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 2, time: 130000, place: 1, amount: 50, winner: true, shared: true }] } })
+  expect(html).toMatch(/role="timer"[^>]*>20</)
+  expect(html).toContain('Omspel: de delade ettorna spelar igen. En chans var.')
+  expect(html).toMatch(/Kanel.*1:50,0/)
+  expect(html).toMatch(/Gran.*2:10,0/)
 })

@@ -191,13 +191,26 @@ const tie = () => {
   game = run(game, { type: 'stop', player: 'c' }, START + 110000)
   return run(game, { type: 'stop', player: 'b' }, START + 130000)
 }
-const REPLAY = START + 130000 + COUNTDOWN_MS
+// Mellansteget visas alltid, även före omspelet (beslut 2026-12-25). Omspelet startar efter tio sekunders visning.
+const MELLAN = 2 * SHOW
+const REPLAY = START + 130000 + MELLAN + COUNTDOWN_MS
 
-it('tre delade ettor spelar om med nedräkning, och bara de tre är med', () => {
+it('mellansteget visas även före omspelet, och de delade ettorna markeras med delad plats', () => {
   const game = tie()
-  expect(view(game, undefined, START + 130000).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true })
+  const first = [
+    { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 3, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+    { seat: 2, time: 130000, place: 1, amount: 50, winner: true, shared: true }
+  ]
+  expect(view(game, undefined, START + 130000).timing).toEqual({ stage: 'countdown', countdown: MELLAN + COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 0, next: SHOW, results: first } })
+  expect(view(game, undefined, START + 130000 + 2 * SHOW).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 2, results: first } })
   expect(view(game, 'b', START + 130000).timing?.me).toEqual({ stopped: false })
   expect(play(game, { type: 'stop', player: 'a' }, at(REPLAY - 1))).toBeUndefined()
+})
+
+it('under omspelet visas inte första omgångens utfall, bara tiden och stoppen', () => {
+  const game = run(tie(), { type: 'timeout' }, REPLAY)
+  expect(view(game, undefined, REPLAY + 1000).timing).toEqual({ stage: 'running', stopped: [], replay: true })
 })
 
 it('omspelet ger pottens del efter placering, närmast två minuter först', () => {
@@ -223,7 +236,20 @@ it('lika placering i omspelet delar lika, och det blir inget tredje omspel', () 
   expect(game.coins).toEqual({ a: 60, b: 30, c: 60 })
   expect(reveal(game, REPLAY + 120000 + 2 * SHOW)?.results).toEqual([
     { seat: 2, time: 100000, place: 3, amount: 30 },
-    { seat: 1, time: 120000, place: 1, amount: 60, winner: true },
-    { seat: 3, time: 120000, place: 1, amount: 60, winner: true }
+    { seat: 1, time: 120000, place: 1, amount: 60, winner: true, shared: true },
+    { seat: 3, time: 120000, place: 1, amount: 60, winner: true, shared: true }
+  ])
+})
+
+// Delad plats markeras som delad även lägre ned, utan vinnarflagga (beslut 2026-12-25, #633).
+it('den som delar en lägre plats markeras som delad, men är inte vinnare', () => {
+  let game = run(begin(), { type: 'timeout' }, START)
+  game = run(game, { type: 'stop', player: 'a' }, START + 100000)
+  game = run(game, { type: 'stop', player: 'b' }, START + 110000)
+  game = run(game, { type: 'stop', player: 'c' }, START + 140000)
+  expect(reveal(game, START + 140000 + 2 * SHOW)?.results).toEqual([
+    { seat: 1, time: 100000, place: 2, amount: 37, shared: true },
+    { seat: 2, time: 110000, place: 1, amount: 76, winner: true },
+    { seat: 3, time: 140000, place: 2, amount: 37, shared: true }
   ])
 })
