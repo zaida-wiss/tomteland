@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gissa tiden: mellansteget visas, vinnare och lika placering markeras (ägaren, ärende #633, ersätter ”mellansteget hoppas över”)
+Mellansteget med tider, vinnare och platser visas alltid, även när ett omspel följer. Vinnaren markeras med guld och en symbol (kronan ♛), så att markeringen inte är färg ensam. Spelare som delar plats markeras på samma sätt, med samma symbol för alla delade. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
 ## 2026-12-25 – Gissa tiden: texten på TV:n under omspelet godkänd (ägaren, ärende #633)
 TV:n visar under omspelet: ”Omspel: de delade ettorna spelar igen. En chans var.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
