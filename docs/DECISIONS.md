@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Bakgrundsbilderna från Lovable-repot får användas (ägaren)
+Bakgrundsbilderna från Lovable-repot får kopieras in i Tomteland, till exempel auktionssalen och biblioteket. Det ersätter för bakgrundsbilder beslutet 2026-12-24 om att filer och bilder inte läggs in i repot. Övriga Lovable-filer läggs fortfarande inte in. Lovable-repot ändras aldrig. Se [#200](https://github.com/zaida-wiss/tomteland/issues/200).
+
 ## 2026-12-25 – Bokstavsgröten: bokstäverna ligger bara i raden överst (ägaren, ärende #792)
 Bokstäverna dras upp till en rad överst, där varje bokstav har ett understreck. De krymper så att de ryms och placeras därifrån i rutorna. Det finns ingen lösa-bokstäver-yta nere. Förslaget är i [#792](https://github.com/zaida-wiss/tomteland/issues/792) och står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md#layout).
 
