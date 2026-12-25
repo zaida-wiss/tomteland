@@ -5,7 +5,7 @@ import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 
 type Timing = NonNullable<GameView['timing']>
 const names = ['Kanel', 'Snöa', 'Gran']
-const mobile = (timing: Timing) => renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={() => {}} />)
+const mobile = (timing: Timing) => renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={() => {}} redo={() => {}} />)
 const tv = (timing: Timing) => renderToStaticMarkup(<GissaTidenTv timing={timing} names={names} />)
 
 it('TV:n räknar ner och ber alla vända mobilen', () => {
@@ -112,4 +112,14 @@ it('i omspelet visas mellansteget med de delade ettorna markerade, tillsammans m
   expect(html).toContain('Omspel: de delade ettorna spelar igen. En chans var.')
   expect(html).toMatch(/Kanel.*1:50,0/)
   expect(html).toMatch(/Gran.*2:10,0/)
+})
+
+// Omspelet väntar på Redo efter mellansteget (beslut 2026-12-25, #633). Bara de delade ettorna har knappen, och bara när den är öppen.
+it('under väntan på Redo säger TV:n vad som händer, och bara den delade ettan som kan trycka har knappen', () => {
+  const timing: Timing = { stage: 'ready', stopped: [], replay: true, redo: { missing: [1, 3, 2], open: true }, reveal: { step: 2, results: [
+    { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true }] } }
+  expect(tv(timing)).toContain('Väntar på Redo från de delade ettorna.')
+  expect(mobile({ ...timing, me: { stopped: false, redo: true } })).toContain('>Redo</button>')
+  expect(mobile({ ...timing, me: { stopped: false } })).not.toContain('<button')
+  expect(mobile({ ...timing, me: { stopped: false } })).toContain('Titta på TV:n.')
 })

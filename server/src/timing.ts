@@ -18,6 +18,8 @@ export type Timing = {
   results?: Result[]
   /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från första omgången, `pot` är det de delade. */
   replay?: { previous: Result[], pot: number }
+  /** Medan omspelet väntar på Redo (#633): de delade ettorna som har tryckt. Klockan startar först när alla berörda har tryckt. */
+  redo?: string[]
 }
 
 const COUNTDOWN = 10000
@@ -39,12 +41,28 @@ export function startTiming(game: Game, context: RoundContext): Game | undefined
 
 /** När servern själv ska agera: då klockan startar och vid tidsgränsen. */
 export function timingCloses(timing: Timing): number {
-  return timing.finished ? Infinity : timing.running ? timing.start + LIMIT : timing.start
+  return timing.finished || timing.redo ? Infinity : timing.running ? timing.start + LIMIT : timing.start
+}
+
+// Omspelet startar när alla berörda har tryckt Redo, med en nedräkning från då.
+function startReplay(timing: Timing, now: number): Timing {
+  return { ...timing, redo: undefined, start: now + COUNTDOWN }
+}
+
+const everyoneRedo = (timing: Timing) => !!timing.redo && timing.participants.every(p => timing.redo!.includes(p))
+
+// Redo (#633) går att trycka först när mellansteget är slut (beslut 2026-12-25).
+export function redoTiming(game: Game, player: string, context: RoundContext): Game | undefined {
+  const { timing } = game
+  if (!timing?.redo || timing.finished || context.now < timing.ends! + INTERMISSION || !timing.participants.includes(player)
+    || timing.redo.includes(player)) return
+  const next = { ...timing, redo: [...timing.redo, player] }
+  return { ...game, timing: everyoneRedo(next) ? startReplay(next, context.now) : next }
 }
 
 export function stopTiming(game: Game, player: string, context: RoundContext): Game | undefined {
   const { timing } = game
-  if (!timing || timing.finished || context.now < timing.start || !timing.participants.includes(player)
+  if (!timing || timing.finished || timing.redo || context.now < timing.start || !timing.participants.includes(player)
     || timing.stops.some(stop => stop.player === player)) return
   if (context.now >= timing.start + LIMIT) return expire(game, timing)
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, { player, at: context.now }] } }
@@ -111,9 +129,9 @@ export function finishTiming(timing: Timing, now: number): Timing {
   const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
   const tied = timing.replay ? [] : outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
   if (tied.length >= 3) {
-    // Mellansteget visas med utfallet först, sedan startar omspelets nedräkning.
+    // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
     const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
-    return { participants: tied, start: now + INTERMISSION + COUNTDOWN, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) } }
+    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) }, redo: [] }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
@@ -127,8 +145,11 @@ export function syncTiming(game: Game, now: number | undefined): Game {
   const fallback = timing.stops.at(-1)?.at ?? timing.start
   const participants = timing.participants.filter(p => !game.left.includes(p))
   const stops = timing.stops.filter(stop => participants.includes(stop.player))
-  const next = { ...timing, participants, stops }
-  return { ...game, timing: stops.length === participants.length ? finishTiming(next, now ?? fallback) : next }
+  const redo = timing.redo?.filter(p => participants.includes(p))
+  const next = { ...timing, participants, stops, ...redo && { redo } }
+  if (stops.length === participants.length) return { ...game, timing: finishTiming(next, now ?? fallback) }
+  // Den som lämnar räknas inte med: när de andra har tryckt Redo startar omspelet.
+  return { ...game, timing: everyoneRedo(next) ? startReplay(next, now ?? timing.ends!) : next }
 }
 
 /** Betalar ut tomtepengarna när spelet blir klart, en gång. */
@@ -157,14 +178,16 @@ function reveal(game: Game, timing: Timing, now: number): NonNullable<NonNullabl
 
 export function timingView(game: Game, timing: Timing, player: string | undefined, now: number): NonNullable<GameView['timing']> {
   const mine = timing.stops.find(stop => stop.player === player)
-  const stage = timing.finished ? 'done' : timing.running ? 'running' : 'countdown'
+  const open = !!timing.redo && now >= timing.ends! + INTERMISSION
+  const stage = timing.finished ? 'done' : timing.redo ? 'ready' : timing.running ? 'running' : 'countdown'
   return {
     stage,
     ...stage === 'countdown' && { countdown: Math.max(0, timing.start - now) },
+    ...timing.redo && { redo: { missing: timing.participants.filter(p => !timing.redo!.includes(p)).map(p => game.players.indexOf(p) + 1), open } },
     stopped: timing.stops.map(stop => game.players.indexOf(stop.player) + 1),
     // Under omspelet, när klockan går, visas inte första omgångens utfall. Det är bara mellansteget före nedräkningen.
     ...timing.results && (timing.finished || !timing.running) && { reveal: reveal(game, timing, now) },
     ...timing.replay && !timing.finished && { replay: true as const },
-    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true } } }
+    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
   }
 }

@@ -7,7 +7,7 @@ import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, 
 import { betActive, betTap, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOrder.js'
-import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
+import { payTiming, redoTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { moveWaiting, setSortingSize, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
@@ -124,6 +124,8 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop' | 'begin' | 'missed', player: string }
+  /** Redo efter mellansteget i Gissa tiden (#633): de delade ettorna startar omspelet tillsammans. */
+  | { type: 'redo', player: string }
   /** Satsning på om utmaningen klaras (#535). `abstain` är att avstå. Insatsen är 5, 10 eller 20. */
   | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain', amount: number }
   | { type: 'drawstart' | 'drawready', player: string }
@@ -421,6 +423,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
   if (command.type === 'wager') return context && placeWager(game, player, command.pick, command.amount, context)
+  if (command.type === 'redo') return context && redoTiming(game, player, context)
   if (command.type === 'stop' || command.type === 'begin' || command.type === 'missed') {
     if (!context) return
     if (betActive(game)) return betTap(game, player, command.type, context)

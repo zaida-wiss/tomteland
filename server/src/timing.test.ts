@@ -191,30 +191,60 @@ const tie = () => {
   game = run(game, { type: 'stop', player: 'c' }, START + 110000)
   return run(game, { type: 'stop', player: 'b' }, START + 130000)
 }
-// Mellansteget visas alltid, även före omspelet (beslut 2026-12-25). Omspelet startar efter tio sekunders visning.
-const MELLAN = 2 * SHOW
-const REPLAY = START + 130000 + MELLAN + COUNTDOWN_MS
+// Mellansteget visas i tio sekunder (beslut 2026-12-25). Sedan väntar omspelet på Redo från de delade ettorna, och startar inte av sig självt.
+const OPEN = START + 130000 + 2 * SHOW
+const REPLAY = OPEN + COUNTDOWN_MS
+const first = [
+  { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+  { seat: 3, time: 110000, place: 1, amount: 50, winner: true, shared: true },
+  { seat: 2, time: 130000, place: 1, amount: 50, winner: true, shared: true }
+]
+const redone = (game: Game, players: string[], now: number) => players.reduce((next, player) => run(next, { type: 'redo', player }, now), game)
+// Alla tre har tryckt Redo när mellansteget är slut: omspelets nedräkning startar då.
+const replaying = () => redone(tie(), ['a', 'b', 'c'], OPEN)
 
-it('mellansteget visas även före omspelet, och de delade ettorna markeras med delad plats', () => {
+it('mellansteget visas i tio sekunder, och omspelet väntar sedan på Redo i stället för att starta', () => {
   const game = tie()
-  const first = [
-    { seat: 1, time: 110000, place: 1, amount: 50, winner: true, shared: true },
-    { seat: 3, time: 110000, place: 1, amount: 50, winner: true, shared: true },
-    { seat: 2, time: 130000, place: 1, amount: 50, winner: true, shared: true }
-  ]
-  expect(view(game, undefined, START + 130000).timing).toEqual({ stage: 'countdown', countdown: MELLAN + COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 0, next: SHOW, results: first } })
-  expect(view(game, undefined, START + 130000 + 2 * SHOW).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 2, results: first } })
-  expect(view(game, 'b', START + 130000).timing?.me).toEqual({ stopped: false })
-  expect(play(game, { type: 'stop', player: 'a' }, at(REPLAY - 1))).toBeUndefined()
+  expect(view(game, undefined, START + 130000).timing).toEqual({ stage: 'ready', stopped: [], replay: true, reveal: { step: 0, next: SHOW, results: first }, redo: { missing: [1, 3, 2], open: false } })
+  expect(view(game, undefined, OPEN).timing).toEqual({ stage: 'ready', stopped: [], replay: true, reveal: { step: 2, results: first }, redo: { missing: [1, 3, 2], open: true } })
+  expect(view(game, 'b', OPEN).timing?.me).toEqual({ stopped: false, redo: true })
+  expect(view(game, 'b', OPEN - 1).timing?.me).toEqual({ stopped: false })
+  expect(view(game, undefined, OPEN + 100000).timing?.stage).toBe('ready')
+  expect(play(game, { type: 'timeout' }, at(OPEN + 100000))).toBeUndefined()
+  expect(play(game, { type: 'stop', player: 'a' }, at(OPEN + 100000))).toBeUndefined()
+})
+
+it('Redo går bara att trycka efter tio sekunder, och bara en gång per deltagare', () => {
+  const game = tie()
+  expect(play(game, { type: 'redo', player: 'a' }, at(OPEN - 1))).toBeUndefined()
+  const once = run(game, { type: 'redo', player: 'a' }, OPEN)
+  expect(play(once, { type: 'redo', player: 'a' }, at(OPEN + 1000))).toBeUndefined()
+  expect(view(once, undefined, OPEN).timing?.redo).toEqual({ missing: [3, 2], open: true })
+  expect(view(once, 'a', OPEN).timing?.me).toEqual({ stopped: false })
+})
+
+it('omspelet startar med nedräkning först när alla de delade ettorna har tryckt Redo', () => {
+  let game = redone(tie(), ['a', 'c'], OPEN)
+  expect(view(game, undefined, OPEN).timing?.stage).toBe('ready')
+  game = run(game, { type: 'redo', player: 'b' }, OPEN + 30000)
+  expect(view(game, undefined, OPEN + 30000).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 2, results: first } })
+  expect(play(game, { type: 'timeout' }, at(OPEN + 30000 + COUNTDOWN_MS - 1))).toBeUndefined()
+  expect(view(run(game, { type: 'timeout' }, OPEN + 40000), undefined, OPEN + 40000).timing?.stage).toBe('running')
+})
+
+it('den som lämnar medan omspelet väntar på Redo räknas inte med, och omspelet startar när de andra har tryckt', () => {
+  let game = redone(tie(), ['a', 'c'], OPEN)
+  game = run(game, { type: 'leave', player: 'b' }, OPEN + 5000)
+  expect(view(game, undefined, OPEN + 5000).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true, reveal: { step: 2, results: first } })
 })
 
 it('under omspelet visas inte första omgångens utfall, bara tiden och stoppen', () => {
-  const game = run(tie(), { type: 'timeout' }, REPLAY)
+  const game = run(replaying(), { type: 'timeout' }, REPLAY)
   expect(view(game, undefined, REPLAY + 1000).timing).toEqual({ stage: 'running', stopped: [], replay: true })
 })
 
 it('omspelet ger pottens del efter placering, närmast två minuter först', () => {
-  let game = run(tie(), { type: 'timeout' }, REPLAY)
+  let game = run(replaying(), { type: 'timeout' }, REPLAY)
   game = run(game, { type: 'stop', player: 'a' }, REPLAY + 100000)
   game = run(game, { type: 'stop', player: 'c' }, REPLAY + 120000)
   game = run(game, { type: 'stop', player: 'b' }, REPLAY + 125000)
@@ -228,7 +258,7 @@ it('omspelet ger pottens del efter placering, närmast två minuter först', () 
 })
 
 it('lika placering i omspelet delar lika, och det blir inget tredje omspel', () => {
-  let game = run(tie(), { type: 'timeout' }, REPLAY)
+  let game = run(replaying(), { type: 'timeout' }, REPLAY)
   game = run(game, { type: 'stop', player: 'b' }, REPLAY + 100000)
   game = run(game, { type: 'stop', player: 'a' }, REPLAY + 120000)
   game = run(game, { type: 'stop', player: 'c' }, REPLAY + 120000)
