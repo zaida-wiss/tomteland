@@ -4,6 +4,18 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Android: tangentbordet öppnas inte när spelaren ska skriva sitt namn – [#788](https://github.com/zaida-wiss/tomteland/issues/788)
+- Visa alltid helkroppsbild på den nisse det berör, stor bild – [#791](https://github.com/zaida-wiss/tomteland/issues/791)
+- Spelarbilderna syns inte på TV:n igen (regression från #683) – [#789](https://github.com/zaida-wiss/tomteland/issues/789)
+- Inga pauser mellan minispel: nästa startar när alla har tryckt Redo – [#790](https://github.com/zaida-wiss/tomteland/issues/790)
+- Bokstavsgröten mobil: alla bokstäver i ett ord på en rad, och bokstäverna läggs ut rätt – [#792](https://github.com/zaida-wiss/tomteland/issues/792)
+- Bokstavsgröten: brädet blir gult när rätt bokstav läggs på en platshållare, om ingen rätt bokstav på en minut – [#793](https://github.com/zaida-wiss/tomteland/issues/793)
+- Bokstavsgröten: en ny bokstav på en upptagen platshållare skickar den gamla tillbaka till sin ursprungsplats – [#794](https://github.com/zaida-wiss/tomteland/issues/794)
+- Spelet: ta bort onödig text om vem man väntar på – [#796](https://github.com/zaida-wiss/tomteland/issues/796)
+- Intro: ta bort presentationen av byborna, de presenteras i portalen i stället – [#795](https://github.com/zaida-wiss/tomteland/issues/795)
+- Grilla: riktiga bilder i stället för symboler på knapparna, även på auktionen – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
+- Rita-gissa mobil: mer rityta, mindre knappar, grön färg och reglage för pennans storlek – [#798](https://github.com/zaida-wiss/tomteland/issues/798)
+- TV: visa vems tur det är i varje minispel och runda, med namn och stor bild – [#799](https://github.com/zaida-wiss/tomteland/issues/799)
 - Spelbok, information och gissning uppe till vänster på mobilen, med röd kant när man behöver titta där – [#441](https://github.com/zaida-wiss/tomteland/issues/441)
 - Informationssymbol i marginalen som visar och läser upp instruktionerna – [#445](https://github.com/zaida-wiss/tomteland/issues/445)
 - Rapporter om ärenden säger kort vad varje ärende gör för projektet – [#419](https://github.com/zaida-wiss/tomteland/issues/419)

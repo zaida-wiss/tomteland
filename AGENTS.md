@@ -94,6 +94,7 @@ Flera sessioner kan arbeta samtidigt. Därför:
 - Fastnar en PR (CI rött eller väntar på en annan PR) fortsätter sessionen med nästa så länge det går.
 - Egen gren → `stage` → `dev` → `main`. Till `stage` ska det gå fort: lint, bygge och enhetstester, plus lokalt bara de webbläsartester som ändringen berör. Hela e2e körs till `dev` och `main`, enligt [Verify](.github/workflows/verify.yml). Merga självständigt först när obligatoriska kontroller passerat. Provspel på mobil sker i dev.
 - Innan PR mot `stage` dras senaste `origin/stage` in i grenen (`git fetch origin` och `git merge origin/stage`, eller uppdatera PR:en). Kontrollerna körs mot det som faktiskt ska mergas.
+- Huvudregeln är ett ärende per PR. Små, närliggande ärenden i samma område får samlas i en PR om de rör samma filer (beslut 2026-12-25).
 - Flera PR:er får vara öppna samtidigt mot samma målgren. Bara de som beror på varandra går i ordning: skriv `Blockeras av #N` i den som ska vänta. Krockar två PR:er löser den som mergas sist krocken i sin egen gren. Krockar `docs/DECISIONS.md` behålls båda besluten. Beslut 2026-12-24, se [beslut](docs/DECISIONS.md).
 - Samla en hel funktion eller märkbar förbättring före merge till `dev`. Se [drift](docs/DRIFT.md).
 

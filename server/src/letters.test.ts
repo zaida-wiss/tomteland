@@ -1,5 +1,6 @@
+import { randomInt } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { LETTERS_TIME, play, ranking, over, startLetters, view, type Letters } from './letters.js'
+import { ADULT_SENTENCES, CHILD_WORDS, LETTERS_TIME, currentWord, drawSentences, play, ranking, over, startLetters, view, type Letters } from './letters.js'
 
 // Testgräns: play(), view(), ranking() och over() i Bokstavsgröten. Ordlistan injiceras så att testerna är små.
 // Ordet är serverns hemlighet: testerna läser det ur spelet bara för att bygga rätt flyttar.
@@ -13,7 +14,7 @@ function tilesOf(game: Letters, player: string) {
 }
 
 function targetOf(game: Letters, player: string) {
-  return game.words[game.players[player].queue[0]]
+  return currentWord(game, player)!
 }
 
 // Flyttar som gör tiles till word, ett steg i taget.
@@ -140,5 +141,149 @@ describe('Bokstavsgröten: resultat och slut', () => {
     const tv = JSON.stringify(view(fresh(), undefined, start))
     for (const word of words) expect(tv).not.toContain(word)
     expect(tv).not.toContain('tiles')
+  })
+})
+
+// Barnord (#549): fyra av varje längd från två till fem bokstäver, kortast först. Alla barn får samma ord i samma ordning.
+const childTable = CHILD_WORDS as Record<number, string[]>
+const childPool = Object.values(childTable).flat()
+const lengthsOf = (list: string[]) => list.reduce<Record<number, number>>((count, word) => ({ ...count, [word.length]: (count[word.length] ?? 0) + 1 }), {})
+
+describe('Bokstavsgröten: barnord', () => {
+  it('ett barn får fyra ord av varje längd från två till fem bokstäver, kortast först', () => {
+    let game = startLetters(['a', 'b'], start, zero, words, ['a'])
+    const got: string[] = []
+    for (let n = 0; n < 16; n++) {
+      got.push(currentWord(game, 'a')!)
+      game = solveCurrent(game, 'a', start)
+    }
+    expect(lengthsOf(got)).toEqual({ 2: 4, 3: 4, 4: 4, 5: 4 })
+    expect(got.map(word => word.length)).toEqual([...got.map(word => word.length)].sort((x, y) => x - y))
+    for (const word of got) expect(childPool).toContain(word)
+  })
+
+  it('barn och vuxna får olika listor, och ett barn får aldrig ett vuxenord', () => {
+    const game = startLetters(['a', 'b'], start, zero, words, ['a'])
+    expect(currentWord(game, 'a')!.length).toBeLessThanOrEqual(5)
+    expect(words).toContain(currentWord(game, 'b'))
+  })
+
+  it('alla barn får samma ord i samma ordning', () => {
+    let game = startLetters(['a', 'b', 'c'], start, randomInt, words, ['a', 'c'])
+    const solved = (player: string) => (view(game, player, start) as { solved: string[] }).solved
+    for (let n = 0; n < 16; n++) {
+      game = solveCurrent(game, 'a', start)
+      game = solveCurrent(game, 'c', start)
+    }
+    expect(solved('c')).toEqual(solved('a'))
+    expect(solved('a')).toHaveLength(16)
+  })
+})
+
+// Vuxnas korta mening (#548): efter vart femte långa ord kommer en mening. Ord i meningen är egna delar.
+const SENTENCE = 'Tomten äter gröt'
+const SENTENCE_PARTS = ['tomten', 'äter', 'gröt']
+const sixWords = ['abcd', 'efghi', 'jklmno', 'pqrstu', 'vwxyzå', 'bcdefgh']
+
+// Flyttar som lägger de första `count` orden rätt. Varje drag flyttar bara inom sitt ord.
+function solveParts(tiles: string[], parts: string[], count = parts.length) {
+  const moves: { from: number, to: number }[] = []
+  const work = [...tiles]
+  let offset = 0
+  parts.forEach((part, p) => {
+    if (p < count) {
+      for (let i = 0; i < part.length; i++) {
+        const j = work.indexOf(part[i], offset + i)
+        if (j !== offset + i) {
+          work.splice(j, 1)
+          work.splice(offset + i, 0, part[i])
+          moves.push({ from: j, to: offset + i })
+        }
+      }
+    }
+    offset += part.length
+  })
+  return moves
+}
+
+function playMoves(game: Letters, player: string, moves: { from: number, to: number }[], now: number) {
+  let next = game
+  for (const move of moves) next = play(next, { type: 'move', player, ...move }, now)!
+  return next
+}
+
+const sentenceGame = (sentences = [SENTENCE, 'Vi klär granen']) => startLetters(players, start, zero, sixWords, [], sentences)
+
+describe('Bokstavsgröten: vuxnas korta mening', () => {
+  it('efter vart femte långa ord kommer en mening, och sedan fortsätter orden', () => {
+    let game = sentenceGame()
+    for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
+    expect(currentWord(game, 'a')).toBe(SENTENCE)
+    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS), start)
+    expect(view(game, 'a', start)).toMatchObject({ solved: expect.arrayContaining([SENTENCE]) })
+    expect(currentWord(game, 'a')).toBe(sixWords[5])
+  })
+
+  it('meningen räknas som ett löst ord, och först när alla ord i den är rätt', () => {
+    let game = sentenceGame()
+    for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
+    const before = (view(game, 'a', start) as { solved: string[] }).solved.length
+    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS, 2), start)
+    expect(currentWord(game, 'a')).toBe(SENTENCE)
+    expect((view(game, 'a', start) as { solved: string[] }).solved).toHaveLength(before)
+    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS), start)
+    expect((view(game, 'a', start) as { solved: string[] }).solved).toHaveLength(before + 1)
+  })
+
+  it('ett drag får inte flytta en bokstav över gränsen mellan två ord', () => {
+    let game = sentenceGame()
+    for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
+    expect(play(game, { type: 'move', player: 'a', from: 0, to: 6 }, start)).toBeUndefined()
+    expect(play(game, { type: 'move', player: 'a', from: 6, to: 0 }, start)).toBeUndefined()
+    expect(play(game, { type: 'move', player: 'a', from: 0, to: 5 }, start)).toBeDefined()
+  })
+
+  it('bokstäverna i varje ord är blandade var för sig, och inget ord ligger rätt från början', () => {
+    let game = sentenceGame()
+    for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
+    const view1 = view(game, 'a', start) as { tiles: string[], groups: number[] }
+    expect(view1.groups).toEqual([6, 4, 4])
+    expect(view1.tiles.slice().sort()).toEqual([...SENTENCE_PARTS.join('')].sort())
+    let offset = 0
+    SENTENCE_PARTS.forEach(part => {
+      expect(view1.tiles.slice(offset, offset + part.length).join('')).not.toBe(part)
+      offset += part.length
+    })
+  })
+
+  it('TV:n och de andra spelarna ser aldrig meningen eller dess ord', () => {
+    let game = sentenceGame()
+    for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
+    expect(JSON.stringify(view(game, undefined, start))).not.toContain('gröt')
+    expect(JSON.stringify(view(game, 'b', start))).not.toContain('gröt')
+  })
+
+  it('ordgränserna syns bara när meningen är aktuell, och ett långt ord är en enda del', () => {
+    const game = sentenceGame()
+    expect((view(game, 'a', start) as { groups: number[] }).groups).toEqual([4])
+  })
+})
+
+describe('Bokstavsgröten: meningar dras utan återläggning', () => {
+  it('tio meningar av tjugo, utan dubbletter', () => {
+    const drawn = drawSentences(10, zero)
+    expect(drawn).toHaveLength(10)
+    expect(new Set(drawn).size).toBe(10)
+    for (const sentence of drawn) expect(ADULT_SENTENCES).toContain(sentence)
+  })
+
+  it('cyklar om listan när fler behövs', () => {
+    const drawn = drawSentences(25, zero)
+    expect(drawn).toHaveLength(25)
+    expect(new Set(drawn).size).toBe(20)
+  })
+
+  it('det finns tjugo godkända meningar', () => {
+    expect(ADULT_SENTENCES).toHaveLength(20)
   })
 })

@@ -228,7 +228,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
-                missed={() => { if (socket.connected) socket.emit('missed') }} />)}
+                missed={() => { if (socket.connected) socket.emit('missed') }}
+                wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }} />)}
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
             : <BokstavsgrotenMobil letters={game.letters}

@@ -4,6 +4,9 @@ import './saker.css'
 
 type Bet = NonNullable<GameView['bet']>
 type Challenge = NonNullable<Bet['challenge']>
+type Pick = 'yes' | 'no'
+type Stake = { pick: Pick, amount: number }
+const STAKES = [5, 10, 20]
 
 // Servern avgör tiden. Här visas bara det som är kvar.
 function Clock({ remaining }: { remaining: number }) {
@@ -21,6 +24,8 @@ function Clock({ remaining }: { remaining: number }) {
 const duration = ({ seconds, hold }: Challenge) => seconds === null ? undefined
   : `${seconds} sekunder${hold ? ', hela vägen' : ''}`
 
+const pickText = (pick: Pick) => pick === 'yes' ? 'Ja' : 'Nej'
+
 function Result({ bet }: { bet: Bet }) {
   return (
     <p className="saker-resultat" role="status" data-cleared={bet.cleared}>
@@ -29,18 +34,38 @@ function Result({ bet }: { bet: Bet }) {
   )
 }
 
+// Satsningen syns för alla när den är avgjord. Varje rad säger vad som hände, inte bara med färg.
+function Wagers({ bet, names }: { bet: Bet, names?: string[] }) {
+  if (!bet.wagers?.length) return null
+  return (
+    <ul className="saker-satsningar" aria-label="Satsningarna">
+      {bet.wagers.map(w => (
+        <li key={w.seat}>
+          {names?.[w.seat - 1] ?? 'Nisse ' + w.seat} satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt, får tillbaka dubbelt' : 'fel, förlorat'}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
-  const { challenge, stage, actor } = bet
+  const { challenge, stage, actor, acted, team, teams } = bet
+  const who = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
+  const label = team !== undefined && teams ? `Lag ${team}: ${teams[team - 1]!.map(who).join(', ')}` : actor === undefined ? undefined : who(actor)
   return (
     <div className="saker">
       <h2>Säker på det?</h2>
       {stage === 'done' || !challenge ? <p className="saker-text">Klart!</p> : (
         <>
-          <p className="saker-vem">{names?.[actor! - 1] ?? 'Nisse ' + actor}</p>
+          {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}
+          <p className="saker-vem">{label}</p>
           <p className="saker-text">{challenge.text}</p>
+          {stage === 'betting' && <p>Satsa på Ja eller Nej. {acted?.length ?? 0} har satsat eller avstått.</p>}
+          {stage === 'betting' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'result' && <Result bet={bet} />}
+          {stage === 'result' && <Wagers bet={bet} names={names} />}
         </>
       )}
     </div>
@@ -57,19 +82,63 @@ function EndButton({ label, onClick }: { label: string, onClick: () => void }) {
   return <button className="saker-knapp nasta" aria-disabled={!armed} onClick={() => { if (armed) onClick() }}>{label}</button>
 }
 
-// Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n.
-export function SakerPaDetMobil({ bet, names, begin, stop, missed }: {
-  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void
+// Satsningen (#535): Ja eller Nej och en insats, eller avstå. Det som ska väljas härnäst är det enda som syns tydligt.
+function Wager({ balance, send }: { balance: number, send: (pick: Pick | 'abstain', amount: number) => void }) {
+  const [pick, setPick] = useState<Pick>()
+  const [amount, setAmount] = useState<number>()
+  return (
+    <div className="saker-satsa">
+      <p>Klarar hen det? Du har {balance} tomtepengar.</p>
+      <div role="group" aria-label="Ja eller Nej" className="saker-val-rad">
+        {(['yes', 'no'] as const).map(value => (
+          <button key={value} className="saker-val" aria-pressed={pick === value} onClick={() => setPick(value)}>{pickText(value)}</button>
+        ))}
+      </div>
+      <div role="group" aria-label="Insats" className="saker-val-rad">
+        {STAKES.map(value => (
+          <button key={value} className="saker-val" aria-pressed={amount === value} disabled={value > balance} onClick={() => setAmount(value)}>{value}</button>
+        ))}
+      </div>
+      <button className="saker-satsa-knapp" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
+      <button className="saker-val" onClick={() => send('abstain', 0)}>Avstå</button>
+    </div>
+  )
+}
+
+// Den egna satsningen efter utfallet, med text och tecken.
+function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
+  return <p role="status">Du satsade {stake.amount} på {pickText(stake.pick)}: {won ? `rätt, +${stake.amount} tomtepengar` : `fel, −${stake.amount} tomtepengar`}</p>
+}
+
+// Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
+export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
+  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Pick | 'abstain', amount: number) => void
 }) {
-  const { challenge, stage, actor, mine } = bet
+  const { challenge, stage, actor, mine, me, team } = bet
+  const who = actor && (names?.[actor - 1] ?? 'Nisse ' + actor)
+  const teamLine = team !== undefined && <p>Du är i lag {team}.</p>
+  if (stage === 'betting' && !mine) {
+    return (
+      <div className="saker">
+        {teamLine}
+        {me?.may && wager && !me.stake && !me.passed && <Wager balance={me.balance} send={wager} />}
+        {me?.stake && <p role="status">Du har satsat. Väntar på de andra.</p>}
+        {me?.passed && <p role="status">Du avstod. Väntar på de andra.</p>}
+        {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
+        {me?.stake && <p>Din insats: {me.stake.amount} tomtepengar.</p>}
+      </div>
+    )
+  }
   return (
     <div className="saker">
+      {teamLine}
       {!mine || !challenge
-        ? <p role="status">Titta på TV:n.{actor && ` ${names?.[actor - 1] ?? 'Nisse ' + actor} är på tur.`}</p>
+        ? <p role="status">Titta på TV:n.{who && ` ${who} är på tur.`}</p>
         : (
           <>
             <p>Din tur</p>
             <p className="saker-text">{challenge.text}</p>
+            {stage === 'betting' && <p role="status">Väntar på satsningarna.</p>}
             {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
             {stage === 'ready' && <button className="saker-knapp nasta" onClick={begin}>Starta klockan</button>}
             {stage === 'running' && (challenge.hold
@@ -78,6 +147,8 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed }: {
             {stage === 'result' && <Result bet={bet} />}
           </>
         )}
+      {stage === 'result' && me?.stake && <OwnStake stake={me.stake} won={me.won} />}
+      {stage === 'result' && me && <p>Du har {me.balance} tomtepengar.</p>}
     </div>
   )
 }

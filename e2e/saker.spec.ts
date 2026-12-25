@@ -23,6 +23,11 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   const [first, second] = phones
   await jump(tv, 'bet')
 
+  // Satsningen på Ja eller Nej (#535) är öppen först. Den som inte har tomtepengar kan inte satsa, så den andra avstår.
+  await expect(second.getByRole('group', { name: 'Ja eller Nej' })).toBeVisible()
+  await second.getByRole('button', { name: 'Ja', exact: true }).click()
+  await expect(second.getByRole('button', { name: '5', exact: true })).toBeDisabled()
+  await second.getByRole('button', { name: 'Avstå', exact: true }).click()
   const start = first.getByRole('button', { name: 'Starta klockan', exact: true })
   await expect(start).toBeVisible()
   await expect(second.getByText('Titta på TV:n.')).toBeVisible()
@@ -61,6 +66,9 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
   await expectNothingCut(tv, 'TV resultat')
 
+  // Nästa i tur: den första avstår och den andra startar.
+  await expect(first.getByRole('group', { name: 'Ja eller Nej' })).toBeVisible({ timeout: 10000 })
+  await first.getByRole('button', { name: 'Avstå', exact: true }).click()
   await expect(second.getByRole('button', { name: 'Starta klockan', exact: true })).toBeVisible({ timeout: 10000 })
   await expect(first.getByText('Titta på TV:n.')).toBeVisible()
 

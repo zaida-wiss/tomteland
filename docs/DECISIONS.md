@@ -3,6 +3,20 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Ett ärende per PR, små närliggande ärenden får samlas (ägaren, ersätter att ”flera PR:er samtidigt” var den enda regeln)
+Huvudregeln är ett ärende per PR med eget test. Små, närliggande ärenden i samma område får samlas i en PR om de rör samma filer. Flera PR:er får vara öppna samtidigt. Bara de som beror på varandra köas med ”Blockeras av #N”. Fastnar en PR fortsätter sessionen med nästa. Står i [agentsarbetssättet](../AGENTS.md#leverera).
+
+## 2026-12-25 – Gissa tiden: utslagsomgången har en chans, och den närmast målet vinner (ägaren, ärende #633, ersätter ”högst 60 sekunder”)
+Replayen är en enda chans för var och en. Målet är exakt 2 minuter. Vinnaren är den som är i tid, alltså stoppar före sex minuter, och som är närmast 2 minuter. Det spelar ingen roll om man stoppar före eller efter 1 minut. Potten delas ut efter placering, och placeringen avgörs av hur nära 2 minuter man stoppade (ägaren 2026-12-25). Andelarna följer tabellen för Gissa tiden, och lika placering delar lika (ägaren bekräftade 2026-12-25). Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: text efter sex minuter (ägaren, ersätter ”Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.”)
+Den som inte har stoppat efter sex minuter ser: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md). Kodändringen är inte gjord än.
+
+## 2026-12-25 – Bokstavsgröten: sex minuter i stället för tre (ägaren)
+Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter från 2026-12-24. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-25 – Bokstavsgröten: gul ram på platshållaren efter en minut utan rätt bokstav (ägaren, ärende #793)
+Varje gång det har gått 1 minut där spelaren inte har fått en enda bokstav på rätt plats, blir ramen på platshållaren gul när en rätt bokstav läggs på den. En bokstav på rätt plats nollställer tiden (ägaren bekräftade 2026-12-25). Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav (ägaren 2026-12-25). Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet. Den gula ramen slutar när spelaren har gissat rätt en gång (ägaren bekräftade 2026-12-25). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md) när specen uppdateras.
 ## 2026-12-24 – Sorteringskampen: sex minuter per omgång (ägaren)
 Ändrar tidsgränsen i [beslut 2026-12-20](DECISIONS_2026_07.md): maximal speltid för Sorteringskampen är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning. Ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar. Står i [sorteringskampen](specs/minispel/sorteringskampen.md).
 
@@ -875,7 +889,7 @@ Den text man ska fokusera på först är gul, till exempel ”Placera din nisse�
 QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
-Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
+Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](DRIFT.md).
 
 ## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
 Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare spelas charaden i två lag, och från 9 spelare i tre lag. Varje lag får bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ersätter för charader delen av beslutet 2026-12-23 (#240) om tre lag från 6. Ärendet #771 bygger detta.
@@ -901,7 +915,7 @@ Det fysiska spelet kräver material och byggs inte i MVP. Tills materialet finns
 Layouten från Lovable-repot, till exempel auktionen, är med i MVP. Filer och bilder läggs inte in i repot, enligt AGENTS.md. Bara nisseracet är flexmål (#459).
 
 ## 2026-12-24 – Mobiler vibrerar samtidigt när alla får information (godkänt av ägaren, ärende #163)
-När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](specs/GAME_SPEC.md).
+När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](../GAME_SPEC.md).
 
 ## 2026-12-24 – Spelbrädan visas bara på TV:n (godkänt av ägaren)
 Spelbrädan visas alltid på TV:n och aldrig på mobilen. Alla andra val om skärmen följer rekommendationerna. Rita-gissa: på mobilen döljs spelarlistan och den övre raden medan ritaren ritar, så att verktygen får plats på 320×568 (ärende #732 och #506).
