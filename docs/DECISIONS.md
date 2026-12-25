@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gröna luren är redo, ingen separat Redo-knapp (ägaren, röstsamtal, ärende #790)
+Ägaren: när spelaren ska vara redo trycker hen på gröna luren, samma som tar emot ett samtal. Ingen extra Redo-knapp. Ingen nedräkning före minispelen (ägaren). Ljudknapp ska finnas i samma vy (ägaren). Transkriberat från röst, så exakt formulering bekräftas vid specen. Ersätter den öppna frågan om Redo mellan rundor eller i menyn. Se [GAME_SPEC](../GAME_SPEC.md).
+
 ## 2026-12-25 – Misstankar med reglage 0–5, inget kryss (ägaren, röstsamtal)
 Ägaren: reglaget ska vara 0 till 5, och krysset för att ta bort en misstanke ska bort. Nivå 0 betyder helt fri från misstankar. Det ersätter för misstankelistan delen av beslutet 2026-12-20 om fingerstyrning utan reglage. Det gäller inte övrig fingerstyrning. Utfällt kort per misstänkt: en hel bild på nissen och hur många tomtepengar nissen har, samt vem nissen är och vad den gör (ägaren, röstsamtal). Utfällningen är inte specad ännu. Transkriberat från röst, så exakt formulering bekräftas vid nästa spec-steg. Se [MOBIL_SPEC](specs/MOBIL_SPEC.md).
 
