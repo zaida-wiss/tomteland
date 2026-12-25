@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gissa tiden: mellansteget varar tio sekunder och fortsätter först när de berörda har tryckt Redo (ägaren, ärende #633, ersätter ”omspelet startar direkt”)
+Mellansteget visar tider, vinnare och platser i tio sekunder. Därefter fortsätter spelet först när de berörda deltagarna har tryckt på knappen Redo. Omspelet startar alltså inte av sig självt. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
 ## 2026-12-25 – Gissa tiden: vinnaren visas stort på TV:n, med avståndet från 2 minuter (ägaren, ärende #633)
 Vinnaren, eller vinnarna vid delad plats, visas alltid stort i bild på TV:n. Bredvid visas hur långt från exakt 2 minuter de låg, i sekunder, till exempel ”0,8 sekunder från 2 minuter”. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
