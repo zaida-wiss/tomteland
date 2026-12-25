@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Ett ärende per PR, små närliggande ärenden får samlas (ägaren, ersätter att ”flera PR:er samtidigt” var den enda regeln)
+Huvudregeln är ett ärende per PR med eget test. Små, närliggande ärenden i samma område får samlas i en PR om de rör samma filer. Flera PR:er får vara öppna samtidigt. Bara de som beror på varandra köas med ”Blockeras av #N”. Fastnar en PR fortsätter sessionen med nästa. Står i [agentsarbetssättet](../AGENTS.md#leverera).
+
 ## 2026-12-25 – Gissa tiden: utslagsomgången har en chans, och den närmast målet vinner (ägaren, ärende #633, ersätter ”högst 60 sekunder”)
 Replayen är en enda chans för var och en. Målet är exakt 2 minuter. Vinnaren är den som är i tid, alltså stoppar före sex minuter, och som är närmast 2 minuter. Det spelar ingen roll om man stoppar före eller efter 1 minut. Potten delas ut efter placering, och placeringen avgörs av hur nära 2 minuter man stoppade (ägaren 2026-12-25). Andelarna följer tabellen för Gissa tiden, och lika placering delar lika (ägaren bekräftade 2026-12-25). Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
