@@ -113,13 +113,16 @@ export interface GameView {
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
-    stage: 'countdown' | 'running' | 'done'
+    /** `ready`: omspelet väntar på Redo från de delade ettorna (#633). */
+    stage: 'countdown' | 'running' | 'done' | 'ready'
     /** Bara under nedräkningen: tid kvar till start i millisekunder. */
     countdown?: number
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
-    me?: { stopped: boolean, late?: boolean }
+    me?: { stopped: boolean, late?: boolean, redo?: true }
+    /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
+    redo?: { missing: number[], open: boolean }
     /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
     replay?: true
     /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
@@ -365,6 +368,8 @@ export interface ClientEvents {
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */
   missed: () => void
+  /** Gissa tiden (#633): de delade ettorna trycker Redo när mellansteget är slut, och omspelet startar när alla har gjort det. */
+  redo: () => void
   /** Säker på det? (#535): satsa på Ja eller Nej med 5, 10 eller 20 tomtepengar, eller avstå (`abstain`). */
   wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */

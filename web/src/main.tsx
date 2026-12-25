@@ -212,7 +212,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           <Minispelvy tv={tv} hidden={poang}>
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
-            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
             ? <SorteringskampenTv sorting={game.sorting} names={game.names}
                 stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
