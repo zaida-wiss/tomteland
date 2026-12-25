@@ -94,7 +94,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const sentPhotos = new WeakMap<Client, Map<number, number>>()
   let photoVersion = 0
   function sendPhotos(room: Room, client: Client) {
-    const visible = new Map([...room.photos].filter(([member]) => isPlayer(room.session, member))
+    const visible = new Map([...room.photos].filter(([member]) => room.session.profiles?.[member] && isPlayer(room.session, member))
       .map(([member, photo]) => [room.session.profiles![member].seat, photo]))
     const sent = sentPhotos.get(client) ?? new Map<number, number>()
     const changes: Record<number, string | null> = {}
