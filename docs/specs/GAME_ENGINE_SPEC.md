@@ -6,7 +6,7 @@ Högst två gissningar; alla gissningar är gratis (beslut 2026-12-20), korrekt 
 ## Start och Snart minispel
 TV:n startar spelet. Spelarna röstar inte om det (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #674.
 
-På Snart minispel har TV:n samma hoppa över-symbol som i övriga lägen, med bekräftelse. Den startar minispelet med dem som har tryckt Redo, och hoppar över det om de är färre än två (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #721.
+På Snart minispel har TV:n samma hoppa över-symbol som i övriga lägen, med bekräftelse. Den startar minispelet med dem som har tryckt på gröna luren (”redo”, beslut 2026-12-25, #790). Ingen separat Redo-knapp och ingen nedräkning, och hoppar över det om de är färre än två (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #721.
 
 ## Acceptans
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.
