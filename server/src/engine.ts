@@ -4,7 +4,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
-import { betActive, betTap, betView, swapPair, syncBet, timeoutBet, type Bet } from './bet.js'
+import { betActive, betTap, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
@@ -124,6 +124,8 @@ export type Command =
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
   | { type: 'stop' | 'begin' | 'missed', player: string }
+  /** Satsning på om utmaningen klaras (#535). `abstain` är att avstå. Insatsen är 5, 10 eller 20. */
+  | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain', amount: number }
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke' | 'strokelive', player: string, stroke: Stroke }
   | { type: 'lettersmove', player: string, from: number, to: number, seen?: string }
@@ -175,7 +177,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
   const applied = apply(game, command, context)
   if (!applied) return
-  const updated = syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context)
+  const updated = syncWagers(syncBet(payTiming(game, syncDrawing(syncReaction(syncSorting(syncTiming(judge(settleAuction(applied, context)), context?.now))), context)), context), context)
   if (updated.wyr) {
     const required = context ? waitingFor(updated, context) : []
     const wyr = settleWyr(updated.wyr, required)
@@ -428,6 +430,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!wyr) return
     return everyoneReady(wyr, waitingFor(game, context)) ? moveOn({ ...game, wyr }, context) : { ...game, wyr }
   }
+  if (command.type === 'wager') return context && placeWager(game, player, command.pick, command.amount, context)
   if (command.type === 'stop' || command.type === 'begin' || command.type === 'missed') {
     if (!context) return
     if (betActive(game)) return betTap(game, player, command.type, context)

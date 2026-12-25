@@ -65,12 +65,68 @@ export const ADULT_WORDS: string[] = [
   'julkonsert'
 ]
 
+/** Barnorden, fyra av varje längd väljs per spel (ägaren 2026-12-23, se docs/specs/minispel/BOKSTAVSGROTEN_ORD.md). */
+export const CHILD_WORDS: Record<number, string[]> = {
+  2: ['is', 'te', 'hö', 'by', 'tå'],
+  3: ['snö', 'jul', 'ren', 'gås', 'mys', 'hej', 'ugn', 'lax', 'hus', 'röd'],
+  4: ['gran', 'ljus', 'kaka', 'säck', 'kola', 'skål', 'bock', 'sång', 'glad', 'varm', 'sylt', 'korv'],
+  5: ['tomte', 'nisse', 'paket', 'klapp', 'knäck', 'lucia', 'godis', 'skida', 'släde', 'pulka', 'glögg', 'stall', 'kanel', 'ängel', 'bulle', 'skägg'],
+}
+
+/** De 20 korta meningarna för vuxna (ägaren 2026-12-23). */
+export const ADULT_SENTENCES: string[] = [
+  'Tomten äter gröt',
+  'Renen har röd nos',
+  'Vi klär granen',
+  'Snön faller tyst',
+  'Nissen gömmer sig',
+  'Glöggen är varm',
+  'Katten äter glitter',
+  'Mormor bakar bullar',
+  'Alla sjunger högt',
+  'Vem tog skinkan?',
+  'Granen barrar redan',
+  'Julen är här',
+  'Tomten snarkar högt',
+  'Släden är full',
+  'Vi öppnar paket',
+  'Farfar somnade först',
+  'Knäcken fastnade',
+  'Nissen stal osten',
+  'Ljusen brinner',
+  'Tomten dansar'
+]
+
+/** Tar `count` meningar utan återläggning. Listan cyklas om först när den är slut. */
+export function drawSentences(count: number, draw: Draw = randomInt): string[] {
+  const out: string[] = []
+  while (out.length < count) out.push(...shuffle(ADULT_SENTENCES, draw))
+  return out.slice(0, count)
+}
+
+// Fyra av varje längd från två till fem bokstäver, kortast först. Väljs en gång per spel, så att alla barn får samma ord.
+function pickChildWords(draw: Draw): string[] {
+  const picked = [2, 3, 4, 5].flatMap(length => shuffle(CHILD_WORDS[length], draw).slice(0, 4))
+  return stepwise(picked, draw)
+}
+
+// Vuxnas följd: efter vart femte långa ord kommer nästa mening. Meningarnas index ligger efter orden.
+function adultOrder(wordCount: number, sentenceCount: number): number[] {
+  const order: number[] = []
+  let sentence = 0
+  for (let i = 0; i < wordCount; i++) {
+    order.push(i)
+    if ((i + 1) % 5 === 0 && sentence < sentenceCount) order.push(wordCount + sentence++)
+  }
+  return order
+}
+
 export type Solved = { word: number, at: number }
 /** `queue` är ord som återstår, i ordning, där första är det aktuella. `tiles` är blandningen för de ord spelaren har kommit till. */
-export type LettersPlayer = { queue: number[], tiles: Record<number, string[]>, solved: Solved[] }
+export type LettersPlayer = { child?: true, queue: number[], tiles: Record<number, string[]>, solved: Solved[] }
 export type Result = { player: string, solved: number, place: number, amount: number }
 export type Letters = {
-  deadline: number, words: string[], players: Record<string, LettersPlayer>
+  deadline: number, words: string[], sentences: string[], childWords: string[], players: Record<string, LettersPlayer>
   /** Tiden som återstår under paus. */
   frozen?: number
   finished?: boolean
@@ -96,20 +152,59 @@ function scramble(word: string, draw: Draw): string[] {
   return tiles
 }
 
+/** Ord i ett objekt: en mening är flera delar, ett långt ord är en. Skiljetecken räknas inte. */
+export function parts(text: string): string[] {
+  return text.toLowerCase().replace(/[^\p{L} ]/gu, '').split(' ')
+}
+
+const flat = (text: string) => parts(text).join('')
+const groupLengths = (text: string) => parts(text).map(part => part.length)
+
+// Vilket ord ett läge (tecken) tillhör. Ett drag får bara flytta inom samma ord.
+function groupOf(lengths: number[], index: number): number {
+  let start = 0
+  for (let group = 0; group < lengths.length; group++) {
+    if (index < start + lengths[group]) return group
+    start += lengths[group]
+  }
+  return -1
+}
+
+// Blandar varje ord i ett objekt för sig, så att orden står kvar på sina platser.
+function scrambleItem(text: string, draw: Draw): string[] {
+  return parts(text).flatMap(part => scramble(part, draw))
+}
+
+// Det som spelaren har i sin kö: barnord för barn, annars vuxenord och meningar (index från words.length).
+function itemOf(game: Letters, state: LettersPlayer, index: number): string {
+  if (state.child) return game.childWords[index]
+  return index < game.words.length ? game.words[index] : game.sentences[index - game.words.length]
+}
+
+/** Ordet, eller meningen, som spelaren har just nu. Bara för servern och testerna. */
+export function currentWord(game: Letters, player: string): string | undefined {
+  const state = game.players[player]
+  const current = state?.queue[0]
+  return current === undefined ? undefined : itemOf(game, state, current)
+}
+
 /** Stegvis ordning: kortast först. Inbördes ordning inom samma längd blandas. Inget fast antal ord. */
 function stepwise(words: string[], draw: Draw): string[] {
   return shuffle(words, draw).sort((a, b) => a.length - b.length)
 }
 
-export function startLetters(players: string[], now: number, draw: Draw = randomInt, words: string[] = ADULT_WORDS): Letters {
+export function startLetters(players: string[], now: number, draw: Draw = randomInt, words: string[] = ADULT_WORDS, child: string[] = [], sentences: string[] = []): Letters {
   const ordered = stepwise(words, draw)
+  const childWords = child.length ? pickChildWords(draw) : []
+  const adult = adultOrder(ordered.length, sentences.length)
+  const base = { deadline: now + LETTERS_TIME, words: ordered, sentences, childWords, finished: false }
   // Bokstäverna blandas först när spelaren kommer till ordet, så att det som sparas hålls litet.
-  const state = Object.fromEntries(players.map(player => [player, {
-    queue: ordered.map((_, i) => i),
-    tiles: { 0: scramble(ordered[0], draw) },
-    solved: [],
-  }]))
-  return { deadline: now + LETTERS_TIME, words: ordered, players: state, finished: false }
+  const state = Object.fromEntries(players.map(player => {
+    const isChild = child.includes(player)
+    const queue = isChild ? childWords.map((_, i) => i) : adult
+    return [player, deal({ ...base, players: {} }, { ...isChild && { child: true as const }, queue, tiles: {}, solved: [] }, draw)]
+  }))
+  return { ...base, players: state }
 }
 
 const isIndex = (n: number, length: number) => Number.isInteger(n) && n >= 0 && n < length
@@ -126,20 +221,22 @@ export function play(game: Letters, command: Command, now: number): Letters | un
   const tiles = state.tiles[current]
   const { from, to } = command
   if (!isIndex(from, tiles.length) || !isIndex(to, tiles.length) || from === to) return
+  const lengths = groupLengths(itemOf(game, state, current))
+  if (groupOf(lengths, from) !== groupOf(lengths, to)) return
   const moved = [...tiles]
   const [tile] = moved.splice(from, 1)
   moved.splice(to, 0, tile)
-  if (moved.join('') === game.words[current]) {
-    return withPlayer(game, command.player, deal(game, { queue: rest, tiles: state.tiles, solved: [...state.solved, { word: current, at: now }] }))
+  if (moved.join('') === flat(itemOf(game, state, current))) {
+    return withPlayer(game, command.player, deal(game, { ...state, queue: rest, solved: [...state.solved, { word: current, at: now }] }))
   }
   return withPlayer(game, command.player, { ...state, tiles: { ...state.tiles, [current]: moved } })
 }
 
 // Ger bokstäver till det aktuella ordet, om spelaren inte redan har dem.
-function deal(game: Letters, state: LettersPlayer): LettersPlayer {
+function deal(game: Letters, state: LettersPlayer, draw: Draw = randomInt): LettersPlayer {
   const [current] = state.queue
   if (current === undefined || state.tiles[current]) return state
-  return { ...state, tiles: { ...state.tiles, [current]: scramble(game.words[current], randomInt) } }
+  return { ...state, tiles: { ...state.tiles, [current]: scrambleItem(itemOf(game, state, current), draw) } }
 }
 
 function withPlayer(game: Letters, player: string, state: LettersPlayer): Letters {
@@ -171,7 +268,8 @@ export function view(game: Letters, player: string | undefined, now: number) {
     remaining,
     counts,
     tiles: current === undefined ? [] : state.tiles[current],
-    solved: state.solved.map(solved => game.words[solved.word]),
+    groups: current === undefined ? [] : groupLengths(itemOf(game, state, current)),
+    solved: state.solved.map(solved => itemOf(game, state, solved.word)),
   }
 }
 
@@ -180,7 +278,8 @@ export const lettersActive = (game: Game) => !!game.letters && !game.letters.fin
 export function startLettersGame(game: Game, context: RoundContext): Game | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
-  return { ...game, ready: undefined, overrides: undefined, wait: undefined, minigame: undefined, letters: startLetters(participants, context.now) }
+  const sentences = drawSentences(Math.floor(ADULT_WORDS.length / 5), randomInt)
+  return { ...game, ready: undefined, overrides: undefined, wait: undefined, minigame: undefined, letters: startLetters(participants, context.now, randomInt, ADULT_WORDS, context.child ?? [], sentences) }
 }
 
 // Placeringar och tomtepengar. Den som inte löste något har inte klarat uppdraget och får inget.
@@ -234,13 +333,13 @@ export const skipLetters = (game: Game): Game => finish(game, game.letters!)
 /** Vyn i spelet. Spelare anges med platsnummer, och orden lämnar bara servern till den som har löst dem. */
 export function lettersView(game: Game, letters: Letters, player: string | undefined, now: number): NonNullable<GameView['letters']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], solved: string[] } : undefined
+  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], groups: number[], solved: string[] } : undefined
   return {
     remaining: letters.finished ? 0 : letters.frozen ?? Math.max(0, letters.deadline - now),
     finished: !!letters.finished,
     scores: letters.results
       ? letters.results.filter(r => !game.left.includes(r.player)).map(({ player, solved, place, amount }) => ({ seat: seat(player), solved, place, amount }))
       : Object.entries(letters.players).map(([p, state]) => ({ seat: seat(p), solved: state.solved.length })).sort((a, b) => a.seat - b.seat),
-    ...own && { me: { tiles: own.tiles, solved: own.solved } }
+    ...own && { me: { tiles: own.tiles, groups: own.groups, solved: own.solved } }
   }
 }

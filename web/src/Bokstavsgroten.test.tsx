@@ -6,7 +6,7 @@ import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 type Letters = NonNullable<GameView['letters']>
 const names = ['Kanel', 'Snöa', 'Gran']
 const running: Letters = { remaining: 125000, finished: false, scores: [{ seat: 1, solved: 2 }, { seat: 2, solved: 0 }] }
-const mine = (tiles: string[], solved: string[] = [], finished = false): Letters => ({ ...running, finished, me: { tiles, solved } })
+const mine = (tiles: string[], solved: string[] = [], finished = false, groups = [tiles.length]): Letters => ({ ...running, finished, me: { tiles, groups, solved } })
 const mobile = (letters: Letters) => renderToStaticMarkup(<BokstavsgrotenMobil letters={letters} move={() => {}} skip={() => {}} />)
 const tv = (letters: Letters) => renderToStaticMarkup(<BokstavsgrotenTv letters={letters} names={names} />)
 
@@ -40,4 +40,11 @@ it('mobilen har inga bokstäver när spelet är slut eller när man inte är med
   expect(mobile(mine([], ['jul'], true))).not.toContain('data-tile')
   expect(mobile(running)).toContain('Titta på TV:n')
   expect(mobile(running)).not.toContain('<button')
+})
+
+it('mobilen samlar bokstäverna i ord, så att varje ord står för sig och inget ord bryts mitt i', () => {
+  const html = mobile(mine(['o', 'm', 't', 'e', 'n', 't', 'a', 'e', 'r', 'g'], [], false, [6, 4]))
+  expect(html.match(/class="bokstav-ord"/g)).toHaveLength(2)
+  expect(html.match(/data-tile/g)).toHaveLength(10)
+  expect(html.replace(/<[^>]*>/g, '')).toBe('omtentaerg')
 })

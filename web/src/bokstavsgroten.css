@@ -7,10 +7,12 @@
 .bokstav-lista.tät { gap: .2rem 1rem; font-size: 1rem }
 
 .bokstav-ratt { min-height: 1.5em; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; text-align: center }
-.bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 100% }
+.bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; max-width: 100% }
+/* Ett ord står samlat, och två ord bryts mellan sig. Bokstäverna krymper på smala skärmar, så att en mening på 320 px inte kapas. */
+.bokstav-ord { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; max-width: 100% }
 main:not(.tv) .bokstavsgroten .bokstav {
-  width: 3rem; height: 3.5rem; min-width: 0; margin: 0; padding: 0; border: 2px solid #142c50; border-radius: .6rem;
-  background: #fff7db; color: #142c50; font-size: 1.8rem; font-weight: 700; text-transform: uppercase;
+  width: clamp(2rem, 8.5vw, 3rem); height: clamp(2.3rem, 9.5vw, 3.5rem); min-width: 0; margin: 0; padding: 0; border: 2px solid #142c50; border-radius: .6rem;
+  background: #fff7db; color: #142c50; font-size: clamp(1.4rem, 5vw, 1.8rem); font-weight: 700; text-transform: uppercase;
   touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab
 }
 /* Vald bokstav lyfts och får en streckad ram, så att färgen inte är ensam signal. */
