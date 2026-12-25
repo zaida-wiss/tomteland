@@ -106,9 +106,11 @@ it('den som inte var ansluten vid start tittar på, och berättaren är tyst', (
 
 it('berättaren väntar med larmet tills de tre minuterna efteråt är slut, så att texten inte täcker listan', () => {
   let game = running()
-  for (const player of players) game = stop(game, player, 100000)
+  game = stop(game, 'a', 100000)
+  game = stop(game, 'b', 110000)
+  game = stop(game, 'c', 130000)
   expect(narration(game, 100000)).toBeUndefined()
-  expect(narration(run(game, { type: 'timeout' }, 280000), 280000)).toBe('berattare-larm')
+  expect(narration(run(game, { type: 'timeout' }, 310000), 310000)).toBe('berattare-larm')
 })
 
 // Utfallet (#515): tiderna i stoppordning, sedan vinnaren efter fem sekunder, sedan sorteringen efter ytterligare fem.
@@ -179,4 +181,49 @@ it('avrundningen vid delad andraplats går till vinnaren', () => {
   game = run(game, { type: 'stop', player: 'b' }, START + 120000)
   game = run(game, { type: 'stop', player: 'c' }, START + 130000)
   expect(game.coins).toEqual({ a: 37, b: 76, c: 37 })
+})
+
+// Omspelet (#633): tre eller fler delade ettor spelar om, bara de, en chans var. Pottens del för dem är det de skulle ha delat.
+const COUNTDOWN_MS = 10000
+const tie = () => {
+  let game = run(begin(), { type: 'timeout' }, START)
+  game = run(game, { type: 'stop', player: 'a' }, START + 110000)
+  game = run(game, { type: 'stop', player: 'c' }, START + 110000)
+  return run(game, { type: 'stop', player: 'b' }, START + 130000)
+}
+const REPLAY = START + 130000 + COUNTDOWN_MS
+
+it('tre delade ettor spelar om med nedräkning, och bara de tre är med', () => {
+  const game = tie()
+  expect(view(game, undefined, START + 130000).timing).toEqual({ stage: 'countdown', countdown: COUNTDOWN_MS, stopped: [], replay: true })
+  expect(view(game, 'b', START + 130000).timing?.me).toEqual({ stopped: false })
+  expect(play(game, { type: 'stop', player: 'a' }, at(REPLAY - 1))).toBeUndefined()
+})
+
+it('omspelet ger pottens del efter placering, närmast två minuter först', () => {
+  let game = run(tie(), { type: 'timeout' }, REPLAY)
+  game = run(game, { type: 'stop', player: 'a' }, REPLAY + 100000)
+  game = run(game, { type: 'stop', player: 'c' }, REPLAY + 120000)
+  game = run(game, { type: 'stop', player: 'b' }, REPLAY + 125000)
+  expect(reveal(game, REPLAY + 125000 + 2 * SHOW)?.results).toEqual([
+    { seat: 1, time: 100000, place: 3, amount: 30 },
+    { seat: 3, time: 120000, place: 1, amount: 75, winner: true },
+    { seat: 2, time: 125000, place: 2, amount: 45 }
+  ])
+  expect(game.coins).toEqual({ a: 30, b: 45, c: 75 })
+  expect(play(game, { type: 'stop', player: 'a' }, at(REPLAY + 200000))).toBeUndefined()
+})
+
+it('lika placering i omspelet delar lika, och det blir inget tredje omspel', () => {
+  let game = run(tie(), { type: 'timeout' }, REPLAY)
+  game = run(game, { type: 'stop', player: 'b' }, REPLAY + 100000)
+  game = run(game, { type: 'stop', player: 'a' }, REPLAY + 120000)
+  game = run(game, { type: 'stop', player: 'c' }, REPLAY + 120000)
+  expect(view(game, undefined, REPLAY + 120000).timing?.stage).toBe('done')
+  expect(game.coins).toEqual({ a: 60, b: 30, c: 60 })
+  expect(reveal(game, REPLAY + 120000 + 2 * SHOW)?.results).toEqual([
+    { seat: 2, time: 100000, place: 3, amount: 30 },
+    { seat: 1, time: 120000, place: 1, amount: 60, winner: true },
+    { seat: 3, time: 120000, place: 1, amount: 60, winner: true }
+  ])
 })

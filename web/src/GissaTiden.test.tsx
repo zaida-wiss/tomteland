@@ -38,7 +38,7 @@ it('knappen går inte att trycka på under nedräkningen, och mobilen visar inga
 
 it('den som stoppades automatiskt får ett snällt besked, ingen annan', () => {
   const late = mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true, late: true } })
-  expect(late).toContain('gränsen är passerad med råge')
+  expect(late).toContain('Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.')
   expect(late).not.toContain('<button')
   expect(mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true } })).not.toContain('gränsen')
 })
@@ -74,4 +74,10 @@ it('i sista steget visas platserna i ordning efter plats, även när stoppordnin
   const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 2, results: [
     { seat: 3, time: 89000, place: 2, amount: 40 }, { seat: 1, time: 129000, place: 1, amount: 60, winner: true }] } })
   expect(html).toMatch(/Kanel.*Gran/)
+})
+
+it('i omspelet säger TV:n vad det är, och vilka som spelar', () => {
+  const html = tv({ stage: 'countdown', countdown: 10000, stopped: [], replay: true })
+  expect(html).toContain('Omspel: de delade ettorna spelar igen. En chans var.')
+  expect(tv({ stage: 'countdown', countdown: 10000, stopped: [] })).not.toContain('Omspel')
 })
