@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gissa tiden: vinnaren visas stort på TV:n, med avståndet från 2 minuter (ägaren, ärende #633)
+Vinnaren, eller vinnarna vid delad plats, visas alltid stort i bild på TV:n. Bredvid visas hur långt från exakt 2 minuter de låg, i sekunder, till exempel ”0,8 sekunder från 2 minuter”. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
 ## 2026-12-25 – Gissa tiden: mellansteget visas, vinnare och lika placering markeras (ägaren, ärende #633, ersätter ”mellansteget hoppas över”)
 Mellansteget med tider, vinnare och platser visas alltid, även när ett omspel följer. Vinnaren markeras med guld och en symbol (kronan ♛), så att markeringen inte är färg ensam. Spelare som delar plats markeras på samma sätt, med samma symbol för alla delade. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
