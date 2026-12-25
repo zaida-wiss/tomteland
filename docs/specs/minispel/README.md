@@ -62,6 +62,6 @@ Efter varje runda och efter varje minispel visar TV och mobil resultatet och po�
 Vyn säger också vem som har använt vilken fördel och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
-Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är tio minuter (600 sekunder), utöver förberedelse och nedräkning; ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
+Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
 Efter varje avslutat minispel visas på TV:n och mobilen vilka deltagare som får belöning och hur många tomtepengar var och en får. Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
 Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.

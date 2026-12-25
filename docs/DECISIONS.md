@@ -3,6 +3,41 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gissa tiden: vinnarplatsen får inte delas, de som delar första plats gör upp tills en vinnare finns (ägaren, ärende #633, ersätter ”tre eller fler delar första plats spelar om en gång”)
+Bara vinnarplatsen får inte vara delad. Delar två eller fler första plats spelar de om, bara de, och upprepar tills en vinnare finns. Lägre delade placeringar står kvar som delad plats. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Två lägen efter portalen: ett långt spel, eller bara minispel (ägaren, ärende #816)
+Efter portalen väljer den som styr TV:n ett av två lägen, och valet låses för kvällen. A: ett långt spel där minispelen blandas i ett mysterium. B: bara minispel som korta rundor utan mysterium. I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet. Står i [Spelordning](specs/SPELORDNING_SPEC.md#två-lägen-efter-portalen-beslut-2026-12-25-816).
+
+## 2026-12-25 – Gissa tiden: mellansteget varar tio sekunder och fortsätter först när de berörda har tryckt Redo (ägaren, ärende #633, ersätter ”omspelet startar direkt”)
+Mellansteget visar tider, vinnare och platser i tio sekunder. Därefter fortsätter spelet först när de berörda deltagarna har tryckt på knappen Redo. Omspelet startar alltså inte av sig självt. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: vinnaren visas stort på TV:n, med avståndet från 2 minuter (ägaren, ärende #633)
+Vinnaren, eller vinnarna vid delad plats, visas alltid stort i bild på TV:n. Bredvid visas hur långt från exakt 2 minuter de låg, i sekunder, till exempel ”0,8 sekunder från 2 minuter”. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: mellansteget visas, vinnare och lika placering markeras (ägaren, ärende #633, ersätter ”mellansteget hoppas över”)
+Mellansteget med tider, vinnare och platser visas alltid, även när ett omspel följer. Vinnaren markeras med guld och en symbol (kronan ♛), så att markeringen inte är färg ensam. Spelare som delar plats markeras på samma sätt, med samma symbol för alla delade. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: texten på TV:n under omspelet godkänd (ägaren, ärende #633)
+TV:n visar under omspelet: ”Omspel: de delade ettorna spelar igen. En chans var.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Ett ärende per PR, små närliggande ärenden får samlas (ägaren, ersätter att ”flera PR:er samtidigt” var den enda regeln)
+Huvudregeln är ett ärende per PR med eget test. Små, närliggande ärenden i samma område får samlas i en PR om de rör samma filer. Flera PR:er får vara öppna samtidigt. Bara de som beror på varandra köas med ”Blockeras av #N”. Fastnar en PR fortsätter sessionen med nästa. Står i [agentsarbetssättet](../AGENTS.md#leverera).
+
+## 2026-12-25 – Gissa tiden: utslagsomgången har en chans, och den närmast målet vinner (ägaren, ärende #633, ersätter ”högst 60 sekunder”)
+Replayen är en enda chans för var och en. Målet är exakt 2 minuter. Vinnaren är den som är i tid, alltså stoppar före sex minuter, och som är närmast 2 minuter. Det spelar ingen roll om man stoppar före eller efter 1 minut. Potten delas ut efter placering, och placeringen avgörs av hur nära 2 minuter man stoppade (ägaren 2026-12-25). Andelarna följer tabellen för Gissa tiden, och lika placering delar lika (ägaren bekräftade 2026-12-25). Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: text efter sex minuter (ägaren, ersätter ”Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.”)
+Den som inte har stoppat efter sex minuter ser: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md). Kodändringen är gjord (#633).
+
+## 2026-12-25 – Bokstavsgröten: sex minuter i stället för tre (ägaren)
+Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter från 2026-12-24. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-25 – Bokstavsgröten: gul ram på platshållaren efter en minut utan rätt bokstav (ägaren, ärende #793)
+Varje gång det har gått 1 minut där spelaren inte har fått en enda bokstav på rätt plats, blir ramen på platshållaren gul när en rätt bokstav läggs på den. En bokstav på rätt plats nollställer tiden (ägaren bekräftade 2026-12-25). Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav (ägaren 2026-12-25). Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet. Den gula ramen slutar när spelaren har gissat rätt en gång (ägaren bekräftade 2026-12-25). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md) när specen uppdateras.
+## 2026-12-24 – Sorteringskampen: sex minuter per omgång (ägaren)
+Ändrar tidsgränsen i [beslut 2026-12-20](DECISIONS_2026_07.md): maximal speltid för Sorteringskampen är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning. Ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar. Står i [sorteringskampen](specs/minispel/sorteringskampen.md).
+
 ## 2026-12-24 – Lobbyskylten efter ägarens förlaga (ägaren, ärende #441)
 ”Såhär ska qr skylten se ut. Byt ut till detta.” ”Välkommen till Tomteland” står på en träbräda på skylten. Därunder, i den mörka rutan med guldkant: QR-koden, ordet ”Spelnummer”, numret stort, adressen och ”Gå med”. Ersätter halveringen av lobbyskylten. Hörnskylten under spelet är kvar halverad. Brädan är ett undantag från att all text står på frostat glas. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -872,7 +907,7 @@ Den text man ska fokusera på först är gul, till exempel ”Placera din nisse�
 QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
 ## 2026-12-24 – Ägaren kontrollerar Render och Atlas med checklista (godkänt av ägaren, ärende #615)
-Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](docs/DRIFT.md).
+Kryssrutorna i #3, #4 och #5 kontrolleras av ägaren med checklistan i kommentaren på #615. Checklistan är ikryssad. #238 och #239 saknar kryssrutor. Står i [drift](DRIFT.md).
 
 ## 2026-12-24 – Julcharader: två charader per lag från 6 spelare (godkänt av ägaren, ärende #771)
 Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharader.md). Från 6 spelare spelas charaden i två lag, och från 9 spelare i tre lag. Varje lag får bara två charader totalt, och bara en person per omgång visar. Tio omgångar i stora spel blir för långt. Ersätter för charader delen av beslutet 2026-12-23 (#240) om tre lag från 6. Ärendet #771 bygger detta.
@@ -898,13 +933,19 @@ Det fysiska spelet kräver material och byggs inte i MVP. Tills materialet finns
 Layouten från Lovable-repot, till exempel auktionen, är med i MVP. Filer och bilder läggs inte in i repot, enligt AGENTS.md. Bara nisseracet är flexmål (#459).
 
 ## 2026-12-24 – Mobiler vibrerar samtidigt när alla får information (godkänt av ägaren, ärende #163)
-När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](specs/GAME_SPEC.md).
+När alla spelare får information samtidigt vibrerar alla mobiler samtidigt, med samma korta mönster. Innehållet kan vara olika för varje spelare. När bara någon får hemlig information vibrerar ingen mobil. Se [mobilens signaler](../GAME_SPEC.md).
 
 ## 2026-12-24 – Spelbrädan visas bara på TV:n (godkänt av ägaren)
 Spelbrädan visas alltid på TV:n och aldrig på mobilen. Alla andra val om skärmen följer rekommendationerna. Rita-gissa: på mobilen döljs spelarlistan och den övre raden medan ritaren ritar, så att verktygen får plats på 320×568 (ärende #732 och #506).
 
 ## 2026-12-24 – Ångra i Rita-gissa har ingen punktgräns (godkänt av ägaren, ärende #507)
 De borttagna punkterna räknas inte mot turens gräns på 10 000 punkter. Turen begränsas av tidsgränsen, och det räcker. Ärendet #507 bygger detta.
+
+## 2026-12-24 – Lobbyskyltens text ”Välkommen till Tomteland” ligger i bakgrundsbilden (godkänt av ägaren, ärende #441)
+Texten ”Välkommen till Tomteland” tas bort ur skylten. Den ska stå i bakgrundsbilden i stället. Resten av skylten (QR-koden, spelnumret, adressen och ”Gå med”) är oförändrat.
+
+## 2026-12-24 – Lobbyn: bara skylten från ägarens bild (godkänt av ägaren, ärende #441)
+Från ägarens bild används bara skylten med välkomsttexten, och den är lika dekorativ som i bilden. Resten av lobbyns bakgrund är oförändrad. QR-skylten (QR-koden, spelnumret, adressen och ”Gå med”) ligger ovanpå skylten, på samma sätt som innan. QR-koden och spelnumret är levande och får aldrig vara inbakade i bilden.
 
 ## Historik
 

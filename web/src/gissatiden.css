@@ -31,3 +31,11 @@ main:not(.tv):has(.gissatiden) {
 /* Sorteringskampen (#518): listan står i platsordning, inte efter tid, så den numreras inte. Stoppsymbolen är reserven för en död mobil. */
 .sorteringskampen .gissatiden-ordning li::before { content: none }
 .sorteringskampen .symbol-button { margin-left: .6rem; vertical-align: middle }
+/* Sorteringskampen (#521): startordningen före start ryms under instruktionerna, även på TV:n. */
+.sorteringskampen-startordning { gap: .2rem .5rem }
+.sorteringskampen-startordning { display: flex; flex-direction: column; align-items: stretch; gap: .1rem }
+.sorteringskampen-startordning li { display: flex; align-items: center; gap: .3rem; padding: 0 .3rem; font-size: 1.1rem }
+.sorteringskampen-startordning .symbol-button { width: 2rem; height: 2rem; padding: 0; min-width: 0 }
+.sorteringskampen-startordning li::before { content: none }
+.sorteringskampen-forberedelse { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: start }
+.tv .sorteringskampen-liten { font-size: 1.3rem }

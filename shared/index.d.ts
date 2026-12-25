@@ -113,19 +113,24 @@ export interface GameView {
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
-    stage: 'countdown' | 'running' | 'done'
+    /** `ready`: omspelet väntar på Redo från de delade ettorna (#633). */
+    stage: 'countdown' | 'running' | 'done' | 'ready'
     /** Bara under nedräkningen: tid kvar till start i millisekunder. */
     countdown?: number
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
-    me?: { stopped: boolean, late?: boolean }
+    me?: { stopped: boolean, late?: boolean, redo?: true }
+    /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
+    redo?: { missing: number[], open: boolean }
+    /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
+    replay?: true
     /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
     reveal?: {
       step: 0 | 1 | 2
       /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
       next?: number
-      results: { seat: number, time: number, late?: true, winner?: true, place: number, amount: number }[]
+      results: { seat: number, time: number, late?: true, winner?: true, shared?: true, place: number, amount: number }[]
     }
   }
   /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */
@@ -137,10 +142,19 @@ export interface GameView {
     remaining?: number
     /** Bara TV:n: tid sedan start i millisekunder, medan klockan går. */
     clock?: number
-    /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
-    times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]
+    /** Bara TV:n. `stopped` har sin tid i `ms`, snabbast först. `missed` räknas som ”Inte klar” och står sist. Efter omgången: tomtepengar i `amount`. */
+    times?: { seat: number, round?: number, stopped?: true, ms?: number, missed?: true, amount?: number }[]
+    /** Hur många som tävlar samtidigt (#521). Synligt på alla skärmar. */
+    size?: number
+    /** Omgång och antal omgångar. Saknas när alla tävlar samtidigt. */
+    round?: number
+    rounds?: number
+    /** Förberedelse och nedräkning: materiallistan för dem som tävlar nu (två skålar per person). */
+    materials?: { bowls: number }
+    /** Bara TV:n före start: startordningen som platsnummer. Den som tävlar nu står först. */
+    order?: number[]
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
-    me?: { stopped: boolean, ms?: number, missed?: true }
+    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
@@ -153,16 +167,27 @@ export interface GameView {
   }
   /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
   bet?: {
-    stage: 'ready' | 'running' | 'result' | 'done'
+    /** `betting`: satsningen på Ja eller Nej är öppen (#535), innan klockan startar. */
+    stage: 'betting' | 'ready' | 'running' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
     challenge?: { text: string, seconds: number | null, hold: boolean }
-    /** Millisekunder kvar. Saknas för sånger. */
+    /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean
     reward?: number
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
+    /** Under satsningen: platserna som har satsat eller avstått. Inte vad de valde. */
+    acted?: number[]
+    /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */
+    wagers?: { seat: number, pick: 'yes' | 'no', amount: number, won: boolean }[]
+    /** Bara för deltagaren själv: saldo, den egna satsningen och om den vanns. */
+    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean }
+    /** Från sju spelare (#537): vilket lag som gör utmaningen på TV:n, och vilket lag man själv är med i. Platser räknas från 1. */
+    team?: number
+    /** Från sju spelare (#537), bara på TV:n: lagen med sina platser. */
+    teams?: number[][]
   }
   /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
   letters?: {
@@ -171,8 +196,8 @@ export interface GameView {
     finished: boolean
     /** Efter slutet i placeringsordning, med plats och tomtepengar. */
     scores: { seat: number, solved: number, place?: number, amount?: number }[]
-    /** Bara för deltagaren själv: det aktuella ordets blandade bokstäver och de egna lösta orden. */
-    me?: { tiles: string[], solved: string[] }
+    /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord, och de egna lösta orden. */
+    me?: { tiles: string[], groups: number[], solved: string[] }
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
@@ -343,6 +368,10 @@ export interface ClientEvents {
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */
   missed: () => void
+  /** Gissa tiden (#633): de delade ettorna trycker Redo när mellansteget är slut, och omspelet startar när alla har gjort det. */
+  redo: () => void
+  /** Säker på det? (#535): satsa på Ja eller Nej med 5, 10 eller 20 tomtepengar, eller avstå (`abstain`). */
+  wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
@@ -356,7 +385,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | HostStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

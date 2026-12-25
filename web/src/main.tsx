@@ -212,10 +212,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           <Minispelvy tv={tv} hidden={poang}>
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
-            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
             ? <SorteringskampenTv sorting={game.sorting} names={game.names}
-                stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }} />
+                stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
+                arrange={{ size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }} />
             : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={game.names}
@@ -227,7 +228,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
-                missed={() => { if (socket.connected) socket.emit('missed') }} />)}
+                missed={() => { if (socket.connected) socket.emit('missed') }}
+                wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }} />)}
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
             : <BokstavsgrotenMobil letters={game.letters}

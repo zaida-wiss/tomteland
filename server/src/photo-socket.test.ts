@@ -197,3 +197,32 @@ it('tar bort ett avslutat spels bilder vid midnatt om ingen trycker Avsluta', as
   await flush(phones[0])
   expect(seen.get(tv)).toEqual({})
 })
+
+it('visar bilderna också efter att spelet startat', async () => {
+  const { tv, phones } = await lobby()
+  phones[0].emit('photo', photo)
+  phones[1].emit('photo', other)
+  await has(tv, { 1: photo, 2: other })
+  const started = new Promise<void>(resolve => tv.on('game', (game: { phase?: string }) => {
+    if (game.phase && game.phase !== 'lobby') resolve()
+  }))
+  tv.emit('start', 'family')
+  await started
+  for (const socket of [tv, ...phones]) await has(socket, { 1: photo, 2: other })
+})
+
+it('klarar av en bild från den som inte valt nivå när spelet startar', async () => {
+  const { tv, phones, id } = await lobby()
+  const idle = connect(randomUUID())
+  await once(idle.emit('join', id), 'roster')
+  idle.emit('photo', other)
+  phones[0].emit('photo', photo)
+  phones[1].emit('photo', other)
+  await has(tv, { 1: photo, 2: other })
+  const started = new Promise<void>(resolve => tv.on('game', (game: { phase?: string }) => {
+    if (game.phase && game.phase !== 'lobby') resolve()
+  }))
+  tv.emit('start', 'family')
+  await started
+  for (const socket of [tv, ...phones]) await has(socket, { 1: photo, 2: other })
+})

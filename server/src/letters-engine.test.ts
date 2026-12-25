@@ -113,4 +113,12 @@ describe('Bokstavsgröten i spelet', () => {
     expect(Object.keys(started().letters!.players.a.tiles)).toHaveLength(1)
     expect(Object.keys(solve(started(), 'a').letters!.players.a.tiles)).toHaveLength(2)
   })
+
+  it('i spelet får ett barn barnord (två bokstäver först) och en vuxen vuxenord, och mobilen ser ordgränserna för det aktuella ordet', () => {
+    const game = devJump(newGame(), players, 'letters', now, ['a'])!
+    expect(view(game, 'a', now).letters!.me!.tiles).toHaveLength(2)
+    const adult = view(game, 'b', now).letters!.me!
+    expect(adult.tiles.length).toBeGreaterThan(7)
+    expect(adult.groups).toEqual([adult.tiles.length])
+  })
 })

@@ -55,7 +55,7 @@ function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
           <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>
-          {step >= 1 && row.winner && <span className="gissatiden-vinnare"><span aria-hidden="true">★ </span>Vinnare</span>}
+          {step >= 1 && (row.winner || row.shared) && <span className="gissatiden-vinnare"><span aria-hidden="true">♛ </span>{row.shared ? 'Delad plats ' + row.place : 'Vinnare'}</span>}
           <span className="gissatiden-tid">{row.late ? clock(row.time) + ' (för sent)' : clock(row.time)}</span>
           {step === 2 && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
         </li>
@@ -69,8 +69,9 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
   return (
     <div className="gissatiden">
       <h2>Gissa tiden</h2>
-      {timing.stage === 'countdown' ? (
+      {timing.stage === 'ready' ? <p className="gissatiden-text">Väntar på Redo från de delade ettorna.</p> : timing.stage === 'countdown' ? (
         <>
+          {timing.replay && <p className="gissatiden-text">Omspel: de delade ettorna spelar igen. En chans var.</p>}
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
           <Countdown remaining={timing.countdown ?? 0} />
           <p>Tryck på Stopp när du tror att två minuter har gått.</p>
@@ -86,13 +87,14 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
 }
 
 // Mobilen: en enda stor knapp. Inget här får avslöja hur lång tid som har gått.
-export function GissaTidenMobil({ timing, stop }: { timing: Timing, stop: () => void }) {
+export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: () => void, redo: () => void }) {
   const { me, stage } = timing
   return (
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
-        : me.late ? <p role="status">Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.</p>
+        : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
         : me.stopped ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p>
+        : stage === 'ready' ? (me.redo ? <button className="nasta" onClick={redo}>Redo</button> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
     </div>

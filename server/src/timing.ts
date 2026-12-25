@@ -3,7 +3,7 @@ import type { Game, RoundContext } from './engine.js'
 
 // Gissa tiden (#513): alla startar tillsammans och trycker på Stopp när de tror att två minuter har gått.
 // Reglerna står i docs/specs/minispel/tvaminuterskanslan.md. Tiderna lämnar aldrig servern här.
-export type Result = { player: string, time: number, place: number, amount: number, late?: true }
+export type Result = { player: string, time: number, place: number, amount: number, late?: true, shared?: true }
 export type Timing = {
   participants: string[]
   /** När klockan börjar gå, efter nedräkningen. */
@@ -16,6 +16,10 @@ export type Timing = {
   ends?: number
   /** Utfallet i stoppordning, med platser och tomtepengar. Betalas ut en gång när spelet blir klart. */
   results?: Result[]
+  /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från tidigare omgångar, `pot` är det de delade. */
+  replay?: { previous: Result[], pot: number }
+  /** Medan omspelet väntar på Redo (#633): de delade ettorna som har tryckt. Klockan startar först när alla berörda har tryckt. */
+  redo?: string[]
 }
 
 const COUNTDOWN = 10000
@@ -23,6 +27,8 @@ const LIMIT = 6 * 60000
 const TARGET = 120000
 const SHOW = 5000
 const POT = 50
+// Mellansteget (tider, vinnare, platser) visas i två steg innan omspelets nedräkning börjar (beslut 2026-12-25, #633).
+const INTERMISSION = 2 * SHOW
 
 export const timingActive = (game: Game) => !!game.timing && !game.timing.finished
 
@@ -35,12 +41,28 @@ export function startTiming(game: Game, context: RoundContext): Game | undefined
 
 /** När servern själv ska agera: då klockan startar och vid tidsgränsen. */
 export function timingCloses(timing: Timing): number {
-  return timing.finished ? Infinity : timing.running ? timing.start + LIMIT : timing.start
+  return timing.finished || timing.redo ? Infinity : timing.running ? timing.start + LIMIT : timing.start
+}
+
+// Omspelet startar när alla berörda har tryckt Redo, med en nedräkning från då.
+function startReplay(timing: Timing, now: number): Timing {
+  return { ...timing, redo: undefined, start: now + COUNTDOWN }
+}
+
+const everyoneRedo = (timing: Timing) => !!timing.redo && timing.participants.every(p => timing.redo!.includes(p))
+
+// Redo (#633) går att trycka först när mellansteget är slut (beslut 2026-12-25).
+export function redoTiming(game: Game, player: string, context: RoundContext): Game | undefined {
+  const { timing } = game
+  if (!timing?.redo || timing.finished || context.now < timing.ends! + INTERMISSION || !timing.participants.includes(player)
+    || timing.redo.includes(player)) return
+  const next = { ...timing, redo: [...timing.redo, player] }
+  return { ...game, timing: everyoneRedo(next) ? startReplay(next, context.now) : next }
 }
 
 export function stopTiming(game: Game, player: string, context: RoundContext): Game | undefined {
   const { timing } = game
-  if (!timing || timing.finished || context.now < timing.start || !timing.participants.includes(player)
+  if (!timing || timing.finished || timing.redo || context.now < timing.start || !timing.participants.includes(player)
     || timing.stops.some(stop => stop.player === player)) return
   if (context.now >= timing.start + LIMIT) return expire(game, timing)
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, { player, at: context.now }] } }
@@ -80,17 +102,17 @@ function prizes(pot: number, count: number): number[] {
 const distance = (timing: Timing, stop: { at: number }) => Math.abs(stop.at - timing.start - TARGET)
 
 // Närmast två minuter först. Lika avstånd delar plats och andelarna lika. Den som stoppades sent får 0 och hamnar sist.
-function results(timing: Timing): Result[] {
+function results(timing: Timing, pot: number): Result[] {
   const inTime = timing.stops.filter(stop => !stop.late)
   const ordered = [...inTime].sort((a, b) => distance(timing, a) - distance(timing, b))
-  const prize = prizes(POT * timing.participants.length, inTime.length)
-  const placed = new Map<string, { place: number, amount: number }>()
+  const prize = prizes(pot, inTime.length)
+  const placed = new Map<string, { place: number, amount: number, shared?: true }>()
   for (let from = 0; from < ordered.length;) {
     let to = from
     while (to < ordered.length && distance(timing, ordered[to]) === distance(timing, ordered[from])) to++
     const sum = prize.slice(from, to).reduce((total, value) => total + value, 0)
     const each = Math.floor(sum / (to - from))
-    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each })
+    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each, ...to - from > 1 && { shared: true as const } })
     from = to
   }
   const winner = ordered[0] && placed.get(ordered[0].player)!
@@ -102,9 +124,17 @@ function results(timing: Timing): Result[] {
   })
 }
 
-/** Gör spelet klart: beräknar utfallet en gång. Frånkopplade har redan lämnat listan. */
+/** Gör spelet klart: beräknar utfallet en gång. Delar två eller fler första plats, startar omspelet för dem (en chans var, upprepas tills en vinnare finns). Frånkopplade har redan lämnat listan. */
 export function finishTiming(timing: Timing, now: number): Timing {
-  return { ...timing, finished: true, ends: now, results: results(timing) }
+  const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
+  const tied = outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
+  if (tied.length >= 2) {
+    // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
+    const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
+    const previous = [...timing.replay?.previous ?? [], ...outcome.filter(row => !tied.includes(row.player))]
+    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [] }
+  }
+  return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
 
 /** Tar bort den som har lämnat och avslutar när ingen är kvar att vänta på. Frånkopplade väntas in. */
@@ -116,8 +146,11 @@ export function syncTiming(game: Game, now: number | undefined): Game {
   const fallback = timing.stops.at(-1)?.at ?? timing.start
   const participants = timing.participants.filter(p => !game.left.includes(p))
   const stops = timing.stops.filter(stop => participants.includes(stop.player))
-  const next = { ...timing, participants, stops }
-  return { ...game, timing: stops.length === participants.length ? finishTiming({ ...next, finished: true }, now ?? fallback) : next }
+  const redo = timing.redo?.filter(p => participants.includes(p))
+  const next = { ...timing, participants, stops, ...redo && { redo } }
+  if (stops.length === participants.length) return { ...game, timing: finishTiming(next, now ?? fallback) }
+  // Den som lämnar räknas inte med: när de andra har tryckt Redo startar omspelet.
+  return { ...game, timing: everyoneRedo(next) ? startReplay(next, now ?? timing.ends!) : next }
 }
 
 /** Betalar ut tomtepengarna när spelet blir klart, en gång. */
@@ -138,6 +171,7 @@ function reveal(game: Game, timing: Timing, now: number): NonNullable<NonNullabl
     place: result.place,
     amount: result.amount,
     ...result.late && { late: true as const },
+    ...result.shared && { shared: true as const },
     ...result.place === 1 && !result.late && { winner: true as const }
   }))
   return { step, ...step < 2 && { next: (step + 1) * SHOW - elapsed }, results }
@@ -145,12 +179,16 @@ function reveal(game: Game, timing: Timing, now: number): NonNullable<NonNullabl
 
 export function timingView(game: Game, timing: Timing, player: string | undefined, now: number): NonNullable<GameView['timing']> {
   const mine = timing.stops.find(stop => stop.player === player)
-  const stage = timing.finished ? 'done' : timing.running ? 'running' : 'countdown'
+  const open = !!timing.redo && now >= timing.ends! + INTERMISSION
+  const stage = timing.finished ? 'done' : timing.redo ? 'ready' : timing.running ? 'running' : 'countdown'
   return {
     stage,
     ...stage === 'countdown' && { countdown: Math.max(0, timing.start - now) },
+    ...timing.redo && { redo: { missing: timing.participants.filter(p => !timing.redo!.includes(p)).map(p => game.players.indexOf(p) + 1), open } },
     stopped: timing.stops.map(stop => game.players.indexOf(stop.player) + 1),
-    ...timing.results && { reveal: reveal(game, timing, now) },
-    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true } } }
+    // Under omspelet, när klockan går, visas inte första omgångens utfall. Det är bara mellansteget före nedräkningen.
+    ...timing.results && (timing.finished || !timing.running) && { reveal: reveal(game, timing, now) },
+    ...timing.replay && !timing.finished && { replay: true as const },
+    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
   }
 }
