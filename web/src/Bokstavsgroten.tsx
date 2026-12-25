@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Icon, SymbolButton } from './Icon'
 import './bokstavsgroten.css'
@@ -94,9 +94,10 @@ function Tiles({ tiles, groups, move }: { tiles: string[], groups: number[], mov
   return (
     <div className="bokstav-rad" role="group" aria-label="Bokstäver">
       {rows.map((row, w) => (
-        <div className="bokstav-ord" key={w}>
+        <div className="bokstav-ord" key={w} style={{ '--n': row.length } as CSSProperties}>
           {row.map(({ letter, index }) => (
-          <button key={index} type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
+          <span key={index} className="bokstav-plats">
+          <button type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
             onPointerDown={event => {
               // Bara det första fingret drar. Ett andra som vilar på skärmen får inte ta över.
               if (!event.isPrimary) return
@@ -117,6 +118,7 @@ function Tiles({ tiles, groups, move }: { tiles: string[], groups: number[], mov
               if (picked === undefined) setPicked(index)
               else place(picked, index)
             }}>{letter}</button>
+          </span>
           ))}
         </div>
       ))}
