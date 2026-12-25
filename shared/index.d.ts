@@ -120,6 +120,8 @@ export interface GameView {
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean }
+    /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
+    replay?: true
     /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
     reveal?: {
       step: 0 | 1 | 2

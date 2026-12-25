@@ -71,6 +71,7 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
       <h2>Gissa tiden</h2>
       {timing.stage === 'countdown' ? (
         <>
+          {timing.replay && <p className="gissatiden-text">Omspel: de delade ettorna spelar igen. En chans var.</p>}
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
           <Countdown remaining={timing.countdown ?? 0} />
           <p>Tryck på Stopp när du tror att två minuter har gått.</p>
@@ -91,7 +92,7 @@ export function GissaTidenMobil({ timing, stop }: { timing: Timing, stop: () => 
   return (
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
-        : me.late ? <p role="status">Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.</p>
+        : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
         : me.stopped ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p>
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}

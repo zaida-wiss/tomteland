@@ -10,7 +10,7 @@ Huvudregeln är ett ärende per PR med eget test. Små, närliggande ärenden i 
 Replayen är en enda chans för var och en. Målet är exakt 2 minuter. Vinnaren är den som är i tid, alltså stoppar före sex minuter, och som är närmast 2 minuter. Det spelar ingen roll om man stoppar före eller efter 1 minut. Potten delas ut efter placering, och placeringen avgörs av hur nära 2 minuter man stoppade (ägaren 2026-12-25). Andelarna följer tabellen för Gissa tiden, och lika placering delar lika (ägaren bekräftade 2026-12-25). Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
 ## 2026-12-25 – Gissa tiden: text efter sex minuter (ägaren, ersätter ”Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.”)
-Den som inte har stoppat efter sex minuter ser: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md). Kodändringen är inte gjord än.
+Den som inte har stoppat efter sex minuter ser: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md). Kodändringen är gjord (#633).
 
 ## 2026-12-25 – Bokstavsgröten: sex minuter i stället för tre (ägaren)
 Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter från 2026-12-24. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).

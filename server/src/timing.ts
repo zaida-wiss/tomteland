@@ -16,6 +16,8 @@ export type Timing = {
   ends?: number
   /** Utfallet i stoppordning, med platser och tomtepengar. Betalas ut en gång när spelet blir klart. */
   results?: Result[]
+  /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från första omgången, `pot` är det de delade. */
+  replay?: { previous: Result[], pot: number }
 }
 
 const COUNTDOWN = 10000
@@ -80,10 +82,10 @@ function prizes(pot: number, count: number): number[] {
 const distance = (timing: Timing, stop: { at: number }) => Math.abs(stop.at - timing.start - TARGET)
 
 // Närmast två minuter först. Lika avstånd delar plats och andelarna lika. Den som stoppades sent får 0 och hamnar sist.
-function results(timing: Timing): Result[] {
+function results(timing: Timing, pot: number): Result[] {
   const inTime = timing.stops.filter(stop => !stop.late)
   const ordered = [...inTime].sort((a, b) => distance(timing, a) - distance(timing, b))
-  const prize = prizes(POT * timing.participants.length, inTime.length)
+  const prize = prizes(pot, inTime.length)
   const placed = new Map<string, { place: number, amount: number }>()
   for (let from = 0; from < ordered.length;) {
     let to = from
@@ -102,9 +104,15 @@ function results(timing: Timing): Result[] {
   })
 }
 
-/** Gör spelet klart: beräknar utfallet en gång. Frånkopplade har redan lämnat listan. */
+/** Gör spelet klart: beräknar utfallet en gång. Delar tre eller fler första plats, startar omspelet för dem (en chans var). Frånkopplade har redan lämnat listan. */
 export function finishTiming(timing: Timing, now: number): Timing {
-  return { ...timing, finished: true, ends: now, results: results(timing) }
+  const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
+  const tied = timing.replay ? [] : outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
+  if (tied.length >= 3) {
+    const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
+    return { participants: tied, start: now + COUNTDOWN, running: false, stops: [], finished: false, replay: { pot, previous: outcome.filter(row => !tied.includes(row.player)) } }
+  }
+  return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
 
 /** Tar bort den som har lämnat och avslutar när ingen är kvar att vänta på. Frånkopplade väntas in. */
@@ -117,7 +125,7 @@ export function syncTiming(game: Game, now: number | undefined): Game {
   const participants = timing.participants.filter(p => !game.left.includes(p))
   const stops = timing.stops.filter(stop => participants.includes(stop.player))
   const next = { ...timing, participants, stops }
-  return { ...game, timing: stops.length === participants.length ? finishTiming({ ...next, finished: true }, now ?? fallback) : next }
+  return { ...game, timing: stops.length === participants.length ? finishTiming(next, now ?? fallback) : next }
 }
 
 /** Betalar ut tomtepengarna när spelet blir klart, en gång. */
@@ -151,6 +159,7 @@ export function timingView(game: Game, timing: Timing, player: string | undefine
     ...stage === 'countdown' && { countdown: Math.max(0, timing.start - now) },
     stopped: timing.stops.map(stop => game.players.indexOf(stop.player) + 1),
     ...timing.results && { reveal: reveal(game, timing, now) },
+    ...timing.replay && !timing.finished && { replay: true as const },
     ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true } } }
   }
 }
