@@ -8,7 +8,7 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 ## Beslut
 - Vuxna får långa julord eller en kort mening. Barn får ord på två till fem bokstäver (2026-12-23, ersätter tre eller fyra). Tolkning: orden kommer med det kortaste först, så att det börjar lätt.
 - Om man får vuxenord eller barnord styrs av valet vuxen eller barn i [nissens profil](../NISSAR_SPEC.md) (2026-12-23, ersätter val i början av minispelet).
-- Alla har tre minuter och löser så många ord de hinner (2026-12-24, ersätter fem ord på tre minuter och att alla får lika många ord). Tolkning: alla pusslar samtidigt på sin egen mobil. Flest rätta ord vinner, och vid lika många vinner den som löste sitt sista ord först.
+- Alla har sex minuter och löser så många ord de hinner (2026-12-25, ersätter tre minuter från 2026-12-24, som ersatte fem ord på tre minuter och att alla får lika många ord). Tolkning: alla pusslar samtidigt på sin egen mobil. Flest rätta ord vinner, och vid lika många vinner den som löste sitt sista ord först.
 - Orden kommer stegvis och blir svårare, kortast först (2026-12-24).
 - Tolkning: den som inte har löst något ord får inga tomtepengar, och potten delas mellan dem som har löst minst ett.
 - Bara barn får hjälp när de fastnar: efter 20 sekunder på samma ord hoppar en bokstav själv till rätt plats, och sedan en till var tionde sekund (2026-12-23). Tolkning: alla, även vuxna, får hoppa över ett ord och ta det sist.
@@ -19,6 +19,21 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 
 - Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
 - Mobilen har en ljudknapp. Trycker man på den säger rösten: ”Flytta på bokstäverna. Vilket ord ska det bli?” (2026-12-23). Tolkning: alla får knappen, den säger aldrig svaret, och rösten är inspelad i förväg.
+
+## Gul ram när man fastnar (ägaren 2026-12-25, ärende #793)
+- Om man inte har fått en enda bokstav på rätt plats på en minut, blir ramen på platshållaren gul när en rätt bokstav läggs på den.
+- Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav.
+- En rätt bokstav på rätt plats nollställer tiden.
+- Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet.
+- Hur markeringen upphör är inte beslutat än.
+
+## Bokstav som flyttas (ägaren 2026-12-25, ärende #794)
+- Läggs en ny bokstav på en upptagen platshållare, åker den äldre bokstaven tillbaka upp till sin ursprungsplats.
+
+## Layout (ägaren 2026-12-25, ärende #792)
+- Alla bokstäver i ett ord ryms på en horisontell rad, även på en smal mobil.
+- Bara hela meningar får bryta till flera rader.
+- Bokstäverna ligger huller om buller ovanför rutorna, som i idén ovan. Varje bokstav ska kunna flyttas till rätt ruta.
 
 ## Öppna frågor (grilla en i taget)
 Inga. Alla ord och meningar i [ordlistan](BOKSTAVSGROTEN_ORD.md) är godkända (2026-12-23).
