@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Välj att spela bara enstaka minispel efter portalen, när alla har skannat eller kommit in utan PIN – [#816](https://github.com/zaida-wiss/tomteland/issues/816)
 - Android: tangentbordet öppnas inte när spelaren ska skriva sitt namn – [#788](https://github.com/zaida-wiss/tomteland/issues/788)
 - Visa alltid helkroppsbild på den nisse det berör, stor bild – [#791](https://github.com/zaida-wiss/tomteland/issues/791)
 - Spelarbilderna syns inte på TV:n igen (regression från #683) – [#789](https://github.com/zaida-wiss/tomteland/issues/789)
