@@ -3,6 +3,18 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Gissa tiden: utslagsomgången har en chans, och den närmast målet vinner (ägaren, ärende #633, ersätter ”högst 60 sekunder”)
+Replayen är en enda chans för var och en. Målet är exakt 2 minuter. Vinnaren är den som är i tid, alltså stoppar före sex minuter, och som är närmast 2 minuter. Det spelar ingen roll om man stoppar före eller efter 1 minut. Potten delas ut efter placering, och placeringen avgörs av hur nära 2 minuter man stoppade (ägaren 2026-12-25). Andelarna följer tabellen för Gissa tiden, och lika placering delar lika (ägaren bekräftade 2026-12-25). Se [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
+
+## 2026-12-25 – Gissa tiden: text efter sex minuter (ägaren, ersätter ”Oj, gränsen är passerad med råge! Din tidsuppfattning tog visst en tupplur den här gången. Det händer även den bästa nissen.”)
+Den som inte har stoppat efter sex minuter ser: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md). Kodändringen är inte gjord än.
+
+## 2026-12-25 – Bokstavsgröten: sex minuter i stället för tre (ägaren)
+Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter från 2026-12-24. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-25 – Bokstavsgröten: gul ram på platshållaren efter en minut utan rätt bokstav (ägaren, ärende #793)
+Varje gång det har gått 1 minut där spelaren inte har fått en enda bokstav på rätt plats, blir ramen på platshållaren gul när en rätt bokstav läggs på den. En bokstav på rätt plats nollställer tiden (ägaren bekräftade 2026-12-25). Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav (ägaren 2026-12-25). Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet. Den gula ramen slutar när spelaren har gissat rätt en gång (ägaren bekräftade 2026-12-25). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md) när specen uppdateras.
+
 ## 2026-12-24 – Lobbyskylten efter ägarens förlaga (ägaren, ärende #441)
 ”Såhär ska qr skylten se ut. Byt ut till detta.” ”Välkommen till Tomteland” står på en träbräda på skylten. Därunder, i den mörka rutan med guldkant: QR-koden, ordet ”Spelnummer”, numret stort, adressen och ”Gå med”. Ersätter halveringen av lobbyskylten. Hörnskylten under spelet är kvar halverad. Brädan är ett undantag från att all text står på frostat glas. Se [designsystemet](design/DESIGN_SYSTEM.md).
 
