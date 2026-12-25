@@ -68,7 +68,7 @@ describe('förseglad slutgissning', () => {
     const context = { now: 0, online: ['a'] }
     const sealed = play(final, seal('a', final.mystery!.solution), context)!
     expect(sealed.solved).toBeUndefined()
-    expect(run(sealed, { type: 'host', action: 'skip' }).solved).toEqual(['a'])
+    expect(run(sealed, { type: 'host', action: 'skip', step: 'thinking' }).solved).toEqual(['a'])
   })
 
   it('en spelare som lämnar väntas inte in och kan inte vinna', () => {
@@ -86,9 +86,59 @@ describe('förseglad slutgissning', () => {
   })
 
   it('en bedömd final tar inte emot fler gissningar', () => {
-    const closed = run(reach('final'), { type: 'host', action: 'skip' })
+    const closed = run(reach('final'), { type: 'host', action: 'skip', step: 'thinking' })
     expect(play(closed, seal('a', wrong))).toBeUndefined()
-    expect(play(closed, { type: 'host', action: 'skip' })).toBeUndefined()
+    expect(play(closed, { type: 'host', action: 'skip', step: 'thinking' })).toBeUndefined()
+  })
+})
+
+describe('vinnaren i finalen (#126)', () => {
+  const sealAll = (coins: Game['coins'], ...right: string[]) => {
+    const final = { ...reach('final'), coins }
+    return run(final, ...players.map(player => seal(player, right.includes(player) ? final.mystery!.solution : wrong)))
+  }
+
+  it('den enda med rätt lösning vinner, oavsett saldo', () => {
+    const judged = sealAll({ a: 0, b: 90, c: 90 }, 'a')
+    expect(judged.winner).toBe('a')
+    expect(view(judged).winner).toBe(1)
+    expect(view(judged).final?.tiebreak).toBeUndefined()
+  })
+
+  it('av flera rätta vinner den med högst kvarvarande saldo', () => {
+    const judged = sealAll({ a: 10, b: 30, c: 90 }, 'a', 'b')
+    expect(judged.winner).toBe('b')
+    expect(judged.tiebreak).toBeUndefined()
+  })
+
+  it('lika högsta saldo ger ingen vinnare utan signalerar utslag mellan just dem', () => {
+    const judged = sealAll({ a: 30, c: 30, b: 10 }, 'a', 'b', 'c')
+    expect(judged.winner).toBeUndefined()
+    expect(judged.tiebreak).toEqual(['a', 'c'])
+    for (const player of [undefined, ...players]) {
+      expect(view(judged, player).winner).toBeUndefined()
+      expect(view(judged, player).final?.tiebreak).toEqual([1, 3])
+    }
+  })
+
+  it('utan rätt lösning finns varken vinnare eller utslag', () => {
+    const judged = sealAll({ a: 90 })
+    expect(judged.winner).toBeUndefined()
+    expect(judged.tiebreak).toBeUndefined()
+    expect(view(judged).final?.tiebreak).toBeUndefined()
+  })
+
+  it('vinnaren står fast även om saldot ändras eller någon lämnar efteråt', () => {
+    const judged = sealAll({ a: 10, b: 30 }, 'a', 'b')
+    expect(run(judged, { type: 'leave', player: 'c' }).winner).toBe('b')
+  })
+
+  it('röjs inte före den gemensamma bedömningen', () => {
+    const final = reach('final')
+    const sealed = run(final, seal('a', final.mystery!.solution))
+    expect(sealed.winner).toBeUndefined()
+    expect(view(sealed).winner).toBeUndefined()
+    expect(run(sealed, { type: 'host', action: 'skip', step: 'thinking' }).winner).toBe('a')
   })
 })
 
@@ -105,7 +155,11 @@ describe('finalvyn', () => {
     expect(view(sealed, 'b').final?.me?.options).toBeUndefined()
     const closed = run(sealed, seal('a'), seal('c'))
     for (const player of [undefined, ...players]) {
-      const seen = JSON.stringify({ ...view(closed, player), final: view(closed, player).final })
+      // Undantaget är TV:ns avslöjande när vinnaren är utsedd (#128); mobilerna får inte heller det.
+      const { reveal, ...shown } = view(closed, player)
+      if (player) expect(reveal).toBeUndefined()
+      expect(view(closed, player).choices).toEqual(view(final, player).choices)
+      const seen = JSON.stringify({ ...shown, choices: undefined })
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
     const settled = { ...view(closed).final!, clock: undefined }
@@ -115,5 +169,36 @@ describe('finalvyn', () => {
   it('finns inte efter en rätt tidig gissning', () => {
     const won = { ...reach('final'), winner: 'a' }
     expect(view(won, 'a').final).toBeUndefined()
+  })
+})
+
+describe('avslöjandet (#128)', () => {
+  const sealAll = (coins: Game['coins'], ...right: string[]) => {
+    const final = { ...reach('final'), coins }
+    return run(final, ...players.map(player => seal(player, right.includes(player) ? final.mystery!.solution : wrong)))
+  }
+  const truth = (game: Game) => {
+    const { culprit, item, place, motive } = game.mystery!.solution
+    return { culprit: players.indexOf(culprit) + 1, item, place, motive }
+  }
+
+  it('TV:n får lösningen när en vinnare är utsedd, mobilerna aldrig', () => {
+    const judged = sealAll({}, 'a')
+    expect(view(judged).reveal).toEqual(truth(judged))
+    for (const player of players) expect(view(judged, player).reveal).toBeUndefined()
+  })
+
+  it('lösningen stannar på servern före bedömningen, vid utslag och när ingen har rätt', () => {
+    const final = reach('final')
+    expect(view(final).reveal).toBeUndefined()
+    expect(view(run(final, seal('a', final.mystery!.solution))).reveal).toBeUndefined()
+    expect(view(sealAll({}, 'a', 'b')).reveal).toBeUndefined()
+    expect(view(sealAll({})).reveal).toBeUndefined()
+  })
+
+  it('en rätt tidig gissning utser en vinnare och avslöjar också', () => {
+    const open = { ...reach('round-7'), coins: { a: 20 } }
+    const won = run(open, { type: 'guess', player: 'a', ...open.mystery!.solution })
+    expect(view(won).reveal).toEqual(truth(won))
   })
 })

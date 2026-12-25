@@ -53,6 +53,13 @@ main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .gather { padding: .4rem; gap: .4rem }
   & .gather h2 { font-size: 1.4rem }
 }
+/* Korta mobiler (under 600 px): runda 2 med fyra spelare ryms utan skroll (beslut 2026-12-23, #429). Texten ändras inte. */
+@media (max-height: 600px) {
+  main:not(.tv, :has(.wyr-mobile)) header { padding-block: 0 }
+  main:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.25rem; line-height: 1.1 }
+  main:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .25rem }
+  main:not(.tv, :has(.wyr-mobile)) section { padding-block: .25rem }
+}
 /* Redigeringen är en egen dialog. Avbryt eller spara för att gå tillbaka. */
 main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .panel > :not(.own), & .own > :not(.photo-editor) { display: none }
@@ -60,45 +67,55 @@ main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .photo-editor { gap: .3rem; margin: 0 }
 }
 
-/* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. */
+/* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. Den börjar överst, så att flikarna ligger still när innehållet byts. */
+#root:has(> main:not(.tv) .spelbok-knapp[aria-expanded=true]) { align-content: start; align-items: start }
 main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
+  /* Symbolerna i marginalen ligger kvar överst, så vyn börjar under dem (#441). */
+  padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
-  & .misstankar-rad { padding: .25rem; grid-template-columns: 1.6rem minmax(0, 1fr) }
-  & .misstankar-bild { width: 1.6rem }
-  & .misstankar-nivaer button { min-width: 32px; min-height: 36px; padding: 0 }
+  /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
+  & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
   & .charade p { margin: 0 }
-  & .guessers { gap: .25rem }
 }
 @media (max-height: 700px) {
   main:not(.tv):has(.charade) {
     & .own, & header { display: none }
     & .charade strong { font-size: 1.15rem }
-    & .guesser { flex: 1; min-width: 0; padding: .2rem; font-size: .95rem }
-    & .guesser svg { width: 2.5rem; height: 2.5rem }
-    & .guesser span { max-width: 100% }
   }
 }
 main:not(.tv):has(.gissning-val) {
+  padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.gissning) { display: none }
   & .gissning-val label { grid-template-columns: 2rem minmax(0, 1fr) }
   & .gissning-val select { min-width: 0 }
 }
 
+/* Runda 2 på en kort mobil ryms utan skrollning, så att spelboken-knappen syns (#473). */
+@media (max-height: 640px) {
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .game { margin-top: .1rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather { padding: .25rem; gap: .2rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather h2 { font-size: 1.2rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .gather p { margin: 0 }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) section { padding: .25rem; gap: .25rem }
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) header h1 { font-size: 1.4rem; line-height: 1.1 }
+  /* Några nissar har högre luva (N28–N30). Alla får samma höjd, så att fördelslådans flik också ryms (#449). */
+  main[data-playing=true]:not(.tv, :has(.wyr-mobile)) .own .elf-portrait.face svg { width: auto; height: 2.6rem; margin: 0 auto }
+}
+
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */
 @media (max-height: 640px) {
   main:not(.tv):has(.misstankar) {
+    --ovan-listan: 13.25rem;
     & section { padding: .25rem }
     & .game { margin: 0 }
     & .spelbok, & .misstankar { gap: .2rem }
-    & .spelbok-knapp, & .spelbok-flikar button { min-height: 40px; padding: .1rem }
-    & .misstankar-rad { padding: .15rem; row-gap: .1rem }
-    & .misstankar-bild svg { display: block; width: 100%; height: 1.6rem }
+    & .spelbok-knapp, & .spelbok-flikar button { padding: .1rem }
   }
 }
 
@@ -114,3 +131,12 @@ main:not(.tv) .game-tools { position: fixed; top: 2px; right: 2px; z-index: 4; d
 .symbol-button { display: inline-grid; place-items: center; width: 44px; min-height: 44px; margin: 0; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; box-shadow: none; color: inherit }
 .symbol-button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
 .symbol-button .icon { width: 1.3rem; height: 1.3rem }
+
+/* Spelarens egna saker uppe till vänster: först Spelbok, sedan Gissa. Ingen knapp för dem mitt i vyn (#441). */
+main:not(.tv) > .spelbok-knapp { position: fixed; top: 2px; left: 2px; z-index: 4; width: 48px; min-height: 48px; border: 0; color: #ffd36b }
+main:not(.tv) > .egna-saker { position: fixed; top: 2px; left: 52px; z-index: 4; display: flex }
+main:not(.tv) > .egna-saker button { position: relative; display: grid; place-items: center; width: 48px; min-height: 48px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none }
+main:not(.tv) > .egna-saker button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px }
+/* Titta här: röd kant och en prick, så att färgen aldrig är ensam signal. */
+main:not(.tv) > .egna-saker button.gissningar-titta { border: 3px solid #ff5a5a }
+.titta-prick { position: absolute; top: 4px; right: 4px; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor }

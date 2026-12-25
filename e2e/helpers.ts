@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+
+// TV:n har inget antal mobiler (#688): anslutna spelare syns som bilder med grön ram.
+export async function expectPlayers(tv: Page, count: number) {
+  await expect(tv.locator('.player-bar .ring.on')).toHaveCount(count)
+}
 
 // Efter introt spelas Would you rather. De flesta tester gäller första rundan, så TV:n hoppar över introt och Would you rather.
 export async function skipIntro(tv: Page) {
@@ -13,6 +18,14 @@ export async function skipIntro(tv: Page) {
 // Tre minuter före och efter varje minispel (#322): TV:n hoppar över dem i stället för att vänta.
 export async function skipWait(tv: Page) {
   const button = tv.getByRole('button', { name: 'Hoppa över väntetiden' })
+  await button.waitFor()
+  tv.once('dialog', dialog => void dialog.accept())
+  await button.click()
+}
+
+// Efter de tre minuterna efter ett minispel, utom det sista, öppnar Nisseauktionen i utvecklingsläget (#491).
+export async function skipAuction(tv: Page) {
+  const button = tv.getByRole('button', { name: 'Hoppa över auktionen' })
   await button.waitFor()
   tv.once('dialog', dialog => void dialog.accept())
   await button.click()

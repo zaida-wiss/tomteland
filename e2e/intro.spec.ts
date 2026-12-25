@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // Fejkad Audio: klippet "spelas" i en sekund och tar sedan slut, som när alven pratat klart.
 const fake = () => {
@@ -30,8 +32,8 @@ test('introt: texten skrivs ut medan alven pratar och Would you rather startar i
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()

@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
+import type { Game } from './engine.js'
 import type { Session } from './store.js'
 
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
@@ -34,15 +35,56 @@ export function assignProfiles(session: Session) {
   return profiles
 }
 
+/** I lobbyn räknas man först när man har valt vuxen eller barn (#544). När spelet har startat är alla medlemmar med. */
+export function isPlayer(session: Session, member: string) {
+  return !!session.profiles?.[member]?.level || (!!session.game && session.game.phase !== 'lobby')
+}
+
+/** Vid start: den som inte har valt är inte med. Platserna numreras om från 1, som i spelet. */
+export function onlyPlayers(session: Session): Session {
+  const chosen = Object.keys(session.members).filter(member => session.profiles?.[member]?.level)
+  return {
+    ...session,
+    members: Object.fromEntries(chosen.map(member => [member, session.members[member]])),
+    profiles: Object.fromEntries(chosen.map((member, index) => [member, { ...session.profiles![member], seat: index + 1 }]))
+  }
+}
+
+// Bläddring (svep och pilar, #246): nästa lediga i listan, runt i ring. Står den man har inte i listan börjar man i en ände.
+function stepFree(list: string[], current: number, taken: Set<string>, step: 1 | -1) {
+  let index = current < 0 ? (step === 1 ? -1 : 0) : current
+  for (let i = 0; i < list.length; i++) {
+    index = (index + step + list.length) % list.length
+    if (!taken.has(list[index].toLowerCase())) return list[index]
+  }
+}
+
+export function stepOutfit(current: string, taken: string[], step: 1 | -1) {
+  return stepFree(outfits, outfits.indexOf(current), new Set(taken.map(id => id.toLowerCase())), step) ?? current
+}
+
+export function stepName(current: string, taken: string[], step: 1 | -1) {
+  return stepFree(silly, silly.indexOf(current), new Set(taken.map(name => name.toLowerCase())), step) ?? current
+}
+
+/** Föregående och nästa lediga figur, så att kanten av dem kan visas i svepet. */
+export function nearOutfits(session: Session, member: string): [string, string] | undefined {
+  const profile = session.profiles?.[member]
+  if (!profile || (session.game && session.game.phase !== 'lobby')) return
+  const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== member).map(([, p]) => p.id)
+  return [stepOutfit(profile.id, taken, -1), stepOutfit(profile.id, taken, 1)]
+}
+
 export function roster(session: Session, online: ReadonlyMap<string, unknown>, only?: string): ElfProfile[] {
   const game = session.game
   return Object.entries(session.profiles ?? {})
-    .filter(([member]) => !only || only === member)
+    .filter(([member]) => only ? only === member : isPlayer(session, member))
     .map(([member, profile]) => ({
       id: profile.id,
       seat: profile.seat,
       name: profile.name,
       ...(profile.playerName && { playerName: profile.playerName }),
+      ...(profile.level && { level: profile.level }),
       ...(profile.face && { face: profile.face }),
       coins: game?.left.includes(member) ? 0 : game?.coins?.[member] ?? 0,
       status: game?.left.includes(member) ? 'left' : online.has(member) ? 'online' : 'offline'
@@ -62,6 +104,16 @@ export function withoutPlayerNames(profiles: Session['profiles']): Session['prof
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
     const { playerName, ...rest } = profile
     void playerName
+    return [member, rest]
+  }))
+}
+
+/** Valet vuxen eller barn sparas inte efter att spelet är slut. Löste ingen mysteriet fortsätter spelet, och då behövs det. */
+export function withoutLevels(profiles: Session['profiles'], game: Game): Session['profiles'] {
+  if (!profiles || (!game.winner && !game.solved?.length)) return profiles
+  return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {
+    const { level, ...rest } = profile
+    void level
     return [member, rest]
   }))
 }

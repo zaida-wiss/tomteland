@@ -11,49 +11,46 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 3. **Alla måste vara klara** före nästa fråga. En frånkopplad spelare stoppar inte de andra. Spelas från 2 spelare.
 4. **TV-panelen** (spelarraden) visar vem som svarat och vem man väntar på (✓/⌛), aldrig vad någon valde.
 5. **Alternativens rutor slumpas** på varje telefon och fråga. Symbolen följer alternativet. TV:n visar fast ordning.
-6. **Mobilspelplan.** Fem svar och en svart startplats för nissarna på en skärm. Se #173 nedan.
+6. **Mobilspelplan.** Bara frågan står överst. Under finns fem svar och en svart startplats för nissarna på en skärm. I startplatsen står instruktionen, ”Placera din nisse” och sedan ”Placera din nissekompis” med namnet, centrerad ovanför den centrerade nissen. Instruktionen är gul och fet, och frågan är ljus medan man väljer. Instruktionen och svarstexterna har luft ned och in i sina rutor (beslut 2026-12-24, #747). Svarets symbol står framför svarstexten, inte där nissen placeras. Se #173 nedan.
 7. **Barn ska kunna förstå frågorna**, och röstuppläsningen (punkt 8) tar hand om dem som inte kan läsa. Därför inget strikt ordtak: ett svar är ungefär **en mening**, hellre roligt än kort. 
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Frågebank om 40 frågor** (ägaren 2026-12-20, ändrar 32 till 40): åtta frågetyper (grupper) med **fem varianter** var (A–E), fem svar per fråga; **en variant per grupp dras** per spel, alltså åtta frågor. Alla fem svar i en fråga testar ett drag var. Texterna står i `WYR_QUESTIONS.md`. Varje frågetyp mäter en viss sak. 
-10. **Ett telefonsamtal per plats**, alla samtidigt, med tid att utbyta information efteråt.
-11. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-12. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
-13. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
+10. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
+11. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Från svar till lag och roller
 
 Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
 
-- Blanda spelare med olika profiler i lagen. Vid automatisk rollfördelning väger svaren före slumpen för att skydda den som absolut inte vill uppträda, exempelvis i julcharader.
+- Varje gång man spelar ska minst en fråga handla om att stå i centrum med allas blickar på sig (beslut 2026-12-23, #240). Det uppfylls av grupp 1 i [frågebanken](../WYR_QUESTIONS.md), eftersom en fråga ur varje grupp alltid dras. Ingen extra fråga läggs till.
+- Bara Extraversion används ur profilen, för att skydda den som absolut inte vill uppträda, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 - Peka ut kan köpas för uppgifter som kräver socialt mod, och den utpekade kan passa vidare med Friköp ([auktionens utbud](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
 
 Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
 
 ## Byggt vid #158 och #165
-Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare.
+Åtta frågor med fem svar dras ur banken på 40, en per grupp. Alla får samma slumpade frågeordning även efter återanslutning. Vid omstart i samma rum undviks föregående varianter. I övrigt gäller val och gissning om en slumpad, unik nissekompis; avslöjande på TV:n med träffar; alla måste trycka "Nästa fråga"; panelstatus; "hoppa över" på TV:n; fem symbolrutor (▲ ● ■ ◆ ★); slumpade rutor på telefonen; tom sjätte ruta (bara reserverad); poäng per drag i motorn (`traits`); från 2 spelare. Uppläsning (#168): en knapp i marginalen till vänster om frågan, under Spelboken, läser frågan och svaren i rutornas ordning på telefonen, markerar det som läses, går att trycka om och avbryts när frågan byts. 240 förinspelade klipp i `web/public/audio/wyr-*`.
 
 ## Återstod efter #165
 - Symboler som passar varje svar (designarbete, inte valda).
-- Hur poängen används: lagbygge, roller, skydd för den som uppträder. Förslag: räkna per drag (0–8) och blanda lag efter skillnad. **Kräver bekräftelse.**
-- Uppläsning: knapp, markering av texten som läses, ordning enligt punkt 8.
 - En gemensam spelplan med dra och släpp (#173).
 - Misstankefrågorna på senare platser.
 - Telefonsamtal per plats.
-- Tomtepengar (50 till båda vid träff), köp av nackdelar.
+- Tomtepengar (se [Förklaring på TV:n](#förklaring-på-tvn)), köp av nackdelar.
 
 ## Öppet (måste avgöras)
-- Uppläsning: vems röst och hur klippen spelas in (240 korta klipp: 40 frågor och 200 svar). Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
-- Exakt hur lag och roller väljs utifrån profilpoängen (#164), även med få deltagare.
+- Uppläsning (inte längre öppet): nissrösten från Julcharader, skapad i förväg med röstskriptet (beslut 2026-12-23). 240 korta klipp: 40 frågor och 200 svar. Beslutat: korta inspelade klipp, ett per fråga och ett per svar, som spelas upp **på telefonen i den ordning rutorna visas där** (punkt 8). TV:n kan läsa frågan.
 - Eventuella variationer mellan mysterier utöver den beslutade dragningen ur samma bank, speltid och eventuell tidsgräns.
 - Barnens ålder.
-- Taket "upp till 30" spelare (dagens kod tillåter 2–4; TV-panelen är inte provad över 4).
+- Taket "upp till 30" spelare (koden tillåter 2–30 sedan #234; TV-panelen är inte provad över 4 än, se #435).
 - **Big Five-kopplingen är inte validerad:** frågorna är egna, inte ur ett prövat test, och tvingat val ger relativa poäng. Behandla poängen som en spelprofil, inte som en mätning, tills den har validerats.
 
 ## Ärenden och återstående förslag
 1. Frågebank och dragning #165.
 2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
-3. Röstval #166 och uppläsning #168.
-4. Beslut om lag #164 och lagbygge #167.
+3. Uppläsning #168 är byggd (klippen är skapade med röstskriptet).
+4. Bara Extraversion används ur profilen, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.
@@ -90,7 +87,7 @@ Visa alla nissar samtidigt på de svar de själva valde. Markeringen gäller den
 
 Komplettera varje träffärg med en synlig symbol och ett tillgängligt namn så att resultatet går att förstå även utan färg. Att två spelare själva valde samma svar ger ingen träff i sig. Markeringen påverkar inte spelprofilens poäng.
 
-Varje rätt gissning ger 50 tomtepengar till gissaren och 50 till den som blev rätt gissad, totalt 100 per träff. En spelare får 0, 50 eller 100 tomtepengar per fråga enligt de två träffutfallen.
+Den som gissar rätt får 50 tomtepengar. Den som blev rätt gissad men själv gissade fel får 10. Är båda gissningarna rätt blir det 60 (ägaren 2026-12-23, ersätter 50 och 100, byggs i #578).
 
 ### Förklaring på TV:n
 
@@ -98,8 +95,8 @@ Visa förklaringen på samma skärm som spelplanen under hela resultatvisningen.
 
 | Färg | Föreslagen symbol | Text på TV:n | Mynt |
 |---|---|---|---|
-| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +100 |
+| Ljusgrön | Båda symbolerna | Jag gissade rätt och någon gissade rätt om mig | +60 |
 | Frostblå | Förstoringsglas | Bara min gissning var rätt | +50 |
-| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +50 |
+| Guldgul | Måltavla | Bara den andra gissade rätt om mig | +10 |
 
 Verifiera att alla fyra utfall kan identifieras även i gråskala och att förklaringen ryms på TV:n tillsammans med hela spelplanen.

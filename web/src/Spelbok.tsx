@@ -1,12 +1,25 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import type { GameView } from '@tomteland/shared'
+import { SymbolButton } from './Icon'
+import { iMarginalen } from './marginal'
 import { spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
-import { misstankar, sortera, GRADER, type Grad } from './misstankar'
+import { misstankar, type Grad, type Kategori } from './misstankar'
+import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
+import { caption, Picture } from './Valslista'
+import './gissning.css'
 import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }
+
+const KATEGORIER: { id: Kategori, symbol: string, namn: string }[] = [
+  { id: 'culprit', symbol: '👤', namn: 'Vem' },
+  { id: 'item', symbol: '🎁', namn: 'Föremål' },
+  { id: 'place', symbol: '📍', namn: 'Plats' },
+  { id: 'motive', symbol: '💭', namn: 'Motiv' }
+]
 
 // Berättarens repliker i ordning. Man kan bläddra bakåt i listan (#346).
 export function ReplikLista({ replikor }: { replikor: string[] }) {
@@ -18,10 +31,12 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names?: string[], profiles?: Profil[] }) {
+export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla, framkommet }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
-  const [open, setOpen] = useState(false)
+  const [egen, setEgen] = useState(false)
+  // Spelet styr när spelboken och gissningen delar skärm: bara en är öppen.
+  const open = oppen ?? egen
   const [flik, setFlik] = useState<'anteckningar' | 'misstankar' | 'berattaren'>('anteckningar')
   const logg = berattarlogg(localStorage, rum)
   const [text, setText] = useState(() => {
@@ -29,11 +44,23 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
     if (import.meta.env.DEV) exempelbok(bok, window.parent !== window)
     return bok.las()
   })
-  const [niva, setNiva] = useState(() => bedomning.las(names.length))
-  const satt = (plats: number, grad: Grad) => { bedomning.satt(plats, grad); setNiva(bedomning.las(names.length)) }
+  const [kategori, setKategori] = useState<Kategori>('culprit')
+  // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
+  const [, ritaOm] = useState(0)
+  const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
+  const portratt = (plats: number) => {
+    const profil = profiles.find(p => p.seat === plats + 1)
+    return profil && <ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} view="head" />
+  }
+  // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
+  const alternativ: { namn: string, bild?: ReactNode, framkommet?: Post['framkommet'] }[] = kategori === 'culprit'
+    ? names.map((namn, plats) => ({ namn, bild: portratt(plats), framkommet: framkommet?.[plats + 1] }))
+    : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
+  const grader = bedomning.las(alternativ.length, kategori)
+  const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))
   return (
     <div className="spelbok">
-      <button className="spelbok-knapp" aria-expanded={open} onClick={() => setOpen(!open)}>📖 Spelbok</button>
+      {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
           <div role="tablist" className="spelbok-flikar">
@@ -48,25 +75,17 @@ export function Spelbok({ rum, names = [], profiles = [] }: { rum: string, names
                 onChange={event => { setText(event.target.value); bok.skriv(event.target.value) }} />
             </label>
           ) : (
-            <div className="misstankar">
-              <small>Bara i din telefon. Högst misstanke överst, ✖ betyder fri.</small>
-              {sortera(names, niva).map(plats => {
-                const namn = names[plats]
-                const profil = profiles.find(p => p.seat === plats + 1)
-                return (
-                  <div key={plats} role="group" aria-label={namn} className="misstankar-rad" data-fri={niva[plats] === 0}>
-                    {profil && <span className="misstankar-bild"><ElfPortrait id={profil.id} face={profil.face} photo={profil.photo} /></span>}
-                    <span className="misstankar-namn">{namn}</span>
-                    <span className="misstankar-nivaer">
-                      {GRADER.map(grad => (
-                        <button key={grad.varde} aria-label={grad.namn} aria-pressed={niva[plats] === grad.varde}
-                          onClick={() => satt(plats, grad.varde)}>{grad.varde === 0 ? '✖' : grad.varde}</button>
-                      ))}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
+            <>
+              <div role="tablist" aria-label="Kategori" className="spelbok-flikar misstankar-kategorier">
+                {KATEGORIER.map(({ id, symbol, namn }) => (
+                  <button key={id} role="tab" aria-selected={kategori === id} onClick={() => setKategori(id)}>
+                    <span aria-hidden="true">{symbol}</span>{namn}
+                  </button>
+                ))}
+              </div>
+              <small>Bara i din telefon. ✖ = inte misstänkt</small>
+              <Misstankslista key={kategori} poster={poster} onSatt={satt} />
+            </>
           )}
         </>
       )}

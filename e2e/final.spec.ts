@@ -1,15 +1,19 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro, skipWait, violations } from './helpers.js'
+import { skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
+import { joinGame } from './intro.js'
 
+// Beslut 2026-12-24 (#684): varje val är en lista som scrollas neråt. Ett tryck på en rad väljer den.
 async function fill(phone: Page) {
-  await phone.getByLabel('Skyldig', { exact: true }).selectOption('1')
-  await phone.getByLabel('Föremål', { exact: true }).selectOption({ index: 1 })
+  await phone.getByRole('button', { name: 'Misstänkt', exact: true }).click()
+  await phone.getByRole('group', { name: 'Välj misstänkt' }).locator('.valslista-rad').nth(0).click()
+  await phone.getByRole('button', { name: 'Föremål', exact: true }).click()
+  await phone.getByRole('group', { name: 'Välj föremål' }).locator('.valslista-rad').nth(1).click()
   for (const [field, group] of [['Plats', 'Välj plats'], ['Motiv', 'Välj motiv']]) {
     await phone.getByRole('button', { name: field, exact: true }).click()
-    const choice = phone.getByRole('group', { name: group })
-    const word = await choice.locator('output').innerText()
-    await choice.getByRole('button', { name: 'Välj', exact: true }).click()
+    const row = phone.getByRole('group', { name: group }).locator('.valslista-rad').nth(1)
+    const word = await row.locator('.valslista-namn').innerText()
+    await row.click()
     // Namnet som läses upp bär både fältet och det synliga ordet (#357).
     await expect(phone.getByRole('button', { name: `${field}: ${word}`, exact: true })).toBeVisible()
   }
@@ -24,8 +28,8 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   const phones = []
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const [first, second] = phones
@@ -38,9 +42,12 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipWait(tv)
+    if (round < 10) await skipAuction(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
     await first.getByRole('button', { name: 'Nästa', exact: true }).click()
   }
+  // Ingen gammal auktion får ligga kvar på mobilen när den är avslutad (#491).
+  for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
   const list = tv.getByRole('list', { name: 'Slutgissningar' })
   await expect(list.getByText('Väntar')).toHaveCount(2)
   await expect(tv.getByTestId('ready')).toHaveCount(0)
@@ -72,4 +79,103 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   for (const screen of [tv, ...phones]) await expect(screen.getByText('Gissningarna är bedömda')).toBeVisible()
   await expect(second.getByRole('button', { name: 'Försegla', exact: true })).toHaveCount(0)
   for (const phone of phones) await phone.close()
+})
+
+// Vinnaren (#126). Ingen klient känner lösningen, så bedömningens vy skickas in här. Reglerna testas i finalGuess.test.ts.
+test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', async ({ browser, page: tv }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true })
+  const phone = await context.newPage()
+  const show: ((change: object) => void)[] = []
+  for (const screen of [tv, phone]) await screen.routeWebSocket(/socket\.io/, socket => {
+    const server = socket.connectToServer()
+    let faked = false
+    server.onMessage(message => {
+      const text = String(message)
+      if (text.startsWith('42["game",')) {
+        if (faked) return
+        const [, view] = JSON.parse(text.slice(2)) as [string, object]
+        show[screen === tv ? 0 : 1] = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
+      }
+      socket.send(message)
+    })
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
+  await expect.poll(() => show.filter(Boolean).length).toBe(2)
+  const judged = { closed: true, sealed: [1, 2], waiting: [] }
+  const all = (change: object) => show.forEach(send => send(change))
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], final: { ...judged, tiebreak: [1, 2] } })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lika! Kalle och Lisa löste mysteriet. Ett utslag avgör.')).toBeVisible()
+    expect(await violations(screen)).toEqual([])
+  }
+  await expectMobileFit(phone)
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
+    await expect(screen.getByText(/utslag/)).toHaveCount(0)
+    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    expect(await violations(screen)).toEqual([])
+  }
+  await expectMobileFit(phone)
+  await context.close()
+})
+
+// Avslöjandet (#128). Ordningen är beslutad 2026-12-20: vinnaren, lösningen, sambanden, sist alla profiler.
+test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar', async ({ browser, page: tv }) => {
+  let show: (change: object) => void = () => {}
+  let ready = false
+  await tv.routeWebSocket(/socket\.io/, socket => {
+    const server = socket.connectToServer()
+    let faked = false
+    server.onMessage(message => {
+      const text = String(message)
+      if (text.startsWith('42["game",')) {
+        if (faked) return
+        const [, view] = JSON.parse(text.slice(2)) as [string, object]
+        ready = true
+        show = change => {
+          faked = true
+          socket.send('42' + JSON.stringify(['game', { ...view, ...change }]))
+        }
+      }
+      socket.send(message)
+    })
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true })
+  const phone = await context.newPage()
+  await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
+  await expectPlayers(tv, 1)
+  await expect.poll(() => ready).toBe(true)
+
+  show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
+    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken' } })
+  const reveal = tv.getByRole('group', { name: 'Avslöjandet' })
+  const next = reveal.getByRole('button', { name: 'Nästa', exact: true })
+  await expect(reveal.getByText('Kalle löste mysteriet!')).toBeVisible()
+  await expect(reveal.getByText('lykta', { exact: false })).toHaveCount(0)
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('term')).toHaveText(['Vem', 'Vad', 'Var', 'Varför'])
+  await expect(reveal.getByRole('definition')).toContainText(['Kalle', 'Lykta', 'Tomteverkstaden', 'Var nyfiken'])
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('heading', { name: 'Så hänger det ihop' })).toBeVisible()
+  expect(await violations(tv)).toEqual([])
+
+  await next.click()
+  await expect(reveal.getByRole('list', { name: 'Alla nissar' }).getByRole('listitem')).toHaveText(['Kalle'])
+  await expect(next).toHaveCount(0)
+  expect(await violations(tv)).toEqual([])
+  await context.close()
 })

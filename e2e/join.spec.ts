@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { violations, expectPlayers } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
 
 test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan fält', async ({ browser, page: tv }) => {
   await tv.goto('/')
@@ -21,6 +23,7 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   await expect(step.getByRole('textbox')).toHaveCount(1)
   await expect(step.getByText(/nisse/i)).toHaveCount(0)
   await step.getByLabel('Ditt namn', { exact: true }).fill('Kim')
+  await step.getByRole('button', { name: 'Vuxen' }).click()
   await step.getByRole('button', { name: 'Klar' }).click()
 
   const mine = phone.getByRole('region', { name: 'Din nisse' })
@@ -29,11 +32,86 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   await expect(mine.locator('strong')).toHaveText('Kim')
   const figure = (await mine.locator('.elf-portrait').boundingBox())!
   expect((await mine.locator('strong').boundingBox())!.y).toBeGreaterThanOrEqual(figure.y + figure.height - 1)
-  // Tärningarna till vänster: en vid figuren och en vid nissenamnet, i samma kolumn.
-  const body = (await mine.getByRole('button', { name: 'Slumpa ny nissefigur' }).boundingBox())!
-  const name = (await mine.getByRole('button', { name: 'Slumpa nytt nissenamn' }).boundingBox())!
-  expect(body.x + body.width).toBeLessThanOrEqual(figure.x + 1)
-  expect(Math.abs(body.x - name.x)).toBeLessThan(2)
-  expect(name.x + name.width).toBeLessThanOrEqual((await mine.locator('.nisse-line .name-text').boundingBox())!.x + 1)
+  // Nissen är störst: halva skärmen. Under står det riktiga namnet, och nissenamnet mycket mindre med citattecken.
+  expect(figure.height).toBeGreaterThanOrEqual(phone.viewportSize()!.height * .45)
+  const nick = mine.locator('.nisse-line .name-text')
+  const size = (node: Element) => parseFloat(getComputedStyle(node).fontSize)
+  expect(await nick.evaluate(size)).toBeLessThanOrEqual(await mine.locator('strong').evaluate(size) * .6)
+  expect((await nick.boundingBox())!.y).toBeGreaterThanOrEqual((await mine.locator('strong').boundingBox())!.y)
+  expect(await nick.evaluate(node => [getComputedStyle(node, '::before').content, getComputedStyle(node, '::after').content])).toEqual(['"”"', '"”"'])
+  // Små tärningar till höger, i samma kolumn: en vid figuren och en vid nissenamnet. Ingen bakgrund.
+  const dice = [mine.getByRole('button', { name: 'Slumpa ny nissefigur' }), mine.getByRole('button', { name: 'Slumpa nytt nissenamn' })]
+  const [body, name] = await Promise.all(dice.map(async die => (await die.boundingBox())!))
+  expect(body!.x).toBeGreaterThanOrEqual(figure.x + figure.width - 1)
+  expect(Math.abs(body!.x - name!.x)).toBeLessThan(2)
+  expect(name!.x).toBeGreaterThanOrEqual((await nick.boundingBox())!.x + (await nick.boundingBox())!.width - 1)
+  for (const die of dice) {
+    await expect(die).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    expect(await die.evaluate(size)).toBeLessThanOrEqual(18)
+  }
   await context.close()
 })
+
+// #544: man kommer inte till lobbyn och räknas inte förrän namnet är skrivet och Vuxen eller Barn är valt.
+for (const [width, height] of [[320, 568], [360, 800]] as const) {
+  test(`Vuxen eller Barn måste väljas före lobbyn på ${width}×${height}`, async ({ browser, page: tv }) => {
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+    const phone = await (await browser.newContext({ viewport: { width, height } })).newPage()
+    await phone.goto(url!)
+    await phone.getByRole('dialog', { name: 'Egen bild' }).getByRole('button', { name: 'Hoppa över' }).click()
+    const step = phone.getByRole('dialog', { name: 'Ditt namn' })
+    const field = step.getByRole('textbox', { name: 'Ditt namn' })
+    const choice = step.getByRole('group', { name: 'Vuxen eller barn' })
+    const [adult, child] = [choice.getByRole('button', { name: 'Vuxen' }), choice.getByRole('button', { name: 'Barn' })]
+    const next = step.getByRole('button', { name: 'Klar' })
+    const red = 'rgb(255, 59, 59)'
+    // Från start är inget valt och inget är rött. Steget går inte att hoppa över.
+    for (const button of [adult, child]) await expect(button).toHaveAttribute('aria-pressed', 'false')
+    await expect(choice).not.toHaveCSS('border-top-color', red)
+    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(step.getByRole('button', { name: 'Hoppa över' })).toHaveCount(0)
+    await expectNothingCut(phone, 'namnsteget')
+
+    // Klar är grå tills allt är ifyllt. Den går ändå att trycka på, och då visas vad som saknas.
+    await expect(next).toHaveAttribute('aria-disabled', 'true')
+    await expect(next).not.toHaveCSS('border-top-color', red)
+    await next.click({ force: true })
+    await expect(step.getByRole('alert')).toContainText('Skriv ditt namn')
+    await expect(step.getByRole('alert')).toContainText('Välj Vuxen eller Barn')
+    await expect(choice).toHaveCSS('border-top-color', red)
+    await expect(field).toHaveCSS('border-top-color', red)
+    await expectNothingCut(phone, 'namnsteget med det som saknas')
+    expect(await violations(phone)).toEqual([])
+
+    await field.fill('Kim')
+    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(next).toHaveAttribute('aria-disabled', 'true')
+    await next.click({ force: true })
+    await expect(step).toBeVisible()
+    await expectPlayers(tv, 0)
+    await expect(tv.locator('.player-bar > li')).toHaveCount(0)
+    await child.click()
+    await expect(child).toHaveAttribute('aria-pressed', 'true')
+    await expect(child).toContainText('✓')
+    await expect(choice).not.toHaveCSS('border-top-color', red)
+    await expect(next).toHaveAttribute('aria-disabled', 'false')
+    await expect(next).toHaveCSS('border-top-color', red)
+    await next.click()
+    await expect(step).toHaveCount(0)
+    await expectPlayers(tv, 1)
+
+    // I lobbyn syns valet och går att ändra. Det finns kvar efter omladdning, utan att stegen kommer tillbaka.
+    const mine = phone.getByRole('region', { name: 'Din nisse' })
+    await expect(mine.getByRole('button', { name: 'Barn' })).toHaveAttribute('aria-pressed', 'true')
+    await mine.getByRole('button', { name: 'Vuxen' }).click()
+    await expect(mine.getByRole('button', { name: 'Vuxen' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(mine.getByRole('button', { name: 'Barn' })).toHaveAttribute('aria-pressed', 'false')
+    await expectNothingCut(phone, 'lobbyn')
+    await phone.reload()
+    await expect(mine.getByRole('button', { name: 'Vuxen' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(phone.getByRole('dialog')).toHaveCount(0)
+    await phone.close()
+  })
+}

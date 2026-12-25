@@ -5,6 +5,8 @@ import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { SymbolButton } from './Icon'
+import { OwnTeam, TeamList, TeamResult } from './CharadeTeams'
+import { ElfPicker } from './ElfPicker'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -77,11 +79,11 @@ function useAfter(ms: number, key: unknown) {
 }
 
 type Props = {
-  round: MinigameView, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
+  round: MinigameView, tv: boolean, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
   award: (winner: number) => void, protest: () => void, vote: (agree: boolean) => void
 }
 
-export function Charades({ round, names, profiles, award, protest, vote }: Props) {
+export function Charades({ round, tv, names, profiles, award, protest, vote }: Props) {
   const [opened, setOpened] = useState(false)
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   // Pip och slutljud spelas i alla telefoner och på TV:n (TV:n kan stängas av med ljudknappen).
@@ -94,14 +96,22 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
   if (!counting && !round.finished && round.prompt && !opened) {
     return <div className="charade">
       <h3>Julcharader</h3>
+      {round.teams && <OwnTeam round={round} nisse={nisse} />}
       <p>Se till att bara du ser skärmen.</p>
-      <button onClick={() => setOpened(true)}>Jag är redo</button>
+      <button className="nasta" onClick={() => setOpened(true)}>Jag är redo</button>
     </div>
   }
   return (
     <div className="charade">
       <h3>Julcharader</h3>
-      {round.finished ? (
+      {round.teams && !round.finished && (
+        <>
+          <p className="omgang">Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Bara det egna laget gissar.`}</p>
+          <OwnTeam round={round} nisse={nisse} />
+        </>
+      )}
+      {round.finished && round.teams ? <TeamResult round={round} tv={tv} />
+      : round.finished ? (
         <strong aria-live="polite">{round.winner
           ? `${nisse(round.winner)} vinner ${round.reward} tomtepeng!`
           : 'Charaden är slut. Ingen fick pris den här gången.'}</strong>
@@ -126,25 +136,19 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
               {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : 'Väntar på om någon överklagar …'}</p> : (
                 <>
                   <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
-                  <div className="guessers">
-                    {round.guessers?.map(seat => {
+                  <ElfPicker label="Vem gissade rätt?" describe={name => name + ' gissade rätt'} onPick={award}
+                    choices={(round.guessers ?? []).map(seat => {
                       const elf = profiles?.find(p => p.seat === seat)
-                      return (
-                        <button key={seat} className="guesser" aria-label={nisse(seat) + ' gissade rätt'}
-                          onClick={() => award(seat)}>
-                          {elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />}
-                          <span>{nisse(seat)}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
+                      return { seat, name: nisse(seat), id: elf?.id, face: elf?.face, photo: elf?.photo }
+                    })} />
                 </>
               )}
             </>
           ) : (
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
-              <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>
+              {!(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams ? 'Försök gissa vad som händer.'
+                : round.spectator ? 'Ett annat lag gissar.' : 'Ditt lag gissar. Försök gissa vad som händer.'}</p>}
               {round.protest && canAppeal && <SymbolButton glyph="✋" label="Överklaga" className="protest" onClick={protest} />}
               {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
               {round.canVote && (
@@ -156,7 +160,9 @@ export function Charades({ round, names, profiles, award, protest, vote }: Props
               )}
               {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
-                : <p>Första rätta svaret ger {round.reward} tomtepeng.</p>}
+                // TV:n visar lagen med poäng i stället, så att alla namn får plats.
+                : !(tv && round.teams) && <p>{round.teams ? 'Rätt gissning ger laget ett poäng.' : `Första rätta svaret ger ${round.reward} tomtepeng.`}</p>}
+              {tv && round.teams && <TeamList round={round} nisse={nisse} />}
             </>
           )}
         </>

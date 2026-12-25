@@ -1,17 +1,22 @@
 # Röstskript
 
-`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Inget körs under spelet och inga nycklar behövs.
+`npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts` och `tipManuscript()` i `server/src/tips.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Det gäller också Would you rather-klippen (`wyrManuscript()` i `server/src/wyrQuestions.ts`, 40 frågor och 200 svar, #168). Ändras en sådan text ska den berörda filen tas bort och skapas på nytt. Inget körs under spelet och inga nycklar behövs.
+
+Orden i Rita-gissa (#510) läses ur `docs/specs/minispel/RITA_GISSA_ORD.md` och får samma nissröst, som `rita-vardag-N.mp3` och `rita-jul-N.mp3`. N är ordets plats i listan, så ändras ett ord eller ordningen ska de berörda filerna tas bort och skapas på nytt.
 
 ## Engångsinställning (på din dator)
 1. Installera Piper och ffmpeg: `pip install piper-tts`, och ffmpeg från din pakethanterare.
 2. Hämta den svenska rösten `sv_SE-nst-medium.onnx` och `sv_SE-nst-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium och lägg dem i samma mapp.
 3. Kör `npm run build` och sedan `VOICE_MODEL=/sökväg/sv_SE-nst-medium.onnx npm run voice`.
 
-Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. `PITCH` (standard 1.25) och `TEMPO` (standard 0.95) ändrar hur busig rösten låter. `VOLUME` (standard 0.5) styr hur starkt klippen är. iPhone ignorerar webbsidans volymreglage, så nivån sätts i själva filerna. Provlyssna och justera. `PHONE` (standard 1) filtrerar rösten till telefonljud, 300–3400 Hz i mono, som i ett vanligt samtal; `PHONE=0` stänger av. Berättarens klipp (`berattare-*`) görs med `NARRATOR_PITCH` (1.12), `NARRATOR_TEMPO` (0.82) och `NARRATOR_VOLUME` (0.9): ljusare och långsammare än nissarna, utan eko, med basen dämpad (highpass 140 Hz) och diskanten lyft (+4 dB vid 3,5 kHz) så att orden hörs tydligt. De får inget telefonljud.
+Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. Charadklippen skapas också om när frasen har ändrats: `web/public/audio/charad-klipp.json` håller reda på vilken text varje klipp lästes in från, och ett test fallerar tills klippen stämmer med fraserna. `PITCH` (standard 1.25) och `TEMPO` (standard 0.95) ändrar hur busig rösten låter. `VOLUME` (standard 0.5) styr hur starkt klippen är. iPhone ignorerar webbsidans volymreglage, så nivån sätts i själva filerna. Provlyssna och justera. `PHONE` (standard 1) filtrerar rösten till telefonljud, 300–3400 Hz i mono, som i ett vanligt samtal; `PHONE=0` stänger av.
 
-`npm run voice -- --lista` skriver manuset som en lista (klipp-id och text) om du hellre läser in klippen själv. Spara då filerna som `<klipp-id>.mp3`.
+Berättaren på TV:n har en egen, kvinnlig röst (#582). Hämta `sv_SE-alma-medium.onnx` och `sv_SE-alma-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/alma/medium, i samma mapp, och sätt `NARRATOR_MODEL=/sökväg/sv_SE-alma-medium.onnx`. Det behövs bara när ett klipp `berattare-*` saknas. `NARRATOR_LENGTH` (1.35, högre är långsammare) och `NARRATOR_PAUSE` (0.45 sekunder mellan meningarna) styr tempot. Berättaren får inget telefonljud och inget ändrat tonläge.
+
+`npm run voice -- --lista` skriver manuset som en lista (klipp-id och text) om du hellre läser in klippen själv. Spara då filerna som `<klipp-id>.mp3`, och skriv för charadklippen in texten i `charad-klipp.json`.
 
 ## Licens (kontrollerad 2026-12-19)
 - NST-datan som rösten bygger på har licensen CC Zero (public domain) enligt Språkbankens katalog.
 - Modellkortet för `nst medium` i Piper-rösterna anger datasetets licens som CC0, och KBLabs modell på Hugging Face anger `cc0-1.0`.
 - CC0 tillåter kommersiellt bruk utan krav på namnangivelse. Detta är ingen juridisk rådgivning.
+- Berättarens röst (kontrollerad 2026-12-23): Alma av Daniel Nylander, [CC BY 4.0](https://huggingface.co/yeagersthlm/piper-voice-sv-alma). Licensen kräver att upphovspersonen anges. Det görs på TV:n när spelet är slut. Klippen är ändrade: långsammare tempo, dämpad bas och jämnad ljudnivå.

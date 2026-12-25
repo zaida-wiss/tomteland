@@ -62,8 +62,9 @@ export const sampleCatalogue: Catalogue = {
     items: ['band', 'korg', 'lykta'],
     places: ['torget', 'gamla biblioteket', 'skogsstigen', 'verkstaden', 'frusna sjön',
       'kyrkan', 'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret'],
-    motives: tone === 'family' ? ['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-      'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'] : ['misstag', 'bus', 'avund'],
+    motives: tone === 'family' ? ['Hade bråttom', 'Bus som gick fel', 'Ville få en kompis',
+      'Ville ha samma sak', 'Ville hjälpa till', 'Var nyfiken', 'Ville överraska',
+      'Blev rädd', 'Blev arg', 'Förstod fel'] : ['misstag', 'bus', 'avund'],
     sides: ['kakbak', 'körövning'], hints: ['delad-ledtråd']
   })))
 }

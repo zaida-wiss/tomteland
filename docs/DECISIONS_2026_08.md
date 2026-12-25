@@ -62,7 +62,7 @@ https://github.com/zaida-wiss/tomtelandets-hemliga-nissar är visuell och UX-mä
 
 
 ## Would you rather – mobilspelplan (#173)
-En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen nisse och därefter kompisens. Bild över text utan vita kanter. Leonardo använder stilprompt tillsammans med Dynamic eller Creative. Se WYR_SPEC.md och DESIGN_SYSTEM.md.
+En skärm med fem svar. Dra från den svarta sjätte rutan, först din egen nisse och därefter kompisens. Bild över text utan vita kanter. Leonardo använder stilprompt tillsammans med Dynamic eller Creative. Se specs/minispel/would-you-rather.md och DESIGN_SYSTEM.md.
 
 ## Fast mobilvy
 Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela spelet ska gå att spela utan skrollning. Använd flikar för skilda vyer som anteckningar, misstänkta och relationer. Båda nissarna i Would you rather dras på samma fasta yta. Se GAME_SPEC.md.
@@ -71,7 +71,7 @@ Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framti
 Endast första placeringen är styrd. När den egna nissen placerats får spelaren flytta valfri nisse fritt fram till Klar. Den andra står kvar.
 
 ## Träffmarkering i Would you rather
-Ingen träff visas med enbart vit namntext på svart skylt, utan symbol eller färgmarkering. Förslag för träffarna är blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Förklara endast de tre träffutfallen på TV:n med färg, symbol och text. Använd ljus namntext på svart skylt för alla utfall. Alla nissar visas samtidigt. Se WYR_SPEC.md.
+Ingen träff visas med enbart vit namntext på svart skylt, utan symbol eller färgmarkering. Förslag för träffarna är blått för enbart egen rätt gissning, gult för att enbart ha blivit rätt gissad och grönt för båda. Förklara endast de tre träffutfallen på TV:n med färg, symbol och text. Använd ljus namntext på svart skylt för alla utfall. Alla nissar visas samtidigt. Se specs/minispel/would-you-rather.md.
 
 ## Belöning per fråga i Would you rather
 Detta ersätter alla tidigare belopp på 50 i Would you rather. Spelaren får 100 tomtepengar för sin egen rätta gissning och 100 om någon gissar rätt om spelaren. Beloppen är oberoende och summeras till högst 200 per spelare och fråga.

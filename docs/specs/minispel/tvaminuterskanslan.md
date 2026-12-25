@@ -1,5 +1,7 @@
-# Tvåminuterskänslan (arbetsnamn)
-Status: grundregler beslutade 2026-12-20; implementation återstår.
+# Gissa tiden
+Namnet är beslutat av ägaren 2026-12-23. Spelet hette tidigare Tvåminuterskänslan, och filen har kvar det gamla namnet så att länkar fungerar. Bygget: [#513](https://github.com/zaida-wiss/tomteland/issues/513).
+
+Status: grundregler beslutade 2026-12-20; implementation återstår. Ingår bland de tio minispelen. Kallas även ”gissa tid” (ägaren, 2026-12-23).
 
 ## Syfte och förberedelser
 Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i spelrummet. Alla deltagare har sin mobil. TV:n informerar om normal andningsfrekvens för vuxna och barn; barnvärden är åldersberoende. Faktavärden och uppläsningsmanus ska verifieras före implementation. Deltagarna andas naturligt; ingen förändring av andningen krävs.
@@ -11,13 +13,21 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 - Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
 - Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
 - TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
+- Den som inte har stoppat 6 minuter efter start stoppas automatiskt och får veta på sin mobil att gränsen är passerad med råge och att tidsuppfattningen tyvärr var dålig den här gången. Spelaren hamnar sist och får inga tomtepengar (beslut 2026-12-23). Tolkning: skriv det skämtsamt och snällt, eftersom barn är med.
+- Tappar en mobil nätet fortsätter klockan för alla, och den som kommer tillbaka kan fortfarande trycka på Stopp (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Tolkning: stoppet räknas när servern får det.
 - När alla har stoppat visas tiderna i samma stoppordning.
 - Fem sekunder efter tidsvisningen markeras vinnaren.
 - Ytterligare fem sekunder senare sorteras listan efter absolut avvikelse från 120 sekunder, närmast först, oavsett om stoppet skedde före eller efter måltiden.
+- Avståndet räknas lika på båda sidor om 120 sekunder. Närmast först. Lika avstånd delar plats.
+- Potten är 50 tomtepengar per deltagare och delas ut i sin helhet, en gång, när alla har stoppat eller lämnat. Andelarna följer Sorteringskampens andelstabell för antalet som stoppade i tid (2 spelare 60/40, 3 spelare 50/30/20, 4 spelare 40/30/20/10, 5–30 spelare: plats 1 får 50 % och resten linjärt). Den som stoppades efter sex minuter får 0 och hamnar sist; dess andel fördelas därmed mellan dem som stoppade i tid. Med en enda i tid får hen hela potten. Stoppar ingen i tid blir det ingen vinnare. Hoppar värden över minispelet delas ingenting ut. Avrundning hamnar hos vinnaren. Lika plats delar andelarna lika.
+- Tre eller fler delade ettor ger en kort utslagsomgång. Den är inte byggd än.
 - Därefter gäller det gemensamma avslutningsflödet med belöningsutdelning och uppdaterad spelpanel.
 
 ## Acceptans
 Testa gemensam start, individuella stopp, dold tid, stoppordning, tidsavslöjande först när alla stoppat, vinnarmarkering efter fem sekunder, omsortering efter ytterligare fem sekunder och korrekt absolut avvikelse på båda sidor om 120 sekunder. Testa även att samma resultat inte registreras två gånger och att återanslutning inte avslöjar dold tid.
 
 ## Öppet
-Slutligt namn, maximal speltid (fem minuter föreslaget men inte beslutat för detta spel), hantering av uteblivet stopp, exakt lika avvikelse enligt befintliga utslagsregler, avbrott och återinträde, verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
+Verifierade andningsfakta och uppläsningsmanus. Ingen ny belöningsmodell.
+
+## Pott, delad plats och sortering (beslut 2026-12-23)
+Den som stoppar efter 6 minuter får 0 och dess andel fördelas mellan dem som stoppade i tid, med samma andelstabell som Sorteringskampen. Delad plats delar andelarna lika, och tre eller fler delade ettor ger en kort utslagsomgång: Gissa tiden igen för bara dem, högst 60 sekunder (#633). Andelen från en sen stoppare fördelas med tabellen för antalet i tid, ensam i tid får hela potten och avrundningsresten går till vinnaren (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #515. Listan sorteras efter 5 sekunder. Se [beslutet](../../DECISIONS.md).

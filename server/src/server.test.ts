@@ -49,19 +49,19 @@ it('synkar enbart TV:ns signal inom rummet och skiljer privata uppgifter åt', a
   for (const socket of [tv, other, a]) socket.on('private', value => leaked.push(value))
   const first = next<string>(a, 'private')
   const one = next(tv, 'state')
-  a.emit('join', room)
+  a.emit('join', room).emit('level', 'adult')
   await one
   const secret = await first
   const second = next<string>(b, 'private')
   const joined = next(tv, 'state')
   const synced = next(b, 'state')
-  b.emit('join', room)
+  b.emit('join', room).emit('level', 'adult')
   await synced
   expect(await second).not.toEqual(secret)
   expect(await joined).toEqual({ players: 2, rings: 0 })
   const rejected = next(a, 'rejected')
   a.emit('ring')
-  a.emit('join', room)
+  a.emit('join', room).emit('level', 'adult')
   await rejected
   const states = [tv, a, b].map(socket => next(socket, 'state'))
   tv.emit('ring')
@@ -80,22 +80,22 @@ it('avvisar okända, fulla och avslutade rum', async () => {
   const room = await create(tv)
   const outsider = client()
   const invalid = next(outsider, 'rejected')
-  outsider.emit('join', {})
+  outsider.emit('join', {}).emit('level', 'adult')
   await invalid
-  const mobiles = Array.from({ length: 4 }, client)
+  const mobiles = Array.from({ length: 30 }, client)
   for (const mobile of mobiles) {
     const joined = next(mobile, 'private')
-    mobile.emit('join', room)
+    mobile.emit('join', room).emit('level', 'adult')
     await joined
   }
   const full = next(outsider, 'rejected')
-  outsider.emit('join', room)
+  outsider.emit('join', room).emit('level', 'adult')
   await full
   const closed = mobiles.map(mobile => next(mobile, 'rejected'))
   tv.close()
   await Promise.all(closed)
   const gone = next(outsider, 'rejected')
-  outsider.emit('join', room)
+  outsider.emit('join', room).emit('level', 'adult')
   await gone
 })
 
@@ -120,12 +120,12 @@ it('spelnummer och länk leder till samma rum, även vid återanslutning efter s
   const number = await code
   const secret = next(phone, 'private')
   const first = next(tv, 'state')
-  phone.emit('joinCode', number)
+  phone.emit('joinCode', number).emit('level', 'adult')
   const original = await secret
   await first
   const second = client()
   const both = next(tv, 'state')
-  second.emit('join', id)
+  second.emit('join', id).emit('level', 'adult')
   expect(await both).toMatchObject({ players: 2 })
   const started = next(tv, 'game')
   tv.emit('start')

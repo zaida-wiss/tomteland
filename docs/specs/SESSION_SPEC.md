@@ -1,10 +1,10 @@
 # Session och synkronisering
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR, länk eller spelnummer. TV och 2–30 mobiler/surfplattor. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Hela sessionen sparas 72 timmar från senaste spelaktivitet även om alla enheter stängs av. Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Kontofri webbstart, QR, länk eller spelnummer. TV och 2–30 mobiler/surfplattor. Tillfällig identitet och automatisk återanslutning med bevarade framsteg. Sparade spel som inte avslutats finns kvar i 14 dagar, även om alla enheter stängs av (beslut 2026-12-24). Ingen permanent mysterihistorik. Manuell paus och återupptagning efter timmar.
 Vid nätavbrott under tävling pausas alla, återstart kräver att en strikt majoritet av samtliga kvarvarande spelare väljer Starta, inklusive frånkopplade i totalen. Återvändare följer som åskådare tills tävlingen slutar, med rättvisa undantag per minispel. Medspelare berättar missad gemensam information. Fysisk förflyttning är inte frånkoppling. TV kan återansluta.
 ## Acceptans
 Testa avbrott, omladdning, återanslutning, identitet, privat dataisolering, samtidiga kommandon, sparad session och paus. Äldre iOS/Android och surfplattor. Kostnadsfri drift, mobilpreview före merge.
 ## Öppet
-Hosting, lagring, identitetsmekanism, 72h aktivitetsdefinition, utgång, missade belöningar och testmatris. Teknik ej låst.
+Hosting, lagring, identitetsmekanism, aktivitetsdefinition, utgång, missade belöningar och testmatris. Teknik ej låst.
 
 
 ## 2026-12-18 – Gemensam paus och återstart (ersätter tidigare omröstningsregler)
@@ -23,11 +23,17 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 
 
 ## 2026-12-18 – Sessionens livslängd
-Sessionen ska kunna återupptas inom 72 timmar från senaste aktivitet i spelet, även om samtliga enheter stängts av. Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
+Sessionen ska kunna återupptas inom 14 dagar från senaste aktivitet i spelet, även om samtliga enheter stängts av (beslut 2026-12-24). Tiden räknas inte från spelstart. Exakt definition av aktivitet och teknisk utgångshantering återstår.
 
 
 ## Spelarens bild
-Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild stannar på spelarens telefon och skickas aldrig till servern (beslut 2026-12-22). TV:n och andras telefoner visar nissen utan foto. Bilden tas bort från telefonen när spelet slutar.
+Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild skickas till servern så att den syns genom hela spelet, i portalen, i kön och på TV:n. Den visas aldrig som tillfällig platshållare (beslut 2026-12-24, ersätter beslutet 2026-12-22). Bilden är kvar även på vinnarvyn och tas bort när någon trycker på Avsluta på TV:n (beslut 2026-12-24, [#700](https://github.com/zaida-wiss/tomteland/issues/700)).
+
+Så här ([#683](https://github.com/zaida-wiss/tomteland/issues/683)): telefonen skickar en nedskalad jpeg. Servern håller den bara i rummets minne, aldrig i databasen eller loggar, och raderar den vid Avsluta. Telefonen skickar den igen vid varje anslutning, så att den kommer tillbaka efter att servern startat om.
+
+Alla andra bilder på spelare tas bort så fort de inte längre behövs, redan under spelets gång (beslut 2026-12-23).
+
+Bildrensning (beslut 2026-12-24): när man har tryckt Avsluta raderas bilderna från minnet direkt. Trycker ingen Avsluta raderas ett avslutat spels bilder senast vid midnatt. Telefonens egen kopia tas bort vid Avsluta, eller när sidan öppnas efter att rummets 14 dagar gått ut. Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder (beslut 2026-12-24).
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.

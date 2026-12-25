@@ -1,4 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
+import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 // Testgräns: webbläsarens publika gränssnitt för skärmlås (navigator.wakeLock)
 // och det spelarna ser. Webbläsarens skärmlås ersätts av en fejk som räknar
@@ -52,8 +54,8 @@ async function startGame(browser: Browser, tv: Page, setup: () => void) {
   const url = new URL((await link.getAttribute('href'))!, tv.url()).href
   const phones = await Promise.all([0, 1].map(() => browser.newPage({ viewport: { width: 375, height: 800 } })))
   for (const phone of phones) await phone.addInitScript(setup)
-  await Promise.all(phones.map(phone => phone.goto(url)))
-  await expect(tv.getByTestId('players')).toHaveText('2')
+  await Promise.all(phones.map(phone => joinGame(phone, url)))
+  await expectPlayers(tv, 2)
   return phones
 }
 

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { charadeManuscript } from './charades.js'
+import { charadeManuscript, startCharade } from './charades.js'
 import { newGame, play, view } from './engine.js'
 
 function firstRound(players: string[]) {
@@ -15,8 +15,8 @@ function firstRound(players: string[]) {
   return game
 }
 
-it.each([2, 3, 4])('startar samma julcharad för %i spelare men bara en ser uppdraget', count => {
-  const players = ['a', 'b', 'c', 'd'].slice(0, count)
+it.each([2, 3])('startar samma julcharad för %i spelare men bara en ser uppdraget', count => {
+  const players = ['a', 'b', 'c'].slice(0, count)
   const game = firstRound(players)
   const tv = view(game, undefined, 1000).minigame
   expect(tv).toMatchObject({ actor: 1, countdown: 3000, reading: 10000, remaining: 120000, finished: false })
@@ -74,9 +74,16 @@ const picked = () => {
   return { online, game, context, award, picked: play(game, award, context)! }
 }
 
+// Fyra spelare spelar i lag (#554, charades-teams.test.ts). Röstningsreglerna gäller varje omgång med tre
+// röstande, så här sätts en enda charad med alla fyra upp direkt, utan lagindelning.
+function singleRound(online: string[]) {
+  const game = firstRound(online)
+  return { ...game, teams: undefined, minigame: startCharade({ ...game, minigame: undefined }, { now: 1000, online }) }
+}
+
 const fourth = () => {
   const online = ['a', 'b', 'c', 'd']
-  const game = firstRound(online)
+  const game = singleRound(online)
   const award = { type: 'award', phase: game.phase, player: 'a', winner: 2 } as const
   return { online, award, p: play(game, award, { now: 20000, online })! }
 }
@@ -189,7 +196,7 @@ it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
 
 it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', () => {
   const online = ['a', 'b', 'c', 'd']
-  const game = play(firstRound(online), { type: 'leave', player: 'b' }, { now: 2100, online })!
+  const game = play(singleRound(online), { type: 'leave', player: 'b' }, { now: 2100, online })!
   expect(view(game, 'a', 2100).minigame).toMatchObject({ seat: 1, guessers: [3, 4] })
   expect(view(game, 'd', 2100).minigame).toMatchObject({ seat: 4 })
   expect(view(game, 'd', 2100).minigame).not.toHaveProperty('guessers')
@@ -198,8 +205,8 @@ it('visar egna sittplatser och bara möjliga vinnare för den som gestaltar', ()
 
 it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen är slut', () => {
   const online = ['a', 'b', 'c']
-  const prompts = new Set<string>()
   for (const tone of ['family', 'traditional', 'playful'] as const) {
+    const prompts = new Set<string>()
     const context = { now: 1000, online }
     let game = play(newGame(), { type: 'start', players: online, tone })!
     for (let turn = 0; turn < 9; turn++) {
@@ -217,8 +224,9 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       // Förbi de tre minuterna efter minispelet.
       game = play(game, { type: 'host', action: 'skip' }, context)!
     }
+    // Ingen fras kommer tillbaka i samma spel, och nio rundor ryms i jargongens 30 fraser.
+    expect(prompts.size).toBe(9)
   }
-  expect(prompts.size).toBe(15)
 })
 
 it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
@@ -260,7 +268,7 @@ it('har ett manus för varje uppläsningsbart klipp, med uppdragets exakta text'
     expect(manuscript[id]).toBeTruthy()
   }
   expect(manuscript[actor.speech![1]]).toBe(actor.prompt)
-  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(15)
+  expect(Object.keys(manuscript).filter(id => id.startsWith('charad-uppdrag-'))).toHaveLength(120)
   for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng/i)
 })
 

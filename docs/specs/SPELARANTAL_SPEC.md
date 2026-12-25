@@ -13,10 +13,10 @@ Spelet ska ha olika upplägg för olika antal spelare. Fördelningar räknas i p
 - Potten är 50 tomtepengar per spelare. Andelar avrundas nedåt. Delad placering delar lika.
 - Lagspel: antalet lag beror på antalet spelare, lagen slumpas så lika stora som möjligt och vinnarlaget delar potten lika.
 - Lagspel körs från 4 spelare. Vid 2 och 3 spelare spelas det individuellt (beslut 2026-12-23).
+- Antalet lag beror på tävlingen och står i minispelets spec. [Julcharader](minispel/julcharader.md) och [Rita-gissa](minispel/rita-gissa.md) har högst tre lag. [Säker på det?](minispel/ska-vi-sla-vad.md) har egna gränser (beslut 2026-12-23).
 - Samma privata uppgift får ges till högst två spelare vid 2–10, fyra vid 11–20 och sex vid 21–30.
 
 ## Öppet
-- Hur många lag vid varje spelarantal. Ägaren (2026-12-23): 2 till 10 spelare per lag är ett exempel, och antalet beror på tävlingen. Ej beslutat.
 - Varje minispel avgör själv hur lagindelningen görs, eftersom indelningen kan bero på spelet. Minispel slumpas fram, så varje minispels spec måste ange sitt upplägg. Förslag, ej beslutat (ägaren, 2026-12-23).
 - Vilka minispel som körs en i taget, i grupper eller alla samtidigt vid många spelare. Ägaren (2026-12-23): det beror på vilket minispel det gäller, så varje minispels spec avgör. Ej beslutat.
 - Hur långt ett minispel får ta vid 30 spelare. Ägaren (2026-12-23): det är individuellt per minispel och ska frågas när ett nytt minispel och dess spec görs. Ej beslutat.

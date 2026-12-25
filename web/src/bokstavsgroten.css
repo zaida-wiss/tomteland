@@ -1,0 +1,26 @@
+/* Bokstavsgröten (#547): stora bokstäver i mitten, och nästan inget annat på mobilen. */
+.bokstavsgroten { display: grid; gap: .75rem; justify-items: center; align-content: center; min-width: 0; color: #fff7db }
+.bokstavsgroten p { margin: 0 }
+.tv .bokstav-text { font-size: 1.6rem }
+.bokstav-klocka { font-size: 3rem; font-weight: 700; color: #ffd36b; font-variant-numeric: tabular-nums }
+.bokstav-lista { margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem; list-style: none; font-size: 1.5rem }
+.bokstav-lista.tät { gap: .2rem 1rem; font-size: 1rem }
+
+.bokstav-ratt { min-height: 1.5em; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; text-align: center }
+.bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 100% }
+main:not(.tv) .bokstavsgroten .bokstav {
+  width: 3rem; height: 3.5rem; min-width: 0; margin: 0; padding: 0; border: 2px solid #142c50; border-radius: .6rem;
+  background: #fff7db; color: #142c50; font-size: 1.8rem; font-weight: 700; text-transform: uppercase;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab
+}
+/* Vald bokstav lyfts och får en streckad ram, så att färgen inte är ensam signal. */
+main:not(.tv) .bokstavsgroten .bokstav[aria-pressed='true'] { translate: 0 -6px; outline: 4px dashed #fff7db; outline-offset: 2px }
+main:not(.tv) .bokstavsgroten .bokstav:focus-visible { outline: 4px solid #ffd36b; outline-offset: 2px }
+.bokstav-val { display: flex; justify-content: center; gap: 3rem; margin-top: 1.5rem }
+main:not(.tv) .bokstav-val button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0 }
+
+/* Mobilen visar bara bokstäverna, ingen rubrik och ingen text om vad man ska göra. */
+main:not(.tv):has(.bokstav-rad) {
+  & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
+  & .bokstavsgroten { min-height: 65dvh; width: 100% }
+}

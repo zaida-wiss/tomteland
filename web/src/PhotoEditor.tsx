@@ -1,13 +1,37 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCameraZoom } from './cameraZoom'
 import { ElfPortrait } from './ElfPortrait'
-import { holeFor, photoFrame, viewBoxFor } from './elfHole'
+import { faceOval, holeFor, photoFrame, viewBoxFor } from './elfHole'
 import { gesture, start, wheel, zoomed, type Point, type Transform } from './photoGesture'
 
 const width = 240
 
-// Välj bild (på mobilen kan man också ta den med kameran) -> flytta, zooma och vrid direkt på nissens ansikte.
-export function PhotoEditor({ id, face, save, cancel, first }: {
-  id: string, face?: 'smile', save: (photo: string) => void, cancel: () => void, first?: boolean
+// Fotorutans mått i pixlar (3:4). Förhandsvisningen och bilden ritas på samma sätt.
+const view = { width: 720, height: 960 }
+
+// Skalan där kamerabilden fyller rutan.
+const cover = (film: HTMLVideoElement) => Math.max(view.width / film.videoWidth, view.height / film.videoHeight)
+// Zoom 1 är hela kamerabilden inskriven i den ovala rutan, så att inget hamnar utanför ovalen.
+// Zoomen går högst till 3, så en extremt avlång kamerabild börjar närmare för att kunna fylla rutan.
+const unit = (film: HTMLVideoElement) => Math.max(cover(film) / 3, 1 / Math.hypot(film.videoWidth / view.width, film.videoHeight / view.height))
+
+// Spegelvänd, så att bilden blir som man ser sig. Sidorna utanför rutan följer med i en bredare bild.
+function draw(canvas: HTMLCanvasElement, film: HTMLVideoElement, zoom: number) {
+  if (!film.videoWidth) return false
+  const ctx = canvas.getContext('2d')!
+  const scale = unit(film) * zoom
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.fillStyle = '#f7b981'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.translate(canvas.width / 2, canvas.height / 2)
+  ctx.scale(-1, 1)
+  ctx.drawImage(film, -film.videoWidth * scale / 2, -film.videoHeight * scale / 2, film.videoWidth * scale, film.videoHeight * scale)
+  return true
+}
+
+// Kameran är enda vägen till en egen bild -> flytta, zooma och vrid direkt på nissens ansikte.
+export function PhotoEditor({ id, face, photo, save, cancel, first }: {
+  id: string, face?: 'smile', photo?: string, save: (photo: string) => void, cancel: () => void, first?: boolean
 }) {
   const frame = photoFrame(holeFor(id))
   // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
@@ -20,6 +44,8 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
   const fingers = useRef(new Map<number, Point>())
   const stage = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const viewfinder = useRef<HTMLCanvasElement>(null)
+  const cameraZoom = useCameraZoom()
   const [camera, setCamera] = useState<MediaStream>()
   const open = useRef(true)
   const [rolling, setRolling] = useState(false)
@@ -46,23 +72,29 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
       setRolling(false)
       setCamera(stream)
     } catch {
-      setProblem('Kameran gick inte att öppna. Välj en bild i stället.')
+      setProblem('Kameran gick inte att öppna. Du kan fortsätta utan egen bild.')
     }
   }
 
-  // Spegelvänd, så att bilden blir som förhandsvisningen.
+  useEffect(() => {
+    if (!camera) return
+    let next = 0
+    const paint = () => {
+      if (viewfinder.current && video.current) draw(viewfinder.current, video.current, cameraZoom.zoom)
+      next = requestAnimationFrame(paint)
+    }
+    paint()
+    return () => cancelAnimationFrame(next)
+  }, [camera, cameraZoom.zoom])
+
   function shoot() {
     const film = video.current
-    if (!film?.videoWidth) return
+    if (!film) return
     const canvas = document.createElement('canvas')
-    // Ovalens hela höjd ska rymmas i ansiktshålet, även när kameran är stående och hålet brett.
-    canvas.width = Math.max(film.videoWidth, Math.ceil(film.videoHeight * frame.width / frame.height))
-    canvas.height = film.videoHeight
-    const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = '#f7b981'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.scale(-1, 1)
-    ctx.drawImage(film, -(canvas.width + film.videoWidth) / 2, 0)
+    // Ovalens hela höjd ska rymmas i ansiktshålet, även när hålet är brett.
+    canvas.width = Math.max(view.width, Math.ceil(view.height * frame.width / frame.height))
+    canvas.height = view.height
+    if (!draw(canvas, film, cameraZoom.zoom)) return
     load(canvas.toDataURL('image/jpeg', 0.9))
     setCamera(undefined)
   }
@@ -95,11 +127,6 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
       element.removeEventListener('gesturechange', pinch)
     }
   }, [source])
-
-  function choose(file?: File) {
-    if (!file) return
-    load(URL.createObjectURL(file))
-  }
 
   function load(url: string) {
     const image = new Image()
@@ -154,19 +181,26 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
     <div className={'photo-editor' + (first ? ' join-step' : '')} role="dialog" aria-label="Egen bild">
       {!source && !camera && (
         <div className="photo-choices">
-          <button onClick={startCamera}>📷 Ta foto</button>
-          <label className="button">
-            🖼 Välj bild
-            <input type="file" accept="image/*" aria-label="Välj bild" onChange={event => choose(event.target.files?.[0])} hidden />
-          </label>
+          <button className="nasta" onClick={startCamera}>📷 Ta foto</button>
         </div>
       )}
       {camera && (
         <>
           <p>Passa in huvudet i ovalen.</p>
-          <video ref={video} className="photo-camera" autoPlay playsInline muted aria-label="Kameran" onLoadedData={() => setRolling(true)} />
+          <div className="photo-viewfinder" role="application" aria-label="Kameran. Nyp, rulla eller tryck plus och minus för att zooma." {...cameraZoom.stage}>
+            <video ref={video} autoPlay playsInline muted aria-hidden="true"
+              onLoadedData={event => {
+                // Förvalet är att kamerabilden fyller rutan.
+                const film = event.currentTarget
+                cameraZoom.fill(cover(film) / unit(film))
+                setRolling(true)
+              }} />
+            <canvas ref={viewfinder} className="photo-camera" style={{ aspectRatio: `${faceOval.width} / ${faceOval.height}` }} width={view.width} height={view.height} data-zoom={cameraZoom.zoom.toFixed(2)} />
+            <button className="ut" aria-label="Zooma ut" title="Zooma ut" onClick={() => cameraZoom.zoomBy(-.2)}>−</button>
+            <button className="in" aria-label="Zooma in" title="Zooma in" onClick={() => cameraZoom.zoomBy(.2)}>+</button>
+          </div>
           <div className="shoot-row">
-            <button disabled={!rolling} onClick={shoot}>📸 Ta bilden</button>
+            <button className="nasta" disabled={!rolling} onClick={shoot}>📸 Ta bilden</button>
             {first && <button className="skip" aria-label="Hoppa över" title="Hoppa över" onClick={cancel} />}
           </div>
         </>
@@ -188,18 +222,15 @@ export function PhotoEditor({ id, face, save, cancel, first }: {
           setTransform(now => gesture(now, before, after, k))
         }}
         onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift}>
-        <ElfPortrait id={id} face={face} photo={preview} />
+        {/* Tills en ny bild är tagen syns den nuvarande, aldrig exempelansiktet (#709). */}
+        <ElfPortrait id={id} face={face} photo={preview ?? photo} />
       </div>
       {source && !camera && (
         <>
           <p>Dra och nyp. Vrid med två fingrar, eller Skift + rulla.</p>
           <div className="photo-choices">
-            <button onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
+            <button className="nasta" onClick={() => { if (preview) save(preview) }}>✔ Använd</button>
             <button onClick={startCamera} aria-label="Ta nytt foto">📷</button>
-            <label className="button">
-              🖼 Byt bild
-              <input type="file" accept="image/*" aria-label="Välj ny bild" onChange={event => choose(event.target.files?.[0])} hidden />
-            </label>
           </div>
         </>
       )}

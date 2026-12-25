@@ -1,7 +1,7 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipJoinSteps, typeNisseName } from './intro.js'
-import { skipWait } from './helpers.js'
+import { skipWait, expectPlayers } from './helpers.js'
 import { cutText } from './inget-kapas.js'
+import { joinGame, typeNisseName } from './intro.js'
 
 const sizes = [[1920, 1080], [1280, 720], [960, 540], [1024, 768]] as const
 const names = ['Mjölkmustaschmannen', 'Pepparkaksmästaren', 'Vintermustaschmannen', 'Midvintermörkret']
@@ -22,9 +22,8 @@ async function join(browser: Browser, tv: Page) {
   const phones = []
   for (const [index, name] of names.entries()) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(index + 1))
-    await skipJoinSteps(phone)
+    await joinGame(phone, url!)
+    await expectPlayers(tv, index + 1)
     await typeNisseName(phone, name)
     phones.push(phone)
   }

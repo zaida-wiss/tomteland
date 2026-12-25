@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { joinGame } from './intro.js'
+import { expectPlayers } from './helpers.js'
 
 test('spelarna syns uppe i TV:ns ram hela spelet med anslutning och tomtepengar som bild', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
@@ -8,8 +10,8 @@ test('spelarna syns uppe i TV:ns ram hela spelet med anslutning och tomtepengar 
   const phones = []
   for (const count of [1, 2]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
-    await phone.goto(url!)
-    await expect(tv.getByTestId('players')).toHaveText(String(count))
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
     phones.push(phone)
   }
   const bar = tv.getByRole('list', { name: 'Spelare' })

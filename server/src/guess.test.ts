@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 import { sampleCatalogue } from './story-blocks.js'
+import { createMystery } from './mystery.js'
 
 const players = ['a', 'b', 'c']
 
@@ -66,6 +67,14 @@ describe('tidig gissning', () => {
 })
 
 describe('gissningsvyn', () => {
+  it('skickar alltid läget guessOpen, även när gissningen är stängd, till spelare och åskådare', () => {
+    expect(view(newGame(), 'a').guessOpen).toBe(false)
+    expect(view(reach('round-6'), 'a').guessOpen).toBe(false)
+    expect(view(reach('round-6')).guessOpen).toBe(false)
+    expect(view(reach('round-7'), 'a').guessOpen).toBe(true)
+    expect(view(reach('round-7')).guessOpen).toBe(true)
+  })
+
   it('visas först när gissning är öppen, om spelaren kan gissa och försök kvar, utan kostnad', () => {
     expect(view(reach('round-6'), 'a').guess).toBeUndefined()
     expect(view(reach('round-7'), 'a').guess).toMatchObject({ canGuess: true, attemptsLeft: 1 })
@@ -84,8 +93,8 @@ describe('gissningsvyn', () => {
     expect(view(game).guessResults).toEqual(expected)
     expect(view(game, 'a').guessResults).toEqual(expected)
     expect(view(game, 'b').guessResults).toEqual(expected)
-    // Valen i `guess` listar hela utbudet med flit; allt annat får inte innehålla lösningen.
-    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined })
+    // Valen i `guess` och `choices` (beslut 2026-12-23, #576) listar hela utbudet med flit; allt annat får inte innehålla lösningen.
+    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined, choices: undefined })
     const everything = JSON.stringify([view(game), view(game, 'a'), view(game, 'b')].map(withoutOptions))
     for (const secret of [solution.item, solution.place, solution.motive]) expect(everything).not.toContain(secret)
     expect(everything).not.toContain('"solution"')
@@ -128,7 +137,7 @@ describe('rätt tidig gissning', () => {
 })
 
 describe('vinnaren i vyn', () => {
-  it('syns för alla (även TV:n) först när spelet har avslutats, utan lösning', () => {
+  it('syns för alla (även TV:n) först när spelet har avslutats; lösningen når inga mobiler', () => {
     const base = reach('round-7')
     const { solution } = base.mystery!
     const early = run(base, { type: 'guess', player: 'a', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
@@ -139,8 +148,14 @@ describe('vinnaren i vyn', () => {
       expect(v.phase).toBe('final')
       expect(v.guess).toBeUndefined()
       expect(v.guessResults).toBeUndefined()
-      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(v)).not.toContain(secret)
+      // TV:ns avslöjande (#128) är enda stället lösningen får finnas, och först nu när vinnaren är utsedd.
+      // `choices` listar hela utbudet med flit (beslut 2026-12-23, #576) och är lika före och efter vinsten.
+      expect(v.choices).toEqual(v.me && view(base, 'a').choices)
+      const shown = { ...v, reveal: undefined, choices: undefined }
+      for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(shown)).not.toContain(secret)
     }
+    for (const v of [view(game, 'a'), view(game, 'b')]) expect(v.reveal).toBeUndefined()
+    for (const v of [view(early), view(early, 'a')]) expect(v.reveal).toBeUndefined()
   })
 })
 
@@ -153,6 +168,26 @@ it('visar tio platser med exakt ett rätt svar och bevarar alternativen', () => 
   expect(view(JSON.parse(JSON.stringify(game)), 'a').guess!.options).toEqual(options)
 })
 
+// De tio godkända motiven (docs/specs/GISSNING_FINAL_SPEC.md, #222).
+const motiven = ['Hade bråttom', 'Bus som gick fel', 'Ville få en kompis', 'Ville ha samma sak',
+  'Ville hjälpa till', 'Var nyfiken', 'Ville överraska', 'Blev rädd', 'Blev arg', 'Förstod fel']
+
+it('visar tio motiv med exakt ett rätt svar, lika för alla lösningar', () => {
+  const rätta = new Set<string>()
+  for (const [i] of motiven.entries()) {
+    const result = createMystery(sampleCatalogue, {
+      tone: 'family', profiles: [{ player: 'a' }, { player: 'b' }]
+    }, size => size === motiven.length ? i : 0)
+    if (!result.ok) throw new Error(result.rule)
+    const game = reach('round-7')
+    const { motive } = view({ ...game, mystery: result.mystery }, 'a').guess!.options
+    expect(motive).toEqual(motiven)
+    expect(motive.filter(m => m === result.mystery.solution.motive)).toHaveLength(1)
+    rätta.add(result.mystery.solution.motive)
+  }
+  expect([...rätta]).toEqual(motiven)
+})
+
 it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => {
   const game = reach('round-7')
   const saved = structuredClone(game)
@@ -160,14 +195,69 @@ it('behåller barnmysteriets sparade motiv även när katalogen ändras', () => 
   saved.mystery!.plan[3].motives = motives
   expect(view(saved, 'a').guess!.options.motive).toEqual(motives)
   for (const pack of sampleCatalogue.packs.filter(p => p.tone === 'family')) {
-    expect(pack.motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-      'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+    expect(pack.motives).toEqual(motiven)
   }
 })
 
 it('startar utan valt tonläge med barnvänlig ton och barnmotiv', () => {
   const game = play(newGame(), { type: 'start', players: ['a', 'b'] })!
   expect(game.mystery!.tone).toBe('family')
-  expect(game.mystery!.plan[3].motives).toEqual(['Hade bråttom', 'Ville bara busa', 'Ville få en kompis',
-    'Var avundsjuk', 'Ville hjälpa till', 'Var nyfiken'])
+  expect(game.mystery!.plan[3].motives).toEqual(motiven)
+})
+
+// #576: `choices` i vyn är alternativen till misstankarna, från att spelet börjar. Aldrig vilket som är rätt.
+describe('alternativ till misstankarna', () => {
+  it('finns för spelarna från att spelet börjar, utan att öppna gissningen', () => {
+    expect(view(newGame(), 'a').choices).toBeUndefined()
+    const game = reach('intro')
+    const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
+    expect(view(game, 'a').choices).toEqual({ item: pack.items, place: pack.places, motive: pack.motives })
+    expect(view(game, 'a').guess).toBeUndefined()
+    expect(view(game).choices).toBeUndefined()
+    expect(view(game, 'främling').choices).toBeUndefined()
+  })
+
+  it.each(['intro', 'round-2', 'round-7', 'final'] as const)('vyn i %s är densamma vilken lösningen än är', phase => {
+    const game = reach(phase)
+    const { item, place, motive } = view(game, 'a').choices!
+    const views = item.flatMap((_, i) => players.map(culprit => {
+      const solution = { culprit, item: item[i], place: place[i], motive: motive[i] }
+      return JSON.stringify(view({ ...game, mystery: { ...game.mystery!, solution } }, 'a', 0))
+    }))
+    expect(views.length).toBeGreaterThan(1)
+    expect(new Set(views).size).toBe(1)
+    expect(views[0]).not.toContain('solution')
+  })
+})
+
+// #441: gissningen går alltid att öppna från marginalen när den är upplåst, även medan något pågår.
+describe('gissning medan något pågår (#441)', () => {
+  const guess = { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' } as const
+  const minigame = { actor: 'b', participants: players, prompt: 'x', played: [], deadline: 0, finished: false }
+  const under: [string, Partial<Game>][] = [
+    ['ett pågående minispel', { minigame }],
+    ['förberedelsen', { ready: [] }],
+    ['väntan före minispelet', { wait: { deadline: 1, after: false } }]
+  ]
+
+  it.each(under)('tas emot under %s och det som pågår fortsätter', (_, pagar) => {
+    const game = { ...reach('round-7'), ...pagar }
+    const guessed = run(game, guess)
+    expect(guessed).toEqual({ ...game, guesses: [expect.objectContaining({ player: 'a' })] })
+  })
+
+  it.each(under)('en helt rätt gissning under %s avslutar spelet och det som pågick', (_, pagar) => {
+    const game = { ...reach('round-7'), ...pagar }
+    const guessed = run(game, { type: 'guess', player: 'a', ...game.mystery!.solution })
+    expect(guessed).toMatchObject({ phase: 'final', winner: 'a' })
+    for (const kvar of ['minigame', 'ready', 'wait', 'timing'] as const) expect(guessed[kvar]).toBeUndefined()
+  })
+
+  it('är fortfarande stängd under paus', () => {
+    expect(play({ ...reach('round-7'), paused: true }, guess)).toBeUndefined()
+  })
+
+  it('är fortfarande stängd under sjätte minispelet', () => {
+    expect(play({ ...reach('round-6'), minigame }, guess)).toBeUndefined()
+  })
 })

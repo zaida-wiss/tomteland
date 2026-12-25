@@ -1,0 +1,33 @@
+/* Gissa tiden (#514): lugn skärm, ett fokus. */
+.gissatiden { display: grid; gap: .75rem; justify-items: center; align-content: center; color: #fff7db }
+.gissatiden p { margin: 0 }
+.gissatiden .countdown { color: #ffd36b }
+.tv .gissatiden-text { font-size: 1.8rem }
+.gissatiden-ordning { margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; list-style: none; counter-reset: plats }
+.gissatiden-ordning li { counter-increment: plats; padding: .3rem 1rem; font-size: 1.4rem }
+.gissatiden-ordning li::before { content: counter(plats) '. ' }
+/* Mobilen är tom så när som på knappen, som är lätt att träffa direkt när mobilen vänds. */
+main:not(.tv):has(.gissatiden) {
+  & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
+  & .gissatiden { font-size: 1.4rem }
+  & .gissatiden:has(button) { min-height: 70dvh }
+  & .gissatiden-stopp { width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: 0; border-radius: 50%; font-size: 2.6rem }
+  & .gissatiden-stopp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
+}
+.gissatiden-ordning li.gissatiden-rad { display: grid; justify-items: center; align-content: start; gap: 0; padding-block: 0; font-size: 1.15rem; line-height: 1.25 }
+/* Stoppnumret står på namnets rad. I den sorterade listan säger ”Plats” ordningen, även vid delad plats. */
+.gissatiden-ordning li.gissatiden-rad::before { content: none }
+.gissatiden-rad > :first-child::before { content: counter(plats) '. ' }
+.gissatiden-ordning.sorterad .gissatiden-rad > :first-child::before { content: none }
+.gissatiden-tid, .gissatiden-pris { font-variant-numeric: tabular-nums }
+.gissatiden-vinnare { font-weight: 700; color: #ffd36b }
+/* Många spelare (#515): namnet på en rad och resten på nästa, så att alla ryms på TV:n. */
+.gissatiden-ordning.manga { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: .1rem .25rem }
+.gissatiden-ordning.manga li.gissatiden-rad { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0 .3rem; padding-inline: 0; font-size: .95rem; line-height: 1.15 }
+.manga .gissatiden-rad > :first-child { flex-basis: 100%; text-align: center }
+/* Vinnarens rad får samma höjd som de andra. */
+.manga .gissatiden-rad:has(.gissatiden-vinnare) > :first-child { flex-basis: auto }
+
+/* Sorteringskampen (#518): listan står i platsordning, inte efter tid, så den numreras inte. Stoppsymbolen är reserven för en död mobil. */
+.sorteringskampen .gissatiden-ordning li::before { content: none }
+.sorteringskampen .symbol-button { margin-left: .6rem; vertical-align: middle }

@@ -10,10 +10,6 @@ main.tv { width: min(100%, 80rem) }
 .panel > h2 { font-size: 1.15rem }
 .panel > code { font-size: .9rem; margin-bottom: .8rem }
 .roster {
-  background: rgba(13, 32, 62, .28);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid #ffffff38;
   border-radius: 1.5rem;
   padding: 1rem;
   color: #fff7db;
@@ -53,11 +49,12 @@ main.tv { width: min(100%, 80rem) }
 .own .elf-info { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr) }
 .own .elf-info > * { min-width: 0 }
 .own .elf-info :is(strong, .nisse-line) { width: 100% }
-/* Tärningarna delar en kolumn längst till vänster: en vid figuren och en vid nissenamnet. */
-.own .reroll, .own .dice { position: absolute; left: 0; width: 3rem; margin: 0; padding-inline: 0 }
-.own .reroll { top: 2rem }
-.own .dice { bottom: 0 }
-.own .name-field { margin: 0; padding-inline: 3.4rem; flex-wrap: wrap; align-items: center }
+/* Små tärningar i en kolumn till höger: en vid figuren och en vid nissenamnet. Ytan att trycka på är större än symbolen. */
+.own .reroll, .own .dice { position: absolute; right: 0; width: 44px; min-height: 44px; margin: 0; padding: 0; font-size: 1.05rem; line-height: 1 }
+.own .reroll { top: 8% }
+.own .dice { top: 50%; translate: 0 -50% }
+.own .name-field:has(.dice) { min-height: 44px }
+.own .name-field { position: relative; margin: 0; padding-inline: 46px; flex-wrap: wrap; align-items: center }
 .own .name-field input { flex: 1 1 0; width: 100%; min-width: 0; max-width: 100% }
 .own .name-field [role="alert"] { flex-basis: 100% }
 .own .name-text { min-width: 0; overflow-wrap: anywhere; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-shadow: inherit }
@@ -71,20 +68,53 @@ main.tv { width: min(100%, 80rem) }
 .own .dice::before { content: '🎲' }
 /* Fotot och namnet ligger direkt på bakgrunden; lobbyn bakom syns inte förrän stegen är klara. */
 main:not(.tv):has(.join-step) :is(header, .panel > :not(.own), .own > :not(.join-step)) { opacity: 0 }
+/* Mobilen: nissen, namnet, tomtepengarna och lobbyn ligger fritt på den mörka bakgrunden, med snövit text och utan ruta.
+   Bara spelets egen text har glas. Det ligger på ::before, eftersom suddning på panelen skulle flytta knapparna i hörnet. */
 main:not(.tv) section:has(.own) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+main:not(.tv):has(.own) :is(.own, .own .elf-info *, .own .balance, .panel > :not(.game), header *) { color: #fff }
+main:not(.tv):has(.own) > header { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none }
+main:not(.tv) .own button:not(.nasta, .skip) { background: none; border: 0; color: #fff }
+main:not(.tv) .panel > .titta-pa-tv { position: fixed; inset: auto 0 .75rem; margin: 0; font-size: .95rem; pointer-events: none }
+/* Lobbyn: nissen upptar halva skärmen. Under står det riktiga namnet stort och nissenamnet litet. */
+main:not(.tv):has(.own .reroll) > header { display: none }
+main:not(.tv) .own .elf-portrait.full { width: auto; max-width: calc(100% - 96px) }
+main:not(.tv) .own .elf-portrait.full svg { width: auto; max-width: 100%; height: 50dvh; margin: 0 auto }
+main:not(.tv) .own .reroll ~ .elf-info strong { font-size: 2rem }
+main:not(.tv) .own .reroll ~ .elf-info :is(.nisse-line, strong > .name-field) { font-size: 1rem; opacity: 1 }
+/* Svep och pilar för figur och namn (#246). Kanten av grannfiguren sticker fram vid sidorna. */
+.own .figure-swipe { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-drag: none }
+.own .figure-swipe image { -webkit-user-drag: none; pointer-events: none }
+.own .figure-swipe .peek { position: absolute; top: 0; bottom: 0; width: 40px; opacity: .45; display: flex; align-items: center; pointer-events: none }
+.own .figure-swipe .peek.prev { left: 0 }
+.own .figure-swipe .peek.next { right: 0 }
+main:not(.tv) .own .figure-swipe .peek svg { width: 100%; height: 100% }
+.own .step { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; width: 44px; min-height: 44px; margin: 0; padding: 0; font-size: 1.8rem; line-height: 1 }
+.own .figure-swipe .step.prev { left: 0 }
+.own .figure-swipe .step.next { right: 0 }
+/* Tärningen står kvar längst ut till höger. Pilarna ligger under namnet, så att långa namn inte delas. */
+.own .name-field:has(.step) { padding: 0 46px 44px; touch-action: pan-y; user-select: none }
+.own .name-field:has(.step) .dice { top: calc((100% - 44px) / 2) }
+.own .name-field .step { top: auto; bottom: 0; translate: -50% 0 }
+.own .name-field .step.prev { left: calc(50% - 30px) }
+.own .name-field .step.next { left: calc(50% + 30px) }
+.own .name-field:has(input) .step { display: none }
+.own .elf-info :is(strong, .nisse-line) .name-field:has(input) { padding-inline: 0 }
+/* 33, inte 38: andra plattformar ritar texten några pixlar högre, och allt ska ändå rymmas på 320 × 568. */
+@media (max-height: 640px) { main:not(.tv) .own .elf-portrait.full svg { height: 33dvh } }
+main:not(.tv) .panel > .game { position: relative; isolation: isolate; padding: .5rem; border-radius: 1.5rem }
+main:not(.tv) .panel > .game::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas); border: 1px solid var(--glas-kant); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
 .hidden-code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-/* Så mycket bakgrund som möjligt: inga ramar eller plattor, bara texten med skugga. */
+/* Nissarna står direkt i bilden. Bara texten har platta. */
 .roster, .tv section:has(> dl) { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 .roster :is(h2, strong, .nisse-line, .balance, p), .player-bar li { text-shadow: 0 2px 4px #06192d, 0 0 8px #06192d }
-.own button { margin-bottom: .4rem; border-color: #ffe294; font-size: 1rem }
+.own button { margin-bottom: .4rem; font-size: 1rem }
 .own button:focus-visible { outline: 3px solid white; outline-offset: 3px }
 @container (min-width: 20rem) and (max-width: 38rem) {
   .elves .elf { flex-basis: 45% }
 }
-.remove { margin: .2rem 0 0; padding: .1rem .6rem; font-size: .95rem; background: transparent; border: 1px solid #e0463c; color: #ffb3ad }
+.remove { margin: .2rem 0 0; padding: .1rem .6rem; font-size: .95rem; background: transparent; border: 1px solid #fff7db99 }
 .host-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: .8rem }
 .host-bar button { font-size: 1.1rem; margin: 0 }
-.host-bar .end { border-color: #e0463c }
 .name-field { display: flex; gap: .4rem; justify-content: center; margin: .5rem 0; }
 .name-field input { font: inherit; padding: .3rem .5rem; max-width: 12rem; }
 .photo-controls { display: flex; gap: .4rem; justify-content: center; margin: .4rem 0; }
@@ -92,8 +122,15 @@ main:not(.tv) section:has(.own) { background: none; border: 0; box-shadow: none;
 .photo-stage { user-select: none; width: 14rem; touch-action: none; cursor: grab; }
 .photo-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 /* Stående oval att passa in huvudet i. */
-.photo-camera { width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; transform: scaleX(-1); }
-label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid currentColor; border-radius: .4rem; cursor: pointer; }
+.photo-camera { display: block; width: 12rem; aspect-ratio: 3 / 4; max-width: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #ffe294; }
+.photo-viewfinder { position: relative; touch-action: none; user-select: none; }
+/* Kamerans ström behöver finnas i sidan, men det man ser är den ritade bilden. */
+.photo-viewfinder video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+/* Diskreta symboler i ovalens tomma hörn. */
+.photo-viewfinder button { position: absolute; bottom: 0; width: 48px; height: 48px; min-height: 0; padding: 0; border-radius: 50%; background: #06192dcc; font-size: 1.6rem; }
+.photo-viewfinder .ut { left: -2rem; }
+.photo-viewfinder .in { right: -2rem; }
+label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem; cursor: pointer; background: var(--glas); border: 1px solid #fff7db99 }
 
 .player-bar .answered { font-size: 1.1rem; line-height: 1 }
 .player-bar .answered[data-done="true"] { color: #6fd07f }
@@ -105,21 +142,27 @@ label.button { display: inline-block; padding: .4rem .8rem; border: 1px solid cu
 .own .name-field:has(input) { padding-inline: 0 }
 .own .name-field:has(input) .dice { display: none }
 
-/* Lobbyn (WCAG): genomskinligt frostat glas, bara så stort som texten, med svart text. */
-.tv:has(> .invite) :is(.roster .elf-info :is(strong, .nisse-line), .portal h3, .portal figcaption, .panel dl),
-main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p, .join-step p) {
-  width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem;
-  background: #ffffff85; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  color: #000; text-shadow: none; border-radius: .7rem;
+/* I TV:ns lobby finns ingen panel. Där står varje text på eget glas, bara så stort som texten. */
+.tv:has(> .invite) :is(.roster .elf-info :is(strong, .nisse-line), .portal figcaption, .panel dl), .join-step p {
+  width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem; border-radius: .7rem;
+  background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: var(--glas-text);
 }
-.tv:has(> .invite) :is(.roster .elf-info, .portal figcaption, .panel dl) :is(strong, span, b, dt, dd),
-main:not(.tv):has(.own .reroll, .join-step) :is(header, .own .elf-info, .panel > dl) :is(h1, p, strong, span, b, dt, dd) { color: #000; text-shadow: none }
 .tv:has(> .invite) .roster .elf-info { align-content: start }
-/* Oskärpa gör plattan till referens för tärningen: i egna kortet räcker den genomskinliga ytan. */
-main:not(.tv) .own .elf-info :is(strong, .nisse-line) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-block: 0 }
-@media (max-height: 700px) { main:not(.tv):has(.own .reroll, .join-step) :is(header :is(h1, p), .own .elf-info :is(strong, .nisse-line, .balance), .panel > dl, .panel p, .own > p) { padding-block: 0 } }
+.tv:has(> .invite) .roster .elf-info :is(strong, .nisse-line) { color: #fff; opacity: 1 }
 /* Pricken och namnet på samma rad, även när namnet är långt. Till vänster finns plats för tärningen. */
-.own .elf-info strong { display: flex; justify-content: center; align-items: center; padding-inline: 3.4rem .2rem }
-.own .elf-info strong .name-field { flex: 0 1 auto; min-width: 0; padding: 0 }
+.own .elf-info strong { display: flex; justify-content: center; align-items: center; padding-inline: 46px }
+.own .elf-info strong:has(.name-field) { padding-inline: 0 }
+.own .elf-info strong .name-field { flex: 1; min-width: 0 }
 .own .elf-info strong:has(input) { padding-inline: 0 }
 .own .elf-info strong .name-field:has(input) { flex: 1 }
+@media (max-height: 640px) { main:not(.tv) .panel > .game { padding: .25rem } }
+
+/* Vuxen eller barn (#544). Symbol, text, bock och ljus platta visar valet. Röd kant bara när något saknas. */
+.level-choice { display: flex; gap: .5rem; justify-content: center; margin: .3rem auto; padding: .25rem; width: fit-content; border: 2px solid transparent; border-radius: 1.2rem }
+main:not(.tv) .own .level-choice button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .2rem; min-width: 6rem; min-height: 44px; margin: 0; padding: .4rem .8rem; border: 2px solid #fff7db99; border-radius: 1rem; background: var(--glas); color: #fff }
+main:not(.tv) .own .level-choice button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }
+.level-choice svg { fill: currentColor }
+main:not(.tv) .own > .level-choice button { flex-direction: row; justify-content: center; min-width: 5rem; padding: .2rem .7rem }
+main:not(.tv) .own > .level-choice svg { height: 1.4rem }
+main:not(.tv) .own > .level-choice button + button svg { height: 1rem }
+.level-choice.missing, .join-step input[aria-invalid="true"] { border: 3px solid var(--fokus) }

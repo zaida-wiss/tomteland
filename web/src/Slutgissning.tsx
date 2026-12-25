@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView } from '@tomteland/shared'
 import { complete, nisseName, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
@@ -26,14 +26,14 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
   if (me.sealed) return <p className="forseglad" role="status"><span aria-hidden="true">✓</span> Förseglad</p>
   if (!me.options) {
     if (me.attemptsLeft === 0) return <p className="forseglad" role="status">Inga försök kvar</p>
-    return discussion ? <p role="status">Slutgissningen öppnas när betänketiden börjar.</p> : null
+    return discussion ? <p role="status">Du har {me.attemptsLeft} försök kvar. Slutgissningen öppnas när betänketiden börjar. I finalen får du inget svar.</p> : null
   }
   if (confirming) return (
     <div className="gissning"><div className="gissning-val" role="group" aria-label="Bekräfta slutgissningen">
       <p>{confirming.length === 0 ? 'Vill du avstå från att gissa?'
         : confirming.length === 1 ? 'Försegla din gissning?' : 'Försegla båda gissningarna?'} Det går inte att ändra.</p>
       <div className="gissning-rad">
-        <button className="gissning-huvud" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
+        <button className="gissning-huvud nasta" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
         <button className="gissning-knapp" onClick={() => setConfirming(undefined)}>✕ Ändra</button>
       </div>
     </div></div>
@@ -43,7 +43,7 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
     <button className="gissning-knapp" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden="true">🔎</span> Slutgissning</button>
     {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} names={names}>
       {first && <p>Gissning 1: {nisseName(first.seat, names)} är sparad.</p>}
-      <button className="gissning-huvud" disabled={!complete(val)}
+      <button className="gissning-huvud nasta" disabled={!complete(val)}
         onClick={() => setConfirming([...first ? [first] : [], answer(val)])}>Försegla</button>
       <div className="gissning-rad">
         {!first && me.attemptsLeft > 1
@@ -57,8 +57,21 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
 }
 
 // Finalens klocka på TV:n (#367). Diskussionen har en fråga; betänketiden visar bara nedräkningen.
-export function FinalClock({ clock }: { clock: NonNullable<Final['clock']> }) {
-  const total = Math.ceil(clock.remaining / 1000)
+// Servern äger tiden (#567). Här räknas bara visningen ned mellan två vyer, och står still under paus.
+function useFinalCountdown(remaining: number, paused: boolean) {
+  const [ms, setMs] = useState(remaining)
+  useEffect(() => {
+    setMs(remaining)
+    if (paused) return
+    const end = Date.now() + remaining
+    const timer = window.setInterval(() => setMs(Math.max(0, end - Date.now())), 200)
+    return () => window.clearInterval(timer)
+  }, [remaining, paused])
+  return ms
+}
+
+export function FinalClock({ clock, paused = false }: { clock: NonNullable<Final['clock']>, paused?: boolean }) {
+  const total = Math.ceil(useFinalCountdown(clock.remaining, paused) / 1000)
   const time = Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
   return (
     <div className="final-clock">

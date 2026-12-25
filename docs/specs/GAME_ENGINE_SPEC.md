@@ -1,8 +1,13 @@
 # Spelmotor
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Introduktion, tio platser med ett minispel var (första är Would you rather, övriga slumpas) och final; de tio minispelen ersätter de fem huvudrundorna. Motiven och gissningar öppnas efter sjätte minispelet. Gemensam övergång först när alla erforderliga spelare är klara; första tryck går vidare. Vanliga val saknar tidsgräns.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Introduktion, tio platser med ett minispel var (första är Would you rather, övriga slumpas i ordning, beslut 2026-12-23) och final; de tio minispelen ersätter de fem huvudrundorna. Motiven och gissningar öppnas efter sjätte minispelet. Gemensam övergång först när alla erforderliga spelare är klara; första tryck går vidare. Vanliga val saknar tidsgräns.
 ## Regler
 Tomtepengar startar på noll (beslut 2026-12-20), tjänas genom prestation och samarbete. Köp och budgivning får inte ge oväntad extra kostnad. Mekaniska effekter fungerar som utlovat. Chansningar kan vilseleda. Opinionskollen sammanställer aktiva markeringar anonymt per kategori; underlag fryses efter tionde minispelet före slutna finalbud.
 Högst två gissningar; alla gissningar är gratis (beslut 2026-12-20), korrekt tidig gissning avslutar spelet. Felrespons gemensam: antal rätt, inte kombination. Första försöket öppnas efter sjätte minispelet, det andra är finalens förseglade slutgissning. Fel gissning utesluter inte deltagande i tävlingar. Efter tionde minispelet lämnas samtliga återstående gissningar (0–2) hemligt före samtidig bedömning. Korrekt lösning vinner, vid flera korrekta högsta saldo, vid lika utslagsminispel. Ingen korrekt: se [ingen löste mysteriet](GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen). Alla förbrukade försök innebär ändå avslut av tionde minispelet.
+## Start och Snart minispel
+TV:n startar spelet. Spelarna röstar inte om det (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #674.
+
+På Snart minispel har TV:n samma hoppa över-symbol som i övriga lägen, med bekräftelse. Den startar minispelet med dem som har tryckt Redo, och hoppar över det om de är färre än två (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #721.
+
 ## Acceptans
 Testa övergångar, samtidiga handlingar, saldo, köp, gissningsgränser, slutgissningar och att lösningen aldrig ändras. Privat information exponeras inte.
 ## Öppet
@@ -27,4 +32,4 @@ Antaganden som ägaren kan ändra:
 - Varje moment har tills vidare bara en Klar-knapp. Minispel och berättelse fyller momenten i senare ärenden.
 - Starta-markeringar nollställs när spelet återupptas. Om ett utträde gör att de kvarvarande markeringarna räcker till majoritet återupptas spelet direkt.
 - Automatisk paus vid nätavbrott under minispel ingår i minispelsärendet (#14), eftersom minispel saknas ännu.
-- Alla spelkommandon räknas som spelaktivitet och förlänger sessionens 72 timmar.
+- Alla spelkommandon räknas som spelaktivitet och förlänger sessionens 14 dagar.
