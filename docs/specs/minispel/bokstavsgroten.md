@@ -20,6 +20,9 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 - Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
 - Mobilen har en ljudknapp. Trycker man på den säger rösten: ”Flytta på bokstäverna. Vilket ord ska det bli?” (2026-12-23). Tolkning: alla får knappen, den säger aldrig svaret, och rösten är inspelad i förväg.
 
+## Layout
+- Bokstäverna ligger bara i en rad överst, där varje bokstav har ett understreck. De krymper så att alla ryms och dras därifrån till sin ruta (ägaren 2026-12-25, ärende #792). Inga lösa bokstäver nere. Tolkning: ingen extra yta ska finnas.
+
 ## Gul ram när man fastnar (ägaren 2026-12-25, ärende #793)
 - Om man inte har fått en enda bokstav på rätt plats på en minut, blir ramen på platshållaren gul när en rätt bokstav läggs på den.
 - Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav.
