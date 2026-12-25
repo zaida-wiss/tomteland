@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-25 – Bokstavsgröten: bokstäverna ligger bara i raden överst (ägaren, ärende #792)
+Bokstäverna dras upp till en rad överst, där varje bokstav har ett understreck. De krymper så att de ryms och placeras därifrån i rutorna. Det finns ingen lösa-bokstäver-yta nere. Förslaget är i [#792](https://github.com/zaida-wiss/tomteland/issues/792) och står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md#layout).
+
 ## 2026-12-25 – Gissa tiden: vinnarplatsen får inte delas, de som delar första plats gör upp tills en vinnare finns (ägaren, ärende #633, ersätter ”tre eller fler delar första plats spelar om en gång”)
 Bara vinnarplatsen får inte vara delad. Delar två eller fler första plats spelar de om, bara de, och upprepar tills en vinnare finns. Lägre delade placeringar står kvar som delad plats. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
