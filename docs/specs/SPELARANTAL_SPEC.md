@@ -11,7 +11,7 @@ Spelet ska ha olika upplägg för olika antal spelare. Fördelningar räknas i p
 | Andel av potten, var för sig | 60/40 % | 50/30/20 % | 40/30/20/10 % | 1:a 50 %, resten delar 50 % i fallande trappa |
 
 - Potten är 50 tomtepengar per spelare. Andelar avrundas nedåt. Delad placering delar lika.
-- Lagspel: antalet lag beror på antalet spelare, lagen slumpas så lika stora som möjligt och vinnarlaget delar potten lika.
+- Lagspel: antalet lag beror på antalet spelare, lagen slumpas så lika stora som möjligt och vinnarlaget delar potten lika. Julcharader och Rita-gissa har ingen pott utan ger 50 tomtepengar per rätt gissning (beslut 2026-12-26).
 - Lagspel körs från 4 spelare. Vid 2 och 3 spelare spelas det individuellt (beslut 2026-12-23).
 - Antalet lag beror på tävlingen och står i minispelets spec. [Julcharader](minispel/julcharader.md) och [Rita-gissa](minispel/rita-gissa.md) har högst tre lag. [Säker på det?](minispel/ska-vi-sla-vad.md) har egna gränser (beslut 2026-12-23).
 - Samma privata uppgift får ges till högst två spelare vid 2–10, fyra vid 11–20 och sex vid 21–30.
