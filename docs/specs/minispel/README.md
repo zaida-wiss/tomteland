@@ -47,6 +47,14 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 Vid fortsatt oavgjort görs ett nytt utslag. Inget särskilt utslagsspel byggs.
 
+Så här spelas utslaget i Rita-gissa och Julcharader i lag (#511, tolkning enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad):
+
+- Vart och ett av lagen på förstaplatsen får en tur var. De 60 sekunderna på klockan delas lika: 30 sekunder var för två lag, 20 för tre. Nedräkning, läsning och val av den som gissade ingår inte.
+- Flest poäng vinner. De lika lagen börjar lika, så totalen avgör. Vinnarlaget får hela potten, som delas ut en gång.
+- Ett lag som inte längre kan spela är inte med. Finns inga ord kvar i Rita-gissa delar lagen potten.
+- Hoppar spelledaren över minispelet under utslaget delas ingen pott ut, som vanligt.
+- Gissa tiden har ett [eget omspel](tvaminuterskanslan.md).
+
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
 
 ## Visningsläget (beslut 2026-12-26, #819)

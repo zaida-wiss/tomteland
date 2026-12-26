@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { startTurn, type Turn } from './drawing.js'
+import { PLAYOFF_TIME, startTurn, type Turn } from './drawing.js'
 
 // Rita-gissa i lag (#505) som ren logik: lagen, turordningen och potten. Turen själv finns i drawing.ts.
 
@@ -19,6 +19,8 @@ export type Match = {
   /** Rätta ord per lag i avslutade turer. */
   scores: number[]
   pot: number
+  /** Utslag (#511): lagen som delar förstaplatsen, i turordning. Turerna räknas då om från 0, en per lag. */
+  playoff?: number[]
   /** Vinnande lag och vad var och en i dem fick. Finns när matchen är slut. */
   result?: { winners: number[], share: number }
 }
@@ -47,12 +49,20 @@ function pickDrawer(team: string[], drawn: string[], left: string[], online: str
   return choice.length ? choice[draw(choice.length)] : undefined
 }
 
+// Laget som har tur nummer `turn`.
+const teamAt = (match: Match, turn = match.turn) => match.playoff ? match.playoff[turn]! : turn % match.teams.length
+
 // Ger tur nummer `from`, eller nästa lag som har någon kvar. Är turerna slut får man inget.
 function turnFrom(match: Match, from: number, used: string[], left: string[], online: string[], draw: Draw): MatchState | undefined {
-  for (let number = from; number < match.teams.length * TURNS_PER_TEAM; number++) {
-    const drawer = pickDrawer(match.teams[number % match.teams.length]!, match.drawn, left, online, draw)
+  const turns = match.playoff?.length ?? match.teams.length * TURNS_PER_TEAM
+  for (let number = from; number < turns; number++) {
+    const drawer = pickDrawer(match.teams[teamAt(match, number)]!, match.drawn, left, online, draw)
     const turn = drawer === undefined ? undefined : startTurn(drawer, used, draw)
-    if (turn) return { match: { ...match, turn: number, drawn: [...match.drawn, turn.drawer] }, turn, used: [...used, turn.word] }
+    if (turn) return {
+      match: { ...match, turn: number, drawn: [...match.drawn, turn.drawer] },
+      turn: match.playoff ? { ...turn, time: Math.floor(PLAYOFF_TIME / turns) } : turn,
+      used: [...used, turn.word]
+    }
   }
 }
 
@@ -69,15 +79,21 @@ export function replaceDrawer(match: Match, used: string[], left: string[], onli
 
 /** Efter en avslutad tur: orden räknas, och nästa lag står på tur eller så avgörs matchen. */
 export function advanceMatch(match: Match, turn: Turn, used: string[], left: string[], online: string[], draw: Draw = randomInt) {
-  const playing = match.turn % match.teams.length
+  const playing = teamAt(match)
   const scores = match.scores.map((score, team) => team === playing ? score + turn.solved.length : score)
   const counted = { ...match, scores }
   const next = turnFrom(counted, match.turn + 1, used, left, online, draw)
   if (next) return { ...next, payout: {} as Record<string, number> }
-  // Flest rätta ord vinner. Lag utan någon kvar räknas inte. Lika delar lika, avrundat nedåt.
+  // Flest rätta ord vinner. Lag utan någon kvar räknas inte, och i ett utslag bara lagen som är med i det.
   const present = match.teams.map(team => team.filter(p => !left.includes(p)))
-  const best = Math.max(...scores.filter((_, team) => present[team]!.length))
-  const winners = scores.map((_, team) => team).filter(team => present[team]!.length && scores[team] === best)
+  const contenders = scores.map((_, team) => team).filter(team => present[team]!.length && (match.playoff?.includes(team) ?? true))
+  const best = Math.max(...contenders.map(team => scores[team]!))
+  const winners = contenders.filter(team => scores[team] === best)
+  // Lika på förstaplatsen (#511): utslag bara mellan dem. De börjar lika, så totalen avgör. Finns inga ord kvar delar de potten.
+  if (winners.length > 1) {
+    const playoff = turnFrom({ ...counted, playoff: winners }, 0, used, left, online, draw)
+    if (playoff) return { ...playoff, payout: {} as Record<string, number> }
+  }
   const members = winners.flatMap(team => present[team]!)
   const share = members.length ? Math.floor(match.pot / members.length) : 0
   const payout: Record<string, number> = Object.fromEntries(members.map(member => [member, share]))
@@ -86,7 +102,7 @@ export function advanceMatch(match: Match, turn: Turn, used: string[], left: str
 
 /** Vad en spelare får veta om lagen. Spelare anges med plats från 1. */
 export function matchView(match: Match, turn: Turn, players: string[], left: string[], player?: string) {
-  const playing = match.turn % match.teams.length
+  const playing = teamAt(match)
   const mine = match.teams.findIndex(team => player !== undefined && team.includes(player))
   return {
     teams: match.teams.map(team => team.filter(p => !left.includes(p)).map(p => players.indexOf(p) + 1)),
@@ -94,6 +110,7 @@ export function matchView(match: Match, turn: Turn, players: string[], left: str
     drawer: players.indexOf(turn.drawer) + 1,
     scores: match.scores.map((score, team) => !match.result && team === playing ? score + turn.solved.length : score),
     ...mine >= 0 && { mine },
+    ...match.playoff && { playoff: match.playoff },
     ...match.result && { result: match.result }
   }
 }
