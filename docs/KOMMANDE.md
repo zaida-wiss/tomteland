@@ -115,3 +115,4 @@
 - Tydligt resultat och poäng efter varje runda och minispel, och vem som använt fördelar och nissesamtal – [#760](https://github.com/zaida-wiss/tomteland/issues/760)
 - Reaktionsfoto: den tagna bilden syns där kamerabilden var, man kan ta om den med en knapp och förhandsvisningen är större – [#833](https://github.com/zaida-wiss/tomteland/issues/833)
 - Alla minispel: ingen modal, spelet fyller skärmen så mycket som möjligt mellan navbarna – [#834](https://github.com/zaida-wiss/tomteland/issues/834)
+- Detektivboken: anteckningarna som punktlista, ingen ledtrådslogg – [#847](https://github.com/zaida-wiss/tomteland/issues/847)

@@ -24,11 +24,18 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
-  await phones[0].getByLabel('Mina anteckningar').fill('Bagaren luktade pepparkaka')
+  await phones[0].getByLabel('Mina anteckningar').pressSequentially('Bagaren luktade pepparkaka')
+  await phones[0].keyboard.press('Enter')
+  // #847: anteckningarna är en punktlista. Enter ger en ny punkt, och radering tar bort den tomma.
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka\n• ')
+  await phones[0].keyboard.press('Backspace')
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka')
+  await phones[0].keyboard.press('Enter')
+  await phones[0].keyboard.type('Gröna vantar')
   await phones[0].reload()
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
-  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('Bagaren luktade pepparkaka')
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka\n• Gröna vantar')
   // Den andra telefonen ser aldrig anteckningen, och ingen text skickades till servern.
   await phones[1].getByRole('button', { name: /Spelbok/ }).click()
   await expect(phones[1].getByLabel('Mina anteckningar')).toHaveValue('')

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { SymbolButton } from './Icon'
 import { iMarginalen } from './marginal'
-import { spelbok } from './spelbokslager'
+import { punkta, skrivPunkter, spelbok } from './spelbokslager'
 import { exempelbok } from './exempelbok'
 import { misstankar, type Grad, type Kategori } from './misstankar'
 import { Misstankslista, type Post } from './Misstankslista'
@@ -42,7 +42,7 @@ export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla,
   const [text, setText] = useState(() => {
     // Vite ersätter DEV med false i alla byggen, så exemplet följer aldrig med ut.
     if (import.meta.env.DEV) exempelbok(bok, window.parent !== window)
-    return bok.las()
+    return punkta(bok.las())
   })
   const [kategori, setKategori] = useState<Kategori>('culprit')
   // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
@@ -72,7 +72,14 @@ export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla,
             <label>
               <small>Bara i din telefon</small>
               <textarea aria-label="Mina anteckningar" value={text} rows={6} placeholder="Skriv ledtrådar här"
-                onChange={event => { setText(event.target.value); bok.skriv(event.target.value) }} />
+                onChange={event => {
+                  const falt = event.target
+                  const raderar = (event.nativeEvent as InputEvent).inputType?.startsWith('delete') ?? false
+                  const ny = skrivPunkter(falt.value, falt.selectionStart, raderar)
+                  // Fältet skrivs direkt, så att markören inte hoppar till slutet.
+                  if (ny.text !== falt.value) { falt.value = ny.text; falt.setSelectionRange(ny.markor, ny.markor) }
+                  setText(ny.text); bok.skriv(ny.text === '• ' ? '' : ny.text)
+                }} />
             </label>
           ) : (
             <>
