@@ -22,6 +22,9 @@ function openAuction(game = afterWindow(), context = ctx()) {
   return play(game, { type: 'host', action: 'skip' }, context)!
 }
 
+// Efter de dolda buden följer den öppna budgivningen (#492). Utan höjningar säljs allt efter 10 sekunder.
+const unraised = (game: Game, context = ctx()) => play(game, { type: 'timeout' }, { ...context, now: 10000 })!
+
 describe('auktion efter ett minispel', () => {
   it('två spelare bjuder på samma sak, den som bjöd högst får den och betalar', () => {
     const context = ctx()
@@ -29,6 +32,7 @@ describe('auktion efter ett minispel', () => {
     game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 30 }, context)!
     game = play(game, { type: 'bid', player: 'b', kind: 'peek', amount: 50 }, context)!
     game = play(game, { type: 'pass', player: 'c' }, context)!
+    game = unraised(game)
     expect(game.coins).toEqual({ a: 100, b: 50, c: 100 })
     expect(game.advantages).toEqual({ b: [{ id: 'round-3-peek', kind: 'peek', price: 50 }] })
   })
@@ -39,6 +43,7 @@ describe('auktion efter ett minispel', () => {
     game = play(game, { type: 'bid', player: 'b', kind: 'pass', amount: 40 }, context)!
     game = play(game, { type: 'bid', player: 'a', kind: 'pass', amount: 40 }, context)!
     game = play(game, { type: 'pass', player: 'c' }, context)!
+    game = unraised(game)
     expect(game.advantages).toEqual({ b: [{ id: 'round-3-pass', kind: 'pass', price: 40 }] })
     expect(game.coins).toEqual({ a: 100, b: 60, c: 100 })
   })
@@ -49,6 +54,7 @@ describe('auktion efter ett minispel', () => {
     game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 10 }, context)!
     game = play(game, { type: 'bid', player: 'b', kind: 'pass', amount: 10 }, context)!
     game = play(game, { type: 'pass', player: 'c' }, context)!
+    game = unraised(game)
     expect(game.advantages).toEqual({ a: [{ id: 'round-3-peek', kind: 'peek', price: 10 }], b: [{ id: 'round-3-pass', kind: 'pass', price: 10 }] })
   })
 
@@ -81,6 +87,7 @@ describe('auktion efter ett minispel', () => {
     expect(JSON.stringify(view(game, 'c', 0, undefined, ['a', 'b', 'c']))).not.toContain('"amount"')
     expect(view(game, 'a', 0, undefined, ['a', 'b', 'c']).auction?.resolved).toBe(false)
     game = play(game, { type: 'pass', player: 'c' }, context)!
+    game = unraised(game)
     expect(view(game).auction?.results).toEqual([{ seat: 1, kind: 'peek', amount: 30, won: true }])
     // Mobilen får veta att auktionen är klar, utan att få se buden.
     expect(view(game, 'b', 0, undefined, ['a', 'b', 'c']).auction?.resolved).toBe(true)
@@ -92,7 +99,7 @@ describe('auktion efter ett minispel', () => {
     let game = openAuction(afterWindow(), context)
     game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 30 }, context)!
     // c är frånkopplad och väntas inte in
-    expect(play(game, { type: 'bid', player: 'b', kind: 'peek', amount: 20 }, context)?.advantages).toEqual({ a: [{ id: 'round-3-peek', kind: 'peek', price: 30 }] })
+    expect(unraised(play(game, { type: 'bid', player: 'b', kind: 'peek', amount: 20 }, context)!, context).advantages).toEqual({ a: [{ id: 'round-3-peek', kind: 'peek', price: 30 }] })
   })
 
   it('paus fryser auktionen: inga bud går igenom under paus', () => {
@@ -118,5 +125,91 @@ describe('auktion efter ett minispel', () => {
     expect(openAuction(afterWindow(), ctx([])).auction).toBeUndefined()
     const last = { ...afterWindow(), phase: 'round-10' as const }
     expect(play(last, { type: 'host', action: 'skip' }, ctx())!.auction).toBeUndefined()
+  })
+})
+
+describe('öppen budgivning efter det dolda budet (#492)', () => {
+  const at = (now: number) => ({ ...ctx(), now })
+  // a bjuder 30 och b 50 på Tjuvkika, c avstår.
+  function war(context = ctx()) {
+    let game = openAuction(afterWindow(), context)
+    game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 30 }, context)!
+    game = play(game, { type: 'bid', player: 'b', kind: 'peek', amount: 50 }, context)!
+    return play(game, { type: 'pass', player: 'c' }, context)!
+  }
+
+  it('den som inte lade ett dolt bud på saken får inte höja på den', () => {
+    const game = war()
+    expect(play(game, { type: 'raise', player: 'c', amount: 60 }, at(1000))).toBeUndefined()
+    expect(play(game, { type: 'raise', player: 'a', amount: 60 }, at(1000))).toBeDefined()
+  })
+
+  it('ett nytt bud måste vara minst 1 högre och högst så mycket man har', () => {
+    const game = war()
+    expect(play(game, { type: 'raise', player: 'a', amount: 50 }, at(1000))).toBeUndefined()
+    expect(play(game, { type: 'raise', player: 'a', amount: 101 }, at(1000))).toBeUndefined()
+    expect(play(game, { type: 'raise', player: 'a', amount: 51.5 }, at(1000))).toBeUndefined()
+    expect(play(game, { type: 'raise', player: 'a', amount: 51 }, at(1000))).toBeDefined()
+    expect(play(game, { type: 'raise', player: 'a', amount: 100 }, at(1000))).toBeDefined()
+  })
+
+  it('den som leder kan inte höja på sig själv', () => {
+    expect(play(war(), { type: 'raise', player: 'b', amount: 60 }, at(1000))).toBeUndefined()
+  })
+
+  it('saken är såld när ingen har höjt på 10 sekunder, och varje nytt bud startar om nedräkningen', () => {
+    let game = war()
+    expect(game.coins).toEqual({ a: 100, b: 100, c: 100 })
+    expect(play(game, { type: 'timeout' }, at(9999))).toBeUndefined()
+    game = play(game, { type: 'raise', player: 'a', amount: 60 }, at(9000))!
+    expect(play(game, { type: 'timeout' }, at(18999))).toBeUndefined()
+    game = play(game, { type: 'timeout' }, at(19000))!
+    expect(game.coins).toEqual({ a: 40, b: 100, c: 100 })
+    expect(game.advantages).toEqual({ a: [{ id: 'round-3-peek', kind: 'peek', price: 60 }] })
+    expect(play(game, { type: 'raise', player: 'b', amount: 70 }, at(19000))).toBeUndefined()
+  })
+
+  it('ett bud efter att tiden gått ut avvisas, även före klockslaget har körts', () => {
+    expect(play(war(), { type: 'raise', player: 'a', amount: 60 }, at(10000))).toBeUndefined()
+  })
+
+  it('budkrig om olika saker pågår samtidigt med var sin nedräkning', () => {
+    const context: RoundContext = { ...ctx(), online: ['a', 'b', 'c'] }
+    let game = openAuction(afterWindow(), context)
+    game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 10 }, context)!
+    game = play(game, { type: 'bid', player: 'b', kind: 'pass', amount: 10 }, context)!
+    game = play(game, { type: 'bid', player: 'c', kind: 'pass', amount: 20 }, context)!
+    game = play(game, { type: 'raise', player: 'b', amount: 30 }, at(5000))!
+    game = play(game, { type: 'timeout' }, at(10000))!
+    // Tjuvkika är såld, Friköp går att höja på i fem sekunder till.
+    expect(view(game, undefined, 10000).auction!.war).toEqual([
+      { kind: 'peek', seat: 1, amount: 10 },
+      { kind: 'pass', seat: 2, amount: 30, remaining: 5000 }
+    ])
+    expect(play(game, { type: 'raise', player: 'c', amount: 31 }, at(10000))).toBeDefined()
+    game = play(game, { type: 'timeout' }, at(15000))!
+    expect(game.coins).toEqual({ a: 90, b: 70, c: 100 })
+    expect(view(game, undefined, 15000).auction!.resolved).toBe(true)
+  })
+
+  it('paus fryser nedräkningen', () => {
+    let game = war()
+    game = play(game, { type: 'pause', player: 'a' }, at(4000))!
+    expect(play(game, { type: 'raise', player: 'a', amount: 60 }, at(5000))).toBeUndefined()
+    expect(play(game, { type: 'timeout' }, at(60000))).toBeUndefined()
+    expect(view(game, undefined, 60000).auction!.war![0]!.remaining).toBe(6000)
+    game = play(game, { type: 'resume', player: 'b' }, at(60000))!
+    game = play(game, { type: 'resume', player: 'c' }, at(60000))!
+    expect(play(game, { type: 'timeout' }, at(65999))).toBeUndefined()
+    expect(play(game, { type: 'timeout' }, at(66000))!.coins).toEqual({ a: 100, b: 50, c: 100 })
+  })
+
+  it('mobilen ser bara högsta budet på sin egen sak, TV:n alla', () => {
+    const game = war()
+    expect(view(game, 'a', 1000).auction!.me!.war).toEqual({ high: 50, leading: false, remaining: 9000 })
+    expect(view(game, 'b', 1000).auction!.me!.war).toEqual({ high: 50, leading: true, remaining: 9000 })
+    expect(view(game, 'c', 1000).auction!.me!.war).toBeUndefined()
+    expect(view(game, 'a', 1000).auction!.war).toBeUndefined()
+    expect(view(game, undefined, 1000).auction!.war).toEqual([{ kind: 'peek', seat: 2, amount: 50, remaining: 9000 }])
   })
 })

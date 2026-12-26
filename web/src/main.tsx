@@ -202,7 +202,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
             : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
-                pass={() => { if (socket.connected) socket.emit('pass') }} />)}
+                pass={() => { if (socket.connected) socket.emit('pass') }}
+                raise={amount => { if (socket.connected) socket.emit('raise', amount) }} />)}
           {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
             buy={villager => { if (socket.connected) socket.emit('call', villager) }} />}
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}

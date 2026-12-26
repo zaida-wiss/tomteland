@@ -78,7 +78,9 @@ export interface GameView {
     resolved: boolean
     acted: number[]
     results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
-    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number } }
+    /** Den öppna budgivningen (#492), bara på TV:n: högsta budet per sak. `remaining` är millisekunder kvar och saknas när saken är såld. */
+    war?: { kind: Advantage['kind'], seat: number, amount: number, remaining?: number }[]
+    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number }, war?: { high: number, leading: boolean, remaining?: number } }
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
@@ -329,6 +331,8 @@ export interface ClientEvents {
   bid: (kind: Advantage['kind'], amount: number) => void
   /** Auktionen (#491): avstå från att bjuda. */
   pass: () => void
+  /** Ny summa i den öppna budgivningen, på den sak man bjöd dolt på (#492). */
+  raise: (amount: number) => void
   portrait: (value: 'smile' | 'standard') => void
   /** Spelarens egen bild som nedskalad jpeg (data-adress). Sparas bara i serverns minne. */
   photo: (value: string | null) => void

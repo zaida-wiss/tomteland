@@ -1009,3 +1009,6 @@ Från ägarens bild används bara skylten med välkomsttexten, och den är lika 
 
 ## 2026-12-26 – Fokus är grönt överallt (ägaren)
 Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. Knappen till nästa steg får samma grön kant. Ersätter den röda fokuskanten från 2026-12-23 i [designsystemet](design/DESIGN_SYSTEM.md). Formen för fokus är en kant, se ”Fokuskanten är 3 px grön” ovan.
+
+## 2026-12-26 – Öppen budgivning: ledaren höjer inte sig själv (rekommenderat beslut, ärende #492)
+Den som leder kan inte höja sitt eget bud. Varje sak med bud räknar ner 10 sekunder även om bara en har bjudit på den. Alla vinnare betalar när allt är sålt, och TV:ns ”Hoppa över auktionen” säljer direkt med de bud som finns. Se [Nisseauktionen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).

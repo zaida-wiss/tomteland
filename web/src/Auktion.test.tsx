@@ -9,7 +9,7 @@ const open: Auction = { items: ['reveal', 'hacker'], resolved: false, acted: [1]
 
 // #491: mobilen visar bara det egna budet. Ett bud, eller ett avstående, lämnar inga val kvar.
 it('mobilen visar varje sak, ett belopp som högst är det man har, och att man kan avstå', () => {
-  const html = renderToStaticMarkup(<AuktionMobil auction={open} send={() => {}} pass={() => {}} />)
+  const html = renderToStaticMarkup(<AuktionMobil auction={open} send={() => {}} pass={() => {}} raise={() => {}} />)
   expect(html).toContain('Avslöja uppdrag')
   expect(html).toContain('Hacker')
   expect(html).toContain('max="7"')
@@ -19,7 +19,7 @@ it('mobilen visar varje sak, ett belopp som högst är det man har, och att man 
 
 it('efter ett bud visas det egna budet och inga fler val', () => {
   const bid = { ...open, me: { balance: 7, passed: false, bid: { kind: 'hacker' as const, amount: 3 } } }
-  const html = renderToStaticMarkup(<AuktionMobil auction={bid} send={() => {}} pass={() => {}} />)
+  const html = renderToStaticMarkup(<AuktionMobil auction={bid} send={() => {}} pass={() => {}} raise={() => {}} />)
   expect(html).toContain('Ditt bud: Hacker, 3')
   expect(html).toContain('Väntar på de andra')
   expect(html).not.toContain('Avstå')
@@ -28,7 +28,7 @@ it('efter ett bud visas det egna budet och inga fler val', () => {
 
 it('efter att man avstått visas det, utan val', () => {
   const passed = { ...open, me: { balance: 7, passed: true } }
-  const html = renderToStaticMarkup(<AuktionMobil auction={passed} send={() => {}} pass={() => {}} />)
+  const html = renderToStaticMarkup(<AuktionMobil auction={passed} send={() => {}} pass={() => {}} raise={() => {}} />)
   expect(html).toContain('Du avstod')
   expect(html).not.toContain('Avstå')
 })
@@ -55,4 +55,32 @@ it('TV:n visar buden och vem som vann när alla är klara', () => {
   expect(html).toContain('Pepparkaksmästaren')
   expect(html).toContain('vann för 5')
   expect(html).toContain('förlorade med 3')
+})
+
+// #492: den öppna budgivningen. TV:n räknar ner per sak, mobilen höjer bara på sin egen.
+it('TV:n visar högsta budet, vem som leder, nedräkningen och vad som är sålt', () => {
+  const war = [{ kind: 'hacker' as const, seat: 2, amount: 8, remaining: 7200 }, { kind: 'reveal' as const, seat: 1, amount: 5 }]
+  const html = renderToStaticMarkup(<AuktionTv auction={{ ...open, war }} names={names} />)
+  expect(html).toContain('Pepparkaksmästaren leder med 8')
+  expect(html).toContain('8 sekunder')
+  expect(html).toContain('Såld till Mjölkmustaschmannen för 5')
+  expect(html).not.toContain('har bjudit eller avstått')
+})
+
+it('den som har blivit överbjuden kan höja med +1, +10 eller en egen summa', () => {
+  const me = { balance: 20, passed: false, bid: { kind: 'hacker' as const, amount: 3 }, war: { high: 8, leading: false, remaining: 5000 } }
+  const html = renderToStaticMarkup(<AuktionMobil auction={{ ...open, me }} send={() => {}} pass={() => {}} raise={() => {}} />)
+  expect(html).toContain('Högsta budet på Hacker: 8')
+  expect(html).toContain('+1')
+  expect(html).toContain('+10')
+  expect(html).toContain('min="9"')
+  expect(html).toContain('max="20"')
+})
+
+it('den som leder, eller vars sak är såld, har inget att höja', () => {
+  const bid = { kind: 'hacker' as const, amount: 8 }
+  for (const war of [{ high: 8, leading: true, remaining: 5000 }, { high: 8, leading: true }, { high: 8, leading: false }]) {
+    const html = renderToStaticMarkup(<AuktionMobil auction={{ ...open, me: { balance: 20, passed: false, bid, war } }} send={() => {}} pass={() => {}} raise={() => {}} />)
+    expect(html).not.toContain('<button')
+  }
 })
