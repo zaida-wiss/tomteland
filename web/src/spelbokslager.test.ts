@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { spelbok, type Lager } from './spelbokslager'
+import { punkta, skrivPunkter, spelbok, type Lager } from './spelbokslager'
 
 // Publikt gränssnitt som testas: spelbok(lager, rum) ger läs/skriv/rensa för spelarens privata anteckningar.
 // Anteckningarna bor bara i telefonens lager och är skilda per rum.
@@ -35,5 +35,26 @@ describe('spelbok', () => {
     const trasig = spelbok(trasigt, 'rum1')
     expect(trasig.las()).toBe('')
     expect(() => { trasig.skriv('a'); trasig.rensa() }).not.toThrow()
+  })
+})
+
+// #847: anteckningarna är en punktlista. Publikt gränssnitt: punkta(text) visar varje rad som en punkt,
+// skrivPunkter(värde, markör, raderar) ger text och markör efter en ändring i fältet.
+describe('punktlista', () => {
+  test('varje rad blir en punkt, även tidigare sparade anteckningar, utan dubbla punkter', () => {
+    expect(punkta('Kakburken var tom\n• Gröna vantar')).toBe('• Kakburken var tom\n• Gröna vantar')
+    expect(punkta('')).toBe('')
+  })
+
+  test('första tecknet och Enter ger en punkt, och markören hamnar efter den', () => {
+    expect(skrivPunkter('a', 1, false)).toEqual({ text: '• a', markor: 3 })
+    expect(skrivPunkter('• a\n', 4, false)).toEqual({ text: '• a\n• ', markor: 6 })
+    expect(skrivPunkter('• ab\ncd', 5, false)).toEqual({ text: '• ab\n• cd', markor: 7 })
+  })
+
+  test('radering tar bort en tom punkt, slår ihop rader och tömmer fältet', () => {
+    expect(skrivPunkter('• a\n•', 5, true)).toEqual({ text: '• a', markor: 3 })
+    expect(skrivPunkter('• a\n•b', 5, true)).toEqual({ text: '• ab', markor: 3 })
+    expect(skrivPunkter('•', 1, true)).toEqual({ text: '', markor: 0 })
   })
 })

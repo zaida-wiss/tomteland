@@ -30,6 +30,9 @@ Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Informationssymbo
 ## 2026-12-26 – Fokuskanten är 3 px grön, utan symbol (ärende #845)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Ägaren har valt en grön kant utan symbol. Kanten är 3 px, lika tjock som den röda var. Det avgör den öppna frågan i ”Fokus är grönt överallt”. Bygget väntar på #834. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-26 – Ingen ledtrådslogg, anteckningarna är en punktlista (ägaren, ärende #847)
+Ägaren: ”stryk. Anteckningar fungerar bra. Lägg som i punktform”. Detektivboken har ingen separat ledtrådslogg. Anteckningarna räcker och skrivs som en punktlista, en punkt per rad. Berättarens repliker sparas som förut (#346). Ersätter ”ledtrådar” som egen del i boken (2026-12-22, #330). Se [speldetaljer](specs/SPELDETALJER_SPEC.md#privat-detektivbok-och-socialt-spel).
+
 ## 2026-12-26 – Uppläsning: ett samlingsärende (#604) för vyer som saknar den (ägaren, ärende #735)
 Ägaren: #604 räcker. Vyer som saknar uppläsning i [inventeringen](specs/UPPLASNING_VYER.md) får inga egna ärenden nu. De byggs under #604 när respektive vy görs. Ersätter den öppna frågan i #735 om ett ärende per vy.
 
