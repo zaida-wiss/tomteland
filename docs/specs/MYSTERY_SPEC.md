@@ -7,7 +7,7 @@ Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kom
 ## Presentationer och ledtrådar (ägaren 2026-12-26)
 Alla ledtrådar kommer i samtal på spelarens telefon, i [detektivstugan](MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892), en egen ledtråd per spelare och samtal. Inga ledtrådar visas på TV:n. De gemensamma presentationerna av nissarna ger bara personlighet, karaktär och vad nissen gör; ledtrådarna går att koppla till olika nissar med den kunskapen. Mellan platserna står inga ledtrådar om nissarna på skärmen (beslut 2026-12-23, [#587](https://github.com/zaida-wiss/tomteland/issues/587)).
 
-Önskan: en ledtråd låter en utesluta minst en nisse eller misstänka någon. Bygget: [#904](https://github.com/zaida-wiss/tomteland/issues/904).
+Varje samtals ledtråd ska antingen stärka eller minska misstanken mot minst ett möjligt svar: en eller flera nissar, platser, föremål eller motiv (beslut 2026-12-26). Bygget: [#904](https://github.com/zaida-wiss/tomteland/issues/904).
 
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. Öppet: hur lösbarheten säkras genom privata ledtrådar och att spelarna berättar för varandra, även vid frivilligt utträde.
 
