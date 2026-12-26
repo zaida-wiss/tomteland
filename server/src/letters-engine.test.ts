@@ -82,6 +82,17 @@ describe('Bokstavsgröten i spelet', () => {
     expect(view(paused, undefined, now + 500000).letters!.remaining).toBe(LETTERS_TIME - 1000)
   })
 
+  // #793: pausen räknas inte in i minuten utan rätt bokstav.
+  it('paustiden räknas inte mot den gula ramen', () => {
+    let game = run(started(), { type: 'drop' }, { now: now + 1000, online: players })
+    game = run(game, { type: 'host', action: 'resume' }, { now: now + 500000, online: players })
+    const { tiles } = view(game, 'a', now + 500000).letters!.me!
+    const from = tiles.indexOf(game.letters!.words[0][0])
+    const move = { type: 'lettersmove' as const, player: 'a', from, to: 0 }
+    expect(view(run(game, move, { now: now + 500000 + 58999, online: players }), 'a', now).letters!.me!.hint).toBeUndefined()
+    expect(view(run(game, move, { now: now + 500000 + 59000, online: players }), 'a', now).letters!.me!.hint).toBe(0)
+  })
+
   it('slutar när alla anslutna är klara, och den som har lämnat räknas inte', () => {
     let game = run(started(), { type: 'leave', player: 'c' })
     expect(view(game, undefined, now).letters!.scores.map(score => score.seat)).toEqual([1, 2])
