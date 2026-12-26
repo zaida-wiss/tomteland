@@ -129,13 +129,14 @@ export function tomRuta(page: Page) {
   }).length)
 }
 
-const ROD = 'rgb(255, 59, 59)'
+// Samma grön som ramen för en ansluten spelare (#845).
+const GRON = 'rgb(62, 207, 110)'
 
-/** Knappar som inte är genomskinligt glas, eller för många med röd kant (#585). Det valda i en grupp får vara ifyllt. */
+/** Knappar som inte är genomskinligt glas, eller för många med grön kant (#585, #845). Det valda i en grupp får vara ifyllt. */
 export function skrikigaKnappar(page: Page) {
-  return page.evaluate(rod => {
+  return page.evaluate(gron => {
     const found: string[] = []
-    let roda = 0
+    let kantade = 0
     for (const e of document.querySelectorAll('main button, main label.button')) {
       if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.getBoundingClientRect().width < 2) continue
       const style = getComputedStyle(e)
@@ -143,9 +144,9 @@ export function skrikigaKnappar(page: Page) {
       const alpha = Number(style.backgroundColor.match(/[\d.]+/g)![3] ?? 1)
       if (e.matches('.skip, [aria-pressed=true], [aria-selected=true]')) continue
       if (alpha > .5 || style.backgroundImage !== 'none') found.push(`${name}: inte glas`)
-      if (style.borderTopColor === rod && parseFloat(style.borderTopWidth) > 0) roda++
+      if (style.borderTopColor === gron && parseFloat(style.borderTopWidth) > 0) kantade++
     }
-    if (roda > 2) found.push(`${roda} knappar med röd kant`)
+    if (kantade > 2) found.push(`${kantade} knappar med grön kant`)
     return found
-  }, ROD)
+  }, GRON)
 }

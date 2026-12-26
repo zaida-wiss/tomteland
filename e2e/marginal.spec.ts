@@ -40,8 +40,10 @@ test('Spelbok och Gissa ligger kvar i marginalen och gissningen går att öppna 
 
   await jump(tv, 'guess', phones)
   await iHornet(gissa)
-  // Röd kant tills spelaren har tittat.
+  // Grön kant tills spelaren har tittat.
   await expect(gissa).toHaveAccessibleName('Gissningar. Gissningen har öppnat')
+  await expect(gissa).toHaveCSS('border-top-color', 'rgb(62, 207, 110)')
+  await expect(gissa).toHaveCSS('border-top-width', '3px')
   await gissa.click()
   await expect(gissa).toHaveAccessibleName('Gissningar')
   await expect(val).toBeVisible()

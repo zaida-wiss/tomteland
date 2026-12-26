@@ -2,7 +2,7 @@ import type { GameView } from '@tomteland/shared'
 
 export type GissaLage = { open: boolean, explanation?: string, titta?: string }
 
-// Om Gissa-symbolen går att öppna just nu, annars varför inte. `titta` ger röd kant (#441):
+// Om Gissa-symbolen går att öppna just nu, annars varför inte. `titta` ger grön kant (#441):
 // när gissningen har öppnat och spelaren inte har tittat, och när slutgissningen väntar.
 export function gissaLage(game: GameView, sedd: boolean): GissaLage {
   if (game.winner) return { open: false, explanation: 'Spelet är avgjort' }

@@ -17,7 +17,7 @@
 - Grilla: riktiga bilder i stället för symboler på knapparna, även på auktionen – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
 - Rita-gissa mobil: mer rityta, mindre knappar, grön färg och reglage för pennans storlek – [#798](https://github.com/zaida-wiss/tomteland/issues/798)
 - TV: visa vems tur det är i varje minispel och runda, med namn och stor bild – [#799](https://github.com/zaida-wiss/tomteland/issues/799)
-- Spelbok, information och gissning uppe till vänster på mobilen, med röd kant när man behöver titta där – [#441](https://github.com/zaida-wiss/tomteland/issues/441)
+- Spelbok, information och gissning uppe till vänster på mobilen, med grön kant när man behöver titta där – [#441](https://github.com/zaida-wiss/tomteland/issues/441)
 - Informationssymbol i marginalen som visar och läser upp instruktionerna – [#445](https://github.com/zaida-wiss/tomteland/issues/445)
 - Rapporter om ärenden säger kort vad varje ärende gör för projektet – [#419](https://github.com/zaida-wiss/tomteland/issues/419)
 - Lovable-filerna flyttade till Lovable-repot – [#309](https://github.com/zaida-wiss/tomteland/issues/309)
