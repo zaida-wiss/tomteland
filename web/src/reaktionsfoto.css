@@ -9,20 +9,20 @@
 .reaktion-foto img { height: min(48vh, 30rem); aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #ffd36b; border-radius: 1rem }
 @keyframes reaktion-tona { 0% { opacity: 0 } 20%, 85% { opacity: 1 } 100% { opacity: .2 } }
 .reaktion-val { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
-.reaktion-kamera { position: relative; height: min(40dvh, 24rem); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1rem; background: #000; touch-action: none }
-.reaktion-kamera canvas { display: block; width: 100%; height: 100% }
+.reaktion-bilder { display: flex; gap: .4rem; max-width: 100%; overflow-x: auto; padding: .2rem }
+.reaktion-bilder button { position: relative; flex: none; width: 40px; height: 52px; padding: 0; border-radius: .4rem; overflow: hidden }
+.reaktion-bilder button[aria-pressed="true"] { outline: 3px solid #fff7db }
+.reaktion-bilder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.reaktion-bilder span { position: absolute; right: 2px; bottom: 2px; padding: 0 .25rem; border-radius: .3rem; background: #06192d; color: #fff7db }
+.reaktion-kamera { position: relative; width: min(100%, 24rem, calc((100dvh - 21rem) * .75)); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1rem; background: #000; touch-action: none }
+.reaktion-kamera canvas, .reaktion-kamera .reaktion-tagen { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover }
 /* Kamerans ström behöver finnas i sidan, men det man ser är den ritade bilden. */
 .reaktion-kamera video { position: absolute; width: 1px; height: 1px; opacity: 0 }
 .reaktion-kamera button { position: absolute; bottom: .4rem; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: #06192dcc; font-size: 1.6rem }
 .reaktion-kamera .ut { left: .4rem }
 .reaktion-kamera .in { right: .4rem }
-.reaktion-bilder { display: flex; gap: .4rem; max-width: 100%; overflow-x: auto; padding: .25rem }
-.reaktion-bilder button { position: relative; flex: none; width: 48px; height: 64px; padding: 0; border-radius: .4rem; overflow: hidden }
-.reaktion-bilder button[aria-pressed="true"] { outline: 3px solid #fff7db }
-.reaktion-bilder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.reaktion-bilder span { position: absolute; right: 2px; bottom: 2px; padding: 0 .25rem; border-radius: .3rem; background: #06192d; color: #fff7db }
 /* Mobilen visar bara kameran och det som hör till den. */
 main:not(.tv):has(.reaktion) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
-  & .reaktion button:not(.reaktion-kamera button, .reaktion-bilder button) { min-height: 48px; padding-block: .4rem }
+  & .reaktion button:not(.reaktion-kamera button) { min-height: 48px; padding-block: .4rem }
 }

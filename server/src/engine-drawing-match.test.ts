@@ -77,10 +77,56 @@ describe('Rita-gissa: lag', () => {
     expect(m.run({ type: 'drawstart', player: 'a' })).toBe(false)
   })
 
-  it('lika resultat: lagen på förstaplatsen delar potten lika', () => {
+  /** Sex turer där lag 0 och 1 klarar ett ord var per tur och lag 2 inget. */
+  const tied = () => {
     const m = match()
     for (let i = 0; i < 6; i++) { m.turn(i % 3 === 2 ? 0 : 1); m.wait(10000) }
-    expect(m.seen().match!.result).toEqual({ winners: [0, 1], share: 75 })
+    return m
+  }
+  const total = (game: Game) => Object.values(game.coins ?? {}).reduce((sum, amount) => sum + amount, 0)
+
+  it('lika på förstaplatsen: utslag i Rita-gissa bara mellan de lagen, ingen pott än (#511)', () => {
+    const m = tied()
+    expect(m.seen().match!.result).toBeUndefined()
+    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { team: 0, playoff: [0, 1] } })
+    expect(teamOf(m.seen().match!.teams, m.drawer())).toBe(0)
+    expect(total(m.game)).toBe(0)
+  })
+
+  it('utslagets teckningstid är sammanlagt 60 sekunder, och vinnaren får hela potten en gång', () => {
+    const m = tied()
+    for (const [team, words] of [[0, 0], [1, 1]] as const) {
+      expect(m.seen().match!.team).toBe(team)
+      const player = m.drawer()
+      m.run({ type: 'drawready', player })
+      m.wait(10000)
+      expect(m.seen()).toMatchObject({ stage: 'drawing', remaining: 30000 })
+      for (let i = 0; i < words; i++) { m.wait(1500); m.run({ type: 'drawright', player, nr: m.game.drawing!.nr }) }
+      m.wait(30000)
+      expect(m.seen().stage).toBe('finished')
+      m.wait(10000)
+    }
+    expect(m.seen().match!.result).toEqual({ winners: [1], share: 150 })
+    m.wait(10000)
+    m.run({ type: 'sync' })
+    expect(total(m.game)).toBe(300)
+  })
+
+  it('blir utslaget lika görs ett nytt, tills någon vinner', () => {
+    const m = tied()
+    for (let i = 0; i < 2; i++) { m.turn(1); m.wait(10000) }
+    expect(m.seen().match!.result).toBeUndefined()
+    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { team: 0, playoff: [0, 1] } })
+    m.turn(1); m.wait(10000); m.turn(0); m.wait(10000)
+    expect(m.seen().match!.result).toEqual({ winners: [0], share: 150 })
+    expect(total(m.game)).toBe(300)
+  })
+
+  it('lämnar ett helt lag under utslaget vinner det andra', () => {
+    const m = tied()
+    for (const seat of m.seen().match!.teams[1]!) m.run({ type: 'leave', player: six[seat - 1]! })
+    m.turn(0); m.wait(10000)
+    expect(m.seen().match!.result).toEqual({ winners: [0], share: 150 })
   })
 
   it('pausen håller kvar väntan mellan turerna', () => {

@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from 'react'
 import { Icon } from './Icon'
 import { ReadAloud } from './ReadAloud'
+import { ReadyCall } from './ReadyCall'
 import { beep, enableBell } from './sound'
 import { start, step, type CallState } from './callSequence'
 import './anonymousCall.css'
@@ -30,7 +31,7 @@ export function CallView({ state, message, clip, onAnswer, onReady, onHangup }: 
         </div>
       )}
       {state.phase === 'waiting' && (
-        <button type="button" className="call-ready nasta" onClick={onReady}>Jag är redo</button>
+        <ReadyCall label="Jag är redo" onReady={onReady} />
       )}
       {state.phase === 'message' && <>
         <p className="anonymous-call-message">{message}</p>

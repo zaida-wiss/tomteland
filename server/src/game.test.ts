@@ -84,9 +84,10 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const firstDone = view(phones[0], game => game.me?.done === true)
   phones[0].emit('done')
   await firstDone
-  const blocked = rejected(phones[0])
+  // #894: ett nekat next skickar om vyn i stället för `rejected`, och ingenting går vidare.
+  const resent = view(phones[0])
   phones[0].emit('next')
-  await blocked
+  expect(await resent).toMatchObject({ phase: 'intro', done: 1 })
   const second = view(phones[1], game => game.me?.done === true)
   phones[1].emit('done')
   await second
@@ -182,11 +183,11 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   const picked = [tv, ...phones].map(client => view(client, game => game.minigame?.pick === 2))
   phones[0].emit('award', 'round-2', 2)
   await Promise.all(picked)
-  const outcome = [tv, ...phones].map(client => view(client, game => !!game.minigame?.finished))
+  const outcome = [tv, ...phones].map(client => view(client, game => game.minigame?.turn === 2))
   now += 10000
   const results = await Promise.all(outcome)
-  for (const result of results) expect(result.minigame).toMatchObject({ winner: 2, finished: true })
-  expect(results[2].minigame?.balance).toBe(1)
+  // Båda fick ett poäng, och nästa charad börjar (#577).
+  for (const result of results) expect(result.minigame).toMatchObject({ scores: [1, 1], actor: 2, finished: false })
 })
 
 it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdrag', async () => {
@@ -223,7 +224,7 @@ it('servern avslutar en julcharad även utan spelarkommandon', async () => {
   const { tv } = await charade([randomUUID(), randomUUID()], () => now)
   const result = view(tv)
   now += 149000
-  expect((await result).minigame).toMatchObject({ finished: true, remaining: 0 })
+  expect((await result).minigame).toMatchObject({ turn: 2, actor: 2, scores: [0, 0] })
 })
 
 it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async () => {

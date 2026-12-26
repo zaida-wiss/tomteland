@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
+import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { blandaOrdning } from './wyrOrder'
@@ -153,15 +154,15 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
       <h2 className="wyr-question" data-reading={reading === 'fråga' || undefined}>{wyr.text}</h2>
       {reveal ? (
         <>
-          <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
           {wyr.me.answered
-            ? <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-            : <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>}
+            ? <Vantevy skickat="Du är klar för nästa fråga" />
+            : <>
+              <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
+              <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>
+            </>}
         </>
       ) : wyr.me.answered ? (
-        <>
-          <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-          </>
+        <Vantevy skickat="Ditt svar är skickat" />
       ) : (
         <>
           {wyr.questionId && <WyrReadAloud questionId={wyr.questionId} order={order} onReading={setReading} />}

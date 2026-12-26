@@ -181,9 +181,11 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
   if (!mine) return null
   // Efter QR-koden: först fotot, som går att hoppa över, sedan namnet och valet Vuxen eller Barn, som är obligatoriska (#544).
   const step = !lobby || mine.level ? null : !mine.photo && !photoStepDone ? 'photo' : 'name'
+  // Under introduktionen visas nissen stor, i hel figur (#379). Inte när det finns något att bjuda på eller välja (#884).
+  const stor = game.phase === 'intro' && !game.wyr && !game.auction && !game.pointing
   return (
-    <div role="region" aria-label="Din nisse" className="roster own" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} view={lobby ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby ? browse : undefined} near={near}
+    <div role="region" aria-label="Din nisse" className={'roster own' + (stor ? ' own-stor' : '')} style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
+      <Profile elf={mine} view={lobby || stor ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby ? browse : undefined} near={near}
         rename={lobby ? rename : undefined} introduce={lobby ? introduce : undefined} />
       {step === 'photo' && <PhotoEditor first id={mine.id} face={mine.face} cancel={() => setPhotoStepDone(true)}
         save={value => { setPhoto?.(value); setPhotoStepDone(true) }} />}

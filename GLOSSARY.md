@@ -13,7 +13,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Ledtråd | Information som hjälper spelarna att undersöka mysteriet. |
 | Spelrunda | Ett huvudkapitel i mysteriet. De tio minispelen är spelrundorna och ersätter de tidigare fem huvudrundorna (beslut 2026-12-20). |
 | Plats | En av de tio platserna i Tomteland (till exempel skogsstigen). Man spelar ett minispel på varje plats (beslut 2026-12-20). Skild från minispelet: platsen är var man är. |
-| Minispel | Avgränsad utmaning på en plats, till exempel Julcharader. Ett minispel är en spelrunda; de tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Har en pott på 50 tomtepengar per spelare som delas ut när hela minispelet är slut (beslut 2026-12-20). |
+| Minispel | Avgränsad utmaning på en plats, till exempel Julcharader. Ett minispel är en spelrunda; de tio minispelen ersätter de fem huvudrundorna (beslut 2026-12-20). Har en pott på 50 tomtepengar per spelare som delas ut när hela minispelet är slut (beslut 2026-12-20). Julcharader och Rita-gissa ger i stället 50 per rätt gissning (beslut 2026-12-26). |
 | Omgång | En del av ett minispel, till exempel en omgång i Julcharader. Olika spelare kan ha tur i olika omgångar. Hela spelet, från rum till avslöjande, kallas bara spel (ordet spelomgång används inte). Ordet minirunda används inte. |
 | Tur | En spelares del av en omgång i ett minispel, till exempel en spelares tur att gestalta i Julcharader. Ingen utdelning sker efter en omgång eller tur, bara efter hela minispelet. |
 | Tomtepengar | Individuell spelvaluta. Allt som rör pengar i spelet (intjäning, köp, bud, avgifter, saldo) kallas tomtepengar. Ordet "ekonomi" används inte om spelet, eftersom det lätt förväxlas med vad det kostar att driva projektet. |
@@ -29,7 +29,9 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |
 | Återinträde | När en frånkopplad spelare återgår till aktivt deltagande. |
-| Detektivbok | Spelarens privata, bläddringsbara vy i mobilen med kartor, karaktärer, bevismaterial, tidigare ledtrådar, egna anteckningar och misstankemarkeringar. |
+| Detektivstugan | Steget efter auktionen i varje varv, där man ringer samtal och får ledtrådar. Högst 5 minuter eller tills alla tryckt Klar. |
+| Varv | Auktion, detektivstugan, ny plats, minispel och resultat. |
+| Detektivbok | Spelarens privata, bläddringsbara vy i mobilen med kartor, karaktärer, bevismaterial, berättarens sparade repliker, egna anteckningar och misstankemarkeringar. |
 | Misstankegrad | Spelarens egen bedömning av hur misstänkt en person är, inte ett besked om mysteriets sanning. |
 | Misstankemätare | Personlig indikator på hur misstänkt den egna nissen framstår enligt medspelarnas bedömningar, inte ett bevis om den låsta lösningen. |
 | Relationskarta | Visuell nätverksgraf i detektivboken där nissarnas profilbilder länkas med linjer som visar kända relationer. |

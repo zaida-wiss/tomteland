@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { joinGame, takePhoto, typeNisseName } from './intro.js'
+import { joinGame, takePhoto, typeNisseName, finishNameStep } from './intro.js'
 
 // Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
 test.use({ launchOptions: {
@@ -152,6 +152,60 @@ test('bilden är kvar på vinnarvyn och tas bort vid Avsluta', async ({ browser,
   await expect.poll(photos).toBe(0)
   await expect(own).toHaveCount(0)
   await phone.close()
+})
+
+// #655: hela vägen i ett riktigt flöde, med fotot taget i första steget efter QR-koden.
+test('bilden syns i portalen, i kön och när nissarna presenteras', async ({ browser, page: tv }) => {
+  test.slow()
+  // Fejkad Audio: alven pratar klart direkt, så att presentationen börjar.
+  await tv.addInitScript(() => {
+    const w = window as unknown as { Audio: unknown }
+    w.Audio = class {
+      src = ''
+      duration = 1
+      currentTime = 0
+      onplaying: (() => void) | null = null
+      onended: (() => void) | null = null
+      onpause: (() => void) | null = null
+      ontimeupdate: (() => void) | null = null
+      constructor(src = '') { this.src = src }
+      play() {
+        setTimeout(() => this.onplaying?.(), 0)
+        if (this.src.includes('berattare-intro')) setTimeout(() => this.onended?.(), 500)
+        return Promise.resolve()
+      }
+      pause() { this.onpause?.() }
+    }
+  })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const name of ['Pia', 'Kim']) {
+    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    await phone.goto(url!)
+    // Första steget öppnar kameran direkt.
+    await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
+    await phone.getByRole('button', { name: /Använd/ }).click()
+    await finishNameStep(phone, name)
+    phones.push(phone)
+  }
+  const photo = 'image[href^="data:image/jpeg"]'
+  // Kön: en nisse står i portalen och är dold i kön, de andra står i kön med sin bild.
+  const queue = tv.getByRole('region', { name: 'Spelpanel' }).locator('.elf')
+  await expect(queue).toHaveCount(2)
+  await expect(queue.locator(photo)).toHaveCount(2)
+  await expect(queue.filter({ visible: true }).locator(photo).first()).toBeVisible()
+  // Portalen: de turas om, och båda har sin bild.
+  const portal = tv.getByRole('figure', { name: 'Tomtelandet' })
+  for (const name of ['Pia', 'Kim']) {
+    await expect(portal.locator('figcaption b')).toHaveText(name, { timeout: 16000 })
+    await expect(portal.locator(photo)).toBeVisible()
+  }
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByText('Nissarna', { exact: true })).toBeVisible()
+  await expect(tv.locator('.cast figure').locator(photo)).toBeVisible()
+  for (const phone of phones) await phone.close()
 })
 
 test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {

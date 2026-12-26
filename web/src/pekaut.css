@@ -1,0 +1,6 @@
+/* Peka ut (#493): stort på TV:n, med symbol och text. */
+.pekaut { display: grid; gap: .6rem; justify-items: center; color: #fff7db; width: 100% }
+.pekaut h2 { margin: 0; display: flex; align-items: center; gap: .5rem; font: 400 1.6rem/1.25 var(--script); color: #ffd36b; text-align: center }
+.pekaut p { margin: 0; text-align: center }
+.pekaut-tv h2 { font-size: clamp(2rem, 6vh, 4rem) }
+.pekaut-tv p { font-size: clamp(1.4rem, 3.5vh, 2.4rem) }

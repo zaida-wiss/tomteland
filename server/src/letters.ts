@@ -7,6 +7,9 @@ import { POT_PER_PLAYER, prizes } from './pot.js'
 // Rätt ordning avgörs här, och tiden kommer från `now`. Ordet lämnar aldrig servern medan spelet pågår.
 export const LETTERS_TIME = 180000
 
+/** Så länge utan en enda rätt placerad bokstav innan nästa rätta får gul ram (#793). */
+const STUCK = 60000
+
 /** Klippet bakom ljudknappen på mobilen. Säger aldrig svaret. */
 export const lettersManuscript = (): Record<string, string> =>
   ({ 'bokstavsgroten-hjalp': 'Flytta på bokstäverna. Vilket ord ska det bli?' })
@@ -122,8 +125,17 @@ function adultOrder(wordCount: number, sentenceCount: number): number[] {
 }
 
 export type Solved = { word: number, at: number }
-/** `queue` är ord som återstår, i ordning, där första är det aktuella. `tiles` är blandningen för de ord spelaren har kommit till. */
-export type LettersPlayer = { child?: true, queue: number[], tiles: Record<number, string[]>, solved: Solved[] }
+/**
+ * `queue` är ord som återstår, i ordning, där första är det aktuella. `tiles` är blandningen i raden överst för de ord
+ * spelaren har kommit till, och ligger still. `boards` säger vilken bokstav (plats i raden) som ligger i varje ruta (#794).
+ */
+export type LettersPlayer = { child?: true, queue: number[], tiles: Record<number, string[]>, boards?: Record<number, Board>, solved: Solved[],
+  /** När ordet började eller en bokstav senast kom på rätt plats. */
+  since?: number
+  /** Rutan som har gul ram, om någon. */
+  hint?: number
+}
+type Board = (number | null)[]
 export type Result = { player: string, solved: number, place: number, amount: number }
 export type Letters = {
   deadline: number, words: string[], sentences: string[], childWords: string[], players: Record<string, LettersPlayer>
@@ -133,7 +145,7 @@ export type Letters = {
   /** Placeringar och tomtepengar, när spelet är slut. */
   results?: Result[]
 }
-export type Command = { type: 'move', player: string, from: number, to: number } | { type: 'skip', player: string }
+export type Command = { type: 'move', player: string, from: number, to: number | null } | { type: 'skip', player: string }
 type Draw = (limit: number) => number
 
 function shuffle<T>(items: T[], draw: Draw): T[] {
@@ -202,7 +214,7 @@ export function startLetters(players: string[], now: number, draw: Draw = random
   const state = Object.fromEntries(players.map(player => {
     const isChild = child.includes(player)
     const queue = isChild ? childWords.map((_, i) => i) : adult
-    return [player, deal({ ...base, players: {} }, { ...isChild && { child: true as const }, queue, tiles: {}, solved: [] }, draw)]
+    return [player, deal({ ...base, players: {} }, { ...isChild && { child: true as const }, queue, tiles: {}, solved: [], since: now }, draw)]
   }))
   return { ...base, players: state }
 }
@@ -216,21 +228,29 @@ export function play(game: Letters, command: Command, now: number): Letters | un
   const [current, ...rest] = state.queue
   if (command.type === 'skip') {
     if (rest.length === 0) return
-    return withPlayer(game, command.player, deal(game, { ...state, queue: [...rest, current] }))
+    return withPlayer(game, command.player, deal(game, { ...state, queue: [...rest, current], since: now, hint: undefined }))
   }
   const tiles = state.tiles[current]
   const { from, to } = command
-  if (!isIndex(from, tiles.length) || !isIndex(to, tiles.length) || from === to) return
+  if (!isIndex(from, tiles.length) || (to !== null && !isIndex(to, tiles.length))) return
+  const board = boardOf(state, current)
+  // Ett drag som inte ändrar något: bokstaven ligger redan där, eller ligger redan kvar i raden.
+  if (board.indexOf(from) === (to ?? -1)) return
   const lengths = groupLengths(itemOf(game, state, current))
-  if (groupOf(lengths, from) !== groupOf(lengths, to)) return
-  const moved = [...tiles]
-  const [tile] = moved.splice(from, 1)
-  moved.splice(to, 0, tile)
-  if (moved.join('') === flat(itemOf(game, state, current))) {
-    return withPlayer(game, command.player, deal(game, { ...state, queue: rest, solved: [...state.solved, { word: current, at: now }] }))
+  if (to !== null && groupOf(lengths, from) !== groupOf(lengths, to)) return
+  // En bokstav som redan låg i rutan går tillbaka till sin plats i raden.
+  const next = board.map((tile, slot) => slot === to ? from : tile === from ? null : tile)
+  if (next.map(tile => tile === null ? ' ' : tiles[tile]).join('') === flat(itemOf(game, state, current))) {
+    return withPlayer(game, command.player, deal(game, { ...state, queue: rest, solved: [...state.solved, { word: current, at: now }], since: now, hint: undefined }))
   }
-  return withPlayer(game, command.player, { ...state, tiles: { ...state.tiles, [current]: moved } })
+  const correct = to !== null && tiles[from] === flat(itemOf(game, state, current))[to]
+  // Gul ram bara när man har fastnat. Ramen följer bokstaven i rutan och försvinner med den.
+  const stuck = correct && now - (state.since ?? now) >= STUCK
+  const hint = stuck ? to : state.hint !== undefined && next[state.hint] === board[state.hint] ? state.hint : undefined
+  return withPlayer(game, command.player, { ...state, boards: { ...state.boards, [current]: next }, since: correct ? now : state.since, hint })
 }
+
+const boardOf = (state: LettersPlayer, word: number): Board => state.boards?.[word] ?? state.tiles[word].map(() => null)
 
 // Ger bokstäver till det aktuella ordet, om spelaren inte redan har dem.
 function deal(game: Letters, state: LettersPlayer, draw: Draw = randomInt): LettersPlayer {
@@ -269,6 +289,8 @@ export function view(game: Letters, player: string | undefined, now: number) {
     counts,
     tiles: current === undefined ? [] : state.tiles[current],
     groups: current === undefined ? [] : groupLengths(itemOf(game, state, current)),
+    placed: current === undefined ? [] : boardOf(state, current),
+    ...state.hint !== undefined && { hint: state.hint },
     solved: state.solved.map(solved => itemOf(game, state, solved.word)),
   }
 }
@@ -315,7 +337,12 @@ export function syncLetters(game: Game, context: RoundContext): Game {
   if (game.paused) {
     return { ...game, letters: letters.frozen === undefined ? { ...letters, frozen: Math.max(0, letters.deadline - context.now) } : letters }
   }
-  if (letters.frozen !== undefined) letters = { ...letters, deadline: context.now + letters.frozen, frozen: undefined }
+  if (letters.frozen !== undefined) {
+    // Paustiden räknas inte, varken mot klockan eller mot minuten utan rätt bokstav.
+    const paused = context.now + letters.frozen - letters.deadline
+    const players = Object.fromEntries(Object.entries(letters.players).map(([p, state]) => [p, state.since === undefined ? state : { ...state, since: state.since + paused }]))
+    letters = { ...letters, players, deadline: context.now + letters.frozen, frozen: undefined }
+  }
   const waiting = Object.keys(letters.players).filter(p => context.online.includes(p))
   const nobodyLeft = !Object.keys(letters.players).length
   return nobodyLeft || (waiting.length && over(letters, context.now, waiting)) ? finish(game, letters) : { ...game, letters }
@@ -333,13 +360,13 @@ export const skipLetters = (game: Game): Game => finish(game, game.letters!)
 /** Vyn i spelet. Spelare anges med platsnummer, och orden lämnar bara servern till den som har löst dem. */
 export function lettersView(game: Game, letters: Letters, player: string | undefined, now: number): NonNullable<GameView['letters']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], groups: number[], solved: string[] } : undefined
+  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, solved: string[] } : undefined
   return {
     remaining: letters.finished ? 0 : letters.frozen ?? Math.max(0, letters.deadline - now),
     finished: !!letters.finished,
     scores: letters.results
       ? letters.results.filter(r => !game.left.includes(r.player)).map(({ player, solved, place, amount }) => ({ seat: seat(player), solved, place, amount }))
       : Object.entries(letters.players).map(([p, state]) => ({ seat: seat(p), solved: state.solved.length })).sort((a, b) => a.seat - b.seat),
-    ...own && { me: { tiles: own.tiles, groups: own.groups, solved: own.solved } }
+    ...own && { me: { tiles: own.tiles, groups: own.groups, placed: own.placed, ...own.hint !== undefined && { hint: own.hint }, solved: own.solved } }
   }
 }

@@ -10,6 +10,18 @@
 .bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; max-width: 100% }
 /* Ett ord står samlat, och två ord bryts mellan sig. Bokstäverna krymper på smala skärmar, så att en mening på 320 px inte kapas. */
 .bokstav-ord { display: flex; flex-wrap: nowrap; justify-content: center; gap: .25rem; max-width: 100% }
+/* Raden överst och rutorna under. Allt i en ruta eller på ett understreck har samma mått, så att inget hoppar. */
+.bokstav-bord { display: grid; gap: 1.75rem; justify-items: center; max-width: 100% }
+.bokstav-rutor .bokstav-ruta { display: grid; place-items: center; border: 3px dashed #fff7db; border-radius: .6rem; min-width: 0 }
+/* Gul ram (#793): heldragen i stället för streckad, och en bock under, så att färgen inte är ensam signal. */
+.bokstav-rutor .bokstav-ruta.bokstav-gul { position: relative; border-style: solid; border-color: #ffd36b; box-shadow: 0 0 .5rem #ffd36b }
+.bokstav-bock { position: absolute; top: 100%; left: 50%; translate: -50%; color: #ffd36b; font-weight: 700; line-height: 1.2 }
+main:not(.tv) .bokstavsgroten .bokstav-tom {
+  width: min(clamp(2rem, 8.5vw, 3rem), calc((100vw - 2.5rem) / var(--n, 1) - .25rem)); height: min(clamp(2.3rem, 9.5vw, 3.5rem), calc((100vw - 2.5rem) / var(--n, 1) * 1.15)); min-width: 0; min-height: 0; margin: 0; padding: 0;
+  border: 0; background: transparent; box-shadow: none
+}
+.bokstav-ruta > .bokstav-tom, .bokstav-ruta > .bokstav { box-sizing: border-box }
+main:not(.tv) .bokstavsgroten .bokstav-ruta > button { width: min(clamp(2rem, 8.5vw, 3rem), calc((100vw - 2.5rem) / var(--n, 1) - .25rem - 6px)) }
 /* Varje bokstav sitter på ett understreck. Ordet ryms på en rad: bokstäverna krymper med antalet bokstäver. */
 .bokstav-plats { display: grid; justify-items: center; border-bottom: 3px solid #fff7db; padding-bottom: .2rem; min-width: 0 }
 main:not(.tv) .bokstavsgroten .bokstav {
@@ -24,7 +36,14 @@ main:not(.tv) .bokstavsgroten .bokstav:focus-visible { outline: 4px solid #ffd36
 main:not(.tv) .bokstav-val button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0 }
 
 /* Mobilen visar bara bokstäverna, ingen rubrik och ingen text om vad man ska göra. */
-main:not(.tv):has(.bokstav-rad) {
+main:not(.tv):has(.bokstav-bord) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .bokstavsgroten { min-height: 65dvh; width: 100% }
 }
+
+/* TV med många spelare: tätare, så att alla namn ryms ovanför berättarens textrad (#568). */
+.tv .game:has(.bokstav-lista.tät) { margin: 0; gap: .25rem }
+.tv section:has(.bokstav-lista.tät) { padding-block: .25rem }
+.tv .bokstavsgroten:has(.tät) { gap: .25rem }
+.tv .bokstavsgroten:has(.tät) h2 { margin: 0; font-size: 1.4rem }
+.tv .bokstavsgroten:has(.tät) .bokstav-klocka { font-size: 2rem; line-height: 1.1 }

@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import './gissatiden.css'
+import { Vantevy } from './Vantevy'
+import { ReadyCall } from './ReadyCall'
 
 type Timing = NonNullable<GameView['timing']>
 
 // Servern äger tiden. Här räknas bara visningen före start ned, aldrig tiden som ska gissas.
-export function useCountdown(remaining: number) {
+export function useCountdown(remaining: number, paused = false) {
   const [seconds, setSeconds] = useState(Math.ceil(remaining / 1000))
   useEffect(() => {
     const end = Date.now() + remaining
     const update = () => setSeconds(Math.max(1, Math.ceil((end - Date.now()) / 1000)))
     update()
+    // Under paus står siffran still (#737).
+    if (paused) return
     const timer = window.setInterval(update, 200)
     return () => window.clearInterval(timer)
-  }, [remaining])
+  }, [remaining, paused])
   return seconds
 }
 
@@ -46,38 +50,55 @@ const clock = (ms: number) => {
   return Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2, '0') + ',' + (tenths % 10)
 }
 
-function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
+// Avståndet från målet i sekunder, lika på båda sidor. Målet är 2 minuter, och 30 sekunder i finalens utslag (#852).
+const fromTarget = (ms: number, utslag?: boolean) => {
+  const tenths = Math.round(Math.abs(ms - (utslag ? 30000 : 120000)) / 100)
+  const goal = utslag ? '30 sekunder' : '2 minuter'
+  return tenths ? String(tenths / 10).replace('.', ',') + (tenths === 10 ? ' sekund' : ' sekunder') + ' från ' + goal : 'Exakt ' + goal
+}
+
+function Reveal({ reveal, names, utslag }: { reveal: Reveal, names?: string[], utslag?: boolean }) {
   const step = useReveal(reveal)
   // Stoppordningen till steg 2, sedan efter plats.
   const rows = step === 2 ? [...reveal.results].sort((a, b) => a.place - b.place) : reveal.results
+  const winners = step >= 1 ? reveal.results.filter(row => row.winner) : []
   return (
+    <>
+    {winners.length > 0 && (
+      <div className="gissatiden-storvinnare" role="status">
+        {winners.map(row => <p key={row.seat}><strong>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</strong> <span>{fromTarget(row.time, utslag)}</span></p>)}
+      </div>
+    )}
     <ol className={'gissatiden-ordning' + (step === 2 ? ' sorterad' : '') + (rows.length > 6 ? ' manga' : '')} aria-label="Har stoppat" aria-live="polite">
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
           <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>
           {step >= 1 && (row.winner || row.shared) && <span className="gissatiden-vinnare"><span aria-hidden="true">♛ </span>{row.shared ? 'Delad plats ' + row.place : 'Vinnare'}</span>}
           <span className="gissatiden-tid">{row.late ? clock(row.time) + ' (för sent)' : clock(row.time)}</span>
-          {step === 2 && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
+          {step === 2 && !utslag && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
         </li>
       ))}
     </ol>
+    </>
   )
 }
 
 // TV:n: nedräkningen, sedan bara vilka som har stoppat, i ordning. När alla har stoppat: tiderna, vinnaren och tomtepengarna.
 export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string[] }) {
+  const goal = timing.utslag ? '30 sekunder' : 'två minuter'
   return (
     <div className="gissatiden">
       <h2>Gissa tiden</h2>
-      {timing.stage === 'ready' ? <p className="gissatiden-text">Väntar på Redo från de delade ettorna.</p> : timing.stage === 'countdown' ? (
+      {timing.utslag && <p className="gissatiden-text">Utslag: de som ligger lika spelar.</p>}
+      {timing.stage === 'ready' ? <p className="gissatiden-text">{timing.utslag ? 'Tryck på Redo.' : 'Väntar på Redo från de delade ettorna.'}</p> : timing.stage === 'countdown' ? (
         <>
-          {timing.replay && <p className="gissatiden-text">Omspel: de delade ettorna spelar igen. En chans var.</p>}
+          {timing.replay && !timing.utslag && <p className="gissatiden-text">Omspel: de delade ettorna spelar igen. En chans var.</p>}
           <p className="gissatiden-text">Vänd mobilen med baksidan uppåt.</p>
           <Countdown remaining={timing.countdown ?? 0} />
-          <p>Tryck på Stopp när du tror att två minuter har gått.</p>
+          <p>Tryck på Stopp när du tror att {goal} har gått.</p>
         </>
-      ) : <p className="gissatiden-text">{timing.stage === 'done' ? 'Klart!' : 'Känn efter. Tryck på Stopp när du tror att två minuter har gått.'}</p>}
-      {timing.reveal ? <Reveal reveal={timing.reveal} names={names} /> : timing.stage !== 'countdown' && (
+      ) : <p className={'gissatiden-text' + (timing.stage === 'done' ? ' gissatiden-klart' : '')}>{timing.stage === 'done' ? 'Klart!' : `Känn efter. Tryck på Stopp när du tror att ${goal} har gått.`}</p>}
+      {timing.reveal ? <Reveal reveal={timing.reveal} names={names} utslag={timing.utslag} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}
         </ol>
@@ -93,8 +114,8 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
         : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
-        : me.stopped ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p>
-        : stage === 'ready' ? (me.redo ? <button className="nasta" onClick={redo}>Redo</button> : <p role="status">Titta på TV:n.</p>)
+        : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy skickat="Du har stoppat" />)
+        : stage === 'ready' ? (me.redo ? <ReadyCall label="Redo" onReady={redo} /> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
     </div>

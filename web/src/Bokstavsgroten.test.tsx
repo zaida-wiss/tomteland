@@ -6,7 +6,7 @@ import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 type Letters = NonNullable<GameView['letters']>
 const names = ['Kanel', 'Snöa', 'Gran']
 const running: Letters = { remaining: 125000, finished: false, scores: [{ seat: 1, solved: 2 }, { seat: 2, solved: 0 }] }
-const mine = (tiles: string[], solved: string[] = [], finished = false, groups = [tiles.length]): Letters => ({ ...running, finished, me: { tiles, groups, solved } })
+const mine = (tiles: string[], solved: string[] = [], finished = false, groups = [tiles.length]): Letters => ({ ...running, finished, me: { tiles, groups, solved, placed: tiles.map(() => null) } })
 const mobile = (letters: Letters) => renderToStaticMarkup(<BokstavsgrotenMobil letters={letters} move={() => {}} skip={() => {}} />)
 const tv = (letters: Letters) => renderToStaticMarkup(<BokstavsgrotenTv letters={letters} names={names} />)
 
@@ -28,7 +28,8 @@ it('mobilen visar bokstäverna som knappar, två symbolknappar och ingen instruk
   expect(html.match(/data-tile/g)).toHaveLength(3)
   expect(html).toContain('aria-label="Hoppa över ordet"')
   expect(html).toContain('aria-label="Lyssna"')
-  expect(html.match(/<button/g)).toHaveLength(5)
+  // Tre bokstäver, tre tomma rutor (#794) och två symbolknappar.
+  expect(html.match(/<button/g)).toHaveLength(8)
   expect(html.replace(/<[^>]*>/g, '')).toBe('luj')
 })
 
@@ -44,7 +45,8 @@ it('mobilen har inga bokstäver när spelet är slut eller när man inte är med
 
 it('mobilen samlar bokstäverna i ord, så att varje ord står för sig och inget ord bryts mitt i', () => {
   const html = mobile(mine(['o', 'm', 't', 'e', 'n', 't', 'a', 'e', 'r', 'g'], [], false, [6, 4]))
-  expect(html.match(/class="bokstav-ord"/g)).toHaveLength(2)
+  // Två ord, både i raden överst och bland rutorna (#794).
+  expect(html.match(/class="bokstav-ord"/g)).toHaveLength(4)
   expect(html.match(/data-tile/g)).toHaveLength(10)
   expect(html.replace(/<[^>]*>/g, '')).toBe('omtentaerg')
 })
@@ -52,7 +54,33 @@ it('mobilen samlar bokstäverna i ord, så att varje ord står för sig och inge
 it('varje bokstav sitter på ett eget understreck, och ett ord står på en enda rad', () => {
   const html = mobile(mine(['o', 'm', 't', 'e', 'n', 't', 'a', 'e', 'r', 'g'], [], false, [6, 4]))
   expect(html.match(/class="bokstav-plats"/g)).toHaveLength(10)
-  expect(html.match(/class="bokstav-plats"><button[^>]*data-tile/g)).toHaveLength(10)
-  expect(html.match(/class="bokstav-ord" style="--n:6"/g)).toHaveLength(1)
-  expect(html.match(/class="bokstav-ord" style="--n:4"/g)).toHaveLength(1)
+  expect(html.match(/class="bokstav-plats"[^>]*><button[^>]*data-tile/g)).toHaveLength(10)
+  expect(html.match(/class="bokstav-ord" style="--n:6"/g)).toHaveLength(2)
+  expect(html.match(/class="bokstav-ord" style="--n:4"/g)).toHaveLength(2)
+})
+
+// Rutorna (#792, #794): bokstäverna ligger i raden överst och placeras därifrån i rutorna.
+it('en bokstav i en ruta lämnar sin plats i raden, och varje bokstav syns en gång', () => {
+  const letters = mine(['l', 'u', 'j'])
+  letters.me!.placed = [2, null, null]
+  const html = mobile(letters)
+  expect(html.match(/data-tile/g)).toHaveLength(3)
+  expect(html.match(/data-slot/g)).toHaveLength(3)
+  expect(html.match(/data-home/g)).toHaveLength(3)
+  expect(html).toMatch(/data-slot="0"[^>]*><button[^>]*data-tile="2"[^>]*>j</)
+  expect(html).toContain('aria-label="Ruta 2, tom"')
+  expect(html).toContain('aria-label="Tom plats i raden"')
+  expect(html.replace(/<[^>]*>/g, '')).toBe('luj')
+})
+
+// Gul ram (#793): färg är aldrig ensam signal.
+it('rutan med gul ram har också en bock med text, och bara den', () => {
+  const letters = mine(['l', 'u', 'j'])
+  letters.me!.placed = [2, null, null]
+  expect(mobile(letters)).not.toContain('Rätt plats')
+  letters.me!.hint = 0
+  const html = mobile(letters)
+  expect(html).toMatch(/class="bokstav-ruta bokstav-gul" data-slot="0"/)
+  expect(html.match(/aria-label="Rätt plats"/g)).toHaveLength(1)
+  expect(html).toContain('✓')
 })

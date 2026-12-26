@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 import { violations, expectPlayers } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -6,36 +6,41 @@ import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 import { ADULT_WORDS } from '../server/src/letters.js'
 
-const tiles = (phone: Page) => phone.getByRole('group', { name: 'Bokstäver' }).getByRole('button')
+// Bokstäverna i raden överst.
+const tiles = (phone: Page) => phone.getByRole('group', { name: 'Bokstäver' }).locator('[data-tile]')
 const letters = async (phone: Page) => (await tiles(phone).allTextContents()).map(text => text.toLowerCase())
 const sorted = (text: string[]) => [...text].sort().join('')
 
-// Flyttar bokstäverna till rätt plats, genom att omväxlande trycka och dra.
+const slots = (phone: Page) => phone.locator('[data-slot]')
+const inSlots = async (phone: Page) => (await slots(phone).allTextContents()).join('').toLowerCase()
+
+// Lägger bokstäverna i rutorna, genom att omväxlande trycka och dra.
 async function solve(phone: Page) {
   const start = await letters(phone)
   const word = [...ADULT_WORDS.find(candidate => sorted([...candidate]) === sorted(start))!]
-  const work = [...start]
+  const used = new Set<number>()
   let drag = false
   for (let i = 0; i < word.length; i++) {
-    const from = work.indexOf(word[i], i)
-    if (from === i) continue
-    work.splice(i, 0, ...work.splice(from, 1))
-    const source = tiles(phone).nth(from), target = tiles(phone).nth(i)
-    if (drag) {
-      const a = (await source.boundingBox())!, b = (await target.boundingBox())!
-      await phone.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
-      await phone.mouse.down()
-      await phone.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 5 })
-      await phone.mouse.up()
-    } else {
+    const from = start.findIndex((letter, tile) => letter === word[i] && !used.has(tile))
+    used.add(from)
+    const source = phone.locator(`[data-tile="${from}"]`), target = slots(phone).nth(i)
+    if (drag) await dragTo(phone, source, target)
+    else {
       await source.click()
       await target.click()
     }
     drag = !drag
-    if (work.join('') === word.join('')) break
-    await expect.poll(() => letters(phone)).toEqual(work)
+    if (i < word.length - 1) await expect.poll(() => inSlots(phone)).toBe(word.slice(0, i + 1).join(''))
   }
   return word.join('')
+}
+
+async function dragTo(phone: Page, source: Locator, target: Locator) {
+  const a = (await source.boundingBox())!, b = (await target.boundingBox())!
+  await phone.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
+  await phone.mouse.down()
+  await phone.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 5 })
+  await phone.mouse.up()
 }
 
 // Bokstavsgröten (#547): bokstäver på mobilen, klocka och antal lösta ord på TV:n.
@@ -76,26 +81,37 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   // Ett andra finger som vilar på en bokstav stör inte det första som drar.
   const resting = await letters(first)
   const touch = await first.context().newCDPSession(first)
-  const point = async (index: number, id: number) => {
-    const box = (await tiles(first).nth(index).boundingBox())!
+  const point = async (target: Locator, id: number) => {
+    const box = (await target.boundingBox())!
     return { x: box.x + box.width / 2, y: box.y + box.height / 2, id }
   }
-  const [from, to, other] = [await point(0, 1), await point(2, 1), await point(4, 2)]
+  const [from, to, other] = [await point(tiles(first).nth(0), 1), await point(slots(first).nth(2), 1), await point(tiles(first).nth(4), 2)]
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from, other] })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to, other] })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-  const dragged = [...resting]
-  dragged.splice(2, 0, ...dragged.splice(0, 1))
-  await expect.poll(() => letters(first)).toEqual(dragged)
+  await expect(slots(first).nth(2)).toHaveText(resting[0], { ignoreCase: true })
   await first.reload()
-  await expect(tiles(first).first()).toBeVisible()
+  await expect(slots(first).nth(2)).toHaveText(resting[0], { ignoreCase: true })
+  await expectNothingCut(first, 'mobil bokstav i ruta')
+  expect(await violations(first)).toEqual([])
+
+  // En ny bokstav på en upptagen ruta skickar den gamla tillbaka till sin plats i raden (#794).
+  await dragTo(first, first.locator('[data-tile="1"]'), slots(first).nth(2))
+  await expect(slots(first).nth(2)).toHaveText(resting[1], { ignoreCase: true })
+  await expect(first.locator('[data-home="0"]')).toHaveText(resting[0], { ignoreCase: true })
+  await expect(first.locator('[data-tile]')).toHaveCount(resting.length)
+  // Ett tryck på den tomma platsen hämtar hem bokstaven ur rutan.
+  await first.getByRole('button', { name: 'Tom plats i raden' }).click()
+  await expect(slots(first).nth(2)).toHaveText('')
+  await expect.poll(() => letters(first)).toEqual(resting)
 
   const word = await solve(first)
   await expect(first.getByRole('status').filter({ hasText: word })).toContainText('✓')
   const row = tv.getByRole('list', { name: 'Lösta ord' }).getByRole('listitem')
   await expect(row.first()).toContainText('1 ord')
-  await expect(tv.getByText(word)).toHaveCount(0)
+  // Som helt ord: nissenamn som Granbarrs-Nisse innehåller ord ur listan (#884).
+  await expect(tv.getByText(new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu'))).toHaveCount(0)
 
   // Hoppa över ger ett annat ord.
   const before = sorted(await letters(second))
@@ -110,7 +126,7 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   const result = tv.getByRole('list', { name: 'Resultat' }).getByRole('listitem')
   await expect(result.first()).toContainText('+100 🪙')
-  await expect(tiles(first)).toHaveCount(0)
+  await expect(first.locator('[data-tile]')).toHaveCount(0)
   await expectNothingCut(tv, 'TV resultat')
   await expectMobileFit(first)
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])

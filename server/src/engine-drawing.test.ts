@@ -9,21 +9,25 @@ function started(): Game {
   return play(newGame(), { type: 'start', players: online })!
 }
 
+// Byter ordet mot ett påhittat, så att en läcka går att skilja från vanlig text: ordet "Tomte" finns också i "Tomteland" (#867).
+const SECRET = 'HEMLIGTORD'
+const secret = (game: Game): Game => ({ ...game, drawing: { ...game.drawing!, word: SECRET }, drawingWords: [SECRET] })
+
 describe('Rita-gissa i spelmotorn', () => {
   it('ritaren startar en tur, ser ordet efter Jag är redo, och strecken syns för alla utom ordet', () => {
     const context = { now: 1000, online }
     let game = play(started(), { type: 'drawstart', player: 'a' }, context)!
     const word = game.drawing!.word
     expect(view(game, 'a', 1000).drawing).toMatchObject({ stage: 'waiting' })
-    expect(JSON.stringify(view(game, 'a', 1000).drawing)).not.toContain(word)
+    expect(JSON.stringify(view(secret(game), 'a', 1000))).not.toContain(SECRET)
 
     game = play(game, { type: 'drawready', player: 'a' }, context)!
     expect(view(game, 'a', 1000).drawing).toMatchObject({ stage: 'reading', word })
-    expect(JSON.stringify(view(game, 'b', 1000))).not.toContain(word)
+    expect(JSON.stringify(view(secret(game), 'b', 1000))).not.toContain(SECRET)
 
     game = play(game, { type: 'stroke', player: 'a', stroke }, { now: 11000, online })!
     expect(view(game, undefined, 11000).drawing).toMatchObject({ stage: 'drawing', strokes: [stroke] })
-    expect(JSON.stringify(view(game, undefined, 11000))).not.toContain(word)
+    expect(JSON.stringify(view(secret(game), undefined, 11000))).not.toContain(SECRET)
   })
 
   it('bara ritaren kan trycka på Jag är redo eller skicka streck, och bara medan klockan går', () => {

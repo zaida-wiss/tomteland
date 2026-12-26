@@ -17,38 +17,29 @@ function targetOf(game: Letters, player: string) {
   return currentWord(game, player)!
 }
 
-// Flyttar som gör tiles till word, ett steg i taget.
-function solvingMoves(tiles: string[], word: string) {
+function placedOf(game: Letters, player: string) {
+  return (view(game, player, start) as { placed: (number | null)[] }).placed
+}
+
+// Drag som lägger rätt bokstav i varje ruta. `from` är bokstavens plats i raden överst, `to` är rutan.
+function solvingMoves(tiles: string[], word: string, placed: (number | null)[] = [], count = word.length) {
+  const used = new Set<number>()
   const moves: { from: number, to: number }[] = []
-  const work = [...tiles]
-  for (let i = 0; i < word.length; i++) {
-    const j = work.indexOf(word[i], i)
-    if (j !== i) {
-      work.splice(j, 1)
-      work.splice(i, 0, word[i])
-      moves.push({ from: j, to: i })
-    }
+  for (let slot = 0; slot < count; slot++) {
+    const now = placed[slot]
+    const from = now != null && tiles[now] === word[slot] ? now : tiles.findIndex((letter, i) => letter === word[slot] && !used.has(i) && !placed.some((tile, at) => tile === i && at < slot))
+    used.add(from)
+    if (from !== now) moves.push({ from, to: slot })
   }
   return moves
 }
 
-// Ett flytt som inte ger ordet.
-function wrongMove(tiles: string[], word: string) {
-  for (let from = 0; from < tiles.length; from++) {
-    for (let to = 0; to < tiles.length; to++) {
-      if (from === to) continue
-      const next = [...tiles]
-      const [moved] = next.splice(from, 1)
-      next.splice(to, 0, moved)
-      if (next.join('') !== word) return { from, to, result: next.join('') }
-    }
-  }
-  throw new Error('ingen fel flytt')
-}
+// Alla rutor fylls i radens ordning. Det ger aldrig ordet, eftersom bokstäverna aldrig ligger rätt från början.
+const wrongMoves = (tiles: string[]) => tiles.map((_, i) => ({ from: i, to: i }))
 
 function solveCurrent(game: Letters, player: string, now: number) {
   let next = game
-  for (const move of solvingMoves(tilesOf(next, player), targetOf(next, player))) {
+  for (const move of solvingMoves(tilesOf(next, player), targetOf(next, player), placedOf(next, player))) {
     next = play(next, { type: 'move', player, ...move }, now)!
   }
   return next
@@ -94,10 +85,33 @@ describe('Bokstavsgröten: play', () => {
 
   it('fel ordning gör inte ett ord löst', () => {
     const game = fresh()
-    const wrong = wrongMove(tilesOf(game, 'a'), targetOf(game, 'a'))
-    const after = play(game, { type: 'move', player: 'a', from: wrong.from, to: wrong.to }, start)!
-    expect(view(after, 'a', start)).toMatchObject({ solved: [] })
-    expect(tilesOf(after, 'a').join('')).toBe(wrong.result)
+    const tiles = tilesOf(game, 'a')
+    const after = playMoves(game, 'a', wrongMoves(tiles), start)
+    expect(view(after, 'a', start)).toMatchObject({ solved: [], placed: tiles.map((_, i) => i) })
+    // Bokstäverna i raden överst ligger still, det är rutorna som fylls.
+    expect(tilesOf(after, 'a')).toEqual(tiles)
+  })
+
+  // #794: en ny bokstav på en upptagen ruta skickar den gamla tillbaka till sin plats i raden.
+  it('en ny bokstav på en upptagen ruta skickar den gamla tillbaka, och ingen försvinner eller dubbleras', () => {
+    let game = playMoves(fresh(), 'a', [{ from: 0, to: 1 }], start)
+    expect(placedOf(game, 'a')).toEqual([null, 0, null])
+    game = playMoves(game, 'a', [{ from: 2, to: 1 }], start)
+    expect(placedOf(game, 'a')).toEqual([null, 2, null])
+    expect(tilesOf(game, 'a')).toEqual(tilesOf(fresh(), 'a'))
+  })
+
+  it('en bokstav kan flyttas mellan rutor, och tillbaka till raden', () => {
+    let game = playMoves(fresh(), 'a', [{ from: 0, to: 0 }, { from: 0, to: 2 }], start)
+    expect(placedOf(game, 'a')).toEqual([null, null, 0])
+    game = play(game, { type: 'move', player: 'a', from: 0, to: null }, start)!
+    expect(placedOf(game, 'a')).toEqual([null, null, null])
+  })
+
+  it('ett drag som inte ändrar något, eller utanför ordet, räknas inte', () => {
+    const game = playMoves(fresh(), 'a', [{ from: 0, to: 0 }], start)
+    for (const move of [{ from: 0, to: 0 }, { from: 1, to: null }, { from: 3, to: 0 }, { from: 0, to: 3 }, { from: -1, to: 0 }])
+      expect(play(game, { type: 'move', player: 'a', ...move }, start)).toBeUndefined()
   })
 
   it('inget räknas efter tre minuter', () => {
@@ -185,25 +199,9 @@ const SENTENCE = 'Tomten äter gröt'
 const SENTENCE_PARTS = ['tomten', 'äter', 'gröt']
 const sixWords = ['abcd', 'efghi', 'jklmno', 'pqrstu', 'vwxyzå', 'bcdefgh']
 
-// Flyttar som lägger de första `count` orden rätt. Varje drag flyttar bara inom sitt ord.
-function solveParts(tiles: string[], parts: string[], count = parts.length) {
-  const moves: { from: number, to: number }[] = []
-  const work = [...tiles]
-  let offset = 0
-  parts.forEach((part, p) => {
-    if (p < count) {
-      for (let i = 0; i < part.length; i++) {
-        const j = work.indexOf(part[i], offset + i)
-        if (j !== offset + i) {
-          work.splice(j, 1)
-          work.splice(offset + i, 0, part[i])
-          moves.push({ from: j, to: offset + i })
-        }
-      }
-    }
-    offset += part.length
-  })
-  return moves
+// Drag som lägger de första `count` orden rätt.
+function solveParts(game: Letters, player: string, parts: string[], count = parts.length) {
+  return solvingMoves(tilesOf(game, player), parts.join(''), placedOf(game, player), parts.slice(0, count).join('').length)
 }
 
 function playMoves(game: Letters, player: string, moves: { from: number, to: number }[], now: number) {
@@ -219,7 +217,7 @@ describe('Bokstavsgröten: vuxnas korta mening', () => {
     let game = sentenceGame()
     for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
     expect(currentWord(game, 'a')).toBe(SENTENCE)
-    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS), start)
+    game = playMoves(game, 'a', solveParts(game, 'a', SENTENCE_PARTS), start)
     expect(view(game, 'a', start)).toMatchObject({ solved: expect.arrayContaining([SENTENCE]) })
     expect(currentWord(game, 'a')).toBe(sixWords[5])
   })
@@ -228,10 +226,10 @@ describe('Bokstavsgröten: vuxnas korta mening', () => {
     let game = sentenceGame()
     for (let n = 0; n < 5; n++) game = solveCurrent(game, 'a', start)
     const before = (view(game, 'a', start) as { solved: string[] }).solved.length
-    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS, 2), start)
+    game = playMoves(game, 'a', solveParts(game, 'a', SENTENCE_PARTS, 2), start)
     expect(currentWord(game, 'a')).toBe(SENTENCE)
     expect((view(game, 'a', start) as { solved: string[] }).solved).toHaveLength(before)
-    game = playMoves(game, 'a', solveParts(tilesOf(game, 'a'), SENTENCE_PARTS), start)
+    game = playMoves(game, 'a', solveParts(game, 'a', SENTENCE_PARTS), start)
     expect((view(game, 'a', start) as { solved: string[] }).solved).toHaveLength(before + 1)
   })
 
@@ -285,5 +283,55 @@ describe('Bokstavsgröten: meningar dras utan återläggning', () => {
 
   it('det finns tjugo godkända meningar', () => {
     expect(ADULT_SENTENCES).toHaveLength(20)
+  })
+})
+
+// Gul ram (#793): efter en minut utan en enda bokstav på rätt plats markeras rutan när rätt bokstav läggs i den.
+const hintOf = (game: Letters) => (view(game, 'a', start) as { hint?: number }).hint
+const right = (game: Letters, slot: number) => solvingMoves(tilesOf(game, 'a'), targetOf(game, 'a'), placedOf(game, 'a'))[slot]
+
+describe('Bokstavsgröten: gul ram när man fastnar', () => {
+  const long = () => startLetters(players, start, zero, ['abcdef'])
+
+  it('en rätt bokstav efter en minut markerar rutan, inte före', () => {
+    const move = right(long(), 0)
+    expect(hintOf(play(long(), { type: 'move', player: 'a', ...move }, start + 59999)!)).toBeUndefined()
+    expect(hintOf(play(long(), { type: 'move', player: 'a', ...move }, start + 60000)!)).toBe(move.to)
+  })
+
+  it('en bokstav på fel plats ger ingen ram och nollställer inte tiden', () => {
+    const tiles = tilesOf(long(), 'a')
+    const word = targetOf(long(), 'a')
+    const slot = [...word].findIndex(letter => letter !== tiles[0])
+    let game = play(long(), { type: 'move', player: 'a', from: 0, to: slot }, start + 60000)!
+    expect(hintOf(game)).toBeUndefined()
+    game = play(game, { type: 'move', player: 'a', from: 0, to: null }, start + 60000)!
+    const move = right(game, 0)
+    expect(hintOf(play(game, { type: 'move', player: 'a', ...move }, start + 60000)!)).toBe(move.to)
+  })
+
+  it('ramen kommer bara en gång, en rätt bokstav nollställer tiden, och nästa minut ger den igen', () => {
+    const first = right(long(), 0)
+    let game = play(long(), { type: 'move', player: 'a', ...first }, start + 60000)!
+    const second = right(game, 0)
+    game = play(game, { type: 'move', player: 'a', ...second }, start + 119999)!
+    expect(hintOf(game)).toBe(first.to)
+    const third = right(game, 0)
+    game = play(game, { type: 'move', player: 'a', ...third }, start + 179999)!
+    expect(hintOf(game)).toBe(third.to)
+  })
+
+  it('ramen försvinner när bokstaven lämnar rutan och vid ett nytt ord', () => {
+    const move = right(long(), 0)
+    const hinted = play(long(), { type: 'move', player: 'a', ...move }, start + 60000)!
+    expect(hintOf(play(hinted, { type: 'move', player: 'a', from: move.from, to: null }, start + 60001)!)).toBeUndefined()
+    expect(hintOf(solveCurrent(hinted, 'a', start + 60001))).toBeUndefined()
+  })
+
+  it('minuten räknas från att ordet började', () => {
+    const skipped = play(startLetters(players, start, zero, ['abcdef', 'ghijkl']), { type: 'skip', player: 'a' }, start + 50000)!
+    const move = right(skipped, 0)
+    expect(hintOf(play(skipped, { type: 'move', player: 'a', ...move }, start + 100000)!)).toBeUndefined()
+    expect(hintOf(play(skipped, { type: 'move', player: 'a', ...move }, start + 110000)!)).toBe(move.to)
   })
 })

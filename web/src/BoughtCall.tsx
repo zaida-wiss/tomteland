@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPicker } from './ElfPicker'
+import { Icon } from './Icon'
 import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { callDelay, startBought, stepBought, type BoughtPhase } from './boughtCallSequence'
@@ -9,8 +10,9 @@ import './bought-call.css'
 type Call = NonNullable<GameView['call']>
 type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 
-// Knappen i fönstret kring minispelet, och listan med alla bybor (#217). Priset syns före köpet.
-export function CallShop({ call, profiles, buy }: { call: Call, profiles: Profile[], buy: (villager: string) => void }) {
+// Knapparna i fönstret kring minispelet: ett samtal, med listan över alla bybor (#217), eller ett uppdrag (#219).
+// Priset syns före köpet, och det blir bara ett av dem per plats.
+export function CallShop({ call, profiles, buy, buyMission }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void }) {
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number>()
   if (!call.open) return null
@@ -20,6 +22,7 @@ export function CallShop({ call, profiles, buy }: { call: Call, profiles: Profil
   return (
     <div className="call-shop">
       <button type="button" disabled={poor} onClick={() => setOpen(true)}>📞 Köp ett samtal · {call.price} tomtepengar</button>
+      <button type="button" disabled={poor} onClick={buyMission}><Icon name="mission" /> Köp ett uppdrag · {call.price} tomtepengar</button>
       {poor && <p>Du har {call.coins} tomtepengar.</p>}
       {open && !poor && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">

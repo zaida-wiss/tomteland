@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, violations } from './helpers.js'
 import { joinGame } from './intro.js'
 
-test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
-  test.setTimeout(90000)
+test('Julcharader för två: två charader var, poäng till båda och delad pott, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+  test.setTimeout(150000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
   for (const count of [1, 2]) {
-    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await joinGame(phone, url!)
     await expectPlayers(tv, count)
     phones.push(phone)
@@ -36,10 +36,27 @@ test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren el
   await expect(phones[1].getByRole('button', { name: 'Överklaga' })).toBeVisible()
   await expect(phones[0].getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
   await expect(tv.getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
+  // Båda får ett poäng, och nästa charad börjar. Inga lag (#577).
+  await expect(tv.getByText('Omgång 2 av 4')).toBeVisible({ timeout: 15000 })
+  const points = tv.getByRole('list', { name: 'Poängen' }).getByRole('listitem')
+  await expect(points).toHaveCount(2)
+  for (const item of await points.all()) await expect(item).toContainText('1 poäng')
+  for (const phone of phones) await expect(phone.getByTestId('own-team')).toHaveText('Du har 1 poäng')
+  expect(await violations(tv), 'TV poäng').toEqual([])
+  expect(await violations(phones[0]), 'mobil gissar').toEqual([])
+  for (const turn of [2, 3, 4]) {
+    await expect(tv.getByText(`Omgång ${turn} av 4`)).toBeVisible({ timeout: 15000 })
+    const actor = phones[(turn - 1) % 2]
+    await actor.getByRole('button', { name: 'Jag är redo' }).click()
+    await actor.getByRole('button', { name: /gissade rätt$/ }).click()
+  }
+  for (const screen of [tv, ...phones]) await expect(screen.getByText(/delar segern!/)).toBeVisible({ timeout: 15000 })
+  for (const phone of phones) await expect(phone.getByText('Du får 50 tomtepengar.')).toBeVisible()
+  expect(await violations(tv), 'TV slutresultat').toEqual([])
+  expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible({ timeout: 15000 })
     // Poäng och använda fördelar (#760). Mobilen visar dem direkt, TV:n efter en stund.
-    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +1 · totalt 1', { timeout: 25000 })
+    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +50 · totalt 50', { timeout: 25000 })
   }
   for (const phone of phones) await phone.close()
 })
@@ -67,9 +84,9 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
   await phones[2].getByRole('button', { name: 'Stämmer inte' }).click()
   await expect(phones[0].getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible()
   await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
-  for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText(/vinner 1 tomtepeng!/)).toBeVisible()
-  }
+  // Det nya valet är slutgiltigt: två poäng delas ut och nästa charad börjar.
+  await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Poängen' }).getByRole('listitem').filter({ hasText: '1 poäng' })).toHaveCount(2)
   for (const phone of phones) await phone.close()
 })
 

@@ -100,3 +100,61 @@ it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () =>
   expect(lost).toContain('▲ Lag 1 vann')
   expect(lost).not.toContain('Ditt lag vann')
 })
+
+// #511: lika på förstaplatsen ger ett utslag mellan just de lagen.
+it('TV:n och mobilen säger att det är utslag och vilka lag som är med', () => {
+  const playoff = { ...match, playoff: [0, 1] }
+  const waiting = tvHtml({ stage: 'waiting', match: playoff })
+  expect(waiting).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
+  expect(tvHtml({ stage: 'drawing', remaining: 30000, match: playoff })).toContain('Utslag · ')
+  expect(mobileHtml({ match: { ...playoff, mine: 0 } })).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
+  expect(tvHtml({ stage: 'waiting', match })).not.toContain('Utslag')
+})
+
+// #507: Ångra och Börja om finns bland verktygen medan man ritar.
+it('ritaren har Ångra och Börja om medan klockan går', () => {
+  expect(mobile({})).toContain('aria-label="Ångra"')
+  expect(mobile({})).toContain('aria-label="Börja om"')
+  for (const stage of ['reading', 'finished']) expect(mobile({ stage })).not.toContain('Börja om')
+})
+
+// #509: samma ljudknapp som i julcharaderna, bara för den som ritar.
+it('ritaren har ljudknappen med hörlurspåminnelsen när klippet finns', () => {
+  const html = mobile({ clip: 'rita-vardag-2' })
+  expect(html).toContain('aria-label="Läs upp"')
+  expect(html).toContain('hörlurar')
+  expect(mobile({})).not.toContain('Läs upp')
+})
+
+// #732: det pågående strecket ritas på TV:n.
+it('TV:n ritar det pågående strecket utöver de färdiga', () => {
+  const drawing = { stage: 'drawing' as const, strokes: [stroke], nr: 1, solved: 0 }
+  expect(renderToStaticMarkup(<DrawingTv drawing={drawing} live={stroke} />).match(/<polyline/g)).toHaveLength(2)
+  expect(renderToStaticMarkup(<DrawingTv drawing={drawing} />).match(/<polyline/g)).toHaveLength(1)
+})
+
+// #733: väntan visas med symbol och text.
+it('TV:n säger att spelet väntar när ritaren är frånkopplad', () => {
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, away: true, strokes: [], nr: 1, solved: 0 }} />)
+  expect(html).toContain('⏳')
+  expect(html).toContain('Väntar på att ritaren ansluter igen')
+})
+
+// #508: protest efter turen.
+const finished = { stage: 'finished' as const, remaining: 10000, word: 'Katt', strokes: [], nr: 3, solved: 2 }
+
+it('TV:n säger att det går att protestera och visar sedan Protest pågår, aldrig vem', () => {
+  expect(tvHtml({ ...finished, protest: {} })).toContain('kan protestera')
+  const voting = tvHtml({ ...finished, protest: { active: true, votesLeft: 2 } })
+  expect(voting).toContain('Protest pågår')
+  expect(voting).toContain('2 röster saknas')
+})
+
+it('de andra lagen får Protestera och kryssar sedan för orden', () => {
+  expect(mobileHtml({ ...finished, protest: { can: true } })).toContain('>Protestera</button>')
+  expect(mobileHtml({ ...finished, protest: {} })).not.toContain('Protestera')
+  const voting = mobileHtml({ ...finished, protest: { active: true, votesLeft: 2, words: ['Gran', 'Haj'] } })
+  expect(voting.match(/type="checkbox"/g)).toHaveLength(2)
+  for (const text of ['Gran', 'Haj', '>Skicka</button>']) expect(voting).toContain(text)
+  expect(mobileHtml({ ...finished, protest: { active: true, votesLeft: 2 } })).toContain('Protest pågår')
+})

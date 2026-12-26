@@ -1,6 +1,6 @@
 # Minispel
 Ärenden för minispel: [#451](https://github.com/zaida-wiss/tomteland/issues/451) (knapp för platser), [#452](https://github.com/zaida-wiss/tomteland/issues/452) (knapp för minispel), [#454](https://github.com/zaida-wiss/tomteland/issues/454) (namnlösa minispel), [#459](https://github.com/zaida-wiss/tomteland/issues/459) (Nisserace, stretch goal). Grillningsregler: [ärendehanteringen](../../agents/issue-tracker.md#grillning-av-minispel).
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Rita-gissa och julcharader ingår. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag: [julcharader](julcharader.md#poäng-beslut-2026-12-26) och [Rita-gissa](rita-gissa.md) ger 50 tomtepengar direkt vid varje rätt gissning och har ingen pott (beslut 2026-12-26). Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
 Det finns inget sabotage: [tomtegröt och snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
@@ -31,6 +31,10 @@ Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma 
 ## TV och mobil
 TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
 
+## Yta och modal (ägaren 2026-12-26, #834)
+Alla minispel, på både TV och mobil, ligger inte som en modal ovanpå spelet. Spelytan fyller så mycket skärm som möjligt, precis mellan navbarna uppe och nere. Gäller alla minispel, inte bara ett. Fokus på den större ytan (ägaren 2026-12-26, fråga 2 av 3): uppgiften står överst som vanlig text. Själva spelet ligger stort i mitten. Bara knappen till nästa steg har tydlig kant, och högst två knappar per skärm. All text ska vara läsbar enligt WCAG 2.2 AA.
+Väntevy (ägaren 2026-12-26, fråga 3 av 3, förtydligad samma dag): gäller alla minispel. När en spelare har svarat får hen en bekräftelse på att svaret är skickat, och vad hen väntar på. Texten tar en mycket liten del av skärmen, och resten är den vackra bakgrunden. Ingen knapp med tydlig kant. Ersätter tidigare tolkning av väntevyn.
+
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
 
@@ -43,7 +47,17 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 Vid fortsatt oavgjort görs ett nytt utslag. Inget särskilt utslagsspel byggs.
 
+Så här spelas utslaget i Rita-gissa och Julcharader i lag (#511, tolkning enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad):
+
+- Vart och ett av lagen på förstaplatsen får en tur var. De 60 sekunderna på klockan delas lika: 30 sekunder var för två lag, 20 för tre. Nedräkning, läsning och val av den som gissade ingår inte.
+- Flest poäng vinner. De lika lagen börjar lika, så totalen avgör.
+- Ett lag som inte längre kan spela är inte med. Finns inga ord kvar i Rita-gissa delar lagen förstaplatsen.
+- Gissa tiden har ett [eget omspel](tvaminuterskanslan.md).
+
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
+
+## Visningsläget (beslut 2026-12-26, #819)
+Alla minispel går att spela från visningsläget, både i utvecklingsvyn och i förhandsvisningen (beslut enligt rekommendation, delegerat av ägaren 2026-12-26).
 
 ## Testgränser för #14
 - Spelmotorns `play` och `view` verifierar regler, tillåtna kommandon, privat information, klocka, resultat och tomtepengar.
@@ -54,7 +68,7 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 Det går inte att pausa under ett pågående minispel; där finns bara Lämna (beslut 2026-12-20). Nätavbrott pausar automatiskt, utom i [Gissa tiden](tvaminuterskanslan.md) och [Sorteringskampen](sorteringskampen.md).
 
 ## Före start
-TV:n visar Snart minispel och vilka som saknas. Varje mobil visar Redo och försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
+TV:n visar Snart minispel och vilka som saknas. Varje mobil visar en grön lur som betyder redo (beslut 2026-12-25, #790). Ingen separat Redo-knapp och ingen nedräkning. Mobilen försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
 
 ## Resultat och poäng (beslut 2026-12-24)
 Efter varje runda och efter varje minispel visar TV och mobil resultatet och poängen (tomtepengar) tydligt, innan man går vidare till nästa plats. Samma vy används på båda. Efter ett minispel står den kvar tills spelet går vidare till nästa plats, med varje spelares tomtepengar från minispelet och totalt. Den döljs medan auktionens bud pågår. TV:n rymmer inte minispelets utfall och poängen samtidigt, så den visar utfallet först och byter en gång till poängen efter 20 sekunder, i Would you rather efter 8 (tolkning). Mobilen visar båda.

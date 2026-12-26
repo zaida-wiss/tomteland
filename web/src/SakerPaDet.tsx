@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
 import './saker.css'
 
@@ -64,6 +65,9 @@ export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
           {stage === 'betting' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
+          {stage === 'protest' && <p role="status">Stopp! De som tittade kan protestera.</p>}
+          {stage === 'protest' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
+          {stage === 'vote' && <p role="status">Protest pågår. {bet.votesLeft === 1 ? '1 röst saknas' : `${bet.votesLeft ?? 0} röster saknas`}.</p>}
           {stage === 'result' && <Result bet={bet} />}
           {stage === 'result' && <Wagers bet={bet} names={names} />}
         </>
@@ -99,7 +103,7 @@ function Wager({ balance, send }: { balance: number, send: (pick: Pick | 'abstai
           <button key={value} className="saker-val" aria-pressed={amount === value} disabled={value > balance} onClick={() => setAmount(value)}>{value}</button>
         ))}
       </div>
-      <button className="saker-satsa-knapp" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
+      <button className="saker-satsa-knapp nasta" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
       <button className="saker-val" onClick={() => send('abstain', 0)}>Avstå</button>
     </div>
   )
@@ -111,8 +115,9 @@ function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
 }
 
 // Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
-export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
+export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protest, vote }: {
   bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Pick | 'abstain', amount: number) => void
+  protest?: () => void, vote?: (agree: boolean) => void
 }) {
   const { challenge, stage, actor, mine, me, team } = bet
   const who = actor && (names?.[actor - 1] ?? 'Nisse ' + actor)
@@ -122,10 +127,29 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
       <div className="saker">
         {teamLine}
         {me?.may && wager && !me.stake && !me.passed && <Wager balance={me.balance} send={wager} />}
-        {me?.stake && <p role="status">Du har satsat. Väntar på de andra.</p>}
-        {me?.passed && <p role="status">Du avstod. Väntar på de andra.</p>}
+        {me?.stake && <Vantevy skickat={`Du har satsat ${me.stake.amount} tomtepengar`} />}
+        {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
-        {me?.stake && <p>Din insats: {me.stake.amount} tomtepengar.</p>}
+      </div>
+    )
+  }
+  // Protesten (#536). Den som gjorde utmaningen, i lag hela laget, får bara veta att det pågår.
+  if (stage === 'protest' || stage === 'vote') {
+    return (
+      <div className="saker">
+        {teamLine}
+        {challenge && <p className="saker-text">{challenge.text}</p>}
+        {stage === 'protest' && (me?.protest
+          ? <><p role="status">Tycker du att det inte gick rätt till?</p><button className="saker-knapp" onClick={protest}>Protestera</button></>
+          : <p role="status">Stopp! Väntar om någon protesterar.</p>)}
+        {stage === 'vote' && (me?.vote
+          ? (
+            <div role="group" aria-label="Rösta om protesten" className="saker-val-rad">
+              <button className="saker-val" onClick={() => vote?.(true)}>Inte klarad</button>
+              <button className="saker-val" onClick={() => vote?.(false)}>Klarad</button>
+            </div>
+          )
+          : <p role="status">Protest pågår. Väntar på rösterna.</p>)}
       </div>
     )
   }

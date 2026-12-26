@@ -154,3 +154,58 @@
 .drawing-teams span {
   display: block;
 }
+
+/* Kanten på nästa-knappen (3 px) får inte knuffa ner Rätt på en egen rad på 320 px, för då täcks pennan. */
+main .drawing-head .drawing-main { padding-inline: .3rem }
+
+/* Protesten (#508): varje ord är en hel tryckrad. */
+.drawing-protest {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+
+.drawing-protest label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+}
+
+.drawing-protest input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.drawing-protest button {
+  justify-self: center;
+}
+
+/* Medan ritaren ritar döljs det egna kortet, rundans rubrik och lådorna längst ned och symbolerna uppe till vänster, så att verktygen får plats
+   på 320×568 (beslut 2026-12-24). Paus och Lämna ligger kvar i marginalen. */
+main:not(.tv):has(.drawing-mobile[data-stage="drawing"] .drawing-tools) :is(.roster.own, [data-testid="phase"], .lada, .spelbok-knapp, .egna-saker) {
+  display: none;
+}
+
+/* Ordet hamnar under symbolerna för paus och Lämna. */
+main:not(.tv) .drawing-mobile:has(.drawing-tools) {
+  padding-top: 2rem;
+}
+
+.drawing-mobile .drawing-head .read-aloud {
+  flex-direction: row;
+}
+
+.drawing-mobile .drawing-head .read-aloud small {
+  max-width: 11rem;
+  line-height: 1.2;
+}
+
+/* Ljudknappen är en tryckyta på minst 48×48 px, som pennan. */
+main:not(.tv) .drawing-mobile .read-aloud button {
+  width: 48px;
+  min-height: 48px;
+}

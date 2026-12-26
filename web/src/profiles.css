@@ -81,6 +81,10 @@ main:not(.tv) .own .elf-portrait.full { width: auto; max-width: calc(100% - 96px
 main:not(.tv) .own .elf-portrait.full svg { width: auto; max-width: 100%; height: 50dvh; margin: 0 auto }
 main:not(.tv) .own .reroll ~ .elf-info strong { font-size: 2rem }
 main:not(.tv) .own .reroll ~ .elf-info :is(.nisse-line, strong > .name-field) { font-size: 1rem; opacity: 1 }
+/* Introduktionen (#379): nissen är minst halva skärmens höjd, så att detaljerna syns. */
+main:not(.tv):has(.own-stor) > header { display: none }
+main:not(.tv) .own.own-stor .elf-portrait.full { width: auto; max-width: 100% }
+main:not(.tv) .own.own-stor .elf-portrait.full svg { width: auto; max-width: 100%; height: 52dvh; margin: 0 auto }
 /* Svep och pilar för figur och namn (#246). Kanten av grannfiguren sticker fram vid sidorna. */
 .own .figure-swipe { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; touch-action: pan-y; user-select: none; -webkit-user-drag: none }
 .own .figure-swipe image { -webkit-user-drag: none; pointer-events: none }
@@ -157,7 +161,7 @@ label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem;
 .own .elf-info strong .name-field:has(input) { flex: 1 }
 @media (max-height: 640px) { main:not(.tv) .panel > .game { padding: .25rem } }
 
-/* Vuxen eller barn (#544). Symbol, text, bock och ljus platta visar valet. Röd kant bara när något saknas. */
+/* Vuxen eller barn (#544). Symbol, text, bock och ljus platta visar valet. Fokuskant bara när något saknas. */
 .level-choice { display: flex; gap: .5rem; justify-content: center; margin: .3rem auto; padding: .25rem; width: fit-content; border: 2px solid transparent; border-radius: 1.2rem }
 main:not(.tv) .own .level-choice button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .2rem; min-width: 6rem; min-height: 44px; margin: 0; padding: .4rem .8rem; border: 2px solid #fff7db99; border-radius: 1rem; background: var(--glas); color: #fff }
 main:not(.tv) .own .level-choice button[aria-pressed="true"] { background: #ffd36b; border-color: #ffd36b; color: #142c50 }

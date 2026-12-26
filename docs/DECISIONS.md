@@ -3,6 +3,96 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Trettio provtips så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren, ärende #213)
+De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
+
+## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
+
+## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
+Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
+
+## 2026-12-26 – Ledtrådar bara i privata samtal (ägaren, röst, #844)
+Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Varje samtals ledtråd ska antingen stärka eller minska misstanken mot en eller flera nissar, och likaså platser, föremål och motiv. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
+
+## 2026-12-26 – De fria samtalen räcker efter sista varvet (ägaren, röst, #904)
+Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+
+## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
+Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#poäng-beslut-2026-12-26) och [Rita-gissa](specs/minispel/rita-gissa.md).
+
+## 2026-12-26 – Julcharader: gissa på bildkort i mobilen (ägaren, #906)
+De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, barn får 10. Fel tryck låser spelaren några sekunder, första rätta vinner, och korten har enkla symboler i stället för tecknade bilder till en början. Enligt rekommendation, delegerat av ägaren: låset är 3 sekunder och kortet visar symbol och fras. Ersätter muntlig gissning och att den som visar markerar vinnaren. Rita-gissa omfattas inte. Står i [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
+
+## 2026-12-26 – Julcharader bara en gång per spel (ägaren, #902)
+En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
+
+## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
+Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
+
+## 2026-12-26 – Gissa tiden: tidskontrollen gäller hela skärmen igen (ärende #681)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Medan klockan går får varken TV:n eller mobilen visa en klocktid eller ordet ”sekund” någonstans på skärmen, inklusive miniskylten. Ett portnummer i adressen räknas inte som tid. Ersätter den smalare kontrollen från #664.
+
+## 2026-12-26 – Så går spelet vidare när ingen löste mysteriet (ärende #312)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Efter finalen utan rätt svar trycker alla Klar och Nästa. Då slumpas ett minispel, som går direkt till Snart minispel utan tre minuters väntetid före. Efter det öppnar en betänketid på fem minuter, utan ny diskussion, då den som har råd kan lämna en gissning för 100 tomtepengar. Pengarna dras när gissningen lämnas, och att avstå är gratis. Den som inte har råd väntas inte in, så har ingen råd går det direkt till nästa minispel. Under de extra minispelen finns ingen fri gissning. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen).
+
+## 2026-12-26 – Säker på det?: så går protesten till (ärende #536)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Protesttid ges bara när utmaningen skulle bli klarad och någon anslutet tittar. De som tittade är alla anslutna utom laget som gjorde utmaningen. Protesten räknas som en röst för ”inte klarad”, och mer än hälften av de anslutna tittarna måste hålla med. Omröstningen har ingen tidsgräns, och den som tappar anslutningen räknas inte. TV:n visar ”Protest pågår” och hur många röster som saknas, aldrig vem. Står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md).
+
+## 2026-12-26 – Stor egen nisse under introduktionen (ärende #379)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Under introduktionen visar mobilen den egna nissen i hel figur, minst halva skärmens höjd, och rubriken Tomteland döljs så att allt ryms utan skroll. Andra väntevyer ändras inte. Står i [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-26 – Informationsrutans innehåll (ärende #445)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Reglerna i rutan är korta, fasta texter per steg i `web/src/stegregler.json`, med var sitt förinspelat klipp. Före ett minispel är texten densamma som förklaringen på Snart minispel. Berättarens senaste text visas under reglerna. Rutan stängs med kryssrutan eller Escape. Står i [mobilspecen](specs/MOBIL_SPEC.md).
+
+## 2026-12-26 – Gröna luren i alla redovyer, och minispelens egna nedräkningar står kvar (ärende #790)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren ersätter knapparna ”Redo” och ”Jag är redo” i Snart minispel, Gissa tidens mellansteg, Julcharader, Rita-gissa och samtalet. Knappens tillgängliga namn är oförändrat. Ljudknappen bredvid läser ”Tryck på den gröna luren när du är redo.” ”Ingen nedräkning” gäller väntan mellan sista redo och minispelets start. Nedräkningar och lästid som hör till ett minispels egna regler står kvar. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-26 – Utslaget i finalen: Gissa tiden med 30 sekunder som mål (ärende #852)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Utslaget i finalen slumpas bland minispelen som kan ge en ensam vinnare bland enskilda spelare, i dag bara Gissa tiden. För att hålla högst 60 sekunder är målet 30 sekunder och gränsen 60 sekunder. Bara de lika spelar, klockan startar när alla har tryckt Redo, inga tomtepengar delas ut och blir det lika, eller ingen i tid, görs ett nytt utslag. Lämnar alla utom en vinner den som är kvar. Utslaget går inte att hoppa över. Står i [Gissning och final](specs/GISSNING_FINAL_SPEC.md).
+
+## 2026-12-26 – Bokstavsgröten: raden överst och rutorna under är två rader (ärende #794)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Bokstäverna ligger i raden överst, på var sitt understreck, och placeras i rutorna under (det som beslutet om #792 avsåg, nu byggt). Varje bokstav har en fast ursprungsplats. Läggs en ny bokstav i en upptagen ruta åker den gamla tillbaka dit. Man kan också dra en bokstav tillbaka till raden, eller trycka på dess tomma plats. Ersätter att man sorterar om bokstäverna i en enda rad. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-26 – Tangentbordsfokus blir inte grönt (#863)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26: tangentbordsfokus behåller sin färg, och pricken på marginalsymbolen behålls.
+
+## 2026-12-26 – Bara minispel: poäng och pott gäller inom minispelet (ärende #816)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt. Vilket minispel som spelas härnäst väljer den som styr TV:n (ägaren 2026-12-25). Står i [spelordningen](specs/SPELORDNING_SPEC.md#två-lägen-efter-portalen-beslut-2026-12-25-816).
+
+## 2026-12-26 – Alla minispel går att spela i visningsläget (ärende #819)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Alla minispel ska gå att spela från visningsläget, både i utvecklingsvyn och i förhandsvisningen. Står i [minispelsreglerna](specs/minispel/README.md#visningsläget-beslut-2026-12-26-819).
+
+## 2026-12-26 – Nisseracet specas senare (ärende #459)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Specen för Nisserace på skridskor skrivs senare. Det är ett flexmål, och ärendet ligger parkerat och är inte redo att byggas.
+
+## 2026-12-26 – Gröna luren är den enda Redo-signalen (ärende #790)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren är den enda signalen för att man är redo, i alla vyer. Det bekräftar beslutet 2026-12-25 och ersätter knappen ”Redo” i mellansteget i Gissa tiden. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-26 – Lika avgörs med utslag i samma minispel (ärende #511)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Beslutet 2026-12-24 gäller och kan byggas nu: delad förstaplats avgörs genast med ett utslag i samma minispel. Det första utslaget (Gissa tiden, #633) finns. Står i [minispelsreglerna](specs/minispel/README.md#2026-12-18--kort-utslagsomspel).
+
+## 2026-12-26 – Laget föreslår de 30 sysslorna, ägaren godkänner (ärende #269)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Laget föreslår 30 sysslor i byn och ägaren godkänner listan innan något byggs. Förslaget står i [#269](https://github.com/zaida-wiss/tomteland/issues/269) och inte i koden.
+
+## 2026-12-26 – En platshållare per minispel (ärende #843)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Röda tråden är ordningen genom spelet, inte berättelsen (ägaren 2026-12-26). Varje minispel får en platshållare på sin plats i spelordningen, med minispelets namn och en kort ram. Den visas bara i utvecklingsvyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#placeholder).
+
+## 2026-12-26 – Informationssymbolen visar det pågående steget (ärende #445)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Informationssymbolen ligger uppe till vänster på mobilen under hela spelet. Ett tryck öppnar en ruta med det senaste berättaren sagt och reglerna för pågående steg, med ljudknapp. Man kryssar i och stänger rutan när man är klar. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
+## 2026-12-26 – Fokusgrönt är `#3ECF6E`, byggt (ärende #845)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. ”Samma grön som ansluten” är grönt i ramen runt en ansluten spelare, `#3ECF6E`. Kanten gäller nästa-knappen, saknade val och fält samt marginalsymbolen man ska titta på. Pricken på marginalsymbolen (#441) är kvar. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-26 – Fokuskanten är 3 px grön, utan symbol (ärende #845)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Ägaren har valt en grön kant utan symbol. Kanten är 3 px, lika tjock som den röda var. Det avgör den öppna frågan i ”Fokus är grönt överallt”. Bygget väntar på #834. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-26 – Ingen ledtrådslogg, anteckningarna är en punktlista (ägaren, ärende #847)
+Ägaren: ”stryk. Anteckningar fungerar bra. Lägg som i punktform”. Detektivboken har ingen separat ledtrådslogg. Anteckningarna räcker och skrivs som en punktlista, en punkt per rad. Berättarens repliker sparas som förut (#346). Ersätter ”ledtrådar” som egen del i boken (2026-12-22, #330). Se [speldetaljer](specs/SPELDETALJER_SPEC.md#privat-detektivbok-och-socialt-spel).
+
+## 2026-12-26 – Uppläsning: ett samlingsärende (#604) för vyer som saknar den (ägaren, ärende #735)
+Ägaren: #604 räcker. Vyer som saknar uppläsning i [inventeringen](specs/UPPLASNING_VYER.md) får inga egna ärenden nu. De byggs under #604 när respektive vy görs. Ersätter den öppna frågan i #735 om ett ärende per vy.
+
 ## 2026-12-25 – Gröna luren är redo, ingen separat Redo-knapp (ägaren, röstsamtal, ärende #790)
 Ägaren: när spelaren ska vara redo trycker hen på gröna luren, samma som tar emot ett samtal. Ingen extra Redo-knapp. Ingen nedräkning före minispelen (ägaren). Ljudknapp ska finnas i samma vy (ägaren). Transkriberat från röst, så exakt formulering bekräftas vid specen. Ersätter den öppna frågan om Redo mellan rundor eller i menyn. Se [GAME_SPEC](../GAME_SPEC.md).
 
@@ -123,6 +213,8 @@ Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över
 
 ## 2026-12-24 – Utslag i ett minispel spelas i samma minispel, 60 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #511)
 Delar flera förstaplatsen spelar de ett kort utslag i samma minispel, högst 60 sekunder. Blir det lika igen görs ett nytt. Det ersätter för utslag i ett minispel att minispelet slumpas (2026-12-18 och 2026-12-20). Utslaget i finalen slumpas fortfarande bland minispelen. Gäller #511 och #633. Står i [minispelsreglerna](specs/minispel/README.md).
+
+Tolkning vid bygget (#511, enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad): i Rita-gissa och Julcharader i lag får varje lag på förstaplatsen en tur, och de 60 sekunderna på klockan delas lika mellan turerna.
 
 ## 2026-12-24 – Gissa tiden: pott och avrundning (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #515)
 En sen stoppares andel fördelas med andelstabellen för antalet som stoppade i tid. Är bara en i tid får hen hela potten. Avrundningsresten går till vinnaren. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
@@ -319,7 +411,7 @@ Efter QR-koden: man passar in ansiktet och tar bilden, skriver sitt förnamn och
 Ägaren får se skärmbilder före och efter innan en synlig ändring mergas. Se [arbetssättet](../AGENTS.md#implementera-och-granska).
 
 ## 2026-12-23 – Inga ledtrådar om nissarna mellan platserna (ägaren, ärende #587)
-Mellan platserna står inga ledtrådar om nissarna på skärmen. De kommer bara när vi lär känna nissarna i byn: berättaren intervjuar dem, eller så pratar de själva. Se [mysteriet](specs/MYSTERY_SPEC.md#ledtrådar-om-nissarna). Tolkning: privata anonyma tips i mobilen ändras inte.
+Mellan platserna står inga ledtrådar om nissarna på skärmen. De kommer bara när vi lär känna nissarna i byn: berättaren intervjuar dem, eller så pratar de själva. Se [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26). Tolkning: privata anonyma tips i mobilen ändras inte.
 
 ## 2026-12-23 – All text står på samma frostade glas (ägaren, ärende #585)
 Berättarens glasruta är förlaga för all text som ska läsas, på TV och mobil och genom hela spelet. Annars finns det risk att text inte syns mot bakgrunden. Ersätter att charadkortet är grönt och att andra paneler har egna färger. Tolkning: runda-märket och QR-koden behåller sina färger.
@@ -418,7 +510,7 @@ Man ritar med fingret på sin egen mobil, och teckningen syns stort på TV:n med
 En ritar och det egna laget gissar, från 4 spelare (två mot två). Är man färre spelar man var för sig. Högst tre lag, så att spelet tar ungefär 13 minuter som mest. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-23 – Majoriteten kan protestera mot ett uppdrag (ägaren, grillsession #155)
-Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Har ingen sett uppdraget bli gjort kan spelarna protestera efter varje spelomgång. Man har 10 sekunder på sig att trycka på Protestera. Trycker någon pausas spelet, och TV:n visar ”Protest pågår” tills rösterna har kommit in. Var och en kryssar för namnen det gäller, och protesterar en majoritet räknas uppdraget inte. Ersätter att redovisningen inte har någon kontroll i spelet, från samma dag. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Varje uppdrag måste ha vittnen (ägaren, grillsession #155)
 Uppdrag görs i rummet inför minst en annan spelare, som ska kunna intyga att det blev gjort. Uppdrag som inte går att bevittna är utbytta. Se [uppdragen](specs/UPPDRAG_LISTA.md).
@@ -427,10 +519,10 @@ Uppdrag görs i rummet inför minst en annan spelare, som ska kunna intyga att d
 200 korta, ofarliga uppdrag finns med på ägarens begäran. De slumpas, och samma uppdrag kommer bara en gång per spel. Se [uppdragen](specs/UPPDRAG_LISTA.md).
 
 ## 2026-12-23 – Sammanställningen visas en kategori i taget (ägaren, grillsession #155)
-Platsens sammanställning på TV:n presenteras kategori för kategori, en i taget. För varje klarat uppdrag visas namnet och vad uppdraget var. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Platsens sammanställning på TV:n presenteras kategori för kategori, en i taget. För varje klarat uppdrag visas namnet och vad uppdraget var. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Ett uppdrag är klarat om ingen avslöjar det och man kan redovisa det (ägaren, grillsession #155)
-Man har klarat uppdraget om ingen har avslöjat en, och man måste kunna redovisa vad man har gjort. Redovisningen är muntlig. Bara aktiverade uppdrag kan avslöjas. Ersätter förslagen från 2026-12-20 om uppdrag via samtal och rapportering. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Man har klarat uppdraget om ingen har avslöjat en, och man måste kunna redovisa vad man har gjort. Redovisningen är muntlig. Bara aktiverade uppdrag kan avslöjas. Ersätter förslagen från 2026-12-20 om uppdrag via samtal och rapportering. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Peka ut säljs på bud (ägaren, grillsession #462)
 Peka ut säljs på bud i ett exemplar per auktion, precis som de andra fördelarna. Bara den första som använder Peka ut före ett minispel gäller, och de andra har sin kvar till senare. Ersätter fast pris 50 (2026-12-22). Se [Peka ut](specs/PEKA_UT_SPEC.md).
@@ -442,7 +534,7 @@ Den som blir utpekad och inte har Friköp måste göra uppgiften eller betala du
 Så fort någon har använt Peka ut visas det stort på TV:n med en symbol. När spelaren sedan har valt vem som ska göra uppgiften visas även det namnet, och den utpekade får en notis på sin mobil. Se [Peka ut](specs/PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462).
 
 ## 2026-12-23 – Uppdragen får en egen utdragbar panel (ägaren, grillsession #462)
-Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Fördelar används före minispelet, inte under det (ägaren, grillsession #462)
 Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
@@ -564,7 +656,7 @@ En köpt fördel gäller hela spelet, inte bara en utmaning. Den kan sparas och 
 Efter den sista platsen kommer avslöjandena och 3 minuters detektivläge, sedan finalen. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
 ## 2026-12-22 – 3 minuters detektivläge ersätter tiden före minispelet (godkänt av ägaren, ärende #341 och #314)
-Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Varje plats är: minispel, 3 minuter efter, avslöjanden, auktion och 3 minuters detektivläge vid förflyttningen. Ersätter de 3 minuterna före varje minispel. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-22 – En auktion på varje plats (godkänt av ägaren, ärende #341)
 Det hålls en auktion på varje plats, vid förflyttningen till nästa: först avslöjandena, sedan auktionen och sedan en stund i detektivläge med samtal och anteckningar. Ersätter den enda auktionen efter första minispelet. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
@@ -642,7 +734,7 @@ En frånkopplad spelare som inte har förseglat stoppar bedömningen tills hen �
 [Bilden](design/referens/startsida-tv-mal.png) är målet för startsidan, med ändringarna i [referenslistan](design/referens/README.md#bilder). Förtydligat samma dag: det byggs i spelappen, på både TV och mobil, och gäller text och knappar, inte grafiken. Fältet för spelnummer finns kvar så att man kan ansluta.
 
 ## 2026-12-22 – TV:n visar vem som avslöjade ett uppdrag (godkänt av ägaren, ärende #341)
-Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#tre-minuter-efter-varje-minispel-beslut-2026-12-22).
+Innan man lämnar platsen visar TV:n vem som avslöjade ett uppdrag, samtidigt som de övriga uppgifterna. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-22 – Nytt utbud på Nisseauktionen (godkänt av ägaren, ärende #341)
 Samtal och uppdrag köps till fasta priser och sparas tills man vill använda dem. Man kan bjuda på en ny ledtråd. Frikort och Snöstorm utgår ur spelet, vilket ersätter äldre beslut om att styra vem som gör en utmaning, att slippa den och om snöstorm som sabotage. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
@@ -971,3 +1063,15 @@ Från ägarens bild används bara skylten med välkomsttexten, och den är lika 
 - [20 december, del 2](DECISIONS_2026_06.md)
 - [20 december, del 3](DECISIONS_2026_07.md)
 - [Fortsättning före 21 december](DECISIONS_2026_08.md)
+
+## 2026-12-26 – Fokus är grönt överallt (ägaren)
+Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. Knappen till nästa steg får samma grön kant. Ersätter den röda fokuskanten från 2026-12-23 i [designsystemet](design/DESIGN_SYSTEM.md). Formen för fokus är en kant, se ”Fokuskanten är 3 px grön” ovan.
+
+## 2026-12-26 – Öppen budgivning: ledaren höjer inte sig själv (rekommenderat beslut, ärende #492)
+Den som leder kan inte höja sitt eget bud. Varje sak med bud räknar ner 10 sekunder även om bara en har bjudit på den. Alla vinnare betalar när allt är sålt, och TV:ns ”Hoppa över auktionen” säljer direkt med de bud som finns. Se [Nisseauktionen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-26 – Peka ut gäller julcharader (rekommenderat beslut, ärende #493)
+Peka ut går att använda bara när platsens minispel spelas som julcharader, så att fördelen inte går förlorad på ett spel utan uppgift. I lagspelet visar den utpekade sitt lags första omgång. Se [Peka ut](specs/PEKA_UT_SPEC.md).
+
+## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
+Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.

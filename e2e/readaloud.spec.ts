@@ -53,7 +53,10 @@ test('privat läsning kräver eget tryck även efter återanslutning och uppläs
     expect(await phone.evaluate(() => (window as unknown as { pulses: number[] }).pulses)).toEqual([120, 120])
   }
   const listen = actor.getByRole('button', { name: /Läs upp/ })
-  await expect(listen).toHaveCount(0)
+  // Före redo läser ljudknappen bara hur man blir redo (#790), inte uppdraget.
+  const howTo = actor.locator('.ready-row').getByRole('button', { name: /Läs upp/ })
+  await expect(howTo).toHaveCount(1)
+  await expect(listen).toHaveCount(1)
   await ready.click()
   await expect(prompt).toBeVisible()
   const text = await prompt.innerText()
@@ -65,8 +68,9 @@ test('privat läsning kräver eget tryck även efter återanslutning och uppläs
   await listen.click()
   await expect.poll(() => actor.evaluate(() => (window as unknown as { played: string[] }).played.at(-1)), { timeout: 8000 }).toMatch(/charad-uppdrag-/)
   await actor.reload()
-  await expect(listen).toHaveCount(0)
   await expect(ready).toBeVisible()
+  await expect(howTo).toHaveCount(1)
+  await expect(listen).toHaveCount(1)
   await expect(actor.locator('body')).not.toContainText(text)
   await ready.click()
   await expect(prompt).toHaveText(text)

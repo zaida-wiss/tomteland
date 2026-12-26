@@ -22,6 +22,8 @@ function preparing() {
 
 function finished(game: Game) {
   for (const player of online) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Hoppar till sista av de sex charaderna (#577), så att potten delas ut efter den.
+  game = { ...game, teams: { ...game.teams!, index: 5 } }
   game = run(game, { type: 'award', phase: game.phase, player: 'a', winner: 2 }, 2100)
   return run(game, { type: 'timeout' }, 12100)
 }
@@ -31,7 +33,7 @@ describe('platsens resultat', () => {
     const before = { ...preparing(), coins: { a: 40 } }
     expect(view(before).result).toBeUndefined()
     const result = finished(before)
-    const rows = [{ seat: 1, earned: 0, total: 40 }, { seat: 2, earned: 1, total: 1 }, { seat: 3, earned: 0, total: 0 }]
+    const rows = [{ seat: 1, earned: 60, total: 100 }, { seat: 2, earned: 60, total: 60 }, { seat: 3, earned: 30, total: 30 }]
     expect(view(result).result?.rows).toEqual(rows)
     expect(view(result, 'c').result).toEqual(view(result).result)
   })

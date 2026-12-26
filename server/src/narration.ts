@@ -10,7 +10,7 @@ export function narrationManuscript(): Record<string, string> {
       'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar högt. ' +
-      'Titta på mobilen, och tryck på Redo när ni är beredda. Jag väntar. Jag har ju all tid i världen.',
+      'Titta på mobilen, och tryck på den gröna luren när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
       'Ni andra gissar högt, och den som gissar rätt först vinner. Ni har två minuter. Tiden går, mina vänner.',
@@ -40,7 +40,8 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
-  if (game.phase === 'final') return game.winner || game.solved ? 'berattare-slut' : undefined
+  // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
+  if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'

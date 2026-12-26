@@ -67,7 +67,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await actor.getByRole('tab', { name: /Misstankar/ }).click()
   await expectMobileFit(actor)
   await actor.getByRole('tab', { name: /Anteckningar/ }).click()
-  await expect(notes).toHaveValue('Bagaren luktade pepparkaka')
+  await expect(notes).toHaveValue('• Bagaren luktade pepparkaka')
   await book.click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await actor.getByRole('button', { name: 'Jag är redo' }).click()

@@ -6,6 +6,9 @@ import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 import { fyll } from './manga.js'
 
+// En klocktid eller ordet sekund, var som helst på skärmen. Ett portnummer i adressen (127.0.0.1:4173) är ingen tid.
+const TID = /(?<![\d.])\d{1,2}:\d\d(?!\d)|sekund/
+
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
   test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
@@ -34,9 +37,9 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
-  // Bara Stopp, den lilla symbolen för att lämna, lådornas två flikar och spelarens egna symboler, som alltid syns (#449, #477, #496, #441).
-  await expect(first.getByRole('button')).toHaveCount(6)
-  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar', 'Dina uppdrag', 'Spelbok']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
+  // Bara Stopp, den lilla symbolen för att lämna, lådornas två flikar och spelarens egna symboler, som alltid syns (#449, #477, #496, #441, #445).
+  await expect(first.getByRole('button')).toHaveCount(7)
+  for (const name of ['Stopp', 'Lämna spelet', 'Dina fördelar', 'Dina uppdrag', 'Spelbok', 'Information', 'Gissningar. Öppnas efter sjätte minispelet']) await expect(first.getByRole('button', { name, exact: true })).toHaveCount(1)
   const box = async (name: string) => (await first.getByRole('button', { name, exact: true }).boundingBox())!
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina fördelar')).y)
   expect((await box('Stopp')).y + (await box('Stopp')).height).toBeLessThanOrEqual((await box('Dina uppdrag')).y)
@@ -55,8 +58,14 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order).toHaveCount(2)
   for (const screen of [tv, first]) {
     expect(await violations(screen)).toEqual([])
-    // Tidskontrollen gäller bara tidsvisningen i spelet (.gissatiden). Miniskylten visar spelnummer och adress, inte tid, och är inte undantagen (#664).
-    await expect(screen.locator('.gissatiden').getByText(/\d:\d\d|sekund/)).toHaveCount(0)
+    // Hela skärmen, även miniskylten (#681).
+    await expect(screen.getByText(TID)).toHaveCount(0)
+  }
+  // Fel-fallet (#681): en inlagd tid hittas, både i spelet och i miniskylten, så att kontrollen ovan inte är tom.
+  for (const yta of ['.gissatiden', '.invite-mini']) {
+    await tv.locator(yta).evaluate(element => element.insertAdjacentHTML('beforeend', '<span data-testid="inlagd-tid">12:34</span>'))
+    await expect(tv.getByText(TID)).toHaveCount(1)
+    await tv.getByTestId('inlagd-tid').evaluate(element => element.remove())
   }
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()
@@ -66,6 +75,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   // Tiderna först, sedan vinnaren efter fem sekunder (#515).
   await expect(tv.getByText('Vinnare')).toHaveCount(0)
   await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+  await expect(tv.locator('.gissatiden-storvinnare')).toContainText('från 2 minuter')
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV vinnare')
   // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).

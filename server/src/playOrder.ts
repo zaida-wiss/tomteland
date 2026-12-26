@@ -10,7 +10,7 @@ import { startTiming } from './timing.js'
 
 // Spelordningen (#476): vilket minispel som ligger på plats 2–10. Would you rather är alltid först och lottas inte.
 // Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
-const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
+export const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
   'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
 export type Minigame = typeof MINIGAMES[number]
 
@@ -66,9 +66,16 @@ const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charade
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
+  return ABOUT[playedAt(game, present)]
+}
+
+export const playsCharades = (game: Game, present: number) => playedAt(game, present) === 'julcharader'
+
+// Det som faktiskt kommer att spelas. En placeholder spelas som julcharader.
+function playedAt(game: Game, present: number): Minigame {
   const id = minigameAt(game)
   const plays = id && built(game)[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
-  return ABOUT[plays ? id : 'julcharader']
+  return plays ? id : 'julcharader'
 }
 
 /** Startar platsens minispel. En placeholder spelas tills vidare som julcharader, precis som före #476. */

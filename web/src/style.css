@@ -14,7 +14,8 @@
   --glas-kant: #ffffff38;
   --glas-filter: blur(16px) brightness(.5);
   --glas-text: #fff7db;
-  --fokus: #ff3b3b;
+  /* Fokus: samma grön som ramen för en ansluten spelare (#845). Alltid 3 px. */
+  --fokus: #3ecf6e;
 }
 /* Äldre webbläsare utan suddning får en tätare platta. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: rgba(13, 32, 62, .85) } }
@@ -106,7 +107,7 @@ dd {
   color: #ffd98a;
   font: 400 3.5rem/1.2 var(--script);
 }
-/* Knappar är genomskinligt glas. Bara den som leder till nästa steg har röd kant (#585). */
+/* Knappar är genomskinligt glas. Bara den som leder till nästa steg har grön kant (#585, #845). */
 button {
   background: var(--glas);
   color: var(--glas-text);

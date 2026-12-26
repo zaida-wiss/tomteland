@@ -5,8 +5,14 @@ export type Kind = Advantage['kind']
 export const AUCTION_ITEMS: Kind[] = ['reveal', 'peek', 'pass', 'hacker', 'point']
 /** Ett dolt bud. Listan är i den ordning buden lades, så att första budet vinner vid lika belopp. */
 export type Bid = { player: string, kind: Kind, amount: number }
-/** `resolved` är satt när buden har visats och vinnarna betalat. Då går spelet vidare med ”Klar”. */
-export type Auction = { items: Kind[], bids: Bid[], passed: string[], resolved?: Bid[] }
+/**
+ * `war` finns under den öppna budgivningen (#492): när varje sak med bud säljs. Under paus står i stället tiden som är kvar.
+ * `resolved` är satt när allt är sålt och vinnarna betalat. Då går spelet vidare med ”Klar”.
+ */
+export type Auction = { items: Kind[], bids: Bid[], passed: string[], war?: War, resolved?: Bid[] }
+export type War = Partial<Record<Kind, { closes: number, frozen?: number }>>
+/** Saken är såld när ingen har höjt så här länge. */
+export const RAISE_TIME = 10000
 
 /** Ingen auktion när det inte finns något att sälja. */
 export function openAuction(items: Kind[]): Auction | undefined {
@@ -38,3 +44,22 @@ export function winningBids(auction: Auction, counts: (player: string) => boolea
     return best ? [best] : []
   })
 }
+
+/** Den öppna budgivningen börjar med en nedräkning för varje sak som har fått bud. Utan bud finns ingen. */
+export function openWar(auction: Auction, counts: (player: string) => boolean, now: number): War | undefined {
+  const sold = winningBids(auction, counts)
+  return sold.length ? Object.fromEntries(sold.map(bid => [bid.kind, { closes: now + RAISE_TIME }])) : undefined
+}
+
+/** Bara den som lade ett dolt bud på saken får höja, minst 1 över ledaren och högst det man har. */
+export function raiseBid(auction: Auction, player: string, amount: number, balance: number, counts: (player: string) => boolean, now: number): Auction | undefined {
+  const own = auction.bids.find(bid => bid.player === player)
+  const clock = own && auction.war?.[own.kind]
+  if (!own || !clock || clock.frozen !== undefined || clock.closes <= now) return
+  const leader = winningBids(auction, counts).find(bid => bid.kind === own.kind)!
+  if (leader.player === player || !Number.isInteger(amount) || amount <= leader.amount || amount > balance) return
+  return { ...auction, bids: auction.bids.map(bid => bid === own ? { ...own, amount } : bid), war: { ...auction.war, [own.kind]: { closes: now + RAISE_TIME } } }
+}
+
+export const soldOut = (war: War, now: number) => Object.values(war).every(clock => clock.frozen === undefined && clock.closes <= now)
+export const nextSale = (war: War) => Math.min(...Object.values(war).filter(clock => clock.frozen === undefined).map(clock => clock.closes))

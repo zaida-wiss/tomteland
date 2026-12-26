@@ -1,11 +1,11 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: beslutat, delvis byggt: en tur kan spelas från utvecklingsvyn ([#503](https://github.com/zaida-wiss/tomteland/issues/503)). Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
+Status: beslutat och byggt: lagspel från fyra spelare, pennans verktyg, ljudknapp och protest. Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
 
 ## Beslutat
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
-- Är man för få för lag spelar man var för sig, enligt den gemensamma gränsen i [Spelarantal](../SPELARANTAL_SPEC.md): lag från 4 spelare, två mot två (bekräftat 2026-12-23).
+- Rita-gissa kräver minst fyra spelare, två mot två. Med två eller tre spelare spelas julcharader (beslut 2026-12-24, [#725](https://github.com/zaida-wiss/tomteland/issues/725)).
 - Högst tre lag. Är man många blir lagen större (beslut 2026-12-23). Tolkning: två lag vid 4 och 5 spelare, tre lag från 6. Lagen slumpas så lika stora som möjligt.
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (beslut 2026-12-23).
 - Den som ritar kan välja mellan olika tjocklekar på pennan och fem färger: rött, gult, blått, svart och vitt. Man kan också ångra senaste strecket och börja om (beslut 2026-12-23). Tolkning: papperet är vitt, så vitt fungerar som suddgummi. Det finns tre tjocklekar, och svart mellantjock penna är förvald, så att man kan rita direkt. Varje färg har också ett namn för skärmläsare. Verktygen är små symboler i marginalen.
@@ -18,13 +18,19 @@ Status: beslutat, delvis byggt: en tur kan spelas från utvecklingsvyn ([#503](h
 - Vid rätt gissning får den som ritar ett nytt ord direkt, så länge tiden räcker. Flest rätta ord vinner (beslut 2026-12-23).
 - När laget har gissat rätt visas det rätta svaret på TV:n (beslut 2026-12-23). Tolkning: det visas kort medan nästa teckning börjar, och även ordet som inte hann bli gissat visas när tiden är slut.
 - Alla i laget får samma poäng (beslut 2026-12-23).
-- Vid 2 eller 3 spelare får både den som ritade och den som gissade rätt ett poäng. Alla ritar två gånger, och flest poäng vinner. Den som ritar markerar vem som gissade rätt. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23).
-- Vinnarlaget delar potten lika, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Lika resultat följer de [gemensamma reglerna](README.md).
+- Vid varje rätt gissning får hela laget, även den som ritar, 50 tomtepengar var, direkt. Det ersätter att vinnarlaget delar en pott (beslut 2026-12-26; att det gäller även Rita-gissa är en tolkning av ägarens ”samma sak med Pictionary”). Tolkning: stryks ett ord i en protest dras de 50 tillbaka. Lika resultat följer de [gemensamma reglerna](README.md). Inte byggt än ([#905](https://github.com/zaida-wiss/tomteland/issues/905)).
 - 300 ord slumpas: 200 vardagsord och 100 julord, som barn förstår och som är någorlunda lätta att rita ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel (beslut 2026-12-23).
-- När turen är slut har de andra lagen 10 sekunder på sig att trycka på Protestera, till exempel om den som ritade skrev bokstäver eller tryckte på Rätt för ett fel svar. Då pausas spelet, och de andra lagen kryssar för orden det gäller. Säger mer än hälften av dem ja räknas ordet inte (beslut 2026-12-23, samma regel som för [uppdragen](../MOBIL_SPEC.md)). Tolkning: TV:n visar ”Protest pågår”, men inte vem som protesterade. Vid 2 spelare finns ingen protest, eftersom den som ritar och den som gissar får samma poäng.
+- När turen är slut har de andra lagen 10 sekunder på sig att trycka på Protestera, till exempel om den som ritade skrev bokstäver eller tryckte på Rätt för ett fel svar. Då pausas spelet, och de andra lagen kryssar för orden det gäller. Säger mer än hälften av dem ja räknas ordet inte (beslut 2026-12-23, samma regel som för [uppdragen](../MOBIL_SPEC.md)). Tolkning: TV:n visar ”Protest pågår”, men inte vem som protesterade.
 
 ## Streck och anslutning
 Strecket syns på TV:n medan man ritar, inte först när fingret lyfts (#732). Klockan pausar när den som ritar tappar anslutningen (#733). Beslut enligt rekommendation, delegerat av ägaren 2026-12-24.
+
+## Så är verktygen och protesten byggda (beslut enligt rekommendation, delegerat av ägaren 2026-12-26)
+- Det pågående strecket skickas bara till TV:n, ungefär tio gånger i sekunden, och sparas inte. Det har samma gränser som ett färdigt streck (#732).
+- När ritaren är frånkopplad står klockan still, och TV:n visar ⏳ och ”Väntar på att ritaren ansluter igen” (#733).
+- Ångra och Börja om är symboler bredvid pennan. Borttagna punkter räknas inte mot turens gräns (#507).
+- Protesten (#508) går bara att göra när turen har minst ett rätt ord, en gång per tur. Även den som tryckte på Protestera kryssar och trycker Skicka. Utan kryss är också en röst. Efter rösterna går spelet vidare efter 10 sekunder.
+- Medan ritaren ritar döljs det egna kortet, rundans rubrik, lådorna längst ned och symbolerna uppe till vänster. Paus och Lämna ligger kvar.
 
 ## Öppna frågor
 Inga. [Orden](RITA_GISSA_ORD.md) är godkända av ägaren (2026-12-23).

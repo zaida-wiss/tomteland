@@ -66,27 +66,27 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     const choice = step.getByRole('group', { name: 'Vuxen eller barn' })
     const [adult, child] = [choice.getByRole('button', { name: 'Vuxen' }), choice.getByRole('button', { name: 'Barn' })]
     const next = step.getByRole('button', { name: 'Klar' })
-    const red = 'rgb(255, 59, 59)'
-    // Från start är inget valt och inget är rött. Steget går inte att hoppa över.
+    const green = 'rgb(62, 207, 110)'
+    // Från start är inget valt och inget har fokuskant. Steget går inte att hoppa över.
     for (const button of [adult, child]) await expect(button).toHaveAttribute('aria-pressed', 'false')
-    await expect(choice).not.toHaveCSS('border-top-color', red)
-    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(choice).not.toHaveCSS('border-top-color', green)
+    await expect(field).not.toHaveCSS('border-top-color', green)
     await expect(step.getByRole('button', { name: 'Hoppa över' })).toHaveCount(0)
     await expectNothingCut(phone, 'namnsteget')
 
     // Klar är grå tills allt är ifyllt. Den går ändå att trycka på, och då visas vad som saknas.
     await expect(next).toHaveAttribute('aria-disabled', 'true')
-    await expect(next).not.toHaveCSS('border-top-color', red)
+    await expect(next).not.toHaveCSS('border-top-color', green)
     await next.click({ force: true })
     await expect(step.getByRole('alert')).toContainText('Skriv ditt namn')
     await expect(step.getByRole('alert')).toContainText('Välj Vuxen eller Barn')
-    await expect(choice).toHaveCSS('border-top-color', red)
-    await expect(field).toHaveCSS('border-top-color', red)
+    await expect(choice).toHaveCSS('border-top-color', green)
+    await expect(field).toHaveCSS('border-top-color', green)
     await expectNothingCut(phone, 'namnsteget med det som saknas')
     expect(await violations(phone)).toEqual([])
 
     await field.fill('Kim')
-    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(field).not.toHaveCSS('border-top-color', green)
     await expect(next).toHaveAttribute('aria-disabled', 'true')
     await next.click({ force: true })
     await expect(step).toBeVisible()
@@ -95,9 +95,9 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     await child.click()
     await expect(child).toHaveAttribute('aria-pressed', 'true')
     await expect(child).toContainText('✓')
-    await expect(choice).not.toHaveCSS('border-top-color', red)
+    await expect(choice).not.toHaveCSS('border-top-color', green)
     await expect(next).toHaveAttribute('aria-disabled', 'false')
-    await expect(next).toHaveCSS('border-top-color', red)
+    await expect(next).toHaveCSS('border-top-color', green)
     await next.click()
     await expect(step).toHaveCount(0)
     await expectPlayers(tv, 1)

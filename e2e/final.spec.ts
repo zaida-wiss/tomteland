@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -78,6 +79,21 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await tv.getByRole('button', { name: 'Avsluta slutgissningen' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByText('Gissningarna är bedömda')).toBeVisible()
   await expect(second.getByRole('button', { name: 'Försegla', exact: true })).toHaveCount(0)
+
+  // Ingen hade rätt (#312): alla trycker Klar och Nästa, och ett minispel till spelas. Gissningen kan köpas efteråt.
+  await expect(first.getByText('Ingen löste mysteriet. Nu spelar vi ett minispel till.')).toBeVisible()
+  await expectMobileFit(first)
+  for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  await first.getByRole('button', { name: 'Nästa', exact: true }).click()
+  await expect(first.getByTestId('phase')).toHaveText('Extra minispel')
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipWait(tv)
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  await first.getByRole('button', { name: 'Nästa', exact: true }).click()
+  await expect(first.getByTestId('phase')).toHaveText('Final')
   for (const phone of phones) await phone.close()
 })
 
@@ -116,7 +132,18 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   }
   await expectMobileFit(phone)
 
-  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged })
+  // Utslaget spelas som Gissa tiden (#852).
+  const timing = { stage: 'ready', stopped: [], replay: true, utslag: true, redo: { missing: [1, 2], open: true }, me: { stopped: false, redo: true } }
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], final: { ...judged, tiebreak: [1, 2] }, timing })
+  await expect(tv.getByText('Utslag: de som ligger lika spelar.')).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Redo', exact: true })).toBeVisible()
+  for (const screen of [tv, phone]) {
+    expect(await violations(screen)).toEqual([])
+    await expectNothingCut(screen, 'utslag i finalen')
+  }
+  await expectMobileFit(phone)
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged, timing: undefined })
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
     await expect(screen.getByText(/utslag/)).toHaveCount(0)
@@ -124,6 +151,13 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
     expect(await violations(screen)).toEqual([])
   }
   await expectMobileFit(phone)
+
+  // En helt rätt tidig gissning avslutar utan slutgissning, så vyn saknar `final` (#714).
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: undefined })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
+    await expect(screen.getByTestId('ready')).toHaveCount(0)
+  }
   await context.close()
 })
 
