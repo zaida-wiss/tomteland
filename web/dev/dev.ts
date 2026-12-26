@@ -37,6 +37,10 @@ function item(label: string, run: () => void) {
 for (const [place, label] of places) {
   item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin) })
 }
+// Steg inom en plats (#734). Avslöjandet och auktionen får egna knappar här när de byggs.
+for (const [place, step, label] of [['round-2', 'wait', 'Väntan efter minispelet'], ['round-3', 'detective', 'Detektivläget före nästa plats']] as const) {
+  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place, tomtelandStep: step }, location.origin) })
+}
 // Lagspel i julcharader (#554) kräver fyra spelare. Två extra utan egen mobilruta går med i lobbyn, sedan startar charaden.
 let room: string | undefined
 let extras: Promise<unknown> | undefined

@@ -14,7 +14,7 @@ import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
-import { devJump, DEV_PLACES } from './devJump.js'
+import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import { lastMidnight } from './midnight.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
@@ -555,9 +555,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     if (devTools) socket.on('devOrder', reply => {
       if (room?.tv === socket && typeof reply === 'function') reply(room.session.game?.order?.slice(0, 9) ?? [])
     })
-    if (devTools) socket.on('devJump', place => enqueue(async () => {
+    if (devTools) socket.on('devJump', (place, step) => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
-      const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)))
+      if (step !== undefined && !DEV_STEPS.includes(step)) return
+      const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)), step)
       if (game) await commit(room, game, true)
     }))
 
