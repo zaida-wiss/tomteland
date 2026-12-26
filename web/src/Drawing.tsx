@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { useCountdown } from './GissaTiden'
 import './drawing.css'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
@@ -77,8 +78,14 @@ function Teams({ match, names = [], scores }: { match: Match, names?: string[], 
   )
 }
 
+// Servern skickar bara en vy vid händelser, så sekunderna räknas ner här (#737).
+function Seconds({ remaining, paused }: { remaining: number, paused?: boolean }) {
+  const seconds = useCountdown(remaining, paused)
+  return <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>
+}
+
 // TV:n: en stor teckning i mitten. Rätt svar visas kort, och ordet som inte hanns med när tiden är slut.
-export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string[] }) {
+export function DrawingTv({ drawing, names, paused }: { drawing: Drawing, names?: string[], paused?: boolean }) {
   const { match } = drawing
   if (match?.result) return (
     <section className="drawing drawing-tv" data-stage="result" aria-label="Rita-gissa">
@@ -96,10 +103,9 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
       <Teams match={match} names={names} />
     </section>
   )
-  const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
-      <p className="drawing-status" role="status">{match?.playoff && 'Utslag · '}{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      <p className="drawing-status" role="status">{match?.playoff && 'Utslag · '}{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{drawing.remaining !== undefined && drawing.stage !== 'finished' && <Seconds remaining={drawing.remaining} paused={paused} />}</p>
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
