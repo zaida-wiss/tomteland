@@ -4,7 +4,7 @@ import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
-import { betActive, betTap, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
+import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
@@ -468,11 +468,11 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   }
   if (command.type === 'protest') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return protest(game, player, context)
+    return betActive(game) ? betProtest(game, player, context) : protest(game, player, context)
   }
   if (command.type === 'vote') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return vote(game, player, command.agree, context)
+    return betActive(game) ? betVote(game, player, command.agree, context) : vote(game, player, command.agree, context)
   }
   if (command.type === 'wyr') {
     if (!game.wyr || game.paused) return
@@ -919,7 +919,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.timing && { timing: timingView(game, game.timing, player, now) },
     ...game.sorting && { sorting: sortingView(game, game.sorting, player, now) },
     ...game.reaction && { reaction: reactionView(game.reaction, player, now) },
-    ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now) },
+    ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now, online) },
     ...game.letters && { letters: lettersView(game, game.letters, player, now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.drawing && { drawing: { ...drawingView(game.drawing, player, now),

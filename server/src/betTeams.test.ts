@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { startBet, type Bet } from './bet.js'
+import { PROTEST_TIME, startBet, type Bet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
@@ -53,6 +53,7 @@ it('ger alla i laget som klarar utmaningen 50 tomtepengar var, och ingen annan',
   let game = readyTeams()
   game = run(game, { type: 'begin', player: 'a' }, seven, [], 2000)
   game = run(game, { type: 'stop', player: 'a' }, seven, [], 3000)
+  game = run(game, { type: 'timeout' }, seven, [], 3000 + PROTEST_TIME)
   expect(['a', 'b'].map(p => coins(game, p))).toEqual([50, 50])
   expect(['c', 'd', 'e', 'f', 'g'].map(p => coins(game, p))).toEqual([0, 0, 0, 0, 0])
 })
@@ -76,7 +77,8 @@ it('går till nästa lag när utmaningen är avgjord', () => {
   let game = readyTeams()
   game = run(game, { type: 'begin', player: 'a' }, seven, [], 2000)
   game = run(game, { type: 'stop', player: 'a' }, seven, [], 3000)
-  game = run(game, { type: 'timeout' }, seven, [], 9000)
+  game = run(game, { type: 'timeout' }, seven, [], 3000 + PROTEST_TIME)
+  game = run(game, { type: 'timeout' }, seven, [], 3000 + PROTEST_TIME + 6000)
   expect(game.bet!.queue[0]).toBe('c')
 })
 

@@ -251,7 +251,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
                 missed={() => { if (socket.connected) socket.emit('missed') }}
-                wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }} />)}
+                wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }}
+                protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
+                vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />)}
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
             : <BokstavsgrotenMobil letters={game.letters}
