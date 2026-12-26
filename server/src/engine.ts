@@ -7,7 +7,7 @@ import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, 
 import { betActive, betTap, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
-import { payTiming, redoTiming, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
+import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, startMatch, TEAM_PLAYERS, type Match } from './drawingMatch.js'
 import { moveWaiting, setSortingSize, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
@@ -179,7 +179,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     return command.clip !== game.told && command.clip === narration(game, context?.now) ? { ...game, told: command.clip } : undefined
   }
   const applied = playOn(game, command, context)
-  const played = applied && addEarned(game, applied)
+  const played = applied && syncUtslag(addEarned(game, applied), context)
   return played?.told && played.told !== narration(played, context?.now) ? { ...played, told: undefined } : played
 }
 
@@ -438,7 +438,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // Rita-gissa har egen klocka: när den gått ut byter turen steg, även om inget annat har hänt.
     const drawn = game.drawing && syncDrawing(game, context)
     if (drawn && drawn !== game) return drawn
-    if (game.finalClock) return turnFinal(game, context)
+    if (game.finalClock && !timingActive(game)) return turnFinal(game, context)
     // En sak säljs när dess nedräkning har gått ut (#492).
     if (game.auction?.war) return !game.paused && Object.values(game.auction.war).some(clock => clock.closes <= context.now) ? game : undefined
     if (timingActive(game)) return timeoutTiming(game, context)
@@ -507,7 +507,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'guess') {
     // Gissningen går att lämna från marginalen även medan ett minispel pågår (#441). Paus stoppar allt.
     // Tidiga gissningar öppnas efter sjätte minispelet. Finalens slutgissning är ett eget moment (#125).
-    if (game.paused || game.wyr || game.winner || !guessOpen(game)) return
+    if (game.paused || game.wyr || game.winner || game.solved || !guessOpen(game)) return
     // Ett tidigt försök per spelare; det andra är finalens slutgissning.
     if (game.guesses?.some(g => g.player === player)) return
     const { solution } = game.mystery!
@@ -705,6 +705,8 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
     if (command.step === 'preparation') return skipPreparation(game, context)
+    // Ett utslag i finalen går inte att hoppa över: då fick spelet ingen vinnare.
+    if (game.timing?.utslag) return
     // Skippet gäller bara det steg TV:n visade (#620). Utanför finalen finns inget steg.
     if (command.step !== game.finalClock?.stage) return
     // TV:n hoppar över diskussionen, eller avslutar betänketiden och bedömer.
@@ -809,6 +811,19 @@ function decide(game: Game): Game {
   const [winner, ...tied] = game.solved!.filter(p => balance(p) === highest)
   if (winner === undefined) return game
   return tied.length ? { ...game, tiebreak: [winner, ...tied] } : { ...game, winner }
+}
+
+// Utslaget i finalen (#852): de lika spelar tills en ensam vinnare finns. Lika avgörs av ett nytt utslag i timing.ts,
+// och här startas det nya när ingen var i tid. Den som blir ensam kvar har vunnit.
+function syncUtslag(game: Game, context?: RoundContext): Game {
+  if (!game.tiebreak || game.winner || !context) return game
+  const timing = game.timing?.utslag ? game.timing : undefined
+  const tied = game.tiebreak.filter(p => !game.left.includes(p))
+  const best = timing?.finished ? timing.results!.filter(row => row.place === 1 && !row.late).map(row => row.player) : []
+  const alone = [best, tied, timing?.participants ?? []].find(list => list.length === 1)
+  if (alone) return { ...game, winner: alone[0], tiebreak: undefined, timing: undefined }
+  if (!tied.length || (timing && !timing.finished)) return game
+  return startUtslag(game, tied, context.now)
 }
 
 // Offentligt före bedömningen: vem som har förseglat och vem som väntas in. Aldrig något svar.

@@ -185,7 +185,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Riktiga namn raderas när spelet är slut.
     const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
     const villagers = started ? roundProfiles(session) : session.villagers
-    const finishedAt = game.winner || game.solved?.length ? session.finishedAt ?? now() : undefined
+    const finishedAt = game.winner || (game.solved?.length && !game.tiebreak) ? session.finishedAt ?? now() : undefined
     const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
@@ -207,7 +207,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()

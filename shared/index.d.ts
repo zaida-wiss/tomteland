@@ -134,6 +134,8 @@ export interface GameView {
     /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
     replay?: true
     /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
+    /** Utslaget i finalen (#852): målet är 30 sekunder, och inga tomtepengar delas. */
+    utslag?: true
     reveal?: {
       step: 0 | 1 | 2
       /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
