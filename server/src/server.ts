@@ -538,6 +538,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'raise', player: memberKey, amount } : undefined))
 
     // Bara lokal utveckling: TV:n hoppar till ett ställe och mobilerna följer med.
+    // Spelordningen (#843): bara i utvecklingsläget och bara till TV:n, för utvecklingsvyns platshållare.
+    if (devTools) socket.on('devOrder', reply => {
+      if (room?.tv === socket && typeof reply === 'function') reply(room.session.game?.order?.slice(0, 9) ?? [])
+    })
     if (devTools) socket.on('devJump', place => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
       const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)))
