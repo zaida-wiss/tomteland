@@ -170,10 +170,12 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
   const bidding = !!game.auction && !game.auction.resolved
+  // Finalen är bedömd utan rätt svar: alla trycker Klar och Nästa, och ett minispel till spelas (#312).
+  const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <div className={playing ? 'game minispel-ram' : 'game'}>
-      <h2 data-testid="phase">{PHASES[game.phase]}</h2>
+      <h2 data-testid="phase">{game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
@@ -265,8 +267,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
           </Minispelvy>
           {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
+          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
               <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
@@ -275,7 +277,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
           {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
           {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
+          {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
+          {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
           {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+            price={game.final.price}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal

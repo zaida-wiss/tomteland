@@ -13,25 +13,27 @@ type Props = {
   send: (guesses: Answer[]) => void
   /** Öppen diskussion före betänketiden (#367): ingen gissning än. */
   discussion?: boolean
+  /** Efter en final utan rätt svar (#312): vad gissningen kostar. */
+  price?: number
 }
 
 const answer = (val: Val): Answer => ({ seat: val.culprit!, item: val.item!, place: val.place!, motive: val.motive! })
 
 // Finalen på mobilen: upp till de försök som är kvar, förseglade på en gång efter en bekräftelse.
-export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
+export function Slutgissning({ me, profiles, names, send, discussion, price }: Props) {
   const [open, setOpen] = useState(false)
   const [first, setFirst] = useState<Answer>()
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState<Answer[]>()
   if (me.sealed) return <p className="forseglad" role="status"><span aria-hidden="true">✓</span> Förseglad</p>
   if (!me.options) {
-    if (me.attemptsLeft === 0) return <p className="forseglad" role="status">Inga försök kvar</p>
+    if (me.attemptsLeft === 0) return <p className="forseglad" role="status">{price ? `En gissning kostar ${price} tomtepengar. Du har inte råd den här gången.` : 'Inga försök kvar'}</p>
     return discussion ? <p role="status">Du har {me.attemptsLeft} försök kvar. Slutgissningen öppnas när betänketiden börjar. I finalen får du inget svar.</p> : null
   }
   if (confirming) return (
     <div className="gissning"><div className="gissning-val" role="group" aria-label="Bekräfta slutgissningen">
       <p>{confirming.length === 0 ? 'Vill du avstå från att gissa?'
-        : confirming.length === 1 ? 'Försegla din gissning?' : 'Försegla båda gissningarna?'} Det går inte att ändra.</p>
+        : confirming.length === 1 ? 'Försegla din gissning?' : 'Försegla båda gissningarna?'}{price && confirming.length ? ` Det kostar ${price} tomtepengar.` : ''} Det går inte att ändra.</p>
       <div className="gissning-rad">
         <button className="gissning-huvud nasta" onClick={() => send(confirming)}>{confirming.length ? 'Ja, försegla' : 'Ja, avstå'}</button>
         <button className="gissning-knapp" onClick={() => setConfirming(undefined)}>✕ Ändra</button>
@@ -40,6 +42,7 @@ export function Slutgissning({ me, profiles, names, send, discussion }: Props) {
   )
   return (
     <div className="gissning">
+    {price && <p role="status">En ny gissning kostar {price} tomtepengar.</p>}
     <button className="gissning-knapp" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden="true">🔎</span> Slutgissning</button>
     {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} names={names}>
       {first && <p>Gissning 1: {nisseName(first.seat, names)} är sparad.</p>}

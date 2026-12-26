@@ -79,6 +79,21 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await tv.getByRole('button', { name: 'Avsluta slutgissningen' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByText('Gissningarna är bedömda')).toBeVisible()
   await expect(second.getByRole('button', { name: 'Försegla', exact: true })).toHaveCount(0)
+
+  // Ingen hade rätt (#312): alla trycker Klar och Nästa, och ett minispel till spelas. Gissningen kan köpas efteråt.
+  await expect(first.getByText('Ingen löste mysteriet. Nu spelar vi ett minispel till.')).toBeVisible()
+  await expectMobileFit(first)
+  for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  await first.getByRole('button', { name: 'Nästa', exact: true }).click()
+  await expect(first.getByTestId('phase')).toHaveText('Extra minispel')
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipWait(tv)
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  await first.getByRole('button', { name: 'Nästa', exact: true }).click()
+  await expect(first.getByTestId('phase')).toHaveText('Final')
   for (const phone of phones) await phone.close()
 })
 

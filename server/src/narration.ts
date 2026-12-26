@@ -40,7 +40,8 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
-  if (game.phase === 'final') return game.winner || game.solved ? 'berattare-slut' : undefined
+  // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
+  if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'
