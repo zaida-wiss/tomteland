@@ -22,12 +22,13 @@ export function MisstanktVal({ choices, accuse, picked, pick, send, back }: {
       </>
     )
   }
-  const chosen = choices.some(choice => choice.seat === picked)
+  const present = choices.filter(choice => !accuse.gone?.includes(choice.seat))
+  const chosen = present.some(choice => choice.seat === picked)
   return (
     <>
       <h2>Vem misstänker du?</h2>
       <p>{price} tomtepengar. Du har {coins} tomtepengar.</p>
-      <ElfPicker label="Välj en spelare" choices={choices} selected={picked} onPick={pick} />
+      <ElfPicker label="Välj en spelare" choices={present} selected={picked} onPick={pick} />
       <div className="misstankt-val">
         <button type="button" onClick={back}>Avstå</button>
         <button type="button" className="nasta" disabled={coins < price || !chosen} onClick={() => send(picked!)}>Peka ut</button>
