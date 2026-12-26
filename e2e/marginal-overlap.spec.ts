@@ -40,7 +40,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     const phones = await join(browser, tv, viewport)
     // Lobbyn först: spelet har inte startat.
     for (const phone of phones) expect.soft(await covered(phone), 'lobby').toEqual([])
-    await phones[0].screenshot({ path: `test-results-895/${viewport.width}-lobby-1.png` })
+    await phones[0].screenshot({ path: `test-results/895/${viewport.width}-lobby-1.png` })
     for (const place of ['intro', 'wyr', 'final', 'charades-play', 'charades-result', 'auction', 'drawing', 'timing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'round-3', 'call', 'guess'] as const) {
       await jump(tv, place)
       for (const [index, phone] of phones.entries()) {
@@ -48,7 +48,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
         await phone.waitForTimeout(300)
         const hits = await covered(phone)
         expect.soft(hits, `${place}, mobil ${index + 1}`).toEqual([])
-        if (index < 2) await phone.screenshot({ path: `test-results-895/${viewport.width}-${place}-${index + 1}.png` })
+        if (index < 2) await phone.screenshot({ path: `test-results/895/${viewport.width}-${place}-${index + 1}.png` })
       }
     }
     for (const phone of phones) await phone.close()
