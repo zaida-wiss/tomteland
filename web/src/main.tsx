@@ -25,6 +25,7 @@ import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
 import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
+import { PekaUtMobil, PekaUtTv } from './PekaUt'
 import { Uppdrag } from './Uppdrag'
 import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
@@ -194,7 +195,15 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
         </div>
       ) : (
         <>
-          {game.preparation && !drawing && <Preparation game={game} choose={action => {
+          {game.pointing && (tv
+            ? <PekaUtTv pointing={game.pointing} names={game.names ?? []} />
+            : <PekaUtMobil pointing={game.pointing} choose={seat => { if (socket.connected) socket.emit('point', seat) }}
+                choices={(game.pointing.choices ?? []).map(seat => {
+                  const elf = profiles.find(p => p.seat === seat)
+                  return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+                })} />)}
+          {/* Den som väljer vem som pekas ut har bara det att göra. */}
+          {game.preparation && !drawing && !game.pointing?.choices && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.wait && !drawing && <Wait wait={game.wait} />}
@@ -580,7 +589,7 @@ function App() {
       {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
       {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
         onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
           return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }

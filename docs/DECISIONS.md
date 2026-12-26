@@ -1012,3 +1012,6 @@ Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. K
 
 ## 2026-12-26 – Öppen budgivning: ledaren höjer inte sig själv (rekommenderat beslut, ärende #492)
 Den som leder kan inte höja sitt eget bud. Varje sak med bud räknar ner 10 sekunder även om bara en har bjudit på den. Alla vinnare betalar när allt är sålt, och TV:ns ”Hoppa över auktionen” säljer direkt med de bud som finns. Se [Nisseauktionen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-26 – Peka ut gäller julcharader (rekommenderat beslut, ärende #493)
+Peka ut går att använda bara när platsens minispel spelas som julcharader, så att fördelen inte går förlorad på ett spel utan uppgift. I lagspelet visar den utpekade sitt lags första omgång. Se [Peka ut](specs/PEKA_UT_SPEC.md).

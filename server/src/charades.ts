@@ -103,7 +103,9 @@ export function startCharade(game: Game, context: RoundContext): Charade | undef
   if (!game.phase.startsWith('round-') || participants.length < 2) return
   const offset = game.minigame ? game.players.indexOf(game.minigame.actor) + 1 : 0
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)]
-  const actor = order.find(p => participants.includes(p))!
+  // Den utpekade går före turordningen och lotten (#493).
+  const pointed = game.pointing?.target
+  const actor = pointed && participants.includes(pointed) ? pointed : order.find(p => participants.includes(p))!
   return prompted(game, actor, participants, context)
 }
 
@@ -161,7 +163,8 @@ function nextTurn(game: Game, context: RoundContext): Game {
   const fresh = candidates.filter(p => !teams.shown.includes(p))
   const bold = fresh.filter(p => !stillsam(game)(p))
   const pool = bold.length ? bold : fresh.length ? fresh : candidates
-  const actor = pool[randomInt(pool.length)]
+  const pointed = game.pointing?.target
+  const actor = pointed && candidates.includes(pointed) && !teams.shown.includes(pointed) ? pointed : pool[randomInt(pool.length)]
   // En omgång som börjar under paus, när den som visade lämnade, fryses direkt.
   return syncCharade({
     ...game,
