@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
 import { useCountdown } from './GissaTiden'
@@ -6,6 +6,7 @@ import './reaktionsfoto.css'
 
 type Reaction = NonNullable<GameView['reaction']>
 type Photo = { seat: number, photo: string }
+export type ZoomStage = ReturnType<typeof useCameraZoom>['stage']
 
 // Fotot förminskas i telefonen innan något skickas.
 const WIDTH = 480
@@ -51,13 +52,31 @@ export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reactio
   )
 }
 
-// Mobilen: egna bilder stannar här. Bara den valda skickas, och sedan finns ingen kvar.
+// #833: kamerabilden, eller den tagna bilden på samma plats. Zoomen finns bara medan kameran är igång.
+export function Bildplats({ photo, video, preview, stage, zoom, zoomBy, onLoaded }: {
+  photo?: string, video?: RefObject<HTMLVideoElement | null>, preview?: RefObject<HTMLCanvasElement | null>,
+  stage: ZoomStage, zoom?: number, zoomBy?: (step: number) => void, onLoaded?: (film: HTMLVideoElement) => void
+}) {
+  return (
+    <div className="reaktion-kamera" role="application" aria-label="Kameran. Nyp, rulla eller tryck plus och minus för att zooma." {...stage}>
+      <video ref={video} autoPlay playsInline muted aria-hidden="true" onLoadedData={event => onLoaded?.(event.currentTarget)} />
+      {photo
+        ? <img className="reaktion-tagen" src={photo} alt="Din bild" />
+        : <canvas ref={preview} width={WIDTH} height={HEIGHT} data-zoom={zoom?.toFixed(2)} />}
+      {!photo && zoomBy && <>
+        <button className="ut" aria-label="Zooma ut" title="Zooma ut" onClick={() => zoomBy(-.2)}>−</button>
+        <button className="in" aria-label="Zooma in" title="Zooma in" onClick={() => zoomBy(.2)}>+</button>
+      </>}
+    </div>
+  )
+}
+
+// Mobilen: den tagna bilden ligger kvar på kamerans plats tills den skickas eller tas om. Bara en räknas.
 export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (photo: string) => Promise<boolean> }) {
   const { stage, remaining, me } = reaction
   const [camera, setCamera] = useState<MediaStream>()
   const [rolling, setRolling] = useState(false)
-  const [photos, setPhotos] = useState<string[]>([])
-  const [chosen, setChosen] = useState<number>()
+  const [photo, setPhoto] = useState<string>()
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
   const video = useRef<HTMLVideoElement>(null)
@@ -65,7 +84,6 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   const open = useRef(true)
   const zoom = useCameraZoom()
   const active = !!me && !me.sent && (stage === 'countdown' || stage === 'photos')
-  const selected = chosen ?? photos.length - 1
   const stillActive = useRef(active)
   stillActive.current = active
 
@@ -78,17 +96,17 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
     if (video.current) video.current.srcObject = camera
     return () => camera.getTracks().forEach(track => track.stop())
   }, [camera])
-  // Tiden är slut eller bilden är inne: kameran stängs och allt som inte valts tas bort.
+  // Tiden är slut eller bilden är inne: kameran stängs och den tagna bilden tas bort.
   useEffect(() => {
     if (active) return
     setCamera(undefined)
-    setPhotos([])
+    setPhoto(undefined)
   }, [active])
   useEffect(() => {
-    if (stage !== 'photos' || !photos.length || sending) return
+    if (stage !== 'photos' || !photo || sending) return
     const timer = window.setTimeout(() => void choose(), Math.max(0, (remaining ?? 0) - SEND_BEFORE))
     return () => window.clearTimeout(timer)
-  }, [stage, remaining, photos, chosen, sending])
+  }, [stage, remaining, photo, sending])
 
   async function startCamera() {
     try {
@@ -131,24 +149,27 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
     canvas.width = WIDTH
     canvas.height = HEIGHT
     if (!draw(canvas)) return
-    setPhotos([...photos, canvas.toDataURL('image/jpeg', 0.7)])
-    setChosen(undefined)
+    setPhoto(canvas.toDataURL('image/jpeg', 0.7))
+  }
+
+  // Ta om: den tagna bilden släpps och kameran visas igen på samma plats.
+  function retake() {
+    setPhoto(undefined)
+    setProblem('')
   }
 
   async function choose() {
-    const photo = photos[selected]
     if (!photo || sending) return
     setSending(true)
-    setPhotos([])
+    setPhoto(undefined)
     setCamera(undefined)
     const ok = await send(photo)
     if (!open.current) return
     setSending(false)
-    setChosen(undefined)
     // Efter tidens slut behålls ingen bild, inte ens en som inte kom fram.
     if (!ok && stillActive.current) {
       setProblem('Bilden kom inte fram.')
-      setPhotos([photo])
+      setPhoto(photo)
     }
   }
 
@@ -158,35 +179,20 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   return (
     <div className="reaktion">
       <p><Countdown remaining={remaining ?? 0} label={stage === 'countdown' ? 'Nedräkning' : 'Sekunder kvar'} /> {stage === 'countdown' ? 'Gör dig redo' : 'Visa reaktionen'}</p>
-      {camera ? (
-        <div className="reaktion-kamera" role="application" aria-label="Kameran. Nyp, rulla eller tryck plus och minus för att zooma." {...zoom.stage}>
-          <video ref={video} autoPlay playsInline muted aria-hidden="true"
-            onLoadedData={event => {
-              const film = event.currentTarget
-              const shape = (film.videoWidth / film.videoHeight) / (WIDTH / HEIGHT)
-              zoom.fill(Math.max(shape, 1 / shape))
-              setRolling(true)
-            }} />
-          <canvas ref={preview} width={WIDTH} height={HEIGHT} data-zoom={zoom.zoom.toFixed(2)} />
-          <button className="ut" aria-label="Zooma ut" title="Zooma ut" onClick={() => zoom.zoomBy(-.2)}>−</button>
-          <button className="in" aria-label="Zooma in" title="Zooma in" onClick={() => zoom.zoomBy(.2)}>+</button>
-        </div>
-      ) : !sending && <button className={photos.length ? undefined : 'nasta'} onClick={startCamera}>📷 Starta kameran</button>}
-      {(camera || photos.length > 0) && (
+      {camera || photo ? (
+        <Bildplats photo={photo} video={video} preview={preview} stage={zoom.stage} zoom={zoom.zoom} zoomBy={zoom.zoomBy}
+          onLoaded={film => {
+            const shape = (film.videoWidth / film.videoHeight) / (WIDTH / HEIGHT)
+            zoom.fill(Math.max(shape, 1 / shape))
+            setRolling(true)
+          }} />
+      ) : !sending && <button className="nasta" onClick={startCamera}>📷 Starta kameran</button>}
+      {(camera || photo) && (
         <div className="reaktion-val">
-          {camera && <button className={photos.length ? undefined : 'nasta'} disabled={!rolling || stage !== 'photos'} onClick={shoot}>📸 Ta bilden</button>}
-          {photos.length > 0 && <button className="nasta" onClick={() => void choose()}><span aria-hidden="true">✔ </span>Skicka</button>}
+          {camera && !photo && <button className="nasta" disabled={!rolling || stage !== 'photos'} onClick={shoot}>📸 Ta bilden</button>}
+          {photo && <button disabled={stage !== 'photos'} onClick={retake}>↺ Ta om bilden</button>}
+          {photo && <button className="nasta" onClick={() => void choose()}><span aria-hidden="true">✔ </span>Skicka</button>}
         </div>
-      )}
-      {photos.length > 0 && (
-          <div className="reaktion-bilder" role="group" aria-label="Dina bilder">
-            {photos.map((photo, i) => (
-              <button key={i} aria-pressed={i === selected} aria-label={`Bild ${i + 1}`} onClick={() => setChosen(i)}>
-                <img src={photo} alt="" />
-                {i === selected && <span aria-hidden="true">✓</span>}
-              </button>
-            ))}
-          </div>
       )}
       {sending && <p role="status">Skickar …</p>}
       {problem && <p role="alert">{problem}</p>}

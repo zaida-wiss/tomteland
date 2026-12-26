@@ -15,6 +15,7 @@ Inga om reglerna.
 - Man spelar tre fraser. Varje fras är ett varv med bilder, visning, collage och röstning (2026-12-23).
 - Fraserna ska väcka samma väntade reaktion hos alla, så att man inte kan tycka olika om dem. De ska vara så roliga att man skrattar bara man hör dem (2026-12-23). Se [fraserna](REAKTIONSFOTO_FRASER.md).
 - Man får ta hur många bilder man vill per fras, inom 40 sekunder (2026-12-23). Tolkning: man väljer själv vilken bild som ska vara med. Väljer man ingen används den senaste.
+- Ändrat 2026-12-26 (#833, ägaren): den tagna bilden syns på kamerabildens plats. Med knappen "Ta om bilden" släpps den och kameran visas igen. Bara den senaste bilden finns och räknas, så det går inte längre att välja bland flera. Förhandsvisningen är större. Ägaren ska bekräfta att detta ersätter valet mellan flera bilder.
 - Det går att zooma in och ut medan kameran är igång, som [överallt där spelet använder kameran](../../design/DESIGN_SYSTEM.md) (2026-12-23).
 - Först visar TV:n bilderna en i taget, så att varje spelare är i fokus i 2 sekunder. Därefter rullar alla bilder fram i ett kreativt, pampigt och juligt collage med klistermärken, glitter och pärlor, medan man röstar (2026-12-23). Med 30 spelare tar genomgången 1 minut per fras.
 - Var och en röstar på sin egen mobil medan collaget visas på TV:n. Mobilen visar bara listan på spelare, inga foton, och man kan inte rösta på sig själv. Varje röst är ett poäng, och poängen från de tre fraserna läggs ihop. Potten delas efter placering enligt de gemensamma reglerna (2026-12-23).
