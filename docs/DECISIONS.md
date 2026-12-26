@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Trettio provtips så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren, ärende #213)
+De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
+
 ## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
 Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
 
