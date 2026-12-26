@@ -74,3 +74,33 @@ test('TV:n visar buden och vem som vann när alla har bjudit', async ({ browser,
   expect(await violations(tv), 'TV efter auktionen').toEqual([])
   await expectNothingCut(tv, 'TV efter auktionen')
 })
+
+// #492: efter de dolda buden höjer man öppet. TV:n räknar ner varje sak och mobilen bara den egna.
+test('den öppna budgivningen syns på TV:n och mobilen, och ryms på en liten skärm', async ({ browser, page: tv }) => {
+  const war = [{ kind: 'hacker' as const, seat: 2, amount: 8, remaining: 60000 }, { kind: 'reveal' as const, seat: 1, amount: 5 }]
+  const me = { balance: 30, passed: false, bid: { kind: 'hacker' as const, amount: 3 }, war: { high: 8, leading: false, remaining: 60000 } }
+  await giveView(tv, { auction: { items: ['reveal', 'hacker'], resolved: false, acted: [1, 2], war } })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+  await giveView(phone, { auction: { items: ['reveal', 'hacker'], resolved: false, acted: [1, 2], me } })
+  await joinGame(phone, url!)
+  await expectPlayers(tv, 1)
+  const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
+  await joinGame(other, url!)
+  await expectPlayers(tv, 2)
+  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('leder med 8')
+  await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('för 5')
+  await expect(phone.getByRole('button', { name: '+1', exact: true })).toBeVisible()
+  await expect(phone.getByRole('button', { name: '+10', exact: true })).toBeVisible()
+  await phone.getByLabel('Egen summa').fill('12')
+  await expect(phone.getByRole('button', { name: 'Höj' })).toBeVisible()
+  expect(await violations(tv), 'TV budgivning').toEqual([])
+  expect(await violations(phone), 'mobil budgivning').toEqual([])
+  await expectNothingCut(tv, 'TV budgivning')
+  await expectNothingCut(phone, 'mobil budgivning')
+  await expectMobileFit(phone)
+  for (const page of [phone, other]) await page.context().close()
+})
