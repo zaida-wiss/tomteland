@@ -64,6 +64,17 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten'
     await expect(guess).toHaveCount(1)
     if (turn === 1) {
       // Lag 2 lämnar rundan utan poäng: den som gissar överklagar det egna valet.
+      // Knappen får inte blinka till innan sin fördröjning (#761): räkna varje gång den dyker upp.
+      for (const phone of phones) await phone.evaluate(() => {
+        const seen = window as unknown as { appeals: number }
+        seen.appeals = 0
+        let there = false
+        new MutationObserver(() => {
+          const now = !!document.querySelector('button.protest')
+          if (now && !there) seen.appeals++
+          there = now
+        }).observe(document.body, { subtree: true, childList: true })
+      })
       await guess.click()
       const appeal = async () => {
         for (const phone of phones) {
@@ -72,6 +83,9 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten'
         }
       }
       await expect.poll(async () => !!await appeal(), { timeout: 8000 }).toBe(true)
+      const appeals = async () => (await Promise.all(phones.map(phone => phone.evaluate(() => (window as unknown as { appeals: number }).appeals)))).reduce((sum, n) => sum + n, 0)
+      await tv.waitForTimeout(2500)
+      expect(await appeals(), 'Överklaga dyker upp en gång').toBe(1)
       await (await appeal())!.click()
       await expect(next.getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible({ timeout: 15000 })
       // Inget nytt val: valtiden på 15 sekunder går ut.

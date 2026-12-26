@@ -33,6 +33,9 @@ Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Röda tråden är
 ## 2026-12-26 – Informationssymbolen visar det pågående steget (ärende #445)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Informationssymbolen ligger uppe till vänster på mobilen under hela spelet. Ett tryck öppnar en ruta med det senaste berättaren sagt och reglerna för pågående steg, med ljudknapp. Man kryssar i och stänger rutan när man är klar. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
 
+## 2026-12-26 – Fokusgrönt är `#3ECF6E`, byggt (ärende #845)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. ”Samma grön som ansluten” är grönt i ramen runt en ansluten spelare, `#3ECF6E`. Kanten gäller nästa-knappen, saknade val och fält samt marginalsymbolen man ska titta på. Pricken på marginalsymbolen (#441) är kvar. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-26 – Fokuskanten är 3 px grön, utan symbol (ärende #845)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Ägaren har valt en grön kant utan symbol. Kanten är 3 px, lika tjock som den röda var. Det avgör den öppna frågan i ”Fokus är grönt överallt”. Bygget väntar på #834. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 

@@ -7,12 +7,12 @@ const open = { guessOpen: true, guess: { canGuess: true } }
 const final = (me: object) => ({ phase: 'final', final: { closed: false, me } })
 
 // #441, ägaren 2026-12-24: ”markera med röd boarder när man behöver titta där”.
-it('Gissa får röd kant när gissningen har öppnats och spelaren inte har tittat', () => {
+it('Gissa får grön kant när gissningen har öppnats och spelaren inte har tittat', () => {
   expect(gissaLage(game(open), false)).toEqual({ open: true, titta: 'Gissningen har öppnat' })
   expect(gissaLage(game(open), true)).toEqual({ open: true })
 })
 
-it('Gissa får röd kant i finalen tills slutgissningen är lämnad', () => {
+it('Gissa får grön kant i finalen tills slutgissningen är lämnad', () => {
   expect(gissaLage(game(final({ options: {} })), true)).toEqual({ open: true, titta: 'Ditt sista svar väntar' })
   expect(gissaLage(game(final({ sealed: true })), true)).not.toHaveProperty('titta')
 })
@@ -22,6 +22,6 @@ it.each([
   [{ ...open, paused: true }, 'Stängd under pausen'],
   [{ winner: 1 }, 'Spelet är avgjort'],
   [{ guessOpen: true, guess: { canGuess: false } }, 'Inga försök kvar']
-])('en stängd gissning har ingen röd kant', (extra, explanation) => {
+])('en stängd gissning har ingen grön kant', (extra, explanation) => {
   expect(gissaLage(game(extra), false)).toEqual({ open: false, ...explanation && { explanation } })
 })

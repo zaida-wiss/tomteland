@@ -69,13 +69,14 @@ function useEndSound(round: MinigameView, loud: boolean) {
 
 // Knappen kommer en stund efter att vinnaren visats, så att alla hinner se vem det blev först.
 function useAfter(ms: number, key: unknown) {
-  const [shown, setShown] = useState(false)
+  const [state, setState] = useState({ key, shown: false })
+  // Ett nytt värde börjar om redan i samma rendering, så att inget hinner blinka till (#761).
+  if (state.key !== key) setState({ key, shown: false })
   useEffect(() => {
-    setShown(false)
-    const timer = window.setTimeout(() => setShown(true), ms)
+    const timer = window.setTimeout(() => setState({ key, shown: true }), ms)
     return () => window.clearTimeout(timer)
   }, [ms, key])
-  return shown
+  return state.key === key && state.shown
 }
 
 type Props = {
