@@ -26,6 +26,8 @@ Bara den första som använder Peka ut före ett minispel gäller. De andra kan 
 
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
+Peka ut går att använda bara före julcharader. I lagspelet visar den utpekade sitt lags första omgång (beslut 2026-12-26, #493).
+
 ## Öppna frågor
 Inga. Grillningen är klar.
 

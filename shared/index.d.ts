@@ -102,8 +102,12 @@ export interface GameView {
   preparation?: {
     /** Vad det kommande minispelet går ut på. */
     about: string
+    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
+    noPoint?: 'taken' | 'game'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
+  pointing?: { by: number, target?: number, cancelled?: boolean, you?: boolean, choices?: number[] }
   /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */
   call?: {
     price: number
@@ -331,6 +335,8 @@ export interface ClientEvents {
   bid: (kind: Advantage['kind'], amount: number) => void
   /** Auktionen (#491): avstå från att bjuda. */
   pass: () => void
+  /** Platsen för den som Peka ut gäller (#493). */
+  point: (seat: number) => void
   /** Ny summa i den öppna budgivningen, på den sak man bjöd dolt på (#492). */
   raise: (amount: number) => void
   portrait: (value: 'smile' | 'standard') => void
