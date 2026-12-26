@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Trettio provtips så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren, ärende #213)
+De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
+
 ## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
 Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
 

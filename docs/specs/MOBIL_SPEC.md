@@ -68,6 +68,8 @@ Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis 
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
 5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
 
+Tipstexterna är provtexter tills mysteriet ger riktiga tips (#11). Det finns 30, så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #213).
+
 Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 
 ### Köpta samtal (beslut 2026-12-22)

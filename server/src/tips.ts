@@ -20,7 +20,8 @@ export type Tip = {
   answered?: true
 }
 
-// PROVTEXTER tills de riktiga tipsen finns (#213, #11). De säger inget om lösningen, och inte vem som ringer.
+// PROVTEXTER tills de riktiga tipsen finns (#11). De säger inget om lösningen, och inte vem som ringer.
+// Trettio stycken, så att ingen får samma som någon annan på en plats (#213).
 const TEXTS = [
   'Lyssna extra noga på det som ingen annan verkar höra.',
   'Alla minns inte samma kväll på samma sätt.',
@@ -31,7 +32,27 @@ const TEXTS = [
   'Ha inte för bråttom. Det mesta är inte klart än.',
   'Två som är säkra kan ändå ha fel.',
   'Det du hörde först behöver inte vara det viktigaste.',
-  'Jämför det du vet med någon du litar på.'
+  'Jämför det du vet med någon du litar på.',
+  'Fråga någon vad hen gjorde först i morse.',
+  'Berätta om något du själv har lagt märke till, och hör vad de andra säger.',
+  'Lägg märke till vem som byter ämne.',
+  'Be någon förklara med egna ord vad hen har hört.',
+  'Räkna hur många som berättar samma sak.',
+  'Tänk efter vem du inte har pratat med än.',
+  'Skilj på det någon har sett och det någon bara tror.',
+  'Fråga vem någon var tillsammans med.',
+  'Rita en liten karta över vem som känner vem.',
+  'Lägg en misstanke åt sidan en stund och pröva en annan.',
+  'Fundera på vem som har något att vinna på att tiga.',
+  'Ställ en fråga som inte går att svara ja eller nej på.',
+  'Säg högt vad du är osäker på, så kan någon hjälpa dig.',
+  'Gå tillbaka till det första du skrev upp. Stämmer det fortfarande?',
+  'Lägg märke till vem som svarar innan du har frågat klart.',
+  'Be någon berätta i vilken ordning allt hände.',
+  'Ibland är det som saknas i en berättelse viktigast.',
+  'Byt en hemlighet mot en annan, men välj noga med vem.',
+  'Fråga den yngsta i sällskapet vad hen har sett.',
+  'Tänk på att en vänlig röst inte alltid talar sant.'
 ]
 const clip = (text: number) => `anonymt-tips-prov-${text + 1}`
 
