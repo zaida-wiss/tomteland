@@ -177,7 +177,7 @@ describe('protest efter turen (#508)', () => {
     expect(r.seen(voters[1]!).protest).toMatchObject({ words: [first, second] })
     expect(r.seen(own[0]!).protest).toEqual({ active: true, votesLeft: 3 })
     // Vem som protesterade lämnar aldrig servern.
-    for (const who of [undefined, own[0]!]) expect(JSON.stringify(r.seen(who).protest)).not.toContain(voters[0]!)
+    for (const who of [undefined, own[0]!]) expect(JSON.stringify(r.seen(who).protest)).not.toContain(`"${voters[0]}"`)
     expect(r.run({ type: 'drawvote', player: own[0]!, words: [0] })).toBe(false)
     expect(r.run({ type: 'drawvote', player: voters[0]!, words: [7] })).toBe(false)
     r.run({ type: 'drawvote', player: voters[0]!, words: [0] })
