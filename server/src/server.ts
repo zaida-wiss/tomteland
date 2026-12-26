@@ -110,8 +110,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const tv = only ? undefined : room.tv
     const receivers = [...room.players].filter(([, client]) => !only || client === only)
     tv?.emit('roster', roster(room.session, room.players))
-    const peers = roster(room.session, room.players).map(({ seat, id, name, face }) => ({
-      seat, id, name, ...face && { face }
+    const peers = roster(room.session, room.players).map(({ seat, id, name, face, playerName }) => ({
+      seat, id, name, ...face && { face }, ...playerName && { playerName }
     }))
     for (const [member, client] of receivers) {
       client.emit('roster', roster(room.session, room.players, member))
@@ -463,6 +463,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Mobilen startar ett köpt uppdrag (#496). Bara spelarens egna uppdrag kan startas.
     socket.on('mission', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
       ? { type: 'mission', player: memberKey, id } : undefined))
+    socket.on('accuse', target => command(() => room?.players.get(memberKey) === socket && Number.isInteger(target)
+      ? { type: 'accuse', player: memberKey, target } : undefined))
     socket.on('wyr', (pick, guess) => command(() => room?.players.get(memberKey) === socket && Number.isInteger(pick) && Number.isInteger(guess)
       ? { type: 'wyr', player: memberKey, pick, guess } : undefined))
     socket.on('tipheard', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'

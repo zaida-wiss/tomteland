@@ -26,6 +26,7 @@ import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, s
 import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
 import { PekaUtMobil, PekaUtTv } from './PekaUt'
+import { Misstankt } from './Misstankt'
 import { Uppdrag } from './Uppdrag'
 import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
@@ -131,7 +132,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   )
 }
 
-function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[], castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, castStage, introDone }: { game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
@@ -291,6 +292,12 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             setOppnad(true)
             vaxla('gissning')
           }} />
+          {game.accuse && <Misstankt key={'misstankt-' + game.phase} accuse={game.accuse}
+            choices={profiles.filter(p => p.seat !== mySeat).sort((a, b) => a.seat - b.seat).map(p => {
+              const nisse = game.names?.[p.seat - 1] ?? 'Nisse ' + p.seat
+              return { seat: p.seat, name: p.playerName ? p.playerName + ' · ' + nisse : nisse, id: p.id, face: p.face, photo: p.photo }
+            })}
+            send={seat => { if (socket.connected) socket.emit('accuse', seat) }} />}
         </div>
       )}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
