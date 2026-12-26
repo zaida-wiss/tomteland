@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Gröna luren i alla redovyer, och minispelens egna nedräkningar står kvar (ärende #790)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren ersätter knapparna ”Redo” och ”Jag är redo” i Snart minispel, Gissa tidens mellansteg, Julcharader, Rita-gissa och samtalet. Knappens tillgängliga namn är oförändrat. Ljudknappen bredvid läser ”Tryck på den gröna luren när du är redo.” ”Ingen nedräkning” gäller väntan mellan sista redo och minispelets start. Nedräkningar och lästid som hör till ett minispels egna regler står kvar. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
 ## 2026-12-26 – Bokstavsgröten: raden överst och rutorna under är två rader (ärende #794)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Bokstäverna ligger i raden överst, på var sitt understreck, och placeras i rutorna under (det som beslutet om #792 avsåg, nu byggt). Varje bokstav har en fast ursprungsplats. Läggs en ny bokstav i en upptagen ruta åker den gamla tillbaka dit. Man kan också dra en bokstav tillbaka till raden, eller trycka på dess tomma plats. Ersätter att man sorterar om bokstäverna i en enda rad. Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 

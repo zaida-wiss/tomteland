@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import './gissatiden.css'
 import { Vantevy } from './Vantevy'
+import { ReadyCall } from './ReadyCall'
 
 type Timing = NonNullable<GameView['timing']>
 
@@ -111,7 +112,7 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
       {!me ? <p role="status">Titta på TV:n.</p>
         : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
         : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy skickat="Du har stoppat" />)
-        : stage === 'ready' ? (me.redo ? <button className="nasta" onClick={redo}>Redo</button> : <p role="status">Titta på TV:n.</p>)
+        : stage === 'ready' ? (me.redo ? <ReadyCall label="Redo" onReady={redo} /> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
     </div>
