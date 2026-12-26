@@ -43,6 +43,13 @@ it('flyttar TV:n och båda mobilerna tillsammans', async () => {
   await all
 })
 
+it('stannar vid steget som TV:n ber om (#734)', async () => {
+  const { tv } = await room(true)
+  const waiting = new Promise<void>(resolve => tv.on('game', (game: GameView) => { if (game.phase === 'round-2' && game.wait?.after) resolve() }))
+  tv.emit('devJump', 'round-2', 'wait')
+  await waiting
+})
+
 it('gör ingenting när utvecklingsläget är avstängt', async () => {
   const { tv } = await room(false)
   let moved = false
