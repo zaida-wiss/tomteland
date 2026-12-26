@@ -65,6 +65,9 @@ export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
           {stage === 'betting' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
+          {stage === 'protest' && <p role="status">Stopp! De som tittade kan protestera.</p>}
+          {stage === 'protest' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
+          {stage === 'vote' && <p role="status">Protest pågår. {bet.votesLeft === 1 ? '1 röst saknas' : `${bet.votesLeft ?? 0} röster saknas`}.</p>}
           {stage === 'result' && <Result bet={bet} />}
           {stage === 'result' && <Wagers bet={bet} names={names} />}
         </>
@@ -112,8 +115,9 @@ function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
 }
 
 // Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
-export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
+export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protest, vote }: {
   bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Pick | 'abstain', amount: number) => void
+  protest?: () => void, vote?: (agree: boolean) => void
 }) {
   const { challenge, stage, actor, mine, me, team } = bet
   const who = actor && (names?.[actor - 1] ?? 'Nisse ' + actor)
@@ -126,6 +130,26 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
         {me?.stake && <Vantevy skickat={`Du har satsat ${me.stake.amount} tomtepengar`} />}
         {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
+      </div>
+    )
+  }
+  // Protesten (#536). Den som gjorde utmaningen, i lag hela laget, får bara veta att det pågår.
+  if (stage === 'protest' || stage === 'vote') {
+    return (
+      <div className="saker">
+        {teamLine}
+        {challenge && <p className="saker-text">{challenge.text}</p>}
+        {stage === 'protest' && (me?.protest
+          ? <><p role="status">Tycker du att det inte gick rätt till?</p><button className="saker-knapp" onClick={protest}>Protestera</button></>
+          : <p role="status">Stopp! Väntar om någon protesterar.</p>)}
+        {stage === 'vote' && (me?.vote
+          ? (
+            <div role="group" aria-label="Rösta om protesten" className="saker-val-rad">
+              <button className="saker-val" onClick={() => vote?.(true)}>Inte klarad</button>
+              <button className="saker-val" onClick={() => vote?.(false)}>Klarad</button>
+            </div>
+          )
+          : <p role="status">Protest pågår. Väntar på rösterna.</p>)}
       </div>
     )
   }

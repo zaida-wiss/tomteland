@@ -90,3 +90,23 @@ it('TV:n visar satsningarna först när utmaningen är avgjord, och lagen', () =
   expect(teamed).toMatch(/Lag 2: Snöa/)
   expect(teamed).toMatch(/Lag 1: Kanel/)
 })
+
+// #536: protest efter Stopp.
+it('TV:n visar protesttiden och sedan ”Protest pågår”, aldrig vem som protesterade eller utfallet före rösterna', () => {
+  expect(tv({ stage: 'protest', remaining: 10000 })).toMatch(/protestera.*role="timer"[^>]*>10</s)
+  const voting = tv({ stage: 'vote', votesLeft: 2 })
+  expect(voting).toContain('Protest pågår')
+  expect(voting).toContain('2 röster saknas')
+  expect(voting).not.toContain('Klarad')
+})
+
+it('den som tittade får knappen Protestera och sedan två val, men inte den som gjorde utmaningen', () => {
+  const watcher = { mine: false, me: { balance: 0, may: false, protest: true as const } }
+  expect(mine({ stage: 'protest', ...watcher })).toContain('>Protestera</button>')
+  expect(mine({ stage: 'protest', mine: true })).not.toContain('<button')
+  const voting = mine({ stage: 'vote', mine: false, me: { balance: 0, may: false, vote: true } })
+  expect(voting).toContain('>Inte klarad</button>')
+  expect(voting).toContain('>Klarad</button>')
+  expect(mine({ stage: 'vote', mine: false, me: { balance: 0, may: false } })).not.toContain('<button')
+  expect(mine({ stage: 'vote', mine: true })).toContain('Protest pågår')
+})
