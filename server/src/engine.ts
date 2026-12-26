@@ -344,7 +344,8 @@ function accuseView(game: Game, player: string): GameView['accuse'] {
   if (!mayAccuse(game) || game.left.includes(player)) return
   const made = accused(game, player)
   const coins = game.coins?.[player] ?? 0
-  return { price: ACCUSE_PRICE, coins, open: !made && coins >= ACCUSE_PRICE, ...made && { target: game.players.indexOf(made.target) + 1 } }
+  return { price: ACCUSE_PRICE, coins, open: !made && coins >= ACCUSE_PRICE,
+    ...game.left.length > 0 && { gone: game.left.map(p => game.players.indexOf(p) + 1) }, ...made && { target: game.players.indexOf(made.target) + 1 } }
 }
 
 // Innan platsen lämnas får de som gissade rätt sina pengar.

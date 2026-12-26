@@ -110,7 +110,8 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   await expect(first.getByRole('status').filter({ hasText: word })).toContainText('✓')
   const row = tv.getByRole('list', { name: 'Lösta ord' }).getByRole('listitem')
   await expect(row.first()).toContainText('1 ord')
-  await expect(tv.getByText(word)).toHaveCount(0)
+  // Som helt ord: nissenamn som Granbarrs-Nisse innehåller ord ur listan (#884).
+  await expect(tv.getByText(new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'iu'))).toHaveCount(0)
 
   // Hoppa över ger ett annat ord.
   const before = sorted(await letters(second))
