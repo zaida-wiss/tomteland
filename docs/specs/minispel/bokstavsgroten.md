@@ -32,6 +32,7 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 
 ## Bokstav som flyttas (ägaren 2026-12-25, ärende #794)
 - Läggs en ny bokstav på en upptagen platshållare, åker den äldre bokstaven tillbaka upp till sin ursprungsplats.
+- Byggt 2026-12-26: raden överst har en fast plats per bokstav, och rutorna ligger under. Bokstaven dras till en ruta, eller man trycker på bokstaven och sedan på rutan. Tillbaka kommer den genom att dras till raden, eller genom ett tryck på dess tomma plats.
 
 ## Layout (ägaren 2026-12-25, ärende #792)
 - Alla bokstäver i ett ord ryms på en horisontell rad, även på en smal mobil.

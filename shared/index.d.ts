@@ -204,8 +204,9 @@ export interface GameView {
     finished: boolean
     /** Efter slutet i placeringsordning, med plats och tomtepengar. */
     scores: { seat: number, solved: number, place?: number, amount?: number }[]
-    /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord, och de egna lösta orden. */
-    me?: { tiles: string[], groups: number[], solved: string[] }
+    /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord,
+     * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
+    me?: { tiles: string[], groups: number[], placed: (number | null)[], solved: string[] }
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
@@ -364,7 +365,7 @@ export interface ClientEvents {
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
-  lettersMove: (from: number, to: number, seen: string) => void
+  lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void

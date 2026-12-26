@@ -44,8 +44,8 @@ async function room() {
 it('flyttar en bokstav, hoppar över ett ord och har kvar ordningen efter återanslutning', async () => {
   const { phones, tokens, id, connect, first } = await room()
   const tiles = first.letters!.me!.tiles
-  const moved = view(phones[0], game => game.letters!.me!.tiles.join('') !== tiles.join(''))
-  phones[0].emit('lettersMove', 0, tiles.findIndex(tile => tile !== tiles[0]), tiles.join(''))
+  const moved = view(phones[0], game => game.letters!.me!.placed[1] === 0)
+  phones[0].emit('lettersMove', 0, 1, tiles.join(''))
   await moved
   const skipped = view(phones[0], game => game.letters!.me!.tiles.length > 0)
   phones[0].emit('lettersSkip')

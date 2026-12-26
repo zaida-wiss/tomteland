@@ -18,9 +18,9 @@ function solve(game: Game, player: string, at = context) {
   const solved = game.letters!.players[player].solved.length
   const word = game.letters!.words[game.letters!.players[player].queue[0]]
   for (let i = 0; i < word.length && game.letters!.players[player].solved.length === solved; i++) {
-    const tiles = view(game, player, at.now).letters!.me!.tiles
-    const from = tiles.indexOf(word[i], i)
-    if (from !== i) game = run(game, { type: 'lettersmove', player, from, to: i }, at)
+    const { tiles, placed } = view(game, player, at.now).letters!.me!
+    const from = tiles.findIndex((letter, tile) => letter === word[i] && !placed.slice(0, i).includes(tile))
+    if (placed[i] !== from) game = run(game, { type: 'lettersmove', player, from, to: i }, at)
   }
   return game
 }
@@ -100,13 +100,13 @@ describe('Bokstavsgröten i spelet', () => {
     expect(narration(skipped, now)).toBeUndefined()
   })
 
-  it('ett drag som gjordes mot en gammal ordning flyttar ingenting', () => {
+  it('ett drag som gjordes mot ett annat ord flyttar ingenting', () => {
     const game = started()
     const seen = view(game, 'a', now).letters!.me!.tiles.join('')
-    const moved = run(game, { type: 'lettersmove', player: 'a', from: 0, to: 1, seen })
-    // Två lika bokstäver intill varandra ger samma ordning. Då är draget inte gammalt.
-    if (view(moved, 'a', now).letters!.me!.tiles.join('') === seen) return
-    expect(play(moved, { type: 'lettersmove', player: 'a', from: 2, to: 0, seen }, context)).toBeUndefined()
+    const next = run(game, { type: 'lettersskip', player: 'a' })
+    // Två ord kan ge samma bokstavsrad. Då är draget inte gammalt.
+    if (view(next, 'a', now).letters!.me!.tiles.join('') === seen) return
+    expect(play(next, { type: 'lettersmove', player: 'a', from: 0, to: 0, seen }, context)).toBeUndefined()
   })
 
   it('sparar bara bokstäver för ord som spelaren har kommit till', () => {
