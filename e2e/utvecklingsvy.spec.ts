@@ -21,3 +21,9 @@ test('utvecklingsvyn har en knapp för julcharader i lag', async ({ page }) => {
   await page.goto('/dev/')
   await expect(page.getByRole('button', { name: 'Julcharader: lag', exact: true })).toBeEnabled()
 })
+
+// #738: lagspelet i Rita-gissa kräver fyra spelare med var sin mobil.
+test('utvecklingsvyn har en knapp för fyra mobiler', async ({ page }) => {
+  await page.goto('/dev/')
+  await expect(page.getByRole('button', { name: 'Fyra mobiler', exact: true })).toBeEnabled()
+})
