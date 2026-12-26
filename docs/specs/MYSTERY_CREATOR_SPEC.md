@@ -20,7 +20,7 @@ Nytt innehåll kan läggas till utan ändring av motor. Samma katalog kan ge oli
 Exakt filformat, schema, urvalsalgoritm, felhantering och berättelseinnehåll. Konkreta historier och dialoger produceras senare. Föreslagen datastruktur ska granskas före implementation.
 
 ## Lösbarhet med privata ledtrådar (ägaren 2026-12-26)
-Alla ledtrådar är privata, så kravet 2026-12-18 på gemensamma vägar till avgörande information gäller inte längre. Ingen unik lösning före tionde minispelet gäller fortfarande. Hur lösbarheten säkras är öppet, se [mysteriet](MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26) och [#904](https://github.com/zaida-wiss/tomteland/issues/904).
+Varje spelares fria samtal ger tillsammans exakt en lösning efter det sista varvets samtal, och flera före det. Regeln står i [mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
 
 ## Testgränser för #9
 - Serverns `play(game, command)` skapar ett privat mysterium när TV:n startar. `view(game, player?)` ska hålla lösningen borta från samtliga klienter. De testerna täcker spelregler och vyer, inte transporten.

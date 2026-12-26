@@ -9,6 +9,9 @@ Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivs
 ## 2026-12-26 – Ledtrådar bara i privata samtal (ägaren, röst, #844)
 Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Varje samtals ledtråd ska antingen stärka eller minska misstanken mot en eller flera nissar, och likaså platser, föremål och motiv. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
 
+## 2026-12-26 – De fria samtalen räcker efter sista varvet (ägaren, röst, #904)
+Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+
 ## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
 Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#poäng-beslut-2026-12-26) och [Rita-gissa](specs/minispel/rita-gissa.md).
 
