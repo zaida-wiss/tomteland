@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Uppläsning: ett samlingsärende (#604) för vyer som saknar den (ägaren, ärende #735)
+Ägaren: #604 räcker. Vyer som saknar uppläsning i [inventeringen](specs/UPPLASNING_VYER.md) får inga egna ärenden nu. De byggs under #604 när respektive vy görs. Ersätter den öppna frågan i #735 om ett ärende per vy.
+
 ## 2026-12-25 – Gröna luren är redo, ingen separat Redo-knapp (ägaren, röstsamtal, ärende #790)
 Ägaren: när spelaren ska vara redo trycker hen på gröna luren, samma som tar emot ett samtal. Ingen extra Redo-knapp. Ingen nedräkning före minispelen (ägaren). Ljudknapp ska finnas i samma vy (ägaren). Transkriberat från röst, så exakt formulering bekräftas vid specen. Ersätter den öppna frågan om Redo mellan rundor eller i menyn. Se [GAME_SPEC](../GAME_SPEC.md).
 
