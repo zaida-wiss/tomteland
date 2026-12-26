@@ -3,6 +3,7 @@ import type { GameView } from '@tomteland/shared'
 import { useCountdown } from './GissaTiden'
 import './drawing.css'
 import { ReadyCall } from './ReadyCall'
+import { ReadAloud } from './ReadAloud'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
 export type Drawing = NonNullable<GameView['drawing']>
@@ -25,6 +26,8 @@ export const COLORS = [
 export const WIDTHS = [{ name: 'tunn', px: 3 }, { name: 'mellan', px: 7 }, { name: 'tjock', px: 14 }]
 const DEFAULT_COLOR = 3
 const DEFAULT_WIDTH = 1
+// Så ofta skickas det pågående strecket till TV:n (#732).
+const LIVE_EVERY = 100
 
 /** Hur många punkter nästa streck får ha: högst 500, och inte mer än vad som återstår av turen. */
 export function strokeLimit(strokes: Stroke[], spent = 0) {
@@ -86,7 +89,7 @@ function Seconds({ remaining, paused }: { remaining: number, paused?: boolean })
 }
 
 // TV:n: en stor teckning i mitten. Rätt svar visas kort, och ordet som inte hanns med när tiden är slut.
-export function DrawingTv({ drawing, names, paused }: { drawing: Drawing, names?: string[], paused?: boolean }) {
+export function DrawingTv({ drawing, names, paused, live }: { drawing: Drawing, names?: string[], paused?: boolean, live?: Stroke }) {
   const { match } = drawing
   if (match?.result) return (
     <section className="drawing drawing-tv" data-stage="result" aria-label="Rita-gissa">
@@ -106,9 +109,13 @@ export function DrawingTv({ drawing, names, paused }: { drawing: Drawing, names?
   )
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
-      <p className="drawing-status" role="status">{match?.playoff && 'Utslag · '}{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{drawing.remaining !== undefined && drawing.stage !== 'finished' && <Seconds remaining={drawing.remaining} paused={paused} />}</p>
+      <p className="drawing-status" role="status">{match?.playoff && 'Utslag · '}{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{drawing.remaining !== undefined && drawing.stage !== 'finished' && <Seconds remaining={drawing.remaining} paused={paused || drawing.away} />}</p>
+      {drawing.away && <p className="drawing-answer" role="status"><span aria-hidden="true">⏳</span> Väntar på att ritaren ansluter igen</p>}
+      {drawing.protest && <p className="drawing-score" role="status">{drawing.protest.active
+        ? `Protest pågår. ${drawing.protest.votesLeft === 1 ? '1 röst saknas' : `${drawing.protest.votesLeft ?? 0} röster saknas`}.`
+        : 'De andra lagen kan protestera.'}</p>}
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
-      <Board strokes={drawing.strokes} />
+      <Board strokes={drawing.strokes} live={drawing.stage === 'drawing' ? live : undefined} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
       {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.solved} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
       {drawing.stage === 'finished' && drawing.word && <p className="drawing-answer">Ordet var: <strong>{drawing.word}</strong></p>}
@@ -116,10 +123,33 @@ export function DrawingTv({ drawing, names, paused }: { drawing: Drawing, names?
   )
 }
 
+// Protesten (#508): först en knapp, sedan kryssar man för orden som inte ska räknas.
+function Protest({ protest, open, vote }: { protest: NonNullable<Drawing['protest']>, open?: () => void, vote?: (words: number[]) => void }) {
+  const [picked, setPicked] = useState<number[]>([])
+  if (protest.can) return <button className="drawing-main" onClick={open}>Protestera</button>
+  if (!protest.active) return null
+  if (!protest.words) return <p role="status">Protest pågår.</p>
+  return (
+    <fieldset className="drawing-protest">
+      <legend>Vilka ord ska inte räknas?</legend>
+      {protest.words.map((word, index) => (
+        <label key={index}>
+          <input type="checkbox" checked={picked.includes(index)}
+            onChange={() => setPicked(now => now.includes(index) ? now.filter(i => i !== index) : [...now, index])} />
+          {word}
+        </label>
+      ))}
+      <button className="drawing-main nasta" onClick={() => vote?.(picked)}>Skicka</button>
+    </fieldset>
+  )
+}
+
 // Mobilen: ritaren trycker på Jag är redo, ser ordet och ritar med fingret. Andra ser bara att de ska titta på TV:n.
-export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
+export function DrawingMobile({ drawing, ready, send, right, skip, paused, sendLive, undo, clear, protest, vote }: {
   drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void,
-  right: (nr: number) => void, skip: (nr: number) => void, paused?: boolean
+  right: (nr: number) => void, skip: (nr: number) => void, paused?: boolean,
+  sendLive?: (stroke: Stroke) => void, undo?: (nr: number) => void, clear?: (nr: number) => void,
+  protest?: () => void, vote?: (words: number[]) => void
 }) {
   const [color, setColor] = useState(DEFAULT_COLOR)
   const [width, setWidth] = useState(DEFAULT_WIDTH)
@@ -129,6 +159,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
   // Ett streck hör till ordet det påbörjades på. Byts ordet under tiden hamnar det inte på den nya teckningen.
   const startedOn = useRef(drawing.nr)
   const [live, setLive] = useState<Point[] | null>(null)
+  const sentLive = useRef(0)
   const { match } = drawing
   if (match?.result) {
     const won = match.mine !== undefined && match.result.winners.includes(match.mine)
@@ -139,7 +170,8 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
     )
   }
   const team = match?.mine !== undefined && <p className="drawing-team">{match.playoff && `${playoffText(match.playoff)}. `}Du är med i {teamName(match.mine)}</p>
-  if (!drawing.drawer) return <div className="drawing">{team}<p role="status">Titta på TV:n.</p></div>
+  const protesting = drawing.protest && <Protest key={drawing.nr} protest={drawing.protest} open={protest} vote={vote} />
+  if (!drawing.drawer) return <div className="drawing">{team}{!drawing.protest?.words && <p role="status">Titta på TV:n.</p>}{protesting}</div>
   const limit = strokeLimit(drawing.strokes, drawing.spent)
   const drawingNow = drawing.stage === 'drawing' && !paused
 
@@ -170,6 +202,9 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
     if (current.current.length >= limit) return finish()
     current.current = [...current.current, point(event)]
     setLive(current.current)
+    if (event.timeStamp - sentLive.current < LIVE_EVERY) return
+    sentLive.current = event.timeStamp
+    sendLive?.({ points: current.current, color: COLORS[color].name, width: WIDTHS[width].px })
   }
 
   return (
@@ -181,9 +216,12 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
       </>}
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
+      {protesting}
       {/* Rätt står bredvid ordet, så att allt ryms på 320×568. */}
       {drawing.word && <div className="drawing-head">
         <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>
+        {/* Nyckeln stoppar ljudet när ordet byts, och knappen försvinner när turen är slut. */}
+        {drawing.clip && <ReadAloud key={drawing.clip} clip={drawing.clip} />}
         {drawingNow && <button className="drawing-main nasta" onClick={() => right(drawing.nr)}>Rätt</button>}
       </div>}
       <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}
@@ -199,6 +237,8 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
               onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
           ))}
         </div>
+        <button className="drawing-skip" aria-label="Ångra" title="Ångra" onClick={() => undo?.(drawing.nr)}>↩︎</button>
+        <button className="drawing-skip" aria-label="Börja om" title="Börja om" onClick={() => clear?.(drawing.nr)}>✕</button>
         {!drawing.skipped && <button className="drawing-skip" aria-label="Hoppa över ordet" title="Hoppa över ordet" onClick={() => skip(drawing.nr)}>⏭</button>}
       </div>}
     </section>

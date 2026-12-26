@@ -6,6 +6,7 @@ import { createServer as createHttpServer } from 'node:http'
 import { Server, type Socket } from 'socket.io'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 import { closesAt } from './charades.js'
+import { strokeTurn, tickTurn } from './drawing.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { betActive, betCloses } from './bet.js'
 import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
@@ -207,7 +208,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing?.deadline ?? Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -300,6 +301,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.emit('private', secret)
       // Den som inte har valt nivå syns inte för de andra än.
       publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
+      // Ritaren är tillbaka: klockan går igen (#733).
+      if (active.session.game?.drawing?.away && active.session.game.drawing.drawer === memberKey) await applyCommand(active, { type: 'sync' }, false)
       return true
     }
 
@@ -401,7 +404,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'wager' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'point' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'wager' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'drawundo' || order?.type === 'drawclear' || order?.type === 'drawprotest' || order?.type === 'drawvote' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'point' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
             || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
           return reject()
         }
@@ -474,6 +477,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('drawready', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawready', player: memberKey } : undefined))
     socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
       ? { type: 'stroke', player: memberKey, stroke } : undefined))
+    // Det pågående strecket (#732) går direkt till TV:n och sparas inte. Samma regler och gränser som ett färdigt streck.
+    socket.on('strokeLive', stroke => {
+      const game = room?.session.game
+      if (!game?.drawing || game.paused || room?.players.get(memberKey) !== socket || !isStroke(stroke)) return
+      const accepted = strokeTurn(tickTurn(game.drawing, now()), memberKey, stroke, now())
+      if (accepted) room.tv?.emit('strokeLive', accepted.strokes.at(-1)!)
+    })
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
       && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
@@ -488,10 +498,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!room?.session.villagers?.some(v => v.id === villager)) return
       command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
     })
-    for (const type of ['drawright', 'drawskip'] as const) {
+    for (const type of ['drawright', 'drawskip', 'drawundo', 'drawclear'] as const) {
       socket.on(type, nr => command(() => room?.players.get(memberKey) === socket && Number.isInteger(nr)
         ? { type, player: memberKey, nr } : undefined))
     }
+    socket.on('drawprotest', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawprotest', player: memberKey } : undefined))
+    socket.on('drawvote', words => command(() => room?.players.get(memberKey) === socket && Array.isArray(words) && words.length <= 100
+      ? { type: 'drawvote', player: memberKey, words } : undefined))
     // Säker på det? (#535): ett vad på Ja eller Nej, eller att avstå. Insatsen kontrolleras av spelet.
     socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain'].includes(pick)
       ? { type: 'wager', player: memberKey, pick, amount: Number(amount) } : undefined))
@@ -574,7 +587,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
+        if (!tvLeft && game?.drawing && (game.drawing.drawer === memberKey || game.drawing.votes)) {
+          // Ritarens klocka stannar (#733), och en protest väntar inte på den som kopplat från (#508).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
+        } else if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
           // Utan TV ska ingen förlora tid för samtal, uppdrag och utmaningar, inte ens när fliken legat i bakgrunden (#338).
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
         } else if (!tvLeft && game?.pointing && !game.pointing.target && !game.pointing.cancelled && game.pointing.by === memberKey) {

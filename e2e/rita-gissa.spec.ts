@@ -56,7 +56,9 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   }
   expect(await violations(drawer)).toEqual([])
   await expectNothingCut(drawer, 'mobil ritar')
-  for (const name of ['Rätt', 'Hoppa över ordet']) {
+  // #509: ljudknappen finns bara hos ritaren.
+  await expect(guesser.getByRole('button', { name: 'Läs upp', exact: true })).toHaveCount(0)
+  for (const name of ['Rätt', 'Hoppa över ordet', 'Ångra', 'Börja om', 'Läs upp']) {
     const size = (await drawer.getByRole('button', { name, exact: true }).boundingBox())!
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
   }
@@ -86,15 +88,36 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await board.dispatchEvent('pointermove', other)
   await board.dispatchEvent('pointerup', other)
   await drawer.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.7, { steps: 10 })
-  await drawer.mouse.up()
-
   const lines = tv.locator('.drawing-tv polyline')
+  // #732: strecket syns på TV:n innan fingret lyfts. En sista rörelse skickas efter strypningens paus.
+  await drawer.waitForTimeout(150)
+  await drawer.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.7)
+  await drawer.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.71)
+  await expect(lines).toHaveCount(1)
+  await drawer.mouse.up()
   await expect(lines).toHaveCount(1)
   const drawn = (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
   expect(drawn.at(-1)![0]).toBeCloseTo(0.8, 1)
   expect(Math.min(...drawn.map(([, y]) => y!))).toBeGreaterThan(0.15)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')
+  // #507: Ångra tar bort senaste strecket och Börja om tömmer teckningen, också på TV:n.
+  const stroke = async (y: number) => {
+    await drawer.mouse.move(box.x + box.width * 0.2, box.y + box.height * y)
+    await drawer.mouse.down()
+    await drawer.mouse.move(box.x + box.width * 0.6, box.y + box.height * y, { steps: 3 })
+    await drawer.mouse.up()
+  }
+  await stroke(0.8)
+  await expect(lines).toHaveCount(2)
+  await drawer.getByRole('button', { name: 'Ångra', exact: true }).click()
+  await expect(lines).toHaveCount(1)
+  await stroke(0.9)
+  await expect(lines).toHaveCount(2)
+  await drawer.getByRole('button', { name: 'Börja om', exact: true }).click()
+  await expect(lines).toHaveCount(0)
+  await stroke(0.5)
+  await expect(lines).toHaveCount(1)
   // #504: överhoppet ger ett nytt ord utan poäng, och finns bara en gång per tur.
   const shown = drawer.getByTestId('drawing-word')
   await drawer.getByRole('button', { name: 'Hoppa över ordet' }).click()
