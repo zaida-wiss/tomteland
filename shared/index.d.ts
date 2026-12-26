@@ -178,7 +178,8 @@ export interface GameView {
   /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
   bet?: {
     /** `betting`: satsningen på Ja eller Nej är öppen (#535), innan klockan startar. */
-    stage: 'betting' | 'ready' | 'running' | 'result' | 'done'
+    /** `protest`: de som tittade kan protestera (#536). `vote`: protest pågår. */
+    stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
     challenge?: { text: string, seconds: number | null, hold: boolean }
@@ -186,6 +187,8 @@ export interface GameView {
     remaining?: number
     cleared?: boolean
     reward?: number
+    /** Under protesten, bara på TV:n: hur många röster som saknas. */
+    votesLeft?: number
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
     /** Under satsningen: platserna som har satsat eller avstått. Inte vad de valde. */
@@ -193,7 +196,7 @@ export interface GameView {
     /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */
     wagers?: { seat: number, pick: 'yes' | 'no', amount: number, won: boolean }[]
     /** Bara för deltagaren själv: saldo, den egna satsningen och om den vanns. */
-    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean }
+    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean, protest?: true, vote?: true }
     /** Från sju spelare (#537): vilket lag som gör utmaningen på TV:n, och vilket lag man själv är med i. Platser räknas från 1. */
     team?: number
     /** Från sju spelare (#537), bara på TV:n: lagen med sina platser. */

@@ -61,7 +61,8 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   for (const phone of phones) await phone.getByRole('button', { name: 'Starta', exact: true }).click()
   await expect(end).toHaveAttribute('aria-disabled', 'false')
   await end.click()
-  await expect(tv.locator('.saker-resultat')).toContainText(/Klarad|Inte klarad/)
+  // En klarad utmaning får först tio sekunders protesttid (#536).
+  await expect(tv.locator('.saker-resultat')).toContainText(/Klarad|Inte klarad/, { timeout: 15000 })
   await expect(first.locator('.saker-resultat')).toBeVisible()
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
   await expectNothingCut(tv, 'TV resultat')

@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Säker på det?: så går protesten till (ärende #536)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Protesttid ges bara när utmaningen skulle bli klarad och någon anslutet tittar. De som tittade är alla anslutna utom laget som gjorde utmaningen. Protesten räknas som en röst för ”inte klarad”, och mer än hälften av de anslutna tittarna måste hålla med. Omröstningen har ingen tidsgräns, och den som tappar anslutningen räknas inte. TV:n visar ”Protest pågår” och hur många röster som saknas, aldrig vem. Står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md).
+
+## 2026-12-26 – Stor egen nisse under introduktionen (ärende #379)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Under introduktionen visar mobilen den egna nissen i hel figur, minst halva skärmens höjd, och rubriken Tomteland döljs så att allt ryms utan skroll. Andra väntevyer ändras inte. Står i [mobilspecen](specs/MOBIL_SPEC.md).
+
 ## 2026-12-26 – Informationsrutans innehåll (ärende #445)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Reglerna i rutan är korta, fasta texter per steg i `web/src/stegregler.json`, med var sitt förinspelat klipp. Före ett minispel är texten densamma som förklaringen på Snart minispel. Berättarens senaste text visas under reglerna. Rutan stängs med kryssrutan eller Escape. Står i [mobilspecen](specs/MOBIL_SPEC.md).
 
