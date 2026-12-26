@@ -157,6 +157,8 @@ Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över
 ## 2026-12-24 – Utslag i ett minispel spelas i samma minispel, 60 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #511)
 Delar flera förstaplatsen spelar de ett kort utslag i samma minispel, högst 60 sekunder. Blir det lika igen görs ett nytt. Det ersätter för utslag i ett minispel att minispelet slumpas (2026-12-18 och 2026-12-20). Utslaget i finalen slumpas fortfarande bland minispelen. Gäller #511 och #633. Står i [minispelsreglerna](specs/minispel/README.md).
 
+Tolkning vid bygget (#511, enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad): i Rita-gissa och Julcharader i lag får varje lag på förstaplatsen en tur, och de 60 sekunderna på klockan delas lika mellan turerna.
+
 ## 2026-12-24 – Gissa tiden: pott och avrundning (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #515)
 En sen stoppares andel fördelas med andelstabellen för antalet som stoppade i tid. Är bara en i tid får hen hela potten. Avrundningsresten går till vinnaren. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md).
 
