@@ -16,11 +16,13 @@ import { wyrManuscript } from '../server/dist/wyrQuestions.js'
 import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
 import { behoverSkapas } from './voice-klipp.mjs'
 
+// Reglerna i informationsrutan (#445), samma texter som webben visar.
+const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
 const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
-const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-luren': 'Tryck på den gröna luren när du är redo.', ...narrator }
+const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-luren': 'Tryck på den gröna luren när du är redo.', ...info, ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)

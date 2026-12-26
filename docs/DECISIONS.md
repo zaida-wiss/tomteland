@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Informationsrutans innehåll (ärende #445)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Reglerna i rutan är korta, fasta texter per steg i `web/src/stegregler.json`, med var sitt förinspelat klipp. Före ett minispel är texten densamma som förklaringen på Snart minispel. Berättarens senaste text visas under reglerna. Rutan stängs med kryssrutan eller Escape. Står i [mobilspecen](specs/MOBIL_SPEC.md).
+
 ## 2026-12-26 – Gröna luren i alla redovyer, och minispelens egna nedräkningar står kvar (ärende #790)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren ersätter knapparna ”Redo” och ”Jag är redo” i Snart minispel, Gissa tidens mellansteg, Julcharader, Rita-gissa och samtalet. Knappens tillgängliga namn är oförändrat. Ljudknappen bredvid läser ”Tryck på den gröna luren när du är redo.” ”Ingen nedräkning” gäller väntan mellan sista redo och minispelets start. Nedräkningar och lästid som hör till ett minispels egna regler står kvar. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
 
