@@ -218,7 +218,7 @@ export interface GameView {
     }
   }
   /** Misstänkt (#324), bara i spelarens egen vy under de tre minuterna. `target`: platsen man redan har pekat ut här. */
-  accuse?: { price: number, coins: number, open: boolean, target?: number }
+  accuse?: { price: number, coins: number, open: boolean, target?: number, gone?: number[] }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */

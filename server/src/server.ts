@@ -403,9 +403,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!room || rooms.get(room.session._id) !== room) return reject()
         const order = build()
         if (!order || !await applyCommand(room, order)) {
-          // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'wager' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'drawundo' || order?.type === 'drawclear' || order?.type === 'drawprotest' || order?.type === 'drawvote' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'point' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
-            || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
+          // Ett nekat kommando från en giltig TV eller spelare (dubbeltryck, utgången tid, två samtidigt) skickar om vyn (#894).
+          // Bara det som inte går att tolka, eller en spelare som har lämnat, nekas.
+          if (order && !room.session.game?.left.includes(memberKey)) return publish(room)
           return reject()
         }
       })
