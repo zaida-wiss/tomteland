@@ -71,12 +71,30 @@ export function Bildplats({ photo, video, preview, stage, zoom, zoomBy, onLoaded
   )
 }
 
-// Mobilen: den tagna bilden ligger kvar på kamerans plats tills den skickas eller tas om. Bara en räknas.
+// #833: raden under kamerabilden. Trycker man på en miniatyr visas den stort, och den valda är den som skickas.
+export function Bildrad({ photos, chosen, onPick }: { photos: string[], chosen: number, onPick: (index: number) => void }) {
+  if (!photos.length) return null
+  return (
+    <div className="reaktion-bilder" role="group" aria-label="Dina bilder">
+      {photos.map((photo, i) => (
+        <button key={i} aria-pressed={i === chosen} aria-label={`Bild ${i + 1}`} onClick={() => onPick(i)}>
+          <img src={photo} alt="" />
+          {i === chosen && <span aria-hidden="true">✓</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// Mobilen: kameran är framme och varje tagen bild blir en miniatyr. Den som visas stort skickas in.
 export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (photo: string) => Promise<boolean> }) {
   const { stage, remaining, me } = reaction
   const [camera, setCamera] = useState<MediaStream>()
   const [rolling, setRolling] = useState(false)
-  const [photo, setPhoto] = useState<string>()
+  const [photos, setPhotos] = useState<string[]>([])
+  const [chosen, setChosen] = useState<number>()
+  // Kamerabilden visas (true) eller den valda bilden visas stort (false).
+  const [live, setLive] = useState(true)
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
   const video = useRef<HTMLVideoElement>(null)
@@ -84,6 +102,8 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   const open = useRef(true)
   const zoom = useCameraZoom()
   const active = !!me && !me.sent && (stage === 'countdown' || stage === 'photos')
+  const selected = chosen ?? photos.length - 1
+  const big = !camera || !live ? photos[selected] : undefined
   const stillActive = useRef(active)
   stillActive.current = active
 
@@ -96,17 +116,19 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
     if (video.current) video.current.srcObject = camera
     return () => camera.getTracks().forEach(track => track.stop())
   }, [camera])
-  // Tiden är slut eller bilden är inne: kameran stängs och den tagna bilden tas bort.
+  // Tiden är slut eller bilderna är inne: kameran stängs och allt som inte skickats tas bort.
   useEffect(() => {
     if (active) return
     setCamera(undefined)
-    setPhoto(undefined)
+    setPhotos([])
+    setChosen(undefined)
+    setLive(true)
   }, [active])
   useEffect(() => {
-    if (stage !== 'photos' || !photo || sending) return
+    if (stage !== 'photos' || !photos.length || sending) return
     const timer = window.setTimeout(() => void choose(), Math.max(0, (remaining ?? 0) - SEND_BEFORE))
     return () => window.clearTimeout(timer)
-  }, [stage, remaining, photo, sending])
+  }, [stage, remaining, photos, chosen, sending])
 
   async function startCamera() {
     try {
@@ -114,6 +136,7 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
       if (!open.current) return stream.getTracks().forEach(track => track.stop())
       setProblem('')
       setRolling(false)
+      setLive(true)
       setCamera(stream)
     } catch {
       setProblem('Kameran gick inte att öppna. Titta på TV:n.')
@@ -144,24 +167,28 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
     return () => cancelAnimationFrame(frame)
   }, [camera, zoom.zoom])
 
+  // Omtag: den nya bilden läggs till i raden och blir den valda.
   function shoot() {
     const canvas = document.createElement('canvas')
     canvas.width = WIDTH
     canvas.height = HEIGHT
     if (!draw(canvas)) return
-    setPhoto(canvas.toDataURL('image/jpeg', 0.7))
+    setPhotos([...photos, canvas.toDataURL('image/jpeg', 0.7)])
+    setChosen(undefined)
+    setLive(false)
   }
 
-  // Ta om: den tagna bilden släpps och kameran visas igen på samma plats.
-  function retake() {
-    setPhoto(undefined)
-    setProblem('')
+  function pick(index: number) {
+    setChosen(index)
+    setLive(false)
   }
 
   async function choose() {
+    const photo = photos[selected]
     if (!photo || sending) return
     setSending(true)
-    setPhoto(undefined)
+    setPhotos([])
+    setChosen(undefined)
     setCamera(undefined)
     const ok = await send(photo)
     if (!open.current) return
@@ -169,7 +196,7 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
     // Efter tidens slut behålls ingen bild, inte ens en som inte kom fram.
     if (!ok && stillActive.current) {
       setProblem('Bilden kom inte fram.')
-      setPhoto(photo)
+      setPhotos([photo])
     }
   }
 
@@ -179,19 +206,20 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   return (
     <div className="reaktion">
       <p><Countdown remaining={remaining ?? 0} label={stage === 'countdown' ? 'Nedräkning' : 'Sekunder kvar'} /> {stage === 'countdown' ? 'Gör dig redo' : 'Visa reaktionen'}</p>
-      {camera || photo ? (
-        <Bildplats photo={photo} video={video} preview={preview} stage={zoom.stage} zoom={zoom.zoom} zoomBy={zoom.zoomBy}
+      {camera || photos.length > 0 ? (
+        <Bildplats photo={big} video={video} preview={preview} stage={zoom.stage} zoom={zoom.zoom} zoomBy={zoom.zoomBy}
           onLoaded={film => {
             const shape = (film.videoWidth / film.videoHeight) / (WIDTH / HEIGHT)
             zoom.fill(Math.max(shape, 1 / shape))
             setRolling(true)
           }} />
       ) : !sending && <button className="nasta" onClick={startCamera}>📷 Starta kameran</button>}
-      {(camera || photo) && (
+      <Bildrad photos={photos} chosen={selected} onPick={pick} />
+      {(camera || photos.length > 0) && (
         <div className="reaktion-val">
-          {camera && !photo && <button className="nasta" disabled={!rolling || stage !== 'photos'} onClick={shoot}>📸 Ta bilden</button>}
-          {photo && <button disabled={stage !== 'photos'} onClick={retake}>↺ Ta om bilden</button>}
-          {photo && <button className="nasta" onClick={() => void choose()}><span aria-hidden="true">✔ </span>Skicka</button>}
+          {camera && live && <button className={photos.length ? undefined : 'nasta'} disabled={!rolling || stage !== 'photos'} onClick={shoot}>📸 Ta bilden</button>}
+          {camera && !live && <button disabled={stage !== 'photos'} onClick={() => setLive(true)}>↺ Ta om bilden</button>}
+          {photos.length > 0 && <button className="nasta" onClick={() => void choose()}><span aria-hidden="true">✔ </span>Skicka</button>}
         </div>
       )}
       {sending && <p role="status">Skickar …</p>}

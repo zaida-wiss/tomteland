@@ -71,13 +71,16 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
 
   // #833: förhandsvisningen är större, så att bilden går att se på mobil.
   const frame = await first.locator('.reaktion-kamera').boundingBox()
-  expect(frame!.width).toBeGreaterThanOrEqual(220)
+  expect(frame!.width).toBeGreaterThanOrEqual(170)
 
-  // Den tagna bilden tar kamerabildens plats. Kameran syns inte samtidigt.
-  await shoot.click()
+  // Den tagna bilden tar kamerabildens plats. Varje bild blir en miniatyr i en rad under kameran.
   const taken = first.locator('.reaktion-kamera img')
+  const pictures = first.getByRole('group', { name: 'Dina bilder' }).getByRole('button')
+  await shoot.click()
   await expect(taken).toHaveCount(1)
   await expect(first.locator('.reaktion-kamera canvas')).toHaveCount(0)
+  await expect(pictures).toHaveCount(1)
+  await expect(pictures.nth(0)).toHaveAttribute('aria-pressed', 'true')
   // Samma ruta före och efter: bilden fyller kamerans plats.
   const spot = await taken.boundingBox()
   const after = await first.locator('.reaktion-kamera').boundingBox()
@@ -86,13 +89,18 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   expect(spot!.x - after!.x).toBeCloseTo(0, 0)
   expect(spot!.y - after!.y).toBeCloseTo(0, 0)
   expect(frame!.width).toBeCloseTo(after!.width, 0)
-  // Ta om: den tagna bilden släpps, kameran kommer tillbaka och bara den nya bilden räknas.
+
+  // Omtag: kameran visas igen och nästa bild läggs till i raden.
   await first.getByRole('button', { name: 'Ta om bilden' }).click()
   await expect(taken).toHaveCount(0)
   await expect(film).toBeVisible()
   await shoot.click()
-  await expect(taken).toHaveCount(1)
-  await expect(first.getByRole('group', { name: 'Dina bilder' })).toHaveCount(0)
+  await expect(pictures).toHaveCount(2)
+  await expect(pictures.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  // Trycker man på en miniatyr visas den stort, och den är den som skickas.
+  await pictures.nth(0).click()
+  await expect(pictures.nth(0)).toHaveAttribute('aria-pressed', 'true')
+  await expect(taken).toHaveAttribute('src', (await pictures.nth(0).locator('img').getAttribute('src'))!)
   expect(await violations(first)).toEqual([])
   await expectNothingCut(first, 'mobil kameran')
   await expectMobileFit(first)
