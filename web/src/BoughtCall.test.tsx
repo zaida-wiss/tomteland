@@ -8,13 +8,22 @@ const view = (phase: 'declined' | 'ringing' | 'talking' | 'clue') => renderToSta
   <BoughtCallView call={active} phase={phase} onAnswer={() => {}} onHangUp={() => {}} />)
 
 it('visar priset innan man har öppnat och stoppar vid för lågt saldo', () => {
-  const rich = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: true }} profiles={[]} buy={() => {}} />)
+  const rich = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
   expect(rich).toContain('Köp ett samtal · 50 tomtepengar')
   expect(rich).not.toContain('disabled')
-  const poor = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: true }} profiles={[]} buy={() => {}} />)
+  const poor = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
   expect(poor).toContain('disabled')
   expect(poor).toContain('Du har 20')
-  expect(renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: false }} profiles={[]} buy={() => {}} />)).toBe('')
+  expect(renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: false }} profiles={[]} buy={() => {}} buyMission={() => {}} />)).toBe('')
+})
+
+it('erbjuder ett uppdrag till samma pris, och för lågt saldo stoppar (#219)', () => {
+  const shop = (coins: number, open = true) => renderToStaticMarkup(
+    <CallShop call={{ price: 50, coins, open }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  expect(shop(70)).toContain('Köp ett uppdrag · 50 tomtepengar')
+  expect(shop(70)).not.toContain('disabled')
+  expect(shop(49).match(/disabled/g)).toHaveLength(2)
+  expect(shop(70, false)).toBe('')
 })
 
 it('avvisar, ringer upp med bild, presenterar sig och ger sedan ledtråden', () => {

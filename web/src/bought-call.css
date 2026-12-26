@@ -1,5 +1,8 @@
-.call-shop { display: grid; justify-items: center; gap: .3rem }
+.call-shop { display: grid; grid-template-columns: 1fr 1fr; justify-items: stretch; gap: .3rem; text-align: center }
+.call-shop > p { grid-column: 1 / -1 }
 .call-shop > p { margin: 0 }
+/* Två val i bredd, så att de får plats på en liten mobil (#219). */
+main:not(.tv) .call-shop > button { margin: 0; padding: .2rem .3rem; font-size: .8rem; line-height: 1.15 }
 /* Listan och samtalet täcker hela skärmen. Över fördelslådans flik och symbolerna. */
 .call-sheet {
   position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: safe center;

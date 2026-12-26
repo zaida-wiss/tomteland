@@ -494,6 +494,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       && (target === undefined || Number.isInteger(target))
       ? { type: 'use', player: memberKey, advantage, ...target !== undefined && { target } } : undefined))
     // Bara en bybo i det här spelet går att ringa.
+    socket.on('buyMission', () => command(() => room?.players.get(memberKey) === socket
+      ? { type: 'buymission', player: memberKey } : undefined))
     socket.on('call', villager => {
       if (!room?.session.villagers?.some(v => v.id === villager)) return
       command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
