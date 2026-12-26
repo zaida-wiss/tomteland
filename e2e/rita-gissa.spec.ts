@@ -115,6 +115,20 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expect(tv.locator('.drawing-right')).toBeHidden({ timeout: 10000 })
   await expect(guesser.getByRole('button', { name: 'Rätt', exact: true })).toHaveCount(0)
 
+  // #737: sekunderna på TV:n räknar ner mellan händelserna och står still under paus.
+  const clock = tv.locator('.drawing-status [aria-label$="sekunder kvar"]')
+  const secondsLeft = async () => parseInt((await clock.getAttribute('aria-label'))!, 10)
+  const before = await secondsLeft()
+  await expect.poll(secondsLeft).toBeLessThanOrEqual(before - 2)
+  await guesser.getByRole('button', { name: 'Pausa', exact: true }).click()
+  await expect(guesser.getByText('Pausat', { exact: true })).toBeVisible()
+  await expect(tv.getByText('Pausat', { exact: true })).toBeVisible()
+  const stopped = await secondsLeft()
+  await tv.waitForTimeout(2200)
+  expect(await secondsLeft()).toBe(stopped)
+  for (const phone of phones) await phone.getByRole('button', { name: 'Starta', exact: true }).click()
+  await expect.poll(secondsLeft).toBeLessThanOrEqual(stopped - 2)
+
   // Teckningen ligger kvar för måtten nedan.
   await board.click()
   await expect(lines).toHaveCount(1)
