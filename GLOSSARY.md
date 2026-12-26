@@ -29,7 +29,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Spelmotor | Regler och logik som driver spelet. |
 | Mysterievalidering | Kontroll av att mysteriet är logiskt sammanhängande och lösbart. |
 | Återinträde | När en frånkopplad spelare återgår till aktivt deltagande. |
-| Detektivbok | Spelarens privata, bläddringsbara vy i mobilen med kartor, karaktärer, bevismaterial, tidigare ledtrådar, egna anteckningar och misstankemarkeringar. |
+| Detektivbok | Spelarens privata, bläddringsbara vy i mobilen med kartor, karaktärer, bevismaterial, berättarens sparade repliker, egna anteckningar och misstankemarkeringar. |
 | Misstankegrad | Spelarens egen bedömning av hur misstänkt en person är, inte ett besked om mysteriets sanning. |
 | Misstankemätare | Personlig indikator på hur misstänkt den egna nissen framstår enligt medspelarnas bedömningar, inte ett bevis om den låsta lösningen. |
 | Relationskarta | Visuell nätverksgraf i detektivboken där nissarnas profilbilder länkas med linjer som visar kända relationer. |
