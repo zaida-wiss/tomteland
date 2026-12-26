@@ -60,6 +60,9 @@ type Match = NonNullable<Drawing['match']>
 // Varje lag har en egen form och ett nummer, så att färg aldrig behövs för att skilja dem åt.
 const teamName = (team: number) => `${['▲', '●', '■'][team]} Lag ${team + 1}`
 
+// Utslag (#511): vilka lag som delar förstaplatsen och spelar om.
+const playoffText = (teams: number[]) => `Utslag mellan ${teams.map(teamName).join(' och ')}`
+
 // Lagen med sina spelare, före start och i resultatet.
 function Teams({ match, names = [], scores }: { match: Match, names?: string[], scores?: boolean }) {
   return (
@@ -89,13 +92,14 @@ export function DrawingTv({ drawing, names }: { drawing: Drawing, names?: string
   if (match && drawing.stage === 'waiting') return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
       <p className="drawing-answer" role="status">{names?.[match.drawer - 1]} ritar för {teamName(match.team)}</p>
+      {match.playoff && <p className="drawing-score">{playoffText(match.playoff)}</p>}
       <Teams match={match} names={names} />
     </section>
   )
   const seconds = drawing.remaining === undefined ? undefined : Math.ceil(drawing.remaining / 1000)
   return (
     <section className="drawing drawing-tv" data-stage={drawing.stage} aria-label="Rita-gissa">
-      <p className="drawing-status" role="status">{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
+      <p className="drawing-status" role="status">{match?.playoff && 'Utslag · '}{match && `${teamName(match.team)} · `}{STATUS[drawing.stage]}{seconds !== undefined && drawing.stage !== 'finished' && <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>}</p>
       {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
       <Board strokes={drawing.strokes} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
@@ -127,7 +131,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
       </p>
     )
   }
-  const team = match?.mine !== undefined && <p className="drawing-team">Du är med i {teamName(match.mine)}</p>
+  const team = match?.mine !== undefined && <p className="drawing-team">{match.playoff && `${playoffText(match.playoff)}. `}Du är med i {teamName(match.mine)}</p>
   if (!drawing.drawer) return <div className="drawing">{team}<p role="status">Titta på TV:n.</p></div>
   const limit = strokeLimit(drawing.strokes, drawing.spent)
   const drawingNow = drawing.stage === 'drawing' && !paused

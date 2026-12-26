@@ -100,3 +100,13 @@ it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () =>
   expect(lost).toContain('▲ Lag 1 vann')
   expect(lost).not.toContain('Ditt lag vann')
 })
+
+// #511: lika på förstaplatsen ger ett utslag mellan just de lagen.
+it('TV:n och mobilen säger att det är utslag och vilka lag som är med', () => {
+  const playoff = { ...match, playoff: [0, 1] }
+  const waiting = tvHtml({ stage: 'waiting', match: playoff })
+  expect(waiting).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
+  expect(tvHtml({ stage: 'drawing', remaining: 30000, match: playoff })).toContain('Utslag · ')
+  expect(mobileHtml({ match: { ...playoff, mine: 0 } })).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
+  expect(tvHtml({ stage: 'waiting', match })).not.toContain('Utslag')
+})
