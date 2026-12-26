@@ -6,6 +6,9 @@ import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 import { fyll } from './manga.js'
 
+// En klocktid eller ordet sekund, var som helst på skärmen. Ett portnummer i adressen (127.0.0.1:4173) är ingen tid.
+const TID = /(?<![\d.])\d{1,2}:\d\d(?!\d)|sekund/
+
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
   test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
@@ -55,8 +58,14 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order).toHaveCount(2)
   for (const screen of [tv, first]) {
     expect(await violations(screen)).toEqual([])
-    // Tidskontrollen gäller bara tidsvisningen i spelet (.gissatiden). Miniskylten visar spelnummer och adress, inte tid, och är inte undantagen (#664).
-    await expect(screen.locator('.gissatiden').getByText(/\d:\d\d|sekund/)).toHaveCount(0)
+    // Hela skärmen, även miniskylten (#681).
+    await expect(screen.getByText(TID)).toHaveCount(0)
+  }
+  // Fel-fallet (#681): en inlagd tid hittas, både i spelet och i miniskylten, så att kontrollen ovan inte är tom.
+  for (const yta of ['.gissatiden', '.invite-mini']) {
+    await tv.locator(yta).evaluate(element => element.insertAdjacentHTML('beforeend', '<span data-testid="inlagd-tid">12:34</span>'))
+    await expect(tv.getByText(TID)).toHaveCount(1)
+    await tv.getByTestId('inlagd-tid').evaluate(element => element.remove())
   }
   await stop(third).click()
   const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()

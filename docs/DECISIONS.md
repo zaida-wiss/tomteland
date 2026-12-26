@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Gissa tiden: tidskontrollen gäller hela skärmen igen (ärende #681)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Medan klockan går får varken TV:n eller mobilen visa en klocktid eller ordet ”sekund” någonstans på skärmen, inklusive miniskylten. Ett portnummer i adressen räknas inte som tid. Ersätter den smalare kontrollen från #664.
+
 ## 2026-12-26 – Så går spelet vidare när ingen löste mysteriet (ärende #312)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Efter finalen utan rätt svar trycker alla Klar och Nästa. Då slumpas ett minispel, som går direkt till Snart minispel utan tre minuters väntetid före. Efter det öppnar en betänketid på fem minuter, utan ny diskussion, då den som har råd kan lämna en gissning för 100 tomtepengar. Pengarna dras när gissningen lämnas, och att avstå är gratis. Den som inte har råd väntas inte in, så har ingen råd går det direkt till nästa minispel. Under de extra minispelen finns ingen fri gissning. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen).
 
