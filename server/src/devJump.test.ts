@@ -80,3 +80,25 @@ it('har en plats för lobbyn, introt, varje runda och finalen', () => {
   const expected = ['lobby', 'intro', ...Array.from({ length: 9 }, (_, i) => `round-${i + 2}`), 'final']
   for (const place of expected) expect(DEV_PLACES).toContain(place)
 })
+
+it('stannar vid väntan efter platsens minispel (#734)', () => {
+  for (const place of ['round-2', 'round-3', 'round-10'] as const) {
+    const game = devJump(newGame(), players, place, 1000, [], 'wait')!
+    expect(game.phase).toBe(place)
+    expect(game.wait).toMatchObject({ after: true })
+    expect(game.minigame).toMatchObject({ finished: true })
+  }
+})
+
+it('stannar vid detektivläget före platsen (#734)', () => {
+  for (const place of ['round-2', 'round-3', 'round-10'] as const) {
+    const game = devJump(newGame(), players, place, 1000, [], 'detective')!
+    expect(game.phase).toBe(place)
+    expect(game.wait).toMatchObject({ after: false })
+  }
+})
+
+it('tar bara ett steg för en runda (#734)', () => {
+  expect(devJump(newGame(), players, 'intro', 1000, [], 'wait')).toBeUndefined()
+  expect(devJump(newGame(), players, 'final', 1000, [], 'detective')).toBeUndefined()
+})
