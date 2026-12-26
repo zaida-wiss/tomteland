@@ -18,7 +18,7 @@ import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@
 import { randomInt } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { addEarned, resultView } from './result.js'
-import { hasActed, openAuction, passAuction, placeBid, winningBids, type Auction, type Kind } from './auction.js'
+import { hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
 
 export type { Phase, RoundContext }
 
@@ -141,6 +141,7 @@ export type Command =
   | { type: 'use', player: string, advantage: string, target?: number }
   | { type: 'bid', player: string, kind: Kind, amount: number }
   | { type: 'pass', player: string }
+  | { type: 'raise', player: string, amount: number }
   | { type: 'call', player: string, villager: string }
   | { type: 'hangup', player: string }
   /** Spelaren har hört det anonyma tipset och lägger på. */
@@ -283,12 +284,22 @@ function missionView({ id, task }: { id: string, task?: number }): Mission {
   return task === undefined ? { id } : { id, text: MISSIONS[task], clip: 'uppdrag-' + task }
 }
 
-// Auktionen är klar när alla som räknas har bjudit eller avstått. Då visas buden, vinnarna betalar och får sina fördelar.
+// När alla som räknas har bjudit eller avstått visas buden och den öppna budgivningen börjar (#492).
+// Den är klar när allt är sålt. Då betalar vinnarna och får sina fördelar. Under paus står nedräkningarna stilla.
 function settleAuction(game: Game, context?: RoundContext): Game {
   const auction = game.auction
-  if (!auction || auction.resolved || game.paused) return game
-  if (!waitingFor(game, context).every(p => hasActed(auction, p))) return game
-  return resolveAuction(game, auction)
+  if (!auction || auction.resolved) return game
+  const now = context?.now ?? 0
+  if (auction.war) {
+    const war = Object.fromEntries(Object.entries(auction.war).map(([kind, clock]) => {
+      if (game.paused) return [kind, { ...clock, frozen: clock.frozen ?? Math.max(0, clock.closes - now) }]
+      return [kind, clock.frozen === undefined ? clock : { closes: now + clock.frozen }]
+    }))
+    return soldOut(war, now) ? resolveAuction(game, auction) : { ...game, auction: { ...auction, war } }
+  }
+  if (game.paused || !waitingFor(game, context).every(p => hasActed(auction, p))) return game
+  const war = openWar(auction, p => !game.left.includes(p), now)
+  return war ? { ...game, auction: { ...auction, war } } : resolveAuction(game, auction)
 }
 
 function resolveAuction(game: Game, auction: Auction): Game {
@@ -299,7 +310,7 @@ function resolveAuction(game: Game, auction: Auction): Game {
     coins[bid.player] = (coins[bid.player] ?? 0) - bid.amount
     advantages[bid.player] = [...advantages[bid.player] ?? [], { id: `${game.phase}-${bid.kind}`, kind: bid.kind, price: bid.amount }]
   }
-  return { ...game, coins, advantages, auction: { ...auction, resolved: won } }
+  return { ...game, coins, advantages, auction: { ...auction, war: undefined, resolved: won } }
 }
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
@@ -378,6 +389,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const drawn = game.drawing && syncDrawing(game, context)
     if (drawn && drawn !== game) return drawn
     if (game.finalClock) return turnFinal(game, context)
+    // En sak säljs när dess nedräkning har gått ut (#492).
+    if (game.auction?.war) return !game.paused && Object.values(game.auction.war).some(clock => clock.closes <= context.now) ? game : undefined
     if (timingActive(game)) return timeoutTiming(game, context)
     if (sortingActive(game)) return timeoutSorting(game, context)
     if (reactionActive(game)) return timeoutReaction(game, context)
@@ -476,6 +489,11 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
       ? passAuction(auction, player)
       : placeBid(auction, player, command.kind, command.amount, game.coins?.[player] ?? 0)
     return placed && settleAuction({ ...game, auction: placed }, context)
+  }
+  if (command.type === 'raise') {
+    if (!game.auction || !context || game.paused) return
+    const raised = raiseBid(game.auction, player, command.amount, game.coins?.[player] ?? 0, p => !game.left.includes(p), context.now)
+    return raised && { ...game, auction: raised }
   }
   if (game.ready || (game.wait && !game.wait.after)) return
   if (command.type === 'seal') {
@@ -649,11 +667,19 @@ function auctionOpens(game: Game) {
   return game.phase.startsWith('round-') && Number(game.phase.slice(6)) < 10
 }
 
-function auctionView(game: Game, auction: Auction, player?: string): NonNullable<GameView['auction']> {
+function auctionView(game: Game, auction: Auction, player: string | undefined, now: number): NonNullable<GameView['auction']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
   const own = player !== undefined && game.players.includes(player)
   const bid = own ? auction.bids.find(b => b.player === player) : undefined
+  // Öppen budgivning: högsta budet per sak. `remaining` saknas när saken är såld.
+  const sales = auction.war && winningBids(auction, p => !game.left.includes(p)).map(leader => {
+    const clock = auction.war![leader.kind]
+    const left = clock && (clock.frozen ?? Math.max(0, clock.closes - now))
+    return { leader, ...left ? { remaining: left } : {} }
+  })
+  const mine = bid && sales?.find(sale => sale.leader.kind === bid.kind)
   return {
+    ...sales && player === undefined && { war: sales.map(({ leader, ...time }) => ({ kind: leader.kind, seat: seat(leader.player), amount: leader.amount, ...time })) },
     items: auction.items,
     resolved: auction.resolved !== undefined,
     acted: [...auction.bids.map(b => b.player), ...auction.passed].map(seat).sort((a, b) => a - b),
@@ -661,7 +687,8 @@ function auctionView(game: Game, auction: Auction, player?: string): NonNullable
     ...auction.resolved && player === undefined && {
       results: auction.bids.map(b => ({ seat: seat(b.player), kind: b.kind, amount: b.amount, won: auction.resolved!.some(w => w.player === b.player) }))
     },
-    ...own && { me: { balance: game.coins?.[player] ?? 0, passed: auction.passed.includes(player), ...bid && { bid: { kind: bid.kind, amount: bid.amount } } } }
+    ...own && { me: { balance: game.coins?.[player] ?? 0, passed: auction.passed.includes(player), ...bid && { bid: { kind: bid.kind, amount: bid.amount } },
+      ...mine && { war: { high: mine.leader.amount, leading: mine.leader.player === player, ...mine.remaining !== undefined && { remaining: mine.remaining } } } } }
   }
 }
 
@@ -812,7 +839,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
-    ...game.auction && { auction: auctionView(game, game.auction, player) },
+    ...game.auction && { auction: auctionView(game, game.auction, player, now) },
     ...tip && { tip },
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
