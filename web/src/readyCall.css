@@ -1,0 +1,12 @@
+/* Gröna luren som Redo (#790): samma form och färg som luren som svarar i samtalet. */
+.ready-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem }
+main:not(.tv) .ready-row .ready-call {
+  display: grid; place-items: center; width: 80px; min-width: 0; height: 80px; padding: 0; border-radius: 50%; color: #6fd07f;
+  & .icon { width: 2.4rem; height: 2.4rem; fill: currentColor; stroke: none }
+}
+/* Den som inte läser behöver hitta uppläsningen direkt. */
+main:not(.tv) .ready-row .read-aloud button { width: 64px; height: 64px; margin: 0; & .icon { width: 2.2rem; height: 2.2rem } }
+@media (max-height: 640px) {
+  main:not(.tv) .ready-row .ready-call { width: 56px; height: 56px }
+  main:not(.tv) .ready-row .read-aloud button { width: 48px; height: 48px }
+}

@@ -22,7 +22,11 @@ it('den röda luren är märkt som inaktiv och gör ingenting', () => {
 it('meddelandet kan läsas upp och samtalet avslutas med röda luren', () => {
   const props = { message: 'Hej', clip: 'anonymt-tips-prov-1', onAnswer: () => {}, onReady: () => {}, onHangup: () => {} }
   const waiting = renderToStaticMarkup(<CallView {...props} state={{ phase: 'waiting', elapsed: 3000, cued: true }} />)
-  expect(waiting).not.toContain('Läs upp')
+  // Före redo finns bara ljudknappen som läser hur man blir redo (#790), inte meddelandets.
+  expect(waiting.match(/aria-label="Läs upp"/g)).toHaveLength(1)
+  expect(waiting).toContain('class="ready-row"')
+  expect(waiting).not.toContain('anonymous-call-message')
+  expect(waiting).not.toContain('Hej')
   expect(waiting).not.toContain('Lägg på')
   const message = renderToStaticMarkup(<CallView {...props} state={{ phase: 'message', elapsed: 3000, cued: true }} />)
   expect(message).toContain('aria-label="Läs upp"')

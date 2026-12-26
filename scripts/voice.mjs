@@ -20,7 +20,7 @@ import { behoverSkapas } from './voice-klipp.mjs'
 const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
-const manuscript = { ...nisse, ...wyrManuscript(), ...rita, ...narrator }
+const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-luren': 'Tryck på den gröna luren när du är redo.', ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)

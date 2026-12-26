@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Gröna luren i alla redovyer, och minispelens egna nedräkningar står kvar (ärende #790)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren ersätter knapparna ”Redo” och ”Jag är redo” i Snart minispel, Gissa tidens mellansteg, Julcharader, Rita-gissa och samtalet. Knappens tillgängliga namn är oförändrat. Ljudknappen bredvid läser ”Tryck på den gröna luren när du är redo.” ”Ingen nedräkning” gäller väntan mellan sista redo och minispelets start. Nedräkningar och lästid som hör till ett minispels egna regler står kvar. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
 ## 2026-12-26 – Bara minispel: poäng och pott gäller inom minispelet (ärende #816)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt. Vilket minispel som spelas härnäst väljer den som styr TV:n (ägaren 2026-12-25). Står i [spelordningen](specs/SPELORDNING_SPEC.md#två-lägen-efter-portalen-beslut-2026-12-25-816).
 
