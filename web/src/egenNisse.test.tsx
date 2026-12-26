@@ -12,6 +12,13 @@ it('den egna nissen är stor och visas i hel figur under introduktionen', () => 
   expect(html({ phase: 'intro' })).toContain('elf-portrait full')
 })
 
+// Finns det något att välja eller bjuda på får det plats, annars hamnar knapparna utanför skärmen (#884).
+it('nissen är liten när man ska bjuda i auktionen eller välja vem som pekas ut', () => {
+  for (const game of [{ phase: 'intro', auction: {} }, { phase: 'intro', pointing: {} }]) {
+    expect(html(game)).not.toContain('own-stor')
+  }
+})
+
 it('andra vyer är oförändrade, också Would you rather under introduktionen', () => {
   for (const game of [{ phase: 'round-2' }, { phase: 'intro', wyr: {} }]) {
     expect(html(game)).not.toContain('own-stor')
