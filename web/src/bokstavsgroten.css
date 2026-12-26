@@ -28,3 +28,10 @@ main:not(.tv):has(.bokstav-rad) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .bokstavsgroten { min-height: 65dvh; width: 100% }
 }
+
+/* TV med många spelare: tätare, så att alla namn ryms ovanför berättarens textrad (#568). */
+.tv .game:has(.bokstav-lista.tät) { margin: 0; gap: .25rem }
+.tv section:has(.bokstav-lista.tät) { padding-block: .25rem }
+.tv .bokstavsgroten:has(.tät) { gap: .25rem }
+.tv .bokstavsgroten:has(.tät) h2 { margin: 0; font-size: 1.4rem }
+.tv .bokstavsgroten:has(.tät) .bokstav-klocka { font-size: 2rem; line-height: 1.1 }
