@@ -206,7 +206,11 @@ export interface GameView {
     scores: { seat: number, solved: number, place?: number, amount?: number }[]
     /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord,
      * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
-    me?: { tiles: string[], groups: number[], placed: (number | null)[], solved: string[] }
+    me?: {
+      tiles: string[], groups: number[], placed: (number | null)[], solved: string[]
+      /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
+      hint?: number
+    }
   }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
