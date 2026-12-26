@@ -401,7 +401,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const order = build()
         if (!order || !await applyCommand(room, order)) {
           // A second tap or expired timer does not disconnect a valid player.
-          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'wager' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
+          if (order?.type === 'award' || order?.type === 'protest' || order?.type === 'vote' || order?.type === 'ready' || order?.type === 'override' || order?.type === 'host' || order?.type === 'narrated' || order?.type === 'guess' || order?.type === 'seal' || order?.type === 'wyr' || order?.type === 'wyrnext' || order?.type === 'stop' || order?.type === 'begin' || order?.type === 'missed' || order?.type === 'wager' || order?.type === 'drawready' || order?.type === 'stroke' || order?.type === 'drawright' || order?.type === 'drawskip' || order?.type === 'lettersmove' || order?.type === 'lettersskip' || order?.type === 'mission' || order?.type === 'use' || order?.type === 'point' || order?.type === 'call' || order?.type === 'hangup' || order?.type === 'tipheard'
             || (order?.type === 'pause' && (room.session.game?.timing || room.session.game?.sorting || room.session.game?.letters))) return publish(room)
           return reject()
         }
@@ -529,6 +529,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
     socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
       ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
+    socket.on('point', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
+      ? { type: 'point', player: memberKey, seat } : undefined))
     socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
     socket.on('raise', amount => command(() => room?.players.get(memberKey) === socket && Number.isInteger(amount)
       ? { type: 'raise', player: memberKey, amount } : undefined))
@@ -568,6 +570,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
           // Utan TV ska ingen förlora tid för samtal, uppdrag och utmaningar, inte ens när fliken legat i bakgrunden (#338).
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (!tvLeft && game?.pointing && !game.pointing.target && !game.pointing.cancelled && game.pointing.by === memberKey) {
+          // Valet av vem som pekas ut avbryts, och minispelet får starta (#493).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (!tvLeft && game?.ready?.includes(memberKey)) {
           const session = current.session
           const updated = {
