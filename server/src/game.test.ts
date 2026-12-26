@@ -84,9 +84,10 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
   const firstDone = view(phones[0], game => game.me?.done === true)
   phones[0].emit('done')
   await firstDone
-  const blocked = rejected(phones[0])
+  // #894: ett nekat next skickar om vyn i stället för `rejected`, och ingenting går vidare.
+  const resent = view(phones[0])
   phones[0].emit('next')
-  await blocked
+  expect(await resent).toMatchObject({ phase: 'intro', done: 1 })
   const second = view(phones[1], game => game.me?.done === true)
   phones[1].emit('done')
   await second
