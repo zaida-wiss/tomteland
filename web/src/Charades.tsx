@@ -4,6 +4,7 @@ import type { ElfProfile } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
+import { ReadyCall } from './ReadyCall'
 import { SymbolButton } from './Icon'
 import { OwnTeam, TeamList, TeamResult } from './CharadeTeams'
 import { ElfPicker } from './ElfPicker'
@@ -99,7 +100,7 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
       <h3>Julcharader</h3>
       {round.teams && <OwnTeam round={round} nisse={nisse} />}
       <p>Se till att bara du ser skärmen.</p>
-      <button className="nasta" onClick={() => setOpened(true)}>Jag är redo</button>
+      <ReadyCall label="Jag är redo" onReady={() => setOpened(true)} />
     </div>
   }
   return (

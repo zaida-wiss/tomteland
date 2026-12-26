@@ -41,5 +41,5 @@ it('Satsa och Rita-gissas huvudknappar är nästa-knappar', () => {
   const wager = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'betting', actor: 1, mine: false, me: { balance: 40, may: true } }} begin={none} stop={none} missed={none} wager={none} />)
   expect(wager).toMatch(/class="saker-satsa-knapp nasta"/)
   const redo = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, drawer: true }} ready={none} send={none} right={none} skip={none} />)
-  expect(redo).toMatch(/class="drawing-main nasta"/)
+  expect(redo).toMatch(/class="ready-call nasta"/)
 })

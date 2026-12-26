@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { useCountdown } from './GissaTiden'
 import './drawing.css'
+import { ReadyCall } from './ReadyCall'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
 export type Drawing = NonNullable<GameView['drawing']>
@@ -176,7 +177,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
       {drawing.stage === 'waiting' && <>
         {team}
         <p role="status">Du ritar. Tryck när du är redo.</p>
-        <button className="drawing-main nasta" onClick={ready}>Jag är redo</button>
+        <ReadyCall label="Jag är redo" onReady={ready} />
       </>}
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
