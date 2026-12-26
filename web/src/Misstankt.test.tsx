@@ -35,3 +35,11 @@ it('med för få tomtepengar går det inte, och det står varför', () => {
   expect(html).toContain('Du har 20 tomtepengar')
   expect(html).toMatch(disabled)
 })
+
+// #894: en nisse som har lämnat går inte att peka ut.
+it('listan visar inte nissar som har lämnat', () => {
+  const html = val({ gone: [2] })
+  expect(html).not.toContain('Kim · Snöa')
+  expect(html).toContain('Gran')
+  expect(val({ gone: [2] }, 2)).toMatch(disabled)
+})
