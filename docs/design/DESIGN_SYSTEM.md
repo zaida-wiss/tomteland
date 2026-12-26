@@ -99,7 +99,7 @@ När TV:n går igenom spelregler eller berättaren (alven) talar står det ”Ti
 Mobil och TV har en marginal som är densamma hela spelet. Spelbok och Gissa finns bara på mobilen, inte på TV:n (beslut 2026-12-24). Den ändras aldrig, varken i minitävlingar eller annars, om inte spelet uttryckligen säger något annat. Symbolerna är lätta, med konturer, och mjukt gula. Inte samma färg som ▶ ⏸ ↻ ⏹. På mobilen ligger Spelbok, information och gissning uppe till vänster, utan text och med minst 48 px tryckyta. Aldrig någon knapp för dem mitt i vyn (beslut 2026-12-24). Informationssymbolen väntar på [#445](https://github.com/zaida-wiss/tomteland/issues/445).
 
 ## Kanter: fokus och uppmärksamhet (beslut 2026-12-23)
-- Fokus nu: tunn röd kant. Det gäller allt som ska få uppmärksamhet, på alla skärmar (upprepat av ägaren 2026-12-23). Obligatoriska val och fält får den först när man försöker gå vidare utan att ha fyllt i dem (beslut 2026-12-23). Inga stora röda knappar eller block som tar fokus hela tiden.
+- Fokus nu: tunn grön kant, samma grön som ”ansluten” (ägaren 2026-12-26, ersätter den röda kanten från 2026-12-23). Det gäller allt som ska få uppmärksamhet, på alla skärmar. Obligatoriska val och fält får den först när man försöker gå vidare utan att ha fyllt i dem (beslut 2026-12-23). Inga stora röda knappar eller block som tar fokus hela tiden.
 - Texten man ska läsa först är gul `#FFD36B` (9,8:1 mot natt), till exempel ”Placera din nisse” (beslut 2026-12-24, #747). Högst en sådan text per vy, och den är också fet eller större än texten omkring, så att färgen inte är ensam signal. Texter i rutor är centrerade med luft ned och in i rutan.
 - Uppmärksamhet i andra hand: gul kant eller text. Rött används bara till kanten på knappen för nästa steg.
 - Uppmärksamhet i andra hand: gul kant eller text. Rött används bara till kanten på knappen för nästa steg, och på en marginalsymbol när man behöver titta där: tjockare kant, prick och ett namn som säger varför (beslut 2026-12-24, #441).
@@ -153,7 +153,7 @@ Delas upp i små ärenden, se ärende #49.
 ## Frostat glas (beslut 2026-12-19)
 All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .46)`, `blur(16px) brightness(.5)` (dämpar ljusa bakgrunder), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. Ingen ruta ligger inuti en annan ruta, och text som bara upprepar något som redan syns tas bort. Undantag är det man trycker på eller skriver i, och välkomsten på lobbyskyltens träbräda (beslut 2026-12-24, #441).
 
-- **Knappar:** genomskinligt glas med tunn ljus kant. Knappen till nästa steg har klarröd kant (`#ff3b3b`, 3 px, klassen `nasta`), högst två per skärm. Aldrig ifyllda.
+- **Knappar:** genomskinligt glas med tunn ljus kant. Knappen till nästa steg har grön kant (samma grön som fokus, 3 px, klassen `nasta`, ägaren 2026-12-26), högst två per skärm. Aldrig ifyllda.
 - **Mobilen:** nissen, namnet, tomtepengarna och lobbyn ligger fritt på bakgrunden med snövit text, utan ruta. Mobilen visar inte om andra är anslutna. `e2e/glas.spec.ts` mäter det i alla vyer.
 
 Paneler är samma glas, utan tjock ram. Rubriker är guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.

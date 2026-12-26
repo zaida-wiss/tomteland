@@ -31,6 +31,10 @@ Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma 
 ## TV och mobil
 TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
 
+## Yta och modal (ägaren 2026-12-26, #834)
+Alla minispel, på både TV och mobil, ligger inte som en modal ovanpå spelet. Spelytan fyller så mycket skärm som möjligt, precis mellan navbarna uppe och nere. Gäller alla minispel, inte bara ett. Fokus på den större ytan (ägaren 2026-12-26, fråga 2 av 3): uppgiften står överst som vanlig text. Själva spelet ligger stort i mitten. Bara knappen till nästa steg har tydlig kant, och högst två knappar per skärm. All text ska vara läsbar enligt WCAG 2.2 AA.
+Väntevy (ägaren 2026-12-26, fråga 3 av 3, förtydligad samma dag): gäller alla minispel. När en spelare har svarat får hen en bekräftelse på att svaret är skickat, och vad hen väntar på. Texten tar en mycket liten del av skärmen, och resten är den vackra bakgrunden. Ingen knapp med tydlig kant. Ersätter tidigare tolkning av väntevyn.
+
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
 

@@ -974,3 +974,6 @@ Från ägarens bild används bara skylten med välkomsttexten, och den är lika 
 - [20 december, del 2](DECISIONS_2026_06.md)
 - [20 december, del 3](DECISIONS_2026_07.md)
 - [Fortsättning före 21 december](DECISIONS_2026_08.md)
+
+## 2026-12-26 – Fokus är grönt överallt (ägaren)
+Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. Knappen till nästa steg får samma grön kant. Ersätter den röda fokuskanten från 2026-12-23 i [designsystemet](design/DESIGN_SYSTEM.md). Öppet: designsystemets krav att färg aldrig är ensam signal behöver en form för fokus som inte är färg. Ägaren har inte valt den ännu.
