@@ -4,7 +4,10 @@ import { spelbok } from './spelbokslager'
 import { berattarlogg } from './berattarlogg'
 import { misstankar } from './misstankar'
 
-const mobile = 'tomteland:mobile'
+// Utvecklingsvyns extra mobiler (#738) ligger på samma adress som de två första och skiljs åt med `?mobil=N`.
+// Bara i utvecklingsbygget: i drift finns bara en identitet per webbläsare.
+const slot = import.meta.env.DEV && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('mobil') : null
+const mobile = 'tomteland:mobile' + (slot ? ':' + slot : '')
 const roomPrefix = 'tomteland:room:'
 const tvPrefix = 'tomteland:tv:'
 const latest = 'tomteland:latest'
