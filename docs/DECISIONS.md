@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Så går spelet vidare när ingen löste mysteriet (ärende #312)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Efter finalen utan rätt svar trycker alla Klar och Nästa. Då slumpas ett minispel, som går direkt till Snart minispel utan tre minuters väntetid före. Efter det öppnar en betänketid på fem minuter, utan ny diskussion, då den som har råd kan lämna en gissning för 100 tomtepengar. Pengarna dras när gissningen lämnas, och att avstå är gratis. Den som inte har råd väntas inte in, så har ingen råd går det direkt till nästa minispel. Under de extra minispelen finns ingen fri gissning. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ingen-löste-mysteriet-i-finalen).
+
 ## 2026-12-26 – Säker på det?: så går protesten till (ärende #536)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Protesttid ges bara när utmaningen skulle bli klarad och någon anslutet tittar. De som tittade är alla anslutna utom laget som gjorde utmaningen. Protesten räknas som en röst för ”inte klarad”, och mer än hälften av de anslutna tittarna måste hålla med. Omröstningen har ingen tidsgräns, och den som tappar anslutningen räknas inte. TV:n visar ”Protest pågår” och hur många röster som saknas, aldrig vem. Står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md).
 

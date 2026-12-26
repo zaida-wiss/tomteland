@@ -78,6 +78,8 @@ export type Game = {
   accusations?: { by: string, target: string, phase: Phase, hit: boolean }[]
   /** Radnummer i uppdragslistan som redan har kommit i det här spelet. */
   missionsUsed?: number[]
+  /** Ingen löste mysteriet i finalen: extra minispel, och sedan går en ny gissning att köpa (#312). */
+  extra?: boolean
   /** Tomtepengar som tjänats på platsen, per spelare (#760). */
   earned?: Record<string, number>
   /** Fördelar som har använts på platsen (#495). Aldrig mot vem. */
@@ -173,6 +175,8 @@ export function connectedVotes(game: Game, online: string[]) {
 
 export const DISCUSSION_TIME = 5 * 60000
 export const THINK_TIME = 5 * 60000
+/** En ny gissning efter en final utan rätt svar (#312). */
+export const GUESS_PRICE = 100
 
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   if (command.type === 'narrated') {
@@ -557,7 +561,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!finalOpen(game) || game.sealed?.[player] || game.finalClock?.stage !== 'thinking') return
     const left = attemptsLeft(game, player)
     if (!left || command.guesses.length > left) return
-    return { ...game, sealed: { ...game.sealed, [player]: command.guesses } }
+    // Efter en final utan rätt svar kostar gissningen, och den betalas när den lämnas. Att avstå är gratis.
+    const coins = game.extra && command.guesses.length ? { coins: { ...game.coins, [player]: game.coins![player]! - GUESS_PRICE } } : {}
+    return { ...game, ...coins, sealed: { ...game.sealed, [player]: command.guesses } }
   }
   if (command.type === 'done') {
     if (game.done.includes(player)) return
@@ -566,8 +572,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'next') {
     // Frånkopplade nissar som inte har lämnat spelet får aldrig stoppa de andra.
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
-    if (game.phase === 'final' || game.wait || (game.auction && !game.auction.resolved) || !waitFor.every(p => game.done.includes(p))) return
-    return advance(game, context)
+    const again = game.phase === 'final' && game.solved?.length === 0
+    if ((game.phase === 'final' && !again) || game.wait || (game.auction && !game.auction.resolved) || !waitFor.every(p => game.done.includes(p))) return
+    return again ? extraMinigame(game, active) : advance(game, context)
   }
 }
 
@@ -659,11 +666,29 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions), ...game.accusations && { coins: payAccusers(game) } }
-  if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
+  if (next.phase === 'final') {
+    // Efter ett extra minispel diskuteras inget igen: det går direkt att köpa en gissning.
+    const stage = next.extra ? 'thinking' as const : 'discussion' as const
+    const length = next.extra ? THINK_TIME : DISCUSSION_TIME
+    return { ...next, minigame: undefined, teams: undefined, finalClock: { stage, deadline: (context?.now ?? 0) + length } }
+  }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
   return { ...next, minigame: undefined, teams: undefined }
+}
+
+// Ett slumpat minispel på sista platsen (#312). Det går direkt till ”Snart minispel”.
+function extraMinigame(game: Game, active: string[]): Game | undefined {
+  if (active.length < 2) return
+  const order = [...game.order ?? drawOrder()]
+  order[8] = drawOrder()[0]!
+  // Det som hör till förra gången på platsen tas bort, så att samtal och misstankar går att göra igen utan att betalas två gånger.
+  const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => call.phase !== 'round-10'))
+  return { ...game, phase: 'round-10', order, extra: true, solved: undefined, sealed: undefined, finalClock: undefined, done: [], ready: [], overrides: undefined,
+    pointing: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
+    drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, skipped: undefined, calls,
+    accusations: game.accusations?.filter(a => a.phase !== 'round-10') }
 }
 
 function removePlayer(game: Game, player: string): Game {
@@ -778,7 +803,8 @@ function auctionView(game: Game, auction: Auction, player: string | undefined, n
 }
 
 function guessOpen(game: Game) {
-  if (!game.phase.startsWith('round-')) return false
+  // De extra minispelen har inga fria gissningar: nästa går att köpa efter minispelet.
+  if (game.extra || !game.phase.startsWith('round-')) return false
   const number = Number(game.phase.slice(6))
   // Före start och i förberedelsen ligger förra platsens avslutade minispel kvar. Det räknas inte.
   const notStarted = !!game.ready || (!!game.wait && !game.wait.after)
@@ -790,6 +816,8 @@ function finalOpen(game: Game) {
 }
 
 function attemptsLeft(game: Game, player: string) {
+  // Efter en final utan rätt svar: en gissning per extra minispel, om man har råd.
+  if (game.extra) return (game.coins?.[player] ?? 0) >= GUESS_PRICE ? 1 : 0
   return ATTEMPTS - (game.guesses?.filter(g => g.player === player).length ?? 0)
 }
 
@@ -834,6 +862,7 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
   const clock = game.finalClock && { stage: game.finalClock.stage, remaining: game.finalClock.frozen ?? Math.max(0, game.finalClock.deadline - now) }
   const view = {
     closed,
+    ...game.extra && { price: GUESS_PRICE },
     ...game.tiebreak && { tiebreak: game.tiebreak.map(p => game.players.indexOf(p) + 1) },
     ...clock && { clock },
     sealed: seats(p => !!game.sealed?.[p]),
@@ -905,6 +934,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...spoken && { narrationText: narrationManuscript()[spoken] },
     ...spoken && spoken !== game.told && { narrating: true },
     phase: game.phase, paused: game.paused, players: remaining,
+    ...game.extra && { extra: true },
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,
     ...pointingView(game, player) && { pointing: pointingView(game, player) },
     ...game.ready && { preparation: {

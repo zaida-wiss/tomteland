@@ -64,6 +64,8 @@ it('mobilerna får samma berättartext tyst, utan ljudklippet', () => {
 it('säger inte att sagan är slut förrän gissningarna är bedömda eller en vinnare är utsedd', () => {
   const final = { ...started(), phase: 'final' as const }
   expect(narration(final)).toBeUndefined()
-  expect(narration({ ...final, solved: [] })).toBe('berattare-slut')
+  // Utan rätt svar fortsätter spelet (#312), så sagan är inte slut då.
+  expect(narration({ ...final, solved: [] })).toBeUndefined()
+  expect(narration({ ...final, solved: ['a'] })).toBe('berattare-slut')
   expect(narration({ ...final, winner: 'a' })).toBe('berattare-slut')
 })
