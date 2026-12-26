@@ -15,6 +15,7 @@ import { BoughtCall, CallShop } from './BoughtCall'
 import { Spelbok } from './Spelbok'
 import { GissningarKnapp } from './GissningarKnapp'
 import { iMarginalen } from './marginal'
+import { InfoKnapp, InfoRuta, stegId } from './Info'
 import { gissaLage } from './gissalage'
 import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
@@ -135,18 +136,26 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const me = game.me
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
-  const [vy, setVy] = useState<'spelbok' | 'gissning'>()
-  const vaxla = (ny: 'spelbok' | 'gissning') => setVy(vy === ny ? undefined : ny)
+  const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
+  const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
   // Den gröna kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
   const room = currentRoom()
   const seddNyckel = room && 'tomteland:gissa-sedd:' + roomKey(room)
   const [oppnad, setOppnad] = useState(false)
   const sedd = oppnad || !!(seddNyckel && localStorage.getItem(seddNyckel))
+  // Informationssymbolen finns på mobilen i alla faser, uppe till vänster (#445).
+  const info = <InfoKnapp expanded={vy === 'info'} onClick={() => vaxla('info')} />
+  const infoRuta = vy === 'info' && iMarginalen(<InfoRuta steg={stegId(game)} close={() => setVy(undefined)}
+    berattat={room ? berattarlogg(localStorage, roomKey(room)).las().at(-1) : undefined} />)
   if (game.phase === 'lobby') {
     return tv ? (
       <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
     ) : (
-      <TittaPaTv />
+      <>
+        <TittaPaTv />
+        {iMarginalen(<div className="egna-saker">{info}</div>)}
+        {infoRuta}
+      </>
     )
   }
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
@@ -291,8 +300,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             setOppnad(true)
             vaxla('gissning')
           }} />
+          {info}
         </div>
       )}
+      {me && infoRuta}
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && iMarginalen(
         <div className="game-tools">

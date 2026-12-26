@@ -10,7 +10,7 @@ import { startTiming } from './timing.js'
 
 // Spelordningen (#476): vilket minispel som ligger på plats 2–10. Would you rather är alltid först och lottas inte.
 // Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
-const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
+export const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
   'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
 export type Minigame = typeof MINIGAMES[number]
 
