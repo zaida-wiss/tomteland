@@ -1048,3 +1048,6 @@ Den som leder kan inte höja sitt eget bud. Varje sak med bud räknar ner 10 sek
 
 ## 2026-12-26 – Peka ut gäller julcharader (rekommenderat beslut, ärende #493)
 Peka ut går att använda bara när platsens minispel spelas som julcharader, så att fördelen inte går förlorad på ett spel utan uppgift. I lagspelet visar den utpekade sitt lags första omgång. Se [Peka ut](specs/PEKA_UT_SPEC.md).
+
+## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
+Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.
