@@ -10,6 +10,15 @@
 .bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; max-width: 100% }
 /* Ett ord står samlat, och två ord bryts mellan sig. Bokstäverna krymper på smala skärmar, så att en mening på 320 px inte kapas. */
 .bokstav-ord { display: flex; flex-wrap: nowrap; justify-content: center; gap: .25rem; max-width: 100% }
+/* Raden överst och rutorna under. Allt i en ruta eller på ett understreck har samma mått, så att inget hoppar. */
+.bokstav-bord { display: grid; gap: 1.75rem; justify-items: center; max-width: 100% }
+.bokstav-rutor .bokstav-ruta { display: grid; place-items: center; border: 3px dashed #fff7db; border-radius: .6rem; min-width: 0 }
+main:not(.tv) .bokstavsgroten .bokstav-tom {
+  width: min(clamp(2rem, 8.5vw, 3rem), calc((100vw - 2.5rem) / var(--n, 1) - .25rem)); height: min(clamp(2.3rem, 9.5vw, 3.5rem), calc((100vw - 2.5rem) / var(--n, 1) * 1.15)); min-width: 0; min-height: 0; margin: 0; padding: 0;
+  border: 0; background: transparent; box-shadow: none
+}
+.bokstav-ruta > .bokstav-tom, .bokstav-ruta > .bokstav { box-sizing: border-box }
+main:not(.tv) .bokstavsgroten .bokstav-ruta > button { width: min(clamp(2rem, 8.5vw, 3rem), calc((100vw - 2.5rem) / var(--n, 1) - .25rem - 6px)) }
 /* Varje bokstav sitter på ett understreck. Ordet ryms på en rad: bokstäverna krymper med antalet bokstäver. */
 .bokstav-plats { display: grid; justify-items: center; border-bottom: 3px solid #fff7db; padding-bottom: .2rem; min-width: 0 }
 main:not(.tv) .bokstavsgroten .bokstav {
@@ -24,7 +33,7 @@ main:not(.tv) .bokstavsgroten .bokstav:focus-visible { outline: 4px solid #ffd36
 main:not(.tv) .bokstav-val button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0 }
 
 /* Mobilen visar bara bokstäverna, ingen rubrik och ingen text om vad man ska göra. */
-main:not(.tv):has(.bokstav-rad) {
+main:not(.tv):has(.bokstav-bord) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .bokstavsgroten { min-height: 65dvh; width: 100% }
 }

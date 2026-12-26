@@ -473,7 +473,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('stroke', stroke => command(() => room?.players.get(memberKey) === socket && isStroke(stroke)
       ? { type: 'stroke', player: memberKey, stroke } : undefined))
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
-      && Number.isInteger(from) && Number.isInteger(to) && typeof seen === 'string'
+      && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
