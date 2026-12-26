@@ -422,5 +422,7 @@ export interface ClientEvents {
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
+  /** Bara i utvecklingsläget: minispelen för plats 2–10, till utvecklingsvyns platshållare (#843). */
+  devOrder: (reply: (order: string[]) => void) => void
   devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
 }

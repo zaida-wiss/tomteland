@@ -1,5 +1,6 @@
 // Utvecklingsvyn: mobil, TV, mobil. Serveras bara av Vite lokalt och byggs aldrig (#244, #245).
 import { io, type Socket } from 'socket.io-client'
+import { platshallare } from '../src/platshallare'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 
 // Mobil 2 behöver egen lagring för att bli en egen spelare, därför 127.0.0.1.
@@ -86,6 +87,24 @@ for (const [nr] of extraPhones) {
   document.querySelector('main')!.append(box)
 }
 
+// Platshållarna (#843): ett minispel per plats, i spelets ordning. Ordningen kommer från TV:ns ruta.
+function showOrder(order: string[]) {
+  document.getElementById('order')!.replaceChildren(...platshallare(order).map(({ plats, namn, ram }) => {
+    const row = document.createElement('li')
+    const name = document.createElement('strong')
+    name.textContent = `${plats}. ${namn}`
+    const frame = document.createElement('span')
+    frame.textContent = ram
+    row.append(name, frame)
+    return row
+  }))
+  document.getElementById('order-state')!.textContent = order.length ? 'Spelordningen' : 'Minispelen (ordningen lottas när spelet startar)'
+}
+showOrder([])
+addEventListener('message', event => {
+  if (event.data?.tomtelandOrder && event.source === tv.contentWindow) showOrder(event.data.tomtelandOrder)
+})
+
 addEventListener('message', event => {
   if (room || !event.data?.tomtelandRoom || event.source !== tv.contentWindow) return
   room = event.data.tomtelandRoom as string
@@ -100,7 +119,7 @@ tv.src = `/?tv=${id}`
 
 function fit() {
   const phones = document.querySelectorAll('.box').length - 1
-  const scale = Math.min((innerWidth - 32 - 16 * phones) / (1280 + phones * 390 * 0.8), (innerHeight - 100) / 720)
+  const scale = Math.min((innerWidth - 32 - 16 * phones) / (1280 + phones * 390 * 0.8), (document.querySelector('main')!.clientHeight - 16) / 720)
   for (const box of document.querySelectorAll<HTMLElement>('.box')) {
     const width = Number(box.dataset.w), height = Number(box.dataset.h)
     const own = width > height ? scale : scale * 0.8

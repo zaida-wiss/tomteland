@@ -60,3 +60,26 @@ it('lyder bara TV:n', async () => {
   await new Promise(resolve => setTimeout(resolve, 200))
   expect(moved).toBe(false)
 })
+
+// #843: utvecklingsvyn visar spelordningen som platshållare. Spelare och TV i ett riktigt spel får aldrig se den.
+const orderOf = (socket: Socket) => Promise.race([
+  new Promise<string[]>(resolve => socket.emit('devOrder', resolve)),
+  new Promise<'inget svar'>(resolve => setTimeout(() => resolve('inget svar'), 200))
+])
+
+it('ger TV:n spelordningen för plats 2–10, men bara i utvecklingsläget och aldrig en mobil', async () => {
+  const { tv, phones } = await room(true)
+  await expect(orderOf(tv)).resolves.toEqual([])
+  const moved = phaseOf(tv, 'final')
+  tv.emit('devJump', 'final')
+  await moved
+  const order = await orderOf(tv)
+  expect(order).toHaveLength(9)
+  expect(new Set(order).size).toBe(9)
+  await expect(orderOf(phones[0])).resolves.toBe('inget svar')
+})
+
+it('svarar inte om spelordningen när utvecklingsläget är avstängt', async () => {
+  const { tv } = await room(false)
+  await expect(orderOf(tv)).resolves.toBe('inget svar')
+})
