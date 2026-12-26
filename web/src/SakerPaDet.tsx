@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
 import './saker.css'
 
@@ -99,7 +100,7 @@ function Wager({ balance, send }: { balance: number, send: (pick: Pick | 'abstai
           <button key={value} className="saker-val" aria-pressed={amount === value} disabled={value > balance} onClick={() => setAmount(value)}>{value}</button>
         ))}
       </div>
-      <button className="saker-satsa-knapp" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
+      <button className="saker-satsa-knapp nasta" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
       <button className="saker-val" onClick={() => send('abstain', 0)}>Avstå</button>
     </div>
   )
@@ -122,10 +123,9 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager }: {
       <div className="saker">
         {teamLine}
         {me?.may && wager && !me.stake && !me.passed && <Wager balance={me.balance} send={wager} />}
-        {me?.stake && <p role="status">Du har satsat. Väntar på de andra.</p>}
-        {me?.passed && <p role="status">Du avstod. Väntar på de andra.</p>}
+        {me?.stake && <Vantevy skickat={`Du har satsat ${me.stake.amount} tomtepengar`} />}
+        {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
-        {me?.stake && <p>Din insats: {me.stake.amount} tomtepengar.</p>}
       </div>
     )
   }

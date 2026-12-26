@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import './gissatiden.css'
+import { Vantevy } from './Vantevy'
 
 type Timing = NonNullable<GameView['timing']>
 
@@ -48,11 +49,24 @@ const clock = (ms: number) => {
   return Math.floor(tenths / 600) + ':' + String(Math.floor(tenths / 10) % 60).padStart(2, '0') + ',' + (tenths % 10)
 }
 
+// Avståndet från 2 minuter i sekunder, lika på båda sidor.
+const fromTarget = (ms: number) => {
+  const tenths = Math.round(Math.abs(ms - 120000) / 100)
+  return tenths ? String(tenths / 10).replace('.', ',') + (tenths === 10 ? ' sekund' : ' sekunder') + ' från 2 minuter' : 'Exakt 2 minuter'
+}
+
 function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
   const step = useReveal(reveal)
   // Stoppordningen till steg 2, sedan efter plats.
   const rows = step === 2 ? [...reveal.results].sort((a, b) => a.place - b.place) : reveal.results
+  const winners = step >= 1 ? reveal.results.filter(row => row.winner) : []
   return (
+    <>
+    {winners.length > 0 && (
+      <div className="gissatiden-storvinnare" role="status">
+        {winners.map(row => <p key={row.seat}><strong>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</strong> <span>{fromTarget(row.time)}</span></p>)}
+      </div>
+    )}
     <ol className={'gissatiden-ordning' + (step === 2 ? ' sorterad' : '') + (rows.length > 6 ? ' manga' : '')} aria-label="Har stoppat" aria-live="polite">
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
@@ -63,6 +77,7 @@ function Reveal({ reveal, names }: { reveal: Reveal, names?: string[] }) {
         </li>
       ))}
     </ol>
+    </>
   )
 }
 
@@ -78,7 +93,7 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
           <Countdown remaining={timing.countdown ?? 0} />
           <p>Tryck på Stopp när du tror att två minuter har gått.</p>
         </>
-      ) : <p className="gissatiden-text">{timing.stage === 'done' ? 'Klart!' : 'Känn efter. Tryck på Stopp när du tror att två minuter har gått.'}</p>}
+      ) : <p className={'gissatiden-text' + (timing.stage === 'done' ? ' gissatiden-klart' : '')}>{timing.stage === 'done' ? 'Klart!' : 'Känn efter. Tryck på Stopp när du tror att två minuter har gått.'}</p>}
       {timing.reveal ? <Reveal reveal={timing.reveal} names={names} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}
@@ -95,7 +110,7 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
         : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
-        : me.stopped ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p>
+        : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy skickat="Du har stoppat" />)
         : stage === 'ready' ? (me.redo ? <button className="nasta" onClick={redo}>Redo</button> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
