@@ -241,7 +241,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
             vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
           </Minispelvy>
           {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && !game.final && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && game.phase !== 'final' && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
