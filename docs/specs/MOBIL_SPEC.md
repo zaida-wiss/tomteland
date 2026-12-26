@@ -60,7 +60,7 @@ Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om mis
 
 ### Anonyma samtal (beslut 2026-12-22)
 
-Samtalen får ringa hos enskilda spelare. De ringer i detektivstugan och ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång i [detektivstugan](#detektivstugan-beslut-2026-12-26-892). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där lär man känna nissarna bara i [rummet på platsen](#rummet-på-platsen-beslut-2026-12-26-892) och när Berättaren pratar med nissarna, utan ledtrådar.
+Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis varje varv; fler samtal köps för tomtepengar (beslut 2026-12-26). De ringer i detektivstugan och ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång i [detektivstugan](#detektivstugan-beslut-2026-12-26-892). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där lär man känna nissarna bara i [rummet på platsen](#rummet-på-platsen-beslut-2026-12-26-892) och när Berättaren pratar med nissarna, utan ledtrådar.
 
 1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
 2. Spelaren sätter luren mot örat.
