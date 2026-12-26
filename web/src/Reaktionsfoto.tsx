@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
+import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
 import { useCountdown } from './GissaTiden'
@@ -201,7 +202,9 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   }
 
   if (!me) return <div className="reaktion"><p role="status">Titta på TV:n.</p></div>
-  if (me.sent) return <div className="reaktion"><p role="status"><span aria-hidden="true">✓</span> Din bild är skickad. Titta på TV:n.</p></div>
+  if (me.sent) return <div className="reaktion">{stage === 'countdown' || stage === 'photos'
+    ? <Vantevy skickat="Din bild är skickad" />
+    : <p role="status"><span aria-hidden="true">✓</span> Din bild är skickad. Titta på TV:n.</p>}</div>
   if (!active) return <div className="reaktion"><p role="status">Titta på TV:n.</p></div>
   return (
     <div className="reaktion">

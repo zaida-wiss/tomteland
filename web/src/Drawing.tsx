@@ -176,14 +176,14 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused }: {
       {drawing.stage === 'waiting' && <>
         {team}
         <p role="status">Du ritar. Tryck när du är redo.</p>
-        <button className="drawing-main" onClick={ready}>Jag är redo</button>
+        <button className="drawing-main nasta" onClick={ready}>Jag är redo</button>
       </>}
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}
       {/* Rätt står bredvid ordet, så att allt ryms på 320×568. */}
       {drawing.word && <div className="drawing-head">
         <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>
-        {drawingNow && <button className="drawing-main" onClick={() => right(drawing.nr)}>Rätt</button>}
+        {drawingNow && <button className="drawing-main nasta" onClick={() => right(drawing.nr)}>Rätt</button>}
       </div>}
       <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}
         interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />
