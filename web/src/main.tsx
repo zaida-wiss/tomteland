@@ -233,7 +233,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 pass={() => { if (socket.connected) socket.emit('pass') }}
                 raise={amount => { if (socket.connected) socket.emit('raise', amount) }} />)}
           {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
-            buy={villager => { if (socket.connected) socket.emit('call', villager) }} />}
+            buy={villager => { if (socket.connected) socket.emit('call', villager) }}
+            buyMission={() => { if (socket.connected) socket.emit('buyMission') }} />}
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}

@@ -7,3 +7,4 @@
 .tv .resultat h3 { font-size: 1.8rem; }
 .minispelvy { display: contents; }
 .minispelvy[hidden] { display: none; }
+main:not(.tv) .resultat-uppdrag { display: none }

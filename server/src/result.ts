@@ -38,7 +38,9 @@ export function resultView(game: Game): GameView['result'] {
     ...!game.wyr && {
       advantages: (game.used ?? []).map(({ player, kind }) => ({ seat: seat(player), kind })),
       // Bara vem som köpte ett samtal på platsen (#217), aldrig av vem eller vad som sades.
-      calls: game.players.flatMap(p => game.calls?.[p]?.phase === game.phase ? [seat(p)] : [])
+      calls: game.players.flatMap(p => game.calls?.[p]?.phase === game.phase ? [seat(p)] : []),
+      // Bara antalet köpta uppdrag, aldrig vem (#219): uppdragen är hemliga.
+      missions: Object.values(game.missionBought ?? {}).filter(phase => phase === game.phase).length
     }
   }
 }

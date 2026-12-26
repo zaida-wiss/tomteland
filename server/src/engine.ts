@@ -15,7 +15,7 @@ import { reactionActive, reactionView, syncReaction, timeoutReaction, type React
 import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
 import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
-import { randomInt } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { addEarned, resultView } from './result.js'
 import { hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
@@ -70,6 +70,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
   calls?: Record<string, { villager: string, phase: Phase, done?: boolean }>
+  /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
+  missionBought?: Record<string, Phase>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
   /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
@@ -129,6 +131,7 @@ export type Command =
   | { type: 'seal', player: string, guesses: Answer[] }
   | { type: 'wyr', player: string, pick: number, guess: number }
   | { type: 'wyrnext', player: string }
+  | { type: 'buymission', player: string }
   | { type: 'stop' | 'begin' | 'missed', player: string }
   /** Redo efter mellansteget i Gissa tiden (#633): de delade ettorna startar omspelet tillsammans. */
   | { type: 'redo', player: string }
@@ -544,6 +547,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
   }
   if (command.type === 'call') return buyCall(game, player, command.villager)
+  if (command.type === 'buymission') return buyMission(game, player)
   if (command.type === 'hangup') {
     const call = game.calls?.[player]
     return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
@@ -643,14 +647,26 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   }
 }
 
-// Ett köp per spelare och plats stoppar också dubbeltryck (#220).
-function canCall(game: Game, player: string) {
-  return !!game.wait && !game.paused && !game.winner && game.calls?.[player]?.phase !== game.phase
+// Ett köp, samtal eller uppdrag, per spelare och plats. Det stoppar också dubbeltryck (#220).
+function canBuy(game: Game, player: string) {
+  return !!game.wait && !game.paused && !game.winner && !game.left.includes(player)
+    && game.calls?.[player]?.phase !== game.phase && game.missionBought?.[player] !== game.phase
+}
+
+// Ett uppdrag kostar lika mycket som ett samtal. Raden i listan väljs först när man startar det (#496).
+function buyMission(game: Game, player: string): Game | undefined {
+  const coins = game.coins?.[player] ?? 0
+  if (!game.players.includes(player) || !canBuy(game, player) || coins < CALL_PRICE) return
+  return {
+    ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
+    missions: { ...game.missions, [player]: [...game.missions?.[player] ?? [], { id: randomUUID() }] },
+    missionBought: { ...game.missionBought, [player]: game.phase }
+  }
 }
 
 function buyCall(game: Game, player: string, villager: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
-  if (!canCall(game, player) || coins < CALL_PRICE) return
+  if (!canBuy(game, player) || coins < CALL_PRICE) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     calls: { ...game.calls, [player]: { villager, phase: game.phase } }
@@ -662,7 +678,7 @@ function callView(game: Game, player: string): GameView['call'] {
   const active = call && !call.done && call.phase === game.phase ? call : undefined
   if (game.left.includes(player) || game.winner || (!game.wait && !active)) return
   return {
-    price: CALL_PRICE, coins: game.coins?.[player] ?? 0, open: canCall(game, player),
+    price: CALL_PRICE, coins: game.coins?.[player] ?? 0, open: canBuy(game, player),
     ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
   }
 }
@@ -708,9 +724,10 @@ function extraMinigame(game: Game, active: string[]): Game | undefined {
   order[8] = drawOrder()[0]!
   // Det som hör till förra gången på platsen tas bort, så att samtal och misstankar går att göra igen utan att betalas två gånger.
   const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => call.phase !== 'round-10'))
+  const missionBought = game.missionBought && Object.fromEntries(Object.entries(game.missionBought).filter(([, phase]) => phase !== 'round-10'))
   return { ...game, phase: 'round-10', order, extra: true, solved: undefined, sealed: undefined, finalClock: undefined, done: [], ready: [], overrides: undefined,
     pointing: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
-    drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, skipped: undefined, calls,
+    drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, skipped: undefined, calls, missionBought,
     accusations: game.accusations?.filter(a => a.phase !== 'round-10') }
 }
 

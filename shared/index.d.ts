@@ -66,6 +66,8 @@ export interface GameView {
     advantages?: { seat: number, kind: Advantage['kind'] }[]
     /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
     calls?: number[]
+    /** Antalet köpta uppdrag på platsen (#219), aldrig vem. */
+    missions?: number
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
@@ -425,6 +427,7 @@ export interface ClientEvents {
   wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
+  buyMission: () => void
   /** Misstänkt (#324): peka ut en annan spelare, angiven med platsnummer. */
   accuse: (target: number) => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
