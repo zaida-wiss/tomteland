@@ -9,6 +9,9 @@ Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivs
 ## 2026-12-26 – Ledtrådar bara i privata samtal (ägaren, röst, #844)
 Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Önskan: en ledtråd utesluter minst en nisse eller väcker misstanke. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
 
+## 2026-12-26 – Julcharader: gissa på bildkort i mobilen (ägaren, #906)
+De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, barn får 10. Fel tryck låser spelaren några sekunder, första rätta vinner, och korten har enkla symboler i stället för tecknade bilder till en början. Enligt rekommendation, delegerat av ägaren: låset är 3 sekunder och kortet visar symbol och fras. Ersätter muntlig gissning och att den som visar markerar vinnaren. Rita-gissa omfattas inte. Står i [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
+
 ## 2026-12-26 – Julcharader bara en gång per spel (ägaren, #902)
 En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 

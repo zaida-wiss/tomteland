@@ -1,11 +1,21 @@
 [Gemensamma regler](README.md)
 
 # Julcharader (#14)
-En nisse visar sin privata julfras utan ord, och det egna laget gissar högt. Vid 2 och 3 spelare gissar alla övriga. Den som visar markerar vem som först gissade rätt. Det rätta svaret visas direkt efter gissningen, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). Hela minispelet har en gemensam pott på 50 tomtepengar per spelare som delas ut när det är slut (beslut 2026-12-20). Potten delas ut så både i lagspelet (fyra spelare eller fler, #554) och vid 2 och 3 spelare (#577). Hoppar TV:n över minispelet slutar alla omgångar utan utdelning. Ett lag som tappat nätet när dess omgång börjar pausar spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
+En nisse visar sin privata julfras utan ord, och det egna laget gissar på [bildkort i mobilen](#gissa-på-bildkort-beslut-2026-12-26). Vid 2 och 3 spelare gissar alla övriga. Det rätta svaret visas direkt efter gissningen, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). Hela minispelet har en gemensam pott på 50 tomtepengar per spelare som delas ut när det är slut (beslut 2026-12-20). Potten delas ut så både i lagspelet (fyra spelare eller fler, #554) och vid 2 och 3 spelare (#577). Hoppar TV:n över minispelet slutar alla omgångar utan utdelning. Ett lag som tappat nätet när dess omgång börjar pausar spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
 
 Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automatiskt. Efter återstart får den som fortfarande saknades följa charaden som åskådare. Om den som visar eller sista gissaren saknas vid återstart eller lämnar permanent avslutas charaden utan pris. Under två deltagare går gruppen vidare utan charad.
 
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
+
+## Gissa på bildkort (beslut 2026-12-26)
+Ersätter att man gissar högt och att den som visar markerar vem som var först. Inte byggt än ([#906](https://github.com/zaida-wiss/tomteland/issues/906)).
+
+- De som gissar väljer i sin mobil: 20 kort, barn får 10. Ett kort är den visade frasen, de andra lottas ur samma fraslista.
+- Varje kort har en enkel symbol och frasen. Tecknade bilder kan komma senare (enligt rekommendation, delegerat av ägaren).
+- Fel tryck låser den spelaren i 3 sekunder (enligt rekommendation, delegerat av ägaren).
+- Första rätta trycket vinner.
+
+Öppet: vem som får poängen för en rätt gissning ([#905](https://github.com/zaida-wiss/tomteland/issues/905)). Tills vidare gäller potten.
 
 ## Lag och omgångar
 - Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #554.

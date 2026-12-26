@@ -10,7 +10,7 @@
 - Nissarnas texter i koden, för rummet och spelboken – [#898](https://github.com/zaida-wiss/tomteland/issues/898)
 - Grilla: nissarnas platsanknytning, roll och vilka som presenterar sig när – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
 - Julcharader och Rita-gissa: 50 poäng för en rätt gissning (vem som får dem är öppet) – [#905](https://github.com/zaida-wiss/tomteland/issues/905)
-- Julcharader med 20 bildkort att gissa på (förslag) – [#906](https://github.com/zaida-wiss/tomteland/issues/906)
+- Julcharader: gissa på 20 bildkort i mobilen, barn 10 – [#906](https://github.com/zaida-wiss/tomteland/issues/906)
 - Julcharaden verkar vara många spel: spela den på bara en plats – [#902](https://github.com/zaida-wiss/tomteland/issues/902)
 - Spelboken: fäll ut en nisse och läs mer, infälld syns bara ansiktet – [#893](https://github.com/zaida-wiss/tomteland/issues/893)
 - Olika ledtrådar i samtalen som utesluter nissar eller väcker misstanke – [#904](https://github.com/zaida-wiss/tomteland/issues/904)
