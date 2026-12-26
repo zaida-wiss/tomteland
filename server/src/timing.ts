@@ -20,6 +20,8 @@ export type Timing = {
   replay?: { previous: Result[], pot: number }
   /** Medan omspelet väntar på Redo (#633): de delade ettorna som har tryckt. Klockan startar först när alla berörda har tryckt. */
   redo?: string[]
+  /** Utslaget i finalen (#852): kortare, utan pott, bara för dem som ligger lika. */
+  utslag?: true
 }
 
 const COUNTDOWN = 10000
@@ -29,6 +31,14 @@ const SHOW = 5000
 const POT = 50
 // Mellansteget (tider, vinnare, platser) visas i två steg innan omspelets nedräkning börjar (beslut 2026-12-25, #633).
 const INTERMISSION = 2 * SHOW
+// Utslaget är ett kraftigt förkortat spel, högst 60 sekunder (#852).
+const rules = (timing: Timing) => timing.utslag ? { target: TARGET / 4, limit: 60000 } : { target: TARGET, limit: LIMIT }
+
+/** Nytt utslag i finalen. Det väntar på Redo från alla som ska spela. */
+export function startUtslag(game: Game, participants: string[], now: number): Game {
+  const timing: Timing = { participants, start: now, running: false, stops: [], finished: false, ends: now - INTERMISSION, redo: [], replay: { pot: 0, previous: [] }, utslag: true }
+  return { ...game, timing }
+}
 
 export const timingActive = (game: Game) => !!game.timing && !game.timing.finished
 
@@ -41,7 +51,7 @@ export function startTiming(game: Game, context: RoundContext): Game | undefined
 
 /** När servern själv ska agera: då klockan startar och vid tidsgränsen. */
 export function timingCloses(timing: Timing): number {
-  return timing.finished || timing.redo ? Infinity : timing.running ? timing.start + LIMIT : timing.start
+  return timing.finished || timing.redo ? Infinity : timing.running ? timing.start + rules(timing).limit : timing.start
 }
 
 // Omspelet startar när alla berörda har tryckt Redo, med en nedräkning från då.
@@ -64,20 +74,20 @@ export function stopTiming(game: Game, player: string, context: RoundContext): G
   const { timing } = game
   if (!timing || timing.finished || timing.redo || context.now < timing.start || !timing.participants.includes(player)
     || timing.stops.some(stop => stop.player === player)) return
-  if (context.now >= timing.start + LIMIT) return expire(game, timing)
+  if (context.now >= timing.start + rules(timing).limit) return expire(game, timing)
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, { player, at: context.now }] } }
 }
 
 export function timeoutTiming(game: Game, context: RoundContext): Game | undefined {
   const timing = game.timing!
   if (timingCloses(timing) > context.now) return
-  return context.now >= timing.start + LIMIT ? expire(game, timing) : { ...game, timing: { ...timing, running: true } }
+  return context.now >= timing.start + rules(timing).limit ? expire(game, timing) : { ...game, timing: { ...timing, running: true } }
 }
 
-// Sex minuter har gått: de som är kvar stoppas och hamnar sist.
+// Gränsen är passerad: de som är kvar stoppas och hamnar sist.
 function expire(game: Game, timing: Timing): Game {
   const missing = timing.participants.filter(p => !timing.stops.some(stop => stop.player === p))
-  const late = missing.map(player => ({ player, at: timing.start + LIMIT, late: true as const }))
+  const late = missing.map(player => ({ player, at: timing.start + rules(timing).limit, late: true as const }))
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, ...late] } }
 }
 
@@ -99,7 +109,7 @@ function prizes(pot: number, count: number): number[] {
   return values
 }
 
-const distance = (timing: Timing, stop: { at: number }) => Math.abs(stop.at - timing.start - TARGET)
+const distance = (timing: Timing, stop: { at: number }) => Math.abs(stop.at - timing.start - rules(timing).target)
 
 // Närmast två minuter först. Lika avstånd delar plats och andelarna lika. Den som stoppades sent får 0 och hamnar sist.
 function results(timing: Timing, pot: number): Result[] {
@@ -132,7 +142,7 @@ export function finishTiming(timing: Timing, now: number): Timing {
     // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
     const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
     const previous = [...timing.replay?.previous ?? [], ...outcome.filter(row => !tied.includes(row.player))]
-    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [] }
+    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [], ...timing.utslag && { utslag: true } }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
@@ -189,6 +199,7 @@ export function timingView(game: Game, timing: Timing, player: string | undefine
     // Under omspelet, när klockan går, visas inte första omgångens utfall. Det är bara mellansteget före nedräkningen.
     ...timing.results && (timing.finished || !timing.running) && { reveal: reveal(game, timing, now) },
     ...timing.replay && !timing.finished && { replay: true as const },
+    ...timing.utslag && { utslag: true as const },
     ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
   }
 }

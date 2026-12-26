@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -116,7 +117,18 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   }
   await expectMobileFit(phone)
 
-  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged })
+  // Utslaget spelas som Gissa tiden (#852).
+  const timing = { stage: 'ready', stopped: [], replay: true, utslag: true, redo: { missing: [1, 2], open: true }, me: { stopped: false, redo: true } }
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], final: { ...judged, tiebreak: [1, 2] }, timing })
+  await expect(tv.getByText('Utslag: de som ligger lika spelar.')).toBeVisible()
+  await expect(phone.getByRole('button', { name: 'Redo', exact: true })).toBeVisible()
+  for (const screen of [tv, phone]) {
+    expect(await violations(screen)).toEqual([])
+    await expectNothingCut(screen, 'utslag i finalen')
+  }
+  await expectMobileFit(phone)
+
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: judged, timing: undefined })
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
     await expect(screen.getByText(/utslag/)).toHaveCount(0)

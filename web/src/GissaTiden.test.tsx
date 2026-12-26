@@ -150,3 +150,20 @@ it('exakt 2 minuter sägs så, och ingen visas stort innan vinnaren avslöjas', 
   expect(stor(tv({ stage: 'done', stopped: [1], reveal: { step: 1, results } }))).toContain('Exakt 2 minuter')
   expect(tv({ stage: 'done', stopped: [1], reveal: { step: 0, next: 5000, results } })).not.toContain('gissatiden-storvinnare')
 })
+
+// Utslaget i finalen (#852) spelas kortare, och delar inga tomtepengar.
+it('i finalens utslag säger TV:n 30 sekunder och att det är ett utslag', () => {
+  const html = tv({ stage: 'countdown', countdown: 10000, stopped: [], replay: true, utslag: true })
+  expect(html).toContain('Utslag: de som ligger lika spelar.')
+  expect(html).toContain('30 sekunder har gått')
+  expect(html).not.toContain('två minuter')
+  expect(html).not.toContain('Omspel')
+  expect(tv({ stage: 'ready', stopped: [], replay: true, utslag: true })).toContain('Utslag: de som ligger lika spelar.')
+})
+
+it('utslagets mellansteg mäter avståndet från 30 sekunder och visar inga tomtepengar', () => {
+  const html = tv({ stage: 'ready', stopped: [], replay: true, utslag: true, reveal: { step: 2, results: [
+    { seat: 1, time: 29000, place: 1, amount: 0, winner: true, shared: true }] } })
+  expect(html).toContain('1 sekund från 30 sekunder')
+  expect(html).not.toContain('tomtepeng')
+})
