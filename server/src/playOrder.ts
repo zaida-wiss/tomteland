@@ -66,9 +66,16 @@ const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charade
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
+  return ABOUT[playedAt(game, present)]
+}
+
+export const playsCharades = (game: Game, present: number) => playedAt(game, present) === 'julcharader'
+
+// Det som faktiskt kommer att spelas. En placeholder spelas som julcharader.
+function playedAt(game: Game, present: number): Minigame {
   const id = minigameAt(game)
   const plays = id && built(game)[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
-  return ABOUT[plays ? id : 'julcharader']
+  return plays ? id : 'julcharader'
 }
 
 /** Startar platsens minispel. En placeholder spelas tills vidare som julcharader, precis som före #476. */
