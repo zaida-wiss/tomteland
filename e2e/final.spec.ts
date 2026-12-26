@@ -124,6 +124,13 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
     expect(await violations(screen)).toEqual([])
   }
   await expectMobileFit(phone)
+
+  // En helt rätt tidig gissning avslutar utan slutgissning, så vyn saknar `final` (#714).
+  all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: undefined })
+  for (const screen of [tv, phone]) {
+    await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
+    await expect(screen.getByTestId('ready')).toHaveCount(0)
+  }
   await context.close()
 })
 
