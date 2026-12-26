@@ -45,8 +45,10 @@ async function room() {
 
 async function join(id: string, token?: string) {
   const phone = connect(token)
+  const roster = new Promise<void>(resolve => phone.socket.once('roster', () => resolve()))
   phone.socket.emit('join', id)
-  await vi.waitFor(() => expect(phone.seen.roster).toHaveLength(1))
+  await roster
+  expect(phone.seen.roster).toHaveLength(1)
   return phone
 }
 
@@ -119,8 +121,10 @@ it('nekar direkt när 30 har skannat, även om någon inte har valt', async () =
   const { id } = await room()
   await Promise.all(Array.from({ length: 30 }, () => join(id)))
   const late = connect()
+  const rejected = new Promise<void>(resolve => late.socket.once('rejected', () => resolve()))
   late.socket.emit('join', id)
-  await vi.waitFor(() => expect(late.seen.rejected).toBe(true))
+  await rejected
+  expect(late.seen.rejected).toBe(true)
 })
 
 it('valet tas bort först när spelet är slut', () => {
