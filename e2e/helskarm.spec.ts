@@ -51,3 +51,21 @@ test('Minispelets yta fyller skärmen mellan navbarna på TV:n 1920x1080', async
   // TV:n: spelarlistan tar 224 px överst, berättarrutan 18 % av höjden nederst (#582), och sektionen har egen padding (högst 56 px per sida).
   expect(await ramHeight(tv)).toBeGreaterThanOrEqual(1080 - 224 - Math.round(1080 * 0.18) - 2 * 56)
 })
+
+// Väntevyn: en liten text på bakgrunden, ingen ruta och ingen knapp med tydlig kant.
+test('Den som har skickat sitt foto ser en liten väntetext på bakgrunden', async ({ browser, page: tv }) => {
+  test.setTimeout(120000)
+  const viewport = { width: 390, height: 844 }
+  const first = await startReaction(browser, tv, viewport)
+  await first.getByRole('button', { name: 'Starta kameran' }).click()
+  await first.getByRole('button', { name: 'Ta bilden' }).click()
+  await first.getByRole('button', { name: 'Skicka', exact: true }).click()
+  const vy = first.locator('.vantevy')
+  await expect(vy).toContainText('Din bild är skickad')
+  await expect(vy).toContainText('Väntar på de andra')
+  const box = (await vy.boundingBox())!
+  expect(box.height).toBeLessThanOrEqual(viewport.height * 0.15)
+  expect(parseFloat(await vy.evaluate(el => getComputedStyle(el).fontSize))).toBeLessThanOrEqual(17)
+  expect(await first.locator('.minispel-ram').evaluate(el => getComputedStyle(el, '::before').display)).toBe('none')
+  await expect(first.locator('.minispel-ram .nasta')).toHaveCount(0)
+})

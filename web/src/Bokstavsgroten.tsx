@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } fr
 import type { GameView } from '@tomteland/shared'
 import { Icon, SymbolButton } from './Icon'
 import './bokstavsgroten.css'
+import { Vantevy } from './Vantevy'
 
 type Letters = NonNullable<GameView['letters']>
 
@@ -138,7 +139,8 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
   const { tiles, groups } = letters.me
-  if (letters.finished || !tiles.length) {
+  if (!letters.finished && !tiles.length) return <div className="bokstavsgroten"><Vantevy skickat={`Du har löst ${solved.length} ord`} /></div>
+  if (letters.finished) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
   }
   return (
