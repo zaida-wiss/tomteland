@@ -30,7 +30,7 @@ it.each([2, 3])('startar samma julcharad för %i spelare men bara en ser uppdrag
   expect(play(game, { type: 'done', player: 'a' })).toBeUndefined()
 })
 
-it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en gång', () => {
+it('bara den som visar får välja en annan aktiv vinnare och poängen ges en gång', () => {
   const online = ['a', 'b', 'c']
   const context = { now: 2100, online }
   const game = firstRound(online)
@@ -40,14 +40,13 @@ it('bara den som visar får välja en annan aktiv vinnare och belöningen ges en
   for (const winner of [1, 0, 4, 2.5]) expect(play(game, { ...award, winner }, context)).toBeUndefined()
   const picked = play(game, award, context)!
   expect(view(picked).minigame).toMatchObject({ finished: false, pick: 2 })
-  expect(view(picked, 'b').minigame?.balance).toBe(0)
+  expect(view(picked, 'b').minigame?.scores).toEqual([0, 0, 0])
   const result = play(picked, { type: 'timeout' }, { now: 2100 + 10000, online })!
-  expect(view(result).minigame).toMatchObject({ finished: true, winner: 2, reward: 1 })
-  expect(view(result, 'b').minigame?.balance).toBe(1)
-  expect(view(result, 'a').minigame?.balance).toBe(0)
+  // Nästa charad börjar direkt. Potten delas ut först efter den sista (#577, charades-solo.test.ts).
+  expect(view(result).minigame).toMatchObject({ finished: false, turn: 2, actor: 2, scores: [1, 1, 0] })
+  expect(view(result, 'b').minigame?.balance).toBe(0)
   expect(view(result).minigame).not.toHaveProperty('balance')
   expect(play(result, award, context)).toBeUndefined()
-  expect(play(result, { type: 'done', player: 'c' }, context)?.done).toEqual(['c'])
   const left = play(result, { type: 'leave', player: 'b' }, context)!
   expect(left.coins?.b).toBeUndefined()
 })
@@ -63,7 +62,7 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   const award = { type: 'award', phase: resumed.phase, player: 'a', winner: 3 } as const
   expect(play(resumed, award, { now: 90500, online })).toBeUndefined()
   const picked = play(resumed, { ...award, winner: 2 }, context)!
-  expect(play(picked, { type: 'timeout' }, { now: 100500, online: ['a', 'b'] })?.coins).toEqual({ b: 1 })
+  expect(view(play(picked, { type: 'timeout' }, { now: 100500, online: ['a', 'b'] })!).minigame?.scores).toEqual([1, 1, 0])
 })
 
 const picked = () => {
@@ -126,7 +125,7 @@ it('omröstningen underkänner valet vid majoritet mot, och då väljer den som 
   expect(play(game, { type: 'protest', phase: p.phase, player: 'd' }, { now: 27000, online })).toBeUndefined()
   const second = play(game, { ...award, winner: 3 }, { now: 28000, online })!
   expect(view(second).minigame).toMatchObject({ finished: true, winner: 3 })
-  expect(second.coins).toEqual({ c: 1 })
+  expect(second.minigame?.winner).toBe(3)
 })
 
 it('omröstningen låter valet stå vid oavgjort eller majoritet för, även när alla inte hunnit rösta', () => {
@@ -136,7 +135,7 @@ it('omröstningen låter valet stå vid oavgjort eller majoritet för, även nä
   const tie = play(play(p, { ...protest, player: 'c' }, { now: 25000, online })!, vote('b', true), { now: 26000, online })!
   const tied = play(tie, { type: 'timeout' }, { now: 35000, online })!
   expect(view(tied).minigame).toMatchObject({ finished: true, winner: 2 })
-  expect(tied.coins).toEqual({ b: 1 })
+  expect(tied.minigame?.winner).toBe(2)
   const more = play(tie, vote('d', true), { now: 27000, online })!
   expect(view(more).minigame).toMatchObject({ finished: true, winner: 2 })
   const alone = play(p, protest, { now: 25000, online })!
@@ -176,9 +175,8 @@ it('stänger charaden utan pris vid tidsgränsen, även om resultat och timer ko
   expect(play(game, award, context)).toBeUndefined()
   expect(play(game, { type: 'timeout' }, { ...context, now: 45999 })).toBeUndefined()
   const expired = play(game, { type: 'timeout' }, context)!
-  expect(view(expired, 'b').minigame).toMatchObject({ finished: true, remaining: 0, balance: 0 })
+  expect(view(expired, 'b').minigame).toMatchObject({ turn: 2, scores: [0, 0], balance: 0 })
   expect(play(expired, award, context)).toBeUndefined()
-  expect(play(expired, { type: 'done', player: 'a' }, context)?.done).toEqual(['a'])
 })
 
 it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
@@ -220,7 +218,8 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       const prompt = view(game, actor, 1000).minigame?.prompt
       expect(prompt).toBeTruthy()
       prompts.add(prompt!)
-      game = play(game, { type: 'timeout' }, { ...context, now: 149000 })!
+      // Minispelet har flera charader (#577). Det hoppas över efter den första.
+      game = play(game, { type: 'host', action: 'skip' }, context)!
       // Förbi de tre minuterna efter minispelet.
       game = play(game, { type: 'host', action: 'skip' }, context)!
     }
@@ -234,7 +233,8 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
   let game = firstRound(online)
   for (const turn of [2,3]) {
     const context = { online: online.filter(p => !game.left.includes(p)), now: turn * 149000 }
-    game = play(game, { type: 'timeout' }, context)!
+    // Minispelet hoppas över. Nästa börjar hos den efter den som visade senast.
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
     // Förbi de tre minuterna efter minispelet, och efter Nästa de tre före.
     game = play(game, { type: 'host', action: 'skip' }, context)!
@@ -296,5 +296,5 @@ it('fryser protesttiden vid paus och fortsätter med resten efter omstart', () =
   const resumed = play(vote, { type: 'resume', player: 'b' }, context)!
   expect(view(resumed, 'c', 93000).minigame).toMatchObject({ pick: 2, pickRemaining: 3000, protest: true })
   expect(play(resumed, { type: 'timeout' }, { now: 95999, online })).toBeUndefined()
-  expect(play(resumed, { type: 'timeout' }, { now: 96000, online })?.coins).toEqual({ b: 1 })
+  expect(view(play(resumed, { type: 'timeout' }, { now: 96000, online })!).minigame?.scores).toEqual([1, 1, 0])
 })

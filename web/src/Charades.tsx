@@ -108,15 +108,15 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
       <h3>Julcharader</h3>
       {round.teams && !round.finished && (
         <>
-          <p className="omgang">{round.playoff && 'Utslag · '}Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Bara det egna laget gissar.`}</p>
+          <p className="omgang">{round.playoff && 'Utslag · '}Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar.${round.solo ? ' De andra gissar.' : ' Bara det egna laget gissar.'}`}</p>
           <OwnTeam round={round} nisse={nisse} />
         </>
       )}
-      {round.finished && round.teams ? <TeamResult round={round} tv={tv} />
+      {round.finished && round.teams ? <TeamResult round={round} nisse={nisse} tv={tv} />
       : round.finished ? (
         <strong aria-live="polite">{round.winner
-          ? `${nisse(round.winner)} vinner ${round.reward} tomtepeng!`
-          : 'Charaden är slut. Ingen fick pris den här gången.'}</strong>
+          ? `${nisse(round.winner)} gissade rätt först!`
+          : 'Charaden är slut. Ingen gissade rätt.'}</strong>
       ) : (
         <>
           {round.pick && !round.voting && (
@@ -149,7 +149,7 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
           ) : (
             <>
               {round.seat && <p>Du är {nisse(round.seat)}.</p>}
-              {!(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams ? 'Försök gissa vad som händer.'
+              {!(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams || round.solo ? 'Försök gissa vad som händer.'
                 : round.spectator ? 'Ett annat lag gissar.' : 'Ditt lag gissar. Försök gissa vad som händer.'}</p>}
               {round.protest && canAppeal && <SymbolButton glyph="✋" label="Överklaga" className="protest" onClick={protest} />}
               {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
@@ -163,7 +163,7 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
               {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 // TV:n visar lagen med poäng i stället, så att alla namn får plats.
-                : !(tv && round.teams) && <p>{round.teams ? 'Rätt gissning ger laget ett poäng.' : `Första rätta svaret ger ${round.reward} tomtepeng.`}</p>}
+                : !(tv && round.teams) && round.teams && <p>{round.solo ? 'Gissar du rätt först får både du och den som visar ett poäng.' : 'Rätt gissning ger laget ett poäng.'}</p>}
               {tv && round.teams && <TeamList round={round} nisse={nisse} />}
             </>
           )}

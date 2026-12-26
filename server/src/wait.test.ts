@@ -43,7 +43,9 @@ it('minispelet kan inte starta förrän 180 sekunder har gått, sedan gäller re
 it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minispelet', () => {
   const playing = prepare(skip(arrive(), 2000), 3000)
   expect(view(playing).wait).toBeUndefined()
-  let game = play(playing, { type: 'award', phase: 'round-2', player: 'a', winner: 2 }, at(20000))!
+  // Hoppar till sista av de sex charaderna (#577), så att minispelet är slut efter den.
+  const last = { ...playing, teams: { ...playing.teams!, index: 5 } }
+  let game = play(last, { type: 'award', phase: 'round-2', player: 'a', winner: 2 }, at(20000))!
   game = timeout(game, 30000)!
   expect(view(game, undefined, 30000).wait).toEqual({ after: true, remaining: 180000 })
   expect(view(game).minigame).toMatchObject({ finished: true, winner: 2 })
@@ -63,7 +65,10 @@ it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minisp
 it('fönstret efter börjar även när minispelet hoppas över eller bryts för att spelare lämnar', () => {
   const playing = prepare(skip(arrive(), 2000), 3000)
   expect(view(skip(playing, 4000), undefined, 4000).wait).toEqual({ after: true, remaining: 180000 })
-  const left = play(playing, { type: 'leave', player: 'a' }, at(5000))!
+  // Med tre spelare fortsätter de andra när en lämnar (#577). Under två kvar bryts minispelet.
+  const one = play(playing, { type: 'leave', player: 'a' }, at(5000))!
+  expect(view(one, undefined, 5000).wait).toBeUndefined()
+  const left = play(one, { type: 'leave', player: 'b' }, at(5000))!
   expect(view(left, undefined, 5000).wait).toEqual({ after: true, remaining: 180000 })
 })
 

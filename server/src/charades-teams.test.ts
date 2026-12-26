@@ -222,8 +222,10 @@ describe('mellan omgångar och rundor', () => {
     game = play(game, { type: 'leave', player: 'd' }, ctx(now, players))!
     ;({ game, now } = nextCharade(game, now, players, ['a', 'b', 'c']))
     const tv = view(game, undefined, now).minigame!
-    expect(tv).toMatchObject({ finished: false, reward: 1 })
-    for (const key of ['teams', 'winners', 'payouts', 'turn']) expect(tv).not.toHaveProperty(key)
+    // Tre kvar spelar var för sig (#577): de gamla lagen och poängen är borta.
+    expect(tv).toMatchObject({ finished: false, solo: true, turn: 1, turns: 6, scores: [0, 0, 0] })
+    expect([...tv.teams!].flat().sort()).toEqual([1, 2, 3])
+    for (const key of ['winners', 'payouts']) expect(tv).not.toHaveProperty(key)
   })
 
   it('upprepar ingen fras från förra rundans lagspel', () => {
