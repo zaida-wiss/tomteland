@@ -1,7 +1,7 @@
 [Gemensamma regler](README.md)
 
 # Julcharader (#14)
-En nisse visar sin privata julfras utan ord, och det egna laget gissar på [bildkort i mobilen](#gissa-på-bildkort-beslut-2026-12-26). Vid 2 och 3 spelare gissar alla övriga. Det rätta svaret visas direkt efter gissningen, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). Hela minispelet har en gemensam pott på 50 tomtepengar per spelare som delas ut när det är slut (beslut 2026-12-20). Potten delas ut så både i lagspelet (fyra spelare eller fler, #554) och vid 2 och 3 spelare (#577). Hoppar TV:n över minispelet slutar alla omgångar utan utdelning. Ett lag som tappat nätet när dess omgång börjar pausar spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
+En nisse visar sin privata julfras utan ord, och det egna laget gissar på [bildkort i mobilen](#gissa-på-bildkort-beslut-2026-12-26). Vid 2 och 3 spelare gissar alla övriga. Det rätta svaret visas direkt efter gissningen, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). Poängen delas ut direkt vid [rätt gissning](#poäng-beslut-2026-12-26). Ett lag som tappat nätet när dess omgång börjar pausar spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
 
 Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automatiskt. Efter återstart får den som fortfarande saknades följa charaden som åskådare. Om den som visar eller sista gissaren saknas vid återstart eller lämnar permanent avslutas charaden utan pris. Under två deltagare går gruppen vidare utan charad.
 
@@ -15,17 +15,20 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Fel tryck låser den spelaren i 3 sekunder (enligt rekommendation, delegerat av ägaren).
 - Första rätta trycket vinner.
 
-Öppet: vem som får poängen för en rätt gissning ([#905](https://github.com/zaida-wiss/tomteland/issues/905)). Tills vidare gäller potten.
+## Poäng (beslut 2026-12-26)
+Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter placering vid 2 och 3 spelare. Inte byggt än ([#905](https://github.com/zaida-wiss/tomteland/issues/905)).
+
+- Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar var, direkt.
+- Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var.
+- Tolkning: redan utdelade poäng ligger kvar om TV:n hoppar över resten. Utslaget avgör bara vem som vinner minispelet, och rätta gissningar där ger också 50.
 
 ## Lag och omgångar
-- Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #554.
-- Två lag från 6 spelare och tre lag från 9 (beslut 2026-12-24, #771, ersätter #240 för charader). Aldrig fler än tre lag. Vid 2 och 3 spelare spelar man var för sig, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Då visar alla två charader var, även den som inte gärna står i centrum. Både den som visar och den som gissar rätt först får ett poäng, och flest poäng vinner. Två spelare får alltid lika och delar potten, utan utslagsspel (beslut 2026-12-23, #240).
+- Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar får inga fler poäng.
+- Två lag från 6 spelare och tre lag från 9 (beslut 2026-12-24, #771, ersätter #240 för charader). Aldrig fler än tre lag. Vid 2 och 3 spelare spelar man var för sig, enligt [Spelarantal](../SPELARANTAL_SPEC.md). Då visar alla två charader var, även den som inte gärna står i centrum. Både den som visar och den som gissar rätt först får ett poäng, och flest poäng vinner. Två spelare får alltid lika, utan utslagsspel (beslut 2026-12-23, #240).
 - Vid 2 och 3 spelare (#577, beslut enligt rekommendation, delegerat av ägaren 2026-12-26):
   - Man visar i tur och ordning, två varv. Alla andra gissar.
   - TV:n visar varje nisses poäng på samma sätt som lagen i lagspelet, med symbol, namn och vem som visar. Mobilen visar den egna poängen.
   - Efter sista charaden visar TV:n vinnaren och varje nisses poäng och tomtepengar, och mobilen det egna beloppet.
-  - Potten delas efter placering enligt [Spelarantal](../SPELARANTAL_SPEC.md). Delad placering delar lika, utan utslagsspel.
-  - Den som lämnar får ingen andel.
 - Lagen slumpas så lika stora som möjligt, och så att varje lag får minst en som är okej med att visa. De som inte gärna står i centrum sprids så jämnt som möjligt mellan lagen. Ägaren: lagindelningen är väldigt viktig (beslut 2026-12-23, #240).
 - Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
 - Från 6 spelare spelas det i två lag, och från 9 spelare i tre lag. Varje lag får två charader totalt, och bara en person per omgång visar. Det gäller även när det är upp till 30 spelare. Vid 2–4 spelare gäller det ovan (beslut 2026-12-24, #771).
