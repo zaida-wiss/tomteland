@@ -34,7 +34,7 @@ it('Spelbok är en konturritad symbol utan synlig text', () => {
   vi.unstubAllGlobals()
 })
 
-it('röd kant kommer med en prick och namnet säger varför, så att färgen aldrig är ensam signal', () => {
+it('grön kant kommer med en prick och namnet säger varför, så att färgen aldrig är ensam signal', () => {
   const html = renderToStaticMarkup(<GissningarKnapp open titta="Gissningen har öppnat" />)
   expect(html).toContain('gissningar-titta')
   expect(html).toContain('class="titta-prick"')

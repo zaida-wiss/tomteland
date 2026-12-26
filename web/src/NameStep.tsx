@@ -7,7 +7,7 @@ export function missingIn(name: string, level?: Level) {
   return { name: !name.trim(), level: !level }
 }
 
-// Klar är grå tills allt är ifyllt, men går att trycka på (aria-disabled). Saknas något stannar man kvar, och först då lyser det med röd kant och kort text (#544).
+// Klar är grå tills allt är ifyllt, men går att trycka på (aria-disabled). Saknas något stannar man kvar, och först då lyser det med grön kant och kort text (#544).
 export function NameStep({ name = '', done }: { name?: string, done: (name: string, level: Level) => void }) {
   const [text, setText] = useState(name)
   const [level, setLevel] = useState<Level>()
