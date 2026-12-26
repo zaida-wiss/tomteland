@@ -41,6 +41,7 @@ import type { ClientEvents, ElfProfile, GameView, Phase, ServerEvents } from '@t
 import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
+import './minispel-ram.css'
 import { Profiles, PlayerBar } from './Profiles'
 import { devBridge } from './devBridge'
 
@@ -160,7 +161,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
   const bidding = !!game.auction && !game.auction.resolved
   return (
-    <div className="game">
+    // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
+    <div className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{PHASES[game.phase]}</h2>
       {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}

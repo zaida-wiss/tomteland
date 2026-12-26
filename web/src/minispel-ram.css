@@ -1,0 +1,11 @@
+/* #834: en gemensam ram för alla minispel. Höjdkedjan main > section > .panel > .game är bestämd,
+   så att ytan mellan navbarna faktiskt fylls och inte kollapsar till innehållets höjd. */
+#root:has(> main[data-playing=true]) { place-items: stretch center; grid-template-rows: minmax(0, 1fr) }
+main[data-playing=true] { display: flex; flex-direction: column; min-height: 0; align-self: stretch; height: 100%; margin: 0 }
+main[data-playing=true] > section { flex: 1 1 auto; display: flex; flex-direction: column; align-items: stretch; min-height: 0 }
+main[data-playing=true] > section > .panel { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0 }
+main[data-playing=true] .minispel-ram { flex: 1 1 auto; min-height: 0 }
+/* Den dolda rubriken (för skärmläsare) ligger kvar i flödet, inte under spelet. Flexlayouten ändrar annars dess läge. */
+main[data-playing=true] > header { top: 50%; left: 50% }
+/* TV:n: berättarens text ligger i en glasruta längst ner (#582). Ramen slutar ovanför den, så att ingen text täcks. */
+main.tv[data-playing=true] { padding-bottom: 18vh }
