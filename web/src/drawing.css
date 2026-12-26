@@ -154,3 +154,6 @@
 .drawing-teams span {
   display: block;
 }
+
+/* Kanten på nästa-knappen (3 px) får inte knuffa ner Rätt på en egen rad på 320 px, för då täcks pennan. */
+main .drawing-head .drawing-main { padding-inline: .3rem }
