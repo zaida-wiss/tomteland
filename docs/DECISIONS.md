@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Tonen i ledtrådarna är godkänd (ägaren, #904)
+Ägaren: ”Ja, tonen är rätt”, om utkastets ton, till exempel ”Psst … jag har hört något. Den skyldige jobbar nära något varmt.” Bara tonen är godkänd, inte listorna eller texterna. [Utkastet](https://github.com/zaida-wiss/tomteland/issues/904#issuecomment-8099459111).
+
 ## 2026-12-26 – Trettio provtips så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren, ärende #213)
 De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
 
