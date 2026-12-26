@@ -10,9 +10,13 @@ import { newGame, play, type Command, type Game } from './engine.js'
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
+/** Steg inom en plats (#734): väntan efter minispelet, eller detektivläget vid ankomsten, före platsen. */
+export const DEV_STEPS = ['wait', 'detective'] as const
+export type DevStep = typeof DEV_STEPS[number]
 
 // Spelar sig fram med spelets egna kommandon, så att läget alltid är ett som spelet kan hamna i.
-export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = []): Game | undefined {
+export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = [], step?: DevStep): Game | undefined {
+  if (step && !place.startsWith('round-')) return
   if (place === 'lobby') return newGame()
   const context = { now, online: players, child }
   let game = newGame()
@@ -44,8 +48,20 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     run({ type: 'drawstart', player: players[0] })
     return game
   }
+  // Runda 2 nås först här. Senare rundor spelas fram en i taget.
+  while (place.startsWith('round-') && game.phase !== place && game.phase !== 'final') {
+    if (game.wait) skip()
+    nextRound()
+  }
+  // Utan steg stannar rundorna 3–10 vid ankomsten och runda 2 efter detektivläget, som förut.
+  if (step === 'detective' || (!step && place.startsWith('round-') && place !== 'round-2')) return game
   // Förbi de tre minuterna före minispelet.
   skip()
+  if (step === 'wait') {
+    prepare()
+    skip()
+    return game
+  }
   if (place === 'charades-start' || place === 'round-2') return game
   if (place === 'timing') return startTiming(game, context)
   if (place === 'sorting') return startSorting(game, context)
@@ -73,7 +89,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     skip()
     return game
   }
-  // Övriga platser: rundor 3–10 och finalen, en runda i taget.
-  while (game.phase !== place && game.phase !== 'final') nextRound()
+  // Finalen: en runda i taget.
+  while (game.phase !== 'final') nextRound()
   return game
 }

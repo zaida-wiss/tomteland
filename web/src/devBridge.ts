@@ -10,6 +10,8 @@ export function devBridge(room: string, socket: Socket<ServerEvents, ClientEvent
   window.onmessage = event => {
     if (event.source !== window.parent || event.origin !== location.origin) return
     const place = event.data?.tomtelandJump
-    if (place) socket.emit('devJump', place)
+    const step = event.data?.tomtelandStep
+    // Ett utelämnat steg skickas inte alls: socket.io gör om undefined till null.
+    if (place) socket.emit('devJump', place, ...step ? [step] as const : [])
   }
 }
