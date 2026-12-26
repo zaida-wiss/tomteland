@@ -3,7 +3,7 @@ import { PLAYOFF_TIME, startTurn, type Turn } from './drawing.js'
 
 // Rita-gissa i lag (#505) som ren logik: lagen, turordningen och potten. Turen själv finns i drawing.ts.
 
-/** Lagspel från så här många (beslut 2026-12-23). Under det spelas en enstaka tur (#506). */
+/** Lagspel från så här många (beslut 2026-12-23). Med två eller tre spelare spelas julcharader (#725). */
 export const TEAM_PLAYERS = 4
 /** Väntan efter en tur, innan nästa lag står på tur eller resultatet visas. */
 export const BETWEEN_TIME = 10000
@@ -98,6 +98,48 @@ export function advanceMatch(match: Match, turn: Turn, used: string[], left: str
   const share = members.length ? Math.floor(match.pot / members.length) : 0
   const payout: Record<string, number> = Object.fromEntries(members.map(member => [member, share]))
   return { match: { ...counted, result: { winners, share } }, turn, used, payout }
+}
+
+// Protest (#508): de anslutna i de andra lagen, alltså inte i laget som ritade.
+const protesters = (match: Match, left: string[], online: string[]) =>
+  match.teams.filter((_, team) => team !== teamAt(match)).flat().filter(p => !left.includes(p) && online.includes(p))
+
+// Det går att protestera mot orden en gång, medan väntan efter turen går.
+const protestOpen = (match: Match, turn: Turn) =>
+  !match.result && turn.stage === 'finished' && !turn.votes && !turn.protested && turn.solved.length > 0
+
+/** Någon i de andra lagen trycker på Protestera: väntan stannar tills alla i de andra lagen har röstat. */
+export function protestTurn(match: Match, turn: Turn, player: string, left: string[], online: string[], now: number): Turn | undefined {
+  if (!protestOpen(match, turn) || turn.deadline === undefined || turn.deadline <= now || !protesters(match, left, online).includes(player)) return
+  return { ...turn, deadline: undefined, frozen: undefined, votes: {} }
+}
+
+/** En röst: platserna i turens lista för de ord som inte ska räknas. Ingen är också en röst. */
+export function voteTurn(match: Match, turn: Turn, player: string, words: number[], left: string[], online: string[]): Turn | undefined {
+  if (!turn.votes || player in turn.votes || !protesters(match, left, online).includes(player)) return
+  if (!words.every(word => Number.isInteger(word) && word >= 0 && word < turn.solved.length)) return
+  return { ...turn, votes: { ...turn.votes, [player]: [...new Set(words)] } }
+}
+
+/** När alla anslutna har röstat stryks de ord som mer än hälften är emot. Frånkopplade stoppar inte de andra. */
+export function tallyProtest(match: Match, turn: Turn, left: string[], online: string[]): Turn {
+  const votes = turn.votes
+  const voters = protesters(match, left, online)
+  if (!votes || !voters.every(p => p in votes)) return turn
+  const solved = turn.solved.filter((_, word) => voters.filter(p => votes[p]!.includes(word)).length * 2 <= voters.length)
+  return { ...turn, solved, votes: undefined, protested: true }
+}
+
+/** Protesten som mottagaren ser den. Orden får bara den som har en röst kvar. */
+export function protestView(match: Match, turn: Turn, left: string[], online: string[], player?: string) {
+  const voters = protesters(match, left, online)
+  const mine = player !== undefined && voters.includes(player)
+  if (turn.votes) return {
+    active: true as const, votesLeft: voters.filter(p => !(p in turn.votes!)).length,
+    ...mine && !(player! in turn.votes) && { words: turn.solved }
+  }
+  if (!protestOpen(match, turn)) return
+  return { ...mine && { can: true as const } }
 }
 
 /** Vad en spelare får veta om lagen. Spelare anges med plats från 1. */

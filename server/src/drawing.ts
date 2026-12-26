@@ -42,6 +42,18 @@ export type Turn = {
   spent: number
   /** Kortare klocka än vanligt, i ett utslag. */
   time?: number
+  /** Ritaren är frånkopplad, och klockan står still tills hen är tillbaka (#733). */
+  away?: true
+  /** En protest pågår (#508): vilka ord var och en har kryssat för. Vem som protesterade sparas inte. */
+  votes?: Record<string, number[]>
+  /** Turens protest är redan avgjord. */
+  protested?: true
+}
+
+/** Ljudklippet för ett ord (#509): samma numrering som scripts/rita-gissa-ord.mjs, 200 vardagsord och sedan julorden. */
+export function wordClip(word: string) {
+  const index = DRAWING_WORDS.indexOf(word)
+  return index < 200 ? `rita-vardag-${index + 1}` : `rita-jul-${index - 199}`
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
@@ -90,6 +102,21 @@ export function skipTurn(turn: Turn, player: string, nr: number, used: string[],
   return nextWord({ ...turn, skipped: true }, used, now, draw)
 }
 
+// Ångra och Börja om (#507): de borttagna punkterna räknas inte mot turens gräns (beslut 2026-12-24).
+const onDrawing = (turn: Turn, player: string, nr: number, now: number) =>
+  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.strokes.length > 0 &&
+  turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now
+
+/** Tar bort det senaste strecket. */
+export function undoTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
+  return onDrawing(turn, player, nr, now) ? { ...turn, strokes: turn.strokes.slice(0, -1) } : undefined
+}
+
+/** Tömmer teckningen, för samma ord. */
+export function clearTurn(turn: Turn, player: string, nr: number, now: number): Turn | undefined {
+  return onDrawing(turn, player, nr, now) ? { ...turn, strokes: [] } : undefined
+}
+
 /** Vad en spelare får se. Ordet visas bara för ritaren, efter ”Jag är redo”. */
 export function drawingView(turn: Turn, player: string | undefined, now: number) {
   // När tiden är slut får alla veta vad det var.
@@ -101,8 +128,11 @@ export function drawingView(turn: Turn, player: string | undefined, now: number)
     nr: turn.nr,
     solved: turn.solved.length,
     ...turn.answer !== undefined && { answer: turn.answer },
+    ...turn.away && { away: true as const },
     ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
-    ...word !== undefined && { word }
+    ...word !== undefined && { word },
+    // Klippets namn säger vilket ordet är, så bara ritaren får det, medan turen pågår.
+    ...word !== undefined && turn.stage !== 'finished' && { clip: wordClip(word) }
   }
 }
 
@@ -144,5 +174,5 @@ export function resumeTurn(turn: Turn, now: number): Turn {
 /** Lämnar ritaren spelet avslutas turen. Lämnar någon annan fortsätter den. */
 export function leaveTurn(turn: Turn, player: string): Turn {
   if (player !== turn.drawer || turn.stage === 'finished') return turn
-  return { ...turn, stage: 'finished', deadline: undefined, frozen: undefined }
+  return { ...turn, stage: 'finished', deadline: undefined, frozen: undefined, away: undefined }
 }

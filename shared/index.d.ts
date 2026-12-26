@@ -232,6 +232,19 @@ export interface GameView {
     solved: number
     /** Senaste rätta svaret, som TV:n visar kort. */
     answer?: string
+    /** Ritaren är frånkopplad och klockan står still (#733). */
+    away?: boolean
+    /** Ljudklippet för ordet (#509). Finns bara hos ritaren, medan turen pågår. */
+    clip?: string
+    /** Protesten efter en tur i lagspelet (#508). Aldrig vem som protesterade. */
+    protest?: {
+      /** Mottagaren får trycka på Protestera. */
+      can?: boolean
+      /** En protest pågår, och så många röster saknas. */
+      active?: boolean, votesLeft?: number
+      /** Orden att rösta om, bara till den som har sin röst kvar. */
+      words?: string[]
+    }
     /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
     match?: {
       teams: number[][]
@@ -320,6 +333,8 @@ export interface ElfProfile {
 }
 
 export interface ServerEvents {
+  /** Bara till TV:n: det pågående strecket i Rita-gissa (#732). */
+  strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
   roster: (profiles: ElfProfile[]) => void
   /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
   near: (ids: [string, string]) => void
@@ -378,6 +393,8 @@ export interface ClientEvents {
   wyrnext: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
+  /** Det pågående strecket (#732). */
+  strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   lettersMove: (from: number, to: number | null, seen: string) => void
@@ -385,6 +402,10 @@ export interface ClientEvents {
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
+  drawundo: (nr: number) => void
+  drawclear: (nr: number) => void
+  drawprotest: () => void
+  drawvote: (words: number[]) => void
   /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
   call: (villager: string) => void
   hangup: () => void
