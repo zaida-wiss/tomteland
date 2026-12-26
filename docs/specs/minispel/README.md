@@ -31,6 +31,9 @@ Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma 
 ## TV och mobil
 TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver för att utföra spelet, och bara i spelarens egen version, vuxen eller barn (beslut 2026-12-23).
 
+## Yta och modal (ägaren 2026-12-26, #834)
+Alla minispel, på både TV och mobil, ligger inte som en modal ovanpå spelet. Spelytan fyller så mycket skärm som möjligt, precis mellan navbarna uppe och nere. Gäller alla minispel, inte bara ett. Frågan om vilka delar av ytan som ska få fokus och hur texten läggs är öppen i nästa fråga.
+
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
 
