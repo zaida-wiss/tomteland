@@ -30,6 +30,8 @@ export interface MinigameView {
   team?: number
   scores?: number[]
   winners?: number[]
+  /** Utslag (#511): lagnummer (1-baserat) för lagen som är med. */
+  playoff?: number[]
   /** Omgångens nummer (1-baserat) och antalet omgångar. */
   turn?: number
   turns?: number
@@ -219,6 +221,8 @@ export interface GameView {
       team: number, drawer: number
       /** Rätta ord per lag. */
       scores: number[]
+      /** Utslag (#511): lagen som är med. */
+      playoff?: number[]
       /** Mottagarens eget lag. */
       mine?: number
       /** Vinnande lag och tomtepengar till var och en i dem. */

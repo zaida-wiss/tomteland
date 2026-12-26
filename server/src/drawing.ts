@@ -12,6 +12,8 @@ export function pickWord(used: string[], draw: (limit: number) => number = rando
 /** Läsning av ordet efter ”Jag är redo”, och sedan klockan för teckningen. */
 export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
+/** Ett utslag (#511) har sammanlagt högst så lång tid på klockan, delat lika mellan dem som är med. */
+export const PLAYOFF_TIME = 60000
 // Så snabbt efter ett ordbyte är ett tryck en studs från förra ordet: mobilen har redan ritat om knappen.
 const DOUBLE_TAP = 1000
 
@@ -38,6 +40,8 @@ export type Turn = {
   skipped?: boolean
   /** Punkter i teckningar som redan tömts. Gränsen gäller hela turen. */
   spent: number
+  /** Kortare klocka än vanligt, i ett utslag. */
+  time?: number
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
@@ -55,7 +59,7 @@ export function readyTurn(turn: Turn, player: string, now: number): Turn | undef
 /** Låter tiden gå: läsningen byter till klockan, och klockan tar slut. */
 export function tickTurn(turn: Turn, now: number): Turn {
   if (turn.deadline === undefined || turn.frozen !== undefined || turn.deadline > now) return turn
-  if (turn.stage === 'reading') return tickTurn({ ...turn, stage: 'drawing', deadline: turn.deadline + DRAWING_TIME }, now)
+  if (turn.stage === 'reading') return tickTurn({ ...turn, stage: 'drawing', deadline: turn.deadline + (turn.time ?? DRAWING_TIME) }, now)
   if (turn.stage === 'drawing') return { ...turn, stage: 'finished', deadline: undefined }
   return turn
 }

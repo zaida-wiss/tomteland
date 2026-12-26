@@ -5,15 +5,17 @@ import './gissatiden.css'
 type Timing = NonNullable<GameView['timing']>
 
 // Servern äger tiden. Här räknas bara visningen före start ned, aldrig tiden som ska gissas.
-export function useCountdown(remaining: number) {
+export function useCountdown(remaining: number, paused = false) {
   const [seconds, setSeconds] = useState(Math.ceil(remaining / 1000))
   useEffect(() => {
     const end = Date.now() + remaining
     const update = () => setSeconds(Math.max(1, Math.ceil((end - Date.now()) / 1000)))
     update()
+    // Under paus står siffran still (#737).
+    if (paused) return
     const timer = window.setInterval(update, 200)
     return () => window.clearInterval(timer)
-  }, [remaining])
+  }, [remaining, paused])
   return seconds
 }
 

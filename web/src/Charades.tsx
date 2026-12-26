@@ -106,7 +106,7 @@ export function Charades({ round, tv, names, profiles, award, protest, vote }: P
       <h3>Julcharader</h3>
       {round.teams && !round.finished && (
         <>
-          <p className="omgang">Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Bara det egna laget gissar.`}</p>
+          <p className="omgang">{round.playoff && 'Utslag · '}Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Bara det egna laget gissar.`}</p>
           <OwnTeam round={round} nisse={nisse} />
         </>
       )}

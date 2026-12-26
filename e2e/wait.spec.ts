@@ -49,7 +49,7 @@ test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboke
   }
   await expectMobileFit(phones[0])
   await book.click()
-  await expect(notes).toHaveValue('Snöspår vid bageriet')
+  await expect(notes).toHaveValue('• Snöspår vid bageriet')
   await notes.fill('Snöspår och en tappad vante')
   await expectMobileFit(phones[0])
   await book.click()
