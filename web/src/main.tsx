@@ -137,7 +137,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone }: { game:
   const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
   const [vy, setVy] = useState<'spelbok' | 'gissning'>()
   const vaxla = (ny: 'spelbok' | 'gissning') => setVy(vy === ny ? undefined : ny)
-  // Den röda kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
+  // Den gröna kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
   const room = currentRoom()
   const seddNyckel = room && 'tomteland:gissa-sedd:' + roomKey(room)
   const [oppnad, setOppnad] = useState(false)
