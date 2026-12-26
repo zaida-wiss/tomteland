@@ -29,6 +29,8 @@ const icons = {
   suspect: 'M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12Zm4.5 10.5L20 20',
   // Marginalen (#441): detektivboken.
   book: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14',
+  // Informationen om pågående steg (#445).
+  info: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0Zm9-1v6m0-10v.5',
   // Gissningsikonen (beslut 2026-12-23): låst före sjätte minispelet, öppet lås efter.
   lock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6 0v4',
   unlock: 'M6 11h12v10H6Zm3 0V7a3 3 0 0 1 6-1',
