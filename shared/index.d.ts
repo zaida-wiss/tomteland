@@ -212,6 +212,8 @@ export interface GameView {
       hint?: number
     }
   }
+  /** Misstänkt (#324), bara i spelarens egen vy under de tre minuterna. `target`: platsen man redan har pekat ut här. */
+  accuse?: { price: number, coins: number, open: boolean, target?: number }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
@@ -312,7 +314,7 @@ export interface ServerEvents {
   roster: (profiles: ElfProfile[]) => void
   /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
   near: (ids: [string, string]) => void
-  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'playerName'>[]) => void
   /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
   photos: (changes: Record<number, string | null>) => void
   lifetime: (remaining: number, room: string) => void
@@ -393,6 +395,8 @@ export interface ClientEvents {
   wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
+  /** Misstänkt (#324): peka ut en annan spelare, angiven med platsnummer. */
+  accuse: (target: number) => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
   /** `target` är platsen för den valda spelaren, när fördelen kräver det. */
   use: (advantage: string, target?: number) => void

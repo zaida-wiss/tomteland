@@ -25,6 +25,8 @@ const icons = {
   mission: 'M7 3h10v18H7Zm2 5h6M9 12h6M9 16h4',
   // Använd en köpt fördel (#632): en bock.
   use: 'M5 12.5 10 17.5 19 7',
+  // Misstänkt (#324): förstoringsglas.
+  suspect: 'M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12Zm4.5 10.5L20 20',
   // Marginalen (#441): detektivboken.
   book: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14',
   // Informationen om pågående steg (#445).
