@@ -73,7 +73,9 @@ export type Game = {
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
   advantages?: Record<string, Advantage[]>
   /** Köpta uppdrag per spelare (#496). `task` är radnummer i listan när uppdraget har startats. Bara ägaren får se dem. */
-  missions?: Record<string, { id: string, task?: number }[]>
+  missions?: Record<string, { id: string, task?: number, failed?: true }[]>
+  /** Tryck på Misstänkt (#324), för avslöjandet. `hit`: den utpekade hade ett aktiverat uppdrag som ingen hunnit avslöja. */
+  accusations?: { by: string, target: string, phase: Phase, hit: boolean }[]
   /** Radnummer i uppdragslistan som redan har kommit i det här spelet. */
   missionsUsed?: number[]
   /** Tomtepengar som tjänats på platsen, per spelare (#760). */
@@ -139,6 +141,7 @@ export type Command =
   /** `nr` är ordet som trycket gäller. */
   | { type: 'drawright' | 'drawskip', player: string, nr: number }
   | { type: 'mission', player: string, id: string }
+  | { type: 'accuse', player: string, target: number }
   /** Använder en köpt fördel (#632). Den försvinner ur spelarens fördelar. */
   | { type: 'use', player: string, advantage: string, target?: number }
   | { type: 'bid', player: string, kind: Kind, amount: number }
@@ -284,6 +287,43 @@ function startMission(game: Game, player: string, id: string, context: RoundCont
   const task = pool[(context.draw ?? randomInt)(pool.length)]
   const started = owned.map(m => m.id === id ? { ...m, task } : m)
   return { ...game, missions: { ...game.missions, [player]: started }, missionsUsed: free.length ? [...used, task] : [task] }
+}
+
+const ACCUSE_PRICE = 50
+const ACCUSE_PRIZE = 100
+const accused = (game: Game, player: string) => game.accusations?.find(a => a.by === player && a.phase === game.phase)
+const mayAccuse = (game: Game) => !!game.wait && !game.paused && !game.winner
+
+// Misstänkt (#324): kostar 50, en gång per spelare och plats. Har den utpekade ett aktiverat uppdrag har det misslyckats.
+// Vinsten betalas först när platsen lämnas, så att saldot inte avslöjar något i förväg.
+function accuse(game: Game, player: string, seat: number): Game | undefined {
+  const target = game.players[seat - 1]
+  const coins = game.coins?.[player] ?? 0
+  if (!mayAccuse(game) || !game.players.includes(player) || game.left.includes(player) || !target || target === player || game.left.includes(target)) return
+  if (accused(game, player) || coins < ACCUSE_PRICE) return
+  const owned = game.missions?.[target] ?? []
+  const hit = owned.some(m => m.task !== undefined && !m.failed)
+  return {
+    ...game, coins: { ...game.coins, [player]: coins - ACCUSE_PRICE },
+    ...hit && { missions: { ...game.missions, [target]: owned.map(m => m.task === undefined ? m : { ...m, failed: true as const }) } },
+    accusations: [...game.accusations ?? [], { by: player, target, phase: game.phase, hit }]
+  }
+}
+
+function accuseView(game: Game, player: string): GameView['accuse'] {
+  if (!mayAccuse(game) || game.left.includes(player)) return
+  const made = accused(game, player)
+  const coins = game.coins?.[player] ?? 0
+  return { price: ACCUSE_PRICE, coins, open: !made && coins >= ACCUSE_PRICE, ...made && { target: game.players.indexOf(made.target) + 1 } }
+}
+
+// Innan platsen lämnas får de som gissade rätt sina pengar.
+function payAccusers(game: Game): Game['coins'] {
+  const winners = (game.accusations ?? []).filter(a => a.phase === game.phase && a.hit && !game.left.includes(a.by))
+  if (!winners.length) return game.coins
+  const coins = { ...game.coins }
+  for (const { by } of winners) coins[by] = (coins[by] ?? 0) + ACCUSE_PRIZE
+  return coins
 }
 
 function withoutStarted(missions: NonNullable<Game['missions']>): NonNullable<Game['missions']> {
@@ -461,6 +501,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
       ? { type: 'move', player, from: command.from, to: command.to } : { type: 'skip', player }, context.now)
     return letters && { ...game, letters }
   }
+  if (command.type === 'accuse') return accuse(game, player, command.target)
   if (command.type === 'mission') return context && startMission(game, player, command.id, context)
   if (command.type === 'use') return useAdvantage(game, player, command.advantage, command.target)
   if (command.type === 'guess') {
@@ -617,7 +658,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions) }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions), ...game.accusations && { coins: payAccusers(game) } }
   if (next.phase === 'final') return { ...next, minigame: undefined, teams: undefined, finalClock: { stage: 'discussion', deadline: (context?.now ?? 0) + DISCUSSION_TIME } }
   if (context && next.phase.startsWith('round-') && active.length >= 2) {
     return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
@@ -880,6 +921,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...own && callView(game, player) && { call: callView(game, player) },
+    ...own && accuseView(game, player) && { accuse: accuseView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },

@@ -42,6 +42,8 @@ Man börjar spelet med 0 tomtepengar. Att ta ett uppdrag kostar 50 tomtepengar. 
 
 Misstänkt-knappen har alla, den köps inte på auktionen. När man trycker visas en lista med alla andra spelare, inte en själv, med namn, nissenamn och bild, och man väljer den man misstänker, en gång per plats (beslut 2026-12-22). Har den personen ett aktiverat uppdrag har det misslyckats, och den som tryckte först hade rätt. Att trycka på Misstänkt kostar 50 tomtepengar. Var det rätt får man 100, var det fel får man inget. Man får ta på sig uppdrag sent, och tryck som gjordes före man fick uppdraget räknas inte.
 
+Så är den byggd (2026-12-26, #324): knappen är ett förstoringsglas i marginalen uppe till vänster och syns under de tre minuterna. Först **Peka ut** i listan drar pengarna. De 100 betalas ut när gruppen lämnar platsen, så att saldot inte avslöjar utfallet i förväg.
+
 Tappar TV:n anslutningen under väntan, till exempel när batteriet tar slut, pausas spelet så att tiden fryser ([#338](https://github.com/zaida-wiss/tomteland/issues/338)).
 
 Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om misstänkta ([#316](https://github.com/zaida-wiss/tomteland/issues/316)).
