@@ -27,7 +27,7 @@ export function stegId(game: GameView): Steg {
   if (game.letters && !game.letters.finished) return 'bokstavsgroten'
   if (game.minigame && !game.minigame.finished) return 'julcharader'
   if (game.auction && !game.auction.resolved) return 'auktion'
-  if (game.phase === 'final') return 'final'
+  if (game.phase === 'final' && !game.final?.closed) return 'final'
   if (game.wait) return 'vantan'
   return 'klar'
 }

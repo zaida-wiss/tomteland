@@ -274,6 +274,8 @@ export interface GameView {
   }
   /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
   final?: {
+    /** Efter en final utan rätt svar: vad en ny gissning kostar (#312). */
+    price?: number
     closed: boolean, sealed: number[], waiting: number[]
     /** Efter bedömningen (#126): rätta lösare med lika högsta saldo, som ett utslag måste skilja åt. */
     tiebreak?: number[]
@@ -288,6 +290,8 @@ export interface GameView {
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
   reveal?: { culprit: number, item: string, place: string, motive: string }
   phase: Phase
+  /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
+  extra?: boolean
   paused: boolean
   players: number
   done: number
