@@ -42,6 +42,13 @@ Berättelsens fasta relationer knyts till byroller, inte till nissarnas permanen
 ## Offentliga och dolda relationer i detektivboken
 Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbokens relationskarta från spelstart. Offentliga relationer omfattar yrkesroller, samarbeten och vardagliga kontakter. Dolda relationer, exempelvis konflikter och hemligheter, upptäcks genom samtal och ledtrådar; de får inte exponeras i klientdata innan behörig upptäckt. Privata upptäckter omfattas av grundspecifikationens gemensamma spridningsgräns. Validator ska kontrollera att offentliga relationer inte avslöjar lösningen för tidigt. Acceptans: alla 30 nissar och offentliga relationer visas från start; dolda relationer visas först efter behörig upptäckt. Exakta relationer och presentation återstår.
 
+## Anslutningen (beslut 2026-12-26, #892)
+
+1. Ta ett foto (går att hoppa över), skriv namnet och välj barn eller vuxen.
+2. Välj en ledig nisse och placera ansiktet i den.
+3. Få ett nissenamn.
+4. Gå med och kom in i lobbyn som spelare.
+
 ## Spelarens namn och nissens utseende före spelstart
 
 - I mobilens inställningar skriver spelaren sitt riktiga namn i ett eget fält. Det hålls åtskilt från nissenamnet.
