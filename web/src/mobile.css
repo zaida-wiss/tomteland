@@ -140,3 +140,6 @@ main:not(.tv) > .egna-saker button:focus-visible { outline: 3px solid currentCol
 /* Titta här: grön kant och en prick, så att färgen aldrig är ensam signal. */
 main:not(.tv) > .egna-saker button.gissningar-titta { border: 3px solid var(--fokus) }
 .titta-prick { position: absolute; top: 4px; right: 4px; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor }
+
+/* Symbolraden uppe på mobilen får en egen remsa, så att ingen symbol täcker rubriken eller nissen (#895). */
+main:not(.tv)[data-playing=true]:has(> .egna-saker) { padding-top: 52px }
