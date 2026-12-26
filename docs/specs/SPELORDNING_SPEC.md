@@ -34,6 +34,8 @@ Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Plat
 | 1 | Would you rather | finns |
 | 2–10 | `[Minispel]` (slumpas) | placeholder |
 
+Varje minispel har en platshållare på sin plats i spelordningen, med minispelets namn och en kort ram. Den visas bara i utvecklingsvyn (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #843).
+
 ## I koden (#476)
 
 Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
@@ -45,6 +47,8 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 - **A, långt spel:** minispelen blandas i ett mysterium, som i dag.
 - **B, bara minispel:** korta rundor utan mysterium.
 - I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet.
+- Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt (beslut enligt rekommendation, delegerat av ägaren 2026-12-26).
+- Efter varje runda kommer man tillbaka till menyn, där den som styr TV:n väljer nästa minispel (ägaren 2026-12-25).
 - Hur läge B byggs in i spelordningen och i skärmarna är inte beslutat än. Se ärende [#816](https://github.com/zaida-wiss/tomteland/issues/816).
 
 ## Öppet
