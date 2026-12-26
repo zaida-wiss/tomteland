@@ -72,3 +72,15 @@ it('en bokstav i en ruta lämnar sin plats i raden, och varje bokstav syns en g�
   expect(html).toContain('aria-label="Tom plats i raden"')
   expect(html.replace(/<[^>]*>/g, '')).toBe('luj')
 })
+
+// Gul ram (#793): färg är aldrig ensam signal.
+it('rutan med gul ram har också en bock med text, och bara den', () => {
+  const letters = mine(['l', 'u', 'j'])
+  letters.me!.placed = [2, null, null]
+  expect(mobile(letters)).not.toContain('Rätt plats')
+  letters.me!.hint = 0
+  const html = mobile(letters)
+  expect(html).toMatch(/class="bokstav-ruta bokstav-gul" data-slot="0"/)
+  expect(html.match(/aria-label="Rätt plats"/g)).toHaveLength(1)
+  expect(html).toContain('✓')
+})

@@ -63,7 +63,7 @@ function useJustSolved(solved: string[]) {
 // Bokstäverna ligger i raden överst och placeras i rutorna, genom att dra, eller genom att trycka på en bokstav och sedan
 // på rutan. En bokstav som får lämna sin ruta glider tillbaka till sin plats i raden (#794). `groups` är antal bokstäver i
 // varje ord. Orden står för sig, så att de inte bryts mitt i.
-function Tiles({ tiles, groups, placed, move }: { tiles: string[], groups: number[], placed: (number | null)[], move: Move }) {
+function Tiles({ tiles, groups, placed, hint, move }: { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, move: Move }) {
   const [picked, setPicked] = useState<number>()
   const drag = useRef<{ from: number, x: number, y: number } | undefined>(undefined)
   const dragged = useRef(false)
@@ -143,10 +143,11 @@ function Tiles({ tiles, groups, placed, move }: { tiles: string[], groups: numbe
         {row(slot => {
           const index = placed[slot]
           return (
-            <span key={slot} className="bokstav-ruta" data-slot={slot}>
+            <span key={slot} className={slot === hint ? 'bokstav-ruta bokstav-gul' : 'bokstav-ruta'} data-slot={slot}>
               {index == null
                 ? <button type="button" className="bokstav-tom" aria-label={`Ruta ${slot + 1}, tom`} onClick={() => { if (picked !== undefined) place(picked, slot) }} />
                 : tile(index, slot)}
+              {slot === hint && <span className="bokstav-bock" role="img" aria-label="Rätt plats">✓</span>}
             </span>
           )
         })}
@@ -185,7 +186,7 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   const solved = letters.me?.solved ?? []
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
-  const { tiles, groups, placed } = letters.me
+  const { tiles, groups, placed, hint } = letters.me
   if (!letters.finished && !tiles.length) return <div className="bokstavsgroten"><Vantevy skickat={`Du har löst ${solved.length} ord`} /></div>
   if (letters.finished) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
@@ -193,7 +194,7 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   return (
     <div className="bokstavsgroten">
       <p role="status" className="bokstav-ratt">{fresh && <><span aria-hidden="true">✓</span> {fresh}</>}</p>
-      <Tiles tiles={tiles} groups={groups} placed={placed} move={move} />
+      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} move={move} />
       <div className="bokstav-val">
         <button type="button" className="symbol-button" aria-label="Lyssna" title="Lyssna" onClick={listen}><Icon name="sound" /></button>
         <SymbolButton name="skip" label="Hoppa över ordet" onClick={skip} />

@@ -285,3 +285,53 @@ describe('Bokstavsgröten: meningar dras utan återläggning', () => {
     expect(ADULT_SENTENCES).toHaveLength(20)
   })
 })
+
+// Gul ram (#793): efter en minut utan en enda bokstav på rätt plats markeras rutan när rätt bokstav läggs i den.
+const hintOf = (game: Letters) => (view(game, 'a', start) as { hint?: number }).hint
+const right = (game: Letters, slot: number) => solvingMoves(tilesOf(game, 'a'), targetOf(game, 'a'), placedOf(game, 'a'))[slot]
+
+describe('Bokstavsgröten: gul ram när man fastnar', () => {
+  const long = () => startLetters(players, start, zero, ['abcdef'])
+
+  it('en rätt bokstav efter en minut markerar rutan, inte före', () => {
+    const move = right(long(), 0)
+    expect(hintOf(play(long(), { type: 'move', player: 'a', ...move }, start + 59999)!)).toBeUndefined()
+    expect(hintOf(play(long(), { type: 'move', player: 'a', ...move }, start + 60000)!)).toBe(move.to)
+  })
+
+  it('en bokstav på fel plats ger ingen ram och nollställer inte tiden', () => {
+    const tiles = tilesOf(long(), 'a')
+    const word = targetOf(long(), 'a')
+    const slot = [...word].findIndex(letter => letter !== tiles[0])
+    let game = play(long(), { type: 'move', player: 'a', from: 0, to: slot }, start + 60000)!
+    expect(hintOf(game)).toBeUndefined()
+    game = play(game, { type: 'move', player: 'a', from: 0, to: null }, start + 60000)!
+    const move = right(game, 0)
+    expect(hintOf(play(game, { type: 'move', player: 'a', ...move }, start + 60000)!)).toBe(move.to)
+  })
+
+  it('ramen kommer bara en gång, en rätt bokstav nollställer tiden, och nästa minut ger den igen', () => {
+    const first = right(long(), 0)
+    let game = play(long(), { type: 'move', player: 'a', ...first }, start + 60000)!
+    const second = right(game, 0)
+    game = play(game, { type: 'move', player: 'a', ...second }, start + 119999)!
+    expect(hintOf(game)).toBe(first.to)
+    const third = right(game, 0)
+    game = play(game, { type: 'move', player: 'a', ...third }, start + 179999)!
+    expect(hintOf(game)).toBe(third.to)
+  })
+
+  it('ramen försvinner när bokstaven lämnar rutan och vid ett nytt ord', () => {
+    const move = right(long(), 0)
+    const hinted = play(long(), { type: 'move', player: 'a', ...move }, start + 60000)!
+    expect(hintOf(play(hinted, { type: 'move', player: 'a', from: move.from, to: null }, start + 60001)!)).toBeUndefined()
+    expect(hintOf(solveCurrent(hinted, 'a', start + 60001))).toBeUndefined()
+  })
+
+  it('minuten räknas från att ordet började', () => {
+    const skipped = play(startLetters(players, start, zero, ['abcdef', 'ghijkl']), { type: 'skip', player: 'a' }, start + 50000)!
+    const move = right(skipped, 0)
+    expect(hintOf(play(skipped, { type: 'move', player: 'a', ...move }, start + 100000)!)).toBeUndefined()
+    expect(hintOf(play(skipped, { type: 'move', player: 'a', ...move }, start + 110000)!)).toBe(move.to)
+  })
+})
