@@ -66,6 +66,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   // Tiderna först, sedan vinnaren efter fem sekunder (#515).
   await expect(tv.getByText('Vinnare')).toHaveCount(0)
   await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
+  await expect(tv.locator('.gissatiden-storvinnare')).toContainText('från 2 minuter')
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV vinnare')
   // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).
