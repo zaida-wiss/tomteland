@@ -1,0 +1,49 @@
+# Uppläsning: vilka vyer som går att få upplästa
+
+Källa: [beslut 2026-12-23 om att all text ska gå att lyssna på](../DECISIONS.md) (ärende #604) och [beslut 2026-12-24 om att listan görs först](../DECISIONS.md) (ärende #735). Rösten är densamma som i minispelen.
+
+Det här är en inventering, inte ett beslut om hur uppläsningen ska se ut. Ljudknappen och dess placering följer [designsystemet](../design/DESIGN_SYSTEM.md).
+
+## Så kontrollerades det
+
+Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrReadAloudButton` eller uppläsningsknapp. Det är en kodsökning, inte en test i webbläsare. Mobil- och TV-delen är ännu inte kontrollerad per fil.
+
+## Komponenter
+
+| Komponent | Vad den visar | Uppläsning finns | Ärende som löser det som saknas |
+|---|---|---|---|
+| Wyr | Would you rather | Ja | - |
+| Charades | Julcharader | Ja | - |
+| Ballongtavling | Ballongtävlingen | Ja | - |
+| Sorteringskampen | Sorteringskampen | Ja | - |
+| Uppdrag | Hemliga uppdrag | Ja | - |
+| AnonymousCall | Anonyma samtal | Ja | - |
+| Auktion | Auktionssalen | Nej | #604 (ingen egen uppläsning ännu) |
+| Avslojande | Avslöjandet | Nej | #604 |
+| Bokstavsgroten | Bokstavsgröten | Nej | #604 |
+| BoughtCall | Köpta samtal | Nej | #604 |
+| CharadeTeams | Julcharader: lag | Nej | #604 |
+| Drawing | Rita-gissa | Nej | #604 (egen ljudknapp finns i #509) |
+| ElfPicker | Välj nisse | Nej | #604 |
+| Fordelar | Fördelar | Nej | #604 |
+| GissaTiden | Gissa tiden | Nej | #604 |
+| Gissning | Gissningen | Nej | #604 |
+| GissningsRegler | Gissningens regler | Nej | #604 |
+| GissningsVal | Gissningens val | Nej | #604 |
+| Misstankslista | Misstänkta | Nej | #604 |
+| NameStep | Namn | Nej | #604 |
+| Narrator | Berättaren | Nej | #604 |
+| Overgang | Övergång mellan platser | Nej | #604 |
+| Preparation | Förberedelse | Nej | #604 |
+| Reaktionsfoto | Reaktionsfoto | Nej | #604 |
+| Resultat | Resultat | Nej | #604 |
+| SakerPaDet | Säker på det? | Nej | #604 |
+| Slutgissning | Slutgissning | Nej | #604 |
+| Spelbok | Spelboken | Nej | #604 |
+| Valslista | Valslistan | Nej | #604 |
+| Wait | Väntar | Nej | #604 |
+
+## Öppet
+
+- Det fanns inga ärenden per vy i tabellen. #604 är paraply för alla "Nej"-raderna. Om varje vy ska ha ett eget ärende krävs ägarens beslut först, eftersom det blir ett tjugotal nya ärenden.
+- Mobil- och TV-skärm är inte uppdelade per komponent i tabellen. Det görs när respektive vy kontrolleras i webbläsare.
