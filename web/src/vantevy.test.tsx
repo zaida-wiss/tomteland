@@ -26,7 +26,7 @@ it('Sorteringskampen: den egna tiden bekräftas och man väntar', () => {
 })
 
 it('Bokstavsgröten: den som är klar väntar på de andra', () => {
-  vantar(renderToStaticMarkup(<BokstavsgrotenMobil letters={{ finished: false, remaining: 1000, scores: [], me: { solved: ['jul'], tiles: [], groups: [] } }} move={none} skip={none} />), 'Du har löst 1 ord')
+  vantar(renderToStaticMarkup(<BokstavsgrotenMobil letters={{ finished: false, remaining: 1000, scores: [], me: { solved: ['jul'], tiles: [], groups: [], placed: [] } }} move={none} skip={none} />), 'Du har löst 1 ord')
 })
 
 it('Säker på det?: satsningen eller avståendet bekräftas', () => {

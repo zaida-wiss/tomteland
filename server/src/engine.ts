@@ -132,7 +132,7 @@ export type Command =
   | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain', amount: number }
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
-  | { type: 'lettersmove', player: string, from: number, to: number, seen?: string }
+  | { type: 'lettersmove', player: string, from: number, to: number | null, seen?: string }
   | { type: 'lettersskip', player: string }
   /** Ett nätavbrott under Bokstavsgröten. Skickas bara av servern, aldrig av en klient. */
   | { type: 'drop' }
@@ -455,7 +455,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawright' || command.type === 'drawskip') return drawing(game, command, context)
   if (command.type === 'lettersmove' || command.type === 'lettersskip') {
     if (!context || game.paused || !game.letters) return
-    // Ett drag mot en gammal ordning skulle flytta en annan bokstav än den man tog i.
+    // Ett sent drag mot ett annat ord skulle flytta en annan bokstav än den man tog i.
     if (command.type === 'lettersmove' && command.seen !== undefined && command.seen !== lettersView(game, game.letters, player, context.now).me?.tiles.join('')) return
     const letters = playLetters(game.letters, command.type === 'lettersmove'
       ? { type: 'move', player, from: command.from, to: command.to } : { type: 'skip', player }, context.now)
