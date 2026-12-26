@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
+Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
+
+## 2026-12-26 – Ledtrådar bara i privata samtal (ägaren, röst, #844)
+Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Önskan: en ledtråd utesluter minst en nisse eller väcker misstanke. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
+
+## 2026-12-26 – Julcharader bara en gång per spel (ägaren, #902)
+En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
+
 ## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
 Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
 

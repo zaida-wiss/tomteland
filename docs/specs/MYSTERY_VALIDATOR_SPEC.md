@@ -19,11 +19,11 @@ Exakt representation av fakta och logiska villkor, hur informationsvärde och r�
 
 
 ## 2026-12-18 – Nisse kvar vid permanent utträde
-När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, anteckningar, tomtepengar och fördelar ur det aktiva spelet. Nissekaraktären finns kvar i berättelsen och som misstänkt, med oförändrad roll och relationer. Mysteriets handling och låsta lösning får inte ändras. Validator ska beakta att utträde inte får göra mysteriet olösbart; avgörande information ska kunna upptäckas gemensamt.
+När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, anteckningar, tomtepengar och fördelar ur det aktiva spelet. Nissekaraktären finns kvar i berättelsen och som misstänkt, med oförändrad roll och relationer. Mysteriets handling och låsta lösning får inte ändras. Validator ska beakta att utträde inte får göra mysteriet olösbart. Se lösbarheten nedan.
 
 
-## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
-Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet efter tionde minispelet utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
+## Lösbarhet med privata ledtrådar (ägaren 2026-12-26)
+Alla ledtrådar är privata, så kravet 2026-12-18 på gemensamma vägar till avgörande information gäller inte längre. Ingen unik lösning före tionde minispelet gäller fortfarande. Hur lösbarheten säkras är öppet, se [mysteriet](MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26) och [#904](https://github.com/zaida-wiss/tomteland/issues/904).
 
 ## Testgränser för #10
 - Publikt gränssnitt: `validateMystery(mystery, choices, context?)` i `server/src/mystery-validation.ts`. Det tar ett genererat mysterium, de möjliga valen per fält och valfritt `context` med personlighetsantydningar och spelarprofiler. Det ger `{ ok: true }` eller `{ ok: false, rule, round?, block? }`. `createMystery` får aldrig lämna ut ett mysterium som Validator underkänner. Testerna täcker spelregler, inte transport.
