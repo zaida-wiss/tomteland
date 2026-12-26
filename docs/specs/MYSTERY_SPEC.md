@@ -15,7 +15,9 @@ Alla får det anonyma samtalet gratis varje varv. Fler samtal kan köpas för to
 
 Det sista samtalet kommer i detektivstugan före tionde minispelet. Det ersätter därför formuleringen att ingen entydig lösning får finnas före tionde minispelet: gränsen går vid det sista varvets samtal.
 
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare (ägaren 2026-12-26). Tolkning, inte bekräftad: den sista ledtråden kommer sist för alla. Annars kan spelare lägga ihop sina ledtrådar och lösa mysteriet före sista varvet.
+
 Öppet: får delade ledtrådar eller köpta samtal ge en entydig lösning tidigare? Den äldre regeln i [Validator](MYSTERY_VALIDATOR_SPEC.md#progression) säger nej.
 
-## 2026-12-20 – Spridningsgräns för privat information
-Identisk privat information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller sammantaget över bybosamtal, privata ledtrådar och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.
+## Spridningsgräns för köpt information (2026-12-20, ändrad 2026-12-26)
+Identisk köpt information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller inte de fria samtalen (ägaren 2026-12-26). Den gäller sammantaget över köpta samtal och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.

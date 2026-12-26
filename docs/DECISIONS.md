@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
+
 ## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
 Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
 
