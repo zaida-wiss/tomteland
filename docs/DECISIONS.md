@@ -3,6 +3,33 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-26 – Bara minispel: poäng och pott gäller inom minispelet (ärende #816)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt. Vilket minispel som spelas härnäst väljer den som styr TV:n (ägaren 2026-12-25). Står i [spelordningen](specs/SPELORDNING_SPEC.md#två-lägen-efter-portalen-beslut-2026-12-25-816).
+
+## 2026-12-26 – Alla minispel går att spela i visningsläget (ärende #819)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Alla minispel ska gå att spela från visningsläget, både i utvecklingsvyn och i förhandsvisningen. Står i [minispelsreglerna](specs/minispel/README.md#visningsläget-beslut-2026-12-26-819).
+
+## 2026-12-26 – Nisseracet specas senare (ärende #459)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Specen för Nisserace på skridskor skrivs senare. Det är ett flexmål, och ärendet ligger parkerat och är inte redo att byggas.
+
+## 2026-12-26 – Gröna luren är den enda Redo-signalen (ärende #790)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Gröna luren är den enda signalen för att man är redo, i alla vyer. Det bekräftar beslutet 2026-12-25 och ersätter knappen ”Redo” i mellansteget i Gissa tiden. Står i [spelmotorn](specs/GAME_ENGINE_SPEC.md).
+
+## 2026-12-26 – Lika avgörs med utslag i samma minispel (ärende #511)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Beslutet 2026-12-24 gäller och kan byggas nu: delad förstaplats avgörs genast med ett utslag i samma minispel. Det första utslaget (Gissa tiden, #633) finns. Står i [minispelsreglerna](specs/minispel/README.md#2026-12-18--kort-utslagsomspel).
+
+## 2026-12-26 – Laget föreslår de 30 sysslorna, ägaren godkänner (ärende #269)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Laget föreslår 30 sysslor i byn och ägaren godkänner listan innan något byggs. Förslaget står i [#269](https://github.com/zaida-wiss/tomteland/issues/269) och inte i koden.
+
+## 2026-12-26 – En platshållare per minispel (ärende #843)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Röda tråden är ordningen genom spelet, inte berättelsen (ägaren 2026-12-26). Varje minispel får en platshållare på sin plats i spelordningen, med minispelets namn och en kort ram. Den visas bara i utvecklingsvyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#placeholder).
+
+## 2026-12-26 – Informationssymbolen visar det pågående steget (ärende #445)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Informationssymbolen ligger uppe till vänster på mobilen under hela spelet. Ett tryck öppnar en ruta med det senaste berättaren sagt och reglerna för pågående steg, med ljudknapp. Man kryssar i och stänger rutan när man är klar. Står i [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
+## 2026-12-26 – Fokuskanten är 3 px grön, utan symbol (ärende #845)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Ägaren har valt en grön kant utan symbol. Kanten är 3 px, lika tjock som den röda var. Det avgör den öppna frågan i ”Fokus är grönt överallt”. Bygget väntar på #834. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-26 – Ingen ledtrådslogg, anteckningarna är en punktlista (ägaren, ärende #847)
 Ägaren: ”stryk. Anteckningar fungerar bra. Lägg som i punktform”. Detektivboken har ingen separat ledtrådslogg. Anteckningarna räcker och skrivs som en punktlista, en punkt per rad. Berättarens repliker sparas som förut (#346). Ersätter ”ledtrådar” som egen del i boken (2026-12-22, #330). Se [speldetaljer](specs/SPELDETALJER_SPEC.md#privat-detektivbok-och-socialt-spel).
 
@@ -979,4 +1006,4 @@ Från ägarens bild används bara skylten med välkomsttexten, och den är lika 
 - [Fortsättning före 21 december](DECISIONS_2026_08.md)
 
 ## 2026-12-26 – Fokus är grönt överallt (ägaren)
-Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. Knappen till nästa steg får samma grön kant. Ersätter den röda fokuskanten från 2026-12-23 i [designsystemet](design/DESIGN_SYSTEM.md). Öppet: designsystemets krav att färg aldrig är ensam signal behöver en form för fokus som inte är färg. Ägaren har inte valt den ännu.
+Fokus visas med grön kant, samma grön som ”ansluten”, på alla skärmar. Knappen till nästa steg får samma grön kant. Ersätter den röda fokuskanten från 2026-12-23 i [designsystemet](design/DESIGN_SYSTEM.md). Formen för fokus är en kant, se ”Fokuskanten är 3 px grön” ovan.
