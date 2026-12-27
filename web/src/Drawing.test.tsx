@@ -18,18 +18,18 @@ it('TV:n visar ordet när tiden är slut', () => {
   expect(html).toContain('Katt')
 })
 
-it('ritaren ser Jag är redo före läsningen och ordet under hela turen', () => {
+it('ritaren ser Redo före läsningen och ordet under hela turen', () => {
   const waiting = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, drawer: true }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
-  expect(waiting).toContain('Jag är redo')
+  expect(waiting).toContain('>Redo</button>')
   expect(waiting).not.toContain('Katt')
   const drawing = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt' }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
   expect(drawing).toContain('Katt')
   expect(drawing).toContain('<svg')
 })
 
-it('andra på mobilen ser inte ordet och kan inte trycka på Jag är redo', () => {
+it('andra på mobilen ser inte ordet och kan inte trycka på Redo', () => {
   const html = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [stroke], nr: 1, solved: 0 }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
-  expect(html).not.toContain('Jag är redo')
+  expect(html).not.toContain('>Redo</button>')
   expect(html).toContain('Titta på TV:n')
 })
 

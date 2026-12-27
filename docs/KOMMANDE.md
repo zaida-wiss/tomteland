@@ -136,3 +136,4 @@
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
 - Skapa bilder: julcharadernas bildkort, tolv per bild – [#947](https://github.com/zaida-wiss/tomteland/issues/947)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
+- Redo är en grön knapp med text och bock, inte en lur – [#967](https://github.com/zaida-wiss/tomteland/issues/967)

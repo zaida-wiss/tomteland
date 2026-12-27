@@ -5,40 +5,46 @@ import { Charades } from './Charades'
 import { DrawingMobile } from './Drawing'
 import { GissaTidenMobil } from './GissaTiden'
 import { Preparation } from './Preparation'
-import { ReadyCall } from './ReadyCall'
+import { ReadyButton, ReadyCall } from './ReadyCall'
 
-// #790: gröna luren är den enda Redo-signalen, och ljudknappen finns i samma vy.
-function expectHandset(html: string, label: string) {
-  expect(html).toMatch(new RegExp(`<button[^>]*class="ready-call nasta"[^>]*aria-label="${label}"[^>]*><svg`))
+// #967: redo är en grön knapp med texten Redo och en bock, aldrig en lur. Ljudknappen finns i samma vy (#790).
+const luren = /M6\.6 10\.8/
+function expectRedo(html: string) {
+  expect(html).toMatch(/<button[^>]*class="ready-call nasta"[^>]*><svg[^>]*>(?:(?!<\/button>).)*<\/svg>Redo<\/button>/)
   expect(html).toContain('aria-label="Läs upp"')
-  expect(html.replace(/<[^>]+>/g, ' ')).not.toMatch(/(^|\s)Redo(\s|$)/)
-  expect(html).not.toContain('>Jag är redo<')
+  expect(html).not.toMatch(luren)
+  expect(html).not.toContain('Jag är redo')
 }
 
-it('gröna luren har ett tillgängligt namn, ingen synlig text och en ljudknapp bredvid', () => {
-  expectHandset(renderToStaticMarkup(<ReadyCall label="Redo" onReady={() => {}} />), 'Redo')
+it('knappen har en bock, texten Redo och en ljudknapp bredvid', () => {
+  expectRedo(renderToStaticMarkup(<ReadyCall onReady={() => {}} />))
 })
 
-it('Snart minispel använder gröna luren', () => {
+it('Klar på resultatskärmen ser likadan ut och gråas när man har tryckt', () => {
+  const html = renderToStaticMarkup(<ReadyButton text="Klar" disabled onClick={() => {}} />)
+  expect(html).toMatch(/<button[^>]*class="ready-call nasta"[^>]*disabled=""[^>]*><svg[^>]*>(?:(?!<\/button>).)*<\/svg>Klar<\/button>/)
+})
+
+it('Snart minispel använder den gröna Redo-knappen', () => {
   const game = { preparation: { about: 'Julcharader', missing: [1], ready: false, voted: false, votes: 0 }, me: {}, needed: 2, names: ['A'] }
-  expectHandset(renderToStaticMarkup(<Preparation game={game as never} choose={() => {}} />), 'Redo')
+  expectRedo(renderToStaticMarkup(<Preparation game={game as never} choose={() => {}} />))
 })
 
-it('mellansteget i Gissa tiden använder gröna luren', () => {
+it('mellansteget i Gissa tiden använder den gröna Redo-knappen', () => {
   const timing = { stage: 'ready', me: { stopped: false, redo: true }, stopped: [] }
-  expectHandset(renderToStaticMarkup(<GissaTidenMobil timing={timing as never} stop={() => {}} redo={() => {}} />), 'Redo')
+  expectRedo(renderToStaticMarkup(<GissaTidenMobil timing={timing as never} stop={() => {}} redo={() => {}} />))
 })
 
-it('Rita-gissa använder gröna luren', () => {
+it('Rita-gissa använder den gröna Redo-knappen', () => {
   const drawing = { stage: 'waiting', strokes: [], nr: 1, drawer: 1 }
-  expectHandset(renderToStaticMarkup(<DrawingMobile drawing={drawing as never} ready={() => {}} send={() => {}} right={() => {}} skip={() => {}} />), 'Jag är redo')
+  expectRedo(renderToStaticMarkup(<DrawingMobile drawing={drawing as never} ready={() => {}} send={() => {}} right={() => {}} skip={() => {}} />))
 })
 
-it('samtalet använder gröna luren', () => {
-  expectHandset(renderToStaticMarkup(<CallView state={{ phase: 'waiting' } as never} message="Hej" onAnswer={() => {}} onReady={() => {}} />), 'Jag är redo')
+it('samtalet använder den gröna Redo-knappen', () => {
+  expectRedo(renderToStaticMarkup(<CallView state={{ phase: 'waiting' } as never} message="Hej" onAnswer={() => {}} onReady={() => {}} />))
 })
 
-it('Julcharader använder gröna luren', () => {
+it('Julcharader använder den gröna Redo-knappen', () => {
   const round = { actor: 1, countdown: 0, reading: 0, remaining: 30000, finished: false, prompt: 'Tomte' }
-  expectHandset(renderToStaticMarkup(<Charades round={round as never} tv={false} guess={() => {}} />), 'Jag är redo')
+  expectRedo(renderToStaticMarkup(<Charades round={round as never} tv={false} guess={() => {}} />))
 })

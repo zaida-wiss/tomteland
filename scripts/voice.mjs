@@ -25,7 +25,7 @@ const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/
 const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
-const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-luren': 'Tryck på den gröna luren när du är redo.', ...info, ...narrator }
+const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-knapp': 'Tryck på den gröna knappen Redo när du är redo.', ...info, ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)

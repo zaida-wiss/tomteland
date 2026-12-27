@@ -23,8 +23,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   const [drawer, guesser] = phones
   await jump(tv, 'drawing')
 
-  // Ritaren startar med Jag är redo, och ordet syns inte förrän den trycker.
-  const ready = drawer.getByRole('button', { name: 'Jag är redo', exact: true })
+  // Ritaren startar med Redo, och ordet syns inte förrän den trycker.
+  const ready = drawer.getByRole('button', { name: 'Redo', exact: true })
   await expect(ready).toBeVisible()
   await expect(drawer.getByTestId('drawing-word')).toHaveCount(0)
   await expectMobileFit(drawer)

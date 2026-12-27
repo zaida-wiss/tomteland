@@ -4,7 +4,7 @@ import { joinGame } from './intro.js'
 
 // Den som visar säger att hen är redo, och gissaren trycker på det rätta bildkortet när klockan går (#906).
 async function rightGuess(actor: Page, guesser: Page) {
-  await actor.getByRole('button', { name: 'Jag är redo' }).click()
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await actor.getByTestId('charade-prompt').innerText()
   await guesser.getByRole('button', { name: phrase, exact: true }).click({ timeout: 20000 })
   return phrase
@@ -31,7 +31,7 @@ test('Julcharader för två: två charader var, poäng och 50 var till båda, ut
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
   await expect(prompt).toHaveCount(0)
-  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
+  await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
@@ -124,13 +124,13 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
   let actor = phones[0]
   await expect.poll(async () => {
     for (const phone of phones) {
-      if (!await phone.getByRole('button', { name: 'Jag är redo' }).isVisible()) continue
+      if (!await phone.getByRole('button', { name: 'Redo', exact: true }).isVisible()) continue
       actor = phone
       return true
     }
     return false
   }, { timeout: 30000 }).toBe(true)
-  await actor.getByRole('button', { name: 'Jag är redo' }).click()
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await actor.getByTestId('charade-prompt').innerText()
   let guesser = phones[0]
   await expect.poll(async () => {

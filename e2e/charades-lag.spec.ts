@@ -33,11 +33,11 @@ async function join(browser: import('@playwright/test').Browser, tv: Page) {
   return phones
 }
 
-// Den som visar har knappen "Jag är redo" efter nedräkningen.
+// Den som visar har knappen "Redo" efter nedräkningen.
 async function actorAmong(phones: Page[]) {
   let actor: Page | undefined
   await expect.poll(async () => {
-    for (const phone of phones) if (await phone.getByRole('button', { name: 'Jag är redo' }).isVisible()) actor = phone
+    for (const phone of phones) if (await phone.getByRole('button', { name: 'Redo', exact: true }).isVisible()) actor = phone
     return !!actor
   }).toBe(true)
   return actor!
@@ -55,7 +55,7 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger
   for (const turn of [1, 3]) {
     await expect(tv.getByText(`Omgång ${turn} av 4`)).toBeVisible({ timeout: 20000 })
     const actor = await actorAmong(phones)
-    await actor.getByRole('button', { name: 'Jag är redo' }).click()
+    await actor.getByRole('button', { name: 'Redo', exact: true }).click()
     const prompt = actor.getByTestId('charade-prompt')
     await expect(prompt).toBeVisible()
     await expect(tv.locator('body')).not.toContainText(await prompt.innerText())
@@ -75,7 +75,7 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger
     // Ny omgång: uppdraget är dolt tills den som visar säger att hen är redo.
     const next = await actorAmong(phones)
     await expect(next.getByTestId('charade-prompt')).toHaveCount(0)
-    await next.getByRole('button', { name: 'Jag är redo' }).click()
+    await next.getByRole('button', { name: 'Redo', exact: true }).click()
     const answer = await next.getByTestId('charade-prompt').innerText()
     if (turn === 1) {
       // Lag 2 lämnar rundan utan poäng: tiden får gå ut i nästa omgång genom att TV:n väntar.

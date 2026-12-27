@@ -13,7 +13,7 @@ Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till f
 
 ### Detektivstugan (beslut 2026-12-26, #892)
 
-Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) kommer man till detektivstugan. Den varar högst 5 minuter, eller tills alla har tryckt Klar med gröna luren. Tolkning: frånkopplade väntas inte in. Det är inget nytt rum. Här kan man:
+Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) kommer man till detektivstugan. Den varar högst 5 minuter, eller tills alla har tryckt på den gröna Klar-knappen. Tolkning: frånkopplade väntas inte in. Det är inget nytt rum. Här kan man:
 
 - ta emot och ringa samtal och få veta ledtrådar av nissar. Alla ledtrådar kommer i samtal på telefonen, en egen per spelare och samtal. Inga ledtrådar visas på TV:n ([mysteriet](MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26))
 - köpa uppdrag
@@ -27,7 +27,7 @@ Efter detektivstugan går man till en ny plats och kommer in i ett rum. 5 nissar
 
 ### På platsen och efter minispelet (beslut 2026-12-26, #892)
 
-På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på gröna luren på Snart minispel.
+På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på Redo på Snart minispel.
 
 I resultatet visar TV:n hur många anonyma tips som delats ut, vem som har köpt samtal (aldrig vem de ringde eller vad som sades, beslut 2026-12-24, #760), hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
