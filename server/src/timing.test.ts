@@ -18,6 +18,8 @@ const stop = (game: Game, player: string, now: number) => run(game, { type: 'sto
 function begin(online = players) {
   let game = play(newGame(), { type: 'start', players })!
   game = run(game, { type: 'host', action: 'introdone' }, 0)
+  // Förbi skärmen med vad som har hänt (#946).
+  game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   return startTiming(game, at(1000, online))!
@@ -104,13 +106,14 @@ it('den som inte var ansluten vid start tittar på, och berättaren är tyst', (
   expect(narration(game)).toBeUndefined()
 })
 
-it('berättaren väntar med larmet tills de tre minuterna efteråt är slut, så att texten inte täcker listan', () => {
+it('berättaren säger inget medan listan visas eller efteråt, så att texten inte täcker den', () => {
   let game = running()
   game = stop(game, 'a', 100000)
   game = stop(game, 'b', 110000)
   game = stop(game, 'c', 130000)
   expect(narration(game)).toBeUndefined()
-  expect(narration(run(game, { type: 'timeout' }, 310000))).toBe('berattare-larm')
+  // Larmet har sin egen skärm efter Would you rather och kommer inte tillbaka (#946).
+  expect(narration(run(game, { type: 'timeout' }, 310000))).toBeUndefined()
 })
 
 // Utfallet (#515): tiderna i stoppordning, sedan vinnaren efter fem sekunder, sedan sorteringen efter ytterligare fem.

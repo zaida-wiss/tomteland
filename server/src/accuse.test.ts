@@ -13,6 +13,8 @@ const run = (game: Game, command: Parameters<typeof play>[1]) => {
 function waiting(missions: Game['missions'] = {}): Game {
   let game = run(newGame(), { type: 'start', players })
   game = run(game, { type: 'host', action: 'introdone' })
+  // Förbi skärmen med vad som har hänt (#946).
+  game = run(game, { type: 'host', action: 'skip' })
   game = run(game, { type: 'host', action: 'skip' })
   expect(game.wait).toBeDefined()
   return { ...game, coins: { a: 100, b: 100, c: 100 }, missions }

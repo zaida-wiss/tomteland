@@ -25,8 +25,8 @@ test('Julcharader för två: två charader var, poäng och 50 var till båda, ut
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   await skipIntro(tv)
-  // Första charaden är minispel 2: Would you rather är slut och bybon har slagit larm.
-  await expect(tv.getByText(/slår larm/)).toBeVisible()
+  // Första charaden är minispel 2. Larmet har haft sin egen skärm och står inte kvar (#946).
+  await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
@@ -117,7 +117,7 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
   }
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   await skipIntro(tv)
-  await expect(tv.getByText(/slår larm/)).toBeVisible()
+  await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   // 30 spelare spelar i lag (#554): den som visar lottas, så mobilen letas upp. Laget har tio, alltså nio att välja.
   let actor = phones[0]

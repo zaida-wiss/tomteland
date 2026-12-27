@@ -18,6 +18,11 @@ export async function skipIntro(tv: Page) {
 export async function skipWyr(tv: Page) {
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  // Skärmen med vad som har hänt (#946).
+  const news = tv.getByRole('button', { name: 'Hoppa vidare' })
+  await news.waitFor()
+  tv.once('dialog', dialog => void dialog.accept())
+  await news.click()
   const auction = tv.getByRole('button', { name: 'Hoppa över auktionen' })
   await auction.or(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).waitFor()
   if (await auction.isVisible()) await skipAuction(tv)
