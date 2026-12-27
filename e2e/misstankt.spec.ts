@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { violations, expectPlayers, skipWyr } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
-import { joinGame } from './intro.js'
+import { joinGame, typeNisseName } from './intro.js'
 
 // Misstänkt (#324): knappen finns under de tre minuterna, och listan visar de andra med namn och nissenamn.
 test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att peka ut', async ({ browser, page: tv }) => {
@@ -14,6 +14,9 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
     await joinGame(phone, url!, name)
     await expectPlayers(tv, count)
+    // Det längsta nissenamnet på den andra, så att provet inte beror på lotten (#965).
+    if (count === 2) await typeNisseName(phone, 'Mjölkmustasch-Nisse')
+    else await typeNisseName(phone, 'Skorstens-Nisse')
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
