@@ -11,6 +11,10 @@
     {
       "source": "/join/:id",
       "destination": "/index.html"
+    },
+    {
+      "source": "/titta/:id",
+      "destination": "/index.html"
     }
   ],
   "git": {

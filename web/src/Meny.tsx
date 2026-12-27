@@ -14,14 +14,14 @@ const SPEL: Record<string, [symbol: string, namn: string]> = {
   'rita-gissa': ['🎨', 'Rita-gissa']
 }
 
-export function MenyTv({ games, pick }: { games: NonNullable<GameView['menu']>, pick: (id: string) => void }) {
+export function MenyTv({ games, pick }: { games: NonNullable<GameView['menu']>, pick?: (id: string) => void }) {
   return (
     <div className="meny">
       <h2>Välj ett minispel</h2>
       <ul>
         {games.map(({ id, players, open }) => (
           <li key={id}>
-            <button disabled={!open} onClick={() => pick(id)}>
+            <button disabled={!open || !pick} onClick={() => pick?.(id)}>
               <span className="meny-bild" aria-hidden="true">{SPEL[id]![0]}</span>
               <span>{SPEL[id]![1]}</span>
               {!open && <small>Minst {players} spelare</small>}

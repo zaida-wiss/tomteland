@@ -118,7 +118,7 @@ for (const antal of [2, 30]) {
 }
 
 // Ägaren 2026-12-24 (#441): ”den ska rymmas i marginalen och texten ändrar placering utifrån om spelbrädan är hög eller låg”.
-test('anslutningsskylten ryms på spelbrädet, med texten under koden när brädet är högt och bredvid när det är lågt', async ({ browser, page: tv }) => {
+test('anslutningsskylten ryms på spelbrädet, med texten till vänster om koden (#1003)', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -133,7 +133,7 @@ test('anslutningsskylten ryms på spelbrädet, med texten under koden när bräd
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const mini = tv.locator('.invite-mini')
   await driftnamn(mini)
-  for (const [width, height, bredvid] of [[1280, 720, true], [1920, 1080, false], [1920, 1200, false], [1920, 700, true]] as const) {
+  for (const [width, height] of [[960, 540], [1280, 720], [1920, 1080], [1920, 1200], [1920, 700]] as const) {
     await tv.setViewportSize({ width, height })
     await expect(async () => {
       const box = async (l: ReturnType<typeof tv.locator>) => (await l.boundingBox())!
@@ -144,8 +144,7 @@ test('anslutningsskylten ryms på spelbrädet, med texten under koden när bräd
       for (const text of [tv.getByTestId('number'), mini.getByRole('link', { name: 'Gå med' })]) {
         const t = await box(text)
         expect(t.x + t.width).toBeLessThanOrEqual(skylt.x + skylt.width + 1)
-        if (bredvid) expect(t.x).toBeGreaterThanOrEqual(qr.x + qr.width)
-        else expect(t.y).toBeGreaterThanOrEqual(qr.y + qr.height)
+        expect(t.x + t.width).toBeLessThanOrEqual(qr.x + 1)
       }
     }, `${width}x${height}`).toPass({ timeout: 5000 })
   }
@@ -183,8 +182,8 @@ test('lobbyskylten följer ägarens förlaga', async ({ page: tv }) => {
   }
 })
 
-// Hörnskylten under spelet är kvar halverad (ägaren 2026-12-24, #441), med 12 px text.
-test('anslutningsskylten i hörnet är halverad', async ({ browser, page: tv }) => {
+// Hörnskyltens kod är större (ägaren 2026-12-27, #1003), med 12 px text kvar.
+test('anslutningsskyltens kod i hörnet går att skanna och texten är 12 px', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -199,7 +198,7 @@ test('anslutningsskylten i hörnet är halverad', async ({ browser, page: tv }) 
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const mini = tv.locator('.invite-mini')
   await expect(mini).toBeVisible()
-  expect((await mini.locator('> svg').boundingBox())!.height).toBeCloseTo(52, 0)
-  for (const px of await mini.locator('.number, p:last-of-type, a').evaluateAll(all => all.map(e => parseFloat(getComputedStyle(e).fontSize)))) expect(px).toBe(12)
+  expect((await mini.locator('> svg').boundingBox())!.height).toBeGreaterThanOrEqual(87.5)
+  for (const px of await mini.locator('.number, p:last-of-type, > a').evaluateAll(all => all.map(e => parseFloat(getComputedStyle(e).fontSize)))) expect(px).toBe(12)
   for (const phone of phones) await phone.close()
 })

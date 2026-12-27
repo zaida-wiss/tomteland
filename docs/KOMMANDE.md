@@ -6,7 +6,8 @@
 
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)
 - Spelet ska inte gå att starta för tidigt eller klicka förbi utan att läsa (ska grillas) – [#996](https://github.com/zaida-wiss/tomteland/issues/996)
-- Flera TV-skärmar i samma spel, för att spela på distans (ska grillas) – [#994](https://github.com/zaida-wiss/tomteland/issues/994)
+- Tittarlänk: se TV:n på distans utan att kunna styra – [#994](https://github.com/zaida-wiss/tomteland/issues/994)
+- TV: större QR-kod med texten till vänster – [#1004](https://github.com/zaida-wiss/tomteland/issues/1004)
 - Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Grilla: nissarnas platsanknytning, roll och vilka som presenterar sig när – [#901](https://github.com/zaida-wiss/tomteland/issues/901)

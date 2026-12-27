@@ -33,7 +33,7 @@ export function SoundButton() {
 export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.'
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
-export function HostBar({ game, host, end }: { game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
+export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
@@ -46,6 +46,8 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
     document.addEventListener('keydown', unlock, { once: true })
     return () => { document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock) }
   }, [])
+  // En tittare (#994) väljer bara om det ska höras.
+  if (viewer) return <div className="host-bar" role="group" aria-label="Ljud"><SoundButton /></div>
   return (
     <div className="host-bar" role="group" aria-label="TV:ns val">
       <SoundButton />
