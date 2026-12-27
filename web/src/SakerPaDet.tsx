@@ -139,7 +139,7 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protes
       <div className="saker">
         {teamLine}
         {me?.may && wager && !me.stake && !me.passed && <Wager balance={me.balance} send={wager} />}
-        {me?.stake && <Vantevy skickat={`Du har satsat ${me.stake.amount} tomtepengar`} />}
+        {me?.stake && <Vantevy detalj={`Du har satsat ${me.stake.amount} tomtepengar`} />}
         {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
       </div>

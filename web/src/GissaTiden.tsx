@@ -116,7 +116,7 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
         : me.late ? <><p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p><ReadAloud clip="gissa-tiden-sen" shared /></>
-        : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy skickat="Du har stoppat" />)
+        : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy detalj="Du har stoppat" />)
         : stage === 'ready' ? (me.redo ? <ReadyCall onReady={redo} /> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}

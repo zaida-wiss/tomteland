@@ -30,7 +30,8 @@ it('listar dem som har gissat rätt under tiden, med ansikte och namn i den ordn
 it('säger till den som gissat rätt att vänta, utan kort', () => {
   const shown = text(html({ seat: 2, solved: true, correct: [2] }, false))
   expect(shown).toContain('Rätt!')
-  expect(shown).toContain('Vänta på de andra')
+  expect(shown).toContain('Ditt svar är inskickat')
+  expect(shown).toContain('Titta på TV:n')
 })
 
 it('visar svaret och de rätta med summan efter varje charad på TV:n', () => {

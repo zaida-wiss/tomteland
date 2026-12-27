@@ -65,7 +65,7 @@ it('den som inte får satsa, till exempel i laget som gör utmaningen, ser ingen
 })
 
 it('den som har satsat ser sin insats och väntar, och den på tur väntar på satsningarna', () => {
-  expect(wagering({ me: { balance: 40, may: false, stake: { pick: 'yes', amount: 10 } } })).toMatch(/Du har satsat.*Väntar/s)
+  expect(wagering({ me: { balance: 40, may: false, stake: { pick: 'yes', amount: 10 } } })).toMatch(/Ditt svar är inskickat.*Du har satsat.*Titta på TV:n/s)
   expect(wagering({ me: { balance: 50, may: false, passed: true } })).toContain('Du avstod')
   expect(wagering({ mine: true, challenge, me: { balance: 0, may: false } })).toContain('Väntar på satsningarna')
 })

@@ -187,7 +187,7 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
   const { tiles, groups, placed, hint } = letters.me
-  if (!letters.finished && !tiles.length) return <div className="bokstavsgroten"><Vantevy skickat={`Du har löst ${solved.length} ord`} /></div>
+  if (!letters.finished && !tiles.length) return <div className="bokstavsgroten"><Vantevy detalj={`Du har löst ${solved.length} ord`} /></div>
   if (letters.finished) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
   }

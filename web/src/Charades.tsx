@@ -4,6 +4,7 @@ import type { ElfProfile } from '@tomteland/shared'
 import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
+import { Vantevy } from './Vantevy'
 import { CharadeResult } from './CharadeResult'
 import { CardPicture, CharadeCards } from './CharadeCards'
 import './charades.css'
@@ -114,7 +115,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
             <>
               {round.seat && !cards && <p>Du är {nisse(round.seat)}.</p>}
               {cards ? <p>Vad visar {nisse(round.actor)}?</p>
-                : round.solved ? <p role="status">Rätt! Vänta på de andra.</p>
+                : round.solved ? <Vantevy detalj="Rätt!" />
                 : !tv && <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>

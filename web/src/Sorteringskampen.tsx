@@ -120,7 +120,7 @@ export function SorteringskampenMobil({ sorting, stop }: { sorting: Sorting, sto
   const clock = useClock(me?.ms ?? 0, live)
   if (!me) return <div className="gissatiden sorteringskampen"><p role="status">Titta på TV:n.</p></div>
   if (me.missed) return <div className="gissatiden sorteringskampen"><p role="status">Inte klar. Titta på TV:n.</p></div>
-  if (me.stopped && stage !== 'done') return <div className="gissatiden sorteringskampen"><Vantevy skickat={'Du har stoppat på ' + clockText(me.ms ?? 0)} /></div>
+  if (me.stopped && stage !== 'done') return <div className="gissatiden sorteringskampen"><Vantevy detalj={'Du har stoppat på ' + clockText(me.ms ?? 0)} /></div>
   if (me.stopped) {
     return (
       <div className="gissatiden sorteringskampen">
