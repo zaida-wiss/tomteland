@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { Advantage, GameView } from '@tomteland/shared'
 import { Icon } from './Icon'
+import { Bild } from './Bild'
 import { ElfPicker, type Choice } from './ElfPicker'
 import { Lada } from './Lada'
 import './fordelar.css'
@@ -35,7 +36,7 @@ export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, t
   return (
     <div className="fordelar-val">
       <button type="button" className="fordelar-tillbaka" aria-label="Tillbaka" title="Tillbaka" autoFocus onClick={back}><Icon name="back" /></button>
-      <h3><Icon name={kind} />{name}</h3>
+      <h3><Bild name={kind} />{name}</h3>
       <p>{text}</p>
       {picks && <ElfPicker label="Välj en spelare" choices={choices} selected={target} onPick={pick} />}
       {!allowed && <p>Går att använda när det står Snart minispel.</p>}
@@ -66,7 +67,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
           use={(id, seat) => { flik.current?.focus(); use(id, seat) }} />
         : advantages.length > 0
           ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
-            <button type="button" onClick={() => choose(id)}><Icon name={kind} /><span>{KINDS[kind].name}</span></button>
+            <button type="button" onClick={() => choose(id)}><Bild name={kind} /><span>{KINDS[kind].name}</span></button>
           </li>)}</ul>
           : undefined}
     </Lada>
