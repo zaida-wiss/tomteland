@@ -1,11 +1,20 @@
 import { randomInt } from 'node:crypto'
 import { DRAWING_WORDS } from './drawingWords.js'
+import { PICTURED } from './drawingPictures.js'
 
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
 
+/** Så många bilder behövs innan bara ord med bild slumpas. Färre räcker inte till en hand kort. */
+const ENOUGH_PICTURES = 40
+
+/** Orden som spelet slumpar bland. */
+export function wordPool(pictured: readonly string[] = PICTURED): readonly string[] {
+  return pictured.length >= ENOUGH_PICTURES ? DRAWING_WORDS.filter(word => pictured.includes(cardId(word))) : DRAWING_WORDS
+}
+
 /** Slumpar ett ord som inte redan använts i spelet. Ingen kvar ger undefined. */
 export function pickWord(used: string[], draw: (limit: number) => number = randomInt): string | undefined {
-  const deck = DRAWING_WORDS.filter(word => !used.includes(word))
+  const deck = wordPool().filter(word => !used.includes(word))
   return deck.length ? deck[draw(deck.length)] : undefined
 }
 
@@ -14,8 +23,10 @@ export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
 /** Ett utslag (#511) har sammanlagt högst så lång tid på klockan, delat lika mellan dem som är med. */
 export const PLAYOFF_TIME = 60000
-// Så snabbt efter ett ordbyte är ett tryck en studs från förra ordet: mobilen har redan ritat om knappen.
-const DOUBLE_TAP = 1000
+// Som i julcharaderna: fel kort låser så länge, och så många kort får en vuxen och ett barn.
+const LOCK_TIME = 10000
+const ADULT_CARDS = 20
+const CHILD_CARDS = 10
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -28,15 +39,17 @@ export type Turn = {
   /** Tiden som återstår när pausen började. Klockan står still så länge. */
   frozen?: number
   strokes: Stroke[]
-  /** Numret på ordet i turen, från 1. Följer med Rätt och Hoppa över, så att ett dubbeltryck inte räknas två gånger (#504). */
+  /** Numret på ordet i turen, från 1. Följer med Byt ord, Ångra och Börja om, så att ett gammalt tryck inte räknas. */
   nr: number
-  /** Ord som laget har klarat under turen, det senaste sist. */
-  solved: string[]
-  /** När ordet byttes senast. */
-  changed?: number
-  /** Rätt svar att visa på TV:n medan nästa teckning börjar. */
-  answer?: string
-  /** Ritaren har använt turens enda överhopp. */
+  /** Lagets nummer från 0. Utan lag är det alltid 0. */
+  team?: number
+  /** Varje gissares egna bildkort, som id. */
+  cards: Record<string, string[]>
+  /** De som har tryckt på rätt bild, i ordning. */
+  correct: string[]
+  /** Fel tryck: klockans återstående tid när spelarens lås släpper. Står stilla under paus, som klockan. */
+  locks?: Record<string, number>
+  /** Ritaren har använt turens enda ordbyte. */
   skipped?: boolean
   /** Punkter i teckningar som redan tömts. Gränsen gäller hela turen. */
   spent: number
@@ -44,10 +57,6 @@ export type Turn = {
   time?: number
   /** Ritaren är frånkopplad, och klockan står still tills hen är tillbaka (#733). */
   away?: true
-  /** En protest pågår (#508): vilka ord var och en har kryssat för. Vem som protesterade sparas inte. */
-  votes?: Record<string, number[]>
-  /** Turens protest är redan avgjord. */
-  protested?: true
 }
 
 /** Ljudklippet för ett ord (#509): samma numrering som scripts/rita-gissa-ord.mjs, 200 vardagsord och sedan julorden. */
@@ -56,10 +65,27 @@ export function wordClip(word: string) {
   return index < 200 ? `rita-vardag-${index + 1}` : `rita-jul-${index - 199}`
 }
 
+/** Ordets id: samma nummer som ljudklippet och bilden. */
+export const cardId = (word: string) => wordClip(word).slice('rita-'.length)
+const wordOf = (id: string) => DRAWING_WORDS[(id.startsWith('jul-') ? 200 : 0) + Number(id.split('-')[1]) - 1]!
+
+type Draw = (limit: number) => number
+
+// Gissaren får det rätta kortet och slumpade andra, utan dubbletter och i slumpad ordning.
+function deal(word: string, count: number, draw: Draw): string[] {
+  const others = wordPool().filter(other => other !== word)
+  const hand = [word]
+  while (hand.length < count && others.length) hand.push(...others.splice(draw(others.length), 1))
+  hand.splice(draw(hand.length), 0, ...hand.splice(0, 1))
+  return hand.map(cardId)
+}
+
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
-export function startTurn(drawer: string, used: string[], draw?: (limit: number) => number): Turn | undefined {
+export function startTurn(drawer: string, used: string[], draw: Draw = randomInt, guessers: string[] = [], child: string[] = []): Turn | undefined {
   const word = pickWord(used, draw)
-  return word === undefined ? undefined : { drawer, word, stage: 'waiting', strokes: [], nr: 1, solved: [], spent: 0 }
+  if (word === undefined) return
+  const cards = Object.fromEntries(guessers.map(player => [player, deal(word, child.includes(player) ? CHILD_CARDS : ADULT_CARDS, draw)]))
+  return { drawer, word, stage: 'waiting', strokes: [], nr: 1, cards, correct: [], spent: 0 }
 }
 
 /** Ritaren trycker på ”Jag är redo”. Bara ritaren kan göra det, och bara en gång. */
@@ -78,28 +104,26 @@ export function tickTurn(turn: Turn, now: number): Turn {
 
 const pointCount = (strokes: Stroke[]) => strokes.reduce((sum, stroke) => sum + stroke.points.length, 0)
 
-/** Tömmer teckningen och ger ett nytt ord. Är orden slut tar turen slut. */
-function nextWord(turn: Turn, used: string[], now: number, draw?: (limit: number) => number): Turn {
+const left = (turn: Turn, now: number) => turn.frozen ?? Math.max(0, (turn.deadline ?? now) - now)
+
+/** Ritaren byter ord en gång per tur, innan någon har gissat rätt. Teckningen töms och korten delas om. */
+export function skipTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw: Draw = randomInt): Turn | undefined {
+  if (turn.stage !== 'drawing' || player !== turn.drawer || nr !== turn.nr || turn.skipped || turn.correct.length ||
+      turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
   const word = pickWord(used, draw)
-  const cleared = { ...turn, changed: now, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
-  return word === undefined ? { ...cleared, stage: 'finished', deadline: undefined } : { ...cleared, word }
+  if (word === undefined) return
+  const cards = Object.fromEntries(Object.entries(turn.cards).map(([guesser, hand]) => [guesser, deal(word, hand.length, draw)]))
+  return { ...turn, word, cards, locks: undefined, skipped: true, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
 }
 
-// Rätt och Hoppa över gäller bara ritarens ord nummer `nr`, medan klockan går.
-const onWord = (turn: Turn, player: string, nr: number, now: number) =>
-  turn.stage === 'drawing' && player === turn.drawer && nr === turn.nr && turn.frozen === undefined && turn.deadline !== undefined && turn.deadline > now &&
-  (turn.changed === undefined || now - turn.changed >= DOUBLE_TAP)
-
-/** Laget har gissat rätt: ordet räknas, och ritaren får ett nytt. */
-export function rightTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
-  if (!onWord(turn, player, nr, now)) return
-  return nextWord({ ...turn, solved: [...turn.solved, turn.word], answer: turn.word }, used, now, draw)
-}
-
-/** Ritaren hoppar över ordet, en gång per tur. Det räknas inte och visas inte. */
-export function skipTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw?: (limit: number) => number): Turn | undefined {
-  if (!onWord(turn, player, nr, now) || turn.skipped) return
-  return nextWord({ ...turn, skipped: true }, used, now, draw)
+/** Ett tryck på ett bildkort: rätt kort räknas, fel kort låser gissaren. Bara medan klockan går. */
+export function guessDrawing(turn: Turn, player: string, id: string, now: number): Turn | undefined {
+  if (turn.stage !== 'drawing' || turn.frozen !== undefined || turn.correct.includes(player) || !turn.cards[player]?.includes(id)) return
+  const time = left(turn, now)
+  const lock = turn.locks?.[player]
+  if (time <= 0 || lock !== undefined && time > lock) return
+  if (id !== cardId(turn.word)) return { ...turn, locks: { ...turn.locks, [player]: time - LOCK_TIME } }
+  return { ...turn, correct: [...turn.correct, player] }
 }
 
 // Ångra och Börja om (#507): de borttagna punkterna räknas inte mot turens gräns (beslut 2026-12-24).
@@ -117,22 +141,26 @@ export function clearTurn(turn: Turn, player: string, nr: number, now: number): 
   return onDrawing(turn, player, nr, now) ? { ...turn, strokes: [] } : undefined
 }
 
-/** Vad en spelare får se. Ordet visas bara för ritaren, efter ”Jag är redo”. */
+/** Vad en spelare får se. Ordet visas för ritaren efter ”Jag är redo”, och för alla när turen är slut. */
 export function drawingView(turn: Turn, player: string | undefined, now: number) {
-  // När tiden är slut får alla veta vad det var.
   const word = turn.stage === 'finished' || player === turn.drawer && turn.stage !== 'waiting' ? turn.word : undefined
+  const solved = !!player && turn.correct.includes(player)
+  const hand = turn.stage === 'drawing' && player && !solved ? turn.cards[player] : undefined
+  const lock = hand && turn.locks?.[player!]
+  const time = left(turn, now)
   return {
     stage: turn.stage,
-    ...turn.deadline !== undefined && { remaining: turn.frozen ?? Math.max(0, turn.deadline - now) },
+    ...turn.deadline !== undefined && { remaining: time },
     strokes: turn.strokes,
     nr: turn.nr,
-    solved: turn.solved.length,
-    ...turn.answer !== undefined && { answer: turn.answer },
     ...turn.away && { away: true as const },
-    ...player === turn.drawer && { drawer: true, spent: turn.spent, ...turn.skipped && { skipped: true } },
-    ...word !== undefined && { word },
+    ...player === turn.drawer && { drawer: true, spent: turn.spent, ...(turn.skipped || turn.correct.length) && { skipped: true } },
+    ...word !== undefined && { word, id: cardId(word), ...PICTURED.includes(cardId(word)) && { picture: true } },
     // Klippets namn säger vilket ordet är, så bara ritaren får det, medan turen pågår.
-    ...word !== undefined && turn.stage !== 'finished' && { clip: wordClip(word) }
+    ...word !== undefined && turn.stage !== 'finished' && { clip: wordClip(word) },
+    ...hand && { cards: hand.map(id => ({ id, text: wordOf(id), clip: `rita-${id}`, ...PICTURED.includes(id) && { picture: true } })) },
+    ...lock !== undefined && time > lock && { lock: { id: lock, ms: time - lock } },
+    ...solved && { solved }
   }
 }
 

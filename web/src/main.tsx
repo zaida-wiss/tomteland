@@ -149,7 +149,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   )
 }
 
-function Game({ game, players, mySeat, profiles, castStage, introDone, liveStroke }: { liveStroke?: NonNullable<GameView['drawing']>['strokes'][number], game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
   const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.skating?.stage === 'done' || game.minigame || game.result))
@@ -183,7 +183,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const betting = !!game.bet && game.bet.stage !== 'done'
   const letters = !!game.letters && !game.letters.finished
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
-  const drawing = !!game.drawing && !game.drawing.match?.result
+  const drawing = !!game.drawing && !game.drawing.match?.payouts
   const skating = !!game.skating && game.skating.stage !== 'done'
   const playing = timing || reaction || betting || letters || skating || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
@@ -216,17 +216,15 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.drawing && (tv
-        ? <DrawingTv drawing={game.drawing} names={game.names} paused={game.paused} live={liveStroke} />
+        ? <DrawingTv drawing={game.drawing} names={game.names} profiles={profiles} paused={game.paused} lives={liveStrokes} />
         : <DrawingMobile paused={game.paused} drawing={game.drawing}
             ready={() => { if (socket.connected) socket.emit('drawready') }}
             send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
-            right={nr => { if (socket.connected) socket.emit('drawright', nr) }}
+            guess={card => { if (socket.connected) socket.emit('drawguess', card) }}
             skip={nr => { if (socket.connected) socket.emit('drawskip', nr) }}
             sendLive={stroke => { if (socket.connected) socket.volatile.emit('strokeLive', stroke) }}
             undo={nr => { if (socket.connected) socket.emit('drawundo', nr) }}
-            clear={nr => { if (socket.connected) socket.emit('drawclear', nr) }}
-            protest={() => { if (socket.connected) socket.emit('drawprotest') }}
-            vote={words => { if (socket.connected) socket.emit('drawvote', words) }} />)}
+            clear={nr => { if (socket.connected) socket.emit('drawclear', nr) }} />)}
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -399,7 +397,7 @@ function App() {
   const [state, setState] = useState<Parameters<ServerEvents['state']>[0]>()
   const [game, setGame] = useState<GameView>()
   // Det pågående strecket i Rita-gissa, bara på TV:n. Nästa vy av spelet ersätter det.
-  const [liveStroke, setLiveStroke] = useState<NonNullable<GameView['drawing']>['strokes'][number]>()
+  const [liveStrokes, setLiveStrokes] = useState<Record<number, NonNullable<GameView['drawing']>['strokes'][number]>>({})
   const [rejected, setRejected] = useState(false)
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState<'left' | 'ended'>()
@@ -523,7 +521,7 @@ function App() {
       check()
     })
     socket.on('state', setState)
-    socket.on('strokeLive', setLiveStroke)
+    socket.on('strokeLive', (stroke, team) => setLiveStrokes(now => ({ ...now, [team]: stroke })))
     let previous: GameView | undefined
     socket.on('game', view => {
       if (closed) return
@@ -534,7 +532,7 @@ function App() {
         (view.wyr?.stage === 'placing' && view.wyr.question !== previous.wyr?.question)
       )) navigator.vibrate?.(120)
       previous = view
-      setLiveStroke(undefined)
+      setLiveStrokes({})
       setGame(view)
     })
     socket.on('missingRoom', id => { if (id === viewId || (id === currentRoom() && savedSession(activeKey()))) finish() })
@@ -657,7 +655,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} liveStroke={liveStroke} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} liveStrokes={liveStrokes} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

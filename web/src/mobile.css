@@ -145,7 +145,7 @@ main:not(.tv) > .egna-saker button.gissningar-titta { border: 3px solid var(--fo
 /* Symbolraden uppe på mobilen får en egen remsa, så att ingen symbol täcker rubriken eller nissen (#895).
    Would you rather och samtalet har redan plats för symbolerna i sin egen vy. */
 /* Medan ritaren ritar är symbolerna till vänster dolda (drawing.css), så där behövs ingen remsa. */
-main:not(.tv, :has(.wyr-mobile), :has(> .anonymous-call), :has(.drawing-mobile[data-stage="drawing"] .drawing-tools))[data-playing=true]:has(> .egna-saker) {
+main:not(.tv, :has(.wyr-mobile), :has(> .anonymous-call), :has(.drawing-mobile[data-stage="drawing"] .drawing-tools), :has(.drawing-gissa))[data-playing=true]:has(> .egna-saker) {
   padding-top: calc(52px - clamp(4px, 1dvh, 12px));
   & section { padding-block: .15rem }
 }

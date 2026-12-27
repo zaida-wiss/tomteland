@@ -6,29 +6,29 @@ const stroke = { points: [[0.1, 0.1], [0.9, 0.9]] as [number, number][], color: 
 
 // #503: ordet syns bara för ritaren på mobilen. TV:n visar det först när tiden är slut.
 it('TV:n visar strecken men inte ordet medan turen pågår', () => {
-  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, strokes: [stroke], nr: 1, solved: 0 }} />)
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, strokes: [stroke], nr: 1 }} />)
   expect(html).toContain('<polyline')
   expect(html).toContain('Ritar nu')
   expect(html).not.toContain('Ordet var')
 })
 
 it('TV:n visar ordet när tiden är slut', () => {
-  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'finished', word: 'Katt', strokes: [stroke], nr: 1, solved: 0 }} />)
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'finished', word: 'Katt', strokes: [stroke], nr: 1 }} />)
   expect(html).toContain('Ordet var')
   expect(html).toContain('Katt')
 })
 
 it('ritaren ser Redo före läsningen och ordet under hela turen', () => {
-  const waiting = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, drawer: true }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const waiting = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, drawer: true }} ready={() => undefined} send={() => undefined} guess={() => undefined} skip={() => undefined} />)
   expect(waiting).toContain('>Redo</button>')
   expect(waiting).not.toContain('Katt')
-  const drawing = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [], nr: 1, solved: 0, drawer: true, word: 'Katt' }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const drawing = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [], nr: 1, drawer: true, word: 'Katt' }} ready={() => undefined} send={() => undefined} guess={() => undefined} skip={() => undefined} />)
   expect(drawing).toContain('Katt')
   expect(drawing).toContain('<svg')
 })
 
 it('andra på mobilen ser inte ordet och kan inte trycka på Redo', () => {
-  const html = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [stroke], nr: 1, solved: 0 }} ready={() => undefined} send={() => undefined} right={() => undefined} skip={() => undefined} />)
+  const html = renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 100000, strokes: [stroke], nr: 1 }} ready={() => undefined} send={() => undefined} guess={() => undefined} skip={() => undefined} />)
   expect(html).not.toContain('>Redo</button>')
   expect(html).toContain('Titta på TV:n')
 })
@@ -43,79 +43,57 @@ it('räknar hur många punkter som får ritas i nästa streck', () => {
   expect(strokeLimit([{ ...stroke, points: Array.from({ length: 10000 }, () => [0.5, 0.5] as [number, number]) }])).toBe(0)
 })
 
-// #504: rätt gissning ger ett nytt ord.
 const none = () => undefined
-const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', strokes: [], nr: 2, solved: 1, drawer: true, word: 'Hund', ...extra }} ready={none} send={none} right={none} skip={none} />)
+const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', strokes: [], nr: 2, drawer: true, word: 'Hund', id: 'vardag-2', ...extra }} ready={none} send={none} guess={none} skip={none} />)
+const match = { turn: 2, turns: 6, drawer: 2, points: [50, 0, 100], correct: [1, 3] }
+const names = ['Ada', 'Bo', 'Cia']
+const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, match, ...extra }} />)
+const guesser = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, match, seat: 1, ...extra }} ready={none} send={none} guess={none} skip={none} />)
 
-it('TV:n visar rätt svar och hur många ord laget har klarat', () => {
-  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', strokes: [], nr: 2, solved: 1, answer: 'Katt' }} />)
-  expect(html).toContain('Rätt svar')
-  expect(html).toContain('Katt')
-  expect(html).toContain('klarat 1 ord')
+// Ägaren 2026-12-27: orden får bilder, man gissar genom att trycka på bilden och det sker inte i lag.
+it('gissaren ser bildkort att trycka på, med bilden när den finns och annars bara ordet', () => {
+  const html = guesser({ cards: [{ id: 'jul-1', text: 'Tomte', clip: 'rita-jul-1', picture: true }, { id: 'jul-2', text: 'Luva', clip: 'rita-jul-2' }] })
+  expect(html).toContain('aria-label="Tomte"')
+  expect(html).toContain('/rita/jul-1.webp')
+  expect(html).not.toContain('/rita/jul-2.webp')
+  expect(html).toContain('aria-label="Lyssna på: Luva"')
 })
 
-it('TV:n visar både det sista rätta antalet och ordet som inte hanns med', () => {
-  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'finished', strokes: [], nr: 3, solved: 2, answer: 'Katt', word: 'Hund' }} />)
-  expect(html).toContain('klarat 2 ord')
-  expect(html).toContain('Hund')
-  expect(html).not.toContain('Katt')
+it('ritaren ser bilden innan ritandet börjar', () => {
+  for (const stage of ['reading', 'drawing']) expect(mobile({ stage, picture: true })).toContain('/rita/vardag-2.webp')
+  expect(mobile({ stage: 'reading' })).not.toContain('/rita/')
 })
 
-it('ritaren har Rätt och Hoppa över medan klockan går, och överhoppet försvinner när det är använt', () => {
-  expect(mobile({})).toContain('>Rätt</button>')
-  expect(mobile({})).toContain('aria-label="Hoppa över ordet"')
-  expect(mobile({ skipped: true })).not.toContain('Hoppa över')
-  for (const stage of ['reading', 'finished']) {
-    expect(mobile({ stage })).not.toContain('>Rätt</button>')
-    expect(mobile({ stage })).not.toContain('Hoppa över')
-  }
+it('ritaren trycker inte på Rätt: gissningarna avgörs av bilderna', () => {
+  expect(mobile({})).not.toContain('>Rätt</button>')
+  expect(mobile({})).toContain('aria-label="Byt ord"')
+  expect(mobile({ skipped: true })).not.toContain('Byt ord')
+  for (const stage of ['reading', 'finished']) expect(mobile({ stage })).not.toContain('Byt ord')
 })
 
-// #505: lag, turordning och vinnare. Färg är aldrig ensam signal: varje lag har en egen form och ett nummer.
-const names = ['Ada', 'Bo', 'Cia', 'Dan']
-const match = { teams: [[1, 3], [2, 4]], team: 1, drawer: 2, scores: [1, 0] }
-const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match, ...extra }} />)
-const mobileHtml = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'waiting', strokes: [], nr: 1, solved: 0, match: { ...match, mine: 0 }, ...extra }} ready={none} send={none} right={none} skip={none} />)
+it('den som gissat rätt får veta det', () => {
+  expect(guesser({ solved: true })).toContain('Rätt!')
+})
 
-it('TV:n visar lagen före start och vem som ritar härnäst', () => {
+it('TV:n visar vems tur det är och omgången, aldrig några lag', () => {
   const html = tvHtml({})
-  for (const text of ['▲ Lag 1', 'Ada, Cia', '● Lag 2', 'Bo, Dan', 'Bo ritar för ● Lag 2']) expect(html).toContain(text)
+  expect(html).toContain('Bo ritar')
+  expect(html).toContain('Omgång 2 av 6')
+  expect(html).not.toContain('Lag')
 })
 
-it('TV:n visar resultatet och hur många tomtepengar var och en får', () => {
-  const html = tvHtml({ stage: 'finished', match: { ...match, scores: [3, 1], result: { winners: [0] } } })
-  expect(html).toContain('▲ Lag 1 vinner')
-  expect(html).toContain('150 tomtepengar var')
-  expect(html).toContain('3 ord')
-  expect(html).not.toContain('ritar för')
+it('TV:n visar efter turen ordet, bilden och de som gissade rätt', () => {
+  const html = tvHtml({ stage: 'finished', word: 'Katt', id: 'vardag-1', picture: true })
+  for (const text of ['Ordet var', 'Katt', '/rita/vardag-1.webp', 'Ada', 'Cia', '+50']) expect(html).toContain(text)
+  expect(tvHtml({ stage: 'finished', word: 'Katt', match: { ...match, correct: [] } })).toContain('Ingen gissade rätt')
 })
 
-it('säger inget om en pott, och klarar en överhoppad match utan vinnare', () => {
-  const html = tvHtml({ stage: 'finished', match: { ...match, result: { winners: [] } } })
-  expect(html).toContain('Rita-gissa är slut')
-  expect(html).not.toMatch(/pott|vinner/)
-})
-
-it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () => {
-  expect(mobileHtml({})).toContain('Du är med i ▲ Lag 1')
-  expect(mobileHtml({ drawer: true })).toContain('Du är med i ▲ Lag 1')
-  const won = mobileHtml({ stage: 'finished', match: { ...match, mine: 0, result: { winners: [0] } } })
-  expect(won).toContain('Ditt lag vann')
-  expect(won).toContain('50 tomtepengar var')
-  expect(mobileHtml({ stage: 'drawing' })).toContain('50 tomtepengar var')
-  const lost = mobileHtml({ stage: 'finished', match: { ...match, mine: 1, result: { winners: [0] } } })
-  expect(lost).toContain('▲ Lag 1 vann')
-  expect(lost).not.toContain('Ditt lag vann')
-})
-
-// #511: lika på förstaplatsen ger ett utslag mellan just de lagen.
-it('TV:n och mobilen säger att det är utslag och vilka lag som är med', () => {
-  const playoff = { ...match, playoff: [0, 1] }
-  const waiting = tvHtml({ stage: 'waiting', match: playoff })
-  expect(waiting).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
-  expect(tvHtml({ stage: 'drawing', remaining: 30000, match: playoff })).toContain('Utslag · ')
-  expect(mobileHtml({ match: { ...playoff, mine: 0 } })).toContain('Utslag mellan ▲ Lag 1 och ● Lag 2')
-  expect(tvHtml({ stage: 'waiting', match })).not.toContain('Utslag')
+it('när spelet är slut visar TV:n det och mobilen det egna', () => {
+  const done = { ...match, payouts: [100, 100, 100] }
+  expect(tvHtml({ stage: 'finished', word: 'Katt', match: done })).toContain('Rita-gissa är slut')
+  const own = guesser({ stage: 'finished', match: done })
+  expect(own).toContain('100 tomtepengar')
+  expect(own).toContain('Titta på TV:n')
 })
 
 // #507: Ångra och Börja om finns bland verktygen medan man ritar.
@@ -135,40 +113,27 @@ it('ritaren har ljudknappen med hörlurspåminnelsen när klippet finns', () => 
 
 // #732: det pågående strecket ritas på TV:n.
 it('TV:n ritar det pågående strecket utöver de färdiga', () => {
-  const drawing = { stage: 'drawing' as const, strokes: [stroke], nr: 1, solved: 0 }
+  const drawing = { stage: 'drawing' as const, strokes: [stroke], nr: 1 }
   expect(renderToStaticMarkup(<DrawingTv drawing={drawing} live={stroke} />).match(/<polyline/g)).toHaveLength(2)
   expect(renderToStaticMarkup(<DrawingTv drawing={drawing} />).match(/<polyline/g)).toHaveLength(1)
 })
 
 // #733: väntan visas med symbol och text.
 it('TV:n säger att spelet väntar när ritaren är frånkopplad', () => {
-  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, away: true, strokes: [], nr: 1, solved: 0 }} />)
+  const html = renderToStaticMarkup(<DrawingTv drawing={{ stage: 'drawing', remaining: 90000, away: true, strokes: [], nr: 1 }} />)
   expect(html).toContain('⏳')
   expect(html).toContain('Väntar på att ritaren ansluter igen')
 })
 
-// #508: protest efter turen.
-const finished = { stage: 'finished' as const, remaining: 10000, word: 'Katt', strokes: [], nr: 3, solved: 2 }
-
-it('TV:n säger att det går att protestera och visar sedan Protest pågår, aldrig vem', () => {
-  expect(tvHtml({ ...finished, protest: {} })).toContain('kan protestera')
-  const voting = tvHtml({ ...finished, protest: { active: true, votesLeft: 2 } })
-  expect(voting).toContain('Protest pågår')
-  expect(voting).toContain('2 röster saknas')
+// Fler än tio spelare: lagen ritar samtidigt och TV:n visar alla teckningarna.
+it('TV:n visar varje lags teckning för sig, med form och nummer så att färg inte behövs', () => {
+  const board = (team: number, drawer: number) => ({ team, drawer, stage: 'drawing' as const, remaining: 90000, strokes: [stroke], nr: 1, correct: [] })
+  const html = renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'drawing', strokes: [], nr: 1, match, boards: [board(0, 1), board(1, 2)] }} />)
+  expect(html.match(/<svg/g)).toHaveLength(2)
+  for (const text of ['▲ Lag 1', '● Lag 2', 'Ada ritar', 'Bo ritar']) expect(html).toContain(text)
 })
 
-it('de andra lagen får Protestera och kryssar sedan för orden', () => {
-  expect(mobileHtml({ ...finished, protest: { can: true } })).toContain('>Protestera</button>')
-  expect(mobileHtml({ ...finished, protest: {} })).not.toContain('Protestera')
-  const voting = mobileHtml({ ...finished, protest: { active: true, votesLeft: 2, words: ['Gran', 'Haj'] } })
-  expect(voting.match(/type="checkbox"/g)).toHaveLength(2)
-  for (const text of ['Gran', 'Haj', '>Skicka</button>']) expect(voting).toContain(text)
-  expect(mobileHtml({ ...finished, protest: { active: true, votesLeft: 2 } })).toContain('Protest pågår')
-})
-
-// #929: orden man röstar om går att få upplästa.
-it('har en ljudknapp vid varje ord i protesten', () => {
-  const html = mobileHtml({ ...finished, protest: { active: true, votesLeft: 2, words: ['Gran', 'Haj'], clips: ['rita-jul-1', 'rita-jul-2'] } })
-  expect(html).toContain('aria-label="Lyssna på: Gran"')
-  expect(html).toContain('aria-label="Lyssna på: Haj"')
+it('mobilen säger vilket lag man är med i när det finns lag', () => {
+  expect(guesser({ match: { ...match, team: 1, teams: [[1], [2, 3]] } })).toContain('● Lag 2')
+  expect(guesser({})).not.toContain('Lag')
 })

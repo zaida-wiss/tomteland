@@ -57,3 +57,4 @@
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
+- Rita-gissa med bildkort, utan lag upp till tio spelare (byggt, bilder för 32 av 300 ord) – [#1046](https://github.com/zaida-wiss/tomteland/issues/1046)

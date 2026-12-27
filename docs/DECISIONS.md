@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
+
 ## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
 Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
 

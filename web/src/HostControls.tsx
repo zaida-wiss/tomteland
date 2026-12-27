@@ -85,7 +85,7 @@ export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: G
       {game.bet?.stage === 'ready' && !game.paused && (
         <button onClick={() => sure('Byta till en ny utmaning?', () => host('swap'))} aria-label="Byt utmaning" title="Byt utmaning"><Icon name="swap" /></button>
       )}
-      {!game.timing?.utslag && (timing || reaction || betting || letters || skating || (!!game.drawing?.match && !game.drawing.match.result) || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
+      {!game.timing?.utslag && (timing || reaction || betting || letters || skating || (!!game.drawing?.match && !game.drawing.match.payouts) || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}
       {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}

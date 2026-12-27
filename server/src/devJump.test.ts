@@ -23,7 +23,7 @@ it('går till julcharadens start, pågående spel och resultat', () => {
 })
 
 it('går till Rita-gissa, där den första spelaren har startat en tur', () => {
-  expect(jump('drawing').drawing).toMatchObject({ drawer: 'a', stage: 'waiting' })
+  expect(jump('drawing').drawing).toMatchObject([{ drawer: 'a', stage: 'waiting' }])
 })
 
 it('går till Sorteringskampen, där förberedelsen har börjat', () => {

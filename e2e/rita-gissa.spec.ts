@@ -58,7 +58,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expectNothingCut(drawer, 'mobil ritar')
   // #509: ljudknappen finns bara hos ritaren.
   await expect(guesser.getByRole('button', { name: 'Läs upp', exact: true })).toHaveCount(0)
-  for (const name of ['Rätt', 'Hoppa över ordet', 'Ångra', 'Börja om', 'Läs upp']) {
+  for (const name of ['Byt ord', 'Ångra', 'Börja om', 'Läs upp']) {
     const size = (await drawer.getByRole('button', { name, exact: true }).boundingBox())!
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
   }
@@ -118,25 +118,27 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expect(lines).toHaveCount(0)
   await stroke(0.5)
   await expect(lines).toHaveCount(1)
-  // #504: överhoppet ger ett nytt ord utan poäng, och finns bara en gång per tur.
+  // Ordet går att byta en gång per tur, så länge ingen har gissat rätt.
   const shown = drawer.getByTestId('drawing-word')
-  await drawer.getByRole('button', { name: 'Hoppa över ordet' }).click()
+  await drawer.getByRole('button', { name: 'Byt ord' }).click()
   await expect(shown).not.toHaveText(word)
   await expect(lines).toHaveCount(0)
-  await expect(drawer.getByRole('button', { name: 'Hoppa över ordet' })).toHaveCount(0)
-  await expect(tv.getByText('Laget har klarat 0 ord')).toBeVisible()
+  await expect(drawer.getByRole('button', { name: 'Byt ord' })).toHaveCount(0)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
+  await expect(drawer.getByRole('button', { name: 'Rätt', exact: true })).toHaveCount(0)
 
-  // Rätt: svaret visas på TV:n, pappret töms och nästa ord kommer direkt.
+  // Ägaren 2026-12-27: gissaren trycker på bilden. Korten får minst två tredjedelar av skärmen.
   const second = (await shown.innerText()).trim()
-  // Ett tryck inom en sekund efter ordbytet räknas som en studs från förra ordet.
-  await drawer.waitForTimeout(1100)
-  await drawer.getByRole('button', { name: 'Rätt', exact: true }).dblclick()
-  await expect(shown).not.toHaveText(second)
-  await expect(tv.getByText('Laget har klarat 1 ord')).toBeVisible()
-  await expect(tv.locator('.drawing-right')).toHaveText(`Rätt svar: ${second}`)
-  await expect(tv.locator('.drawing-right')).toBeHidden({ timeout: 10000 })
-  await expect(guesser.getByRole('button', { name: 'Rätt', exact: true })).toHaveCount(0)
+  const cards = guesser.locator('.kort-rutnat')
+  await expect(cards.locator('.kort')).toHaveCount(20)
+  const grid = (await cards.boundingBox())!
+  expect(grid.height, 'kortens höjd av 568').toBeGreaterThanOrEqual(568 * 2 / 3)
+  expect(await violations(guesser)).toEqual([])
+  await expectMobileFit(guesser)
+  // Fel bild låser en stund.
+  await cards.locator(`.kort:not([aria-label="${second}"])`).first().click()
+  await expect(guesser.getByText('Fel svar. Vänta en stund.')).toBeVisible()
+  await expect(cards).toHaveCount(0)
 
   // #737: sekunderna på TV:n räknar ner mellan händelserna och står still under paus.
   const clock = tv.locator('.drawing-status [aria-label$="sekunder kvar"]')
@@ -162,5 +164,11 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
     await expect.poll(() => tv.locator('.drawing-tv .drawing-board').evaluate(el => Math.ceil(el.getBoundingClientRect().bottom) - innerHeight),
       { message: `teckningen i ${size.height}p` }).toBeLessThanOrEqual(0)
   }
+  // Rätt bild: turen är slut, och TV:n visar ordet och vem som gissade rätt.
+  await guesser.locator(`.kort-rutnat .kort[aria-label="${second}"]`).click({ timeout: 20000 })
+  await expect(tv.getByText('Ordet var')).toBeVisible()
+  await expect(tv.locator('.drawing-tv').getByText('+50')).toBeVisible()
+  expect(await violations(tv)).toEqual([])
+  await expectNothingCut(tv, 'TV ordet')
   for (const phone of phones) await phone.close()
 })
