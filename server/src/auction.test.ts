@@ -238,7 +238,7 @@ describe('auktion direkt efter Would you rather', () => {
     expect(view(game).wyr).toBeUndefined()
   })
 
-  it('när alla har bjudit eller avstått går spelet vidare till väntan före plats 2 med Klar och Nästa', () => {
+  it('när alla har bjudit eller avstått går spelet vidare till redo-steget på plats 2 med Klar och Nästa', () => {
     const context = ctx()
     let game = afterQuestions(context)
     for (const player of ['a', 'b', 'c']) game = play(game, { type: 'pass', player }, context)!
@@ -246,11 +246,12 @@ describe('auktion direkt efter Would you rather', () => {
     game = klara(game, context)
     expect(game.phase).toBe('round-2')
     expect(game.auction).toBeUndefined()
-    expect(game.wait).toMatchObject({ after: false })
+    expect(game.wait).toBeUndefined()
+    expect(view(game).preparation).toBeDefined()
     expect(game.done).toEqual([])
   })
 
-  it('TV:ns hoppa över går direkt till väntan före plats 2, och buden som finns räknas', () => {
+  it('TV:ns hoppa över går direkt till redo-steget på plats 2, och buden som finns räknas', () => {
     const context = ctx()
     let game: Game = { ...afterQuestions(context), coins: { a: 100 } }
     game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 10 }, context)!
@@ -258,7 +259,8 @@ describe('auktion direkt efter Would you rather', () => {
     expect(game.coins).toEqual({ a: 90 })
     expect(game.phase).toBe('round-2')
     expect(game.auction).toBeUndefined()
-    expect(game.wait).toMatchObject({ after: false })
+    expect(game.wait).toBeUndefined()
+    expect(view(game).preparation).toBeDefined()
   })
 
   it('en fördel köpt här blandas inte ihop med en köpt efter plats 2', () => {
@@ -278,13 +280,15 @@ describe('auktion direkt efter Would you rather', () => {
     expect(view(game).narration).toBeUndefined()
     const next = play(game, { type: 'host', action: 'skip' }, context)!
     expect(view(next).story).toBeUndefined()
-    expect(view(next).narration).toBeUndefined()
+    // Redo-steget kommer direkt efter auktionen (ägaren 2026-12-27), med sitt eget klipp.
+    expect(view(next).narration).toBe('berattare-minispel')
   })
 
-  it('utan auktion går spelet vidare till väntan som förut', () => {
+  it('utan auktion går spelet direkt till redo-steget', () => {
     const game = afterQuestions(ctx([]))
     expect(game.phase).toBe('round-2')
     expect(game.auction).toBeUndefined()
-    expect(game.wait).toMatchObject({ after: false })
+    expect(game.wait).toBeUndefined()
+    expect(view(game).preparation).toBeDefined()
   })
 })

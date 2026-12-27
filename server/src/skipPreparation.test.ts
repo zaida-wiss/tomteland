@@ -9,9 +9,8 @@ const skip = { type: 'host', action: 'skip', step: 'preparation' } as const
 function preparing(ready: string[]) {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, context)!
-  // Förbi Would you rather och de tre minuterna före minispelet.
+  // Förbi Would you rather.
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
-  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!

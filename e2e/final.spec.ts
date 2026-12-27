@@ -38,7 +38,6 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)
-    if (round > 2) await skipWait(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()

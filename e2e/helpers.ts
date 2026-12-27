@@ -11,7 +11,6 @@ export async function skipIntro(tv: Page) {
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)
-  await skipWait(tv)
 }
 
 // Efter Would you rather öppnar Nisseauktionen i utvecklingsläget (#897). Den driftsatta servern säljer inget.
@@ -24,7 +23,7 @@ export async function skipWyr(tv: Page) {
   await expect(tv.locator('.story')).toContainText('slår larm')
   await goOn(tv)
   const auction = tv.getByRole('button', { name: 'Hoppa över auktionen' })
-  await auction.or(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).waitFor()
+  await auction.or(tv.getByRole('heading', { name: 'Snart minispel' })).waitFor()
   if (await auction.isVisible()) await skipAuction(tv)
 }
 
@@ -43,7 +42,7 @@ export async function skipSummary(tv: Page) {
   await goOn(tv)
 }
 
-// Tre minuter före och efter varje minispel (#322): TV:n hoppar över dem i stället för att vänta.
+// Tre minuter efter varje minispel (#322): TV:n hoppar över dem i stället för att vänta.
 export async function skipWait(tv: Page) {
   const button = tv.getByRole('button', { name: 'Hoppa över väntetiden' })
   await button.waitFor()

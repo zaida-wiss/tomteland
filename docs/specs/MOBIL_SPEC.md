@@ -27,7 +27,7 @@ Efter detektivstugan går man till en ny plats och kommer in i ett rum. 5 nissar
 
 ### På platsen och efter minispelet (beslut 2026-12-26, #892)
 
-På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på Redo på Snart minispel.
+På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på Redo på Snart minispel. Byggt 2026-12-27 (#1030): det finns ingen väntetid före minispelet.
 
 I resultatet visar TV:n hur många anonyma tips som delats ut, vem som har köpt samtal (aldrig vem de ringde eller vad som sades, beslut 2026-12-24, #760), hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
