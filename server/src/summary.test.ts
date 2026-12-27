@@ -45,6 +45,8 @@ it('efter resultatlistan börjar väntan, och auktionen visar inget av resultate
   expect(view(game).summary).toBeUndefined()
   expect(view(game).result).toBeUndefined()
   expect(view(game, undefined, 1000).wait).toEqual({ after: true, remaining: 180000 })
+  // Väntan visar bara väntan: utfallet har redan visats.
+  for (const player of [undefined, 'a']) expect(view(game, player, 1000).letters).toBeUndefined()
   game = skip(game)
   const tv = view(game)
   expect(tv.auction).toBeDefined()

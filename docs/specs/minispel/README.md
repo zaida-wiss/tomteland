@@ -76,7 +76,7 @@ Efter varje avslutat minispel kommer en skärm i taget, likadan princip på TV o
 
 1. **Utfallet**, minispelets egen vy (tider, ord, vinnare). Tolkning: utfallet behålls som egen skärm.
 2. **Resultatlistan**: en lodrät lista med spelarens ansikte (egen bild, annars nissens) och namn, i placeringsordning, med tomtepengar från minispelet och totalt. Många spelare delas i flera lodräta kolumner på TV:n, så att alla 30 ryms.
-3. Sedan de tre minuterna efter minispelet och auktionen. Efter Would you rather kommer resultatlistan, sedan [vad som har hänt](../SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), sedan auktionen.
+3. Sedan de tre minuterna efter minispelet, utan minispelets utfall, och auktionen. Efter Would you rather kommer resultatlistan, sedan [vad som har hänt](../SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), sedan auktionen.
 
 På utfallet och listan trycker alla Klar, och TV:n visar överst vilka som inte har gjort det. Alla anslutna räknas, så en frånkopplad spelare stoppar ingen, och TV:n kan alltid gå vidare. Ingen tidsgräns. Inget byter skärm av sig självt. Poäng visas inte mellan rundor eller frågor.
 

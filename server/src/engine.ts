@@ -1082,8 +1082,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && { me: { done: game.done.includes(player), started: game.starters.includes(player), left: game.left.includes(player) } }
   }
   // Auktionsskärmen visar bara auktionen, inte platsens gamla minispel eller resultat (#946).
-  // Likadant för resultatlistan: en sak i taget (#760).
-  if (game.auction || game.summary === 'scores' || game.summary === 'wyr') {
+  // Likadant för resultatlistan, och väntan efter den: en sak i taget (#760).
+  if (game.auction || game.summary === 'scores' || game.summary === 'wyr' || (game.wait?.after && !game.timing?.utslag)) {
     for (const key of MINIGAME_VIEWS) if (key !== 'result' || game.auction) delete seen[key]
   }
   return seen
