@@ -2,6 +2,8 @@
 
 **Förslag för granskning.** [Motivlistan](WYR_MOTIV.csv) innehåller fråga, exakt svar och ett konkret bildförslag för samtliga 200 svar i [frågebanken](WYR_QUESTIONS.md). Inga bilder har beställts eller godkänts här. Ägaren har godkänt AI-bilder i förväg enligt [beslutet den 20 december](../DECISIONS.md). Spelet använder bara färdiga filer.
 
+Vill du göra bilderna i ChatGPT finns färdiga [prompter per fråga](WYR_PROMPTAR.md), sex rutor i en bild.
+
 ## Varför 200 motiv?
 
 Åtta grupper × fem varianter × fem svar ger 200 filer enligt [WYR-specifikationen, punkt 12](minispel/would-you-rather.md). Samma personlighetsdrag kan vara att bygga en rutschbana i 2A och att göra skuggdjur i 2C. En gemensam bild för draget skulle både dölja handlingen och ge en ledtråd till den interna profilen. Återanvänd figur, ljus och miljö inom frågan. Byt handling och rekvisita. Ett spel använder bara 40 av filerna.

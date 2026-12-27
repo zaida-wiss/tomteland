@@ -6,7 +6,7 @@ import { narration, narrationManuscript } from './narration.js'
 import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
 import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
-import { aboutMinigame, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, leaveTurn, pauseTurn, readyTurn, resumeTurn, rightTurn, skipTurn, startTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, matchView, replaceDrawer, protestTurn, protestView, startMatch, tallyProtest, TEAM_PLAYERS, voteTurn, type Match } from './drawingMatch.js'
@@ -734,7 +734,7 @@ function arrive(game: Game, context?: RoundContext): Game {
 function extraMinigame(game: Game, active: string[]): Game | undefined {
   if (active.length < 2) return
   const order = [...game.order ?? drawOrder()]
-  order[8] = drawOrder()[0]!
+  order[8] = drawExtra(game, active.length)
   // Det som hör till förra gången på platsen tas bort, så att samtal och misstankar går att göra igen utan att betalas två gånger.
   const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => call.phase !== 'round-10'))
   const missionBought = game.missionBought && Object.fromEntries(Object.entries(game.missionBought).filter(([, phase]) => phase !== 'round-10'))
