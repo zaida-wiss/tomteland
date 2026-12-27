@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
+import { skipSummary, skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -42,6 +42,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await skipSummary(tv)
     await skipWait(tv)
     if (round < 10) await skipAuction(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
@@ -90,6 +91,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
   await skipWait(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
   await first.getByRole('button', { name: 'Nästa', exact: true }).click()

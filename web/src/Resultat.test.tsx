@@ -23,3 +23,20 @@ it('säger vem som använde vilken fördel, eller att ingen gjorde det', () => {
   expect(used).toContain('Använda fördelar: Anna (Tjuvkika)')
   expect(renderToStaticMarkup(<Resultat result={{ rows, advantages: [] }} />)).toContain('Inga fördelar användes')
 })
+
+// #760, ägaren 2026-12-27: en lodrät lista med spelarens ansikte och namn, i placeringsordning.
+it('visar ansikte, spelarens namn och nissens namn för varje rad, egen bild före nissens', () => {
+  const profiles = [
+    { id: 'N01', seat: 1, name: 'Anna', playerName: 'Kim', status: 'online' as const, coins: 40 },
+    { id: 'N02', seat: 2, name: 'Bo', status: 'online' as const, coins: 30, photo: 'data:image/png;base64,abc' }
+  ]
+  const html = renderToStaticMarkup(<Resultat names={['Anna', 'Bo']} profiles={profiles} result={{ rows }} />)
+  expect(html.match(/data-nisse=/g)).toHaveLength(2)
+  expect(html).toContain('data:image/png;base64,abc')
+  expect(html).toContain('Kim')
+})
+
+it('30 spelare fördelas i tre lodräta kolumner på TV:n', () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({ seat: i + 1, earned: 30 - i, total: 30 }))
+  expect(renderToStaticMarkup(<Resultat result={{ rows: many }} />)).toContain('--rader:10')
+})

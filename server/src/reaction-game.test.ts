@@ -41,7 +41,10 @@ describe('en fras', () => {
     expect(run(game, { type: 'timeout' }, NOW + 54999)).toBeUndefined()
 
     game = timeout(game, NOW + 55000)
-    expect(view(game, undefined, NOW + 55000)).toMatchObject({ reaction: { stage: 'done' }, wait: { after: true } })
+    expect(view(game, undefined, NOW + 55000)).toMatchObject({ reaction: { stage: 'done' }, summary: 'outcome' })
+    // Förbi utfallet och resultatlistan (#760).
+    game = run(run(game, { type: 'host', action: 'skip' }, NOW + 55000)!, { type: 'host', action: 'skip' }, NOW + 55000)!
+    expect(view(game, undefined, NOW + 55000)).toMatchObject({ wait: { after: true } })
   })
 
   it('pekar aldrig ut vem som saknar foto', () => {

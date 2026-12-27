@@ -8,7 +8,8 @@ function firstRound(players: string[]) {
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   // Förbi de tre minuterna före minispelet (#322).
@@ -95,7 +96,9 @@ it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
     expect(view(result).minigame).toMatchObject({ finished: true })
     expect(view(result).minigame?.winner).toBeUndefined()
     const other = player === 'a' ? 'b' : 'a'
-    expect(play(result, { type: 'done', player: other }, context)?.done).toEqual([other])
+    // Förbi utfallet och resultatlistan (#760).
+    const after = play(play(result, { type: 'host', action: 'skip' }, context)!, { type: 'host', action: 'skip' }, context)!
+    expect(play(after, { type: 'done', player: other }, context)?.done).toEqual([other])
   }
 })
 
@@ -120,6 +123,7 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       // Förbi Would you rather och skärmen med vad som har hänt (#946).
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
+      if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       // Förbi de tre minuterna före minispelet (#322).
       game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
@@ -129,7 +133,9 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       prompts.add(prompt!)
       // Minispelet har flera charader (#577). Det hoppas över efter den första.
       game = play(game, { type: 'host', action: 'skip' }, context)!
-      // Förbi de tre minuterna efter minispelet.
+      // Förbi utfallet, resultatlistan (#760) och de tre minuterna efter minispelet.
+      game = play(game, { type: 'host', action: 'skip' }, context)!
+      game = play(game, { type: 'host', action: 'skip' }, context)!
       game = play(game, { type: 'host', action: 'skip' }, context)!
     }
     // Ingen fras kommer tillbaka i samma spel, och nio rundor ryms i jargongens 30 fraser.
@@ -145,7 +151,9 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     // Minispelet hoppas över. Nästa börjar hos den efter den som visade senast.
     game = play(game, { type: 'host', action: 'skip' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
-    // Förbi de tre minuterna efter minispelet, och efter Nästa de tre före.
+    // Förbi utfallet, resultatlistan (#760), de tre minuterna efter minispelet och efter Nästa de tre före.
+    game = play(game, { type: 'host', action: 'skip' }, context)!
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
     game = play(game, { type: 'next', player: 'b' }, context)!

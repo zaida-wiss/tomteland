@@ -1,16 +1,17 @@
 import { test, expect, type Page } from '@playwright/test'
-import { expectPlayers, violations } from './helpers.js'
+import { expectPlayers, goOn, violations } from './helpers.js'
 import { joinGame } from './intro.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { jump } from './hopp.js'
 
 // Händelsen, auktionen och minispelets resultat är tre skärmar: bara en syns åt gången.
-async function onlyShows(screen: Page, which: 'händelse' | 'auktion' | 'resultat') {
+async function onlyShows(screen: Page, which: 'händelse' | 'auktion' | 'utfall' | 'resultat') {
   const parts = {
     händelse: screen.locator('.story'),
     auktion: screen.locator('.auktion'),
-    resultat: screen.locator('.bokstavsgroten, .resultat')
+    utfall: screen.locator('.bokstavsgroten'),
+    resultat: screen.locator('.resultat')
   }
   for (const [name, part] of Object.entries(parts)) {
     if (name !== which) await expect(part, `${which}: ${name}`).toHaveCount(0)
@@ -33,9 +34,22 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
-  const clip = tv.waitForResponse(response => /\/audio\/berattare-larm-.+\.mp3$/.test(response.url()))
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+
+  // Först resultatlistan, för sig. Alla trycker Klar och TV:n visar vem som saknas (#760).
+  await expect(tv.locator('.resultat li')).toHaveCount(2)
+  await expect(tv.locator('.resultat-ansikte svg')).toHaveCount(2)
+  for (const screen of [tv, ...phones]) await onlyShows(screen, 'resultat')
+  await expect(tv.locator('.player-bar').getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(2)
+  await phones[0].getByRole('button', { name: 'Klar', exact: true }).click()
+  await expect(tv.locator('.player-bar').getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(1)
+  await expectNothingCut(tv, 'TV resultatlista')
+  await expectNothingCut(phones[1], 'mobil resultatlista')
+  await expectMobileFit(phones[1])
+  expect(await violations(tv), 'TV resultatlista').toEqual([])
+  const clip = tv.waitForResponse(response => /\/audio\/berattare-larm-.+\.mp3$/.test(response.url()))
+  await phones[1].getByRole('button', { name: 'Klar', exact: true }).click()
 
   const alarm = tv.locator('.story')
   await expect(alarm).toContainText('slår larm!')
@@ -65,13 +79,18 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await expectNothingCut(tv, 'TV auktion')
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'auktion')
 
-  // Efter ett minispel: först resultatet, sedan auktionen för sig.
+  // Efter ett minispel: utfallet, resultatlistan och auktionen, var för sig.
   await jump(tv, 'letters')
   await expect(tv.getByRole('heading', { name: 'Bokstavsgröten' })).toBeVisible()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   await expect(tv.locator('.bokstavsgroten')).toContainText('Klart!')
-  await onlyShows(tv, 'resultat')
+  await onlyShows(tv, 'utfall')
+  await goOn(tv)
+  await expect(tv.locator('.resultat li')).toHaveCount(2)
+  for (const screen of [tv, ...phones]) await onlyShows(screen, 'resultat')
+  await goOn(tv)
+  await expect(tv.locator('.resultat')).toHaveCount(0)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()

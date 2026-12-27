@@ -101,6 +101,9 @@ it('låter alla göra en utmaning var, utan samma par två gånger, och öppnar 
   }
   expect(new Set(game.bet!.used).size).toBe(3)
   expect(tv(game)).toEqual({ stage: 'done' })
+  expect(game.summary).toBe('outcome')
+  // Förbi utfallet och resultatlistan (#760).
+  game = run(run(game, { type: 'host', action: 'skip' }, now), { type: 'host', action: 'skip' }, now)
   expect(game.wait).toMatchObject({ after: true })
 })
 
@@ -146,8 +149,11 @@ it('fryser klockan under paus', () => {
 })
 
 it('kan hoppas över av spelledaren', () => {
-  const game = run(begun(), { type: 'host', action: 'skip' }, 5000)
+  let game = run(begun(), { type: 'host', action: 'skip' }, 5000)
   expect(tv(game)).toEqual({ stage: 'done' })
+  expect(game.summary).toBe('outcome')
+  // Förbi utfallet och resultatlistan (#760).
+  game = run(run(game, { type: 'host', action: 'skip' }, 5000), { type: 'host', action: 'skip' }, 5000)
   expect(game.wait).toMatchObject({ after: true })
 })
 

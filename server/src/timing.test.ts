@@ -18,7 +18,8 @@ const stop = (game: Game, player: string, now: number) => run(game, { type: 'sto
 function begin(online = players) {
   let game = play(newGame(), { type: 'start', players })!
   game = run(game, { type: 'host', action: 'introdone' }, 0)
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
@@ -79,7 +80,11 @@ it('stoppar den som är kvar efter sex minuter och säger det bara till den spel
 it('är klart när alla har stoppat eller lämnat, och sedan gäller de tre minuterna efteråt', () => {
   let game = stop(stop(running(), 'a', 100000), 'b', 110000)
   game = run(game, { type: 'leave', player: 'c' }, 120000)
-  expect(view(game, undefined, 120000)).toMatchObject({ timing: { stage: 'done', stopped: [1, 2] }, wait: { after: true, remaining: 180000 } })
+  expect(view(game, undefined, 120000)).toMatchObject({ summary: 'outcome', timing: { stage: 'done', stopped: [1, 2] } })
+  // Förbi utfallet och resultatlistan (#760). Listan har ingen egen timing-vy.
+  game = run(game, { type: 'host', action: 'skip' }, 120000)
+  game = run(game, { type: 'host', action: 'skip' }, 120000)
+  expect(view(game, undefined, 120000)).toMatchObject({ wait: { after: true, remaining: 180000 } })
   game = run(game, { type: 'host', action: 'skip' }, 130000)
   for (const player of ['a', 'b']) game = run(game, { type: 'done', player }, 130000)
   game = run(game, { type: 'next', player: 'a' }, 130000)
@@ -113,6 +118,8 @@ it('berättaren säger inget medan listan visas eller efteråt, så att texten i
   game = stop(game, 'c', 130000)
   expect(narration(game)).toBeUndefined()
   // Larmet har sin egen skärm efter Would you rather och kommer inte tillbaka (#946).
+  // Förbi utfallet och resultatlistan (#760).
+  game = run(run(game, { type: 'host', action: 'skip' }, 130000), { type: 'host', action: 'skip' }, 130000)
   expect(narration(run(game, { type: 'timeout' }, 310000))).toBeUndefined()
 })
 

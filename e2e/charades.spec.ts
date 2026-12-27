@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro, expectPlayers, violations } from './helpers.js'
+import { goOn, skipIntro, expectPlayers, violations } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Den som visar säger att hen är redo, och gissaren trycker på det rätta bildkortet när klockan går (#906).
@@ -76,9 +76,10 @@ test('Julcharader för två: två charader var, poäng och 50 var till båda, ut
   for (const phone of phones) await expect(phone.getByText('Du fick 200 tomtepengar i julcharaderna.')).toBeVisible()
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
+  // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
+  await goOn(tv)
   for (const screen of [tv, ...phones]) {
-    // Poäng och använda fördelar (#760). Mobilen visar dem direkt, TV:n efter en stund.
-    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +200 · totalt 200', { timeout: 25000 })
+    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +200 · totalt 200')
   }
   for (const phone of phones) await phone.close()
 })

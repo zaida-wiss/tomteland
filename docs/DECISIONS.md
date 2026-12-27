@@ -1119,3 +1119,7 @@ Tolkningar: alla anslutna trycker en knapp, Klar (ingen Nästa och ingen tidsgr�
 
 ## 2026-12-27 – Barnläget sköter misstankegraden (ägaren, ärende #949)
 I barnläget ändrar spelet självt misstankegraden när ledtrådarna kommer, och det som helt kan uteslutas blir gråat. Byggs efter ledtrådarna ([#904](https://github.com/zaida-wiss/tomteland/issues/904)). Se [#949](https://github.com/zaida-wiss/tomteland/issues/949).
+
+## 2026-12-27 – Resultatlista efter varje minispel, en sak i taget (ägaren, ärende #760)
+"Efter varje avslutad minispel så skall resultatet visas snyggt med bild på ansiktet och namn i en lodrät lista. En sak i taget. Nisseauktionen skall inte blandas ihop med Bokstavsgröten." Alla trycker Klar i mobilen och TV:n visar vem som inte har gjort det. Ersätter bytet mellan utfall och poäng efter 20 sekunder (8 i Would you rather).
+Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också med Klar. Poängen visas inte längre mellan frågor i Would you rather eller turer i Säker på det?. Nissesamtal som köps efter listan syns inte i den. Se [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).

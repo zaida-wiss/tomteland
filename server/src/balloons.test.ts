@@ -18,6 +18,7 @@ function running() {
   game = run(game, { type: 'host', action: 'introdone' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
   game = startSorting(game, { now: 1000, online: players }, 'balloons')!
   return run(game, { type: 'timeout' }, START)
 }

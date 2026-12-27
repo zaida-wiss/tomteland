@@ -50,8 +50,8 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       {game.phase === 'intro' && !game.paused && !game.wyr && (
         <button onClick={() => sure('Hoppa över introt?', () => host('introdone'))} aria-label="Hoppa över introt" title="Hoppa över introt"><Icon name="skip" /></button>
       )}
-      {game.news && !game.paused && (
-        <button onClick={() => sure('Gå vidare från det som har hänt?', () => host('skip'))} aria-label="Hoppa vidare" title="Hoppa vidare"><Icon name="skip" /></button>
+      {(game.news || game.summary) && !game.paused && (
+        <button onClick={() => sure('Gå vidare utan att vänta på alla?', () => host('skip'))} aria-label="Hoppa vidare" title="Hoppa vidare"><Icon name="skip" /></button>
       )}
       {game.wyr && !game.paused && (
         <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather"><Icon name="skip" /></button>
