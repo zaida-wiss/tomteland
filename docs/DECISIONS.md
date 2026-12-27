@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Stor text i minispelen på TV:n (ägaren, #993)
+Ägaren: ”texten skall fylla ut tv-skärmen. minispelens instruktioner och resultat ska synas stort”. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-stor-text-i-minispelen-beslut-2026-12-27-ägaren-993).
+
 ## 2026-12-27 – `dev` dras in i `stage` före PR till `dev` (ägaren)
 Ägaren: ”dra in dev till stage innan pr till dev”. Står i [AGENTS.md](../AGENTS.md#leverera).
 
