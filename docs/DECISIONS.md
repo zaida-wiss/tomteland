@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Mobilen håller skärmen tänd från QR-skanningen och hittar tillbaka (ägaren, #1001)
+Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
+
+## 2026-12-27 – Lämna-knappen är kvar (ägaren, #1001)
+Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka är öppet.
+
 ## 2026-12-27 – Stor text i minispelen på TV:n (ägaren, #993)
 Ägaren: ”texten skall fylla ut tv-skärmen. minispelens instruktioner och resultat ska synas stort”. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-stor-text-i-minispelen-beslut-2026-12-27-ägaren-993).
 

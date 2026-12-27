@@ -26,7 +26,7 @@ import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
-import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession } from './session'
+import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
 import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
 import { PekaUtMobil, PekaUtTv } from './PekaUt'
@@ -80,14 +80,19 @@ function latestGame() {
   }
 }
 
-function Catalogue() {
+function Catalogue({ room }: { room?: string }) {
   const latest = latestGame()
+  const start = () => {
+    // #1001: en mobil som är med i ett rum ska inte bli TV av ett enda tryck.
+    if ((!room && !hasRoom()) || confirm('Göra den här enheten till TV för ett nytt spel?')) location.assign('/?tv=' + randomId())
+  }
   const [how, setHow] = useState(false)
   return (
     <article className="game-card">
       <h1>Tomteland</h1>
       <div className="start-actions">
-        <button className="nasta" onClick={() => location.assign('/?tv=' + randomId())}>Starta spel</button>
+        {room && <a className="nasta tillbaka" href={'/join/' + room}>Tillbaka till spelet</a>}
+        <button className={room ? undefined : 'nasta'} onClick={start}>Starta spel</button>
         <button className="how" aria-expanded={how} onClick={() => setHow(!how)}>Så spelar ni</button>
       </div>
       {how
@@ -395,8 +400,11 @@ function App() {
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
+  const [myRoom, setMyRoom] = useState<string>()
 
-  useEffect(() => keepAwake(playing, setSleepy), [playing])
+  // Mobilen håller skärmen tänd redan från QR-skanningen, även i lobbyn och vid en tillfällig frånkoppling (#1001).
+  const inRoom = !tv && !!currentRoom() && !ended && !rejected
+  useEffect(() => keepAwake(playing || inRoom, setSleepy), [playing, inRoom])
 
   // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
   // Bara minispel har inga platser att resa mellan (#816).
@@ -462,6 +470,7 @@ function App() {
         socket.emit('join', roomId)
         sendPhoto(roomId)
       }
+      else if (home) socket.emit('myRoom')
       else if (!manual) setRejected(true)
     })
     if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
@@ -478,6 +487,7 @@ function App() {
     })
     socket.on('roster', setProfiles)
     socket.on('near', setNear)
+    socket.on('myRoom', setMyRoom)
     socket.on('peers', setPeers)
     socket.on('photos', changes => setPhotos(now => {
       const next = { ...now }
@@ -563,13 +573,14 @@ function App() {
         <p>{tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
       </header>}
       <section>
-        {home && entering && <Catalogue />}
+        {home && entering && <Catalogue room={myRoom} />}
         {ended ? (
           <div role="status">
             <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
             {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} fallbackMs={SLUTORD.length * 65} onProgress={setNarrationProgress} />}
             {tv && <small className="rosten">Berättarens röst: Alma av Daniel Nylander, CC BY 4.0</small>}
-            <button className="nasta" onClick={() => location.assign('/')}>Nytt spel</button>
+            {tv ? <button className="nasta" onClick={() => location.assign('/')}>Nytt spel</button>
+              : <p>Skanna koden på TV:n för att spela igen.</p>}
           </div>
         ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
@@ -629,7 +640,7 @@ function App() {
               )}
               </>}
               {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} liveStroke={liveStroke} />}
-              {sleepy && playing && (
+              {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
             </div>

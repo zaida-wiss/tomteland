@@ -81,6 +81,15 @@ export function forget(key: string) {
   } catch { /* Lagring är frivillig. */ }
 }
 
+// Har telefonen varit med i ett rum? Bara det, aldrig vilket: adressen sparas inte.
+export function hasRoom() {
+  try {
+    return Object.keys(localStorage).some(key => key.startsWith(roomPrefix))
+  } catch {
+    return false
+  }
+}
+
 export function device(host: string | null) {
   const saved = read(sessionKey(host))
   if (saved && saved.until > Date.now() && saved.token && /^[a-f0-9]{36}$/.test(saved.token)) return saved.token
