@@ -213,3 +213,73 @@ describe('öppen budgivning efter det dolda budet (#492)', () => {
     expect(view(game, undefined, 1000).auction!.war).toEqual([{ kind: 'peek', seat: 2, amount: 50, remaining: 9000 }])
   })
 })
+
+// Första varvet börjar också med auktionen, direkt efter Would you rather (#897).
+describe('auktion direkt efter Would you rather', () => {
+  const afterQuestions = (context = ctx()) => {
+    let game = run(newGame(), { type: 'start', players: ['a', 'b', 'c'] })!
+    game = play(game, { type: 'host', action: 'introdone' }, context)!
+    expect(game.wyr).toBeDefined()
+    return play(game, { type: 'host', action: 'skip' }, context)!
+  }
+  const klara = (game: Game, context = ctx()) => {
+    for (const player of ['a', 'b', 'c']) game = play(game, { type: 'done', player }, context)!
+    return play(game, { type: 'next', player: 'a' }, context)!
+  }
+
+  it('öppnas före väntan vid plats 2', () => {
+    const game = afterQuestions()
+    expect(game.phase).toBe('round-2')
+    expect(game.auction).toMatchObject({ bids: [], passed: [] })
+    expect(game.wait).toBeUndefined()
+    expect(view(game).wyr).toBeUndefined()
+  })
+
+  it('när alla har bjudit eller avstått går spelet vidare till väntan före plats 2 med Klar och Nästa', () => {
+    const context = ctx()
+    let game = afterQuestions(context)
+    for (const player of ['a', 'b', 'c']) game = play(game, { type: 'pass', player }, context)!
+    expect(game.auction?.resolved).toEqual([])
+    game = klara(game, context)
+    expect(game.phase).toBe('round-2')
+    expect(game.auction).toBeUndefined()
+    expect(game.wait).toMatchObject({ after: false })
+    expect(game.done).toEqual([])
+  })
+
+  it('TV:ns hoppa över går direkt till väntan före plats 2, och buden som finns räknas', () => {
+    const context = ctx()
+    let game: Game = { ...afterQuestions(context), coins: { a: 100 } }
+    game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 10 }, context)!
+    game = play(game, { type: 'host', action: 'skip' }, context)!
+    expect(game.coins).toEqual({ a: 90 })
+    expect(game.phase).toBe('round-2')
+    expect(game.auction).toBeUndefined()
+    expect(game.wait).toMatchObject({ after: false })
+  })
+
+  it('en fördel köpt här blandas inte ihop med en köpt efter plats 2', () => {
+    const context = ctx()
+    let game: Game = { ...afterQuestions(context), coins: { a: 100 } }
+    game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 10 }, context)!
+    for (const player of ['b', 'c']) game = play(game, { type: 'pass', player }, context)!
+    game = unraised(game)
+    expect(game.advantages?.a?.[0]?.id).toBe('wyr-peek')
+  })
+
+  it('larmet från plats 2 spelas inte upp förrän auktionen är klar', () => {
+    const context = ctx()
+    const game = afterQuestions(context)
+    expect(view(game).story).toBeUndefined()
+    expect(view(game).narration).not.toBe('berattare-larm')
+    const next = play(game, { type: 'host', action: 'skip' }, context)!
+    expect(view(next).story).toBeDefined()
+  })
+
+  it('utan auktion går spelet vidare till väntan som förut', () => {
+    const game = afterQuestions(ctx([]))
+    expect(game.phase).toBe('round-2')
+    expect(game.auction).toBeUndefined()
+    expect(game.wait).toMatchObject({ after: false })
+  })
+})
