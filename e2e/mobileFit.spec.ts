@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, skipWyr } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
@@ -104,8 +104,8 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await phone.getByRole('button', { name: 'Klar', exact: true }).click()
   }
   await expect(tv.getByTestId('wyr-hits')).toBeVisible()
+  await skipWyr(tv)
   tv.on('dialog', dialog => dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   const phone = phones[0]
   // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
   const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()

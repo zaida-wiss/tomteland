@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
-import { skipIntro, violations, expectPlayers } from './helpers.js'
+import { skipIntro, violations, expectPlayers, skipWyr } from './helpers.js'
 import { jump } from './hopp.js'
 import { finishNameStep, joinGame } from './intro.js'
 
@@ -66,8 +66,7 @@ test('TV och mobil följer tillgänglighetsreglerna i startsidan, namnvyn, Would
   await expect(tv.locator('.wyr-question')).toBeVisible()
   expect(await violations(tv), 'TV Would you rather').toEqual([])
   expect(await violations(phones[0]), 'mobil Would you rather').toEqual([])
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  await skipWyr(tv)
   await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toBeVisible()
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   expect(await violations(phones[0]), 'mobil spelbok').toEqual([])
