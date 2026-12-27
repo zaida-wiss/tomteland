@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
+Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
+
 ## 2026-12-27 – ”kön” uttalas som den man står i (ägaren)
 Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i `scripts/uttal.mjs`; texten på skärmen ändras inte.
 

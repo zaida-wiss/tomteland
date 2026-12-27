@@ -12,8 +12,6 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
-  // Förbi de tre minuterna före minispelet (#322).
-  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -124,8 +122,6 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
-      // Förbi de tre minuterna före minispelet (#322).
-      game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt
@@ -151,13 +147,12 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     // Minispelet hoppas över. Nästa börjar hos den efter den som visade senast.
     game = play(game, { type: 'host', action: 'skip' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
-    // Förbi utfallet, resultatlistan (#760), de tre minuterna efter minispelet och efter Nästa de tre före.
+    // Förbi utfallet, resultatlistan (#760), de tre minuterna efter minispelet.
     game = play(game, { type: 'host', action: 'skip' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
     game = play(game, { type: 'next', player: 'b' }, context)!
-    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game).minigame?.actor).toBe(turn)
   }

@@ -144,9 +144,6 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
   await clear(phones[0], 'Klar')
   await skipWyr(tv)
   await clear(phones[0], 'Spelbok')
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
-  await clear(phones[0], 'Spelbok')
   for (const phone of phones) await phone.close()
 })
 
@@ -175,13 +172,6 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)
-  // Väntetiden före minispelet: ingen vet ännu vad det går ut på.
-  await region.getByRole('button', { name: 'Friköp' }).click()
-  await expect(use).toBeDisabled()
-  await region.getByRole('button', { name: 'Tillbaka' }).click()
-  await expect(tab(phone)).toBeFocused()
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   await region.getByRole('button', { name: 'Tjuvkika' }).click()
   await expect(use).toBeDisabled()
   await region.getByRole('group', { name: 'Välj en spelare' }).getByRole('button').click()

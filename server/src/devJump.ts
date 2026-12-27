@@ -10,7 +10,7 @@ import { newGame, play, type Command, type Game } from './engine.js'
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
-/** Steg inom en plats (#734): väntan efter minispelet, eller detektivläget vid ankomsten, före platsen. */
+/** Steg inom en plats (#734): väntan efter minispelet, eller ankomsten (redo-steget), före platsen. */
 export const DEV_STEPS = ['wait', 'detective'] as const
 export type DevStep = typeof DEV_STEPS[number]
 
@@ -24,7 +24,6 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   const prepare = () => { for (const player of players) run({ type: 'ready', phase: game.phase, player }) }
   const skip = () => run({ type: 'host', action: 'skip' })
   const nextRound = () => {
-    skip()
     prepare()
     skip()
     while (game.summary) skip()
@@ -45,8 +44,13 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   const onward = () => { while (game.summary || game.news) skip() }
   skip()
   onward()
-  // Fönstret före första minispelet, med pengar nog för ett samtal (#217).
-  if (place === 'call') return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
+  // Fönstret efter första minispelet, med pengar nog för ett samtal (#217).
+  if (place === 'call') {
+    prepare()
+    skip()
+    while (game.summary) skip()
+    return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
+  }
   // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
   if (place === 'drawing') {
     run({ type: 'drawstart', player: players[0] })
@@ -59,8 +63,6 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   }
   // Utan steg stannar rundorna 3–10 vid ankomsten och runda 2 efter detektivläget, som förut.
   if (step === 'detective' || (!step && place.startsWith('round-') && place !== 'round-2')) return game
-  // Förbi de tre minuterna före minispelet.
-  skip()
   if (step === 'wait') {
     prepare()
     skip()
@@ -90,7 +92,6 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   }
   if (place === 'guess') {
     while (game.phase !== 'round-7') nextRound()
-    skip()
     prepare()
     skip()
     while (game.summary) skip()
