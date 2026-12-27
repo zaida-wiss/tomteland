@@ -46,9 +46,9 @@ it('bara gissarna får trycka, och det första rätta trycket ger poäng en gån
   expect(play(game, { ...tap, phase: 'round-3' }, context)).toBeUndefined()
   for (const card of ['', 'family-00', 'family-31']) expect(play(game, { ...tap, card }, context)).toBeUndefined()
   const result = play(game, tap, context)!
-  // Nästa charad börjar direkt, och den som visade och den som gissade har fått 50 var (#905).
-  expect(view(result).minigame).toMatchObject({ finished: false, turn: 2, actor: 2, scores: [1, 1, 0] })
-  expect(view(result, 'b').minigame?.balance).toBe(50)
+  // Charaden fortsätter tills alla har gissat rätt. Poängen blir tomtepengar först efteråt (#974).
+  expect(view(result).minigame).toMatchObject({ finished: false, turn: 1, actor: 1, correct: [2], points: [0, 50, 0] })
+  expect(view(result, 'b').minigame).toMatchObject({ solved: true, balance: 0 })
   expect(view(result).minigame).not.toHaveProperty('balance')
   expect(play(result, tap, context)).toBeUndefined()
   const left = play(result, { type: 'leave', player: 'b' }, context)!
@@ -66,13 +66,13 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   const card = view(resumed, 'b', 103000).minigame!.cards!.find(c => c.text === view(resumed, 'a', 103000).minigame!.prompt)!.id
   const tap = { type: 'charadeguess', phase: resumed.phase, player: 'c', card } as const
   expect(play(resumed, tap, { now: 103000, online })).toBeUndefined()
-  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame?.scores).toEqual([1, 1, 0])
+  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 50, 0] })
 })
 
-// Fyra spelare spelar i lag (#554, charades-teams.test.ts). Här sätts en enda charad med alla fyra upp direkt, utan lagindelning.
+// Flera charader i rad (charades-series.test.ts). Här sätts en enda charad upp direkt, utan omgångar och poäng.
 function singleRound(online: string[]) {
   const game = firstRound(online)
-  return { ...game, teams: undefined, minigame: startCharade({ ...game, minigame: undefined }, { now: 1000, online }) }
+  return { ...game, series: undefined, minigame: startCharade({ ...game, minigame: undefined }, { now: 1000, online }) }
 }
 
 it('stänger charaden utan pris vid tidsgränsen, även om tryck och timer kommer samtidigt', () => {
@@ -83,7 +83,7 @@ it('stänger charaden utan pris vid tidsgränsen, även om tryck och timer komme
   expect(play(game, tap, context)).toBeUndefined()
   expect(play(game, { type: 'timeout' }, { ...context, now: 133999 })).toBeUndefined()
   const expired = play(game, { type: 'timeout' }, context)!
-  expect(view(expired, 'b').minigame).toMatchObject({ turn: 2, scores: [0, 0], balance: 0 })
+  expect(view(expired, 'b').minigame).toMatchObject({ finished: true, correct: [], points: [0, 0], balance: 0 })
   expect(play(expired, tap, context)).toBeUndefined()
 })
 
@@ -94,7 +94,7 @@ it('avslutar utan pris om den som visar eller sista gissaren lämnar', () => {
     const context = { now: 2100, online }
     const result = play(game, { type: 'leave', player }, context)!
     expect(view(result).minigame).toMatchObject({ finished: true })
-    expect(view(result).minigame?.winner).toBeUndefined()
+    expect(view(result).minigame?.correct).toEqual([])
     const other = player === 'a' ? 'b' : 'a'
     // Förbi utfallet och resultatlistan (#760).
     const after = play(play(result, { type: 'host', action: 'skip' }, context)!, { type: 'host', action: 'skip' }, context)!

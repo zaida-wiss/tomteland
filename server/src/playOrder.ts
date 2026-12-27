@@ -75,7 +75,7 @@ export function startPicked(game: Game, id: Minigame, context: RoundContext): Ga
   if (!started) return
   // Julcharader med för få kvar ger inget spel.
   if (id === 'julcharader') return started.minigame && !started.minigame.finished ? started : undefined
-  return { ...started, minigame: undefined, teams: undefined }
+  return { ...started, minigame: undefined, series: undefined }
 }
 
 export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
@@ -117,6 +117,6 @@ export function startMinigame(game: Game, context: RoundContext, start = built(g
   const id = game.wired ? playedAt(game, present) : minigameAt(game)
   const other = id && id !== 'julcharader' ? start[id]?.(game, context) : undefined
   // En julcharad från platsen innan får inte ligga kvar och synas bredvid det nya minispelet.
-  if (other) return { ...other, minigame: undefined, teams: undefined }
+  if (other) return { ...other, minigame: undefined, series: undefined }
   return charades(game, context) ?? { ...game, minigame: undefined }
 }

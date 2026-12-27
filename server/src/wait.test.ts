@@ -45,10 +45,13 @@ it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minisp
   const playing = prepare(skip(arrive(), 2000), 3000)
   expect(view(playing).wait).toBeUndefined()
   // Hoppar till sista av de sex charaderna (#577), så att minispelet är slut efter den.
-  const last = { ...playing, teams: { ...playing.teams!, index: 5 } }
-  const card = view(last, 'b', 20000).minigame!.cards!.find(c => c.text === view(last, 'a', 20000).minigame!.prompt)!.id
-  let game = play(last, { type: 'charadeguess', phase: 'round-2', player: 'b', card }, at(30000))!
-  expect(view(game).minigame).toMatchObject({ finished: true, winner: 2 })
+  const last = { ...playing, series: { ...playing.series!, index: 5 } }
+  let game: Game = last
+  for (const player of ['b', 'c']) {
+    const card = view(game, player, 20000).minigame!.cards!.find(c => c.text === view(last, 'a', 20000).minigame!.prompt)!.id
+    game = play(game, { type: 'charadeguess', phase: 'round-2', player, card }, at(30000))!
+  }
+  expect(view(game).minigame).toMatchObject({ finished: true, correct: [2, 3] })
   // Förbi utfallet och resultatlistan (#760).
   game = skip(skip(game, 30000), 30000)
   expect(view(game, undefined, 30000).wait).toEqual({ after: true, remaining: 180000 })
