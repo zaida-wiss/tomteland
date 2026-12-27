@@ -4,7 +4,7 @@ import { jump } from './hopp.js'
 import { settle } from './settle.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame } from './intro.js'
-import { skipWyr } from './helpers.js'
+import { skipWyr, skipSummary } from './helpers.js'
 
 // #591: upp till 30 nissar ryms på TV:n. Högst tio per rad, namnet under bilden och anslutningen som ram.
 const NAMN = ['Kim', 'Alexandra', 'Bo', 'Maximilian', 'Mjölkmustaschmannen', 'Robin', 'Charlie', undefined, 'Alex', 'Sam']
@@ -128,6 +128,14 @@ test('alla nissenamn står hela i Misstänkt på mobilen', async ({ browser, pag
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)
+  // Misstänkt går bara att använda efter minispelet, sedan väntan före det togs bort (beslut 2026-12-27, #1030).
+  // Alla 30 trycker Redo, så att minispelet startar och kan hoppas över.
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const socket of spelare) socket.emit('ready', 'round-2')
+  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
   await phone.getByRole('button', { name: 'Misstänkt: peka ut någon' }).click()
   const sheet = phone.getByRole('dialog', { name: 'Misstänkt' })
   await expect(sheet.getByRole('group', { name: 'Välj en spelare' }).getByRole('button')).toHaveCount(29)
