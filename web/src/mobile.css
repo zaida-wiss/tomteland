@@ -141,5 +141,27 @@ main:not(.tv) > .egna-saker button:focus-visible { outline: 3px solid currentCol
 main:not(.tv) > .egna-saker button.gissningar-titta { border: 3px solid var(--fokus) }
 .titta-prick { position: absolute; top: 4px; right: 4px; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor }
 
-/* Symbolraden uppe på mobilen får en egen remsa, så att ingen symbol täcker rubriken eller nissen (#895). */
-main:not(.tv)[data-playing=true]:has(> .egna-saker) { padding-top: 52px }
+/* Symbolraden uppe på mobilen får en egen remsa, så att ingen symbol täcker rubriken eller nissen (#895).
+   Would you rather och samtalet har redan plats för symbolerna i sin egen vy. */
+/* Medan ritaren ritar är symbolerna till vänster dolda (drawing.css), så där behövs ingen remsa. */
+main:not(.tv, :has(.wyr-mobile), :has(> .anonymous-call), :has(.drawing-mobile[data-stage="drawing"] .drawing-tools))[data-playing=true]:has(> .egna-saker) {
+  padding-top: calc(52px - clamp(4px, 1dvh, 12px));
+  & section { padding-block: .15rem }
+}
+/* Korta mobiler: fasens namn står bara för skärmläsare (TV:ns prickar visar var ni är) och resultatraderna står tätt (#895). */
+@media (max-height: 640px) {
+  main:not(.tv, :has(.wyr-mobile))[data-playing=true]:has(> .egna-saker) {
+    & h2[data-testid=phase] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    & .resultat h3 { margin: 0 }
+    & .resultat ol { row-gap: 0 }
+  }
+}
+/* Vyerna görs tätare i stället (ägaren 2026-12-27): nissen, namnet och saldot står i bredd. */
+main:not(.tv)[data-playing=true] .own:not(.own-stor) {
+  & .elf { flex-direction: row; justify-content: center; align-items: center; flex-wrap: nowrap; gap: .5rem }
+  & .elf-portrait.face { flex: none; width: 3rem }
+  & .elf-info { width: auto; min-height: 0 }
+  & .elf-info strong { padding-inline: 0 }
+}
+/* Introt: nissen är fortfarande minst halva skärmen (#379), men utan luften däröver. */
+main:not(.tv)[data-playing=true] .own.own-stor .elf-portrait.full svg { height: 50dvh }

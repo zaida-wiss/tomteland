@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Symbolraden får en egen remsa på mobilen, och vyerna görs tätare (ägaren, ärende #895)
+Ägaren: ”ja, gör vyerna tätare och visa före- och efterbilder”. Symbolerna uppe till vänster får en egen remsa under spelet, så att de inte täcker någon rubrik eller nisse. Placeringen (#441) ligger kvar. Vyerna som då inte ryms görs tätare: mindre luft, och vid behov mindre text. All text ska gå att läsa (WCAG 2.2 AA) och tryckytorna behåller sina mått. Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
 ## 2026-12-27 – De sista 30 svarsbilderna, 6C och 8A–8E (ägaren, ärende #939)
 Ägaren skickade de sista 30 AI-bilderna till Would you rather, gjorda i ChatGPT med [prompten](specs/WYR_PROMPTAR.md), för att få dem in tillsammans med de övriga. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-6c-och-8a8e). Alla 200 av 200 svar har nu bild.
 
