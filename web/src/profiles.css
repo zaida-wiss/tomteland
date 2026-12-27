@@ -98,6 +98,8 @@ main:not(.tv) .own .figure-swipe .peek svg { width: 100%; height: 100% }
 /* Nissevalet och nissenamnet före lobbyn (#899). */
 .nisse-step p { margin: 0; font-size: 1.2rem; text-align: center }
 .nisse-step p strong { display: block; font-size: 2rem }
+main:not(.tv) .own .nisse-step .elf-portrait.full { width: calc(100% - 96px); max-width: none; flex: none }
+main:not(.tv) .own .nisse-step .elf-portrait.full svg { width: 100%; height: 50dvh }
 /* Tärningen står kvar längst ut till höger. Pilarna ligger under namnet, så att långa namn inte delas. */
 .own .name-field:has(.step) { padding: 0 46px 44px; touch-action: pan-y; user-select: none }
 .own .name-field:has(.step) .dice { top: calc((100% - 44px) / 2) }
