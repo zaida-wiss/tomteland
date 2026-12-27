@@ -48,8 +48,10 @@ it('ger den första på tur ett par i sin version, på TV:n och den egna mobilen
 it('ger ett barn barnversionen', () => {
   const game = run(withPair(start(), HALF_MINUTE), { type: 'leave', player: 'a' })
   expect(tv(game).actor).toBe(2)
-  expect(tv(withPair(game, HALF_MINUTE)).challenge?.text).toBe('Säg 5 saker man har i badrummet')
-  expect(betManuscript()[tv(withPair(game, HALF_MINUTE)).challenge!.clip!]).toBe('Säg 5 saker man har i badrummet')
+  // #1013: b är på tur, och under satsningen ser bara de som får satsa utmaningen.
+  const seen = view(withPair(game, HALF_MINUTE), 'c').bet!.challenge!
+  expect(seen.text).toBe('Säg 5 saker man har i badrummet')
+  expect(betManuscript()[seen.clip!]).toBe('Säg 5 saker man har i badrummet')
 })
 
 it('ger 50 tomtepengar för Stopp före tidens slut, en gång', () => {
@@ -86,10 +88,11 @@ it('avslutar när tiden tar slut, och går sedan vidare till nästa i tur', () =
   expect(tv(game)).toMatchObject({ stage: 'betting', actor: 2 })
 })
 
-it('låter alla göra en utmaning var, utan samma par två gånger, och öppnar sedan väntetiden', () => {
+// #1011, ägaren 2026-12-27: sex omgångar (ersätter en utmaning var).
+it('turas om i sex omgångar, utan samma par två gånger, och öppnar sedan väntetiden', () => {
   let game = start()
   let now = 1000
-  for (const player of players) {
+  for (const player of [...players, ...players]) {
     game = open(game, now)
     game = run(game, { type: 'begin', player }, now += 1000)
     game = run(game, { type: 'host', action: 'pause' }, now)
@@ -99,7 +102,7 @@ it('låter alla göra en utmaning var, utan samma par två gånger, och öppnar 
     expect(play(game, { type: 'done', player: 'a' }, at(now))).toBeUndefined()
     game = run(game, { type: 'timeout' }, now += 6000)
   }
-  expect(new Set(game.bet!.used).size).toBe(3)
+  expect(new Set(game.bet!.used).size).toBe(6)
   expect(tv(game)).toEqual({ stage: 'done' })
   expect(game.summary).toBe('outcome')
   // Förbi utfallet och resultatlistan (#760).
@@ -160,7 +163,8 @@ it('kan hoppas över av spelledaren', () => {
 it('nås från utvecklingsvyn med barnversionen för den som valt barn', () => {
   const game = devJump(newGame(), players, 'bet', 1000, ['a'])!
   expect(tv(game)).toMatchObject({ stage: 'betting', actor: 1 })
-  expect(tv(game).challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
+  // #1013: under satsningen ser bara de som får satsa utmaningen.
+  expect(view(game, 'b').bet!.challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
 })
 
 it('tinar klockan även när en väntande spelare lämnar så att pausen upphör', () => {
@@ -182,5 +186,5 @@ it('låter en frånkopplad spelare vänta till sist när turen går vidare', () 
   const game = paid(run(begun(), { type: 'stop', player: 'a' }, 12000), 12000)
   const next = play(game, { type: 'timeout' }, offline(12000 + PROTEST_TIME + 6000))!
   expect(tv(next).actor).toBe(3)
-  expect(next.bet!.queue).toEqual(['c', 'b'])
+  expect(next.bet!.queue).toEqual(['c', 'a', 'c', 'b', 'b'])
 })

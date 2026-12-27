@@ -12,7 +12,7 @@ Inga.
 - Det blir två av de tio minispelen (2026-12-23).
   - **Muntligt:** man ska kunna, prata, säga eller rabbla upp saker. Det behöver inte vara kunskap. Det kan också vara att prata i 1 minut utan att pausa. Till exempel så många sminkprodukter man kan på en viss tid, eller ett visst antal inom en tid.
   - **Fysiskt:** man ska klara något med kroppen.
-- Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest.
+- Upp till 6 spelare gör varsin utmaning i båda spelen. Från 7 spelare delas man in i lag, och varje lag gör en utmaning tillsammans (2026-12-23). Tolkning: högst 6 lag, slumpade och så lika stora som möjligt, så att spelet tar ungefär 9 minuter som mest (före sex omgångar och satsning utan tid).
 - De andra slår vad på mobilen: Ja eller Nej, och 5, 10 eller 20 tomtepengar. Rätt ger dubbelt tillbaka. Fel, och man förlorar allt man satsade (bekräftat). Man kan aldrig satsa mer än man har (2026-12-23). Tolkning: den eller det lag som gör utmaningen slår inte vad om sig själv, och man får avstå.
 - Spelet bestämmer utmaningen och antalet. Varje utmaning finns i en vuxenversion och en barnversion. Valet vuxen eller barn i [nissens profil](../NISSAR_SPEC.md) avgör vilken man får, och i mobilen visas bara den versionen. TV:n visar utmaningen för alla (2026-12-23, ersätter att man väljer mellan två alternativ på mobilen). Tolkning: TV:n visar versionen för den som är på tur, innan de andra slår vad. I lag får laget barnversionen om det är ett barn som gör utmaningen.
 - Den som gör utmaningen trycker själv på Stopp när den är klarad. Hinner man inte före tidens slut är den inte klarad. Efter Stopp kan de andra protestera (2026-12-23). Bara de som tittade på kan protestera, och håller en majoritet av dem med går utmaningen inte igenom (2026-12-23). Tolkning: man har 10 sekunder på sig och spelet pausas under röstningen, som i [Rita-gissa](rita-gissa.md). Vaden betalas ut först därefter. I lag trycker en person, som spelet väljer.
@@ -22,7 +22,10 @@ Inga.
 - Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. Sånger har ingen klocka: ingen tid syns, och man trycker på Stopp när sången är slut. Efter Stopp kan de andra protestera som vanligt. Har ingen tryckt efter 2 minuter avslutas utmaningen och räknas som inte klarad (2026-12-23; att den räknas som inte klarad är en tolkning). [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är alla godkända (2026-12-23).
 - Minispelen heter Säker på det? Muntligt och Säker på det? Fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
-- Klockan startar när alla anslutna har satsat eller avstått, eller efter 20 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #535.
+- Sex omgångar (ägaren 2026-12-27, #1011). En omgång är en persons eller ett lags tur, med egen utmaning och satsning. Ersätter att var och en gör en utmaning. Tolkning, som i [julcharaderna](julcharader.md#antal-charader-och-vem-som-visar): man turas om i fast ordning, och med fyra till sex spelare går de extra turerna först till dem som gärna står i centrum. Från sju spelare är det alltid sex lag, en tur var. Lämnar någon delas dess turer på de andra. Med en spelare kvar får ingen fler.
+- Satsningen har ingen tidsgräns (ägaren 2026-12-27, #1013, ersätter 20 sekunder). Att satsa eller avstå är att vara redo. TV:n säger vilka som saknas, och spelledaren kan hoppa över minispelet. Frånkopplade räknas inte.
+- Uppdraget syns för den på tur först när alla har satsat (ägaren 2026-12-27, #1013). Därför visar TV:n det inte under satsningen: de som får satsa ser det och kan få det uppläst i sin mobil (tolkning; ersätter att TV:n visar det innan de andra slår vad).
+- Därefter läser den på tur sitt uppdrag och trycker Starta klockan. Uppläsningen finns i mobilen både före och under klockan (ägaren 2026-12-27, #1013).
 
 - Protest (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #536): protesttid ges bara när utmaningen skulle bli klarad och någon tittar. Protesten räknas som en röst för ”inte klarad”. Omröstningen har ingen tidsgräns, och frånkopplade räknas inte.
 
@@ -30,4 +33,4 @@ Inga.
 Inga.
 
 ## Uppläsning (ägaren 2026-12-27, #929)
-Utmaningen har en ljudknapp på TV:n och på mobilen, utom medan klockan går. Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.
+Utmaningen har en ljudknapp på TV:n, utom medan klockan går, och på mobilen även då (#1013). Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.

@@ -205,6 +205,8 @@ export interface GameView {
     votesLeft?: number
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
+    /** Under satsningen, bara till TV:n: anslutna platser som inte har satsat eller avstått än. */
+    missing?: number[]
     /** Under satsningen: platserna som har satsat eller avstått. Inte vad de valde. */
     acted?: number[]
     /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */

@@ -95,7 +95,8 @@ describe('skridskoåkning', () => {
     }
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
-    expect(game.coins).toEqual({ a: 60, b: 40 })
+    // 100 att börja med i Bara minispel (#1021), och potten på 100.
+    expect(game.coins).toEqual({ a: 160, b: 140 })
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 
