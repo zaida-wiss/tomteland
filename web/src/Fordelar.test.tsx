@@ -12,9 +12,9 @@ const detail = (kind: Advantage['kind'], props: { usable?: boolean, target?: num
 const useButton = (html: string) => html.match(/<button[^>]*class="fordelar-anvand"[^>]*>/)![0]
 
 // #632: i lådan trycker man först på fördelen. Ingenting används av det.
-it('varje fördel i lådan är en knapp med symbol och namn', () => {
+it('varje fördel i lådan är en knapp med bild och namn', () => {
   const html = renderToStaticMarkup(<Fordelar advantages={[advantage('peek')]} use={() => {}} />)
-  expect(html).toMatch(/<li><button[^>]*><svg[^>]*class="icon"(?:(?!<\/button>).)*<span>Tjuvkika<\/span><\/button><\/li>/)
+  expect(html).toMatch(/<li><button[^>]*><img[^>]*class="fordel-bild"(?:(?!<\/button>).)*<span>Tjuvkika<\/span><\/button><\/li>/)
   expect(html).not.toContain('Använd')
 })
 
