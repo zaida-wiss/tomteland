@@ -89,3 +89,12 @@ it('säger till den som visar att de andra väljer på sina mobiler, utan att pe
   const shown = html({ prompt: undefined, seat: 1 }, false) + html({ prompt: 'En katt', seat: 1, countdown: 0 }, false)
   expect(shown).not.toContain('Vem gissade rätt')
 })
+
+// #978: svaret visas med kortets bild, så att även den som inte läser ser vad det var.
+it('visar kortets symbol och bild vid det rätta svaret, på TV:n och mobilen', () => {
+  for (const tv of [true, false]) {
+    const shown = html({ finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [], seat: tv ? undefined : 3 }, tv)
+    expect(shown).toContain('src="/charader/child-05.webp"')
+    expect(shown).toContain('🐈')
+  }
+})

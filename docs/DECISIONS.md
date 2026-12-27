@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Charadbilden visas vid det rätta svaret (ägaren, #978)
+Ägaren: ”lägg även in bilden i det rätta svaret”. Efter varje charad visas kortets bild bredvid svaret, på TV och mobil. Se [julcharaderna](specs/minispel/julcharader.md).
+
 ## 2026-12-27 – Symbolraden får en egen remsa på mobilen, och vyerna görs tätare (ägaren, ärende #895)
 Ägaren: ”ja, gör vyerna tätare och visa före- och efterbilder”. Symbolerna uppe till vänster får en egen remsa under spelet, så att de inte täcker någon rubrik eller nisse. Placeringen (#441) ligger kvar. Vyerna som då inte ryms görs tätare: mindre luft, och vid behov mindre text. All text ska gå att läsa (WCAG 2.2 AA) och tryckytorna behåller sina mått. Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
 

@@ -103,6 +103,14 @@ function card(id: string) {
   return { id, text, symbol: cardSymbols[list][index], clip: promptClip(text) }
 }
 
+// Spel sparade före bildkorten saknar listan. Då visas svaret utan bild.
+function answerCard({ list, prompt }: Charade) {
+  const index = list ? listOf(list).indexOf(prompt) : -1
+  if (index < 0) return undefined
+  const { id, symbol } = card(cardId(list, index))
+  return { id, symbol }
+}
+
 // Varje gissare får det rätta kortet och slumpade andra ur samma lista, utan dubbletter och i slumpad ordning.
 function deal(list: CardList, prompt: string, guessers: string[], context: RoundContext): Record<string, string[]> {
   const draw = context.draw ?? randomInt
@@ -308,7 +316,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
     finished: round.finished,
     ...hand && { cards: hand.map(card) },
     ...lock !== undefined && left > lock && { lock: { id: lock, ms: left - lock } },
-    ...round.finished && { answer: round.prompt },
+    ...round.finished && { answer: round.prompt, answerCard: answerCard(round) },
     correct: (round.correct ?? []).map(seat),
     ...solved && { solved },
     ...series && {

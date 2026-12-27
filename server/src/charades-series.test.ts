@@ -98,7 +98,8 @@ describe('gissa tills alla har rätt eller tiden är ute', () => {
     s = tap(s, second)
     expect(seen(s).finished).toBe(false)
     s = tap(s, third)
-    expect(seen(s)).toMatchObject({ finished: true, correct: seats(s, [first, second, third]), answer: s.game.minigame!.prompt })
+    expect(seen(s)).toMatchObject({ finished: true, correct: seats(s, [first, second, third]), answer: s.game.minigame!.prompt,
+      answerCard: { id: expect.stringMatching(/^[a-z]+-\d\d$/), symbol: expect.any(String) } })
     expect(view(s.game).summary).toBe('round')
   })
 

@@ -39,3 +39,10 @@
 .kort-last p { margin: 0; font-size: 1.25rem }
 .kort-kryss { font-size: 2.5rem; vertical-align: middle }
 .kort-last [role="timer"] { font-size: 2rem }
+
+/* Svarets bild står bredvid svaret (#978), så att listan under får plats även med 29 rätta. */
+.charad-svar { display: flex; align-items: center; justify-content: center; gap: 1rem }
+.charad-svar p { margin: 0 }
+.charad-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
+/* Lång lista (fler än 16 rätta): bilden lyfts upp bredvid rubriken och tar ingen egen höjd från listan. */
+.charad-svar:has(+ .resultat.tät) .kort-bild { width: 4.5rem; margin-top: -2.5rem }

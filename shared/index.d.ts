@@ -18,6 +18,8 @@ export interface MinigameView {
   lock?: { id: number, ms: number }
   /** Rätt fras, när omgången är slut. */
   answer?: string
+  /** Julcharader (#978): svarets bildkort, när omgången är slut. */
+  answerCard?: { id: string, symbol: string }
   /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
   correct?: number[]
   /** Sant på den egna mobilen när man har gissat rätt. */

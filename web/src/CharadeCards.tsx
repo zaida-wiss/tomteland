@@ -20,6 +20,16 @@ export function useLock(lock: MinigameView['lock']) {
   return left.id === lock.id ? left.seconds : Math.ceil(lock.ms / 1000)
 }
 
+// Bilden läggs ovanpå symbolen när filen finns: web/public/charader/<id>.webp. Frasen står i text intill.
+export function CardPicture({ id, symbol }: { id: string, symbol: string }) {
+  return (
+    <span className="kort-bild" aria-hidden="true">
+      <span>{symbol}</span>
+      <img key={id} src={`/charader/${id}.webp`} alt="" onError={event => { event.currentTarget.hidden = true }} />
+    </span>
+  )
+}
+
 /** Gissarens bildkort (#906). Under låset efter ett fel tryck visas inga alternativ alls. */
 export function CharadeCards({ cards, lock, guess }: { cards: Card[], lock: MinigameView['lock'], guess: (card: string) => void }) {
   const seconds = useLock(lock)
@@ -37,11 +47,7 @@ export function CharadeCards({ cards, lock, guess }: { cards: Card[], lock: Mini
       {cards.map(card => (
         <div key={card.id} className="kort-plats">
           <button type="button" className="kort" aria-label={card.text} onClick={() => guess(card.id)}>
-            <span className="kort-bild" aria-hidden="true">
-              <span>{card.symbol}</span>
-              {/* Bilden läggs ovanpå symbolen när filen finns: web/public/charader/<id>.webp. */}
-              <img src={`/charader/${card.id}.webp`} alt="" onError={event => { event.currentTarget.hidden = true }} />
-            </span>
+            <CardPicture id={card.id} symbol={card.symbol} />
             <span>{card.text}</span>
           </button>
           {/* #928: en egen knapp utanför kortet, så att den som vill höra frasen aldrig gissar av misstag. */}
