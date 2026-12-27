@@ -49,7 +49,7 @@ async function playTo(socket: Socket<ServerEvents, ClientEvents>, place: Place, 
     socket.once('game', () => resolve())
     socket.emit('create')
   })
-  const step = (view: GameView) => JSON.stringify([view.phase, !!view.wyr, view.wait?.after, !!view.preparation, view.minigame?.finished, view.auction?.resolved])
+  const step = (view: GameView) => JSON.stringify([view.phase, !!view.wyr, view.wait?.after, !!view.preparation, view.minigame?.finished, view.auction?.resolved, view.news])
   while (!there(game!)) {
     if (game!.phase === 'final') throw new Error(`Spelet har redan passerat ${place}`)
     const before = step(game!)
@@ -64,7 +64,7 @@ async function forward(socket: Socket<ServerEvents, ClientEvents>, game: GameVie
   else if (game.phase === 'intro' && !game.wyr) socket.emit('host', 'introdone')
   else if (game.preparation) await Promise.all(phones.map(phone => tap(phone, 'Redo')))
   // Auktionen direkt efter Would you rather säljer inget mer när TV:n hoppar över (#897).
-  else if (game.wyr || game.auction && !game.auction.resolved || game.wait || game.minigame && !game.minigame.finished) socket.emit('host', 'skip')
+  else if (game.wyr || game.news || game.auction && !game.auction.resolved || game.wait || game.minigame && !game.minigame.finished) socket.emit('host', 'skip')
   else {
     await Promise.all(phones.map(phone => tap(phone, 'Klar')))
     await tap(phones[0], 'Nästa')

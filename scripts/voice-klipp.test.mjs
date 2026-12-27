@@ -19,3 +19,8 @@ it('skriver charadklipp och övriga nisseklipp i varsin lista', () => {
   expect(klippfil('charad-uppdrag-1')).toBe('charad-klipp.json')
   for (const id of ['bokstavsgroten-hjalp', 'anonymt-tips-prov-1', 'saker-1-vuxen']) expect(klippfil(id)).toBe('nisse-klipp.json')
 })
+
+// #946: berättarens händelsetexter spåras för sig, så att ett klipp skapas om när texten ändras.
+it('skriver berättarens klipp i en egen lista', () => {
+  expect(klippfil('berattare-larm-postbudet-theft')).toBe('berattare-klipp.json')
+})

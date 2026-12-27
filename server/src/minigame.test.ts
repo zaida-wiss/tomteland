@@ -8,6 +8,8 @@ function firstRound(players: string[]) {
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
+  // Förbi skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   // Förbi de tre minuterna före minispelet (#322).
   game = play(game, { type: 'host', action: 'skip' }, context)!
@@ -115,6 +117,8 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
     for (let turn = 0; turn < 9; turn++) {
       for (const player of online) game = play(game, { type: 'done', player }, context)!
       game = play(game, { type: 'next', player: 'a' }, context)!
+      // Förbi Would you rather och skärmen med vad som har hänt (#946).
+      if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       // Förbi de tre minuterna före minispelet (#322).
       game = play(game, { type: 'host', action: 'skip' }, context)!

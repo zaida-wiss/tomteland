@@ -20,7 +20,8 @@ function toMinigame(game: Game, now: number) {
 function first(now = 1000) {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(now))!
-  return toMinigame(skip(game, now), now)
+  // Förbi Would you rather och skärmen med vad som har hänt (#946).
+  return toMinigame(skip(skip(game, now), now), now)
 }
 // Fönstret efter minispelet öppnas vid tiden 1000. a ringer efter 60 s, b efter 120 s och c efter 170 s.
 function opened(): Game {

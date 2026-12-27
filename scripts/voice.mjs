@@ -56,7 +56,7 @@ mkdirSync(outDir, { recursive: true })
 const work = mkdtempSync(join(tmpdir(), 'tomteland-voice-'))
 // Vilken text varje nisseklipp lästes in från. Klippen heter efter plats i listan, så ett klipp
 // skapas om när texten har ändrats (#706). Charaderna har en egen lista (#888).
-const lists = Object.fromEntries(['charad-klipp.json', 'nisse-klipp.json'].map(name => {
+const lists = Object.fromEntries(['charad-klipp.json', 'nisse-klipp.json', 'berattare-klipp.json'].map(name => {
   const file = join(outDir, name)
   return [name, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}]
 }))
@@ -64,7 +64,8 @@ let made = 0
 try {
   for (const [id, text] of Object.entries(manuscript)) {
     const target = join(outDir, `${id}.mp3`)
-    if (id in nisse ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
+    const tracked = id in nisse || id.startsWith('berattare-larm-')
+    if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
     const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
     const speak = spawnSync(piper, [...voice, '-f', wav], { input: text, encoding: 'utf8' })
@@ -75,7 +76,7 @@ try {
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)
-    if (id in nisse) lists[klippfil(id)][id] = text
+    if (tracked) lists[klippfil(id)][id] = text
     made++
     console.log(`Skapade ${target}`)
   }

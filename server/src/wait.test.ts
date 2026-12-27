@@ -17,7 +17,8 @@ const timeout = (game: Game, now: number) => play(game, { type: 'timeout' }, at(
 // Introt och Would you rather hoppas över vid tiden 1000, då gruppen kommer till första platsen.
 function arrive() {
   const game = play(newGame(), { type: 'start', players })!
-  return skip(play(game, { type: 'host', action: 'introdone' }, at(1000))!, 1000)
+  // Förbi Would you rather och skärmen med vad som har hänt (#946).
+  return skip(skip(play(game, { type: 'host', action: 'introdone' }, at(1000))!, 1000), 1000)
 }
 
 function prepare(game: Game, now: number) {
@@ -133,6 +134,9 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   const wyr = next(tv, game => !!game.wyr)
   tv.emit('host', 'introdone')
   await wyr
+  const news = next(tv, game => !!game.news)
+  tv.emit('host', 'skip')
+  await news
   const arrived = next(tv, game => !!game.wait)
   tv.emit('host', 'skip')
   expect((await arrived).wait).toEqual({ after: false, remaining: 180000 })
@@ -184,6 +188,9 @@ it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async (
   const wyr = next(tv, game => !!game.wyr)
   tv.emit('host', 'introdone')
   await wyr
+  const news = next(tv, game => !!game.news)
+  tv.emit('host', 'skip')
+  await news
   const arrived = next(phones[0], game => !!game.wait)
   tv.emit('host', 'skip')
   await arrived
