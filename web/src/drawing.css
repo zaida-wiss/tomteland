@@ -230,3 +230,7 @@ main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 .drawing-lag .drawing-board { width: 100%; max-width: 55vh; height: auto; aspect-ratio: 1 }
 /* Tre teckningar står över berättarens ruta också med 30 spelare på 720p. */
 .drawing-boards:has(> :nth-child(3)) .drawing-board { max-width: 26vh }
+
+/* När turen är slut krymper teckningen, så att ordet, bilden och de som gissade rätt ryms under den. */
+.drawing-tv:has(.drawing-svar) > .drawing-board { width: min(38vh, 80vw) }
+.drawing-lag:has(.drawing-svar) .drawing-board { max-width: 26vh }
