@@ -1112,3 +1112,6 @@ Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse me
 
 ## 2026-12-27 – Barn får ett lättare spel (ägaren, ärende #944)
 Den som i starten valt att vara barn får ett lättare spel, bland annat färre bokstäver i Bokstavsgröten. Vad som blir lättare i de minispel som saknar barnläge grillas i [#944](https://github.com/zaida-wiss/tomteland/issues/944). Se [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-27 – Barnläget sköter misstankegraden (ägaren, ärende #949)
+I barnläget ändrar spelet självt misstankegraden när ledtrådarna kommer, och det som helt kan uteslutas blir gråat. Byggs efter ledtrådarna ([#904](https://github.com/zaida-wiss/tomteland/issues/904)). Se [#949](https://github.com/zaida-wiss/tomteland/issues/949).
