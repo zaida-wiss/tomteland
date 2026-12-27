@@ -26,7 +26,7 @@ function Clock({ remaining }: { remaining: number }) {
 const duration = ({ seconds, hold }: Challenge) => seconds === null ? undefined
   : `${seconds} sekunder${hold ? ', hela vägen' : ''}`
 
-// Utmaningen och uppläsningen (#929). Ingen ljudknapp medan klockan går, så att Stopp är det enda att trycka på.
+// Utmaningen och uppläsningen (#929).
 function ChallengeText({ challenge, listen }: { challenge: Challenge, listen: boolean }) {
   return (
     <>
@@ -64,17 +64,19 @@ export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
   const { challenge, stage, actor, acted, team, teams } = bet
   const who = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const label = team !== undefined && teams ? `Lag ${team}: ${teams[team - 1]!.map(who).join(', ')}` : actor === undefined ? undefined : who(actor)
+  // TV:n visar utmaningen först när alla har satsat, så att den på tur inte ser den innan dess (#1013).
+  const missing = bet.missing ?? []
   return (
     <div className="saker">
       <h2>Säker på det?</h2>
-      {stage === 'done' || !challenge ? <p className="saker-text">Klart!</p> : (
+      {stage === 'done' ? <p className="saker-text">Klart!</p> : (
         <>
           {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}
           <p className="saker-vem">{label}</p>
-          <ChallengeText challenge={challenge} listen={stage !== 'running'} />
-          {stage === 'betting' && <p>Satsa på Ja eller Nej. {acted?.length ?? 0} har satsat eller avstått.</p>}
-          {stage === 'betting' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
-          {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
+          {challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} />}
+          {stage === 'betting' && <p>Satsa på Ja eller Nej i mobilen. Uppdraget står där. {acted?.length ?? 0} har satsat eller avstått.</p>}
+          {stage === 'betting' && missing.length > 0 && <p role="status">Väntar på {missing.length > 6 ? `${missing.length} nissar` : missing.map(who).join(', ')}</p>}
+          {stage === 'ready' && challenge && duration(challenge) && <p>{duration(challenge)}</p>}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'protest' && <p role="status">Stopp! De som tittade kan protestera.</p>}
           {stage === 'protest' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
@@ -138,7 +140,10 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protes
     return (
       <div className="saker">
         {teamLine}
-        {me?.may && wager && !me.stake && !me.passed && <Wager balance={me.balance} send={wager} />}
+        {me?.may && wager && !me.stake && !me.passed && <>
+          {challenge && <><p>{who} ska:</p><ChallengeText challenge={challenge} listen /></>}
+          <Wager balance={me.balance} send={wager} />
+        </>}
         {me?.stake && <Vantevy detalj={`Du har satsat ${me.stake.amount} tomtepengar`} />}
         {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
@@ -168,13 +173,13 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protes
   return (
     <div className="saker">
       {teamLine}
-      {!mine || !challenge
+      {mine && stage === 'betting' ? <><p>Din tur</p><p role="status">Väntar på satsningarna. Titta på TV:n.</p></>
+        : !mine || !challenge
         ? <p role="status">Titta på TV:n.{who && ` ${who} är på tur.`}</p>
         : (
           <>
             <p>Din tur</p>
-            <ChallengeText challenge={challenge} listen={stage !== 'running'} />
-            {stage === 'betting' && <p role="status">Väntar på satsningarna.</p>}
+            <ChallengeText challenge={challenge} listen />
             {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
             {stage === 'ready' && <button className="saker-knapp nasta" onClick={begin}>Starta klockan</button>}
             {stage === 'running' && (challenge.hold
