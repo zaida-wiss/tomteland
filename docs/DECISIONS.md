@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – ”kön” uttalas som den man står i (ägaren)
+Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i `scripts/uttal.mjs`; texten på skärmen ändras inte.
+
 ## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
 Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
 
