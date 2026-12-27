@@ -9,7 +9,7 @@ const run = (game: Game, command: Parameters<typeof play>[1]) => {
   expect(next, JSON.stringify(command)).toBeDefined()
   return next!
 }
-// De tre minuterna före minispelet på första platsen, med 100 tomtepengar var.
+// De tre minuterna efter minispelet på första platsen, med 100 tomtepengar var.
 function waiting(missions: Game['missions'] = {}): Game {
   let game = run(newGame(), { type: 'start', players })
   game = run(game, { type: 'host', action: 'introdone' })
@@ -17,6 +17,9 @@ function waiting(missions: Game['missions'] = {}): Game {
   game = run(game, { type: 'host', action: 'skip' })
   game = run(game, { type: 'host', action: 'skip' })
   game = run(game, { type: 'host', action: 'skip' })
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Minispelet, utfallet och resultatlistan (#760). Därefter öppnar fönstret efter minispelet.
+  for (let step = 0; step < 3; step++) game = run(game, { type: 'host', action: 'skip' })
   expect(game.wait).toBeDefined()
   return { ...game, coins: { a: 100, b: 100, c: 100 }, missions }
 }

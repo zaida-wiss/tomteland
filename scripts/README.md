@@ -13,6 +13,8 @@ Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. Chara
 
 Berättaren på TV:n har en egen, kvinnlig röst (#582). Hämta `sv_SE-alma-medium.onnx` och `sv_SE-alma-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/alma/medium, i samma mapp, och sätt `NARRATOR_MODEL=/sökväg/sv_SE-alma-medium.onnx`. Det behövs bara när ett klipp `berattare-*` saknas eller en händelsetext har ändrats. Händelsetexterna (`berattare-larm-<bybo>-<händelse>`, #946) spåras i `berattare-klipp.json`. `NARRATOR_LENGTH` (1.35, högre är långsammare) och `NARRATOR_PAUSE` (0.45 sekunder mellan meningarna) styr tempot. Berättaren får inget telefonljud och inget ändrat tonläge.
 
+Läser rösten ett ord fel läggs ordet med sin ljudskrift i `scripts/uttal.mjs`, och de klipp som har ordet tas bort och skapas på nytt. Texten på skärmen ändras inte.
+
 `npm run voice -- --lista` skriver manuset som en lista (klipp-id och text) om du hellre läser in klippen själv. Spara då filerna som `<klipp-id>.mp3`, och skriv för charadklippen in texten i `charad-klipp.json`.
 
 ## Licens (kontrollerad 2026-12-19)

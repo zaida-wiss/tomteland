@@ -6,6 +6,17 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
 Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
 
+## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
+Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
+
+Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
+
+## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
+Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
+
+## 2026-12-27 – ”kön” uttalas som den man står i (ägaren)
+Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i `scripts/uttal.mjs`; texten på skärmen ändras inte.
+
 ## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
 Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
 

@@ -787,12 +787,10 @@ function leaveStep(game: Game, context?: RoundContext): Game {
 
 const leaveOpening = (game: Game, context?: RoundContext): Game => ({ ...arrive(game, context), auction: undefined, done: [] })
 
-// Vid ankomsten till en plats börjar väntan före minispelet. Ensam kvar finns inget att vänta på.
+// Vid ankomsten till en plats går man direkt till ”Snart minispel”. Ensam kvar finns inget minispel att förbereda.
 function arrive(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
-  if (context && game.phase.startsWith('round-') && active.length >= 2) {
-    return { ...game, wait: { after: false, deadline: context.now + WAIT_TIME } }
-  }
+  if (context && game.phase.startsWith('round-') && active.length >= 2) return { ...game, wait: undefined, ready: [] }
   return { ...game, minigame: undefined, series: undefined }
 }
 

@@ -1,6 +1,7 @@
 import type { Mission } from '@tomteland/shared'
 import { Icon } from './Icon'
 import { Lada } from './Lada'
+import { Bild } from './Bild'
 import { ReadAloud } from './ReadAloud'
 
 // Spelarens egna uppdrag, i en låda längst ner till höger (#496). Ett ostartat uppdrag är bara en symbol.
@@ -13,7 +14,7 @@ export function Uppdrag({ missions = [], start }: { missions?: Mission[], start:
           <li key={id}>
             {text === undefined
               ? <button type="button" className="uppdrag-symbol" aria-label={`Starta uppdrag ${index + 1}`} title={`Starta uppdrag ${index + 1}`} onClick={() => start(id)}>
-                <Icon name="mission" />
+                <Bild name="mission" />
               </button>
               : <>
                 <p>{text}</p>
