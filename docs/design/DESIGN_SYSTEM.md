@@ -5,6 +5,7 @@ Utkast, 2026-12-19. Bygger på ägarens referensbilder (`docs/design/referens/`)
 ## Stil
 - **Tecknad på ett verklighetstroget sätt**, genom hela spelet: TV, mobiler, nissar, bakgrunder, skyltar och minispel. Ingen blandning med annan stil. (Beslut.)
 - **Hellre symboler än text** (ägaren, 2026-12-19). Synlig text är kort och används bara när en symbol inte räcker. Varje symbol har ett tillgängligt namn (`aria-label`) och går att förstå utan färg. (Beslut.)
+- **Undantag: fördelar och köp** (ägaren, 2026-12-27, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). De visas som ett vardagsföremål med transparent bakgrund i stället för en symbol: kuvert (Avslöja uppdrag), kikare (Tjuvkika), penningpåse (Friköp), dator (Hacker), pekande vante (Peka ut), telefon (samtal) och anteckningstavla (uppdrag). Namnet står i text bredvid, så bilden har inget eget tillgängligt namn. Filer: `web/public/fordelar/`.
 - **Ren spelplan.** Få element, stora tydliga ytor, mycket luft. (Beslut.)
 - Reducerad rörelse respekteras (`prefers-reduced-motion`).
 

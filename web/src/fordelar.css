@@ -4,7 +4,6 @@ main:not(.tv) .fordelar .lada-panel li button { display: grid; justify-items: ce
 /* Vald fördel (#632): vad den gör, vem den gäller och Använd. */
 .fordelar-val { display: grid; justify-items: center; gap: .5rem; padding: .75rem .5rem; position: relative; text-align: center }
 .fordelar-val h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: 0 48px; font-size: 1.1rem; min-height: 48px }
-.fordelar-val h3 .icon { flex: none; width: 1.75rem; height: 1.75rem }
 .fordelar-val p { margin: 0; font-size: 1rem; line-height: 1.3 }
 main:not(.tv) .fordelar-tillbaka { position: absolute; top: .75rem; left: .5rem; display: grid; place-items: center; width: 48px; min-height: 48px; margin: 0; padding: 0; color: inherit; background: none; border: 0; box-shadow: none }
 .fordelar-val .fordelar-tillbaka .icon { width: 1.5rem; height: 1.5rem }
