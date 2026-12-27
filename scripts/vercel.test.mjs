@@ -9,6 +9,11 @@ describe('vercel.json', () => {
     for (const gren of ['feat/*', 'fix/*', 'chore/*', 'docs/*', 'claude/*', 'stage']) expect(off[gren], gren).toBe(false)
   })
 
+  // Exit 0 hoppar över bygget. main är Production i tomteland, dev i tomteland-dev.
+  it('bygger bara Production: main i tomteland och dev i tomteland-dev', () => {
+    expect(JSON.parse(readFileSync('vercel.json', 'utf8')).ignoreCommand).toBe('[ "$VERCEL_ENV" != "production" ]')
+  })
+
   it('bygger fortfarande dev och main', () => {
     for (const gren of ['dev', 'main']) expect(off[gren]).toBeUndefined()
   })
