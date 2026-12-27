@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { PROTEST_TIME, startBet, WAGER_TIME } from './bet.js'
+import { PROTEST_TIME, startBet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
@@ -24,12 +24,32 @@ const tv = (game: Game, now = 1000) => view(game, undefined, now).bet!
 const mine = (game: Game, player: string, now = 1000) => view(game, player, now).bet!
 const coins = (game: Game, player: string) => game.coins?.[player] ?? 0
 
-it('öppnar satsningen innan klockan och håller den öppen i 20 sekunder, och startar inte klockan före det', () => {
+// #1013, ägaren 2026-12-27: ingen tidsgräns på satsningen. Att satsa eller avstå är att vara redo.
+it('öppnar satsningen innan klockan och håller den öppen utan tidsgräns', () => {
   const game = start()
   expect(game.bet!.stage).toBe('betting')
-  expect(WAGER_TIME).toBe(20000)
-  expect(tv(game, 6000)).toMatchObject({ stage: 'betting', remaining: 15000 })
+  expect(tv(game, 600000)).not.toHaveProperty('remaining')
+  expect(play(game, { type: 'timeout' }, at(600000))).toBeUndefined()
   expect(play(game, { type: 'begin', player: 'a' }, at(2000))).toBeUndefined()
+})
+
+it('visar utmaningen för dem som får satsa, men inte för den på tur eller TV:n förrän alla har satsat', () => {
+  let game: Game = start()
+  expect(mine(game, 'b').challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+  expect(mine(game, 'a')).not.toHaveProperty('challenge')
+  expect(tv(game)).not.toHaveProperty('challenge')
+  game = run(game, { type: 'wager', player: 'b', pick: 'yes', amount: 10 })
+  expect(mine(game, 'a')).not.toHaveProperty('challenge')
+  game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
+  expect(mine(game, 'a').challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+  expect(tv(game).challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+})
+
+it('säger på TV:n vilka som inte har satsat eller avstått, aldrig på mobilen', () => {
+  const game = start()
+  expect(tv(game).missing).toEqual([2, 3])
+  expect(tv(run(game, { type: 'wager', player: 'b', pick: 'yes', amount: 5 })).missing).toEqual([3])
+  expect(mine(game, 'b')).not.toHaveProperty('missing')
 })
 
 it('ger de som tittar på en satsning, men inte den som är på tur', () => {
@@ -44,12 +64,6 @@ it('går till klockan när alla anslutna har satsat eller avstått', () => {
   game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
   expect(game.bet!.stage).toBe('ready')
   expect(tv(game)).toMatchObject({ stage: 'ready' })
-})
-
-it('går till klockan efter 20 sekunder även om någon inte har satsat', () => {
-  const game = start()
-  expect(play(game, { type: 'timeout' }, at(1000 + WAGER_TIME - 1))).toBeUndefined()
-  expect(run(game, { type: 'timeout' }, 1000 + WAGER_TIME).bet!.stage).toBe('ready')
 })
 
 it('väntar inte på den som inte är ansluten', () => {

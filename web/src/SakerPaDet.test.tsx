@@ -64,6 +64,26 @@ it('den som inte får satsa, till exempel i laget som gör utmaningen, ser ingen
   expect(html).toContain('Titta på TV:n')
 })
 
+// #1013: utmaningen syns för dem som ska satsa, men inte för den på tur eller TV:n förrän alla har satsat.
+it('den som satsar ser utmaningen och kan få den uppläst', () => {
+  const html = wagering({ challenge: { ...challenge, clip: 'saker-1-vuxen' }, me: { balance: 50, may: true } })
+  expect(html).toContain('Säg 5 djur')
+  expect(html.match(/aria-label="Läs upp"/g)).toHaveLength(2)
+})
+
+it('den på tur ser ingen utmaning under satsningen, bara att den väntar', () => {
+  const html = mine({ stage: 'betting', challenge: undefined, me: { balance: 0, may: false } })
+  expect(html).toContain('Väntar på satsningarna')
+  expect(html).not.toMatch(/<button|Säg 5 djur/)
+})
+
+it('TV:n visar under satsningen vem det gäller och vilka som saknas, utan utmaning och klocka', () => {
+  const html = tv({ stage: 'betting', challenge: undefined, acted: [], missing: [2] })
+  expect(html).toMatch(/Kanel.*Satsa.*mobilen.*Väntar på Snöa/s)
+  expect(html).not.toMatch(/Klart!|role="timer"/)
+  expect(tv({ stage: 'betting', challenge: undefined, missing: [1, 2, 3, 4, 5, 6, 7] })).toContain('Väntar på 7 nissar')
+})
+
 it('den som har satsat ser sin insats och väntar, och den på tur väntar på satsningarna', () => {
   expect(wagering({ me: { balance: 40, may: false, stake: { pick: 'yes', amount: 10 } } })).toMatch(/Ditt svar är inskickat.*Du har satsat.*Titta på TV:n/s)
   expect(wagering({ me: { balance: 50, may: false, passed: true } })).toContain('Du avstod')
@@ -112,11 +132,11 @@ it('den som tittade får knappen Protestera och sedan två val, men inte den som
   expect(mine({ stage: 'vote', mine: true })).toContain('Protest pågår')
 })
 
-// #929: utmaningen går att få uppläst på TV:n och på den egna mobilen, utom medan klockan går.
-it('har en ljudknapp vid utmaningen, men inte medan klockan går', () => {
+// #929 och #1013: den på tur kan få utmaningen uppläst både före och under klockan. TV:n är tyst medan klockan går.
+it('har en ljudknapp vid utmaningen, även för den på tur medan klockan går', () => {
   const spoken = { ...challenge, clip: 'saker-1-vuxen' }
-  for (const html of [tv({ challenge: spoken }), mine({ challenge: spoken })]) expect(html).toContain('aria-label="Läs upp"')
-  for (const html of [tv({ challenge: spoken, stage: 'running' }), mine({ challenge: spoken, stage: 'running' })]) expect(html).not.toContain('aria-label="Läs upp"')
+  for (const html of [tv({ challenge: spoken }), mine({ challenge: spoken }), mine({ challenge: spoken, stage: 'running' })]) expect(html).toContain('aria-label="Läs upp"')
+  expect(tv({ challenge: spoken, stage: 'running' })).not.toContain('aria-label="Läs upp"')
 })
 
 it('har en ljudknapp vid frågan om man vill satsa', () => {

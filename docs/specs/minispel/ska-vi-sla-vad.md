@@ -22,7 +22,9 @@ Inga.
 - Varje utmaning har en bestämd tid, 30 sekunder eller 1 minut. Sånger har ingen klocka: ingen tid syns, och man trycker på Stopp när sången är slut. Efter Stopp kan de andra protestera som vanligt. Har ingen tryckt efter 2 minuter avslutas utmaningen och räknas som inte klarad (2026-12-23; att den räknas som inte klarad är en tolkning). [Utmaningarna](SKA_VI_SLA_VAD_UTMANINGAR.md) är alla godkända (2026-12-23).
 - Minispelen heter Säker på det? Muntligt och Säker på det? Fysiskt (2026-12-23). Spelen ska inte heta samma sak som sällskapsspelet [Ska vi slå vad?](https://games.tactic.net/sv/tuote/ska-vi-sla-vad/) från Tactic (2026-12-23). Kopiera aldrig deras kort, texter eller utseende. Filnamnet är kvar så att länkar fungerar.
 
-- Klockan startar när alla anslutna har satsat eller avstått, eller efter 20 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #535.
+- Satsningen har ingen tidsgräns (ägaren 2026-12-27, #1013, ersätter 20 sekunder). Att satsa eller avstå är att vara redo. TV:n säger vilka som saknas, och spelledaren kan hoppa över minispelet. Frånkopplade räknas inte.
+- Uppdraget syns för den på tur först när alla har satsat (ägaren 2026-12-27, #1013). Därför visar TV:n det inte under satsningen: de som får satsa ser det och kan få det uppläst i sin mobil (tolkning; ersätter att TV:n visar det innan de andra slår vad).
+- Därefter läser den på tur sitt uppdrag och trycker Starta klockan. Uppläsningen finns i mobilen både före och under klockan (ägaren 2026-12-27, #1013).
 
 - Protest (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #536): protesttid ges bara när utmaningen skulle bli klarad och någon tittar. Protesten räknas som en röst för ”inte klarad”. Omröstningen har ingen tidsgräns, och frånkopplade räknas inte.
 
@@ -30,4 +32,4 @@ Inga.
 Inga.
 
 ## Uppläsning (ägaren 2026-12-27, #929)
-Utmaningen har en ljudknapp på TV:n och på mobilen, utom medan klockan går. Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.
+Utmaningen har en ljudknapp på TV:n, utom medan klockan går, och på mobilen även då (#1013). Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.
