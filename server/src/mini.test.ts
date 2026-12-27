@@ -102,7 +102,8 @@ describe.each(Object.keys(RUNNING) as (keyof typeof RUNNING)[])('%s', id => {
 it('poängen börjar om i varje minispel', () => {
   let game = pick(start(), 'bokstavsgroten')
   game = { ...game, coins: { a: 90 }, earned: { a: 90 } }
-  expect(pick(host(game, 'menu'), 'gissa-tiden').coins).toEqual({})
+  // #1021: saldot börjar om på startpengarna.
+  expect(pick(host(game, 'menu'), 'gissa-tiden').coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
   expect(pick(host(game, 'menu'), 'gissa-tiden').earned).toBeUndefined()
 })
 
@@ -154,4 +155,19 @@ it('valet är låst för kvällen, även om spelet börjar om', () => {
 it('berättaren förklarar bara julcharader i förberedelsen', () => {
   expect(narration(pick(start(), 'julcharader'))).toBe('berattare-minispel')
   expect(narration(pick(start(), 'bokstavsgroten'))).toBeUndefined()
+})
+
+// #1021, ägaren 2026-12-27: i bara minispel börjar alla med 100 tomtepengar. Hela spelet ändras inte.
+it('alla börjar med 100 tomtepengar i varje minispel, utan att de räknas som intjänade', () => {
+  for (const id of ['would-you-rather', 'saker-pa-det-muntligt'] as const) {
+    const game = pick(start(), id)
+    expect(game.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
+    expect(game.earned).toBeUndefined()
+    const scores = host(id === 'would-you-rather' ? game : ready(game), 'skip')
+    expect(scores.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
+  }
+})
+
+it('hela spelet börjar utan startpengar', () => {
+  expect(run(newGame(), { type: 'start', players }).coins).toBeUndefined()
 })

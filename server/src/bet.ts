@@ -4,6 +4,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import { betClip, ORAL_PAIRS } from './betChallenges.js'
+import { stillsam } from './charades.js'
 import type { Game, RoundContext } from './engine.js'
 
 export const REWARD = 50
@@ -17,6 +18,8 @@ export const PROTEST_TIME = 10000
 export const TEAMS_FROM = 7
 /** Högst så många lag. */
 export const MAX_TEAMS = 6
+/** En omgång är en persons eller ett lags tur (#1011). */
+export const ROUNDS = 6
 
 export type Version = 'adult' | 'child'
 export type Challenge = {
@@ -67,8 +70,10 @@ const RESULT_TIME = 6000
 const DOUBLE_TAP = 1000
 
 export type Bet = {
-  /** De som gör utmaningen, i turordning. Den första är på tur. I lag är det lagets ledare. */
+  /** Turerna som är kvar, i ordning. Den första är på tur. I lag är det lagets ledare. */
   queue: string[]
+  /** De som har haft sin tur. Saknas i spel som startats före detta. */
+  shown?: string[]
   /** De som har valt barn, sparat vid start så att versionen inte beror på vem som är ansluten. */
   children: string[]
   /** Paren som har visats. Inget kommer två gånger. */
@@ -99,7 +104,7 @@ const draw = (used: number[]) => drawPair(ORAL_PAIRS, used, () => randomInt(1_00
 
 // Ger den första i kön ett nytt par. Utan någon kvar, eller utan oanvända par, är spelet slut.
 function turn(bet: Bet, queue: string[]): Bet {
-  const rest = { queue, children: bet.children, used: bet.used, pair: bet.pair, wagers: [], passed: [], groups: bet.groups }
+  const rest = { queue, shown: bet.shown, children: bet.children, used: bet.used, pair: bet.pair, wagers: [], passed: [], groups: bet.groups }
   const pair = queue.length ? draw(bet.used) : undefined
   return pair === undefined ? { ...rest, stage: 'result', finished: true }
     : { ...rest, pair, used: [...bet.used, pair], stage: 'betting', finished: false }
@@ -129,12 +134,25 @@ function eligible(game: Game, bet: Bet, online: string[]) {
   return game.players.filter(p => !game.left.includes(p) && !group.includes(p) && online.includes(p) && !acted(bet, p))
 }
 
+// Fyller på `queue` med `count` turer: den som har haft minst, i fast ordning. Från fyra går de extra
+// turerna först till dem som gärna står i centrum, som i julcharaderna.
+function fill(game: Game, actors: string[], queue: string[], shown: string[], count: number, groups?: string[][]): string[] {
+  const turns = [...queue]
+  const times = (actor: string) => {
+    const group = groups?.find(members => members.includes(actor)) ?? [actor]
+    return [...shown, ...turns].filter(p => group.includes(p)).length
+  }
+  const later = (actor: string) => actors.length > 3 && !groups && times(actor) > 0 && stillsam(game)(actor) ? 1 : 0
+  for (let i = 0; i < count; i++) turns.push([...actors].sort((a, b) => later(a) - later(b) || times(a) - times(b))[0]!)
+  return turns
+}
+
 export function startBet(game: Game, context: RoundContext): Game | undefined {
   const queue = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || queue.length < 2) return
   const children = queue.filter(p => context.child?.includes(p))
   const groups = queue.length >= TEAMS_FROM ? teamsOf(queue) : undefined
-  const order = groups ? groups.map(group => group[0]!) : queue
+  const order = fill(game, groups ? groups.map(group => group[0]!) : queue, [], [], ROUNDS, groups)
   const bet = turn({ queue: order, children, used: [], pair: 0, stage: 'betting', finished: false, wagers: [], passed: [], groups }, order)
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, bet }
 }
@@ -243,7 +261,7 @@ export function timeoutBet(game: Game, context: RoundContext): Game | undefined 
   // Den som inte är ansluten väntar till sist, så att ingen blir stående på en tur.
   const rest = bet.queue.slice(1)
   const online = (player: string) => context.online.includes(player)
-  return { ...game, bet: turn(bet, [...rest.filter(online), ...rest.filter(p => !online(p))]) }
+  return { ...game, bet: turn({ ...bet, shown: [...(bet.shown ?? []), bet.queue[0]!] }, [...rest.filter(online), ...rest.filter(p => !online(p))]) }
 }
 
 /** Spelledaren byter till ett nytt par innan klockan har startat. */
@@ -258,7 +276,11 @@ export function swapPair(game: Game): Game | undefined {
 export function syncBet(game: Game, context?: RoundContext): Game {
   const { bet } = game
   if (!bet || bet.finished) return game
-  const queue = bet.queue.flatMap(p => game.left.includes(p) ? groupOf(bet, p).filter(m => m !== p && !game.left.includes(m)).slice(0, 1) : [p])
+  let queue = bet.queue.flatMap(p => game.left.includes(p) ? groupOf(bet, p).filter(m => m !== p && !game.left.includes(m)).slice(0, 1) : [p])
+  // Den som lämnar tar inte med sig några omgångar (#1011). Med en ensam kvar får ingen fler.
+  const actors = [...new Set(queue)]
+  if (game.players.filter(p => !game.left.includes(p)).length < 2) queue = actors
+  else if (actors.length) queue = fill(game, actors, queue, bet.shown ?? [], bet.queue.length - queue.length, bet.groups)
   if (queue[0] !== bet.queue[0]) return { ...game, bet: turn(bet, queue) }
   // Någon annan i kön kan ha lämnat samtidigt som pausen upphörde, så frysningen hanteras även då.
   const current = queue.length === bet.queue.length && queue.every((p, i) => p === bet.queue[i]) ? game : { ...game, bet: { ...bet, queue } }

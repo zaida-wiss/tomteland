@@ -216,7 +216,7 @@ function draw(game: Game, present: string[], context: RoundContext): string {
 
 // Stillsam är den som har 0 poäng för Extraversion i Would you rather (#556). Saknas poäng är man okej med att visa.
 const extraversion = TRAITS.indexOf('Extraversion')
-const stillsam = (game: Game) => (player: string) => game.traits?.[player]?.[extraversion] === 0
+export const stillsam = (game: Game) => (player: string) => game.traits?.[player]?.[extraversion] === 0
 
 const playing = (game: Game) => game.series!.players.filter(p => !game.left.includes(p))
 

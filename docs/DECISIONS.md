@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – 100 tomtepengar att börja med i Bara minispel (ägaren, #1021)
+Ägaren: ”ja, men bara om man spelar det som minispel. I hela spelet med mysteriet så kommer inte detta minispel först.” Varje minispel i Bara minispel börjar med 100 tomtepengar var. De räknas inte som intjänade i resultatlistan. Hela spelet ändras inte. Se [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
+
+## 2026-12-27 – Säker på det? har sex omgångar (ägaren, #1011)
+Ägaren: ”säkert på det ska ha 6 omgångar i minispelet.” En omgång är en persons eller ett lags tur, med satsning utan tid i varje. Tolkningarna står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md). Ersätter att var och en gör en utmaning.
+
 ## 2026-12-27 – Säker på det?: satsa i lugn och ro, uppdraget syns sedan (ägaren, #1013)
 Ägaren: ”det gick för fort så jag hann inte betta, dvs gissa ja eller nej och hur mycket pengar. Jag vill att alla trycker redo. När alla är klara med sin gissning så får spelaren se vad hen ska göra och sedan räknar tiden ner (man måste även kunna trycka på uppläsning så man vet vad man ska göra)”. Ersätter de 20 sekunderna (#535). Tolkningar: satsa eller avstå är ”redo”; TV:n visar uppdraget först efter satsningen, och de som satsar ser det i mobilen. Se [specen](specs/minispel/ska-vi-sla-vad.md).
 
