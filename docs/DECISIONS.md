@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Alla minispel i 6 omgångar (ägaren, #1011)
+Ägaren: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Hur omgångarna räknas i turordningsspelen och för Would you rather är öppet.
+
 ## 2026-12-27 – Tittarlänk för distans, och större QR-kod med texten till vänster (ägaren, #994 och #1004)
 Ägaren: ”QR koden behöver vara lite större, och texten skall stå till vänster. Lägg även in en länk till tv-vyn ifall fler vill vara med i samma spel på distans. De kan inte styra, men de kan se.”
 
