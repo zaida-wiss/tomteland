@@ -53,7 +53,7 @@ describe('en fras', () => {
 
   it('är tyst, går inte att pausa och går inte att gå förbi medan den pågår', () => {
     const game = timeout(started(), NOW + 10000)
-    expect(narration(game, NOW + 11000)).toBeUndefined()
+    expect(narration(game)).toBeUndefined()
     expect(run(game, { type: 'pause', player: 'a' }, NOW + 11000)).toBeUndefined()
     expect(run(game, { type: 'host', action: 'pause' }, NOW + 11000)).toBeUndefined()
     expect(run(game, { type: 'done', player: 'a' }, NOW + 11000)).toBeUndefined()

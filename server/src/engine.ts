@@ -3,7 +3,7 @@ import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, award, protest, vote, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
+import { syncCharade, guessCard, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
 import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -124,7 +124,7 @@ export type Command =
   | { type: 'timeout' }
   /** Ändrar inget själv, men låter spelet reagera på att anslutningar ändrats (till exempel Would you rather). */
   | { type: 'sync' }
-  | { type: 'award', phase: Phase, player: string, winner: number }
+  | { type: 'charadeguess', phase: Phase, player: string, card: string }
   | { type: 'protest', phase: Phase, player: string }
   | { type: 'vote', phase: Phase, player: string, agree: boolean }
   | { type: 'guess', player: string, culprit: string, item: string, place: string, motive: string }
@@ -186,11 +186,11 @@ export const GUESS_PRICE = 100
 
 export function play(game: Game, command: Command, context?: RoundContext): Game | undefined {
   if (command.type === 'narrated') {
-    return command.clip !== game.told && command.clip === narration(game, context?.now) ? { ...game, told: command.clip } : undefined
+    return command.clip !== game.told && command.clip === narration(game) ? { ...game, told: command.clip } : undefined
   }
   const applied = playOn(game, command, context)
   const played = applied && syncUtslag(addEarned(game, applied), context)
-  return played?.told && played.told !== narration(played, context?.now) ? { ...played, told: undefined } : played
+  return played?.told && played.told !== narration(played) ? { ...played, told: undefined } : played
 }
 
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -503,17 +503,17 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!game.paused || game.starters.includes(player)) return
     return settle({ ...game, starters: [...game.starters, player] })
   }
-  if (command.type === 'award') {
+  if (command.type === 'charadeguess') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return award(game, player, command.winner, context)
+    return guessCard(game, player, command.card, context)
   }
   if (command.type === 'protest') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return betActive(game) ? betProtest(game, player, context) : protest(game, player, context)
+    return betActive(game) ? betProtest(game, player, context) : undefined
   }
   if (command.type === 'vote') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return betActive(game) ? betVote(game, player, command.agree, context) : vote(game, player, command.agree, context)
+    return betActive(game) ? betVote(game, player, command.agree, context) : undefined
   }
   if (command.type === 'wyr') {
     if (!game.wyr || game.paused) return
@@ -983,7 +983,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const remaining = game.players.length - game.left.length
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
-  const spoken = narration(game, now)
+  const spoken = narration(game)
   const tip = own && tipView(game, player, now)
   return {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },

@@ -19,13 +19,15 @@ function started(players: string[], traits?: Record<string, number[]>): Game {
 
 const actorOf = (game: Game, players: string[], now: number) => players[view(game, undefined, now).minigame!.actor - 1]
 
-// En charad: den som visar markerar `guesser`, eller ingen gissar och tiden löper ut.
+// En charad: `guesser` trycker på rätt kort när klockan går, eller ingen gissar och tiden löper ut.
 function turn(game: Game, now: number, players: string[], guesser?: string) {
   if (guesser) {
     const actor = actorOf(game, players, now)
-    game = play(game, { type: 'award', phase: game.phase, player: actor, winner: players.indexOf(guesser) + 1 }, ctx(now + 1000, players))!
-    now += 11000
-  } else now += 148000
+    now += 13000
+    const card = view(game, guesser, now).minigame!.cards!.find(c => c.text === view(game, actor, now).minigame!.prompt)!.id
+    return { game: play(game, { type: 'charadeguess', phase: game.phase, player: guesser, card }, ctx(now, players))!, now }
+  }
+  now += 148000
   return { game: play(game, { type: 'timeout' }, ctx(now, players))!, now }
 }
 

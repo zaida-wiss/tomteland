@@ -25,21 +25,20 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toBe('berattare-minispel')
   for (const player of ['a', 'b']) game = play(game, { type: 'ready', phase: game.phase, player }, context())!
-  expect(narration(game, 1500)).toBe('berattare-charad')
-  expect(narration({ ...game, paused: true }, 1500)).toBe('berattare-pausat')
+  expect(narration(game)).toBe('berattare-charad')
+  expect(narration({ ...game, paused: true })).toBe('berattare-pausat')
   const round = game.minigame!
-  expect(narration({ ...game, minigame: { ...round, pick: { seat: 2, until: 1 } } }, 1500)).toBe('berattare-charad')
-  const choosing = view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration
-  expect(choosing).toBe('berattare-charad-val')
+  // Ingen väljer vinnare längre (#906): berättaren har inget eget klipp efter tiden.
+  expect(view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration).toBe('berattare-charad')
   const finished = { ...game, minigame: { ...round, finished: true } }
   // Minispel 2 är det första efter larmet (Would you rather är minispel 1).
-  expect(narration(finished, 1500)).toBe('berattare-larm')
-  expect(narration({ ...finished, phase: 'round-3' }, 1500)).toBeUndefined()
+  expect(narration(finished)).toBe('berattare-larm')
+  expect(narration({ ...finished, phase: 'round-3' })).toBeUndefined()
 })
 
 it('manuset har ett klipp för varje id, i berättarens ton, och räknar aldrig upp poäng eller pengar', () => {
   const manuscript = narrationManuscript()
-  for (const id of ['berattare-intro', 'berattare-minispel', 'berattare-charad', 'berattare-charad-val', 'berattare-pausat', 'berattare-slut']) {
+  for (const id of ['berattare-intro', 'berattare-minispel', 'berattare-charad', 'berattare-pausat', 'berattare-slut']) {
     expect(manuscript[id], id).toBeTruthy()
   }
   for (const text of Object.values(manuscript)) expect(text).not.toMatch(/tomtepeng|poäng|ställning|\d+ (st|tomte)/i)

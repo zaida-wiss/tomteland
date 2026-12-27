@@ -41,7 +41,7 @@ const BUILT: Built = {
 }
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
 const ABOUT: Record<Exclude<Minigame, 'saker-pa-det-fysiskt'>, string> = {
-  julcharader: 'En nisse visar en julfras utan ord. Ni andra gissar högt.',
+  julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
   'gissa-tiden': 'Stoppa din tid på mobilen när du tror att två minuter har gått.',
   sorteringskampen: 'Sortera era egna bollar. Stoppa din tid på mobilen när du är klar.',
   ballongtavling: 'Flytta muggarna med en ballong. Stoppa din tid på mobilen när du är klar.',

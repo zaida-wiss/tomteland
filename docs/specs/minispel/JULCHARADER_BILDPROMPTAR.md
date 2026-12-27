@@ -15,7 +15,7 @@
 
 ## Filnamn
 
-Förslag till [#906](https://github.com/zaida-wiss/tomteland/issues/906): `web/public/charader/<lista>-<nr>.webp` (512 × 512), där `<lista>` är `family`, `traditional`, `playful` eller `child` och `<nr>` är frasens nummer i [fraslistan](JULCHARADER_FRASER.md) med två siffror. Exempel: `web/public/charader/child-05.webp` är ”En katt”.
+Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906): `web/public/charader/<lista>-<nr>.webp` (512 × 512), där `<lista>` är `family`, `traditional`, `playful` eller `child` och `<nr>` är frasens nummer i [fraslistan](JULCHARADER_FRASER.md) med två siffror. Exempel: `web/public/charader/child-05.webp` är ”En katt”.
 
 ## Familj (`family`)
 
