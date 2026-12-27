@@ -3,7 +3,7 @@ import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, type Charade, type Series, type RoundContext } from './charades.js'
+import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
@@ -672,7 +672,7 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   const round = game.minigame
   if (!pointing) return
   const target = pointing.target && !game.left.includes(pointing.target) ? pointing.target : undefined
-  const turn = round && !round.finished && (target ? round.actor === target : !game.series || game.series.index === 0)
+  const turn = round && !round.finished && (target ? isActor(round, target) : !game.series || game.series.index === 0)
   if (!game.ready && !turn) return
   const seat = (p: string) => game.players.indexOf(p) + 1
   return {

@@ -37,6 +37,10 @@ export interface MinigameView {
   payouts?: number[]
   prompt?: string
   speech?: string[]
+  /** Över tio spelare: det egna lagets nummer (1-baserat). */
+  team?: number
+  /** Över tio spelare, bara i TV:ns vy: lagens charader, som visas samtidigt. */
+  acts?: { team: number, actor: number, correct: number[], answer?: string, answerCard?: { id: string, symbol: string } }[]
 }
 
 /** En köpt fördel. `price` är vad köparen betalade. */

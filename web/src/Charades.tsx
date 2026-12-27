@@ -7,6 +7,8 @@ import { ReadyCall } from './ReadyCall'
 import { Vantevy } from './Vantevy'
 import { CharadeResult } from './CharadeResult'
 import { CardPicture, CharadeCards } from './CharadeCards'
+import { CharadeTeams } from './CharadeTeams'
+import { teamName } from './teamName'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -80,7 +82,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
   useEndSound(round, true)
-  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Alla andra gissar.`}</p> : null
+  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && !round.acts && ` · ${nisse(round.actor)} visar. Alla andra gissar.`}{round.team && ` · Du är med i ${teamName(round.team - 1)}`}</p> : null
   const points = (seat: number) => round.points?.[seat - 1] ?? 0
   const own = !tv && round.seat !== undefined && round.points
     && <p className="eget-lag" data-testid="own-points">Du har {points(round.seat)} poäng</p>
@@ -99,12 +101,14 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
       <h3>Julcharader</h3>
       {/* Med korten framme visas bara klockan och korten, så att de ryms på en liten mobil. */}
       {!round.finished && !cards && <>{omgang}{own}</>}
-      {round.finished ? <Finished round={round} tv={tv} nisse={nisse} profiles={profiles} />
+      {round.finished ? tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+        : <Finished round={round} tv={tv} nisse={nisse} profiles={profiles} />
       : (
         <>
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
           {counting ? null : reading ? <span role="status">{round.prompt ? 'Läs uppdraget. ' : ''}Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
-          {counting ? null : round.prompt ? (
+          {counting ? null : tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+          : round.prompt ? (
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>

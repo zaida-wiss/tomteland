@@ -108,3 +108,22 @@ it('visar kortets symbol och bild vid det rätta svaret på TV:n', () => {
   expect(shown).toContain('src="/charader/child-05.webp"')
   expect(shown).toContain('🐈')
 })
+
+// Ägaren 2026-12-27: över tio spelare visar lagen samtidigt, och TV:n visar alla.
+it('TV:n visar varje lags charad, med form och nummer, och efteråt varje lags svar', () => {
+  const acts = [{ team: 1, actor: 1, correct: [2] }, { team: 2, actor: 3, correct: [] }]
+  const playing = text(html({ acts }))
+  expect(playing).toContain('▲ Lag 1')
+  expect(playing).toContain('Alva visar')
+  expect(playing).toContain('● Lag 2')
+  expect(playing).toContain('Cim visar')
+  expect(playing).not.toContain('Alla andra gissar')
+  const done = text(html({ finished: true, acts: [{ ...acts[0]!, answer: 'Stöpa ljus' }, { ...acts[1]!, answer: 'Baka knäck' }] }))
+  expect(done).toContain('Stöpa ljus')
+  expect(done).toContain('Baka knäck')
+  expect(done).toContain('Ingen gissade rätt.')
+})
+
+it('mobilen säger vilket lag man är med i', () => {
+  expect(text(html({ team: 2, seat: 4 }, false))).toContain('Du är med i ● Lag 2')
+})

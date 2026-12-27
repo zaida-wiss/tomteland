@@ -1,11 +1,20 @@
 [Gemensamma regler](README.md)
 
 # Julcharader (#14)
-En nisse visar sin privata julfras utan ord, och alla andra gissar på [bildkort i mobilen](#gissa-på-bildkort-beslut-2026-12-26). Det finns inga lag (beslut 2026-12-27, [#974](https://github.com/zaida-wiss/tomteland/issues/974)). Det rätta svaret visas när charaden är slut, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Kortets bild visas bredvid svaret på TV:n (ägaren 2026-12-27, #978 och #981). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). [Poängen](#omgångar-och-poäng-beslut-2026-12-27) blir tomtepengar när alla charader är spelade. Är färre än två anslutna när en charad börjar pausas spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
+En nisse visar sin privata julfras utan ord, och alla andra gissar på [bildkort i mobilen](#gissa-på-bildkort-beslut-2026-12-26). Upp till 10 spelare finns inga lag. Över 10 visar två lag samtidigt och över 20 tre, och TV:n visar alla ([Lag](#lag-över-tio-spelare-beslut-2026-12-28)). Det rätta svaret visas när charaden är slut, i gul text, så att alla ser vad det var (beslut 2026-12-24, #667). Kortets bild visas bredvid svaret på TV:n (ägaren 2026-12-27, #978 och #981). Gul text är uppmärksamhet i andra hand, enligt [designsystemet](../../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Den som visar har 10 sekunder att läsa uppdraget, därefter går klockan i 2 minuter (beslut 2026-12-19). [Poängen](#omgångar-och-poäng-beslut-2026-12-27) blir tomtepengar när alla charader är spelade. Är färre än två anslutna när en charad börjar pausas spelet. Vem som visar växlar mellan rundorna. Frasen lottas bland minst 30 [fraser](JULCHARADER_FRASER.md) för vald jargong, utan upprepning. Barn får egna, lättare fraser (beslut 2026-12-23, #558). Det finns 30 per jargong och 30 barnfraser (#561). Inget sabotage eller ledtrådspris i detta nöjesmoment.
 
 Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automatiskt. Efter återstart får den som fortfarande saknades följa charaden som åskådare. Om den som visar eller sista gissaren saknas vid återstart eller lämnar permanent avslutas charaden utan pris. Under två deltagare går gruppen vidare utan charad.
 
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
+
+## Lag över tio spelare (beslut 2026-12-28)
+Ägaren: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20”, och ”så ska även charader vara”. Tolkningar som ägaren inte har bekräftat:
+
+- Lagen slumpas när minispelet börjar, så lika stora som möjligt, och märks med form och nummer.
+- Varje omgång visar en i varje lag samtidigt, med en egen fras. Lagets gissare får kort efter sitt eget lags fras och gissar bara på den. Den som visar gissar inte.
+- Upp till sex i laget turas om i fast ordning, fler lottas som ovan.
+- Omgången tar slut när alla anslutna gissare i alla lag har rätt, eller när tiden är ute. Lämnar en som visar utgår det lagets charad den omgången.
+- Poäng och tomtepengar räknas som utan lag, över alla spelare.
 
 ## Gissa på bildkort (beslut 2026-12-26)
 Ersätter att man gissar högt och att den som visar markerar vem som var först. Därmed finns inte heller något val att överklaga eller rösta om (bekräftat av ägaren 2026-12-27). Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906).

@@ -46,3 +46,9 @@
 .charad-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
 /* Lång lista (fler än 16 rätta): bilden lyfts upp bredvid rubriken och tar ingen egen höjd från listan. */
 .charad-svar:has(+ .resultat.tät) .kort-bild { width: 4.5rem; margin-top: -2.5rem }
+
+/* Lagens charader bredvid varandra på TV:n. */
+.charad-lag { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; width: 100%; align-items: start; text-align: center }
+.charad-lag section { display: grid; justify-items: center; gap: .3rem; min-width: 0 }
+.charad-lag .kort-bild { width: min(16vh, 100%) }
+.charad-lag p { margin: 0 }

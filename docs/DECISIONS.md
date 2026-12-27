@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Julcharader: lag bara över tio spelare (ägaren, [#1058](https://github.com/zaida-wiss/tomteland/issues/1058))
+Ägaren: ”så ska även charader vara.” Samma regel som Rita-gissa: upp till 10 utan lag, 11–20 två lag som visar samtidigt, 21–30 tre. TV:n visar alla. Ersätter att julcharaderna aldrig har lag (#974). Tolkningar: varje lag har en egen visande och fras och gissar bara på sin egen, lagen slumpas en gång per minispel och är så lika stora som möjligt. [Specen](specs/minispel/julcharader.md).
+
 ## 2026-12-28 – Rita-gissa: alternativen och ritarens bild (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
 Ägaren: ”de vuxna ser samma bilder och barnen ser samma bilder, men om vuxna får 20 alternativ på vilken bild som ritas, så får barnen 15 alternativ. Bilderna ska vara så olika varandra som möjligt, och ge de lättaste bilderna att rita till barnen.” ”nu verkar det finnas flera bilder av samma ord, eller för nära så man kan gissa på fel bild och det är helt rätt.” ”spelaren får först se bilden stor under texten på vad som ska ritas, sedan ser spelaren bilden i miniatyr ovanför ritbrädan i sin telefon.” Ersätter egna kort per gissare och 10 kort för barn. Tolkningar: per teckning, barnens 15 finns bland de vuxnas 20, ett barn som ritar får ett ord ur listan med lätta motiv, och förväxlingsbara ord ligger aldrig på samma hand. [Specen](specs/minispel/rita-gissa.md).
 
