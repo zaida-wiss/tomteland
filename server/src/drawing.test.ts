@@ -6,10 +6,11 @@ import { DRAWING_TIME, READING_TIME, cardId, guessDrawing, wordPool, drawingView
 
 // Testgräns: Rita-gissa som ren logik. pickWord() slumpar ett ord som inte använts tidigare i spelet.
 describe('pickWord', () => {
-  it('slumpar bland de 300 orden och ger aldrig ett ord som redan använts i spelet', () => {
-    const used = DRAWING_WORDS.slice(0, 299)
+  // #1046: med tillräckligt många bilder slumpas bara ord med bild.
+  it('slumpar bland orden med bild och ger aldrig ett ord som redan använts i spelet', () => {
+    const pool = wordPool(PICTURED)
     for (let i = 0; i < 50; i++) {
-      expect(pickWord(used)).toBe(DRAWING_WORDS[299])
+      expect(pickWord(pool.slice(0, -1))).toBe(pool.at(-1))
     }
   })
 
@@ -20,7 +21,7 @@ describe('pickWord', () => {
   it('kan slumpa vilket ord som helst, utan att fastna på ett', () => {
     const seen = new Set<string>()
     for (let i = 0; i < 2000; i++) seen.add(pickWord([], limit => i % limit)!)
-    expect(seen.size).toBe(300)
+    expect(seen.size).toBe(wordPool(PICTURED).length)
   })
 })
 
@@ -192,9 +193,10 @@ describe('gissa på bilden', () => {
   const right = 'vardag-1'
   const wrong = () => start().cards.Pelle!.find(id => id !== right)!
 
-  it('varje gissare får det rätta kortet bland 20, barn bland 10, utan dubbletter', () => {
+  // Ägaren 2026-12-27: barnen får 15 alternativ (förut 10).
+  it('varje gissare får det rätta kortet bland 20, barn bland 15, utan dubbletter', () => {
     const turn = start()
-    for (const [who, count] of [['Pelle', 20], ['Lisa', 10]] as const) {
+    for (const [who, count] of [['Pelle', 20], ['Lisa', 15]] as const) {
       expect(new Set(turn.cards[who]).size).toBe(count)
       expect(turn.cards[who]).toContain(right)
     }

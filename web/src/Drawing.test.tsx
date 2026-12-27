@@ -64,6 +64,15 @@ it('ritaren ser bilden innan ritandet börjar', () => {
   expect(mobile({ stage: 'reading' })).not.toContain('/rita/')
 })
 
+// Ägaren 2026-12-27: först stor bild under ordet, sedan en miniatyr ovanför ritbrädan.
+it('ritaren läser ordet med stor bild under, och får ritytan först när klockan går', () => {
+  const reading = mobile({ stage: 'reading', picture: true })
+  expect(reading.indexOf('data-testid="drawing-word"')).toBeLessThan(reading.indexOf('src="/rita/vardag-2.webp"'))
+  expect(reading).not.toContain('drawing-board')
+  const drawing = mobile({ picture: true })
+  expect(drawing.indexOf('src="/rita/vardag-2.webp"')).toBeLessThan(drawing.indexOf('drawing-board'))
+})
+
 it('ritaren trycker inte på Rätt: gissningarna avgörs av bilderna', () => {
   expect(mobile({})).not.toContain('>Rätt</button>')
   expect(mobile({})).toContain('aria-label="Byt ord"')

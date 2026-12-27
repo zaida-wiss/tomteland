@@ -202,6 +202,7 @@ export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendL
     sendLive?.({ points: current.current, color: COLORS[color].name, width: WIDTHS[width].px })
   }
 
+  const picture = drawing.picture && drawing.id && <CardPicture id={drawing.id} folder="rita" />
   return (
     <section className="drawing drawing-mobile" data-stage={drawing.stage} aria-label="Rita-gissa">
       {drawing.stage === 'waiting' && <>
@@ -212,13 +213,15 @@ export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendL
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Turen är slut. Titta på TV:n.</p>}
       {drawing.word && <div className="drawing-head" data-stage={drawing.stage}>
-        {drawing.picture && drawing.id && <CardPicture id={drawing.id} folder="rita" />}
+        {/* Under läsningen står den stora bilden under ordet. Sedan är den en miniatyr bredvid det, ovanför ritytan. */}
+        {drawing.stage !== 'reading' && picture}
         <p className="drawing-word" data-testid="drawing-word">{drawing.word}</p>
         {/* Nyckeln stoppar ljudet när ordet byts, och knappen försvinner när turen är slut. */}
         {drawing.clip && <ReadAloud key={drawing.clip} clip={drawing.clip} />}
+        {drawing.stage === 'reading' && picture}
       </div>}
-      <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}
-        interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />
+      {drawing.stage !== 'reading' && <Board strokes={drawing.strokes} live={live && startedOn.current === drawing.nr ? { points: live, color: COLORS[color].name, width: WIDTHS[width].px } : null}
+        interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />}
       {drawingNow && <div className="drawing-tools">
         <div className="drawing-pen" role="group" aria-label="Penna">
           {COLORS.map((item, index) => (

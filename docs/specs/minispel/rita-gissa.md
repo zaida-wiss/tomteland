@@ -1,19 +1,21 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Bilder finns för de 176 orden i ark 1–5, 7–10, 12 och 14; övriga kort visar bara ordet.
+Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 300 ord har bild.
 
 ## Beslutat
 Ägaren 2026-12-27 ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)):
 
-- Varje ord har en bild. Den som ritar ser bilden och ordet innan hen börjar rita. De andra gissar genom att trycka på bilden. [Bildprompterna](RITA_GISSA_BILDPROMPTAR.md).
+- Varje ord har en bild ([bildprompterna](RITA_GISSA_BILDPROMPTAR.md)). De andra gissar genom att trycka på bilden.
+- Den som ritar ser först ordet med en stor bild under. När klockan går ligger ordet och bilden som miniatyr ovanför ritytan (ägaren 2026-12-28).
+- Per teckning ser alla vuxna gissare samma 20 bilder och alla barn samma 15, ur de vuxnas. Bilderna är så olika som möjligt och barnens är lätta motiv (ägaren 2026-12-28).
 - Upp till 10 spelare finns inga lag. Fler än 10 blir två lag och fler än 20 tre. Lagen ritar samtidigt, och TV:n visar alla teckningarna bredvid varandra.
 
 Tolkningar som ägaren inte har bekräftat, efter förebild i [Julcharader](julcharader.md):
 
 - Från två spelare. Sex omgångar, en ritare per lag och omgång. Upp till sex i laget turas om i fast ordning; fler lottas, så att ingen ritar två gånger före någon annan.
 - Varje lag har ett eget ord, slumpas en gång när spelet börjar och gissar bara på sitt eget lags bild. Lagen är så lika stora som möjligt.
-- Gissaren får 20 kort, ett barn 10. Rätt kort ger 50 poäng. Fel kort låser i 10 sekunder. Turen tar slut när alla anslutna gissare har rätt, eller när tiden är ute.
+- Rätt kort ger 50 poäng. Fel kort låser i 10 sekunder. Turen tar slut när alla anslutna gissare har rätt, eller när tiden är ute.
 - Efter sista omgången blir poängen tomtepengar. Den som har ritat får lika mycket som den som gissat bäst.
 - Nästa omgång börjar 10 sekunder efter att alla lag är klara.
 
@@ -26,6 +28,11 @@ Sedan tidigare beslut:
 - Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp.
 - TV:n visar ordet, bilden och vilka som gissade rätt när turen är slut.
 - Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 40 ord slumpas bara bland dem.
+
+## Så väljs alternativen (tolkning)
+- Ord som går att förväxla ligger i grupper i [drawingAlike.ts](../../../server/src/drawingAlike.ts). Två ord ur samma grupp hamnar aldrig på samma hand, så ett fel svar kan aldrig vara ”helt rätt”.
+- Ordlistan är delad i tolv kategorier (djur, mat, hemmet, fordon, natur, kroppen, kläder, saker och fyra julkategorier). Nästa kort tas ur den kategori som har minst på handen.
+- Lätta motiv står i [drawingKinds.ts](../../../server/src/drawingKinds.ts). Barnens alternativ tas därifrån, och ett barn som ritar får ett ord därifrån.
 
 ## Streck och anslutning
 Strecket syns på TV:n medan man ritar, inte först när fingret lyfts (#732). Klockan pausar när den som ritar tappar anslutningen (#733). Beslut enligt rekommendation, delegerat av ägaren 2026-12-24.

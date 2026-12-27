@@ -1,6 +1,8 @@
 import { randomInt } from 'node:crypto'
 import { DRAWING_WORDS } from './drawingWords.js'
 import { PICTURED } from './drawingPictures.js'
+import { alike } from './drawingAlike.js'
+import { EASY, category } from './drawingKinds.js'
 
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
 
@@ -13,8 +15,10 @@ export function wordPool(pictured: readonly string[] = PICTURED): readonly strin
 }
 
 /** Slumpar ett ord som inte redan använts i spelet. Ingen kvar ger undefined. */
-export function pickWord(used: string[], draw: (limit: number) => number = randomInt): string | undefined {
-  const deck = wordPool().filter(word => !used.includes(word))
+export function pickWord(used: string[], draw: (limit: number) => number = randomInt, easy = false): string | undefined {
+  const unused = POOL.filter(word => !used.includes(word))
+  const light = easy ? unused.filter(word => EASY.includes(word)) : []
+  const deck = light.length ? light : unused
   return deck.length ? deck[draw(deck.length)] : undefined
 }
 
@@ -26,7 +30,7 @@ export const PLAYOFF_TIME = 60000
 // Som i julcharaderna: fel kort låser så länge, och så många kort får en vuxen och ett barn.
 const LOCK_TIME = 10000
 const ADULT_CARDS = 20
-const CHILD_CARDS = 10
+const CHILD_CARDS = 15
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -49,6 +53,10 @@ export type Turn = {
   correct: string[]
   /** Fel tryck: klockans återstående tid när spelarens lås släpper. Står stilla under paus, som klockan. */
   locks?: Record<string, number>
+  /** Ritaren är ett barn och får lätta ord. */
+  easy?: true
+  /** Spelarna som är barn. De får färre och lättare bilder. */
+  child?: string[]
   /** Ritaren har använt turens enda ordbyte. */
   skipped?: boolean
   /** Punkter i teckningar som redan tömts. Gränsen gäller hela turen. */
@@ -67,25 +75,49 @@ export function wordClip(word: string) {
 
 /** Ordets id: samma nummer som ljudklippet och bilden. */
 export const cardId = (word: string) => wordClip(word).slice('rita-'.length)
+// Listorna ändras inte medan servern går.
+const POOL = wordPool()
 const wordOf = (id: string) => DRAWING_WORDS[(id.startsWith('jul-') ? 200 : 0) + Number(id.split('-')[1]) - 1]!
 
 type Draw = (limit: number) => number
 
-// Gissaren får det rätta kortet och slumpade andra, utan dubbletter och i slumpad ordning.
-function deal(word: string, count: number, draw: Draw): string[] {
-  const others = wordPool().filter(other => other !== word)
-  const hand = [word]
-  while (hand.length < count && others.length) hand.push(...others.splice(draw(others.length), 1))
-  hand.splice(draw(hand.length), 0, ...hand.splice(0, 1))
-  return hand.map(cardId)
+// Fyller handen så olika som möjligt: aldrig förväxlingsbara motiv, och nästa kort ur den kategori som har minst.
+function fill(hand: string[], count: number, draw: Draw, prefer: readonly string[] = []): string[] {
+  const full = [...hand]
+  while (full.length < count) {
+    const open = POOL.filter(word => !full.some(held => held === word || alike(held, word)))
+    if (!open.length) break
+    const preferred = open.filter(word => prefer.includes(word))
+    const from = preferred.length ? preferred : open
+    const held = full.map(category)
+    const times = (word: string) => held.filter(kind => kind === category(word)).length
+    const least = Math.min(...from.map(times))
+    const choices = from.filter(word => times(word) === least)
+    full.push(choices[draw(choices.length)]!)
+  }
+  return full
+}
+
+function shuffle(hand: string[], draw: Draw): string[] {
+  const left = [...hand]
+  return hand.map(() => left.splice(draw(left.length), 1)[0]!)
+}
+
+// Alla vuxna gissare får samma 20 bilder och alla barn samma 15. Barnens är lätta motiv och finns bland de vuxnas.
+function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
+  const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
+  const young = shuffle(small, draw).map(cardId)
+  const grown = shuffle(fill(small, ADULT_CARDS, draw), draw).map(cardId)
+  return Object.fromEntries(guessers.map(player => [player, child.includes(player) ? young : grown]))
 }
 
 /** Ny tur för ritaren, med ett ord som inte använts i spelet tidigare. Väntar på ”Jag är redo”. */
 export function startTurn(drawer: string, used: string[], draw: Draw = randomInt, guessers: string[] = [], child: string[] = []): Turn | undefined {
-  const word = pickWord(used, draw)
+  const easy = child.includes(drawer)
+  const word = pickWord(used, draw, easy)
   if (word === undefined) return
-  const cards = Object.fromEntries(guessers.map(player => [player, deal(word, child.includes(player) ? CHILD_CARDS : ADULT_CARDS, draw)]))
-  return { drawer, word, stage: 'waiting', strokes: [], nr: 1, cards, correct: [], spent: 0 }
+  const cards = deal(word, guessers, child, draw)
+  return { drawer, word, stage: 'waiting', strokes: [], nr: 1, cards, correct: [], spent: 0, ...easy && { easy }, ...child.length && { child } }
 }
 
 /** Ritaren trycker på ”Jag är redo”. Bara ritaren kan göra det, och bara en gång. */
@@ -110,9 +142,9 @@ const left = (turn: Turn, now: number) => turn.frozen ?? Math.max(0, (turn.deadl
 export function skipTurn(turn: Turn, player: string, nr: number, used: string[], now: number, draw: Draw = randomInt): Turn | undefined {
   if (turn.stage !== 'drawing' || player !== turn.drawer || nr !== turn.nr || turn.skipped || turn.correct.length ||
       turn.frozen !== undefined || turn.deadline === undefined || turn.deadline <= now) return
-  const word = pickWord(used, draw)
+  const word = pickWord(used, draw, turn.easy)
   if (word === undefined) return
-  const cards = Object.fromEntries(Object.entries(turn.cards).map(([guesser, hand]) => [guesser, deal(word, hand.length, draw)]))
+  const cards = deal(word, Object.keys(turn.cards), turn.child ?? [], draw)
   return { ...turn, word, cards, locks: undefined, skipped: true, nr: turn.nr + 1, strokes: [], spent: turn.spent + pointCount(turn.strokes) }
 }
 

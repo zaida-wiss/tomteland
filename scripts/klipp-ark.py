@@ -2,6 +2,7 @@
 """Klipper ett bildark med transparent bakgrund till ett kort per föremål (Rita-gissa).
 
 Kör: python3 scripts/klipp-ark.py ark-01.png 1
+Redan klippta föremål (rita-jul-57.png …): python3 scripts/klipp-ark.py --enskilda <mapp>
 Arket har 4 × 4 föremål i ordlistans ordning, se docs/specs/minispel/RITA_GISSA_BILDPROMPTAR.md.
 Varje föremål klipps efter sin genomskinliga kontur, så det får sticka utanför sin ruta. Kräver Pillow.
 """
@@ -32,6 +33,15 @@ def parts(alpha, width, height):
             yield found
 
 
+def save(image, path):
+    """Föremålet mitt i ett kvadratiskt kort med lite luft."""
+    crop = image.crop(image.getchannel('A').point(lambda a: 255 if a >= SOLID else 0).getbbox())
+    side = round(max(crop.size) * (1 + 2 * AIR))
+    square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    square.paste(crop, ((side - crop.width) // 2, (side - crop.height) // 2))
+    square.resize((SIZE, SIZE), Image.LANCZOS).save(f'{path}.webp', quality=82)
+
+
 def cut(sheet, number, out):
     image = Image.open(sheet).convert('RGBA')
     width, height = image.size
@@ -55,16 +65,16 @@ def cut(sheet, number, out):
             mask[at] = alpha[at]
         own = image.copy()
         own.putalpha(Image.frombytes('L', (width, height), bytes(mask)))
-        crop = own.crop(own.getchannel('A').getbbox())
-        side = round(max(crop.size) * (1 + 2 * AIR))
-        square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
-        square.paste(crop, ((side - crop.width) // 2, (side - crop.height) // 2))
-        name = f'vardag-{word + 1}' if word < 200 else f'jul-{word - 199}'
-        square.resize((SIZE, SIZE), Image.LANCZOS).save(out / f'{name}.webp', quality=82)
+        save(own, out / (f'vardag-{word + 1}' if word < 200 else f'jul-{word - 199}'))
     print(f'Ark {number} klippt till {out}. Lägg in id:n i server/src/drawingPictures.ts.')
 
 
 if __name__ == '__main__':
+    target = Path(__file__).resolve().parent.parent / 'web/public/rita'
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    cut(sys.argv[1], int(sys.argv[2]), Path(__file__).resolve().parent.parent / 'web/public/rita')
+    if sys.argv[1] == '--enskilda':
+        for file in sorted(Path(sys.argv[2]).glob('rita-*.png')):
+            save(Image.open(file).convert('RGBA'), target / file.stem.removeprefix('rita-'))
+    else:
+        cut(sys.argv[1], int(sys.argv[2]), target)
