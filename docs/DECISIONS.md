@@ -1126,3 +1126,6 @@ I barnläget ändrar spelet självt misstankegraden när ledtrådarna kommer, oc
 ## 2026-12-27 – Resultatlista efter varje minispel, en sak i taget (ägaren, ärende #760)
 "Efter varje avslutad minispel så skall resultatet visas snyggt med bild på ansiktet och namn i en lodrät lista. En sak i taget. Nisseauktionen skall inte blandas ihop med Bokstavsgröten." Alla trycker Klar i mobilen och TV:n visar vem som inte har gjort det. Ersätter bytet mellan utfall och poäng efter 20 sekunder (8 i Would you rather).
 Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också med Klar. Poängen visas inte längre mellan frågor i Would you rather eller turer i Säker på det?. Väntan efter listan visar bara väntan, inte utfallet en gång till. Nissesamtal som köps efter listan syns inte i den. Se [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
+
+## 2026-12-27 – Redo är en grön knapp med bock, inte en lur (ägaren, ärende #967)
+"Ja, det ska vara en grön redo knapp, inte en lur." Gäller alla redovyer: en grön knapp med bock och texten Redo. Luren används bara för samtal. Ersätter att grön lur betyder redo (2026-12-25 och 2026-12-26, #790). Klar på utfallet, resultatlistan och vad som har hänt ser likadan ut. Tolkning: knappens namn är Redo även där den hette Jag är redo. Står i [minispelsreglerna](specs/minispel/README.md).

@@ -70,7 +70,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await expect(notes).toHaveValue('• Bagaren luktade pepparkaka')
   await book.click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await actor.getByRole('button', { name: 'Jag är redo' }).click()
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(actor.getByTestId('charade-prompt')).toBeVisible()
   await expectMobileFit(actor)
   // Gissarens bildkort (#906): rutnätet får skrollas, men sidan ryms.

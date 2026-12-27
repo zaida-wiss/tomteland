@@ -98,7 +98,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
       {round.teams && <OwnTeam round={round} nisse={nisse} />}
       {last}
       <p>Se till att bara du ser skärmen.</p>
-      <ReadyCall label="Jag är redo" onReady={() => setOpened(true)} />
+      <ReadyCall onReady={() => setOpened(true)} />
     </div>
   }
   const cards = !tv && !counting && !reading && round.cards

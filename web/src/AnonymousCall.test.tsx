@@ -33,10 +33,10 @@ it('meddelandet kan läsas upp och samtalet avslutas med röda luren', () => {
   expect(message).toMatch(/<button(?![^>]*disabled)[^>]*aria-label="Lägg på"/)
 })
 
-it('visar meddelandet som text först när spelaren har tryckt på Jag är redo', () => {
+it('visar meddelandet som text först när spelaren har tryckt på Redo', () => {
   const waiting = { phase: 'waiting' as const, elapsed: 3000, cued: true }
   const beforeReady = renderToStaticMarkup(<CallView state={waiting} message="Hej" onAnswer={() => {}} onReady={() => {}} />)
-  expect(beforeReady).toContain('Jag är redo')
+  expect(beforeReady).toContain('>Redo</button>')
   expect(beforeReady).not.toContain('Hej')
   const message = renderToStaticMarkup(<CallView state={{ ...waiting, phase: 'message' }} message="Hej" onAnswer={() => {}} onReady={() => {}} />)
   expect(message).toContain('Hej')

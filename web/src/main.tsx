@@ -5,6 +5,7 @@ import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
+import { ReadyButton } from './ReadyCall'
 import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
@@ -271,7 +272,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             <div className="actions">
-              <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
+              {steg ? <ReadyButton text="Klar" disabled={me.done} onClick={() => send('done')} />
+                : <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>}
               {/* Därifrån går spelet vidare av sig självt när alla har tryckt Klar. */}
               {!steg && <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>}
             </div>
