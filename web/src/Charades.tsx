@@ -5,7 +5,7 @@ import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
 import { CharadeResult } from './CharadeResult'
-import { CharadeCards } from './CharadeCards'
+import { CardPicture, CharadeCards } from './CharadeCards'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -133,7 +133,10 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
   const own = round.seat ? round.payouts?.[round.seat - 1] ?? 0 : 0
   return (
     <>
-      {round.answer && <p role="status">Det var: <strong>{round.answer}</strong></p>}
+      {round.answer && <div className="charad-svar">
+        {round.answerCard && <CardPicture {...round.answerCard} />}
+        <p role="status">Det var: <strong>{round.answer}</strong></p>
+      </div>}
       {round.correct?.length
         ? <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}`} />
         : <p>Ingen gissade rätt.</p>}
