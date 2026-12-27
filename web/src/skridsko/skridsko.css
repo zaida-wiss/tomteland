@@ -1,0 +1,39 @@
+/* Skridskoåkningen (#1016). */
+.skridsko { display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 100%; text-align: center }
+.skridsko p { margin: 0 }
+
+/* TV:n: en bana per nisse, över hela skärmens bredd. Banorna delar på höjden som blir över. */
+#root:has(> main.tv .skridsko) { padding-right: 1rem }
+main.tv:has(.skridsko) { width: 100%; max-width: none }
+/* Utan berättartext går ytan ända ner. */
+main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padding-bottom: 0 }
+/* Texten följer skärmens höjd, så att den går att läsa i hela rummet. */
+.tv .game:not([data-stor]) > .skridsko { flex: 1 1 auto; min-height: 0; font-size: 3.2vh }
+.tv .game:has(> .skridsko) { display: flex; flex-direction: column; min-height: 0 }
+.tv .skridsko h2 { margin: 0 }
+.skridsko-forklaring { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem }
+.skridsko-banor { flex: 1 1 0; display: grid; gap: .3rem 1.5rem; width: 100%; min-height: 0; margin: 0; padding: 0; list-style: none }
+.skridsko-banor li { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: .5rem; min-height: 0; font-size: 2.6vh }
+.skridsko-namn { align-self: center; overflow-wrap: anywhere; text-align: right; line-height: 1.1 }
+.skridsko-is { position: relative; align-self: center; height: 100%; max-height: 5.5rem; min-height: 0; margin: 0 1.8rem; border: 2px solid #fff; border-radius: 1rem; background: linear-gradient(#dff1ff, #a9d4f2) }
+/* Vad man ska göra, eller tiden i mål, ligger på den egna banan. */
+.skridsko-status[data-side=left] { left: 0 }
+.skridsko-status[data-side=right] { right: 0 }
+.skridsko-status { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); padding: 0 .5rem; border-radius: .6rem; background: #0d203e; color: #fff; white-space: nowrap; line-height: 1.2 }
+.skridsko-status:empty { display: none }
+.skridsko-hinder, .skridsko-nisse { position: absolute; top: 50%; transform: translate(-50%, -50%) }
+.skridsko-hinder { line-height: 1 }
+.skridsko-nisse { display: flex; align-items: flex-end; height: 100%; transition: left .3s linear }
+.skridsko-nisse svg { height: 100%; width: auto; aspect-ratio: 1 }
+.skridsko-resultat { margin: 0; padding: 0; list-style: none; columns: 2 }
+@media (prefers-reduced-motion: reduce) { .skridsko-nisse { transition: none } }
+
+/* Mobilen: kamerabilden, vad som känns igen och små knappar. Bilden speglas, som i en spegel. */
+.skridsko-kamera { width: min(100%, 36vh); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1rem; background: #0d203e }
+.skridsko-kamera video { width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1) }
+.skridsko-knappar { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap }
+.skridsko .skridsko-knappar button { min-width: 3rem; min-height: 3rem; padding: .3rem; border: 2px solid transparent; font-size: 1.3rem; line-height: 1.2 }
+.skridsko .skridsko-knappar button[data-lit] { border-color: #fff; outline: 4px solid #2e9e4f; font-weight: bold }
+.skridsko-knappar small { display: block; font-size: .7rem }
+.skridsko .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
+.skridsko-prova { max-width: 30rem; margin: 0 auto; padding: 1rem }
