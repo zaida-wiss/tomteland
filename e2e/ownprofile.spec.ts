@@ -85,6 +85,36 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som visa
   await phone.close()
 })
 
+// #899: fotot tas först och placeras sedan i den nisse man har valt. Allt finns kvar efter omladdning.
+test('fotot från första steget placeras i den valda nissen före lobbyn', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
+  await phone.goto(url!)
+  const editor = phone.getByRole('dialog', { name: 'Egen bild' })
+  await editor.getByRole('button', { name: '📸 Ta bilden' }).click()
+  await phone.reload()
+  const step = phone.getByRole('dialog', { name: 'Ditt namn' })
+  await step.getByRole('textbox', { name: 'Ditt namn' }).fill('Kim')
+  await step.getByRole('button', { name: 'Vuxen' }).click()
+  await step.getByRole('button', { name: 'Klar' }).click()
+  const pick = phone.getByRole('dialog', { name: 'Välj din nisse' })
+  await pick.getByRole('button', { name: 'Nästa nissefigur' }).click()
+  await pick.getByRole('button', { name: 'Välj', exact: true }).click()
+  await phone.reload()
+  await expect(editor.locator('.photo-stage image[href^="data:"]')).toHaveCount(1)
+  await editor.getByRole('button', { name: /Använd/ }).click()
+  const arrive = phone.getByRole('dialog', { name: 'Ditt nissenamn' })
+  await expect(arrive.locator('image[href^="data:"]')).toHaveCount(1)
+  await arrive.getByRole('button', { name: 'Gå in' }).click()
+  await expect(tv.getByRole('list', { name: 'Spelare' }).locator('image[href^="data:"]')).toHaveCount(1)
+  await expect(phone.getByRole('dialog')).toHaveCount(0)
+  // Råbilden ligger inte kvar på telefonen när den har placerats.
+  expect(await phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:join:')))).toEqual([])
+  await phone.close()
+})
+
 test('bilden tas bort från telefonen när spelet avslutas', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -186,7 +216,6 @@ test('bilden syns i portalen, i kön och när nissarna presenteras', async ({ br
     await phone.goto(url!)
     // Första steget öppnar kameran direkt.
     await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
-    await phone.getByRole('button', { name: /Använd/ }).click()
     await finishNameStep(phone, name)
     phones.push(phone)
   }
