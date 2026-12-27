@@ -59,9 +59,10 @@ async function startGame(browser: Browser, tv: Page, setup: () => void) {
   return phones
 }
 
-test('TV och mobiler håller skärmen tänd först när spelet har startat', async ({ browser, page: tv }) => {
+test('mobilen håller skärmen tänd redan i lobbyn, TV:n när spelet har startat', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, fakeWakeLock)
-  for (const screen of [tv, ...phones]) expect(await heldLocks(screen)).toBe(0)
+  expect(await heldLocks(tv)).toBe(0)
+  for (const phone of phones) await expect.poll(() => heldLocks(phone)).toBe(1)
 
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) {
@@ -104,7 +105,8 @@ const fallbackVideo = (page: Page) => page.evaluate(() => [...document.querySele
 
 test('enheter utan skärmlås spelar en dold ljudlös video i en loop', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, withoutWakeLock)
-  expect(await fallbackVideo(phones[0])).toBe(0)
+  await expect.poll(() => fallbackVideo(phones[0])).toBe(1)
+  expect(await fallbackVideo(tv)).toBe(0)
 
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) {
@@ -154,7 +156,8 @@ function nothingKeepsAwake() {
 test('uppmanar spelaren att stänga av skärmlåset när inget annat håller skärmen tänd', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, nothingKeepsAwake)
   const hint = /Stäng av automatiskt skärmlås/
-  await expect(phones[0].getByText(hint)).toBeHidden()
+  await expect(phones[0].getByText(hint)).toBeVisible()
+  await expect(tv.getByText(hint)).toBeHidden()
 
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByText(hint)).toBeVisible()

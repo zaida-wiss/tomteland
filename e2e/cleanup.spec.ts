@@ -44,7 +44,8 @@ test('bekräftat lämnande rensar enbart den egna telefonen', async ({ page: tv,
   await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')
   expect(await phone.evaluate(() => Object.keys(localStorage))).toEqual([])
   expect(await other.evaluate(() => localStorage.getItem('tomteland:mobile'))).toBeTruthy()
-  await expect(phone.getByRole('button', { name: 'Nytt spel' })).toBeVisible()
+  // #1001: mobilen får ingen knapp mot startsidan, där ett tryck till gör den till TV.
+  await expect(phone.getByRole('button', { name: 'Nytt spel' })).toHaveCount(0)
   await other.close()
   await phone.close()
 })
