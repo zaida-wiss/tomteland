@@ -1,7 +1,7 @@
 import { Vantevy } from './Vantevy'
 import { useEffect, useState } from 'react'
 import type { Advantage, GameView } from '@tomteland/shared'
-import { Icon } from './Icon'
+import { Bild } from './Bild'
 import { NAMES } from './Fordelar'
 import './auktion.css'
 
@@ -76,7 +76,7 @@ export function AuktionMobil({ auction, send, pass, raise }: { auction: Auction,
       <div role="group" aria-label="Välj en sak" className="auktion-val">
         {auction.items.map(kind => (
           <button key={kind} type="button" aria-pressed={choice === kind} disabled={!canBid} onClick={() => setChoice(kind)}>
-            <Icon name={kind} />{NAMES[kind]}
+            <Bild name={kind} />{NAMES[kind]}
           </button>
         ))}
       </div>
@@ -96,13 +96,13 @@ export function AuktionTv({ auction, names }: { auction: Auction, names: string[
     <section className="auktion auktion-tv" aria-labelledby="auktion-rubrik">
       <h2 id="auktion-rubrik">Nisseauktion</h2>
       <ul className="auktion-saker">
-        {auction.items.map(kind => <li key={kind}><Icon name={kind} />{NAMES[kind]}</li>)}
+        {auction.items.map(kind => <li key={kind}><Bild name={kind} />{NAMES[kind]}</li>)}
       </ul>
       {auction.war && !auction.results ? (
         <ul className="auktion-bud" aria-label="Budgivningen">
           {auction.war.map(sale => (
             <li key={sale.kind} data-won={sale.remaining === undefined}>
-              <Icon name={sale.kind} /><span>{NAMES[sale.kind]}</span>
+              <Bild name={sale.kind} /><span>{NAMES[sale.kind]}</span>
               {sale.remaining === undefined
                 ? <span>{`Såld till ${names[sale.seat - 1]} för ${sale.amount}`}</span>
                 : <><span>{`${names[sale.seat - 1]} leder med ${sale.amount}`}</span><Kvar remaining={sale.remaining} /></>}

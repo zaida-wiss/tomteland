@@ -1,6 +1,8 @@
 /* Samtalet (#323, #212) täcker mobilen som en egen skärm. Resten finns kvar bakom och kommer tillbaka när man lägger på. */
 main:not(.tv):has(> .anonymous-call) > :not(.anonymous-call) { display: none }
 main:not(.tv) > .anonymous-call {
+  /* Minispelsramen sträcker ut sektionerna; samtalet står mitt på skärmen (#963). */
+  align-items: center;
   flex-direction: column; flex-wrap: nowrap; justify-content: space-evenly; gap: .5rem;
   min-height: calc(100dvh - 2 * clamp(4px, 1dvh, 12px)); padding: 1rem;
 }

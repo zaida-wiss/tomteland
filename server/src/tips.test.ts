@@ -13,7 +13,6 @@ const call = (game: Game, player: string | undefined, now: number) => view(game,
 const hangup = (game: Game, player: string, now: number) => play(game, { type: 'tipheard', player, id: call(game, player, now)!.id }, at(now))!
 
 function toMinigame(game: Game, now: number) {
-  game = skip(game, now)
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, at(now))!
   return game
 }
@@ -130,10 +129,11 @@ it('ett obesvarat tips finns kvar till nästa plats men stör inte minispelet', 
   // c är frånkopplad, så de andra går vidare.
   for (const player of ['a', 'b']) game = play(game, { type: 'done', player }, at(181000, ['a', 'b']))!
   game = play(game, { type: 'next', player: 'a' }, at(181000, ['a', 'b']))!
-  expect(call(game, 'c', 181000)).toEqual(missed)
+  // Redo-steget kommer direkt (ägaren 2026-12-27): det missade ringer först efter minispelet.
+  expect(missed).toBeDefined()
+  expect(call(game, 'c', 181000)).toBeUndefined()
   const playing = toMinigame(game, 181000)
   expect(playing.minigame?.finished).toBe(false)
-  expect(call(skip(game, 181000), 'c', 181000)).toBeUndefined()
   expect(call(playing, 'c', 181000)).toBeUndefined()
   // Efter minispelet ringer det missade först, sedan platsens eget.
   // Förbi utfallet och resultatlistan (#760). Där ringer inget.

@@ -11,7 +11,7 @@ import { createServer } from './server.js'
 const players = ['a', 'b', 'c']
 const at = (now: number) => ({ now, online: players })
 
-// Fönstret före första minispelet i runda 2 (detektivläget), med pengar till a och b.
+// Fönstret efter första minispelet i runda 2, med pengar till a och b.
 function detective(coins: Record<string, number> = { a: 70, b: 49 }): Game {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(1000))!
@@ -19,6 +19,9 @@ function detective(coins: Record<string, number> = { a: 70, b: 49 }): Game {
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
+  for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, at(1000))!
+  // Minispelet, utfallet och resultatlistan (#760). Därefter öppnar fönstret efter minispelet.
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   return { ...game, coins }
 }
 const buy = (game: Game, player = 'a', villager = 'N05') => play(game, { type: 'call', player, villager }, at(2000))

@@ -2,7 +2,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test'
 import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
 
-// Alvens övergångsfilm på TV:n: snurr när spelet startar, vandring när en runda börjar. Tyst och blockerar inget.
+// Ägaren 2026-12-27: ingen alv med grön bakgrund och ingen nedräkning före minispelet. Redo-knappen kommer direkt.
 async function start(browser: Browser, tv: Page) {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -17,29 +17,13 @@ async function start(browser: Browser, tv: Page) {
   return phones
 }
 
-test('ingen film när spelet startar, för då presenterar alven själv', async ({ browser, page: tv }) => {
-  await start(browser, tv)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
-  await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
-  await expect(tv.locator('video.overgang')).toHaveCount(0)
-})
-
-test('alvens vandringsfilm spelas när första rundan börjar, utan ljud och utan att hindra TV:ns knappar', async ({ browser, page: tv }) => {
-  await start(browser, tv)
+test('första rundan börjar direkt med redo-knappen, utan film och utan väntetid', async ({ browser, page: tv }) => {
+  const [first] = await start(browser, tv)
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
-  const film = tv.locator('video.overgang')
-  await expect(film).toHaveCount(1)
-  await expect(film.locator('source').first()).toHaveAttribute('src', '/overgang/alv-vandring.webm')
-  expect(await film.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true)
-  await expect(film).toHaveCSS('pointer-events', 'none')
-})
-
-test('ingen film vid första visningen när TV:n laddas om mitt i spelet', async ({ browser, page: tv }) => {
-  await start(browser, tv)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
-  await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
-  await tv.reload()
-  await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  await expect(first.getByRole('button', { name: 'Redo', exact: true })).toBeVisible()
   await expect(tv.locator('video.overgang')).toHaveCount(0)
+  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toHaveCount(0)
+  await expect(tv.getByRole('heading', { name: 'Före minispelet' })).toHaveCount(0)
 })

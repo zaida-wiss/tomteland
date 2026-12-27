@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait, expectPlayers, skipWyr } from './helpers.js'
+import { expectPlayers, skipWyr } from './helpers.js'
 import { nisseIds, viewBoxFor } from '../web/src/elfHole.js'
 import { joinGame, typeNisseName } from './intro.js'
 
@@ -37,9 +37,7 @@ test('runda 2 på en kort mobil: ingen skrollning och spelboken syns', async ({ 
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
   tv.removeAllListeners('dialog')
   await skipWyr(tv)
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
-  tv.removeAllListeners('dialog')
-  await skipWait(tv)
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
   for (const phone of phones) {
     await phone.locator('.own .elf-portrait svg').evaluate((svg, { width, height }) => svg.setAttribute('viewBox', `0 0 ${width} ${height}`), tallest)

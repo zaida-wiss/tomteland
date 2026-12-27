@@ -33,7 +33,6 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Misstankslista | Misstänkta | Nej | #604 |
 | NameStep | Namn | Nej | #604 |
 | Narrator | Berättaren | Nej | #604 |
-| Overgang | Övergång mellan platser | Nej | #604 |
 | Preparation | Förberedelse | Nej | #604 |
 | Reaktionsfoto | Reaktionsfoto, frasen på TV:n | Ja | - |
 | Resultat | Resultat | Nej | #604 |

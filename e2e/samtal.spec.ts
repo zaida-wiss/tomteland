@@ -50,13 +50,22 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     expect(await cutText(phone), where).toEqual([])
     expect(await violations(phone), where).toEqual([])
   }
+  // Luvan och knapparna står mitt på skärmen (#963).
+  const mitt = async (where: string) => {
+    for (const del of [phone.getByRole('img', { name: 'Tomteluva' }), ...await phone.locator('.anonymous-call .call-decline:only-child, .anonymous-call-buttons').all()]) {
+      const box = (await del.boundingBox())!
+      expect(Math.abs(box.x + box.width / 2 - 160), where).toBeLessThanOrEqual(1)
+    }
+  }
   await fits('ringer')
+  await mitt('ringer')
 
   await phone.getByRole('button', { name: 'Svara' }).click()
   await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const message = phone.locator('.anonymous-call-message')
   const text = await message.innerText()
   await fits('meddelandet')
+  await mitt('meddelandet')
   await phone.getByRole('button', { name: 'Läs upp' }).click()
   expect(await phone.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([expect.stringMatching(/^\/audio\/anonymt-tips-prov-\d+\.mp3$/)])
   await expect(tv.locator('body')).not.toContainText(text)
