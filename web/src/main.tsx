@@ -1,3 +1,4 @@
+import { useStorText } from './useStorText'
 import { HostBar, HostControls, SoundButton } from './HostControls'
 import { MenyMobil, MenyTv } from './Meny'
 import { Icon } from './Icon'
@@ -139,6 +140,8 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStroke }: { liveStroke?: NonNullable<GameView['drawing']>['strokes'][number], game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
+  // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
+  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.minigame || game.result))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
@@ -181,7 +184,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
-    <div className={playing ? 'game minispel-ram' : 'game'}>
+    <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
