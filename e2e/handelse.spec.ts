@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { expectPlayers, goOn, violations } from './helpers.js'
-import { joinGame } from './intro.js'
+import { joinGame, typeNisseName } from './intro.js'
 import { cutText, expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { jump } from './hopp.js'
@@ -123,3 +123,29 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     for (const socket of spelare) socket.disconnect()
   })
 }
+
+// Långa namn får inte skjuta listan utanför en liten mobil.
+test('resultatlistan med långa namn ryms på 320 × 568', async ({ browser, page: tv }) => {
+  test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+  test.setTimeout(60000)
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const spelare = await fyll(tv, ['Mjölkmustaschmannen', 'Mjölkmustaschmannen'])
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
+  await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
+  await typeNisseName(phone, 'Mjölkmustaschmannen')
+  await jump(tv, 'letters')
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await goOn(tv)
+  const list = phone.getByRole('region', { name: 'Resultat och poäng' })
+  await expect(list.getByRole('listitem')).toHaveCount(3)
+  for (const row of await list.getByRole('listitem').all()) {
+    const box = (await row.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(320)
+  }
+  expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  for (const socket of spelare) socket.disconnect()
+  await phone.close()
+})

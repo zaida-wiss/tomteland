@@ -6,7 +6,10 @@
 .resultat li { display: flex; align-items: center; gap: .5rem; }
 .resultat-ansikte { flex: none; width: 2.5rem; }
 .resultat-namn > span:first-child:not(:last-child) { display: block; font-size: .8em; }
-.resultat-namn { white-space: nowrap; }
+.tv .resultat-namn { white-space: nowrap; }
+/* Mobilen: långa namn bryts hellre än att listan går utanför skärmen. */
+main:not(.tv) .resultat ol { grid-template-columns: minmax(0, max-content); }
+main:not(.tv) :is(.resultat li, .resultat-namn) { min-width: 0; overflow-wrap: anywhere; }
 .tv .resultat.tät ol { gap: .15rem .9rem; font-size: .75rem; line-height: 1.2; }
 .tv .resultat.tät .resultat-ansikte { width: 1.9rem; }
 .tv .resultat.tät h3 { font-size: 1.3rem; }
