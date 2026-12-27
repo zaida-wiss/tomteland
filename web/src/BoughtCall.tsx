@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPicker } from './ElfPicker'
-import { Icon } from './Icon'
+import { Bild } from './Bild'
 import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { callDelay, startBought, stepBought, type BoughtPhase } from './boughtCallSequence'
@@ -21,8 +21,8 @@ export function CallShop({ call, profiles, buy, buyMission }: { call: Call, prof
   const chosen = picked === undefined ? undefined : villagers[picked]
   return (
     <div className="call-shop">
-      <button type="button" disabled={poor} onClick={() => setOpen(true)}>📞 Köp ett samtal · {call.price} tomtepengar</button>
-      <button type="button" disabled={poor} onClick={buyMission}><Icon name="mission" /> Köp ett uppdrag · {call.price} tomtepengar</button>
+      <button type="button" disabled={poor} onClick={() => setOpen(true)}><Bild name="call" /> Köp ett samtal · {call.price} tomtepengar</button>
+      <button type="button" disabled={poor} onClick={buyMission}><Bild name="mission" /> Köp ett uppdrag · {call.price} tomtepengar</button>
       {poor && <p>Du har {call.coins} tomtepengar.</p>}
       {open && !poor && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">
