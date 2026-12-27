@@ -22,7 +22,7 @@ test('Julcharader för två: två charader var, poäng och 50 var till båda, ut
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   await skipIntro(tv)
   // Första charaden är minispel 2. Larmet har haft sin egen skärm och står inte kvar (#946).
@@ -95,7 +95,7 @@ test('med tre spelare vinner den första som väljer rätt kort', async ({ brows
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await rightGuess(phones[0], phones[2])
@@ -116,7 +116,7 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

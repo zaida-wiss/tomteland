@@ -12,7 +12,7 @@ test('två mobiler spelar från introduktion till minispel 2, pausar och startar
   await Promise.all(phones.map(phone => joinGame(phone, url)))
   await expectPlayers(tv, 2)
 
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByTestId('phase')).toHaveText('Introduktion')
   // Efter start ligger skylten i miniatyr uppe till vänster, med länken kvar (beslut 2026-12-23, #464).
   await expect(tv.locator('.invite')).toHaveCount(0)

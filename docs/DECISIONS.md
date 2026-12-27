@@ -1129,3 +1129,6 @@ Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också m
 
 ## 2026-12-27 – Redo är en grön knapp med bock, inte en lur (ägaren, ärende #967)
 "Ja, det ska vara en grön redo knapp, inte en lur." Gäller alla redovyer: en grön knapp med bock och texten Redo. Luren används bara för samtal. Ersätter att grön lur betyder redo (2026-12-25 och 2026-12-26, #790). Klar på utfallet, resultatlistan och vad som har hänt ser likadan ut. Tolkning: knappens namn är Redo även där den hette Jag är redo. Står i [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-27 – Bara minispel: skärmarna (ägaren, ärende #816)
+Ägaren godkände förslaget ("ja"): efter portalen visar TV:n två stora knappar, Hela spelet och Bara minispel, och den som styr TV:n väljer. Valet låses för kvällen. Bara minispel visar en meny med en ruta för varje byggt minispel, med bild och namn, utan nya AI-bilder. Efter varje spel kommer resultatlistan och sedan menyn igen. Poäng räknas inom varje minispel, och det finns inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal. Tolkningar och detaljer står i [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).

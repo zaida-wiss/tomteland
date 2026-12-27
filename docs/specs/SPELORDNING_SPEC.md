@@ -60,7 +60,15 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 - I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet.
 - Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt (beslut enligt rekommendation, delegerat av ägaren 2026-12-26).
 - Efter varje runda kommer man tillbaka till menyn, där den som styr TV:n väljer nästa minispel (ägaren 2026-12-25).
-- Hur läge B byggs in i spelordningen och i skärmarna är inte beslutat än. Se ärende [#816](https://github.com/zaida-wiss/tomteland/issues/816).
+
+### Skärmarna (beslut 2026-12-27, #816)
+
+1. I lobbyn har TV:n två stora knappar, **Hela spelet** och **Bara minispel**, i stället för Starta spelet. Valet låses för kvällen: efter Börja om spelet finns bara det valda kvar. Avsluta spelet låser upp.
+2. **Bara minispel** visar en meny med en ruta för varje byggt minispel, med symbol och namn. Ett spel som kräver fler spelare än som är med går inte att välja, och rutan säger hur många som behövs (Rita-gissa: 4).
+3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
+4. Poängen börjar om i varje minispel. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
+
+Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader.
 
 ## Öppet
 

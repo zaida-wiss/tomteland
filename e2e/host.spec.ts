@@ -14,7 +14,7 @@ test('TV:n kan pausa, fortsätta, börja om och avsluta spelet', async ({ browse
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   const bar = tv.getByRole('group', { name: 'TV:ns val' })
   await expect(bar).toBeVisible()
@@ -27,11 +27,11 @@ test('TV:n kan pausa, fortsätta, börja om och avsluta spelet', async ({ browse
 
   tv.once('dialog', dialog => dialog.accept())
   await bar.getByRole('button', { name: 'Börja om spelet' }).click()
-  await expect(tv.getByRole('button', { name: 'Starta spelet' })).toBeVisible()
+  await expect(tv.getByRole('button', { name: 'Hela spelet' })).toBeVisible()
 
   tv.once('dialog', dialog => dialog.dismiss())
   await bar.getByRole('button', { name: 'Avsluta spelet' }).click()
-  await expect(tv.getByRole('button', { name: 'Starta spelet' })).toBeVisible()
+  await expect(tv.getByRole('button', { name: 'Hela spelet' })).toBeVisible()
 
   tv.once('dialog', dialog => dialog.accept())
   await bar.getByRole('button', { name: 'Avsluta spelet' }).click()

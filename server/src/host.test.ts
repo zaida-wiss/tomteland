@@ -36,7 +36,8 @@ it('TV:n kan börja om spelet och hamnar i lobbyn utan poäng eller minispel', (
   const game = firstRound(online)
   const context = { now: 5000, online }
   const restarted = play(game, { type: 'host', action: 'restart' }, context)!
-  expect(view(restarted)).toEqual(view(newGame()))
+  // Valet mellan hela spelet och bara minispel är låst för kvällen (#816).
+  expect(view(restarted)).toEqual({ ...view(newGame()), mode: 'full' })
   expect(view(restarted).phase).toBe('lobby')
   expect(play(newGame(), { type: 'host', action: 'restart' }, context)).toBeUndefined()
 })

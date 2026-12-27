@@ -18,7 +18,7 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
   }
   const [first] = phones
   const rules = first.getByRole('region', { name: 'Så gissar du' })
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)

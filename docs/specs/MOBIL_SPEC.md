@@ -116,3 +116,6 @@ Varje nisse i misstankelistan kan fällas ut, även den som inte längre är mis
 
 ## Lägsta bud på auktionen (beslut 2026-12-23)
 Lägsta bud är 1 tomtepeng. Se [beslutet](../DECISIONS.md).
+
+## Mobilen i Bara minispel (beslut 2026-12-27, #816)
+I menyn visar mobilen bara att nästa minispel väljs på TV:n. Spelbok och gissningar finns inte. Se [skärmarna](SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).

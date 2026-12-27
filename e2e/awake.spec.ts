@@ -63,7 +63,7 @@ test('TV och mobiler håller skärmen tänd först när spelet har startat', asy
   const phones = await startGame(browser, tv, fakeWakeLock)
   for (const screen of [tv, ...phones]) expect(await heldLocks(screen)).toBe(0)
 
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByTestId('phase')).toHaveText('Introduktion')
     await expect.poll(() => heldLocks(screen)).toBe(1)
@@ -73,7 +73,7 @@ test('TV och mobiler håller skärmen tänd först när spelet har startat', asy
 
 test('mobilen begär skärmlåset igen när spelaren kommer tillbaka efter ett appbyte', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, fakeWakeLock)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect.poll(() => heldLocks(phones[0])).toBe(1)
 
   await switchAppAndBack(phones[0])
@@ -83,7 +83,7 @@ test('mobilen begär skärmlåset igen när spelaren kommer tillbaka efter ett a
 
 test('mobilen släpper skärmlåset när spelaren har lämnat spelet', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, fakeWakeLock)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const phone of phones) await expect.poll(() => heldLocks(phone)).toBe(1)
 
   phones[1].once('dialog', dialog => dialog.accept())
@@ -106,7 +106,7 @@ test('enheter utan skärmlås spelar en dold ljudlös video i en loop', async ({
   const phones = await startGame(browser, tv, withoutWakeLock)
   expect(await fallbackVideo(phones[0])).toBe(0)
 
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) {
     await expect.poll(() => fallbackVideo(screen)).toBe(1)
     // Osynlig för spelaren men kvar i sidan, så att webbläsaren räknar den som uppspelad video.
@@ -121,7 +121,7 @@ test('enheter utan skärmlås spelar en dold ljudlös video i en loop', async ({
 
 test('reservvideon stannar när spelaren har lämnat spelet', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, withoutWakeLock)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect.poll(() => fallbackVideo(phones[1])).toBe(1)
 
   phones[1].once('dialog', dialog => dialog.accept())
@@ -141,7 +141,7 @@ function refusedWakeLock() {
 
 test('spelar reservvideon när webbläsaren nekar skärmlåset', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, refusedWakeLock)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) await expect.poll(() => fallbackVideo(screen)).toBe(1)
   for (const phone of phones) await phone.close()
 })
@@ -156,14 +156,14 @@ test('uppmanar spelaren att stänga av skärmlåset när inget annat håller sk�
   const hint = /Stäng av automatiskt skärmlås/
   await expect(phones[0].getByText(hint)).toBeHidden()
 
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByText(hint)).toBeVisible()
   for (const phone of phones) await phone.close()
 })
 
 test('mobilen begär skärmlåset igen om webbläsaren släpper det av sig själv', async ({ browser, page: tv }) => {
   const phones = await startGame(browser, tv, fakeWakeLock)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect.poll(() => heldLocks(phones[0])).toBe(1)
 
   // Släpps utan appbyte, till exempel av batterisparläge. Sidan är hela tiden synlig.
@@ -189,7 +189,7 @@ test('mobilen försöker skärmlåset igen vid nästa tryck om det nekades', asy
       }
     })
   })
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
   const heldNow = () => phones[0].evaluate(() => (window as unknown as { heldNow: () => number }).heldNow())
   expect(await heldNow()).toBe(0)

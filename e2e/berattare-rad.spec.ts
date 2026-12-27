@@ -39,7 +39,7 @@ test('medan berättaren pratar säger mobilen Titta på TV:n, men spelboken går
     phones.push(phone)
   }
   const [phone] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   await expect(phone.getByText('Titta på TV:n')).toHaveCount(1)
   await expectMobileFit(phone)
