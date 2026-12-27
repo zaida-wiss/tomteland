@@ -46,3 +46,14 @@ main:not(.tv):has(.gissatiden) {
 .gissatiden-storvinnare p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem }
 .gissatiden-storvinnare strong { font-size: clamp(2rem, 5vh, 3.5rem); line-height: 1; color: #ffd36b }
 .gissatiden-storvinnare span { font-size: 1.4rem; font-variant-numeric: tabular-nums }
+/* Många tävlande: instruktionen får hela bredden och startordningen går i kolumner, så att alla 30 ryms på TV:n. */
+.tv .sorteringskampen-forberedelse:has(li:nth-child(11)) { grid-template-columns: minmax(0, 1fr) }
+.tv .sorteringskampen-startordning:has(li:nth-child(11)) { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)) }
+.tv .sorteringskampen-forberedelse:has(li:nth-child(11)) { gap: .2rem }
+.tv .sorteringskampen-forberedelse:has(li:nth-child(11)) .sorteringskampen-hoger { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem 1rem }
+.tv .sorteringskampen-forberedelse:has(li:nth-child(11)) .countdown { font-size: 2rem; line-height: 1; margin: 0 }
+.tv .sorteringskampen:has(li:nth-child(11)) :is(h2, p) { margin: 0 }
+.tv .sorteringskampen:has(li:nth-child(11)) :is(.gissatiden-text, .sorteringskampen-liten) { font-size: 1.2rem }
+.tv .sorteringskampen-startordning:has(li:nth-child(11)) { width: 100%; margin: 0; gap: 0 .5rem }
+.tv .sorteringskampen-startordning:has(li:nth-child(11)) li { font-size: .9rem; line-height: 1.1 }
+.tv .sorteringskampen-startordning:has(li:nth-child(11)) .symbol-button { width: 1.6rem; height: 1.6rem; min-height: 0; margin-left: 0 }

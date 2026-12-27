@@ -124,3 +124,4 @@ main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed
   .tv .wyr-text, .tv .wyr-key { font-size: 1.1rem }
   .tv .wyr-portrait[data-view="full"] { width: 2.6rem }
 }
+.tv .wyr-count { font-size: 1.1rem }
