@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Svarsbilderna till frågorna 1A–1E (ägaren: ”lägg in dem”, ärende #927)
+Ägaren gjorde 25 AI-bilder till Would you rather, frågorna 1A–1E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-1a1e). Tillsammans med 2C har 30 av 200 svar bild.
+
 ## 2026-12-27 – Inget överklagande i julcharader (ägaren, #906)
 Ägaren: ”ja, ta bort överklagandet”. Appen avgör vad som är rätt, så julcharaden har varken överklagande eller omröstning. Bekräftar tolkningen i [julcharader](specs/minispel/julcharader.md). Ersätter tidigare regler om överklagande i julcharader.
 

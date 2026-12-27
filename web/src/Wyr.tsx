@@ -19,7 +19,7 @@ function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: P
 }
 
 // Frågor med färdiga svarsbilder, `web/public/wyr/<frågans id>-<svarets nummer>.webp`. Övriga får bilder i #169.
-const MED_BILD = new Set(['2C'])
+const MED_BILD = new Set(['1A', '1B', '1C', '1D', '1E', '2C'])
 
 // Bilden är dekoration bredvid svarstexten. Går den inte att hämta tas den bort och rutan ser ut som utan bild.
 function WyrBild({ question, option }: { question?: string, option: number }) {
