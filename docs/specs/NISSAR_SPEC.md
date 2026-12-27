@@ -43,6 +43,8 @@ Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbo
 3. Få ett nissenamn.
 4. Gå med och kom in i lobbyn som spelare.
 
+I koden (#899): stegen sparas på telefonen, så att en omladdning inte börjar om. Valet barn eller vuxen skickas till servern sist, och först då räknas man som spelare och syns i portalen. Fram till dess håller servern ens nisse, så att ingen annan kan få den.
+
 ## Spelarens namn och nissens utseende före spelstart
 
 - I mobilens inställningar skriver spelaren sitt riktiga namn i ett eget fält. Det hålls åtskilt från nissenamnet.

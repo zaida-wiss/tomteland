@@ -137,3 +137,14 @@ it('valet tas bort först när spelet är slut', () => {
     expect(withoutLevels(profiles, over)!.a).not.toHaveProperty('level')
   }
 })
+
+// #899: nissen väljs innan man räknas som spelare. Två kan inte få samma, även när de bläddrar samtidigt.
+it('två som väljer nisse samtidigt får aldrig samma', async () => {
+  const { id } = await room()
+  const phones = [await join(id), await join(id)]
+  for (let i = 0; i < 40; i++) {
+    for (const [index, phone] of phones.entries()) phone.socket.emit('browse', 'figure', i % 2 === index ? 1 : -1)
+    await Promise.all(phones.map(phone => choose(phone, 'ogiltigt')))
+    expect(phones[0]!.seen.roster[0]!.id).not.toBe(phones[1]!.seen.roster[0]!.id)
+  }
+})
