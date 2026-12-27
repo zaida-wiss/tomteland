@@ -1,4 +1,6 @@
 # Fördelar (köps på Nisseauktionen)
+
+[Bildprompt för köpen och fördelarna](FORDELAR_BILDPROMPT.md)
 Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och användning är grillade i #462.
 
 ## Beslutat för alla fördelar
