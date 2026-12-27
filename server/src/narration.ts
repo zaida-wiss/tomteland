@@ -55,5 +55,5 @@ export function narration(game: Game): string | undefined {
     return 'berattare-charad'
   }
   if (game.phase === 'intro') return 'berattare-intro'
-  if (game.phase === 'round-2' && game.mystery) return 'berattare-larm'
+  if (game.phase === 'round-2' && game.mystery && !game.auction?.opening) return 'berattare-larm'
 }

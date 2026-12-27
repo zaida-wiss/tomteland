@@ -56,6 +56,9 @@ main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed
   padding: 0; gap: 0; grid-template-rows: minmax(58px, 1fr) auto; align-items: center;
   font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.15; border-color: #fff7db99;
 }
+/* Svarsbilden fyller rutans yta ovanför texten ända ut i kanterna (#919). Den tar ingen egen höjd, så allt ryms som förut. */
+.wyr-choices button { position: relative }
+.wyr-choices .wyr-bild { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 1.2rem 1.2rem 0 0; pointer-events: none }
 /* Texten ligger över nissen, på eget glas, så att den alltid går att läsa. */
 .wyr-answer { grid-row: 2; display: flex; gap: .25rem; align-items: center; justify-content: center; position: relative; z-index: 2; width: 100%; padding: .5rem .4rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
 .wyr-choices .wyr-symbol { font-size: 1.1em; line-height: 1 }
@@ -103,6 +106,16 @@ main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed
 .tv section:has(.wyr-tv) { padding: .6rem }
 .tv .game:has(.wyr-tv) { margin: 0; grid-template-columns: minmax(0, 1fr) }
 .tv .wyr-standing-elf { grid-template-columns: minmax(0, 1fr) }
+/* TV:ns svarsbild står över texten. Vid avslöjandet ställer sig nissarna framför den, så att inget trycks ut ur bilden. */
+.tv .wyr-option:has(.wyr-bild) { grid-template-columns: minmax(0, 1fr); align-content: start }
+.tv .wyr-bild { grid-area: 1 / 1; width: 100%; height: min(13rem, 26vh); object-fit: cover; border-radius: 1rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-standing { grid-area: 1 / 1; align-self: end; position: relative }
+/* Mot bilden får namnet sin svarta skylt, så att det alltid går att läsa, och nissen en skugga. */
+.tv .wyr-option:has(.wyr-bild) .wyr-name { background: #000; border-radius: .4rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-standing-elf { width: 5.5rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-portrait[data-view="full"] { width: 4.5rem; filter: drop-shadow(0 0 4px #000) }
+/* Bilderna går ända ut i sin kolumn. På låga skärmar får de inte nå stegraden till vänster. */
+@media (max-height: 850px) { .tv .wyr-tv:has(.wyr-bild) { padding-left: 7rem } }
 .tv .wyr-name { padding-inline: .2rem; line-height: 1.15 }
 @media (max-height: 850px) {
   .tv .wyr-tv { gap: .35rem; line-height: 1.2; padding-left: 6rem }
