@@ -398,6 +398,8 @@ export interface ClientEvents {
   /** Svep eller pil: nästa (1) eller föregående (-1) lediga figur eller nissenamn. */
   browse: (what: 'figure' | 'name', step: 1 | -1) => void
   create: () => void
+  /** Tittarlänken (#994): samma vy som TV:n, utan att kunna göra något. */
+  watch: (id: string) => void
   join: (id: string) => void
   joinCode: (code: string) => void
   myRoom: () => void

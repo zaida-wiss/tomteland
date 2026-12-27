@@ -3,6 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Tittarlänk för distans, och större QR-kod med texten till vänster (ägaren, #994 och #1004)
+Ägaren: ”QR koden behöver vara lite större, och texten skall stå till vänster. Lägg även in en länk till tv-vyn ifall fler vill vara med i samma spel på distans. De kan inte styra, men de kan se.”
+
+- Länken ”Titta på distans” under anslutningsuppgifterna ger en vy som TV:ns, live, utan värdknappar. Bara ljudknappen finns. Hur många som helst kan titta. De räknas inte som spelare och kopplar aldrig ner TV:n. Servern slänger allt de skickar.
+- Ersätter, bara för att titta, att spelet är för samma hus (2026-12-16).
+- Hörnskyltens text står till vänster om en större QR-kod. Ersätter halveringen och texten under koden (2026-12-24, #441). Lobbyskyltens förlaga är kvar, lite högre för att länken ska rymmas.
+- Tolkning: länken bär rummets nummer, samma som QR-koden. Den som har länken kan alltså också gå med som spelare före start.
+
 ## 2026-12-27 – Mobilen håller skärmen tänd från QR-skanningen och hittar tillbaka (ägaren, #1001)
 Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
 
@@ -38,7 +46,6 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## 2026-12-27 – Svarsbilderna till frågorna 2A, 2B, 2D och 2E (ägaren: ”lägg in dem”, ärende #933)
 Ägaren gjorde 20 AI-bilder till Would you rather, frågorna 2A, 2B, 2D och 2E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-2a-2b-2d-och-2e). Nu har hela grupp 1 och 2, 50 av 200 svar, bild.
-
 
 ## 2026-12-27 – Ljudknappar för allt i minispelen (ägaren, #604)
 Ägaren: ”ja, lägg till ljudknappar”. Allt i minispelen ska gå att höra för ett barn som inte kan läsa. Först julcharadernas bildkort ([#928](https://github.com/zaida-wiss/tomteland/issues/928)), sedan utmaningar och fraser ([#929](https://github.com/zaida-wiss/tomteland/issues/929)). Ljudet är förinspelat med nissrösten och läser aldrig upp en lösning. Bildkorten har en liten högtalarsymbol var, skild från kortet, så att uppläsningen aldrig gissar (utformning enligt rekommendation). Se [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
