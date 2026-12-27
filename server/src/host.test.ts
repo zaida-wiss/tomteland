@@ -9,6 +9,8 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan, så TV:n hoppar över det.
   game = play(game, { type: 'host', action: 'skip' }, context)!
+  // Förbi skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   // Förbi de tre minuterna före minispelet (#322).
   game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
@@ -78,8 +80,11 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   expect(view(wyr).wyr).toBeDefined()
   const next = play(wyr, { type: 'host', action: 'skip' }, context)!
   expect(view(next).phase).toBe('round-2')
+  // Först skärmen med vad som har hänt (#946).
+  expect(view(next).news).toBe(true)
+  const arrived = play(next, { type: 'host', action: 'skip' }, context)!
   // Redo-steget kommer efter de tre minuterna, som TV:n också kan hoppa över (#322).
-  expect(view(play(next, { type: 'host', action: 'skip' }, context)!, 'a').preparation).toBeDefined()
+  expect(view(play(arrived, { type: 'host', action: 'skip' }, context)!, 'a').preparation).toBeDefined()
   // Gäller bara i introt, och inte när spelet är pausat.
   expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
   expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()

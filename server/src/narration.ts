@@ -1,4 +1,11 @@
 import type { Game } from './engine.js'
+import { alarmText } from './presentation.js'
+import { sampleCatalogue } from './story-blocks.js'
+
+// Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
+const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
+const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
+  pack.villagers.map(reporter => [larmId(reporter, pack.event), alarmText(reporter, pack.alarm)])))
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
 // Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
@@ -15,8 +22,7 @@ export function narrationManuscript(): Record<string, string> {
       'Ni andra väljer kort på mobilen, och den som väljer rätt först vinner. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
     'berattare-bokstavsgroten':
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
-    'berattare-larm':
-      'Hör ni det? Någon slår larm. Läs vad som har hänt på skärmen, och håll huvudet kallt. Eller varmt. Det beror på nissen.',
+    ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
     // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
@@ -38,7 +44,10 @@ export function narration(game: Game): string | undefined {
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
   // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
-  // Tyst under fönstret före minispelet, så att larmet inte spelas två gånger (#322).
+  if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
+  // Under auktionen säger berättaren inget som inte hör dit (#946).
+  if (game.auction) return
+  // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
@@ -55,5 +64,4 @@ export function narration(game: Game): string | undefined {
     return 'berattare-charad'
   }
   if (game.phase === 'intro') return 'berattare-intro'
-  if (game.phase === 'round-2' && game.mystery && !game.auction?.opening) return 'berattare-larm'
 }

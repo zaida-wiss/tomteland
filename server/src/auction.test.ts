@@ -220,6 +220,8 @@ describe('auktion direkt efter Would you rather', () => {
     let game = run(newGame(), { type: 'start', players: ['a', 'b', 'c'] })!
     game = play(game, { type: 'host', action: 'introdone' }, context)!
     expect(game.wyr).toBeDefined()
+    // Förbi Would you rather och skärmen med vad som har hänt (#946).
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     return play(game, { type: 'host', action: 'skip' }, context)!
   }
   const klara = (game: Game, context = ctx()) => {
@@ -267,13 +269,15 @@ describe('auktion direkt efter Would you rather', () => {
     expect(game.advantages?.a?.[0]?.id).toBe('wyr-peek')
   })
 
-  it('larmet från plats 2 spelas inte upp förrän auktionen är klar', () => {
+  // Ersatt av #946: larmet har en egen skärm före auktionen och kommer inte tillbaka.
+  it('larmet hörs inte under auktionen och spelas inte om efter den', () => {
     const context = ctx()
     const game = afterQuestions(context)
     expect(view(game).story).toBeUndefined()
-    expect(view(game).narration).not.toBe('berattare-larm')
+    expect(view(game).narration).toBeUndefined()
     const next = play(game, { type: 'host', action: 'skip' }, context)!
-    expect(view(next).story).toBeDefined()
+    expect(view(next).story).toBeUndefined()
+    expect(view(next).narration).toBeUndefined()
   })
 
   it('utan auktion går spelet vidare till väntan som förut', () => {

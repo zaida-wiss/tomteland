@@ -16,7 +16,7 @@ function intro() {
 }
 
 function preparing() {
-  const game = run(run(intro(), { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' })
+  const game = run(run(run(intro(), { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' })
   return { ...game, advantages: { a: [{ id: 'f1', kind: 'peek' as const, price: 7 }] } }
 }
 
