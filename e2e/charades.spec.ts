@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { skipIntro, expectPlayers, violations } from './helpers.js'
 import { joinGame } from './intro.js'
 
-test('Julcharader för två: två charader var, poäng till båda och delad pott, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+test('Julcharader för två: två charader var, poäng och 50 var till båda, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   test.setTimeout(150000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -41,7 +41,7 @@ test('Julcharader för två: två charader var, poäng till båda och delad pott
   const points = tv.getByRole('list', { name: 'Poängen' }).getByRole('listitem')
   await expect(points).toHaveCount(2)
   for (const item of await points.all()) await expect(item).toContainText('1 poäng')
-  for (const phone of phones) await expect(phone.getByTestId('own-team')).toHaveText('Du har 1 poäng')
+  for (const phone of phones) await expect(phone.getByTestId('own-team')).toHaveText('Du har 1 poäng och 50 tomtepengar')
   expect(await violations(tv), 'TV poäng').toEqual([])
   expect(await violations(phones[0]), 'mobil gissar').toEqual([])
   for (const turn of [2, 3, 4]) {
@@ -51,12 +51,12 @@ test('Julcharader för två: två charader var, poäng till båda och delad pott
     await actor.getByRole('button', { name: /gissade rätt$/ }).click()
   }
   for (const screen of [tv, ...phones]) await expect(screen.getByText(/delar segern!/)).toBeVisible({ timeout: 15000 })
-  for (const phone of phones) await expect(phone.getByText('Du får 50 tomtepengar.')).toBeVisible()
+  for (const phone of phones) await expect(phone.getByText('Du fick 200 tomtepengar i julcharaderna.')).toBeVisible()
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   for (const screen of [tv, ...phones]) {
     // Poäng och använda fördelar (#760). Mobilen visar dem direkt, TV:n efter en stund.
-    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +50 · totalt 50', { timeout: 25000 })
+    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +200 · totalt 200', { timeout: 25000 })
   }
   for (const phone of phones) await phone.close()
 })
