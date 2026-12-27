@@ -16,7 +16,7 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Första rätta trycket vinner.
 
 ## Poäng (beslut 2026-12-26)
-Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter placering vid 2 och 3 spelare. Inte byggt än ([#905](https://github.com/zaida-wiss/tomteland/issues/905)).
+Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter placering vid 2 och 3 spelare. Byggt i [#905](https://github.com/zaida-wiss/tomteland/issues/905). Poängen kommer när gissningen är bekräftad, alltså efter att tiden för att överklaga har gått ut.
 
 - Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar var, direkt.
 - Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var.
@@ -28,7 +28,7 @@ Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter place
 - Vid 2 och 3 spelare (#577, beslut enligt rekommendation, delegerat av ägaren 2026-12-26):
   - Man visar i tur och ordning, två varv. Alla andra gissar.
   - TV:n visar varje nisses poäng på samma sätt som lagen i lagspelet, med symbol, namn och vem som visar. Mobilen visar den egna poängen.
-  - Efter sista charaden visar TV:n vinnaren och varje nisses poäng och tomtepengar, och mobilen det egna beloppet.
+  - TV:n visar under spelet och efter sista charaden varje nisses poäng och tomtepengar, och mobilen det egna beloppet.
 - Lagen slumpas så lika stora som möjligt, och så att varje lag får minst en som är okej med att visa. De som inte gärna står i centrum sprids så jämnt som möjligt mellan lagen. Ägaren: lagindelningen är väldigt viktig (beslut 2026-12-23, #240).
 - Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
 - Från 6 spelare spelas det i två lag, och från 9 spelare i tre lag. Varje lag får två charader totalt, och bara en person per omgång visar. Det gäller även när det är upp till 30 spelare. Vid 2–4 spelare gäller det ovan (beslut 2026-12-24, #771).
