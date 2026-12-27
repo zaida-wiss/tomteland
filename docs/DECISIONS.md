@@ -6,6 +6,12 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
 Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
 
+## 2026-12-27 – Säker på det?: satsa i lugn och ro, uppdraget syns sedan (ägaren, #1013)
+Ägaren: ”det gick för fort så jag hann inte betta, dvs gissa ja eller nej och hur mycket pengar. Jag vill att alla trycker redo. När alla är klara med sin gissning så får spelaren se vad hen ska göra och sedan räknar tiden ner (man måste även kunna trycka på uppläsning så man vet vad man ska göra)”. Ersätter de 20 sekunderna (#535). Tolkningar: satsa eller avstå är ”redo”; TV:n visar uppdraget först efter satsningen, och de som satsar ser det i mobilen. Se [specen](specs/minispel/ska-vi-sla-vad.md).
+
+## 2026-12-27 – Sex omgångar i julcharaderna och Rita-gissa (ägaren, #1011)
+Ägaren: ”charader, pictunary”, efter ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Byggt för de två. Tolkning: julcharaderna har sex charader, med upp till sex spelare i fast ordning och annars sex lottade. Rita-gissa har sex turer, lika många per lag. Se [julcharaderna](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar) och [Rita-gissa](specs/minispel/rita-gissa.md). Övriga minispel är kvar.
+
 ## 2026-12-27 – Alla minispel i 6 omgångar (ägaren, #1011)
 Ägaren: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Hur omgångarna räknas i turordningsspelen och för Would you rather är öppet.
 

@@ -47,20 +47,29 @@ function turn(s: State, right: string[] = []): State {
 }
 
 describe('omgångar utan lag', () => {
-  it.each([[2, 4], [3, 6], [4, 4], [8, 4], [9, 6]])('%i spelare spelar %i charader', (count, turns) => {
+  // #1011, ägaren 2026-12-27: sex omgångar oavsett antal spelare.
+  it.each([2, 3, 4, 5, 6, 7, 9])('%i spelare spelar 6 charader', count => {
     let s = started(count)
     const actors: string[] = []
-    for (let number = 1; number <= turns; number++) {
-      expect(seen(s)).toMatchObject({ turn: number, turns, finished: false })
+    for (let number = 1; number <= 6; number++) {
+      expect(seen(s)).toMatchObject({ turn: number, turns: 6, finished: false })
       actors.push(actorOf(s))
       s = turn(s)
     }
     expect(seen(s).finished).toBe(true)
     expect(view(s.game).summary).toBe('outcome')
-    // Två och tre spelare visar två var i tur och ordning, fler visar högst en gång.
-    if (count <= 3) expect(actors).toEqual([...s.players, ...s.players])
-    else expect(new Set(actors).size).toBe(turns)
+    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, sex olika.
+    if (count <= 6) expect(actors).toEqual(actors.slice(0, 6).map((_, i) => actors[i % count]))
+    expect(new Set(actors).size).toBe(Math.min(count, 6))
     expect(seen(s)).not.toHaveProperty('teams')
+  })
+
+  it.each([4, 5])('med %i spelare går de extra omgångarna först till dem som gärna står i centrum (#556)', count => {
+    const shy = names[0]!
+    let s = started(count, Object.fromEntries(names.map(p => [p, p === shy ? [0, 0, 0, 0, 0] : [0, 0, 1, 0, 0]])))
+    const actors: string[] = []
+    while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
+    expect(actors.filter(actor => actor === shy)).toHaveLength(1)
   })
 
   it('alla utom den som visar gissar', () => {
@@ -70,8 +79,8 @@ describe('omgångar utan lag', () => {
   })
 
   it.each([1, 2, 3, 4, 5, 6])('lottar den som inte gärna står i centrum först när inga andra är kvar, körning %i (#556)', () => {
-    const bold = ['a', 'b', 'c', 'd']
-    let s = started(6, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
+    const bold = ['a', 'b', 'c', 'd', 'e', 'f']
+    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect([...actors].sort()).toEqual(bold)
@@ -82,6 +91,7 @@ describe('omgångar utan lag', () => {
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect(actors.filter(actor => actor === 'a')).toHaveLength(2)
+    expect(actors).toHaveLength(6)
   })
 })
 
@@ -255,7 +265,8 @@ describe('lämnar och paus', () => {
       if (view(s.game).summary === 'round') s = klar(s, ['b', 'c'], ['b', 'c'])
     }
     // Charaden som a visade avbröts, sedan följer b och c i tur och ordning.
-    expect(actors).toEqual(['b', 'c', 'b', 'c'])
+    // De två som är kvar fyller de sex omgångarna (#1011).
+    expect(actors).toEqual(['b', 'c', 'b', 'c', 'b'])
   })
 
   it('pausar i stället för att starta när färre än två är anslutna', () => {
@@ -286,8 +297,8 @@ describe('nästa julcharad', () => {
     game = play(game, { type: 'next', player: 'a' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
-    expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 4, points: [0, 0, 0, 0] })
+    expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 6, points: [0, 0, 0, 0] })
     expect(view(game, undefined, s.now).minigame).not.toHaveProperty('payouts')
-    expect(new Set(game.minigame!.played).size).toBe(5)
+    expect(new Set(game.minigame!.played).size).toBe(7)
   })
 })

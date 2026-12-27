@@ -48,8 +48,10 @@ it('ger den första på tur ett par i sin version, på TV:n och den egna mobilen
 it('ger ett barn barnversionen', () => {
   const game = run(withPair(start(), HALF_MINUTE), { type: 'leave', player: 'a' })
   expect(tv(game).actor).toBe(2)
-  expect(tv(withPair(game, HALF_MINUTE)).challenge?.text).toBe('Säg 5 saker man har i badrummet')
-  expect(betManuscript()[tv(withPair(game, HALF_MINUTE)).challenge!.clip!]).toBe('Säg 5 saker man har i badrummet')
+  // #1013: b är på tur, och under satsningen ser bara de som får satsa utmaningen.
+  const seen = view(withPair(game, HALF_MINUTE), 'c').bet!.challenge!
+  expect(seen.text).toBe('Säg 5 saker man har i badrummet')
+  expect(betManuscript()[seen.clip!]).toBe('Säg 5 saker man har i badrummet')
 })
 
 it('ger 50 tomtepengar för Stopp före tidens slut, en gång', () => {
@@ -160,7 +162,8 @@ it('kan hoppas över av spelledaren', () => {
 it('nås från utvecklingsvyn med barnversionen för den som valt barn', () => {
   const game = devJump(newGame(), players, 'bet', 1000, ['a'])!
   expect(tv(game)).toMatchObject({ stage: 'betting', actor: 1 })
-  expect(tv(game).challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
+  // #1013: under satsningen ser bara de som får satsa utmaningen.
+  expect(view(game, 'b').bet!.challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
 })
 
 it('tinar klockan även när en väntande spelare lämnar så att pausen upphör', () => {

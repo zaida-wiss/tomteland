@@ -14,7 +14,7 @@ Status: beslutat och byggt: lagspel från fyra spelare, pennans verktyg, ljudkna
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter per tur (beslut 2026-12-23, ersätter 1 minut från samma dag).
 - Den som ritar får hoppa över ett ord en gång per tur (beslut 2026-12-23).
 - Bara den som ritar ser ordet, på sin mobil efter ”Jag är redo”. Samma ljudknapp som i [Julcharader](julcharader.md) läser upp ordet när man trycker: svag volym och påminnelsen om hörlurar, så att laget inte hör (beslut 2026-12-23). Varje ord behöver därför ett inspelat klipp.
-- Varje lag ritar två gånger, med en ny person som ritar andra gången (beslut 2026-12-23). Tre lag tar ungefär 13 minuter.
+- Sex turer: tre per lag vid två lag, två per lag vid tre (ägaren 2026-12-27, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). En ny person i laget ritar varje gång, och när alla har ritat börjar laget om i samma ordning (tolkning). Sex turer tar ungefär 13 minuter.
 - Laget gissar högt i rummet. Den som ritar trycker på Rätt på sin mobil när gissningen stämmer (beslut 2026-12-23).
 - Vid rätt gissning får den som ritar ett nytt ord direkt, så länge tiden räcker. Flest rätta ord vinner (beslut 2026-12-23).
 - När laget har gissat rätt visas det rätta svaret på TV:n (beslut 2026-12-23). Tolkning: det visas kort medan nästa teckning börjar, och även ordet som inte hann bli gissat visas när tiden är slut.

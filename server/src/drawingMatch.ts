@@ -10,11 +10,12 @@ export const TEAM_PLAYERS = 4
 export const BETWEEN_TIME = 10000
 /** Vid ett rätt ord får var och en i laget, även den som ritar, så många tomtepengar direkt (#905). */
 export const WORD_COINS = 50
-const TURNS_PER_TEAM = 2
+// Sex omgångar (#1011): tre per lag vid två lag, två per lag vid tre.
+const TURNS = 6
 
 export type Match = {
   teams: string[][]
-  /** Turens nummer från 0. Lagen ritar ett i taget: lag 1, 2, 3, 1, 2, 3. */
+  /** Turens nummer från 0. Lagen ritar ett i taget: lag 1, 2, 3, 1, 2, 3, eller 1, 2, 1, 2, 1, 2. */
   turn: number
   /** De som redan har fått rita. */
   drawn: string[]
@@ -40,14 +41,15 @@ export function splitTeams(players: string[], draw: Draw = randomInt): string[][
   return Array.from({ length: count }, (_, team) => deck.filter((_, i) => i % count === team))
 }
 
-// Den som ritar lottas i laget: helst en ansluten som inte har ritat än. Lämnade ritar aldrig.
+// Den som ritar lottas i laget: helst en ansluten som inte har ritat än, sedan den som ritade för längst sedan.
+// Lämnade ritar aldrig.
 function pickDrawer(team: string[], drawn: string[], left: string[], online: string[], draw: Draw): string | undefined {
   const remaining = team.filter(p => !left.includes(p))
   const connected = remaining.filter(p => online.includes(p))
   const pool = connected.length ? connected : remaining
   const fresh = pool.filter(p => !drawn.includes(p))
-  const choice = fresh.length ? fresh : pool
-  return choice.length ? choice[draw(choice.length)] : undefined
+  if (fresh.length) return fresh[draw(fresh.length)]
+  return [...pool].sort((a, b) => drawn.lastIndexOf(a) - drawn.lastIndexOf(b))[0]
 }
 
 // Laget som har tur nummer `turn`.
@@ -55,7 +57,7 @@ const teamAt = (match: Match, turn = match.turn) => match.playoff ? match.playof
 
 // Ger tur nummer `from`, eller nästa lag som har någon kvar. Är turerna slut får man inget.
 function turnFrom(match: Match, from: number, used: string[], left: string[], online: string[], draw: Draw): MatchState | undefined {
-  const turns = match.playoff?.length ?? match.teams.length * TURNS_PER_TEAM
+  const turns = match.playoff?.length ?? TURNS
   for (let number = from; number < turns; number++) {
     const drawer = pickDrawer(match.teams[teamAt(match, number)]!, match.drawn, left, online, draw)
     const turn = drawer === undefined ? undefined : startTurn(drawer, used, draw)

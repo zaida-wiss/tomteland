@@ -42,7 +42,7 @@ export type Series = {
   index: number
   // De som var med när minispelet började. Andra är åskådare.
   players: string[]
-  // Två eller tre spelare (#577): två varv i fast ordning. Fler lottas, en gång var.
+  // Högst sex spelare (#1011): de turas om i fast ordning. Fler lottas, sex olika.
   order?: string[]
   // Poäng och, när minispelet är slut, utdelade tomtepengar per plats (0-baserat).
   points: number[]
@@ -51,8 +51,8 @@ export type Series = {
   payouts?: number[]
 }
 
-// Antal charader med fler än tre spelare: samma som tidigare (obekräftat, frågan är ställd till ägaren).
-const turnCount = (players: number) => players < 9 ? 4 : 6
+// Sex omgångar oavsett antal spelare (ägaren 2026-12-27, #1011).
+const turnCount = 6
 const minPresent = 2
 
 // Fraserna står i docs/specs/minispel/JULCHARADER_FRASER.md (godkända 2026-12-23, #552). Ändra båda.
@@ -158,18 +158,17 @@ function prompted(game: Game, actor: string, participants: string[], context: Ro
   }
 }
 
-// Två eller tre spelare visar två var i tur och ordning. Fler lottas, en charad var (julcharader.md).
+// Upp till sex spelare turas om i fast ordning tills sex charader är spelade. Fler lottas (julcharader.md).
 export function startCharades(game: Game, context: RoundContext): Game {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   // Poängen från en tidigare runda ska inte följa med till den här.
   if (!game.phase.startsWith('round-') || participants.length < minPresent) return { ...game, series: undefined, minigame: undefined }
-  const order = participants.length <= 3 ? inTurn(game, participants) : undefined
   // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
   return nextTurn({
     ...game,
     series: {
-      players: participants, turns: order ? order.length * 2 : turnCount(participants.length), index: 0, shown: [], points: game.players.map(() => 0),
-      ...order && { order: [...order, ...order] }
+      players: participants, turns: turnCount, index: 0, shown: [], points: game.players.map(() => 0),
+      ...participants.length <= turnCount && { order: inTurn(game, participants) }
     }
   }, context)
 }
@@ -179,18 +178,27 @@ export function startCharades(game: Game, context: RoundContext): Game {
 export function nextTurn(game: Game, context: RoundContext): Game {
   const series = game.series!
   const present = playing(game)
-  let index = series.index
-  while (index < series.turns && series.order && !present.includes(series.order[index]!)) index++
+  const index = series.index
   if (index >= series.turns || present.length < minPresent) return endCharades(game)
-  const actor = series.order?.[index] ?? draw(game, present, context)
+  const actor = series.order ? rotate(game, present) : draw(game, present, context)
   const ready = context.online.includes(actor) && present.filter(p => context.online.includes(p)).length >= minPresent
   // En charad som börjar under paus, när den som visade lämnade, fryses direkt.
   return syncCharade({
     ...game,
     ...!ready && !game.paused && { paused: true, starters: [] },
-    series: { ...series, index, shown: [...series.shown, actor] },
+    series: { ...series, shown: [...series.shown, actor] },
     minigame: prompted(game, actor, present, context)
   }, context)
+}
+
+// Turas om: den som har visat minst, i fast ordning. Med fyra eller fler går de extra omgångarna
+// först till dem som gärna står i centrum (#556). Vid två och tre visar alla lika ofta (#577).
+function rotate(game: Game, present: string[]): string {
+  const { order, shown } = game.series!
+  const times = (player: string) => shown.filter(p => p === player).length
+  const later = (player: string) => order!.length > 3 && times(player) > 0 && stillsam(game)(player) ? 1 : 0
+  return order!.filter(p => present.includes(p))
+    .sort((a, b) => later(a) - later(b) || times(a) - times(b))[0]!
 }
 
 // Lotten: den som inte visat än, helst någon ansluten som gärna står i centrum (#556). Den utpekade går före (#493).
@@ -219,8 +227,7 @@ export function advanceSeries(game: Game): Game {
   const present = playing(game)
   // Ett resultat med för få kvar för en charad till väntar inte på Klar.
   if (game.summary && !(game.summary === 'round' && present.length < minPresent)) return game
-  const more = present.length >= minPresent &&
-    (series.order ? series.order.slice(series.index + 1).some(p => present.includes(p)) : series.index + 1 < series.turns)
+  const more = present.length >= minPresent && series.index + 1 < series.turns
   return more ? { ...game, summary: 'round', done: [] } : endCharades(game)
 }
 
