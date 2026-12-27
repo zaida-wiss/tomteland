@@ -132,3 +132,4 @@
 - Reaktionsfoto: den tagna bilden syns där kamerabilden var, man kan ta om den med en knapp och förhandsvisningen är större – [#833](https://github.com/zaida-wiss/tomteland/issues/833)
 - Alla minispel: ingen modal, spelet fyller skärmen så mycket som möjligt mellan navbarna – [#834](https://github.com/zaida-wiss/tomteland/issues/834)
 - Detektivboken: anteckningarna som punktlista, ingen ledtrådslogg – [#847](https://github.com/zaida-wiss/tomteland/issues/847)
+- Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)

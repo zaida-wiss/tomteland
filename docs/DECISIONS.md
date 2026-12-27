@@ -1109,3 +1109,6 @@ Peka ut går att använda bara när platsens minispel spelas som julcharader, s�
 
 ## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
 Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.
+
+## 2026-12-27 – Barn får ett lättare spel (ägaren, ärende #944)
+Den som i starten valt att vara barn får ett lättare spel, bland annat färre bokstäver i Bokstavsgröten. Vad som blir lättare i de minispel som saknar barnläge grillas i [#944](https://github.com/zaida-wiss/tomteland/issues/944). Se [minispelsreglerna](specs/minispel/README.md).
