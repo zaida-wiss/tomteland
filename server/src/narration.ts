@@ -19,7 +19,7 @@ export function narrationManuscript(): Record<string, string> {
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
-      'Ni andra väljer kort på mobilen, och den som väljer rätt först vinner. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
+      'Ni andra letar upp rätt kort på mobilen, allihop. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
     'berattare-bokstavsgroten':
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
     ...larm(),

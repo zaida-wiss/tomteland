@@ -137,3 +137,4 @@
 - Skapa bilder: julcharadernas bildkort, tolv per bild – [#947](https://github.com/zaida-wiss/tomteland/issues/947)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
 - Redo är en grön knapp med text och bock, inte en lur – [#967](https://github.com/zaida-wiss/tomteland/issues/967)
+- Julcharader utan lag, pengarna delas ut efteråt (antalet charader obekräftat) – [#974](https://github.com/zaida-wiss/tomteland/issues/974)

@@ -179,9 +179,9 @@ it.each([[{}, true], [{ baraCharader: true }, undefined]] as const)('servern kop
 
 it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från platsen innan', (id, state) => {
   const before = ready(preparing('julcharader'))
-  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, teams: before.teams })
+  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, series: before.series })
   expect(state(game)).toBeDefined()
   expect(game.minigame).toBeUndefined()
-  expect(game.teams).toBeUndefined()
+  expect(game.series).toBeUndefined()
   expect(view(game, undefined, 1000).minigame).toBeUndefined()
 })

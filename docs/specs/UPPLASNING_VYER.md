@@ -22,7 +22,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Avslojande | Avslöjandet | Nej | #604 |
 | Bokstavsgroten | Bokstavsgröten, instruktionen (aldrig orden) | Ja | - |
 | BoughtCall | Köpta samtal | Nej | #604 |
-| CharadeTeams | Julcharader: lag | Nej | #604 |
+| CharadeResult | Julcharader: de som gissat rätt | Nej | #604 |
 | Drawing | Rita-gissa, ordet och orden i protesten | Ja | - |
 | ElfPicker | Välj nisse | Nej | #604 |
 | Fordelar | Fördelar | Nej | #604 |
@@ -45,7 +45,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 
 ## Kvar i minispelen (#929)
 
-Saknar ljud: protest- och röstfrågan i Säker på det?, satsningens utfall, lagindelningen (CharadeTeams), väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
+Saknar ljud: protest- och röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
 
 ## Öppet
 

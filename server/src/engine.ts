@@ -3,7 +3,7 @@ import { presentation, cast, framkommet } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
-import { syncCharade, guessCard, timeout, advanceTeams, charadeView, type Charade, type Teams, type RoundContext } from './charades.js'
+import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -48,8 +48,8 @@ export type Game = {
   /** Rundan vars minispel TV:n hoppade över från Snart minispel (#731). */
   skipped?: Phase
   minigame?: Charade
-  /** Lagen i julcharader (#554). Finns bara under minispelet. */
-  teams?: Teams
+  /** Charadomgångarna och poängen i julcharader (#974). Finns bara under minispelet. */
+  series?: Series
   /** Gissa tiden (#514). Tiderna lämnar aldrig servern medan spelet pågår. */
   timing?: Timing
   /** Rita-gissa (#503): turen som pågår, och de ord som redan använts i spelet. Ordet lämnar aldrig servern här. */
@@ -94,7 +94,7 @@ export type Game = {
   /** Fördelar som har använts på platsen (#495). Aldrig mot vem. */
   used?: { player: string, kind: Kind }[]
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. `wyr` är listan efter Would you rather. */
-  summary?: 'outcome' | 'scores' | 'wyr'
+  summary?: 'round' | 'outcome' | 'scores' | 'wyr'
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: true
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
@@ -238,7 +238,7 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
     }
     return startChosen({ ...current, ready: undefined, overrides: undefined }, { ...context, online: ready })
   }
-  return syncFinalClock(syncWait(game, syncLetters(advanceTeams(syncCharade(updated, context), context), context), context), context)
+  return syncFinalClock(syncWait(game, syncLetters(advanceSeries(syncCharade(updated, context)), context), context), context)
 }
 
 // Läge B spelar det valda spelet, annars platsens.
@@ -422,7 +422,7 @@ function resolveAuction(game: Game, auction: Auction): Game {
 
 // Öppnar fönstret efter ett avslutat minispel och fryser tiden under paus.
 function syncWait(previous: Game, game: Game, context: RoundContext): Game {
-  const ended = (previous.minigame && !previous.minigame.finished && game.minigame?.finished)
+  const ended = (game.series ? game.series.done && !previous.series?.done : previous.minigame && !previous.minigame.finished && game.minigame?.finished)
     || (timingActive(previous) && game.timing?.finished)
     || (sortingActive(previous) && game.sorting?.finished)
     || (reactionActive(previous) && game.reaction?.finished)
@@ -475,7 +475,7 @@ function endWait(game: Game, context?: RoundContext): Game {
     const auction = auctionOpens(game) ? openAuction(context?.auction ?? []) : undefined
     return { ...game, wait: undefined, ...auction && { auction } }
   }
-  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, teams: undefined }
+  return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, series: undefined }
 }
 
 function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -493,7 +493,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const { mystery } = result
     return { ...game, mode, phase: 'intro', players, mystery, order: drawOrder(), ...context?.wired && { wired: true } }
   }
-  if (command.type === 'sync') return game.wyr || game.news || game.summary || lettersActive(game) || game.auction || game.drawing || choosing(game) ? game : undefined
+  if (command.type === 'sync') return game.wyr || game.news || game.summary || lettersActive(game) || game.auction || game.drawing || choosing(game) ||
+    game.minigame && !game.minigame.finished && game.minigame.correct?.length ? game : undefined
   if (command.type === 'drop') return lettersActive(game) && !game.paused ? { ...game, paused: true, starters: [] } : undefined
   if (command.type === 'timeout') {
     if (!context) return
@@ -578,7 +579,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const correct = ANSWER_KEYS.filter(key => command[key] === solution[key]).length
     const guessed = { ...game, guesses: [...game.guesses ?? [], { player, correct }] }
     // En helt rätt tidig gissning avslutar spelet i förtid, med det som pågick, och gissaren vinner.
-    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
+    return correct === 4 ? { ...guessed, phase: 'final', winner: player, wait: undefined, minigame: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, ready: undefined, overrides: undefined } : guessed
   }
   if (command.type === 'call') return buyCall(game, player, command.villager)
   if (command.type === 'buymission') return buyMission(game, player)
@@ -671,7 +672,7 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   const round = game.minigame
   if (!pointing) return
   const target = pointing.target && !game.left.includes(pointing.target) ? pointing.target : undefined
-  const turn = round && !round.finished && (target ? round.actor === target : !game.teams || game.teams.index === 0)
+  const turn = round && !round.finished && (target ? round.actor === target : !game.series || game.series.index === 0)
   if (!game.ready && !turn) return
   const seat = (p: string) => game.players.indexOf(p) + 1
   return {
@@ -747,7 +748,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     // Efter ett extra minispel diskuteras inget igen: det går direkt att köpa en gissning.
     const stage = next.extra ? 'thinking' as const : 'discussion' as const
     const length = next.extra ? THINK_TIME : DISCUSSION_TIME
-    return { ...next, minigame: undefined, teams: undefined, finalClock: { stage, deadline: (context?.now ?? 0) + length } }
+    return { ...next, minigame: undefined, series: undefined, finalClock: { stage, deadline: (context?.now ?? 0) + length } }
   }
   // Resultatlistan efter Would you rather kommer först, sedan vad som har hänt.
   return afterWyr && active.length >= 2 ? { ...next, summary: 'wyr', earned: game.earned } : arrive(next, context)
@@ -770,6 +771,12 @@ function settleStep(game: Game, context?: RoundContext): Game {
 
 function leaveStep(game: Game, context?: RoundContext): Game {
   if (game.news) return leaveNews(game, context)
+  if (game.summary === 'round') {
+    if (!context) return game
+    const after = leaveCharadeResult(game, context)
+    // Ingen kvar som kan visa: minispelet är slut och utfallet visas.
+    return after.series?.done ? { ...after, summary: 'outcome' } : after
+  }
   const next = { ...game, done: [] }
   if (game.summary === 'outcome') return { ...next, summary: 'scores' }
   if (game.mode === 'mini') return toMenu(next)
@@ -786,7 +793,7 @@ function arrive(game: Game, context?: RoundContext): Game {
   if (context && game.phase.startsWith('round-') && active.length >= 2) {
     return { ...game, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
-  return { ...game, minigame: undefined, teams: undefined }
+  return { ...game, minigame: undefined, series: undefined }
 }
 
 // Ett slumpat minispel på sista platsen (#312). Det går direkt till ”Snart minispel”.
@@ -798,7 +805,7 @@ function extraMinigame(game: Game, active: string[]): Game | undefined {
   const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => call.phase !== 'round-10'))
   const missionBought = game.missionBought && Object.fromEntries(Object.entries(game.missionBought).filter(([, phase]) => phase !== 'round-10'))
   return { ...game, phase: 'round-10', order, extra: true, solved: undefined, sealed: undefined, finalClock: undefined, done: [], ready: [], overrides: undefined,
-    pointing: undefined, minigame: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
+    pointing: undefined, minigame: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
     drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, skipped: undefined, calls, missionBought,
     accusations: game.accusations?.filter(a => a.phase !== 'round-10') }
 }
@@ -870,7 +877,8 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     const round = game.minigame
     // Hela minispelet hoppas över: i lagspel återstår inga omgångar och ingen får någon pott.
     return round && !round.finished
-      ? { ...game, minigame: { ...round, finished: true }, ...game.teams && { teams: { ...game.teams, done: true } } }
+      // Poängen som hittills är tjänade delas ut.
+      ? endCharades({ ...game, minigame: { ...round, finished: true } })
       : undefined
   }
 }
@@ -1084,7 +1092,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.drawing && { drawing: { ...drawingView(game.drawing, player, now), ...drawingMatchView(game, game.drawing, player, online) } },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.news && { news: true },
-    ...game.summary && { summary: game.summary === 'outcome' ? 'outcome' as const : 'scores' as const },
+    ...game.summary && { summary: game.summary === 'wyr' ? 'scores' as const : game.summary },
     // Vilka som har tryckt Klar, så att TV:n kan visa vem som saknas.
     ...(game.news || game.summary) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },
     ...resultView(game) && { result: resultView(game) },

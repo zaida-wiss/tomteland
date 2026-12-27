@@ -618,11 +618,17 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
           if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
+        } else if (!tvLeft && (game?.summary || game?.news)) {
+          // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
           await applyCommand(current, { type: 'pause', player: round.actor }, false)
+        } else if (round && !round.finished) {
+          // En mobil i bakgrunden pausar inte: charaden är slut om alla andra redan har gissat rätt (#974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else publish(current)
         if (!current.tv && !current.players.size) rooms.delete(current.session._id)
       }).catch(() => { publish(current) })

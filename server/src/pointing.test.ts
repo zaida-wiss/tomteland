@@ -90,14 +90,11 @@ describe('Peka ut före minispelet', () => {
     expect(view(game, 'b').pointing).toEqual({ by: 1, target: 2, you: true })
   })
 
-  it('i lagspelet ersätter den utpekade den som annars skulle lottas', () => {
+  it('med fler än tre ersätter den utpekade den som annars skulle lottas', () => {
     const four = ['a', 'b', 'c', 'd']
     for (const seat of [1, 2, 3, 4]) {
-      let game = run(preparing(four), four, use(), { type: 'point', player: 'a', seat }, ...ready(...four))
+      const game = run(preparing(four), four, use(), { type: 'point', player: 'a', seat }, ...ready(...four))
       const player = four[seat - 1]!
-      const team = game.teams!.members.findIndex(members => members.includes(player))
-      // Lagets första omgång: den utpekade visar. Lag 0 börjar, lag 1 efter en överhoppad omgång.
-      if (team === 1) game = play(game, { type: 'timeout' }, { now: 1000000, online: four })!
       expect(game.minigame?.actor, `plats ${seat}`).toBe(player)
     }
   })

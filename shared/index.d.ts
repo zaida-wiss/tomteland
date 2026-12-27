@@ -18,26 +18,20 @@ export interface MinigameView {
   lock?: { id: number, ms: number }
   /** Rätt fras, när omgången är slut. */
   answer?: string
-  /** Senaste charaden i lagspel: rätt fras och vem som valde rätt först. */
-  last?: { winner?: number, answer: string }
-  winner?: number
+  /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
+  correct?: number[]
+  /** Sant på den egna mobilen när man har gissat rätt. */
+  solved?: boolean
   balance?: number
   spectator?: boolean
   seat?: number
   guessers?: number[]
-  /** Lagspel (#554): lagens platser (1-baserade), din lagnummer (1-baserat), poäng per lag och vinnarlagen (1-baserade). */
-  teams?: number[][]
-  /** Två eller tre spelare (#577): inga lag, utan varje "lag" är en ensam nisse med egna poäng. */
-  solo?: boolean
-  team?: number
-  scores?: number[]
-  winners?: number[]
-  /** Utslag (#511): lagnummer (1-baserat) för lagen som är med. */
-  playoff?: number[]
   /** Omgångens nummer (1-baserat) och antalet omgångar. */
   turn?: number
   turns?: number
-  /** Utdelning per plats, när lagspelet är slut. */
+  /** Poäng per plats, summerade över charaderna. */
+  points?: number[]
+  /** Utdelade tomtepengar per plats, när minispelet är slut. */
   payouts?: number[]
   prompt?: string
   speech?: string[]
@@ -93,7 +87,7 @@ export interface GameView {
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
-  summary?: 'outcome' | 'scores'
+  summary?: 'round' | 'outcome' | 'scores'
   /** Platserna som har tryckt Klar på en sådan skärm. */
   doneSeats?: number[]
   /** Läget efter portalen (#816). I lobbyn det låsta valet, under spelet bara i läge B. */

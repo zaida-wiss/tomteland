@@ -17,7 +17,7 @@ export const MENU: { id: MiniId, players: number }[] = ([
 /** Spelet är slut eller valet ångrat. Frasen i förra charaden ligger kvar i spelet, så att den inte upprepas. */
 export function toMenu(game: Game): Game {
   return { ...game, menu: true, pick: undefined, done: [], ready: undefined, overrides: undefined, summary: undefined, wait: undefined,
-    pointing: undefined, teams: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
+    pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
     drawing: undefined, drawingMatch: undefined, wyr: undefined, earned: undefined }
 }
 

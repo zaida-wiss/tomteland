@@ -26,9 +26,11 @@ function preparing(start = arrived()) {
 function finished(game: Game) {
   for (const player of online) game = run(game, { type: 'ready', phase: game.phase, player })
   // Hoppar till sista av de sex charaderna (#577), så att minispelet tar slut efter den.
-  game = { ...game, teams: { ...game.teams!, index: 5 } }
-  const card = view(game, 'b', 15000).minigame!.cards!.find(c => c.text === view(game, 'a', 15000).minigame!.prompt)!.id
-  game = run(game, { type: 'charadeguess', phase: game.phase, player: 'b', card }, 15000)
+  game = { ...game, series: { ...game.series!, index: 5 } }
+  for (const player of ['b', 'c']) {
+    const card = view(game, player, 15000).minigame!.cards!.find(c => c.text === view(game, 'a', 15000).minigame!.prompt)!.id
+    game = run(game, { type: 'charadeguess', phase: game.phase, player, card }, 15000)
+  }
   // Förbi utfallet till resultatlistan (#760).
   return run(game, { type: 'host', action: 'skip' }, 15000)
 }
@@ -38,7 +40,7 @@ describe('platsens resultat', () => {
     const before = { ...preparing(), coins: { a: 40 } }
     expect(view(before).result).toBeUndefined()
     const result = finished(before)
-    const rows = [{ seat: 1, earned: 50, total: 90 }, { seat: 2, earned: 50, total: 50 }, { seat: 3, earned: 0, total: 0 }]
+    const rows = [{ seat: 1, earned: 50, total: 90 }, { seat: 2, earned: 50, total: 50 }, { seat: 3, earned: 50, total: 50 }]
     expect(view(result).result?.rows).toEqual(rows)
     expect(view(result, 'c').result).toEqual(view(result).result)
   })
