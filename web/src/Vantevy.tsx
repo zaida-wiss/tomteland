@@ -1,9 +1,10 @@
-// #834, väntevyn: bekräftelsen på att svaret är skickat och vad spelaren väntar på. Liten text på bakgrunden, ingen knapp.
-export function Vantevy({ skickat, vantar = 'Väntar på de andra' }: { skickat: string, vantar?: string }) {
+// #834, väntevyn: bekräftelsen på att svaret är skickat och vart man ska titta (#986). Liten text på bakgrunden, ingen knapp.
+export function Vantevy({ skickat = 'Ditt svar är inskickat', detalj }: { skickat?: string, detalj?: string }) {
   return (
     <div className="vantevy" role="status">
       <p><span aria-hidden="true">✓</span> {skickat}</p>
-      <p><span aria-hidden="true">⌛</span> {vantar}</p>
+      {detalj && <p>{detalj}</p>}
+      <p>Titta på TV:n.</p>
     </div>
   )
 }

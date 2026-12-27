@@ -113,7 +113,7 @@ test('med tre spelare slutar charaden när båda gissarna har valt rätt kort', 
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await rightGuess(phones[0]!, phones[2]!)
   // Den som gissat rätt väntar, och TV:n visar hen i listan medan de andra gissar.
-  await expect(phones[2]!.getByText('Rätt! Vänta på de andra.')).toBeVisible()
+  await expect(phones[2]!.getByText('Ditt svar är inskickat')).toBeVisible()
   await expect(phones[2]!.locator('.kort')).toHaveCount(0)
   await expect(tv.getByRole('list', { name: 'Rätt gissat' }).getByRole('listitem')).toHaveCount(1)
   await expect(tv.getByText('Det var: ' + phrase)).toHaveCount(0)

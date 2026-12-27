@@ -42,7 +42,8 @@ main:not(.tv, :has(.wyr-mobile)) {
 @media (max-height: 520px) {
   main:not(.tv):has(#number:focus) :is(header, .game-card),
   main:not(.tv):has(.name-field input:focus) .panel > :not(.own),
-  main:not(.tv) .own:has(.name-field input:focus) > :not(.name-field, .elf) { display: none }
+  /* Det som innehåller fältet får aldrig gömmas: då tappar det fokus och Androids tangentbord stängs direkt (#989). */
+  main:not(.tv) .own:has(.name-field input:focus) > :not(.name-field, .elf, :has(.name-field)) { display: none }
   main:not(.tv) .own:has(.name-field input:focus) :is(.elf-portrait, .reroll, .balance) { display: none }
 }
 main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
