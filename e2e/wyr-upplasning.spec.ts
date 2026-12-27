@@ -43,7 +43,7 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await expect(tv.getByText('fråga 1 av 8')).toBeVisible()

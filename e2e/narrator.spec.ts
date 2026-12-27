@@ -30,7 +30,7 @@ async function start(browser: import('@playwright/test').Browser, tv: import('@p
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   return phones
 }
 

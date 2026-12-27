@@ -28,7 +28,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     phones.push(phone)
   }
   const [phone, other] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())

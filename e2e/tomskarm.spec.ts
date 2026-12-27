@@ -19,7 +19,7 @@ test('inget enskilt klick på TV:n lämnar spelet eller hoppar över något', as
   await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(second, url)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const skip = tv.getByRole('button', { name: 'Hoppa över introt' })
   await skip.click()
   await expect.poll(() => questions.length).toBe(2)
@@ -37,7 +37,7 @@ test('mobilens val för hela spelet är små symboler uppe till höger', async (
   await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(second, url)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   for (const name of ['Pausa', 'Lämna spelet']) {
     const button = phone.getByRole('button', { name, exact: true })
     await expect(button).toBeAttached()

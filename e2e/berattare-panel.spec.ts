@@ -12,7 +12,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const c
     await tv.goto('/')
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const spelare = await fyll(tv, Array.from({ length: count }, () => undefined))
-    await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    await tv.getByRole('button', { name: 'Hela spelet' }).click()
     await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
     const intro = await mata(tv)
     await skipIntro(tv)

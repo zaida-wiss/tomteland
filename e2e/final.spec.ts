@@ -34,7 +34,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
     phones.push(phone)
   }
   const [first, second] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)

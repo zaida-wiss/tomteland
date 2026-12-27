@@ -36,7 +36,7 @@ test('introt: texten skrivs ut medan alven pratar och Would you rather startar i
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   for (const phone of phones) {
     await expect(phone.getByText('Titta på TV:n. Alven berättar.')).toBeVisible()
