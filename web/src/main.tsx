@@ -39,7 +39,6 @@ import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
 import { sceneAt } from './scenes'
 import { alvFor, alvar } from './alvar'
-import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
 import { io, type Socket } from 'socket.io-client'
@@ -262,7 +261,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
-          {me && !playing && !steg && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
+          {me && !playing && !steg && game.phase === 'round-5' && game.wait && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
@@ -571,7 +570,6 @@ function App() {
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
-      {tv && !ended && <Overgang fas={place} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}

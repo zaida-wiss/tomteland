@@ -32,7 +32,7 @@ function playThrough(game: Game, each: (game: Game) => void) {
   // Förbi Would you rather, resultatlistan (#760) och skärmen med vad som har hänt (#946).
   game = skip(skip(skip(run(game, { type: 'host', action: 'introdone' }))))
   while (game.phase !== 'final') {
-    game = prepare(skip(game))
+    game = prepare(game)
     each(game)
     // Förbi minispelet, utfallet, resultatlistan (#760) och väntan.
     game = leavePlace(skip(skip(skip(skip(game)))))
