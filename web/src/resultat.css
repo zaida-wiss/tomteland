@@ -1,10 +1,18 @@
-/* Upp till 30 spelare ska rymmas utan att kapas: brickorna radbryts. */
+/* Upp till 30 spelare ska rymmas utan att kapas: listan delas i lodräta kolumner på TV:n. */
 .resultat { text-align: center; color: #fff7db; }
 .resultat h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
-.resultat ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.resultat ol { display: grid; gap: .25rem 1.5rem; justify-content: center; margin: 0; padding: 0; list-style: none; text-align: left; }
+.tv .resultat ol { grid-auto-flow: column; grid-template-rows: repeat(var(--rader), auto); }
+.resultat li { display: flex; align-items: center; gap: .5rem; }
+.resultat-ansikte { flex: none; width: 2.5rem; }
+.resultat-namn > span:first-child:not(:last-child) { display: block; font-size: .8em; }
+.resultat-namn { white-space: nowrap; }
+.tv .resultat.tät ol { gap: .15rem .9rem; font-size: .75rem; line-height: 1.2; }
+.tv .resultat.tät .resultat-ansikte { width: 1.9rem; }
+.tv .resultat.tät h3 { font-size: 1.3rem; }
+.tv .resultat.tät p { font-size: .8rem; }
+.tv .resultat.tät .resultat-namn b { display: block; }
 .resultat p { margin: .25rem 0 0; }
 .tv .resultat { font-size: 1.2rem; }
 .tv .resultat h3 { font-size: 1.8rem; }
-.minispelvy { display: contents; }
-.minispelvy[hidden] { display: none; }
 main:not(.tv) .resultat-uppdrag { display: none }

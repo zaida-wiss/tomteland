@@ -9,7 +9,8 @@ function firstRound() {
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: 'a' }, context)!
   // Would you rather spelas först; de här testerna gäller första rundan.
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   // Förbi de tre minuterna före minispelet (#322).

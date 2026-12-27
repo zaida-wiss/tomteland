@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers, skipIntro, skipWait, violations } from './helpers.js'
+import { expectPlayers, skipIntro, skipSummary, skipWait, violations } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { finishJoinSteps } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -33,6 +33,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
   await skipWait(tv)
 
   const ringing = phone.getByRole('heading', { name: 'Anonym Nisse ringer' })

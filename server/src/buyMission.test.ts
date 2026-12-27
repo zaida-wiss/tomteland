@@ -14,7 +14,8 @@ const at = (now: number) => ({ now, online: players })
 function detective(coins: Record<string, number> = { a: 120, b: 49 }): Game {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(1000))!
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   return { ...game, coins }
@@ -49,7 +50,8 @@ it('stoppar köp med för lågt saldo, utanför fönstret, under paus och för d
 
 it('säger i sammanställningen hur många uppdrag som köpts, aldrig av vem', () => {
   const bought = buy(detective())!
-  const over: Game = { ...bought, wait: { after: true, deadline: 9000 } }
+  // Resultatet har en egen skärm (#760).
+  const over: Game = { ...bought, wait: undefined, summary: 'scores' }
   expect(view(over, undefined, 2000).result?.missions).toBe(1)
   expect(view({ ...over, phase: 'round-3' }, undefined, 2000).result?.missions).toBe(0)
 })

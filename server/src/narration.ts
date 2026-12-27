@@ -46,7 +46,8 @@ export function narration(game: Game): string | undefined {
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
   // Under auktionen säger berättaren inget som inte hör dit (#946).
-  if (game.auction) return
+  // Resultatet visas utan berättare (#760).
+  if (game.auction || game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   if (game.ready) return 'berattare-minispel'

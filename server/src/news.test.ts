@@ -14,7 +14,8 @@ const run = (game: Game, command: Parameters<typeof play>[1], online?: string[])
 function news() {
   let game = run(newGame(), { type: 'start', players })
   game = run(game, { type: 'host', action: 'introdone' })
-  return run(game, { type: 'host', action: 'skip' })
+  // Förbi Would you rather och resultatlistan (#760).
+  return run(run(game, { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' })
 }
 const klar = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'done', player }), game)
 

@@ -14,7 +14,8 @@ function started(players: string[], child: string[] = []): Game {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: players[0] }, context)!
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!

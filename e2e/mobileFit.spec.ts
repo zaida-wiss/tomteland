@@ -117,6 +117,11 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    // Utfallet och resultatlistan (#760).
+    await tv.getByRole('button', { name: 'Hoppa vidare' }).click()
+    await expect(tv.locator('.resultat')).toBeVisible()
+    await expectMobileFit(phone)
+    await tv.getByRole('button', { name: 'Hoppa vidare' }).click()
     await skipWait()
     // Nisseauktionen efter minispelet, utom det sista (#491). Dialogen godkänns redan ovan.
     if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()

@@ -17,6 +17,8 @@ it('presenterar nissarna utan att röja händelsen eller identiteter före larme
   game = play(game, { type: 'next', player: players[1] }, context)!
   expect(game.wyr).toBeDefined()
   expect(view(game).story).toEqual(intro)
+  // Förbi Would you rather och resultatlistan (#760).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   expect(view(game).story).toEqual({ alarm: expect.stringMatching(/^(Bagaren|Postbudet|Snickaren) slår larm/) })
 })

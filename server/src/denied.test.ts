@@ -72,6 +72,7 @@ it('den som pekar ut en borttagen nisse får vyn igen, och får veta att nissen 
   tv.emit('host', 'introdone')
   tv.emit('host', 'skip')
   tv.emit('host', 'skip')
+  tv.emit('host', 'skip')
   await waiting
   const removed = seen(phones[0], game => game.players === 2)
   tv.emit('host', 'remove', 2)

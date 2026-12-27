@@ -13,7 +13,8 @@ function started(players: string[], traits?: Record<string, number[]>): { game: 
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather och det tre minuter långa fönstret före minispelet hoppas över.
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
@@ -249,6 +250,9 @@ describe('turer i lagspel', () => {
     expect(view(game).minigame).toMatchObject({ finished: true })
     expect(view(game).minigame).not.toHaveProperty('winners')
     expect(game.coins).toBeUndefined()
+    // Förbi utfallet och resultatlistan (#760).
+    game = play(game, { type: 'host', action: 'skip' }, ctx(now))!
+    game = play(game, { type: 'host', action: 'skip' }, ctx(now))!
     expect(view(game, undefined, now).wait).toMatchObject({ after: true })
   })
 })
@@ -259,7 +263,8 @@ function nextCharade(game: Game, now: number, players: string[], online: string[
   while (!view(game).minigame!.finished) {
     ;({ game, now } = playTurn(game, now, players, teamOf(game, actorOf(game, now, players), now) === 1))
   }
-  game = play(game, { type: 'host', action: 'skip' }, ctx(now, players))!
+  // Förbi utfallet, resultatlistan (#760) och väntan efter minispelet.
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, ctx(now, players))!
   for (const player of online) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: online[0] }, ctx(now, online))!
   game = play(game, { type: 'host', action: 'skip' }, ctx(now, online))!

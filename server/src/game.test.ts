@@ -166,6 +166,9 @@ async function charade(tokens: string[], now = Date.now) {
   phones[0].emit('next')
   await wyr
   // Förbi skärmen med vad som har hänt (#946).
+  const scores = view(tv, game => game.summary === 'scores')
+  tv.emit('host', 'skip')
+  await scores
   const news = view(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
@@ -249,6 +252,9 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   phones[0].emit('next')
   await wyr
   // Förbi skärmen med vad som har hänt (#946).
+  const scores = view(tv, game => game.summary === 'scores')
+  tv.emit('host', 'skip')
+  await scores
   const news = view(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news

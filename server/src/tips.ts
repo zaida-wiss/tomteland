@@ -79,7 +79,7 @@ const playing = (game: Game) => (game.minigame && !game.minigame.finished) || ti
 // paus, ett minispel, en auktion eller när spelet är avgjort. Då väntar det.
 function ringing(game: Game, player: string, now: number): Tip | undefined {
   const bought = game.calls?.[player]
-  const busy = game.paused || game.news || game.ready || game.winner || game.solved || playing(game) || (game.auction && !game.auction.resolved)
+  const busy = game.paused || game.news || game.summary || game.ready || game.winner || game.solved || playing(game) || (game.auction && !game.auction.resolved)
     || (bought && !bought.done && bought.phase === game.phase)
   if (busy || game.left.includes(player)) return
   const { wait } = game
