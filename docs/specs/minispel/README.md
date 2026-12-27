@@ -72,7 +72,7 @@ TV:n visar Snart minispel och vilka som saknas. Varje mobil visar en grön knapp
 
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):
-Efter varje avslutat minispel kommer en skärm i taget, likadan princip på TV och mobil:
+Efter varje avslutat minispel kommer en skärm i taget. Listor och annat som gäller alla visas bara på TV:n. Mobilen visar det egna resultatet och ”Titta på TV:n” (ägaren 2026-12-27, #981):
 
 1. **Utfallet**, minispelets egen vy (tider, ord, vinnare). Tolkning: utfallet behålls som egen skärm.
 2. **Resultatlistan**: en lodrät lista med spelarens ansikte (egen bild, annars nissens) och namn, i placeringsordning, med tomtepengar från minispelet och totalt. Många spelare delas i flera lodräta kolumner på TV:n, så att alla 30 ryms.
@@ -84,5 +84,5 @@ Vyn säger också vem som har använt vilken fördel och vem som har köpt nisse
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
-Efter varje avslutat minispel visas på TV:n och mobilen vilka deltagare som får belöning och hur många tomtepengar var och en får. Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
+Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Mobilen visar bara det egna (#981). Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
 Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.

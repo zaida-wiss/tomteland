@@ -33,14 +33,25 @@ it('säger till den som gissat rätt att vänta, utan kort', () => {
   expect(shown).toContain('Vänta på de andra')
 })
 
-it('visar svaret och de rätta med summan efter varje charad', () => {
-  for (const tv of [true, false]) {
-    const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4], seat: tv ? undefined : 3 }, tv))
-    expect(shown).toContain('Det var: En katt')
-    expect(shown).toMatch(/Bo \+50 poäng · totalt 50 .*Dan \+50 poäng · totalt 50/)
-    expect(shown).not.toContain('tomtepengar')
-  }
+it('visar svaret och de rätta med summan efter varje charad på TV:n', () => {
+  const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4] }))
+  expect(shown).toContain('Det var: En katt')
+  expect(shown).toMatch(/Bo \+50 poäng · totalt 50 .*Dan \+50 poäng · totalt 50/)
+  expect(shown).not.toContain('tomtepengar')
   expect(text(html({ finished: true, answer: 'En katt', correct: [] }))).toContain('Ingen gissade rätt.')
+})
+
+// #981: mobilen har bara det egna.
+it('mobilen visar efter charaden bara det egna och hänvisar till TV:n', () => {
+  const done = { finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [2] }
+  const right = text(html({ ...done, seat: 2 }, false))
+  expect(right).toContain('Du gissade rätt: +50 poäng')
+  expect(right).toContain('Du har 50 poäng')
+  expect(right).toContain('Titta på TV:n')
+  const wrong = html({ ...done, seat: 3 }, false)
+  expect(text(wrong)).toContain('Du har 0 poäng')
+  expect(text(wrong)).not.toContain('Du gissade rätt')
+  for (const other of ['En katt', 'child-05', '<li', 'Ingen gissade rätt']) expect(wrong).not.toContain(other)
 })
 
 it('säger vad man fick när julcharaderna är slut', () => {
@@ -91,10 +102,8 @@ it('säger till den som visar att de andra väljer på sina mobiler, utan att pe
 })
 
 // #978: svaret visas med kortets bild, så att även den som inte läser ser vad det var.
-it('visar kortets symbol och bild vid det rätta svaret, på TV:n och mobilen', () => {
-  for (const tv of [true, false]) {
-    const shown = html({ finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [], seat: tv ? undefined : 3 }, tv)
-    expect(shown).toContain('src="/charader/child-05.webp"')
-    expect(shown).toContain('🐈')
-  }
+it('visar kortets symbol och bild vid det rätta svaret på TV:n', () => {
+  const shown = html({ finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [] })
+  expect(shown).toContain('src="/charader/child-05.webp"')
+  expect(shown).toContain('🐈')
 })

@@ -128,9 +128,21 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
   )
 }
 
-// Efter varje charad: svaret och de som gissade rätt, med summan hittills. Sist sägs vad poängen blev.
+// Efter varje charad: TV:n visar svaret och de som gissade rätt, med summan hittills. Sist sägs vad poängen blev.
+// Mobilen har bara det egna och hänvisar till TV:n (#981).
 function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | 'profiles'> & { nisse: (seat: number) => string }) {
-  const own = round.seat ? round.payouts?.[round.seat - 1] ?? 0 : 0
+  if (!tv) {
+    const seat = round.seat
+    const own = seat ? round.payouts?.[seat - 1] ?? 0 : 0
+    return (
+      <>
+        {seat && round.correct?.includes(seat) && <p role="status">Du gissade rätt: <strong>+50 poäng</strong></p>}
+        {seat && round.payouts ? <p>{own ? `Du fick ${own} tomtepengar i julcharaderna.` : 'Du fick inga tomtepengar den här gången.'}</p>
+          : seat && round.points && <p className="eget-lag" data-testid="own-points">Du har {round.points[seat - 1] ?? 0} poäng</p>}
+        <p>Titta på TV:n.</p>
+      </>
+    )
+  }
   return (
     <>
       {round.answer && <div className="charad-svar">
@@ -142,8 +154,7 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
         : <p>Ingen gissade rätt.</p>}
       {round.payouts && <>
         <strong>Julcharaderna är slut.</strong>
-        {tv ? <p>Den som har visat får lika mycket som den som gissat bäst.</p>
-          : <p>{own ? `Du fick ${own} tomtepengar i julcharaderna.` : 'Du fick inga tomtepengar den här gången.'}</p>}
+        <p>Den som har visat får lika mycket som den som gissat bäst.</p>
       </>}
     </>
   )

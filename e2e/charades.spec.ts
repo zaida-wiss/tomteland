@@ -62,10 +62,15 @@ test('Julcharader för två: två charader var, 50 poäng per rätt och lika myc
   await expect(cards).toHaveCount(0)
   await expect(cards).toHaveCount(20, { timeout: 15000 })
   await phones[1].getByRole('button', { name: phrase, exact: true }).click()
-  // Enda gissaren hade rätt: svaret och listan visas tills båda har tryckt Klar (#974).
-  for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText('Det var: ' + phrase)).toBeVisible()
-    await expect(screen.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng · totalt 50')
+  // Enda gissaren hade rätt: TV:n visar svaret och listan tills båda har tryckt Klar (#974).
+  await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng · totalt 50')
+  // Mobilen har bara det egna och hänvisar till TV:n (#981).
+  await expect(phones[1].getByText('Du gissade rätt: +50 poäng')).toBeVisible()
+  for (const phone of phones) {
+    await expect(phone.getByText('Titta på TV:n.')).toBeVisible()
+    await expect(phone.getByRole('list', { name: 'Rätt gissat' })).toHaveCount(0)
+    await expect(phone.getByText('Det var:')).toHaveCount(0)
   }
   expect(await violations(tv), 'TV charadresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil charadresultat').toEqual([])
@@ -78,14 +83,16 @@ test('Julcharader för två: två charader var, 50 poäng per rätt och lika myc
     await rightGuess(phones[(turn - 1) % 2]!, phones[turn % 2]!)
     if (turn < 4) await klar(phones)
   }
-  for (const screen of [tv, ...phones]) await expect(screen.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
+  await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
   for (const phone of phones) await expect(phone.getByText('Du fick 100 tomtepengar i julcharaderna.')).toBeVisible()
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  for (const screen of [tv, ...phones]) {
-    await expect(screen.getByRole('region', { name: 'Resultat och poäng' }).getByText('+100 · totalt 100')).toHaveCount(2)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByText('+100 · totalt 100')).toHaveCount(2)
+  for (const phone of phones) {
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +100 · totalt 100')
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()
 })

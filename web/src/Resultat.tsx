@@ -4,9 +4,18 @@ import { ElfPortrait } from './ElfPortrait'
 import { NAMES } from './Fordelar'
 import './resultat.css'
 
-// Resultatlistan har en egen skärm efter varje minispel, likadan på TV och mobil (#760).
-export function Resultat({ result, names, profiles = [] }: { result: NonNullable<GameView['result']>, names?: string[], profiles?: Pick<ElfProfile, 'id' | 'seat' | 'face' | 'photo' | 'playerName'>[] }) {
+// Resultatet har en egen skärm efter varje minispel (#760). Listan visas bara på TV:n, mobilen har det egna (#981).
+export function Resultat({ result, names, profiles = [], tv, seat }: { tv: boolean, seat?: number, result: NonNullable<GameView['result']>, names?: string[], profiles?: Pick<ElfProfile, 'id' | 'seat' | 'face' | 'photo' | 'playerName'>[] }) {
   const name = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
+  if (!tv) {
+    const own = result.rows.find(row => row.seat === seat)
+    return (
+      <div className="resultat" role="region" aria-label="Resultat och poäng">
+        {own && <p>Du fick +{own.earned} · totalt {own.total}</p>}
+        <p>Titta på TV:n.</p>
+      </div>
+    )
+  }
   const rows = [...result.rows].sort((a, b) => b.earned - a.earned || b.total - a.total)
   // Högst åtta per kolumn, så att alla ryms på TV:n. Från 17 spelare tätare rader.
   return (
