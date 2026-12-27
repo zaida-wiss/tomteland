@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, skipWyr } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
 
@@ -51,7 +51,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(actor.getByTestId('phase')).toHaveText('Introduktion')
   await expectMobileFit(actor)
   await skipIntro(tv)
@@ -67,16 +67,19 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await actor.getByRole('tab', { name: /Misstankar/ }).click()
   await expectMobileFit(actor)
   await actor.getByRole('tab', { name: /Anteckningar/ }).click()
-  await expect(notes).toHaveValue('Bagaren luktade pepparkaka')
+  await expect(notes).toHaveValue('• Bagaren luktade pepparkaka')
   await book.click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await actor.getByRole('button', { name: 'Jag är redo' }).click()
-  const winner = actor.getByRole('button', { name: /gissade rätt$/ }).first()
-  await expect(winner).toBeVisible({ timeout: 10000 })
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(actor.getByTestId('charade-prompt')).toBeVisible()
   await expectMobileFit(actor)
-  await winner.click()
-  await challenger.getByRole('button', { name: 'Överklaga' }).click()
-  await expect(voter.getByText('Stämmer valet?')).toBeVisible()
+  // Gissarens bildkort (#906): rutnätet får skrollas, men sidan ryms.
+  const cards = challenger.locator('.kort-rutnat .kort')
+  await expect(cards).toHaveCount(20, { timeout: 20000 })
+  await expectMobileFit(challenger)
+  const phrase = await actor.getByTestId('charade-prompt').innerText()
+  await voter.locator(`.kort-rutnat .kort:not([aria-label="${phrase}"])`).first().click()
+  await expect(voter.getByText(/Fel svar/)).toBeVisible()
   await expectMobileFit(voter)
   for (const phone of phones) await phone.close()
 })
@@ -93,7 +96,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
@@ -104,8 +107,8 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await phone.getByRole('button', { name: 'Klar', exact: true }).click()
   }
   await expect(tv.getByTestId('wyr-hits')).toBeVisible()
+  await skipWyr(tv)
   tv.on('dialog', dialog => dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   const phone = phones[0]
   // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
   const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
@@ -114,6 +117,11 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    // Utfallet och resultatlistan (#760).
+    await tv.getByRole('button', { name: 'Hoppa vidare' }).click()
+    await expect(tv.locator('.resultat')).toBeVisible()
+    await expectMobileFit(phone)
+    await tv.getByRole('button', { name: 'Hoppa vidare' }).click()
     await skipWait()
     // Nisseauktionen efter minispelet, utom det sista (#491). Dialogen godkänns redan ovan.
     if (round < 10) await tv.getByRole('button', { name: 'Hoppa över auktionen' }).click()
@@ -185,7 +193,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()

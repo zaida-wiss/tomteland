@@ -12,28 +12,28 @@ export interface MinigameView {
   reading: number
   remaining: number
   finished: boolean
-  choosing?: boolean
-  pick?: number
-  pickRemaining?: number
-  protest?: boolean
-  voting?: boolean
-  canVote?: boolean
-  winner?: number
-  /** Bara i spel utan lag. */
-  reward?: number
+  /** Gissarens bildkort (#906). Bilden ligger i /charader/<id>.webp när den finns. */
+  cards?: { id: string, text: string, symbol: string, clip: string }[]
+  /** Fel tryck: så länge är den egna mobilen låst. `id` är nytt för varje fel. */
+  lock?: { id: number, ms: number }
+  /** Rätt fras, när omgången är slut. */
+  answer?: string
+  /** Julcharader (#978): svarets bildkort, när omgången är slut. */
+  answerCard?: { id: string, symbol: string }
+  /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
+  correct?: number[]
+  /** Sant på den egna mobilen när man har gissat rätt. */
+  solved?: boolean
   balance?: number
   spectator?: boolean
   seat?: number
   guessers?: number[]
-  /** Lagspel (#554): lagens platser (1-baserade), din lagnummer (1-baserat), poäng per lag och vinnarlagen (1-baserade). */
-  teams?: number[][]
-  team?: number
-  scores?: number[]
-  winners?: number[]
   /** Omgångens nummer (1-baserat) och antalet omgångar. */
   turn?: number
   turns?: number
-  /** Utdelning per plats, när lagspelet är slut. */
+  /** Poäng per plats, summerade över charaderna. */
+  points?: number[]
+  /** Utdelade tomtepengar per plats, när minispelet är slut. */
   payouts?: number[]
   prompt?: string
   speech?: string[]
@@ -64,6 +64,8 @@ export interface GameView {
     advantages?: { seat: number, kind: Advantage['kind'] }[]
     /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
     calls?: number[]
+    /** Antalet köpta uppdrag på platsen (#219), aldrig vem. */
+    missions?: number
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
@@ -76,7 +78,9 @@ export interface GameView {
     resolved: boolean
     acted: number[]
     results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
-    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number } }
+    /** Den öppna budgivningen (#492), bara på TV:n: högsta budet per sak. `remaining` är millisekunder kvar och saknas när saken är såld. */
+    war?: { kind: Advantage['kind'], seat: number, amount: number, remaining?: number }[]
+    me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number }, war?: { high: number, leading: boolean, remaining?: number } }
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
@@ -84,6 +88,16 @@ export interface GameView {
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
+  /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
+  summary?: 'round' | 'outcome' | 'scores'
+  /** Platserna som har tryckt Klar på en sådan skärm. */
+  doneSeats?: number[]
+  /** Läget efter portalen (#816). I lobbyn det låsta valet, under spelet bara i läge B. */
+  mode?: 'full' | 'mini'
+  /** Läge B: menyn med en ruta per byggt minispel. `open` är false när det är för få spelare. */
+  menu?: { id: string, players: number, open: boolean }[]
+  /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
+  news?: boolean
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
@@ -98,8 +112,12 @@ export interface GameView {
   preparation?: {
     /** Vad det kommande minispelet går ut på. */
     about: string
+    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
+    noPoint?: 'taken' | 'game'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
+  pointing?: { by: number, target?: number, cancelled?: boolean, you?: boolean, choices?: number[] }
   /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */
   call?: {
     price: number
@@ -113,19 +131,26 @@ export interface GameView {
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
-    stage: 'countdown' | 'running' | 'done'
+    /** `ready`: omspelet väntar på Redo från de delade ettorna (#633). */
+    stage: 'countdown' | 'running' | 'done' | 'ready'
     /** Bara under nedräkningen: tid kvar till start i millisekunder. */
     countdown?: number
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
-    me?: { stopped: boolean, late?: boolean }
+    me?: { stopped: boolean, late?: boolean, redo?: true }
+    /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
+    redo?: { missing: number[], open: boolean }
+    /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
+    replay?: true
     /** När alla har stoppat: tiderna i stoppordning. Steg 1 visar vinnaren, steg 2 platserna och tomtepengarna. */
+    /** Utslaget i finalen (#852): målet är 30 sekunder, och inga tomtepengar delas. */
+    utslag?: true
     reveal?: {
       step: 0 | 1 | 2
       /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
       next?: number
-      results: { seat: number, time: number, late?: true, winner?: true, place: number, amount: number }[]
+      results: { seat: number, time: number, late?: true, winner?: true, shared?: true, place: number, amount: number }[]
     }
   }
   /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */
@@ -137,15 +162,25 @@ export interface GameView {
     remaining?: number
     /** Bara TV:n: tid sedan start i millisekunder, medan klockan går. */
     clock?: number
-    /** Bara TV:n. `stopped` har sin tid i `ms`. `missed` räknas som ”Inte klar”. */
-    times?: { seat: number, stopped?: true, ms?: number, missed?: true }[]
+    /** Bara TV:n. `stopped` har sin tid i `ms`, snabbast först. `missed` räknas som ”Inte klar” och står sist. Efter omgången: tomtepengar i `amount`. */
+    times?: { seat: number, round?: number, stopped?: true, ms?: number, missed?: true, amount?: number }[]
+    /** Hur många som tävlar samtidigt (#521). Synligt på alla skärmar. */
+    size?: number
+    /** Omgång och antal omgångar. Saknas när alla tävlar samtidigt. */
+    round?: number
+    rounds?: number
+    /** Förberedelse och nedräkning: materiallistan för dem som tävlar nu (två skålar per person). */
+    materials?: { bowls: number }
+    /** Bara TV:n före start: startordningen som platsnummer. Den som tävlar nu står först. */
+    order?: number[]
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
-    me?: { stopped: boolean, ms?: number, missed?: true }
+    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
     stage: 'countdown' | 'photos' | 'showing' | 'done'
     phrase: string
+    clip?: string
     /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
     remaining?: number
     /** Bara för deltagare. */
@@ -153,16 +188,30 @@ export interface GameView {
   }
   /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
   bet?: {
-    stage: 'ready' | 'running' | 'result' | 'done'
+    /** `betting`: satsningen på Ja eller Nej är öppen (#535), innan klockan startar. */
+    /** `protest`: de som tittade kan protestera (#536). `vote`: protest pågår. */
+    stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
-    challenge?: { text: string, seconds: number | null, hold: boolean }
-    /** Millisekunder kvar. Saknas för sånger. */
+    challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
+    /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean
     reward?: number
+    /** Under protesten, bara på TV:n: hur många röster som saknas. */
+    votesLeft?: number
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
+    /** Under satsningen: platserna som har satsat eller avstått. Inte vad de valde. */
+    acted?: number[]
+    /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */
+    wagers?: { seat: number, pick: 'yes' | 'no', amount: number, won: boolean }[]
+    /** Bara för deltagaren själv: saldo, den egna satsningen och om den vanns. */
+    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean, protest?: true, vote?: true }
+    /** Från sju spelare (#537): vilket lag som gör utmaningen på TV:n, och vilket lag man själv är med i. Platser räknas från 1. */
+    team?: number
+    /** Från sju spelare (#537), bara på TV:n: lagen med sina platser. */
+    teams?: number[][]
   }
   /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
   letters?: {
@@ -171,9 +220,16 @@ export interface GameView {
     finished: boolean
     /** Efter slutet i placeringsordning, med plats och tomtepengar. */
     scores: { seat: number, solved: number, place?: number, amount?: number }[]
-    /** Bara för deltagaren själv: det aktuella ordets blandade bokstäver och de egna lösta orden. */
-    me?: { tiles: string[], solved: string[] }
+    /** Bara för deltagaren själv: det aktuella ordets (eller meningens) blandade bokstäver, antal bokstäver i varje ord,
+     * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
+    me?: {
+      tiles: string[], groups: number[], placed: (number | null)[], solved: string[]
+      /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
+      hint?: number
+    }
   }
+  /** Misstänkt (#324), bara i spelarens egen vy under de tre minuterna. `target`: platsen man redan har pekat ut här. */
+  accuse?: { price: number, coins: number, open: boolean, target?: number, gone?: number[] }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
   /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
@@ -187,6 +243,21 @@ export interface GameView {
     solved: number
     /** Senaste rätta svaret, som TV:n visar kort. */
     answer?: string
+    /** Ritaren är frånkopplad och klockan står still (#733). */
+    away?: boolean
+    /** Ljudklippet för ordet (#509). Finns bara hos ritaren, medan turen pågår. */
+    clip?: string
+    /** Protesten efter en tur i lagspelet (#508). Aldrig vem som protesterade. */
+    protest?: {
+      /** Mottagaren får trycka på Protestera. */
+      can?: boolean
+      /** En protest pågår, och så många röster saknas. */
+      active?: boolean, votesLeft?: number
+      /** Orden att rösta om, bara till den som har sin röst kvar. */
+      words?: string[]
+      /** Uppläsningen av varje ord (#929), i samma ordning som `words`. */
+      clips?: string[]
+    }
     /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
     match?: {
       teams: number[][]
@@ -194,10 +265,12 @@ export interface GameView {
       team: number, drawer: number
       /** Rätta ord per lag. */
       scores: number[]
+      /** Utslag (#511): lagen som är med. */
+      playoff?: number[]
       /** Mottagarens eget lag. */
       mine?: number
       /** Vinnande lag och tomtepengar till var och en i dem. */
-      result?: { winners: number[], share: number }
+      result?: { winners: number[] }
     }
     /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean
@@ -227,6 +300,8 @@ export interface GameView {
   }
   /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
   final?: {
+    /** Efter en final utan rätt svar: vad en ny gissning kostar (#312). */
+    price?: number
     closed: boolean, sealed: number[], waiting: number[]
     /** Efter bedömningen (#126): rätta lösare med lika högsta saldo, som ett utslag måste skilja åt. */
     tiebreak?: number[]
@@ -241,6 +316,8 @@ export interface GameView {
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
   reveal?: { culprit: number, item: string, place: string, motive: string }
   phase: Phase
+  /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
+  extra?: boolean
   paused: boolean
   players: number
   done: number
@@ -269,10 +346,12 @@ export interface ElfProfile {
 }
 
 export interface ServerEvents {
+  /** Bara till TV:n: det pågående strecket i Rita-gissa (#732). */
+  strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
   roster: (profiles: ElfProfile[]) => void
   /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
   near: (ids: [string, string]) => void
-  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face'>[]) => void
+  peers: (profiles: Pick<ElfProfile, 'seat' | 'id' | 'name' | 'face' | 'playerName'>[]) => void
   /** Egna bilder som ändrats sedan sist, per platsnummer. `null` tar bort bilden. */
   photos: (changes: Record<number, string | null>) => void
   lifetime: (remaining: number, room: string) => void
@@ -289,7 +368,8 @@ export interface ServerEvents {
 
 export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
-  award: (phase: Phase, winner: number) => void
+  /** Gissarens tryck på ett bildkort i julcharader (#906). */
+  charadeguess: (phase: Phase, card: string) => void
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
@@ -300,6 +380,10 @@ export interface ClientEvents {
   bid: (kind: Advantage['kind'], amount: number) => void
   /** Auktionen (#491): avstå från att bjuda. */
   pass: () => void
+  /** Platsen för den som Peka ut gäller (#493). */
+  point: (seat: number) => void
+  /** Ny summa i den öppna budgivningen, på den sak man bjöd dolt på (#492). */
+  raise: (amount: number) => void
   portrait: (value: 'smile' | 'standard') => void
   /** Spelarens egen bild som nedskalad jpeg (data-adress). Sparas bara i serverns minne. */
   photo: (value: string | null) => void
@@ -315,7 +399,10 @@ export interface ClientEvents {
   join: (id: string) => void
   joinCode: (code: string) => void
   ring: () => void
-  start: (tone?: Tone) => void
+  /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
+  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
+  pick: (minigame: string) => void
   override: (phase: Phase) => void
   ready: (phase: Phase) => void
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
@@ -323,13 +410,19 @@ export interface ClientEvents {
   wyrnext: () => void
   drawready: () => void
   stroke: (stroke: { points: [number, number][], color: string, width: number }) => void
+  /** Det pågående strecket (#732). */
+  strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
-  lettersMove: (from: number, to: number, seen: string) => void
+  lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
+  drawundo: (nr: number) => void
+  drawclear: (nr: number) => void
+  drawprotest: () => void
+  drawvote: (words: number[]) => void
   /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
   call: (villager: string) => void
   hangup: () => void
@@ -343,8 +436,15 @@ export interface ClientEvents {
   begin: () => void
   /** Säker på det?: Jag missade, när man gör något hela tiden. */
   missed: () => void
+  /** Gissa tiden (#633): de delade ettorna trycker Redo när mellansteget är slut, och omspelet startar när alla har gjort det. */
+  redo: () => void
+  /** Säker på det? (#535): satsa på Ja eller Nej med 5, 10 eller 20 tomtepengar, eller avstå (`abstain`). */
+  wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
+  buyMission: () => void
+  /** Misstänkt (#324): peka ut en annan spelare, angiven med platsnummer. */
+  accuse: (target: number) => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */
   /** `target` är platsen för den valda spelaren, när fördelen kräver det. */
   use: (advantage: string, target?: number) => void
@@ -356,10 +456,12 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap', target?: number | HostStep) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'menu', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final') => void
+  /** Bara i utvecklingsläget: minispelen för plats 2–10, till utvecklingsvyns platshållare (#843). */
+  devOrder: (reply: (order: string[]) => void) => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
 }

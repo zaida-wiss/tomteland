@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
+import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { blandaOrdning } from './wyrOrder'
@@ -15,6 +16,16 @@ const SYMBOLS = ['▲', '●', '■', '◆', '★']
 function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: Profile[], view?: 'face' | 'full' | 'stand' }) {
   const profile = profiles.find(p => p.seat === seat)
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
+}
+
+// Frågor med färdiga svarsbilder, `web/public/wyr/<frågans id>-<svarets nummer>.webp`. Alla 40 frågor har bilder (#939).
+const MED_BILD = new Set(['1A', '1B', '1C', '1D', '1E', '2A', '2B', '2C', '2D', '2E', '3A', '3B', '3C', '3D', '3E', '4A', '4B', '4C', '4D', '4E', '5A', '5B', '5C', '5D', '5E', '6A', '6B', '6C', '6D', '6E', '7A', '7B', '7C', '7D', '7E', '8A', '8B', '8C', '8D', '8E'])
+
+// Bilden är dekoration bredvid svarstexten. Går den inte att hämta tas den bort och rutan ser ut som utan bild.
+function WyrBild({ question, option }: { question?: string, option: number }) {
+  const [missing, setMissing] = useState(false)
+  if (!question || !MED_BILD.has(question) || missing) return null
+  return <img className="wyr-bild" src={`/wyr/${question}-${option}.webp`} alt="" draggable={false} onError={() => setMissing(true)} />
 }
 
 const outcomes = [
@@ -46,6 +57,7 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
       <div className="wyr-options">
         {wyr.options.map((text, option) => (
           <div key={option} className="wyr-option" data-testid={`wyr-option-${option}`}>
+            <WyrBild key={wyr.questionId} question={wyr.questionId} option={option} />
             <span className="wyr-symbol" aria-hidden="true">{SYMBOLS[option]}</span>
             <span className="wyr-text">{text}</span>
             {reveal && (
@@ -153,15 +165,15 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
       <h2 className="wyr-question" data-reading={reading === 'fråga' || undefined}>{wyr.text}</h2>
       {reveal ? (
         <>
-          <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
           {wyr.me.answered
-            ? <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-            : <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>}
+            ? <Vantevy skickat="Du är klar för nästa fråga" />
+            : <>
+              <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
+              <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>
+            </>}
         </>
       ) : wyr.me.answered ? (
-        <>
-          <p role="status" className="wyr-waiting"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-          </>
+        <Vantevy />
       ) : (
         <>
           {wyr.questionId && <WyrReadAloud questionId={wyr.questionId} order={order} onReading={setReading} />}
@@ -170,6 +182,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
               {order.map(option => (
                 <button key={option} data-option={option} data-reading={reading === option || undefined} aria-pressed={(active === 'mine' ? pick : guess) === option}
                   onClick={() => place(active, option)}>
+                  <WyrBild question={wyr.questionId} option={option} />
                   <span className="wyr-answer">
                     <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>
                     <span>{wyr.options[option]}</span>

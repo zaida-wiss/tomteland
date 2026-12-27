@@ -10,6 +10,9 @@ function preparing(ready: string[]) {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, context)!
   // Förbi Would you rather och de tre minuterna före minispelet.
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of ready) game = play(game, { type: 'ready', phase: game.phase, player }, context)!

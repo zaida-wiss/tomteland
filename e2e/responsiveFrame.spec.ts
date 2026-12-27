@@ -7,7 +7,7 @@ import { expectPlayers } from './helpers.js'
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Starta spel', exact: true }).click()
-  const start = page.getByRole('button', { name: 'Starta spelet' })
+  const start = page.getByRole('button', { name: 'Hela spelet' })
   const number = page.getByTestId('number')
   await expect(number).toBeVisible()
   const url = await page.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -42,7 +42,7 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     }), [width, height])).toBe(true)
     expect(await number.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(Math.min(height, width * 9 / 16) / 40)
     expect(await start.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(13, 32, 62, 0.46)')
-    if (await start.isEnabled()) expect(await start.evaluate(el => getComputedStyle(el).borderTopColor)).toBe('rgb(255, 59, 59)')
+    if (await start.isEnabled()) expect(await start.evaluate(el => getComputedStyle(el).borderTopColor)).toBe('rgb(62, 207, 110)')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }
   for (const phone of phones) await phone.close()

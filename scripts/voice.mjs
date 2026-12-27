@@ -8,19 +8,24 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { betManuscript } from '../server/dist/betChallenges.js'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { lettersManuscript } from '../server/dist/letters.js'
 import { narrationManuscript } from '../server/dist/narration.js'
+import { reactionManuscript } from '../server/dist/reactionPhrases.js'
+import { timingManuscript } from '../server/dist/timing.js'
 import { tipManuscript } from '../server/dist/tips.js'
 import { wyrManuscript } from '../server/dist/wyrQuestions.js'
 import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
-import { behoverSkapas } from './voice-klipp.mjs'
+import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 
+// Reglerna i informationsrutan (#445), samma texter som webben visar.
+const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
-const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript() }
+const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
-const manuscript = { ...nisse, ...wyrManuscript(), ...rita, ...narrator }
+const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-knapp': 'Tryck på den gröna knappen Redo när du är redo.', ...info, ...narrator }
 if (process.argv.includes('--lista')) {
   for (const [id, text] of Object.entries(manuscript)) console.log(`${id}\t${text}`)
   process.exit(0)
@@ -49,15 +54,18 @@ if (missing.length && (!narratorModel || !existsSync(narratorModel))) {
 }
 mkdirSync(outDir, { recursive: true })
 const work = mkdtempSync(join(tmpdir(), 'tomteland-voice-'))
-// Vilken text varje charadklipp lästes in från. Klippen heter efter plats i listan, så ett klipp
-// skapas om när texten har ändrats (#706).
-const recordedFile = join(outDir, 'charad-klipp.json')
-const recorded = existsSync(recordedFile) ? JSON.parse(readFileSync(recordedFile, 'utf8')) : {}
+// Vilken text varje nisseklipp lästes in från. Klippen heter efter plats i listan, så ett klipp
+// skapas om när texten har ändrats (#706). Charaderna har en egen lista (#888).
+const lists = Object.fromEntries(['charad-klipp.json', 'nisse-klipp.json', 'berattare-klipp.json'].map(name => {
+  const file = join(outDir, name)
+  return [name, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}]
+}))
 let made = 0
 try {
   for (const [id, text] of Object.entries(manuscript)) {
     const target = join(outDir, `${id}.mp3`)
-    if (id in nisse ? !behoverSkapas(existsSync(target), recorded[id], text) : existsSync(target)) continue
+    const tracked = id in nisse || id.startsWith('berattare-larm-')
+    if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
     const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
     const speak = spawnSync(piper, [...voice, '-f', wav], { input: text, encoding: 'utf8' })
@@ -68,12 +76,12 @@ try {
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)
-    if (id in nisse) recorded[id] = text
+    if (tracked) lists[klippfil(id)][id] = text
     made++
     console.log(`Skapade ${target}`)
   }
 } finally {
-  writeFileSync(recordedFile, `${JSON.stringify(recorded, null, 2)}\n`)
+  for (const [name, list] of Object.entries(lists)) writeFileSync(join(outDir, name), `${JSON.stringify(list, null, 2)}\n`)
   rmSync(work, { recursive: true, force: true })
 }
 console.log(`${made} nya klipp, ${Object.keys(manuscript).length - made} fanns redan.`)

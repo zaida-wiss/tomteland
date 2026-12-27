@@ -26,7 +26,7 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   await expect(tv.getByText(/ritar för ▲ Lag 1/)).toBeVisible()
   for (const phone of phones) await expect(phone.getByText(/Du är med i [▲●] Lag [12]/)).toBeVisible()
   const drawing = async () => {
-    for (const phone of phones) if (await phone.getByRole('button', { name: 'Jag är redo', exact: true }).isVisible()) return phone
+    for (const phone of phones) if (await phone.getByRole('button', { name: 'Redo', exact: true }).isVisible()) return phone
     throw new Error('ingen ritare')
   }
   const drawer = await drawing()
@@ -39,10 +39,32 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   await expect.poll(() => tv.locator('.drawing-teams').evaluate(el => Math.ceil(el.getBoundingClientRect().bottom) - innerHeight)).toBeLessThanOrEqual(0)
 
   // Turen går ut av sig själv när ritaren lämnar, och efter en stund står lag 2 på tur.
-  await drawer.getByRole('button', { name: 'Jag är redo', exact: true }).click()
+  await drawer.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(drawer.getByTestId('drawing-word')).toBeVisible()
+  // #508: ett rätt ord, sedan går turen ut, och det andra laget protesterar mot det.
+  const right = drawer.getByRole('button', { name: 'Rätt', exact: true })
+  await right.click({ timeout: 20000 })
+  await expect(tv.getByText('Laget har klarat 1 ord')).toBeVisible()
   drawer.once('dialog', dialog => void dialog.accept())
   await drawer.getByRole('button', { name: 'Lämna spelet' }).click()
+  const others: Page[] = []
+  for (const phone of phones) if (await phone.getByText(/Du är med i ● Lag 2/).isVisible()) others.push(phone)
+  expect(others).toHaveLength(2)
+  const protest = others[0]!.getByRole('button', { name: 'Protestera', exact: true })
+  await expect(protest).toBeVisible()
+  await expectNothingCut(others[0]!, 'mobil protestera')
+  await protest.click()
+  await expect(tv.getByText('Protest pågår. 2 röster saknas.')).toBeVisible()
+  for (const phone of others) {
+    await expect(phone.getByRole('checkbox')).toHaveCount(1)
+    expect(await violations(phone)).toEqual([])
+    await expectNothingCut(phone, 'mobil rösta')
+    await expectMobileFit(phone)
+    await phone.getByRole('checkbox').check()
+    await phone.getByRole('button', { name: 'Skicka', exact: true }).click()
+  }
+  expect(await violations(tv)).toEqual([])
+  await expect(tv.getByText('Laget har klarat 0 ord')).toBeVisible()
   await expect(tv.getByText(/ritar för ● Lag 2/)).toBeVisible({ timeout: 25000 })
   for (const phone of phones) await phone.close()
 })

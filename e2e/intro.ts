@@ -11,7 +11,19 @@ export async function finishNameStep(phone: Page, name = 'Kim', level: 'Vuxen' |
   await step.getByRole('textbox', { name: 'Ditt namn' }).fill(name)
   await step.getByRole('button', { name: level }).click()
   await step.getByRole('button', { name: 'Klar' }).click()
-  await step.waitFor({ state: 'detached' })
+  await finishNisseSteps(phone)
+}
+
+// Sedan väljer man sin nisse, får se nissenamnet och går in i lobbyn (#899).
+export async function finishNisseSteps(phone: Page) {
+  await phone.getByRole('dialog', { name: 'Välj din nisse' }).getByRole('button', { name: 'Välj', exact: true }).click()
+  const arrive = phone.getByRole('dialog', { name: 'Ditt nissenamn' })
+  // Tog man ett foto i första steget placeras ansiktet i den valda nissen.
+  const face = phone.getByRole('dialog', { name: 'Egen bild' })
+  await arrive.or(face).waitFor()
+  if (await face.isVisible()) await face.getByRole('button', { name: /Använd/ }).click()
+  await arrive.getByRole('button', { name: 'Gå in' }).click()
+  await arrive.waitFor({ state: 'detached' })
 }
 
 /** Öppnar länken från QR-koden och går igenom stegen till lobbyn. */
@@ -29,7 +41,7 @@ async function answerCalls(phone: Page) {
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
     await call.getByRole('button', { name: 'Svara' }).click()
-    await call.getByRole('button', { name: 'Jag är redo' }).click()
+    await call.getByRole('button', { name: 'Redo', exact: true }).click()
     await call.getByRole('button', { name: 'Lägg på' }).click()
   })
 }

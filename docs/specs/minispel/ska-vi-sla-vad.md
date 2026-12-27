@@ -24,5 +24,10 @@ Inga.
 
 - Klockan startar när alla anslutna har satsat eller avstått, eller efter 20 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #535.
 
+- Protest (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #536): protesttid ges bara när utmaningen skulle bli klarad och någon tittar. Protesten räknas som en röst för ”inte klarad”. Omröstningen har ingen tidsgräns, och frånkopplade räknas inte.
+
 ## Grillhistorik
 Inga.
+
+## Uppläsning (ägaren 2026-12-27, #929)
+Utmaningen har en ljudknapp på TV:n och på mobilen, utom medan klockan går. Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.

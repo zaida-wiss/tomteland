@@ -64,3 +64,39 @@ it('en telefon kan inte starta en tur själv', async () => {
   tv.emit('host', 'pause')
   expect((await paused).drawing).toBeUndefined()
 })
+
+// #732: det pågående strecket går direkt till TV:n, utan att sparas, med samma gränser som ett färdigt streck.
+it('TV:n får det pågående strecket innan fingret lyfts, men inget från andra eller över gränsen', async () => {
+  const { tv, phone } = await room('drawing')
+  const live: { points: unknown[] }[] = []
+  ;(tv as Socket).on('strokeLive', stroke => live.push(stroke))
+  const line = { points: [[0.1, 0.1], [0.2, 0.2]], color: 'svart', width: 7 }
+  const reading = seen(phone, game => game.drawing?.stage === 'reading')
+  const drawing = seen(phone, game => game.drawing?.stage === 'drawing')
+  // För tidigt: ingen klocka går än.
+  phone.emit('strokeLive', line)
+  phone.emit('drawready')
+  await reading
+  await drawing
+  ;(clients[2] as Socket).emit('strokeLive', line)
+  phone.emit('strokeLive', { ...line, points: Array.from({ length: 501 }, () => [0.5, 0.5]) })
+  const arrived = once(tv, 'strokeLive')
+  phone.emit('strokeLive', line)
+  await arrived
+  expect(live).toEqual([line])
+  // Inget sparades: teckningen är tom tills strecket är klart.
+  const done = seen(tv, game => !!game.drawing?.strokes.length)
+  phone.emit('stroke', line)
+  expect((await done).drawing!.strokes).toEqual([line])
+}, 20000)
+
+// #733: servern märker själv att ritaren tappar anslutningen.
+it('TV:n får veta att spelet väntar på ritaren', async () => {
+  const { tv, phone } = await room('drawing')
+  const reading = seen(phone, game => game.drawing?.stage === 'reading')
+  phone.emit('drawready')
+  await reading
+  const away = seen(tv, game => !!game.drawing?.away)
+  phone.close()
+  expect((await away).drawing!.stage).toBe('reading')
+})

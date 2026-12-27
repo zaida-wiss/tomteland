@@ -1,0 +1,20 @@
+{
+  "lobby": "Vänta tills alla har gått med. Spelet startas på TV:n.",
+  "intro": "Titta på TV:n och lyssna. Alven berättar vem som är vem.",
+  "wyr": "Ställ din nisse vid det svar du själv väljer. Ställ sedan din nissekompis där du tror att hen hamnar.",
+  "snart": "Snart börjar ett minispel. Tryck på den gröna knappen Redo när du är redo.",
+  "julcharader": "En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.",
+  "gissa-tiden": "Stoppa din tid på mobilen när du tror att två minuter har gått.",
+  "sorteringskampen": "Sortera era egna bollar. Stoppa din tid på mobilen när du är klar.",
+  "ballongtavling": "Flytta muggarna med en ballong. Stoppa din tid på mobilen när du är klar.",
+  "reaktionsfoto": "Ni får en mening. Ta en bild av er reaktion med mobilen.",
+  "saker-pa-det-muntligt": "Säker på det? En i taget får en muntlig utmaning på tid.",
+  "bokstavsgroten": "Flytta bokstäverna på mobilen tills det blir ett julord.",
+  "rita-gissa": "En i laget ritar på mobilen och laget gissar högt.",
+  "auktion": "Nu är det auktion. Bjud på en sak, eller avstå. Den som bjuder mest får saken.",
+  "vantan": "Nu är det paus runt minispelet. Du kan titta i spelboken, eller köpa ett samtal om knappen visas.",
+  "klar": "Tryck på Klar när du är färdig. När alla är klara trycker någon på Nästa.",
+  "final": "Prata ihop er. Gissa sedan hemligt vem, vad, var och varför.",
+  "slut": "Spelet är slut. Tack för att ni spelade.",
+  "pausat": "Spelet är pausat. Tryck på Starta när du vill fortsätta."
+}

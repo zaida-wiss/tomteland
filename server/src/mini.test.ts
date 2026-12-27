@@ -1,0 +1,157 @@
+import { describe, expect, it } from 'vitest'
+import { AUCTION_ITEMS } from './auction.js'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+import { MENU, type MiniId } from './mini.js'
+import { narration } from './narration.js'
+
+// #816: läge B, bara minispel. Meny, förberedelse, spel, utfall, resultatlista och meny igen.
+// Testgräns: spelmotorns play() och view() med styrd klocka.
+const players = ['a', 'b', 'c', 'd']
+const context = (online = players) => ({ now: 1000, online, auction: AUCTION_ITEMS })
+const run = (game: Game, command: Command, online?: string[]) => {
+  const next = play(game, command, context(online))
+  if (!next) throw new Error('nekat: ' + JSON.stringify(command))
+  return next
+}
+const host = (game: Game, action: 'skip' | 'menu' | 'restart') => run(game, { type: 'host', action })
+const start = (who = players) => run(newGame(), { type: 'start', players: who, mode: 'mini' }, who)
+const pick = (game: Game, minigame: MiniId) => run(game, { type: 'host', action: 'pick', minigame })
+const ready = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'ready', phase: g.phase, player }, who), game)
+const klar = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'done', player }, who), game)
+
+// Vad TV:n visar av det valda spelet när det pågår.
+const RUNNING: Record<Exclude<MiniId, 'would-you-rather'>, 'minigame' | 'timing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'drawing'> = {
+  julcharader: 'minigame', 'gissa-tiden': 'timing', sorteringskampen: 'sorting', ballongtavling: 'sorting',
+  reaktionsfoto: 'reaction', 'saker-pa-det-muntligt': 'bet', bokstavsgroten: 'letters', 'rita-gissa': 'drawing'
+}
+
+it('bara minispel startar i menyn, utan mysterium', () => {
+  const game = start()
+  expect(game.mystery).toBeUndefined()
+  for (const player of [undefined, 'a']) {
+    const seen = view(game, player, 1000, undefined, players)
+    expect(seen.mode).toBe('mini')
+    expect(seen.menu?.map(item => item.id)).toEqual(MENU.map(item => item.id))
+    expect(seen.menu?.every(item => item.open)).toBe(true)
+    expect(seen.story).toBeUndefined()
+    expect(seen.cast).toBeUndefined()
+    expect(seen.wait).toBeUndefined()
+    expect(seen.auction).toBeUndefined()
+    expect(seen.framkommet).toBeUndefined()
+    expect(seen.choices).toBeUndefined()
+    expect(seen.guessOpen).toBe(false)
+    expect(seen.call).toBeUndefined()
+    expect(seen.accuse).toBeUndefined()
+    expect(seen.narration).toBeUndefined()
+  }
+})
+
+it('menyn har alla byggda minispel, och Rita-gissa öppnas först vid fyra spelare', () => {
+  expect(MENU.map(item => item.id)).toEqual(['would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen',
+    'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa'])
+  const two = start(['a', 'b'])
+  expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([{ id: 'rita-gissa', players: 4, open: false }])
+  expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeUndefined()
+})
+
+it('det går inte att gå vidare i mysteriet från menyn', () => {
+  const game = klar(start())
+  for (const command of [
+    { type: 'next', player: 'a' }, { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'y', motive: 'z' }
+  ] as Command[]) expect(play(game, command, context())).toBeUndefined()
+  expect(game.menu).toBe(true)
+})
+
+describe.each(Object.keys(RUNNING) as (keyof typeof RUNNING)[])('%s', id => {
+  const picked = () => pick(start(), id)
+  const running = () => ready(picked())
+
+  it('väljs från menyn, förbereds, spelas och slutar med resultatlistan och menyn', () => {
+    const preparing = view(picked(), undefined, 1000, undefined, players)
+    expect(preparing.menu).toBeUndefined()
+    expect(preparing.preparation?.about).toBeTruthy()
+
+    let game = running()
+    expect(view(game, undefined, 1000, undefined, players)[RUNNING[id]]).toBeDefined()
+
+    game = host(game, 'skip')
+    expect(view(game).summary).toBe('outcome')
+    expect(view(game).wait).toBeUndefined()
+
+    game = klar(game)
+    const list = view(game, undefined, 1000)
+    expect(list.summary).toBe('scores')
+    expect(list.result?.rows).toHaveLength(4)
+    expect(list.result).toEqual({ rows: list.result!.rows })
+
+    game = klar(game)
+    expect(game.wait).toBeUndefined()
+    expect(game.auction).toBeUndefined()
+    expect(game.tips).toBeUndefined()
+    for (const player of [undefined, 'a']) {
+      const seen = view(game, player, 1000, undefined, players)
+      expect(seen.menu).toBeDefined()
+      expect(seen[RUNNING[id]]).toBeUndefined()
+      expect(seen.result).toBeUndefined()
+      expect(seen.summary).toBeUndefined()
+      expect(seen.auction).toBeUndefined()
+    }
+  })
+})
+
+it('poängen börjar om i varje minispel', () => {
+  let game = pick(start(), 'bokstavsgroten')
+  game = { ...game, coins: { a: 90 }, earned: { a: 90 } }
+  expect(pick(host(game, 'menu'), 'gissa-tiden').coins).toEqual({})
+  expect(pick(host(game, 'menu'), 'gissa-tiden').earned).toBeUndefined()
+})
+
+it('Would you rather väljs från menyn och slutar med resultatlistan och menyn', () => {
+  let game = pick(start(), 'would-you-rather')
+  expect(view(game).wyr).toBeDefined()
+  expect(view(game).preparation).toBeUndefined()
+  game = host(game, 'skip')
+  expect(view(game).wyr).toBeUndefined()
+  expect(view(game).summary).toBe('scores')
+  expect(view(game).result?.rows).toHaveLength(4)
+  game = klar(game)
+  expect(view(game).menu).toBeDefined()
+  expect(view(game).news).toBeUndefined()
+  expect(view(game).auction).toBeUndefined()
+})
+
+it('TV:n kan gå tillbaka till menyn från förberedelsen', () => {
+  const game = host(pick(start(), 'gissa-tiden'), 'menu')
+  expect(view(game).menu).toBeDefined()
+  expect(view(game).preparation).toBeUndefined()
+  expect(play(game, { type: 'host', action: 'menu' }, context())).toBeUndefined()
+})
+
+it('slutar TV:n vänta på Redo när färre än två är redo, kommer menyn tillbaka', () => {
+  const game = run(pick(start(), 'gissa-tiden'), { type: 'host', action: 'skip', step: 'preparation' })
+  expect(view(game).menu).toBeDefined()
+})
+
+it('ett spel väljs bara från menyn, och inte under paus', () => {
+  expect(play(pick(start(), 'gissa-tiden'), { type: 'host', action: 'pick', minigame: 'bokstavsgroten' }, context())).toBeUndefined()
+  const paused = run(start(), { type: 'host', action: 'pause' })
+  expect(play(paused, { type: 'host', action: 'pick', minigame: 'bokstavsgroten' }, context())).toBeUndefined()
+  const full = run(newGame(), { type: 'start', players })
+  expect(play(full, { type: 'host', action: 'pick', minigame: 'bokstavsgroten' }, context())).toBeUndefined()
+})
+
+it('valet är låst för kvällen, även om spelet börjar om', () => {
+  for (const mode of ['mini', undefined] as const) {
+    const again = host(run(newGame(), { type: 'start', players, mode }), 'restart')
+    expect(view(again).phase).toBe('lobby')
+    expect(view(again).mode).toBe(mode ?? 'full')
+    const other = mode ? undefined : 'mini'
+    expect(play(again, { type: 'start', players, mode: other }, context())).toBeUndefined()
+    expect(play(again, { type: 'start', players, mode }, context())).toBeDefined()
+  }
+})
+
+it('berättaren förklarar bara julcharader i förberedelsen', () => {
+  expect(narration(pick(start(), 'julcharader'))).toBe('berattare-minispel')
+  expect(narration(pick(start(), 'bokstavsgroten'))).toBeUndefined()
+})

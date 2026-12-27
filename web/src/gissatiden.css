@@ -31,3 +31,18 @@ main:not(.tv):has(.gissatiden) {
 /* Sorteringskampen (#518): listan står i platsordning, inte efter tid, så den numreras inte. Stoppsymbolen är reserven för en död mobil. */
 .sorteringskampen .gissatiden-ordning li::before { content: none }
 .sorteringskampen .symbol-button { margin-left: .6rem; vertical-align: middle }
+/* Sorteringskampen (#521): startordningen före start ryms under instruktionerna, även på TV:n. */
+.sorteringskampen-startordning { gap: .2rem .5rem }
+.sorteringskampen-startordning { display: flex; flex-direction: column; align-items: stretch; gap: .1rem }
+.sorteringskampen-startordning li { display: flex; align-items: center; gap: .3rem; padding: 0 .3rem; font-size: 1.1rem }
+.sorteringskampen-startordning .symbol-button { width: 2rem; height: 2rem; padding: 0; min-width: 0 }
+.sorteringskampen-startordning li::before { content: none }
+.sorteringskampen-forberedelse { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: start }
+.tv .sorteringskampen-liten { font-size: 1.3rem }
+/* Vinnaren stort (#812): storleken bär fokus, guldet är inte ensam signal. Namn och avstånd på samma rad,
+   och ”Klart!” viker undan, så att listan med 30 spelare fortfarande ryms. */
+.gissatiden:has(.gissatiden-storvinnare) > .gissatiden-klart { display: none }
+.gissatiden-storvinnare { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2.5rem; text-align: center }
+.gissatiden-storvinnare p { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .75rem }
+.gissatiden-storvinnare strong { font-size: clamp(2rem, 5vh, 3.5rem); line-height: 1; color: #ffd36b }
+.gissatiden-storvinnare span { font-size: 1.4rem; font-variant-numeric: tabular-nums }

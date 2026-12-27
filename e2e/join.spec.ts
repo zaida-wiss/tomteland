@@ -26,6 +26,20 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   await step.getByRole('button', { name: 'Vuxen' }).click()
   await step.getByRole('button', { name: 'Klar' }).click()
 
+  // #899: först nisse, sedan nissenamnet. Spelaren räknas och syns i portalen först i lobbyn.
+  const pick = phone.getByRole('dialog', { name: 'Välj din nisse' })
+  await expect(pick).toBeVisible()
+  await expectPlayers(tv, 0)
+  await expect(tv.locator('.portal-nisse')).toHaveCount(0)
+  await pick.getByRole('button', { name: 'Nästa nissefigur' }).click()
+  await pick.getByRole('button', { name: 'Välj', exact: true }).click()
+  const arrive = phone.getByRole('dialog', { name: 'Ditt nissenamn' })
+  await expect(arrive.locator('.nisse-name')).toHaveText(/nisse$/i)
+  await expectPlayers(tv, 0)
+  await arrive.getByRole('button', { name: 'Gå in' }).click()
+  await expectPlayers(tv, 1)
+  await expect(tv.locator('.portal-nisse')).toHaveCount(1)
+
   const mine = phone.getByRole('region', { name: 'Din nisse' })
   await expect(phone.getByRole('dialog')).toHaveCount(0)
   await expect(mine.getByRole('textbox')).toHaveCount(0)
@@ -66,27 +80,27 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     const choice = step.getByRole('group', { name: 'Vuxen eller barn' })
     const [adult, child] = [choice.getByRole('button', { name: 'Vuxen' }), choice.getByRole('button', { name: 'Barn' })]
     const next = step.getByRole('button', { name: 'Klar' })
-    const red = 'rgb(255, 59, 59)'
-    // Från start är inget valt och inget är rött. Steget går inte att hoppa över.
+    const green = 'rgb(62, 207, 110)'
+    // Från start är inget valt och inget har fokuskant. Steget går inte att hoppa över.
     for (const button of [adult, child]) await expect(button).toHaveAttribute('aria-pressed', 'false')
-    await expect(choice).not.toHaveCSS('border-top-color', red)
-    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(choice).not.toHaveCSS('border-top-color', green)
+    await expect(field).not.toHaveCSS('border-top-color', green)
     await expect(step.getByRole('button', { name: 'Hoppa över' })).toHaveCount(0)
     await expectNothingCut(phone, 'namnsteget')
 
     // Klar är grå tills allt är ifyllt. Den går ändå att trycka på, och då visas vad som saknas.
     await expect(next).toHaveAttribute('aria-disabled', 'true')
-    await expect(next).not.toHaveCSS('border-top-color', red)
+    await expect(next).not.toHaveCSS('border-top-color', green)
     await next.click({ force: true })
     await expect(step.getByRole('alert')).toContainText('Skriv ditt namn')
     await expect(step.getByRole('alert')).toContainText('Välj Vuxen eller Barn')
-    await expect(choice).toHaveCSS('border-top-color', red)
-    await expect(field).toHaveCSS('border-top-color', red)
+    await expect(choice).toHaveCSS('border-top-color', green)
+    await expect(field).toHaveCSS('border-top-color', green)
     await expectNothingCut(phone, 'namnsteget med det som saknas')
     expect(await violations(phone)).toEqual([])
 
     await field.fill('Kim')
-    await expect(field).not.toHaveCSS('border-top-color', red)
+    await expect(field).not.toHaveCSS('border-top-color', green)
     await expect(next).toHaveAttribute('aria-disabled', 'true')
     await next.click({ force: true })
     await expect(step).toBeVisible()
@@ -95,11 +109,29 @@ for (const [width, height] of [[320, 568], [360, 800]] as const) {
     await child.click()
     await expect(child).toHaveAttribute('aria-pressed', 'true')
     await expect(child).toContainText('✓')
-    await expect(choice).not.toHaveCSS('border-top-color', red)
+    await expect(choice).not.toHaveCSS('border-top-color', green)
     await expect(next).toHaveAttribute('aria-disabled', 'false')
-    await expect(next).toHaveCSS('border-top-color', red)
+    await expect(next).toHaveCSS('border-top-color', green)
     await next.click()
     await expect(step).toHaveCount(0)
+    const pick = phone.getByRole('dialog', { name: 'Välj din nisse' })
+    await expect(pick).toBeVisible()
+    await expectPlayers(tv, 0)
+    await expectNothingCut(phone, 'nissevalet')
+    expect(await violations(phone)).toEqual([])
+    await expect(pick.getByRole('button', { name: 'Välj', exact: true })).toBeInViewport({ ratio: 1 })
+    // Omladdning mitt i flödet behåller det som redan är gjort (#899).
+    await phone.reload()
+    await expect(pick).toBeVisible()
+    await expect(step).toHaveCount(0)
+    await pick.getByRole('button', { name: 'Välj', exact: true }).click()
+    const arrive = phone.getByRole('dialog', { name: 'Ditt nissenamn' })
+    await expect(arrive.getByRole('button', { name: 'Gå in' })).toBeInViewport({ ratio: 1 })
+    await expectNothingCut(phone, 'nissenamnet')
+    expect(await violations(phone)).toEqual([])
+    await phone.reload()
+    await expect(pick).toHaveCount(0)
+    await arrive.getByRole('button', { name: 'Gå in' }).click()
     await expectPlayers(tv, 1)
 
     // I lobbyn syns valet och går att ändra. Det finns kvar efter omladdning, utan att stegen kommer tillbaka.

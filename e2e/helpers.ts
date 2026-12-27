@@ -10,9 +10,37 @@ export async function expectPlayers(tv: Page, count: number) {
 export async function skipIntro(tv: Page) {
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipWyr(tv)
+  await skipWait(tv)
+}
+
+// Efter Would you rather öppnar Nisseauktionen i utvecklingsläget (#897). Den driftsatta servern säljer inget.
+export async function skipWyr(tv: Page) {
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
-  await skipWait(tv)
+  // Resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()
+  await goOn(tv)
+  await expect(tv.locator('.story')).toContainText('slår larm')
+  await goOn(tv)
+  const auction = tv.getByRole('button', { name: 'Hoppa över auktionen' })
+  await auction.or(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).waitFor()
+  if (await auction.isVisible()) await skipAuction(tv)
+}
+
+// Går vidare från en skärm där alla annars trycker Klar.
+export async function goOn(tv: Page) {
+  const button = tv.getByRole('button', { name: 'Hoppa vidare' })
+  await button.waitFor()
+  tv.once('dialog', dialog => void dialog.accept())
+  await button.click()
+}
+
+// Efter ett minispel: förbi utfallet och resultatlistan (#760).
+export async function skipSummary(tv: Page) {
+  await goOn(tv)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()
+  await goOn(tv)
 }
 
 // Tre minuter före och efter varje minispel (#322): TV:n hoppar över dem i stället för att vänta.

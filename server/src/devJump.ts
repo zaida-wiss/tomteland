@@ -10,9 +10,13 @@ import { newGame, play, type Command, type Game } from './engine.js'
 export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
+/** Steg inom en plats (#734): väntan efter minispelet, eller detektivläget vid ankomsten, före platsen. */
+export const DEV_STEPS = ['wait', 'detective'] as const
+export type DevStep = typeof DEV_STEPS[number]
 
 // Spelar sig fram med spelets egna kommandon, så att läget alltid är ett som spelet kan hamna i.
-export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = []): Game | undefined {
+export function devJump(current: Game, players: string[], place: DevPlace, now: number, child: string[] = [], step?: DevStep): Game | undefined {
+  if (step && !place.startsWith('round-')) return
   if (place === 'lobby') return newGame()
   const context = { now, online: players, child }
   let game = newGame()
@@ -23,6 +27,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     skip()
     prepare()
     skip()
+    while (game.summary) skip()
     skip()
     // Platsens anonyma tips besvaras, så att de inte ringer på platsen man hoppar till.
     for (const player of players) run({ type: 'tipheard', player, id: game.phase })
@@ -36,7 +41,10 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'intro') return game
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
+  // Förbi Would you rather, resultatlistan och skärmen med vad som har hänt.
+  const onward = () => { while (game.summary || game.news) skip() }
   skip()
+  onward()
   // Fönstret före första minispelet, med pengar nog för ett samtal (#217).
   if (place === 'call') return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
   // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
@@ -44,8 +52,21 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     run({ type: 'drawstart', player: players[0] })
     return game
   }
+  // Runda 2 nås först här. Senare rundor spelas fram en i taget.
+  while (place.startsWith('round-') && game.phase !== place && game.phase !== 'final') {
+    if (game.wait) skip()
+    nextRound()
+  }
+  // Utan steg stannar rundorna 3–10 vid ankomsten och runda 2 efter detektivläget, som förut.
+  if (step === 'detective' || (!step && place.startsWith('round-') && place !== 'round-2')) return game
   // Förbi de tre minuterna före minispelet.
   skip()
+  if (step === 'wait') {
+    prepare()
+    skip()
+    while (game.summary) skip()
+    return game
+  }
   if (place === 'charades-start' || place === 'round-2') return game
   if (place === 'timing') return startTiming(game, context)
   if (place === 'sorting') return startSorting(game, context)
@@ -61,6 +82,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'auction') {
     prepare()
     skip()
+    while (game.summary) skip()
     // Nisseauktionen öppnar när de tre minuterna efter minispelet tar slut (#491).
     game = play(game, { type: 'host', action: 'skip' }, { ...context, auction: AUCTION_ITEMS }) ?? game
     // Hoppet går förbi det som ger pengar, så att alla får något att bjuda med.
@@ -71,9 +93,10 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     skip()
     prepare()
     skip()
+    while (game.summary) skip()
     return game
   }
-  // Övriga platser: rundor 3–10 och finalen, en runda i taget.
-  while (game.phase !== place && game.phase !== 'final') nextRound()
+  // Finalen: en runda i taget.
+  while (game.phase !== 'final') nextRound()
   return game
 }

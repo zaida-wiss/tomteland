@@ -17,18 +17,25 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   // Redan i introt, medan berättaren pratar (beslut 2026-12-23, #583).
   await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toBeVisible()
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
-  await phones[0].getByLabel('Mina anteckningar').fill('Bagaren luktade pepparkaka')
+  await phones[0].getByLabel('Mina anteckningar').pressSequentially('Bagaren luktade pepparkaka')
+  await phones[0].keyboard.press('Enter')
+  // #847: anteckningarna är en punktlista. Enter ger en ny punkt, och radering tar bort den tomma.
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka\n• ')
+  await phones[0].keyboard.press('Backspace')
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka')
+  await phones[0].keyboard.press('Enter')
+  await phones[0].keyboard.type('Gröna vantar')
   await phones[0].reload()
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
-  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('Bagaren luktade pepparkaka')
+  await expect(phones[0].getByLabel('Mina anteckningar')).toHaveValue('• Bagaren luktade pepparkaka\n• Gröna vantar')
   // Den andra telefonen ser aldrig anteckningen, och ingen text skickades till servern.
   await phones[1].getByRole('button', { name: /Spelbok/ }).click()
   await expect(phones[1].getByLabel('Mina anteckningar')).toHaveValue('')
@@ -54,7 +61,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   const nissar = new Map(await tv.locator('.roster .elf').evaluateAll(elfs => elfs.map(elf =>
     [elf.querySelector('.nisse-name')!.textContent!, elf.querySelector('[data-nisse]')!.getAttribute('data-nisse')!] as const)))
   expect(nissar.size).toBe(2)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
@@ -126,7 +133,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
@@ -187,7 +194,7 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   // Charaden pågår: då är spelboken stängd tills någon pausar.
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
@@ -233,7 +240,7 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const [phone] = phones
   const oppna = async () => {
     await phone.getByRole('button', { name: /Spelbok/ }).click()

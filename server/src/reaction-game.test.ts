@@ -26,7 +26,7 @@ describe('fraser', () => {
 describe('en fras', () => {
   it('räknar ner, tar emot i 40 sekunder, visar varje foto i 2 sekunder och går sedan till fönstret efter', () => {
     let game = started()
-    expect(view(game, undefined, NOW).reaction).toEqual({ stage: 'countdown', phrase: game.reaction!.phrase, remaining: 10000 })
+    expect(view(game, undefined, NOW).reaction).toEqual({ stage: 'countdown', phrase: game.reaction!.phrase, clip: `reaktion-${PHRASES.indexOf(game.reaction!.phrase) + 1}`, remaining: 10000 })
     expect(run(game, { type: 'timeout' }, NOW + 9999)).toBeUndefined()
 
     game = timeout(game, NOW + 10000)
@@ -41,19 +41,22 @@ describe('en fras', () => {
     expect(run(game, { type: 'timeout' }, NOW + 54999)).toBeUndefined()
 
     game = timeout(game, NOW + 55000)
-    expect(view(game, undefined, NOW + 55000)).toMatchObject({ reaction: { stage: 'done' }, wait: { after: true } })
+    expect(view(game, undefined, NOW + 55000)).toMatchObject({ reaction: { stage: 'done' }, summary: 'outcome' })
+    // Förbi utfallet och resultatlistan (#760).
+    game = run(run(game, { type: 'host', action: 'skip' }, NOW + 55000)!, { type: 'host', action: 'skip' }, NOW + 55000)!
+    expect(view(game, undefined, NOW + 55000)).toMatchObject({ wait: { after: true } })
   })
 
   it('pekar aldrig ut vem som saknar foto', () => {
     const game = submitted(timeout(started(), NOW + 10000), ['a'])
     for (const player of [undefined, 'b']) {
-      expect(Object.keys(view(game, player, NOW + 20000).reaction!).sort()).toEqual(player ? ['me', 'phrase', 'remaining', 'stage'] : ['phrase', 'remaining', 'stage'])
+      expect(Object.keys(view(game, player, NOW + 20000).reaction!).sort()).toEqual(player ? ['clip', 'me', 'phrase', 'remaining', 'stage'] : ['clip', 'phrase', 'remaining', 'stage'])
     }
   })
 
   it('är tyst, går inte att pausa och går inte att gå förbi medan den pågår', () => {
     const game = timeout(started(), NOW + 10000)
-    expect(narration(game, NOW + 11000)).toBeUndefined()
+    expect(narration(game)).toBeUndefined()
     expect(run(game, { type: 'pause', player: 'a' }, NOW + 11000)).toBeUndefined()
     expect(run(game, { type: 'host', action: 'pause' }, NOW + 11000)).toBeUndefined()
     expect(run(game, { type: 'done', player: 'a' }, NOW + 11000)).toBeUndefined()

@@ -54,3 +54,11 @@ export const ORAL_PAIRS: Pair[] = [
   { adult: h('Berätta om din dag på i-språket: byt alla vokaler mot i'), child: c('Säg ”tomten äter gröt” på i-språket: ”timtin itir grit”') },
   { adult: c('Sjung första versen av en julsång på i-språket', null), child: c('Säg namnen på 3 personer i rummet på i-språket') }
 ]
+
+export const betClip = (pair: number, version: 'adult' | 'child') => `saker-${pair + 1}-${version === 'adult' ? 'vuxen' : 'barn'}`
+
+/** Manuset för nissrösten (#929): utmaningarna i båda versionerna och frågan om man vill satsa. */
+export const betManuscript = (): Record<string, string> => ({
+  ...Object.fromEntries(ORAL_PAIRS.flatMap((pair, i) => (['adult', 'child'] as const).map(v => [betClip(i, v), pair[v].text]))),
+  'saker-satsa': 'Klarar hen det? Välj ja eller nej och hur mycket, och tryck på satsa. Eller avstå.'
+})

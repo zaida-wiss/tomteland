@@ -38,7 +38,7 @@ test('bekräftat lämnande rensar enbart den egna telefonen', async ({ page: tv,
   const other = await browser.newPage()
   await joinGame(phone, url)
   await joinGame(other, url)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   phone.once('dialog', dialog => dialog.accept())
   await phone.getByRole('button', { name: 'Lämna spelet' }).click()
   await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')

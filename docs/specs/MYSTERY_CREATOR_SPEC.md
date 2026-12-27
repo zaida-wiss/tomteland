@@ -19,8 +19,8 @@ Nytt innehåll kan läggas till utan ändring av motor. Samma katalog kan ge oli
 ## Öppet
 Exakt filformat, schema, urvalsalgoritm, felhantering och berättelseinnehåll. Konkreta historier och dialoger produceras senare. Föreslagen datastruktur ska granskas före implementation.
 
-## 2026-12-18 – Lösbarhet oberoende av privata ledtrådar
-Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmoment. Privata ledtrådar ger taktiskt försprång men får inte vara nödvändiga för lösningen. Creator ska säkerställa gemensamma vägar till nödvändig information och Validator ska verifiera entydig lösbarhet efter tionde minispelet utan privata ledtrådar, även vid frivilligt utträde. Tidigare krav på progression gäller fortfarande.
+## Lösbarhet med privata ledtrådar (ägaren 2026-12-26)
+Varje spelares fria samtal ger tillsammans exakt en lösning efter det sista varvets samtal, och flera före det. Regeln står i [mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
 
 ## Testgränser för #9
 - Serverns `play(game, command)` skapar ett privat mysterium när TV:n startar. `view(game, player?)` ska hålla lösningen borta från samtliga klienter. De testerna täcker spelregler och vyer, inte transporten.
@@ -29,7 +29,7 @@ Alla avgörande ledtrådar ska även kunna upptäckas genom gemensamma spelmomen
 ## Provkatalog och avgränsning
 I `server/src/story-blocks.ts` beskriver varje paket en grupp kompatibla alternativ som går att kombinera fritt inom paketet. Nya villkor kan uttryckas genom separata paket. Provmaterialet begränsar den barnvänliga jargongen till försvinnande och stöld och ger den de tio godkända motiven (se [gissning och final](GISSNING_FINAL_SPEC.md)). Övrigt är testvärden i väntan på det redaktionella urvalet i #11.
 
-Spelstart sparar valda block, relationer, ledtrådar och lösning i sessionsdokumentet. Individuella mallar ger alla samma antal observationer. En profil kan ange ett block-ID som antydan, aldrig råa quizsvar. Saknas en match mellan minst två olika spelare väljs ett neutralt sidoblock. Den första kontrollen i `mystery-validation.ts` gäller direkta fakta om oberoende alternativ. Rykten saknar bevisvärde. Före sista momentet (runda fem i dagens kod, tionde minispelet enligt specen) måste minst ett val fortfarande vara öppet även om alla delar information. Gemensamma fakta måste därefter räcka för att bestämma alla val. Den bredare Validator-uppgiften #10 omfattar även framtida innehåll och alternativa utfall.
+Spelstart sparar valda block, relationer, ledtrådar och lösning i sessionsdokumentet. Individuella mallar ger alla samma antal observationer. En profil kan ange ett block-ID som antydan, aldrig råa quizsvar. Saknas en match mellan minst två olika spelare väljs ett neutralt sidoblock. Den första kontrollen i `mystery-validation.ts` gäller direkta fakta om oberoende alternativ. Rykten saknar bevisvärde. Före sista momentet (runda fem i dagens kod, tionde minispelet enligt specen) måste minst ett val fortfarande vara öppet även om alla delar information. Koden kräver därefter att gemensamma fakta räcker för alla val; det kravet är ersatt, se ovan. Den bredare Validator-uppgiften #10 omfattar även framtida innehåll och alternativa utfall.
 
 ## Urval av skyldig
 Välj bland både spelade och ospelade nissar enligt GAME_SPEC.md. Avslöja inte för någon spelare om den skyldiga nissen är spelad.

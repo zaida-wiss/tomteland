@@ -10,7 +10,8 @@ jobs:
   verify:
     name: Tomteland tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Hela e2e tar cirka 14 minuter, så gränsen behöver marginal (#884).
+    timeout-minutes: 30
     services:
       mongo:
         image: mongo:8.0
@@ -41,7 +42,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     env:
       EXPECTED_SHA: ${{ github.sha }}
     steps:

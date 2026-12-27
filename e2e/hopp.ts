@@ -25,7 +25,7 @@ export async function jump(tv: Page, place: Place, phones: Page[] = []) {
   await tv.reload()
 }
 
-const finished = (game: GameView) => !!game.minigame?.finished && !!game.wait?.after
+const finished = (game: GameView) => !!game.minigame?.finished && game.summary === 'outcome'
 
 const reached: Partial<Record<Place, (game: GameView) => boolean>> = {
   intro: game => game.phase === 'intro' && !game.wyr,
@@ -49,7 +49,7 @@ async function playTo(socket: Socket<ServerEvents, ClientEvents>, place: Place, 
     socket.once('game', () => resolve())
     socket.emit('create')
   })
-  const step = (view: GameView) => JSON.stringify([view.phase, !!view.wyr, view.wait?.after, !!view.preparation, view.minigame?.finished])
+  const step = (view: GameView) => JSON.stringify([view.phase, !!view.wyr, view.wait?.after, !!view.preparation, view.minigame?.finished, view.auction?.resolved, view.news, view.summary])
   while (!there(game!)) {
     if (game!.phase === 'final') throw new Error(`Spelet har redan passerat ${place}`)
     const before = step(game!)
@@ -63,7 +63,8 @@ async function forward(socket: Socket<ServerEvents, ClientEvents>, game: GameVie
   if (game.phase === 'lobby') socket.emit('start')
   else if (game.phase === 'intro' && !game.wyr) socket.emit('host', 'introdone')
   else if (game.preparation) await Promise.all(phones.map(phone => tap(phone, 'Redo')))
-  else if (game.wyr || game.wait || game.minigame && !game.minigame.finished) socket.emit('host', 'skip')
+  // Auktionen direkt efter Would you rather säljer inget mer när TV:n hoppar över (#897).
+  else if (game.wyr || game.news || game.summary || game.auction && !game.auction.resolved || game.wait || game.minigame && !game.minigame.finished) socket.emit('host', 'skip')
   else {
     await Promise.all(phones.map(phone => tap(phone, 'Klar')))
     await tap(phones[0], 'Nästa')

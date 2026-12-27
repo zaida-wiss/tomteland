@@ -14,26 +14,35 @@
 }
 .read-aloud { display: flex; flex-direction: column; align-items: center; gap: .25rem }
 .countdown { font-size: 5rem; text-align: center; display: block; }
-.protest { font-size: 1rem; opacity: .9; padding: .2rem .6rem; background: transparent; }
-.vote { display: flex; gap: .5rem; align-items: center; justify-content: center; }
 
-.winner { display: grid; justify-items: center; gap: .4rem; margin: .5rem 0 }
-.winner svg { width: 5rem; height: auto }
-.tv .winner svg { width: 9rem }
-.winner strong { font-size: 1.3rem }
-.tv .winner strong { font-size: 2.4rem }
-
-/* Lagspel (#554). Det visande laget har ram och texten "Visar nu", inte bara färg. */
 .omgang, .eget-lag { margin: 0 }
-.lag-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; line-height: 1.3 }
-.lag-lista li { padding: 0 .6rem; border: .15rem solid rgb(255 247 219 / .3); border-radius: .75rem; overflow-wrap: anywhere }
-.lag-lista li[data-visar] { border: .3rem double #ffd98a }
-/* TV med lag: tätare, så att 30 namn ryms ovanför berättarens textrad. */
-.tv .charade:has(.lag-lista) { gap: .2rem; padding: 0 }
-.tv .charade:has(.lag-lista) p { margin: 0 }
-.tv .game:has(.lag-lista) { margin: 0; gap: .25rem }
-.tv section:has(.lag-lista) { padding-block: .25rem }
-/* Rubriken finns kvar för skärmläsare. */
-.tv .charade:has(.lag-lista) h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.lag-resultat { display: grid; gap: .3rem; text-align: center }
-.lag-resultat p { margin: 0 }
+/* TV:n: upp till 29 rätta gissare ska rymmas ovanför berättarens textrad. */
+.tv .charade:has(.resultat) { gap: .2rem; padding: 0 }
+.tv .charade:has(.resultat) :is(p, h3) { margin: 0 }
+
+/* Bildkorten (#906). Rutnätet skrollar, så att 20 kort går att nå även på 320 × 568. */
+.kort-rutnat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; gap: .5rem; max-height: max(10rem, calc(100dvh - 25rem)); overflow-y: auto; padding: .2rem }
+.kort-rutnat .kort { display: flex; flex-direction: column; align-items: center; gap: .25rem; width: auto; height: auto; min-width: 48px; margin: 0; padding: .4rem; border-radius: .75rem; font-size: .9rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto }
+.kort-plats { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-width: 0 }
+.kort-plats .kort { width: 100%; flex: 1 }
+.kort-lyssna.symbol-button { width: 48px; min-height: 48px; height: 48px; flex: none; border: 1px solid rgb(255 247 219 / .4) }
+.kort-ljudfel { grid-column: 1 / -1; margin: 0 }
+.kort-bild { position: relative; display: grid; place-items: center; width: 100%; max-width: 6rem; aspect-ratio: 1; font-size: 3rem }
+.kort-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: .5rem }
+.kort-bild img[hidden] { display: none }
+/* Kort mobil: mindre bild, så att ett helt kort och dess högtalare syns samtidigt (#928). */
+@media (max-height: 640px) {
+  .kort-bild { max-width: 3.25rem; font-size: 2rem }
+  .kort-plats { gap: .3rem }
+}
+.kort-last { display: grid; justify-items: center; gap: .5rem; min-height: 8rem; align-content: center }
+.kort-last p { margin: 0; font-size: 1.25rem }
+.kort-kryss { font-size: 2.5rem; vertical-align: middle }
+.kort-last [role="timer"] { font-size: 2rem }
+
+/* Svarets bild står bredvid svaret (#978), så att listan under får plats även med 29 rätta. */
+.charad-svar { display: flex; align-items: center; justify-content: center; gap: 1rem }
+.charad-svar p { margin: 0 }
+.charad-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
+/* Lång lista (fler än 16 rätta): bilden lyfts upp bredvid rubriken och tar ingen egen höjd från listan. */
+.charad-svar:has(+ .resultat.tät) .kort-bild { width: 4.5rem; margin-top: -2.5rem }

@@ -1,7 +1,7 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, skipWyr } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame, typeNisseName } from './intro.js'
@@ -33,7 +33,7 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
   return phones
 }
@@ -142,8 +142,7 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
     expect(covered, `Klar under fliken vid fråga ${question.id}`).toBeLessThanOrEqual(0)
   }
   await clear(phones[0], 'Klar')
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  await skipWyr(tv)
   await clear(phones[0], 'Spelbok')
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
@@ -175,8 +174,7 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  await skipWyr(tv)
   // Väntetiden före minispelet: ingen vet ännu vad det går ut på.
   await region.getByRole('button', { name: 'Friköp' }).click()
   await expect(use).toBeDisabled()

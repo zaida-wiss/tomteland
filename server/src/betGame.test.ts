@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { startBet } from './bet.js'
-import { ORAL_PAIRS } from './betChallenges.js'
+import { PROTEST_TIME, startBet } from './bet.js'
+import { betManuscript, ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 
@@ -13,7 +13,12 @@ const run = (game: Game, command: Command, now = 1000) => {
   expect(next, JSON.stringify(command)).toBeDefined()
   return next!
 }
-const start = () => startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!
+// Efter en klarad utmaning går protesttiden (#536) ut innan något betalas.
+const paid = (game: Game, decidedAt: number) => run(game, { type: 'timeout' }, decidedAt + PROTEST_TIME)
+// Satsningen (#535) öppnar innan klockan. De som tittar avstår, så att klockan kan starta.
+const open = (game: Game, now = 1000) => game.bet?.stage !== 'betting' ? game
+  : players.filter(p => p !== game.bet!.queue[0]).reduce((next, player) => run(next, { type: 'wager', player, pick: 'abstain', amount: 0 }, now), game)
+const start = () => open(startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!)
 const HALF_MINUTE = ORAL_PAIRS.findIndex(p => p.adult.text === 'Säg 6 sminkprodukter')
 const HOLD = ORAL_PAIRS.findIndex(p => p.adult.text.startsWith('Prata ensam i 1 minut'))
 const SONG = ORAL_PAIRS.findIndex(p => p.adult.text.includes('mjau'))
@@ -34,7 +39,7 @@ it('har samma muntliga utmaningar och tider som specen', () => {
 
 it('ger den första på tur ett par i sin version, på TV:n och den egna mobilen', () => {
   const game = withPair(start(), HALF_MINUTE)
-  const challenge = { text: 'Säg 6 sminkprodukter', seconds: 30, hold: false }
+  const challenge = { text: 'Säg 6 sminkprodukter', seconds: 30, hold: false, clip: 'saker-1-vuxen' }
   expect(tv(game)).toEqual({ stage: 'ready', actor: 1, challenge })
   expect(view(game, 'a').bet).toEqual({ stage: 'ready', actor: 1, challenge, mine: true })
   expect(view(game, 'b').bet).toEqual({ stage: 'ready', actor: 1, mine: false })
@@ -44,10 +49,11 @@ it('ger ett barn barnversionen', () => {
   const game = run(withPair(start(), HALF_MINUTE), { type: 'leave', player: 'a' })
   expect(tv(game).actor).toBe(2)
   expect(tv(withPair(game, HALF_MINUTE)).challenge?.text).toBe('Säg 5 saker man har i badrummet')
+  expect(betManuscript()[tv(withPair(game, HALF_MINUTE)).challenge!.clip!]).toBe('Säg 5 saker man har i badrummet')
 })
 
 it('ger 50 tomtepengar för Stopp före tidens slut, en gång', () => {
-  const game = run(begun(), { type: 'stop', player: 'a' }, 2000 + 29999)
+  const game = paid(run(begun(), { type: 'stop', player: 'a' }, 2000 + 29999), 31999)
   expect(coins(game)).toBe(50)
   expect(tv(game, 31999)).toMatchObject({ stage: 'result', actor: 1, cleared: true, reward: 50 })
   expect(play(game, { type: 'stop', player: 'a' }, at(31999))).toBeUndefined()
@@ -77,22 +83,27 @@ it('avslutar när tiden tar slut, och går sedan vidare till nästa i tur', () =
   expect(tv(game)).toMatchObject({ stage: 'result', cleared: false })
   expect(play(game, { type: 'timeout' }, at(32000 + 5999))).toBeUndefined()
   game = run(game, { type: 'timeout' }, 32000 + 6000)
-  expect(tv(game)).toMatchObject({ stage: 'ready', actor: 2 })
+  expect(tv(game)).toMatchObject({ stage: 'betting', actor: 2 })
 })
 
 it('låter alla göra en utmaning var, utan samma par två gånger, och öppnar sedan väntetiden', () => {
   let game = start()
   let now = 1000
   for (const player of players) {
+    game = open(game, now)
     game = run(game, { type: 'begin', player }, now += 1000)
     game = run(game, { type: 'host', action: 'pause' }, now)
     game = run(game, { type: 'host', action: 'resume' }, now)
     game = run(game, { type: 'timeout' }, now += 200000)
+    if (game.bet!.stage === 'protest') game = run(game, { type: 'timeout' }, now += PROTEST_TIME)
     expect(play(game, { type: 'done', player: 'a' }, at(now))).toBeUndefined()
     game = run(game, { type: 'timeout' }, now += 6000)
   }
   expect(new Set(game.bet!.used).size).toBe(3)
   expect(tv(game)).toEqual({ stage: 'done' })
+  expect(game.summary).toBe('outcome')
+  // Förbi utfallet och resultatlistan (#760).
+  game = run(run(game, { type: 'host', action: 'skip' }, now), { type: 'host', action: 'skip' }, now)
   expect(game.wait).toMatchObject({ after: true })
 })
 
@@ -100,16 +111,16 @@ it('har Jag missade i stället för Stopp när man gör något hela tiden', () =
   const game = begun(HOLD)
   expect(play(game, { type: 'stop', player: 'a' }, at(12000))).toBeUndefined()
   expect(coins(run(game, { type: 'missed', player: 'a' }, 12000))).toBe(0)
-  expect(coins(run(game, { type: 'timeout' }, 62000))).toBe(50)
+  expect(coins(paid(run(game, { type: 'timeout' }, 62000), 62000))).toBe(50)
   expect(play(begun(), { type: 'missed', player: 'a' }, at(12000))).toBeUndefined()
 })
 
 it('visar ingen klocka för sånger, och avslutar dem efter två minuter', () => {
   const game = begun(SONG)
-  expect(tv(game, 12000)).toEqual({ stage: 'running', actor: 1, challenge: { text: ORAL_PAIRS[SONG]!.adult.text, seconds: null, hold: false } })
+  expect(tv(game, 12000)).toEqual({ stage: 'running', actor: 1, challenge: { text: ORAL_PAIRS[SONG]!.adult.text, seconds: null, hold: false, clip: `saker-${SONG + 1}-vuxen` } })
   expect(play(game, { type: 'timeout' }, at(2000 + 119999))).toBeUndefined()
   expect(tv(run(game, { type: 'timeout' }, 122000))).toMatchObject({ cleared: false })
-  expect(coins(run(game, { type: 'stop', player: 'a' }, 100000))).toBe(50)
+  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 100000), 100000))).toBe(50)
 })
 
 it('låter spelledaren byta par innan klockan har startat, men inte efter', () => {
@@ -121,7 +132,7 @@ it('låter spelledaren byta par innan klockan har startat, men inte efter', () =
 })
 
 it('går vidare när den som är på tur lämnar eller tas bort', () => {
-  expect(tv(run(begun(), { type: 'leave', player: 'a' }))).toMatchObject({ stage: 'ready', actor: 2 })
+  expect(tv(run(begun(), { type: 'leave', player: 'a' }))).toMatchObject({ stage: 'betting', actor: 2 })
   expect(tv(run(start(), { type: 'host', action: 'remove', seat: 1 }))).toMatchObject({ actor: 2 })
   const later = run(start(), { type: 'leave', player: 'b' })
   expect(tv(later).actor).toBe(1)
@@ -134,18 +145,21 @@ it('fryser klockan under paus', () => {
   expect(tv(game, 90000).remaining).toBe(20000)
   game = run(game, { type: 'host', action: 'resume' }, 100000)
   expect(tv(game, 100000).remaining).toBe(20000)
-  expect(coins(run(game, { type: 'stop', player: 'a' }, 119999))).toBe(50)
+  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 119999), 119999))).toBe(50)
 })
 
 it('kan hoppas över av spelledaren', () => {
-  const game = run(begun(), { type: 'host', action: 'skip' }, 5000)
+  let game = run(begun(), { type: 'host', action: 'skip' }, 5000)
   expect(tv(game)).toEqual({ stage: 'done' })
+  expect(game.summary).toBe('outcome')
+  // Förbi utfallet och resultatlistan (#760).
+  game = run(run(game, { type: 'host', action: 'skip' }, 5000), { type: 'host', action: 'skip' }, 5000)
   expect(game.wait).toMatchObject({ after: true })
 })
 
 it('nås från utvecklingsvyn med barnversionen för den som valt barn', () => {
   const game = devJump(newGame(), players, 'bet', 1000, ['a'])!
-  expect(tv(game)).toMatchObject({ stage: 'ready', actor: 1 })
+  expect(tv(game)).toMatchObject({ stage: 'betting', actor: 1 })
   expect(tv(game).challenge?.text).toBe(ORAL_PAIRS[game.bet!.pair]!.child.text)
 })
 
@@ -153,6 +167,7 @@ it('tinar klockan även när en väntande spelare lämnar så att pausen upphör
   const four = ['a', 'b', 'c', 'd']
   const step = (game: Game, command: Command, now: number) => play(game, command, { now, online: four })!
   let game = startBet(devJump(newGame(), four, 'charades-start', 1000)!, { now: 1000, online: four })!
+  game = ['b', 'c', 'd'].reduce((next, player) => step(next, { type: 'wager', player, pick: 'abstain', amount: 0 }, 1000), game)
   game = step(withPair(game, HALF_MINUTE), { type: 'begin', player: 'a' }, 2000)
   game = step(game, { type: 'host', action: 'pause' }, 12000)
   game = step(step(game, { type: 'resume', player: 'b' }, 50000), { type: 'resume', player: 'c' }, 50000)
@@ -164,8 +179,8 @@ it('tinar klockan även när en väntande spelare lämnar så att pausen upphör
 
 it('låter en frånkopplad spelare vänta till sist när turen går vidare', () => {
   const offline = (now: number) => ({ now, online: ['a', 'c'], child: [] })
-  const game = run(begun(), { type: 'stop', player: 'a' }, 12000)
-  const next = play(game, { type: 'timeout' }, offline(18000))!
+  const game = paid(run(begun(), { type: 'stop', player: 'a' }, 12000), 12000)
+  const next = play(game, { type: 'timeout' }, offline(12000 + PROTEST_TIME + 6000))!
   expect(tv(next).actor).toBe(3)
   expect(next.bet!.queue).toEqual(['c', 'b'])
 })

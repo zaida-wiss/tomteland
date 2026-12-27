@@ -18,9 +18,9 @@ function solve(game: Game, player: string, at = context) {
   const solved = game.letters!.players[player].solved.length
   const word = game.letters!.words[game.letters!.players[player].queue[0]]
   for (let i = 0; i < word.length && game.letters!.players[player].solved.length === solved; i++) {
-    const tiles = view(game, player, at.now).letters!.me!.tiles
-    const from = tiles.indexOf(word[i], i)
-    if (from !== i) game = run(game, { type: 'lettersmove', player, from, to: i }, at)
+    const { tiles, placed } = view(game, player, at.now).letters!.me!
+    const from = tiles.findIndex((letter, tile) => letter === word[i] && !placed.slice(0, i).includes(tile))
+    if (placed[i] !== from) game = run(game, { type: 'lettersmove', player, from, to: i }, at)
   }
   return game
 }
@@ -65,7 +65,10 @@ describe('Bokstavsgröten i spelet', () => {
     const game = started()
     expect(play(game, { type: 'timeout' }, context)).toBeUndefined()
     expect(play(game, { type: 'done', player: 'a' }, context)).toBeUndefined()
-    const done = timeout(game)
+    let done = timeout(game)
+    expect(done.summary).toBe('outcome')
+    // Förbi utfallet och resultatlistan (#760).
+    done = run(run(done, { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' })
     expect(done.wait).toMatchObject({ after: true })
     expect(play(done, { type: 'lettersmove', player: 'a', from: 0, to: 1 }, context)).toBeUndefined()
   })
@@ -82,6 +85,17 @@ describe('Bokstavsgröten i spelet', () => {
     expect(view(paused, undefined, now + 500000).letters!.remaining).toBe(LETTERS_TIME - 1000)
   })
 
+  // #793: pausen räknas inte in i minuten utan rätt bokstav.
+  it('paustiden räknas inte mot den gula ramen', () => {
+    let game = run(started(), { type: 'drop' }, { now: now + 1000, online: players })
+    game = run(game, { type: 'host', action: 'resume' }, { now: now + 500000, online: players })
+    const { tiles } = view(game, 'a', now + 500000).letters!.me!
+    const from = tiles.indexOf(game.letters!.words[0][0])
+    const move = { type: 'lettersmove' as const, player: 'a', from, to: 0 }
+    expect(view(run(game, move, { now: now + 500000 + 58999, online: players }), 'a', now).letters!.me!.hint).toBeUndefined()
+    expect(view(run(game, move, { now: now + 500000 + 59000, online: players }), 'a', now).letters!.me!.hint).toBe(0)
+  })
+
   it('slutar när alla anslutna är klara, och den som har lämnat räknas inte', () => {
     let game = run(started(), { type: 'leave', player: 'c' })
     expect(view(game, undefined, now).letters!.scores.map(score => score.seat)).toEqual([1, 2])
@@ -94,23 +108,31 @@ describe('Bokstavsgröten i spelet', () => {
 
   it('TV:ns Hoppa över avslutar spelet, och berättaren säger vad man ska göra så länge det pågår', () => {
     const game = started()
-    expect(narration(game, now)).toBe('berattare-bokstavsgroten')
+    expect(narration(game)).toBe('berattare-bokstavsgroten')
     const skipped = run(game, { type: 'host', action: 'skip' })
     expect(skipped.letters!.finished).toBe(true)
-    expect(narration(skipped, now)).toBeUndefined()
+    expect(narration(skipped)).toBeUndefined()
   })
 
-  it('ett drag som gjordes mot en gammal ordning flyttar ingenting', () => {
+  it('ett drag som gjordes mot ett annat ord flyttar ingenting', () => {
     const game = started()
     const seen = view(game, 'a', now).letters!.me!.tiles.join('')
-    const moved = run(game, { type: 'lettersmove', player: 'a', from: 0, to: 1, seen })
-    // Två lika bokstäver intill varandra ger samma ordning. Då är draget inte gammalt.
-    if (view(moved, 'a', now).letters!.me!.tiles.join('') === seen) return
-    expect(play(moved, { type: 'lettersmove', player: 'a', from: 2, to: 0, seen }, context)).toBeUndefined()
+    const next = run(game, { type: 'lettersskip', player: 'a' })
+    // Två ord kan ge samma bokstavsrad. Då är draget inte gammalt.
+    if (view(next, 'a', now).letters!.me!.tiles.join('') === seen) return
+    expect(play(next, { type: 'lettersmove', player: 'a', from: 0, to: 0, seen }, context)).toBeUndefined()
   })
 
   it('sparar bara bokstäver för ord som spelaren har kommit till', () => {
     expect(Object.keys(started().letters!.players.a.tiles)).toHaveLength(1)
     expect(Object.keys(solve(started(), 'a').letters!.players.a.tiles)).toHaveLength(2)
+  })
+
+  it('i spelet får ett barn barnord (två bokstäver först) och en vuxen vuxenord, och mobilen ser ordgränserna för det aktuella ordet', () => {
+    const game = devJump(newGame(), players, 'letters', now, ['a'])!
+    expect(view(game, 'a', now).letters!.me!.tiles).toHaveLength(2)
+    const adult = view(game, 'b', now).letters!.me!
+    expect(adult.tiles.length).toBeGreaterThan(7)
+    expect(adult.groups).toEqual([adult.tiles.length])
   })
 })

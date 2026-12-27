@@ -4,7 +4,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { PHRASES } from './reactionPhrases.js'
+import { PHRASES, reactionClip } from './reactionPhrases.js'
 
 export const COUNTDOWN = 10000
 export const WINDOW = 40000
@@ -108,7 +108,7 @@ export function reactionView(reaction: Reaction, player: string | undefined, now
   const stage = reaction.finished ? 'done' : reaction.phase
   const until = stage === 'countdown' ? reaction.start : stage === 'photos' ? reaction.start + WINDOW : undefined
   return {
-    stage, phrase: reaction.phrase,
+    stage, phrase: reaction.phrase, clip: reactionClip(reaction.phrase),
     ...until !== undefined && { remaining: Math.max(0, until - now) },
     ...player !== undefined && reaction.players.includes(player) && { me: { sent: reaction.submitted.includes(player) } }
   }

@@ -30,7 +30,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   expect(lobby.badge!.y).toBeLessThan(100)
   expect(lobby.bar!.x + lobby.bar!.width).toBeGreaterThan(1280 - 200)
   expect(lobby.bar!.y).toBeLessThan(100)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(lobbyBadge).toHaveText('Introduktion')
   const intro = await place()
   expect(intro.badge!.x).toBe(lobby.badge!.x)
@@ -72,7 +72,7 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
     phones.push(phone)
   }
   await expect(tv.locator('.invite')).toBeVisible()
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const mini = tv.locator('.invite-mini')
   await expect(mini).toBeVisible()
   await expect(tv.locator('.invite')).toHaveCount(0)
@@ -102,7 +102,7 @@ for (const antal of [2, 30]) {
     await expect(tv.locator('.player-bar > li')).toHaveCount(antal)
     // Startknappen går bara att trycka på med 2–4 spelare. Med fler hoppar vi till spelet, som trettio-testet.
     if (antal > 4) await jump(tv, 'charades-start')
-    else await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    else await tv.getByRole('button', { name: 'Hela spelet' }).click()
     const skylt = (await tv.locator('.invite-mini').boundingBox())!
     // Skylten ryms i marginalen, på spelbrädet, utan att gå in på spelytan (ägaren 2026-12-24, #441).
     const brada = (await tv.locator('.player-bar').boundingBox())!
@@ -130,7 +130,7 @@ test('anslutningsskylten ryms på spelbrädet, med texten under koden när bräd
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const mini = tv.locator('.invite-mini')
   await driftnamn(mini)
   for (const [width, height, bredvid] of [[1280, 720, true], [1920, 1080, false], [1920, 1200, false], [1920, 700, true]] as const) {
@@ -196,7 +196,7 @@ test('anslutningsskylten i hörnet är halverad', async ({ browser, page: tv }) 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   const mini = tv.locator('.invite-mini')
   await expect(mini).toBeVisible()
   expect((await mini.locator('> svg').boundingBox())!.height).toBeCloseTo(52, 0)

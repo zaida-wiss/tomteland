@@ -20,11 +20,13 @@ function toMinigame(game: Game, now: number) {
 function first(now = 1000) {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(now))!
-  return toMinigame(skip(game, now), now)
+  // Förbi Would you rather och skärmen med vad som har hänt (#946).
+  return toMinigame(skip(skip(skip(game, now), now), now), now)
 }
 // Fönstret efter minispelet öppnas vid tiden 1000. a ringer efter 60 s, b efter 120 s och c efter 170 s.
 function opened(): Game {
-  const game = skip(first(), 1000)
+  // Minispelet, utfallet och resultatlistan (#760).
+  const game = skip(skip(skip(first(), 1000), 1000), 1000)
   const left: Record<string, number> = { a: 120000, b: 60000, c: 10000 }
   return { ...game, tips: game.tips!.map(tip => ({ ...tip, rings: left[tip.player] })) }
 }
@@ -35,7 +37,8 @@ it('varje spelare får ett tips på varje plats, och aldrig samma två gånger',
   for (let place = 2; place <= 10; place++) {
     expect(view(game).phase).toBe('round-' + place)
     expect(game.tips?.filter(tip => tip.phase === game.phase) ?? []).toEqual([])
-    game = skip(game, 1000)
+    // Minispelet, utfallet och resultatlistan (#760).
+    game = skip(skip(skip(game, 1000), 1000), 1000)
     for (const player of players) {
       const own = game.tips!.filter(tip => tip.player === player && tip.phase === game.phase)
       expect(own).toHaveLength(1)
@@ -114,7 +117,7 @@ it('hoppar TV:n över fönstret ringer tipsen som är kvar direkt', () => {
   expect(call(game, 'a', 62000)).toBeUndefined()
   for (const player of ['b', 'c']) expect(call(game, player, 62000)).toBeDefined()
   // Hoppas minispelet över under paus delas tipsen ut ändå, men det ringer först efteråt.
-  const paused = skip(play(first(), { type: 'pause', player: 'a' }, at(2000))!, 3000)
+  const paused = skip(skip(skip(play(first(), { type: 'pause', player: 'a' }, at(2000))!, 3000), 3000), 3000)
   expect(paused.tips).toHaveLength(3)
   expect(call(skip(paused, 4000), 'a', 4000)).toBeUndefined()
 })
@@ -133,7 +136,9 @@ it('ett obesvarat tips finns kvar till nästa plats men stör inte minispelet', 
   expect(call(skip(game, 181000), 'c', 181000)).toBeUndefined()
   expect(call(playing, 'c', 181000)).toBeUndefined()
   // Efter minispelet ringer det missade först, sedan platsens eget.
-  const after = skip(playing, 200000)
+  // Förbi utfallet och resultatlistan (#760). Där ringer inget.
+  expect(call(skip(playing, 200000), 'c', 200000)).toBeUndefined()
+  const after = skip(skip(skip(playing, 200000), 200000), 200000)
   expect(call(after, 'c', 200000)).toEqual(missed)
   const own = call(hangup(after, 'c', 200000), 'c', 200000 + WAIT_TIME)!
   expect(own.id).not.toBe(missed.id)
@@ -168,11 +173,11 @@ it('provtexterna pekar inte ut något i mysteriet och har varsitt röstklipp', (
     for (const word of words) expect(text.toLowerCase()).not.toContain(word)
     expect(existsSync(new URL(`../../web/public/audio/${clip}.mp3`, import.meta.url)), clip).toBe(true)
   }
-  // Högst sex av trettio får samma text på en plats.
+  // Ingen av trettio får samma text på en plats (#213).
   const many = Array.from({ length: 30 }, (_, i) => 'p' + i)
   const dealt = dealTips({ ...newGame(), phase: 'round-2', players: many }, WAIT_TIME).tips!
   const shared = Object.keys(manuscript).map((_, i) => dealt.filter(tip => tip.text === i).length)
-  expect(Math.max(...shared)).toBeLessThanOrEqual(6)
+  expect(Math.max(...shared)).toBe(1)
 })
 
 it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker varandra', () => {
@@ -180,4 +185,38 @@ it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker va
   const buying = { ...game, calls: { a: { villager: 'x', phase: game.phase } } }
   expect(call(buying, 'a', 61000)).toBeUndefined()
   expect(call({ ...buying, calls: { a: { ...buying.calls.a, done: true } } }, 'a', 61000)).toBeDefined()
+})
+
+// #213: olika tips till alla spelare på samma plats, även med 2, 10 och 30 mottagare.
+const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
+const dealtFor = (count: number) => dealTips({ ...newGame(), phase: 'round-2', players: names(count) }, WAIT_TIME).tips!
+
+it.each([2, 10])('%i mottagare på samma plats får var sin provtext', count => {
+  const dealt = dealtFor(count)
+  expect(new Set(dealt.map(tip => tip.text)).size).toBe(count)
+})
+
+it('trettio mottagare på samma plats får var sin provtext, också i ord', () => {
+  const dealt = dealtFor(30)
+  expect(new Set(dealt.map(tip => tip.text)).size).toBe(30)
+  const texts = Object.values(tipManuscript())
+  expect(new Set(dealt.map(tip => texts[tip.text])).size).toBe(30)
+})
+
+it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => {
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(30), tips: dealtFor(30) }
+  const timeOpen = WAIT_TIME + 1000
+  for (const player of names(30)) {
+    const own = game.tips!.find(tip => tip.player === player)!
+    const shown = view(game, player, timeOpen).tip
+    expect(shown?.message).toBe(Object.values(tipManuscript())[own.text])
+    expect(shown?.id).toBe('round-2')
+  }
+})
+
+it('återanslutning ger samma tips och lottar inte om', () => {
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(10), tips: dealtFor(10) }
+  const before = view(game, 'p3', WAIT_TIME + 1000).tip
+  expect(dealTips(game, WAIT_TIME)).toBe(game)
+  expect(view(game, 'p3', WAIT_TIME + 1000).tip).toEqual(before)
 })

@@ -1,50 +1,103 @@
-import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { test, expect, type Page } from '@playwright/test'
+import { goOn, skipIntro, expectPlayers, violations } from './helpers.js'
 import { joinGame } from './intro.js'
 
-test('Julcharader delar ut en tomtepeng utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
-  test.setTimeout(90000)
+// Alla trycker Klar på resultatet efter en charad (#974).
+async function klar(phones: Page[]) {
+  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+}
+
+// Den som visar säger att hen är redo, och gissaren trycker på det rätta bildkortet när klockan går (#906).
+async function rightGuess(actor: Page, guesser: Page) {
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
+  const phrase = await actor.getByTestId('charade-prompt').innerText()
+  await guesser.getByRole('button', { name: phrase, exact: true }).click({ timeout: 20000 })
+  return phrase
+}
+
+test('Julcharader för två: två charader var, 50 poäng per rätt och lika mycket till båda efteråt, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+  test.setTimeout(150000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
   for (const count of [1, 2]) {
-    const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
+    const phone = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await joinGame(phone, url!)
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   await skipIntro(tv)
-  // Första charaden är minispel 2: Would you rather är slut och bybon har slagit larm.
-  await expect(tv.getByText(/slår larm/)).toBeVisible()
+  // Första charaden är minispel 2. Larmet har haft sin egen skärm och står inte kvar (#946).
+  await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const prompt = phones[0].getByTestId('charade-prompt')
   for (const screen of [tv, ...phones]) await expect(screen.getByLabel('Nedräkning')).toBeVisible()
   await expect(prompt).toHaveCount(0)
-  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
+  await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(prompt).toBeVisible()
   for (const other of [tv, phones[1]]) {
     await expect(other.getByText('Julcharader')).toBeVisible()
     await expect(other.locator('body')).not.toContainText(await prompt.innerText())
   }
-  const guess = phones[0].getByRole('button', { name: /gissade rätt$/ }).first()
-  const winner = (await guess.innerText()).replace(/ gissade rätt$/, '')
-  await guess.click()
-  for (const screen of [tv, ...phones]) await expect(screen.getByText(winner + ' gissade rätt först!')).toBeVisible()
-  await expect(phones[1].getByRole('button', { name: 'Överklaga' })).toBeVisible()
-  await expect(phones[0].getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
-  await expect(tv.getByRole('button', { name: 'Överklaga' })).toHaveCount(0)
-  for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText(winner + ' vinner 1 tomtepeng!')).toBeVisible({ timeout: 15000 })
-    // Poäng och använda fördelar (#760). Mobilen visar dem direkt, TV:n efter en stund.
-    await expect(screen.getByRole('region', { name: 'Resultat och poäng' })).toContainText(winner + ' +1 · totalt 1', { timeout: 25000 })
+  const phrase = await prompt.innerText()
+  const cards = phones[1].locator('.kort-rutnat .kort')
+  await expect(cards).toHaveCount(20, { timeout: 20000 })
+  await expect(tv.locator('.kort')).toHaveCount(0)
+  await expect(phones[0].locator('.kort')).toHaveCount(0)
+  expect(await violations(phones[1]), 'mobil bildkort').toEqual([])
+  // #928: högtalaren läser upp kortet utan att gissa. Ett fel kort får inget lås av att läsas upp.
+  const other = phones[1].locator(`.kort-rutnat .kort:not([aria-label="${phrase}"])`).first()
+  const otherText = await other.getAttribute('aria-label')
+  const clip = phones[1].waitForRequest(/\/audio\/charad-uppdrag-\d+\.mp3/)
+  await phones[1].getByRole('button', { name: `Lyssna på: ${otherText}`, exact: true }).click()
+  await clip
+  await expect(cards).toHaveCount(20)
+  await expect(phones[1].getByText(/Fel svar/)).toHaveCount(0)
+  // Fel kort: alternativen försvinner i tio sekunder.
+  await phones[1].locator(`.kort-rutnat .kort:not([aria-label="${phrase}"])`).first().click()
+  await expect(phones[1].getByText(/Fel svar/)).toBeVisible()
+  await expect(cards).toHaveCount(0)
+  await expect(cards).toHaveCount(20, { timeout: 15000 })
+  await phones[1].getByRole('button', { name: phrase, exact: true }).click()
+  // Enda gissaren hade rätt: TV:n visar svaret och listan tills båda har tryckt Klar (#974).
+  await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng · totalt 50')
+  // Mobilen har bara det egna och hänvisar till TV:n (#981).
+  await expect(phones[1].getByText('Du gissade rätt: +50 poäng')).toBeVisible()
+  for (const phone of phones) {
+    await expect(phone.getByText('Titta på TV:n.')).toBeVisible()
+    await expect(phone.getByRole('list', { name: 'Rätt gissat' })).toHaveCount(0)
+    await expect(phone.getByText('Det var:')).toHaveCount(0)
+  }
+  expect(await violations(tv), 'TV charadresultat').toEqual([])
+  expect(await violations(phones[0]), 'mobil charadresultat').toEqual([])
+  await klar(phones)
+  await expect(tv.getByText('Omgång 2 av 4')).toBeVisible()
+  await expect(phones[0].getByTestId('own-points')).toHaveText('Du har 0 poäng')
+  await expect(phones[1].getByTestId('own-points')).toHaveText('Du har 50 poäng')
+  for (const turn of [2, 3, 4]) {
+    await expect(tv.getByText(`Omgång ${turn} av 4`)).toBeVisible({ timeout: 15000 })
+    await rightGuess(phones[(turn - 1) % 2]!, phones[turn % 2]!)
+    if (turn < 4) await klar(phones)
+  }
+  await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
+  for (const phone of phones) await expect(phone.getByText('Du fick 100 tomtepengar i julcharaderna.')).toBeVisible()
+  expect(await violations(tv), 'TV slutresultat').toEqual([])
+  expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
+  // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
+  await goOn(tv)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByText('+100 · totalt 100')).toHaveCount(2)
+  for (const phone of phones) {
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +100 · totalt 100')
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()
 })
 
-test('Protest startar en omröstning och underkänt val går tillbaka till den som visade, vars nya val är slutgiltigt', async ({ browser, page: tv }) => {
+test('med tre spelare slutar charaden när båda gissarna har valt rätt kort', async ({ browser, page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -55,25 +108,24 @@ test('Protest startar en omröstning och underkänt val går tillbaka till den s
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await phones[0].getByRole('button', { name: 'Jag är redo' }).click()
-  await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
-  await phones[1].getByRole('button', { name: 'Överklaga' }).click()
-  await expect(phones[2].getByText('Stämmer valet?')).toBeVisible()
-  await expect(phones[1].getByText('Stämmer valet?')).toHaveCount(0)
-  await expect(phones[0].getByText(/röstar om/)).toBeVisible()
-  await phones[2].getByRole('button', { name: 'Stämmer inte' }).click()
-  await expect(phones[0].getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible()
-  await phones[0].getByRole('button', { name: /gissade rätt$/ }).first().click()
-  for (const screen of [tv, ...phones]) {
-    await expect(screen.getByText(/vinner 1 tomtepeng!/)).toBeVisible()
-  }
+  const phrase = await rightGuess(phones[0]!, phones[2]!)
+  // Den som gissat rätt väntar, och TV:n visar hen i listan medan de andra gissar.
+  await expect(phones[2]!.getByText('Ditt svar är inskickat')).toBeVisible()
+  await expect(phones[2]!.locator('.kort')).toHaveCount(0)
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' }).getByRole('listitem')).toHaveCount(1)
+  await expect(tv.getByText('Det var: ' + phrase)).toHaveCount(0)
+  await phones[1]!.getByRole('button', { name: phrase, exact: true }).click()
+  await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' }).getByRole('listitem')).toHaveCount(2)
+  await klar(phones)
+  await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
   for (const phone of phones) await phone.close()
 })
 
-test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och välja i rutnätet', async ({ browser, page: tv }) => {
+test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, och det rätta att välja', async ({ browser, page: tv }) => {
   test.setTimeout(240000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -85,43 +137,48 @@ test('med 30 spelare på 320 × 568 går den sista nissen att skrolla till och v
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
-  await expect(tv.getByText(/slår larm/)).toBeVisible()
+  await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  // 30 spelare spelar i lag (#554): den som visar lottas, så mobilen letas upp. Laget har tio, alltså nio att välja.
+  // Den som visar lottas, så mobilen letas upp när förberedelsen är över.
+  await expect(tv.getByText(/Omgång 1 av 6/)).toBeVisible()
   let actor = phones[0]
   await expect.poll(async () => {
     for (const phone of phones) {
-      if (!await phone.getByRole('button', { name: 'Jag är redo' }).isVisible()) continue
+      if (!await phone.getByText('Se till att bara du ser skärmen.').isVisible()) continue
       actor = phone
       return true
     }
     return false
   }, { timeout: 30000 }).toBe(true)
-  await actor.getByRole('button', { name: 'Jag är redo' }).click()
-  const guesses = actor.getByRole('button', { name: /gissade rätt$/ })
-  await expect(guesses.first()).toBeVisible()
-  const count = await guesses.count()
-  expect(count).toBeGreaterThan(3)
-  const sideways = await actor.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+  await actor.getByRole('button', { name: 'Redo', exact: true }).click()
+  const phrase = await actor.getByTestId('charade-prompt').innerText()
+  let guesser = phones[0]
+  await expect.poll(async () => {
+    for (const phone of phones) {
+      if (!await phone.locator('.kort').first().isVisible()) continue
+      guesser = phone
+      return true
+    }
+    return false
+  }, { timeout: 30000 }).toBe(true)
+  const cards = guesser.locator('.kort-rutnat .kort')
+  await expect(cards).toHaveCount(20)
+  const sideways = await guesser.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
   expect(sideways).toBe(false)
-  const scrolls = await actor.locator('.elf-picker').evaluate(el => el.scrollHeight > el.clientHeight)
-  expect(scrolls).toBe(true)
+  expect(await guesser.locator('.kort-rutnat').evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
   // Tryckytor på mobil är minst 48 × 48 CSS-pixlar (beslut 2026-12-24).
-  const smallest = await guesses.evaluateAll(els => Math.min(...els.flatMap(el => {
-    const style = getComputedStyle(el), box = el.getBoundingClientRect()
-    return [parseFloat(style.minWidth), parseFloat(style.minHeight), box.width, box.height]
+  const smallest = await cards.evaluateAll(els => Math.min(...els.flatMap(el => {
+    const box = el.getBoundingClientRect()
+    return [box.width, box.height]
   })))
   expect(smallest).toBeGreaterThanOrEqual(48)
-  // Ansiktena är minst lika stora som före rutnätet (64 px), så att man känner igen nissen.
-  const face = await actor.locator('.elf-picker svg').first().boundingBox()
-  expect(Math.min(face!.width, face!.height)).toBeGreaterThanOrEqual(64)
-  const last = guesses.last()
-  await last.scrollIntoViewIfNeeded()
-  await expect(last).toBeInViewport()
-  const winner = (await last.innerText()).replace(/ gissade rätt$/, '')
-  await last.click()
-  await expect(tv.getByText(winner + ' gissade rätt först!')).toBeVisible()
+  await cards.last().scrollIntoViewIfNeeded()
+  await expect(cards.last()).toBeInViewport()
+  const right = guesser.getByRole('button', { name: phrase, exact: true })
+  await right.scrollIntoViewIfNeeded()
+  await right.click()
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' }).getByRole('listitem')).toHaveCount(1)
   for (const phone of phones) await phone.close()
 })

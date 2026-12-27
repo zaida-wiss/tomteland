@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { fyll } from './manga.js'
 import { skipIntro } from './helpers.js'
+import { jump } from './hopp.js'
 
 // #568: berättarens ruta får aldrig täcka spelarlistan eller innehållet i spelytan på TV:n. Riktigt flöde till runda 2,
 // utan devJump: spelare går med, spelet startas, introt hoppas över i TV:ns UI. Rutan mäts medan den syns.
@@ -11,7 +12,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const c
     await tv.goto('/')
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const spelare = await fyll(tv, Array.from({ length: count }, () => undefined))
-    await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    await tv.getByRole('button', { name: 'Hela spelet' }).click()
     await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
     const intro = await mata(tv)
     await skipIntro(tv)
@@ -24,12 +25,60 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const c
   })
 }
 
+// Alla faser (#568): varje plats i utvecklingsvyn, med få och många spelare.
+const PLATSER = ['intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction',
+  'bet', 'letters', 'auction', 'guess', 'call', 'round-3', 'round-4', 'round-6', 'round-8', 'round-10', 'final'] as const
+for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const count of [2, 30]) {
+  test(`berättarens ruta täcker inget i någon fas med ${count} spelare på ${width}×${height}`, async ({ page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    test.setTimeout(180000)
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.setViewportSize({ width, height })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: count }, () => undefined))
+    const fel: string[] = []
+    let seen = 0
+    for (const plats of PLATSER) {
+      await jump(tv, plats)
+      await tv.locator('.narration-caption').waitFor({ timeout: 2000 }).catch(() => {})
+      const matt = await mata(tv, 10)
+      seen += matt.seen
+      if (matt.worst) fel.push(`${plats}: ${matt.worst} px över spelarlistan`)
+      fel.push(...matt.tacks.map(t => `${plats}: ${t}`))
+    }
+    expect(seen, 'rutan syntes inte under mätningen').toBeGreaterThan(0)
+    expect(fel).toEqual([])
+    for (const s of spelare) s.close()
+  })
+}
+
+// Sett av fassvepet (#568): med 30 namn hamnade nedersta raden i Bokstavsgröten bakom rutan.
+for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
+  test(`Bokstavsgrötens lista ligger ovanför berättarens ruta med 30 spelare på ${width}×${height}`, async ({ page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
+    await tv.setViewportSize({ width, height })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: 30 }, (_, i) => i % 2 ? 'Mjölkmustaschmannen' : undefined))
+    await jump(tv, 'letters')
+    // Placeringen rättas en bildruta efter att rutans höjd har mätts, så en lastad maskin får vänta in det.
+    await expect.poll(async () => {
+      const list = (await tv.getByRole('list', { name: 'Lösta ord' }).boundingBox())!
+      const caption = (await tv.locator('.narration-caption').boundingBox())!
+      return list.y + list.height - Math.min(caption.y, height)
+    }).toBeLessThanOrEqual(0)
+    for (const s of spelare) s.close()
+  })
+}
+
 // Mäter ungefär tio sekunder medan rutan kan synas: överlapp med spelarlistan och täckt innehåll i spelytan.
-async function mata(tv: Page) {
+async function mata(tv: Page, samples = 100) {
   let worst = 0
   let seen = 0
   const tacks = new Set<string>()
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < samples; i++) {
     const sample = await tv.evaluate(() => {
       const box = document.querySelector('.narration-caption .transcript')
       const panel = document.querySelector('.player-bar')

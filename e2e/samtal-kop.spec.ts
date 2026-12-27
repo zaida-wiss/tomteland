@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, skipSummary } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -63,11 +63,52 @@ test('för lågt saldo stoppar köpet, och efter minispelet ryms allt utan skrol
     phones.push(phone)
   }
   await jump(tv, 'charades-result')
+  // Köpen öppnar efter utfallet och resultatlistan (#760).
+  await skipSummary(tv)
   for (const phone of phones) {
     await expect(phone.getByRole('button', { name: /Köp ett samtal/ })).toBeDisabled()
     await expect(phone.getByText('Du har 0 tomtepengar.')).toBeVisible()
     await expectMobileFit(phone)
   }
   await phones[0].screenshot({ path: process.env.SHOT ?? 'test-results/samtal-efter.png' })
+  for (const phone of phones) await phone.close()
+})
+
+// #219: köpt uppdrag blir en symbol i uppdragslådan, bara hos köparen, och finns kvar efter omladdning.
+test('ett köpt uppdrag läggs i lådan, syns aldrig på TV:n och finns kvar efter omladdning', async ({ browser, page: tv }) => {
+  test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+  test.slow()
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
+    phones.push(phone)
+  }
+  const [buyer, other] = phones
+  await jump(tv, 'call')
+
+  const buy = buyer.getByRole('button', { name: 'Köp ett uppdrag · 50 tomtepengar' })
+  await expectMobileFit(buyer)
+  expect(await violations(buyer)).toEqual([])
+  await buy.dblclick()
+  await expect(buy).toHaveCount(0)
+  await expect(buyer.getByRole('button', { name: /Köp ett samtal/ })).toHaveCount(0)
+
+  const symbol = buyer.getByRole('button', { name: 'Starta uppdrag 1' })
+  await buyer.getByRole('button', { name: 'Dina uppdrag' }).click()
+  await expect(symbol).toBeVisible()
+  await expect(buyer.getByRole('button', { name: /^Starta uppdrag/ })).toHaveCount(1)
+  await buyer.reload()
+  await buyer.getByRole('button', { name: 'Dina uppdrag' }).click()
+  await expect(symbol).toBeVisible()
+
+  await other.getByRole('button', { name: 'Dina uppdrag' }).click()
+  await expect(other.getByRole('button', { name: /^Starta uppdrag/ })).toHaveCount(0)
+  await expect(tv.getByText(/Starta uppdrag|Dina uppdrag/)).toHaveCount(0)
+  await expect(tv.getByRole('button', { name: /uppdrag/i })).toHaveCount(0)
   for (const phone of phones) await phone.close()
 })

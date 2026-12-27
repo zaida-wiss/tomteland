@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait, expectPlayers } from './helpers.js'
+import { skipWait, expectPlayers, skipWyr } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame, typeNisseName } from './intro.js'
 
@@ -47,7 +47,7 @@ test('ingen text kapas eller delas, varken på TV:n eller mobilen', async ({ bro
   await check(tv, 'lobby', found)
   await checkPhones(phones, 'lobby', found)
   tv.on('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await check(tv, 'intro', found)
   await checkPhones(phones, 'intro', found)
@@ -55,7 +55,8 @@ test('ingen text kapas eller delas, varken på TV:n eller mobilen', async ({ bro
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
   await check(tv, 'would you rather', found)
   await checkPhones(phones, 'would you rather', found)
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  tv.removeAllListeners('dialog')
+  await skipWyr(tv)
   await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
   await check(tv, 'väntan', found)
   await checkPhones(phones, 'väntan', found)

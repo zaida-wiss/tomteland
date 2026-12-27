@@ -42,7 +42,7 @@ test('TV: hela bakgrunden i full bredd under spelbrädet, i lobbyn och i spelet'
   })
   await expectBoardAndImage(tv, width => `${width}px ${width * 9 / 16}px`)
   const lobby = await board()
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   expect(await board(), 'samma bräde i spelet som i lobbyn').toEqual(lobby)
   await expectBoardAndImage(tv, () => '100% auto')

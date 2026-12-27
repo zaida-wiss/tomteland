@@ -45,8 +45,10 @@ async function room() {
 
 async function join(id: string, token?: string) {
   const phone = connect(token)
+  const roster = new Promise<void>(resolve => phone.socket.once('roster', () => resolve()))
   phone.socket.emit('join', id)
-  await vi.waitFor(() => expect(phone.seen.roster).toHaveLength(1))
+  await roster
+  expect(phone.seen.roster).toHaveLength(1)
   return phone
 }
 
@@ -119,8 +121,10 @@ it('nekar direkt när 30 har skannat, även om någon inte har valt', async () =
   const { id } = await room()
   await Promise.all(Array.from({ length: 30 }, () => join(id)))
   const late = connect()
+  const rejected = new Promise<void>(resolve => late.socket.once('rejected', () => resolve()))
   late.socket.emit('join', id)
-  await vi.waitFor(() => expect(late.seen.rejected).toBe(true))
+  await rejected
+  expect(late.seen.rejected).toBe(true)
 })
 
 it('valet tas bort först när spelet är slut', () => {
@@ -131,5 +135,16 @@ it('valet tas bort först när spelet är slut', () => {
   expect(withoutLevels(profiles, { ...final, solved: [] })).toEqual(profiles)
   for (const over of [{ ...final, solved: ['a'] }, { ...final, winner: 'a' }]) {
     expect(withoutLevels(profiles, over)!.a).not.toHaveProperty('level')
+  }
+})
+
+// #899: nissen väljs innan man räknas som spelare. Två kan inte få samma, även när de bläddrar samtidigt.
+it('två som väljer nisse samtidigt får aldrig samma', async () => {
+  const { id } = await room()
+  const phones = [await join(id), await join(id)]
+  for (let i = 0; i < 40; i++) {
+    for (const [index, phone] of phones.entries()) phone.socket.emit('browse', 'figure', i % 2 === index ? 1 : -1)
+    await Promise.all(phones.map(phone => choose(phone, 'ogiltigt')))
+    expect(phones[0]!.seen.roster[0]!.id).not.toBe(phones[1]!.seen.roster[0]!.id)
   }
 })

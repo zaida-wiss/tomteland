@@ -2,13 +2,18 @@ import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView, HostStep } from '@tomteland/shared'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Icon } from './Icon'
+import './meny.css'
 
-export function HostControls({ players, start }: { players: number, start: () => void }) {
+// Efter portalen väljer den som styr TV:n läge (#816). Valet låses för kvällen, så sedan finns bara det valda.
+export function HostControls({ players, mode, start }: { players: number, mode?: 'full' | 'mini', start: (mode: 'full' | 'mini') => void }) {
   return (
-    <div className="game">
+    <div className="game lagesval">
       {/* 2–30 nissar överallt (beslut 2026-12-22, #640). Samma gränser som server/src/limits.ts. */}
-      <button className="nasta" disabled={players < 2 || players > 30}
-        onClick={start}>Starta spelet</button>
+      {([['full', 'Hela spelet', '🕵️'], ['mini', 'Bara minispel', '🎲']] as const).filter(([id]) => !mode || mode === id).map(([id, name, symbol]) => (
+        <button key={id} className="nasta" disabled={players < 2 || players > 30} onClick={() => start(id)}>
+          <span aria-hidden="true">{symbol} </span>{name}
+        </button>
+      ))}
     </div>
   )
 }
@@ -50,6 +55,9 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       {game.phase === 'intro' && !game.paused && !game.wyr && (
         <button onClick={() => sure('Hoppa över introt?', () => host('introdone'))} aria-label="Hoppa över introt" title="Hoppa över introt"><Icon name="skip" /></button>
       )}
+      {(game.news || game.summary) && !game.paused && (
+        <button onClick={() => sure('Gå vidare utan att vänta på alla?', () => host('skip'))} aria-label="Hoppa vidare" title="Hoppa vidare"><Icon name="skip" /></button>
+      )}
       {game.wyr && !game.paused && (
         <button onClick={() => sure('Hoppa över Would you rather?', () => host('skip'))} aria-label="Hoppa över Would you rather" title="Hoppa över Would you rather"><Icon name="skip" /></button>
       )}
@@ -58,6 +66,9 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       )}
       {game.auction && !game.auction.resolved && !game.paused && (
         <button onClick={() => sure('Hoppa över auktionen? Buden som finns räknas.', () => host('skip'))} aria-label="Hoppa över auktionen" title="Hoppa över auktionen"><Icon name="skip" /></button>
+      )}
+      {game.mode === 'mini' && game.preparation && !game.paused && (
+        <button onClick={() => host('menu')} aria-label="Tillbaka till menyn" title="Tillbaka till menyn"><Icon name="back" /></button>
       )}
       {game.preparation && !game.paused && (
         <button onClick={() => sure('Sluta vänta på Redo? Minispelet startar med dem som är redo. Är de färre än två hoppas det över.', () => host('skip', 'preparation'))} aria-label="Sluta vänta på Redo" title="Sluta vänta på Redo"><Icon name="skip" /></button>
@@ -71,7 +82,7 @@ export function HostBar({ game, host, end }: { game: GameView, host: (action: Pa
       {game.bet?.stage === 'ready' && !game.paused && (
         <button onClick={() => sure('Byta till en ny utmaning?', () => host('swap'))} aria-label="Byt utmaning" title="Byt utmaning"><Icon name="swap" /></button>
       )}
-      {(timing || reaction || betting || letters || (!!game.drawing?.match && !game.drawing.match.result) || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
+      {!game.timing?.utslag && (timing || reaction || betting || letters || (!!game.drawing?.match && !game.drawing.match.result) || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}
       {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}

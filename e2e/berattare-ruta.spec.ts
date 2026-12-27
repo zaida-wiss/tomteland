@@ -20,6 +20,11 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   const ruta = tv.locator('.narration-caption .transcript')
   for (const place of ['intro', 'charades-start', 'charades-play', 'charades-result', 'final'] as const) {
     await jump(tv, place, phones)
+    // Efter minispelet säger berättaren inget: larmet har sin egen skärm efter Would you rather (#946).
+    if (place === 'charades-result') {
+      await expect(ruta).toHaveCount(0)
+      continue
+    }
     // Sagan är slut först när gissningarna är bedömda (#718). Under diskussionen säger berättaren inget.
     if (place === 'final') {
       await expect(tv.getByText('Diskussion.')).toBeVisible()
@@ -28,6 +33,12 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
         tv.once('dialog', dialog => void dialog.accept())
         await tv.getByRole('button', { name }).click()
       }
+      // Ingen har gissat, så ingen har löst mysteriet: sagan är inte slut och berättaren säger inget (#312, #718).
+      await expect(tv.getByText('Nu spelar vi ett minispel till.')).toBeVisible()
+      await expect(ruta).toHaveCount(0)
+      // Slutorden kommer när spelet avslutas.
+      tv.once('dialog', dialog => void dialog.accept())
+      await tv.getByRole('button', { name: 'Avsluta spelet' }).click()
     }
     await expect(ruta).toBeVisible()
     const covered = await ruta.evaluate(box => {

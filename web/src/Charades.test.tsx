@@ -1,0 +1,110 @@
+import { expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { MinigameView } from '@tomteland/shared'
+import { Charades } from './Charades'
+
+const none = () => undefined
+const round: MinigameView = { actor: 1, countdown: 0, reading: 0, remaining: 30000, finished: false, turn: 2, turns: 4, points: [100, 50, 0, 50], correct: [] }
+const names = ['Alva', 'Bo', 'Cim', 'Dan']
+const profiles = [{ seat: 2, id: 'nisse-01', face: undefined, photo: undefined, playerName: 'Robin' }]
+const html = (extra: Partial<MinigameView>, tv = true) => renderToStaticMarkup(
+  <Charades round={{ ...round, ...extra }} tv={tv} names={names} profiles={profiles as never} guess={none} />)
+const text = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replace(/ +/g, ' ')
+
+// #974: inga lag. Alla gissar själva.
+it('säger omgången och vem som visar, utan lag', () => {
+  const tv = text(html({}))
+  expect(tv).toContain('Omgång 2 av 4')
+  expect(tv).toContain('Alva visar')
+  expect(tv).not.toMatch(/\blag(et)?\b/i)
+  expect(text(html({ seat: 2 }, false))).toContain('Du har 50 poäng')
+})
+
+it('listar dem som har gissat rätt under tiden, med ansikte och namn i den ordning de tryckte', () => {
+  const tv = html({ correct: [4, 2] })
+  expect(text(tv).indexOf('Dan')).toBeLessThan(text(tv).indexOf('Bo'))
+  expect(tv).toContain('resultat-ansikte')
+  expect(text(tv)).toContain('Robin')
+})
+
+it('säger till den som gissat rätt att vänta, utan kort', () => {
+  const shown = text(html({ seat: 2, solved: true, correct: [2] }, false))
+  expect(shown).toContain('Rätt!')
+  expect(shown).toContain('Ditt svar är inskickat')
+  expect(shown).toContain('Titta på TV:n')
+})
+
+it('visar svaret och de rätta med summan efter varje charad på TV:n', () => {
+  const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4] }))
+  expect(shown).toContain('Det var: En katt')
+  expect(shown).toMatch(/Bo \+50 poäng · totalt 50 .*Dan \+50 poäng · totalt 50/)
+  expect(shown).not.toContain('tomtepengar')
+  expect(text(html({ finished: true, answer: 'En katt', correct: [] }))).toContain('Ingen gissade rätt.')
+})
+
+// #981: mobilen har bara det egna.
+it('mobilen visar efter charaden bara det egna och hänvisar till TV:n', () => {
+  const done = { finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [2] }
+  const right = text(html({ ...done, seat: 2 }, false))
+  expect(right).toContain('Du gissade rätt: +50 poäng')
+  expect(right).toContain('Du har 50 poäng')
+  expect(right).toContain('Titta på TV:n')
+  const wrong = html({ ...done, seat: 3 }, false)
+  expect(text(wrong)).toContain('Du har 0 poäng')
+  expect(text(wrong)).not.toContain('Du gissade rätt')
+  for (const other of ['En katt', 'child-05', '<li', 'Ingen gissade rätt']) expect(wrong).not.toContain(other)
+})
+
+it('säger vad man fick när julcharaderna är slut', () => {
+  const done = { finished: true, answer: 'En katt', correct: [2], payouts: [100, 100, 0, 0] }
+  expect(text(html(done))).toContain('Julcharaderna är slut')
+  expect(text(html(done))).toContain('Den som har visat får lika mycket som den som gissat bäst')
+  expect(text(html({ ...done, seat: 1 }, false))).toContain('Du fick 100 tomtepengar')
+  expect(text(html({ ...done, seat: 3 }, false))).toContain('Du fick inga tomtepengar')
+})
+
+// #906: gissarna väljer bland bildkort i mobilen. Varje kort har symbol och fras, och bilden läggs ovanpå när den finns.
+const cards = [{ id: 'child-05', text: 'En katt', symbol: '🐈', clip: 'charad-uppdrag-1' }, { id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', clip: 'charad-uppdrag-2' }]
+const playing: Partial<MinigameView> = { cards, seat: 2 }
+
+it('visar korten för gissaren, med tillgängligt namn, symbol och bildfil efter kortets id', () => {
+  const shown = html(playing, false)
+  expect(shown).toContain('aria-label="En katt"')
+  expect(shown).toContain('🐈')
+  expect(shown).toContain('src="/charader/child-05.webp"')
+  expect(shown).toContain('>En fågel som flyger<')
+})
+
+// #928: varje kort går att få uppläst. Högtalaren är en egen knapp utanför kortet, så att den aldrig gissar.
+it('har en egen högtalare vid varje kort, utanför kortets knapp', () => {
+  const shown = html(playing, false)
+  const buttons = shown.match(/<button[\s\S]*?<\/button>/g)!
+  for (const card of cards) expect(buttons.filter(b => b.includes(`aria-label="Lyssna på: ${card.text}"`))).toHaveLength(1)
+  expect(buttons.filter(b => b.includes('class="kort"'))).toHaveLength(2)
+  for (const card of buttons.filter(b => b.includes('class="kort"'))) expect(card.slice(7)).not.toContain('<button')
+})
+
+it('visar inga kort under läsningen, och aldrig på TV:n', () => {
+  expect(html({ ...playing, reading: 5000 }, false)).not.toContain('En katt')
+  expect(html(playing)).not.toContain('En katt')
+})
+
+it('döljer alternativen under låset och säger det med symbol, text och nedräkning', () => {
+  const shown = text(html({ ...playing, lock: { id: 90000, ms: 10000 } }, false))
+  expect(shown).not.toContain('En katt')
+  expect(shown).toContain('✖')
+  expect(shown).toContain('Fel svar')
+  expect(shown).toContain('10 s')
+})
+
+it('säger till den som visar att de andra väljer på sina mobiler, utan att peka ut någon själv', () => {
+  const shown = html({ prompt: undefined, seat: 1 }, false) + html({ prompt: 'En katt', seat: 1, countdown: 0 }, false)
+  expect(shown).not.toContain('Vem gissade rätt')
+})
+
+// #978: svaret visas med kortets bild, så att även den som inte läser ser vad det var.
+it('visar kortets symbol och bild vid det rätta svaret på TV:n', () => {
+  const shown = html({ finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [] })
+  expect(shown).toContain('src="/charader/child-05.webp"')
+  expect(shown).toContain('🐈')
+})

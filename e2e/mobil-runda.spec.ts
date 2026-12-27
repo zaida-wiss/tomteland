@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait, expectPlayers } from './helpers.js'
+import { skipWait, expectPlayers, skipWyr } from './helpers.js'
 import { joinGame, typeNisseName } from './intro.js'
 
 // Beslut 2026-12-23 (grillning av #429): på korta mobiler (under 600 px höjd) krymper marginalen i rubriken
@@ -26,11 +26,12 @@ test('runda 2 med fyra spelare ryms på 320×568: spelbok-knappen syns helt', as
   await tv.emulateMedia({ reducedMotion: 'reduce' })
   const phones = await join(browser, tv)
   tv.on('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  tv.removeAllListeners('dialog')
+  await skipWyr(tv)
   await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
   tv.removeAllListeners('dialog')
   await skipWait(tv)

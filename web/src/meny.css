@@ -1,0 +1,13 @@
+/* Menyn i läge B (#816): en ruta per minispel, fem i bredd så att alla nio ryms på TV:n. */
+.meny { width: 100% }
+.meny ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin: 1rem 0 0; padding: 0; list-style: none }
+.meny li { display: flex }
+.meny button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 8rem; padding: .6rem; border-radius: 1.2rem }
+.meny-bild { font-size: 3rem; line-height: 1.1 }
+/* Ett spel för få spelare: streckad kant och text, inte bara färg. */
+.meny button:disabled { cursor: default; border-style: dashed; color: #c9c9c9 }
+.meny button:disabled .meny-bild { filter: grayscale(1) }
+
+/* De två valen efter portalen (#816), sida vid sida när de ryms. */
+.lagesval { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem }
+.lagesval button { font-size: 1.3em; min-width: 11rem }

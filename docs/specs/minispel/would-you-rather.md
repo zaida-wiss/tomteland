@@ -16,15 +16,15 @@ Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026
 8. **Uppläsning** (korta inspelade klipp, ett per fråga och ett per svar, på varje telefon i telefonens egen visningsordning): en knapp spelar upp frågan och **alla alternativ**; texten **lyser på det som läses upp**. Alltid **vänster till höger och sedan neråt** i den ordning rutorna visas, oavsett blandning. Barnen kan lyssna hur många gånger de vill.
 9. **Frågebank om 40 frågor** (ägaren 2026-12-20, ändrar 32 till 40): åtta frågetyper (grupper) med **fem varianter** var (A–E), fem svar per fråga; **en variant per grupp dras** per spel, alltså åtta frågor. Alla fem svar i en fråga testar ett drag var. Texterna står i `WYR_QUESTIONS.md`. Varje frågetyp mäter en viss sak. 
 10. **Senare platser** får en annan frågetyp om misstankar: placera ut en spelare som har med misstankar att göra, ungefär som i Förrädarna.
-11. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte) och är inte valda än. Dagens former (▲ ● ■ ◆ ★) är tillfälliga platshållare som följer rutan, inte svaret.
+11. **Bildstöd:** varje svarsalternativ har en **symbol som passar texten**, så att barn får bildstöd. Det är **inte en emoji** utan en **riktig, genererad bild som läggs in i spelet** (en bildfil per svar, alltså 200 bilder för 40 frågor med fem svar). Bilderna **väljs i designarbetet** enligt `docs/design/DESIGN_SYSTEM.md` (symboler gissas inte). Alla 40 frågorna (1A–8E) har sina bilder (beslut 2026-12-27, #919, #927, #933 och #939), ovanför svarstexten på TV och mobil. Formerna (▲ ● ■ ◆ ★) står kvar framför texten och följer svaret.
 12. **Misstankar** i spelboken: grad 0–5, start 3 (se DECISIONS).
 
 ## Från svar till lag och roller
 
-Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
+Alla väljer samtidigt och i hemlighet. Varje spelare placerar sin egen nisse och gissar var en slumpad nissekompis står. Ingen får sig själv och varje nisse blir gissad av exakt en annan spelare. Vid två spelare gissar de alltså på varandra. Vid tre eller fler får man en ny nissekompis varje fråga: alla andra en gång innan någon kommer igen, aldrig samma två frågor i rad (ägaren 2026-12-27, #934). Lämnar en spelare mitt i spelet undviks förra kompisen så långt det går; med tre kvar går det inte alltid för alla. Först när de deltagande spelarna svarat visas placeringar och träffar på TV:n. Det egna svaret ger profilpoäng även om gissningen är fel.
 
 - Varje gång man spelar ska minst en fråga handla om att stå i centrum med allas blickar på sig (beslut 2026-12-23, #240). Det uppfylls av grupp 1 i [frågebanken](../WYR_QUESTIONS.md), eftersom en fråga ur varje grupp alltid dras. Ingen extra fråga läggs till.
-- Bara Extraversion används ur profilen, för att skydda den som absolut inte vill uppträda, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
+- Bara Extraversion används ur profilen, för att skydda den som absolut inte vill uppträda, enligt [julcharader](julcharader.md#antal-charader-och-vem-som-visar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 - Peka ut kan köpas för uppgifter som kräver socialt mod, och den utpekade kan passa vidare med Friköp ([auktionens utbud](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
 
 Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast startplats återställd och granskningsprincip«, »Första minispelet är Would you rather«, »Would you rather: vad svaren ska användas till« och »Beslut: den utpekade kan pekas ut och passa vidare«. Den återställda startplatsen ersätter den äldre beskrivningen av frågorna före första minispelet. Fem svar och banken med 40 frågor ersätter tidigare omfattningar.
@@ -50,7 +50,7 @@ Källor i [beslutsloggen](../../DECISIONS.md) den 20 december 2026 är »Fast st
 1. Frågebank och dragning #165.
 2. [Bildplanering #159](../WYR_BILDPLAN.md) och bildstöd #169.
 3. Uppläsning #168 är byggd (klippen är skapade med röstskriptet).
-4. Bara Extraversion används ur profilen, enligt [julcharader](julcharader.md#lag-och-omgångar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
+4. Bara Extraversion används ur profilen, enligt [julcharader](julcharader.md#antal-charader-och-vem-som-visar) (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #164.
 5. Beslutad mobilspelplan med dra och släpp #173.
 6. Misstankefrågor på senare platser. Blockeras av grillning.
 7. Telefonsamtal per plats. Blockeras av grillning.

@@ -34,6 +34,11 @@ function connect(token: string = randomUUID()) {
   return socket
 }
 
+// Socket.IO håller bara ordningen inom en anslutning. Varje steg väntas därför in innan en annan skickar (#871).
+// Första rostern efter join kan komma före nivån, så nivån kvitteras.
+const joinAs = (phone: Socket, id: unknown, level: 'adult' | 'child') =>
+  new Promise<boolean>(resolve => phone.emit('join', id).emit('level', level, resolve))
+
 it('pausar när den som är på tur tappar anslutningen medan klockan går', async () => {
   server = createServer(':memory:', () => now, { devTools: true })
   server.http.listen(0, '127.0.0.1')
@@ -42,9 +47,12 @@ it('pausar när den som är på tur tappar anslutningen medan klockan går', asy
   const [id] = await once(tv.emit('create'), 'room')
   const first = connect()
   const second = connect()
-  for (const phone of [first, second]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
+  for (const phone of [first, second]) await joinAs(phone, id, 'adult')
   const ready = seen(tv, bet => bet.stage === 'ready')
+  const betting = seen(second, bet => bet.stage === 'betting')
   tv.emit('devJump', 'bet')
+  await betting
+  second.emit('wager', 'abstain', 0)
   await ready
   const running = seen(tv, bet => bet.stage === 'running')
   first.emit('begin')
@@ -64,10 +72,13 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   const token = randomUUID()
   const first = connect(token)
   const second = connect()
-  for (const [phone, level] of [[first, 'child'], [second, 'adult']] as const) await once(phone.emit('join', id).emit('level', level), 'roster')
+  for (const [phone, level] of [[first, 'child'], [second, 'adult']] as const) await joinAs(phone, id, level)
 
   const ready = seen(tv, bet => bet.stage === 'ready')
+  const betting = seen(second, bet => bet.stage === 'betting')
   tv.emit('devJump', 'bet')
+  await betting
+  second.emit('wager', 'abstain', 0)
   const shown = (await ready).bet!.challenge!.text
   expect(ORAL_PAIRS.map(p => p.child.text)).toContain(shown)
 
@@ -97,14 +108,22 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   const result = seen(tvAgain, bet => bet.stage === 'result')
   now += 2000
   const challenge = ORAL_PAIRS.find(p => p.child.text === shown)!.child
+  const protest = seen(tvAgain, bet => bet.stage === 'protest')
   if (challenge.hold) now += challenge.seconds! * 1000
   else { first.emit('stop'); first.emit('stop') }
+  // Protesttiden (#536) går ut utan protest.
+  await protest
+  now += 10000
   expect((await result).bet).toMatchObject({ cleared: true, reward: 50 })
   expect(await coins).toBe(50)
 
   // Efter resultatet går turen vidare av sig själv.
-  const next = seen(second, bet => bet.stage === 'ready')
+  const next = seen(second, bet => bet.stage === 'betting')
   now += 6000
   expect((await next).bet).toMatchObject({ actor: 2, mine: true })
+  // Den som är barn tittar nu och avstår, så att klockan kan starta för den andra.
+  const cleared = seen(second, bet => bet.stage === 'ready')
+  first.emit('wager', 'abstain', 0)
+  await cleared
   expect(rejected).toBe(false)
 })

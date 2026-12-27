@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
 import { newGame, play, view, type Command, type Game, type RoundContext } from './engine.js'
-import type { Minigame } from './playOrder.js'
+import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
 
 // Inkopplingarna (#723–#727, #729, #730): varje färdigt minispel startar på sin lottade plats,
 // går att ta sig förbi och spelet går vidare. Testgräns: play() och view().
@@ -26,6 +26,9 @@ function preparing(id: Minigame, who = players, wired = true) {
   let game = run(newGame(), { type: 'start', players: who }, at)
   game = { ...game, order: [id, ...game.order!.filter(other => other !== id)] }
   game = run(game, { type: 'host', action: 'introdone' }, at)
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = run(game, { type: 'host', action: 'skip' }, at)
+  game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
   return run(game, { type: 'host', action: 'skip' }, at)
 }
@@ -34,7 +37,7 @@ const skip = (game: Game) => run(game, { type: 'host', action: 'skip' })
 
 const BUILT: [Minigame, (game: Game) => unknown, RegExp][] = [
   ['gissa-tiden', game => game.timing, /två minuter/],
-  ['sorteringskampen', game => game.sorting, /Sortera/],
+  ['sorteringskampen', game => game.sorting?.kind ? undefined : game.sorting, /Sortera/],
   ['ballongtavling', game => game.sorting?.kind === 'balloons' ? game.sorting : undefined, /ballong/i],
   ['reaktionsfoto', game => game.reaction, /bild/],
   ['saker-pa-det-muntligt', game => game.bet, /Säker på det/],
@@ -58,6 +61,9 @@ describe.each(BUILT)('%s i spelordningen', (id, state, about) => {
 
   it('går att hoppa över, ger de tre minuterna efteråt och lämnas vid nästa plats', () => {
     let game = skip(ready(preparing(id)))
+    expect(game.summary).toBe('outcome')
+    // Förbi utfallet och resultatlistan (#760).
+    game = skip(skip(game))
     expect(game.wait?.after).toBe(true)
     game = skip(game)
     for (const player of players) game = run(game, { type: 'done', player })
@@ -68,18 +74,63 @@ describe.each(BUILT)('%s i spelordningen', (id, state, about) => {
   })
 })
 
-it('julcharader spelas på sin egen plats och på platser vars minispel inte är byggt', () => {
-  for (const id of ['julcharader', 'saker-pa-det-fysiskt'] as const) {
-    expect(ready(preparing(id)).minigame).toMatchObject({ finished: false })
+// Julcharader bara en gång per spel (#902). Testgräns: startMinigame() på varje plats och view().
+const PLAYED: [Minigame, (game: Game) => unknown, RegExp][] = [['julcharader', game => game.minigame, /julfras/], ...BUILT]
+const crowd = (count: number) => Array.from({ length: count }, (_, i) => 's' + i)
+/** Vad som spelas på plats 2–10, och förklaringen som visas före. Spelet går genom JSON, som vid en omstart. */
+function evening(who: string[], order = drawOrder()) {
+  const at = { now: 1000, online: who, wired: true }
+  const started = { ...run(newGame(), { type: 'start', players: who }, at), order }
+  return order.map((_, index) => {
+    const place: Game = { ...started, phase: `round-${index + 2}` as Game['phase'], ready: [] }
+    const about = view(JSON.parse(JSON.stringify(place)) as Game, undefined, 1000, undefined, who).preparation!.about
+    const game = startMinigame(place, at)
+    const found = PLAYED.filter(([, state]) => state(game))
+    expect(found).toHaveLength(1)
+    const [id, , text] = found[0]!
+    expect(about).toMatch(text)
+    return id
+  })
+}
+
+describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
+  const playable = PLAYED.map(([id]) => id).filter(id => count >= 4 || id !== 'rita-gissa').sort()
+  const nights = () => Array.from({ length: 100 }, () => evening(crowd(count)))
+
+  it('spelar julcharader på exakt en plats', () => {
+    for (const night of nights()) expect(night.filter(id => id === 'julcharader')).toHaveLength(1)
+  })
+
+  it('utelämnar inget spel, och upprepar andra spel jämnt och aldrig två gånger i rad', () => {
+    for (const night of nights()) {
+      expect([...new Set(night)].sort()).toEqual(playable)
+      for (const id of playable) expect(night.filter(other => other === id).length).toBeLessThanOrEqual(2)
+      night.forEach((id, index) => expect(id).not.toBe(night[index - 1]))
+    }
+  })
+})
+
+it('en plats med Säker på det? Fysiskt, eller Rita-gissa för två eller tre, spelar ett annat byggt minispel', () => {
+  for (const [id, count] of [['saker-pa-det-fysiskt', 2], ['saker-pa-det-fysiskt', 30], ['rita-gissa', 2], ['rita-gissa', 3]] as const) {
+    const order: Minigame[] = [id, ...drawOrder().filter(other => other !== id)]
+    expect(evening(crowd(count), order)[0]).not.toBe('julcharader')
   }
 })
 
-it('Rita-gissa för två eller tre spelare är inte byggt, så julcharader spelas i stället', () => {
-  const three = players.slice(0, 3)
-  const game = ready(preparing('rita-gissa', three), three)
-  expect(game.drawing).toBeUndefined()
-  expect(game.minigame).toMatchObject({ finished: false })
-  expect(view(preparing('rita-gissa', three), undefined, 1000).preparation?.about).toMatch(/julfras/)
+it('det extra minispelet efter en final utan rätt svar är inte julcharader och inte samma som sist', () => {
+  for (const count of [2, 4]) for (let i = 0; i < 100; i++) {
+    const who = crowd(count)
+    const at = { now: 1000, online: who, wired: true }
+    const order: Minigame[] = drawOrder()
+    const before = evening(who, order)[8]
+    const closed: Game = { ...run(newGame(), { type: 'start', players: who }, at), order, phase: 'final', solved: [] }
+    let game = closed
+    for (const player of who) game = run(game, { type: 'done', player }, at)
+    game = run(game, { type: 'next', player: who[0]! }, at)
+    const played = evening(who, game.order!)[8]
+    expect(played).not.toBe('julcharader')
+    expect(played).not.toBe(before)
+  }
 })
 
 it('utan inkoppling (testläget) spelas julcharader på alla platser', () => {
@@ -128,9 +179,9 @@ it.each([[{}, true], [{ baraCharader: true }, undefined]] as const)('servern kop
 
 it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från platsen innan', (id, state) => {
   const before = ready(preparing('julcharader'))
-  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, teams: before.teams })
+  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, series: before.series })
   expect(state(game)).toBeDefined()
   expect(game.minigame).toBeUndefined()
-  expect(game.teams).toBeUndefined()
+  expect(game.series).toBeUndefined()
   expect(view(game, undefined, 1000).minigame).toBeUndefined()
 })

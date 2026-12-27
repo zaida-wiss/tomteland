@@ -10,7 +10,7 @@ import { startTiming } from './timing.js'
 
 // Spelordningen (#476): vilket minispel som ligger på plats 2–10. Would you rather är alltid först och lottas inte.
 // Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
-const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
+export const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
   'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
 export type Minigame = typeof MINIGAMES[number]
 
@@ -39,14 +39,14 @@ const BUILT: Built = {
   'bokstavsgroten': startLettersGame,
   'rita-gissa': drawing
 }
-const ABOUT: Record<Minigame, string> = {
-  julcharader: 'En nisse visar en julfras utan ord. Ni andra gissar högt.',
+// Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
+const ABOUT: Record<Exclude<Minigame, 'saker-pa-det-fysiskt'>, string> = {
+  julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
   'gissa-tiden': 'Stoppa din tid på mobilen när du tror att två minuter har gått.',
   sorteringskampen: 'Sortera era egna bollar. Stoppa din tid på mobilen när du är klar.',
   ballongtavling: 'Flytta muggarna med en ballong. Stoppa din tid på mobilen när du är klar.',
   reaktionsfoto: 'Ni får en mening. Ta en bild av er reaktion med mobilen.',
   'saker-pa-det-muntligt': 'Säker på det? En i taget får en muntlig utmaning på tid.',
-  'saker-pa-det-fysiskt': 'En nisse visar en julfras utan ord. Ni andra gissar högt.',
   bokstavsgroten: 'Flytta bokstäverna på mobilen tills det blir ett julord.',
   'rita-gissa': 'En i laget ritar på mobilen och laget gissar högt.'
 }
@@ -61,21 +61,62 @@ export function minigameAt(game: Game): Minigame | undefined {
   return game.phase.startsWith('round-') ? game.order?.[Number(game.phase.slice(6)) - 2] : undefined
 }
 
-// Utan inkopplingen (testläget) och för det som inte är byggt spelas julcharader.
+// Utan inkopplingen (testläget) spelas julcharader på alla platser.
 const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charades }
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
-  const id = minigameAt(game)
-  const plays = id && built(game)[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
-  return ABOUT[plays ? id : 'julcharader']
+  return ABOUT[(game.pick ?? playedAt(game, present)) as keyof typeof ABOUT]
 }
 
-/** Startar platsens minispel. En placeholder spelas tills vidare som julcharader, precis som före #476. */
+/** Det valda spelet i läge B (#816), utan spelordning. Inget resultat när det inte går att starta. */
+export function startPicked(game: Game, id: Minigame, context: RoundContext): Game | undefined {
+  const started = BUILT[id]?.(game, context)
+  if (!started) return
+  // Julcharader med för få kvar ger inget spel.
+  if (id === 'julcharader') return started.minigame && !started.minigame.finished ? started : undefined
+  return { ...started, minigame: undefined, series: undefined }
+}
+
+export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
+
+const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
+
+// Julcharader spelas bara på sin egen plats (#902). En plats vars minispel inte går att spela får ett annat byggt
+// spel: det som förekommer minst, och inte samma som på platsen före eller efter. Lotten om ordningen avgör vilket,
+// så att svaret är detsamma före spelet, efter en återanslutning och efter en omstart.
+function schedule(order: Minigame[], present: number): Minigame[] {
+  const others = MINIGAMES.filter(id => id !== 'julcharader' && playable(id, present))
+  const plan: (Minigame | undefined)[] = order.map(id => playable(id, present) ? id : undefined)
+  const uses = (id: Minigame) => plan.filter(other => other === id).length
+  for (const place of plan.keys()) {
+    if (plan[place]) continue
+    const later = [...order.slice(place + 1), ...order.slice(0, place), ...others]
+    plan[place] = later.filter(id => others.includes(id) && id !== plan[place - 1] && id !== plan[place + 1])
+      .reduce((best, id) => uses(id) < uses(best) ? id : best)
+  }
+  return plan as Minigame[]
+}
+
+// Det som faktiskt kommer att spelas. Spel som sparades innan ordningen fanns spelar julcharader.
+function playedAt(game: Game, present: number): Minigame {
+  if (!game.wired || !minigameAt(game)) return 'julcharader'
+  return schedule(game.order!, present)[Number(game.phase.slice(6)) - 2]!
+}
+
+/** Minispelet efter en final utan rätt svar (#312): aldrig julcharader, och inte samma som på sista platsen. */
+export function drawExtra(game: Game, present: number, draw: (size: number) => number = randomInt): Minigame {
+  const last = game.order && schedule(game.order, present)[8]
+  const choices = MINIGAMES.filter(id => id !== 'julcharader' && id !== last && playable(id, present))
+  return choices[draw(choices.length)]!
+}
+
+/** Startar platsens minispel. */
 export function startMinigame(game: Game, context: RoundContext, start = built(game)): Game {
-  const id = minigameAt(game)
+  const present = game.players.filter(p => !game.left.includes(p) && context.online.includes(p)).length
+  const id = game.wired ? playedAt(game, present) : minigameAt(game)
   const other = id && id !== 'julcharader' ? start[id]?.(game, context) : undefined
   // En julcharad från platsen innan får inte ligga kvar och synas bredvid det nya minispelet.
-  if (other) return { ...other, minigame: undefined, teams: undefined }
+  if (other) return { ...other, minigame: undefined, series: undefined }
   return charades(game, context) ?? { ...game, minigame: undefined }
 }

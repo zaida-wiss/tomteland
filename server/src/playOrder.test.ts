@@ -29,11 +29,13 @@ const prepare = (game: Game) => players.reduce((g, player) => run(g, { type: 're
 const leavePlace = (game: Game) => run(players.reduce((g, player) => run(g, { type: 'done', player }), game), { type: 'next', player: 'a' })
 /** Från start till finalen. `each` får spelet när minispelet på varje plats har börjat. */
 function playThrough(game: Game, each: (game: Game) => void) {
-  game = skip(run(game, { type: 'host', action: 'introdone' }))
+  // Förbi Would you rather, resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = skip(skip(skip(run(game, { type: 'host', action: 'introdone' }))))
   while (game.phase !== 'final') {
     game = prepare(skip(game))
     each(game)
-    game = leavePlace(skip(skip(game)))
+    // Förbi minispelet, utfallet, resultatlistan (#760) och väntan.
+    game = leavePlace(skip(skip(skip(skip(game)))))
   }
   return game
 }
