@@ -37,7 +37,7 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
-import { sceneFor } from './scenes'
+import { sceneAt } from './scenes'
 import { alvFor, alvar } from './alvar'
 import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
@@ -426,7 +426,7 @@ function App() {
   // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
   // Bara minispel har inga platser att resa mellan (#816).
   const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
-  const scene = sceneFor(place)
+  const scene = sceneAt(place, !!game?.auction)
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
