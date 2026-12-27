@@ -125,7 +125,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
 }
 
 // Långa namn får inte skjuta listan utanför en liten mobil.
-test('resultatlistan med långa namn ryms på 320 × 568', async ({ browser, page: tv }) => {
+test('mobilens eget resultat ryms på 320 × 568, utan listan', async ({ browser, page: tv }) => {
   test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
   test.setTimeout(60000)
   await tv.goto('/')
@@ -138,13 +138,10 @@ test('resultatlistan med långa namn ryms på 320 × 568', async ({ browser, pag
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   await goOn(tv)
-  const list = phone.getByRole('region', { name: 'Resultat och poäng' })
-  await expect(list.getByRole('listitem')).toHaveCount(3)
-  for (const row of await list.getByRole('listitem').all()) {
-    const box = (await row.boundingBox())!
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(320)
-  }
+  const own = phone.getByRole('region', { name: 'Resultat och poäng' })
+  await expect(own).toContainText('Du fick +')
+  await expect(own).toContainText('Titta på TV:n.')
+  await expect(own.getByRole('listitem')).toHaveCount(0)
   expect(await phone.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   for (const socket of spelare) socket.disconnect()
   await phone.close()

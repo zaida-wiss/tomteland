@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Mobilen ren från text, resultatlistan bara på TV:n (ägaren, #981 och #982)
+Ägaren: ”det är endast på tvn som resultatlistan skall visas” och ”Håll mobilen ren från text och hänvisa till tvn för sådant som gäller alla”. Mobilen visar det egna och ”Titta på TV:n”. Ersätter att listan visas likadant på TV och mobil (#760, #974) och att charadbilden visas i mobilen (#978). Tolkning: även rätt svar gäller alla och står bara på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#tyst-mobil-medan-tvn-berättar-beslut-2026-12-20-ändrat-2026-12-23).
+
 ## 2026-12-27 – Charadbilden visas vid det rätta svaret (ägaren, #978)
 Ägaren: ”lägg även in bilden i det rätta svaret”. Efter varje charad visas kortets bild bredvid svaret, på TV och mobil. Se [julcharaderna](specs/minispel/julcharader.md).
 
