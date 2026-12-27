@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – `dev` dras in i `stage` före PR till `dev` (ägaren)
+Ägaren: ”dra in dev till stage innan pr till dev”. Står i [AGENTS.md](../AGENTS.md#leverera).
+
 ## 2026-12-27 – Efter svaret: ”Ditt svar är inskickat. Titta på TV:n.” (ägaren, #986)
 Ägaren: ”när du har skickat in ditt svar så skall det stå ditt svar är inskickat, titta på Tv”. Gäller väntevyn i alla minispel och ersätter ”Väntar på de andra”. Se [minispelen](specs/minispel/README.md#yta-och-modal-ägaren-2026-12-26-834).
 
