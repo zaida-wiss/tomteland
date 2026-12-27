@@ -3,6 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Tittarlänk för distans, och större QR-kod med texten till vänster (ägaren, #994 och #1004)
+Ägaren: ”QR koden behöver vara lite större, och texten skall stå till vänster. Lägg även in en länk till tv-vyn ifall fler vill vara med i samma spel på distans. De kan inte styra, men de kan se.”
+
+- Länken ”Titta på distans” under anslutningsuppgifterna ger en vy som TV:ns, live, utan värdknappar. Bara ljudknappen finns. Hur många som helst kan titta. De räknas inte som spelare och kopplar aldrig ner TV:n. Servern slänger allt de skickar.
+- Ersätter, bara för att titta, att spelet är för samma hus (2026-12-16).
+- Hörnskyltens text står till vänster om en större QR-kod. Ersätter halveringen och texten under koden (2026-12-24, #441). Lobbyskyltens förlaga är kvar, lite högre för att länken ska rymmas.
+- Tolkning: länken bär rummets nummer, samma som QR-koden. Den som har länken kan alltså också gå med som spelare före start.
+
 ## 2026-12-27 – Lämna-knappen är kvar (ägaren, #1001)
 Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka är öppet.
 

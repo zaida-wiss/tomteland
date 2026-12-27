@@ -37,7 +37,7 @@ import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
 import { sceneFor } from './scenes'
-import { alvFor } from './alvar'
+import { alvFor, alvar } from './alvar'
 import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
@@ -48,17 +48,22 @@ import './style.css'
 import './mobile.css'
 import './minispel-ram.css'
 import { Profiles, PlayerBar } from './Profiles'
+import { TittaLank, watchLink } from './TittaLank'
 import { devBridge } from './devBridge'
 
 const localWeb = `http://127.0.0.1:${import.meta.env.VITE_TEST_WEB_PORT ?? '4173'}`
 const localApi = `http://127.0.0.1:${import.meta.env.VITE_TEST_API_PORT ?? '3000'}`
 const endpoint = import.meta.env.VITE_SOCKET_URL || (location.origin === localWeb ? localApi : undefined)
 const hostId = new URLSearchParams(location.search).get('tv')
-const tv = location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId)
+// Tittarlänken (#994): TV:ns vy på distans. Den styr ingenting och sparar ingenting.
+const viewId = location.pathname.match(/^\/titta\/([0-9a-f-]{36})\/?$/i)?.[1]
+const viewer = !!viewId
+const viewerAlv = alvar[Number(new URLSearchParams(location.search).get('alv'))] ?? alvar[0]
+const tv = viewer || (location.pathname === '/' && !!hostId && /^[a-f0-9]{36}$/.test(hostId))
 const home = location.pathname === '/' && !tv
 const manual = home || /^\/join\/?$/.test(location.pathname)
 const currentRoom = () => location.pathname.match(/^\/join\/([^/]+)\/?$/)?.[1]
-const host = tv ? hostId : null
+const host = tv && !viewer ? hostId : null
 
 // Klockan är ett felsökningsverktyg för anslutningen och visas bara med ?klocka i adressen.
 if (new URLSearchParams(location.search).has('klocka')) sessionStorage.setItem('klocka', '1')
@@ -69,7 +74,7 @@ function randomId() {
   return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
 }
 
-const expiredOnLoad = sweep().has(sessionKey(host, currentRoom()))
+const expiredOnLoad = sweep().has(sessionKey(host, currentRoom())) && !viewer
 
 function latestGame() {
   try {
@@ -155,6 +160,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const infoRuta = vy === 'info' && iMarginalen(<InfoRuta steg={stegId(game)} close={() => setVy(undefined)}
     berattat={room ? berattarlogg(localStorage, roomKey(room)).las().at(-1) : undefined} />)
   if (game.phase === 'lobby') {
+    if (viewer) return null
     return tv ? (
       <HostControls players={players} mode={game.mode}
         start={mode => { if (!socket.connected) return; if (mode === 'mini') socket.emit('start', undefined, mode); else socket.emit('start') }} />
@@ -234,7 +240,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.menu && (tv
-            ? <MenyTv games={game.menu} pick={id => { if (socket.connected) socket.emit('pick', id) }} />
+            ? <MenyTv games={game.menu} pick={viewer ? undefined : id => { if (socket.connected) socket.emit('pick', id) }} />
             : <MenyMobil />)}
           {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
@@ -255,8 +261,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
             ? <SorteringskampenTv sorting={game.sorting} names={game.names}
-                stop={seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
-                arrange={{ size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }} />
+                stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
+                arrange={viewer ? undefined : { size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }} />
             : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={game.names}
@@ -413,7 +419,7 @@ function App() {
       if (closed) return
       closed = true
       window.clearTimeout(timeout)
-      forget(sessionKey(host, currentRoom()))
+      if (!viewer) forget(sessionKey(host, currentRoom()))
       socket.disconnect()
       setEnded(reason)
       setState(undefined)
@@ -430,13 +436,13 @@ function App() {
       window.clearTimeout(timeout)
       const expired = sweep()
       const key = activeKey()
-      const active = tv || currentRoom()
+      const active = !viewer && (tv || currentRoom())
       if (active) until = savedSession(key)?.until ?? until
       if (active && (expired.has(key) || (until !== undefined && until <= Date.now()))) return finish()
       timeout = window.setTimeout(check, Math.min(60000, active && until ? until - Date.now() : 60000))
     }
     const sync = (event: StorageEvent) => {
-      if (event.newValue === null && (tv || currentRoom()) && event.key === sessionKey(host, currentRoom())) finish()
+      if (!viewer && event.newValue === null && (tv || currentRoom()) && event.key === sessionKey(host, currentRoom())) finish()
     }
     window.addEventListener('storage', sync)
     const reportVisibility = () => {
@@ -457,14 +463,15 @@ function App() {
       setRejected(false)
       setReplaced(false)
       const roomId = currentRoom()
-      if (tv) socket.emit('create')
+      if (viewId) socket.emit('watch', viewId)
+      else if (tv) socket.emit('create')
       else if (roomId) {
         socket.emit('join', roomId)
         sendPhoto(roomId)
       }
       else if (!manual) setRejected(true)
     })
-    if (import.meta.env.DEV && tv) socket.on('room', id => devBridge(id, socket))
+    if (import.meta.env.DEV && tv && !viewer) socket.on('room', id => devBridge(id, socket))
     socket.on('room', id => setInvite(new URL('/join/' + id, location.origin).href))
     socket.on('code', setNumber)
     socket.on('joined', id => {
@@ -491,7 +498,7 @@ function App() {
     socket.on('lifetime', (remaining, room) => {
       if (closed) return
       until = Date.now() + remaining
-      remember(host, token, until, room)
+      if (!viewer) remember(host, token, until, room)
       check()
     })
     socket.on('state', setState)
@@ -509,7 +516,7 @@ function App() {
       setLiveStroke(undefined)
       setGame(view)
     })
-    socket.on('missingRoom', id => { if (id === currentRoom() && savedSession(activeKey())) finish() })
+    socket.on('missingRoom', id => { if (id === viewId || (id === currentRoom() && savedSession(activeKey()))) finish() })
     socket.on('rejected', () => setRejected(true))
     socket.on('ended', finish)
     socket.on('disconnect', reason => {
@@ -540,11 +547,11 @@ function App() {
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered ?? game?.doneSeats} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : game?.doneSeats ? ['Klar', 'Väntar på att bli klar'] : undefined} />}
-      {tv && !ended && state && game && <HostBar game={game}
+      {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !ended && <Overgang fas={place} />}
-      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
+      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}
         onEnd={() => {
@@ -609,7 +616,7 @@ function App() {
                 introduce={name => { if (socket.connected) socket.emit('playerName', name) }}
                 rename={(name, acknowledge) => { if (socket.connected) socket.emit('nickname', name, acknowledge) }}
                 setPhoto={changePhoto}
-                remove={tv && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
+                remove={tv && !viewer && game.phase !== 'lobby' ? seat => { if (confirm('Ta bort nissen från spelet?') && socket.connected) socket.emit('host', 'remove', seat) } : undefined} />}
               {!playing && <>
               {/* TV:n visar spelarnas bilder i stället för antalet mobiler (#688). */}
               {(!tv || bell) && <dl aria-live="polite" className={tv ? undefined : 'hidden-code'}>
@@ -663,6 +670,7 @@ function App() {
         {/* Länken öppnar en mobilvy. Ett enda klick får inte ta någon från TV:n. */}
         <a href={invite} target="_blank" rel="noopener noreferrer"
           onClick={event => { if (!confirm('Öppna mobilvyn i en ny flik?')) event.preventDefault() }}>Gå med</a>
+        <TittaLank href={viewer ? location.href : watchLink(location.origin, invite, hostId!)} />
       </div>
     )}
     </main>
