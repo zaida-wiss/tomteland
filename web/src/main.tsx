@@ -11,6 +11,7 @@ import { ReadyButton } from './ReadyCall'
 import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
+import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { ParcelMobile, ParcelTv } from './Parcel'
 import { berattarlogg } from './berattarlogg'
@@ -37,7 +38,7 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
-import { sceneFor } from './scenes'
+import { sceneAt } from './scenes'
 import { alvFor, alvar } from './alvar'
 import { Overgang } from './Overgang'
 import { createRoot } from 'react-dom/client'
@@ -152,7 +153,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStroke }: { liveStroke?: NonNullable<GameView['drawing']>['strokes'][number], game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
-  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.minigame || game.result || game.parcel?.stage === 'done'))
+  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
@@ -185,7 +186,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const parcel = !!game.parcel && game.parcel.stage !== 'done'
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
   const drawing = !!game.drawing && !game.drawing.match?.result
-  const playing = timing || reaction || betting || letters || parcel || (game.minigame && !game.minigame.finished) || drawing
+  const skating = !!game.skating && game.skating.stage !== 'done'
+  const playing = timing || reaction || betting || letters || skating || parcel || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
@@ -293,11 +295,20 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             : <BokstavsgrotenMobil letters={game.letters}
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
+          {game.skating && (tv
+            ? <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
+            : (skating && <SkridskoMobil skating={game.skating}
+                send={move => { if (socket.connected) socket.volatile.emit('skate', move) }} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
-          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && tv && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
+            // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
+            me.done && (steg || !everyone) ? (
+              // Utfallet och resultatet hänvisar redan till TV:n; där räcker en bock.
+              game.result || game.summary ? <p role="status">✓ Klar</p> : <TittaPaTv />
+            ) :
             <div className="actions">
               {steg ? <ReadyButton text="Klar" disabled={me.done} onClick={() => send('done')} />
                 : <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>}
@@ -353,7 +364,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && iMarginalen(
         <div className="game-tools">
-          {!game.paused && !game.wyr && !timing && !reaction && !letters && !parcel && (
+          {!game.paused && !game.wyr && !timing && !reaction && !letters && !skating && !parcel && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -420,7 +431,7 @@ function App() {
   // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
   // Bara minispel har inga platser att resa mellan (#816).
   const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
-  const scene = sceneFor(place)
+  const scene = sceneAt(place, !!game?.auction)
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
@@ -695,6 +706,8 @@ function App() {
 
 // Utvecklingsvyn för samtalsskärmen (#323). Finns bara i utvecklingsbygget, aldrig i det som driftsätts.
 const samtalVisning = import.meta.env.DEV && new URLSearchParams(location.search).has('samtal')
-createRoot(document.getElementById('root')!).render(samtalVisning
+// Provläget för skridskoåkningens kamera (#1016): ingen anslutning och inget rum.
+const provaSkridskor = new URLSearchParams(location.search).get('prova') === 'skridskor'
+createRoot(document.getElementById('root')!).render(provaSkridskor ? <SkridskoProva /> : samtalVisning
   ? <main><AnonymousCall message="Titta under bordet i bageriet." /></main>
   : <App />)

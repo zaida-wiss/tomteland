@@ -12,6 +12,7 @@ const SPEL: Record<string, [symbol: string, namn: string]> = {
   'saker-pa-det-muntligt': ['🤞', 'Säker på det?'],
   bokstavsgroten: ['🥣', 'Bokstavsgröten'],
   'rita-gissa': ['🎨', 'Rita-gissa'],
+  skridskor: ['⛸️', 'Skridskoåkning'],
   paketet: ['🎁', 'Paketet som sprängs']
 }
 

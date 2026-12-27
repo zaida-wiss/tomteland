@@ -44,7 +44,8 @@ const BUILT: Built = {
   paketet: startParcelGame
 }
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
-const ABOUT: Record<Picked, string> = {
+const ABOUT: Record<Picked | 'skridskor', string> = {
+  skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet och ställ mobilen så att hela du syns.',
   julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
   'gissa-tiden': 'Stoppa din tid på mobilen när du tror att två minuter har gått.',
   sorteringskampen: 'Sortera era egna bollar. Stoppa din tid på mobilen när du är klar.',
