@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Varje nisse har en fast syssla (ägaren, #269)
+Ägaren: ”ja, ge varje nisse en fast syssla”. Sysslan passar personligheten, tas ur de 30 i [#269](https://github.com/zaida-wiss/tomteland/issues/269) och är densamma i alla spel. Mysteriet lottas fortfarande på nytt varje spel. Vilken nisse som får vilken syssla är ett förslag i [personligheterna](design/NISSE_PERSONLIGHET.md) som ägaren inte har sett. Ersätter att byrollerna slumpas till nissarna vid varje spel. Var i byn sysslan visas är öppet. Står i [nissar](specs/NISSAR_SPEC.md#fast-syssla-per-nisse-ägaren-2026-12-27).
+
 ## 2026-12-27 – De åtta föremålen (ägaren, #904)
 Ägaren: ”ja, använd de åtta föremålen”: lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Bara namnen är godkända, inte föremålens egenskaper eller ledtrådstexterna. Tolkning: gäller barnläget. Står i [mysteriet](specs/MYSTERY_SPEC.md#föremålen-ägaren-2026-12-27).
 
