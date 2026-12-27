@@ -262,6 +262,15 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       })
     })
 
+    // Startsidan frågar vilket rum mobilen är med i (#1001). Så behöver telefonen aldrig spara rumsadressen.
+    socket.on('myRoom', () => enqueue(async () => {
+      if (room || !persistent) return
+      for (const [id, { session }] of rooms) {
+        const member = createHash('sha256').update(id + key).digest('hex')
+        if (session.members[member] && !session.game?.left.includes(member) && session.expires.getTime() > now()) return void socket.emit('myRoom', id)
+      }
+    }))
+
     socket.on('create', () => enqueue(async () => {
       if (room) return reject()
       let session = await db.find({ owner: key }, new Date(now()))

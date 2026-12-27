@@ -26,7 +26,7 @@ import { DrawingMobile, DrawingTv } from './Drawing'
 import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
-import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, myRoom } from './session'
+import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
 import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
 import { PekaUtMobil, PekaUtTv } from './PekaUt'
@@ -85,12 +85,11 @@ function latestGame() {
   }
 }
 
-function Catalogue() {
+function Catalogue({ room }: { room?: string }) {
   const latest = latestGame()
-  const room = myRoom()
   const start = () => {
     // #1001: en mobil som är med i ett rum ska inte bli TV av ett enda tryck.
-    if (!room || confirm('Göra den här enheten till TV för ett nytt spel?')) location.assign('/?tv=' + randomId())
+    if ((!room && !hasRoom()) || confirm('Göra den här enheten till TV för ett nytt spel?')) location.assign('/?tv=' + randomId())
   }
   const [how, setHow] = useState(false)
   return (
@@ -407,6 +406,7 @@ function App() {
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
+  const [myRoom, setMyRoom] = useState<string>()
 
   // Mobilen håller skärmen tänd redan från QR-skanningen, även i lobbyn och vid en tillfällig frånkoppling (#1001).
   const inRoom = !tv && !!currentRoom() && !ended && !rejected
@@ -477,6 +477,7 @@ function App() {
         socket.emit('join', roomId)
         sendPhoto(roomId)
       }
+      else if (home) socket.emit('myRoom')
       else if (!manual) setRejected(true)
     })
     if (import.meta.env.DEV && tv && !viewer) socket.on('room', id => devBridge(id, socket))
@@ -493,6 +494,7 @@ function App() {
     })
     socket.on('roster', setProfiles)
     socket.on('near', setNear)
+    socket.on('myRoom', setMyRoom)
     socket.on('peers', setPeers)
     socket.on('photos', changes => setPhotos(now => {
       const next = { ...now }
@@ -578,7 +580,7 @@ function App() {
         <p>{tv ? 'Gemensam skärm' : 'Mobil • Din privata vy'}</p>
       </header>}
       <section>
-        {home && entering && <Catalogue />}
+        {home && entering && <Catalogue room={myRoom} />}
         {ended ? (
           <div role="status">
             <p>{ended === 'left' ? 'Du har lämnat spelet. Din nisse finns kvar i berättelsen.' : 'Spelet är slut. Tack för att ni spelade!'}</p>
