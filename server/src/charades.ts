@@ -1,5 +1,4 @@
 import { randomInt } from 'node:crypto'
-import { prizes } from './pot.js'
 import type { MinigameView, Tone } from '@tomteland/shared'
 import type { Game } from './engine.js'
 import { splitTeams, teamCount } from './teams.js'
@@ -56,16 +55,12 @@ export type Teams = {
   payouts?: number[]
 }
 
-const potPerPlayer = 50
 
-// Tre tolkningar som ägaren inte har beslutat än (#554). Var och en ändras på ett ställe:
+// Två tolkningar som ägaren inte har beslutat än (#554). Var och en ändras på ett ställe:
 // 1. Ordningen mellan lagen: lag 1, 2, 3, 1, 2, 3.
 const turnOrder = (teams: number) => [0, 1].flatMap(() => Array.from({ length: teams }, (_, team) => team))
 // 2. Ett lag med bara en kvar hoppar över sina omgångar, eftersom ingen kan gissa.
 const minPresent = 2
-// 3. Andelen räknas på lagets medlemmar vid start, så en lämnad spelares andel går förlorad.
-//    (Ska de kvarvarande dela hela potten filtreras de lämnade bort här.)
-const sharers = (members: string[]) => members
 
 // Fraserna står i docs/specs/minispel/JULCHARADER_FRASER.md (godkända 2026-12-23, #552). Ändra båda.
 export const charadePrompts: Record<Tone, string[]> = {
@@ -100,6 +95,8 @@ const readingTime = 10000
 const playTime = 120000
 // Ett utslag har sammanlagt högst så lång tid på klockan, delat lika mellan lagen.
 const playoffTime = 60000
+// Vid rätt gissning får var och en i laget, även den som visar, så många tomtepengar direkt (#905).
+const guessCoins = 50
 
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
@@ -148,7 +145,7 @@ export function startCharades(game: Game, context: RoundContext): Game {
   }, context)
 }
 
-// Startar nästa omgång. Lag med färre än två kvar i spelet hoppar över sina omgångar. När alla är spelade betalas potten ut.
+// Startar nästa omgång. Lag med färre än två kvar i spelet hoppar över sina omgångar. När alla är spelade utses vinnaren.
 // Har laget tappat nätet pausas spelet i stället, så att omgången finns kvar när de är tillbaka.
 function nextTurn(game: Game, context: RoundContext): Game {
   const teams = game.teams!
@@ -164,7 +161,7 @@ function nextTurn(game: Game, context: RoundContext): Game {
     const tied = teams.solo ? [] : leaders(teams).filter(playable)
     // Lika på förstaplatsen (#511): utslag bara mellan de lagen. De börjar lika, så totalen avgör.
     if (tied.length > 1) return nextTurn({ ...game, teams: { ...teams, turns: tied, index: 0, playoff: true } }, context)
-    return payout({ ...game, teams: { ...teams, index, done: true } })
+    return decide({ ...game, teams: { ...teams, index, done: true } })
   }
   const team = teams.turns[index]
   const players = present(team)
@@ -192,7 +189,7 @@ function nextTurn(game: Game, context: RoundContext): Game {
 const extraversion = TRAITS.indexOf('Extraversion')
 const stillsam = (game: Game) => (player: string) => game.traits?.[player]?.[extraversion] === 0
 
-// Efter varje omgång: lagets rätta gissning räknas, och nästa omgång startar eller potten delas ut.
+// Efter varje omgång: lagets rätta gissning räknas, och nästa omgång startar eller vinnaren utses.
 export function advanceTeams(game: Game, context: RoundContext): Game {
   const teams = game.teams
   const round = game.minigame
@@ -213,42 +210,24 @@ function leaders(teams: Teams): number[] {
   return contenders.filter(team => teams.scores[team] === top)
 }
 
-// Potten är 50 per deltagare vid start. Den delas lika mellan vinnarlagen och varje medlem får det nedåt avrundade beloppet.
-// Lämnade spelare får ingen andel. Sker en gång, när alla omgångar är spelade.
-function payout(game: Game): Game {
+// Alla omgångar är spelade: vinnaren utses. Tomtepengarna är redan utdelade, en rätt gissning i taget.
+function decide(game: Game): Game {
   const teams = game.teams!
-  if (teams.solo) return placePayout(game, teams)
-  const winners = leaders(teams)
-  const pot = potPerPlayer * teams.members.flat().length
-  const coins = { ...game.coins }
-  const payouts = game.players.map(() => 0)
-  for (const team of winners) {
-    const members = teams.members[team]
-    const share = Math.floor(pot / winners.length / sharers(members).length)
-    for (const player of members) {
-      const seat = game.players.indexOf(player)
-      payouts[seat] = share
-      if (!game.left.includes(player)) coins[player] = (coins[player] ?? 0) + share
-    }
-  }
-  return { ...game, coins, teams: { ...teams, done: true, winners, payouts } }
+  return { ...game, teams: { ...teams, done: true, winners: leaders(teams), payouts: teams.payouts ?? game.players.map(() => 0) } }
 }
 
-// Utan lag (#577) delas potten efter placering, enligt Spelarantal. Delad placering delar lika.
-// Den som har lämnat behåller sin placering men får inget.
-function placePayout(game: Game, teams: Teams): Game {
-  const prize = prizes(potPerPlayer * teams.members.length, teams.members.length)
+// En rätt gissning: hela laget får tomtepengar direkt, utan lag den som visade och den som gissade (#905).
+// Den som har lämnat får inget. `payouts` summerar vad var och en har fått under minispelet.
+function reward(game: Game, round: Charade, winner: string): Game {
+  const teams = game.teams
+  const members = teams && !teams.solo && round.team !== undefined ? teams.members[round.team] : [round.actor, winner]
   const coins = { ...game.coins }
-  const payouts = game.players.map(() => 0)
-  teams.members.forEach(([player], index) => {
-    const above = teams.scores.filter(score => score > teams.scores[index]).length
-    const tied = teams.scores.filter(score => score === teams.scores[index]).length
-    const share = Math.floor(prize.slice(above, above + tied).reduce((sum, value) => sum + value, 0) / tied)
-    if (game.left.includes(player)) return
-    payouts[game.players.indexOf(player)] = share
-    coins[player] = (coins[player] ?? 0) + share
-  })
-  return { ...game, coins, teams: { ...teams, done: true, winners: leaders(teams), payouts } }
+  const payouts = [...teams?.payouts ?? game.players.map(() => 0)]
+  for (const player of members.filter(p => !game.left.includes(p))) {
+    coins[player] = (coins[player] ?? 0) + guessCoins
+    payouts[game.players.indexOf(player)] += guessCoins
+  }
+  return { ...game, coins, ...teams && { teams: { ...teams, payouts } } }
 }
 
 export function syncCharade(game: Game, context: RoundContext): Game {
@@ -305,8 +284,7 @@ function finalize(game: Game, round: Charade, context: RoundContext): Game {
     return { ...game, minigame: { ...round, pick: undefined, retry: context.now + chooseTime } }
   }
   if (!winner) return { ...game, minigame: { ...rest, finished: true } }
-  // En rätt gissning ger poäng, och utdelningen kommer först när alla omgångar är spelade.
-  return { ...game, minigame: { ...rest, finished: true, winner: round.pick!.seat } }
+  return reward({ ...game, minigame: { ...rest, finished: true, winner: round.pick!.seat } }, rest, winner)
 }
 
 export function timeout(game: Game, context: RoundContext): Game | undefined {
