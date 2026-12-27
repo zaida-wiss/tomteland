@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { narration, narrationManuscript } from './narration.js'
 import { once as nodeOnce } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -92,6 +94,23 @@ function evening(who: string[], order = drawOrder()) {
     return id
   })
 }
+
+// #968: berättaren beskriver julcharader bara före julcharader, och inget spel före de andra.
+it('klippet före minispelet passar spelet på platsen', () => {
+  const who = crowd(4)
+  const at = { now: 1000, online: who, wired: true }
+  const started = { ...run(newGame(), { type: 'start', players: who }, at), order: drawOrder() }
+  const heard = started.order.map((_, index) => {
+    const place: Game = { ...started, phase: `round-${index + 2}` as Game['phase'], ready: [] }
+    const charadesHere = !!startMinigame(place, at).minigame
+    expect(narration(place)).toBe(charadesHere ? 'berattare-minispel' : 'berattare-forbered')
+    return charadesHere
+  })
+  expect(heard.filter(Boolean)).toHaveLength(1)
+  const neutral = narrationManuscript()['berattare-forbered']!
+  expect(neutral).not.toMatch(/julfras|utan ett enda ord|bildkort|ballong|boll|foto|bokstav/i)
+  expect(existsSync(new URL('../../web/public/audio/berattare-forbered.mp3', import.meta.url))).toBe(true)
+})
 
 describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
   const playable = PLAYED.map(([id]) => id).filter(id => count >= 4 || id !== 'rita-gissa').sort()
