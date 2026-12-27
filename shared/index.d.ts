@@ -362,6 +362,8 @@ export interface ServerEvents {
   state: (state: { players: number, rings: number }) => void
   game: (game: GameView) => void
   missingRoom: (id: string) => void
+  /** Rummet som mobilen är med i, när startsidan frågar (#1001). */
+  myRoom: (id: string) => void
   rejected: () => void
   ended: () => void
 }
@@ -398,6 +400,7 @@ export interface ClientEvents {
   create: () => void
   join: (id: string) => void
   joinCode: (code: string) => void
+  myRoom: () => void
   ring: () => void
   /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
   start: (tone?: Tone, mode?: 'full' | 'mini') => void
