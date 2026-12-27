@@ -4,6 +4,8 @@ import { useCountdown } from './GissaTiden'
 import './drawing.css'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
+import { useListen } from './useListen'
+import { Icon } from './Icon'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
 export type Drawing = NonNullable<GameView['drawing']>
@@ -129,6 +131,7 @@ export function DrawingTv({ drawing, names, paused, live }: { drawing: Drawing, 
 // Protesten (#508): först en knapp, sedan kryssar man för orden som inte ska räknas.
 function Protest({ protest, open, vote }: { protest: NonNullable<Drawing['protest']>, open?: () => void, vote?: (words: number[]) => void }) {
   const [picked, setPicked] = useState<number[]>([])
+  const { listen, playing } = useListen()
   if (protest.can) return <button className="drawing-main" onClick={open}>Protestera</button>
   if (!protest.active) return null
   if (!protest.words) return <p role="status">Protest pågår.</p>
@@ -136,11 +139,16 @@ function Protest({ protest, open, vote }: { protest: NonNullable<Drawing['protes
     <fieldset className="drawing-protest">
       <legend>Vilka ord ska inte räknas?</legend>
       {protest.words.map((word, index) => (
-        <label key={index}>
-          <input type="checkbox" checked={picked.includes(index)}
-            onChange={() => setPicked(now => now.includes(index) ? now.filter(i => i !== index) : [...now, index])} />
-          {word}
-        </label>
+        <div key={index} className="drawing-ord">
+          <label>
+            <input type="checkbox" checked={picked.includes(index)}
+              onChange={() => setPicked(now => now.includes(index) ? now.filter(i => i !== index) : [...now, index])} />
+            {word}
+          </label>
+          {/* #929: en egen knapp, så att den som lyssnar inte kryssar för ordet. */}
+          {protest.clips?.[index] && <button type="button" className="symbol-button" aria-label={`Lyssna på: ${word}`} title={`Lyssna på: ${word}`}
+            onClick={() => listen(protest.clips![index]!)}><Icon name={playing === protest.clips[index] ? 'stop' : 'sound'} /></button>}
+        </div>
       ))}
       <button className="drawing-main nasta" onClick={() => vote?.(picked)}>Skicka</button>
     </fieldset>

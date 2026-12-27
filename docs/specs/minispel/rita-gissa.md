@@ -4,6 +4,7 @@
 Status: beslutat och byggt: lagspel från fyra spelare, pennans verktyg, ljudknapp och protest. Bygget: [#502](https://github.com/zaida-wiss/tomteland/issues/502). Grillat i [#468](https://github.com/zaida-wiss/tomteland/issues/468). Spelet ingår bland de tio minispelen (beslut 2026-12-23).
 
 ## Beslutat
+- Varje ord i protesten har en egen högtalarsymbol som läser upp ordet utan att kryssa i det (ägaren 2026-12-27, [#929](https://github.com/zaida-wiss/tomteland/issues/929)).
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
 - Rita-gissa kräver minst fyra spelare, två mot två. Med två eller tre spelare spelas ett annat byggt minispel på platsen, inte julcharader ([#902](https://github.com/zaida-wiss/tomteland/issues/902), ersätter #725).
 - Högst tre lag. Är man många blir lagen större (beslut 2026-12-23). Tolkning: två lag vid 4 och 5 spelare, tre lag från 6. Lagen slumpas så lika stora som möjligt.

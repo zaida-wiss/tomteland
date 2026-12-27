@@ -28,3 +28,6 @@ Inga.
 
 ## Grillhistorik
 Inga.
+
+## Uppläsning (ägaren 2026-12-27, #929)
+Utmaningen har en ljudknapp på TV:n och på mobilen, utom medan klockan går. Frågan om man vill satsa har en egen. Klippen är förinspelade med nissrösten.

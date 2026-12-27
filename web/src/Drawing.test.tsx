@@ -165,3 +165,10 @@ it('de andra lagen får Protestera och kryssar sedan för orden', () => {
   for (const text of ['Gran', 'Haj', '>Skicka</button>']) expect(voting).toContain(text)
   expect(mobileHtml({ ...finished, protest: { active: true, votesLeft: 2 } })).toContain('Protest pågår')
 })
+
+// #929: orden man röstar om går att få upplästa.
+it('har en ljudknapp vid varje ord i protesten', () => {
+  const html = mobileHtml({ ...finished, protest: { active: true, votesLeft: 2, words: ['Gran', 'Haj'], clips: ['rita-jul-1', 'rita-jul-2'] } })
+  expect(html).toContain('aria-label="Lyssna på: Gran"')
+  expect(html).toContain('aria-label="Lyssna på: Haj"')
+})

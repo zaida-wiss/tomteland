@@ -26,7 +26,7 @@ describe('fraser', () => {
 describe('en fras', () => {
   it('räknar ner, tar emot i 40 sekunder, visar varje foto i 2 sekunder och går sedan till fönstret efter', () => {
     let game = started()
-    expect(view(game, undefined, NOW).reaction).toEqual({ stage: 'countdown', phrase: game.reaction!.phrase, remaining: 10000 })
+    expect(view(game, undefined, NOW).reaction).toEqual({ stage: 'countdown', phrase: game.reaction!.phrase, clip: `reaktion-${PHRASES.indexOf(game.reaction!.phrase) + 1}`, remaining: 10000 })
     expect(run(game, { type: 'timeout' }, NOW + 9999)).toBeUndefined()
 
     game = timeout(game, NOW + 10000)
@@ -47,7 +47,7 @@ describe('en fras', () => {
   it('pekar aldrig ut vem som saknar foto', () => {
     const game = submitted(timeout(started(), NOW + 10000), ['a'])
     for (const player of [undefined, 'b']) {
-      expect(Object.keys(view(game, player, NOW + 20000).reaction!).sort()).toEqual(player ? ['me', 'phrase', 'remaining', 'stage'] : ['phrase', 'remaining', 'stage'])
+      expect(Object.keys(view(game, player, NOW + 20000).reaction!).sort()).toEqual(player ? ['clip', 'me', 'phrase', 'remaining', 'stage'] : ['clip', 'phrase', 'remaining', 'stage'])
     }
   })
 

@@ -1,3 +1,4 @@
+import { wordClip } from './drawing.js'
 import { randomInt } from 'node:crypto'
 import { PLAYOFF_TIME, startTurn, type Turn } from './drawing.js'
 
@@ -136,7 +137,7 @@ export function protestView(match: Match, turn: Turn, left: string[], online: st
   const mine = player !== undefined && voters.includes(player)
   if (turn.votes) return {
     active: true as const, votesLeft: voters.filter(p => !(p in turn.votes!)).length,
-    ...mine && !(player! in turn.votes) && { words: turn.solved }
+    ...mine && !(player! in turn.votes) && { words: turn.solved, clips: turn.solved.map(wordClip) }
   }
   if (!protestOpen(match, turn)) return
   return { ...mine && { can: true as const } }

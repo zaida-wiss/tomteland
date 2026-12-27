@@ -4,6 +4,7 @@ import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
 import { useCountdown } from './GissaTiden'
 import './reaktionsfoto.css'
+import { ReadAloud } from './ReadAloud'
 
 type Reaction = NonNullable<GameView['reaction']>
 type Photo = { seat: number, photo: string }
@@ -21,7 +22,7 @@ function Countdown({ remaining, label }: { remaining: number, label: string }) {
 
 // TV:n: frasen, sedan ett foto i taget, 2 sekunder var. Vem som saknar foto står aldrig någonstans.
 export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reaction, names?: string[], fetchPhotos: () => Promise<Photo[]> }) {
-  const { stage, phrase, remaining } = reaction
+  const { stage, phrase, clip, remaining } = reaction
   const [photos, setPhotos] = useState<Photo[]>([])
   const [index, setIndex] = useState(0)
   useEffect(() => {
@@ -40,6 +41,7 @@ export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reactio
   return (
     <div className="reaktion">
       {stage !== 'done' && <p className={'reaktion-fras' + (stage === 'showing' ? ' liten' : '')} data-testid="fras">{phrase}</p>}
+      {stage !== 'done' && clip && <ReadAloud key={clip} clip={clip} shared />}
       {stage === 'countdown' && <Countdown remaining={remaining ?? 0} label="Nedräkning" />}
       {stage === 'photos' && <><p>Visa reaktionen. Ta en bild med mobilen.</p><Countdown remaining={remaining ?? 0} label="Sekunder kvar" /></>}
       {shown && (
