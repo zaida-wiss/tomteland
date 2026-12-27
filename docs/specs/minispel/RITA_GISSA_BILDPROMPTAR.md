@@ -9,7 +9,7 @@
 1. Öppna en ny chatt i ChatGPT och bifoga `web/public/bakgrunder/by.webp` som stilreferens.
 2. Kopiera [grundprompten](#grundprompt) och klistra in listan för arket längst ned.
 3. Kontrollera att varje sak går att känna igen i liten storlek, och be annars om en ny bild.
-4. Spara som `ark-01.png` till `ark-19.png` med transparent bakgrund och skicka dem. De klipps med `python3 scripts/klipp-ark.py ark-02.png 2` (ark 1–2 är inlagda).
+4. Spara som `ark-01.png` till `ark-19.png` med transparent bakgrund och skicka dem. De klipps med `python3 scripts/klipp-ark.py ark-02.png 2` (ark 1–5, 7–10, 12 och 14 är inlagda).
 5. Kontrollera bildtjänstens villkor innan bilderna publiceras i det öppna repot.
 
 Filnamn i spelet: `web/public/rita/<id>.webp`, där id är `vardag-N` eller `jul-N` (ordets plats i listan). Läggs en bild till ska id:t också in i `server/src/drawingPictures.ts`; ett test säger till.

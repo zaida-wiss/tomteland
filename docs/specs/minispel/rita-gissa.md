@@ -1,7 +1,7 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Bilder finns för de 32 första orden (ark 1–2); övriga kort visar bara ordet.
+Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Bilder finns för de 176 orden i ark 1–5, 7–10, 12 och 14; övriga kort visar bara ordet.
 
 ## Beslutat
 Ägaren 2026-12-27 ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)):
