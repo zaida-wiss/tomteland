@@ -105,7 +105,7 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   await expectNothingCut(first, 'mobil kameran')
   await expectMobileFit(first)
   await first.getByRole('button', { name: 'Skicka', exact: true }).click()
-  await expect(first.getByText('Din bild är skickad')).toBeVisible()
+  await expect(first.getByText('Ditt svar är inskickat')).toBeVisible()
   await expect(first.locator('.reaktion video, .reaktion img')).toHaveCount(0)
 
   // Den andra tar en bild men trycker aldrig på Skicka. Den tredje gör ingenting.

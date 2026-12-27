@@ -61,8 +61,8 @@ test('Den som har skickat sitt foto ser en liten väntetext på bakgrunden', asy
   await first.getByRole('button', { name: 'Ta bilden' }).click()
   await first.getByRole('button', { name: 'Skicka', exact: true }).click()
   const vy = first.locator('.vantevy')
-  await expect(vy).toContainText('Din bild är skickad')
-  await expect(vy).toContainText('Väntar på de andra')
+  await expect(vy).toContainText('Ditt svar är inskickat')
+  await expect(vy).toContainText('Titta på TV:n')
   const box = (await vy.boundingBox())!
   expect(box.height).toBeLessThanOrEqual(viewport.height * 0.15)
   expect(parseFloat(await vy.evaluate(el => getComputedStyle(el).fontSize))).toBeLessThanOrEqual(17)

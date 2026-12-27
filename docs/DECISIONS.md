@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Efter svaret: ”Ditt svar är inskickat. Titta på TV:n.” (ägaren, #986)
+Ägaren: ”när du har skickat in ditt svar så skall det stå ditt svar är inskickat, titta på Tv”. Gäller väntevyn i alla minispel och ersätter ”Väntar på de andra”. Se [minispelen](specs/minispel/README.md#yta-och-modal-ägaren-2026-12-26-834).
+
 ## 2026-12-27 – Mobilen ren från text, resultatlistan bara på TV:n (ägaren, #981 och #982)
 Ägaren: ”det är endast på tvn som resultatlistan skall visas” och ”Håll mobilen ren från text och hänvisa till tvn för sådant som gäller alla”. Mobilen visar det egna och ”Titta på TV:n”. Ersätter att listan visas likadant på TV och mobil (#760, #974) och att charadbilden visas i mobilen (#978). Tolkning: även rätt svar gäller alla och står bara på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#tyst-mobil-medan-tvn-berättar-beslut-2026-12-20-ändrat-2026-12-23).
 

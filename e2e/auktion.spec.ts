@@ -55,12 +55,12 @@ test('man bjuder en gång på en sak, och ett dubbeltryck ger bara ett bud', asy
   await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
   await phone.getByLabel('Bud').fill('3')
   await phone.getByRole('button', { name: 'Bjud' }).dblclick()
-  await expect(phone.getByRole('status').filter({ hasText: 'Väntar på de andra' })).toBeVisible()
+  await expect(phone.getByRole('status').filter({ hasText: 'Ditt svar är inskickat' })).toBeVisible()
   await expect(phone.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
   // Den andra avstår, och då syns ingens bud för någon annan än sig själv.
   await other.getByRole('button', { name: 'Avstå' }).click()
-  await expect(other.getByRole('status').filter({ hasText: 'Väntar på de andra' })).toBeVisible()
+  await expect(other.getByRole('status').filter({ hasText: 'Ditt svar är inskickat' })).toBeVisible()
   for (const page of [phone, other]) await page.context().close()
 })
 
