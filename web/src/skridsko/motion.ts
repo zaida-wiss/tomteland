@@ -6,10 +6,15 @@ export type Phase = 'empty' | 'stand' | 'ready'
 export type Body = { top: number, bottom: number, left: number, right: number, center: number, spread: number }
 /** Varför kroppen inte godtas: för nära eller avskuren, vid sidan av mitten, eller för långt bort. */
 export type Hint = 'back' | 'middle' | 'closer'
+/** `full`: hela kroppen syns. `upper`: litet utrymme, bara överkroppen syns, även sittande. */
+export type Mode = 'full' | 'upper'
+type Torso = { top: number, neck: number, center: number, wide: number }
 
 /** Så länge man har på sig att gå ur bild. */
 export const EMPTY_WAIT = 5000
 const STILL = 1500
+/** Så länge bara överkroppen ska ha synts innan det läget väljs. */
+const SWITCH = 2500
 const GAP = 300
 /** Så länge bilden ska vara stilla innan den får bli bakgrund. */
 const QUIET = 1000
@@ -93,6 +98,41 @@ function cut(body: Body, width: number, height: number) {
   return body.bottom >= height - margin(height) || body.right - body.left + 1 > Math.min(width * .8, (body.bottom - body.top + 1) * 1.2)
 }
 
+/** Överkroppen: huvudets topp, var axlarna börjar, axlarnas mitt och bredaste måttet. Utan axlar blir det inget. */
+function torso(mask: Uint8Array, width: number, body: Body, shoulders = body.right - body.left + 1): Torso | undefined {
+  const rows: { y: number, from: number, to: number }[] = []
+  for (let y = body.top; y <= body.bottom; y++) {
+    const row = mask.subarray(y * width, (y + 1) * width)
+    const from = row.indexOf(1), to = row.lastIndexOf(1)
+    // Axlarna börjar på den första raden som är nästan lika bred som de.
+    if (from >= 0 && (rows.length || to - from + 1 >= shoulders * .7)) rows.push({ y, from, to })
+    if (rows.length > shoulders * .25) break
+  }
+  if (!rows.length) return
+  const center = rows.reduce((sum, row) => sum + (row.from + row.to) / 2, 0) / rows.length + .5
+  return { top: body.top, neck: rows[0]!.y, center, wide: body.right - body.left + 1 }
+}
+
+// Bilden skär av kroppen nedtill, men huvudet syns ovanför axlarna och det finns luft omkring.
+function upperBody(body: Body, parts: Torso, width: number, height: number) {
+  const tall = body.bottom - body.top + 1
+  return body.bottom >= height - margin(height) && body.top >= margin(height) && parts.wide <= width * .7
+    && tall >= height * .35 && parts.neck - parts.top >= Math.max(3, tall * .2)
+}
+
+// En nickning eller vridning flyttar bara huvudet. Därför måste axlarna följa med.
+function upperPosture(now: Torso, stand: Torso, width: number, part = 1): Record<Move, boolean> {
+  const jump = now.top < stand.top - stand.wide * .1 * part && now.neck < stand.neck - stand.wide * .1 * part
+  const duck = now.top > stand.top + stand.wide * .15 * part && now.neck > stand.neck + stand.wide * .12 * part
+  const upright = !jump && !duck
+  return {
+    jump, duck,
+    left: upright && now.center > stand.center + stand.wide * .2 * part,
+    right: upright && now.center < stand.center - stand.wide * .2 * part,
+    push: upright && now.wide >= Math.min(stand.wide * (1 + .3 * part), width - 2) && now.wide > stand.wide + 4 * part
+  }
+}
+
 // `part` är hur stor del av tröskeln som gäller: hela för att börja en rörelse, hälften för att den inte ska vara släppt.
 function posture(body: Body, stand: Body, width: number, part = 1): Record<Move, boolean> {
   const tall = stand.bottom - stand.top
@@ -115,40 +155,27 @@ export function createDetector(width: number, height: number) {
   let started: number | undefined
   let quiet: { frame: Uint8Array, since: number } | undefined
   let background: Float32Array | undefined
-  let stand: Body | undefined
-  let candidate: { body: Body, since: number } | undefined
+  let stand: { mode: 'full', body: Body } | { mode: 'upper', body: Torso } | undefined
+  let candidate: { mode: Mode, values: number[], since: number } | undefined
   // En rörelse räknas en gång: efter två bilder i rad, och inte igen förrän den har varit släppt i två bilder.
-  const seen: Partial<Record<Move, number>> = {}
-  const gone: Partial<Record<Move, number>> = {}
-  const held: Partial<Record<Move, boolean>> = {}
+  let seen: Partial<Record<Move, number>> = {}
+  let gone: Partial<Record<Move, number>> = {}
+  let held: Partial<Record<Move, boolean>> = {}
   const last: Partial<Record<Move, number>> = {}
 
-  function update(frame: Uint8Array, time: number): { phase: Phase, moves: Move[], mask?: Uint8Array, body?: Body, hint?: Hint } {
-    started ??= time
-    if (!background) {
-      // Bakgrunden tas inte förrän bilden har varit stilla en stund.
-      const moving = !quiet || silhouette(frame, quiet.frame, width, height).reduce((sum, v) => sum + v, 0) > width * height * SMALL
-      if (moving) quiet = { frame: frame.slice(), since: time }
-      if (time - started < EMPTY_WAIT || (time - quiet!.since < QUIET && time - started < LONGEST)) return { phase: 'empty', moves: [] }
-      background = Float32Array.from(frame)
+  // Utgångsläget tas, eller byter läge, när någon har stått stilla så att det syns.
+  function settle(mode: Mode, body: Body, parts: Torso | undefined, time: number) {
+    const values = mode === 'full' ? [body.top, body.bottom, body.center] : [parts!.top, parts!.neck, parts!.center]
+    if (candidate?.mode !== mode || values.some((v, i) => Math.abs(v - candidate!.values[i]!) > 2)) candidate = { mode, values, since: time }
+    else if (time - candidate.since >= (mode === 'full' ? STILL : SWITCH)) {
+      stand = mode === 'full' ? { mode, body: { ...body } } : { mode, body: parts! }
+      seen = {}
+      gone = {}
+      held = {}
     }
-    const mask = silhouette(frame, background, width, height)
-    // Kamerans exponering ändras. Bakgrunden följer med försiktigt, men bara där ingen står.
-    const channels = frame.length / mask.length
-    for (let i = 0; i < frame.length; i++) if (!mask[Math.floor(i / channels)]) background[i]! += (frame[i]! - background[i]!) * FOLLOW
-    const body = measure(mask, width, height)
-    if (!stand) {
-      const hint = body && fault(body, width, height)
-      if (!body || hint) candidate = undefined
-      else if (!candidate || (['top', 'bottom', 'center'] as const).some(key => Math.abs(body[key] - candidate!.body[key]) > 2)) candidate = { body, since: time }
-      else if (time - candidate.since >= STILL) stand = body
-      return { phase: stand ? 'ready' : 'stand', moves: [], mask, body, hint }
-    }
-    // Syns ingen kropp står allt kvar, så att ett flimmer inte släpper en rörelse.
-    if (!body) return { phase: 'ready', moves: [], mask }
-    if (cut(body, width, height)) return { phase: 'stand', moves: [], mask, body, hint: 'back' }
-    const now = posture(body, stand, width)
-    const still = posture(body, stand, width, .5)
+  }
+
+  function count(now: Record<Move, boolean>, still: Record<Move, boolean>, time: number) {
     const moves: Move[] = []
     for (const move of MOVES) {
       seen[move] = now[move] ? (seen[move] ?? 0) + 1 : 0
@@ -163,10 +190,67 @@ export function createDetector(width: number, height: number) {
       last[move] = time
       moves.push(move)
     }
-    if (!MOVES.some(move => still[move])) {
-      for (const key of ['top', 'bottom', 'left', 'right', 'center', 'spread'] as const) stand[key] += (body[key] - stand[key]) * FOLLOW
+    return moves
+  }
+
+  // Utgångsläget följer sakta med den som inte gör någon rörelse.
+  function follow<T extends Record<string, number>>(from: T, to: T) {
+    for (const key in from) (from as Record<string, number>)[key]! += (to[key]! - from[key]!) * FOLLOW
+  }
+
+  function update(frame: Uint8Array, time: number): { phase: Phase, moves: Move[], mask?: Uint8Array, body?: Body, hint?: Hint, mode?: Mode } {
+    started ??= time
+    if (!background) {
+      // Bakgrunden tas inte förrän bilden har varit stilla en stund.
+      const moving = !quiet || silhouette(frame, quiet.frame, width, height).reduce((sum, v) => sum + v, 0) > width * height * SMALL
+      if (moving) quiet = { frame: frame.slice(), since: time }
+      if (time - started < EMPTY_WAIT || (time - quiet!.since < QUIET && time - started < LONGEST)) return { phase: 'empty', moves: [] }
+      background = Float32Array.from(frame)
     }
-    return { phase: 'ready', moves, mask, body }
+    const mask = silhouette(frame, background, width, height)
+    // Kamerans exponering ändras. Bakgrunden följer med försiktigt, men bara där ingen står.
+    const channels = frame.length / mask.length
+    for (let i = 0; i < frame.length; i++) if (!mask[Math.floor(i / channels)]) background[i]! += (frame[i]! - background[i]!) * FOLLOW
+    const body = measure(mask, width, height)
+    // Syns ingen kropp står allt kvar, så att ett flimmer inte släpper en rörelse.
+    if (!body) {
+      candidate = undefined
+      return { phase: stand ? 'ready' : 'stand', moves: [], mask, mode: stand?.mode }
+    }
+    const wrong = fault(body, width, height)
+    const parts = wrong ? torso(mask, width, body) : undefined
+    const upper = !!parts && upperBody(body, parts, width, height)
+    const centred = upper && Math.abs(parts.center - width / 2) <= width * .2
+    // Hela kroppen går före överkroppen.
+    const fits: Mode | undefined = !wrong ? 'full' : centred ? 'upper' : undefined
+    const hint: Hint | undefined = fits ? undefined : upper ? 'middle' : wrong
+    const had = stand?.mode
+    if (fits && fits !== had) settle(fits, body, parts, time)
+    else candidate = undefined
+    if (!stand) return { phase: 'stand', moves: [], mask, body, hint, mode: fits }
+    if (stand.mode !== had) return { phase: 'ready', moves: [], mask, body, mode: stand.mode }
+
+    const waiting = { phase: 'stand' as const, moves: [], mask, body, hint, mode: fits }
+    const ready = { phase: 'ready' as const, mask, body, mode: stand.mode }
+    if (stand.mode === 'full') {
+      if (cut(body, width, height)) return { ...waiting, hint: fits ? undefined : 'back' }
+      const still = posture(body, stand.body, width, .5)
+      const moves = count(posture(body, stand.body, width), still, time)
+      if (!MOVES.some(move => still[move])) {
+        const { top, bottom, left, right, center, spread } = body
+        follow(stand.body, { top, bottom, left, right, center, spread })
+      }
+      return { ...ready, moves }
+    }
+    // Den som har backat ska räknas med hela kroppen, och den som fyller bilden ska backa.
+    if (body.bottom < height - margin(height)) return waiting
+    if (body.top < margin(height) && body.right - body.left + 1 >= width * .9) return { ...waiting, hint: 'back' }
+    const now = torso(mask, width, body, stand.body.wide)
+    if (!now) return { ...ready, moves: [] }
+    const still = upperPosture(now, stand.body, width, .5)
+    const moves = count(upperPosture(now, stand.body, width), still, time)
+    if (!MOVES.some(move => still[move])) follow(stand.body, now)
+    return { ...ready, moves }
   }
   return { update }
 }

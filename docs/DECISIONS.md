@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridskoåkningen får ett läge för litet utrymme (ägaren, #1057)
+Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet”, ”ja, lägg till läget för litet utrymme” och ”nu kan jag hoppa, fast jag egentligen bara står nära kameran och nickar”. Bara överkroppen behöver synas, även sittande. Spelet väljer läget och säger vilket som gäller. Hela kroppen går före. En nickning räknas inte. Ersätter att utgångsläget bara godtas med hela kroppen. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#läget-för-litet-utrymme-ägaren-2026-12-28).
+
+## 2026-12-28 – Skridskokameran visar hur man ska stå (ägaren, #1057)
+Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”. En guidefigur i kamerabilden, en kort mening i taget och kamerans vidaste vinkel. Ersätter de längre texterna under kameran. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#guiden-i-kamerabilden-ägaren-2026-12-28-1057).
+
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 

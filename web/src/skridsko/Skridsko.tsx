@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from '../ElfPortrait'
 import { keepAwake } from '../awake'
@@ -13,11 +13,8 @@ type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 // Symbol och ord säger vad man ska göra, aldrig färgen.
 const HINDER: Record<Obstacle, [symbol: string, gor: string]> = { log: ['🪵', 'Hoppa!'], hole: ['🕳️', 'Hoppa eller sväng!'], branch: ['🌲', 'Ducka!'] }
 const RORELSER: [Move, symbol: string, namn: string][] = [['left', '⬅', 'Vänster'], ['jump', '⤴', 'Hoppa'], ['push', '⛸', 'Ta fart'], ['duck', '⤵', 'Ducka'], ['right', '➡', 'Höger']]
-const RATTA = {
-  back: 'Backa, hela du ska synas, och stå still.',
-  middle: 'Ställ dig mitt i bilden och stå still.',
-  closer: 'Gå närmare och stå still.'
-}
+const RATTA = { back: 'Backa.', middle: 'Ställ dig i mitten.', closer: 'Gå närmare.' }
+const REDO = { full: '✓ Redo! Hela kroppen syns.', upper: '✓ Redo! Överkroppen räcker: luta, sträck upp, huka eller armarna ut.' }
 const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
 const seconds = (ms: number) => (ms / 1000).toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'
 
@@ -84,20 +81,49 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
   )
 }
 
+// Så stor och så placerad ska man vara. Hela kroppen (huvud och fötter med luft över och under), eller i ett litet rum bara
+// överkroppen. Båda visas tills man passar in. Då står den som gäller kvar, heldragen och bockad. Aldrig bara färg.
+const FIGURER = {
+  full: ['Hela kroppen', 'M20 10a7 7 0 1 1-.1 0ZM13 26H27Q31 27 31 32L34 55L30 56L27 39V90H22L21 62H19L18 90H13V39L10 56L6 55L9 32Q9 27 13 26Z', 7],
+  upper: ['Bara överkroppen', 'M20 44a11 11 0 1 1-.1 0ZM-2 100V76Q-1 68 8 68H32Q41 68 42 76V100', 97]
+} as const
+function Guide({ fits, mode }: { fits: boolean, mode?: keyof typeof FIGURER }) {
+  return (
+    <svg viewBox="0 0 40 100" role="img" aria-label={fits ? 'Guide: du står rätt' : 'Guide: så här ska du stå'} data-fits={fits} data-mode={fits ? mode : undefined}>
+      {(['full', 'upper'] as const).filter(id => !fits || id === mode).map(id => {
+        const [namn, form, y] = FIGURER[id]
+        return (
+          <g key={id} data-figur={id}>
+            <path d={form} className="skridsko-guide-skugga" />
+            <path d={form} className="skridsko-guide-linje" />
+            {!fits && <text x="20" y={y}>{namn}</text>}
+          </g>
+        )
+      })}
+      {fits && <><circle cx="34" cy="10" r="5.5" /><text x="34" y="13" className="skridsko-guide-bock">✓</text></>}
+    </svg>
+  )
+}
+
 // Kameran och det den känner igen. Knapparna gör samma sak för den som inte kan eller vill röra sig.
 function Kamera({ move, counts }: { move: (move: Move) => void, counts?: boolean }) {
   const camera = useMotion(move)
+  const redo = camera.phase === 'ready' && camera.seen
+  const fits = redo || (camera.phase === 'stand' && camera.seen && !camera.hint)
   return (
     <>
-      <div className="skridsko-kamera">
+      <div className="skridsko-kamera" style={{ '--ratio': camera.ratio } as CSSProperties}>
         <video ref={camera.video} playsInline muted aria-label="Din kamera" />
         {counts && <canvas ref={camera.overlay} aria-hidden="true" />}
+        <Guide fits={fits} mode={camera.mode} />
       </div>
       <p role="status" className="skridsko-kamerastatus">
         {camera.error ? 'Kameran går inte att använda. Använd knapparna.'
           : camera.phase === 'empty' ? 'Ställ mobilen stadigt och gå ur bild.'
-          : camera.phase === 'stand' ? camera.hint ? RATTA[camera.hint] : 'Ställ dig så att hela du syns, och stå still.'
-          : '✓ Redo. Rör dig!'}
+          : redo ? REDO[camera.mode ?? 'full']
+          : camera.hint ? RATTA[camera.hint]
+          : camera.seen ? 'Stå still.'
+          : 'Ställ dig i figuren.'}
       </p>
       <div className="skridsko-knappar" role="group" aria-label="Rörelser">
         {RORELSER.map(([id, symbol, namn]) => (
@@ -130,7 +156,7 @@ export function SkridskoProva() {
     <main>
       <div className="skridsko skridsko-prova">
         <h1>Prova skridskoåkningen</h1>
-        <p>{GOLVET} Gör sedan: ett ben ut åt sidan, hopp, duck, steg åt vänster och höger.</p>
+        <p>{GOLVET}</p>
         <Kamera move={() => {}} counts />
       </div>
     </main>
