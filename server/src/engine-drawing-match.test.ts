@@ -77,6 +77,27 @@ describe('Rita-gissa: lag', () => {
     expect(total(m.game)).toBe(100)
   })
 
+  // #1011, ägaren 2026-12-27: sex omgångar, lika många per lag.
+  it.each([4, 5])('%i spelare: två lag ritar tre turer var, och lagets medlemmar turas om', count => {
+    const players = six.slice(0, count)
+    const m = match(players)
+    const drawers: string[] = []
+    for (let i = 0; i < 6; i++) {
+      expect(m.seen().match!.team).toBe(i % 2)
+      drawers.push(m.drawer())
+      m.turn(i % 2 === 0 ? 1 : 0)
+      m.wait(10000)
+    }
+    expect(m.seen().match!.result).toEqual({ winners: [0] })
+    // Ingen i ett lag ritar en gång till förrän alla i laget har ritat.
+    expect(new Set(drawers).size).toBe(count)
+    for (const team of [0, 1]) {
+      const own = drawers.filter((_, i) => i % 2 === team)
+      const size = m.seen().match!.teams[team]!.length
+      expect(own).toEqual(own.map((_, i) => own[i % size]))
+    }
+  })
+
   it('två lag vid 4 och 5 spelare, tre från 6, så lika stora som möjligt', () => {
     for (const [count, sizes] of [[4, [2, 2]], [5, [3, 2]], [7, [3, 2, 2]], [30, [10, 10, 10]]] as const) {
       const players = Array.from({ length: count }, (_, i) => `p${i}`)
