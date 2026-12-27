@@ -5,7 +5,7 @@ Status: beslutat och byggt: lagspel från fyra spelare, pennans verktyg, ljudkna
 
 ## Beslutat
 - Man spelar i lag. En ritar och det egna laget gissar (beslut 2026-12-23).
-- Rita-gissa kräver minst fyra spelare, två mot två. Med två eller tre spelare spelas julcharader (beslut 2026-12-24, [#725](https://github.com/zaida-wiss/tomteland/issues/725)).
+- Rita-gissa kräver minst fyra spelare, två mot två. Med två eller tre spelare spelas ett annat byggt minispel på platsen, inte julcharader ([#902](https://github.com/zaida-wiss/tomteland/issues/902), ersätter #725).
 - Högst tre lag. Är man många blir lagen större (beslut 2026-12-23). Tolkning: två lag vid 4 och 5 spelare, tre lag från 6. Lagen slumpas så lika stora som möjligt.
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (beslut 2026-12-23).
 - Den som ritar kan välja mellan olika tjocklekar på pennan och fem färger: rött, gult, blått, svart och vitt. Man kan också ångra senaste strecket och börja om (beslut 2026-12-23). Tolkning: papperet är vitt, så vitt fungerar som suddgummi. Det finns tre tjocklekar, och svart mellantjock penna är förvald, så att man kan rita direkt. Varje färg har också ett namn för skärmläsare. Verktygen är små symboler i marginalen.
