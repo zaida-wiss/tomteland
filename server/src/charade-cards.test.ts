@@ -18,7 +18,6 @@ function started(players: string[], child: string[] = []): Game {
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
-  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }

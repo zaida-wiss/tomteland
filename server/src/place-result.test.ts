@@ -19,7 +19,7 @@ function intro() {
 const arrived = () => [1, 2, 3].reduce(game => run(game, { type: 'host', action: 'skip' }), intro())
 
 function preparing(start = arrived()) {
-  const game = run(start, { type: 'host', action: 'skip' })
+  const game = start
   return { ...game, advantages: { a: [{ id: 'f1', kind: 'peek' as const, price: 7 }] } }
 }
 
@@ -52,7 +52,8 @@ describe('platsens resultat', () => {
   })
 
   it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
-    const bought = run({ ...arrived(), coins: { b: 60 } }, { type: 'call', player: 'b', villager: 'hemlig-bybo' })
+    // Inga köp går före minispelet längre (ägaren 2026-12-27): köpet ligger redan på platsen.
+    const bought: Game = { ...arrived(), calls: { b: { villager: 'hemlig-bybo', phase: 'round-2' } } }
     const after = finished(preparing(bought))
     expect(view(after).result?.calls).toEqual([2])
     expect(JSON.stringify(view(after).result)).not.toContain('hemlig-bybo')

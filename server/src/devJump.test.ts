@@ -94,7 +94,9 @@ it('stannar vid detektivläget före platsen (#734)', () => {
   for (const place of ['round-2', 'round-3', 'round-10'] as const) {
     const game = devJump(newGame(), players, place, 1000, [], 'detective')!
     expect(game.phase).toBe(place)
-    expect(game.wait).toMatchObject({ after: false })
+    // Ingen väntetid före minispelet längre (ägaren 2026-12-27): ankomsten är redo-steget.
+    expect(game.wait).toBeUndefined()
+    expect(view(game).preparation).toBeDefined()
   }
 })
 

@@ -18,6 +18,9 @@ function detective(coins: Record<string, number> = { a: 120, b: 49 }): Game {
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
+  for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, at(1000))!
+  // Minispelet, utfallet och resultatlistan (#760). Därefter öppnar fönstret efter minispelet.
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   return { ...game, coins }
 }
 const buy = (game: Game, player = 'a') => play(game, { type: 'buymission', player }, at(2000))

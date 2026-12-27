@@ -12,8 +12,6 @@ function firstRound(players: string[]) {
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
-  // Förbi de tre minuterna före minispelet (#322).
-  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -90,8 +88,8 @@ it('TV:n går vidare från introt när alven pratat klart, utan att spelarna try
   const told = play(next, { type: 'host', action: 'skip' }, context)!
   expect(view(told).news).toBe(true)
   const arrived = play(told, { type: 'host', action: 'skip' }, context)!
-  // Redo-steget kommer efter de tre minuterna, som TV:n också kan hoppa över (#322).
-  expect(view(play(arrived, { type: 'host', action: 'skip' }, context)!, 'a').preparation).toBeDefined()
+  // Redo-steget kommer direkt, utan väntetid före minispelet (ägaren 2026-12-27).
+  expect(view(arrived, 'a').preparation).toBeDefined()
   // Gäller bara i introt, och inte när spelet är pausat.
   expect(play(next, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
   expect(play({ ...intro, paused: true }, { type: 'host', action: 'introdone' }, context)).toBeUndefined()
