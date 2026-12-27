@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Skridskoåkningen byggs (ägaren, #1016)
+Ägaren: ”ja, bygg detta minispel så kan jag prova”. Nissarna åker på TV:n, man styr med kroppen via mobilens kamera, och kamerabilden lämnar aldrig mobilen. Stockar, hål och något att ducka för. Spelet ligger bara i Bara minispel. Val som ägaren inte har tagit ställning till (tävlingens längd, poäng, hinder och knapparna som ersätter rörelserna) står i [specen](specs/minispel/skridskoakning.md#val-som-ägaren-inte-har-tagit-ställning-till). Ersätter att skridskoracet inte ingår i MVP (2026-12-23).
+
 ## 2026-12-27 – Sex omgångar i julcharaderna och Rita-gissa (ägaren, #1011)
 Ägaren: ”charader, pictunary”, efter ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Byggt för de två. Tolkning: julcharaderna har sex charader, med upp till sex spelare i fast ordning och annars sex lottade. Rita-gissa har sex turer, lika många per lag. Se [julcharaderna](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar) och [Rita-gissa](specs/minispel/rita-gissa.md). Övriga minispel är kvar.
 

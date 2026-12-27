@@ -56,6 +56,9 @@ export interface Mission {
 /** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
 export type Framkommet = { text: string, private?: true }
 
+/** `waiting`: hindret nissen står vid. `ms`: tiden i mål. */
+export type SkateRacer = { seat: number, pos: number, waiting?: 'log' | 'hole' | 'branch', ms?: number }
+
 export interface GameView {
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
@@ -227,6 +230,22 @@ export interface GameView {
       /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
       hint?: number
     }
+  }
+  /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
+  skating?: {
+    stage: 'countdown' | 'racing' | 'done'
+    round: number
+    rounds: number
+    length: number
+    /** Millisekunder till start, eller kvar av omgången. */
+    remaining: number
+    /** Banan och alla åkare, bara på TV:n. */
+    track: { at: number, kind: 'log' | 'hole' | 'branch' }[]
+    racers: SkateRacer[]
+    /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
+    results?: { seat: number, place: number, ms: number, amount: number }[]
+    /** Den egna nissen, bara för åkaren själv. */
+    me?: SkateRacer
   }
   /** Misstänkt (#324), bara i spelarens egen vy under de tre minuterna. `target`: platsen man redan har pekat ut här. */
   accuse?: { price: number, coins: number, open: boolean, target?: number, gone?: number[] }
@@ -419,6 +438,8 @@ export interface ClientEvents {
   strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
+  /** Skridskoåkningen (#1016): en rörelse som kameran eller en knapp har gett. */
+  skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */

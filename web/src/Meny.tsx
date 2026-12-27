@@ -11,7 +11,8 @@ const SPEL: Record<string, [symbol: string, namn: string]> = {
   reaktionsfoto: ['📸', 'Reaktionsfoto'],
   'saker-pa-det-muntligt': ['🤞', 'Säker på det?'],
   bokstavsgroten: ['🥣', 'Bokstavsgröten'],
-  'rita-gissa': ['🎨', 'Rita-gissa']
+  'rita-gissa': ['🎨', 'Rita-gissa'],
+  skridskor: ['⛸️', 'Skridskoåkning']
 }
 
 export function MenyTv({ games, pick }: { games: NonNullable<GameView['menu']>, pick?: (id: string) => void }) {
