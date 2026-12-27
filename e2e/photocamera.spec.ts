@@ -38,7 +38,8 @@ test('ett foto från kameran går att flytta som en vald bild', async ({ browser
   await phone.getByRole('button', { name: 'Ta bilden' }).click()
   const image = phone.locator('.photo-stage image[href^="data:"]')
   await expect(image).toHaveCount(1)
-  await expect(phone.locator('video')).toHaveCount(0)
+  // Videon som håller skärmen tänd (#1001) räknas inte, bara kamerans.
+  await expect(phone.locator('video:not(.awake)')).toHaveCount(0)
   const before = await image.getAttribute('href')
   await phone.locator('.photo-stage').press('ArrowRight')
   await expect(image).not.toHaveAttribute('href', before!)
