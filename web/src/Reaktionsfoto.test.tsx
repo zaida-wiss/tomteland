@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Bildplats, Bildrad, type ZoomStage } from './Reaktionsfoto'
+import { Bildplats, Bildrad, ReaktionTv, type ZoomStage } from './Reaktionsfoto'
 
 const shot = 'data:image/jpeg;base64,AAAA'
 const other = 'data:image/jpeg;base64,BBBB'
@@ -32,4 +32,10 @@ it('visar alla tagna bilder i en rad under kamerabilden, med den valda markerad'
 
 it('visar ingen rad när ingen bild är tagen', () => {
   expect(renderToStaticMarkup(<Bildrad photos={[]} chosen={0} onPick={nothing} />)).toBe('')
+})
+
+// #929: frasen på TV:n går att få uppläst.
+it('TV:n har en ljudknapp vid frasen', () => {
+  const markup = renderToStaticMarkup(<ReaktionTv reaction={{ stage: 'countdown', phrase: 'En fras', clip: 'reaktion-1', remaining: 10000 }} fetchPhotos={async () => []} />)
+  expect(markup).toContain('aria-label="Läs upp"')
 })

@@ -203,3 +203,10 @@ export function timingView(game: Game, timing: Timing, player: string | undefine
     ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
   }
 }
+
+/** Manuset för nissrösten (#929): instruktionen på TV:n och beskedet till den som passerat gränsen. */
+export const timingManuscript = (): Record<string, string> => ({
+  'gissa-tiden-tv': 'Vänd mobilen med baksidan uppåt. Tryck på stopp när du tror att två minuter har gått.',
+  'gissa-tiden-tv-utslag': 'Vänd mobilen med baksidan uppåt. Tryck på stopp när du tror att trettio sekunder har gått.',
+  'gissa-tiden-sen': 'Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.'
+})

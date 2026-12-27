@@ -185,3 +185,50 @@ it('båda gissningarna rätt ger 60 tomtepengar var', () => {
   wyr = answer(wyr, 'b', 2, 0, ['a', 'b'])!
   expect(rewards(wyr)).toEqual({ a: 60, b: 60 })
 })
+
+// Ägaren 2026-12-27: olika nissar att placera varje gång, inte samma kompis om och om igen.
+describe('nissekompisen varierar mellan frågorna', () => {
+  const everyone = Array.from({ length: 30 }, (_, i) => 'p' + i)
+  const following = (wyr: ReturnType<typeof startWyr>, present?: string[]) =>
+    next({ ...wyr, stage: 'reveal' }, present) as ReturnType<typeof startWyr>
+
+  it('ger varje spelare alla andra en gång innan någon kommer igen, och aldrig samma två frågor i rad', () => {
+    for (const count of [3, 4, 5, 9, 30]) {
+      const group = everyone.slice(0, count)
+      for (let round = 0; round < 40; round++) {
+        let wyr = startWyr(group)
+        const seen: Record<string, string[]> = Object.fromEntries(group.map(p => [p, []]))
+        for (let question = 0; question < 8; question++) {
+          expect(new Set(Object.values(wyr.buddies)).size).toBe(count)
+          for (const player of group) {
+            expect(wyr.buddies[player]).not.toBe(player)
+            const before = seen[player]
+            expect(wyr.buddies[player]).not.toBe(before.at(-1))
+            const thisCycle = before.slice(before.length - before.length % (count - 1))
+            expect(thisCycle).not.toContain(wyr.buddies[player])
+            before.push(wyr.buddies[player])
+          }
+          if (question < 7) wyr = following(wyr)
+        }
+      }
+    }
+  })
+
+  it('upprepar inte förra kompisen när en spelare lämnar mitt i, om det går för alla', () => {
+    for (let round = 0; round < 200; round++) {
+      let wyr = startWyr(['a', 'b', 'c', 'd', 'e'])
+      wyr = following(wyr)
+      const before = wyr.buddies
+      wyr = following(wyr, ['a', 'b', 'c', 'd'])
+      for (const player of ['a', 'b', 'c', 'd']) expect(wyr.buddies[player]).not.toBe(before[player])
+    }
+  })
+
+  it('minns förra kompisen även i ett spel som sparats utan historik', () => {
+    for (let round = 0; round < 60; round++) {
+      const saved = { ...startWyr(['a', 'b', 'c']), had: undefined }
+      const wyr = following(saved)
+      for (const player of ['a', 'b', 'c']) expect(wyr.buddies[player]).not.toBe(saved.buddies[player])
+    }
+  })
+})

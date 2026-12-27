@@ -37,3 +37,8 @@ export const PHRASES = [
   'Nissen bjuder på en bulle, fnissar och backar långsamt ut ur rummet.',
   'Paketet har ditt namn på sig. Det morrar.'
 ]
+
+export const reactionClip = (phrase: string) => `reaktion-${PHRASES.indexOf(phrase) + 1}`
+
+/** Manuset för nissrösten (#929). */
+export const reactionManuscript = (): Record<string, string> => Object.fromEntries(PHRASES.map(phrase => [reactionClip(phrase), phrase]))

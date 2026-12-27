@@ -176,6 +176,8 @@ describe('protest efter turen (#508)', () => {
     r.wait(600000)
     expect(r.seen()).toMatchObject({ stage: 'finished', protest: { active: true, votesLeft: 3 } })
     expect(r.seen(voters[1]!).protest).toMatchObject({ words: [first, second] })
+    // #929: varje ord går att få uppläst för den som röstar.
+    expect(r.seen(voters[1]!).protest!.clips).toEqual([wordClip(first!), wordClip(second!)])
     expect(r.seen(own[0]!).protest).toEqual({ active: true, votesLeft: 3 })
     // Vem som protesterade lämnar aldrig servern.
     for (const who of [undefined, own[0]!]) expect(JSON.stringify(r.seen(who).protest)).not.toContain(`"${voters[0]}"`)

@@ -13,20 +13,20 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Komponent | Vad den visar | Uppläsning finns | Ärende som löser det som saknas |
 |---|---|---|---|
 | Wyr | Would you rather | Ja | - |
-| Charades | Julcharader | Ja | - |
+| Charades | Julcharader, även bildkorten (#928) | Ja | - |
 | Ballongtavling | Ballongtävlingen | Ja | - |
 | Sorteringskampen | Sorteringskampen | Ja | - |
 | Uppdrag | Hemliga uppdrag | Ja | - |
 | AnonymousCall | Anonyma samtal | Ja | - |
 | Auktion | Auktionssalen | Nej | #604 (ingen egen uppläsning ännu) |
 | Avslojande | Avslöjandet | Nej | #604 |
-| Bokstavsgroten | Bokstavsgröten | Nej | #604 |
+| Bokstavsgroten | Bokstavsgröten, instruktionen (aldrig orden) | Ja | - |
 | BoughtCall | Köpta samtal | Nej | #604 |
 | CharadeTeams | Julcharader: lag | Nej | #604 |
-| Drawing | Rita-gissa | Nej | #604 (egen ljudknapp finns i #509) |
+| Drawing | Rita-gissa, ordet och orden i protesten | Ja | - |
 | ElfPicker | Välj nisse | Nej | #604 |
 | Fordelar | Fördelar | Nej | #604 |
-| GissaTiden | Gissa tiden | Nej | #604 |
+| GissaTiden | Gissa tiden | Ja | - |
 | Gissning | Gissningen | Nej | #604 |
 | GissningsRegler | Gissningens regler | Nej | #604 |
 | GissningsVal | Gissningens val | Nej | #604 |
@@ -35,13 +35,17 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Narrator | Berättaren | Nej | #604 |
 | Overgang | Övergång mellan platser | Nej | #604 |
 | Preparation | Förberedelse | Nej | #604 |
-| Reaktionsfoto | Reaktionsfoto | Nej | #604 |
+| Reaktionsfoto | Reaktionsfoto, frasen på TV:n | Ja | - |
 | Resultat | Resultat | Nej | #604 |
-| SakerPaDet | Säker på det? | Nej | #604 |
+| SakerPaDet | Säker på det?, utmaningen och satsningsfrågan | Ja | - |
 | Slutgissning | Slutgissning | Nej | #604 |
 | Spelbok | Spelboken | Nej | #604 |
 | Valslista | Valslistan | Nej | #604 |
 | Wait | Väntar | Nej | #604 |
+
+## Kvar i minispelen (#929)
+
+Saknar ljud: protest- och röstfrågan i Säker på det?, satsningens utfall, lagindelningen (CharadeTeams), väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
 
 ## Öppet
 

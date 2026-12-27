@@ -13,7 +13,7 @@ export interface MinigameView {
   remaining: number
   finished: boolean
   /** Gissarens bildkort (#906). Bilden ligger i /charader/<id>.webp när den finns. */
-  cards?: { id: string, text: string, symbol: string }[]
+  cards?: { id: string, text: string, symbol: string, clip: string }[]
   /** Fel tryck: så länge är den egna mobilen låst. `id` är nytt för varje fel. */
   lock?: { id: number, ms: number }
   /** Rätt fras, när omgången är slut. */
@@ -174,6 +174,7 @@ export interface GameView {
   reaction?: {
     stage: 'countdown' | 'photos' | 'showing' | 'done'
     phrase: string
+    clip?: string
     /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
     remaining?: number
     /** Bara för deltagare. */
@@ -186,7 +187,7 @@ export interface GameView {
     stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
-    challenge?: { text: string, seconds: number | null, hold: boolean }
+    challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
     /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean
@@ -248,6 +249,8 @@ export interface GameView {
       active?: boolean, votesLeft?: number
       /** Orden att rösta om, bara till den som har sin röst kvar. */
       words?: string[]
+      /** Uppläsningen av varje ord (#929), i samma ordning som `words`. */
+      clips?: string[]
     }
     /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
     match?: {
