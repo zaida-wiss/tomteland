@@ -66,7 +66,7 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 1. I lobbyn har TV:n två stora knappar, **Hela spelet** och **Bara minispel**, i stället för Starta spelet. Valet låses för kvällen: efter Börja om spelet finns bara det valda kvar. Avsluta spelet låser upp.
 2. **Bara minispel** visar en meny med en ruta för varje byggt minispel, med symbol och namn. Ett spel som kräver fler spelare än som är med går inte att välja, och rutan säger hur många som behövs (Rita-gissa: 4).
 3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
-4. Poängen börjar om i varje minispel. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
+4. Poängen börjar om i varje minispel, på 100 tomtepengar var, så att det går att satsa direkt (ägaren 2026-12-27, [#1021](https://github.com/zaida-wiss/tomteland/issues/1021)). Startpengarna räknas inte som intjänade. Hela spelet har inga startpengar. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
 
 Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader.
 

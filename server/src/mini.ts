@@ -8,6 +8,9 @@ import { startWyr } from './wyr.js'
 
 export type MiniId = 'would-you-rather' | Picked
 
+/** Startpengarna i varje minispel (#1021), så att det går att satsa direkt. Bara i läge B. */
+export const START_COINS = 100
+
 /** En ruta per byggt minispel, med minsta antalet spelare. */
 export const MENU: { id: MiniId, players: number }[] = ([
   'would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen', 'ballongtavling', 'reaktionsfoto',
@@ -28,7 +31,8 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
   if (game.mode !== 'mini' || !game.menu || game.paused || !chosen || present.length < chosen.players) return
   // Fasen stegas, så att ett sent tryck från förra spelet inte räknas i det nya.
   const phase = `round-${(Number(game.phase.slice(6)) - 1) % 9 + 2}` as Game['phase']
-  const next: Game = { ...game, menu: undefined, phase, coins: {}, earned: undefined, done: [] }
+  const coins = Object.fromEntries(game.players.filter(p => !game.left.includes(p)).map(p => [p, START_COINS]))
+  const next: Game = { ...game, menu: undefined, phase, coins, earned: undefined, done: [] }
   if (id !== 'would-you-rather') return { ...next, pick: id, ready: [] }
   const wyr = startWyr(present, game.lastQuestionIds)
   return { ...next, pick: id, wyr, lastQuestionIds: wyr.questionIds }
