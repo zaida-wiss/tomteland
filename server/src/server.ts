@@ -14,6 +14,7 @@ import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
+import { MOVES, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
@@ -29,8 +30,12 @@ function gameCode() {
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
+  /** Rörelser i skridskoåkningen (#1016) sedan förra gången. */
+  skate: { player: string, move: Move, at: number }[]
   session: Session
   tv?: Client
+  /** Tittare på distans (#994): får samma vy som TV:n och får inte göra något. */
+  viewers: Set<Client>
   players: Map<string, Client>
   /** Reaktionsfotona (#529): bara i minnet, aldrig i sessionen, på disk eller i loggar. */
   vault: Vault
@@ -84,7 +89,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, players: new Map(), photos: new Map(), vault: newVault(), tips: new Map() }
+    return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [] }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
@@ -109,9 +114,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   function publish(room: Room, only?: Client) {
     if (overnight(room.session)) room.photos.clear()
-    const tv = only ? undefined : room.tv
+    // TV:n och tittarna får samma vy.
+    const screens = [room.tv, ...room.viewers].filter((client): client is Client => !!client && (!only || client === only))
     const receivers = [...room.players].filter(([, client]) => !only || client === only)
-    tv?.emit('roster', roster(room.session, room.players))
+    for (const screen of screens) screen.emit('roster', roster(room.session, room.players))
     const peers = roster(room.session, room.players).map(({ seat, id, name, face, playerName }) => ({
       seat, id, name, ...face && { face }, ...playerName && { playerName }
     }))
@@ -123,16 +129,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }
     const playing = online(room)
     const state = { players: playing.length, rings: room.session.rings }
-    for (const client of [tv, ...receivers.map(([, client]) => client)]) {
-      client?.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
-      client?.emit('state', state)
-      if (client) sendPhotos(room, client)
+    for (const client of [...screens, ...receivers.map(([, client]) => client)]) {
+      client.emit('lifetime', Math.max(0, room.session.expires.getTime() - now()), room.session._id)
+      client.emit('state', state)
+      sendPhotos(room, client)
     }
     const game = room.session.game ?? newGame()
     const timestamp = now()
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
-    tv?.emit('game', view(game, undefined, timestamp, names, playing))
+    if (screens.length) {
+      const shown = view(game, undefined, timestamp, names, playing)
+      for (const screen of screens) screen.emit('game', shown)
+    }
     const villagers = room.session.villagers?.map(({ id, name }) => ({ id, name }))
     for (const [member, client] of receivers) {
       const own = view(game, member, timestamp, names, playing)
@@ -150,8 +159,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room.session.expires.getTime() > now()) continue
       rooms.delete(id)
       room.vault.clear()
-      room.tv?.emit('rejected')
-      for (const player of room.players.values()) player.emit('rejected')
+      for (const client of [room.tv, ...room.viewers, ...room.players.values()]) client?.emit('rejected')
     }
   }
   // One authoritative process. Serialize admission and writes before publishing.
@@ -207,9 +215,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (game?.tips) for (const [member, client] of current.players) {
         if (tipView(game, member, now())?.id !== current.tips.get(member)) publish(current, client)
       }
+      // Skridskoåkningens rörelser (#1016) samlas, så att spelet sparas och skickas ut högst en gång per varv, hur många som än åker.
+      if (current.skate.length) {
+        const moves = current.skate.splice(0)
+        pending = pending.then(async () => {
+          if (rooms.get(id) === current) await applyCommand(current, { type: 'skate', moves })
+        }).catch(() => { /* Nästa tag räknas i stället. */ })
+      }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : game?.skating ? skatingCloses(game.skating) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -234,6 +249,28 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }).catch(() => { socket.emit('rejected') })
     }
     function reject() { socket.emit('rejected') }
+    // En tittare (#994) kan bara se. Allt annat den skickar slängs innan det når spelet.
+    let watching = false
+    socket.use(([event], next) => { if (!watching || event === 'reactionPhotos' || event === 'visibility') next() })
+
+    socket.on('watch', id => {
+      if (room) return
+      watching = true
+      enqueue(async () => {
+        if (room || typeof id !== 'string' || id.length !== 36) return reject()
+        const target = rooms.get(id)
+        const session = target?.session ?? await db.find({ _id: id }, new Date(now()))
+        if (!session) { socket.emit('missingRoom', id); return }
+        if (!socket.connected) return
+        room = target ?? restoreRoom(session)
+        rooms.set(id, room)
+        room.viewers.add(socket)
+        // Samma skylt som på TV:n. Numret och QR-koden är för dem som vill spela med en mobil.
+        socket.emit('room', id)
+        if (session.code) socket.emit('code', session.code)
+        publish(room, socket)
+      })
+    })
 
     // Startsidan frågar vilket rum mobilen är med i (#1001). Så behöver telefonen aldrig spara rumsadressen.
     socket.on('myRoom', () => enqueue(async () => {
@@ -438,7 +475,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       rooms.delete(session._id)
       current.vault.clear()
       current.photos.clear()
-      for (const client of [current.tv, ...current.players.values()]) client?.emit('ended')
+      for (const client of [current.tv, ...current.viewers, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target, to) => command(() => {
@@ -495,11 +532,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const game = room?.session.game
       if (!game?.drawing || game.paused || room?.players.get(memberKey) !== socket || !isStroke(stroke)) return
       const accepted = strokeTurn(tickTurn(game.drawing, now()), memberKey, stroke, now())
-      if (accepted) room.tv?.emit('strokeLive', accepted.strokes.at(-1)!)
+      if (accepted) for (const screen of [room.tv, ...room.viewers]) screen?.emit('strokeLive', accepted.strokes.at(-1)!)
     })
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
       && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    // Skridskoåkningen (#1016). Mobilen skickar bara vilken rörelse den har känt igen, aldrig någon bild.
+    socket.on('skate', move => {
+      if (room?.players.get(memberKey) !== socket || !room.session.game?.skating || !MOVES.includes(move) || room.skate.length >= 200) return
+      room.skate.push({ player: memberKey, move, at: now() })
+    })
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
     // Köpt fördel (#632). Mobilen anger fördel och vald plats; servern kontrollerar båda.
@@ -552,7 +594,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       enqueue(async () => {
         const game = room?.session.game
         if (!room || rooms.get(room.session._id) !== room || !game?.reaction) return acknowledge([])
-        const photos = fetchPhotos(game.reaction, room.vault, { tv: room.tv === socket }, now())
+        const photos = fetchPhotos(game.reaction, room.vault, { tv: room.tv === socket || room.viewers.has(socket) }, now())
         acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
       })
     })
@@ -587,13 +629,13 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const current = room
       if (!current) return
       pending = pending.then(async () => {
-        if (rooms.get(current.session._id) !== current) return
+        if (rooms.get(current.session._id) !== current || current.viewers.delete(socket)) return
         const tvLeft = current.tv === socket
         if (tvLeft) {
           current.tv = undefined
           if (!persistent) {
             rooms.delete(current.session._id)
-            for (const player of current.players.values()) player.emit('rejected')
+            for (const client of [...current.viewers, ...current.players.values()]) client.emit('rejected')
             return
           }
         } else {
@@ -623,6 +665,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
           // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (game && skatingActive(game)) {
+          // Utan TV ser ingen banan. En åkare som försvinner väntas inte in.
+          if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (game && lettersActive(game)) {
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)

@@ -37,3 +37,6 @@ Bildrensning (beslut 2026-12-24): när man har tryckt Avsluta raderas bilderna f
 
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.
+
+## Titta på distans (beslut 2026-12-27, #994)
+TV:ns skylt har länken ”Titta på distans”. Ett tryck kopierar den. Adressen är `/titta/<rum>` och visar samma vy som TV:n, live, med berättaren bakom tittarens egen ljudknapp. Tittaren har inga värdknappar, räknas inte som spelare och ersätter aldrig TV:n. Servern slänger varje kommando från en tittare. Länken innehåller inte TV:ns hemliga adress.

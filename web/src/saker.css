@@ -26,3 +26,9 @@ main:not(.tv):has(.saker) {
 
 /* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */
 .saker-satsa .read-aloud { flex-basis: 100%; width: 100% }
+
+/* #1013: under satsningen står utmaningen ovanför valen, mindre, så att allt ryms på en liten mobil. */
+main:not(.tv) .saker:has(.saker-satsa) { gap: .4rem }
+main:not(.tv) .saker:has(.saker-satsa) .saker-text { font-size: 1.15rem }
+/* Med många lag står de i kolumner på TV:n, så att vyn ryms med 30 spelare (#1008). */
+.tv .saker-lag { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; font-size: .9rem; text-align: left }

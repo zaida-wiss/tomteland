@@ -3,6 +3,44 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
+Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
+
+## 2026-12-27 – Auktionssalen ur designreferensen (ägaren, #598)
+Ägaren: ”hämta auktionsrummet från designreferensen”. Bakgrunden `bg-auktionssal.jpg` ur Lovable-repot visas under auktionen, enligt beslutet 2026-12-25 om att bakgrundsbilder därifrån får användas. Mobilbilden är en beskärning.
+
+## 2026-12-27 – Ingen klar-räknare i mobilen (ägaren, #1020)
+Ägaren: ”Det ska inte stå i mobilen. När du trycker klar ska det stå information om att titta i tv:n” och ”där ser du vilka som är klara och inte”. Räknaren ”X av Y klara” visas bara på TV:n. Ersätter för mobilen det som tidigare visade antalet.
+
+## 2026-12-27 – Skridskoåkningen byggs (ägaren, #1016)
+Ägaren: ”ja, bygg detta minispel så kan jag prova”. Nissarna åker på TV:n, man styr med kroppen via mobilens kamera, och kamerabilden lämnar aldrig mobilen. Stockar, hål och något att ducka för. Spelet ligger bara i Bara minispel. Val som ägaren inte har tagit ställning till (tävlingens längd, poäng, hinder och knapparna som ersätter rörelserna) står i [specen](specs/minispel/skridskoakning.md#val-som-ägaren-inte-har-tagit-ställning-till). Ersätter att skridskoracet inte ingår i MVP (2026-12-23).
+
+## 2026-12-27 – Bilder för fördelar och köp: ett föremål med transparent bakgrund (ägaren, #797)
+Ägaren: ”fördelarna ska vara ett föremål med transparent bakgrund”, ”och köpen också”. Gäller de fem fördelarna samt Samtal och Uppdrag. Inga scener eller figurer. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797). Bilderna är inte skapade eller inlagda i spelet.
+
+## 2026-12-27 – 100 tomtepengar att börja med i Bara minispel (ägaren, #1021)
+Ägaren: ”ja, men bara om man spelar det som minispel. I hela spelet med mysteriet så kommer inte detta minispel först.” Varje minispel i Bara minispel börjar med 100 tomtepengar var. De räknas inte som intjänade i resultatlistan. Hela spelet ändras inte. Se [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
+
+## 2026-12-27 – Säker på det? har sex omgångar (ägaren, #1011)
+Ägaren: ”säkert på det ska ha 6 omgångar i minispelet.” En omgång är en persons eller ett lags tur, med satsning utan tid i varje. Tolkningarna står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md). Ersätter att var och en gör en utmaning.
+
+## 2026-12-27 – Säker på det?: satsa i lugn och ro, uppdraget syns sedan (ägaren, #1013)
+Ägaren: ”det gick för fort så jag hann inte betta, dvs gissa ja eller nej och hur mycket pengar. Jag vill att alla trycker redo. När alla är klara med sin gissning så får spelaren se vad hen ska göra och sedan räknar tiden ner (man måste även kunna trycka på uppläsning så man vet vad man ska göra)”. Ersätter de 20 sekunderna (#535). Tolkningar: satsa eller avstå är ”redo”; TV:n visar uppdraget först efter satsningen, och de som satsar ser det i mobilen. Se [specen](specs/minispel/ska-vi-sla-vad.md).
+
+## 2026-12-27 – Sex omgångar i julcharaderna och Rita-gissa (ägaren, #1011)
+Ägaren: ”charader, pictunary”, efter ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Byggt för de två. Tolkning: julcharaderna har sex charader, med upp till sex spelare i fast ordning och annars sex lottade. Rita-gissa har sex turer, lika många per lag. Se [julcharaderna](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar) och [Rita-gissa](specs/minispel/rita-gissa.md). Övriga minispel är kvar.
+
+## 2026-12-27 – Alla minispel i 6 omgångar (ägaren, #1011)
+Ägaren: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Hur omgångarna räknas i turordningsspelen och för Would you rather är öppet.
+
+## 2026-12-27 – Tittarlänk för distans, och större QR-kod med texten till vänster (ägaren, #994 och #1004)
+Ägaren: ”QR koden behöver vara lite större, och texten skall stå till vänster. Lägg även in en länk till tv-vyn ifall fler vill vara med i samma spel på distans. De kan inte styra, men de kan se.”
+
+- Länken ”Titta på distans” under anslutningsuppgifterna ger en vy som TV:ns, live, utan värdknappar. Bara ljudknappen finns. Hur många som helst kan titta. De räknas inte som spelare och kopplar aldrig ner TV:n. Servern slänger allt de skickar.
+- Ersätter, bara för att titta, att spelet är för samma hus (2026-12-16).
+- Hörnskyltens text står till vänster om en större QR-kod. Ersätter halveringen och texten under koden (2026-12-24, #441). Lobbyskyltens förlaga är kvar, lite högre för att länken ska rymmas.
+- Tolkning: länken bär rummets nummer, samma som QR-koden. Den som har länken kan alltså också gå med som spelare före start.
+
 ## 2026-12-27 – Mobilen håller skärmen tänd från QR-skanningen och hittar tillbaka (ägaren, #1001)
 Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
 
@@ -38,7 +76,6 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## 2026-12-27 – Svarsbilderna till frågorna 2A, 2B, 2D och 2E (ägaren: ”lägg in dem”, ärende #933)
 Ägaren gjorde 20 AI-bilder till Would you rather, frågorna 2A, 2B, 2D och 2E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-2a-2b-2d-och-2e). Nu har hela grupp 1 och 2, 50 av 200 svar, bild.
-
 
 ## 2026-12-27 – Ljudknappar för allt i minispelen (ägaren, #604)
 Ägaren: ”ja, lägg till ljudknappar”. Allt i minispelen ska gå att höra för ett barn som inte kan läsa. Först julcharadernas bildkort ([#928](https://github.com/zaida-wiss/tomteland/issues/928)), sedan utmaningar och fraser ([#929](https://github.com/zaida-wiss/tomteland/issues/929)). Ljudet är förinspelat med nissrösten och läser aldrig upp en lösning. Bildkorten har en liten högtalarsymbol var, skild från kortet, så att uppläsningen aldrig gissar (utformning enligt rekommendation). Se [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
@@ -195,6 +232,7 @@ Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter 
 
 ## 2026-12-25 – Bokstavsgröten: gul ram på platshållaren efter en minut utan rätt bokstav (ägaren, ärende #793)
 Varje gång det har gått 1 minut där spelaren inte har fått en enda bokstav på rätt plats, blir ramen på platshållaren gul när en rätt bokstav läggs på den. En bokstav på rätt plats nollställer tiden (ägaren bekräftade 2026-12-25). Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav (ägaren 2026-12-25). Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet. Den gula ramen slutar när spelaren har gissat rätt en gång (ägaren bekräftade 2026-12-25). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md) när specen uppdateras.
+
 ## 2026-12-24 – Sorteringskampen: sex minuter per omgång (ägaren)
 Ändrar tidsgränsen i [beslut 2026-12-20](DECISIONS_2026_07.md): maximal speltid för Sorteringskampen är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning. Ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar. Står i [sorteringskampen](specs/minispel/sorteringskampen.md).
 
@@ -214,6 +252,7 @@ Projektets egna nisseprofiler gäller: [NISSE_PERSONLIGHET](design/NISSE_PERSONL
 
 ## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
 Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
 ## 2026-12-24 – Spelbok och Gissa finns bara på mobilen (ägaren, ärende #441)
 ”Spelbok och gissa symbolerna ska endast vara i mobilen.” Förstoringsglaset och brevet ovanför QR-koden på TV:n tas bort. Ersätter ”TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster” och TV-delen av ”Fast marginal och alltid samma symboler”.
 
@@ -228,11 +267,13 @@ Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avg
 
 ## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
 Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
+
 ## 2026-12-24 – Gissatiden: tidskontrollen gäller bara tidsvisningen tills vidare (godkänt av ägaren, ärende #664)
 Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` och undantar inte längre miniskylten. Det är smalare än tidigare. Den bredare kontrollen ligger i ärende #681 (underärende till #664).
 
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+
 ## 2026-12-24 – Så sorteras Backlog (godkänt av ägaren, ärende #616)
 Ägaren: ”ja, sortera så”. Först det spelarna märker, sedan det andra ärenden väntar på, sedan resten. Ersätter att det andra ärenden väntar på står allra överst (prioordningen nedan).
 
@@ -336,6 +377,7 @@ Nisseauktionen #341 samlar köp av samtal och uppdrag. #217, #219 och #220 behå
 
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
 Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
@@ -632,6 +674,7 @@ Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrät
 
 ## 2026-12-23 – Mobilvyn blir kompaktare på korta skärmar, ingen skroll (godkänt av ägaren, grillning av #429)
 På korta mobiler (under 600 px höjd) krymper marginalen i rubriken (rubriken "Tomteland" och dess avstånd) och i rutan "Snart minispel" (mindre padding), så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas. Textstorleken och antalet rader ändras inte, och vyn blir inte skrollbar. Rubriken döljs inte. Ett test som kör runda 2 med fyra spelare på 320×568 ska fallera på dagens layout och passera efter ändringen. Ersätter att spelbok-knappen kan ligga 1–3 px utanför skärmen. Se [#429](https://github.com/zaida-wiss/tomteland/issues/429).
+
 ## 2026-12-23 – Allt som ska grillas får etiketten grill (ägaren)
 Varje ärende där öppna frågor ska grillas innan bygge får etiketten `grill` i GitHub. Etiketten sätts även på ”Grilla: …”-ärenden. Ett ärende med `grill` får aldrig ha `ready-for-agent`. Ersätter ingen tidigare post; regeln är ny.
 
@@ -1065,6 +1108,7 @@ Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. H
 
 ## 2026-12-24 – Texten man ska läsa först är gul (ägaren, ärende #747)
 Den text man ska fokusera på först är gul, till exempel ”Placera din nisse”. Högst en sådan text per vy, och den är också fet så att färgen inte är ensam signal. I Would you rather är texterna i rutorna centrerade med luft ned och in i rutan. Under valet på mobilen är frågan därför ljus. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
+
 ## 2026-12-24 – QR-koden i TV:ns miniatyrskylt halveras, utan ram (godkänt av ägaren, ärende #441)
 QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -1076,6 +1120,7 @@ Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharad
 
 ## 2026-12-24 – Layout från Lovable: flexmål, inte MVP (godkänt av ägaren, ärende #200)
 Layout får tas från Lovable-repot, till exempel auktionen. Lovable-projektets filer och bilder läggs inte in i det här repot, enligt AGENTS.md. Arbetet är ett flexmål och inte en del av MVP. Ärendet ligger i backlog och byggs efter MVP. Nissarnas profiler påverkas inte av detta, de följer beslutet 2026-12-24 om egna nisseprofiler (#765).
+
 ## 2026-12-24 – Resultat och poäng syns innan man går vidare (ägaren, ärende #760 och #495)
 Efter varje runda i ett minispel och efter varje minispel framgår resultat och poäng tydligt, på TV och mobil, innan man går vidare till nästa plats. Där står också vem som har använt fördelar och vem som har köpt nissesamtal. Bara vem och vilken sorts sak blir offentligt, aldrig mål, samtalets mottagare eller innehåll, ledtrådar eller något saldo som inte redan visas. Ersätter att TV:n bara visar hur många samtal som köpts, och att bara TV:n visar sammanställningen. Gratis anonyma tips räknas inte som ett använt samtal (tolkning). Står i [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
 

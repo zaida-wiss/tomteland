@@ -4,6 +4,8 @@ import type { Game } from './engine.js'
 
 // Alla ökningar av saldot räknas som intjänade på platsen. Köp minskar bara saldot.
 export function addEarned(before: Game, after: Game): Game {
+  // Startpengarna när ett minispel väljs i läge B är inte intjänade (#1021).
+  if (before.menu && !after.menu) return after
   const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => total > (before.coins?.[player] ?? 0))
   if (!gained.length) return after
   const earned = { ...after.earned }
