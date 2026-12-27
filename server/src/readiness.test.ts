@@ -13,8 +13,7 @@ function firstRound() {
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
-  // Förbi de tre minuterna före minispelet (#322).
-  return play(game, { type: 'host', action: 'skip' }, context)!
+  return game
 }
 
 // TV and mobile views must agree on who is ready before the timed game.

@@ -29,7 +29,6 @@ function preparing(id: Minigame, who = players, wired = true) {
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
   game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
-  game = run(game, { type: 'host', action: 'skip' }, at)
   return run(game, { type: 'host', action: 'skip' }, at)
 }
 const ready = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'ready', phase: g.phase, player }, { now: 1000, online: who }), game)

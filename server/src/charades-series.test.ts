@@ -12,7 +12,7 @@ function started(count: number, traits?: Record<string, number[]>): { game: Game
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
-  for (let step = 0; step < 4; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000, players }
@@ -295,7 +295,6 @@ describe('nästa julcharad', () => {
     for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'done', player })!
     game = play(game, { type: 'next', player: 'a' }, context)!
-    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 6, points: [0, 0, 0, 0] })
     expect(view(game, undefined, s.now).minigame).not.toHaveProperty('payouts')

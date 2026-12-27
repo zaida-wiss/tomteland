@@ -25,8 +25,6 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toMatch(/^berattare-larm-/)
   game = play(game, { type: 'host', action: 'skip' }, context())!
-  // Förbi de tre minuterna före minispelet (#322).
-  game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toBe('berattare-minispel')
   for (const player of ['a', 'b']) game = play(game, { type: 'ready', phase: game.phase, player }, context())!
   expect(narration(game)).toBe('berattare-charad')

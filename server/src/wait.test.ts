@@ -26,23 +26,17 @@ function prepare(game: Game, now: number) {
   return game
 }
 
-it('minispelet kan inte starta förrän 180 sekunder har gått, sedan gäller redo-steget', () => {
+// Ägaren 2026-12-27: ingen nedräkning före minispelet, redo-knappen kommer direkt (ersätter de tre minuterna före).
+it('vid ankomsten till en plats går man direkt till redo-steget, utan väntetid', () => {
   const game = arrive()
-  expect(view(game, undefined, 1000).wait).toEqual({ after: false, remaining: 180000 })
-  expect(view(game, 'a', 61000).wait).toEqual({ after: false, remaining: 120000 })
-  expect(view(game).preparation).toBeUndefined()
-  for (const command of [
-    { type: 'ready', phase: 'round-2', player: 'a' }, { type: 'done', player: 'a' }, { type: 'next', player: 'a' }
-  ] as const) expect(play(game, command, at(2000))).toBeUndefined()
-  expect(timeout(game, 180999)).toBeUndefined()
-  const open = timeout(game, 181000)!
-  expect(view(open).wait).toBeUndefined()
-  expect(view(open).preparation?.missing).toEqual([1, 2, 3])
-  expect(view(prepare(open, 182000), undefined, 182000).minigame?.finished).toBe(false)
+  expect(view(game, undefined, 1000).wait).toBeUndefined()
+  expect(view(game).preparation?.missing).toEqual([1, 2, 3])
+  expect(timeout(game, 181000)).toBeUndefined()
+  expect(view(prepare(game, 2000), undefined, 2000).minigame?.finished).toBe(false)
 })
 
 it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minispelet', () => {
-  const playing = prepare(skip(arrive(), 2000), 3000)
+  const playing = prepare(arrive(), 3000)
   expect(view(playing).wait).toBeUndefined()
   // Hoppar till sista av de sex charaderna (#577), så att minispelet är slut efter den.
   const last = { ...playing, series: { ...playing.series!, index: 5 } }
@@ -62,14 +56,16 @@ it('gruppen kan inte lämna platsen förrän 180 sekunder har gått efter minisp
   expect(view(game).wait).toBeUndefined()
   const next = play(game, { type: 'next', player: 'a' }, at(211000))!
   expect(next.phase).toBe('round-3')
-  expect(view(next, undefined, 211000).wait).toEqual({ after: false, remaining: 180000 })
-  // Förra platsens resultat visas inte på den nya, och larmet spelas först när fönstret är slut.
+  // Ingen väntetid före nästa minispel (ägaren 2026-12-27): redo-steget kommer direkt.
+  expect(view(next, undefined, 211000).wait).toBeUndefined()
+  expect(view(next).preparation?.missing).toEqual([1, 2, 3])
+  // Förra platsens resultat visas inte på den nya, och berättaren säger att ett minispel väntar.
   expect(view(next).minigame).toBeUndefined()
-  expect(narration(next)).toBeUndefined()
+  expect(narration(next)).toBe('berattare-minispel')
 })
 
 it('fönstret efter börjar även när minispelet hoppas över eller bryts för att spelare lämnar', () => {
-  const playing = prepare(skip(arrive(), 2000), 3000)
+  const playing = prepare(arrive(), 3000)
   // Förbi utfallet och resultatlistan (#760).
   const past = (game: Game, now: number) => skip(skip(game, now), now)
   expect(view(past(skip(playing, 4000), 4000), undefined, 4000).wait).toEqual({ after: true, remaining: 180000 })
@@ -80,34 +76,45 @@ it('fönstret efter börjar även när minispelet hoppas över eller bryts för 
   expect(view(past(left, 5000), undefined, 5000).wait).toEqual({ after: true, remaining: 180000 })
 })
 
+// Fönstret efter minispelet, öppnat vid tiden 1000.
+const opened = () => skip(skip(skip(prepare(arrive(), 1000), 1000), 1000), 1000)
+
 it('paus fryser tiden tills spelet fortsätter', () => {
-  const paused = play(arrive(), { type: 'host', action: 'pause' }, at(61000))!
-  expect(view(paused, undefined, 900000).wait).toEqual({ after: false, remaining: 120000 })
+  const paused = play(opened(), { type: 'host', action: 'pause' }, at(61000))!
+  expect(view(paused, undefined, 900000).wait).toEqual({ after: true, remaining: 120000 })
   expect(timeout(paused, 900000)).toBeUndefined()
   const resumed = play(paused, { type: 'host', action: 'resume' }, at(900000))!
   expect(view(resumed, undefined, 900000).wait?.remaining).toBe(120000)
   expect(timeout(resumed, 1019999)).toBeUndefined()
-  expect(view(timeout(resumed, 1020000)!).preparation).toBeDefined()
+  expect(view(timeout(resumed, 1020000)!).wait).toBeUndefined()
 })
 
 it('spelarnas paus fryser också, och en majoritet startar tiden igen', () => {
-  let game = play(arrive(), { type: 'pause', player: 'b' }, at(31000))!
+  let game = play(opened(), { type: 'pause', player: 'b' }, at(31000))!
   expect(view(game, 'a', 500000).wait?.remaining).toBe(150000)
   for (const player of ['a', 'b']) game = play(game, { type: 'resume', player }, at(500000))!
   expect(view(game, 'a', 510000).wait?.remaining).toBe(140000)
 })
 
 it('TV:ns hoppa över avslutar fönstret, även under paus', () => {
-  const before = skip(arrive(), 2000)
-  expect(view(before).wait).toBeUndefined()
-  expect(view(before).preparation).toBeDefined()
-  // Minispelet, utfallet och resultatlistan (#760), sedan väntan.
-  const after = skip(skip(skip(skip(prepare(before, 3000), 4000), 4000), 4000), 5000)
-  expect(view(after).wait).toBeUndefined()
-  expect(view(after).minigame).toMatchObject({ finished: true })
-  const paused = play(arrive(), { type: 'host', action: 'pause' }, at(2000))!
+  expect(view(skip(opened(), 2000)).wait).toBeUndefined()
+  const paused = play(opened(), { type: 'host', action: 'pause' }, at(2000))!
   expect(view(skip(paused, 3000)).wait).toBeUndefined()
 })
+
+type Next = (socket: Socket, match: (game: GameView) => boolean) => Promise<GameView>
+
+// Förbi redo-steget, minispelet, utfallet och resultatlistan, till fönstret efter minispelet.
+async function toWindow(tv: Socket, phones: Socket[], next: Next) {
+  const playing = next(tv, game => game.minigame?.finished === false)
+  for (const phone of phones) phone.emit('ready', 'round-2')
+  await playing
+  for (const stage of ['outcome', 'scores'] as const) {
+    const shown = next(tv, game => game.summary === stage)
+    tv.emit('host', 'skip')
+    await shown
+  }
+}
 
 it('servern stänger fönstret i tid, och återanslutning visar samma återstående tid', async () => {
   let time = 1000
@@ -148,18 +155,22 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   const news = next(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
+  const preparing = next(tv, game => !!game.preparation)
+  tv.emit('host', 'skip')
+  await preparing
+  await toWindow(tv, phones, next)
   const arrived = next(tv, game => !!game.wait)
   tv.emit('host', 'skip')
-  expect((await arrived).wait).toEqual({ after: false, remaining: 180000 })
+  expect((await arrived).wait).toEqual({ after: true, remaining: 180000 })
 
   time += 60000
   phones[0].close()
   const phone = connect(tokens[0])
   const again = next(phone, game => !!game.wait)
   phone.emit('join', id).emit('level', 'adult')
-  expect((await again).wait).toEqual({ after: false, remaining: 120000 })
+  expect((await again).wait).toEqual({ after: true, remaining: 120000 })
 
-  const open = next(tv, game => !!game.preparation)
+  const open = next(tv, game => !game.wait)
   time += 120000
   expect((await open).wait).toBeUndefined()
 
@@ -205,6 +216,10 @@ it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async (
   const news = next(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
+  const preparing = next(tv, game => !!game.preparation)
+  tv.emit('host', 'skip')
+  await preparing
+  await toWindow(tv, phones, next)
   const arrived = next(phones[0], game => !!game.wait)
   tv.emit('host', 'skip')
   await arrived
@@ -218,13 +233,13 @@ it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async (
   // Även en TV som legat i bakgrunden räknas som tappad.
   await new Promise<void>(resolve => tv.emit('visibility', true, resolve))
   tv.close()
-  expect((await paused).wait).toEqual({ after: false, remaining: 150000 })
+  expect((await paused).wait).toEqual({ after: true, remaining: 150000 })
 
   time += 600000
   const back = connect(owner)
   const again = next(back, game => !!game.wait)
   back.emit('create')
-  expect(await again).toMatchObject({ paused: true, wait: { after: false, remaining: 150000 } })
+  expect(await again).toMatchObject({ paused: true, wait: { after: true, remaining: 150000 } })
 
   for (const socket of clients) socket.close()
   await server.io.close()
