@@ -10,6 +10,9 @@ Alla ledtrådar kommer i samtal på spelarens telefon, i [detektivstugan](MOBIL_
 Varje samtals ledtråd ska antingen stärka eller minska misstanken mot minst ett möjligt svar: en eller flera nissar, platser, föremål eller motiv (beslut 2026-12-26). Bygget: [#904](https://github.com/zaida-wiss/tomteland/issues/904).
 
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. 
+## Föremålen (ägaren 2026-12-27)
+De åtta föremålen är lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Tolkning: de gäller barnläget; vuxenlägets är öppet.
+
 ## Lösbarhet med de fria samtalen (ägaren 2026-12-26)
 Alla får det anonyma samtalet gratis varje varv. Fler samtal kan köpas för tomtepengar. En spelares egna fria samtal räcker för att lösa mysteriet utan att någon berättar något, men först efter det sista varvets samtal; före det ger de flera möjliga lösningar.
 

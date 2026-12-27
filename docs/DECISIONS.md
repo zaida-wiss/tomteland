@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – De åtta föremålen (ägaren, #904)
+Ägaren: ”ja, använd de åtta föremålen”: lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Bara namnen är godkända, inte föremålens egenskaper eller ledtrådstexterna. Tolkning: gäller barnläget. Står i [mysteriet](specs/MYSTERY_SPEC.md#föremålen-ägaren-2026-12-27).
+
 ## 2026-12-26 – Tonen i ledtrådarna är godkänd (ägaren, #904)
 Ägaren: ”Ja, tonen är rätt”, om utkastets ton, till exempel ”Psst … jag har hört något. Den skyldige jobbar nära något varmt.” Bara tonen är godkänd, inte listorna eller texterna. [Utkastet](https://github.com/zaida-wiss/tomteland/issues/904#issuecomment-8099459111).
 
