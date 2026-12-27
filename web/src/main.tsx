@@ -152,7 +152,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStroke }: { liveStroke?: NonNullable<GameView['drawing']>['strokes'][number], game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
-  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.minigame || game.result))
+  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.minigame || game.result || game.parcel?.stage === 'done'))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)

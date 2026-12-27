@@ -78,7 +78,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     await tv.setViewportSize({ width, height })
     await tv.goto('/')
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
-    await fyll(tv, Array.from({ length: 30 }, (_, i) => ['Kim', 'Alexandra', 'Bo', 'Maximilian', undefined][i % 5]))
+    await fyll(tv, Array.from({ length: 30 }, (_, i) => ['Kim', 'Alexandra', 'Bo', 'Maximilian', 'Robin'][i % 5]))
     await jump(tv, 'parcel')
     const elves = tv.locator('.parcel-tv li[data-seat]')
     await expect(elves).toHaveCount(30)

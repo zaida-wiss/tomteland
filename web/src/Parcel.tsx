@@ -55,11 +55,12 @@ export function ParcelTv({ parcel, names, profiles, paused }: { parcel: Parcel, 
   const points = (n: number) => crowded ? String(n) : `${n} poäng`
   // Det längsta namnet får delas vid ordfogen.
   const label = (seat: number) => crowded ? name(seat).replace(/-Nisse$/, '').replace('Mjölkmustasch', 'Mjölk\u200bmustasch') : name(seat)
+  // Efter sista smällen räcker en rubrik. Poängen visas i resultatlistan som kommer sedan.
+  if (parcel.stage === 'done') return <p className="parcel-slut">Alla paket har smällt</p>
   return (
     <div className="parcel-tv" data-rows={rows} data-crowded={crowded || undefined}>
       <p className="parcel-rubrik" role="status">
-        {parcel.stage === 'done' ? 'Alla paket har smällt'
-          : `Omgång ${parcel.round} av ${parcel.rounds}. ` + (playing ? 'Tick, tack …' : `PANG! Det smällde för ${name(parcel.holder)}.`)}
+        {`Omgång ${parcel.round} av ${parcel.rounds}. ` + (playing ? 'Tick, tack …' : `PANG! Det smällde för ${name(parcel.holder)}.`)}
       </p>
       <ol ref={line} style={{ '--kolumner': columns } as CSSProperties}>
         {parcel.players.map(player => {
