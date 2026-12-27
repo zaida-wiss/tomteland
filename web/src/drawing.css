@@ -221,7 +221,7 @@ main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada,
 main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 /* Ritaren ser bilden stort medan hen läser, och liten medan hen ritar. */
 .drawing-head .kort-bild { width: 3rem; flex: none }
-.drawing-head[data-stage="reading"] .kort-bild { width: min(16rem, 80vw); flex-basis: auto; margin-inline: 15% }
+.drawing-head[data-stage="reading"] .kort-bild { width: min(16rem, 70vw, 38vh); max-width: none; flex-basis: auto; margin-inline: 15% }
 .drawing-svar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem }
 .drawing-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
 /* Fler än tio spelare: lagens teckningar bredvid varandra. */
