@@ -389,7 +389,7 @@ function resolveAuction(game: Game, auction: Auction): Game {
   const advantages = { ...game.advantages }
   for (const bid of won) {
     coins[bid.player] = (coins[bid.player] ?? 0) - bid.amount
-    advantages[bid.player] = [...advantages[bid.player] ?? [], { id: `${game.phase}-${bid.kind}`, kind: bid.kind, price: bid.amount }]
+    advantages[bid.player] = [...advantages[bid.player] ?? [], { id: `${auction.opening ? 'wyr' : game.phase}-${bid.kind}`, kind: bid.kind, price: bid.amount }]
   }
   return { ...game, coins, advantages, auction: { ...auction, war: undefined, resolved: won } }
 }
@@ -602,6 +602,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const waitFor = context ? active.filter(p => context.online.includes(p)) : active
     const again = game.phase === 'final' && game.solved?.length === 0
     if ((game.phase === 'final' && !again) || game.wait || (game.auction && !game.auction.resolved) || !waitFor.every(p => game.done.includes(p))) return
+    // Auktionen efter Would you rather följs av väntan före plats 2, inte av nästa plats (#897).
+    if (game.auction?.opening) return leaveOpening(game, context)
     return again ? extraMinigame(game, active) : advance(game, context)
   }
 }
@@ -712,10 +714,20 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     const length = next.extra ? THINK_TIME : DISCUSSION_TIME
     return { ...next, minigame: undefined, teams: undefined, finalClock: { stage, deadline: (context?.now ?? 0) + length } }
   }
-  if (context && next.phase.startsWith('round-') && active.length >= 2) {
-    return { ...next, wait: { after: false, deadline: context.now + WAIT_TIME } }
+  // Första varvet börjar också med auktionen, direkt efter Would you rather (#897).
+  const opening = afterWyr && active.length >= 2 ? openAuction(context?.auction ?? []) : undefined
+  return opening ? { ...next, auction: { ...opening, opening: true } } : arrive(next, context)
+}
+
+const leaveOpening = (game: Game, context?: RoundContext): Game => ({ ...arrive(game, context), auction: undefined, done: [] })
+
+// Vid ankomsten till en plats börjar väntan före minispelet. Ensam kvar finns inget att vänta på.
+function arrive(game: Game, context?: RoundContext): Game {
+  const active = game.players.filter(p => !game.left.includes(p))
+  if (context && game.phase.startsWith('round-') && active.length >= 2) {
+    return { ...game, wait: { after: false, deadline: context.now + WAIT_TIME } }
   }
-  return { ...next, minigame: undefined, teams: undefined }
+  return { ...game, minigame: undefined, teams: undefined }
 }
 
 // Ett slumpat minispel på sista platsen (#312). Det går direkt till ”Snart minispel”.
@@ -779,7 +791,11 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     if (finalOpen(game)) return game.finalClock?.stage === 'discussion' ? startThinking(game, context?.now ?? 0) : judge(game, true)
     if (game.wyr) return advance({ ...game, wyr: undefined }, context, true)
     // TV:ns hoppa över avslutar auktionen med de bud som finns.
-    if (game.auction && !game.auction.resolved) return resolveAuction(game, game.auction)
+    if (game.auction && !game.auction.resolved) {
+      const sold = resolveAuction(game, game.auction)
+      // Efter Would you rather finns inget resultat att stanna vid: TV:n går direkt till väntan före plats 2 (#897).
+      return game.auction.opening ? leaveOpening(sold, context) : sold
+    }
     if (game.wait) return endWait(game, context)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
     if (sortingActive(game)) return { ...game, sorting: { ...game.sorting!, finished: true } }

@@ -59,5 +59,5 @@ export function narration(game: Game, now = Date.now()): string | undefined {
     return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'
   }
   if (game.phase === 'intro') return 'berattare-intro'
-  if (game.phase === 'round-2' && game.mystery) return 'berattare-larm'
+  if (game.phase === 'round-2' && game.mystery && !game.auction?.opening) return 'berattare-larm'
 }
