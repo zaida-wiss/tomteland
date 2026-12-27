@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { createDetector, type Move, type Phase } from './motion'
+import { createDetector, type Hint, type Move, type Phase } from './motion'
 
 // Kameran läses i liten upplösning, i mobilen. Ingen bild sparas eller skickas.
-const WIDTH = 48
-const EVERY = 66
+const WIDTH = 64
+const EVERY = 50
 /** Så länge en igenkänd rörelse lyser. */
 const LIT = 700
 
 export function useMotion(onMove: (move: Move) => void) {
   const video = useRef<HTMLVideoElement>(null)
+  // Finns bara i provläget: siluetten och kroppens ruta ritas ovanpå kamerabilden.
+  const overlay = useRef<HTMLCanvasElement>(null)
+  const [hint, setHint] = useState<Hint>()
   const [phase, setPhase] = useState<Phase>('empty')
   const [error, setError] = useState(false)
   const [lit, setLit] = useState<Partial<Record<Move, number>>>({})
@@ -25,6 +28,7 @@ export function useMotion(onMove: (move: Move) => void) {
     const canvas = document.createElement('canvas')
     const context = canvas.getContext('2d', { willReadFrequently: true })
     setPhase('empty')
+    setHint(undefined)
     setError(false)
 
     function sample() {
@@ -38,16 +42,37 @@ export function useMotion(onMove: (move: Move) => void) {
       }
       context.drawImage(source, 0, 0, WIDTH, height)
       const { data } = context.getImageData(0, 0, WIDTH, height)
-      const gray = new Uint8Array(WIDTH * height)
-      for (let i = 0; i < gray.length; i++) gray[i] = (data[i * 4]! * 299 + data[i * 4 + 1]! * 587 + data[i * 4 + 2]! * 114) / 1000
+      const colors = new Uint8Array(WIDTH * height * 3)
+      for (let i = 0; i < colors.length; i++) colors[i] = data[Math.floor(i / 3) * 4 + i % 3]!
       const time = performance.now()
-      const found = detector.update(gray, time)
+      const found = detector.update(colors, time)
       setPhase(found.phase)
+      setHint(found.hint)
+      draw(found, height)
       for (const next of found.moves) {
         move.current(next)
         setLit(now => ({ ...now, [next]: time }))
         setCounts(now => ({ ...now, [next]: (now[next] ?? 0) + 1 }))
         window.setTimeout(() => setLit(now => now[next] === time ? { ...now, [next]: undefined } : now), LIT)
+      }
+    }
+
+    function draw({ mask, body, phase }: ReturnType<NonNullable<typeof detector>['update']>, height: number) {
+      const target = overlay.current
+      const paint = target?.getContext('2d')
+      if (!target || !paint) return
+      // Fyra gånger större, så att rutans kant blir tunn.
+      target.width = WIDTH * 4
+      target.height = height * 4
+      paint.fillStyle = 'rgb(255 213 74 / .5)'
+      mask?.forEach((on, i) => { if (on) paint.fillRect(i % WIDTH * 4, Math.floor(i / WIDTH) * 4, 4, 4) })
+      if (!body) return
+      // Heldragen när kroppen godtas, streckad annars. Aldrig bara färgen.
+      paint.setLineDash(phase === 'ready' ? [] : [8, 6])
+      for (const [color, line] of [['#0d203e', 6], ['#fff', 3]] as const) {
+        paint.strokeStyle = color
+        paint.lineWidth = line
+        paint.strokeRect(body.left * 4, body.top * 4, (body.right - body.left + 1) * 4, (body.bottom - body.top + 1) * 4)
       }
     }
 
@@ -70,5 +95,5 @@ export function useMotion(onMove: (move: Move) => void) {
     }
   }, [attempt])
 
-  return { video, phase, error, lit, counts, again: () => setAttempt(n => n + 1) }
+  return { video, overlay, phase, hint, error, lit, counts, again: () => setAttempt(n => n + 1) }
 }
