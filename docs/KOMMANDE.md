@@ -134,3 +134,5 @@
 - Alla minispel: ingen modal, spelet fyller skärmen så mycket som möjligt mellan navbarna – [#834](https://github.com/zaida-wiss/tomteland/issues/834)
 - Detektivboken: anteckningarna som punktlista, ingen ledtrådslogg – [#847](https://github.com/zaida-wiss/tomteland/issues/847)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
+- Skapa bilder: julcharadernas bildkort, tolv per bild – [#947](https://github.com/zaida-wiss/tomteland/issues/947)
+- Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
