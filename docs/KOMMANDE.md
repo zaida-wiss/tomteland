@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)
 - TV:n: minispelens instruktioner och resultat stort – [#993](https://github.com/zaida-wiss/tomteland/issues/993)
 - Spelet ska inte gå att starta för tidigt eller klicka förbi utan att läsa (ska grillas) – [#996](https://github.com/zaida-wiss/tomteland/issues/996)
 - Flera TV-skärmar i samma spel, för att spela på distans (ska grillas) – [#994](https://github.com/zaida-wiss/tomteland/issues/994)
