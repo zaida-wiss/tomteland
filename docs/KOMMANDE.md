@@ -40,6 +40,7 @@
 - All text på samma frostade glas – [#585](https://github.com/zaida-wiss/tomteland/issues/585)
 - Inga ledtrådar om nissarna på skärmen mellan platserna, bara när de intervjuas eller pratar – [#587](https://github.com/zaida-wiss/tomteland/issues/587)
 - Bilder att skapa, med färdiga prompter: bastun [#593](https://github.com/zaida-wiss/tomteland/issues/593), pepparkaksbageriet [#594](https://github.com/zaida-wiss/tomteland/issues/594), renstallet [#595](https://github.com/zaida-wiss/tomteland/issues/595), julpostkontoret [#596](https://github.com/zaida-wiss/tomteland/issues/596), torget [#597](https://github.com/zaida-wiss/tomteland/issues/597), auktionssalen [#598](https://github.com/zaida-wiss/tomteland/issues/598), lobbyn [#599](https://github.com/zaida-wiss/tomteland/issues/599), motiven [#600](https://github.com/zaida-wiss/tomteland/issues/600), föremålen [#601](https://github.com/zaida-wiss/tomteland/issues/601), svarsbilderna [#602](https://github.com/zaida-wiss/tomteland/issues/602)
+- Would you rather: svarsbilderna till frågorna 1A–1E – [#927](https://github.com/zaida-wiss/tomteland/issues/927)
 - Bildverktyg kopplat till AI:n – [#603](https://github.com/zaida-wiss/tomteland/issues/603)
 - All text går att få uppläst med en liten ljudknapp – [#604](https://github.com/zaida-wiss/tomteland/issues/604)
 - Mobilen: valen i blandad ordning i alla minispel – [#592](https://github.com/zaida-wiss/tomteland/issues/592)
