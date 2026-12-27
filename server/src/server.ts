@@ -14,6 +14,7 @@ import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
+import { MOVES, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
@@ -29,6 +30,8 @@ function gameCode() {
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
+  /** Rörelser i skridskoåkningen (#1016) sedan förra gången. */
+  skate: { player: string, move: Move, at: number }[]
   session: Session
   tv?: Client
   /** Tittare på distans (#994): får samma vy som TV:n och får inte göra något. */
@@ -86,7 +89,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function restoreRoom(session: Session): Room {
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map() }
+    return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [] }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
@@ -212,9 +215,16 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (game?.tips) for (const [member, client] of current.players) {
         if (tipView(game, member, now())?.id !== current.tips.get(member)) publish(current, client)
       }
+      // Skridskoåkningens rörelser (#1016) samlas, så att spelet sparas och skickas ut högst en gång per varv, hur många som än åker.
+      if (current.skate.length) {
+        const moves = current.skate.splice(0)
+        pending = pending.then(async () => {
+          if (rooms.get(id) === current) await applyCommand(current, { type: 'skate', moves })
+        }).catch(() => { /* Nästa tag räknas i stället. */ })
+      }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : game?.skating ? skatingCloses(game.skating) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -527,6 +537,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
       && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    // Skridskoåkningen (#1016). Mobilen skickar bara vilken rörelse den har känt igen, aldrig någon bild.
+    socket.on('skate', move => {
+      if (room?.players.get(memberKey) !== socket || !room.session.game?.skating || !MOVES.includes(move) || room.skate.length >= 200) return
+      room.skate.push({ player: memberKey, move, at: now() })
+    })
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
     // Köpt fördel (#632). Mobilen anger fördel och vald plats; servern kontrollerar båda.
@@ -650,6 +665,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
           // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (game && skatingActive(game)) {
+          // Utan TV ser ingen banan. En åkare som försvinner väntas inte in.
+          if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (game && lettersActive(game)) {
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
