@@ -5,6 +5,8 @@ import type { View } from './elfHole'
 import { frontScale, isMany, queuePosition, queueSize } from './lobbyQueue'
 import { LevelChoice } from './LevelChoice'
 import { NameStep } from './NameStep'
+import { joinStep, type JoinProgress } from './joinSteps'
+import { keepJoin, savedJoin } from './session'
 import { PhotoEditor } from './PhotoEditor'
 import { useSwipe } from './useSwipe'
 import './profiles.css'
@@ -134,7 +136,8 @@ function nameSize(profiles: ElfProfile[]) {
   return Math.max(1, longest <= 12 ? 1.45 : 1.45 * 12 / longest * 1.25) + 'rem'
 }
 
-export function Profiles({ shared, profiles, game, remove, rename, setPhoto, reroll, introduce, choose, browse, near }: {
+export function Profiles({ room, shared, profiles, game, remove, rename, setPhoto, reroll, introduce, choose, browse, near }: {
+  room?: string
   near?: [string, string]
   browse?: Browse
   choose?: (level: Level) => void
@@ -149,7 +152,15 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
 }) {
   const lobby = game.phase === 'lobby'
   const [editing, setEditing] = useState(false)
-  const [photoStepDone, setPhotoStepDone] = useState(false)
+  const [progress, setProgress] = useState<JoinProgress>(() => room ? savedJoin(room) : {})
+  const forward = (done: JoinProgress) => setProgress(now => {
+    const next = { ...now, ...done }
+    if (room) keepJoin(room, next)
+    return next
+  })
+  // Inne i lobbyn behövs stegen inte längre.
+  const joined = !shared && !!profiles[0]?.level
+  useEffect(() => { if (joined && room) keepJoin(room, null) }, [joined, room])
   // Sju sekunder var i portalen, i den ordning de kom.
   const [turn, setTurn] = useState(0)
   const count = profiles.length
@@ -179,23 +190,62 @@ export function Profiles({ shared, profiles, game, remove, rename, setPhoto, rer
   }
   const mine = profiles[0]
   if (!mine) return null
-  // Efter QR-koden: först fotot, som går att hoppa över, sedan namnet och valet Vuxen eller Barn, som är obligatoriska (#544).
-  const step = !lobby || mine.level ? null : !mine.photo && !photoStepDone ? 'photo' : 'name'
+  // Anslutningen (#899): foto (går att hoppa över), namn och Vuxen eller Barn, nisse, ansiktet, nissenamnet och lobbyn.
+  // Valet Vuxen eller Barn skickas sist: först då räknas man som spelare och syns i portalen (#544).
+  if (lobby && !mine.level) {
+    const step = joinStep(progress)
+    return (
+      <div role="region" aria-label="Din nisse" className="roster own">
+        {step === 'photo' && <PhotoEditor first capture id={mine.id} face={mine.face} cancel={() => forward({ photoDone: true })}
+          save={raw => forward({ photoDone: true, raw })} />}
+        {step === 'name' && <NameStep name={mine.playerName} done={(name, level) => forward({ name: name.trim(), level })} />}
+        {step === 'nisse' && <NisseStep elf={mine} near={near} browse={browse} reroll={reroll} done={() => forward({ picked: true })} />}
+        {step === 'face' && <PhotoEditor first raw={progress.raw} id={mine.id} face={mine.face} cancel={() => forward({ raw: undefined })}
+          save={value => { setPhoto?.(value); forward({ raw: undefined }) }} />}
+        {step === 'arrive' && <ArriveStep elf={mine} done={() => { introduce?.(progress.name!); choose?.(progress.level!) }} />}
+      </div>
+    )
+  }
   // Under introduktionen visas nissen stor, i hel figur (#379). Inte när det finns något att bjuda på eller välja (#884).
   const stor = game.phase === 'intro' && !game.wyr && !game.auction && !game.pointing
   return (
     <div role="region" aria-label="Din nisse" className={'roster own' + (stor ? ' own-stor' : '')} style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
       <Profile elf={mine} view={lobby || stor ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby ? browse : undefined} near={near}
         rename={lobby ? rename : undefined} introduce={lobby ? introduce : undefined} />
-      {step === 'photo' && <PhotoEditor first id={mine.id} face={mine.face} cancel={() => setPhotoStepDone(true)}
-        save={value => { setPhoto?.(value); setPhotoStepDone(true) }} />}
-      {step === 'name' && <NameStep name={mine.playerName} done={(name, level) => { introduce?.(name); choose?.(level) }} />}
-      {lobby && !step && (
+      {lobby && (
         <>
           <LevelChoice level={mine.level} choose={level => choose?.(level)} />
           <PhotoControls id={mine.id} face={mine.face} photo={mine.photo} setPhoto={setPhoto} editing={editing} setEditing={setEditing} />
         </>
       )}
+    </div>
+  )
+}
+
+// Bara lediga nissar går att bläddra till, och servern ger aldrig två samma (#246, #899).
+function NisseStep({ elf, near, browse, reroll, done }: { elf: ElfProfile, near?: [string, string], browse?: Browse, reroll?: () => void, done: () => void }) {
+  const swipe = useSwipe(browse && (step => browse('figure', step)))
+  return (
+    <div className="join-step nisse-step" role="dialog" aria-label="Välj din nisse">
+      <div className="figure-swipe" {...swipe}>
+        {near?.map((id, index) => (
+          <span key={index} className={'peek ' + (index ? 'next' : 'prev')} aria-hidden="true"><ElfPortrait id={id} view="full" crop={index ? 'left' : 'right'} /></span>
+        ))}
+        <div role="img" aria-label="Din nisse" className="elf-portrait full"><ElfPortrait id={elf.id} face={elf.face} view="full" /></div>
+        {browse && <Arrows what="nissefigur" browse={step => browse('figure', step)} />}
+      </div>
+      {reroll && <button className="reroll" aria-label="Slumpa ny nissefigur" onClick={reroll}>🎲</button>}
+      <button className="nasta" onClick={done}>Välj</button>
+    </div>
+  )
+}
+
+function ArriveStep({ elf, done }: { elf: ElfProfile, done: () => void }) {
+  return (
+    <div className="join-step nisse-step" role="dialog" aria-label="Ditt nissenamn">
+      <div role="img" aria-label="Din nisse" className="elf-portrait full"><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="full" /></div>
+      <p>Du heter <strong className="nisse-name">{elf.name}</strong></p>
+      <button className="nasta" onClick={done}>Gå in</button>
     </div>
   )
 }

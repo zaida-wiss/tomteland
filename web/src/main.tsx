@@ -588,7 +588,7 @@ function App() {
         ) : (
           <>
             <div className="panel">
-              {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
+              {game && <Profiles room={currentRoom()} shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
                 browse={(what, step) => { if (socket.connected) socket.emit('browse', what, step) }}
                 near={near}
