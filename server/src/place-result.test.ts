@@ -22,10 +22,10 @@ function preparing() {
 
 function finished(game: Game) {
   for (const player of online) game = run(game, { type: 'ready', phase: game.phase, player })
-  // Hoppar till sista av de sex charaderna (#577), så att potten delas ut efter den.
+  // Hoppar till sista av de sex charaderna (#577), så att minispelet tar slut efter den.
   game = { ...game, teams: { ...game.teams!, index: 5 } }
-  game = run(game, { type: 'award', phase: game.phase, player: 'a', winner: 2 }, 2100)
-  return run(game, { type: 'timeout' }, 12100)
+  const card = view(game, 'b', 15000).minigame!.cards!.find(c => c.text === view(game, 'a', 15000).minigame!.prompt)!.id
+  return run(game, { type: 'charadeguess', phase: game.phase, player: 'b', card }, 15000)
 }
 
 describe('platsens resultat', () => {
@@ -33,7 +33,7 @@ describe('platsens resultat', () => {
     const before = { ...preparing(), coins: { a: 40 } }
     expect(view(before).result).toBeUndefined()
     const result = finished(before)
-    const rows = [{ seat: 1, earned: 60, total: 100 }, { seat: 2, earned: 60, total: 60 }, { seat: 3, earned: 30, total: 30 }]
+    const rows = [{ seat: 1, earned: 50, total: 90 }, { seat: 2, earned: 50, total: 50 }, { seat: 3, earned: 0, total: 0 }]
     expect(view(result).result?.rows).toEqual(rows)
     expect(view(result, 'c').result).toEqual(view(result).result)
   })
@@ -46,7 +46,7 @@ describe('platsens resultat', () => {
 
   it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
     const done = { ...finished(preparing()), coins: { b: 60 } }
-    const after = run(done, { type: 'call', player: 'b', villager: 'hemlig-bybo' }, 12100)
+    const after = run(done, { type: 'call', player: 'b', villager: 'hemlig-bybo' }, 15000)
     expect(view(after).result?.calls).toEqual([2])
     expect(JSON.stringify(view(after).result)).not.toContain('hemlig-bybo')
     expect(view(after, 'a').result).toEqual(view(after).result)
@@ -54,10 +54,10 @@ describe('platsens resultat', () => {
 
   it('börjar tomt på nästa plats', () => {
     let game = finished(run(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 3 }))
-    game = run(game, { type: 'host', action: 'skip' }, 12100)
-    for (const player of online) game = run(game, { type: 'done', player }, 12100)
+    game = run(game, { type: 'host', action: 'skip' }, 15000)
+    for (const player of online) game = run(game, { type: 'done', player }, 15000)
     expect(view(game).result?.rows).toHaveLength(3)
-    game = run(game, { type: 'next', player: 'a' }, 12100)
+    game = run(game, { type: 'next', player: 'a' }, 15000)
     expect(view(game).result).toBeUndefined()
     expect(game.earned).toBeUndefined()
     expect(game.used).toBeUndefined()

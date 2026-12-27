@@ -105,10 +105,10 @@ describe('Bokstavsgröten i spelet', () => {
 
   it('TV:ns Hoppa över avslutar spelet, och berättaren säger vad man ska göra så länge det pågår', () => {
     const game = started()
-    expect(narration(game, now)).toBe('berattare-bokstavsgroten')
+    expect(narration(game)).toBe('berattare-bokstavsgroten')
     const skipped = run(game, { type: 'host', action: 'skip' })
     expect(skipped.letters!.finished).toBe(true)
-    expect(narration(skipped, now)).toBeUndefined()
+    expect(narration(skipped)).toBeUndefined()
   })
 
   it('ett drag som gjordes mot ett annat ord flyttar ingenting', () => {

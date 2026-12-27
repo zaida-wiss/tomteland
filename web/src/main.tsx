@@ -176,8 +176,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <div className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
-      {/* Den som visar charaden behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && game.minigame.actor === mySeat) && <TittaPaTv />}
+      {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
+      {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -268,9 +268,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
-            award={winner => { if (socket.connected) socket.emit('award', game.phase, winner) }}
-            protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
-            vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />}
+            guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
           </Minispelvy>
           {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
           {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
@@ -588,7 +586,7 @@ function App() {
         ) : (
           <>
             <div className="panel">
-              {game && <Profiles shared={tv} profiles={withPhoto(profiles)} game={game}
+              {game && <Profiles room={currentRoom()} shared={tv} profiles={withPhoto(profiles)} game={game}
                 reroll={() => { if (socket.connected) socket.emit('outfit') }}
                 browse={(what, step) => { if (socket.connected) socket.emit('browse', what, step) }}
                 near={near}

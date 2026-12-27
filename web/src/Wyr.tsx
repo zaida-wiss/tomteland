@@ -18,6 +18,16 @@ function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: P
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
 }
 
+// Frågor med färdiga svarsbilder, `web/public/wyr/<frågans id>-<svarets nummer>.webp`. Övriga får bilder i #169.
+const MED_BILD = new Set(['2C'])
+
+// Bilden är dekoration bredvid svarstexten. Går den inte att hämta tas den bort och rutan ser ut som utan bild.
+function WyrBild({ question, option }: { question?: string, option: number }) {
+  const [missing, setMissing] = useState(false)
+  if (!question || !MED_BILD.has(question) || missing) return null
+  return <img className="wyr-bild" src={`/wyr/${question}-${option}.webp`} alt="" draggable={false} onError={() => setMissing(true)} />
+}
+
 const outcomes = [
   { symbol: '🔍', text: 'Bara min gissning var rätt', amount: 50 },
   { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 10 },
@@ -47,6 +57,7 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
       <div className="wyr-options">
         {wyr.options.map((text, option) => (
           <div key={option} className="wyr-option" data-testid={`wyr-option-${option}`}>
+            <WyrBild key={wyr.questionId} question={wyr.questionId} option={option} />
             <span className="wyr-symbol" aria-hidden="true">{SYMBOLS[option]}</span>
             <span className="wyr-text">{text}</span>
             {reveal && (
@@ -171,6 +182,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
               {order.map(option => (
                 <button key={option} data-option={option} data-reading={reading === option || undefined} aria-pressed={(active === 'mine' ? pick : guess) === option}
                   onClick={() => place(active, option)}>
+                  <WyrBild question={wyr.questionId} option={option} />
                   <span className="wyr-answer">
                     <span aria-hidden="true" className="wyr-symbol">{SYMBOLS[option]}</span>
                     <span>{wyr.options[option]}</span>

@@ -29,7 +29,7 @@ it('ballongtävlingen startas, två spelare stoppar och den snabbaste får förs
   expect(view(game, undefined, 101000).sorting).toMatchObject({ kind: 'balloons', stage: 'running',
     times: [{ seat: 2, stopped: true, ms: 20000 }, { seat: 1, stopped: true, ms: 30000 }, { seat: 3 }] })
   expect(view(game, 'a', 101000).sorting).toEqual({ kind: 'balloons', stage: 'running', size: 3, me: { stopped: true, ms: 30000 } })
-  expect(narration(game, 101000)).toBeUndefined()
+  expect(narration(game)).toBeUndefined()
 })
 
 it('utvecklingsläget hoppar till ballongtävlingen, där förberedelsen har börjat', () => {

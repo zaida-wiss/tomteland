@@ -1,4 +1,3 @@
-import { charadeView } from './charades.js'
 import type { Game } from './engine.js'
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
@@ -9,14 +8,11 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-intro':
       'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
     'berattare-minispel':
-      'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar högt. ' +
+      'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
       'Titta på mobilen, och tryck på den gröna luren när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
-      'Ni andra gissar högt, och den som gissar rätt först vinner. Ni har två minuter. Tiden går, mina vänner.',
-    'berattare-charad-val':
-      'Tiden är slut. Den som visade väljer nu vem som gissade rätt, genom att trycka på nissens bild. ' +
-      'Tycker ni att valet är fel kan ni protestera, och sedan röstar ni. Demokrati i nissebyn. Så rörande.',
+      'Ni andra väljer kort på mobilen, och den som väljer rätt först vinner. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
     'berattare-bokstavsgroten':
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
     'berattare-larm':
@@ -36,7 +32,7 @@ export function narrationManuscript(): Record<string, string> {
   }
 }
 
-export function narration(game: Game, now = Date.now()): string | undefined {
+export function narration(game: Game): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
@@ -56,8 +52,8 @@ export function narration(game: Game, now = Date.now()): string | undefined {
   if (game.letters && game.wait) return
   const round = game.minigame
   if (round && !round.finished) {
-    return charadeView(game, round, undefined, now).choosing ? 'berattare-charad-val' : 'berattare-charad'
+    return 'berattare-charad'
   }
   if (game.phase === 'intro') return 'berattare-intro'
-  if (game.phase === 'round-2' && game.mystery) return 'berattare-larm'
+  if (game.phase === 'round-2' && game.mystery && !game.auction?.opening) return 'berattare-larm'
 }

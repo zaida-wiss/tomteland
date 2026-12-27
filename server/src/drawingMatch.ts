@@ -1,13 +1,14 @@
 import { randomInt } from 'node:crypto'
 import { PLAYOFF_TIME, startTurn, type Turn } from './drawing.js'
 
-// Rita-gissa i lag (#505) som ren logik: lagen, turordningen och potten. Turen själv finns i drawing.ts.
+// Rita-gissa i lag (#505) som ren logik: lagen, turordningen och vinnaren. Turen själv finns i drawing.ts.
 
 /** Lagspel från så här många (beslut 2026-12-23). Med två eller tre spelare spelas julcharader (#725). */
 export const TEAM_PLAYERS = 4
 /** Väntan efter en tur, innan nästa lag står på tur eller resultatet visas. */
 export const BETWEEN_TIME = 10000
-const POT_PER_PLAYER = 50
+/** Vid ett rätt ord får var och en i laget, även den som ritar, så många tomtepengar direkt (#905). */
+export const WORD_COINS = 50
 const TURNS_PER_TEAM = 2
 
 export type Match = {
@@ -18,11 +19,10 @@ export type Match = {
   drawn: string[]
   /** Rätta ord per lag i avslutade turer. */
   scores: number[]
-  pot: number
   /** Utslag (#511): lagen som delar förstaplatsen, i turordning. Turerna räknas då om från 0, en per lag. */
   playoff?: number[]
-  /** Vinnande lag och vad var och en i dem fick. Finns när matchen är slut. */
-  result?: { winners: number[], share: number }
+  /** Vinnande lag. Finns när matchen är slut. */
+  result?: { winners: number[] }
 }
 
 export type MatchState = { match: Match, turn: Turn, used: string[] }
@@ -68,7 +68,7 @@ function turnFrom(match: Match, from: number, used: string[], left: string[], on
 
 export function startMatch(players: string[], used: string[], online: string[], draw: Draw = randomInt): MatchState | undefined {
   const teams = splitTeams(players, draw)
-  const match = { teams, turn: 0, drawn: [], scores: teams.map(() => 0), pot: POT_PER_PLAYER * players.length }
+  const match = { teams, turn: 0, drawn: [], scores: teams.map(() => 0) }
   return turnFrom(match, 0, used, [], online, draw)
 }
 
@@ -83,22 +83,22 @@ export function advanceMatch(match: Match, turn: Turn, used: string[], left: str
   const scores = match.scores.map((score, team) => team === playing ? score + turn.solved.length : score)
   const counted = { ...match, scores }
   const next = turnFrom(counted, match.turn + 1, used, left, online, draw)
-  if (next) return { ...next, payout: {} as Record<string, number> }
+  if (next) return next
   // Flest rätta ord vinner. Lag utan någon kvar räknas inte, och i ett utslag bara lagen som är med i det.
   const present = match.teams.map(team => team.filter(p => !left.includes(p)))
   const contenders = scores.map((_, team) => team).filter(team => present[team]!.length && (match.playoff?.includes(team) ?? true))
   const best = Math.max(...contenders.map(team => scores[team]!))
   const winners = contenders.filter(team => scores[team] === best)
-  // Lika på förstaplatsen (#511): utslag bara mellan dem. De börjar lika, så totalen avgör. Finns inga ord kvar delar de potten.
+  // Lika på förstaplatsen (#511): utslag bara mellan dem. De börjar lika, så totalen avgör. Finns inga ord kvar delar de segern.
   if (winners.length > 1) {
     const playoff = turnFrom({ ...counted, playoff: winners }, 0, used, left, online, draw)
-    if (playoff) return { ...playoff, payout: {} as Record<string, number> }
+    if (playoff) return playoff
   }
-  const members = winners.flatMap(team => present[team]!)
-  const share = members.length ? Math.floor(match.pot / members.length) : 0
-  const payout: Record<string, number> = Object.fromEntries(members.map(member => [member, share]))
-  return { match: { ...counted, result: { winners, share } }, turn, used, payout }
+  return { match: { ...counted, result: { winners } }, turn, used }
 }
+
+/** Medlemmarna i laget vars tur det är, utan dem som har lämnat. */
+export const playingTeam = (match: Match, left: string[]) => match.teams[teamAt(match)]!.filter(p => !left.includes(p))
 
 // Protest (#508): de anslutna i de andra lagen, alltså inte i laget som ritade.
 const protesters = (match: Match, left: string[], online: string[]) =>

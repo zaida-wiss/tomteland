@@ -446,8 +446,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'vote', phase, player: memberKey, agree } : undefined))
     socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
       ? { type: 'protest', phase, player: memberKey } : undefined))
-    socket.on('award', (phase, winner) => command(() => room?.players.get(memberKey) === socket
-      ? { type: 'award', phase, player: memberKey, winner } : undefined))
+    socket.on('charadeguess', (phase, card) => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
+      ? { type: 'charadeguess', phase, player: memberKey, card } : undefined))
     // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.
     socket.on('guess', (seat, item, place, motive) => command(() => {
       const players = room?.session.game?.players ?? []

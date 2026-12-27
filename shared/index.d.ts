@@ -12,12 +12,14 @@ export interface MinigameView {
   reading: number
   remaining: number
   finished: boolean
-  choosing?: boolean
-  pick?: number
-  pickRemaining?: number
-  protest?: boolean
-  voting?: boolean
-  canVote?: boolean
+  /** Gissarens bildkort (#906). Bilden ligger i /charader/<id>.webp när den finns. */
+  cards?: { id: string, text: string, symbol: string }[]
+  /** Fel tryck: så länge är den egna mobilen låst. `id` är nytt för varje fel. */
+  lock?: { id: number, ms: number }
+  /** Rätt fras, när omgången är slut. */
+  answer?: string
+  /** Senaste charaden i lagspel: rätt fras och vem som valde rätt först. */
+  last?: { winner?: number, answer: string }
   winner?: number
   balance?: number
   spectator?: boolean
@@ -259,7 +261,7 @@ export interface GameView {
       /** Mottagarens eget lag. */
       mine?: number
       /** Vinnande lag och tomtepengar till var och en i dem. */
-      result?: { winners: number[], share: number }
+      result?: { winners: number[] }
     }
     /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean
@@ -357,7 +359,8 @@ export interface ServerEvents {
 
 export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
-  award: (phase: Phase, winner: number) => void
+  /** Gissarens tryck på ett bildkort i julcharader (#906). */
+  charadeguess: (phase: Phase, card: string) => void
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
