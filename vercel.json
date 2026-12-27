@@ -20,7 +20,9 @@
   "git": {
     "deploymentEnabled": {
       "feature/*": false,
+      "feat/*": false,
       "fix/*": false,
+      "chore/*": false,
       "docs/*": false,
       "claude/*": false,
       "stage": false
