@@ -164,8 +164,15 @@ describe('Rita-gissa: strecket tar bara med det som behövs', () => {
     expect(next.strokes).toEqual([line])
   })
 
+  // Ägaren 2026-12-28: alla färger som finns i ritbilderna.
+  it('godtar alla pennans färger', () => {
+    for (const color of ['svart', 'rött', 'orange', 'gult', 'ljusgrönt', 'grönt', 'ljusblått', 'blått', 'lila', 'rosa', 'brunt', 'ljusbrunt', 'beige', 'grått', 'vitt']) {
+      expect(strokeTurn(turn, 'a', { ...line, color }, 1000)?.strokes.at(-1)?.color).toBe(color)
+    }
+  })
+
   it('avvisar en okänd färg och en orimlig tjocklek', () => {
-    for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'rosa' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
+    for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'turkos' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
       expect(strokeTurn(turn, 'a', { ...line, ...bad }, 1000)).toBeUndefined()
     }
   })

@@ -146,3 +146,13 @@ it('mobilen säger vilket lag man är med i när det finns lag', () => {
   expect(guesser({ match: { ...match, team: 1, teams: [[1], [2, 3]] } })).toContain('● Lag 2')
   expect(guesser({})).not.toContain('Lag')
 })
+
+// Ägaren 2026-12-28: man ska kunna skrolla bland alla färger som finns med i bilderna.
+it('ritaren har alla färger i en egen rad, med namn och svart förvald', () => {
+  const html = mobile({})
+  const row = html.slice(html.indexOf('class="drawing-colors"'))
+  for (const name of ['svart', 'rött', 'orange', 'gult', 'ljusgrönt', 'grönt', 'ljusblått', 'blått', 'lila', 'rosa', 'brunt', 'ljusbrunt', 'beige', 'grått', 'vitt']) {
+    expect(row).toContain(`aria-label="${name}"`)
+  }
+  expect(html).toMatch(/aria-label="svart" aria-pressed="true"/)
+})

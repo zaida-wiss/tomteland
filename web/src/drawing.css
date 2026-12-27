@@ -96,6 +96,18 @@
   display: contents;
 }
 
+/* Färgerna skrollas i sidled i en egen rad. Luften runt om rymmer ringen runt den valda färgen. */
+.drawing-colors {
+  display: flex;
+  gap: .4rem;
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px;
+}
+
+.drawing-colors > button { flex: 0 0 48px }
+
 .drawing-color,
 .drawing-width {
   min-width: 48px;
