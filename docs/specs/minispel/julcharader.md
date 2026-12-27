@@ -8,7 +8,7 @@ Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automat
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
 
 ## Gissa på bildkort (beslut 2026-12-26)
-Ersätter att man gissar högt och att den som visar markerar vem som var först. Därmed finns inte heller något val att överklaga eller rösta om (tolkning). Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906).
+Ersätter att man gissar högt och att den som visar markerar vem som var först. Därmed finns inte heller något val att överklaga eller rösta om (bekräftat av ägaren 2026-12-27). Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906).
 
 - De som gissar väljer i sin mobil: 20 kort, barn får 10. Ett kort är den visade frasen, de andra lottas ur samma fraslista.
 - Fel tryck låser den spelaren i 10 sekunder. Under låset syns inga alternativ, bara att svaret var fel och hur länge det är kvar (ägaren 2026-12-27).
