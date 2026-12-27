@@ -28,10 +28,12 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Ingen vinnare utses och inget utslag spelas.
 
 ### Antal charader och vem som visar
-Antalet är obekräftat, frågan är ställd till ägaren. Tills vidare samma antal som förut.
+Sex charader oavsett antal spelare (ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
 
-- Vid 2 och 3 spelare visar alla två var, i tur och ordning, även den som inte gärna står i centrum (#577).
-- Vid 4–8 spelare spelas 4 charader och från 9 spelare 6, med olika visare. Det lottas vem som visar.
+- Upp till 6 spelare turas om i fast ordning, flera varv.
+- Vid 2 och 3 spelare visar alla lika ofta, även den som inte gärna står i centrum (#577).
+- Vid 4 och 5 spelare går de extra charaderna först till dem som inte är skyddade enligt nedan.
+- Från 7 spelare lottas sex olika.
 - Den som enligt svaren i [Would you rather](would-you-rather.md#från-svar-till-lag-och-roller) inte gärna står i centrum lottas bara om ingen annan som inte visat finns kvar (#556). Det gäller den som inte valde ”stå i centrum”-svaret (Extraversion) i någon av de åtta frågorna. Den som lottas kan slippa med [Friköp](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Då lottas en ny person (#557).
 - [Peka ut](../PEKA_UT_SPEC.md) går före lotten och skyddet: den utpekade visar den första charaden.
 - Den som lämnar visar inte och får inga poäng. Charaden hen visade avbryts.
