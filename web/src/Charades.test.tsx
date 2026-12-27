@@ -8,8 +8,8 @@ const round: MinigameView = {
   actor: 1, countdown: 0, reading: 0, remaining: 30000, finished: false,
   teams: [[1, 2], [3, 4]], scores: [2, 2], turn: 1, turns: 2
 }
-const html = (extra: Partial<MinigameView>) => renderToStaticMarkup(
-  <Charades round={{ ...round, ...extra }} tv award={none} protest={none} vote={none} />)
+const html = (extra: Partial<MinigameView>, tv = true) => renderToStaticMarkup(
+  <Charades round={{ ...round, ...extra }} tv={tv} guess={none} />)
 
 // #511: omgångarna i ett utslag märks, så att alla förstår varför spelet fortsätter.
 it('märker omgångarna i ett utslag', () => {
@@ -21,7 +21,7 @@ it('märker omgångarna i ett utslag', () => {
 const solo: Partial<MinigameView> = { solo: true, teams: [[1], [2], [3]], scores: [2, 1, 0], turn: 2, turns: 6 }
 const names = ['Alva', 'Bo', 'Cim']
 const soloHtml = (extra: Partial<MinigameView>, tv = true) => renderToStaticMarkup(
-  <Charades round={{ ...round, ...solo, ...extra }} tv={tv} names={names} award={none} protest={none} vote={none} />)
+  <Charades round={{ ...round, ...solo, ...extra }} tv={tv} names={names} guess={none} />)
 const text = (markup: string) => markup.replace(/<[^>]+>/g, '')
 
 it('visar varje nisses poäng på TV:n, utan lag', () => {
@@ -58,4 +58,42 @@ it('visar den nya summan under spelet och efter sista charaden', () => {
   expect(skipped).toContain('Du fick 50 tomtepengar')
   expect(skipped).not.toContain('Ingen fick pris')
   expect(text(html({ finished: true, winners: [1], payouts: [100, 100, 0, 0] }))).toContain('var och en fick 100 tomtepengar')
+})
+
+// #906: gissarna väljer bland bildkort i mobilen. Varje kort har symbol och fras, och bilden läggs ovanpå när den finns.
+const cards = [{ id: 'child-05', text: 'En katt', symbol: '🐈' }, { id: 'child-08', text: 'En fågel som flyger', symbol: '🐦' }]
+const playing: Partial<MinigameView> = { cards, seat: 2, team: 1 }
+
+it('visar korten för gissaren, med tillgängligt namn, symbol och bildfil efter kortets id', () => {
+  const shown = html(playing, false)
+  expect(shown).toContain('aria-label="En katt"')
+  expect(shown).toContain('🐈')
+  expect(shown).toContain('src="/charader/child-05.webp"')
+  expect(shown).toContain('>En fågel som flyger<')
+})
+
+it('visar inga kort under läsningen, och aldrig på TV:n', () => {
+  expect(html({ ...playing, reading: 5000 }, false)).not.toContain('En katt')
+  expect(html(playing)).not.toContain('En katt')
+})
+
+it('döljer alternativen under låset och säger det med symbol, text och nedräkning', () => {
+  const shown = text(html({ ...playing, lock: { id: 90000, ms: 10000 } }, false))
+  expect(shown).not.toContain('En katt')
+  expect(shown).toContain('✖')
+  expect(shown).toContain('Fel svar')
+  expect(shown).toContain('10 s')
+})
+
+it('säger till den som visar att de andra väljer på sina mobiler, utan att peka ut någon själv', () => {
+  const shown = html({ prompt: undefined, seat: 1 }, false) + html({ prompt: 'En katt', seat: 1, countdown: 0 }, false)
+  expect(shown).not.toContain('Vem gissade rätt')
+})
+
+it('visar förra svaret och vem som valde rätt först när nästa omgång börjar', () => {
+  const shown = text(html({ reading: 5000, last: { winner: 2, answer: 'En katt' } }))
+  expect(shown).toContain('Nisse 2 gissade rätt först!')
+  expect(shown).toContain('Det var: En katt')
+  expect(text(html({ reading: 5000, last: { answer: 'En katt' } }))).toContain('Ingen gissade rätt.')
+  expect(text(html({ last: { winner: 2, answer: 'En katt' } }))).not.toContain('Det var')
 })

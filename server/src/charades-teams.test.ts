@@ -28,14 +28,18 @@ function actorOf(game: Game, now: number, players: string[]) {
   return players[seat - 1]
 }
 
-// Den som visar gissas rätt av en lagkamrat (award) eller ingen gissar och tiden löper ut.
-function playTurn(game: Game, now: number, players: string[], correct: boolean) {
+// En lagkamrat trycker på rätt kort när klockan går, eller ingen gissar och tiden löper ut.
+function rightTap(game: Game, now: number, players: string[]) {
   const actor = actorOf(game, now, players)
+  const guesser = players[view(game, actor, now).minigame!.guessers![0] - 1]
+  const card = view(game, guesser, now).minigame!.cards!.find(c => c.text === view(game, actor, now).minigame!.prompt)!.id
+  return { type: 'charadeguess', phase: game.phase, player: guesser, card } as const
+}
+
+function playTurn(game: Game, now: number, players: string[], correct: boolean) {
   if (correct) {
-    const guesser = view(game, actor, now).minigame!.guessers![0]
-    game = play(game, { type: 'award', phase: game.phase, player: actor, winner: guesser }, ctx(now + 1000, players))!
-    now += 11000
-    return { game: play(game, { type: 'timeout' }, ctx(now, players))!, now }
+    now += 13000
+    return { game: play(game, rightTap(game, now, players), ctx(now, players))!, now }
   }
   now += 148000
   return { game: play(game, { type: 'timeout' }, ctx(now, players))!, now }
@@ -72,7 +76,7 @@ describe('lag i julcharader', () => {
     expect(own).toEqual(expect.arrayContaining([...guessers, names.indexOf(actor) + 1]))
     expect(guessers.every(seat => own.includes(seat))).toBe(true)
     const outsider = teams.flat().find(seat => !own.includes(seat))!
-    expect(play(game, { type: 'award', phase: game.phase, player: actor, winner: outsider }, ctx(now + 1000))).toBeUndefined()
+    expect(play(game, { type: 'charadeguess', phase: game.phase, player: names[outsider - 1], card: 'family-01' }, ctx(now + 13000))).toBeUndefined()
   })
 
   it('spelar sex omgångar i ordningen lag 1, 2, 3, 1, 2, 3 och ger 50 per rätt gissning till hela laget', () => {
@@ -182,7 +186,7 @@ describe('50 till hela laget direkt (#905)', () => {
   it('delar inte ut igen vid ett nytt tryck, en omladdning eller en återanslutning', () => {
     const { game, now, actor } = guessed()
     const again = play(game, { type: 'timeout' }, ctx(now)) ?? game
-    const late = play(again, { type: 'award', phase: game.phase, player: actor, winner: 1 }, ctx(now)) ?? again
+    const late = play(again, { type: 'charadeguess', phase: game.phase, player: actor, card: 'family-01' }, ctx(now)) ?? again
     const offline = play(late, { type: 'sync' }, ctx(now, names.slice(1))) ?? late
     expect((play(offline, { type: 'sync' }, ctx(now + 1000)) ?? offline).coins).toEqual(game.coins)
   })

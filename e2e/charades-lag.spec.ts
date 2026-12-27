@@ -4,6 +4,16 @@ import { joinGame } from './intro.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 
+// Mobilen som har fått bildkort, alltså en lagkamrat till den som visar. Klockan måste gå först.
+async function guesserAmong(phones: Page[]) {
+  let guesser: Page | undefined
+  await expect.poll(async () => {
+    for (const phone of phones) if (await phone.locator('.kort').first().isVisible()) guesser = phone
+    return !!guesser
+  }, { timeout: 20000 }).toBe(true)
+  return guesser!
+}
+
 // Lagspel i julcharader (#554). Fyra mobiler ger två lag om två. Lagen lottas, så testet läser dem på skärmarna.
 async function join(browser: import('@playwright/test').Browser, tv: Page) {
   await tv.goto('/')
@@ -34,7 +44,7 @@ async function actorAmong(phones: Page[]) {
 }
 
 test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger laget 50 var', async ({ browser, page: tv }) => {
-  test.setTimeout(120000)
+  test.setTimeout(300000)
   const phones = await join(browser, tv)
   const teams = tv.getByRole('list', { name: 'Lagen' }).getByRole('listitem').filter({ hasText: 'Lag' })
   await expect(teams).toHaveCount(2)
@@ -49,11 +59,15 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger
     const prompt = actor.getByTestId('charade-prompt')
     await expect(prompt).toBeVisible()
     await expect(tv.locator('body')).not.toContainText(await prompt.innerText())
-    // Bara det egna laget går att välja: en lagkamrat.
-    await expect(actor.getByRole('button', { name: /gissade rätt$/ })).toHaveCount(1)
+    // Bara det egna laget får bildkort: en lagkamrat (#906).
+    const guesser = await guesserAmong(phones)
+    for (const other of phones) if (other !== guesser) await expect(other.locator('.kort')).toHaveCount(0)
+    await expect(tv.locator('.kort')).toHaveCount(0)
+    const phrase = await prompt.innerText()
     expect(await violations(tv), 'TV lagspel').toEqual([])
-    expect(await violations(actor), 'mobil lagspel').toEqual([])
-    await actor.getByRole('button', { name: /gissade rätt$/ }).click()
+    expect(await violations(actor), 'mobil visar').toEqual([])
+    expect(await violations(guesser), 'mobil gissar').toEqual([])
+    await guesser.getByRole('button', { name: phrase, exact: true }).click()
     await expect(tv.getByText(/gissade rätt först!/)).toBeVisible()
     await expect(tv.getByText(`Omgång ${turn + 1} av 4`)).toBeVisible({ timeout: 20000 })
     // Rätt gissning ger hela laget 50 var direkt (#905).
@@ -62,37 +76,13 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger
     const next = await actorAmong(phones)
     await expect(next.getByTestId('charade-prompt')).toHaveCount(0)
     await next.getByRole('button', { name: 'Jag är redo' }).click()
-    const guess = next.getByRole('button', { name: /gissade rätt$/ })
-    await expect(guess).toHaveCount(1)
+    const answer = await next.getByTestId('charade-prompt').innerText()
     if (turn === 1) {
-      // Lag 2 lämnar rundan utan poäng: den som gissar överklagar det egna valet.
-      // Knappen får inte blinka till innan sin fördröjning (#761): räkna varje gång den dyker upp.
-      for (const phone of phones) await phone.evaluate(() => {
-        const seen = window as unknown as { appeals: number }
-        seen.appeals = 0
-        let there = false
-        new MutationObserver(() => {
-          const now = !!document.querySelector('button.protest')
-          if (now && !there) seen.appeals++
-          there = now
-        }).observe(document.body, { subtree: true, childList: true })
-      })
-      await guess.click()
-      const appeal = async () => {
-        for (const phone of phones) {
-          const button = phone.getByRole('button', { name: 'Överklaga' })
-          if (phone !== next && await button.isVisible()) return button
-        }
-      }
-      await expect.poll(async () => !!await appeal(), { timeout: 8000 }).toBe(true)
-      const appeals = async () => (await Promise.all(phones.map(phone => phone.evaluate(() => (window as unknown as { appeals: number }).appeals)))).reduce((sum, n) => sum + n, 0)
-      await tv.waitForTimeout(2500)
-      expect(await appeals(), 'Överklaga dyker upp en gång').toBe(1)
-      await (await appeal())!.click()
-      await expect(next.getByText('Tiden är slut. Tryck på nissen som gissade rätt.')).toBeVisible({ timeout: 15000 })
-      // Inget nytt val: valtiden på 15 sekunder går ut.
+      // Lag 2 lämnar rundan utan poäng: tiden får gå ut i nästa omgång genom att TV:n väntar.
+      await expect(tv.getByText('Omgång 3 av 4')).toBeVisible({ timeout: 150000 })
+      await expect(tv.getByText('Det var: ' + answer)).toBeVisible()
     } else {
-      await guess.click()
+      await (await guesserAmong(phones)).getByRole('button', { name: answer, exact: true }).click({ timeout: 20000 })
     }
   }
 

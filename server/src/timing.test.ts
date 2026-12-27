@@ -101,7 +101,7 @@ it('den som inte var ansluten vid start tittar på, och berättaren är tyst', (
   const game = run(begin(['a', 'b']), { type: 'timeout' }, START)
   expect(view(game, 'c').timing).not.toHaveProperty('me')
   expect(play(game, { type: 'stop', player: 'c' }, at(50000))).toBeUndefined()
-  expect(narration(game, 50000)).toBeUndefined()
+  expect(narration(game)).toBeUndefined()
 })
 
 it('berättaren väntar med larmet tills de tre minuterna efteråt är slut, så att texten inte täcker listan', () => {
@@ -109,8 +109,8 @@ it('berättaren väntar med larmet tills de tre minuterna efteråt är slut, så
   game = stop(game, 'a', 100000)
   game = stop(game, 'b', 110000)
   game = stop(game, 'c', 130000)
-  expect(narration(game, 100000)).toBeUndefined()
-  expect(narration(run(game, { type: 'timeout' }, 310000), 310000)).toBe('berattare-larm')
+  expect(narration(game)).toBeUndefined()
+  expect(narration(run(game, { type: 'timeout' }, 310000))).toBe('berattare-larm')
 })
 
 // Utfallet (#515): tiderna i stoppordning, sedan vinnaren efter fem sekunder, sedan sorteringen efter ytterligare fem.

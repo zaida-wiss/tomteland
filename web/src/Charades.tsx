@@ -5,9 +5,8 @@ import { ElfPortrait } from './ElfPortrait'
 import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
-import { SymbolButton } from './Icon'
 import { OwnTeam, TeamList, TeamResult } from './CharadeTeams'
-import { ElfPicker } from './ElfPicker'
+import { CharadeCards } from './CharadeCards'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -68,102 +67,78 @@ function useEndSound(round: MinigameView, loud: boolean) {
   }, [loud, round.finished, round.countdown, round.reading, round.remaining])
 }
 
-// Knappen kommer en stund efter att vinnaren visats, så att alla hinner se vem det blev först.
-function useAfter(ms: number, key: unknown) {
-  const [state, setState] = useState({ key, shown: false })
-  // Ett nytt värde börjar om redan i samma rendering, så att inget hinner blinka till (#761).
-  if (state.key !== key) setState({ key, shown: false })
-  useEffect(() => {
-    const timer = window.setTimeout(() => setState({ key, shown: true }), ms)
-    return () => window.clearTimeout(timer)
-  }, [ms, key])
-  return state.key === key && state.shown
-}
-
 type Props = {
   round: MinigameView, tv: boolean, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>[]
-  award: (winner: number) => void, protest: () => void, vote: (agree: boolean) => void
+  guess: (card: string) => void
 }
 
-export function Charades({ round, tv, names, profiles, award, protest, vote }: Props) {
+export function Charades({ round, tv, names, profiles, guess }: Props) {
   const [opened, setOpened] = useState(false)
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   // Pip och slutljud spelas i alla telefoner och på TV:n (TV:n kan stängas av med ljudknappen).
   const step = useCountdown(round.countdown, true)
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
-  const canAppeal = useAfter(2000, round.pick)
   useEndSound(round, true)
+  // Förra svaret visas medan nästa omgång förbereds (#667, #906), så att alla ser vad det var.
+  const last = (round.finished || counting || reading) && round.last && (
+    <div className="winner" role="status">
+      {(() => {
+        const elf = profiles?.find(p => p.seat === round.last!.winner)
+        return elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
+      })()}
+      <strong>{round.last.winner ? `${nisse(round.last.winner)} gissade rätt först!` : 'Ingen gissade rätt.'}</strong>
+      <span>Det var: <strong>{round.last.answer}</strong></span>
+    </div>
+  )
   // En webbläsare kan inte garantera att privat ljud går till hörlurar.
   if (!counting && !round.finished && round.prompt && !opened) {
     return <div className="charade">
       <h3>Julcharader</h3>
       {round.teams && <OwnTeam round={round} nisse={nisse} />}
+      {last}
       <p>Se till att bara du ser skärmen.</p>
       <ReadyCall label="Jag är redo" onReady={() => setOpened(true)} />
     </div>
   }
+  const cards = !tv && !counting && !reading && round.cards
   return (
     <div className="charade">
       <h3>Julcharader</h3>
-      {round.teams && !round.finished && (
+      {/* Med korten framme visas bara klockan och korten, så att de ryms på en liten mobil. */}
+      {round.teams && !round.finished && !cards && (
         <>
           <p className="omgang">{round.playoff && 'Utslag · '}Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar.${round.solo ? ' De andra gissar.' : ' Bara det egna laget gissar.'}`}</p>
           <OwnTeam round={round} nisse={nisse} />
         </>
       )}
+      {last}
       {round.finished && round.teams ? <TeamResult round={round} nisse={nisse} tv={tv} />
       : round.finished ? (
         <strong aria-live="polite">{round.winner
           ? `${nisse(round.winner)} gissade rätt först!`
-          : 'Charaden är slut. Ingen gissade rätt.'}</strong>
+          : 'Charaden är slut. Ingen gissade rätt.'}{round.answer && ` Det var: ${round.answer}`}</strong>
       ) : (
         <>
-          {round.pick && !round.voting && (
-            <div className="winner" role="status">
-              {(() => {
-                const elf = profiles?.find(p => p.seat === round.pick)
-                return elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
-              })()}
-              <strong>{nisse(round.pick)} gissade rätt först!</strong>
-            </div>
-          )}
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
-          {counting ? null : reading ? <span role="status">Läs uppdraget. Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
+          {counting ? null : reading ? <span role="status">{round.prompt ? 'Läs uppdraget. ' : ''}Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
           {counting ? null : round.prompt ? (
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
-              {!round.pick && round.speech?.[1] && <ReadAloud key={round.speech[1]} clip={round.speech[1]} />}
-              {round.pick ? <p role="status">{round.voting ? `Medspelarna röstar om ${nisse(round.pick)} …` : 'Väntar på om någon överklagar …'}</p> : (
-                <>
-                  <p>{round.choosing ? 'Tiden är slut. Tryck på nissen som gissade rätt.' : 'Vem gissade rätt först?'}</p>
-                  <ElfPicker label="Vem gissade rätt?" describe={name => name + ' gissade rätt'} onPick={award}
-                    choices={(round.guessers ?? []).map(seat => {
-                      const elf = profiles?.find(p => p.seat === seat)
-                      return { seat, name: nisse(seat), id: elf?.id, face: elf?.face, photo: elf?.photo }
-                    })} />
-                </>
-              )}
+              {round.speech?.[1] && <ReadAloud key={round.speech[1]} clip={round.speech[1]} />}
+              <p>De väljer bland bildkort i sina mobiler.</p>
             </>
           ) : (
             <>
-              {round.seat && <p>Du är {nisse(round.seat)}.</p>}
-              {!(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams || round.solo ? 'Försök gissa vad som händer.'
+              {round.seat && !cards && <p>Du är {nisse(round.seat)}.</p>}
+              {cards ? <p>Vad visar {nisse(round.actor)}?</p>
+                : !(tv && round.teams) && <p>{nisse(round.actor)} visar en charad. {!round.teams || round.solo ? 'Försök gissa vad som händer.'
                 : round.spectator ? 'Ett annat lag gissar.' : 'Ditt lag gissar. Försök gissa vad som händer.'}</p>}
-              {round.protest && canAppeal && <SymbolButton glyph="✋" label="Överklaga" className="protest" onClick={protest} />}
-              {round.voting && !round.canVote && <p role="status">Omröstning pågår …</p>}
-              {round.canVote && (
-                <div className="vote" role="group" aria-label={'Stämmer valet av ' + nisse(round.pick!) + '?'}>
-                  <span>Stämmer valet?</span>
-                  <button onClick={() => vote(true)} aria-label="Stämmer">👍</button>
-                  <button onClick={() => vote(false)} aria-label="Stämmer inte">👎</button>
-                </div>
-              )}
-              {round.choosing && !round.pick && !round.finished && <p>Väntar på att {nisse(round.actor)} väljer.</p>}
+              {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 // TV:n visar lagen med poäng i stället, så att alla namn får plats.
-                : !(tv && round.teams) && round.teams && <p>{round.solo ? 'Gissar du rätt först får både du och den som visar ett poäng.' : 'Rätt gissning ger laget ett poäng.'}</p>}
+                : !(tv && round.teams) && !cards && round.teams && <p>{round.solo ? 'Gissar du rätt först får både du och den som visar ett poäng.' : 'Rätt gissning ger laget ett poäng.'}</p>}
               {tv && round.teams && <TeamList round={round} nisse={nisse} />}
             </>
           )}

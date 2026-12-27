@@ -24,8 +24,8 @@ function finished(game: Game) {
   for (const player of online) game = run(game, { type: 'ready', phase: game.phase, player })
   // Hoppar till sista av de sex charaderna (#577), så att minispelet tar slut efter den.
   game = { ...game, teams: { ...game.teams!, index: 5 } }
-  game = run(game, { type: 'award', phase: game.phase, player: 'a', winner: 2 }, 2100)
-  return run(game, { type: 'timeout' }, 12100)
+  const card = view(game, 'b', 15000).minigame!.cards!.find(c => c.text === view(game, 'a', 15000).minigame!.prompt)!.id
+  return run(game, { type: 'charadeguess', phase: game.phase, player: 'b', card }, 15000)
 }
 
 describe('platsens resultat', () => {
@@ -46,7 +46,7 @@ describe('platsens resultat', () => {
 
   it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
     const done = { ...finished(preparing()), coins: { b: 60 } }
-    const after = run(done, { type: 'call', player: 'b', villager: 'hemlig-bybo' }, 12100)
+    const after = run(done, { type: 'call', player: 'b', villager: 'hemlig-bybo' }, 15000)
     expect(view(after).result?.calls).toEqual([2])
     expect(JSON.stringify(view(after).result)).not.toContain('hemlig-bybo')
     expect(view(after, 'a').result).toEqual(view(after).result)
@@ -54,10 +54,10 @@ describe('platsens resultat', () => {
 
   it('börjar tomt på nästa plats', () => {
     let game = finished(run(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 3 }))
-    game = run(game, { type: 'host', action: 'skip' }, 12100)
-    for (const player of online) game = run(game, { type: 'done', player }, 12100)
+    game = run(game, { type: 'host', action: 'skip' }, 15000)
+    for (const player of online) game = run(game, { type: 'done', player }, 15000)
     expect(view(game).result?.rows).toHaveLength(3)
-    game = run(game, { type: 'next', player: 'a' }, 12100)
+    game = run(game, { type: 'next', player: 'a' }, 15000)
     expect(view(game).result).toBeUndefined()
     expect(game.earned).toBeUndefined()
     expect(game.used).toBeUndefined()

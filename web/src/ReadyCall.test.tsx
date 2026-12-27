@@ -40,5 +40,5 @@ it('samtalet använder gröna luren', () => {
 
 it('Julcharader använder gröna luren', () => {
   const round = { actor: 1, countdown: 0, reading: 0, remaining: 30000, finished: false, prompt: 'Tomte' }
-  expectHandset(renderToStaticMarkup(<Charades round={round as never} tv={false} award={() => {}} protest={() => {}} vote={() => {}} />), 'Jag är redo')
+  expectHandset(renderToStaticMarkup(<Charades round={round as never} tv={false} guess={() => {}} />), 'Jag är redo')
 })
