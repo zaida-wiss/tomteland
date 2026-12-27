@@ -218,7 +218,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     order.push(await phones[0].getByRole('group', { name: 'Din plats' }).getByRole('button').allTextContents().then(t => t.join('|')))
     await phones[0].getByRole('button', { name: 'Klar', exact: true }).click()
     // Ännu inte avslöjat för TV:n eller den andra telefonen: bara vem som har svarat.
-    await expect(phones[0].getByText('Väntar på de andra')).toBeVisible()
+    await expect(phones[0].getByText('Titta på TV:n')).toBeVisible()
     await expect(tv.getByTestId('wyr-hits')).toHaveCount(0)
     // Spelarpanelen uppe på TV:n visar vem som har svarat och vem man väntar på, utan att visa vad någon valde.
     const panel = tv.getByRole('list', { name: 'Spelare' })

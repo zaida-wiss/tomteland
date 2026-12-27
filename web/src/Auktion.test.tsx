@@ -21,7 +21,7 @@ it('efter ett bud visas det egna budet och inga fler val', () => {
   const bid = { ...open, me: { balance: 7, passed: false, bid: { kind: 'hacker' as const, amount: 3 } } }
   const html = renderToStaticMarkup(<AuktionMobil auction={bid} send={() => {}} pass={() => {}} raise={() => {}} />)
   expect(html).toContain('Ditt bud: Hacker, 3')
-  expect(html).toContain('Väntar på de andra')
+  expect(html).toContain('Titta på TV:n')
   expect(html).not.toContain('Avstå')
   expect(html).not.toContain('max="7"')
 })

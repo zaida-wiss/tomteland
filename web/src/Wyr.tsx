@@ -173,7 +173,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
             </>}
         </>
       ) : wyr.me.answered ? (
-        <Vantevy skickat="Ditt svar är skickat" />
+        <Vantevy />
       ) : (
         <>
           {wyr.questionId && <WyrReadAloud questionId={wyr.questionId} order={order} onReading={setReading} />}

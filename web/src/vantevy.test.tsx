@@ -11,14 +11,17 @@ const none = () => undefined
 const vantar = (html: string, skickat: string) => {
   expect(html).toContain('class="vantevy"')
   expect(html).toContain(skickat)
-  expect(html).toContain('Väntar på de andra')
+  // #986, ägaren 2026-12-27: efter svaret hänvisar mobilen till TV:n.
+  expect(html).toContain('Titta på TV:n')
+  expect(html).not.toContain('Väntar på de andra')
+  expect(html).toContain(skickat === 'Du avstod' ? skickat : 'Ditt svar är inskickat')
   expect(html).not.toContain('<button')
 }
 
 it('Gissa tiden: den som har stoppat väntar, tills spelet är klart', () => {
   const timing = { stage: 'running' as const, stopped: [1], me: { stopped: true } }
   vantar(renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={none} redo={none} />), 'Du har stoppat')
-  expect(renderToStaticMarkup(<GissaTidenMobil timing={{ ...timing, stage: 'done' }} stop={none} redo={none} />)).not.toContain('Väntar på de andra')
+  expect(renderToStaticMarkup(<GissaTidenMobil timing={{ ...timing, stage: 'done' }} stop={none} redo={none} />)).not.toContain('class="vantevy"')
 })
 
 it('Sorteringskampen: den egna tiden bekräftas och man väntar', () => {

@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Mobilen: ”Ditt svar är inskickat. Titta på TV:n.” efter varje svar – [#986](https://github.com/zaida-wiss/tomteland/issues/986)
 - Resultatlistan visas bara på TV:n – [#981](https://github.com/zaida-wiss/tomteland/issues/981)
 - Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
 - Julcharader: kortets bild visas vid det rätta svaret – [#978](https://github.com/zaida-wiss/tomteland/issues/978)

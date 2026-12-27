@@ -1,3 +1,4 @@
+import { Vantevy } from './Vantevy'
 import { useEffect, useState } from 'react'
 import type { Advantage, GameView } from '@tomteland/shared'
 import { Icon } from './Icon'
@@ -60,14 +61,9 @@ export function AuktionMobil({ auction, send, pass, raise }: { auction: Auction,
   const me = auction.me
   if (!me) return <p role="status">Titta på TV:n.</p>
   if (me.war && me.bid) return <Hoj kind={me.bid.kind} war={me.war} balance={me.balance} raise={raise} />
-  if (me.bid) {
-    return <div className="auktion auktion-mobil">
-      <p role="status">{`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`}</p>
-      <p role="status" className="auktion-vantar"><span aria-hidden="true">⌛</span> Väntar på de andra</p>
-    </div>
-  }
-  if (me.passed) return <div className="auktion auktion-mobil"><p role="status">Du avstod</p><p role="status" className="auktion-vantar"><span aria-hidden="true">⌛</span> Väntar på de andra</p></div>
-  if (sent) return <div className="auktion auktion-mobil"><p role="status" className="auktion-vantar"><span aria-hidden="true">⌛</span> Väntar på de andra</p></div>
+  if (me.bid) return <div className="auktion auktion-mobil"><Vantevy detalj={`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`} /></div>
+  if (me.passed) return <div className="auktion auktion-mobil"><Vantevy skickat="Du avstod" /></div>
+  if (sent) return <div className="auktion auktion-mobil"><Vantevy /></div>
   const canBid = me.balance >= 1
   return (
     <form className="auktion auktion-mobil" onSubmit={event => {
