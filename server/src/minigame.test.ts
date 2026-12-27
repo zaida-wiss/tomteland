@@ -42,9 +42,9 @@ it('bara den som visar får välja en annan aktiv vinnare och poängen ges en g�
   expect(view(picked).minigame).toMatchObject({ finished: false, pick: 2 })
   expect(view(picked, 'b').minigame?.scores).toEqual([0, 0, 0])
   const result = play(picked, { type: 'timeout' }, { now: 2100 + 10000, online })!
-  // Nästa charad börjar direkt. Potten delas ut först efter den sista (#577, charades-solo.test.ts).
+  // Nästa charad börjar direkt, och den som visade och den som gissade har fått 50 var (#905).
   expect(view(result).minigame).toMatchObject({ finished: false, turn: 2, actor: 2, scores: [1, 1, 0] })
-  expect(view(result, 'b').minigame?.balance).toBe(0)
+  expect(view(result, 'b').minigame?.balance).toBe(50)
   expect(view(result).minigame).not.toHaveProperty('balance')
   expect(play(result, award, context)).toBeUndefined()
   const left = play(result, { type: 'leave', player: 'b' }, context)!

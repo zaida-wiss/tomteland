@@ -259,7 +259,7 @@ export interface GameView {
       /** Mottagarens eget lag. */
       mine?: number
       /** Vinnande lag och tomtepengar till var och en i dem. */
-      result?: { winners: number[], share: number }
+      result?: { winners: number[] }
     }
     /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean

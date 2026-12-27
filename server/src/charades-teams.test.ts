@@ -75,7 +75,7 @@ describe('lag i julcharader', () => {
     expect(play(game, { type: 'award', phase: game.phase, player: actor, winner: outsider }, ctx(now + 1000))).toBeUndefined()
   })
 
-  it('spelar sex omgångar i ordningen lag 1, 2, 3, 1, 2, 3 och delar 450 tomtepengar till vinnarlaget', () => {
+  it('spelar sex omgångar i ordningen lag 1, 2, 3, 1, 2, 3 och ger 50 per rätt gissning till hela laget', () => {
     let { game, now } = started(nine)
     const seen: number[] = []
     let winning: number | undefined
@@ -90,10 +90,10 @@ describe('lag i julcharader', () => {
     expect(seen.filter(team => team === winning)).toHaveLength(2)
     const teams = view(game).minigame!.teams!
     const winners = teams[winning! - 1].map(seat => nine[seat - 1])
-    expect(winners.map(player => game.coins?.[player])).toEqual([150, 150, 150])
+    expect(winners.map(player => game.coins?.[player])).toEqual([100, 100, 100])
     expect(Object.keys(game.coins ?? {}).sort()).toEqual([...winners].sort())
     expect(view(game).minigame).toMatchObject({ winners: [winning], scores: expect.any(Array) })
-    expect(view(game).minigame!.payouts).toEqual(nine.map(p => (winners.includes(p) ? 150 : 0)))
+    expect(view(game).minigame!.payouts).toEqual(nine.map(p => (winners.includes(p) ? 100 : 0)))
   })
 
   it('ger samma utdelning en gång, även när tillståndet läses på nytt', () => {
@@ -111,7 +111,7 @@ describe('lag i julcharader', () => {
     expect(resumed.coins).toEqual(paid)
   })
 
-  it('avrundar utdelningen nedåt när vinnarlaget har tre medlemmar', () => {
+  it('ger var och en 50 per rätt gissning oavsett hur stort laget är', () => {
     const five = names.slice(0, 5)
     let { game, now } = started(five)
     const teamOne = teamOf(game, actorOf(game, now, five), now)
@@ -120,8 +120,7 @@ describe('lag i julcharader', () => {
       ;({ game, now } = playTurn(game, now, five, team === teamOne))
     }
     const winners = view(game).minigame!.teams![teamOne - 1]
-    const share = Math.floor(250 / winners.length)
-    for (const seat of winners) expect(game.coins?.[five[seat - 1]]).toBe(share)
+    for (const seat of winners) expect(game.coins?.[five[seat - 1]]).toBe(100)
   })
 
   it('fortsätter laget när någon lämnar, så att båda lagen spelar sina fyra omgångar', () => {
@@ -159,6 +158,53 @@ describe('lag i julcharader', () => {
     }
     expect(teamsSeen.length).toBe(2)
     expect(teamsSeen).not.toContain(actorTeam)
+  })
+})
+
+describe('50 till hela laget direkt (#905)', () => {
+  // Den som visar och lagkamraterna, som platser.
+  function guessed(players = names) {
+    const { game, now } = started(players)
+    const actor = actorOf(game, now, players)
+    const own = view(game, undefined, now).minigame!.teams![teamOf(game, actor, now) - 1].map(seat => players[seat - 1])
+    return { ...playTurn(game, now, players, true), actor, own }
+  }
+
+  it('ger varje lagmedlem, även den som visar, 50 direkt, och andra lag inget', () => {
+    const { game, now, actor, own } = guessed()
+    expect(own).toContain(actor)
+    expect(view(game).minigame!.finished).toBe(false)
+    expect(game.coins).toEqual(Object.fromEntries(own.map(player => [player, 50])))
+    expect(view(game, undefined, now).minigame!.payouts).toEqual(names.map(player => own.includes(player) ? 50 : 0))
+    expect(view(game, actor, now).minigame!.balance).toBe(50)
+  })
+
+  it('delar inte ut igen vid ett nytt tryck, en omladdning eller en återanslutning', () => {
+    const { game, now, actor } = guessed()
+    const again = play(game, { type: 'timeout' }, ctx(now)) ?? game
+    const late = play(again, { type: 'award', phase: game.phase, player: actor, winner: 1 }, ctx(now)) ?? again
+    const offline = play(late, { type: 'sync' }, ctx(now, names.slice(1))) ?? late
+    expect((play(offline, { type: 'sync' }, ctx(now + 1000)) ?? offline).coins).toEqual(game.coins)
+  })
+
+  it('tar inte tillbaka poängen när TV:n hoppar över resten, eller för de kvarvarande när någon lämnar', () => {
+    const { game, now, own } = guessed()
+    const skipped = play(game, { type: 'host', action: 'skip' }, ctx(now))!
+    expect(skipped.coins).toEqual(game.coins)
+    expect(view(skipped).minigame!.payouts).toEqual(view(game).minigame!.payouts)
+    const left = play(game, { type: 'leave', player: own[0] }, ctx(now))!
+    for (const player of own.slice(1)) expect(left.coins?.[player]).toBe(50)
+  })
+
+  it('ger den som har lämnat inget för senare gissningar', () => {
+    const now = 1000
+    let { game } = started(names)
+    const actor = actorOf(game, now, names)
+    const partner = names[view(game, actor, now).minigame!.guessers![0] - 1]
+    game = play(game, { type: 'leave', player: partner }, ctx(now + 1000))!
+    ;({ game } = playTurn(game, now + 1000, names, true))
+    expect(game.coins?.[partner]).toBeUndefined()
+    expect(game.coins?.[actor]).toBe(50)
   })
 })
 
@@ -304,24 +350,24 @@ describe('utslag i julcharader (#511)', () => {
   }
   const total = (game: Game) => Object.values(game.coins ?? {}).reduce((sum, amount) => sum + amount, 0)
 
-  it('lika på förstaplatsen ger ett utslag, sammanlagt 60 sekunder, och ingen pott än', () => {
+  it('lika på förstaplatsen ger ett utslag, sammanlagt 60 sekunder, och inget utöver de rätta gissningarna', () => {
     const two = tied(names, 4)
     expect(view(two.game, undefined, two.now).minigame).toMatchObject({ finished: false, playoff: [1, 2], turn: 1, turns: 2, remaining: 30000 })
-    expect(total(two.game)).toBe(0)
+    expect(total(two.game)).toBe(4 * 3 * 50)
     const three = tied(nine, 6)
     expect(view(three.game, undefined, three.now).minigame).toMatchObject({ playoff: [1, 2, 3], turns: 3, remaining: 20000 })
   })
 
-  it('vinnaren av utslaget får hela potten en gång, och blir det lika görs ett nytt', () => {
+  it('rätta gissningar i utslaget ger också 50, och blir det lika görs ett nytt', () => {
     let { game, now } = tied(names, 4)
     for (let turn = 0; turn < 2; turn++) ({ game, now } = playTurn(game, now, names, true))
     expect(view(game, undefined, now).minigame).toMatchObject({ finished: false, playoff: [1, 2], turn: 1 })
-    expect(total(game)).toBe(0)
+    expect(total(game)).toBe(6 * 3 * 50)
     ;({ game, now } = playTurn(game, now, names, false))
     const second = teamOf(game, actorOf(game, now, names), now)
     ;({ game, now } = playTurn(game, now, names, true))
     expect(view(game, undefined, now).minigame).toMatchObject({ finished: true, winners: [second] })
-    expect(total(game)).toBe(300)
+    expect(total(game)).toBe(7 * 3 * 50)
   })
 
   it('bara de lag som delar förstaplatsen spelar utslaget', () => {
@@ -338,6 +384,6 @@ describe('utslag i julcharader (#511)', () => {
     }
     expect(seen).toEqual([1, 2])
     expect(view(game, undefined, now).minigame).toMatchObject({ finished: true, winners: [1] })
-    expect(total(game)).toBe(450)
+    expect(total(game)).toBe(5 * 3 * 50)
   })
 })

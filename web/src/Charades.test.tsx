@@ -40,10 +40,22 @@ it('visar den egna poängen på mobilen, utan lag', () => {
 })
 
 it('visar vinnaren och tomtepengarna efter sista charaden', () => {
-  const done = { finished: true, winners: [1], payouts: [75, 45, 30] }
+  const done = { finished: true, winners: [1], payouts: [150, 100, 50] }
   const tv = text(soloHtml(done))
   expect(tv).toContain('Alva vinner!')
-  expect(tv).toContain('Bo · 1 poäng · 45 tomtepengar')
-  expect(text(soloHtml({ ...done, seat: 3, team: 3 }, false))).toContain('Du får 30 tomtepengar.')
+  expect(tv).toContain('Bo · 1 poäng · 100 tomtepengar')
+  expect(text(soloHtml({ ...done, seat: 3, team: 3 }, false))).toContain('Du fick 50 tomtepengar')
   expect(text(soloHtml({ ...done, winners: [1, 2] }))).toContain('delar segern!')
+})
+
+// #905: 50 per rätt gissning delas ut direkt, så summan syns redan under spelet, och ingen pott nämns.
+it('visar den nya summan under spelet och efter sista charaden', () => {
+  const tv = text(html({ payouts: [100, 100, 50, 50] }))
+  expect(tv).toContain('1 poäng'.replace('1', '2') + ' · Visar nu · 100 tomtepengar var')
+  const mobile = text(soloHtml({ seat: 2, team: 2, balance: 150 }, false))
+  expect(mobile).toContain('Du har 1 poäng och 150 tomtepengar')
+  const skipped = text(soloHtml({ finished: true, seat: 1, payouts: [50, 50, 0] }, false))
+  expect(skipped).toContain('Du fick 50 tomtepengar')
+  expect(skipped).not.toContain('Ingen fick pris')
+  expect(text(html({ finished: true, winners: [1], payouts: [100, 100, 0, 0] }))).toContain('var och en fick 100 tomtepengar')
 })

@@ -33,7 +33,7 @@ async function actorAmong(phones: Page[]) {
   return actor!
 }
 
-test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten', async ({ browser, page: tv }) => {
+test('TV:n visar lagen, varje mobil visar sitt lag, och varje rätt gissning ger laget 50 var', async ({ browser, page: tv }) => {
   test.setTimeout(120000)
   const phones = await join(browser, tv)
   const teams = tv.getByRole('list', { name: 'Lagen' }).getByRole('listitem').filter({ hasText: 'Lag' })
@@ -56,6 +56,8 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten'
     await actor.getByRole('button', { name: /gissade rätt$/ }).click()
     await expect(tv.getByText(/gissade rätt först!/)).toBeVisible()
     await expect(tv.getByText(`Omgång ${turn + 1} av 4`)).toBeVisible({ timeout: 20000 })
+    // Rätt gissning ger hela laget 50 var direkt (#905).
+    await expect(tv.getByRole('list', { name: 'Lagen' })).toContainText(`${turn === 1 ? 50 : 100} tomtepengar var`)
     // Ny omgång: uppdraget är dolt tills den som visar säger att hen är redo.
     const next = await actorAmong(phones)
     await expect(next.getByTestId('charade-prompt')).toHaveCount(0)
@@ -95,8 +97,8 @@ test('TV:n visar lagen, varje mobil visar sitt lag, och vinnarlaget får potten'
   }
 
   await expect(tv.getByRole('status').filter({ hasText: /delar segern|vinner!/ })).toBeVisible({ timeout: 20000 })
-  await expect(tv.getByText(/var och en får \d+ tomtepengar/).first()).toBeVisible()
-  for (const phone of phones) await expect(phone.getByText(/Du får \d+ tomtepengar|Du får inga tomtepengar/)).toBeVisible()
+  await expect(tv.getByText(/var och en fick \d+ tomtepengar/).first()).toBeVisible()
+  for (const phone of phones) await expect(phone.getByText(/Du fick \d+ tomtepengar|Du fick inga tomtepengar/)).toBeVisible()
   expect(await violations(tv), 'TV lagresultat').toEqual([])
   for (const phone of phones) await phone.close()
 })
