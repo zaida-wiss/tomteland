@@ -6,7 +6,8 @@ export const scenes = {
   skogsstigen: { tv: 'skogsstigen', mobile: 'skogsstigen-m' },
   tomteverkstaden: { tv: 'tomteverkstaden', mobile: 'tomteverkstaden-m' },
   'frusna-sjon': { tv: 'frusna-sjon', mobile: 'frusna-sjon-m' },
-  kyrkan: { tv: 'kyrkan', mobile: 'kyrkan-m' }
+  kyrkan: { tv: 'kyrkan', mobile: 'kyrkan-m' },
+  auktionssalen: { tv: 'auktionssalen', mobile: 'auktionssalen-m' }
 } as const
 
 export type Scene = keyof typeof scenes
@@ -20,4 +21,9 @@ const byPhase: Record<string, Scene> = {
 
 export function sceneFor(phase?: string): Scene {
   return (phase && byPhase[phase]) || 'by'
+}
+
+/** Under auktionen visas auktionssalen, var i spelet man än är (#598). */
+export function sceneAt(phase: string | undefined, auction: boolean): Scene {
+  return auction ? 'auktionssalen' : sceneFor(phase)
 }

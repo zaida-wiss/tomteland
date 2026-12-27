@@ -1,0 +1,77 @@
+import { test, expect, type Browser, type Page } from '@playwright/test'
+import { expectPlayers, violations } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { joinGame } from './intro.js'
+
+// #1016: skridskoåkningen. Mobilen tolkar kameran (här en låtsaskamera), och knapparna gör samma sak.
+test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } })
+
+async function lobby(browser: Browser, tv: Page, count: number) {
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  for (let i = 1; i <= count; i++) {
+    const phone = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage()
+    await joinGame(phone, url!)
+    await expectPlayers(tv, i)
+    phones.push(phone)
+  }
+  return phones
+}
+
+test('provläget visar kameran och räknar rörelserna, utan spel och utan TV', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/?prova=skridskor')
+  await expect(page.getByRole('status')).toContainText('gå ur bild')
+  await expect.poll(() => page.locator('video:not(.awake)').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Hoppa', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Hoppa', exact: true })).toContainText(/Hoppa \d/)
+  await expect(page.getByRole('status')).toContainText('stå still', { timeout: 10000 })
+  expect(await violations(page)).toEqual([])
+  await expectNothingCut(page, 'provläget')
+})
+
+test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, page: tv }) => {
+  test.setTimeout(180000)
+  const phones = await lobby(browser, tv, 10)
+  await tv.getByRole('button', { name: 'Bara minispel', exact: true }).click()
+  await tv.locator('.meny').getByRole('button', { name: /^Skridskoåkning/ }).click()
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(10)
+  await expect(tv.locator('.skridsko')).toContainText('Ta bort saker från golvet')
+  await expect(phones[0]!.locator('.skridsko')).toContainText('Ta bort saker från golvet')
+  if (process.env.BILDER) await tv.screenshot({ path: process.env.BILDER + '/tv-nedrakning.png' })
+  await expectNothingCut(tv, 'skridsko nedräkning')
+  await expectNothingCut(phones[0]!, 'skridsko mobil')
+  expect(await violations(tv)).toEqual([])
+  expect(await violations(phones[0]!)).toEqual([])
+
+  // Banan börjar efter nedräkningen.
+  await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
+  const lane = (seat: number) => tv.locator(`.skridsko-banor li[data-seat="${seat}"]`)
+  for (const [index, pushes] of [[0, 8], [1, 3], [2, 12]] as const) {
+    for (let i = 0; i < pushes; i++) {
+      await phones[index]!.getByRole('button', { name: 'Ta fart', exact: true }).click()
+      await phones[index]!.waitForTimeout(300)
+    }
+  }
+  // Efter sex tag står man vid första hindret tills man har hoppat eller duckat.
+  await expect(lane(1)).toHaveAttribute('data-pos', /^([6-9]|1\d)$/)
+  await expect(lane(2)).toHaveAttribute('data-pos', /^[3-9]$/)
+  await expectNothingCut(tv, 'skridsko åkning')
+  await expect(phones[0]!.getByRole('button', { name: 'Pausa' })).toHaveCount(0)
+  if (process.env.BILDER) {
+    await tv.screenshot({ path: process.env.BILDER + '/tv-akning.png' })
+    await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-akning.png' })
+  }
+
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
+  for (const phone of phones) await phone.close()
+})

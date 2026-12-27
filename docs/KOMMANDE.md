@@ -4,8 +4,9 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Mobilen: ingen räknare över vilka som är klara, och ”Titta på TV:n” efter Klar – [#1020](https://github.com/zaida-wiss/tomteland/issues/1020)
 - Säker på det?: satsa utan tidsgräns, och uppdraget syns för utövaren först när alla har satsat – [#1013](https://github.com/zaida-wiss/tomteland/issues/1013)
-- Eventuellt minispel: skridskoåkning som styrs med kroppen via kameran (ska grillas) – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
+- Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Nytt minispel: paketet som sprängs (ska grillas) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)

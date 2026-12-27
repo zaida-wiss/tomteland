@@ -51,6 +51,8 @@ html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstade
 @media (orientation: portrait) { html[data-scene=tomteverkstaden] #root { --scene: url(/bakgrunder/tomteverkstaden-m.webp) } }
 html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon.webp) }
 @media (orientation: portrait) { html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon-m.webp) } }
+html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen.webp) }
+@media (orientation: portrait) { html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen-m.webp) } }
 html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
 @media (orientation: portrait) { html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan-m.webp) } }
 #root {
