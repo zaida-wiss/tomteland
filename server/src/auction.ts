@@ -7,9 +7,10 @@ export const AUCTION_ITEMS: Kind[] = ['reveal', 'peek', 'pass', 'hacker', 'point
 export type Bid = { player: string, kind: Kind, amount: number }
 /**
  * `war` finns under den öppna budgivningen (#492): när varje sak med bud säljs. Under paus står i stället tiden som är kvar.
+ * `opening` är auktionen efter Would you rather, före väntan vid plats 2 (#897).
  * `resolved` är satt när allt är sålt och vinnarna betalat. Då går spelet vidare med ”Klar”.
  */
-export type Auction = { items: Kind[], bids: Bid[], passed: string[], war?: War, resolved?: Bid[] }
+export type Auction = { items: Kind[], bids: Bid[], passed: string[], war?: War, resolved?: Bid[], opening?: true }
 export type War = Partial<Record<Kind, { closes: number, frozen?: number }>>
 /** Saken är såld när ingen har höjt så här länge. */
 export const RAISE_TIME = 10000

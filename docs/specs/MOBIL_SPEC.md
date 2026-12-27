@@ -60,13 +60,15 @@ Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om mis
 
 ### Anonyma samtal (beslut 2026-12-22)
 
-Samtalen får ringa hos enskilda spelare. De ringer i detektivstugan och ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång i [detektivstugan](#detektivstugan-beslut-2026-12-26-892). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där lär man känna nissarna bara i [rummet på platsen](#rummet-på-platsen-beslut-2026-12-26-892) och när Berättaren pratar med nissarna, utan ledtrådar.
+Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis varje varv; fler samtal köps för tomtepengar (beslut 2026-12-26). De ringer i detektivstugan och ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång i [detektivstugan](#detektivstugan-beslut-2026-12-26-892). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där lär man känna nissarna bara i [rummet på platsen](#rummet-på-platsen-beslut-2026-12-26-892) och när Berättaren pratar med nissarna, utan ledtrådar.
 
 1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
 2. Spelaren sätter luren mot örat.
 3. Den som ringer säger varken namn eller roll.
 4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
 5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
+
+Tipstexterna är provtexter tills mysteriet ger riktiga tips (#11). Det finns 30, så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #213).
 
 Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 
@@ -83,7 +85,7 @@ Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Uppdrag behöver inte användas direkt, utan aktiveras på en plats när man vill. Ett köpt samtal ringer direkt (se [köpta samtal](#köpta-samtal-beslut-2026-12-22)).
 - Alla fördelar kan sparas och aktiveras när man vill, på valfri plats, men [inte medan ett minispel pågår](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462). En köpt fördel kan sparas hela spelet men används bara en gång. Sedan får man köpa en ny (beslut 2026-12-23, #462).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
-- Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller även köpta fördelar.
+- Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller köpta fördelar.
 - Varje [varv](SPELORDNING_SPEC.md#sekvens) börjar med auktionen, även direkt efter Would you rather: resultat, auktion, detektivstugan, ny plats (beslut 2026-12-26, #892). Efter den sista platsen hålls ingen auktion.
 - Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla som vill ett dolt bud. Buden visas på TV:n först när alla har lagt sina. Sedan blir det öppen budgivning, men bara de som lade ett dolt bud på saken får fortsätta buda på den (beslut 2026-12-23, #462). TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv. Den som leder kan inte höja sig själv, och även en sak med en enda budgivare räknas ner (beslut 2026-12-26, #492).
 - Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Det gäller även den som lottas till att visa en charad ([Julcharader](minispel/julcharader.md#lag-och-omgångar), beslut 2026-12-23). Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).

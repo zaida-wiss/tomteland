@@ -3,17 +3,60 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – De sista 30 svarsbilderna, 6C och 8A–8E (ägaren, ärende #939)
+Ägaren skickade de sista 30 AI-bilderna till Would you rather, gjorda i ChatGPT med [prompten](specs/WYR_PROMPTAR.md), för att få dem in tillsammans med de övriga. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-6c-och-8a8e). Alla 200 av 200 svar har nu bild.
+
+## 2026-12-27 – Svarsbilderna till 3A–5E, 6A, 6B, 6D, 6E och 7A–7E (ägaren: ”nu är alla inne, pusha dom till dev”, ärende #939)
+Ägaren gjorde 120 AI-bilder till Would you rather, frågorna 3A–5E, 6A, 6B, 6D, 6E och 7A–7E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem in i dev. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-3a7e). Nu har 170 av 200 svar bild. Kvar är 6C och 8A–8E (#169).
+
+## 2026-12-27 – Olika nissekompis vid varje fråga i Would you rather (ägaren, #934)
+Ägaren: ”I Would you rather ska det vara olika nissar som ska placeras varje gång, undvik att man alltid får placera ut samma spelkompis efter sin egen.” Tolkning: ny kompis varje fråga, alla andra en gång innan någon kommer igen och aldrig samma två frågor i rad vid tre eller fler spelare. Vid två finns bara den andra. Står i [specen](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
+
+## 2026-12-27 – Svarsbilderna till frågorna 2A, 2B, 2D och 2E (ägaren: ”lägg in dem”, ärende #933)
+Ägaren gjorde 20 AI-bilder till Would you rather, frågorna 2A, 2B, 2D och 2E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-2a-2b-2d-och-2e). Nu har hela grupp 1 och 2, 50 av 200 svar, bild.
+
+
+## 2026-12-27 – Ljudknappar för allt i minispelen (ägaren, #604)
+Ägaren: ”ja, lägg till ljudknappar”. Allt i minispelen ska gå att höra för ett barn som inte kan läsa. Först julcharadernas bildkort ([#928](https://github.com/zaida-wiss/tomteland/issues/928)), sedan utmaningar och fraser ([#929](https://github.com/zaida-wiss/tomteland/issues/929)). Ljudet är förinspelat med nissrösten och läser aldrig upp en lösning. Bildkorten har en liten högtalarsymbol var, skild från kortet, så att uppläsningen aldrig gissar (utformning enligt rekommendation). Se [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
+
+## 2026-12-27 – Svarsbilderna till frågorna 1A–1E (ägaren: ”lägg in dem”, ärende #927)
+Ägaren gjorde 25 AI-bilder till Would you rather, frågorna 1A–1E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-1a1e). Tillsammans med 2C har 30 av 200 svar bild.
+
+## 2026-12-27 – Inget överklagande i julcharader (ägaren, #906)
+Ägaren: ”ja, ta bort överklagandet”. Appen avgör vad som är rätt, så julcharaden har varken överklagande eller omröstning. Bekräftar tolkningen i [julcharader](specs/minispel/julcharader.md). Ersätter tidigare regler om överklagande i julcharader.
+
+## 2026-12-27 – Svarsbilderna till fråga 2C och deras stil (godkänt av ägaren, ärende #919)
+Ägaren godkände att de fem AI-bilderna till Would you rather, fråga 2C, läggs in i spelet, och bildernas stil. Ägaren gjorde dem i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och `by.webp` och `N01.webp` ur repot som referenser. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-2c). Godkännandet gäller dessa fem bilder och stilen, inte de övriga 195.
+
+## 2026-12-27 – Varje nisse har en fast syssla (ägaren, #269)
+Ägaren: ”ja, ge varje nisse en fast syssla”. Sysslan passar personligheten, tas ur de 30 i [#269](https://github.com/zaida-wiss/tomteland/issues/269) och är densamma i alla spel. Mysteriet lottas fortfarande på nytt varje spel. Vilken nisse som får vilken syssla är ett förslag i [personligheterna](design/NISSE_PERSONLIGHET.md) som ägaren inte har sett. Ersätter att byrollerna slumpas till nissarna vid varje spel. Var i byn sysslan visas är öppet. Står i [nissar](specs/NISSAR_SPEC.md#fast-syssla-per-nisse-ägaren-2026-12-27).
+
+## 2026-12-27 – De åtta föremålen (ägaren, #904)
+Ägaren: ”ja, använd de åtta föremålen”: lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Bara namnen är godkända, inte föremålens egenskaper eller ledtrådstexterna. Tolkning: gäller barnläget. Står i [mysteriet](specs/MYSTERY_SPEC.md#föremålen-ägaren-2026-12-27).
+
+## 2026-12-26 – Tonen i ledtrådarna är godkänd (ägaren, #904)
+Ägaren: ”Ja, tonen är rätt”, om utkastets ton, till exempel ”Psst … jag har hört något. Den skyldige jobbar nära något varmt.” Bara tonen är godkänd, inte listorna eller texterna. [Utkastet](https://github.com/zaida-wiss/tomteland/issues/904#issuecomment-8099459111).
+
+## 2026-12-26 – Trettio provtips så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren, ärende #213)
+De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
+
+## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
+
 ## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
 Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
 
 ## 2026-12-26 – Ledtrådar bara i privata samtal (ägaren, röst, #844)
 Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Varje samtals ledtråd ska antingen stärka eller minska misstanken mot en eller flera nissar, och likaså platser, föremål och motiv. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
 
+## 2026-12-26 – De fria samtalen räcker efter sista varvet (ägaren, röst, #904)
+Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+
 ## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
 Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#poäng-beslut-2026-12-26) och [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-26 – Julcharader: gissa på bildkort i mobilen (ägaren, #906)
-De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, barn får 10. Fel tryck låser spelaren några sekunder, första rätta vinner, och korten har enkla symboler i stället för tecknade bilder till en början. Enligt rekommendation, delegerat av ägaren: låset är 3 sekunder och kortet visar symbol och fras. Ersätter muntlig gissning och att den som visar markerar vinnaren. Rita-gissa omfattas inte. Står i [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
+De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, barn får 10. Första rätta vinner. Fel tryck låser spelaren i 10 sekunder, och under låset syns inga alternativ i mobilen. Alternativen ska även finnas som bilder, och kortet visar bild och fras (ägaren 2026-12-27, ersätter rekommendationen om 3 sekunder). Tills en bild finns visas en enkel symbol. Bilden läggs in som `web/public/charader/<lista>-<nr>.webp`, utan kodändring. Ersätter muntlig gissning och att den som visar markerar vinnaren. Rita-gissa omfattas inte. Står i [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
 
 ## 2026-12-26 – Julcharader bara en gång per spel (ägaren, #902)
 En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
@@ -1066,3 +1109,6 @@ Peka ut går att använda bara när platsens minispel spelas som julcharader, s�
 
 ## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
 Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.
+
+## 2026-12-27 – Barn får ett lättare spel (ägaren, ärende #944)
+Den som i starten valt att vara barn får ett lättare spel, bland annat färre bokstäver i Bokstavsgröten. Vad som blir lättare i de minispel som saknar barnläge grillas i [#944](https://github.com/zaida-wiss/tomteland/issues/944). Se [minispelsreglerna](specs/minispel/README.md).

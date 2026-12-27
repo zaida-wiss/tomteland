@@ -209,3 +209,7 @@ main:not(.tv) .drawing-mobile .read-aloud button {
   width: 48px;
   min-height: 48px;
 }
+
+/* #929: högtalaren bredvid varje ord i protesten. */
+.drawing-ord { display: flex; align-items: center; justify-content: space-between; gap: .6rem; justify-self: stretch }
+.drawing-ord .symbol-button { width: 48px; min-height: 48px; flex: none }

@@ -171,10 +171,13 @@ describe('protest efter turen (#508)', () => {
     r.wait(120000)
     const [voters, own] = r.game.drawingMatch!.teams as [string[], string[]]
     expect(voters).toHaveLength(3)
+    for (const player of own) expect(r.game.coins![player]).toBe(100)
     expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(true)
     r.wait(600000)
     expect(r.seen()).toMatchObject({ stage: 'finished', protest: { active: true, votesLeft: 3 } })
     expect(r.seen(voters[1]!).protest).toMatchObject({ words: [first, second] })
+    // #929: varje ord går att få uppläst för den som röstar.
+    expect(r.seen(voters[1]!).protest!.clips).toEqual([wordClip(first!), wordClip(second!)])
     expect(r.seen(own[0]!).protest).toEqual({ active: true, votesLeft: 3 })
     // Vem som protesterade lämnar aldrig servern.
     for (const who of [undefined, own[0]!]) expect(JSON.stringify(r.seen(who).protest)).not.toContain(`"${voters[0]}"`)
@@ -187,6 +190,8 @@ describe('protest efter turen (#508)', () => {
     r.run({ type: 'drawvote', player: voters[2]!, words: [] })
     // Två av tre mot det första ordet: det räknas inte. En av tre mot det andra: det står kvar.
     expect(r.seen()).toMatchObject({ solved: 1, match: { scores: [0, 1] } })
+    // Det strukna ordets 50 dras tillbaka (#905).
+    for (const player of own) expect(r.game.coins![player]).toBe(50)
     expect(r.seen().protest).toBeUndefined()
     expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(false)
     r.wait(10000)

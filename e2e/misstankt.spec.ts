@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, skipWyr } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -19,8 +19,7 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
   await tv.getByRole('button', { name: 'Starta spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
+  await skipWyr(tv)
 
   const [first] = phones
   await expect(first.getByRole('heading', { name: 'Före minispelet' })).toBeVisible()

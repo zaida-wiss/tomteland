@@ -39,7 +39,8 @@ it('knappen går inte att trycka på under nedräkningen, och mobilen visar inga
 it('den som stoppades automatiskt får ett snällt besked, ingen annan', () => {
   const late = mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true, late: true } })
   expect(late).toContain('Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.')
-  expect(late).not.toContain('<button')
+  // Bara ljudsymbolen (#929), ingen knapp att spela med.
+  expect(late).not.toMatch(/<button(?![^>]*aria-label="Läs upp")/)
   expect(mobile({ stage: 'done', stopped: [1, 2], me: { stopped: true } })).not.toContain('gränsen')
 })
 
@@ -166,4 +167,10 @@ it('utslagets mellansteg mäter avståndet från 30 sekunder och visar inga tomt
     { seat: 1, time: 29000, place: 1, amount: 0, winner: true, shared: true }] } })
   expect(html).toContain('1 sekund från 30 sekunder')
   expect(html).not.toContain('tomtepeng')
+})
+
+// #929: instruktionen på TV:n och beskedet på mobilen går att få upplästa.
+it('har en ljudknapp vid instruktionen och vid beskedet om att gränsen är passerad', () => {
+  for (const stage of ['countdown', 'running'] as const) expect(tv({ stage, countdown: 1000, stopped: [] })).toContain('aria-label="Läs upp"')
+  expect(mobile({ stage: 'running', stopped: [], me: { stopped: true, late: true } })).toContain('aria-label="Läs upp"')
 })

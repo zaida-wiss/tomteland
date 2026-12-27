@@ -3,6 +3,7 @@ import type { GameView } from '@tomteland/shared'
 import './gissatiden.css'
 import { Vantevy } from './Vantevy'
 import { ReadyCall } from './ReadyCall'
+import { ReadAloud } from './ReadAloud'
 
 type Timing = NonNullable<GameView['timing']>
 
@@ -98,6 +99,7 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
           <p>Tryck på Stopp när du tror att {goal} har gått.</p>
         </>
       ) : <p className={'gissatiden-text' + (timing.stage === 'done' ? ' gissatiden-klart' : '')}>{timing.stage === 'done' ? 'Klart!' : `Känn efter. Tryck på Stopp när du tror att ${goal} har gått.`}</p>}
+      {(timing.stage === 'countdown' || timing.stage === 'running') && <ReadAloud clip={timing.utslag ? 'gissa-tiden-tv-utslag' : 'gissa-tiden-tv'} shared />}
       {timing.reveal ? <Reveal reveal={timing.reveal} names={names} utslag={timing.utslag} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}
@@ -113,7 +115,7 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
   return (
     <div className="gissatiden">
       {!me ? <p role="status">Titta på TV:n.</p>
-        : me.late ? <p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p>
+        : me.late ? <><p role="status">Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.</p><ReadAloud clip="gissa-tiden-sen" shared /></>
         : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy skickat="Du har stoppat" />)
         : stage === 'ready' ? (me.redo ? <ReadyCall label="Redo" onReady={redo} /> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>

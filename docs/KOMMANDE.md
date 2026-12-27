@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Would you rather: olika nissekompis vid varje fråga – [#934](https://github.com/zaida-wiss/tomteland/issues/934)
 - Auktion direkt efter Would you rather – [#897](https://github.com/zaida-wiss/tomteland/issues/897)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Anslutningen: välj nisse och placera ansiktet före lobbyn – [#899](https://github.com/zaida-wiss/tomteland/issues/899)
@@ -40,8 +41,13 @@
 - All text på samma frostade glas – [#585](https://github.com/zaida-wiss/tomteland/issues/585)
 - Inga ledtrådar om nissarna på skärmen mellan platserna, bara när de intervjuas eller pratar – [#587](https://github.com/zaida-wiss/tomteland/issues/587)
 - Bilder att skapa, med färdiga prompter: bastun [#593](https://github.com/zaida-wiss/tomteland/issues/593), pepparkaksbageriet [#594](https://github.com/zaida-wiss/tomteland/issues/594), renstallet [#595](https://github.com/zaida-wiss/tomteland/issues/595), julpostkontoret [#596](https://github.com/zaida-wiss/tomteland/issues/596), torget [#597](https://github.com/zaida-wiss/tomteland/issues/597), auktionssalen [#598](https://github.com/zaida-wiss/tomteland/issues/598), lobbyn [#599](https://github.com/zaida-wiss/tomteland/issues/599), motiven [#600](https://github.com/zaida-wiss/tomteland/issues/600), föremålen [#601](https://github.com/zaida-wiss/tomteland/issues/601), svarsbilderna [#602](https://github.com/zaida-wiss/tomteland/issues/602)
+- Would you rather: svarsbilderna till frågorna 1A–1E – [#927](https://github.com/zaida-wiss/tomteland/issues/927)
+- Would you rather: svarsbilderna till frågorna 2A, 2B, 2D och 2E – [#933](https://github.com/zaida-wiss/tomteland/issues/933)
+- Would you rather: svarsbilderna till 3A–8E, de sista 150 – [#939](https://github.com/zaida-wiss/tomteland/issues/939)
 - Bildverktyg kopplat till AI:n – [#603](https://github.com/zaida-wiss/tomteland/issues/603)
 - All text går att få uppläst med en liten ljudknapp – [#604](https://github.com/zaida-wiss/tomteland/issues/604)
+- Julcharader: varje bildkort går att få uppläst utan att välja det – [#928](https://github.com/zaida-wiss/tomteland/issues/928)
+- Utmaningar och fraser i minispelen får ljudknapp – [#929](https://github.com/zaida-wiss/tomteland/issues/929)
 - Mobilen: valen i blandad ordning i alla minispel – [#592](https://github.com/zaida-wiss/tomteland/issues/592)
 - TV: spelarpanelen och lobbyn rymmer 30 nissar – [#591](https://github.com/zaida-wiss/tomteland/issues/591)
 - Barnens nissar är mindre än de vuxnas – [#590](https://github.com/zaida-wiss/tomteland/issues/590)
@@ -126,3 +132,4 @@
 - Reaktionsfoto: den tagna bilden syns där kamerabilden var, man kan ta om den med en knapp och förhandsvisningen är större – [#833](https://github.com/zaida-wiss/tomteland/issues/833)
 - Alla minispel: ingen modal, spelet fyller skärmen så mycket som möjligt mellan navbarna – [#834](https://github.com/zaida-wiss/tomteland/issues/834)
 - Detektivboken: anteckningarna som punktlista, ingen ledtrådslogg – [#847](https://github.com/zaida-wiss/tomteland/issues/847)
+- Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)

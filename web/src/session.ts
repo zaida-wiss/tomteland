@@ -3,6 +3,7 @@ import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js'
 import { spelbok } from './spelbokslager'
 import { berattarlogg } from './berattarlogg'
 import { misstankar } from './misstankar'
+import type { JoinProgress } from './joinSteps'
 
 // Utvecklingsvyns extra mobiler (#738) ligger på samma adress som de två första och skiljs åt med `?mobil=N`.
 // Bara i utvecklingsbygget: i drift finns bara en identitet per webbläsare.
@@ -12,6 +13,7 @@ const roomPrefix = 'tomteland:room:'
 const tvPrefix = 'tomteland:tv:'
 const latest = 'tomteland:latest'
 const photoPrefix = 'tomteland:photo:'
+const joinPrefix = 'tomteland:join:'
 
 // En privat spelbok behöver en stabil nyckel, men inte själva inbjudningsadressen.
 export function roomKey(room: string) {
@@ -38,6 +40,22 @@ export function keepPhoto(room: string, photo: string | null) {
   } catch { /* Bilden finns då bara så länge fliken är öppen. */ }
 }
 
+// Anslutningens steg sparas, en per rum, tills man är inne i lobbyn (#899).
+export function savedJoin(room: string): JoinProgress {
+  try {
+    return JSON.parse(localStorage.getItem(joinPrefix + roomKey(room)) ?? '{}') as JoinProgress
+  } catch {
+    return {}
+  }
+}
+
+export function keepJoin(room: string, progress: JoinProgress | null) {
+  try {
+    if (progress) localStorage.setItem(joinPrefix + roomKey(room), JSON.stringify(progress))
+    else localStorage.removeItem(joinPrefix + roomKey(room))
+  } catch { /* Stegen finns då bara så länge fliken är öppen. */ }
+}
+
 function read(key: string) {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null') as { until: number, token?: string } | null
@@ -57,6 +75,7 @@ export function forget(key: string) {
       misstankar(localStorage, room).rensa()
       berattarlogg(localStorage, room).rensa()
       localStorage.removeItem(photoPrefix + room)
+      localStorage.removeItem(joinPrefix + room)
       if (!Object.keys(localStorage).some(k => k.startsWith(roomPrefix))) localStorage.removeItem(mobile)
     }
   } catch { /* Lagring är frivillig. */ }

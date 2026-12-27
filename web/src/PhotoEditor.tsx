@@ -30,8 +30,12 @@ function draw(canvas: HTMLCanvasElement, film: HTMLVideoElement, zoom: number) {
 }
 
 // Kameran är enda vägen till en egen bild -> flytta, zooma och vrid direkt på nissens ansikte.
-export function PhotoEditor({ id, face, photo, save, cancel, first }: {
+export function PhotoEditor({ id, face, photo, save, cancel, first, capture, raw }: {
   id: string, face?: 'smile', photo?: string, save: (photo: string) => void, cancel: () => void, first?: boolean
+  /** Bara ta bilden: ansiktet placeras senare, när nissen är vald (#899). */
+  capture?: boolean
+  /** Bilden som redan är tagen och nu ska placeras. */
+  raw?: string
 }) {
   const frame = photoFrame(holeFor(id))
   // Bilden renderas i hålets proportioner och klipps till hålet när nissen visas.
@@ -61,8 +65,8 @@ export function PhotoEditor({ id, face, photo, save, cancel, first }: {
     return () => { open.current = false }
   }, [])
 
-  // Första steget efter QR-koden: kameran öppnas direkt.
-  useEffect(() => { if (first) void startCamera() }, [])
+  // Första steget efter QR-koden: kameran öppnas direkt. Är bilden redan tagen placeras den.
+  useEffect(() => { if (raw) load(raw); else if (first) void startCamera() }, [])
 
   async function startCamera() {
     try {
@@ -95,7 +99,8 @@ export function PhotoEditor({ id, face, photo, save, cancel, first }: {
     canvas.width = Math.max(view.width, Math.ceil(view.height * frame.width / frame.height))
     canvas.height = view.height
     if (!draw(canvas, film, cameraZoom.zoom)) return
-    load(canvas.toDataURL('image/jpeg', 0.9))
+    if (capture) save(canvas.toDataURL('image/jpeg', 0.9))
+    else load(canvas.toDataURL('image/jpeg', 0.9))
     setCamera(undefined)
   }
 

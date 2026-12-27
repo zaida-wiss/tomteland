@@ -36,6 +36,8 @@ export function Resultat({ result, names }: { result: NonNullable<GameView['resu
       {result.calls && <p>{result.calls.length
         ? 'Nissesamtal: ' + result.calls.map(name).join(', ')
         : 'Inga nissesamtal köptes'}</p>}
+      {/* Spelspecen säger TV:n, och på en liten mobil får raden inte plats. */}
+      {result.missions !== undefined && <p className="resultat-uppdrag">Köpta uppdrag: {result.missions}</p>}
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
+import { ReadAloud } from './ReadAloud'
 import './saker.css'
 
 type Bet = NonNullable<GameView['bet']>
@@ -24,6 +25,16 @@ function Clock({ remaining }: { remaining: number }) {
 
 const duration = ({ seconds, hold }: Challenge) => seconds === null ? undefined
   : `${seconds} sekunder${hold ? ', hela vägen' : ''}`
+
+// Utmaningen och uppläsningen (#929). Ingen ljudknapp medan klockan går, så att Stopp är det enda att trycka på.
+function ChallengeText({ challenge, listen }: { challenge: Challenge, listen: boolean }) {
+  return (
+    <>
+      <p className="saker-text">{challenge.text}</p>
+      {listen && challenge.clip && <ReadAloud key={challenge.clip} clip={challenge.clip} shared />}
+    </>
+  )
+}
 
 const pickText = (pick: Pick) => pick === 'yes' ? 'Ja' : 'Nej'
 
@@ -60,7 +71,7 @@ export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
         <>
           {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}
           <p className="saker-vem">{label}</p>
-          <p className="saker-text">{challenge.text}</p>
+          <ChallengeText challenge={challenge} listen={stage !== 'running'} />
           {stage === 'betting' && <p>Satsa på Ja eller Nej. {acted?.length ?? 0} har satsat eller avstått.</p>}
           {stage === 'betting' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
@@ -93,6 +104,7 @@ function Wager({ balance, send }: { balance: number, send: (pick: Pick | 'abstai
   return (
     <div className="saker-satsa">
       <p>Klarar hen det? Du har {balance} tomtepengar.</p>
+      <ReadAloud clip="saker-satsa" shared />
       <div role="group" aria-label="Ja eller Nej" className="saker-val-rad">
         {(['yes', 'no'] as const).map(value => (
           <button key={value} className="saker-val" aria-pressed={pick === value} onClick={() => setPick(value)}>{pickText(value)}</button>
@@ -138,7 +150,7 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protes
     return (
       <div className="saker">
         {teamLine}
-        {challenge && <p className="saker-text">{challenge.text}</p>}
+        {challenge && <ChallengeText challenge={challenge} listen />}
         {stage === 'protest' && (me?.protest
           ? <><p role="status">Tycker du att det inte gick rätt till?</p><button className="saker-knapp" onClick={protest}>Protestera</button></>
           : <p role="status">Stopp! Väntar om någon protesterar.</p>)}
@@ -161,7 +173,7 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protes
         : (
           <>
             <p>Din tur</p>
-            <p className="saker-text">{challenge.text}</p>
+            <ChallengeText challenge={challenge} listen={stage !== 'running'} />
             {stage === 'betting' && <p role="status">Väntar på satsningarna.</p>}
             {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
             {stage === 'ready' && <button className="saker-knapp nasta" onClick={begin}>Starta klockan</button>}

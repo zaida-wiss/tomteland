@@ -3,7 +3,7 @@
 // Satsningen på Ja eller Nej (#535) är öppen innan klockan startar. Från sju spelare görs utmaningen i lag (#537).
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
-import { ORAL_PAIRS } from './betChallenges.js'
+import { betClip, ORAL_PAIRS } from './betChallenges.js'
 import type { Game, RoundContext } from './engine.js'
 
 export const REWARD = 50
@@ -291,7 +291,7 @@ export function betView(game: Game, bet: Bet, player: string | undefined, now: n
   return {
     stage: bet.stage,
     actor: seat(actor),
-    ...(player === undefined || mine || bet.stage === 'betting' || bet.stage === 'protest' || bet.stage === 'vote') && { challenge: { text, seconds, hold } },
+    ...(player === undefined || mine || bet.stage === 'betting' || bet.stage === 'protest' || bet.stage === 'vote') && { challenge: { text, seconds, hold, clip: betClip(bet.pair, version(bet)) } },
     ...bet.stage === 'running' && seconds !== null && { remaining: Math.max(0, attempt!.startedAt + seconds * 1000 - (bet.frozenAt ?? now)) },
     ...bet.stage === 'betting' && bet.until !== undefined && { remaining: Math.max(0, bet.until - (bet.frozenAt ?? now)) },
     ...bet.stage === 'protest' && { remaining: Math.max(0, bet.until! - (bet.frozenAt ?? now)) },

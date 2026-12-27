@@ -36,13 +36,15 @@ section:has(.wyr-mobile) { padding: 0; border: none }
 .wyr-mobile { gap: .35rem; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; position: relative }
 /* Uppläsningsknappen ligger i marginalen till vänster om frågan (#168). Inget eget utrymme i kolumnen. */
 .wyr-listen { position: absolute; top: 0; left: 0; width: 0; height: 0 }
-.wyr-listen > button { position: absolute; top: 44px; left: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid #fff7db99; border-radius: 50%; background: transparent; color: #ffd36b; font-size: 1.1rem; cursor: pointer }
+.wyr-listen > button { position: absolute; top: 44px; left: 48px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid #fff7db99; border-radius: 50%; background: transparent; color: #ffd36b; font-size: 1.1rem; cursor: pointer }
 .wyr-listen-failed { position: absolute; top: 96px; left: 0; z-index: 3; width: max-content; max-width: 14rem; padding: .25rem .5rem; border-radius: 6px; background: #000; color: #fff; font-size: .9rem }
 .wyr-mobile:has(.wyr-board) { min-height: calc(100dvh - 1rem - var(--flik, 0px)); grid-template-rows: auto 1fr auto }
-/* Plats för Spelbok och Gissa till vänster och Lämna till höger (#441). */
+/* Plats för två symboler i bredd till vänster och Lämna till höger (#441). I den här vyn står informationen under
+   Spelboken och ljudknappen bredvid den, så att frågan inte blir smalare (#445, #884). */
+main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed; top: 52px; left: 2px }
 .wyr-mobile .wyr-question { min-height: 48px; padding-inline: 100px 44px; display: grid; place-content: center; font-size: clamp(1.05rem, 3dvh, 1.6rem); line-height: 1.1 }
-/* Uppläsningsknappen står under Spelboken, vänster om frågan. Frågan hålls hög nog att knappen inte når rutorna. */
-.wyr-mobile:has(.wyr-listen) .wyr-question { min-height: 92px }
+/* Frågan hålls hög nog att symbolerna under den översta raden inte når rutorna. */
+.wyr-mobile:has(.wyr-listen, .wyr-board) .wyr-question { min-height: 92px }
 /* Det man ska läsa först är gult och fet stil, med luft ned och in i rutan. Frågan är då ljus (beslut 2026-12-24). */
 .wyr-mobile h3 { margin: 0; padding: .55rem .4rem 0; color: #ffd36b; font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.1; text-align: center }
 .wyr-mobile:has(.wyr-board) .wyr-question { color: #fff7db }
@@ -54,6 +56,9 @@ section:has(.wyr-mobile) { padding: 0; border: none }
   padding: 0; gap: 0; grid-template-rows: minmax(58px, 1fr) auto; align-items: center;
   font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.15; border-color: #fff7db99;
 }
+/* Svarsbilden fyller rutans yta ovanför texten ända ut i kanterna (#919). Den tar ingen egen höjd, så allt ryms som förut. */
+.wyr-choices button { position: relative }
+.wyr-choices .wyr-bild { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 1.2rem 1.2rem 0 0; pointer-events: none }
 /* Texten ligger över nissen, på eget glas, så att den alltid går att läsa. */
 .wyr-answer { grid-row: 2; display: flex; gap: .25rem; align-items: center; justify-content: center; position: relative; z-index: 2; width: 100%; padding: .5rem .4rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border-radius: 0 0 1.2rem 1.2rem }
 .wyr-choices .wyr-symbol { font-size: 1.1em; line-height: 1 }
@@ -101,6 +106,16 @@ section:has(.wyr-mobile) { padding: 0; border: none }
 .tv section:has(.wyr-tv) { padding: .6rem }
 .tv .game:has(.wyr-tv) { margin: 0; grid-template-columns: minmax(0, 1fr) }
 .tv .wyr-standing-elf { grid-template-columns: minmax(0, 1fr) }
+/* TV:ns svarsbild står över texten. Vid avslöjandet ställer sig nissarna framför den, så att inget trycks ut ur bilden. */
+.tv .wyr-option:has(.wyr-bild) { grid-template-columns: minmax(0, 1fr); align-content: start }
+.tv .wyr-bild { grid-area: 1 / 1; width: 100%; height: min(13rem, 26vh); object-fit: cover; border-radius: 1rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-standing { grid-area: 1 / 1; align-self: end; position: relative }
+/* Mot bilden får namnet sin svarta skylt, så att det alltid går att läsa, och nissen en skugga. */
+.tv .wyr-option:has(.wyr-bild) .wyr-name { background: #000; border-radius: .4rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-standing-elf { width: 5.5rem }
+.tv .wyr-option:has(.wyr-bild) .wyr-portrait[data-view="full"] { width: 4.5rem; filter: drop-shadow(0 0 4px #000) }
+/* Bilderna går ända ut i sin kolumn. På låga skärmar får de inte nå stegraden till vänster. */
+@media (max-height: 850px) { .tv .wyr-tv:has(.wyr-bild) { padding-left: 7rem } }
 .tv .wyr-name { padding-inline: .2rem; line-height: 1.15 }
 @media (max-height: 850px) {
   .tv .wyr-tv { gap: .35rem; line-height: 1.2; padding-left: 6rem }

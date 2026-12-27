@@ -23,3 +23,6 @@ main:not(.tv):has(.saker) {
   & .saker-knapp[aria-disabled="true"] { opacity: .6 }
   & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
+
+/* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */
+.saker-satsa .read-aloud { flex-basis: 100%; width: 100% }

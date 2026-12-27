@@ -180,11 +180,11 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   expect(first[0].minigame).toMatchObject({ actor: 1 })
   expect(first[1].minigame?.prompt).toBeTruthy()
   expect(first[2].minigame).not.toHaveProperty('prompt')
-  const picked = [tv, ...phones].map(client => view(client, game => game.minigame?.pick === 2))
-  phones[0].emit('award', 'round-2', 2)
-  await Promise.all(picked)
+  const card = first[2].minigame!.cards!.find(c => c.text === first[1].minigame!.prompt)!.id
   const outcome = [tv, ...phones].map(client => view(client, game => game.minigame?.turn === 2))
-  now += 10000
+  // Klockan går efter nedräkningen och läsningen.
+  now += 13000
+  phones[1].emit('charadeguess', 'round-2', card)
   const results = await Promise.all(outcome)
   // Båda fick ett poäng, och nästa charad börjar (#577).
   for (const result of results) expect(result.minigame).toMatchObject({ scores: [1, 1], actor: 2, finished: false })

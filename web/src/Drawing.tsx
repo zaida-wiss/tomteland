@@ -4,6 +4,8 @@ import { useCountdown } from './GissaTiden'
 import './drawing.css'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
+import { useListen } from './useListen'
+import { Icon } from './Icon'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
 export type Drawing = NonNullable<GameView['drawing']>
@@ -68,13 +70,16 @@ const teamName = (team: number) => `${['▲', '●', '■'][team]} Lag ${team + 
 // Utslag (#511): vilka lag som delar förstaplatsen och spelar om.
 const playoffText = (teams: number[]) => `Utslag mellan ${teams.map(teamName).join(' och ')}`
 
+// Varje rätt ord ger var och en i laget 50 tomtepengar (#905), samma belopp som servern delar ut.
+const teamCoins = (match: Match, team: number) => match.scores[team] * 50
+
 // Lagen med sina spelare, före start och i resultatet.
 function Teams({ match, names = [], scores }: { match: Match, names?: string[], scores?: boolean }) {
   return (
     <ul className="drawing-teams">
       {match.teams.map((seats, team) => (
         <li key={team} data-current={!scores && team === match.team || undefined}>
-          <strong>{teamName(team)}</strong>{scores && <> · {match.scores[team]} ord</>}
+          <strong>{teamName(team)}</strong>{scores && <> · {match.scores[team]} ord · {teamCoins(match, team)} tomtepengar var</>}
           <span>{seats.map(seat => names[seat - 1]).join(', ')}</span>
         </li>
       ))}
@@ -94,7 +99,7 @@ export function DrawingTv({ drawing, names, paused, live }: { drawing: Drawing, 
   if (match?.result) return (
     <section className="drawing drawing-tv" data-stage="result" aria-label="Rita-gissa">
       <p className="drawing-answer" role="status">
-        <strong>{match.result.winners.map(teamName).join(' och ')} vinner</strong> · {match.result.share} tomtepengar var
+        <strong>{match.result.winners.length ? `${match.result.winners.map(teamName).join(' och ')} vinner` : 'Rita-gissa är slut'}</strong>
       </p>
       <Teams match={match} names={names} scores />
     </section>
@@ -114,7 +119,7 @@ export function DrawingTv({ drawing, names, paused, live }: { drawing: Drawing, 
       {drawing.protest && <p className="drawing-score" role="status">{drawing.protest.active
         ? `Protest pågår. ${drawing.protest.votesLeft === 1 ? '1 röst saknas' : `${drawing.protest.votesLeft ?? 0} röster saknas`}.`
         : 'De andra lagen kan protestera.'}</p>}
-      {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord</p>}
+      {(drawing.stage === 'drawing' || drawing.stage === 'finished') && <p className="drawing-score">Laget har klarat {drawing.solved} ord{match && ` · ${teamCoins(match, match.team)} tomtepengar var`}</p>}
       <Board strokes={drawing.strokes} live={drawing.stage === 'drawing' ? live : undefined} />
       {/* Nyckeln gör att visningen börjar om för varje nytt rätt svar. */}
       {drawing.stage === 'drawing' && drawing.answer && <p key={drawing.solved} className="drawing-answer drawing-right" role="status">Rätt svar: <strong>{drawing.answer}</strong></p>}
@@ -126,6 +131,7 @@ export function DrawingTv({ drawing, names, paused, live }: { drawing: Drawing, 
 // Protesten (#508): först en knapp, sedan kryssar man för orden som inte ska räknas.
 function Protest({ protest, open, vote }: { protest: NonNullable<Drawing['protest']>, open?: () => void, vote?: (words: number[]) => void }) {
   const [picked, setPicked] = useState<number[]>([])
+  const { listen, playing } = useListen()
   if (protest.can) return <button className="drawing-main" onClick={open}>Protestera</button>
   if (!protest.active) return null
   if (!protest.words) return <p role="status">Protest pågår.</p>
@@ -133,11 +139,16 @@ function Protest({ protest, open, vote }: { protest: NonNullable<Drawing['protes
     <fieldset className="drawing-protest">
       <legend>Vilka ord ska inte räknas?</legend>
       {protest.words.map((word, index) => (
-        <label key={index}>
-          <input type="checkbox" checked={picked.includes(index)}
-            onChange={() => setPicked(now => now.includes(index) ? now.filter(i => i !== index) : [...now, index])} />
-          {word}
-        </label>
+        <div key={index} className="drawing-ord">
+          <label>
+            <input type="checkbox" checked={picked.includes(index)}
+              onChange={() => setPicked(now => now.includes(index) ? now.filter(i => i !== index) : [...now, index])} />
+            {word}
+          </label>
+          {/* #929: en egen knapp, så att den som lyssnar inte kryssar för ordet. */}
+          {protest.clips?.[index] && <button type="button" className="symbol-button" aria-label={`Lyssna på: ${word}`} title={`Lyssna på: ${word}`}
+            onClick={() => listen(protest.clips![index]!)}><Icon name={playing === protest.clips[index] ? 'stop' : 'sound'} /></button>}
+        </div>
       ))}
       <button className="drawing-main nasta" onClick={() => vote?.(picked)}>Skicka</button>
     </fieldset>
@@ -165,11 +176,12 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused, sendL
     const won = match.mine !== undefined && match.result.winners.includes(match.mine)
     return (
       <p className="drawing-team" role="status">
-        {won ? `Ditt lag vann! Du får ${match.result.share} tomtepengar.` : `${match.result.winners.map(teamName).join(' och ')} vann.`}
+        {won ? 'Ditt lag vann!' : match.result.winners.length ? `${match.result.winners.map(teamName).join(' och ')} vann.` : 'Rita-gissa är slut.'}
+        {match.mine !== undefined && ` Ditt lag har fått ${teamCoins(match, match.mine)} tomtepengar var.`}
       </p>
     )
   }
-  const team = match?.mine !== undefined && <p className="drawing-team">{match.playoff && `${playoffText(match.playoff)}. `}Du är med i {teamName(match.mine)}</p>
+  const team = match?.mine !== undefined && <p className="drawing-team">{match.playoff && `${playoffText(match.playoff)}. `}Du är med i {teamName(match.mine)} · {teamCoins(match, match.mine)} tomtepengar var</p>
   const protesting = drawing.protest && <Protest key={drawing.nr} protest={drawing.protest} open={protest} vote={vote} />
   if (!drawing.drawer) return <div className="drawing">{team}{!drawing.protest?.words && <p role="status">Titta på TV:n.</p>}{protesting}</div>
   const limit = strokeLimit(drawing.strokes, drawing.spent)

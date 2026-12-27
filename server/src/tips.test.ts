@@ -168,11 +168,11 @@ it('provtexterna pekar inte ut något i mysteriet och har varsitt röstklipp', (
     for (const word of words) expect(text.toLowerCase()).not.toContain(word)
     expect(existsSync(new URL(`../../web/public/audio/${clip}.mp3`, import.meta.url)), clip).toBe(true)
   }
-  // Högst sex av trettio får samma text på en plats.
+  // Ingen av trettio får samma text på en plats (#213).
   const many = Array.from({ length: 30 }, (_, i) => 'p' + i)
   const dealt = dealTips({ ...newGame(), phase: 'round-2', players: many }, WAIT_TIME).tips!
   const shared = Object.keys(manuscript).map((_, i) => dealt.filter(tip => tip.text === i).length)
-  expect(Math.max(...shared)).toBeLessThanOrEqual(6)
+  expect(Math.max(...shared)).toBe(1)
 })
 
 it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker varandra', () => {
@@ -191,10 +191,11 @@ it.each([2, 10])('%i mottagare på samma plats får var sin provtext', count => 
   expect(new Set(dealt.map(tip => tip.text)).size).toBe(count)
 })
 
-it('trettio mottagare på samma plats delar texterna jämnt, aldrig fler än tre per provtext', () => {
+it('trettio mottagare på samma plats får var sin provtext, också i ord', () => {
   const dealt = dealtFor(30)
-  const counts = Object.keys(tipManuscript()).map((_, i) => dealt.filter(tip => tip.text === i).length)
-  expect(counts).toEqual(Array(10).fill(3))
+  expect(new Set(dealt.map(tip => tip.text)).size).toBe(30)
+  const texts = Object.values(tipManuscript())
+  expect(new Set(dealt.map(tip => texts[tip.text])).size).toBe(30)
 })
 
 it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => {

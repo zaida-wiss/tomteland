@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { PROTEST_TIME, startBet } from './bet.js'
-import { ORAL_PAIRS } from './betChallenges.js'
+import { betManuscript, ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 
@@ -39,7 +39,7 @@ it('har samma muntliga utmaningar och tider som specen', () => {
 
 it('ger den första på tur ett par i sin version, på TV:n och den egna mobilen', () => {
   const game = withPair(start(), HALF_MINUTE)
-  const challenge = { text: 'Säg 6 sminkprodukter', seconds: 30, hold: false }
+  const challenge = { text: 'Säg 6 sminkprodukter', seconds: 30, hold: false, clip: 'saker-1-vuxen' }
   expect(tv(game)).toEqual({ stage: 'ready', actor: 1, challenge })
   expect(view(game, 'a').bet).toEqual({ stage: 'ready', actor: 1, challenge, mine: true })
   expect(view(game, 'b').bet).toEqual({ stage: 'ready', actor: 1, mine: false })
@@ -49,6 +49,7 @@ it('ger ett barn barnversionen', () => {
   const game = run(withPair(start(), HALF_MINUTE), { type: 'leave', player: 'a' })
   expect(tv(game).actor).toBe(2)
   expect(tv(withPair(game, HALF_MINUTE)).challenge?.text).toBe('Säg 5 saker man har i badrummet')
+  expect(betManuscript()[tv(withPair(game, HALF_MINUTE)).challenge!.clip!]).toBe('Säg 5 saker man har i badrummet')
 })
 
 it('ger 50 tomtepengar för Stopp före tidens slut, en gång', () => {
@@ -113,7 +114,7 @@ it('har Jag missade i stället för Stopp när man gör något hela tiden', () =
 
 it('visar ingen klocka för sånger, och avslutar dem efter två minuter', () => {
   const game = begun(SONG)
-  expect(tv(game, 12000)).toEqual({ stage: 'running', actor: 1, challenge: { text: ORAL_PAIRS[SONG]!.adult.text, seconds: null, hold: false } })
+  expect(tv(game, 12000)).toEqual({ stage: 'running', actor: 1, challenge: { text: ORAL_PAIRS[SONG]!.adult.text, seconds: null, hold: false, clip: `saker-${SONG + 1}-vuxen` } })
   expect(play(game, { type: 'timeout' }, at(2000 + 119999))).toBeUndefined()
   expect(tv(run(game, { type: 'timeout' }, 122000))).toMatchObject({ cleared: false })
   expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 100000), 100000))).toBe(50)

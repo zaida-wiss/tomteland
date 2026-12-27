@@ -8,15 +8,18 @@ Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automat
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
 
 ## Gissa på bildkort (beslut 2026-12-26)
-Ersätter att man gissar högt och att den som visar markerar vem som var först. Inte byggt än ([#906](https://github.com/zaida-wiss/tomteland/issues/906)).
+Ersätter att man gissar högt och att den som visar markerar vem som var först. Därmed finns inte heller något val att överklaga eller rösta om (bekräftat av ägaren 2026-12-27). Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906).
 
 - De som gissar väljer i sin mobil: 20 kort, barn får 10. Ett kort är den visade frasen, de andra lottas ur samma fraslista.
-- Varje kort har en enkel symbol och frasen. Tecknade bilder kan komma senare (enligt rekommendation, delegerat av ägaren).
-- Fel tryck låser den spelaren i 3 sekunder (enligt rekommendation, delegerat av ägaren).
-- Första rätta trycket vinner.
+- Under varje kort finns en liten högtalarsymbol som läser upp frasen med nissrösten (ägaren 2026-12-27, [#928](https://github.com/zaida-wiss/tomteland/issues/928)). Den är en egen knapp: att lyssna gissar aldrig och ger aldrig lås. Ljudet stoppas när korten försvinner.
+- Fel tryck låser den spelaren i 10 sekunder. Under låset syns inga alternativ, bara att svaret var fel och hur länge det är kvar (ägaren 2026-12-27).
+- Varje kort visar en bild och frasen (ägaren 2026-12-27). Tills bilden finns visas en enkel symbol. Bilden läggs in som `web/public/charader/<lista>-<nr>.webp` (512 × 512), utan kodändring. `<lista>` är `family`, `traditional`, `playful` eller `child`, och `<nr>` är frasens nummer i [fraslistan](JULCHARADER_FRASER.md) med två siffror, till exempel `child-05.webp` för ”En katt”. Prompter finns i [bildprompterna](JULCHARADER_BILDPROMPTAR.md).
+- Första rätta trycket vinner och avslutar omgången direkt. Går tiden ut vinner ingen.
+- Det går att trycka först när klockan går, alltså efter läsningen (tolkning).
+- Svaret och vem som valde rätt först visas medan nästa omgång förbereds.
 
 ## Poäng (beslut 2026-12-26)
-Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter placering vid 2 och 3 spelare. Inte byggt än ([#905](https://github.com/zaida-wiss/tomteland/issues/905)).
+Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter placering vid 2 och 3 spelare. Byggt i [#905](https://github.com/zaida-wiss/tomteland/issues/905). Poängen kommer direkt vid rätt tryck.
 
 - Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar var, direkt.
 - Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var.
@@ -28,7 +31,7 @@ Ersätter potten på 50 tomtepengar per spelare, även fördelningen efter place
 - Vid 2 och 3 spelare (#577, beslut enligt rekommendation, delegerat av ägaren 2026-12-26):
   - Man visar i tur och ordning, två varv. Alla andra gissar.
   - TV:n visar varje nisses poäng på samma sätt som lagen i lagspelet, med symbol, namn och vem som visar. Mobilen visar den egna poängen.
-  - Efter sista charaden visar TV:n vinnaren och varje nisses poäng och tomtepengar, och mobilen det egna beloppet.
+  - TV:n visar under spelet och efter sista charaden varje nisses poäng och tomtepengar, och mobilen det egna beloppet.
 - Lagen slumpas så lika stora som möjligt, och så att varje lag får minst en som är okej med att visa. De som inte gärna står i centrum sprids så jämnt som möjligt mellan lagen. Ägaren: lagindelningen är väldigt viktig (beslut 2026-12-23, #240).
 - Alla lag får två omgångar, så antalet omgångar är antalet lag gånger två (beslut 2026-12-20). Tre lag ger sex omgångar, ungefär 13 minuter.
 - Från 6 spelare spelas det i två lag, och från 9 spelare i tre lag. Varje lag får två charader totalt, och bara en person per omgång visar. Det gäller även när det är upp till 30 spelare. Vid 2–4 spelare gäller det ovan (beslut 2026-12-24, #771).

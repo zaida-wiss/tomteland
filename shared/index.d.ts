@@ -12,12 +12,14 @@ export interface MinigameView {
   reading: number
   remaining: number
   finished: boolean
-  choosing?: boolean
-  pick?: number
-  pickRemaining?: number
-  protest?: boolean
-  voting?: boolean
-  canVote?: boolean
+  /** Gissarens bildkort (#906). Bilden ligger i /charader/<id>.webp när den finns. */
+  cards?: { id: string, text: string, symbol: string, clip: string }[]
+  /** Fel tryck: så länge är den egna mobilen låst. `id` är nytt för varje fel. */
+  lock?: { id: number, ms: number }
+  /** Rätt fras, när omgången är slut. */
+  answer?: string
+  /** Senaste charaden i lagspel: rätt fras och vem som valde rätt först. */
+  last?: { winner?: number, answer: string }
   winner?: number
   balance?: number
   spectator?: boolean
@@ -66,6 +68,8 @@ export interface GameView {
     advantages?: { seat: number, kind: Advantage['kind'] }[]
     /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
     calls?: number[]
+    /** Antalet köpta uppdrag på platsen (#219), aldrig vem. */
+    missions?: number
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
@@ -170,6 +174,7 @@ export interface GameView {
   reaction?: {
     stage: 'countdown' | 'photos' | 'showing' | 'done'
     phrase: string
+    clip?: string
     /** Millisekunder kvar av nedräkningen eller av tiden att ta bilder. */
     remaining?: number
     /** Bara för deltagare. */
@@ -182,7 +187,7 @@ export interface GameView {
     stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
-    challenge?: { text: string, seconds: number | null, hold: boolean }
+    challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
     /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean
@@ -244,6 +249,8 @@ export interface GameView {
       active?: boolean, votesLeft?: number
       /** Orden att rösta om, bara till den som har sin röst kvar. */
       words?: string[]
+      /** Uppläsningen av varje ord (#929), i samma ordning som `words`. */
+      clips?: string[]
     }
     /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
     match?: {
@@ -257,7 +264,7 @@ export interface GameView {
       /** Mottagarens eget lag. */
       mine?: number
       /** Vinnande lag och tomtepengar till var och en i dem. */
-      result?: { winners: number[], share: number }
+      result?: { winners: number[] }
     }
     /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean
@@ -355,7 +362,8 @@ export interface ServerEvents {
 
 export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
-  award: (phase: Phase, winner: number) => void
+  /** Gissarens tryck på ett bildkort i julcharader (#906). */
+  charadeguess: (phase: Phase, card: string) => void
   protest: (phase: Phase) => void
   vote: (phase: Phase, agree: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
@@ -425,6 +433,7 @@ export interface ClientEvents {
   wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
+  buyMission: () => void
   /** Misstänkt (#324): peka ut en annan spelare, angiven med platsnummer. */
   accuse: (target: number) => void
   /** Köpt fördel (#632): den används en gång, och servern avgör om det är tillåtet nu. */

@@ -25,7 +25,8 @@ it('en sång har ingen klocka och ingen tid', () => {
 it('mobilen har en enda knapp: Starta klockan, sedan Stopp eller Jag missade', () => {
   for (const [bet, name] of [[{}, 'Starta klockan'], [{ stage: 'running' }, 'Stopp'], [{ stage: 'running', challenge: { ...challenge, hold: true } }, 'Jag missade']] as const) {
     const html = mine(bet)
-    expect(html.match(/<button/g)).toHaveLength(1)
+    // Ljudsymbolen (#929) räknas inte: den är diskret och finns inte medan klockan går.
+    expect(html.match(/<button(?![^>]*aria-label="Läs upp")/g)).toHaveLength(1)
     expect(html).toContain('>' + name + '</button>')
     expect(html).toContain('Säg 5 djur')
   }
@@ -109,4 +110,15 @@ it('den som tittade får knappen Protestera och sedan två val, men inte den som
   expect(voting).toContain('>Klarad</button>')
   expect(mine({ stage: 'vote', mine: false, me: { balance: 0, may: false } })).not.toContain('<button')
   expect(mine({ stage: 'vote', mine: true })).toContain('Protest pågår')
+})
+
+// #929: utmaningen går att få uppläst på TV:n och på den egna mobilen, utom medan klockan går.
+it('har en ljudknapp vid utmaningen, men inte medan klockan går', () => {
+  const spoken = { ...challenge, clip: 'saker-1-vuxen' }
+  for (const html of [tv({ challenge: spoken }), mine({ challenge: spoken })]) expect(html).toContain('aria-label="Läs upp"')
+  for (const html of [tv({ challenge: spoken, stage: 'running' }), mine({ challenge: spoken, stage: 'running' })]) expect(html).not.toContain('aria-label="Läs upp"')
+})
+
+it('har en ljudknapp vid frågan om man vill satsa', () => {
+  expect(wagering({ me: { balance: 50, may: true } })).toContain('aria-label="Läs upp"')
 })
