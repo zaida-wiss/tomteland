@@ -5,6 +5,8 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## 2026-12-27 – Skridskoåkningen byggs (ägaren, #1016)
 Ägaren: ”ja, bygg detta minispel så kan jag prova”. Nissarna åker på TV:n, man styr med kroppen via mobilens kamera, och kamerabilden lämnar aldrig mobilen. Stockar, hål och något att ducka för. Spelet ligger bara i Bara minispel. Val som ägaren inte har tagit ställning till (tävlingens längd, poäng, hinder och knapparna som ersätter rörelserna) står i [specen](specs/minispel/skridskoakning.md#val-som-ägaren-inte-har-tagit-ställning-till). Ersätter att skridskoracet inte ingår i MVP (2026-12-23).
+## 2026-12-27 – Bilder för fördelar och köp: ett föremål med transparent bakgrund (ägaren, #797)
+Ägaren: ”fördelarna ska vara ett föremål med transparent bakgrund”, ”och köpen också”. Gäller de fem fördelarna samt Samtal och Uppdrag. Inga scener eller figurer. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797). Bilderna är inte skapade eller inlagda i spelet.
 
 ## 2026-12-27 – 100 tomtepengar att börja med i Bara minispel (ägaren, #1021)
 Ägaren: ”ja, men bara om man spelar det som minispel. I hela spelet med mysteriet så kommer inte detta minispel först.” Varje minispel i Bara minispel börjar med 100 tomtepengar var. De räknas inte som intjänade i resultatlistan. Hela spelet ändras inte. Se [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
