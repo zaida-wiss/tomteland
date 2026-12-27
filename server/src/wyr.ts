@@ -29,20 +29,57 @@ export type Wyr = {
   guesses: Record<string, number>
   /** Varje spelares nissekompis att gissa om: unik och aldrig spelaren själv. */
   buddies: Record<string, string>
+  /** Varje spelares kompisar hittills i ordning, den nuvarande sist. Saknas i äldre sparade spel. */
+  had?: Record<string, string[]>
   /** Efter avslöjandet: spelare som har tryckt på nästa fråga. Spelet går vidare när alla är klara. */
   ready: string[]
   /** Poäng per Big Five-drag (ordning enligt TRAITS), uppsummerade över alla frågor. Aldrig synliga för spelarna. */
   scores: Record<string, number[]>
 }
 
-// Förskjutning av en slumpad ordning: ingen får sig själv och ingen får samma kompis som någon annan.
-export function buddiesFor(players: string[]): Record<string, string> {
+// Ingen får sig själv och ingen får samma kompis som någon annan. `had` är varje spelares tidigare kompisar i
+// ordning: i första hand får ingen samma som förra frågan, i andra hand den man haft minst antal gånger. Då får
+// man alla andra en gång innan någon kommer igen. Slumpen avgör mellan lika bra val.
+export function buddiesFor(players: string[], had: Record<string, string[]> = {}): Record<string, string> {
   const shuffled = [...players]
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = randomInt(i + 1);
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
-  return Object.fromEntries(shuffled.map((player, i) => [player, shuffled[(i + 1) % shuffled.length]]))
+  // Väger tyngre än alla tidigare gånger tillsammans, och att få sig själv tyngre än allt annat.
+  const costs = shuffled.map(player => shuffled.map(buddy => player === buddy ? 1e9
+    : (had[player]?.at(-1) === buddy ? 1e4 : 0) + (had[player]?.filter(earlier => earlier === buddy).length ?? 0)))
+  return Object.fromEntries(cheapest(costs).map((buddy, player) => [shuffled[player], shuffled[buddy]]))
+}
+
+// Ungerska algoritmen: ger varje rad en egen kolumn så att summan av kostnaderna blir så liten som möjligt.
+function cheapest(costs: number[][]): number[] {
+  const n = costs.length
+  const rows = Array<number>(n + 1).fill(0), columns = Array<number>(n + 1).fill(0)
+  const owner = Array<number>(n + 1).fill(0), way = Array<number>(n + 1).fill(0)
+  for (let row = 1; row <= n; row++) {
+    owner[0] = row
+    let column = 0
+    const slack = Array<number>(n + 1).fill(Infinity), used = Array<boolean>(n + 1).fill(false)
+    do {
+      used[column] = true
+      let delta = Infinity, following = 0
+      for (let j = 1; j <= n; j++) {
+        if (used[j]) continue
+        const reduced = costs[owner[column] - 1][j - 1] - rows[owner[column]] - columns[j]
+        if (reduced < slack[j]) { slack[j] = reduced; way[j] = column }
+        if (slack[j] < delta) { delta = slack[j]; following = j }
+      }
+      for (let j = 0; j <= n; j++) {
+        if (used[j]) { rows[owner[j]] += delta; columns[j] -= delta } else slack[j] -= delta
+      }
+      column = following
+    } while (owner[column])
+    do { owner[column] = owner[way[column]]; column = way[column] } while (column)
+  }
+  const result = Array<number>(n)
+  for (let j = 1; j <= n; j++) result[owner[j] - 1] = j - 1
+  return result
 }
 
 export function startWyr(players: string[], previous: string[] = [], draw: (limit: number) => number = randomInt): Wyr {
@@ -58,8 +95,10 @@ export function startWyr(players: string[], previous: string[] = [], draw: (limi
   return startQuestion(players, ids, 0, {})
 }
 
-function startQuestion(players: string[], questionIds: Wyr['questionIds'], index: number, scores: Wyr['scores']): Wyr {
-  return { questionIds, index, stage: 'placing', picks: {}, guesses: {}, buddies: buddiesFor(players), ready: [], scores }
+function startQuestion(players: string[], questionIds: Wyr['questionIds'], index: number, scores: Wyr['scores'], had: NonNullable<Wyr['had']> = {}): Wyr {
+  const buddies = buddiesFor(players, had)
+  const history = { ...had, ...Object.fromEntries(players.map(p => [p, [...had[p] ?? [], buddies[p]]])) }
+  return { questionIds, index, stage: 'placing', picks: {}, guesses: {}, buddies, had: history, ready: [], scores }
 }
 
 const valid = (n: number) => Number.isInteger(n) && n >= 0 && n < TRAITS.length
@@ -103,7 +142,9 @@ export function everyoneReady(wyr: Wyr, required: string[]): boolean {
 /** Nästa fråga, 'klar' efter den sista, eller undefined om frågan inte har avslöjats än. */
 export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar' | undefined {
   if (wyr.stage !== 'reveal') return
-  return wyr.index + 1 >= questionCount(wyr) ? 'klar' : startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores)
+  if (wyr.index + 1 >= questionCount(wyr)) return 'klar'
+  const had = wyr.had ?? Object.fromEntries(Object.entries(wyr.buddies).map(([player, buddy]) => [player, [buddy]]))
+  return startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores, had)
 }
 
 /** En spelare kan både gissa rätt och bli rätt gissad. Gissa rätt ger 50, bli rätt gissad ger 10 (#578). */
