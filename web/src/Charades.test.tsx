@@ -61,7 +61,7 @@ it('visar den nya summan under spelet och efter sista charaden', () => {
 })
 
 // #906: gissarna väljer bland bildkort i mobilen. Varje kort har symbol och fras, och bilden läggs ovanpå när den finns.
-const cards = [{ id: 'child-05', text: 'En katt', symbol: '🐈' }, { id: 'child-08', text: 'En fågel som flyger', symbol: '🐦' }]
+const cards = [{ id: 'child-05', text: 'En katt', symbol: '🐈', clip: 'charad-uppdrag-1' }, { id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', clip: 'charad-uppdrag-2' }]
 const playing: Partial<MinigameView> = { cards, seat: 2, team: 1 }
 
 it('visar korten för gissaren, med tillgängligt namn, symbol och bildfil efter kortets id', () => {
@@ -70,6 +70,15 @@ it('visar korten för gissaren, med tillgängligt namn, symbol och bildfil efter
   expect(shown).toContain('🐈')
   expect(shown).toContain('src="/charader/child-05.webp"')
   expect(shown).toContain('>En fågel som flyger<')
+})
+
+// #928: varje kort går att få uppläst. Högtalaren är en egen knapp utanför kortet, så att den aldrig gissar.
+it('har en egen högtalare vid varje kort, utanför kortets knapp', () => {
+  const shown = html(playing, false)
+  const buttons = shown.match(/<button[\s\S]*?<\/button>/g)!
+  for (const card of cards) expect(buttons.filter(b => b.includes(`aria-label="Lyssna på: ${card.text}"`))).toHaveLength(1)
+  expect(buttons.filter(b => b.includes('class="kort"'))).toHaveLength(2)
+  for (const card of buttons.filter(b => b.includes('class="kort"'))) expect(card.slice(7)).not.toContain('<button')
 })
 
 it('visar inga kort under läsningen, och aldrig på TV:n', () => {

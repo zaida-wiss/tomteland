@@ -42,6 +42,8 @@
 - Bilder att skapa, med färdiga prompter: bastun [#593](https://github.com/zaida-wiss/tomteland/issues/593), pepparkaksbageriet [#594](https://github.com/zaida-wiss/tomteland/issues/594), renstallet [#595](https://github.com/zaida-wiss/tomteland/issues/595), julpostkontoret [#596](https://github.com/zaida-wiss/tomteland/issues/596), torget [#597](https://github.com/zaida-wiss/tomteland/issues/597), auktionssalen [#598](https://github.com/zaida-wiss/tomteland/issues/598), lobbyn [#599](https://github.com/zaida-wiss/tomteland/issues/599), motiven [#600](https://github.com/zaida-wiss/tomteland/issues/600), föremålen [#601](https://github.com/zaida-wiss/tomteland/issues/601), svarsbilderna [#602](https://github.com/zaida-wiss/tomteland/issues/602)
 - Bildverktyg kopplat till AI:n – [#603](https://github.com/zaida-wiss/tomteland/issues/603)
 - All text går att få uppläst med en liten ljudknapp – [#604](https://github.com/zaida-wiss/tomteland/issues/604)
+- Julcharader: varje bildkort går att få uppläst utan att välja det – [#928](https://github.com/zaida-wiss/tomteland/issues/928)
+- Utmaningar och fraser i minispelen får ljudknapp – [#929](https://github.com/zaida-wiss/tomteland/issues/929)
 - Mobilen: valen i blandad ordning i alla minispel – [#592](https://github.com/zaida-wiss/tomteland/issues/592)
 - TV: spelarpanelen och lobbyn rymmer 30 nissar – [#591](https://github.com/zaida-wiss/tomteland/issues/591)
 - Barnens nissar är mindre än de vuxnas – [#590](https://github.com/zaida-wiss/tomteland/issues/590)

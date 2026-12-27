@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { charadePrompts, childPrompts } from './charades.js'
+import { charadePrompts, childPrompts, charadeManuscript } from './charades.js'
 import { cardSymbols } from './charadeCards.js'
 import { newGame, play, view, type Game, type RoundContext } from './engine.js'
 
@@ -57,6 +57,13 @@ describe('symboler och bildfiler', () => {
   })
 })
 
+describe('uppläsning av korten (#928)', () => {
+  it('varje kort har klippet som läser just kortets fras', () => {
+    const game = started(three)
+    for (const card of cards(game, 'b')) expect(charadeManuscript()[card.clip]).toBe(card.text)
+  })
+})
+
 describe('korten', () => {
   it('ger en vuxen 20 kort och ett barn 10, med exakt ett rätt och inga dubbletter, ur samma lista', () => {
     const game = started(three, ['c'])
@@ -80,7 +87,7 @@ describe('korten', () => {
     expect(seen(game, undefined)).not.toHaveProperty('prompt')
     expect(seen(game, 'b')).not.toHaveProperty('prompt')
     expect(seen(game, 'b')).not.toHaveProperty('answer')
-    for (const card of cards(game, 'b')) expect(Object.keys(card).sort()).toEqual(['id', 'symbol', 'text'])
+    for (const card of cards(game, 'b')) expect(Object.keys(card).sort()).toEqual(['clip', 'id', 'symbol', 'text'])
   })
 
   it('i lagspel får bara det egna laget kort, och andra lag kan inte trycka', () => {

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { MinigameView } from '@tomteland/shared'
+import { Icon } from './Icon'
+import { useListen } from './useListen'
 
 type Card = NonNullable<MinigameView['cards']>[number]
 
@@ -21,6 +23,9 @@ export function useLock(lock: MinigameView['lock']) {
 /** Gissarens bildkort (#906). Under låset efter ett fel tryck visas inga alternativ alls. */
 export function CharadeCards({ cards, lock, guess }: { cards: Card[], lock: MinigameView['lock'], guess: (card: string) => void }) {
   const seconds = useLock(lock)
+  const { listen, playing, failed, stop } = useListen()
+  // Under låset finns inga kort, så då ska inget kort heller höras.
+  useEffect(() => { if (seconds > 0) stop() }, [seconds > 0])
   if (seconds > 0) return (
     <div className="kort-last">
       <p role="status"><span className="kort-kryss" aria-hidden="true">✖</span> Fel svar. Vänta en stund.</p>
@@ -30,15 +35,22 @@ export function CharadeCards({ cards, lock, guess }: { cards: Card[], lock: Mini
   return (
     <div className="kort-rutnat" role="group" aria-label="Vad visas?">
       {cards.map(card => (
-        <button key={card.id} type="button" className="kort" aria-label={card.text} onClick={() => guess(card.id)}>
-          <span className="kort-bild" aria-hidden="true">
-            <span>{card.symbol}</span>
-            {/* Bilden läggs ovanpå symbolen när filen finns: web/public/charader/<id>.webp. */}
-            <img src={`/charader/${card.id}.webp`} alt="" onError={event => { event.currentTarget.hidden = true }} />
-          </span>
-          <span>{card.text}</span>
-        </button>
+        <div key={card.id} className="kort-plats">
+          <button type="button" className="kort" aria-label={card.text} onClick={() => guess(card.id)}>
+            <span className="kort-bild" aria-hidden="true">
+              <span>{card.symbol}</span>
+              {/* Bilden läggs ovanpå symbolen när filen finns: web/public/charader/<id>.webp. */}
+              <img src={`/charader/${card.id}.webp`} alt="" onError={event => { event.currentTarget.hidden = true }} />
+            </span>
+            <span>{card.text}</span>
+          </button>
+          {/* #928: en egen knapp utanför kortet, så att den som vill höra frasen aldrig gissar av misstag. */}
+          <button type="button" className="symbol-button kort-lyssna" aria-label={`Lyssna på: ${card.text}`} title={`Lyssna på: ${card.text}`} onClick={() => listen(card.clip)}>
+            <Icon name={playing === card.clip ? 'stop' : 'sound'} />
+          </button>
+        </div>
       ))}
+      {failed && <p role="status" className="kort-ljudfel">Kunde inte spela upp.</p>}
     </div>
   )
 }

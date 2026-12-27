@@ -13,7 +13,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Komponent | Vad den visar | Uppläsning finns | Ärende som löser det som saknas |
 |---|---|---|---|
 | Wyr | Would you rather | Ja | - |
-| Charades | Julcharader | Ja | - |
+| Charades | Julcharader, även bildkorten (#928) | Ja | - |
 | Ballongtavling | Ballongtävlingen | Ja | - |
 | Sorteringskampen | Sorteringskampen | Ja | - |
 | Uppdrag | Hemliga uppdrag | Ja | - |
