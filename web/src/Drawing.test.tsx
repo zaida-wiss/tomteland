@@ -83,20 +83,27 @@ it('TV:n visar lagen före start och vem som ritar härnäst', () => {
 })
 
 it('TV:n visar resultatet och hur många tomtepengar var och en får', () => {
-  const html = tvHtml({ stage: 'finished', match: { ...match, scores: [3, 1], result: { winners: [0], share: 100 } } })
+  const html = tvHtml({ stage: 'finished', match: { ...match, scores: [3, 1], result: { winners: [0] } } })
   expect(html).toContain('▲ Lag 1 vinner')
-  expect(html).toContain('100 tomtepengar var')
+  expect(html).toContain('150 tomtepengar var')
   expect(html).toContain('3 ord')
   expect(html).not.toContain('ritar för')
+})
+
+it('säger inget om en pott, och klarar en överhoppad match utan vinnare', () => {
+  const html = tvHtml({ stage: 'finished', match: { ...match, result: { winners: [] } } })
+  expect(html).toContain('Rita-gissa är slut')
+  expect(html).not.toMatch(/pott|vinner/)
 })
 
 it('varje mobil visar vilket lag man är med i, och vinnarna vad de får', () => {
   expect(mobileHtml({})).toContain('Du är med i ▲ Lag 1')
   expect(mobileHtml({ drawer: true })).toContain('Du är med i ▲ Lag 1')
-  const won = mobileHtml({ stage: 'finished', match: { ...match, mine: 0, result: { winners: [0], share: 100 } } })
+  const won = mobileHtml({ stage: 'finished', match: { ...match, mine: 0, result: { winners: [0] } } })
   expect(won).toContain('Ditt lag vann')
-  expect(won).toContain('100 tomtepengar')
-  const lost = mobileHtml({ stage: 'finished', match: { ...match, mine: 1, result: { winners: [0], share: 100 } } })
+  expect(won).toContain('50 tomtepengar var')
+  expect(mobileHtml({ stage: 'drawing' })).toContain('50 tomtepengar var')
+  const lost = mobileHtml({ stage: 'finished', match: { ...match, mine: 1, result: { winners: [0] } } })
   expect(lost).toContain('▲ Lag 1 vann')
   expect(lost).not.toContain('Ditt lag vann')
 })

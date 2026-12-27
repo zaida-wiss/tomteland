@@ -171,6 +171,7 @@ describe('protest efter turen (#508)', () => {
     r.wait(120000)
     const [voters, own] = r.game.drawingMatch!.teams as [string[], string[]]
     expect(voters).toHaveLength(3)
+    for (const player of own) expect(r.game.coins![player]).toBe(100)
     expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(true)
     r.wait(600000)
     expect(r.seen()).toMatchObject({ stage: 'finished', protest: { active: true, votesLeft: 3 } })
@@ -187,6 +188,8 @@ describe('protest efter turen (#508)', () => {
     r.run({ type: 'drawvote', player: voters[2]!, words: [] })
     // Två av tre mot det första ordet: det räknas inte. En av tre mot det andra: det står kvar.
     expect(r.seen()).toMatchObject({ solved: 1, match: { scores: [0, 1] } })
+    // Det strukna ordets 50 dras tillbaka (#905).
+    for (const player of own) expect(r.game.coins![player]).toBe(50)
     expect(r.seen().protest).toBeUndefined()
     expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(false)
     r.wait(10000)

@@ -45,35 +45,34 @@ describe('julcharader med två och tre spelare', () => {
     expect(view(game).minigame!.finished).toBe(true)
   })
 
-  it('ger poäng till både den som visar och den som gissade rätt först, och störst andel till flest poäng', () => {
+  it('ger poäng och 50 tomtepengar direkt till både den som visar och den som gissade rätt först', () => {
     let game = started(three)
     let now = 1000
     // a visar: b gissar. b visar: a gissar. c visar: a gissar. Därefter gissar ingen.
     ;({ game, now } = turn(game, now, three, 'b'))
     expect(view(game).minigame!.scores).toEqual([1, 1, 0])
-    expect(game.coins).toBeUndefined()
+    expect(game.coins).toEqual({ a: 50, b: 50 })
     ;({ game, now } = turn(game, now, three, 'a'))
     ;({ game, now } = turn(game, now, three, 'a'))
     expect(view(game).minigame!.scores).toEqual([3, 2, 1])
     for (let rest = 0; rest < 3; rest++) ({ game, now } = turn(game, now, three))
-    expect(game.coins).toEqual({ a: 75, b: 45, c: 30 })
-    expect(view(game).minigame).toMatchObject({ finished: true, winners: [1], payouts: [75, 45, 30] })
+    expect(game.coins).toEqual({ a: 150, b: 100, c: 50 })
+    expect(view(game).minigame).toMatchObject({ finished: true, winners: [1], payouts: [150, 100, 50] })
     // Utdelningen sker en gång.
-    expect(play(game, { type: 'timeout' }, ctx(now + 200000)) ?? game).toMatchObject({ coins: { a: 75, b: 45, c: 30 } })
+    expect(play(game, { type: 'timeout' }, ctx(now + 200000)) ?? game).toMatchObject({ coins: { a: 150, b: 100, c: 50 } })
   })
 
-  it('delar andelarna lika vid delad placering, utan utslag', () => {
+  it('delar segern vid lika, utan utslag och utan någon pott i slutet', () => {
     let game = started(three)
     let now = 1000
     ;({ game, now } = turn(game, now, three, 'b'))
     for (let rest = 0; rest < 5; rest++) ({ game, now } = turn(game, now, three))
-    // a och b delar första och andra platsen: (75 + 45) / 2.
-    expect(game.coins).toEqual({ a: 60, b: 60, c: 30 })
+    expect(game.coins).toEqual({ a: 50, b: 50 })
     expect(view(game).minigame).toMatchObject({ finished: true, winners: [1, 2] })
     expect(view(game).minigame).not.toHaveProperty('playoff')
   })
 
-  it('ger två spelare fyra charader och alltid var sin halva av potten', () => {
+  it('ger två spelare fyra charader och alltid 50 var för en rätt gissning', () => {
     const two = ['a', 'b']
     let game = started(two)
     let now = 1000
