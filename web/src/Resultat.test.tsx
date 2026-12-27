@@ -36,7 +36,7 @@ it('visar ansikte, spelarens namn och nissens namn för varje rad, egen bild fö
   expect(html).toContain('Kim')
 })
 
-it('30 spelare fördelas i tre lodräta kolumner på TV:n', () => {
+it('30 spelare fördelas i lodräta kolumner om högst åtta på TV:n', () => {
   const many = Array.from({ length: 30 }, (_, i) => ({ seat: i + 1, earned: 30 - i, total: 30 }))
-  expect(renderToStaticMarkup(<Resultat result={{ rows: many }} />)).toContain('--rader:10')
+  expect(renderToStaticMarkup(<Resultat result={{ rows: many }} />)).toContain('--rader:8')
 })

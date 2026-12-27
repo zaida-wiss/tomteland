@@ -1,9 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import { expectPlayers, goOn, violations } from './helpers.js'
 import { joinGame } from './intro.js'
-import { expectNothingCut } from './inget-kapas.js'
+import { cutText, expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { jump } from './hopp.js'
+import { fyll } from './manga.js'
 
 // Händelsen, auktionen och minispelets resultat är tre skärmar: bara en syns åt gången.
 async function onlyShows(screen: Page, which: 'händelse' | 'auktion' | 'utfall' | 'resultat') {
@@ -97,3 +98,28 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'auktion')
   for (const phone of phones) await phone.context().close()
 })
+
+// #760: upp till 30 spelare ska rymmas i resultatlistan på TV:n, i lodräta kolumner.
+for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
+  test(`resultatlistan rymmer 30 ansikten på TV:n ${width}×${height}`, async ({ page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    test.setTimeout(60000)
+    await tv.setViewportSize({ width, height })
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const spelare = await fyll(tv, Array.from({ length: 30 }, () => undefined))
+    await jump(tv, 'letters')
+    tv.once('dialog', dialog => void dialog.accept())
+    await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await goOn(tv)
+    const rows = tv.locator('.resultat li')
+    await expect(rows).toHaveCount(30)
+    // Spelarraden delar det längsta nissenamnet på 1280×720 redan i dag (#965). Allt annat ska rymmas helt.
+    await expect.poll(async () => (await cutText(tv)).filter(cut => cut !== 'delat ord: Mjölkmustasch')).toEqual([])
+    for (const row of await rows.all()) {
+      const box = (await row.boundingBox())!
+      expect(box.y + box.height).toBeLessThanOrEqual(height)
+    }
+    for (const socket of spelare) socket.disconnect()
+  })
+}

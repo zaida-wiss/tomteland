@@ -8,11 +8,12 @@ import './resultat.css'
 export function Resultat({ result, names, profiles = [] }: { result: NonNullable<GameView['result']>, names?: string[], profiles?: Pick<ElfProfile, 'id' | 'seat' | 'face' | 'photo' | 'playerName'>[] }) {
   const name = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const rows = [...result.rows].sort((a, b) => b.earned - a.earned || b.total - a.total)
+  // Högst åtta per kolumn, så att alla ryms på TV:n. Från 17 spelare tätare rader.
   return (
-    <div className="resultat" role="region" aria-label="Resultat och poäng">
+    <div className={rows.length > 16 ? 'resultat tät' : 'resultat'} role="region" aria-label="Resultat och poäng">
       <h3>Resultat och poäng</h3>
-      {/* Lodrät lista. Många spelare delas i kolumner som läses uppifrån och ned, högst tre. */}
-      <ol style={{ '--rader': Math.ceil(rows.length / Math.min(3, Math.ceil(rows.length / 8))) } as CSSProperties}>
+      {/* Lodrät lista. Kolumnerna läses uppifrån och ned. */}
+      <ol style={{ '--rader': Math.ceil(rows.length / Math.ceil(rows.length / 8)) } as CSSProperties}>
         {rows.map(row => {
           const elf = profiles.find(profile => profile.seat === row.seat)
           return (

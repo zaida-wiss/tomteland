@@ -6,6 +6,12 @@
 .resultat li { display: flex; align-items: center; gap: .5rem; }
 .resultat-ansikte { flex: none; width: 2.5rem; }
 .resultat-namn > span:first-child:not(:last-child) { display: block; font-size: .8em; }
+.resultat-namn { white-space: nowrap; }
+.tv .resultat.tät ol { gap: .15rem .9rem; font-size: .75rem; line-height: 1.2; }
+.tv .resultat.tät .resultat-ansikte { width: 1.9rem; }
+.tv .resultat.tät h3 { font-size: 1.3rem; }
+.tv .resultat.tät p { font-size: .8rem; }
+.tv .resultat.tät .resultat-namn b { display: block; }
 .resultat p { margin: .25rem 0 0; }
 .tv .resultat { font-size: 1.2rem; }
 .tv .resultat h3 { font-size: 1.8rem; }
