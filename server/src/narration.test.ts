@@ -20,6 +20,9 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   game = play(game, { type: 'next', player: 'a' }, context())!
   // Under Would you rather finns inget förinspelat klipp.
   expect(narration(game)).toBeUndefined()
+  // Förbi skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context())!
+  expect(narration(game)).toMatch(/^berattare-larm-/)
   game = play(game, { type: 'host', action: 'skip' }, context())!
   // Förbi de tre minuterna före minispelet (#322).
   game = play(game, { type: 'host', action: 'skip' }, context())!
@@ -31,8 +34,9 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   // Ingen väljer vinnare längre (#906): berättaren har inget eget klipp efter tiden.
   expect(view({ ...game, minigame: { ...round, deadline: 0 } }, undefined, 10).narration).toBe('berattare-charad')
   const finished = { ...game, minigame: { ...round, finished: true } }
-  // Minispel 2 är det första efter larmet (Would you rather är minispel 1).
-  expect(narration(finished)).toBe('berattare-larm')
+  // Larmet har sin egen skärm efter Would you rather och spelas inte om efter ett minispel (#946).
+  expect(narration(finished)).toBeUndefined()
+  expect(narration({ ...finished, news: true })).toMatch(/^berattare-larm-/)
   expect(narration({ ...finished, phase: 'round-3' })).toBeUndefined()
 })
 

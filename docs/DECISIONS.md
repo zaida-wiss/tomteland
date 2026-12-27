@@ -1109,3 +1109,13 @@ Peka ut går att använda bara när platsens minispel spelas som julcharader, s�
 
 ## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
 Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.
+
+## 2026-12-27 – Barn får ett lättare spel (ägaren, ärende #944)
+Den som i starten valt att vara barn får ett lättare spel, bland annat färre bokstäver i Bokstavsgröten. Vad som blir lättare i de minispel som saknar barnläge grillas i [#944](https://github.com/zaida-wiss/tomteland/issues/944). Se [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-27 – Vad som har hänt är en egen skärm före auktionen (ägaren, ärende #946)
+Efter Would you rather visar TV:n vad som har hänt på en egen skärm och berättaren läser upp just den texten, förinspelad. Sedan börjar auktionen. Under auktionen visas och sägs bara det som hör till auktionen: ingen händelsetext, inga ledtrådar och inget gammalt minispelsresultat. Larmet kommer inte tillbaka senare på platsen.
+Tolkningar: alla anslutna trycker en knapp, Klar (ingen Nästa och ingen tidsgräns), eller så går TV:n vidare med sin symbol, och då börjar auktionen. Berättaren är tyst under auktionen. Resultatet döljs hela auktionen, även när buden är avgjorda. Det anonyma samtalet ringer inte på skärmen.
+
+## 2026-12-27 – Barnläget sköter misstankegraden (ägaren, ärende #949)
+I barnläget ändrar spelet självt misstankegraden när ledtrådarna kommer, och det som helt kan uteslutas blir gråat. Byggs efter ledtrådarna ([#904](https://github.com/zaida-wiss/tomteland/issues/904)). Se [#949](https://github.com/zaida-wiss/tomteland/issues/949).

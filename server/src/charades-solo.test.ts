@@ -10,6 +10,8 @@ function started(players: string[], traits?: Record<string, number[]>): Game {
   for (const player of players) game = play(game, { type: 'done', player })!
   const context = ctx(1000, players)
   game = play(game, { type: 'next', player: players[0] }, context)!
+  // Förbi skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }

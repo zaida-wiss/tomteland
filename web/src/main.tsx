@@ -275,7 +275,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             <div className="actions">
               <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
-              <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>
+              {/* Från skärmen med vad som har hänt går spelet vidare när alla har tryckt Klar (#946). */}
+              {!game.news && <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>}
             </div>
           )}
           {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
@@ -540,7 +541,8 @@ function App() {
           else introDone()
         }} />}
       {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
-        : state && game?.narrationText && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
+        // På skärmen med vad som har hänt står texten redan stort (#946).
+        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
       {!(home && entering) && <header>

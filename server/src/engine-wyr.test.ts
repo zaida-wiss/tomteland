@@ -74,6 +74,9 @@ describe('Would you rather i spelmotorn', () => {
       game = answerAll(game)
       for (const player of online) game = play(game, { type: 'wyrnext', player }, context)!
     }
+    // Först skärmen med vad som har hänt (#946).
+    expect(view(game, undefined)).toMatchObject({ phase: 'round-2', news: true })
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     const tv = view(game, undefined)
     expect(tv.phase).toBe('round-2')
     expect(tv.wyr).toBeUndefined()

@@ -5,6 +5,7 @@
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
 - Would you rather: olika nissekompis vid varje fråga – [#934](https://github.com/zaida-wiss/tomteland/issues/934)
+- Vad som har hänt: egen skärm efter Would you rather, före auktionen – [#946](https://github.com/zaida-wiss/tomteland/issues/946)
 - Auktion direkt efter Would you rather – [#897](https://github.com/zaida-wiss/tomteland/issues/897)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Anslutningen: välj nisse och placera ansiktet före lobbyn – [#899](https://github.com/zaida-wiss/tomteland/issues/899)
@@ -132,3 +133,6 @@
 - Reaktionsfoto: den tagna bilden syns där kamerabilden var, man kan ta om den med en knapp och förhandsvisningen är större – [#833](https://github.com/zaida-wiss/tomteland/issues/833)
 - Alla minispel: ingen modal, spelet fyller skärmen så mycket som möjligt mellan navbarna – [#834](https://github.com/zaida-wiss/tomteland/issues/834)
 - Detektivboken: anteckningarna som punktlista, ingen ledtrådslogg – [#847](https://github.com/zaida-wiss/tomteland/issues/847)
+- Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
+- Skapa bilder: julcharadernas bildkort, tolv per bild – [#947](https://github.com/zaida-wiss/tomteland/issues/947)
+- Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
