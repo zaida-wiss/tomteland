@@ -11,7 +11,7 @@ export function presentation(game: Game, names: string[] = []): GameView['story'
         `${names[game.players.indexOf(player)] ?? `Nisse ${game.players.indexOf(player) + 1}`} ${role} ${villager}.`)
     }
   }
-  if (phase === 'round-2') {
+  if (phase === 'round-2' && !game.auction?.opening) {
     const name = mystery.reporter[0].toUpperCase() + mystery.reporter.slice(1)
     return { alarm: name + ' slår larm! ' + mystery.plan[2].block }
   }
