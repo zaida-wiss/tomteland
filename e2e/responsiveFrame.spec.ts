@@ -7,7 +7,7 @@ import { expectPlayers } from './helpers.js'
 test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', async ({ page, browser }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Starta spel', exact: true }).click()
-  const start = page.getByRole('button', { name: 'Starta spelet' })
+  const start = page.getByRole('button', { name: 'Hela spelet' })
   const number = page.getByTestId('number')
   await expect(number).toBeVisible()
   const url = await page.getByRole('link', { name: 'Gå med' }).getAttribute('href')

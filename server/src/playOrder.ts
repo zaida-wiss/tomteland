@@ -66,10 +66,19 @@ const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charade
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
-  return ABOUT[playedAt(game, present) as keyof typeof ABOUT]
+  return ABOUT[(game.pick ?? playedAt(game, present)) as keyof typeof ABOUT]
 }
 
-export const playsCharades = (game: Game, present: number) => playedAt(game, present) === 'julcharader'
+/** Det valda spelet i läge B (#816), utan spelordning. Inget resultat när det inte går att starta. */
+export function startPicked(game: Game, id: Minigame, context: RoundContext): Game | undefined {
+  const started = BUILT[id]?.(game, context)
+  if (!started) return
+  // Julcharader med för få kvar ger inget spel.
+  if (id === 'julcharader') return started.minigame && !started.minigame.finished ? started : undefined
+  return { ...started, minigame: undefined, teams: undefined }
+}
+
+export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
 
 const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
 

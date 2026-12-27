@@ -22,7 +22,7 @@ for (const [name, fields, phoneText] of [
     const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await joinGame(other, url!)
     await expectPlayers(tv, 2)
-    await tv.getByRole('button', { name: 'Starta spelet' }).click()
+    await tv.getByRole('button', { name: 'Hela spelet' }).click()
     await expect(tv.getByRole('heading', { name: 'Peka ut' })).toBeVisible()
     await expect(tv.getByText(/gör uppgiften/)).toBeVisible()
     await expect(phone.getByRole('heading', { name: phoneText })).toBeVisible()

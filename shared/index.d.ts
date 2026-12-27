@@ -96,6 +96,10 @@ export interface GameView {
   summary?: 'outcome' | 'scores'
   /** Platserna som har tryckt Klar på en sådan skärm. */
   doneSeats?: number[]
+  /** Läget efter portalen (#816). I lobbyn det låsta valet, under spelet bara i läge B. */
+  mode?: 'full' | 'mini'
+  /** Läge B: menyn med en ruta per byggt minispel. `open` är false när det är för få spelare. */
+  menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
@@ -399,7 +403,10 @@ export interface ClientEvents {
   join: (id: string) => void
   joinCode: (code: string) => void
   ring: () => void
-  start: (tone?: Tone) => void
+  /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
+  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
+  pick: (minigame: string) => void
   override: (phase: Phase) => void
   ready: (phase: Phase) => void
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
@@ -453,7 +460,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', target?: number | HostStep, to?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'menu', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

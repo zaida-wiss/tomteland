@@ -231,7 +231,7 @@ test('bilden syns i portalen, i kön och när nissarna presenteras', async ({ br
     await expect(portal.locator('figcaption b')).toHaveText(name, { timeout: 16000 })
     await expect(portal.locator(photo)).toBeVisible()
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByText('Nissarna', { exact: true })).toBeVisible()
   await expect(tv.locator('.cast figure').locator(photo)).toBeVisible()
   for (const phone of phones) await phone.close()

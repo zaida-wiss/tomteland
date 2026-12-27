@@ -51,7 +51,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(actor.getByTestId('phase')).toHaveText('Introduktion')
   await expectMobileFit(actor)
   await skipIntro(tv)
@@ -96,7 +96,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
@@ -193,7 +193,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()

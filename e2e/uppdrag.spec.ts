@@ -16,7 +16,7 @@ async function start(browser: Browser, tv: Page) {
   await expectPlayers(tv, 1)
   await joinGame(await (await context()).newPage(), url!)
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   return phone
 }

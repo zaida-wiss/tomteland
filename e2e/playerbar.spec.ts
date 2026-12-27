@@ -21,7 +21,7 @@ test('spelarna syns uppe i TV:ns ram hela spelet med anslutning och tomtepengar 
   const lobby = await place()
   expect(lobby!.y).toBeLessThan(110)
 
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await expect(players).toHaveCount(2)
   const intro = await place()

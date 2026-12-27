@@ -50,7 +50,8 @@ export function narration(game: Game): string | undefined {
   if (game.auction || game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
-  if (game.ready) return 'berattare-minispel'
+  // Klippet beskriver julcharader. I läge B, där spelet är valt, sägs det bara före dem (#816).
+  if (game.ready) return game.pick && game.pick !== 'julcharader' ? undefined : 'berattare-minispel'
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
   if (game.timing && (!game.timing.finished || game.wait)) return
   if (game.sorting && (!game.sorting.finished || game.wait)) return
