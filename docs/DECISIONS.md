@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Olika nissekompis vid varje fråga i Would you rather (ägaren, #934)
+Ägaren: ”I Would you rather ska det vara olika nissar som ska placeras varje gång, undvik att man alltid får placera ut samma spelkompis efter sin egen.” Tolkning: ny kompis varje fråga, alla andra en gång innan någon kommer igen och aldrig samma två frågor i rad vid tre eller fler spelare. Vid två finns bara den andra. Står i [specen](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
+
 ## 2026-12-27 – Ljudknappar för allt i minispelen (ägaren, #604)
 Ägaren: ”ja, lägg till ljudknappar”. Allt i minispelen ska gå att höra för ett barn som inte kan läsa. Först julcharadernas bildkort ([#928](https://github.com/zaida-wiss/tomteland/issues/928)), sedan utmaningar och fraser ([#929](https://github.com/zaida-wiss/tomteland/issues/929)). Ljudet är förinspelat med nissrösten och läser aldrig upp en lösning. Bildkorten har en liten högtalarsymbol var, skild från kortet, så att uppläsningen aldrig gissar (utformning enligt rekommendation). Se [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
 

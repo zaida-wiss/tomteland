@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Would you rather: olika nissekompis vid varje fråga – [#934](https://github.com/zaida-wiss/tomteland/issues/934)
 - Auktion direkt efter Would you rather – [#897](https://github.com/zaida-wiss/tomteland/issues/897)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Anslutningen: välj nisse och placera ansiktet före lobbyn – [#899](https://github.com/zaida-wiss/tomteland/issues/899)
