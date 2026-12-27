@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { existsSync } from 'node:fs'
-import { scenes, sceneFor } from './scenes'
+import { scenes, sceneAt, sceneFor } from './scenes'
 
 // Publikt gränssnitt som testas: sceneFor(fas) ger miljön (bakgrunden) för spelets fas, och varje miljö har sina bildfiler.
 // Miljöerna är platshållare tills mysteriets platser är definierade; bara kopplingen fas -> miljö ändras då.
@@ -14,6 +14,12 @@ describe('sceneFor', () => {
   test('lobbyn och startsidan visar byn', () => {
     expect(sceneFor('lobby')).toBe('by')
     expect(sceneFor(undefined)).toBe('by')
+  })
+
+  // Ägaren 2026-12-27: auktionen hålls i auktionssalen ur designreferensen, oavsett plats.
+  test('auktionen visar auktionssalen', () => {
+    for (const phase of phases) expect(sceneAt(phase, true)).toBe('auktionssalen')
+    expect(sceneAt('round-2', false)).toBe('biblioteket')
   })
 
   test('varje runda har sin egen miljö', () => {
