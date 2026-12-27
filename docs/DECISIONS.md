@@ -6,6 +6,11 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
 Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
 
+## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
+Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
+
+Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
+
 ## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
 Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
 
