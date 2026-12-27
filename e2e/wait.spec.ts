@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
-import { skipAuction, expectPlayers, skipWyr } from './helpers.js'
+import { skipAuction, expectPlayers, skipWyr, skipSummary } from './helpers.js'
 
 // #322: TV och mobil visar fönstret före minispelet. Testet väntar inte på tiden utan TV:n hoppar över.
 test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboken går att använda', async ({ browser, page: tv }) => {
@@ -15,7 +15,7 @@ test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboke
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)
@@ -41,6 +41,7 @@ test('Tre minuter före och efter minispelet syns på TV och mobil, och spelboke
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
   for (const screen of [tv, ...phones]) {
     await expect(screen.getByRole('heading', { name: 'Efter minispelet' })).toBeVisible()
     await expect(screen.getByRole('timer')).toHaveText(/^⌛ [23]:\d\d kvar$/)

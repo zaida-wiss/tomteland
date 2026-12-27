@@ -16,10 +16,10 @@ export function narrationManuscript(): Record<string, string> {
       'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
-      'Titta på mobilen, och tryck på den gröna luren när ni är redo. Jag väntar. Jag har ju all tid i världen.',
+      'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
-      'Ni andra väljer kort på mobilen, och den som väljer rätt först vinner. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
+      'Ni andra letar upp rätt kort på mobilen, allihop. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
     'berattare-bokstavsgroten':
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
     ...larm(),
@@ -46,10 +46,12 @@ export function narration(game: Game): string | undefined {
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
   // Under auktionen säger berättaren inget som inte hör dit (#946).
-  if (game.auction) return
+  // Resultatet visas utan berättare (#760).
+  if (game.auction || game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
-  if (game.ready) return 'berattare-minispel'
+  // Klippet beskriver julcharader. I läge B, där spelet är valt, sägs det bara före dem (#816).
+  if (game.ready) return game.pick && game.pick !== 'julcharader' ? undefined : 'berattare-minispel'
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
   if (game.timing && (!game.timing.finished || game.wait)) return
   if (game.sorting && (!game.sorting.finished || game.wait)) return

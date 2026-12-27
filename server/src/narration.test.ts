@@ -20,7 +20,8 @@ it('väljer rätt klipp för intro, minispel, charad, val, paus och larm', () =>
   game = play(game, { type: 'next', player: 'a' }, context())!
   // Under Would you rather finns inget förinspelat klipp.
   expect(narration(game)).toBeUndefined()
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context())!
   game = play(game, { type: 'host', action: 'skip' }, context())!
   expect(narration(game)).toMatch(/^berattare-larm-/)
   game = play(game, { type: 'host', action: 'skip' }, context())!

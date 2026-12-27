@@ -33,7 +33,7 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
   return phones
 }

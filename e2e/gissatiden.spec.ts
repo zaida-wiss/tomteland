@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, goOn } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -82,7 +82,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
   await expect(order.first()).toContainText('tomtepengar')
   await expectNothingCut(tv, 'TV sorterad lista')
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
+  await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
   // Berättarens textruta får inte ligga över listan.
   await expect(tv.locator('.narration-caption')).toHaveCount(0)
@@ -117,9 +117,10 @@ for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as cons
       const box = (await row.boundingBox())!
       expect(box.y + box.height).toBeLessThanOrEqual(height * 0.95)
     }
-    // Därefter tar resultat och poäng över, med alla spelare och utan att något kapas (#760).
+    // Därefter kommer resultat och poäng på en egen skärm, med alla spelare och utan att något kapas (#760).
+    await goOn(tv)
     const resultat = tv.getByRole('region', { name: 'Resultat och poäng' })
-    await expect(resultat.getByRole('listitem')).toHaveCount(antal, { timeout: 25000 })
+    await expect(resultat.getByRole('listitem')).toHaveCount(antal)
     await expectNothingCut(tv, 'TV resultat och poäng')
     expect(await violations(tv)).toEqual([])
     for (const socket of spelare) socket.disconnect()

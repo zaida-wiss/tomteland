@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, skipSummary } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -63,6 +63,8 @@ test('för lågt saldo stoppar köpet, och efter minispelet ryms allt utan skrol
     phones.push(phone)
   }
   await jump(tv, 'charades-result')
+  // Köpen öppnar efter utfallet och resultatlistan (#760).
+  await skipSummary(tv)
   for (const phone of phones) {
     await expect(phone.getByRole('button', { name: /Köp ett samtal/ })).toBeDisabled()
     await expect(phone.getByText('Du har 0 tomtepengar.')).toBeVisible()

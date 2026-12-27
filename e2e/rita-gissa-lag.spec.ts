@@ -26,7 +26,7 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   await expect(tv.getByText(/ritar för ▲ Lag 1/)).toBeVisible()
   for (const phone of phones) await expect(phone.getByText(/Du är med i [▲●] Lag [12]/)).toBeVisible()
   const drawing = async () => {
-    for (const phone of phones) if (await phone.getByRole('button', { name: 'Jag är redo', exact: true }).isVisible()) return phone
+    for (const phone of phones) if (await phone.getByRole('button', { name: 'Redo', exact: true }).isVisible()) return phone
     throw new Error('ingen ritare')
   }
   const drawer = await drawing()
@@ -39,7 +39,7 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   await expect.poll(() => tv.locator('.drawing-teams').evaluate(el => Math.ceil(el.getBoundingClientRect().bottom) - innerHeight)).toBeLessThanOrEqual(0)
 
   // Turen går ut av sig själv när ritaren lämnar, och efter en stund står lag 2 på tur.
-  await drawer.getByRole('button', { name: 'Jag är redo', exact: true }).click()
+  await drawer.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(drawer.getByTestId('drawing-word')).toBeVisible()
   // #508: ett rätt ord, sedan går turen ut, och det andra laget protesterar mot det.
   const right = drawer.getByRole('button', { name: 'Rätt', exact: true })

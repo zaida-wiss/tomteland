@@ -28,7 +28,7 @@ async function room(browser: Browser, tv: Page, phones: { balance: number }[]) {
 test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna och ger ingen kapad text', async ({ browser, page: tv }) => {
   await giveView(tv, { auction: open(0) })
   const [rich, poor] = await room(browser, tv, [{ balance: 7 }, { balance: 0 }])
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
   await expect(rich.getByRole('group', { name: 'Välj en sak' })).toBeVisible()
   await expect(rich.getByRole('button', { name: 'Bjud' })).toBeVisible()
@@ -51,7 +51,7 @@ test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna 
 test('man bjuder en gång på en sak, och ett dubbeltryck ger bara ett bud', async ({ browser, page: tv }) => {
   await giveView(tv, { auction: open(0) })
   const [phone, other] = await room(browser, tv, [{ balance: 7 }, { balance: 7 }])
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
   await phone.getByLabel('Bud').fill('3')
   await phone.getByRole('button', { name: 'Bjud' }).dblclick()
@@ -68,7 +68,7 @@ test('TV:n visar buden och vem som vann när alla har bjudit', async ({ browser,
   const results = [{ seat: 1, kind: 'hacker', amount: 5, won: true }, { seat: 2, kind: 'hacker', amount: 3, won: false }]
   await giveView(tv, { auction: { items: ['hacker'], resolved: true, acted: [1, 2], results } })
   await room(browser, tv, [{ balance: 7 }, { balance: 7 }])
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByRole('list', { name: 'Buden' })).toContainText('vann för 5')
   await expect(tv.getByRole('list', { name: 'Buden' })).toContainText('förlorade med 3')
   expect(await violations(tv), 'TV efter auktionen').toEqual([])
@@ -90,7 +90,7 @@ test('den öppna budgivningen syns på TV:n och mobilen, och ryms på en liten s
   const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
   await joinGame(other, url!)
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('leder med 8')
   await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('för 5')
   await expect(phone.getByRole('button', { name: '+1', exact: true })).toBeVisible()

@@ -66,10 +66,19 @@ const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charade
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
-  return ABOUT[playedAt(game, present) as keyof typeof ABOUT]
+  return ABOUT[(game.pick ?? playedAt(game, present)) as keyof typeof ABOUT]
 }
 
-export const playsCharades = (game: Game, present: number) => playedAt(game, present) === 'julcharader'
+/** Det valda spelet i läge B (#816), utan spelordning. Inget resultat när det inte går att starta. */
+export function startPicked(game: Game, id: Minigame, context: RoundContext): Game | undefined {
+  const started = BUILT[id]?.(game, context)
+  if (!started) return
+  // Julcharader med för få kvar ger inget spel.
+  if (id === 'julcharader') return started.minigame && !started.minigame.finished ? started : undefined
+  return { ...started, minigame: undefined, series: undefined }
+}
+
+export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
 
 const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
 
@@ -108,6 +117,6 @@ export function startMinigame(game: Game, context: RoundContext, start = built(g
   const id = game.wired ? playedAt(game, present) : minigameAt(game)
   const other = id && id !== 'julcharader' ? start[id]?.(game, context) : undefined
   // En julcharad från platsen innan får inte ligga kvar och synas bredvid det nya minispelet.
-  if (other) return { ...other, minigame: undefined, teams: undefined }
+  if (other) return { ...other, minigame: undefined, series: undefined }
   return charades(game, context) ?? { ...game, minigame: undefined }
 }

@@ -9,14 +9,14 @@ Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Mi
 1. [Anslutningen](NISSAR_SPEC.md#anslutningen-beslut-2026-12-26-892) och portalen.
 2. Introduktion.
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
-4. [Vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), en egen skärm efter Would you rather.
+4. Resultatlistan efter Would you rather, sedan [vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), var sin skärm.
 5. Ett varv för varje plats 2–10:
    1. Auktion, även i första varvet ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
    2. [Detektivstugan](MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892): samtal med ledtrådar. Högst 5 minuter, eller tills alla tryckt Klar.
    3. Ny plats: [rummet där 5 nissar presenterar sig](MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892).
    4. På platsen aktiverar man [fördelar och uppdrag](MOBIL_SPEC.md#på-platsen-och-efter-minispelet-beslut-2026-12-26-892).
    5. `[Minispel]`.
-   6. Resultat: hur det gick, hur uppdragen gick och vilka som klarade sig.
+   6. Utfallet och sedan [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24), var för sig: hur det gick, hur uppdragen gick och vilka som klarade sig.
 6. Final, efter sista platsens resultat. Alltid sist.
 
 Gissningar öppnas efter sjätte minispelet.
@@ -60,7 +60,15 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 - I läge B räknas tomtepengar från minispelen separat och inte in i mysteriet.
 - Spelas bara enstaka minispel räknas poäng och pott bara inom det minispelet. Turordningen inom minispelet lottas som vanligt (beslut enligt rekommendation, delegerat av ägaren 2026-12-26).
 - Efter varje runda kommer man tillbaka till menyn, där den som styr TV:n väljer nästa minispel (ägaren 2026-12-25).
-- Hur läge B byggs in i spelordningen och i skärmarna är inte beslutat än. Se ärende [#816](https://github.com/zaida-wiss/tomteland/issues/816).
+
+### Skärmarna (beslut 2026-12-27, #816)
+
+1. I lobbyn har TV:n två stora knappar, **Hela spelet** och **Bara minispel**, i stället för Starta spelet. Valet låses för kvällen: efter Börja om spelet finns bara det valda kvar. Avsluta spelet låser upp.
+2. **Bara minispel** visar en meny med en ruta för varje byggt minispel, med symbol och namn. Ett spel som kräver fler spelare än som är med går inte att välja, och rutan säger hur många som behövs (Rita-gissa: 4).
+3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
+4. Poängen börjar om i varje minispel. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
+
+Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader.
 
 ## Öppet
 

@@ -18,26 +18,22 @@ export interface MinigameView {
   lock?: { id: number, ms: number }
   /** Rätt fras, när omgången är slut. */
   answer?: string
-  /** Senaste charaden i lagspel: rätt fras och vem som valde rätt först. */
-  last?: { winner?: number, answer: string }
-  winner?: number
+  /** Julcharader (#978): svarets bildkort, när omgången är slut. */
+  answerCard?: { id: string, symbol: string }
+  /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
+  correct?: number[]
+  /** Sant på den egna mobilen när man har gissat rätt. */
+  solved?: boolean
   balance?: number
   spectator?: boolean
   seat?: number
   guessers?: number[]
-  /** Lagspel (#554): lagens platser (1-baserade), din lagnummer (1-baserat), poäng per lag och vinnarlagen (1-baserade). */
-  teams?: number[][]
-  /** Två eller tre spelare (#577): inga lag, utan varje "lag" är en ensam nisse med egna poäng. */
-  solo?: boolean
-  team?: number
-  scores?: number[]
-  winners?: number[]
-  /** Utslag (#511): lagnummer (1-baserat) för lagen som är med. */
-  playoff?: number[]
   /** Omgångens nummer (1-baserat) och antalet omgångar. */
   turn?: number
   turns?: number
-  /** Utdelning per plats, när lagspelet är slut. */
+  /** Poäng per plats, summerade över charaderna. */
+  points?: number[]
+  /** Utdelade tomtepengar per plats, när minispelet är slut. */
   payouts?: number[]
   prompt?: string
   speech?: string[]
@@ -92,6 +88,14 @@ export interface GameView {
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
+  /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
+  summary?: 'round' | 'outcome' | 'scores'
+  /** Platserna som har tryckt Klar på en sådan skärm. */
+  doneSeats?: number[]
+  /** Läget efter portalen (#816). I lobbyn det låsta valet, under spelet bara i läge B. */
+  mode?: 'full' | 'mini'
+  /** Läge B: menyn med en ruta per byggt minispel. `open` är false när det är för få spelare. */
+  menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
@@ -395,7 +399,10 @@ export interface ClientEvents {
   join: (id: string) => void
   joinCode: (code: string) => void
   ring: () => void
-  start: (tone?: Tone) => void
+  /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
+  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
+  pick: (minigame: string) => void
   override: (phase: Phase) => void
   ready: (phase: Phase) => void
   /** Would you rather: eget val och gissning om kompisens val (0–3). */
@@ -449,7 +456,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', target?: number | HostStep, to?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'menu', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

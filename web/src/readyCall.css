@@ -1,12 +1,16 @@
-/* Gröna luren som Redo (#790): samma form och färg som luren som svarar i samtalet. */
-.ready-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem }
-main:not(.tv) .ready-row .ready-call {
-  display: grid; place-items: center; width: 80px; min-width: 0; height: 80px; padding: 0; border-radius: 50%; color: #6fd07f;
-  & .icon { width: 2.4rem; height: 2.4rem; fill: currentColor; stroke: none }
+/* Redo och Klar (#967): grön knapp med bock och text. Glas som andra knappar (#585), med grön kant, text och bock. */
+.ready-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem }
+main:not(.tv) button.ready-call {
+  display: inline-flex; justify-content: center; align-items: center; gap: .5rem;
+  flex: none; width: auto; min-width: 9rem; min-height: 64px; padding: .5rem 1.5rem; white-space: nowrap; border-radius: 999px; font-size: 1.4rem; font-weight: 700;
+  color: #6fd07f;
+  & .icon { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 3 }
 }
+/* Efter trycket: inte längre grön, men fortfarande läsbar. */
+main:not(.tv) button.ready-call:disabled { color: #c9c9c9; border: 3px dashed #c9c9c9 }
 /* Den som inte läser behöver hitta uppläsningen direkt. */
 main:not(.tv) .ready-row .read-aloud button { width: 64px; height: 64px; margin: 0; & .icon { width: 2.2rem; height: 2.2rem } }
 @media (max-height: 640px) {
-  main:not(.tv) .ready-row .ready-call { width: 56px; height: 56px }
+  main:not(.tv) button.ready-call { min-height: 56px; font-size: 1.2rem }
   main:not(.tv) .ready-row .read-aloud button { width: 48px; height: 48px }
 }

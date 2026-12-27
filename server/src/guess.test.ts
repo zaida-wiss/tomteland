@@ -40,7 +40,7 @@ describe('tidig gissning', () => {
   })
 
   it('öppnas så fort sjätte minispelet är slut', () => {
-    const minigame = { actor: 'a', participants: players, prompt: 'x', played: [], deadline: 0, finished: true, list: 'family' as const, cards: {} }
+    const minigame = { actor: 'a', participants: players, prompt: 'x', played: [], deadline: 0, finished: true, list: 'family' as const, cards: {}, correct: [] }
     const game = { ...reach('round-6'), minigame }
     expect(view(game, 'a').guess).toMatchObject({ canGuess: true })
     expect(run(game, { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' }).guesses).toHaveLength(1)
@@ -233,7 +233,7 @@ describe('alternativ till misstankarna', () => {
 // #441: gissningen går alltid att öppna från marginalen när den är upplåst, även medan något pågår.
 describe('gissning medan något pågår (#441)', () => {
   const guess = { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' } as const
-  const minigame = { actor: 'b', participants: players, prompt: 'x', played: [], deadline: 0, finished: false, list: 'family' as const, cards: {} }
+  const minigame = { actor: 'b', participants: players, prompt: 'x', played: [], deadline: 0, finished: false, list: 'family' as const, cards: {}, correct: [] }
   const under: [string, Partial<Game>][] = [
     ['ett pågående minispel', { minigame }],
     ['förberedelsen', { ready: [] }],

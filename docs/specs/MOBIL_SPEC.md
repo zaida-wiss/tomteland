@@ -13,7 +13,7 @@ Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till f
 
 ### Detektivstugan (beslut 2026-12-26, #892)
 
-Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) kommer man till detektivstugan. Den varar högst 5 minuter, eller tills alla har tryckt Klar med gröna luren. Tolkning: frånkopplade väntas inte in. Det är inget nytt rum. Här kan man:
+Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) kommer man till detektivstugan. Den varar högst 5 minuter, eller tills alla har tryckt på den gröna Klar-knappen. Tolkning: frånkopplade väntas inte in. Det är inget nytt rum. Här kan man:
 
 - ta emot och ringa samtal och få veta ledtrådar av nissar. Alla ledtrådar kommer i samtal på telefonen, en egen per spelare och samtal. Inga ledtrådar visas på TV:n ([mysteriet](MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26))
 - köpa uppdrag
@@ -27,7 +27,7 @@ Efter detektivstugan går man till en ny plats och kommer in i ett rum. 5 nissar
 
 ### På platsen och efter minispelet (beslut 2026-12-26, #892)
 
-På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på gröna luren på Snart minispel.
+På platsen aktiverar man fördelar och uppdrag. Uppdragen ska vara avklarade innan man lämnar platsen. Sedan spelas minispelet och resultatet visas: hur det gick, hur uppdragen gick och vilka som klarade sig. Därefter börjar nästa varv med auktionen. Det finns ingen egen väntetid efter minispelet. Tolkning: steget på platsen har ingen egen klocka utan slutar när alla tryckt på Redo på Snart minispel.
 
 I resultatet visar TV:n hur många anonyma tips som delats ut, vem som har köpt samtal (aldrig vem de ringde eller vad som sades, beslut 2026-12-24, #760), hur många uppdrag som köpts och vem som lyckats med sitt uppdrag utan att någon tryckt på Misstänkt-knappen eller använt Avslöja uppdrag. TV:n visar också vem som avslöjade ett uppdrag (beslut 2026-12-22) och alltid vilka fördelar som har använts och hur utfallet blev ([Fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462), beslut 2026-12-23).
 
@@ -88,7 +88,7 @@ Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla 
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Hacker och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller köpta fördelar.
 - Varje [varv](SPELORDNING_SPEC.md#sekvens) börjar med auktionen, även direkt efter Would you rather: resultat, auktion, detektivstugan, ny plats (beslut 2026-12-26, #892). Före den första auktionen visas [vad som har hänt](SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), och auktionsskärmen visar bara auktionen (#946). Efter den sista platsen hålls ingen auktion.
 - Varje sak man bjuder på finns i ett exemplar per auktion. Man får bara bjuda på en sak per auktion, valfri. Först lägger alla som vill ett dolt bud. Buden visas på TV:n först när alla har lagt sina. Sedan blir det öppen budgivning, men bara de som lade ett dolt bud på saken får fortsätta buda på den (beslut 2026-12-23, #462). TV:n visar budkrigen live, parallellt. I den öppna delen måste ett nytt bud vara högre. Har två lagt samma högsta dolda bud leder den som lämnade det först; den andra måste höja för att ta över. Det är sålt när ingen har höjt på 10 sekunder; TV:n räknar ner synligt och varje nytt bud startar om nedräkningen. Lägsta höjning är 1 tomtepeng. Man höjer med knapparna ”+1” och ”+10” eller skriver in summan själv. Den som leder kan inte höja sig själv, och även en sak med en enda budgivare räknas ner (beslut 2026-12-26, #492).
-- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Det gäller även den som lottas till att visa en charad ([Julcharader](minispel/julcharader.md#lag-och-omgångar), beslut 2026-12-23). Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).
+- Friköp säljs på bud, inte till fast pris. Har man det och blir utpekad kan man passa vidare uppgiften. Det gäller även den som lottas till att visa en charad ([Julcharader](minispel/julcharader.md#antal-charader-och-vem-som-visar), beslut 2026-12-23). Har man inte Friköp måste man göra uppgiften eller betala dubbelt så mycket som köparen betalade för Peka ut för att slippa ([Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462), beslut 2026-12-23).
 - Fördelen Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)): du hackar dig in i valfri tävling, kopierar valfri spelares poäng och dubblar den, i stället för att delta själv. Man väljer spelare före tävlingen. Säljs på bud, inte till fast pris.
 - Avslöja uppdrag är skilt från [Misstänkt-knappen](#på-platsen-och-efter-minispelet-beslut-2026-12-26-892): man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. Frikort, Snöstorm och tomtegröt finns inte i spelet.
 - Peka ut säljs på bud och bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Specen: [Peka ut](PEKA_UT_SPEC.md). Det är bara för nöjes skull, vilket spelarna inte nödvändigtvis vet från början. Den utpekade kan passa vidare om hen har Friköp.
@@ -116,3 +116,6 @@ Varje nisse i misstankelistan kan fällas ut, även den som inte längre är mis
 
 ## Lägsta bud på auktionen (beslut 2026-12-23)
 Lägsta bud är 1 tomtepeng. Se [beslutet](../DECISIONS.md).
+
+## Mobilen i Bara minispel (beslut 2026-12-27, #816)
+I menyn visar mobilen bara att nästa minispel väljs på TV:n. Spelbok och gissningar finns inte. Se [skärmarna](SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).

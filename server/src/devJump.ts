@@ -27,6 +27,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     skip()
     prepare()
     skip()
+    while (game.summary) skip()
     skip()
     // Platsens anonyma tips besvaras, så att de inte ringer på platsen man hoppar till.
     for (const player of players) run({ type: 'tipheard', player, id: game.phase })
@@ -40,9 +41,10 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'intro') return game
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
-  // Förbi Would you rather och skärmen med vad som har hänt.
+  // Förbi Would you rather, resultatlistan och skärmen med vad som har hänt.
+  const onward = () => { while (game.summary || game.news) skip() }
   skip()
-  skip()
+  onward()
   // Fönstret före första minispelet, med pengar nog för ett samtal (#217).
   if (place === 'call') return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }
   // Rita-gissa startas av första spelaren. Hela spelets koppling till rundorna byggs i egna ärenden (#502).
@@ -62,6 +64,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (step === 'wait') {
     prepare()
     skip()
+    while (game.summary) skip()
     return game
   }
   if (place === 'charades-start' || place === 'round-2') return game
@@ -79,6 +82,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'auction') {
     prepare()
     skip()
+    while (game.summary) skip()
     // Nisseauktionen öppnar när de tre minuterna efter minispelet tar slut (#491).
     game = play(game, { type: 'host', action: 'skip' }, { ...context, auction: AUCTION_ITEMS }) ?? game
     // Hoppet går förbi det som ger pengar, så att alla får något att bjuda med.
@@ -89,6 +93,7 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     skip()
     prepare()
     skip()
+    while (game.summary) skip()
     return game
   }
   // Finalen: en runda i taget.

@@ -166,6 +166,9 @@ async function charade(tokens: string[], now = Date.now) {
   phones[0].emit('next')
   await wyr
   // Förbi skärmen med vad som har hänt (#946).
+  const scores = view(tv, game => game.summary === 'scores')
+  tv.emit('host', 'skip')
+  await scores
   const news = view(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
@@ -185,13 +188,13 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   expect(first[1].minigame?.prompt).toBeTruthy()
   expect(first[2].minigame).not.toHaveProperty('prompt')
   const card = first[2].minigame!.cards!.find(c => c.text === first[1].minigame!.prompt)!.id
-  const outcome = [tv, ...phones].map(client => view(client, game => game.minigame?.turn === 2))
+  const outcome = [tv, ...phones].map(client => view(client, game => !!game.minigame?.finished))
   // Klockan går efter nedräkningen och läsningen.
   now += 13000
   phones[1].emit('charadeguess', 'round-2', card)
   const results = await Promise.all(outcome)
-  // Båda fick ett poäng, och nästa charad börjar (#577).
-  for (const result of results) expect(result.minigame).toMatchObject({ scores: [1, 1], actor: 2, finished: false })
+  // Enda gissaren hade rätt: charaden är slut och resultatet visas (#974).
+  for (const result of results) expect(result.minigame).toMatchObject({ correct: [2], points: [0, 50], actor: 1, finished: true })
 })
 
 it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdrag', async () => {
@@ -228,7 +231,22 @@ it('servern avslutar en julcharad även utan spelarkommandon', async () => {
   const { tv } = await charade([randomUUID(), randomUUID()], () => now)
   const result = view(tv)
   now += 149000
-  expect((await result).minigame).toMatchObject({ turn: 2, actor: 2, scores: [0, 0] })
+  expect((await result).minigame).toMatchObject({ finished: true, turn: 1, actor: 1, correct: [], points: [0, 0] })
+})
+
+// #974: resultatet efter en charad väntar inte på den som kopplar från efter att de andra har tryckt Klar.
+it('går vidare från charadresultatet när den sista som saknas kopplar från', async () => {
+  let now = Date.now()
+  const { tv, phones } = await charade([randomUUID(), randomUUID()], () => now)
+  const result = view(tv, game => game.summary === 'round')
+  now += 149000
+  await result
+  const pressed = view(tv, game => game.doneSeats?.length === 1)
+  phones[0].emit('done')
+  await pressed
+  const moved = view(tv, game => !game.summary)
+  phones[1].close()
+  expect(await moved).toMatchObject({ minigame: { turn: 2 } })
 })
 
 it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async () => {
@@ -249,6 +267,9 @@ it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async (
   phones[0].emit('next')
   await wyr
   // Förbi skärmen med vad som har hänt (#946).
+  const scores = view(tv, game => game.summary === 'scores')
+  tv.emit('host', 'skip')
+  await scores
   const news = view(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news

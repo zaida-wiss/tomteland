@@ -12,3 +12,6 @@ Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren int
 
 ## Spelarens bild
 Spelare kan välja en förvald nisseprofil utan foto. Spelarens egen bild skickas till servern så att den syns genom hela spelet, i portalen, i kön och på TV:n. Den visas aldrig som tillfällig platshållare (beslut 2026-12-24, ersätter beslutet 2026-12-22). När bilder tas bort står i [sessionen](SESSION_SPEC.md#spelarens-bild).
+
+## Bara minispel (beslut 2026-12-27, #816)
+TV:n har två val i lobbyn och sedan en meny med en ruta per minispel. Mobilen har inga knappar i menyn. Se [skärmarna](SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).

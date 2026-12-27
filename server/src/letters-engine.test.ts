@@ -65,7 +65,10 @@ describe('Bokstavsgröten i spelet', () => {
     const game = started()
     expect(play(game, { type: 'timeout' }, context)).toBeUndefined()
     expect(play(game, { type: 'done', player: 'a' }, context)).toBeUndefined()
-    const done = timeout(game)
+    let done = timeout(game)
+    expect(done.summary).toBe('outcome')
+    // Förbi utfallet och resultatlistan (#760).
+    done = run(run(done, { type: 'host', action: 'skip' }), { type: 'host', action: 'skip' })
     expect(done.wait).toMatchObject({ after: true })
     expect(play(done, { type: 'lettersmove', player: 'a', from: 0, to: 1 }, context)).toBeUndefined()
   })

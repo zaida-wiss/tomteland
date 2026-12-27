@@ -26,3 +26,8 @@ main:not(.tv):has(.reaktion) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
   & .reaktion button:not(.reaktion-kamera button) { min-height: 48px; padding-block: .4rem }
 }
+/* Korta mobiler: tätare, så att symbolraden får sin egen remsa utan att kameran krymper (#895). */
+@media (max-height: 640px) {
+  main:not(.tv) .reaktion { gap: .15rem }
+  main:not(.tv) .reaktion .countdown { font-size: 3.5rem }
+}

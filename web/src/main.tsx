@@ -1,11 +1,13 @@
 import { HostBar, HostControls, SoundButton } from './HostControls'
+import { MenyMobil, MenyTv } from './Meny'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
 import { Wait } from './Wait'
 import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 import { ReaktionMobil, ReaktionTv } from './Reaktionsfoto'
-import { Minispelvy, Resultat, usePoangvy } from './Resultat'
+import { ReadyButton } from './ReadyCall'
+import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
@@ -113,8 +115,10 @@ const ROUND_TOTAL = 10
 function RoundBadge({ game }: { game: GameView | undefined }) {
   // Would you rather är minispel 1.
   const round = game?.wyr ? 1 : game?.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 0
-  if (!game || game.phase === 'lobby' || (!round && game.phase !== 'final')) {
-    const text = !game || game.phase === 'lobby' ? 'Väntar på spelare' : PHASES[game.phase]
+  // Bara minispel (#816) har inga platser att räkna.
+  const mini = !!game && game.phase !== 'lobby' && game.mode === 'mini'
+  if (!game || mini || game.phase === 'lobby' || (!round && game.phase !== 'final')) {
+    const text = !game || game.phase === 'lobby' ? 'Väntar på spelare' : mini ? 'Bara minispel' : PHASES[game.phase]
     return <div className="frame-badge" role="group" aria-label="Var i spelet">{text}</div>
   }
   const final = game.phase === 'final'
@@ -136,7 +140,6 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStroke }: { liveStroke?: NonNullable<GameView['drawing']>['strokes'][number], game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
-  const poang = usePoangvy(tv && !!game.result, game.wyr ? 8000 : 20000)
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
   // Den gröna kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
@@ -150,7 +153,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
     berattat={room ? berattarlogg(localStorage, roomKey(room)).las().at(-1) : undefined} />)
   if (game.phase === 'lobby') {
     return tv ? (
-      <HostControls players={players} start={() => { if (socket.connected) socket.emit('start') }} />
+      <HostControls players={players} mode={game.mode}
+        start={mode => { if (!socket.connected) return; if (mode === 'mini') socket.emit('start', undefined, mode); else socket.emit('start') }} />
     ) : (
       <>
         <TittaPaTv />
@@ -170,12 +174,15 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
   const bidding = !!game.auction && !game.auction.resolved
+  // Utfallet, resultatlistan och vad som har hänt är en skärm i taget: alla trycker Klar (#760, #946).
+  const steg = !!game.summary || !!game.news
+  const mini = game.mode === 'mini'
   // Finalen är bedömd utan rätt svar: alla trycker Klar och Nästa, och ett minispel till spelas (#312).
   const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <div className={playing ? 'game minispel-ram' : 'game'}>
-      <h2 data-testid="phase">{game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
+      <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
@@ -187,7 +194,6 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
         </div>
       )}
       {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
-      <Minispelvy tv={tv} hidden={poang && !game.paused}>
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
@@ -205,7 +211,6 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             clear={nr => { if (socket.connected) socket.emit('drawclear', nr) }}
             protest={() => { if (socket.connected) socket.emit('drawprotest') }}
             vote={words => { if (socket.connected) socket.emit('drawvote', words) }} />)}
-      </Minispelvy>
       {game.paused ? (
         <div role="status">
           <p>Pausat</p>
@@ -225,6 +230,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {game.preparation && !drawing && !game.pointing?.choices && <Preparation game={game} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
+          {game.menu && (tv
+            ? <MenyTv games={game.menu} pick={id => { if (socket.connected) socket.emit('pick', id) }} />
+            : <MenyMobil />)}
           {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
@@ -238,8 +246,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
             portrait={profiles.find(p => p.id === game.call!.active!.villager)}
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
-          {me && !playing && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
-          <Minispelvy tv={tv} hidden={poang}>
+          {me && !playing && !steg && game.phase === 'round-6' && !game.guessOpen && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={game.names} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
@@ -269,14 +276,14 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
-          </Minispelvy>
-          {game.result && (!tv || poang) && <Resultat result={game.result} names={game.names} />}
-          {!playing && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
-          {!playing && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
+              {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
+          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             <div className="actions">
-              <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>
-              {/* Från skärmen med vad som har hänt går spelet vidare när alla har tryckt Klar (#946). */}
-              {!game.news && <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>}
+              {steg ? <ReadyButton text="Klar" disabled={me.done} onClick={() => send('done')} />
+                : <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>}
+              {/* Därifrån går spelet vidare av sig självt när alla har tryckt Klar. */}
+              {!steg && <button className="nasta" disabled={!everyone} onClick={() => send('next')}>Nästa</button>}
             </div>
           )}
           {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
@@ -301,18 +308,19 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
         </>
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
-      {me && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet}
+      {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
+      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(
         <div className="egna-saker">
-          <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
+          {!mini && <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
             // I finalen finns slutgissningen redan på skärmen.
             if (game.final) return document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()
             if (seddNyckel) localStorage.setItem(seddNyckel, '1')
             setOppnad(true)
             vaxla('gissning')
-          }} />
+          }} />}
           {info}
           {game.accuse && <Misstankt key={'misstankt-' + game.phase} accuse={game.accuse}
             choices={profiles.filter(p => p.seat !== mySeat).sort((a, b) => a.seat - b.seat).map(p => {
@@ -388,7 +396,9 @@ function App() {
   useEffect(() => keepAwake(playing, setSleepy), [playing])
 
   // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
-  const scene = sceneFor(game?.phase)
+  // Bara minispel har inga platser att resa mellan (#816).
+  const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
+  const scene = sceneFor(place)
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {
@@ -526,11 +536,11 @@ function App() {
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : undefined} />}
+      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered ?? game?.doneSeats} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : game?.doneSeats ? ['Klar', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
-      {tv && !ended && <Overgang fas={game?.phase} />}
+      {tv && !ended && <Overgang fas={place} />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}

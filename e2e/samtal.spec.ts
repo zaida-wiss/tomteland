@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers, skipIntro, skipWait, violations } from './helpers.js'
+import { expectPlayers, skipIntro, skipSummary, skipWait, violations } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { finishJoinSteps } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -28,11 +28,12 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     phones.push(phone)
   }
   const [phone, other] = phones
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
   await skipWait(tv)
 
   const ringing = phone.getByRole('heading', { name: 'Anonym Nisse ringer' })
@@ -52,7 +53,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await fits('ringer')
 
   await phone.getByRole('button', { name: 'Svara' }).click()
-  await phone.getByRole('button', { name: 'Jag är redo' }).click()
+  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const message = phone.locator('.anonymous-call-message')
   const text = await message.innerText()
   await fits('meddelandet')
@@ -65,7 +66,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await phone.reload()
   await expect(ringing).toBeVisible()
   await phone.getByRole('button', { name: 'Svara' }).click()
-  await phone.getByRole('button', { name: 'Jag är redo' }).click()
+  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(message).toHaveText(text)
   await phone.getByRole('button', { name: 'Lägg på' }).click()
   await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()

@@ -36,16 +36,16 @@ test('privat läsning kräver eget tryck även efter återanslutning och uppläs
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const actor = phones[0]
-  await expect(actor.getByRole('button', { name: 'Jag är redo' })).toBeVisible()
-  const ready = actor.getByRole('button', { name: 'Jag är redo' })
+  await expect(actor.getByRole('button', { name: 'Redo', exact: true })).toBeVisible()
+  const ready = actor.getByRole('button', { name: 'Redo', exact: true })
   const prompt = actor.getByTestId('charade-prompt')
   await expect(prompt).toHaveCount(0)
   for (const other of [tv, phones[1]]) {
-    await expect(other.getByRole('button', { name: 'Jag är redo' })).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Redo', exact: true })).toHaveCount(0)
     await expect(other.getByTestId('charade-prompt')).toHaveCount(0)
   }
   // Två gemensamma övergångar (WYR och förberedelse), ingen privat signal.

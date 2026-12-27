@@ -41,7 +41,7 @@ async function answerCalls(phone: Page) {
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
     await call.getByRole('button', { name: 'Svara' }).click()
-    await call.getByRole('button', { name: 'Jag är redo' }).click()
+    await call.getByRole('button', { name: 'Redo', exact: true }).click()
     await call.getByRole('button', { name: 'Lägg på' }).click()
   })
 }

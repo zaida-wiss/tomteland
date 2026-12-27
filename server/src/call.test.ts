@@ -15,7 +15,8 @@ const at = (now: number) => ({ now, online: players })
 function detective(coins: Record<string, number> = { a: 70, b: 49 }): Game {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(1000))!
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   return { ...game, coins }

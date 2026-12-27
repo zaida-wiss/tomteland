@@ -122,7 +122,7 @@ test('en fras: ta bilder, välj en, och TV:n visar dem ett i taget utan att någ
   await expect.poll(() => photo.getAttribute('alt'), { timeout: 4000 }).not.toBe(one)
   await expect(tv.getByText('Klart!')).toBeVisible({ timeout: 6000 })
   await expect(tv.locator('img[src^="data:"]')).toHaveCount(0)
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
+  await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
   for (const screen of [tv, first, second]) {
     expect(await screen.evaluate(() => Object.values(localStorage).join() + Object.values(sessionStorage).join())).not.toContain('data:image/jpeg')
   }

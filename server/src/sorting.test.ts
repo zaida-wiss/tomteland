@@ -21,6 +21,7 @@ function beginWith(names: string[], draw?: (size: number) => number) {
   game = run(game, { type: 'host', action: 'introdone' }, 0, names)
   game = run(game, { type: 'host', action: 'skip' }, 0, names)
   game = run(game, { type: 'host', action: 'skip' }, 0, names)
+  game = run(game, { type: 'host', action: 'skip' }, 0, names)
   return startSorting(game, { now: 1000, online: names, draw })!
 }
 const begin = () => beginWith(players)
@@ -115,6 +116,7 @@ it('ballongtävlingen delar inte ut tomtepengar', () => {
   game = run(game, { type: 'host', action: 'introdone' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
   game = startSorting(game, at(1000), 'balloons')!
   game = run(run(game, { type: 'timeout' }, START), { type: 'timeout' }, LIMIT)
   expect(game.coins ?? {}).toEqual({})
@@ -128,7 +130,11 @@ it('materiallistan räknas efter hur många som tävlar samtidigt, två skålar 
 it('är klart när alla har stoppat eller lämnat, och sedan gäller fönstret efteråt', () => {
   let game = stop(stop(running(), 'a', 100000), 'b', 110000)
   game = run(game, { type: 'leave', player: 'c' }, 120000)
-  expect(view(game, undefined, 120000)).toMatchObject({ sorting: { stage: 'done' }, wait: { after: true, remaining: 180000 } })
+  expect(view(game, undefined, 120000)).toMatchObject({ summary: 'outcome', sorting: { stage: 'done' } })
+  // Förbi utfallet och resultatlistan (#760). Listan har ingen egen sorting-vy.
+  game = run(game, { type: 'host', action: 'skip' }, 120000)
+  game = run(game, { type: 'host', action: 'skip' }, 120000)
+  expect(view(game, undefined, 120000)).toMatchObject({ wait: { after: true, remaining: 180000 } })
   game = run(game, { type: 'host', action: 'skip' }, 130000)
   for (const player of ['a', 'b']) game = run(game, { type: 'done', player }, 130000)
   game = run(game, { type: 'next', player: 'a' }, 130000)

@@ -14,7 +14,8 @@ function started(players: string[], child: string[] = []): Game {
   let game = play(newGame(), { type: 'start', players })!
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: players[0] }, context)!
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
@@ -92,19 +93,14 @@ describe('korten', () => {
     for (const card of cards(game, 'b')) expect(Object.keys(card).sort()).toEqual(['clip', 'id', 'symbol', 'text'])
   })
 
-  it('i lagspel får bara det egna laget kort, och andra lag kan inte trycka', () => {
+  it('alla utom den som visar får kort och kan trycka, utan lag', () => {
     const players = ['a', 'b', 'c', 'd']
     const context = { now: CLOCK, online: players }
     const game = started(players)
     const actor = players[view(game, undefined, CLOCK).minigame!.actor - 1]
-    const own = seen(game, actor).teams![seen(game, actor).team! - 1].map(seat => players[seat - 1])
     const correct = seen(game, actor).prompt
-    for (const player of players.filter(p => !own.includes(p))) {
-      expect(seen(game, player)).not.toHaveProperty('cards')
-      expect(tap(game, player, 'family-01', CLOCK, context)).toBeUndefined()
-    }
-    const mate = own.find(p => p !== actor)!
-    expect(cards(game, mate).some(card => card.text === correct)).toBe(true)
+    for (const player of players.filter(p => p !== actor)) expect(cards(game, player).some(card => card.text === correct)).toBe(true)
+    expect(tap(game, actor, cards(game, players.find(p => p !== actor)!)[0]!.id, CLOCK, context)).toBeUndefined()
   })
 
   it('går inte att trycka förrän klockan går, under paus eller efter tiden', () => {
@@ -144,23 +140,24 @@ describe('fel och rätt tryck', () => {
     expect(seen(locked, 'b', CLOCK + 60000).lock!.ms).toBe(8000)
   })
 
-  it('första rätta trycket avslutar omgången, ger 50 var och visar svaret; senare tryck räknas inte', () => {
+  it('rätt tryck ger 50 poäng, och när alla gissat rätt avslutas omgången och svaret visas', () => {
     const game = started(three)
     const answer = prompt(game)
     const card = right(game, 'c')
-    const done = tap(game, 'b', right(game, 'b'), CLOCK)!
-    expect(seen(done, undefined, CLOCK)).toMatchObject({ turn: 2, last: { winner: 2, answer }, scores: [1, 1, 0] })
-    expect(seen(done, 'c', CLOCK).last).toEqual({ winner: 2, answer })
-    expect(done.coins).toEqual({ a: 50, b: 50 })
-    expect(tap(done, 'c', card, CLOCK + 1)).toBeUndefined()
+    const one = tap(game, 'b', right(game, 'b'), CLOCK)!
+    expect(seen(one, undefined, CLOCK)).toMatchObject({ finished: false, correct: [2], points: [0, 50, 0] })
+    expect(seen(one, undefined, CLOCK)).not.toHaveProperty('answer')
+    const done = tap(one, 'c', card, CLOCK + 1)!
+    expect(seen(done, undefined, CLOCK)).toMatchObject({ finished: true, correct: [2, 3], answer, points: [0, 50, 50] })
+    expect(done.coins).toBeUndefined()
+    expect(tap(done, 'c', card, CLOCK + 2)).toBeUndefined()
   })
 
-  it('när tiden går ut utan rätt tryck går spelet direkt vidare och svaret visas', () => {
+  it('när tiden går ut utan rätt tryck visas svaret och ingen får poäng', () => {
     const game = started(three)
     const answer = prompt(game)
     const next = play(game, { type: 'timeout' }, ctx(134000))!
-    expect(seen(next, undefined, 134000)).toMatchObject({ turn: 2, last: { answer } })
-    expect(seen(next, undefined, 134000).last).not.toHaveProperty('winner')
+    expect(seen(next, undefined, 134000)).toMatchObject({ finished: true, answer, correct: [], points: [0, 0, 0] })
     expect(next.coins).toBeUndefined()
   })
 })

@@ -31,7 +31,7 @@ export function CallView({ state, message, clip, onAnswer, onReady, onHangup }: 
         </div>
       )}
       {state.phase === 'waiting' && (
-        <ReadyCall label="Jag är redo" onReady={onReady} />
+        <ReadyCall onReady={onReady} />
       )}
       {state.phase === 'message' && <>
         <p className="anonymous-call-message">{message}</p>

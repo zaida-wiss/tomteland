@@ -224,7 +224,7 @@ export function DrawingMobile({ drawing, ready, send, right, skip, paused, sendL
       {drawing.stage === 'waiting' && <>
         {team}
         <p role="status">Du ritar. Tryck när du är redo.</p>
-        <ReadyCall label="Jag är redo" onReady={ready} />
+        <ReadyCall onReady={ready} />
       </>}
       {drawing.stage === 'reading' && <p role="status">Läs ordet. Klockan startar snart.</p>}
       {drawing.stage === 'finished' && <p role="status">Tiden är slut.</p>}

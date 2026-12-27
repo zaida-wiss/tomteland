@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, skipWait, violations, expectPlayers, skipAuction } from './helpers.js'
+import { skipSummary, skipIntro, skipWait, violations, expectPlayers, skipAuction } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -18,7 +18,7 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
   }
   const [first] = phones
   const rules = first.getByRole('region', { name: 'Så gissar du' })
-  await tv.getByRole('button', { name: 'Starta spelet' }).click()
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)
@@ -31,6 +31,7 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+    await skipSummary(tv)
     await skipWait(tv)
     // Auktionen öppnar i utvecklingsläget efter varje minispel utom det sista (#491).
     if (round < 10) await skipAuction(tv)

@@ -4,6 +4,9 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Resultatlistan visas bara på TV:n – [#981](https://github.com/zaida-wiss/tomteland/issues/981)
+- Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
+- Julcharader: kortets bild visas vid det rätta svaret – [#978](https://github.com/zaida-wiss/tomteland/issues/978)
 - Would you rather: olika nissekompis vid varje fråga – [#934](https://github.com/zaida-wiss/tomteland/issues/934)
 - Vad som har hänt: egen skärm efter Would you rather, före auktionen – [#946](https://github.com/zaida-wiss/tomteland/issues/946)
 - Auktion direkt efter Would you rather – [#897](https://github.com/zaida-wiss/tomteland/issues/897)
@@ -136,3 +139,5 @@
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
 - Skapa bilder: julcharadernas bildkort, tolv per bild – [#947](https://github.com/zaida-wiss/tomteland/issues/947)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
+- Redo är en grön knapp med text och bock, inte en lur – [#967](https://github.com/zaida-wiss/tomteland/issues/967)
+- Julcharader utan lag, pengarna delas ut efteråt (antalet charader obekräftat) – [#974](https://github.com/zaida-wiss/tomteland/issues/974)

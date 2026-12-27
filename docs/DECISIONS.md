@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Mobilen ren från text, resultatlistan bara på TV:n (ägaren, #981 och #982)
+Ägaren: ”det är endast på tvn som resultatlistan skall visas” och ”Håll mobilen ren från text och hänvisa till tvn för sådant som gäller alla”. Mobilen visar det egna och ”Titta på TV:n”. Ersätter att listan visas likadant på TV och mobil (#760, #974) och att charadbilden visas i mobilen (#978). Tolkning: även rätt svar gäller alla och står bara på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#tyst-mobil-medan-tvn-berättar-beslut-2026-12-20-ändrat-2026-12-23).
+
+## 2026-12-27 – Charadbilden visas vid det rätta svaret (ägaren, #978)
+Ägaren: ”lägg även in bilden i det rätta svaret”. Efter varje charad visas kortets bild bredvid svaret, på TV och mobil. Se [julcharaderna](specs/minispel/julcharader.md).
+
+## 2026-12-27 – Symbolraden får en egen remsa på mobilen, och vyerna görs tätare (ägaren, ärende #895)
+Ägaren: ”ja, gör vyerna tätare och visa före- och efterbilder”. Symbolerna uppe till vänster får en egen remsa under spelet, så att de inte täcker någon rubrik eller nisse. Placeringen (#441) ligger kvar. Vyerna som då inte ryms görs tätare: mindre luft, och vid behov mindre text. All text ska gå att läsa (WCAG 2.2 AA) och tryckytorna behåller sina mått. Se [designsystemet](design/DESIGN_SYSTEM.md#fast-marginal-och-alltid-samma-symboler-beslut-2026-12-23-441).
+
 ## 2026-12-27 – De sista 30 svarsbilderna, 6C och 8A–8E (ägaren, ärende #939)
 Ägaren skickade de sista 30 AI-bilderna till Would you rather, gjorda i ChatGPT med [prompten](specs/WYR_PROMPTAR.md), för att få dem in tillsammans med de övriga. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-6c-och-8a8e). Alla 200 av 200 svar har nu bild.
 
@@ -53,7 +62,7 @@ Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spe
 Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
 
 ## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
-Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#poäng-beslut-2026-12-26) och [Rita-gissa](specs/minispel/rita-gissa.md).
+Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27) och [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-26 – Julcharader: gissa på bildkort i mobilen (ägaren, #906)
 De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, barn får 10. Första rätta vinner. Fel tryck låser spelaren i 10 sekunder, och under låset syns inga alternativ i mobilen. Alternativen ska även finnas som bilder, och kortet visar bild och fras (ägaren 2026-12-27, ersätter rekommendationen om 3 sekunder). Tills en bild finns visas en enkel symbol. Bilden läggs in som `web/public/charader/<lista>-<nr>.webp`, utan kodändring. Ersätter muntlig gissning och att den som visar markerar vinnaren. Rita-gissa omfattas inte. Står i [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
@@ -243,7 +252,7 @@ Ett köpt uppdrag kan startas både under paus och medan ett minispel pågår. F
 Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
 
 ## 2026-12-24 – Julcharader i lag: turordning, ensam i laget och förlorad andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #554)
-Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar).
+Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel. Står i [julcharader](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar).
 
 ## 2026-12-24 – Utslag i ett minispel spelas i samma minispel, 60 sekunder (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #511)
 Delar flera förstaplatsen spelar de ett kort utslag i samma minispel, högst 60 sekunder. Blir det lika igen görs ett nytt. Det ersätter för utslag i ett minispel att minispelet slumpas (2026-12-18 och 2026-12-20). Utslaget i finalen slumpas fortfarande bland minispelen. Gäller #511 och #633. Står i [minispelsreglerna](specs/minispel/README.md).
@@ -1108,7 +1117,7 @@ Den som leder kan inte höja sitt eget bud. Varje sak med bud räknar ner 10 sek
 Peka ut går att använda bara när platsens minispel spelas som julcharader, så att fördelen inte går förlorad på ett spel utan uppgift. I lagspelet visar den utpekade sitt lags första omgång. Se [Peka ut](specs/PEKA_UT_SPEC.md).
 
 ## 2026-12-26 – Julcharader med 2 och 3 spelare: hur poängen syns (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, ärende #577)
-Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#lag-och-omgångar). Ersätter provvärdet på 1 tomtepeng per charad.
+Lagspelets visning återanvänds per nisse: TV:n visar en poängrad per nisse med symbol, namn och vem som visar, och mobilen den egna poängen. Efter sista charaden visar TV:n vinnaren och allas tomtepengar, och mobilen det egna beloppet. Potten delas efter placering, delad placering delar lika utan utslag, och den som lämnar får ingen andel. Står i [julcharader](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar). Ersätter provvärdet på 1 tomtepeng per charad.
 
 ## 2026-12-27 – Barn får ett lättare spel (ägaren, ärende #944)
 Den som i starten valt att vara barn får ett lättare spel, bland annat färre bokstäver i Bokstavsgröten. Vad som blir lättare i de minispel som saknar barnläge grillas i [#944](https://github.com/zaida-wiss/tomteland/issues/944). Se [minispelsreglerna](specs/minispel/README.md).
@@ -1119,3 +1128,17 @@ Tolkningar: alla anslutna trycker en knapp, Klar (ingen Nästa och ingen tidsgr�
 
 ## 2026-12-27 – Barnläget sköter misstankegraden (ägaren, ärende #949)
 I barnläget ändrar spelet självt misstankegraden när ledtrådarna kommer, och det som helt kan uteslutas blir gråat. Byggs efter ledtrådarna ([#904](https://github.com/zaida-wiss/tomteland/issues/904)). Se [#949](https://github.com/zaida-wiss/tomteland/issues/949).
+
+## 2026-12-27 – Resultatlista efter varje minispel, en sak i taget (ägaren, ärende #760)
+"Efter varje avslutad minispel så skall resultatet visas snyggt med bild på ansiktet och namn i en lodrät lista. En sak i taget. Nisseauktionen skall inte blandas ihop med Bokstavsgröten." Alla trycker Klar i mobilen och TV:n visar vem som inte har gjort det. Ersätter bytet mellan utfall och poäng efter 20 sekunder (8 i Would you rather).
+Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också med Klar. Poängen visas inte längre mellan frågor i Would you rather eller turer i Säker på det?. Väntan efter listan visar bara väntan, inte utfallet en gång till. Nissesamtal som köps efter listan syns inte i den. Se [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
+
+## 2026-12-27 – Redo är en grön knapp med bock, inte en lur (ägaren, ärende #967)
+"Ja, det ska vara en grön redo knapp, inte en lur." Gäller alla redovyer: en grön knapp med bock och texten Redo. Luren används bara för samtal. Ersätter att grön lur betyder redo (2026-12-25 och 2026-12-26, #790). Klar på utfallet, resultatlistan och vad som har hänt ser likadan ut. Tolkning: knappens namn är Redo även där den hette Jag är redo. Står i [minispelsreglerna](specs/minispel/README.md).
+
+## 2026-12-27 – Bara minispel: skärmarna (ägaren, ärende #816)
+Ägaren godkände förslaget ("ja"): efter portalen visar TV:n två stora knappar, Hela spelet och Bara minispel, och den som styr TV:n väljer. Valet låses för kvällen. Bara minispel visar en meny med en ruta för varje byggt minispel, med bild och namn, utan nya AI-bilder. Efter varje spel kommer resultatlistan och sedan menyn igen. Poäng räknas inom varje minispel, och det finns inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal. Tolkningar och detaljer står i [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
+
+## 2026-12-27 – Julcharader utan lag, poängen delas ut efteråt (ägaren, ärende #974)
+"De som gissat rätt kommer upp på resultatlistan, och man väntar tills alla tryckt på rätt bild, alternativt att tiden är ute." "Ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng." Ersätter lagen i julcharader (#554, #771), utslaget, direktutdelningen (#905) och att första rätta trycket vinner (#906). Lagspel i andra minispel rörs inte.
+Tolkningar, ej bekräftade: antalet charader är som förut (2–3 spelare två var, 4–8 spelare 4, från 9 spelare 6). Den som visat får bästa gissarens summa i stället för sina egna poäng. Resultatet efter varje charad väntar på Klar. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27).

@@ -17,6 +17,7 @@ export function stegId(game: GameView): Steg {
   if (game.winner) return 'slut'
   if (game.paused) return 'pausat'
   if (game.wyr) return 'wyr'
+  if (game.menu) return 'snart'
   if (game.phase === 'intro') return 'intro'
   if (game.preparation) return forberedelse(game.preparation.about)
   if (game.drawing && !game.drawing.match?.result) return 'rita-gissa'

@@ -26,7 +26,8 @@ function preparing(id: Minigame, who = players, wired = true) {
   let game = run(newGame(), { type: 'start', players: who }, at)
   game = { ...game, order: [id, ...game.order!.filter(other => other !== id)] }
   game = run(game, { type: 'host', action: 'introdone' }, at)
-  // Förbi skärmen med vad som har hänt (#946).
+  // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
+  game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
   return run(game, { type: 'host', action: 'skip' }, at)
@@ -60,6 +61,9 @@ describe.each(BUILT)('%s i spelordningen', (id, state, about) => {
 
   it('går att hoppa över, ger de tre minuterna efteråt och lämnas vid nästa plats', () => {
     let game = skip(ready(preparing(id)))
+    expect(game.summary).toBe('outcome')
+    // Förbi utfallet och resultatlistan (#760).
+    game = skip(skip(game))
     expect(game.wait?.after).toBe(true)
     game = skip(game)
     for (const player of players) game = run(game, { type: 'done', player })
@@ -175,9 +179,9 @@ it.each([[{}, true], [{ baraCharader: true }, undefined]] as const)('servern kop
 
 it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från platsen innan', (id, state) => {
   const before = ready(preparing('julcharader'))
-  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, teams: before.teams })
+  const game = ready({ ...preparing(id), minigame: { ...before.minigame!, finished: true }, series: before.series })
   expect(state(game)).toBeDefined()
   expect(game.minigame).toBeUndefined()
-  expect(game.teams).toBeUndefined()
+  expect(game.series).toBeUndefined()
   expect(view(game, undefined, 1000).minigame).toBeUndefined()
 })

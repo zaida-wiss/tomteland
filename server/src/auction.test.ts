@@ -222,6 +222,7 @@ describe('auktion direkt efter Would you rather', () => {
     expect(game.wyr).toBeDefined()
     // Förbi Would you rather och skärmen med vad som har hänt (#946).
     game = play(game, { type: 'host', action: 'skip' }, context)!
+    game = play(game, { type: 'host', action: 'skip' }, context)!
     return play(game, { type: 'host', action: 'skip' }, context)!
   }
   const klara = (game: Game, context = ctx()) => {

@@ -15,6 +15,7 @@ import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
+import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
@@ -410,11 +411,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
       })
     }
-    socket.on('start', selected => command(() => {
+    socket.on('start', (selected, mode) => command(() => {
       const tone = selected ?? 'family'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
-      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members) }
+      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members), ...mode === 'mini' && { mode } }
     }))
+    // Läge B (#816): bara TV:n väljer nästa minispel. Okända val nekas av spelmotorn.
+    socket.on('pick', minigame => command(() => room?.tv === socket && typeof minigame === 'string'
+      ? { type: 'host', action: 'pick', minigame: minigame as MiniId } : undefined))
     // Avsluta: spelet och spelarnas profiler (inklusive bilder) tas bort och rummet stängs.
     socket.on('end', () => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room) return reject()
@@ -429,7 +433,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target, to) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove'].includes(action)) return
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'menu'].includes(action)) return
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking' || target === 'preparation') && { step: target } }
       // Sorteringskampen (#521): gruppstorlek, och en väntande deltagare till en ny plats.
       if (action === 'sortsize') return typeof target === 'number' && Number.isInteger(target) ? { type: 'host', action, size: target } : undefined
@@ -614,11 +618,17 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
           if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
+        } else if (!tvLeft && (game?.summary || game?.news)) {
+          // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (!hidden && game && round && !round.finished && !game.paused && (tvLeft || round.participants.includes(memberKey))) {
           await applyCommand(current, { type: 'pause', player: round.actor }, false)
+        } else if (round && !round.finished) {
+          // En mobil i bakgrunden pausar inte: charaden är slut om alla andra redan har gissat rätt (#974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else publish(current)
         if (!current.tv && !current.players.size) rooms.delete(current.session._id)
       }).catch(() => { publish(current) })
