@@ -32,3 +32,6 @@ Inga om reglerna.
 
 ## Grillhistorik
 Inga.
+
+## Uppläsning (ägaren 2026-12-27, #929)
+Frasen har en ljudknapp på TV:n, med förinspelat klipp i nissrösten.
