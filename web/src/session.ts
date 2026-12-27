@@ -14,6 +14,8 @@ const tvPrefix = 'tomteland:tv:'
 const latest = 'tomteland:latest'
 const photoPrefix = 'tomteland:photo:'
 const joinPrefix = 'tomteland:join:'
+// Mobilens senaste rum, så att startsidan kan leda tillbaka dit (#1001).
+const lastRoom = 'tomteland:last'
 
 // En privat spelbok behöver en stabil nyckel, men inte själva inbjudningsadressen.
 export function roomKey(room: string) {
@@ -71,6 +73,8 @@ export function forget(key: string) {
       if (localStorage.getItem(latest) === key.slice(tvPrefix.length)) localStorage.removeItem(latest)
     } else if (key.startsWith(roomPrefix)) {
       const room = key.slice(roomPrefix.length)
+      const last = JSON.parse(localStorage.getItem(lastRoom) ?? 'null') as { id: string } | null
+      if (last && roomKey(last.id) === room) localStorage.removeItem(lastRoom)
       spelbok(localStorage, room).rensa()
       misstankar(localStorage, room).rensa()
       berattarlogg(localStorage, room).rensa()
@@ -79,6 +83,11 @@ export function forget(key: string) {
       if (!Object.keys(localStorage).some(k => k.startsWith(roomPrefix))) localStorage.removeItem(mobile)
     }
   } catch { /* Lagring är frivillig. */ }
+}
+
+export function myRoom() {
+  const saved = read(lastRoom) as { id?: string, until: number } | null
+  return saved?.id && saved.until > Date.now() ? saved.id : undefined
 }
 
 export function device(host: string | null) {
@@ -90,7 +99,10 @@ export function remember(host: string | null, token: string, until: number, room
   try {
     const key = sessionKey(host)
     const saved = read(key)
-    if (!host && room) localStorage.setItem(sessionKey(null, room), JSON.stringify({ until }))
+    if (!host && room) {
+      localStorage.setItem(sessionKey(null, room), JSON.stringify({ until }))
+      localStorage.setItem(lastRoom, JSON.stringify({ id: room, until }))
+    }
     // Mobilens identitet används även av andra rum i samma webbläsare.
     if (!host && saved?.token === token) until = Math.max(until, saved.until)
     localStorage.setItem(key, JSON.stringify({ token, until }))
