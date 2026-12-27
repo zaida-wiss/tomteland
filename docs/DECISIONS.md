@@ -3,8 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
+Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
+
 ## 2026-12-27 – Auktionssalen ur designreferensen (ägaren, #598)
 Ägaren: ”hämta auktionsrummet från designreferensen”. Bakgrunden `bg-auktionssal.jpg` ur Lovable-repot visas under auktionen, enligt beslutet 2026-12-25 om att bakgrundsbilder därifrån får användas. Mobilbilden är en beskärning.
+
+## 2026-12-27 – Ingen klar-räknare i mobilen (ägaren, #1020)
+Ägaren: ”Det ska inte stå i mobilen. När du trycker klar ska det stå information om att titta i tv:n” och ”där ser du vilka som är klara och inte”. Räknaren ”X av Y klara” visas bara på TV:n. Ersätter för mobilen det som tidigare visade antalet.
 
 ## 2026-12-27 – Skridskoåkningen byggs (ägaren, #1016)
 Ägaren: ”ja, bygg detta minispel så kan jag prova”. Nissarna åker på TV:n, man styr med kroppen via mobilens kamera, och kamerabilden lämnar aldrig mobilen. Stockar, hål och något att ducka för. Spelet ligger bara i Bara minispel. Val som ägaren inte har tagit ställning till (tävlingens längd, poäng, hinder och knapparna som ersätter rörelserna) står i [specen](specs/minispel/skridskoakning.md#val-som-ägaren-inte-har-tagit-ställning-till). Ersätter att skridskoracet inte ingår i MVP (2026-12-23).
