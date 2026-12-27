@@ -43,6 +43,7 @@
 - Bilder att skapa, med färdiga prompter: bastun [#593](https://github.com/zaida-wiss/tomteland/issues/593), pepparkaksbageriet [#594](https://github.com/zaida-wiss/tomteland/issues/594), renstallet [#595](https://github.com/zaida-wiss/tomteland/issues/595), julpostkontoret [#596](https://github.com/zaida-wiss/tomteland/issues/596), torget [#597](https://github.com/zaida-wiss/tomteland/issues/597), auktionssalen [#598](https://github.com/zaida-wiss/tomteland/issues/598), lobbyn [#599](https://github.com/zaida-wiss/tomteland/issues/599), motiven [#600](https://github.com/zaida-wiss/tomteland/issues/600), föremålen [#601](https://github.com/zaida-wiss/tomteland/issues/601), svarsbilderna [#602](https://github.com/zaida-wiss/tomteland/issues/602)
 - Would you rather: svarsbilderna till frågorna 1A–1E – [#927](https://github.com/zaida-wiss/tomteland/issues/927)
 - Would you rather: svarsbilderna till frågorna 2A, 2B, 2D och 2E – [#933](https://github.com/zaida-wiss/tomteland/issues/933)
+- Would you rather: svarsbilderna till 3A–5E, 6A, 6B, 6D, 6E och 7A–7E – [#939](https://github.com/zaida-wiss/tomteland/issues/939)
 - Bildverktyg kopplat till AI:n – [#603](https://github.com/zaida-wiss/tomteland/issues/603)
 - All text går att få uppläst med en liten ljudknapp – [#604](https://github.com/zaida-wiss/tomteland/issues/604)
 - Julcharader: varje bildkort går att få uppläst utan att välja det – [#928](https://github.com/zaida-wiss/tomteland/issues/928)

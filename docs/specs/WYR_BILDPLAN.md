@@ -45,6 +45,10 @@ Villkoren för tredje parts rättigheter och för det som andra har skapat omfat
 
 `web/public/wyr/2A-*.webp`, `2B-*.webp`, `2D-*.webp` och `2E-*.webp` (20 filer, inlagda 2026-12-27, #933) är AI-genererade i ChatGPT (OpenAI) av ägaren med repots [prompter](WYR_PROMPTAR.md). Samma villkor och krav som för [2C](#rättigheter-för-2c) gäller: de ska vara öppet märkta som AI-genererade och aldrig beskrivas som gjorda av en människa.
 
+## Rättigheter för 3A–7E
+
+`web/public/wyr/3A-0.webp` till `7E-4.webp`, utom 6C (120 filer, inlagda 2026-12-27, #939), är AI-genererade i ChatGPT (OpenAI) av ägaren med repots [prompter](WYR_PROMPTAR.md). Samma villkor och krav som för [2C](#rättigheter-för-2c) gäller: de ska vara öppet märkta som AI-genererade och aldrig beskrivas som gjorda av en människa.
+
 ## Leverans till #169
 
 - Id är frågans id och svarets originalindex 0–4 i `server/src/wyrQuestions.ts`. Exempelvis hör `web/public/wyr/2C-0.webp` alltid till skuggdjuren, oberoende av rutans plats. Använd samma fil på TV och mobil.
