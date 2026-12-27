@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Mobilen: ingen räknare över vilka som är klara, och ”Titta på TV:n” efter Klar – [#1020](https://github.com/zaida-wiss/tomteland/issues/1020)
 - Eventuellt minispel: skridskoåkning som styrs med kroppen via kameran (ska grillas) – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Nytt minispel: paketet som sprängs (ska grillas) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader och Rita-gissa byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)

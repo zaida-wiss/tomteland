@@ -291,8 +291,13 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
-          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
+          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && tv && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
+            // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
+            me.done && (steg || !everyone) ? (
+              // Utfallet och resultatet hänvisar redan till TV:n; där räcker en bock.
+              game.result || game.summary ? <p role="status">✓ Klar</p> : <TittaPaTv />
+            ) :
             <div className="actions">
               {steg ? <ReadyButton text="Klar" disabled={me.done} onClick={() => send('done')} />
                 : <button className="nasta" disabled={me.done} onClick={() => send('done')}>Klar</button>}
