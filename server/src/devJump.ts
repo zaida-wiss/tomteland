@@ -40,6 +40,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'intro') return game
   run({ type: 'host', action: 'introdone' })
   if (place === 'wyr') return game
+  // Förbi Would you rather och skärmen med vad som har hänt.
+  skip()
   skip()
   // Fönstret före första minispelet, med pengar nog för ett samtal (#217).
   if (place === 'call') return { ...game, coins: Object.fromEntries(players.map(player => [player, 100])) }

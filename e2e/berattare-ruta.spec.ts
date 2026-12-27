@@ -20,6 +20,11 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
   const ruta = tv.locator('.narration-caption .transcript')
   for (const place of ['intro', 'charades-start', 'charades-play', 'charades-result', 'final'] as const) {
     await jump(tv, place, phones)
+    // Efter minispelet säger berättaren inget: larmet har sin egen skärm efter Would you rather (#946).
+    if (place === 'charades-result') {
+      await expect(ruta).toHaveCount(0)
+      continue
+    }
     // Sagan är slut först när gissningarna är bedömda (#718). Under diskussionen säger berättaren inget.
     if (place === 'final') {
       await expect(tv.getByText('Diskussion.')).toBeVisible()

@@ -57,6 +57,8 @@ it('bara mottagarens mobil ringer, en gång per plats, även efter återanslutni
   tv.socket.emit('host', 'introdone')
   await until(() => !!last(tv)?.wyr)
   tv.socket.emit('host', 'skip')
+  await until(() => !!last(tv)?.news)
+  tv.socket.emit('host', 'skip')
   await until(() => !!last(tv)?.wait)
   tv.socket.emit('host', 'skip')
   await until(() => phones.every(phone => !!last(phone)?.preparation))

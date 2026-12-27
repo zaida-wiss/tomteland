@@ -1,6 +1,8 @@
 import type { GameView } from '@tomteland/shared'
 import type { Game } from './engine.js'
 
+export const alarmText = (reporter: string, block: string) => `${reporter[0].toUpperCase()}${reporter.slice(1)} slår larm! ${block}`
+
 // Only these public lines cross the server boundary. Never send a story pack or a player key.
 export function presentation(game: Game, names: string[] = []): GameView['story'] {
   const { mystery, phase } = game
@@ -11,10 +13,8 @@ export function presentation(game: Game, names: string[] = []): GameView['story'
         `${names[game.players.indexOf(player)] ?? `Nisse ${game.players.indexOf(player) + 1}`} ${role} ${villager}.`)
     }
   }
-  if (phase === 'round-2' && !game.auction?.opening) {
-    const name = mystery.reporter[0].toUpperCase() + mystery.reporter.slice(1)
-    return { alarm: name + ' slår larm! ' + mystery.plan[2].block }
-  }
+  // Vad som har hänt visas bara på sin egen skärm (#946).
+  if (game.news) return { alarm: alarmText(mystery.reporter, mystery.plan[2].block) }
 }
 
 // Rollbesättningen i introt: varje nisse med sin bybo och alla byns bybor. Inget om lösningen eller vem som larmar.

@@ -13,6 +13,8 @@ function started(players: string[], traits?: Record<string, number[]>): { game: 
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Would you rather och det tre minuter långa fönstret före minispelet hoppas över.
+  // Förbi skärmen med vad som har hänt (#946).
+  game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   // Poängen från Would you rather ligger bara internt. Tester som behöver dem sätter dem här (#555, #556).

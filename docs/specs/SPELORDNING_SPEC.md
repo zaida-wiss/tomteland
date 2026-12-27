@@ -9,16 +9,23 @@ Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Mi
 1. [Anslutningen](NISSAR_SPEC.md#anslutningen-beslut-2026-12-26-892) och portalen.
 2. Introduktion.
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
-4. Ett varv för varje plats 2–10:
-   1. Auktion, även direkt efter Would you rather ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
+4. [Vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), en egen skärm efter Would you rather.
+5. Ett varv för varje plats 2–10:
+   1. Auktion, även i första varvet ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
    2. [Detektivstugan](MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892): samtal med ledtrådar. Högst 5 minuter, eller tills alla tryckt Klar.
    3. Ny plats: [rummet där 5 nissar presenterar sig](MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892).
    4. På platsen aktiverar man [fördelar och uppdrag](MOBIL_SPEC.md#på-platsen-och-efter-minispelet-beslut-2026-12-26-892).
    5. `[Minispel]`.
    6. Resultat: hur det gick, hur uppdragen gick och vilka som klarade sig.
-5. Final, efter sista platsens resultat. Alltid sist.
+6. Final, efter sista platsens resultat. Alltid sist.
 
 Gissningar öppnas efter sjätte minispelet.
+
+## Vad som har hänt (beslut 2026-12-27, #946)
+
+TV:n visar bara händelsen, till exempel ”Postbudet slår larm! …”, och berättaren läser upp samma text med ett förinspelat klipp per text. Texten står inte också i berättarens ruta. Mobilen har knappen Klar. När alla anslutna har tryckt, eller TV:n går vidare, börjar auktionen. Ingen tidsgräns. Larmet visas och sägs inte igen.
+
+Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
 ## Regler
 
