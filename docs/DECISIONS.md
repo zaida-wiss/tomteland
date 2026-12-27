@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Sex omgångar i julcharaderna och Rita-gissa (ägaren, #1011)
+Ägaren: ”charader, pictunary”, efter ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Byggt för de två. Tolkning: julcharaderna har sex charader, med upp till sex spelare i fast ordning och annars sex lottade. Rita-gissa har sex turer, lika många per lag. Se [julcharaderna](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar) och [Rita-gissa](specs/minispel/rita-gissa.md). Övriga minispel är kvar.
+
 ## 2026-12-27 – Alla minispel i 6 omgångar (ägaren, #1011)
 Ägaren: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Hur omgångarna räknas i turordningsspelen och för Would you rather är öppet.
 
