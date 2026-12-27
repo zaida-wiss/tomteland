@@ -22,7 +22,7 @@
 - Visa alltid helkroppsbild på den nisse det berör, stor bild – [#791](https://github.com/zaida-wiss/tomteland/issues/791)
 - Spelet: ta bort onödig text om vem man väntar på – [#796](https://github.com/zaida-wiss/tomteland/issues/796)
 - Rummet på platsen: 5 nissar presenterar sig i bild och röst, i stället för introts presentation – [#795](https://github.com/zaida-wiss/tomteland/issues/795), [#209](https://github.com/zaida-wiss/tomteland/issues/209)
-- Grilla: riktiga bilder i stället för symboler på knapparna, även på auktionen – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
+- Riktiga bilder för fördelar och köp i stället för symboler – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
 - Rita-gissa mobil: mer rityta, mindre knappar, grön färg och reglage för pennans storlek – [#798](https://github.com/zaida-wiss/tomteland/issues/798)
 - TV: visa vems tur det är i varje minispel och runda, med namn och stor bild – [#799](https://github.com/zaida-wiss/tomteland/issues/799)
 - Tom skärm med diskreta symboler, inget lämna av misstag – [#289](https://github.com/zaida-wiss/tomteland/issues/289)

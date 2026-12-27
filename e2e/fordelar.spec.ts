@@ -90,7 +90,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
   await swipe(few, -60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'true')
   await expect(drawer(few).getByRole('listitem')).toHaveText(names)
-  await expect(drawer(few).locator('li svg')).toHaveCount(5)
+  await expect(drawer(few).locator('li img.fordel-bild')).toHaveCount(5)
   await swipe(few, 60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'false')
   await expect(drawer(few)).toBeHidden()
