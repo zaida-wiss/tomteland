@@ -11,10 +11,10 @@ const games = MENU.map(item => ({ ...item, open: item.id !== 'rita-gissa' }))
 
 it('TV:n har en ruta med symbol och namn för varje byggt minispel', () => {
   const html = renderToStaticMarkup(<MenyTv games={games} pick={() => {}} />)
-  expect(html.match(/<button/g)).toHaveLength(9)
+  expect(html.match(/<button/g)).toHaveLength(10)
   for (const name of ['Would you rather', 'Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto',
-    'Säker på det?', 'Bokstavsgröten', 'Rita-gissa']) expect(html).toContain(name)
-  expect(html.match(/class="meny-bild" aria-hidden="true"/g)).toHaveLength(9)
+    'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Paketet som sprängs']) expect(html).toContain(name)
+  expect(html.match(/class="meny-bild" aria-hidden="true"/g)).toHaveLength(10)
 })
 
 it('ett spel för få spelare säger varför, och går inte att välja', () => {

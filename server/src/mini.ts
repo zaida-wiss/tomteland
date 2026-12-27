@@ -3,21 +3,21 @@
 import { TEAM_PLAYERS } from './drawingMatch.js'
 import type { Game, RoundContext } from './engine.js'
 import { MIN_PLAYERS } from './limits.js'
-import { startPicked, type Minigame } from './playOrder.js'
+import { startPicked, type Picked } from './playOrder.js'
 import { startWyr } from './wyr.js'
 
-export type MiniId = 'would-you-rather' | Exclude<Minigame, 'saker-pa-det-fysiskt'>
+export type MiniId = 'would-you-rather' | Picked
 
 /** En ruta per byggt minispel, med minsta antalet spelare. */
 export const MENU: { id: MiniId, players: number }[] = ([
   'would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen', 'ballongtavling', 'reaktionsfoto',
-  'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa'
+  'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'paketet'
 ] as const).map(id => ({ id, players: id === 'rita-gissa' ? TEAM_PLAYERS : MIN_PLAYERS }))
 
 /** Spelet är slut eller valet ångrat. Frasen i förra charaden ligger kvar i spelet, så att den inte upprepas. */
 export function toMenu(game: Game): Game {
   return { ...game, menu: true, pick: undefined, done: [], ready: undefined, overrides: undefined, summary: undefined, wait: undefined,
-    pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
+    pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined,
     drawing: undefined, drawingMatch: undefined, wyr: undefined, earned: undefined }
 }
 
@@ -36,6 +36,6 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
 
 /** När alla är redo. Går spelet inte att starta kommer menyn tillbaka. */
 export function startMini(game: Game, context: RoundContext): Game {
-  const started = startPicked(game, game.pick as Minigame, context)
+  const started = startPicked(game, game.pick as Picked, context)
   return started ?? toMenu(game)
 }

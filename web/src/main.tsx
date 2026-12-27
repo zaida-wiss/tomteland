@@ -12,6 +12,7 @@ import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
+import { ParcelMobile, ParcelTv } from './Parcel'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { BoughtCall, CallShop } from './BoughtCall'
@@ -181,9 +182,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
   const letters = !!game.letters && !game.letters.finished
+  const parcel = !!game.parcel && game.parcel.stage !== 'done'
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
   const drawing = !!game.drawing && !game.drawing.match?.result
-  const playing = timing || reaction || betting || letters || (game.minigame && !game.minigame.finished) || drawing
+  const playing = timing || reaction || betting || letters || parcel || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
@@ -198,7 +200,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
     <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && !letters && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -283,6 +285,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }}
                 protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
                 vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />)}
+          {game.parcel && (tv
+            ? <ParcelTv parcel={game.parcel} names={game.names} profiles={profiles} paused={game.paused} />
+            : !game.paused && <ParcelMobile parcel={game.parcel} pass={() => { if (socket.connected) socket.emit('parcelPass') }} />)}
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
             : <BokstavsgrotenMobil letters={game.letters}
@@ -348,7 +353,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && iMarginalen(
         <div className="game-tools">
-          {!game.paused && !game.wyr && !timing && !reaction && !letters && (
+          {!game.paused && !game.wyr && !timing && !reaction && !letters && !parcel && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {

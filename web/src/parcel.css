@@ -1,0 +1,28 @@
+/* Paketet som sprängs (#1014). Figurerna tar den höjd som blir över, så att 30 tomtar ryms i två rader utan skroll. */
+#root:has(> main.tv .parcel-tv):not(:has(.tv > .invite)) { padding-right: 1rem }
+main.tv:has(.parcel-tv) { width: 100%; max-width: none }
+.tv section:has(.parcel-tv) { padding: .5rem 1rem }
+.minispel-ram:has(.parcel-tv) { display: flex; flex-direction: column }
+.parcel-tv { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; text-align: center }
+.parcel-rubrik { margin: 0 0 1vh; font-size: 4vh; font-weight: 700 }
+.parcel-tv ol { --paket: 9vh; flex: 1 1 0; min-height: 0; position: relative; display: grid; grid-template-columns: repeat(var(--kolumner), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1vh .3vw; margin: 0; padding: 0; list-style: none }
+.parcel-tv[data-rows="2"] ol { --paket: 6vh }
+.parcel-tv li { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0 }
+.parcel-poang { font-size: 3vh; line-height: 1.2; white-space: nowrap }
+.parcel-figur { position: relative; display: block; flex: 1 1 0; width: 100%; min-height: 0 }
+.parcel-figur > svg:not(.parcel-sot) { position: absolute; inset: 0; width: 100%; height: 100% }
+.parcel-tv li[data-soot] .parcel-figur > svg:not(.parcel-sot) { filter: brightness(.3) grayscale(.7) }
+.parcel-sot { position: absolute; inset: 0; width: 100%; height: 100% }
+.parcel-namn, .parcel-totalt { font-size: max(.75rem, 2.2vh); line-height: 1.2; max-width: 100% }
+.parcel-tv[data-crowded] :is(.parcel-namn, .parcel-totalt) { font-size: max(.65rem, 1.6vh) }
+/* Den som håller markeras med ram, inte bara med färg: paketet och poängen står där. */
+.parcel-tv li[data-holds] { outline: .4vh solid; outline-offset: -.2vh; border-radius: 1vh }
+.parcel-tv li.parcel-paket { position: absolute; inset: 0; pointer-events: none }
+.parcel-paket span { position: absolute; font-size: var(--paket); line-height: 1.2; transform: translate(-50%, -50%); transition: left .4s, top .4s; animation: parcel-blink 1s steps(1) infinite }
+/* En blinkning i sekunden, långt under gränsen på tre. */
+@keyframes parcel-blink { 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .parcel-paket span { animation: none; transition: none } }
+
+.parcel-mobil { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 40dvh }
+.parcel-skicka { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; width: min(16rem, 80vw); aspect-ratio: 1; border-radius: 2rem; font-size: 1.6rem; font-weight: 700; touch-action: manipulation }
+.parcel-skicka span { font-size: 4rem; line-height: 1.4 }

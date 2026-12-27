@@ -14,6 +14,7 @@ import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
+import { parcelActive, parcelCloses } from './parcel.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
@@ -214,7 +215,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : game && parcelActive(game) ? parcelCloses(game.parcel!) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()
@@ -527,6 +528,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
       && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    socket.on('parcelPass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'parcelpass', player: memberKey } : undefined))
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
     // Köpt fördel (#632). Mobilen anger fördel och vald plats; servern kontrollerar båda.
@@ -654,6 +656,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
           if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
+        } else if (game && parcelActive(game)) {
+          // TV:ns avbrott stannar klockan. Den som håller och kopplar från lämnar paketet till nästa (#1014).
+          if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (!tvLeft && (game?.summary || game?.news)) {
           // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
