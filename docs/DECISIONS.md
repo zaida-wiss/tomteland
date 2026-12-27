@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – De sista 30 svarsbilderna, 6C och 8A–8E (ägaren, ärende #939)
+Ägaren skickade de sista 30 AI-bilderna till Would you rather, gjorda i ChatGPT med [prompten](specs/WYR_PROMPTAR.md), för att få dem in tillsammans med de övriga. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-6c-och-8a8e). Alla 200 av 200 svar har nu bild.
+
+## 2026-12-27 – Svarsbilderna till 3A–5E, 6A, 6B, 6D, 6E och 7A–7E (ägaren: ”nu är alla inne, pusha dom till dev”, ärende #939)
+Ägaren gjorde 120 AI-bilder till Would you rather, frågorna 3A–5E, 6A, 6B, 6D, 6E och 7A–7E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem in i dev. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-3a7e). Nu har 170 av 200 svar bild. Kvar är 6C och 8A–8E (#169).
+
 ## 2026-12-27 – Olika nissekompis vid varje fråga i Would you rather (ägaren, #934)
 Ägaren: ”I Would you rather ska det vara olika nissar som ska placeras varje gång, undvik att man alltid får placera ut samma spelkompis efter sin egen.” Tolkning: ny kompis varje fråga, alla andra en gång innan någon kommer igen och aldrig samma två frågor i rad vid tre eller fler spelare. Vid två finns bara den andra. Står i [specen](specs/minispel/would-you-rather.md#från-svar-till-lag-och-roller).
 

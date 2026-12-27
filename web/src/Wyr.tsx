@@ -18,8 +18,8 @@ function Portrait({ seat, profiles, view = 'face' }: { seat: number, profiles: P
   return profile ? <span className="wyr-portrait" data-view={view}><ElfPortrait id={profile.id} face={profile.face} photo={profile.photo} view={view} /></span> : null
 }
 
-// Frågor med färdiga svarsbilder, `web/public/wyr/<frågans id>-<svarets nummer>.webp`. Övriga får bilder i #169.
-const MED_BILD = new Set(['1A', '1B', '1C', '1D', '1E', '2A', '2B', '2C', '2D', '2E'])
+// Frågor med färdiga svarsbilder, `web/public/wyr/<frågans id>-<svarets nummer>.webp`. Alla 40 frågor har bilder (#939).
+const MED_BILD = new Set(['1A', '1B', '1C', '1D', '1E', '2A', '2B', '2C', '2D', '2E', '3A', '3B', '3C', '3D', '3E', '4A', '4B', '4C', '4D', '4E', '5A', '5B', '5C', '5D', '5E', '6A', '6B', '6C', '6D', '6E', '7A', '7B', '7C', '7D', '7E', '8A', '8B', '8C', '8D', '8E'])
 
 // Bilden är dekoration bredvid svarstexten. Går den inte att hämta tas den bort och rutan ser ut som utan bild.
 function WyrBild({ question, option }: { question?: string, option: number }) {
