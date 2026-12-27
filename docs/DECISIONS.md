@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Julcharadernas utfall: nissarna står under det de valde (ägaren, #1047)
+Ägaren: ”nissarna ska presenteras under bild och text vart dom blev placerade. Är det fler än 3 nissar på samma val så skall det vara en ansiktbild istället så alla får plats” och poängtexten ”ska vara lätt och sammanhängande och följa sina linjer”. TV:n visar efter charaden ett kort per val (rätt svar först) med bild, text och de nissar som hade det som senaste val. Upp till tre visas som hela nissar med namn (de rätta med poängen), fler än tre bara som ansikten. Den som inte valde något kort visas inte. Poängförklaringen är ett centrerat stycke, och mobilens egna rader har samma mittlinje.
+
+## 2026-12-27 – Det som rullar får minst två tredjedelar av skärmen (ägaren, #1039)
+Ägaren: ”när det är skroll så skall mina 2/3 av skärmen gå till innehållet på skrollen” (tolkat som minst två tredjedelar). Gäller alla vyer som rullar. I julcharaderna fyller bildkorten mobilen under gissningen: rubrik och spelarrad göms, och bara klockan, frågan, korten och marginalsymbolerna syns. Vallistan (#1040) och berättarens logg (#1041) uppfyller inte regeln än.
+
 ## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
 Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
 

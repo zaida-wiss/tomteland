@@ -34,6 +34,8 @@ export type Charade = {
   cards: Record<string, string[]>
   // Fel tryck (#906): klockans återstående tid när spelarens lås släpper. Står stilla under paus, som klockan.
   locks?: Record<string, number>
+  // Varje gissares senaste valda kort, för utfallet på TV:n. Saknas i spel som sparades före dess.
+  picks?: Record<string, string>
 }
 
 // Julcharader utan lag (#974): alla gissar själva, poängen summeras över charaderna och delas ut efteråt.
@@ -296,11 +298,25 @@ export function guessCard(game: Game, player: string, id: string, context: Round
   const left = timeLeft(round, context.now)
   const lock = round.locks?.[player]
   if (left <= 0 || left > playTime || lock !== undefined && left > lock) return
-  if (card(id).text !== round.prompt) return { ...game, minigame: { ...round, locks: { ...round.locks, [player]: left - lockTime } } }
+  const picks = { ...round.picks, [player]: id }
+  if (card(id).text !== round.prompt) return { ...game, minigame: { ...round, picks, locks: { ...round.locks, [player]: left - lockTime } } }
   const points = [...game.series?.points ?? game.players.map(() => 0)]
   points[game.players.indexOf(player)]! += guessPoints
   // Att alla nu har rätt avgörs av syncCharade, som körs efter varje kommando.
-  return { ...game, minigame: { ...round, correct: [...round.correct ?? [], player] }, ...game.series && { series: { ...game.series, points } } }
+  return { ...game, minigame: { ...round, picks, correct: [...round.correct ?? [], player] }, ...game.series && { series: { ...game.series, points } } }
+}
+
+// Felen i utfallet: varje kort med platserna som har det som senaste val, flest först.
+function wrongPicks(game: Game, round: Charade) {
+  const byCard = new Map<string, number[]>()
+  for (const [player, id] of Object.entries(round.picks ?? {})) {
+    if (game.left.includes(player) || round.correct?.includes(player)) continue
+    byCard.set(id, [...byCard.get(id) ?? [], game.players.indexOf(player) + 1])
+  }
+  return [...byCard].map(([id, seats]) => {
+    const { text, symbol } = card(id)
+    return { id, text, symbol, seats: seats.sort((a, b) => a - b) }
+  }).sort((a, b) => b.seats.length - a.seats.length)
 }
 
 export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
@@ -323,7 +339,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
     finished: round.finished,
     ...hand && { cards: hand.map(card) },
     ...lock !== undefined && left > lock && { lock: { id: lock, ms: left - lock } },
-    ...round.finished && { answer: round.prompt, answerCard: answerCard(round) },
+    ...round.finished && { answer: round.prompt, answerCard: answerCard(round), wrong: wrongPicks(game, round) },
     correct: (round.correct ?? []).map(seat),
     ...solved && { solved },
     ...series && {

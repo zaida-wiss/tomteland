@@ -302,3 +302,34 @@ describe('nästa julcharad', () => {
     expect(new Set(game.minigame!.played).size).toBe(7)
   })
 })
+
+// Ägaren 2026-12-27: efter charaden visas vem som valde vad.
+describe('vem som valde vad', () => {
+  const wrongCard = (s: State, guesser: string, now: number) => {
+    const answer = view(s.game, actorOf(s), now).minigame!.prompt
+    return view(s.game, guesser, now).minigame!.cards!.find(c => c.text !== answer)!
+  }
+
+  it('visar varje fel kort med platserna som har det som senaste val, först när charaden är slut', () => {
+    let s = started(3)
+    const [first, second] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    const card = wrongCard(s, first!, now)
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: card.id }, ctx(now, s.players))! }
+    expect(seen(s).wrong).toBeUndefined()
+    s = tap(s, second!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([{ id: card.id, text: card.text, symbol: card.symbol, seats: seats(s, [first!]) }])
+  })
+
+  it('den som sedan väljer rätt står inte kvar på det felaktiga kortet', () => {
+    let s = started(3)
+    const [first] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: wrongCard(s, first!, now).id }, ctx(now, s.players))! }
+    s = { ...s, now: now + 10000 }
+    s = tap(s, first!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([])
+  })
+})
