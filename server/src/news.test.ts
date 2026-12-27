@@ -50,11 +50,12 @@ it('en frånkopplad nisse stoppar inte skärmen', () => {
   expect(game.auction).toBeDefined()
 })
 
-it('TV:ns hoppa över går till auktionen, och utan auktion till väntan', () => {
+it('TV:ns hoppa över går till auktionen, och utan auktion till redo-steget', () => {
   expect(run(news(), { type: 'host', action: 'skip' }).auction).toBeDefined()
   const without = play(news(), { type: 'host', action: 'skip' }, { now: 1000, online: players })!
   expect(without.auction).toBeUndefined()
-  expect(without.wait).toMatchObject({ after: false })
+  expect(without.wait).toBeUndefined()
+  expect(view(without).preparation).toBeDefined()
 })
 
 it('står kvar under paus', () => {
@@ -88,7 +89,7 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
 it('larmet visas inte igen senare på platsen', () => {
   let game = opening()
   game = run(game, { type: 'host', action: 'skip' })
-  expect(game.wait).toBeDefined()
+  expect(view(game).preparation).toBeDefined()
   expect(view(game).story).toBeUndefined()
 })
 
