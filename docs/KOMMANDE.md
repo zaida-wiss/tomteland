@@ -43,6 +43,8 @@
 - Would you rather: svarsbilderna till frågorna 1A–1E – [#927](https://github.com/zaida-wiss/tomteland/issues/927)
 - Bildverktyg kopplat till AI:n – [#603](https://github.com/zaida-wiss/tomteland/issues/603)
 - All text går att få uppläst med en liten ljudknapp – [#604](https://github.com/zaida-wiss/tomteland/issues/604)
+- Julcharader: varje bildkort går att få uppläst utan att välja det – [#928](https://github.com/zaida-wiss/tomteland/issues/928)
+- Utmaningar och fraser i minispelen får ljudknapp – [#929](https://github.com/zaida-wiss/tomteland/issues/929)
 - Mobilen: valen i blandad ordning i alla minispel – [#592](https://github.com/zaida-wiss/tomteland/issues/592)
 - TV: spelarpanelen och lobbyn rymmer 30 nissar – [#591](https://github.com/zaida-wiss/tomteland/issues/591)
 - Barnens nissar är mindre än de vuxnas – [#590](https://github.com/zaida-wiss/tomteland/issues/590)

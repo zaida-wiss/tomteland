@@ -89,7 +89,7 @@ export function charadeManuscript(): Record<string, string> {
 function speech(round: Charade, player: string | undefined): string[] | undefined {
   if (!player || !round.participants.includes(player)) return
   if (player !== round.actor) return ['charad-gissa']
-  return ['charad-visa', `charad-uppdrag-${allPrompts.indexOf(round.prompt) + 1}`]
+  return ['charad-visa', promptClip(round.prompt)]
 }
 
 // Nedräkning 3-2-1, sedan 10 sekunders läsning och en timer på 2 minuter.
@@ -103,12 +103,16 @@ const lockTime = 10000
 const adultCards = 20
 const childCards = 10
 
+// Klippet heter efter frasens plats bland alla fraser, samma nummer som i charadeManuscript().
+const promptClip = (prompt: string) => `charad-uppdrag-${allPrompts.indexOf(prompt) + 1}`
+
 const listOf = (list: CardList) => list === 'child' ? childPrompts : charadePrompts[list]
 const cardId = (list: CardList, index: number) => `${list}-${String(index + 1).padStart(2, '0')}`
 function card(id: string) {
   const [list, number] = id.split('-') as [CardList, string]
   const index = Number(number) - 1
-  return { id, text: listOf(list)[index], symbol: cardSymbols[list][index] }
+  const text = listOf(list)[index]
+  return { id, text, symbol: cardSymbols[list][index], clip: promptClip(text) }
 }
 
 // Varje gissare får det rätta kortet och slumpade andra ur samma lista, utan dubbletter och i slumpad ordning.

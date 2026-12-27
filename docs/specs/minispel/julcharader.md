@@ -11,6 +11,7 @@ Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om
 Ersätter att man gissar högt och att den som visar markerar vem som var först. Därmed finns inte heller något val att överklaga eller rösta om (bekräftat av ägaren 2026-12-27). Byggt i [#906](https://github.com/zaida-wiss/tomteland/issues/906).
 
 - De som gissar väljer i sin mobil: 20 kort, barn får 10. Ett kort är den visade frasen, de andra lottas ur samma fraslista.
+- Under varje kort finns en liten högtalarsymbol som läser upp frasen med nissrösten (ägaren 2026-12-27, [#928](https://github.com/zaida-wiss/tomteland/issues/928)). Den är en egen knapp: att lyssna gissar aldrig och ger aldrig lås. Ljudet stoppas när korten försvinner.
 - Fel tryck låser den spelaren i 10 sekunder. Under låset syns inga alternativ, bara att svaret var fel och hur länge det är kvar (ägaren 2026-12-27).
 - Varje kort visar en bild och frasen (ägaren 2026-12-27). Tills bilden finns visas en enkel symbol. Bilden läggs in som `web/public/charader/<lista>-<nr>.webp` (512 × 512), utan kodändring. `<lista>` är `family`, `traditional`, `playful` eller `child`, och `<nr>` är frasens nummer i [fraslistan](JULCHARADER_FRASER.md) med två siffror, till exempel `child-05.webp` för ”En katt”. Prompter finns i [bildprompterna](JULCHARADER_BILDPROMPTAR.md).
 - Första rätta trycket vinner och avslutar omgången direkt. Går tiden ut vinner ingen.

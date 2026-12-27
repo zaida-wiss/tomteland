@@ -13,7 +13,7 @@ export interface MinigameView {
   remaining: number
   finished: boolean
   /** Gissarens bildkort (#906). Bilden ligger i /charader/<id>.webp när den finns. */
-  cards?: { id: string, text: string, symbol: string }[]
+  cards?: { id: string, text: string, symbol: string, clip: string }[]
   /** Fel tryck: så länge är den egna mobilen låst. `id` är nytt för varje fel. */
   lock?: { id: number, ms: number }
   /** Rätt fras, när omgången är slut. */
