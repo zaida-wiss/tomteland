@@ -27,6 +27,8 @@ test('provläget visar kameran och räknar rörelserna, utan spel och utan TV', 
   await page.goto('/?prova=skridskor')
   await expect(page.getByRole('status')).toContainText('gå ur bild')
   await expect.poll(() => page.locator('video:not(.awake)').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0)
+  // Förhandsvisningen och siluetten är en spegel: spelarens höger är till höger på skärmen.
+  for (const layer of ['video:not(.awake)', '.skridsko-kamera canvas']) await expect(page.locator(layer)).toHaveCSS('transform', /^matrix\(-1,/)
   await page.getByRole('button', { name: 'Hoppa', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Hoppa', exact: true })).toContainText(/Hoppa \d/)
   await expect(page.getByRole('status')).toContainText('stå still', { timeout: 10000 })
