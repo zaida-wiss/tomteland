@@ -1,5 +1,5 @@
 # Bokstavsgröten
-Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#543](https://github.com/zaida-wiss/tomteland/issues/543), grundspelet för vuxna byggt (#547), inte med i spelordningen än. Bygget: [#546](https://github.com/zaida-wiss/tomteland/issues/546).
+Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#543](https://github.com/zaida-wiss/tomteland/issues/543), byggt för vuxna och barn (#547, #548, #549), med hjälpen (#550). Bygget: [#546](https://github.com/zaida-wiss/tomteland/issues/546).
 Gemensamma regler: [minispelsreglerna](README.md).
 
 ## Idé
@@ -12,6 +12,7 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 - Orden kommer stegvis och blir svårare, kortast först (2026-12-24).
 - Tolkning: den som inte har löst något ord får inga tomtepengar, och potten delas mellan dem som har löst minst ett.
 - Bara barn får hjälp när de fastnar: efter 20 sekunder på samma ord hoppar en bokstav själv till rätt plats, och sedan en till var tionde sekund (2026-12-23). Tolkning: alla, även vuxna, får hoppa över ett ord och ta det sist.
+- Inga omgångar: man spelar en enda gång (ägaren 2026-12-28, ersätter ”6 omgångar” i #1011 för det här spelet).
 - Alla spelar själva, även när man är många (2026-12-23).
 - Tolkning: tomtepengarna delas ut efter placering enligt de vanliga reglerna för vinstsumman, eftersom ägaren inte har sagt något annat.
 - Vuxenversionen har korta meningar på ungefär tre ord (2026-12-24, ersätter tolkningen om fyra långa ord och sedan en mening). Inte byggt, se #548. Var i följden meningarna kommer står under [Barnord, mening och noll ord](#barnord-mening-och-noll-ord).
@@ -19,6 +20,12 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 
 - Mobilen visar ingen instruktion, man bara drar bokstäverna. TV:n säger vad man ska göra (2026-12-23).
 - Mobilen har en ljudknapp. Trycker man på den säger rösten: ”Flytta på bokstäverna. Vilket ord ska det bli?” (2026-12-23). Tolkning: alla får knappen, den säger aldrig svaret, och rösten är inspelad i förväg.
+
+## Barnläget och hjälpen (#549, #550)
+- Barnorden får den som valde **Barn** när hen gick med (steget med namnet). Valet går att ändra i lobbyn. Med Vuxen kommer vuxenorden.
+- Hjälpen låser en bokstav i den första rutan från vänster som inte redan är rätt. Låsta bokstäver går inte att flytta, och rutan har bred heldragen ram och ett lås.
+- Ett ord som hjälpen gör färdigt räknas som löst (beslut enligt rekommendation, delegerat av ägaren 2026-12-24).
+- Ett överhoppat ord behåller sina låsta bokstäver, och tiden räknas om när det kommer tillbaka.
 
 ## Layout
 - Bokstäverna ligger bara i en rad överst, där varje bokstav har ett understreck. De krymper så att alla ryms och dras därifrån till sin ruta (ägaren 2026-12-25, ärende #792). Inga lösa bokstäver nere. Tolkning: ingen extra yta ska finnas.

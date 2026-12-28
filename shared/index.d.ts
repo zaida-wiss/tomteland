@@ -236,6 +236,8 @@ export interface GameView {
      * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
     me?: {
       tiles: string[], groups: number[], placed: (number | null)[], solved: string[]
+      /** Rutorna som hjälpen har fyllt åt ett barn (#550). De bokstäverna sitter fast. */
+      locked?: number[]
       /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
       hint?: number
     }
@@ -246,10 +248,12 @@ export interface GameView {
     round: number
     rounds: number
     length: number
+    /** Spelarens nästa omgång (#1052), bara på mobilen. Saknas när man har åkt klart. */
+    turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
     /** Banan och alla åkare, bara på TV:n. */
-    track: { at: number, kind: 'log' | 'hole' | 'branch' }[]
+    track: { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }[]
     racers: SkateRacer[]
     /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
     results?: { seat: number, place: number, ms: number, amount: number }[]

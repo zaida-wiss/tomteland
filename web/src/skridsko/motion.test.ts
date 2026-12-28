@@ -102,27 +102,30 @@ function camera(w: number, h: number) {
   let time = 0
   const send = (boxes: Boxes | ((step: number) => Boxes), ms: number, right: (part: number) => number = () => 0) => {
     const moves: Move[] = [], phases: string[] = []
-    let hint: string | undefined
+    let hint: string | undefined, mode: string | undefined
     for (let step = 0, start = time; time < start + ms; step++, time += 66) {
       const found = detector.update(picture(w, h, typeof boxes === 'function' ? boxes(step) : boxes, right((time - start) / ms)), time)
       moves.push(...found.moves)
       phases.push(found.phase)
       hint = found.hint
+      mode = found.mode
     }
-    return { moves, phases, phase: phases.at(-1), hint }
+    return { moves, phases, phase: phases.at(-1), hint, mode }
   }
   const empty = () => send([], EMPTY_WAIT + 2000)
   return { send, empty }
 }
 
 describe('bara hela kroppen godtas', () => {
-  it.each([['liggande', 48, 36], ['stående', 48, 64]])('huvud och axlar nära en %s kamera blir aldrig redo och ger inga rörelser', (_, w, h) => {
+  // Ersatt 2026-12-28: huvud och axlar ger överkroppsläget. Ett ansikte som fyller bilden godtas fortfarande inte.
+  it.each([['liggande', 48, 36], ['stående', 48, 64]])('ett ansikte nära en %s kamera blir aldrig redo och ger inga rörelser', (_, w, h) => {
     const { send, empty } = camera(w, h)
     empty()
-    const still = send(bust(24, h), 3000)
+    const face = (x: number, top = h - 20): Boxes => [[x - 16, x + 16, top, h - 6], [x - 21, x + 21, h - 6, h]]
+    const still = send(face(24), 4000)
     expect(still.phases).not.toContain('ready')
     expect(still.hint).toBe('back')
-    expect([36, 24, 36, 12, 24].flatMap(x => send(bust(x, h), 700).moves)).toEqual([])
+    expect([h - 16, h - 20, h - 16, h - 20].flatMap(top => send(face(24, top), 700).moves)).toEqual([])
   })
 
   it('säger åt den som står vid kanten att gå till mitten', () => {
@@ -280,5 +283,60 @@ describe('vänster och höger är lika', () => {
     expect(send(person({ x: x + 11 }), 500).moves).toEqual(['left'])
     send(person({ x }), 500)
     expect(send(person({ x: x - 11 }), 500).moves).toEqual(['right'])
+  })
+})
+
+// Litet utrymme (#1057): bara överkroppen syns, även sittande. Liggande bild 64 × 48 nära en datorkamera.
+function torso({ x = 32, up = 0, head = {} as { x?: number, down?: number, narrow?: number }, arms = false } = {}): Boxes {
+  const { x: turn = 0, down = 0, narrow = 0 } = head
+  return [
+    [x - 6 + turn + narrow, x + 6 + turn - narrow, 12 - up + down, 27 - up],
+    [x - 15, x + 15, 27 - up, 48],
+    ...(arms ? [[x - 28, x - 15, 29 - up, 34 - up], [x + 15, x + 28, 29 - up, 34 - up]] as Boxes : [])
+  ]
+}
+
+describe('överkroppsläget', () => {
+  const ready = () => {
+    const eye = camera(64, 48)
+    eye.empty()
+    const found = eye.send(torso(), 3500)
+    expect(found).toMatchObject({ phase: 'ready', mode: 'upper' })
+    return eye
+  }
+
+  it.each<[string, Parameters<typeof torso>[0], Move]>([
+    // Bilden är inte spegelvänd: spelarens vänster är bildens höger.
+    ['en lutning åt vänster', { x: 40 }, 'left'],
+    ['en lutning åt höger', { x: 24 }, 'right'],
+    ['att man sträcker upp sig', { up: 5 }, 'jump'],
+    ['att man hukar', { up: -6 }, 'duck'],
+    ['armarna ut åt sidorna', { arms: true }, 'push']
+  ])('känner igen %s', (_, pose, move) => {
+    const { send } = ready()
+    expect(send(torso(pose), 600).moves).toEqual([move])
+  })
+
+  it.each<[string, Parameters<typeof torso>[0]]>([
+    ['en nickning', { head: { down: 6 } }],
+    ['en huvudvridning', { head: { x: 4, narrow: 2 } }],
+    ['ett huvud på sned', { head: { x: -7 } }],
+    ['ett lyft huvud', { head: { down: -5 } }]
+  ])('räknar inte %s', (_, pose) => {
+    const { send } = ready()
+    expect([pose, {}, pose, {}].flatMap(p => send(torso(p), 500).moves)).toEqual([])
+  })
+
+  it('helkroppsläget går före så fort hela kroppen ryms', () => {
+    const { send } = ready()
+    expect(send(person(), 3500)).toMatchObject({ phase: 'ready', mode: 'full', moves: [] })
+  })
+
+  it('byter till överkroppen först när bara den har synts en stund', () => {
+    const { send, empty } = camera(64, 48)
+    empty()
+    expect(send(person(), 2500)).toMatchObject({ phase: 'ready', mode: 'full' })
+    expect(send(torso(), 1000)).toMatchObject({ phase: 'stand', moves: [] })
+    expect(send(torso(), 3000)).toMatchObject({ phase: 'ready', mode: 'upper', moves: [] })
   })
 })
