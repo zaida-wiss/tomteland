@@ -258,7 +258,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }}
                 raise={amount => { if (socket.connected) socket.emit('raise', amount) }} />)}
-          {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
+          {!drawing && game.call && <CallShop call={game.call} profiles={profiles} auktion={bidding}
             buy={villager => { if (socket.connected) socket.emit('call', villager) }}
             buyMission={() => { if (socket.connected) socket.emit('buyMission') }} />}
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
