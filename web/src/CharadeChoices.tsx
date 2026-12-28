@@ -3,7 +3,7 @@ import { CardPicture } from './CharadeCards'
 import { ElfPortrait } from './ElfPortrait'
 
 type Who = { nisse: (seat: number) => string, profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }
-type Outcome = Pick<MinigameView, 'answer' | 'answerCard' | 'correct' | 'wrong' | 'points'>
+type Outcome = Pick<MinigameView, 'answer' | 'answerCard' | 'correct' | 'wrong'>
 
 /** Varje val med bild och text, och nissarna som valde det under (ägaren 2026-12-27). Rätt svar först. */
 export function CharadeChoices({ round, nisse, profiles, tight }: Who & { round: Outcome, tight?: boolean }) {
@@ -18,7 +18,7 @@ export function CharadeChoices({ round, nisse, profiles, tight }: Who & { round:
           {choice.id && <CardPicture id={choice.id} symbol={choice.symbol!} />}
           {choice.right ? <p role="status">Det var: <strong>{choice.text}</strong></p> : <p>{choice.text}</p>}
           <Choosers seats={choice.seats} label={choice.right ? 'Rätt gissat' : 'Valde ' + choice.text} nisse={nisse} profiles={profiles} faces={tight}
-            detail={choice.right ? seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}` : undefined} />
+            detail={choice.right ? () => '+50 poäng' : undefined} />
         </li>
       ))}
     </ul>

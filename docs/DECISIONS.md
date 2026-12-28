@@ -8,6 +8,18 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
 
+## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
+Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
+
+- ”det är flex på cardesen i resultatlistan, så alla syns, oavsett om det är 2 eller 30 spelare”
+- ”gör tavlan lite större, och ta bort modalen bakom, det räcker med resultattavlan ensam mot bakgrunden. Vi vill gärna se vilken plats eller bana vi är på”
+- ”i resultatlistan ska det inte vara någon krans runt ansiktet. Fyll upp med själva ansiktet på tomten istället. Alla tomtar ska ha lika stort ansikte i resultatlistan”
+- ”ansiktena ska inte vara runda, även luvan ska synas” och ”gör dem avlånga”
+
+Beslut: mörkblå tavla i en ram med ljusslinga och snö, rosett överst, rubriken Resultat och ett kort per spelare med placering, porträtt, spelarens eget namn störst, nissenamnet litet, det som hör till minispelet och poängen. Ägarens egna bilder för ram, rosett, lagerkvist, avdelare och medaljer ligger i `web/public/resultat/`. Ingen panel bakom tavlan. Porträttet är nissens huvud med hela luvan, fritt utskuret i stående 3:4, utan cirkel och ram, med ansiktet lika stort för alla. Ersätter ”olika färger” (#1101, samma dag), ett mellanliggande förslag om frostat glas och förebildens runda porträtt med ring. Ordet ”totalt” försvinner i julcharaderna och paketet; ersätter ”summan hittills” på julcharadernas kort (#1047).
+
+Tolkningar, ej bekräftade: medalj bara för plats 1–3, därefter bara siffran; korten är guld, silver, brons och isblå för övriga. Många spelare får tätare kort i upp till fyra spalter. Mycket höga luvor trycks ihop på höjden ovanför ansiktet. ”Vilken plats eller bana” löses med att platsens bakgrund syns runt tavlan och att platsens namn står på tavlan, i Bara minispel minispelets rubrik ovanför. Julcharadernas kort och paketets smäll är kvar som avslöjanden mellan omgångarna, utan summan. Saknas en spelares profil visas ett ritat ansikte.
+
 ## 2026-12-28 – Vad som har hänt ligger överst i spelboken (ägaren, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126))
 Ägaren: ”Vad som har hänt skall man även kunna se uppe i spelboken”. Larmet ligger överst i spelboken på mobilen, med samma text som på TV:n och en ljudknapp för det befintliga klippet, från att det visats och spelet ut. Bara minispel har inget mysterium och inget larm. En bild ovanför texten kommer med ägarens bilder ([#1122](https://github.com/zaida-wiss/tomteland/issues/1122)).
 

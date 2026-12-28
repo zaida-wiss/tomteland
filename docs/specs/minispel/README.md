@@ -117,9 +117,13 @@ Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:
 
 - En rad per spelare. Kolumnerna är Plats, Spelare (ansikte och namn) och Poäng. Det som hör till minispelet (tid, röster, lösta ord, satsning) står under namnet.
 - Poängen är bara det spelaren kammade hem i minispelet. Ingen totalsumma i spelet visas.
-- Raderna har olika ljusa färger. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Utseendet (#1103): mörkblå tavla i ägarens ram med rosett, rubriken Resultat och ett kort per spelare. Plats 1–3 har guld-, silver- och bronsmedalj och kort i samma ton, övriga siffran och ett isblått kort. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Spelarens eget namn står störst, nissenamnet litet inom citattecken.
+- Porträttet är nissens huvud med hela luvan, stående 3:4, utan cirkel eller ram. Ansiktet är lika stort för alla.
+- Tavlan står direkt mot platsens bakgrund, utan panel bakom, och fyller nästan hela bredden. Platsens namn står på tavlan; i Bara minispel står minispelets rubrik ovanför.
+- Varje minispel avslutas med tabellen. Kort och scener mellan omgångarna visar ingen totalsumma.
 - Bara på TV:n. Mobilen visar det egna och ”Titta på TV:n” (#981).
-- Alla 30 ryms på TV:n utan skroll: högst åtta rader per spalt i högst fyra spalter.
+- Alla 2–30 spelare syns utan skroll i 1280 × 720 och 960 × 540. Korten läggs i en spalt upp till 3 spelare, två upp till 12, tre upp till 24 och fyra därefter, och blir tätare från 9.
 - Använda fördelar står under tabellen. Har ingen använt någon står ingenting.
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)

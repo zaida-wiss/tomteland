@@ -2,7 +2,7 @@
 // Hålets form och läge är data per nisse, så fler bilder kan läggas till utan kodändring.
 // Alla mått är pixlar i helkroppsbilden (600 px bred) i web/public/nissar/<id>.webp.
 export type Hole = { shape: 'ellipse', cx: number, cy: number, rx: number, ry: number }
-export type View = 'full' | 'face' | 'head' | 'stand'
+export type View = 'full' | 'face' | 'head' | 'stand' | 'portratt'
 
 export const imageWidth = 600
 
@@ -72,12 +72,36 @@ export function viewBoxFor(id: string, view: View) {
     return { x: 0, y: top, width: imageWidth, height: feet - top }
   }
   const hole = holeFor(id)
+  // Resultattabellens stående porträtt: ansiktet lika stort och på samma plats för alla, luvan ovanför.
+  if (view === 'portratt') {
+    const r = Math.min(hole.rx, hole.ry)
+    const height = r * (portraitUp + portraitDown)
+    const width = height * .75
+    return { x: hole.cx - width / 2, y: hole.cy - r * portraitUp, width, height }
+  }
   if (view === 'head') {
     const side = Math.round(Math.max(hole.rx * 3.8, hole.ry * 3.3))
     return { x: hole.cx - side / 2, y: hole.cy - side * .62, width: side, height: side }
   }
   const height = view === 'full' ? imageHeight(id) : Math.round(hole.cy + Math.min(hole.ry * 1.7, hole.rx * 1.86))
   return { x: 0, y: 0, width: imageWidth, height }
+}
+
+// Porträttets höjd i ansiktsmått räknat från ansiktets mitt. Bredden blir då ansiktet delat med 0,45.
+const portraitDown = 1.7
+const portraitUp = 4.2
+
+// Ryms inte en mycket hög luva i porträttet trycks den ihop på höjden ovanför ansiktet. Ansiktet rörs inte.
+export function portraitBands(id: string): Band[] {
+  const hole = holeFor(id)
+  const top = figures[Number(known(id).slice(1)) - 1][0]
+  const brow = hole.cy - hole.ry * 1.1
+  const boxTop = viewBoxFor(id, 'portratt').y
+  const squeeze = top < boxTop ? (brow - boxTop) / (brow - top) : 1
+  return [
+    { from: brow, to: imageHeight(id), y: brow, height: imageHeight(id) - brow, sx: 1 },
+    { from: 0, to: brow, y: brow - brow * squeeze, height: brow * squeeze, sx: 1 }
+  ]
 }
 
 // Barnets nisse (#590): två tredjedelar så hög, huvudet nästan i full storlek och fötterna på samma linje.
