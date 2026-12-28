@@ -21,8 +21,8 @@ const PRACTICE = 30
 /** Så länge man ska stå i mitten, och hålla armarna ute, för att det ska räknas. */
 const CENTRED = 800
 const ARMS = 600
-/** Så länge ett streck lyser efter en rörelse. */
-const LIT = 700
+/** Så länge ett streck lyser efter en rörelse, så att man hinner se att den räknades. */
+const LIT = 1200
 
 // Ljudsignal för den som står en bit ifrån mobilen. Går den inte att spela syns det ändå.
 function beep(pitch: number) {
@@ -215,12 +215,12 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
           {turns && !camera.error && (
             <>
               <span className="akar-hopp" data-lit={lit.jump !== undefined || undefined} data-next={warned && ahead?.kind === 'jump' || undefined} style={{ top: y(hopp) }} aria-hidden="true">
-                <b>{lit.jump !== undefined || cleared('hoppa') ? '✓' : '⤴'} HOPPA</b>
+                <b>{lit.jump !== undefined || !racing && cleared('hoppa') ? '✓' : '⤴'} HOPPA</b>
               </span>
               <span className="akar-duck" data-lit={lit.duck !== undefined || undefined} data-next={warned && ahead?.kind === 'duck' || undefined} style={{ top: y(duck) }} aria-hidden="true">
-                <b>{lit.duck !== undefined || cleared('ducka') ? '✓' : '⤵'} DUCKA</b>
+                <b>{lit.duck !== undefined || !racing && cleared('ducka') ? '✓' : '⤵'} DUCKA</b>
               </span>
-              {lines && <span className="akar-du" style={{ top: y(Math.min(.96, floor + lines.offset)) }} aria-hidden="true">● fötter</span>}
+              {lines && <span className="akar-du" style={{ top: y(Math.min(.96, floor + lines.offset)) }} aria-hidden="true">● {lines.floor < 1 ? 'fötter' : 'hopp'}</span>}
               {lines && <span className="akar-du" style={{ top: y(lines.shoulders + lines.offset) }} aria-hidden="true">● du</span>}
             </>
           )}
