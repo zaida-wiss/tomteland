@@ -46,3 +46,4 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-full .akar-fot button.akar-redo { min-width: 6rem; min-height: 2.75rem; padding: .2rem 1.2rem; border: 2px solid #fff; background: #16662f; font-weight: bold }
 .akar-fot ul.skridsko-sett, .akar-fot p { font-size: .85rem }
 .akar-ensam { justify-content: center; overflow: auto }
+.akar-full .akar-fot button.akar-redo:disabled { border-style: dashed; border-color: #b9c2d0; background: #4a5568; color: #e2e8f0; opacity: 1 }

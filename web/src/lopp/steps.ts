@@ -3,6 +3,8 @@ import type { Side } from './sway'
 // Skridskoloppen (#1143, #1159): gröna steg före start som går vidare av sig själva, utan att man rör mobilen.
 export type StepId = 'mitt' | 'armar' | 'hoppa' | 'ducka' | 'vanster' | 'hoger'
 export type Step = { id: StepId, icon: string, text: string }
+/** Vad som återstår, i ord, för Redo-knappen. */
+const NAMES: Record<StepId, string> = { mitt: 'mitten', armar: 'armarna', hoppa: 'hoppa', ducka: 'ducka', vanster: 'vänster', hoger: 'höger' }
 
 const START: Step[] = [
   { id: 'mitt', icon: '🧍', text: 'Ställ dig på strecket i mitten' },
@@ -15,9 +17,8 @@ export const HINDER_STEPS: Step[] = [...START,
 
 /** Så länge innan tipset visas. */
 const HINT = 8000
-/** Så länge innan steget släpps förbi: inställningen snabbt, rörelserna senare. */
+/** Så länge innan inställningen släpps förbi. Rörelsestegen är obligatoriska och går aldrig vidare av sig själva. */
 const GIVE_UP: Partial<Record<StepId, number>> = { mitt: 6000, armar: 8000 }
-const LONG = 20000
 const HINTS: Record<StepId, string> = {
   mitt: 'Tänd en lampa och se till att du syns.', armar: 'Gå ett steg bakåt eller närmare.',
   hoppa: 'Hoppa lite högre, eller sträck upp dig.', ducka: 'Huka lite djupare.',
@@ -26,8 +27,8 @@ const HINTS: Record<StepId, string> = {
 /** Sägs när inställningen släpps förbi, så att ingen undrar. */
 const NOTES: Partial<Record<StepId, string>> = { mitt: 'Vi använder det som syns, till exempel överkroppen.', armar: 'Vi använder ett vanligt mått på strecken.' }
 
-export function createSteps(steps: Step[]) {
-  let step = 0, since: number | undefined, note: string | undefined
+export function createSteps(steps: Step[], from = 0) {
+  let step = from, since: number | undefined, note: string | undefined
   function update(time: number, seen: boolean, done: StepId[]) {
     since ??= time
     const id = steps[step]?.id
@@ -35,8 +36,8 @@ export function createSteps(steps: Step[]) {
       const made = done.includes(id)
       // Utan att någon syns går det inte att börja. Inget annat steg får spärra vägen.
       if (step === 0 && !seen && !made) since = time
-      const gaveUp = !made && time - since >= (GIVE_UP[id] ?? LONG)
-      if (made || gaveUp || step === 0 && seen && time - since >= (GIVE_UP.mitt ?? LONG)) {
+      const gaveUp = !made && time - since >= (GIVE_UP[id] ?? Infinity)
+      if (made || gaveUp || step === 0 && seen && time - since >= GIVE_UP.mitt!) {
         note = gaveUp ? NOTES[id] : undefined
         step++
         since = time
@@ -44,7 +45,9 @@ export function createSteps(steps: Step[]) {
     }
     const now = steps[step]?.id
     const hint = now && time - since >= HINT ? HINTS[now] : undefined
-    return { step, hint, note }
+    // Inställningen går vidare av sig själv. Bara rörelserna återstår att klara.
+    const remaining = steps.slice(step).filter(s => !GIVE_UP[s.id]).map(s => NAMES[s.id])
+    return { step, hint, note, remaining }
   }
   return { update }
 }

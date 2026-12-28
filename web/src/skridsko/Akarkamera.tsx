@@ -54,19 +54,32 @@ export function HelaSkarmen({ inline, children }: { inline?: boolean, children: 
   return inline || typeof document === 'undefined' ? <>{children}</> : createPortal(<div className="akar-full akar-ensam">{children}</div>, document.body)
 }
 
-export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, racing, hidden, children }: {
-  steps: Step[], done: string, onFound: (found: Found, time: number) => void, ready?: () => void, ahead?: Ahead,
-  racing?: boolean, hidden?: boolean, children?: ReactNode
+/** Vad kameran har lärt sig om en spelare som klarat testet, så att det bara görs en gång. */
+function recall(key?: string): { half?: number } | undefined {
+  try { return key ? JSON.parse(sessionStorage.getItem(key) ?? 'null') ?? undefined : undefined } catch { return undefined }
+}
+/** Redo men väntar på andra: rösten för att starta ändå. */
+export type Waiting = { votes: number, needed: number, voted: boolean, start: () => void }
+
+export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, children }: {
+  steps: Step[], done: string, onFound: (found: Found, time: number) => void, ready?: () => void, waiting?: Waiting, ahead?: Ahead,
+  racing?: boolean, hidden?: boolean,
+  /** Var det klarade testet sparas, per spelare. Utan nyckel görs det varje gång. */
+  keep?: string, children?: ReactNode
 }) {
   const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
-  const [guide] = useState(() => createSteps(steps))
+  // En flik är en spelare, och adressen skiljer rummen åt.
+  const key = keep && typeof location !== 'undefined' ? `tomteland.akar.${keep}.${location.pathname}${location.search}` : undefined
+  const [saved] = useState(() => recall(key))
+  const half = useRef(saved?.half)
+  const [guide] = useState(() => createSteps(steps, saved ? steps.length : 0))
   const [turner] = useState(createTurn)
-  const [{ step, hint, note }, setStep] = useState<{ step: number, hint?: string, note?: string }>({ step: 0 })
+  const [{ step, hint, note, remaining }, setStep] = useState(() => ({ ...guide.update(0, false, []), hint: undefined as string | undefined }))
   const [seen, setSeen] = useState<Found>()
   const [charge, setCharge] = useState<{ charge: number, side?: string }>({ charge: 0 })
   const [lit, setLit] = useState<Partial<Record<'left' | 'right' | 'jump' | 'duck', number>>>({})
   const since = useRef<{ centred?: number, arms?: number }>({})
-  const current = useRef(0)
+  const current = useRef(saved ? steps.length : 0)
   const turns = steps.some(s => s.id === 'hoppa')
 
   function flash(what: 'left' | 'right' | 'jump' | 'duck', time: number) {
@@ -75,7 +88,10 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
   }
 
   const camera = useCamera((pixels, width, height, time) => {
-    if (follower.current?.height !== height) follower.current = { height, eye: createFollower(width, height) }
+    if (follower.current?.height !== height) {
+      follower.current = { height, eye: createFollower(width, height) }
+      if (half.current) follower.current.eye.calibrate(half.current)
+    }
     const eye = follower.current.eye
     const found: Found = eye.update(pixels, time)
     const turn = turner.update(time, found.same ?? 'mid', found.legs ? TURN_HOLD : TURN_HOLD_ARM)
@@ -92,12 +108,14 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
     // Armbågarna mäts bara när det är deras tur, så att ett skär senare inte flyttar strecken.
     const measure = steps[current.current]?.id === 'armar'
     if (held('arms', measure && found.span !== undefined, ARMS)) {
+      half.current = found.span!
       eye.calibrate(found.span!)
       made.push('armar')
     }
     if (found.jump) { made.push('hoppa'); flash('jump', time) }
     if (found.duck) { made.push('ducka'); flash('duck', time) }
-    const side = turns ? found.turn : found.stroke
+    // I loppet räcker det att handen är ute åt rätt håll: en ensam hand ger också fart, så ingen fastnar.
+    const side = turns ? found.turn : found.arm
     if (side) made.push(side === 'left' ? 'vanster' : 'hoger')
     if (found.stroke) flash(found.stroke, time)
     if (found.turn) flash(found.turn, time)
@@ -109,6 +127,11 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
   })
 
   const done = step === steps.length
+  useEffect(() => {
+    if (done && key) try { sessionStorage.setItem(key, JSON.stringify({ half: half.current })) } catch { /* privat läge: testet görs om */ }
+  }, [done, key])
+  // Fastnar man går det att börja om med kameran och mätningen.
+  const again = () => { follower.current = undefined; camera.again() }
   useEffect(() => { if (step) beep(440 + step * 110) }, [step])
   const start = useRef(ready)
   start.current = ready
@@ -189,8 +212,12 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
         : step === 0 ? <Ljus redo={done} />
         : !done && seen && !seen.legs && step > 1 ? <p>Benen syns inte: arm och tyngd räcker.</p> : null)}
       <div className="akar-fot">
-        {ready && <button type="button" className="akar-redo" onClick={ready}>Redo</button>}
-        {camera.error && <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={camera.again}>↻</button>}
+        {/* Redo går inte att trycka på förrän rörelserna har lyst grönt. */}
+        {ready && <button type="button" className="akar-redo" disabled={remaining.length > 0} aria-describedby={remaining.length ? 'akar-kvar' : undefined} onClick={ready}>Redo</button>}
+        {ready && remaining.length > 0 && <small id="akar-kvar">Kvar: {remaining.join(', ')}</small>}
+        {waiting && <button type="button" className="akar-redo" disabled={waiting.voted} onClick={waiting.start}>Starta ändå</button>}
+        {waiting && <small>{waiting.votes} av {waiting.needed} röster</small>}
+        {(camera.error || hint && !done) && <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={again}>↻</button>}
         {children}
       </div>
     </div>
