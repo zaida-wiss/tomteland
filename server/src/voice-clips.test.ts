@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { betManuscript } from './betChallenges.js'
+import { narrationManuscript } from './narration.js'
 import { reactionManuscript } from './reactionPhrases.js'
 import { timingManuscript } from './timing.js'
 
@@ -11,6 +12,15 @@ const manuscript = () => ({ ...betManuscript(), ...reactionManuscript(), ...timi
 it('har ett klipp för varje utmaning, fras och instruktion, inläst från just den texten', () => {
   const recorded = JSON.parse(readFileSync(new URL('nisse-klipp.json', audio), 'utf8'))
   for (const [id, text] of Object.entries(manuscript())) {
+    expect(recorded[id], id).toBe(text)
+    expect(existsSync(new URL(`${id}.mp3`, audio)), id).toBe(true)
+  }
+})
+
+// #1104: berättaren får aldrig säga något annat än det som står. Varje berättarklipp spåras mot sin text.
+it('har ett berättarklipp för varje berättartext, inläst från just den texten', () => {
+  const recorded = JSON.parse(readFileSync(new URL('berattare-klipp.json', audio), 'utf8'))
+  for (const [id, text] of Object.entries(narrationManuscript())) {
     expect(recorded[id], id).toBe(text)
     expect(existsSync(new URL(`${id}.mp3`, audio)), id).toBe(true)
   }
