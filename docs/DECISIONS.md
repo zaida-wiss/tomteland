@@ -8,6 +8,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
 
+## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
+
 ## 2026-12-28 – Snabbloppet: man ska komma framåt nära kameran (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
 Ägaren: ”jag kan inte åka framåt och kan inte heller placera mig rätt i kameran, jag kan inte backa mer”, ”jag vill att det lyser grönt när jag är tillräckligt ute i kanten” och ”tydliga instruktioner i spelet, 3 steg av grönt utan att röra mobilen emellan”. Skridskoloppet mäter rörelsen mellan kamerabilderna: ingen tom bild, ingen helkropp. Rutor vid kanterna lyser grönt med bock. Tre steg går vidare av sig själva och det tredje gröna räknas som Redo. Ersätter att loppet väntar på ”gå ur bild” och guidefiguren. Står i [specen](specs/minispel/skridskolopp.md#kameran-ägaren-2026-12-28-1143).
 
