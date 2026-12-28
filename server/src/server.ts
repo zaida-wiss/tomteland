@@ -13,7 +13,7 @@ import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
 import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
-import { lettersActive } from './letters.js'
+import { closes as lettersCloses, lettersActive } from './letters.js'
 import { MOVES, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
@@ -224,7 +224,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : game?.skating ? skatingCloses(game.skating) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? lettersCloses(game.letters!) : game?.skating ? skatingCloses(game.skating) : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
       if (game?.paused || closes > now()) continue
       pending = pending.then(async () => {
         expire()

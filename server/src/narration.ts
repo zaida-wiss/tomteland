@@ -26,7 +26,7 @@ export function narrationManuscript(): Record<string, string> {
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
       'Ni andra letar upp rätt kort på mobilen, allihop. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
     'berattare-bokstavsgroten':
-      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
     ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',

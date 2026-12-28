@@ -62,7 +62,7 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   await jump(tv, 'letters')
 
   await expect(tv.getByText('Flytta på bokstäverna tills det blir ett ord.')).toBeVisible()
-  await expect(tv.getByRole('timer', { name: 'Tid kvar' })).toHaveText(/^[23]:\d\d$/)
+  await expect(tv.getByRole('timer', { name: 'Tid kvar' })).toHaveText(/^[56]:\d\d$/)
   await expect(tiles(first).first()).toBeVisible()
   // Ingen instruktion på mobilen, och ingen klocka.
   await expect(first.getByText(/Flytta|Titta på TV/)).toBeHidden()
