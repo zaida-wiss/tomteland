@@ -1278,3 +1278,6 @@ Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också m
 ## 2026-12-27 – Julcharader utan lag, poängen delas ut efteråt (ägaren, ärende #974)
 "De som gissat rätt kommer upp på resultatlistan, och man väntar tills alla tryckt på rätt bild, alternativt att tiden är ute." "Ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng." Ersätter lagen i julcharader (#554, #771), utslaget, direktutdelningen (#905) och att första rätta trycket vinner (#906). Lagspel i andra minispel rörs inte.
 Tolkningar, ej bekräftade: antalet charader är som förut (2–3 spelare två var, 4–8 spelare 4, från 9 spelare 6). Den som visat får bästa gissarens summa i stället för sina egna poäng. Resultatet efter varje charad väntar på Klar. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27).
+
+## 2026-12-28 – Spelarna röstar om nästa minispel (ägaren, ärende #1090)
+Till nästa version: ”när man trycker på minispel så skall spelarna kunna rösta om nästa minispel direkt från telefonerna. Den som får flest röster blir det.” Vad som händer vid lika är inte beslutat.
