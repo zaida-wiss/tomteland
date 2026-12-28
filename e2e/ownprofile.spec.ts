@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { joinGame, takePhoto, typeNisseName, finishNameStep } from './intro.js'
+import { expectPlayers } from './helpers.js'
+import { joinGame, takePhoto, typeNisseName, finishNameStep, miniLobby, NISSENAMN } from './intro.js'
 
 // Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
 test.use({ launchOptions: {
@@ -13,17 +14,23 @@ test('spelaren väljer eget namn, slumpar nytt och lägger in egen bild som visa
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(phone, url!)
-  const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
+  const field = phone.getByRole('region', { name: 'Din nisse' }).locator('.elf-info .nisse-name')
   const lotted = (await field.innerText()).trim()
-  expect(lotted).toMatch(/nisse$/i)
+  expect(lotted).toMatch(new RegExp('^(' + NISSENAMN + ')$'))
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText(lotted)).toBeVisible()
 
+  // Eget nissenamn går bara i Bara minispel (beslut 2026-12-28).
+  const friend = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  await joinGame(friend, url!)
+  await expectPlayers(tv, 2)
+  await miniLobby(tv)
   await typeNisseName(phone, 'Pelle')
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
 
   await phone.getByRole('button', { name: 'Slumpa nytt nissenamn' }).click()
   await expect(field).not.toHaveText('Pelle')
-  await expect(field).toHaveText(/nisse$/i)
+  await expect(field).toHaveText(/-Nisse$/)
+  await friend.close()
 
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   // Kamerans bild, så att flytt och vridning syns i resultatet.
@@ -160,7 +167,7 @@ test('bilden är kvar på vinnarvyn och tas bort vid Avsluta', async ({ browser,
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   await takePhoto(phone)
   await phone.getByRole('button', { name: /Använd/ }).click()
-  await typeNisseName(phone, 'Pia')
+  await phone.getByRole('button', { name: 'Slumpa ny nissefigur' }).click()
   await expect.poll(() => !!show).toBe(true)
   const photos = () => phone.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('tomteland:photo:')).length)
   const own = phone.locator('.elf-portrait image[href^="data:"]')
@@ -244,10 +251,12 @@ test('två nissar får inte heta samma sak', async ({ browser, page: tv }) => {
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const first = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(first, url!)
-  await typeNisseName(first, 'Pelle')
-  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(second, url!)
+  await expectPlayers(tv, 2)
+  await miniLobby(tv)
+  await typeNisseName(first, 'Pelle')
+  await expect(tv.getByRole('list', { name: 'Spelare' }).getByText('Pelle', { exact: true })).toBeVisible()
   const field = second.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name')
   const before = (await field.innerText()).trim()
   await typeNisseName(second, 'pelle')
@@ -261,11 +270,19 @@ test('tärningarna följer samma kolumnlinje längst till höger i lobbyn', asyn
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
   for (const width of [320, 390]) {
     const phone = await browser.newPage({ viewport: { width, height: 800 } })
     await joinGame(phone, url!)
+    phones.push({ phone, width })
+  }
+  // Tärningen för nissenamnet finns bara i Bara minispel (beslut 2026-12-28).
+  await expectPlayers(tv, 2)
+  await miniLobby(tv)
+  for (const { phone, width } of phones) {
     const panel = phone.getByRole('region', { name: 'Din nisse' })
     const right = async (name: string) => { const box = (await panel.getByRole('button', { name }).boundingBox())!; return box.x + box.width }
+    await expect(panel.getByRole('button', { name: 'Slumpa nytt nissenamn' })).toBeVisible()
     const margin = await panel.evaluate(el => el.getBoundingClientRect().right
       - parseFloat(getComputedStyle(el).paddingRight) - parseFloat(getComputedStyle(el).borderRightWidth))
     expect(await right('Slumpa ny nissefigur')).toBeCloseTo(margin, 0)

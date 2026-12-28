@@ -17,6 +17,9 @@ export const scenes = {
 
 export type Scene = keyof typeof scenes
 
+/** Vad som har hänt har en egen bild per sorts händelse (#1122), i web/public/handelser/. Mobilen visar den beskuren. */
+export const events = ['theft', 'disappearance', 'murder', 'kidnapping'] as const
+
 /** Mysteriets platsnamn -> miljö. */
 export const placeScenes: Record<string, Scene> = {
   torget: 'by', 'gamla biblioteket': 'biblioteket', skogsstigen: 'skogsstigen', verkstaden: 'tomteverkstaden',

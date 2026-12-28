@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
-import { placeNames, placeScenes, scenes, sceneAt, sceneFor } from './scenes'
+import { events, placeNames, placeScenes, scenes, sceneAt, sceneFor } from './scenes'
 
 // Publikt gränssnitt som testas: sceneFor(fas) ger miljön (bakgrunden) för spelets fas, och varje miljö har sina bildfiler.
 // Miljöerna är platshållare tills mysteriets platser är definierade; bara kopplingen fas -> miljö ändras då.
@@ -71,4 +71,15 @@ describe('scenes', () => {
       expect(existsSync(new URL(`../public/bakgrunder/${files.mobile}.webp`, import.meta.url)), name + ' mobil').toBe(true)
     }
   })
+})
+
+// #1122: varje sorts händelse har sin egen bild.
+test('varje händelse har en bild', () => {
+  expect(events).toEqual(['theft', 'disappearance', 'murder', 'kidnapping'])
+  for (const event of events) expect(existsSync(new URL(`../public/handelser/${event}.webp`, import.meta.url)), event).toBe(true)
+})
+
+// #1136: när mysteriet är löst har händelsen en slutbild.
+test('varje händelse har en slutbild', () => {
+  for (const event of events) expect(existsSync(new URL(`../public/handelser/${event}-lost.webp`, import.meta.url)), event).toBe(true)
 })

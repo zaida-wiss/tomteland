@@ -30,6 +30,8 @@ export const DRIFT = .0004
 export const PULL = .2
 /** Så många åker samtidigt, högst. */
 export const HEAT = 5
+/** Färre spelare än så och var och en åker ensam. */
+export const SOLO_UNDER = 6
 export const ROUND_LIMIT = 60000
 export const FIRST_COUNTDOWN = 30000
 export const COUNTDOWN = 8000
@@ -142,8 +144,8 @@ export function raceCloses(race: Race): number {
 export function startRace(game: Game, context: RoundContext): Game | undefined {
   const queue = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (queue.length < 2) return
-  // Så få heat som går, och jämnstora, så att ingen åker ensam.
-  const count = Math.ceil(queue.length / HEAT)
+  // Under sex spelare åker man ensam i turordning (#1143). Fler delas i så få heat som går, och jämnstora.
+  const count = queue.length < SOLO_UNDER ? queue.length : Math.ceil(queue.length / HEAT)
   const heats = Array.from({ length: count }, (_, i) => queue.splice(0, Math.ceil(queue.length / (count - i))))
   const race: Race = { round: 1, heats, start: context.now + FIRST_COUNTDOWN, racers: lineUp(heats[0]!), runs: {} }
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, race }

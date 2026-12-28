@@ -1,6 +1,6 @@
 import { test, expect, type Locator } from '@playwright/test'
 import { svagText } from './glas.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 import { expectPlayers } from './helpers.js'
 
 // WCAG: bakgrundsbilden kan vara vad som helst, så plattan måste räcka både över svart och över vitt.
@@ -35,11 +35,11 @@ test('lobbyns texter står på frostat glas och går att läsa', async ({ browse
   const phone = await browser.newPage({ viewport: { width: 375, height: 720 } })
   await joinGame(phone, url!)
   await expectPlayers(tv, 1)
-  // Det längsta slumpnamnet varje gång (#305), så att slumpen inte avgör om plattan prövas.
-  await typeNisseName(phone, 'Mjölkmustasch-Nisse')
+  // Det längsta nissenamnet varje gång (#305), så att slumpen inte avgör om plattan prövas.
+  await pickNisse(phone, 'Kardemumma')
   // Spelarens eget namn står överst och nissenamnet på raden under (#544: alla har skrivit sitt namn).
   const name = tv.locator('.roster .elf-info .nisse-line')
-  await expect(name).toHaveText('Mjölkmustasch-Nisse')
+  await expect(name).toHaveText('Kardemumma')
   expect(await name.evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length }), 'namnet på en rad').toBe(1)
   for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.player-bar .mini-name', '.portal h3', '.portal figcaption']) {
     expect(await contrast(tv.locator(text)), 'TV ' + text).toBeGreaterThanOrEqual(4.5)

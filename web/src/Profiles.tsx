@@ -61,11 +61,11 @@ function Arrows({ what, browse }: { what: string, browse: (step: 1 | -1) => void
   )
 }
 
-function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introduce, browse }: { near?: [string, string], browse?: Browse, rename?: (name: string, acknowledge?: (ok: boolean) => void) => void, introduce?: (playerName: string) => void, queue?: { position: number, count: number, away: boolean }, elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void, stand?: boolean }) {
+function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introduce, browse, changeFigure }: { near?: [string, string], browse?: Browse, changeFigure?: boolean, rename?: (name: string, acknowledge?: (ok: boolean) => void) => void, introduce?: (playerName: string) => void, queue?: { position: number, count: number, away: boolean }, elf: ElfProfile, remove?: (seat: number) => void, view: View, reroll?: () => void, stand?: boolean }) {
   const name = elf.name
   const portrait = elf.photo ? 'egen bild' : elf.face ? 'exempelbild' : 'standardprofil'
   // Figur och namn sveps var för sig (beslut 2026-12-23, #246).
-  const swipeFigure = useSwipe(browse && (step => browse('figure', step)))
+  const swipeFigure = useSwipe(browse && changeFigure ? step => browse('figure', step) : undefined)
   const swipeName = useSwipe(browse && (step => browse('name', step)))
   const figure = (
     <div role="img" aria-label={name + ' med ' + portrait + childLabel(elf)} className={'elf-portrait ' + view}>
@@ -81,7 +81,7 @@ function Profile({ near, elf, remove, view, reroll, stand, queue, rename, introd
   )
   return (
     <div className={'elf' + (queue?.away ? ' in-portal' : '')} style={queue && { order: queue.position, '--front': frontScale(queue.position, queue.count) } as React.CSSProperties}>
-      {browse ? (
+      {browse && changeFigure ? (
         <div className="figure-swipe" {...swipeFigure}>
           {near?.map((id, index) => (
             <span key={index} className={'peek ' + (index ? 'next' : 'prev')} aria-hidden="true"><ElfPortrait id={id} view="full" crop={index ? 'left' : 'right'} /></span>
@@ -150,6 +150,8 @@ export function Profiles({ room, shared, profiles, game, remove, rename, setPhot
   game: GameView
 }) {
   const lobby = game.phase === 'lobby'
+  // Namnet följer kroppen. Eget nissenamn går bara i Bara minispel: i lobbyn och vid menyn (beslut 2026-12-28).
+  const nameable = game.mode === 'mini' && (lobby || !!game.menu)
   const [editing, setEditing] = useState(false)
   const [progress, setProgress] = useState<JoinProgress>(() => room ? savedJoin(room) : {})
   const forward = (done: JoinProgress) => setProgress(now => {
@@ -206,11 +208,11 @@ export function Profiles({ room, shared, profiles, game, remove, rename, setPhot
     )
   }
   // Under introduktionen visas nissen stor, i hel figur (#379). Inte när det finns något att bjuda på eller välja (#884).
-  const stor = game.phase === 'intro' && !game.wyr && !game.auction && !game.pointing
+  const stor = game.phase === 'intro' && !game.wyr && !game.auction && !game.pointing && !game.preparation
   return (
     <div role="region" aria-label="Din nisse" className={'roster own' + (stor ? ' own-stor' : '')} style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
-      <Profile elf={mine} view={lobby || stor ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby ? browse : undefined} near={near}
-        rename={lobby ? rename : undefined} introduce={lobby ? introduce : undefined} />
+      <Profile elf={mine} view={lobby || stor ? 'full' : 'face'} reroll={lobby ? reroll : undefined} browse={lobby || nameable ? browse : undefined} near={near}
+        changeFigure={lobby} rename={nameable ? rename : undefined} introduce={lobby ? introduce : undefined} />
       {lobby && (
         <>
           <LevelChoice level={mine.level} choose={level => choose?.(level)} />

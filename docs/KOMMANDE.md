@@ -5,6 +5,10 @@
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
 - Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
+- Nissenamnet följer kroppen, och eget namn går bara i Bara minispel (i stage) – [#1151](https://github.com/zaida-wiss/tomteland/issues/1151)
+- Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
+- Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
+- Händelsens bild och text går att läsa igen i spelboken – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
 - Förslag: nissarnas synliga egenskaper efter bilderna, och allergier (väntar på ägaren) – [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)
 - Introt utan presentationen av byborna och grannskapen (i stage) – [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)
 - Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
@@ -36,6 +40,7 @@
 - Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Grilla: nissarnas platsanknytning, roll och vilka som presenterar sig när – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
+- Minispelen presenteras före start, och en sak i taget – [#1132](https://github.com/zaida-wiss/tomteland/issues/1132)
 - Vad som har hänt överst i spelboken – [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)
 - Spelboken: fäll ut en nisse och läs mer, infälld syns bara ansiktet – [#893](https://github.com/zaida-wiss/tomteland/issues/893)
 - Olika ledtrådar i samtalen som utesluter nissar eller väcker misstanke – [#904](https://github.com/zaida-wiss/tomteland/issues/904)
@@ -88,3 +93,4 @@
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)
 - Utvecklingsvyns knappar följer spelen och spelets gång – [#1112](https://github.com/zaida-wiss/tomteland/issues/1112)
+- Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)

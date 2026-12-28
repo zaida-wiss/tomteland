@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { Game, RoundContext } from './engine.js'
+import { NISSAR } from './nisseTexter.js'
 import { NISSE_NAMES } from './profiles.js'
 import type { Trouble } from './race.js'
 import { silenced } from './narration.js'
@@ -109,14 +110,17 @@ const TIPS: Record<Trouble | 'still', [id: string, text: string]> = {
   unseen: ['berattare-tips-syns', 'Ett litet tips! Backa lite, så att kameran ser dig.']
 }
 
+// Klippens nummer: först de tokiga (1–30), sedan kroppens namn för N01–N30 (31–60).
+const spokenNames = () => [...NISSE_NAMES, ...Object.values(NISSAR).map(nisse => nisse.namn)]
+
 const ids = (sort: Sort) => SKAMT[sort].map((_, i) => `berattare-${sort}-${i + 1}`)
 export const quipManuscript = (): Record<string, string> =>
   Object.fromEntries([...(Object.keys(SKAMT) as Sort[]).flatMap(sort => ids(sort).map((id, i) => [id, SKAMT[sort][i]!] as const)), ...Object.values(TIPS),
-    ...NISSE_NAMES.map((name, i) => [`berattare-namn-${i + 1}`, `${name}!`] as const)])
+    ...spokenNames().map((name, i) => [`berattare-namn-${i + 1}`, `${name}!`] as const)])
 
 /** Klippet med nissenamnet, som sägs före repliken. Ett eget namn har inget klipp. */
 export function nameClip(name?: string) {
-  const i = name === undefined ? -1 : NISSE_NAMES.indexOf(name)
+  const i = name === undefined ? -1 : spokenNames().indexOf(name)
   return i < 0 ? undefined : `berattare-namn-${i + 1}`
 }
 

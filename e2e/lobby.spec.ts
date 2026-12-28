@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { inPicture } from './scene.js'
-import { joinGame } from './intro.js'
+import { joinGame, NISSENAMN } from './intro.js'
 import { expectPlayers } from './helpers.js'
 
 test('nissarna turas om i portalen och köar i snön', async ({ browser, page: tv }) => {
@@ -52,7 +52,7 @@ test('spelarens namn står under nissen, stort ovanför det lilla nissenamnet, m
   const nisse = card.locator('.nisse-line')
   await expect(real).toHaveText('Kim')
   await expect(real.getByRole('img', { name: 'Ansluten' })).toBeVisible()
-  await expect(nisse).toHaveText(/nisse$/i)
+  await expect(nisse).toHaveText(new RegExp('^(' + NISSENAMN + ')$'))
   const size = (el: Element) => parseFloat(getComputedStyle(el).fontSize)
   expect(await real.evaluate(size)).toBeGreaterThan(await nisse.evaluate(size) * 1.3)
   const top = async (l: typeof real) => (await l.boundingBox())!.y

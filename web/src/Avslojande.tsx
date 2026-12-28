@@ -16,7 +16,7 @@ export function Avslojande({ winner, reveal, profiles, names }: Props) {
   const [step, setStep] = useState(0)
   const culprit = profiles.find(p => p.seat === reveal.culprit)
   return (
-    <div className="avslojande" role="group" aria-label="Avslöjandet">
+    <div className="avslojande" role="group" aria-label="Avslöjandet" data-step={step}>
       <div aria-live="polite">
         {step === 0 && <Vinnare winner={winner} names={names} />}
         {step === 1 && <dl className="losning">
