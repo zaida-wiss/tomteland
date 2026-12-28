@@ -273,7 +273,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={game.names}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
-            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
+            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction} names={game.names}
+                vote={seat => { if (socket.connected) socket.emit('reactionvote', seat) }}
                 send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
           {game.bet && (tv || betting) && (tv
             ? <SakerPaDetTv bet={game.bet} names={game.names} />
