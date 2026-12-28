@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { AUCTION_ITEMS, auctionManuscript } from './auction.js'
+import { narration, narrationManuscript } from './narration.js'
 import type { RoundContext } from './charades.js'
 
 function run(game: Game | undefined, ...commands: Command[]) {
@@ -277,7 +279,8 @@ describe('auktion direkt efter Would you rather', () => {
     const context = ctx()
     const game = afterQuestions(context)
     expect(view(game).story).toBeUndefined()
-    expect(view(game).narration).toBeUndefined()
+    // Berättaren säger bara vad sakerna är (#1074).
+    expect(view(game).narration).toBe('berattare-auktion')
     const next = play(game, { type: 'host', action: 'skip' }, context)!
     expect(view(next).story).toBeUndefined()
     // Redo-steget kommer direkt efter auktionen (ägaren 2026-12-27), med sitt eget klipp.
@@ -290,5 +293,31 @@ describe('auktion direkt efter Would you rather', () => {
     expect(game.auction).toBeUndefined()
     expect(game.wait).toBeUndefined()
     expect(view(game).preparation).toBeDefined()
+  })
+})
+
+// #1074: man ska få veta vad föremålen är. TV:n berättar först, och mobilen kan höra om den valda saken.
+describe('föremålen berättas', () => {
+  it('TV:n berättar om föremålen medan de dolda buden läggs, sedan tystnar berättaren', () => {
+    const context = ctx()
+    let game = openAuction(afterWindow(), context)
+    expect(narration(game)).toBe('berattare-auktion')
+    expect(view(game).narrationText).toBe(narrationManuscript()['berattare-auktion'])
+    game = play(game, { type: 'bid', player: 'a', kind: 'peek', amount: 30 }, context)!
+    game = play(game, { type: 'pass', player: 'b' }, context)!
+    game = play(game, { type: 'pass', player: 'c' }, context)!
+    expect(game.auction?.war).toBeDefined()
+    expect(narration(game)).toBeUndefined()
+    expect(narration(unraised(game))).toBeUndefined()
+  })
+
+  it('TV:ns berättelse beskriver varje sak i utbudet med samma text som mobilen', () => {
+    for (const kind of AUCTION_ITEMS) expect(narrationManuscript()['berattare-auktion'], kind).toContain(auctionManuscript()[`fordel-${kind}`])
+  })
+
+  it('spelaren får texten om varje sak som säljs', () => {
+    const about = view(openAuction(), 'a').auction!.about!
+    expect(Object.keys(about)).toEqual(['peek', 'pass'])
+    expect(auctionManuscript()['fordel-peek']).toContain(about.peek)
   })
 })

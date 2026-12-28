@@ -3,6 +3,16 @@ import type { Advantage } from '@tomteland/shared'
 export type Kind = Advantage['kind']
 /** Utbudet i koden. Säljs bara i utvecklingsläget tills en fördel går att använda i spelet (#491). */
 export const AUCTION_ITEMS: Kind[] = ['reveal', 'peek', 'pass', 'hacker', 'point']
+/** Vad varje sak är (#1074). Mobilen visar texten, TV:n berättar den, och båda spelas upp ur förinspelade klipp. */
+export const ITEMS: Record<Kind, { name: string, text: string }> = {
+  reveal: { name: 'Avslöja uppdrag', text: 'Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.' },
+  peek: { name: 'Tjuvkika', text: 'Välj en spelare och få hens nyaste ledtråd.' },
+  pass: { name: 'Friköp', text: 'Skicka uppgiften vidare när du blir utpekad.' },
+  hacker: { name: 'Hacker', text: 'Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.' },
+  point: { name: 'Peka ut', text: 'Bestäm vem som får göra en uppgift.' }
+}
+/** Nissrösten i mobilen: ett klipp per sak. */
+export const auctionManuscript = () => Object.fromEntries(AUCTION_ITEMS.map(kind => [`fordel-${kind}`, `${ITEMS[kind].name}: ${ITEMS[kind].text}`]))
 /** Ett dolt bud. Listan är i den ordning buden lades, så att första budet vinner vid lika belopp. */
 export type Bid = { player: string, kind: Kind, amount: number }
 /**
