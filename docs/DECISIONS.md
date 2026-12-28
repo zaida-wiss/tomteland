@@ -1287,3 +1287,6 @@ Tolkningar, ej bekräftade: antalet charader är som förut (2–3 spelare två 
 
 ## 2026-12-28 – Spelarna röstar om nästa minispel (ägaren, ärende #1090)
 Till nästa version: ”när man trycker på minispel så skall spelarna kunna rösta om nästa minispel direkt från telefonerna. Den som får flest röster blir det.” Vad som händer vid lika är inte beslutat.
+
+## 2026-12-28 – Alla minispel håller skärmen tänd (ägaren)
+”kolla säkert att alla minispel har det, och skriv in i md filer spec, att alla minispel ska ha det i framtiden.” Skärmlåset styrs gemensamt: det är på för mobilen från att den är i rummet och för TV:n från att spelet lämnat lobbyn, så alla minispel omfattas. Regeln står i [minispel](specs/minispel/README.md#tänd-skärm-beslut-2026-12-28).
