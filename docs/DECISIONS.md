@@ -12,6 +12,12 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
 Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
 
+## 2026-12-28 – Sorteringskampen har en omgång (ägaren, #1011)
+Ägaren: ”Sorteringskampen ska inte heller ha 6 rundor, bara 1”. Varje tävlande eller grupp tävlar en gång, som det är byggt. Undantag från ”Alla minispel i 6 omgångar” (2026-12-27). Se [Sorteringskampen](specs/minispel/sorteringskampen.md#tävlingsflöde).
+
+## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
+En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
+
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 
