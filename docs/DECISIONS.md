@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
+Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
+
+Tolkning, ej bekräftad: grannskapet står kvar i spelboken under varje nisse, och larmet vid ”Vad som har hänt” är oförändrat.
+
 ## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
 Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
 
