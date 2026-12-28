@@ -112,24 +112,32 @@ it('TV:n visar satsningarna först när utmaningen är avgjord, och lagen', () =
   expect(teamed).toMatch(/Lag 1: Kanel/)
 })
 
-// #536: protest efter Stopp.
-it('TV:n visar protesttiden och sedan ”Protest pågår”, aldrig vem som protesterade eller utfallet före rösterna', () => {
-  expect(tv({ stage: 'protest', remaining: 10000 })).toMatch(/protestera.*role="timer"[^>]*>10</s)
+// #1095: efter varje utmaning röstar de andra om den klarades.
+it('TV:n frågar efter rösterna och säger hur många som saknas, aldrig utfallet före dem', () => {
   const voting = tv({ stage: 'vote', votesLeft: 2 })
-  expect(voting).toContain('Protest pågår')
+  expect(voting).toMatch(/Klarade Kanel uppdraget\?.*mobilen/s)
   expect(voting).toContain('2 röster saknas')
-  expect(voting).not.toContain('Klarad')
+  expect(tv({ stage: 'vote', votesLeft: 1 })).toContain('1 röst saknas')
+  expect(voting).not.toMatch(/Klarad!|Inte klarad|role="timer"/)
 })
 
-it('den som tittade får knappen Protestera och sedan två val, men inte den som gjorde utmaningen', () => {
-  const watcher = { mine: false, me: { balance: 0, may: false, protest: true as const } }
-  expect(mine({ stage: 'protest', ...watcher })).toContain('>Protestera</button>')
-  expect(mine({ stage: 'protest', mine: true })).not.toContain('<button')
+it('den som tittade får två val med tumme och text, men inte den som gjorde utmaningen', () => {
   const voting = mine({ stage: 'vote', mine: false, me: { balance: 0, may: false, vote: true } })
-  expect(voting).toContain('>Inte klarad</button>')
-  expect(voting).toContain('>Klarad</button>')
-  expect(mine({ stage: 'vote', mine: false, me: { balance: 0, may: false } })).not.toContain('<button')
-  expect(mine({ stage: 'vote', mine: true })).toContain('Protest pågår')
+  expect(voting).toContain('Klarade Kanel uppdraget?')
+  expect(voting).toMatch(/data-symbol="tumme-upp"[^>]*>(?:(?!<\/button>)[\s\S])*<\/svg>Klarad<\/button>/)
+  expect(voting).toMatch(/data-symbol="tumme-ner"[^>]*>(?:(?!<\/button>)[\s\S])*<\/svg>Inte klarad<\/button>/)
+  const actor = mine({ stage: 'vote', mine: true, me: { balance: 0, may: false } })
+  expect(actor).not.toContain('<button class="saker-val"')
+  expect(actor).toContain('De andra röstar om du klarade det')
+  const team = mine({ stage: 'vote', mine: false, team: 1, me: { balance: 0, may: false } })
+  expect(team).not.toContain('<button class="saker-val"')
+  expect(team).toContain('De andra röstar')
+})
+
+it('den som har röstat får veta att rösten är inskickad', () => {
+  const voted = mine({ stage: 'vote', mine: false, me: { balance: 0, may: false, voted: true } })
+  expect(voted).toContain('Din röst är inskickad')
+  expect(voted).not.toContain('<button class="saker-val"')
 })
 
 // #929 och #1013: den på tur kan få utmaningen uppläst både före och under klockan. TV:n är tyst medan klockan går.

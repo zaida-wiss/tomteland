@@ -5,7 +5,7 @@ import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
 import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, type Charade, type Series, type RoundContext } from './charades.js'
-import { betActive, betProtest, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
+import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
@@ -150,8 +150,7 @@ export type Command =
   /** Ändrar inget själv, men låter spelet reagera på att anslutningar ändrats (till exempel Would you rather). */
   | { type: 'sync' }
   | { type: 'charadeguess', phase: Phase, player: string, card: string }
-  | { type: 'protest', phase: Phase, player: string }
-  | { type: 'vote', phase: Phase, player: string, agree: boolean }
+  | { type: 'vote', phase: Phase, player: string, cleared: boolean }
   | { type: 'guess', player: string, culprit: string, item: string, place: string, motive: string }
   | { type: 'seal', player: string, guesses: Answer[] }
   | { type: 'wyr', player: string, pick: number, guess: number }
@@ -554,13 +553,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (!context || game.paused || command.phase !== game.phase) return
     return guessCard(game, player, command.card, context)
   }
-  if (command.type === 'protest') {
-    if (!context || game.paused || command.phase !== game.phase) return
-    return betActive(game) ? betProtest(game, player, context) : undefined
-  }
   if (command.type === 'vote') {
     if (!context || game.paused || command.phase !== game.phase) return
-    return betActive(game) ? betVote(game, player, command.agree, context) : undefined
+    return betActive(game) ? betVote(game, player, command.cleared, context) : undefined
   }
   if (command.type === 'reactionvote') return context && !game.paused ? castVote(game, player, command.seat, context) : undefined
   if (command.type === 'wyr') {
