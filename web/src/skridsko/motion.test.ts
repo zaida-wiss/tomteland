@@ -82,3 +82,203 @@ describe('rörelser ur kamerabilden', () => {
     expect(send(undefined, 1000).moves).toEqual([])
   })
 })
+
+// Ägarens prov på en dator (#1016): liggande kamera, nära, bara huvud och axlar i bild.
+function picture(w: number, h: number, boxes: [left: number, right: number, top: number, bottom: number][], right = 0) {
+  const pixels = new Uint8Array(w * h).fill(200)
+  for (let y = 0; y < h; y++) for (let x = w / 2; x < w; x++) pixels[y * w + x] = 200 + right
+  for (const [l, r, top, bottom] of boxes) {
+    for (let y = Math.max(0, top); y < Math.min(h, bottom); y++) for (let x = Math.max(0, l); x < Math.min(w, r); x++) pixels[y * w + x] = 40
+  }
+  return pixels
+}
+type Boxes = Parameters<typeof picture>[2]
+const bust = (x: number, h: number): Boxes => [[x - 7, x + 7, h - 26, h - 14], [x - 15, x + 15, h - 14, h]]
+// En hel person mitt i en liggande bild, 48 × 36.
+const small = (x = 24, legs = 2): Boxes => [[x - 2, x + 2, 5, 10], [x - 4, x + 4, 10, 22], [x - legs - 2, x - legs, 22, 31], [x + legs, x + legs + 2, 22, 31]]
+
+function camera(w: number, h: number) {
+  const detector = createDetector(w, h)
+  let time = 0
+  const send = (boxes: Boxes | ((step: number) => Boxes), ms: number, right: (part: number) => number = () => 0) => {
+    const moves: Move[] = [], phases: string[] = []
+    let hint: string | undefined
+    for (let step = 0, start = time; time < start + ms; step++, time += 66) {
+      const found = detector.update(picture(w, h, typeof boxes === 'function' ? boxes(step) : boxes, right((time - start) / ms)), time)
+      moves.push(...found.moves)
+      phases.push(found.phase)
+      hint = found.hint
+    }
+    return { moves, phases, phase: phases.at(-1), hint }
+  }
+  const empty = () => send([], EMPTY_WAIT + 2000)
+  return { send, empty }
+}
+
+describe('bara hela kroppen godtas', () => {
+  it.each([['liggande', 48, 36], ['stående', 48, 64]])('huvud och axlar nära en %s kamera blir aldrig redo och ger inga rörelser', (_, w, h) => {
+    const { send, empty } = camera(w, h)
+    empty()
+    const still = send(bust(24, h), 3000)
+    expect(still.phases).not.toContain('ready')
+    expect(still.hint).toBe('back')
+    expect([36, 24, 36, 12, 24].flatMap(x => send(bust(x, h), 700).moves)).toEqual([])
+  })
+
+  it('säger åt den som står vid kanten att gå till mitten', () => {
+    const { send, empty } = camera(48, 36)
+    empty()
+    expect(send(small(8), 3000)).toMatchObject({ phase: 'stand', hint: 'middle' })
+  })
+
+  it('säger åt den som är för långt bort att gå närmare', () => {
+    const { send, empty } = camera(48, 64)
+    empty()
+    expect(send([[21, 27, 30, 55]], 3000)).toMatchObject({ phase: 'stand', hint: 'closer' })
+  })
+
+  it('en hel person framför datorns liggande kamera blir redo och kan röra sig', () => {
+    const { send, empty } = camera(48, 36)
+    empty()
+    expect(send(small(), 2500).phase).toBe('ready')
+    expect(send(small(36), 600).moves).toEqual(['left'])
+    send(small(), 600)
+    expect(send(small(24, 8), 600).moves).toEqual(['push'])
+  })
+
+  it('är inte längre redo när någon kommer för nära', () => {
+    const { send, empty } = camera(48, 36)
+    empty()
+    send(small(), 2500)
+    const near = send(bust(36, 36), 1000)
+    expect(near).toMatchObject({ phase: 'stand', hint: 'back', moves: [] })
+    expect(send(small(), 600).phase).toBe('ready')
+  })
+})
+
+describe('samma rörelse räknas inte om och om igen', () => {
+  const ready = () => {
+    const eye = camera(48, 36)
+    eye.empty()
+    eye.send(small(), 2500)
+    return eye
+  }
+
+  it('flimmer kring gränsen för en sväng ger en sväng', () => {
+    const { send } = ready()
+    // Två bilder strax över gränsen, en strax under, och så om igen.
+    expect(send(step => small(step % 3 === 2 ? 31 : 32), 4000).moves).toEqual(['left'])
+  })
+
+  it('en bild där kroppen försvinner släpper inte rörelsen', () => {
+    const { send } = ready()
+    expect(send(step => step % 6 === 5 ? [] : small(36), 4000).moves).toEqual(['left'])
+  })
+})
+
+describe('bakgrunden och utgångsläget', () => {
+  it('tar inte bakgrunden medan något rör sig i bild', () => {
+    const { send } = camera(48, 36)
+    const moving = send(step => small(step % 2 ? 12 : 36), EMPTY_WAIT + 3000)
+    expect(new Set(moving.phases)).toEqual(new Set(['empty']))
+    expect(send([], 2000).phase).toBe('stand')
+  })
+
+  it('följer kamerans exponering när bara en del av bilden blir ljusare', () => {
+    const { send, empty } = camera(48, 36)
+    empty()
+    send(small(), 2500)
+    const slow = send(small(), 20000, part => Math.round(part * 50))
+    expect(slow.moves).toEqual([])
+    expect(new Set(slow.phases)).toEqual(new Set(['ready']))
+  })
+
+  it('utgångsläget följer med den som sakta flyttar sig', () => {
+    const { send, empty } = camera(48, 36)
+    empty()
+    send(small(), 2500)
+    for (let x = 25; x <= 30; x++) expect(send(small(x), 3000).moves).toEqual([])
+    expect(send(small(21), 600).moves).toEqual(['right'])
+  })
+})
+
+// Mörk vägg (#1016): färgbilder, tre värden per punkt.
+type Color = [number, number, number]
+function room(wall: Color, clothes: Color, boxes: Boxes, noise = 0, seed = 0) {
+  const pixels = new Uint8Array(64 * 48 * 3)
+  for (let i = 0; i < 64 * 48; i++) {
+    const x = i % 64, y = Math.floor(i / 64)
+    const body = boxes.some(([l, r, top, bottom]) => x >= l && x < r && y >= top && y < bottom)
+    for (let c = 0; c < 3; c++) pixels[i * 3 + c] = (body ? clothes : wall)[c]! + (noise ? (i * 7 + c * 3 + seed * 5) % (noise * 2 + 1) - noise : 0)
+  }
+  return pixels
+}
+// En hel person i en liggande bild, 64 × 48: 38 punkter hög. `lift` är hoppets höjd, `duck` hur mycket huvudet sjunker.
+function person({ x = 32, lift = 0, duck = 0, legs = 3 } = {}): Boxes {
+  return [
+    [x - 3, x + 3, 5 + duck - lift, 12 + duck - lift], [x - 5, x + 5, 12 + duck - lift, 28 - lift],
+    [x - legs - 2, x - legs, 28 - lift, 43 - lift], [x + legs, x + legs + 2, 28 - lift, 43 - lift]
+  ]
+}
+function inRoom(wall: Color = [200, 200, 200], clothes: Color = [40, 40, 40], noise = 0) {
+  const detector = createDetector(64, 48)
+  let time = 0, step = 0
+  const send = (boxes: Boxes, ms: number) => {
+    const moves: Move[] = []
+    let phase = ''
+    for (const end = time + ms; time < end; time += 50) {
+      const found = detector.update(room(wall, clothes, boxes, noise, step++), time)
+      moves.push(...found.moves)
+      phase = found.phase
+    }
+    return { moves, phase }
+  }
+  const ready = (pose = person()) => { send([], EMPTY_WAIT + 2000); return send(pose, 2500).phase }
+  return { send, ready }
+}
+
+describe('små rörelser inomhus', () => {
+  it.each<[string, Parameters<typeof person>[0], Move]>([
+    ['ett litet hopp, en tjugondel av kroppens höjd', { lift: 2 }, 'jump'],
+    ['ett grunt knäböj', { duck: 6 }, 'duck']
+  ])('känner igen %s', (_, pose, move) => {
+    const { send, ready } = inRoom()
+    ready()
+    expect(send(person(pose), 250).moves).toEqual([move])
+  })
+
+  it('en punkts darrning är inget hopp och ingen duckning', () => {
+    const { send, ready } = inRoom()
+    ready()
+    expect([1, 0, 1, 0].flatMap(lift => send(person({ lift }), 500).moves)).toEqual([])
+    expect([1, 0, 1, 0].flatMap(duck => send(person({ duck }), 500).moves)).toEqual([])
+  })
+})
+
+describe('mörk vägg', () => {
+  it.each<[string, Color, Color]>([
+    ['mörka kläder mot en något ljusare mörk vägg', [62, 62, 62], [38, 38, 38]],
+    ['blå kläder mot en brun vägg med samma gråton', [75, 45, 30], [30, 45, 120]]
+  ])('ser %s', (_, wall, clothes) => {
+    const { send, ready } = inRoom(wall, clothes)
+    expect(ready()).toBe('ready')
+    expect(send(person({ x: 22 }), 500).moves).toEqual(['right'])
+  })
+
+  it('bildbrus i ett mörkt rum ger varken kropp eller rörelser', () => {
+    const { send, ready } = inRoom([60, 60, 60], [20, 20, 20], 6)
+    expect(ready()).toBe('ready')
+    expect(send(person(), 3000).moves).toEqual([])
+  })
+})
+
+describe('vänster och höger är lika', () => {
+  it.each([24, 32, 40])('ett lika stort steg åt båda håll räknas när man står vid %i', x => {
+    const { send, ready } = inRoom()
+    expect(ready(person({ x }))).toBe('ready')
+    // Bilden är inte spegelvänd: spelarens vänster är bildens höger.
+    expect(send(person({ x: x + 11 }), 500).moves).toEqual(['left'])
+    send(person({ x }), 500)
+    expect(send(person({ x: x - 11 }), 500).moves).toEqual(['right'])
+  })
+})
