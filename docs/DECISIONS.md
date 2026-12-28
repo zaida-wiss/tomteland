@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Minispelets bakgrund fyller hela TV-skärmen (ägaren, [#1140](https://github.com/zaida-wiss/tomteland/issues/1140))
+Ägaren: ”hela skärmen skall fyllas ut med skridskobakgrunden. Samma i varje minispel. Minispelens bakgrund skall synas i bild. Alven skall vara nere i vänster hörn på dessa bilder istället”. Gäller före start, under spelet och på resultatet. Ersätter den inramade rutan och de frostade panelerna bakom minispelen på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
+
+Tolkningar, ej bekräftade: Skridskoåkningen och Skridskoloppet har egna banor, övriga minispel står mot platsens bild. Texten läses med mörk textskugga i stället för panel. ”0 av N klara” syns inte på TV:n utan läses bara upp av skärmläsare (det visas på spelarraden).
+
 ## 2026-12-28 – Aldrig mord när barn spelar (ägaren, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133))
 ”Mordet får inte spelas om det är barn med i spelet” och ”Mord får absolut inte vara mysteriet om det finns barn med och spelar”. Gäller oavsett ton. Skärper [barnversionens mysterier](DECISIONS_2026_07.md): det räcker att en spelare är barn. Se [mysteriet](specs/MYSTERY_SPEC.md#aldrig-mord-med-barn).
 

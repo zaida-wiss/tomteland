@@ -1154,6 +1154,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     phase: game.phase, paused: game.paused, players: remaining,
     // I lobbyn visar läget vilket val som är låst. Under spelet behövs det bara i läge B.
     ...game.mode && (game.mode === 'mini' || game.phase === 'lobby') && { mode: game.mode },
+    // TV:n visar skridskobanan i helskärm även före start och på resultatet (#1140).
+    ...!game.menu && (game.pick === 'skridskor' || game.pick === 'skridskolopp') && { bana: game.pick },
     ...game.menu && { menu: MENU.map(item => ({ ...item, open: (present?.length ?? remaining) >= item.players })) },
     ...game.extra && { extra: true },
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,

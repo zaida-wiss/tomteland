@@ -142,6 +142,8 @@ export interface GameView {
   cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
+  /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
+  bana?: 'skridskor' | 'skridskolopp'
   preparation?: {
     /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
     round?: number

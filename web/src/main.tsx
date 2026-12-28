@@ -40,6 +40,7 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
+import { minispelvy } from './minispelvy'
 import { placeNames, sceneAt } from './scenes'
 import { Plats } from './Resultattabell'
 import { alvFor, alvar } from './alvar'
@@ -51,6 +52,7 @@ import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
 import './minispel-ram.css'
+import './helskarm.css'
 import { Profiles, PlayerBar } from './Profiles'
 import { TittaLank, watchLink } from './TittaLank'
 import { devBridge } from './devBridge'
@@ -579,7 +581,7 @@ function App() {
   }, [])
 
   return (
-    <main className={tv ? 'tv' : undefined} data-playing={playing}>
+    <main className={tv ? 'tv' : undefined} data-playing={playing} data-minispel={tv ? minispelvy(game) : undefined}>
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)}
         // Ingen totalsumma bredvid ett resultat (#1101).
