@@ -66,7 +66,7 @@ let made = 0
 try {
   for (const [id, text] of Object.entries(manuscript)) {
     const target = join(outDir, `${id}.mp3`)
-    const tracked = id in nisse || id.startsWith('berattare-larm-')
+    const tracked = id in nisse || id in narrator
     if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
     const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
