@@ -16,6 +16,8 @@ export type Ahead = { kind: 'jump' | 'duck' | 'turn', text: string, ms: number }
 export const KAMERAFEL = 'Kameran går inte att använda. Tryck på ♿ för att styra med knappar.'
 /** Så länge före ett hinder som beskedet visas. Samma som servern ger (`WARN`). */
 export const WARN = 3000
+/** Så länge man får öva när testet är klart, innan det räknas som Redo. */
+const PRACTICE = 30
 /** Så länge man ska stå i mitten, och hålla armarna ute, för att det ska räknas. */
 const CENTRED = 800
 const ARMS = 600
@@ -143,7 +145,26 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
   useEffect(() => { if (step) beep(440 + step * 110) }, [step])
   const start = useRef(ready)
   start.current = ready
-  useEffect(() => { if (done) start.current?.() }, [done, !!ready])
+  // Den som just klarat testet får öva en stund. Har man redan övat räknas man som redo direkt.
+  const practised = useRef(!!saved)
+  const [practice, setPractice] = useState<number>()
+  useEffect(() => {
+    if (!done || !ready) return
+    if (practised.current) return start.current?.()
+    const end = Date.now() + PRACTICE * 1000
+    const update = () => {
+      const left = Math.ceil((end - Date.now()) / 1000)
+      setPractice(Math.max(0, left))
+      if (left <= 0) start.current?.()
+    }
+    update()
+    const timer = window.setInterval(update, 250)
+    return () => {
+      window.clearInterval(timer)
+      setPractice(undefined)
+      practised.current = true
+    }
+  }, [done, !!ready])
   const soon = useSoon(ahead)
   const warned = soon !== undefined
   useEffect(() => { if (warned) beep(880) }, [warned, ahead?.kind])
@@ -213,6 +234,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
             : `Steg ${step + 1} av ${steps.length}: ${steps[step]!.text}.`}
         </p>
       )}
+      {!!practice && <p className="akar-ova">Öva: <span role="timer">{practice}</span> s kvar. Redo startar.</p>}
       {/* Ett tips i taget. */}
       {!camera.error && !racing && (camera.dark ? <Ljus light="dark" redo={done} />
         : hint ? <p><span aria-hidden="true">💡</span> {hint}</p>

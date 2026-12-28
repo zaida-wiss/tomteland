@@ -346,3 +346,10 @@ describe('den som har kraschat', () => {
     else expect(now2.fallen).toBeUndefined()
   })
 })
+
+// Ägaren 2026-12-28 (#1159): man övar före Redo, och efter sista Redo kommer en kort nedräkning.
+describe('nedräkningen efter Redo', () => {
+  it('är lika kort före första rundan som före de andra', () => {
+    expect(FIRST_COUNTDOWN).toBe(COUNTDOWN)
+  })
+})

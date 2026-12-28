@@ -1426,3 +1426,7 @@ Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går
 
 ## 2026-12-28 – Fem sekunders nedräkning före start, och gå närmare (ägaren, ärende #1159)
 "Låt spelarna få testa innan spelet börjar, från 5 sekunder räknas det ner även på mobilen då går det inte längre att prova." "Små barn får gå närmare kameran för att nå ut till sidorna." Gäller båda banorna. Den tidigare regeln om att minispel inte har någon nedräkning gäller inte den här startsignalen. Tipset står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – 30 sekunders övning före Redo (ägaren, ärende #1159)
+"Låt spelarna få prova 30 sekunder var med en redoknapp." Rörelsetesten har ingen tidsgräns. När allt lyst grönt får spelaren öva i upp till 30 sekunder, Redo avslutar tidigare, och sedan räknas det ned till start. Gäller båda banorna. Ersätter att Redo räknas av sig själv när allt är grönt, och de 30 sekunderna före första omgången. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: nedräkningen efter sista Redo är 8 sekunder, så att man hinner tillbaka, och de fem sista visas stort. Övningstiden gäller bara första gången.

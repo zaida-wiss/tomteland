@@ -137,7 +137,8 @@ function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
 
 export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skating: Skating, send: (move: Move) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
   const left = useCountdown(skating.remaining)
-  const count = lastFive(skating.stage, left)
+  // Under väntan på allas Redo går serverns klocka inte: då räknas inget ned.
+  const count = ready || waiting ? undefined : lastFive(skating.stage, left)
   // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const [buttons] = useStyrning()
