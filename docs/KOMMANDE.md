@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Introt utan presentationen av byborna och grannskapen (i stage) – [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)
 - Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
@@ -36,7 +37,7 @@
 - Android: tangentbordet öppnas inte när spelaren ska skriva sitt namn – [#788](https://github.com/zaida-wiss/tomteland/issues/788)
 - Visa alltid helkroppsbild på den nisse det berör, stor bild – [#791](https://github.com/zaida-wiss/tomteland/issues/791)
 - Spelet: ta bort onödig text om vem man väntar på – [#796](https://github.com/zaida-wiss/tomteland/issues/796)
-- Rummet på platsen: 5 nissar presenterar sig i bild och röst, i stället för introts presentation – [#795](https://github.com/zaida-wiss/tomteland/issues/795), [#209](https://github.com/zaida-wiss/tomteland/issues/209)
+- Rummet på platsen: 5 nissar presenterar sig i bild och röst, efter att introts presentation tagits bort – [#795](https://github.com/zaida-wiss/tomteland/issues/795), [#209](https://github.com/zaida-wiss/tomteland/issues/209)
 - Riktiga bilder för fördelar och köp i stället för symboler – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
 - Rita-gissa mobil: mer rityta, mindre knappar, grön färg och reglage för pennans storlek – [#798](https://github.com/zaida-wiss/tomteland/issues/798)
 - TV: visa vems tur det är i varje minispel och runda, med namn och stor bild – [#799](https://github.com/zaida-wiss/tomteland/issues/799)

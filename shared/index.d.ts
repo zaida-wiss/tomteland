@@ -139,8 +139,7 @@ export interface GameView {
   narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
-  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
-  story?: { relations: string[] } | { alarm: string }
+  story?: { alarm: string }
   tone?: Tone
   /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
   bana?: 'skridskor' | 'skridskolopp'

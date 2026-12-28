@@ -31,7 +31,6 @@ import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
-import { Cast } from './Cast'
 import { Fordelar, usable } from './Fordelar'
 import { PekaUtMobil, PekaUtTv } from './PekaUt'
 import { Misstankt } from './Misstankt'
@@ -154,7 +153,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   )
 }
 
-function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
+function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
   const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.race?.stage === 'done' || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
@@ -209,12 +208,9 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.narrationFor && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
-      {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
-        <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
-      )}
-      {game.story && game.phase !== 'intro' && !game.paused && !playing && !game.drawing && (
+      {game.story && !game.paused && !playing && !game.drawing && (
         <div className="story">
-          {'alarm' in game.story ? <strong>{game.story.alarm}</strong> : game.story.relations.map(line => <p key={line}>{line}</p>)}
+          <strong>{game.story.alarm}</strong>
         </div>
       )}
       {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
@@ -421,10 +417,6 @@ function App() {
   const [ended, setEnded] = useState<'left' | 'ended'>()
   const [narrationProgress, setNarrationProgress] = useState(0)
   const [near, setNear] = useState<[string, string]>()
-  const [castStage, setCastStage] = useState(false)
-  const introDone = useCallback(() => { if (socket.connected) socket.emit('host', 'introdone') }, [])
-  // Efter alvens ord presenteras alla nissar och bybor. Först därefter går spelet vidare i mobilerna.
-  useEffect(() => { if (game?.phase !== 'intro') setCastStage(false) }, [game?.phase])
   // Mobilerna sparar varje replik i detektivboken. TV:n skriver ut den och har ingen egen logg.
   useEffect(() => {
     const rum = currentRoom()
@@ -595,9 +587,8 @@ function App() {
         onProgress={setNarrationProgress}
         onEnd={() => {
           if (game.narration && socket.connected) socket.emit('narrated', game.narration)
-          if (game.phase !== 'intro' || game.narration !== 'berattare-intro') return
-          if (game.cast) setCastStage(true)
-          else introDone()
+          // Alven har pratat klart: alla går vidare utan att trycka Klar.
+          if (game.phase === 'intro' && game.narration === 'berattare-intro' && socket.connected) socket.emit('host', 'introdone')
         }} />}
       {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
         // På skärmen med vad som har hänt står texten redan stort (#946).
@@ -676,7 +667,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} castStage={castStage} introDone={introDone} liveStrokes={liveStrokes} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
