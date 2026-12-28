@@ -2,11 +2,11 @@ import { auctionManuscript } from './auction.js'
 import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
-import { quipManuscript } from './quips.js'
+import { quipManuscript, spot } from './quips.js'
 import { sampleCatalogue } from './story-blocks.js'
 
 // Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
-const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
+export const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
 const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
   pack.villagers.map(reporter => [larmId(reporter, pack.event), alarmText(reporter, pack.alarm)])))
 
@@ -50,7 +50,20 @@ export function narrationManuscript(): Record<string, string> {
   }
 }
 
+/** Det berättaren säger nu: ett skämt eller tips till en viss nisse (#1108, #1115), annars den vanliga texten. */
 export function narration(game: Game): string | undefined {
+  const text = scripted(game)
+  const quip = game.quip
+  // Resultatlistorna visas utan berättare (#514, #529, #760).
+  const listed = !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished)
+  if (!quip || listed || game.paused || game.phase === 'lobby' || game.phase === 'final' || game.news || game.auction || game.menu) return text
+  // Repliken sägs klart även om omgången hinner ta slut, och texten före den spelas inte om.
+  if (!quip.done && quip.phase === game.phase) return quip.clip
+  return text === quip.over && spot(game)?.key === quip.key ? undefined : text
+}
+
+/** Berättarens vanliga text för läget. */
+export function scripted(game: Game): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
@@ -59,8 +72,6 @@ export function narration(game: Game): string | undefined {
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
   if (game.auction) return game.auction.resolved || game.auction.war ? undefined : 'berattare-auktion'
-  // Skämtet om den som just åkte ut (#1108) sägs klart, även om heatet hinner ta slut.
-  if (game.quip && !game.quip.done && (game.skating || game.race)) return game.quip.clip
   // Resultatet visas utan berättare (#760).
   if (game.summary) return
   // Tyst under fönstret före minispelet (#322).

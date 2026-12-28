@@ -67,7 +67,9 @@ test('för lågt saldo stoppar köpet, och efter minispelet ryms allt utan skrol
   await skipSummary(tv)
   for (const phone of phones) {
     await expect(phone.getByRole('button', { name: /Köp ett samtal/ })).toBeDisabled()
-    await expect(phone.getByText('Du har 0 tomtepengar.')).toBeVisible()
+    // Ägaren 2026-12-28: saldot står bara högst upp.
+    await expect(phone.getByText('Du har inte råd.')).toBeVisible()
+    await expect(phone.getByRole('img', { name: '0 tomtepengar' }).first()).toBeVisible()
     await expectMobileFit(phone)
   }
   await phones[0].screenshot({ path: process.env.SHOT ?? 'test-results/samtal-efter.png' })

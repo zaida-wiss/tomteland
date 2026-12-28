@@ -29,6 +29,8 @@ Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor 
 
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
+Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)).
+
 ## Regler
 
 - Varje spel tar med alla minispel i MVP som går att spela. Julcharader spelas bara på en plats. En plats vars minispel inte är byggt för antalet spelare (Säker på det? Fysiskt) får ett annat byggt minispel (ägaren 2026-12-26, [#902](https://github.com/zaida-wiss/tomteland/issues/902)).

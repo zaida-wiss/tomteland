@@ -16,6 +16,12 @@ export type Scene = keyof typeof scenes
 /** Vad som har hänt har en egen bild per sorts händelse (#1122), i web/public/handelser/. Mobilen visar den beskuren. */
 export const events = ['theft', 'disappearance', 'murder', 'kidnapping'] as const
 
+/** Platsens namn, så att man ser var i spelet man är (#1103). */
+export const placeNames: Record<Scene, string> = {
+  by: 'Byn', biblioteket: 'Biblioteket', skogsstigen: 'Skogsstigen', tomteverkstaden: 'Tomteverkstaden',
+  'frusna-sjon': 'Frusna sjön', kyrkan: 'Kyrkan', auktionssalen: 'Auktionssalen', detektivstugan: 'Detektivstugan'
+}
+
 const byPhase: Record<string, Scene> = {
   'round-2': 'biblioteket', 'round-3': 'skogsstigen', 'round-4': 'tomteverkstaden',
   'round-5': 'frusna-sjon', 'round-6': 'kyrkan',

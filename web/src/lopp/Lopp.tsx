@@ -114,7 +114,7 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
       <h2>Skridskolopp</h2>
       {race.results ? (
         <div className="skridsko-framme lopp-framme">
-          <Resultattabell names={names} profiles={profiles} rows={race.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: ms === undefined ? 'Nådde inte målet' : seconds(ms) }))} />
+          <Resultattabell names={names} profiles={profiles} rows={race.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: ms === undefined ? 'Nådde inte målet' : seconds(ms), clock: ms !== undefined }))} />
         </div>
       ) : race.stage === 'done' ? <p>Klart!</p> : (
         <>

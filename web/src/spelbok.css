@@ -1,5 +1,12 @@
 .spelbok { display: grid; gap: .5rem; width: 100%; justify-items: center }
 .spelbok label { display: grid; gap: .25rem; width: 100%; text-align: left }
+/* Vad som har hänt (#1126): utan egen platta, spelbokens glas räcker. Liten text, så att boken ryms utan att sidan rullar. */
+.spelbok-larm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; width: 100%; text-align: left }
+.spelbok-larm img { grid-column: 1 / -1; width: 100%; height: 14vh; object-fit: cover; border-radius: .6rem }
+.spelbok-larm p { margin: 0; color: #fff7db; font-size: .85rem; line-height: 1.3 }
+/* Listan lämnar plats för larmet. Med tangentbordet framme får anteckningarna hela ytan. */
+.spelbok-larm ~ .misstankar { max-height: calc(56vh - 7rem) }
+@media (max-height: 420px) { .spelbok-larm { display: none } }
 .spelbok textarea {
   width: 100%; font: inherit; color: #fff7db; resize: vertical;
   background: var(--glas); border: 1px solid var(--glas-kant); border-radius: 1rem; padding: .75rem;

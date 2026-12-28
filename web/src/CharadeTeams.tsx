@@ -14,7 +14,7 @@ export function CharadeTeams({ round, nisse, profiles }: Props) {
           <section key={act.team} aria-label={teamName(act.team - 1)}>
             <p><strong>{teamName(act.team - 1)}</strong> · {nisse(act.actor)} visar</p>
             {round.finished ? <>
-              <CharadeChoices round={{ ...act, points: round.points }} nisse={nisse} profiles={profiles} tight />
+              <CharadeChoices round={act} nisse={nisse} profiles={profiles} tight />
               {!act.correct.length && <p>Ingen gissade rätt.</p>}
             </> : !!act.correct.length && <CharadeResult seats={act.correct} nisse={nisse} profiles={profiles} detail={() => '✓'} />}
           </section>

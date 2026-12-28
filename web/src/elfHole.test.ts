@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl, faceOval } from './elfHole'
+import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl, faceOval, portraitBands } from './elfHole'
 
 // Publikt gränssnitt som testas (beslutet 2026-12-19, "Ansiktet anpassas till ett hål i nissen"):
 //   nisseIds           -> alla nissebilder, unika (inga dubletter)
@@ -108,4 +108,24 @@ describe('bildfilernas mått', () => {
       expect(hole.rx / hole.ry).toBeCloseTo(faceOval.width / faceOval.height, 5)
     }
   })
+})
+
+// Resultattabellen (#1103): stående porträtt med hela luvan, lika stort ansikte för alla.
+test('porträttet är stående 3:4 med ansiktet lika stort och på samma plats, och hela luvan inom rutan', () => {
+  for (const id of nisseIds) {
+    const hole = holeFor(id)
+    const r = Math.min(hole.rx, hole.ry)
+    const box = viewBoxFor(id, 'portratt')
+    expect(box.width / box.height).toBeCloseTo(3 / 4)
+    expect(2 * r / box.width).toBeCloseTo(.45, 2)
+    expect((hole.cx - box.x) / box.width).toBeCloseTo(.5)
+    expect((hole.cy - box.y) / box.height).toBeCloseTo(4.2 / 5.9)
+    const [face, hat] = portraitBands(id)
+    // Ansiktet ritas utan att tryckas ihop.
+    expect(face.height).toBeCloseTo(face.to - face.from)
+    expect(face.from).toBeLessThan(hole.cy - hole.ry)
+    // Luvans översta punkt hamnar inom rutan.
+    const top = viewBoxFor(id, 'stand').y
+    expect(hat.y + top * hat.height / (hat.to - hat.from)).toBeGreaterThanOrEqual(box.y - .5)
+  }
 })

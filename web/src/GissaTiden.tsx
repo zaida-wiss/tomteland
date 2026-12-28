@@ -74,7 +74,7 @@ function Reveal({ reveal, names, profiles, utslag }: { reveal: Reveal, names?: s
     )}
     {table ? (
       <Resultattabell names={names} profiles={profiles} rows={rows.map(row => ({
-        seat: row.seat, place: row.place, points: row.amount,
+        seat: row.seat, place: row.place, points: row.amount, clock: true,
         detail: (row.late ? clock(row.time) + ' (för sent)' : clock(row.time)) + (row.shared ? ', delad plats' : row.winner ? ', vinnare' : '')
       }))} />
     ) : (

@@ -17,7 +17,6 @@ export function Resultat({ result, names, profiles = [], tv, seat }: { tv: boole
   }
   return (
     <div className={result.rows.length > 16 ? 'resultat tät' : 'resultat'} role="region" aria-label="Resultat och poäng">
-      <h3>Resultat och poäng</h3>
       {/* Bara det man kammade hem i minispelet, ingen totalsumma (#1101). */}
       <Resultattabell rows={result.rows.map(row => ({ seat: row.seat, points: row.earned }))} names={names} profiles={profiles} />
       {!!result.advantages?.length && <p>Använda fördelar: {result.advantages.map(used => `${name(used.seat)} (${NAMES[used.kind]})`).join(', ')}</p>}
