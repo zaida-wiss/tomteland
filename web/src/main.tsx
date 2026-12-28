@@ -313,6 +313,8 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
             ? !game.preparation && <SkridskoTv skating={game.skating} names={namn} profiles={profiles} />
             : (skating && <SkridskoMobil skating={game.skating} paused={!!game.paused}
                 send={move => { if (socket.connected) socket.volatile.emit('skate', move) }}
+                waiting={game.preparation && game.me && !game.preparation.watching && game.preparation.ready
+                  ? { votes: game.preparation.votes, needed: game.needed, voted: game.preparation.voted, start: () => { if (socket.connected) socket.emit('override', game.phase) } } : undefined}
                 ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.race && (tv
@@ -320,6 +322,8 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
             : (race && <LoppMobil race={game.race} paused={!!game.paused}
                 send={(side, trouble, full) => { if (socket.connected) socket.emit('lean', side, trouble, full) }}
                 // Gröna steg i kameran räcker som Redo (#1143).
+                waiting={game.preparation && game.me && !game.preparation.watching && game.preparation.ready
+                  ? { votes: game.preparation.votes, needed: game.needed, voted: game.preparation.voted, start: () => { if (socket.connected) socket.emit('override', game.phase) } } : undefined}
                 ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}

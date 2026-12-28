@@ -61,6 +61,9 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0]!.getByRole('list', { name: 'Gör så här' })).toBeVisible()
+  // #1159: Redo går inte att trycka på förrän rörelserna har lyst grönt.
+  await expect(phones[0]!.getByRole('button', { name: 'Redo', exact: true })).toBeDisabled()
+  await expect(phones[0]!.getByText('Kvar: höger, vänster')).toBeVisible()
   // Ingen trycker på Redo inför heatet: skären räcker.
   for (const phone of phones) await gung(phone, 'skate')
   await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 45000 })

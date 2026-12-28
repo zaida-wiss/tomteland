@@ -1419,3 +1419,7 @@ Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En 
 
 ## 2026-12-28 – Hopplinjen ligger nära marken (ägaren, ärende #1159)
 "Hoppa över linjen är alldeles för högt, den ska vara nära marken." Den gröna linjen ligger strax ovanför fötterna, efter var de har synts, annars vid bildens nederkant. Ett litet hopp räcker. Själva hoppet mäts fortfarande som att kroppen lyfter; en nick räknas inte. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Rörelsetesten är obligatoriska före Redo (ägaren, ärende #1159)
+"Vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden." "Innan man får trycka redo." Gäller båda banorna. Ersätter att rörelsestegen går vidare av sig själva efter 20 sekunder. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går fortfarande vidare. Testet görs en gång per flik och bana. Redo räknas av sig själv när allt är grönt.

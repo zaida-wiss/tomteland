@@ -38,13 +38,14 @@ main:not(.tv, :has(.wyr-mobile)) {
   main:not(.tv) .own .name-field input { padding-block: .15rem }
 }
 /* Redigera i en separat vy med samma tillstånd. När tangentbordet stängs
-   återkommer hela formuläret och aktuell profil. */
+   återkommer hela formuläret och aktuell profil.
+   Det riktiga namnets fält ligger direkt i nissen (.elf), inte i .name-field (#1161). */
 @media (max-height: 520px) {
   main:not(.tv):has(#number:focus) :is(header, .game-card),
-  main:not(.tv):has(.name-field input:focus) .panel > :not(.own),
+  main:not(.tv):has(:is(.name-field, .elf) input:focus) .panel > :not(.own),
   /* Det som innehåller fältet får aldrig gömmas: då tappar det fokus och Androids tangentbord stängs direkt (#989). */
-  main:not(.tv) .own:has(.name-field input:focus) > :not(.name-field, .elf, :has(.name-field)) { display: none }
-  main:not(.tv) .own:has(.name-field input:focus) :is(.elf-portrait, .reroll, .balance) { display: none }
+  main:not(.tv) .own:has(:is(.name-field, .elf) input:focus) > :not(.name-field, .elf, :has(.name-field)) { display: none }
+  main:not(.tv) .own:has(:is(.name-field, .elf) input:focus) :is(.elf-portrait, .reroll, .balance) { display: none }
 }
 main[data-playing=true]:not(.tv, :has(.wyr-mobile)) {
   & .own { padding: .25rem }
