@@ -50,6 +50,17 @@ describe('skridskoloppet på TV:n', () => {
     expect(html).toContain('4,2 s')
   })
 
+  // #1190: samma sidosaker som på hinderbanan, styrda av den sista kvar.
+  it('sidorna rör sig med klungan, står stilla när ingen åker och backar aldrig', () => {
+    const sidor = (html: string) => /<div class="skridsko-omgivning".*?<\/div>/.exec(html)?.[0]
+    expect(sidor(tv([racer(1, { pos: 10 })]))).toContain('gran.webp')
+    expect(sidor(tv([racer(1, { pos: 14 })]))).not.toBe(sidor(tv([racer(1, { pos: 10 })])))
+    // En som står kvar stoppar inte de andras fart, och den som kommer i mål drar inte tillbaka bilden.
+    // Den sista är före första bildbytet, så att horisonten är densamma.
+    expect(sidor(tv([racer(1), racer(2, { pos: 28 })]))).toBe(sidor(tv([racer(1, { pos: 14 }), racer(2, { pos: 14 })])))
+    expect(sidor(tv([racer(1, { pos: 5 }), racer(2, { pos: 100, ms: 20000 })]))).toBe(sidor(tv([racer(1, { pos: 14 }), racer(2, { pos: 91 })])))
+  })
+
   it('har en målportal vid banans slut', () => {
     expect(tv([racer(1)])).toContain('malbage.webp')
   })

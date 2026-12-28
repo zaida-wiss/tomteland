@@ -52,7 +52,7 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 Texterna står i [quips.ts](../../../server/src/quips.ts).
 
 ## Bilder
-Ägarens bildserie `web/public/skridsko/loppbanan-1.webp` (start) till `-4.webp` (framme vid kyrkan) tonar över i varandra och zoomas lätt mot flyktpunkten när den sista kvar passerar ungefär en fjärdedel, halva och tre fjärdedelar. `malbage`, `snosprut` och `issprut` är utskurna ur ägarens bild med äkta genomskinlighet. Med mindre rörelse zoomas inget.
+Ägarens bildserie `web/public/skridsko/loppbanan-1.webp` (start) till `-4.webp` (framme vid kyrkan) tonar över i varandra och zoomas lätt mot flyktpunkten när den sista kvar passerar ungefär en fjärdedel, halva och tre fjärdedelar. `malbage`, `snosprut` och `issprut` är utskurna ur ägarens bild med äkta genomskinlighet. Med mindre rörelse zoomas inget. Sidorna rör sig med framfarten, se [bakgrunden rör sig](skridskoakning.md#bakgrunden-rör-sig-ägaren-2026-12-28-1190).
 
 ## Tekniskt
 Mobilen skickar bara åt vilken sida man lutar (`lean`), aldrig någon bild. Servern räknar läge, fart och avdrift. TV:n räknar fram glidet mellan serverns besked på samma sätt.

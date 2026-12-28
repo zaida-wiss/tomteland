@@ -1,5 +1,4 @@
 /* Skridskoloppet (#1107). Bygger på skridskoåkningens stilar. */
-.lopp-bana .skridsko-vy { transition: transform 1.5s linear, opacity 1.5s linear }
 .skridsko-framme.lopp-framme { background-image: url(/skridsko/loppbanan-4.webp) }
 .lopp-mal { height: auto }
 .lopp-bana li .skridsko-bak { width: 85% }
