@@ -8,6 +8,16 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar (ej bekräftade): ett samtal som inte hörts klart ligger kvar till nästa stuga, och inget nytt samtal går att köpa så länge. I Bara minispel finns ingen stuga och inga samtal. Stugan är tills vidare fönstret efter minispelet, före auktionen; att flytta den till efter auktionen är [#314](https://github.com/zaida-wiss/tomteland/issues/314). Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
+## 2026-12-28 – Utvecklingsvyns knappar följer spelen och spelets gång (ägaren, [#1112](https://github.com/zaida-wiss/tomteland/issues/1112))
+Ägaren: ”uppdatera knapparna så de stämmer med spelen och spelets gång”. Knapparna står under rubriker i spelets ordning: start, varje runda, minispel, slutet och verktyg. Minispelsknapparna byggs ur menyns lista, så att ett nytt minispel får en knapp av sig självt. Ersätter att Nisserace på skridskor inte har någon knapp förrän den byggs (2026-12-23): den är byggd.
+
+Tolkningar, ej bekräftade: ”Detektivläget före nästa plats” är borttagen, eftersom den landade i samma läge som platsens ”Snart minispel”. Skridskoåkningen och Paketet som sprängs öppnas i Bara minispel, där de spelas.
+
+## 2026-12-28 – Julmusik i bakgrunden på samtliga spel (ägaren, [#1109](https://github.com/zaida-wiss/tomteland/issues/1109))
+Ägaren: ”kan man även få lite passande julmusik i bakgrunden?”, ”ja, bygg julmusiken” och ”Lägg till julmusik i bakgrunden på samtliga spel.” Musiken hörs på TV:n genom hela spelet och under alla minispel, även kommande, se [minispelsreglerna](specs/minispel/README.md#julmusik-beslut-2026-12-28-1109).
+
+Tolkningar, ej bekräftade: musiken hörs bara på TV:n, inte i mobilerna eller på tittarlänken; den börjar vid första trycket på TV:n, sänks medan något talar och stängs av med TV:ns ljudknapp (samma knapp som för berättaren); fem fria melodier spelas i tur och ordning som speldosa, syntetiserade i webbläsaren utan ljudfiler.
+
 ## 2026-12-28 – Skridskoloppet (ägaren, [#1107](https://github.com/zaida-wiss/tomteland/issues/1107))
 Ett nytt minispel i Bara minispel, skilt från skridskoåkningen med hinder: rakt fram, farten beror på hur ofta man gungar i sidled, stannar man åt ett håll åker man dit och i snödrivan är man ute. Alla startar på samma linje, den snabbare syns längre fram och bilden följer den sista som är kvar genom ägarens fyra bilder till kyrkan. Tolkningarna (heat om högst fem, takt, gränser, pott) står i [specen](specs/minispel/skridskolopp.md#tolkningar-ej-bekräftade).
 

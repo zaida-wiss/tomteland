@@ -17,7 +17,7 @@ import { closes as lettersCloses, lettersActive } from './letters.js'
 import { parcelActive, parcelCloses } from './parcel.js'
 import { raceActive, raceCloses, SIDES, TROUBLES, type Side, type Trouble } from './race.js'
 import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from './skating.js'
-import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
+import { devJump, DEV_PLACES, DEV_STEPS, type DevPlace } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
@@ -630,10 +630,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (room?.tv === socket && typeof reply === 'function') reply(room.session.game?.order?.slice(0, 9) ?? [])
     })
     if (devTools) socket.on('devJump', (place, step) => enqueue(async () => {
-      if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !DEV_PLACES.includes(place)) return
+      if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !(DEV_PLACES as string[]).includes(place)) return
       if (step !== undefined && !DEV_STEPS.includes(step)) return
-      const game = devJump(room.session.game ?? newGame(), online(room), place, now(), children(room, online(room)), step)
-      if (game) await commit(room, game, true)
+      const game = devJump(room.session.game ?? newGame(), online(room), place as DevPlace, now(), children(room, online(room)), step)
+      // Lobbyn är ingen spelstart: mobiler utan vald nivå blir kvar.
+      if (game) await commit(room, game, place !== 'lobby')
     }))
 
     let hidden = false

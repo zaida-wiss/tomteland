@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101)
 - Säker på det?: alla röstar efter utmaningen om den klarades (i stage) – [#1095](https://github.com/zaida-wiss/tomteland/issues/1095)
 - Satsningen: tumme upp, tumme ner och överstruken peng på knapparna, och runda mynt (i stage) – [#1093](https://github.com/zaida-wiss/tomteland/issues/1093)
@@ -75,3 +76,4 @@
 - Vallistan och berättarens logg ska få minst två tredjedelar av skärmen – [#1040](https://github.com/zaida-wiss/tomteland/issues/1040), [#1041](https://github.com/zaida-wiss/tomteland/issues/1041)
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)
+- Utvecklingsvyns knappar följer spelen och spelets gång – [#1112](https://github.com/zaida-wiss/tomteland/issues/1112)
