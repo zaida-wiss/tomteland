@@ -9,7 +9,7 @@ it('visar bara poängen från minispelet, ingen totalsumma, mest först', () => 
   expect(html).toContain('Resultat och poäng')
   expect(html.indexOf('Bo')).toBeLessThan(html.indexOf('Anna'))
   expect(html).toContain('+30')
-  expect(html).not.toMatch(/totalt|40/)
+  expect(html).not.toMatch(/totalt|\+40|>40</)
   expect(html).not.toContain('fördelar')
 })
 
@@ -36,9 +36,9 @@ it('visar ansikte, spelarens namn och nissens namn för varje rad, egen bild fö
   expect(html).toContain('Kim')
 })
 
-it('30 spelare fördelas i lodräta kolumner om högst åtta på TV:n', () => {
+it('30 spelare läggs ut som kort, fyra i bredd på TV:n', () => {
   const many = Array.from({ length: 30 }, (_, i) => ({ seat: i + 1, earned: 30 - i, total: 30 }))
-  expect(renderToStaticMarkup(<Resultat tv result={{ rows: many }} />)).toContain('--rader:8')
+  expect(renderToStaticMarkup(<Resultat tv result={{ rows: many }} />)).toContain('--kort:4')
 })
 
 // #981, ägaren 2026-12-27: listan visas bara på TV:n. Mobilen har det egna och hänvisar dit.

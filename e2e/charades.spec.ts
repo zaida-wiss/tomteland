@@ -64,7 +64,7 @@ test('Julcharader för två: tre charader var, 50 poäng per rätt och lika myck
   await phones[1].getByRole('button', { name: phrase, exact: true }).click()
   // Enda gissaren hade rätt: TV:n visar svaret och listan tills båda har tryckt Klar (#974).
   await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
-  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng · totalt 50')
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng')
   // Mobilen har bara det egna och hänvisar till TV:n (#981).
   await expect(phones[1].getByText('Du gissade rätt: +50 poäng')).toBeVisible()
   for (const phone of phones) {

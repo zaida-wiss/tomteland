@@ -55,7 +55,7 @@ function Wagers({ bet, names, profiles }: { bet: Bet, names?: string[], profiles
   return (
     <Resultattabell names={names} profiles={profiles} rows={bet.wagers.map(w => ({
       seat: w.seat, points: w.won ? w.amount : 0,
-      detail: <><Tumme upp={w.pick === 'yes'} /> <Mynt /> satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt, får tillbaka dubbelt' : 'fel, förlorat'}</>
+      detail: <><Tumme upp={w.pick === 'yes'} /> <Mynt /> satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt' : 'fel'}</>
     }))} />
   )
 }
@@ -72,8 +72,8 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
   // Vid satsningarnas tabell får porträttet och uppdraget inte plats med alla 30 (#1101).
   const table = stage === 'result' && !!bet.wagers?.length
   return (
-    <div className="saker">
-      <h2>Säker på det?</h2>
+    <div className={table ? 'saker saker-tabell' : 'saker'}>
+      <h2 className={table ? 'bara-upplast' : undefined}>Säker på det?</h2>
       {stage === 'done' ? <p className="saker-text">Klart!</p> : (
         <>
           {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}

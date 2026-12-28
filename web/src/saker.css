@@ -46,3 +46,7 @@ main:not(.tv) .saker:has(.saker-satsa) { gap: .4rem }
 main:not(.tv) .saker:has(.saker-satsa) .saker-text { font-size: 1.15rem }
 /* Med många lag står de i kolumner på TV:n, så att vyn ryms med 30 spelare (#1008). */
 .tv .saker-lag { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; font-size: .9rem; text-align: left }
+/* Med satsningarnas tabell (#1103): rubriken bara för skärmläsare, och namn och utfall på en rad ovanför. */
+.tv .saker-tabell { grid-template-columns: 1fr 1fr; justify-items: center; justify-content: center; gap: .3rem 1.5rem }
+.tv .saker-tabell .saker-vem, .tv .saker-tabell .saker-resultat { font-size: 1.2rem; align-self: center }
+.tv .saker-tabell .resultattabell { grid-column: 1 / -1 }

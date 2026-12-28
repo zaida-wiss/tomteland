@@ -76,7 +76,6 @@ export function ParcelTv({ parcel, names, profiles, paused }: { parcel: Parcel, 
                 {player.soot && <Sot />}
               </span>
               <span className="parcel-namn">{label(player.seat)}</span>
-              <span className="parcel-totalt">Totalt {player.total}</span>
             </li>
           )
         })}
