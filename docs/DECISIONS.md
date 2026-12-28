@@ -9,6 +9,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-28 – Skridskokameran visar hur man ska stå (ägaren, #1057)
 Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”. En guidefigur i kamerabilden, en kort mening i taget och kamerans vidaste vinkel. Ersätter de längre texterna under kameran. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#guiden-i-kamerabilden-ägaren-2026-12-28-1057).
 
+## 2026-12-28 – Sorteringskampen har en omgång (ägaren, #1011)
+Ägaren: ”Sorteringskampen ska inte heller ha 6 rundor, bara 1”. Varje tävlande eller grupp tävlar en gång, som det är byggt. Undantag från ”Alla minispel i 6 omgångar” (2026-12-27). Se [Sorteringskampen](specs/minispel/sorteringskampen.md#tävlingsflöde).
+
 ## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
 En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
 
