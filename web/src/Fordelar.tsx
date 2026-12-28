@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { Advantage, GameView } from '@tomteland/shared'
 import { Icon } from './Icon'
+import { Bild } from './Bild'
 import { ElfPicker, type Choice } from './ElfPicker'
 import { Lada } from './Lada'
 import './fordelar.css'
@@ -15,7 +16,8 @@ const KINDS: Record<Advantage['kind'], { name: string, text: string, picks?: boo
 }
 /** Fördelar används bara i förberedelsen ”Snart minispel”, och aldrig medan spelet är pausat (#632). */
 export function usable(game: GameView) {
-  return !game.paused && !!game.preparation
+  // Bara före minispelet, inte mellan dess rundor (#1075).
+  return !game.paused && !!game.preparation && !game.preparation.round
 }
 
 export const NAMES = Object.fromEntries(Object.entries(KINDS).map(([kind, { name }]) => [kind, name])) as Record<Advantage['kind'], string>
@@ -35,7 +37,7 @@ export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, t
   return (
     <div className="fordelar-val">
       <button type="button" className="fordelar-tillbaka" aria-label="Tillbaka" title="Tillbaka" autoFocus onClick={back}><Icon name="back" /></button>
-      <h3><Icon name={kind} />{name}</h3>
+      <h3><Bild name={kind} />{name}</h3>
       <p>{text}</p>
       {picks && <ElfPicker label="Välj en spelare" choices={choices} selected={target} onPick={pick} />}
       {!allowed && <p>Går att använda när det står Snart minispel.</p>}
@@ -66,7 +68,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
           use={(id, seat) => { flik.current?.focus(); use(id, seat) }} />
         : advantages.length > 0
           ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
-            <button type="button" onClick={() => choose(id)}><Icon name={kind} /><span>{KINDS[kind].name}</span></button>
+            <button type="button" onClick={() => choose(id)}><Bild name={kind} /><span>{KINDS[kind].name}</span></button>
           </li>)}</ul>
           : undefined}
     </Lada>

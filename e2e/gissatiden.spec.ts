@@ -79,8 +79,9 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV vinnare')
   // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).
-  await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
-  await expect(order.first()).toContainText('tomtepengar')
+  const table = tv.locator('.gissatiden .resultattabell tbody tr')
+  await expect(table.first().locator('td').first()).toHaveText('1', { timeout: 10000 })
+  await expect(table.first().locator('td').last()).toHaveText(/^\+\d+$/)
   await expectNothingCut(tv, 'TV sorterad lista')
   await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
@@ -110,17 +111,18 @@ for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as cons
     await expectNothingCut(tv, 'TV tiderna')
     await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
     await expectNothingCut(tv, 'TV vinnaren')
-    await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
+    const table = tv.locator('.gissatiden .resultattabell tbody tr')
+    await expect(table).toHaveCount(antal, { timeout: 10000 })
     await expectNothingCut(tv, 'TV sorterad lista')
     // Inom TV:ns säkra yta, de innersta 90 procenten.
-    for (const row of await order.all()) {
+    for (const row of await table.all()) {
       const box = (await row.boundingBox())!
       expect(box.y + box.height).toBeLessThanOrEqual(height * 0.95)
     }
     // Därefter kommer resultat och poäng på en egen skärm, med alla spelare och utan att något kapas (#760).
     await goOn(tv)
     const resultat = tv.getByRole('region', { name: 'Resultat och poäng' })
-    await expect(resultat.getByRole('listitem')).toHaveCount(antal)
+    await expect(resultat.locator('tbody tr')).toHaveCount(antal)
     await expectNothingCut(tv, 'TV resultat och poäng')
     expect(await violations(tv)).toEqual([])
     for (const socket of spelare) socket.disconnect()

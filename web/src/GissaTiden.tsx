@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import './gissatiden.css'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { Vantevy } from './Vantevy'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
@@ -58,9 +59,10 @@ const fromTarget = (ms: number, utslag?: boolean) => {
   return tenths ? String(tenths / 10).replace('.', ',') + (tenths === 10 ? ' sekund' : ' sekunder') + ' från ' + goal : 'Exakt ' + goal
 }
 
-function Reveal({ reveal, names, utslag }: { reveal: Reveal, names?: string[], utslag?: boolean }) {
+function Reveal({ reveal, names, profiles, utslag }: { reveal: Reveal, names?: string[], profiles?: Resultatprofiler, utslag?: boolean }) {
   const step = useReveal(reveal)
-  // Stoppordningen till steg 2, sedan efter plats.
+  // Stoppordningen till steg 2, sedan resultattabellen (#1101). Utslaget delar inga tomtepengar och har ingen tabell.
+  const table = step === 2 && !utslag
   const rows = step === 2 ? [...reveal.results].sort((a, b) => a.place - b.place) : reveal.results
   const winners = step >= 1 ? reveal.results.filter(row => row.winner) : []
   return (
@@ -70,22 +72,28 @@ function Reveal({ reveal, names, utslag }: { reveal: Reveal, names?: string[], u
         {winners.map(row => <p key={row.seat}><strong>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</strong> <span>{fromTarget(row.time, utslag)}</span></p>)}
       </div>
     )}
+    {table ? (
+      <Resultattabell names={names} profiles={profiles} rows={rows.map(row => ({
+        seat: row.seat, place: row.place, points: row.amount, clock: true,
+        detail: (row.late ? clock(row.time) + ' (för sent)' : clock(row.time)) + (row.shared ? ', delad plats' : row.winner ? ', vinnare' : '')
+      }))} />
+    ) : (
     <ol className={'gissatiden-ordning' + (step === 2 ? ' sorterad' : '') + (rows.length > 6 ? ' manga' : '')} aria-label="Har stoppat" aria-live="polite">
       {rows.map(row => (
         <li key={row.seat} className="gissatiden-rad">
           <span>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</span>
           {step >= 1 && (row.winner || row.shared) && <span className="gissatiden-vinnare"><span aria-hidden="true">♛ </span>{row.shared ? 'Delad plats ' + row.place : 'Vinnare'}</span>}
           <span className="gissatiden-tid">{row.late ? clock(row.time) + ' (för sent)' : clock(row.time)}</span>
-          {step === 2 && !utslag && <span className="gissatiden-pris">Plats {row.place}, {row.amount} tomtepengar</span>}
         </li>
       ))}
     </ol>
+    )}
     </>
   )
 }
 
 // TV:n: nedräkningen, sedan bara vilka som har stoppat, i ordning. När alla har stoppat: tiderna, vinnaren och tomtepengarna.
-export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string[] }) {
+export function GissaTidenTv({ timing, names, profiles }: { timing: Timing, names?: string[], profiles?: Resultatprofiler }) {
   const goal = timing.utslag ? '30 sekunder' : 'två minuter'
   return (
     <div className="gissatiden">
@@ -100,7 +108,7 @@ export function GissaTidenTv({ timing, names }: { timing: Timing, names?: string
         </>
       ) : <p className={'gissatiden-text' + (timing.stage === 'done' ? ' gissatiden-klart' : '')}>{timing.stage === 'done' ? 'Klart!' : `Känn efter. Tryck på Stopp när du tror att ${goal} har gått.`}</p>}
       {(timing.stage === 'countdown' || timing.stage === 'running') && <ReadAloud clip={timing.utslag ? 'gissa-tiden-tv-utslag' : 'gissa-tiden-tv'} shared />}
-      {timing.reveal ? <Reveal reveal={timing.reveal} names={names} utslag={timing.utslag} /> : timing.stage !== 'countdown' && (
+      {timing.reveal ? <Reveal reveal={timing.reveal} names={names} profiles={profiles} utslag={timing.utslag} /> : timing.stage !== 'countdown' && (
         <ol className="gissatiden-ordning" aria-label="Har stoppat" aria-live="polite">
           {timing.stopped.map(seat => <li key={seat}><span aria-hidden="true">✓</span> {names?.[seat - 1] ?? 'Nisse ' + seat}</li>)}
         </ol>

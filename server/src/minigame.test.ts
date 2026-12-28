@@ -12,8 +12,6 @@ function firstRound(players: string[]) {
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!
-  // Förbi de tre minuterna före minispelet (#322).
-  game = play(game, { type: 'host', action: 'skip' }, context)!
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return game
 }
@@ -47,7 +45,7 @@ it('bara gissarna får trycka, och det första rätta trycket ger poäng en gån
   for (const card of ['', 'family-00', 'family-31']) expect(play(game, { ...tap, card }, context)).toBeUndefined()
   const result = play(game, tap, context)!
   // Charaden fortsätter tills alla har gissat rätt. Poängen blir tomtepengar först efteråt (#974).
-  expect(view(result).minigame).toMatchObject({ finished: false, turn: 1, actor: 1, correct: [2], points: [0, 50, 0] })
+  expect(view(result).minigame).toMatchObject({ finished: false, turn: 1, actor: 1, correct: [2], points: [0, 80, 0] })
   expect(view(result, 'b').minigame).toMatchObject({ solved: true, balance: 0 })
   expect(view(result).minigame).not.toHaveProperty('balance')
   expect(play(result, tap, context)).toBeUndefined()
@@ -66,7 +64,7 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   const card = view(resumed, 'b', 103000).minigame!.cards!.find(c => c.text === view(resumed, 'a', 103000).minigame!.prompt)!.id
   const tap = { type: 'charadeguess', phase: resumed.phase, player: 'c', card } as const
   expect(play(resumed, tap, { now: 103000, online })).toBeUndefined()
-  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 50, 0] })
+  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 80, 0] })
 })
 
 // Flera charader i rad (charades-series.test.ts). Här sätts en enda charad upp direkt, utan omgångar och poäng.
@@ -124,8 +122,6 @@ it('roterar uppdrag och roller i nio charadrundor och börjar om när uppdragen 
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
       if (turn === 0) game = play(game, { type: 'host', action: 'skip' }, context)!
-      // Förbi de tre minuterna före minispelet (#322).
-      game = play(game, { type: 'host', action: 'skip' }, context)!
       for (const player of online) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
       const actor = online[turn % online.length]
       const prompt = view(game, actor, 1000).minigame?.prompt
@@ -151,13 +147,12 @@ it('fortsätter i platsordning när en tidigare aktör lämnar', () => {
     // Minispelet hoppas över. Nästa börjar hos den efter den som visade senast.
     game = play(game, { type: 'host', action: 'skip' }, context)!
     if (turn === 3) game = play(game, { type: 'leave', player: 'a' }, context)!
-    // Förbi utfallet, resultatlistan (#760), de tre minuterna efter minispelet och efter Nästa de tre före.
+    // Förbi utfallet, resultatlistan (#760), de tre minuterna efter minispelet.
     game = play(game, { type: 'host', action: 'skip' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'done', player }, context)!
     game = play(game, { type: 'next', player: 'b' }, context)!
-    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of online.slice(turn - 2)) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game).minigame?.actor).toBe(turn)
   }

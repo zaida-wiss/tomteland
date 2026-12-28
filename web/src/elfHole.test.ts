@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl, faceOval } from './elfHole'
+import { nisseIds, imageWidth, imageHeight, holeFor, viewBoxFor, photoFrame, holeContains, imageUrl, faceOval, portraitBands } from './elfHole'
 
 // Publikt gränssnitt som testas (beslutet 2026-12-19, "Ansiktet anpassas till ett hål i nissen"):
 //   nisseIds           -> alla nissebilder, unika (inga dubletter)
@@ -101,11 +101,43 @@ describe('bildfilernas mått', () => {
   })
 
   // Ägaren 2026-12-24 (#687): hålet är avlångt som ramen i fotosteget, placerat och skalat per nisse.
-  test('N01–N27 har ett avlångt hål i samma form som ramen i fotosteget', () => {
+  // Tre äldre bilder har ett rundare hål. Efter bildbytet (ägaren 2026-12-28) ligger de på N18, N26 och N29.
+  const rundare = ['N18', 'N26', 'N29']
+  test('de 27 nyare bilderna har ett avlångt hål i samma form som ramen i fotosteget', () => {
     expect(faceOval).toEqual({ width: 3, height: 4 })
-    for (let i = 1; i <= 27; i++) {
-      const hole = holeFor('N' + String(i).padStart(2, '0'))
+    const nyare = nisseIds.filter(id => !rundare.includes(id))
+    expect(nyare).toHaveLength(27)
+    for (const id of nyare) {
+      const hole = holeFor(id)
       expect(hole.rx / hole.ry).toBeCloseTo(faceOval.width / faceOval.height, 5)
     }
   })
+
+  // ”De som ser tjejiga ut får tjejiga namn”: bilden har flyttat till namnet, med sitt hål.
+  test('de bytta bildernas hål har följt med bilden', () => {
+    expect([imageHeight('N18'), imageHeight('N26'), imageHeight('N29')]).toEqual([1411, 1555, 1563])
+    expect([imageHeight('N28'), imageHeight('N30')]).toEqual([1240, 1240])
+    expect(holeFor('N02')).toMatchObject({ cy: 373, ry: 108 })
+    expect(holeFor('N12')).toMatchObject({ cy: 380, ry: 104 })
+  })
+})
+
+// Resultattabellen (#1103): stående porträtt med hela luvan, lika stort ansikte för alla.
+test('porträttet är stående 3:4 med ansiktet lika stort och på samma plats, och hela luvan inom rutan', () => {
+  for (const id of nisseIds) {
+    const hole = holeFor(id)
+    const r = Math.min(hole.rx, hole.ry)
+    const box = viewBoxFor(id, 'portratt')
+    expect(box.width / box.height).toBeCloseTo(3 / 4)
+    expect(2 * r / box.width).toBeCloseTo(.45, 2)
+    expect((hole.cx - box.x) / box.width).toBeCloseTo(.5)
+    expect((hole.cy - box.y) / box.height).toBeCloseTo(4.2 / 5.9)
+    const [face, hat] = portraitBands(id)
+    // Ansiktet ritas utan att tryckas ihop.
+    expect(face.height).toBeCloseTo(face.to - face.from)
+    expect(face.from).toBeLessThan(hole.cy - hole.ry)
+    // Luvans översta punkt hamnar inom rutan.
+    const top = viewBoxFor(id, 'stand').y
+    expect(hat.y + top * hat.height / (hat.to - hat.from)).toBeGreaterThanOrEqual(box.y - .5)
+  }
 })

@@ -32,6 +32,12 @@ it('efter Would you rather visas bara vad som har hänt, och berättaren läser 
   const phone = view(game, 'a', 1000)
   expect(phone.news).toBe(true)
   expect(phone).not.toHaveProperty('story')
+  // #1122: vilken sorts händelse är redan sagd i larmet. Med den visar skärmarna rätt bild.
+  expect(tv.handelse).toBe(game.mystery!.event)
+  expect(phone.handelse).toBe(game.mystery!.event)
+  expect(view(klar(game)).handelse).toBeUndefined()
+  // Klippet som spelas är larmet för just den bybon och händelsen.
+  expect(tv.narration).toBe(`berattare-larm-${game.mystery!.reporter}-${game.mystery!.event}`)
 })
 
 it('auktionen börjar när alla anslutna har tryckt Klar', () => {
@@ -50,11 +56,12 @@ it('en frånkopplad nisse stoppar inte skärmen', () => {
   expect(game.auction).toBeDefined()
 })
 
-it('TV:ns hoppa över går till auktionen, och utan auktion till väntan', () => {
+it('TV:ns hoppa över går till auktionen, och utan auktion till redo-steget', () => {
   expect(run(news(), { type: 'host', action: 'skip' }).auction).toBeDefined()
   const without = play(news(), { type: 'host', action: 'skip' }, { now: 1000, online: players })!
   expect(without.auction).toBeUndefined()
-  expect(without.wait).toMatchObject({ after: false })
+  expect(without.wait).toBeUndefined()
+  expect(view(without).preparation).toBeDefined()
 })
 
 it('står kvar under paus', () => {
@@ -75,7 +82,10 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
   expect(game.auction).toBeDefined()
   for (const player of [undefined, ...players]) {
     const seen = view(game, player, 1000)
-    for (const key of ['story', 'narration', 'narrationText', 'narrating', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
+    // Berättaren säger bara vad sakerna på auktionen är (#1074).
+    expect(seen.narration).toBe(player ? undefined : 'berattare-auktion')
+    expect(seen.narrationText).toBe(narrationManuscript()['berattare-auktion'])
+    for (const key of ['story', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
       expect((seen as unknown as Record<string, unknown>)[key], key).toBeUndefined()
     }
   }
@@ -88,7 +98,7 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
 it('larmet visas inte igen senare på platsen', () => {
   let game = opening()
   game = run(game, { type: 'host', action: 'skip' })
-  expect(game.wait).toBeDefined()
+  expect(view(game).preparation).toBeDefined()
   expect(view(game).story).toBeUndefined()
 })
 
@@ -109,4 +119,29 @@ it('varje händelsetext som kan visas har ett eget klipp, inläst från just den
       expect(statSync(new URL(`${id}.mp3`, audio)).size, id).toBeGreaterThan(5000)
     }
   }
+})
+
+// Ägaren 2026-12-28 (#1126): vad som har hänt går att läsa och höra i spelboken under hela spelet.
+it('varje mobil har larmet med klipp från att det visats och spelet ut, aldrig TV:n', () => {
+  const game = news()
+  const alarm = view(game, undefined, 1000).narrationText!
+  // Händelsens sort väljer bilden i boken (#1122).
+  const expected = { text: alarm, clip: narration(game)!, event: game.mystery!.event }
+  expect(view(game, 'a', 1000).alarm).toEqual(expected)
+  for (const phase of ['round-2', 'round-7', 'final'] as const) {
+    expect(view({ ...game, news: undefined, phase }, 'b', 1000).alarm).toEqual(expected)
+  }
+  expect(view(game, undefined, 1000).alarm).toBeUndefined()
+  expect(narrationManuscript()[expected.clip]).toBe(alarm)
+  expect(existsSync(new URL(`../../web/public/audio/${expected.clip}.mp3`, import.meta.url))).toBe(true)
+})
+
+it('larmet syns inte i spelboken förrän det har hänt', () => {
+  const lobby = newGame()
+  expect(view(lobby, 'a', 1000).alarm).toBeUndefined()
+  const intro = run(lobby, { type: 'start', players })
+  expect(view(intro, 'a', 1000).alarm).toBeUndefined()
+  const wyr = run(intro, { type: 'host', action: 'introdone' })
+  expect(view(wyr, 'a', 1000).alarm).toBeUndefined()
+  expect(view(run(wyr, { type: 'host', action: 'skip' }), 'a', 1000).alarm).toBeUndefined()
 })

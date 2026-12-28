@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 import { sortingCloses, startSorting } from './sorting.js'
 
 // Testgräns (#518, #519, #520, #521): spelmotorns play() och view() med styrd klocka. Förberedelse från 1000, nedräkning från 61000, start vid 71000.
@@ -226,4 +227,85 @@ it('den som väntar kan flyttas före start, men inte när klockan går', () => 
 
 it('gruppstorleken kan inte vara större än antalet deltagare', () => {
   expect(play(beginWith(players), { type: 'host', action: 'sortsize', size: 4 }, at(2000))).toBeUndefined()
+})
+
+// #522: TV:n kan ogiltigförklara en spelares omgång. Spelaren börjar om, och potten väntar.
+const redo = (seat: number, to = 0) => ({ type: 'host', action: 'sortredo', seat, to }) as const
+// Nästa omgång börjar `from`: en minuts förberedelse och tio sekunders nedräkning.
+const nextStart = (game: Game, from: number, online = players) =>
+  run(run(game, { type: 'timeout' }, from + 60000, online), { type: 'timeout' }, from + 70000, online)
+
+it('en ogiltigförklarad spelare börjar om från noll, och de andras tider är oförändrade', () => {
+  let game = stop(running(), 'a', 100000)
+  game = run(game, redo(2), 105000)
+  expect(view(game, undefined, 105000).sorting?.times).toEqual([{ seat: 1, stopped: true, ms: 29000 }, { seat: 3 }])
+  game = stop(game, 'c', 110000)
+  expect(view(game, undefined, 110000).sorting).toMatchObject({ stage: 'preparation', round: 2, rounds: 2, order: [2] })
+  expect(view(game, 'a', 110000).sorting?.me).toEqual({ stopped: true, ms: 29000 })
+  expect(game.coins ?? {}).toEqual({})
+  game = nextStart(game, 110000)
+  expect(view(game, 'b', 180000).sorting?.me).toEqual({ stopped: false, ms: 0 })
+})
+
+it('potten delas ut först när omstarten är spelad, med omstarten rankad i sin egen omgång', () => {
+  let game = run(running(), redo(2), 80000)
+  game = stop(stop(game, 'a', 100000), 'c', 110000)
+  game = stop(nextStart(game, 110000), 'b', 190000)
+  // b:s nya tid är 10 sekunder och snabbast: 150 delas efter placering på tre.
+  expect(view(game, undefined, 190000).sorting).toMatchObject({ stage: 'done', times: [
+    { seat: 2, ms: 10000, amount: 75 }, { seat: 1, ms: 29000, amount: 45 }, { seat: 3, ms: 39000, amount: 30 }] })
+  expect(game.coins).toEqual({ b: 75, a: 45, c: 30 })
+})
+
+it('spelaren ställs på den plats i startkön som väljs på TV:n', () => {
+  let game = run(beginWith(five), { type: 'host', action: 'sortsize', size: 2 }, 2000, five)
+  const order = view(game, undefined, 2000).sorting!.order!
+  game = run(run(game, { type: 'timeout' }, COUNTDOWN_AT, five), { type: 'timeout' }, START, five)
+  expect(view(game, undefined, START).sorting?.queue).toBe(3)
+  expect(play(game, redo(order[0], 4), at(80000, five))).toBeUndefined()
+  game = run(game, redo(order[0], 2), 80000, five)
+  game = stop(game, five[order[1] - 1], 100000)
+  expect(view(game, undefined, 100000).sorting?.order).toEqual([order[2], order[3], order[0], order[4]])
+})
+
+it('bara den som tävlar kan börja om, och bara medan omgången pågår', () => {
+  expect(play(begin(), redo(1), at(2000))).toBeUndefined()
+  for (const seat of [0, 4]) expect(play(running(), redo(seat), at(80000))).toBeUndefined()
+  const game = run(running(), redo(1), 80000)
+  expect(play(game, redo(1), at(81000))).toBeUndefined()
+  expect(play(running(), { type: 'host', action: 'sortredo', seat: 1 }, at(80000))).toBeUndefined()
+})
+
+it('ensam i sin omgång kan man ändå börja om', () => {
+  let game = run(beginWith(['a', 'b']), { type: 'host', action: 'sortsize', size: 1 }, 2000, ['a', 'b'])
+  const [first] = view(game, undefined, 2000).sorting!.order!
+  game = run(run(game, { type: 'timeout' }, COUNTDOWN_AT), { type: 'timeout' }, START)
+  game = run(game, redo(first, 1), 80000)
+  expect(view(game, undefined, 80000).sorting).toMatchObject({ stage: 'preparation', round: 2, rounds: 3 })
+  expect(game.coins ?? {}).toEqual({})
+})
+
+it('lämnar den som skulle börja om delas potten ut till de andra', () => {
+  let game = run(running(), redo(2), 80000)
+  game = stop(stop(game, 'a', 100000), 'c', 110000)
+  game = run(game, { type: 'leave', player: 'b' }, 120000)
+  expect(view(game, undefined, 120000).sorting?.stage).toBe('done')
+  expect(game.coins).toEqual({ a: 60, c: 40 })
+})
+
+it('hoppar TV:n över omstarten får de som blev klara ändå sina tomtepengar', () => {
+  let game = run(running(), redo(2), 80000)
+  game = stop(stop(game, 'a', 100000), 'c', 110000)
+  game = run(game, { type: 'host', action: 'skip' }, 120000)
+  expect(game.coins).toEqual({ a: 60, c: 40 })
+})
+
+it('ballongtävlingen har ingen omstart', () => {
+  let game = play(newGame(), { type: 'start', players })!
+  game = run(game, { type: 'host', action: 'introdone' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(game, { type: 'host', action: 'skip' }, 0)
+  game = run(startSorting(game, at(1000), 'balloons')!, { type: 'timeout' }, START)
+  expect(play(game, redo(1), at(80000))).toBeUndefined()
 })

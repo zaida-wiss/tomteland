@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
 import { useCountdown } from './GissaTiden'
 import './reaktionsfoto.css'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { ReadAloud } from './ReadAloud'
+import { blandaOrdning } from './wyrOrder'
 
 type Reaction = NonNullable<GameView['reaction']>
 type Photo = { seat: number, photo: string }
@@ -20,37 +22,85 @@ function Countdown({ remaining, label }: { remaining: number, label: string }) {
   return <strong role="timer" className="countdown" aria-label={label}>{useCountdown(remaining)}</strong>
 }
 
-// TV:n: frasen, sedan ett foto i taget, 2 sekunder var. Vem som saknar foto står aldrig någonstans.
-export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reaction, names?: string[], fetchPhotos: () => Promise<Photo[]> }) {
-  const { stage, phrase, clip, remaining } = reaction
+const nisse = (names: string[] | undefined, seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
+
+// #531: klistermärkena är egna teckningar: tomteluva, pepparkaka, polkagris, snöflinga och stjärna.
+const STICKERS = [
+  <><path d="M4 24C6 12 12 4 20 5c5 1 8 5 8 10l-4-3 0 12Z" fill="#d6232f" /><rect x="2" y="22" width="25" height="7" rx="3.5" fill="#fff" /><circle cx="27" cy="16" r="4" fill="#fff" /></>,
+  <><g stroke="#b06a2c" strokeWidth="7" strokeLinecap="round"><path d="M7 14h18M16 14v7M16 20l-6 8M16 20l6 8" /></g><circle cx="16" cy="8" r="6" fill="#b06a2c" /><g fill="#fff"><circle cx="14" cy="7" r="1" /><circle cx="18" cy="7" r="1" /><circle cx="16" cy="17" r="1.3" /></g></>,
+  <><path d="M10 29V11a6.5 6.5 0 0 1 13 0v3" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" /><path d="M10 29V11a6.5 6.5 0 0 1 13 0v3" fill="none" stroke="#d6232f" strokeWidth="6" strokeDasharray="4 4" /></>,
+  <><circle cx="16" cy="16" r="15" fill="#12406b" /><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M12 6l4 4 4-4M12 26l4-4 4 4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></>,
+  <polygon points="16,2 20,11 30,12 22.5,19 25,29 16,23.5 7,29 9.5,19 2,12 12,11" fill="#ffd36b" stroke="#7a4b00" strokeWidth="1.5" />
+]
+
+// Alla foton på en gång i högst tre rader, så att alla hinner visas och inget kapas, med 2 som med 30.
+export function Collage({ photos, names }: { photos: Photo[], names?: string[] }) {
+  const rows = photos.length <= 5 ? 1 : photos.length <= 12 ? 2 : 3
+  const columns = Math.max(1, Math.ceil(photos.length / rows))
+  // Två ramar intill varandra, i sidled eller höjdled, får aldrig samma utseende.
+  const shift = columns % 5 === 3 ? 1 : 2
+  return (
+    <div className="collage" style={{ '--rader': rows, '--kolumner': columns } as CSSProperties}>
+      {photos.map(({ seat, photo }, i) => {
+        const look = (i + shift * Math.floor(i / columns)) % 5
+        return (
+          <figure className={'ram ram-' + look} key={seat} style={{ animationDelay: i * 150 + 'ms' }}>
+            <div>
+              <img src={photo} alt={`${nisse(names, seat)}s reaktion`} />
+              <svg className={'klister klister-' + look} viewBox="0 0 32 32" aria-hidden="true">{STICKERS[look]}</svg>
+            </div>
+            <figcaption>{nisse(names, seat)}</figcaption>
+          </figure>
+        )
+      })}
+    </div>
+  )
+}
+
+// #530: utfallet efter sista omgången. Ställningen syns inte förrän då.
+export function Utfall({ results, names, profiles }: { results: NonNullable<Reaction['results']>, names?: string[], profiles?: Resultatprofiler }) {
+  return <Resultattabell names={names} profiles={profiles} rows={results.map(({ seat, votes, place, amount }) => (
+    { seat, place, points: amount, detail: `${votes} ${votes === 1 ? 'röst' : 'röster'}` }))} />
+}
+
+// TV:n: frasen, ett foto i taget i 2 sekunder, och sedan collaget medan man röstar. Vem som saknar foto står aldrig någonstans.
+export function ReaktionTv({ reaction, names, profiles, fetchPhotos }: { reaction: Reaction, names?: string[], profiles?: Resultatprofiler, fetchPhotos: () => Promise<Photo[]> }) {
+  const { stage, phrase, clip, remaining, round, rounds, results } = reaction
+  const visible = stage === 'showing' || stage === 'voting'
   const [photos, setPhotos] = useState<Photo[]>([])
   const [index, setIndex] = useState(0)
   useEffect(() => {
-    if (stage !== 'showing') return
+    if (!visible) return
     let current = true
     fetchPhotos().then(list => { if (current) setPhotos(list) }).catch(() => { /* Utan svar visas bara frasen. */ })
     return () => { current = false; setPhotos([]); setIndex(0) }
-  }, [stage])
+  }, [visible, round])
   useEffect(() => {
     if (index >= photos.length - 1) return
     const timer = window.setTimeout(() => setIndex(index + 1), 2000)
     return () => window.clearTimeout(timer)
   }, [photos, index])
-  const shown = photos[index]
-  const name = shown && (names?.[shown.seat - 1] ?? 'Nisse ' + shown.seat)
+  const shown = stage === 'showing' ? photos[index] : undefined
+  const name = shown && nisse(names, shown.seat)
   return (
     <div className="reaktion">
-      {stage !== 'done' && <p className={'reaktion-fras' + (stage === 'showing' ? ' liten' : '')} data-testid="fras">{phrase}</p>}
-      {stage !== 'done' && clip && <ReadAloud key={clip} clip={clip} shared />}
+      {stage !== 'done' && stage !== 'voting' && <p>{`Omgång ${round} av ${rounds}`}</p>}
+      {stage !== 'done' && <p className={'reaktion-fras' + (visible ? ' liten' : '')} data-testid="fras">{phrase}</p>}
+      {stage !== 'done' && stage !== 'voting' && clip && <ReadAloud key={clip} clip={clip} shared />}
       {stage === 'countdown' && <Countdown remaining={remaining ?? 0} label="Nedräkning" />}
       {stage === 'photos' && <><p>Visa reaktionen. Ta en bild med mobilen.</p><Countdown remaining={remaining ?? 0} label="Sekunder kvar" /></>}
+      {stage === 'voting' && <>
+        {/* En enda rad, så att collaget får plats också med 30 spelare. */}
+        <p className="reaktion-rosta">{`Omgång ${round} av ${rounds} · `}<span>Rösta på mobilen.</span> <Countdown remaining={remaining ?? 0} label="Sekunder kvar att rösta" /></p>
+        {photos.length > 0 && <Collage photos={photos} names={names} />}
+      </>}
       {shown && (
         <figure key={shown.seat} className="reaktion-foto">
           <img src={shown.photo} alt={`${name}s reaktion`} />
           <figcaption>{name}</figcaption>
         </figure>
       )}
-      {stage === 'done' && <p>Klart!</p>}
+      {stage === 'done' && (results?.length ? <Utfall results={results} names={names} profiles={profiles} /> : <p>Klart!</p>)}
     </div>
   )
 }
@@ -89,8 +139,19 @@ export function Bildrad({ photos, chosen, onPick }: { photos: string[], chosen: 
   )
 }
 
+// #530: mobilen visar bara namnen, aldrig foton. Man kan inte rösta på sig själv.
+export function Rostlista({ candidates, names, vote }: { candidates: number[], names?: string[], vote: (seat: number) => void }) {
+  // Blandad en gång per telefon och omgång (#592), så att ingen ser på var man trycker.
+  const [order] = useState(() => blandaOrdning(candidates.length).map(i => candidates[i]!))
+  return (
+    <div className="reaktion-rost" role="group" aria-label="Rösta på en spelare">
+      {order.filter(seat => candidates.includes(seat)).map(seat => <button key={seat} onClick={() => vote(seat)}>{nisse(names, seat)}</button>)}
+    </div>
+  )
+}
+
 // Mobilen: kameran är framme och varje tagen bild blir en miniatyr. Den som visas stort skickas in.
-export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (photo: string) => Promise<boolean> }) {
+export function ReaktionMobil({ reaction, names, send, vote }: { reaction: Reaction, names?: string[], send: (photo: string) => Promise<boolean>, vote: (seat: number) => void }) {
   const { stage, remaining, me } = reaction
   const [camera, setCamera] = useState<MediaStream>()
   const [rolling, setRolling] = useState(false)
@@ -204,6 +265,13 @@ export function ReaktionMobil({ reaction, send }: { reaction: Reaction, send: (p
   }
 
   if (!me) return <div className="reaktion"><p role="status">Titta på TV:n.</p></div>
+  if (stage === 'voting') return <div className="reaktion">
+    {me.voted ? <Vantevy />
+      : me.candidates?.length ? <>
+        <p><Countdown remaining={remaining ?? 0} label="Sekunder kvar att rösta" /> Vem reagerade bäst?</p>
+        <Rostlista candidates={me.candidates} names={names} vote={vote} />
+      </> : <p role="status">Titta på TV:n.</p>}
+  </div>
   if (me.sent) return <div className="reaktion">{stage === 'countdown' || stage === 'photos'
     ? <Vantevy />
     : <p role="status"><span aria-hidden="true">✓</span> Din bild är skickad. Titta på TV:n.</p>}</div>

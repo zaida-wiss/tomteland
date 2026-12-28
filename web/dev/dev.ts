@@ -1,47 +1,73 @@
 // Utvecklingsvyn: mobil, TV, mobil. Serveras bara av Vite lokalt och byggs aldrig (#244, #245).
 import { io, type Socket } from 'socket.io-client'
 import { platshallare } from '../src/platshallare'
+import { SPEL } from '../src/Meny'
 import type { ClientEvents, ServerEvents } from '@tomteland/shared'
 
 // Mobil 2 behöver egen lagring för att bli en egen spelare, därför 127.0.0.1.
 if (location.hostname !== 'localhost') location.hostname = 'localhost'
 
 type Place = Parameters<ClientEvents['devJump']>[0]
-const places: [Place, string][] = [
-  ['lobby', 'Lobbyn'], ['intro', 'Introt'], ['wyr', 'Would you rather'],
-  ['charades-start', 'Julcharader: start'], ['charades-play', 'Julcharader: pågår'], ['charades-result', 'Julcharader: resultat'],
-  ['timing', 'Gissa tiden'],
-  ['drawing', 'Rita-gissa'],
-  ['sorting', 'Sorteringskampen'],
-  ['balloons', 'Ballongtävlingen'],
-  ['reaction', 'Reaktionsfoto'],
-  ['bet', 'Säker på det? Muntligt'],
-  ['letters', 'Bokstavsgröten'],
-  ['auction', 'Nisseauktionen'],
-  ['guess', 'Gissningen'],
-  ['call', 'Köp samtal'],
-  ...Array.from({ length: 9 }, (_, i): [Place, string] => [`round-${i + 2}` as Place, `Runda ${i + 2}`]),
-  ['final', 'Finalen']
-]
+type Step = Parameters<ClientEvents['devJump']>[1]
 
 const frame = (id: string) => document.getElementById(id) as HTMLIFrameElement
 const tv = frame('tv')
-const list = document.getElementById('places')!
+const nav = document.getElementById('places')!
 
+// En rubrik per grupp. Knapparna står i den ordning spelet spelas (SPELORDNING_SPEC).
+let list: HTMLElement
+function group(title: string) {
+  const section = document.createElement('section')
+  const heading = document.createElement('h2')
+  heading.textContent = title
+  list = document.createElement('div')
+  section.append(heading, list)
+  nav.append(section)
+}
 function item(label: string, run: () => void) {
   const button = document.createElement('button')
   button.textContent = label
   button.onclick = run
   list.append(button)
 }
-for (const [place, label] of places) {
-  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin) })
+function place(label: string, to: Place, step?: Step) {
+  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: to, tomtelandStep: step }, location.origin) })
 }
-// Steg inom en plats (#734). Avslöjandet och auktionen får egna knappar här när de byggs.
-for (const [place, step, label] of [['round-2', 'wait', 'Väntan efter minispelet'], ['round-3', 'detective', 'Detektivläget före nästa plats']] as const) {
-  item(label, () => { dropExtras(); tv.contentWindow?.postMessage({ tomtelandJump: place, tomtelandStep: step }, location.origin) })
+
+group('Spelets gång: start')
+place('Lobbyn', 'lobby')
+place('Introt', 'intro')
+place('Would you rather', 'wyr')
+place('Resultat efter Would you rather', 'wyr-scores')
+place('Vad som har hänt', 'news')
+
+// Ett varv: auktion, väntan i detektivstugan, ny plats och minispelet. Rundorna går direkt till ett visst varv.
+group('Varje runda')
+place('Nisseauktionen', 'auction')
+place('Väntan efter minispelet', 'round-2', 'wait')
+place('Köp samtal', 'call')
+place('Snart minispel', 'charades-start')
+place('Utfallet', 'charades-result')
+place('Resultatlistan', 'scores')
+for (let round = 2; round <= 10; round++) place(`Runda ${round}`, `round-${round}`)
+
+group('Minispel')
+// En knapp per byggt minispel, ur menyns namnlista: ett nytt minispel kommer med av sig självt.
+for (const [id, [, namn]] of Object.entries(SPEL)) {
+  // Would you rather står först i spelets gång.
+  if (id === 'would-you-rather') continue
+  if (id === 'julcharader') {
+    place(namn, 'charades-play')
+    // Lagspel i julcharader (#554) kräver fyra spelare.
+    item('Julcharader: lag', () => charadeTeams())
+  } else place(id === 'saker-pa-det-muntligt' ? 'Säker på det? Muntligt' : namn, id)
 }
-// Lagspel i julcharader (#554) kräver fyra spelare. Två extra utan egen mobilruta går med i lobbyn, sedan startar charaden.
+
+group('Spelets gång: slutet')
+place('Gissningen', 'guess')
+place('Finalen', 'final')
+
+// Julcharader i lag: två extra spelare utan egen mobilruta går med i lobbyn, sedan startar charaden.
 let room: string | undefined
 let extras: Promise<unknown> | undefined
 const sockets: Socket<ServerEvents, ClientEvents>[] = []
@@ -59,12 +85,12 @@ function extra() {
   })
 }
 const jump = (place: Place) => tv.contentWindow?.postMessage({ tomtelandJump: place }, location.origin)
-item('Julcharader: lag', () => {
+function charadeTeams() {
   if (!room) return
   if (!extras) jump('lobby')
   extras ??= Promise.all([extra(), extra()])
   void extras.then(() => jump('charades-play'))
-})
+}
 
 const saved = 'tomteland:dev:tv'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('')
@@ -73,6 +99,7 @@ function newRoom(hash: string) {
   location.hash = hash
   location.reload()
 }
+group('Verktyg')
 item('Nytt spel', () => newRoom(''))
 // Lagspelet i Rita-gissa (#738) behöver fyra spelare som kan rita och trycka. De går med i ett nytt spels lobby.
 item('Fyra mobiler', () => newRoom('fyra'))

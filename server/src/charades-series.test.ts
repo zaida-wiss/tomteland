@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns: play() och view() för julcharader utan lag (#974, julcharader.md "Omgångar och poäng").
 const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
@@ -12,7 +13,7 @@ function started(count: number, traits?: Record<string, number[]>): { game: Game
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
-  for (let step = 0; step < 4; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000, players }
@@ -47,20 +48,29 @@ function turn(s: State, right: string[] = []): State {
 }
 
 describe('omgångar utan lag', () => {
-  it.each([[2, 4], [3, 6], [4, 4], [8, 4], [9, 6]])('%i spelare spelar %i charader', (count, turns) => {
+  // #1011, ägaren 2026-12-27: sex omgångar oavsett antal spelare.
+  it.each([2, 3, 4, 5, 6, 7, 9])('%i spelare spelar 6 charader', count => {
     let s = started(count)
     const actors: string[] = []
-    for (let number = 1; number <= turns; number++) {
-      expect(seen(s)).toMatchObject({ turn: number, turns, finished: false })
+    for (let number = 1; number <= 6; number++) {
+      expect(seen(s)).toMatchObject({ turn: number, turns: 6, finished: false })
       actors.push(actorOf(s))
       s = turn(s)
     }
     expect(seen(s).finished).toBe(true)
     expect(view(s.game).summary).toBe('outcome')
-    // Två och tre spelare visar två var i tur och ordning, fler visar högst en gång.
-    if (count <= 3) expect(actors).toEqual([...s.players, ...s.players])
-    else expect(new Set(actors).size).toBe(turns)
+    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, sex olika.
+    if (count <= 6) expect(actors).toEqual(actors.slice(0, 6).map((_, i) => actors[i % count]))
+    expect(new Set(actors).size).toBe(Math.min(count, 6))
     expect(seen(s)).not.toHaveProperty('teams')
+  })
+
+  it.each([4, 5])('med %i spelare går de extra omgångarna först till dem som gärna står i centrum (#556)', count => {
+    const shy = names[0]!
+    let s = started(count, Object.fromEntries(names.map(p => [p, p === shy ? [0, 0, 0, 0, 0] : [0, 0, 1, 0, 0]])))
+    const actors: string[] = []
+    while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
+    expect(actors.filter(actor => actor === shy)).toHaveLength(1)
   })
 
   it('alla utom den som visar gissar', () => {
@@ -70,8 +80,8 @@ describe('omgångar utan lag', () => {
   })
 
   it.each([1, 2, 3, 4, 5, 6])('lottar den som inte gärna står i centrum först när inga andra är kvar, körning %i (#556)', () => {
-    const bold = ['a', 'b', 'c', 'd']
-    let s = started(6, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
+    const bold = ['a', 'b', 'c', 'd', 'e', 'f']
+    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect([...actors].sort()).toEqual(bold)
@@ -82,6 +92,7 @@ describe('omgångar utan lag', () => {
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect(actors.filter(actor => actor === 'a')).toHaveLength(2)
+    expect(actors).toHaveLength(6)
   })
 })
 
@@ -169,18 +180,32 @@ describe('resultatet efter varje charad', () => {
 })
 
 describe('poäng och tomtepengar', () => {
-  it('ger 50 poäng per rätt gissning, summerar dem, och delar inte ut något under spelet', () => {
+  it('ger 80 poäng till snabbaste rätta, summerar dem, och delar inte ut något under spelet', () => {
     let s = started(4)
     const [a, b] = guessersOf(s)
     s = tap(s, a)
-    expect(seen(s).points![s.players.indexOf(a)]).toBe(50)
+    expect(seen(s).points![s.players.indexOf(a)]).toBe(80)
     s = klar(timeout(tap(s, b)))
     const again = guessersOf(s).includes(a) ? a : b
     s = tap(s, again)
-    expect(seen(s).points![s.players.indexOf(again)]).toBe(100)
+    // a var först förra charaden (80) och b tvåa (70). Nu är den som trycker ensam först.
+    expect(seen(s).points![s.players.indexOf(again)]).toBe(again === a ? 160 : 150)
     expect(seen(s, again).balance).toBe(0)
     expect(s.game.coins).toBeUndefined()
     expect(seen(s)).not.toHaveProperty('payouts')
+  })
+
+  // #1201: ordningen bland de rätta räknas på servern. Fel och inget svar ger 0.
+  it('ger fallande poäng i den ordning de tryckte rätt, och 0 för fel eller inget svar', () => {
+    let s = started(5)
+    const [first, second, wrong, silent] = guessersOf(s)
+    const hand = view(s.game, wrong, s.now + 13000).minigame!.cards!
+    const miss = hand.find(c => c.text !== view(s.game, actorOf(s), s.now + 13000).minigame!.prompt)!.id
+    s = { ...s, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: wrong, card: miss }, ctx(s.now + 13000, s.players))! }
+    s = tap(tap(s, second), first)
+    const points = (p: string) => seen(s).points![s.players.indexOf(p)]
+    expect([second, first, wrong, silent].map(points)).toEqual([80, 70, 0, 0])
+    expect(seen(s)).toMatchObject({ correct: [second, first].map(p => s.players.indexOf(p) + 1), won: [80, 70] })
   })
 
   it('delar ut efter sista charaden, och den som har visat får lika mycket som bästa gissaren', () => {
@@ -190,11 +215,11 @@ describe('poäng och tomtepengar', () => {
     s = turn(s, ['a'])
     s = turn(s, ['a'])
     s = turn(turn(turn(s, ['c']), []), [])
-    // Gissat rätt: a 100, b 50, c 50. Alla har visat, så alla får 100.
-    expect(seen(s).payouts).toEqual([100, 100, 100])
-    expect(s.game.coins).toEqual({ a: 100, b: 100, c: 100 })
+    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Alla har visat, så alla får 160.
+    expect(seen(s).payouts).toEqual([160, 160, 160])
+    expect(s.game.coins).toEqual({ a: 160, b: 160, c: 160 })
     const list = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
-    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[100, 100], [100, 100], [100, 100]])
+    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[160, 160], [160, 160], [160, 160]])
   })
 
   it('den som inte har visat får sina egna poäng', () => {
@@ -230,7 +255,7 @@ describe('poäng och tomtepengar', () => {
     s = tap(s, guesser)
     const game = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
     expect(view(game).minigame).toMatchObject({ finished: true })
-    expect(game.coins).toEqual({ [guesser]: 50, [actor]: 50 })
+    expect(game.coins).toEqual({ [guesser]: 80, [actor]: 80 })
     expect(view(game).summary).toBe('outcome')
   })
 
@@ -240,7 +265,7 @@ describe('poäng och tomtepengar', () => {
     s = { ...s, game: play(s.game, { type: 'leave', player: 'c' }, ctx(s.now, ['a', 'b']))!, players: s.players }
     while (!seen(s).finished) s = turn(s)
     expect(s.game.coins?.c).toBeUndefined()
-    expect(s.game.coins).toEqual({ a: 50, b: 50 })
+    expect(s.game.coins).toEqual({ a: 80, b: 80 })
   })
 })
 
@@ -255,7 +280,8 @@ describe('lämnar och paus', () => {
       if (view(s.game).summary === 'round') s = klar(s, ['b', 'c'], ['b', 'c'])
     }
     // Charaden som a visade avbröts, sedan följer b och c i tur och ordning.
-    expect(actors).toEqual(['b', 'c', 'b', 'c'])
+    // De två som är kvar fyller de sex omgångarna (#1011).
+    expect(actors).toEqual(['b', 'c', 'b', 'c', 'b'])
   })
 
   it('pausar i stället för att starta när färre än två är anslutna', () => {
@@ -270,7 +296,7 @@ describe('lämnar och paus', () => {
     s = turn(s, ['b'])
     const game = play(s.game, { type: 'leave', player: 'a' }, ctx(s.now, ['b']))!
     expect(view(game).minigame).toMatchObject({ finished: true })
-    expect(game.coins).toEqual({ b: 50 })
+    expect(game.coins).toEqual({ b: 80 })
   })
 })
 
@@ -284,10 +310,40 @@ describe('nästa julcharad', () => {
     for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'done', player })!
     game = play(game, { type: 'next', player: 'a' }, context)!
-    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
-    expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 4, points: [0, 0, 0, 0] })
+    expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 6, points: [0, 0, 0, 0] })
     expect(view(game, undefined, s.now).minigame).not.toHaveProperty('payouts')
-    expect(new Set(game.minigame!.played).size).toBe(5)
+    expect(new Set(game.minigame!.played).size).toBe(7)
+  })
+})
+
+// Ägaren 2026-12-27: efter charaden visas vem som valde vad.
+describe('vem som valde vad', () => {
+  const wrongCard = (s: State, guesser: string, now: number) => {
+    const answer = view(s.game, actorOf(s), now).minigame!.prompt
+    return view(s.game, guesser, now).minigame!.cards!.find(c => c.text !== answer)!
+  }
+
+  it('visar varje fel kort med platserna som har det som senaste val, först när charaden är slut', () => {
+    let s = started(3)
+    const [first, second] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    const card = wrongCard(s, first!, now)
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: card.id }, ctx(now, s.players))! }
+    expect(seen(s).wrong).toBeUndefined()
+    s = tap(s, second!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([{ id: card.id, text: card.text, symbol: card.symbol, seats: seats(s, [first!]) }])
+  })
+
+  it('den som sedan väljer rätt står inte kvar på det felaktiga kortet', () => {
+    let s = started(3)
+    const [first] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: wrongCard(s, first!, now).id }, ctx(now, s.players))! }
+    s = { ...s, now: now + 10000 }
+    s = tap(s, first!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([])
   })
 })

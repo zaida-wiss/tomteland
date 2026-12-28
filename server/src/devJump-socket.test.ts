@@ -33,7 +33,7 @@ async function room(devTools: boolean) {
   const [id] = await once(tv.emit('create'), 'room')
   const phones = [connect(), connect()]
   for (const phone of phones) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
-  return { tv, phones }
+  return { tv, phones, id: id as string }
 }
 
 it('flyttar TV:n och båda mobilerna tillsammans', async () => {
@@ -89,4 +89,17 @@ it('ger TV:n spelordningen för plats 2–10, men bara i utvecklingsläget och a
 it('svarar inte om spelordningen när utvecklingsläget är avstängt', async () => {
   const { tv } = await room(false)
   await expect(orderOf(tv)).resolves.toBe('inget svar')
+})
+
+// Lobbyn är ingen spelstart: en mobil som inte har valt nivå än ska få vara kvar.
+it('kastar inte ut en mobil utan vald nivå vid hopp till lobbyn', async () => {
+  const { tv, id } = await room(true)
+  const late = io('http://127.0.0.1:' + (server.http.address() as AddressInfo).port, { auth: { token: randomUUID() }, reconnection: false })
+  clients.push(late)
+  await once(late.emit('join', id), 'private')
+  let rejected = false
+  late.on('rejected', () => { rejected = true })
+  tv.emit('devJump', 'lobby')
+  await new Promise(resolve => setTimeout(resolve, 200))
+  expect(rejected).toBe(false)
 })

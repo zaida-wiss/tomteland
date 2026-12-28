@@ -7,7 +7,7 @@ Källa: [beslut 2026-12-26](../DECISIONS.md) om varvets ordning (#892) och [besl
 Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Minispel]` var.
 
 1. [Anslutningen](NISSAR_SPEC.md#anslutningen-beslut-2026-12-26-892) och portalen.
-2. Introduktion.
+2. Introduktion. Berättaren hälsar välkommen, ingen presenteras (beslut 2026-12-28, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)).
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
 4. Resultatlistan efter Would you rather, sedan [vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), var sin skärm.
 5. Ett varv för varje plats 2–10:
@@ -25,16 +25,31 @@ Gissningar öppnas efter sjätte minispelet.
 
 TV:n visar bara händelsen, till exempel ”Postbudet slår larm! …”, och berättaren läser upp samma text med ett förinspelat klipp per text. Texten står inte också i berättarens ruta. Mobilen har knappen Klar. När alla anslutna har tryckt, eller TV:n går vidare, börjar auktionen. Ingen tidsgräns. Larmet visas och sägs inte igen.
 
+Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor längst ner i bildens mörka del (beslut 2026-12-28, #1122). Bilderna finns per sorts händelse i `web/public/handelser/` (`theft`, `disappearance`, `murder`, `kidnapping`). Mobilen visar samma bild beskuren. Servern skickar bara händelsens sort, som redan framgår av larmet. Vilka som har tryckt Klar syns i spelarlistan, inte som ett antal.
+
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
+
+Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)).
+
+## Slutbilden (beslut 2026-12-28, #1136)
+
+När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren längst ner, sedan visas [avslöjandet](MYSTERY_SPEC.md) på glas över bilden. Bilden väljs av händelsens sort, som servern skickar först tillsammans med lösningen.
 
 ## Regler
 
-- Varje spel tar med alla minispel i MVP som går att spela. Julcharader spelas bara på en plats. En plats vars minispel inte är byggt för antalet spelare (Säker på det? Fysiskt, Rita-gissa för två eller tre) får ett annat byggt minispel (ägaren 2026-12-26, [#902](https://github.com/zaida-wiss/tomteland/issues/902)).
+- Varje spel tar med alla minispel i MVP som går att spela. Julcharader spelas bara på en plats. En plats vars minispel inte är byggt för antalet spelare (Säker på det? Fysiskt) får ett annat byggt minispel (ägaren 2026-12-26, [#902](https://github.com/zaida-wiss/tomteland/issues/902)).
 - Räcker de byggda spelen inte till alla platser upprepas ett annat spel än julcharader, inte två gånger i rad (enligt rekommendation, delegerat av ägaren 2026-12-26).
 - Ordningen mellan `[Minispel]`-platserna slumpas vid spelstart och låses på servern, på samma sätt som mysteriet ([MYSTERY_SPEC](MYSTERY_SPEC.md)).
 - Varvets ordning är alltid densamma.
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
+
+## En sak i taget (beslut 2026-12-28, #1132)
+
+- Varje minispel, även Would you rather, presenteras först på TV:n, utan nedräkning. Det börjar när alla visat Redo (Starta ändå och TV:ns Sluta vänta på Redo gäller).
+- Från presentationen till resultatet visas och hörs inga ledtrådar, anonyma eller köpta samtal, tips om mysteriet eller presentationer av byns invånare. Berättarens spelskämt och speltips får finnas.
+- Vyerna kommer en i taget: presentation, minispel, utfall, resultatlista, sedan väntan, auktion och nästa plats.
+- Ett nytt talklipp tystar det förra.
 
 ## Placeholder
 
@@ -51,7 +66,9 @@ Varje minispel har en platshållare på sin plats i spelordningen, med minispele
 
 Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
 
-Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (lagspel från fyra spelare). Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre spelare är inte byggda. Där spelas det byggda minispel, inte julcharader, som förekommer minst och inte ligger på platsen före eller efter ([#902](https://github.com/zaida-wiss/tomteland/issues/902)). Det extra minispelet efter en final utan rätt svar är inte heller julcharader, och inte samma som på sista platsen. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Auktionen efter Would you rather hålls vid ankomsten till plats 2; efter Klar och Nästa, eller direkt när TV:n hoppar över, börjar väntan före minispelet, och larmet hörs först då (#897). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
+Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (från två spelare). Säker på det? Fysiskt (#728) är inte byggt. Där spelas det byggda minispel, inte julcharader, som förekommer minst och inte ligger på platsen före eller efter ([#902](https://github.com/zaida-wiss/tomteland/issues/902)). Det extra minispelet efter en final utan rätt svar är inte heller julcharader, och inte samma som på sista platsen. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Auktionen efter Would you rather hålls vid ankomsten till plats 2; efter Klar och Nästa, eller direkt när TV:n hoppar över, börjar väntan före minispelet, och larmet hörs först då (#897). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
+
+Platsernas ordning (nio platser utan torget, [#1116](https://github.com/zaida-wiss/tomteland/issues/1116)) lottas också vid start, skilt från minispelen och från lösningen, och låses på servern. Vyn visar bara den aktuella platsen, och bakgrunden följer den ([scenes.ts](../../web/src/scenes.ts)).
 
 ## Två lägen efter portalen (beslut 2026-12-25, #816)
 - Efter portalen, när alla har skannat koden eller kommit in utan PIN, väljer den som styr TV:n ett av två lägen. Valet låses för kvällen.
@@ -65,10 +82,14 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 
 1. I lobbyn har TV:n två stora knappar, **Hela spelet** och **Bara minispel**, i stället för Starta spelet. Valet låses för kvällen: efter Börja om spelet finns bara det valda kvar. Avsluta spelet låser upp.
 2. **Bara minispel** visar en meny med en ruta för varje byggt minispel, med symbol och namn. Ett spel som kräver fler spelare än som är med går inte att välja, och rutan säger hur många som behövs (Rita-gissa: 4).
-3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
-4. Poängen börjar om i varje minispel. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
+3. Ett valt spel börjar med Snart minispel och Redo, även Would you rather (beslut 2026-12-28, #1132). Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
+4. Poängen börjar om i varje minispel, på 100 tomtepengar var, så att det går att satsa direkt (ägaren 2026-12-27, [#1021](https://github.com/zaida-wiss/tomteland/issues/1021)). Startpengarna räknas inte som intjänade. Hela spelet har inga startpengar. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
 
-Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader.
+Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader. I hela spelet säger berättaren före övriga minispel ett klipp som inte nämner något spel (#968).
+
+### Röstning om nästa minispel (beslut 2026-12-28, [#1090](https://github.com/zaida-wiss/tomteland/issues/1090), inte byggt)
+
+I Bara minispel röstar spelarna i sina telefoner om nästa minispel, och det med flest röster startar. Vad som händer vid lika är inte beslutat.
 
 ## Öppet
 

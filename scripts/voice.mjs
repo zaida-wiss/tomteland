@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { auctionManuscript } from '../server/dist/auction.js'
 import { betManuscript } from '../server/dist/betChallenges.js'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { lettersManuscript } from '../server/dist/letters.js'
@@ -17,12 +18,13 @@ import { timingManuscript } from '../server/dist/timing.js'
 import { tipManuscript } from '../server/dist/tips.js'
 import { wyrManuscript } from '../server/dist/wyrQuestions.js'
 import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
+import { uttal } from './uttal.mjs'
 import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 
 // Reglerna i informationsrutan (#445), samma texter som webben visar.
 const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
-const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript() }
+const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript(), ...auctionManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
 const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-knapp': 'Tryck på den gröna knappen Redo när du är redo.', ...info, ...narrator }
@@ -64,15 +66,17 @@ let made = 0
 try {
   for (const [id, text] of Object.entries(manuscript)) {
     const target = join(outDir, `${id}.mp3`)
-    const tracked = id in nisse || id.startsWith('berattare-larm-')
+    const tracked = id in nisse || id in narrator
     if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
-    const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
-    const speak = spawnSync(piper, [...voice, '-f', wav], { input: text, encoding: 'utf8' })
+    // Namnklippen (#1108) spelas tätt före nästa mening, så tystnaden i ändarna tas bort.
+    const name = id.startsWith('berattare-namn-')
+    const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', name ? '0' : narratorPause] : ['-m', model]
+    const speak = spawnSync(piper, [...voice, '-f', wav], { input: uttal(text), encoding: 'utf8' })
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
     const filter = id in narrator
-      ? 'highpass=f=90,loudnorm=I=-18:TP=-2,aresample=44100'
+      ? `${name ? 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' : ''}highpass=f=90,loudnorm=I=-18:TP=-2,aresample=44100`
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)

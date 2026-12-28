@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { joinGame } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 import { expectPlayers } from './helpers.js'
 
 const rules = ['button-name', 'image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr', 'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'color-contrast']
@@ -116,8 +116,12 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
     await joinGame(phone, url!)
     await expectPlayers(tv, count)
+    // Den första får en bestämd nisse, så att lotten inte kan ge den det namn som kompisen ska välja.
+    if (count === 1) await pickNisse(phone, 'Kanel')
     phones.push(phone)
   }
+  // Det längsta nissenamnet på kompisen, så att instruktionens höjd inte beror på lotten (#964).
+  await pickNisse(phones[1]!, 'Kardemumma')
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
@@ -236,10 +240,10 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     if (question === 1) await tv.waitForTimeout(600)
     if (question === 1) for (const screen of [tv, phones[1]]) expect(await violations(screen)).toEqual([])
     // Man går inte vidare förrän alla är klara.
-    await phones[1].getByRole('button', { name: 'Nästa fråga' }).click()
+    await phones[1].getByRole('button', { name: 'Redo' }).click()
     await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(1)
     await expect(tv.getByTestId('wyr-hits')).toBeVisible()
-    await phones[0].getByRole('button', { name: 'Nästa fråga' }).click()
+    await phones[0].getByRole('button', { name: 'Redo' }).click()
   }
   // Alternativens rutor slumpas på telefonen: minst två olika ordningar under åtta frågor (annars är det en slump på 1 av 120 upphöjt till sju).
   expect(new Set(order).size).toBeGreaterThan(1)

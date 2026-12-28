@@ -22,7 +22,6 @@ function begin(online = players) {
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
-  game = run(game, { type: 'host', action: 'skip' }, 0)
   return startTiming(game, at(1000, online))!
 }
 const running = () => run(begin(), { type: 'timeout' }, START)

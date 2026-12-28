@@ -7,7 +7,7 @@ import { reactionActive } from './reaction.js'
 import { betActive } from './bet.js'
 import { lettersActive } from './letters.js'
 
-// Anonyma tips (#212): ett gratis samtal per spelare och plats i fönstret efter minispelet.
+// Anonyma tips (#212): ett gratis samtal per spelare och plats i detektivstugan, i dag fönstret efter minispelet.
 // Reglerna står i docs/specs/MOBIL_SPEC.md, "Anonyma samtal". Bara mottagaren får veta något om sitt samtal.
 export type Tip = {
   player: string
@@ -73,18 +73,18 @@ export function dealTips(game: Game, duration: number, draw: (size: number) => n
 
 const playing = (game: Game) => (game.minigame && !game.minigame.finished) || timingActive(game) || sortingActive(game)
   || reactionActive(game) || betActive(game) || lettersActive(game)
-  || (game.drawing && (game.drawing.stage !== 'finished' || (game.drawingMatch && !game.drawingMatch.result)))
+  || (game.drawing && (game.drawing.some(turn => turn.stage !== 'finished') || (game.drawingMatch && !game.drawingMatch.result)))
 
-// Spelarens äldsta obesvarade tips som har börjat ringa. Är fönstret över ringer det direkt, men aldrig under
-// paus, ett minispel, en auktion eller när spelet är avgjort. Då väntar det.
+// Spelarens äldsta obesvarade tips som har börjat ringa. Samtal ringer bara i detektivstugan (#1117), aldrig under
+// paus, ett minispel, en auktion eller när spelet är avgjort. Ett som inte hörts väntar till nästa stuga.
 function ringing(game: Game, player: string, now: number): Tip | undefined {
   const bought = game.calls?.[player]
   const busy = game.paused || game.news || game.summary || game.ready || game.winner || game.solved || playing(game) || (game.auction && !game.auction.resolved)
-    || (bought && !bought.done && bought.phase === game.phase)
-  if (busy || game.left.includes(player)) return
+    || (bought && !bought.done)
   const { wait } = game
+  if (busy || !wait?.after || game.left.includes(player)) return
   return game.tips?.find(tip => tip.player === player && !tip.answered
-    && !(wait?.after && tip.phase === game.phase && wait.deadline - now > tip.rings))
+    && !(tip.phase === game.phase && wait.deadline - now > tip.rings))
 }
 
 export function tipView(game: Game, player: string, now: number): GameView['tip'] {

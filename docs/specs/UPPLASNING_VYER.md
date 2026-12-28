@@ -33,7 +33,6 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Misstankslista | Misstänkta | Nej | #604 |
 | NameStep | Namn | Nej | #604 |
 | Narrator | Berättaren | Nej | #604 |
-| Overgang | Övergång mellan platser | Nej | #604 |
 | Preparation | Förberedelse | Nej | #604 |
 | Reaktionsfoto | Reaktionsfoto, frasen på TV:n | Ja | - |
 | Resultat | Resultat | Nej | #604 |
@@ -45,7 +44,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 
 ## Kvar i minispelen (#929)
 
-Saknar ljud: protest- och röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
+Saknar ljud: röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
 
 ## Öppet
 

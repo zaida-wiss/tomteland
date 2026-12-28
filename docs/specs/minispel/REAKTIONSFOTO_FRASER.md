@@ -8,7 +8,7 @@
 - Man ska skratta åt frasen samtidigt som man gör grimasen. Reaktionerna är godkända av ägaren (2026-12-23): glad, rädd, äcklad, förvånad, ledsen, arg, sur, generad, misstänksam och att hålla sig för skratt. Trött, kallt och ont är tillägg.
 - Fraserna avslöjar inget om tomten för barn som tror på honom.
 - Rubriken är den väntade reaktionen. Den är till för oss och visas inte i spelet.
-- Fraserna är barnvänliga och går att visa med bara ansiktet. De slumpas så att de tre fraserna i ett spel har olika reaktioner.
+- Fraserna är barnvänliga och går att visa med bara ansiktet. De slumpas så att de sex fraserna i ett spel har olika reaktioner.
 - TV:n visar och läser upp frasen.
 
 ## Jätteglad

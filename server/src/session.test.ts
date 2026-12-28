@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
+import type { ElfProfile } from '@tomteland/shared'
 import { afterEach, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
@@ -247,6 +248,16 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
 })
 
 
+// Eget nissenamn går bara i Bara minispel (beslut 2026-12-28). Efter Börja om är lobbyn kvar i det läget.
+async function miniLobby(tv: Socket) {
+  const menu = once(tv, 'game')
+  tv.emit('start', undefined, 'mini')
+  expect((await menu)[0]).toMatchObject({ mode: 'mini' })
+  const lobby = once(tv, 'game')
+  tv.emit('host', 'restart')
+  expect((await lobby)[0]).toMatchObject({ phase: 'lobby', mode: 'mini' })
+}
+
 // Följer TV:ns senaste lista och väntar på nästa ändring, så att sena meddelanden från tidigare händelser inte förväxlas.
 function watch(tv: Socket) {
   let latest = ''
@@ -271,6 +282,7 @@ it('spelaren byter namn, och en egen bild når både TV och medspelare', async (
   const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
+  await miniLobby(tv)
   const first = (await change(phone, 'nickname', '')).map(p => p.name)
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
@@ -288,8 +300,8 @@ it('spelaren byter namn, och en egen bild når både TV och medspelare', async (
   expect(JSON.stringify(sent.filter(message => !shown.includes(message)))).not.toContain('data:image')
   // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
   const started = once(tv, 'game')
-  tv.emit('start')
-  expect((await started)[0]).toMatchObject({ phase: 'intro' })
+  tv.emit('start', undefined, 'mini')
+  expect((await started)[0]).toMatchObject({ phase: 'round-2', mode: 'mini' })
   const paused = once(tv, 'game')
   const afterPause = once(tv, 'roster')
   other.emit('pause')
@@ -311,6 +323,7 @@ it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', 
   const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
+  await miniLobby(tv)
   await change(phone, 'nickname', 'Pelle')
   const answer = (client: Socket, name: string) =>
     new Promise<boolean>(resolve => client.emit('nickname', name, resolve))
@@ -378,6 +391,38 @@ it('låser byns profiler vid spelstart utan att publicera privata egenskaper', a
   await once(connect(owner).emit('create'), 'roster')
   await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   expect(await saved()).toEqual(first)
+})
+
+// #1168 – mysteriet lottas på nytt efter Börja om, så byborna ska följa kropparna som spelarna har då.
+it('lottar om byborna efter Börja om, så att en bytt kropp stämmer vid nästa start', async () => {
+  await start()
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const [id] = await once(tv.emit('create'), 'room')
+  const phone = connect(randomUUID())
+  let latest: ElfProfile[] = []
+  tv.on('roster', (players: ElfProfile[]) => { latest = players })
+  let phase = ''
+  tv.on('game', game => { phase = game.phase })
+  phone.emit('join', id).emit('level', 'adult')
+  connect(randomUUID()).emit('join', id).emit('level', 'adult')
+  await expect.poll(() => latest.length).toBe(2)
+  tv.emit('start')
+  await expect.poll(() => phase).toBe('intro')
+  tv.emit('host', 'restart')
+  await expect.poll(() => phase).toBe('lobby')
+  const bodies = latest.map(player => player.id)
+  phone.emit('outfit')
+  await expect.poll(() => latest.map(player => player.id)).not.toEqual(bodies)
+  tv.emit('start')
+  await expect.poll(() => phase).toBe('intro')
+  await server.io.close()
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const villagers = (await store.find({ _id: String(id) }, new Date(now)))!.villagers!
+  store.close()
+  expect(villagers.slice(0, 2).map(({ id, name }) => ({ id, name }))).toEqual(latest.map(({ id, name }) => ({ id, name })))
+  expect(new Set(villagers.map(villager => villager.id)).size).toBe(30)
+  await start()
 })
 
 it('tar emot 30 spelare och avvisar den 31:a (2–30 spelare, beslut 2026-12-20)', async () => {

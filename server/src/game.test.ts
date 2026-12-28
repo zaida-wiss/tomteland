@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
+import { NISSAR } from './nisseTexter.js'
 import { createServer } from './server.js'
 
 const clients: Socket[] = []
@@ -71,7 +72,8 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
     narrationText: expect.any(String),
     // Berättaren pratar just nu: mobilen säger ”Titta på TV:n” (#583).
     narrating: true,
-    names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
+    // Namnet följer kroppen (beslut 2026-12-28).
+    names: Array(3).fill(expect.toBeOneOf(Object.values(NISSAR).map(n => n.namn))),
     me: { done: false, started: false, left: false } })
   const late = connect()
   const full = rejected(late)
@@ -194,7 +196,7 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   phones[1].emit('charadeguess', 'round-2', card)
   const results = await Promise.all(outcome)
   // Enda gissaren hade rätt: charaden är slut och resultatet visas (#974).
-  for (const result of results) expect(result.minigame).toMatchObject({ correct: [2], points: [0, 50], actor: 1, finished: true })
+  for (const result of results) expect(result.minigame).toMatchObject({ correct: [2], points: [0, 80], actor: 1, finished: true })
 })
 
 it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdrag', async () => {
@@ -246,7 +248,8 @@ it('går vidare från charadresultatet när den sista som saknas kopplar från',
   await pressed
   const moved = view(tv, game => !game.summary)
   phones[1].close()
-  expect(await moved).toMatchObject({ minigame: { turn: 2 } })
+  // #1075: nästa charad väntar på Redo.
+  expect(await moved).toMatchObject({ preparation: { round: 2, rounds: 6 } })
 })
 
 it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async () => {

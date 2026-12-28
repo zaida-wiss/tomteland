@@ -5,6 +5,11 @@
 .saker-vem { font-size: 1.4rem }
 .saker-text { overflow-wrap: anywhere; color: #ffd98a; font-size: 1.5rem; font-weight: bold }
 .tv .saker-vem { font-size: 1.8rem }
+.saker-bilder { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
+.saker-portratt { display: block; width: auto; height: min(24vh, 16rem); aspect-ratio: 3 / 4 }
+.saker-portratt svg { width: 100%; height: 100% }
+/* I lag (#537) delar bilderna på platsen. */
+.saker-bilder:not([data-antal="1"]) .saker-portratt { height: min(12vh, 8rem) }
 .tv .saker-text { max-width: 30ch; font-size: 2.4rem }
 .saker-resultat { font-size: 1.6rem }
 /* Satsningen på Ja eller Nej (#535) och lagen (#537). Det som ska väljas härnäst är det enda som syns tydligt. */
@@ -24,5 +29,24 @@ main:not(.tv):has(.saker) {
   & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
 
+/* På en låg mobil får texten och knappen dela på höjden, så att även den längsta utmaningen ryms. */
+@media (max-height: 42rem) {
+  main:not(.tv):has(.saker) {
+    & .saker { gap: .4rem }
+    & .saker-text { font-size: 1.15rem }
+    & .saker-knapp { width: min(70vw, 32dvh, 16rem) }
+  }
+}
+
 /* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */
 .saker-satsa .read-aloud { flex-basis: 100%; width: 100% }
+
+/* #1013: under satsningen står utmaningen ovanför valen, mindre, så att allt ryms på en liten mobil. */
+main:not(.tv) .saker:has(.saker-satsa) { gap: .4rem }
+main:not(.tv) .saker:has(.saker-satsa) .saker-text { font-size: 1.15rem }
+/* Med många lag står de i kolumner på TV:n, så att vyn ryms med 30 spelare (#1008). */
+.tv .saker-lag { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; font-size: .9rem; text-align: left }
+/* Med satsningarnas tabell (#1103): rubriken bara för skärmläsare, och namn och utfall på en rad ovanför. */
+.tv .saker-tabell { grid-template-columns: 1fr 1fr; justify-items: center; justify-content: center; gap: .3rem 1.5rem }
+.tv .saker-tabell .saker-vem, .tv .saker-tabell .saker-resultat { font-size: 1.2rem; align-self: center }
+.tv .saker-tabell .resultattabell { grid-column: 1 / -1 }

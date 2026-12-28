@@ -11,7 +11,7 @@ import { createServer } from './server.js'
 const players = ['a', 'b', 'c']
 const at = (now: number) => ({ now, online: players })
 
-// Fönstret före första minispelet i runda 2 (detektivläget), med pengar till a och b.
+// Fönstret efter första minispelet i runda 2, med pengar till a och b.
 function detective(coins: Record<string, number> = { a: 70, b: 49 }): Game {
   let game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'host', action: 'introdone' }, at(1000))!
@@ -19,6 +19,9 @@ function detective(coins: Record<string, number> = { a: 70, b: 49 }): Game {
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   game = play(game, { type: 'host', action: 'skip' }, at(1000))!
+  for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, at(1000))!
+  // Minispelet, utfallet och resultatlistan (#760). Därefter öppnar fönstret efter minispelet.
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, at(1000))!
   return { ...game, coins }
 }
 const buy = (game: Game, player = 'a', villager = 'N05') => play(game, { type: 'call', player, villager }, at(2000))
@@ -52,11 +55,13 @@ it('stoppar köp med för lågt saldo, utanför fönstret och under paus', () =>
   expect(buy(noWindow)).toBeUndefined()
 })
 
-it('ett samtal som pågår finns kvar när fönstret tar slut, tills man lägger på', () => {
+// Ägaren 2026-12-28 (#1117): samtal ringer bara i detektivstugan.
+it('ett samtal som inte är klart när fönstret tar slut väntar till nästa stuga', () => {
   const closed = { ...buy(detective())!, wait: undefined }
-  expect(view(closed, 'a', 2000).call?.active?.villager).toBe('N05')
-  const done = play(closed, { type: 'hangup', player: 'a' }, at(3000))!
-  expect(view(done, 'a', 3000).call).toBeUndefined()
+  expect(view(closed, 'a', 2000).call).toMatchObject({ queued: true, open: false })
+  expect(view(closed, 'a', 2000).call?.active).toBeUndefined()
+  const again = { ...closed, wait: { after: true, deadline: 9000 } }
+  expect(view(again, 'a', 3000).call?.active?.villager).toBe('N05')
 })
 
 const clients: Socket[] = []

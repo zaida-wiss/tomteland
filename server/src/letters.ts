@@ -5,7 +5,12 @@ import { POT_PER_PLAYER, prizes } from './pot.js'
 
 // Bokstavsgröten: serverns regler. Alla får samma ord, kortast först, och egna blandade bokstäver.
 // Rätt ordning avgörs här, och tiden kommer från `now`. Ordet lämnar aldrig servern medan spelet pågår.
-export const LETTERS_TIME = 180000
+/** En enda gång: så många ord man hinner på sex minuter (ägaren 2026-12-25 och 2026-12-28). */
+export const LETTERS_TIME = 360000
+
+/** Barn som fastnar (#550): första bokstaven efter 20 sekunder på samma ord, sedan en till var tionde sekund. */
+const HELP_FIRST = 20000
+const HELP_NEXT = 10000
 
 /** Så länge utan en enda rätt placerad bokstav innan nästa rätta får gul ram (#793). */
 const STUCK = 60000
@@ -134,6 +139,10 @@ export type LettersPlayer = { child?: true, queue: number[], tiles: Record<numbe
   since?: number
   /** Rutan som har gul ram, om någon. */
   hint?: number
+  /** Bara barn: när hjälpen lägger nästa bokstav. */
+  nextHelp?: number
+  /** Rutorna som hjälpen har fyllt, per ord. De bokstäverna sitter fast. */
+  locked?: Record<number, number[]>
 }
 type Board = (number | null)[]
 export type Result = { player: string, solved: number, place: number, amount: number }
@@ -214,7 +223,7 @@ export function startLetters(players: string[], now: number, draw: Draw = random
   const state = Object.fromEntries(players.map(player => {
     const isChild = child.includes(player)
     const queue = isChild ? childWords.map((_, i) => i) : adult
-    return [player, deal({ ...base, players: {} }, { ...isChild && { child: true as const }, queue, tiles: {}, solved: [], since: now }, draw)]
+    return [player, deal({ ...base, players: {} }, begin({ ...isChild && { child: true as const }, queue, tiles: {}, solved: [] }, now), draw)]
   }))
   return { ...base, players: state }
 }
@@ -228,7 +237,7 @@ export function play(game: Letters, command: Command, now: number): Letters | un
   const [current, ...rest] = state.queue
   if (command.type === 'skip') {
     if (rest.length === 0) return
-    return withPlayer(game, command.player, deal(game, { ...state, queue: [...rest, current], since: now, hint: undefined }))
+    return withPlayer(game, command.player, deal(game, begin({ ...state, queue: [...rest, current] }, now)))
   }
   const tiles = state.tiles[current]
   const { from, to } = command
@@ -236,18 +245,73 @@ export function play(game: Letters, command: Command, now: number): Letters | un
   const board = boardOf(state, current)
   // Ett drag som inte ändrar något: bokstaven ligger redan där, eller ligger redan kvar i raden.
   if (board.indexOf(from) === (to ?? -1)) return
+  // Det hjälpen har lagt sitter fast: varken bokstaven eller rutan går att ändra (#550).
+  const locked = state.locked?.[current] ?? []
+  if (locked.includes(board.indexOf(from)) || (to !== null && locked.includes(to))) return
   const lengths = groupLengths(itemOf(game, state, current))
   if (to !== null && groupOf(lengths, from) !== groupOf(lengths, to)) return
   // En bokstav som redan låg i rutan går tillbaka till sin plats i raden.
   const next = board.map((tile, slot) => slot === to ? from : tile === from ? null : tile)
-  if (next.map(tile => tile === null ? ' ' : tiles[tile]).join('') === flat(itemOf(game, state, current))) {
-    return withPlayer(game, command.player, deal(game, { ...state, queue: rest, solved: [...state.solved, { word: current, at: now }], since: now, hint: undefined }))
-  }
+  if (spells(game, state, current, next)) return withPlayer(game, command.player, solve(game, state, now))
   const correct = to !== null && tiles[from] === flat(itemOf(game, state, current))[to]
   // Gul ram bara när man har fastnat. Ramen följer bokstaven i rutan och försvinner med den.
   const stuck = correct && now - (state.since ?? now) >= STUCK
   const hint = stuck ? to : state.hint !== undefined && next[state.hint] === board[state.hint] ? state.hint : undefined
   return withPlayer(game, command.player, { ...state, boards: { ...state.boards, [current]: next }, since: correct ? now : state.since, hint })
+}
+
+const spells = (game: Letters, state: LettersPlayer, word: number, board: Board) =>
+  board.map(tile => tile === null ? ' ' : state.tiles[word][tile]).join('') === flat(itemOf(game, state, word))
+
+/** Ett nytt ord börjar: tiden för gul ram och för hjälpen räknas om. */
+function begin(state: LettersPlayer, now: number): LettersPlayer {
+  return { ...state, since: now, hint: undefined, ...state.child && { nextHelp: now + HELP_FIRST } }
+}
+
+/** Det aktuella ordet är löst, och nästa kommer. */
+function solve(game: Letters, state: LettersPlayer, now: number): LettersPlayer {
+  const [current, ...rest] = state.queue
+  return deal(game, begin({ ...state, queue: rest, solved: [...state.solved, { word: current, at: now }] }, now))
+}
+
+/** Lägger en bokstav rätt i den första rutan som är fel eller tom, och låser den (#550). */
+function help(game: Letters, state: LettersPlayer, now: number): LettersPlayer {
+  const [current] = state.queue
+  const tiles = state.tiles[current], target = flat(itemOf(game, state, current))
+  const board = boardOf(state, current)
+  const locked = state.locked?.[current] ?? []
+  const correct = (slot: number) => board[slot] !== null && tiles[board[slot]] === target[slot]
+  const slot = board.findIndex((_, i) => !locked.includes(i) && !correct(i))
+  // Alla rutor rätt utom de redan låsta: lås nästa, så att hjälpen alltid går framåt.
+  const at = slot >= 0 ? slot : board.findIndex((_, i) => !locked.includes(i))
+  const free = tiles.map((_, i) => i).filter(i => tiles[i] === target[at] && !locked.includes(board.indexOf(i)))
+  // Hellre en lös eller felplacerad bokstav än en som redan ligger rätt någon annanstans.
+  const tile = correct(at) ? board[at]! : free.find(i => !board.includes(i) || !correct(board.indexOf(i))) ?? free[0]
+  const next = board.map((old, i) => i === at ? tile : old === tile ? null : old)
+  if (spells(game, state, current, next)) return solve(game, state, now)
+  return { ...state, boards: { ...state.boards, [current]: next }, locked: { ...state.locked, [current]: [...locked, at] },
+    hint: state.hint === at ? undefined : state.hint, nextHelp: state.nextHelp! + HELP_NEXT }
+}
+
+const helpDue = (state: LettersPlayer) => state.queue.length && state.nextHelp !== undefined ? state.nextHelp : Infinity
+
+/** Nästa gång servern har något att göra: hjälp till ett barn, eller att tiden är slut. */
+export function closes(game: Letters): number {
+  if (game.finished) return Infinity
+  return Math.min(game.deadline, ...Object.values(game.players).map(helpDue))
+}
+
+/** Lägger hjälpen för de barn vars tid har gått ut, eller inget om ingen ska ha hjälp nu. */
+export function helpStuck(game: Letters, now: number): Letters | undefined {
+  const due = Object.entries(game.players).filter(([, state]) => helpDue(state) <= now)
+  return due.length ? due.reduce((next, [player, state]) => withPlayer(next, player, help(next, state, now)), game) : undefined
+}
+
+// Paustiden räknas inte: spelarnas tider flyttas fram.
+function shifted(players: Letters['players'], by: number): Letters['players'] {
+  return Object.fromEntries(Object.entries(players).map(([player, state]) => [player, {
+    ...state, ...state.since !== undefined && { since: state.since + by }, ...state.nextHelp !== undefined && { nextHelp: state.nextHelp + by },
+  }]))
 }
 
 const boardOf = (state: LettersPlayer, word: number): Board => state.boards?.[word] ?? state.tiles[word].map(() => null)
@@ -291,6 +355,7 @@ export function view(game: Letters, player: string | undefined, now: number) {
     groups: current === undefined ? [] : groupLengths(itemOf(game, state, current)),
     placed: current === undefined ? [] : boardOf(state, current),
     ...state.hint !== undefined && { hint: state.hint },
+    ...state.locked?.[current]?.length && { locked: state.locked[current] },
     solved: state.solved.map(solved => itemOf(game, state, solved.word)),
   }
 }
@@ -340,18 +405,20 @@ export function syncLetters(game: Game, context: RoundContext): Game {
   if (letters.frozen !== undefined) {
     // Paustiden räknas inte, varken mot klockan eller mot minuten utan rätt bokstav.
     const paused = context.now + letters.frozen - letters.deadline
-    const players = Object.fromEntries(Object.entries(letters.players).map(([p, state]) => [p, state.since === undefined ? state : { ...state, since: state.since + paused }]))
-    letters = { ...letters, players, deadline: context.now + letters.frozen, frozen: undefined }
+    letters = { ...letters, players: shifted(letters.players, paused), deadline: context.now + letters.frozen, frozen: undefined }
   }
   const waiting = Object.keys(letters.players).filter(p => context.online.includes(p))
   const nobodyLeft = !Object.keys(letters.players).length
   return nobodyLeft || (waiting.length && over(letters, context.now, waiting)) ? finish(game, letters) : { ...game, letters }
 }
 
-/** Tiden är ute. */
+/** Ett barn ska ha hjälp, eller tiden är ute. */
 export function timeoutLetters(game: Game, context: RoundContext): Game | undefined {
   const letters = game.letters!
-  return game.paused || letters.deadline > context.now ? undefined : finish(game, letters)
+  if (game.paused) return
+  if (letters.deadline <= context.now) return finish(game, letters)
+  const helped = helpStuck(letters, context.now)
+  return helped && { ...game, letters: helped }
 }
 
 /** TV:ns Hoppa över: spelet avslutas med det som är löst. */
@@ -360,13 +427,13 @@ export const skipLetters = (game: Game): Game => finish(game, game.letters!)
 /** Vyn i spelet. Spelare anges med platsnummer, och orden lämnar bara servern till den som har löst dem. */
 export function lettersView(game: Game, letters: Letters, player: string | undefined, now: number): NonNullable<GameView['letters']> {
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, solved: string[] } : undefined
+  const own = player !== undefined && letters.players[player] ? view(letters, player, now) as { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], solved: string[] } : undefined
   return {
     remaining: letters.finished ? 0 : letters.frozen ?? Math.max(0, letters.deadline - now),
     finished: !!letters.finished,
     scores: letters.results
       ? letters.results.filter(r => !game.left.includes(r.player)).map(({ player, solved, place, amount }) => ({ seat: seat(player), solved, place, amount }))
       : Object.entries(letters.players).map(([p, state]) => ({ seat: seat(p), solved: state.solved.length })).sort((a, b) => a.seat - b.seat),
-    ...own && { me: { tiles: own.tiles, groups: own.groups, placed: own.placed, ...own.hint !== undefined && { hint: own.hint }, solved: own.solved } }
+    ...own && { me: { tiles: own.tiles, groups: own.groups, placed: own.placed, ...own.hint !== undefined && { hint: own.hint }, ...own.locked && { locked: own.locked }, solved: own.solved } }
   }
 }

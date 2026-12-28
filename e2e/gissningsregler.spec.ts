@@ -22,21 +22,21 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)
-    if (round === 6) {
-      await expect(rules).toBeVisible()
-      await expectMobileFit(first)
-      expect(await violations(first)).toEqual([])
-    } else await expect(rules).toHaveCount(0)
-    if (round > 2) await skipWait(tv)
+    await expect(rules).toHaveCount(0)
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await skipSummary(tv)
+    // Utan väntetid före minispelet (ägaren 2026-12-27) visas reglerna i fönstret efter femte minispelet, före den första gissningen.
+    if (round === 5) {
+      // Ohörda samtal från tidigare stugor ringer först, ett i taget (#1117), och det tar längre än fem sekunder.
+      await expect(rules).toBeVisible({ timeout: 30000 })
+      await expectMobileFit(first)
+      expect(await violations(first)).toEqual([])
+    } else await expect(rules).toHaveCount(0)
     await skipWait(tv)
     // Auktionen öppnar i utvecklingsläget efter varje minispel utom det sista (#491).
     if (round < 10) await skipAuction(tv)
-    // Gissningen är öppen: reglerna har gjort sitt.
-    if (round === 6) await expect(rules).toHaveCount(0)
     for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
     await first.getByRole('button', { name: 'Nästa', exact: true }).click()
   }

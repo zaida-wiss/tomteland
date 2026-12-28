@@ -1,6 +1,7 @@
 // Uppläsning av Would you rather på telefonen (#168). Klippen är förinspelade (npm run voice).
+import { duckWhile } from './julmusik'
 
-export type Clip = { src: string, volume: number, onended: (() => void) | null, play(): Promise<void>, pause(): void }
+export type Clip = { src: string, volume: number, ended?: boolean, onended: (() => void) | null, onpause?: (() => void) | null, play(): Promise<void>, pause(): void }
 export type Result = 'done' | 'stopped' | 'failed'
 
 // Frågan först, sedan svaren i den ordning rutorna visas: vänster till höger och uppifrån ned.
@@ -31,8 +32,11 @@ export function playSequence(clips: string[], options: {
     options.onStep(index)
     const audio = create(`/audio/${clips[index]}.mp3`)
     audio.volume = 0.4
+    duckWhile(audio as Partial<EventTarget>)
     current = audio
     audio.onended = () => step(index + 1)
+    // Tystad av ett annat klipp (#1132): uppläsningen slutar.
+    audio.onpause = () => { if (current === audio && !audio.ended) end('stopped') }
     audio.play().catch(() => {
       if (current === audio) end('failed')
     })

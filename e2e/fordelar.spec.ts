@@ -4,7 +4,7 @@ import { giveAdvantages } from './fordelar.js'
 import { violations, expectPlayers, skipWyr } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 import { QUESTIONS } from '../server/src/wyrQuestions.js'
 
 // #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
@@ -12,8 +12,8 @@ const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
 const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
-// Det längsta lottade nissenamnet. Lottas det, ska det varken delas eller knuffa ut något (#758).
-const LONGEST = 'Mjölkmustasch-Nisse'
+// Det längsta nissenamnet. Har man den kroppen, ska det varken delas eller knuffa ut något (#758).
+const LONGEST = 'Kardemumma'
 
 async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = [], names: (string | undefined)[] = []) {
   await tv.goto('/')
@@ -27,7 +27,7 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     await expectPlayers(tv, index + 1)
     const name = names[index]
     if (name) {
-      await typeNisseName(phone, name)
+      await pickNisse(phone, name)
       await expect(tv.getByRole('list', { name: 'Spelare' }).getByText(name, { exact: true })).toBeVisible()
     }
     phones.push(phone)
@@ -90,7 +90,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
   await swipe(few, -60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'true')
   await expect(drawer(few).getByRole('listitem')).toHaveText(names)
-  await expect(drawer(few).locator('li svg')).toHaveCount(5)
+  await expect(drawer(few).locator('li img.fordel-bild')).toHaveCount(5)
   await swipe(few, 60)
   await expect(tab(few)).toHaveAttribute('aria-expanded', 'false')
   await expect(drawer(few)).toBeHidden()
@@ -119,7 +119,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
 
 test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
   test.slow()
-  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Lussekatts-Nisse'])
+  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Skymning'])
   const clear = async (phone: Page, name: string) => {
     const button = (await phone.getByRole('button', { name, exact: true }).boundingBox())!
     const flik = (await tab(phone).boundingBox())!
@@ -144,15 +144,12 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
   await clear(phones[0], 'Klar')
   await skipWyr(tv)
   await clear(phones[0], 'Spelbok')
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
-  await clear(phones[0], 'Spelbok')
   for (const phone of phones) await phone.close()
 })
 
 // #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
 test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
-  const [phone, other] = await start(browser, tv, [5, 0], [2], [undefined, LONGEST])
+  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel', LONGEST])
   const region = drawer(phone)
   const use = region.getByRole('button', { name: 'Använd', exact: true })
   const check = async (view: string) => {
@@ -175,13 +172,6 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)
-  // Väntetiden före minispelet: ingen vet ännu vad det går ut på.
-  await region.getByRole('button', { name: 'Friköp' }).click()
-  await expect(use).toBeDisabled()
-  await region.getByRole('button', { name: 'Tillbaka' }).click()
-  await expect(tab(phone)).toBeFocused()
-  tv.once('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   await region.getByRole('button', { name: 'Tjuvkika' }).click()
   await expect(use).toBeDisabled()
   await region.getByRole('group', { name: 'Välj en spelare' }).getByRole('button').click()

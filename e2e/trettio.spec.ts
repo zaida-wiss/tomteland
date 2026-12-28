@@ -2,6 +2,9 @@ import { test, expect, type Page } from '@playwright/test'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 import { settle } from './settle.js'
+import { cutText } from './inget-kapas.js'
+import { joinGame } from './intro.js'
+import { skipWyr, skipSummary } from './helpers.js'
 
 // #591: upp till 30 nissar ryms på TV:n. Högst tio per rad, namnet under bilden och anslutningen som ram.
 const NAMN = ['Kim', 'Alexandra', 'Bo', 'Maximilian', 'Mjölkmustaschmannen', 'Robin', 'Charlie', undefined, 'Alex', 'Sam']
@@ -104,6 +107,40 @@ for (const [vad, namn] of [['alla nissenamn', [undefined]], ['breda egna namn', 
     const spelare = await fyll(tv, Array.from({ length: 30 }, (_, i) => namn[i % namn.length]))
     await expect(tv.locator('.player-bar .nisse-name')).toHaveCount(namn[0] ? 0 : 30)
     await panelen(tv, vad, 30, 3)
+    // Ett ord delas aldrig, inte heller det längsta nissenamnet (#965). Egna ord på upp till 11 tecken ryms också.
+    const delade = (await cutText(tv)).filter(c => c.startsWith('delat ord') && !c.endsWith('Mjölkmustaschmannen'))
+    expect(delade, vad).toEqual([])
     for (const socket of spelare) socket.disconnect()
   })
 }
+
+// #965: Misstänkt-listan på den minsta mobilen visar varje nissenamn helt. Alla 30 står i listan, så lotten spelar ingen roll.
+test('alla nissenamn står hela i Misstänkt på mobilen', async ({ browser, page: tv }) => {
+  test.setTimeout(60000)
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const spelare = await fyll(tv, Array.from({ length: 29 }, () => undefined))
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
+  await joinGame(phone, url!, 'Kim')
+  await expect(tv.locator('.player-bar > li')).toHaveCount(30)
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
+  await skipWyr(tv)
+  // Misstänkt går bara att använda efter minispelet, sedan väntan före det togs bort (beslut 2026-12-27, #1030).
+  // Alla 30 trycker Redo, så att minispelet startar och kan hoppas över.
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const socket of spelare) socket.emit('ready', 'round-2')
+  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+  await skipSummary(tv)
+  await phone.getByRole('button', { name: 'Misstänkt: peka ut någon' }).click()
+  const sheet = phone.getByRole('dialog', { name: 'Misstänkt' })
+  await expect(sheet.getByRole('group', { name: 'Välj en spelare' }).getByRole('button')).toHaveCount(29)
+  // Listan bläddras, så bara delade ord räknas här.
+  expect((await cutText(phone)).filter(c => c.startsWith('delat ord'))).toEqual([])
+  await phone.context().close()
+  for (const socket of spelare) socket.disconnect()
+})

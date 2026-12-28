@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro, expectPlayers, skipWyr } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
-import { finishJoinSteps, joinGame, typeNisseName } from './intro.js'
+import { finishJoinSteps, joinGame, pickNisse, miniLobby, typeNisseName } from './intro.js'
 
 for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }]) {
   test('Anslutning och nisse ryms på mobilen ' + viewport.width, async ({ browser, page: tv }) => {
@@ -16,16 +16,28 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await expectMobileFit(phone)
     await finishJoinSteps(phone)
     await expectMobileFit(phone)
-    await phone.getByRole('region', { name: 'Din nisse' }).locator('.name-text.nisse-name').click()
-    const field = phone.getByLabel('Ditt nissenamn')
-    await field.fill('Mjölkmustaschmannen')
-    await field.press('Enter')
-    await expect(phone.getByText('Mjölkmustaschmannen', { exact: true })).toBeVisible()
+    await pickNisse(phone, 'Kardemumma')
     await expectMobileFit(phone)
     // Andra plattformar ritar texten några pixlar högre (Linux i CI: 11). Det måste finnas utrymme för det.
     const taller = await phone.addStyleTag({ content: '.own .nisse-line { padding-bottom: 12px }' })
     await expectMobileFit(phone)
     await taller.evaluate(element => (element as Element).remove())
+    // #1161: också det riktiga namnet går att skriva med tangentbordet framme.
+    await phone.locator('.own strong .name-text').click()
+    await phone.setViewportSize({ width: viewport.width, height: 300 })
+    await expect(phone.getByLabel('Ditt namn', { exact: true })).toBeInViewport()
+    await expectMobileFit(phone)
+    await phone.getByLabel('Ditt namn', { exact: true }).press('Enter')
+    await phone.setViewportSize(viewport)
+    // Eget nissenamn går bara i Bara minispel (beslut 2026-12-28), så det tangentbordet prövas där.
+    const friend = await browser.newPage({ viewport, isMobile: true })
+    await joinGame(friend, url!)
+    await expectPlayers(tv, 2)
+    await miniLobby(tv)
+    await typeNisseName(phone, 'Mjölkmustaschmannen')
+    await expect(phone.getByText('Mjölkmustaschmannen', { exact: true })).toBeVisible()
+    await expectMobileFit(phone)
+    const field = phone.getByLabel('Ditt nissenamn')
     await phone.locator('.name-text.nisse-name').click()
     await phone.setViewportSize({ width: viewport.width, height: 300 })
     await expectMobileFit(phone)
@@ -34,6 +46,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await phone.getByRole('button', { name: '📷 Ta foto' }).click()
     await expectMobileFit(phone)
     await phone.close()
+    await friend.close()
   })
 }
 
@@ -85,7 +98,8 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
 })
 
 test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning', async ({ browser, page: tv }) => {
-  test.slow()
+  // Alla rundor och alla listval tar drygt en minut även utan belastning (#1028).
+  test.setTimeout(test.info().timeout * 6)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -110,11 +124,10 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
   await skipWyr(tv)
   tv.on('dialog', dialog => dialog.accept())
   const phone = phones[0]
-  // Tre minuter före och efter minispelet (#322). Dialoger godkänns redan ovan.
+  // Tre minuter efter minispelet (#322). Dialoger godkänns redan ovan.
   const skipWait = () => tv.getByRole('button', { name: 'Hoppa över väntetiden' }).click()
   for (let round = 2; round <= 10; round++) {
     await expect(phone.getByTestId('phase')).toHaveText('Runda ' + round)
-    await skipWait()
     for (const screen of phones) await screen.getByRole('button', { name: 'Redo', exact: true }).click()
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     // Utfallet och resultatlistan (#760).
@@ -186,10 +199,10 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
-  for (const name of ['Vintermustaschmannen', 'Pepparkaksmästaren', 'Midvintermörkret', 'Mjölkmustaschmannen']) {
+  for (const name of ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
-    await typeNisseName(phone, name)
+    await pickNisse(phone, name)
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }

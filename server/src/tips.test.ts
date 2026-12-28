@@ -13,7 +13,6 @@ const call = (game: Game, player: string | undefined, now: number) => view(game,
 const hangup = (game: Game, player: string, now: number) => play(game, { type: 'tipheard', player, id: call(game, player, now)!.id }, at(now))!
 
 function toMinigame(game: Game, now: number) {
-  game = skip(game, now)
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, at(now))!
   return game
 }
@@ -111,11 +110,12 @@ it('paus fryser tiden till samtalet och tystar det som redan ringer', () => {
   expect(call(game, 'a', 950000)).toEqual(before)
 })
 
-it('hoppar TV:n över fönstret ringer tipsen som är kvar direkt', () => {
+// Ägaren 2026-12-28 (#1117): samtal ringer bara i detektivstugan, så ett överhoppat tips väntar till nästa.
+it('hoppar TV:n över fönstret väntar tipsen som är kvar till nästa stuga', () => {
   let game = hangup(opened(), 'a', 61000)
   game = skip(game, 62000)
   expect(call(game, 'a', 62000)).toBeUndefined()
-  for (const player of ['b', 'c']) expect(call(game, player, 62000)).toBeDefined()
+  for (const player of ['b', 'c']) expect(call(game, player, 62000)).toBeUndefined()
   // Hoppas minispelet över under paus delas tipsen ut ändå, men det ringer först efteråt.
   const paused = skip(skip(skip(play(first(), { type: 'pause', player: 'a' }, at(2000))!, 3000), 3000), 3000)
   expect(paused.tips).toHaveLength(3)
@@ -130,10 +130,11 @@ it('ett obesvarat tips finns kvar till nästa plats men stör inte minispelet', 
   // c är frånkopplad, så de andra går vidare.
   for (const player of ['a', 'b']) game = play(game, { type: 'done', player }, at(181000, ['a', 'b']))!
   game = play(game, { type: 'next', player: 'a' }, at(181000, ['a', 'b']))!
-  expect(call(game, 'c', 181000)).toEqual(missed)
+  // Redo-steget kommer direkt (ägaren 2026-12-27): det missade ringer först efter minispelet.
+  expect(missed).toBeDefined()
+  expect(call(game, 'c', 181000)).toBeUndefined()
   const playing = toMinigame(game, 181000)
   expect(playing.minigame?.finished).toBe(false)
-  expect(call(skip(game, 181000), 'c', 181000)).toBeUndefined()
   expect(call(playing, 'c', 181000)).toBeUndefined()
   // Efter minispelet ringer det missade först, sedan platsens eget.
   // Förbi utfallet och resultatlistan (#760). Där ringer inget.
@@ -149,8 +150,8 @@ it.each(['timing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'drawing
   const waiting: Game = { ...game, tips: [{ player: 'a', phase: 'round-2', rings: 1, text: 0 }] }
   expect(call(waiting, 'a', 1000)).toBeUndefined()
   expect(play(waiting, { type: 'tipheard', player: 'a', id: 'round-2' }, at(1000))).toBeUndefined()
-  // Utan minispelet eller auktionen ringer samma tips, så att det är de som håller det tyst.
-  const after: Game = { ...waiting, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, wait: undefined, ready: undefined }
+  // I stugan, utan minispelet eller auktionen, ringer samma tips, så att det är de som håller det tyst.
+  const after: Game = { ...waiting, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, wait: { after: true, deadline: 1000 }, ready: undefined }
   expect(call(after, 'a', 1000)?.id).toBe('round-2')
 })
 
@@ -204,7 +205,7 @@ it('trettio mottagare på samma plats får var sin provtext, också i ord', () =
 })
 
 it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => {
-  const game = { ...newGame(), phase: 'round-2' as const, players: names(30), tips: dealtFor(30) }
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(30), tips: dealtFor(30), wait: { after: true, deadline: 0 } }
   const timeOpen = WAIT_TIME + 1000
   for (const player of names(30)) {
     const own = game.tips!.find(tip => tip.player === player)!
@@ -215,7 +216,7 @@ it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => 
 })
 
 it('återanslutning ger samma tips och lottar inte om', () => {
-  const game = { ...newGame(), phase: 'round-2' as const, players: names(10), tips: dealtFor(10) }
+  const game = { ...newGame(), phase: 'round-2' as const, players: names(10), tips: dealtFor(10), wait: { after: true, deadline: 0 } }
   const before = view(game, 'p3', WAIT_TIME + 1000).tip
   expect(dealTips(game, WAIT_TIME)).toBe(game)
   expect(view(game, 'p3', WAIT_TIME + 1000).tip).toEqual(before)

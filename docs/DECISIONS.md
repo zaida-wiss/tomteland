@@ -3,6 +3,258 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
+Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
+
+Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bara bildrutnätet skrollar, så att frågan och tiden syns. För att bara en bild ska kunna vara rätt läggs aldrig dessa på samma hand: Lucia, Luciatåg, Ängel och Stjärngosse, Pepparkaka och Köttbulle, Spik och Skruv, Sudd och Tvål, Kakform och stjärnorna. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-28 – Bakgrunden rör sig på skridskobanorna (ägaren, [#1190](https://github.com/zaida-wiss/tomteland/issues/1190))
+"Ja, bygg rörelsen i bakgrunden på båda banorna." Bakgrunden byts inte vartannat skär; bilden rör sig för varje skär: mjuk zoom mot målet, granar, lyktor och snödrivor passerar förbi i sidorna, fortare ju fortare man åker, och de stora bilderna tonar över efter hur långt man har kommit. Ersätter sidosaker och spår som rörde sig i fast takt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#bakgrunden-rör-sig-ägaren-2026-12-28-1190), med tolkningarna om vem bilden följer.
+
+## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
+Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
+
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+
+## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
+Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
+
+Parningen, godkänd av ägaren 2026-12-28: N02↔N12, N03↔N20, N06↔N21, N08↔N24, N18↔N28 och N26↔N30. Gran, Knäck, Peppar, Frost, Kotte, Glögg, Tistel, Enris, Halm och Järnek har de pojkiga eller neutrala figurerna, övriga 20 de tjejiga.
+
+## 2026-12-28 – Nissenamnet följer kroppen; eget namn bara i Bara minispel (ägaren, [#1151](https://github.com/zaida-wiss/tomteland/issues/1151))
+Ägaren: ”endast om man bara spelar minispel ska man kunna byta namn på nissen”. Nisse N01–N30 har ett fast namn, för spelare och bybor. Byter man kropp i lobbyn byts namnet med; efter start går kroppen inte att byta. Spelarens riktiga namn väljs fritt som förut. Ersätter att man väljer, slumpar eller skriver nissenamn i alla lägen, och att nissenamnen lottas ur listan med ”-Nisse”-namn. Se [nissar](specs/NISSAR_SPEC.md#nissenamnet-följer-kroppen-beslut-2026-12-28-1151).
+
+Tolkningar, ej bekräftade: läget väljs efter lobbyn, så namnet går att byta först när Bara minispel är valt, på mobilen vid menyn (och i lobbyn efter Börja om). Där går det att skriva, slumpa eller bläddra bland ”-Nisse”-namnen. En annan nisses fasta namn går inte att ta. Startar hela spelet gäller alltid kroppens namn.
+
+## 2026-12-28 – Minispelets bakgrund fyller hela TV-skärmen (ägaren, [#1140](https://github.com/zaida-wiss/tomteland/issues/1140))
+Ägaren: ”hela skärmen skall fyllas ut med skridskobakgrunden. Samma i varje minispel. Minispelens bakgrund skall synas i bild. Alven skall vara nere i vänster hörn på dessa bilder istället”. Gäller före start, under spelet och på resultatet. Ersätter den inramade rutan och de frostade panelerna bakom minispelen på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
+
+Tolkningar, ej bekräftade: Skridskoåkningen och Skridskoloppet har egna banor, övriga minispel står mot platsens bild. Texten läses med mörk textskugga i stället för panel. ”0 av N klara” syns inte på TV:n utan läses bara upp av skärmläsare (det visas på spelarraden).
+
+## 2026-12-28 – Minispelet presenteras först, och en sak i taget (ägaren, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+Ägaren: ”Innan varje minispel börjar så presenteras minispelet (utan nedräkning) på skärmen, man förjar det genom att visa att man är redo. Håll fokus på skärmen. Inga ledtrådar samtidigt, ingen presentationer av byborna samtidigt som minispel.” och ”En sak i taget i turordning.” Gäller alla minispel, även Would you rather, som inte längre börjar direkt efter introt eller vid valet i menyn. Från presentationen till resultatet finns inga ledtrådar, samtal, tips eller presentationer. Berättarens spelskämt och speltips får finnas. Vyerna kommer en i taget i spelordningen, och ett nytt talklipp tystar det förra.
+
+Tolkningar (ej bekräftade): ”förjar” betyder ”startar”. En sak i taget för ljud gäller per skärm; en mobil och TV:n kan fortfarande höras samtidigt när någon själv trycker på en ljudknapp. Se [spelordningen](specs/SPELORDNING_SPEC.md#en-sak-i-taget-beslut-2026-12-28-1132).
+
+## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
+
+## 2026-12-28 – Snabbloppet: under sex spelare åker man ensam (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”är man under 6 spelare så åker man ensam och i turordning på skridskorna” och ”på åka fort”. 2–5 spelare ger ett heat per spelare, från 6 delas de som förut i heat om högst fem. Hinderbanans grupper är oförändrade.
+
+## 2026-12-28 – Slutbild när mysteriet är löst (ägaren, [#1136](https://github.com/zaida-wiss/tomteland/issues/1136))
+Ägaren: ”slutbild, när äventyret är löst”, med en bild per sorts händelse. Bilden fyller TV:n när en vinnare är utsedd. Sorten skickas tillsammans med lösningen, aldrig tidigare än lösningen. Filer: `web/public/handelser/<händelse>-lost.webp`. Se [spelordningen](specs/SPELORDNING_SPEC.md#slutbilden-beslut-2026-12-28-1136).
+
+Tolkningar, ej bekräftade: vinnaren står först ensam längst ner på bilden; efter Nästa visas lösningen på glas över samma bild. Mobilen visar ingen slutbild.
+
+## 2026-12-28 – Händelsens bild, transparent glas och ingen räknare i panelerna (ägaren, [#1122](https://github.com/zaida-wiss/tomteland/issues/1122))
+Ägaren: ”Gul text på händelsen. Det skall inte stå hur många som är klara. Det visas i spelbrädet endast. Vi jobbar med transparent glas så vi kan se bakgrundsbilden igenom modalerna” och ”när man får höra mysteriet så skall man se bilden till mysteriet, berättaren läser upp texten och man ser texten nere på skärmen där skärmen är mörkare”. Ägaren har gett en bild per sorts händelse. Ersätter `rgba(13, 32, 62, .46)` och `blur(16px)` (#585), de täta dialogrutorna, textraden i en panel och ”N av M klara” på TV:n. Se [spelordningen](specs/SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946) och [designsystemet](design/DESIGN_SYSTEM.md#frostat-glas-beslut-2026-12-19).
+
+Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
+
+## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
+
+## 2026-12-28 – Snabbloppet: man ska komma framåt nära kameran (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”jag kan inte åka framåt och kan inte heller placera mig rätt i kameran, jag kan inte backa mer”, ”jag vill att det lyser grönt när jag är tillräckligt ute i kanten” och ”tydliga instruktioner i spelet, 3 steg av grönt utan att röra mobilen emellan”. Skridskoloppet mäter rörelsen mellan kamerabilderna: ingen tom bild, ingen helkropp. Rutor vid kanterna lyser grönt med bock. Tre steg går vidare av sig själva och det tredje gröna räknas som Redo. Ersätter att loppet väntar på ”gå ur bild” och guidefiguren. Står i [specen](specs/minispel/skridskolopp.md#kameran-ägaren-2026-12-28-1143).
+
+## 2026-12-28 – Skämt och tips får inte avbryta spelet (ägaren, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138))
+Ägaren: ”skämten får inte avbryta spelet, det skall vara ett diskret [inslag] som berättaren säger”, och efter provspel: ”det kom upp en egen vy, istället för att berättaren sade ett skämt i farten utan att avbryta spelet”. Gäller alla minispel och båda skridskoloppen. Ersätter att TV:n visar förnamnet stort vid skämt och tips (#1108, #1115). Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
+Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
+
+Tolkning, ej bekräftad: grannskapet står kvar i spelboken under varje nisse, och larmet vid ”Vad som har hänt” är oförändrat.
+
+## 2026-12-28 – Aldrig mord när barn spelar (ägaren, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133))
+”Mordet får inte spelas om det är barn med i spelet” och ”Mord får absolut inte vara mysteriet om det finns barn med och spelar”. Gäller oavsett ton. Skärper [barnversionens mysterier](DECISIONS_2026_07.md): det räcker att en spelare är barn. Se [mysteriet](specs/MYSTERY_SPEC.md#aldrig-mord-med-barn).
+
+Tolkning (säkraste valet, ej bekräftad): ett sparat spel där mord redan lottats med ett barn går tillbaka till lobbyn, och poängen i det spelet försvinner.
+
+## 2026-12-28 – Skämt och tips till en viss nisse i alla minispel (ägaren, [#1115](https://github.com/zaida-wiss/tomteland/issues/1115))
+Ägaren: ”lägg även in skämt och tips från berättaren riktad till specifika nissar”. Berättaren säger nissenamnet och en snäll replik, och TV:n visar förnamnet stort. Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
+
+## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
+Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
+
+- ”det är flex på cardesen i resultatlistan, så alla syns, oavsett om det är 2 eller 30 spelare”
+- ”gör tavlan lite större, och ta bort modalen bakom, det räcker med resultattavlan ensam mot bakgrunden. Vi vill gärna se vilken plats eller bana vi är på”
+- ”i resultatlistan ska det inte vara någon krans runt ansiktet. Fyll upp med själva ansiktet på tomten istället. Alla tomtar ska ha lika stort ansikte i resultatlistan”
+- ”ansiktena ska inte vara runda, även luvan ska synas” och ”gör dem avlånga”
+
+Beslut: mörkblå tavla i en ram med ljusslinga och snö, rosett överst, rubriken Resultat och ett kort per spelare med placering, porträtt, spelarens eget namn störst, nissenamnet litet, det som hör till minispelet och poängen. Ägarens egna bilder för ram, rosett, lagerkvist, avdelare och medaljer ligger i `web/public/resultat/`. Ingen panel bakom tavlan. Porträttet är nissens huvud med hela luvan, fritt utskuret i stående 3:4, utan cirkel och ram, med ansiktet lika stort för alla. Ersätter ”olika färger” (#1101, samma dag), ett mellanliggande förslag om frostat glas och förebildens runda porträtt med ring. Ordet ”totalt” försvinner i julcharaderna och paketet; ersätter ”summan hittills” på julcharadernas kort (#1047).
+
+Tolkningar, ej bekräftade: medalj bara för plats 1–3, därefter bara siffran; korten är guld, silver, brons och isblå för övriga. Många spelare får tätare kort i upp till fyra spalter. Mycket höga luvor trycks ihop på höjden ovanför ansiktet. ”Vilken plats eller bana” löses med att platsens bakgrund syns runt tavlan och att platsens namn står på tavlan, i Bara minispel minispelets rubrik ovanför. Julcharadernas kort och paketets smäll är kvar som avslöjanden mellan omgångarna, utan summan. Saknas en spelares profil visas ett ritat ansikte.
+
+## 2026-12-28 – Vad som har hänt ligger överst i spelboken (ägaren, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126))
+Ägaren: ”Vad som har hänt skall man även kunna se uppe i spelboken”. Larmet ligger överst i spelboken på mobilen, med samma text som på TV:n och en ljudknapp för det befintliga klippet, från att det visats och spelet ut. Bara minispel har inget mysterium och inget larm. En bild ovanför texten kommer med ägarens bilder ([#1122](https://github.com/zaida-wiss/tomteland/issues/1122)).
+
+## 2026-12-28 – Auktionen: fördelarna på podierna, och Samtal och Uppdrag längst ner (ägaren, [#1123](https://github.com/zaida-wiss/tomteland/issues/1123))
+Ägaren skickade en bild av auktionssalen med fem tomma podier: ”här ska föremålen placeras ut”, ”fördelarna”. ”på telefonskärmen kan man även köpa samtal och uppdrag, dessa syns inte på tvn.” ”här nere skall det även finnas samtal och uppdrag, längst ner, med ett fast pris under”. ”det ska inte stå hur många tomtepengar spelaren har. Det står högst upp bredvid tomteppengs-symbolen”.
+
+Bilden är auktionssalens bakgrund på TV:n, och fördelarnas bilder står på podiernas ljusringar. TV:n visar bara fördelarna. Mobilen har ett utsnitt med samma podier som går att trycka på, och längst ner Samtal och Uppdrag med det fasta priset (50) under. De köps direkt, inte genom bud, och är öppna också under budgivningen. Saldot står bara vid symbolen högst upp. Ersätter raden med saldot i auktionen och vid köpen, och att köpen bara var öppna i väntan före auktionen. Tolkningar: färre än fem fördelar fyller mitten först; pengar i det egna budet går inte att handla för; har man redan köpt, eller inte har råd, är knapparna grå med förklaring. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-28 – Detektivstugan: stugbilden, och samtal ringer bara där (ägaren, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117))
+Ägaren: ”Här är detektivstugan”, ”Här rings det både anonyma samtal och köpta samtal” och ”Ingen annanstans än här”. Ägarens bild är stugans bakgrund. Anonyma och köpta samtal ringer bara i detektivstugan. Ersätter att ett överhoppat tips ringer direkt efteråt och att ett pågående köpt samtal finns kvar när fönstret stängts.
+
+Tolkningar (ej bekräftade): ett samtal som inte hörts klart ligger kvar till nästa stuga, och inget nytt samtal går att köpa så länge. I Bara minispel finns ingen stuga och inga samtal. Stugan är tills vidare fönstret efter minispelet, före auktionen; att flytta den till efter auktionen är [#314](https://github.com/zaida-wiss/tomteland/issues/314). Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
+
+## 2026-12-28 – Utvecklingsvyns knappar följer spelen och spelets gång (ägaren, [#1112](https://github.com/zaida-wiss/tomteland/issues/1112))
+Ägaren: ”uppdatera knapparna så de stämmer med spelen och spelets gång”. Knapparna står under rubriker i spelets ordning: start, varje runda, minispel, slutet och verktyg. Minispelsknapparna byggs ur menyns lista, så att ett nytt minispel får en knapp av sig självt. Ersätter att Nisserace på skridskor inte har någon knapp förrän den byggs (2026-12-23): den är byggd.
+
+Tolkningar, ej bekräftade: ”Detektivläget före nästa plats” är borttagen, eftersom den landade i samma läge som platsens ”Snart minispel”. Skridskoåkningen och Paketet som sprängs öppnas i Bara minispel, där de spelas.
+
+## 2026-12-28 – Julmusik i bakgrunden på samtliga spel (ägaren, [#1109](https://github.com/zaida-wiss/tomteland/issues/1109))
+Ägaren: ”kan man även få lite passande julmusik i bakgrunden?”, ”ja, bygg julmusiken” och ”Lägg till julmusik i bakgrunden på samtliga spel.” Musiken hörs på TV:n genom hela spelet och under alla minispel, även kommande, se [minispelsreglerna](specs/minispel/README.md#julmusik-beslut-2026-12-28-1109).
+
+Tolkningar, ej bekräftade: musiken hörs bara på TV:n, inte i mobilerna eller på tittarlänken; den börjar vid första trycket på TV:n, sänks medan något talar och stängs av med TV:ns ljudknapp (samma knapp som för berättaren); fem fria melodier spelas i tur och ordning som speldosa, syntetiserade i webbläsaren utan ljudfiler.
+
+## 2026-12-28 – Skridskoloppet (ägaren, [#1107](https://github.com/zaida-wiss/tomteland/issues/1107))
+Ett nytt minispel i Bara minispel, skilt från skridskoåkningen med hinder: rakt fram, farten beror på hur ofta man gungar i sidled, stannar man åt ett håll åker man dit och i snödrivan är man ute. Alla startar på samma linje, den snabbare syns längre fram och bilden följer den sista som är kvar genom ägarens fyra bilder till kyrkan. Tolkningarna (heat om högst fem, takt, gränser, pott) står i [specen](specs/minispel/skridskolopp.md#tolkningar-ej-bekräftade).
+
+## 2026-12-28 – Berättaren skojar och tipsar i skridskoloppen (ägaren, [#1108](https://github.com/zaida-wiss/tomteland/issues/1108))
+Ägaren: ”även skämten kan rikta sig till en specifik nisse”, och ja till att berättaren säger nissenamnet i tipsen. Skämt och tips börjar med nissenamnet, och TV:n visar förnamnet stort.
+
+Ägaren: ”jag skulle vilja att berättaren lägger in lite roliga kommentarer när någon faller i snödrivan”, ”bara i det nya loppet” och ”i det gamla loppet skall det vara skämt som passar den banan och deras hinder”. Loppet har skämt om snödrivan, hinderbanan egna för klädlinan, granbågen, isvaken och snödrivan. Banorna delar inga repliker.
+
+Och: ”om någon inte får fart ska det komma tips om hur man gör”, ”nej, inget kort, berättaren säger högt och text syns på skärmen så att det inte stör spelarna”. Gäller det nya loppet: tipset sägs av berättaren och texten står på TV:n, inget visas som kort i mobilen.
+
+## 2026-12-28 – Resultattabellen, lika i alla minispel (ägaren, [#1101](https://github.com/zaida-wiss/tomteland/issues/1101))
+Ägaren: ”i resultatlistan efter en spelomgång eller efter ett minispel så skall det vara i tabellformat, tydligt strukturerat. Ingen totalpoäng i spelet skall visas, endast poäng som man kammade hem under minispelet. Det ska vara tydliga rader, en för varje spelare, gärna olika färger så att man tydligt ser skillnad. Efter resultatet skall det visas om. någon använt någon fördel.” Och: ”Resultattabellen skall se likadan ut på alla minispel”. Resultatet visas bara på TV:n (”nej, resultatlistan skulle endast synas på tvn”, #981 gäller). Alla minispel, även framtida, använder samma tabell med samma utseende och kolumner: Plats, Spelare och Poäng. Ersätter den lodräta listan och ”från minispelet och totalt” (2026-12-24, #760) och de egna listorna i minispelen.
+
+Tolkningar, ej bekräftade: Tid, röster, lösta ord och satsning står under namnet, inte i egna kolumner. Poäng är det spelaren kammade hem, i tomtepengar, utom för dem som gissat rätt i Rita-gissa (+50 poäng). ”Totalt” tas också bort i mobilens egna rad, i Säker på det?-resultatet på mobilen och som tomtepengar i TV:ns spelarpanel medan ett resultat visas; i mobilens övriga vyer står saldot kvar. Har ingen använt en fördel står det ingenting, i stället för ”Inga fördelar användes”. Misstänkt-vinsten för förra platsen räknas inte till nästa minispel. Julcharadernas kort, Would you rather mellan frågorna och paketet som smäller är avslöjanden, inte resultatlistor, och är oförändrade. Med lag i Rita-gissa samlas de rätta i en tabell när alla lag är klara. Säker på det? döljer porträttet och uppdraget när satsningarnas tabell visas, så att den ryms.
+
+## 2026-12-28 – Säker på det?: alla röstar om uppdraget klarades (ägaren, [#1095](https://github.com/zaida-wiss/tomteland/issues/1095))
+Ägaren: ”efter vadslagningen så ska alla spelare rösta om de tyckte att spelaren klarade av uppdraget eller inte” och ”majoriteten vinner. Spelaren själv får inte rösta”. Beslutat: efter utmaningen röstar spelarna, majoriteten avgör både belöningen och satsningarna, och den som gjorde utmaningen röstar inte. Ersätter protesten (#536). Tolkningar, ej bekräftade: lika många röster räknas som klarat; i lag röstar ingen i laget som gjorde utmaningen; röstningen kommer även när tiden tog slut eller den på tur tryckte Jag missade, och kan då ändra utfallet; bara anslutna räknas och ingen tidsgräns finns; utan någon som får rösta gäller klockans utfall; valen är grön tumme upp ”Klarad” och röd tumme ner ”Inte klarad”.
+
+## 2026-12-28 – Symboler på satsningsknapparna (ägaren, [#1093](https://github.com/zaida-wiss/tomteland/issues/1093))
+Ägaren: ”När man ska betta måste knapparna ha symboler. grön Tumme upp = ja, röd tumme ner = nej , peng överstruken = avstå, och pengar ska vara runda”. Texten står kvar bredvid symbolen. Tolkningar, ej bekräftade: insatserna 5, 10 och 20 är runda silvermynt med talet i; raderna med insatser på TV:n och i mobilen får samma tumme och mynt; Nisseauktionen räknas som satsning, så Avstå där får den överstrukna pengen och höjningarna +1 och +10 är runda mynt.
+
+## 2026-12-28 – Redo inför varje runda (ägaren, #1075)
+Ägaren: ”de spel som har flera rundor måste se till att spelarna är redo först med en redo knapp, inför varje runda”. Ingen klocka går förrän alla har tryckt. I skridskoåkningen väntar varje heat, även det första, bara på dem som ska åka, och deras kameraguide är igång medan de ställer upp sig. Nedräkningen börjar efter Redo (ägaren, samma dag). Ersätter att nästa runda startar av sig själv, och knappen ”Nästa fråga” i Would you rather heter nu Redo. Står i [minispelsreglerna](specs/minispel/README.md#före-varje-runda-ägaren-2026-12-28-1075).
+
+## 2026-12-28 – Sex omgångar i Reaktionsfoto (tillämpning av ägarens beslut #1011, ärende #530 och #531)
+Tolkning, ej bekräftad: en omgång är en fras med foton, visning, collage och röstning. Rösterna läggs ihop över de sex, och potten delas en gång efter den sista. Ersätter tre fraser (2026-12-23). Övriga tolkningar i bygget står i [Reaktionsfoto](specs/minispel/reaktionsfoto.md#så-fungerar-röstningen-och-collaget-530-531).
+
+## 2026-12-28 – Julcharader: lag bara över tio spelare (ägaren, [#1058](https://github.com/zaida-wiss/tomteland/issues/1058))
+Ägaren: ”så ska även charader vara.” Samma regel som Rita-gissa: upp till 10 utan lag, 11–20 två lag som visar samtidigt, 21–30 tre. TV:n visar alla. Ersätter att julcharaderna aldrig har lag (#974). Tolkningar: varje lag har en egen visande och fras och gissar bara på sin egen, lagen slumpas en gång per minispel och är så lika stora som möjligt. [Specen](specs/minispel/julcharader.md).
+
+## 2026-12-28 – Rita-gissa: fler färger (ägaren, [#1054](https://github.com/zaida-wiss/tomteland/issues/1054))
+Ägaren: ”jag inser att man behöver kunna skrolla bland alla färger som finns med i bilderna.” Pennan har femton färger i en rad som skrollas i sidled. Ersätter de fem färgerna (2026-12-23). Tolkning: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-28 – Rita-gissa: alternativen och ritarens bild (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”de vuxna ser samma bilder och barnen ser samma bilder, men om vuxna får 20 alternativ på vilken bild som ritas, så får barnen 15 alternativ. Bilderna ska vara så olika varandra som möjligt, och ge de lättaste bilderna att rita till barnen.” ”nu verkar det finnas flera bilder av samma ord, eller för nära så man kan gissa på fel bild och det är helt rätt.” ”spelaren får först se bilden stor under texten på vad som ska ritas, sedan ser spelaren bilden i miniatyr ovanför ritbrädan i sin telefon.” Ersätter egna kort per gissare och 10 kort för barn. Tolkningar: per teckning, barnens 15 finns bland de vuxnas 20, ett barn som ritar får ett ord ur listan med lätta motiv, och förväxlingsbara ord ligger aldrig på samma hand. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
+
+## 2026-12-28 – Auktionen: klicka på föremålet, och få det berättat (ägaren, #1074)
+Ägaren: ”Nisseauktionen skall inte vara en modal, utan man klickar på föremålet man vill buda på, sedan får man buda på det.” Och att man behöver få veta vad föremålen är: först berättar TV:n om dem, därefter finns en ljudknapp på den egna mobilen.
+
+Auktionen ligger direkt i vyn, utan ruta ovanpå bakgrunden. Budet visas först för den sak man har klickat på, med kort text om den, och man kan byta sak. TV:n läser upp och skriver ut vad varje sak är medan de dolda buden läggs. Ersätter att budfältet och Bjud visas från början, och preciserar att berättaren under auktionen bara berättar om föremålen (#946). Tolkningar: ljudknappen visas när TV:n har berättat klart, men man får bjuda även innan dess; även den som saknar tomtepengar kan klicka och lyssna. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-28 – Skridskoåkningen: fyra spår, fritt spårbyte och krasch (ägaren, #1077, #1078)
+Ägaren: ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något”, ”man blir informerad på skärmen” (telefonens) och ”byt ut stocken till en klädlina istället med julstrumpor att ducka under”. Nissarna glider framåt av sig själva och ses bakifrån. Ersätter att nissen står och väntar vid hindret, att ingen åker ut, stocken att hoppa över och att pilen visar vägen förbi ett hål. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
+
+## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
+
+## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
+Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
+
+## 2026-12-28 – Bokstavsgröten: inga omgångar (ägaren, ärende #1011)
+Ägaren: Bokstavsgröten ska inte ha sex omgångar. Man gör så många ord man hinner på den utsatta tiden, en enda gång. Ersätter ”6 omgångar” för det här minispelet. Tiden är sex minuter (beslut 2026-12-25). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-28 – Bokstavsgröten: hjälpta ord räknas (ärende #550)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-24: ett ord som barnhjälpen gör färdigt räknas som löst.
+
+## 2026-12-28 – Skridskoåkningen har 6 omgångar och alla får åka (ägaren, #1052, #1011)
+Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker alla i alla 6. Från 6 delas de i 6 heat om 2–5 där alla åker lika många gånger. Ersätter tolkningen samma dag att alla heat åker lika många gånger, med 4 eller 5 omgångar. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
+
+## 2026-12-28 – Skridskobanan i perspektiv och heat (ägaren, #1052)
+Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, ”hur ska vi får en känsla av att vi rör oss annars?”, ”om det är fler än 4 spelare skall 2 köra samtidigt”, ”eller fler än 5”, ”två eller 3 i taget” och ”är man väldigt många så kan upp till 5 åkare åka samtidigt”. Upp till 5 åker samtidigt, sedan heat om 2–3 och som mest 5, ungefär sex heat. Ingen åker ensam. Ägaren: ”alla bilderna skall med i spelet, så man får en känsla av att man kommer till mål”. Alla tre bakgrunderna (start, halvvägs och framme vid kyrkan) visas i ordning under åket, med mjuka övergångar (”mjuka övergångar mellan spelbilderna”). Ägarens hinder, pilar och sidoföremål används. Ersätter de parallella banorna med symboler. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+
+## 2026-12-28 – Skridskoåkningen får ett läge för litet utrymme (ägaren, #1057)
+Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet”, ”ja, lägg till läget för litet utrymme” och ”nu kan jag hoppa, fast jag egentligen bara står nära kameran och nickar”. Bara överkroppen behöver synas, även sittande. Spelet väljer läget och säger vilket som gäller. Hela kroppen går före. En nickning räknas inte. Ersätter att utgångsläget bara godtas med hela kroppen. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Skridskokameran visar hur man ska stå (ägaren, #1057)
+Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”. En guidefigur i kamerabilden, en kort mening i taget och kamerans vidaste vinkel. Ersätter de längre texterna under kameran. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Sorteringskampen har en omgång (ägaren, #1011)
+Ägaren: ”Sorteringskampen ska inte heller ha 6 rundor, bara 1”. Varje tävlande eller grupp tävlar en gång, som det är byggt. Undantag från ”Alla minispel i 6 omgångar” (2026-12-27). Se [Sorteringskampen](specs/minispel/sorteringskampen.md#tävlingsflöde).
+
+## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
+En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
+
+## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
+Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
+
+## 2026-12-27 – Julcharadernas utfall: nissarna står under det de valde (ägaren, #1047)
+Ägaren: ”nissarna ska presenteras under bild och text vart dom blev placerade. Är det fler än 3 nissar på samma val så skall det vara en ansiktbild istället så alla får plats” och poängtexten ”ska vara lätt och sammanhängande och följa sina linjer”. TV:n visar efter charaden ett kort per val (rätt svar först) med bild, text och de nissar som hade det som senaste val. Upp till tre visas som hela nissar med namn (de rätta med poängen), fler än tre bara som ansikten. Den som inte valde något kort visas inte. Poängförklaringen är ett centrerat stycke, och mobilens egna rader har samma mittlinje.
+
+## 2026-12-27 – Det som rullar får minst två tredjedelar av skärmen (ägaren, #1039)
+Ägaren: ”när det är skroll så skall mina 2/3 av skärmen gå till innehållet på skrollen” (tolkat som minst två tredjedelar). Gäller alla vyer som rullar. I julcharaderna fyller bildkorten mobilen under gissningen: rubrik och spelarrad göms, och bara klockan, frågan, korten och marginalsymbolerna syns. Vallistan (#1040) och berättarens logg (#1041) uppfyller inte regeln än.
+
+## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
+Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
+
+Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Rättelse samma dag: i `tomteland-dev` räknas `dev` inte som Production, så regeln stoppade även dev-sidan. `ignoreCommand` släpper därför igenom Production och grenen `dev`. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
+
+## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
+Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
+
+## 2026-12-27 – ”kön” uttalas som den man står i (ägaren)
+Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i `scripts/uttal.mjs`; texten på skärmen ändras inte.
+
+## 2026-12-27 – Fördelarnas bilder ska vara vardagsföremål (ägaren, #797)
+Ägaren: ”prompten ger mig otydliga symboler för fördelarna. Hacker måste vara en dator, telefonen en telefon.” Föremålen ska kännas igen direkt. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797).
+
+## 2026-12-27 – Auktionssalen ur designreferensen (ägaren, #598)
+Ägaren: ”hämta auktionsrummet från designreferensen”. Bakgrunden `bg-auktionssal.jpg` ur Lovable-repot visas under auktionen, enligt beslutet 2026-12-25 om att bakgrundsbilder därifrån får användas. Mobilbilden är en beskärning.
+
+## 2026-12-27 – Ingen klar-räknare i mobilen (ägaren, #1020)
+Ägaren: ”Det ska inte stå i mobilen. När du trycker klar ska det stå information om att titta i tv:n” och ”där ser du vilka som är klara och inte”. Räknaren ”X av Y klara” visas bara på TV:n. Ersätter för mobilen det som tidigare visade antalet.
+
+## 2026-12-27 – Skridskoåkningen byggs (ägaren, #1016)
+Ägaren: ”ja, bygg detta minispel så kan jag prova”. Nissarna åker på TV:n, man styr med kroppen via mobilens kamera, och kamerabilden lämnar aldrig mobilen. Stockar, hål och något att ducka för. Spelet ligger bara i Bara minispel. Val som ägaren inte har tagit ställning till (tävlingens längd, poäng, hinder och knapparna som ersätter rörelserna) står i [specen](specs/minispel/skridskoakning.md#val-som-ägaren-inte-har-tagit-ställning-till). Ersätter att skridskoracet inte ingår i MVP (2026-12-23).
+
+## 2026-12-27 – Bilder för fördelar och köp: ett föremål med transparent bakgrund (ägaren, #797)
+Ägaren: ”fördelarna ska vara ett föremål med transparent bakgrund”, ”och köpen också”. Gäller de fem fördelarna samt Samtal och Uppdrag. Inga scener eller figurer. Prompten finns i [#797](https://github.com/zaida-wiss/tomteland/issues/797). Bilderna är inte skapade eller inlagda i spelet.
+
+## 2026-12-27 – 100 tomtepengar att börja med i Bara minispel (ägaren, #1021)
+Ägaren: ”ja, men bara om man spelar det som minispel. I hela spelet med mysteriet så kommer inte detta minispel först.” Varje minispel i Bara minispel börjar med 100 tomtepengar var. De räknas inte som intjänade i resultatlistan. Hela spelet ändras inte. Se [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
+
+## 2026-12-27 – Säker på det? har sex omgångar (ägaren, #1011)
+Ägaren: ”säkert på det ska ha 6 omgångar i minispelet.” En omgång är en persons eller ett lags tur, med satsning utan tid i varje. Tolkningarna står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md). Ersätter att var och en gör en utmaning.
+
+## 2026-12-27 – Säker på det?: satsa i lugn och ro, uppdraget syns sedan (ägaren, #1013)
+Ägaren: ”det gick för fort så jag hann inte betta, dvs gissa ja eller nej och hur mycket pengar. Jag vill att alla trycker redo. När alla är klara med sin gissning så får spelaren se vad hen ska göra och sedan räknar tiden ner (man måste även kunna trycka på uppläsning så man vet vad man ska göra)”. Ersätter de 20 sekunderna (#535). Tolkningar: satsa eller avstå är ”redo”; TV:n visar uppdraget först efter satsningen, och de som satsar ser det i mobilen. Se [specen](specs/minispel/ska-vi-sla-vad.md).
+
+## 2026-12-27 – Sex omgångar i julcharaderna och Rita-gissa (ägaren, #1011)
+Ägaren: ”charader, pictunary”, efter ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Byggt för de två. Tolkning: julcharaderna har sex charader, med upp till sex spelare i fast ordning och annars sex lottade. Rita-gissa har sex turer, lika många per lag. Se [julcharaderna](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar) och [Rita-gissa](specs/minispel/rita-gissa.md). Övriga minispel är kvar.
+
+## 2026-12-27 – Alla minispel i 6 omgångar (ägaren, #1011)
+Ägaren: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Hur omgångarna räknas i turordningsspelen och för Would you rather är öppet.
+
+## 2026-12-27 – Tittarlänk för distans, och större QR-kod med texten till vänster (ägaren, #994 och #1004)
+Ägaren: ”QR koden behöver vara lite större, och texten skall stå till vänster. Lägg även in en länk till tv-vyn ifall fler vill vara med i samma spel på distans. De kan inte styra, men de kan se.”
+
+- Länken ”Titta på distans” under anslutningsuppgifterna ger en vy som TV:ns, live, utan värdknappar. Bara ljudknappen finns. Hur många som helst kan titta. De räknas inte som spelare och kopplar aldrig ner TV:n. Servern slänger allt de skickar.
+- Ersätter, bara för att titta, att spelet är för samma hus (2026-12-16).
+- Hörnskyltens text står till vänster om en större QR-kod. Ersätter halveringen och texten under koden (2026-12-24, #441). Lobbyskyltens förlaga är kvar, lite högre för att länken ska rymmas.
+- Tolkning: länken bär rummets nummer, samma som QR-koden. Den som har länken kan alltså också gå med som spelare före start.
+
+## 2026-12-27 – Mobilen håller skärmen tänd från QR-skanningen och hittar tillbaka (ägaren, #1001)
+Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
+
+## 2026-12-27 – Lämna-knappen är kvar (ägaren, #1001)
+Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka är öppet.
+
+## 2026-12-27 – Stor text i minispelen på TV:n (ägaren, #993)
+Ägaren: ”texten skall fylla ut tv-skärmen. minispelens instruktioner och resultat ska synas stort”. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-stor-text-i-minispelen-beslut-2026-12-27-ägaren-993).
+
 ## 2026-12-27 – `dev` dras in i `stage` före PR till `dev` (ägaren)
 Ägaren: ”dra in dev till stage innan pr till dev”. Står i [AGENTS.md](../AGENTS.md#leverera).
 
@@ -29,7 +281,6 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 ## 2026-12-27 – Svarsbilderna till frågorna 2A, 2B, 2D och 2E (ägaren: ”lägg in dem”, ärende #933)
 Ägaren gjorde 20 AI-bilder till Would you rather, frågorna 2A, 2B, 2D och 2E, i ChatGPT med [prompten](specs/WYR_PROMPTAR.md) och bad att få dem inlagda i spelet. Rättigheterna står i [bildplanen](specs/WYR_BILDPLAN.md#rättigheter-för-2a-2b-2d-och-2e). Nu har hela grupp 1 och 2, 50 av 200 svar, bild.
-
 
 ## 2026-12-27 – Ljudknappar för allt i minispelen (ägaren, #604)
 Ägaren: ”ja, lägg till ljudknappar”. Allt i minispelen ska gå att höra för ett barn som inte kan läsa. Först julcharadernas bildkort ([#928](https://github.com/zaida-wiss/tomteland/issues/928)), sedan utmaningar och fraser ([#929](https://github.com/zaida-wiss/tomteland/issues/929)). Ljudet är förinspelat med nissrösten och läser aldrig upp en lösning. Bildkorten har en liten högtalarsymbol var, skild från kortet, så att uppläsningen aldrig gissar (utformning enligt rekommendation). Se [julcharader](specs/minispel/julcharader.md#gissa-på-bildkort-beslut-2026-12-26).
@@ -77,7 +328,7 @@ De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, bar
 En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
 ## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
-Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
+Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-26 – Gissa tiden: tidskontrollen gäller hela skärmen igen (ärende #681)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Medan klockan går får varken TV:n eller mobilen visa en klocktid eller ordet ”sekund” någonstans på skärmen, inklusive miniskylten. Ett portnummer i adressen räknas inte som tid. Ersätter den smalare kontrollen från #664.
@@ -186,6 +437,7 @@ Alla har sex minuter och löser så många ord de hinner. Ersätter tre minuter 
 
 ## 2026-12-25 – Bokstavsgröten: gul ram på platshållaren efter en minut utan rätt bokstav (ägaren, ärende #793)
 Varje gång det har gått 1 minut där spelaren inte har fått en enda bokstav på rätt plats, blir ramen på platshållaren gul när en rätt bokstav läggs på den. En bokstav på rätt plats nollställer tiden (ägaren bekräftade 2026-12-25). Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav (ägaren 2026-12-25). Det är bara ramen på platshållaren för den rätta bokstaven som blir gul, inte hela brädet. Den gula ramen slutar när spelaren har gissat rätt en gång (ägaren bekräftade 2026-12-25). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md) när specen uppdateras.
+
 ## 2026-12-24 – Sorteringskampen: sex minuter per omgång (ägaren)
 Ändrar tidsgränsen i [beslut 2026-12-20](DECISIONS_2026_07.md): maximal speltid för Sorteringskampen är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning. Ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar. Står i [sorteringskampen](specs/minispel/sorteringskampen.md).
 
@@ -205,6 +457,7 @@ Projektets egna nisseprofiler gäller: [NISSE_PERSONLIGHET](design/NISSE_PERSONL
 
 ## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
 Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
 ## 2026-12-24 – Spelbok och Gissa finns bara på mobilen (ägaren, ärende #441)
 ”Spelbok och gissa symbolerna ska endast vara i mobilen.” Förstoringsglaset och brevet ovanför QR-koden på TV:n tas bort. Ersätter ”TV:ns miniatyrskylt: symboler ovanför QR-koden till vänster” och TV-delen av ”Fast marginal och alltid samma symboler”.
 
@@ -219,11 +472,13 @@ Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avg
 
 ## 2026-12-24 – Gissningen går att öppna även under minispel (ägaren, ärende #441)
 Ägaren vill att gissningen alltid ska gå att öppna från marginalen. Efter sjätte minispelet går den därför att öppna och skicka även under förberedelse, väntan och pågående minispel. En helt rätt gissning avslutar då spelet direkt. Ersätter att gissningen är stängd under minispel (2026-12-20). Stängt som förut: före sjätte minispelets slut, under paus, när försöket är använt och under finalens diskussion.
+
 ## 2026-12-24 – Gissatiden: tidskontrollen gäller bara tidsvisningen tills vidare (godkänt av ägaren, ärende #664)
 Testet i e2e/gissatiden.spec.ts kontrollerar bara tidsvisningen `.gissatiden` och undantar inte längre miniskylten. Det är smalare än tidigare. Den bredare kontrollen ligger i ärende #681 (underärende till #664).
 
 ## 2026-12-24 – Ansiktshålet är avlångt, som ramen i fotosteget (godkänt av ägaren, ärende #687, ersätter konturkravet samma dag och samma hål för N01–N27)
 Ägaren: ”hålet på tomten för ansiktet ska inte vara runt, utan lite alångt, precis som bilden man tar i steg 1”. Hålet är en stående oval med samma form (3:4) som ramen i fotosteget, placerad och skalad per nisse. Hår, luva och skägg som går in över ovalen ligger kvar framför ansiktet. Mellanrum mellan ben och armar är genomskinliga. N28–N30 görs i [#710](https://github.com/zaida-wiss/tomteland/issues/710). Se [spelarnissarna](design/CHARACTERS.md#hål-för-ansiktet-beslut-2026-12-19).
+
 ## 2026-12-24 – Så sorteras Backlog (godkänt av ägaren, ärende #616)
 Ägaren: ”ja, sortera så”. Först det spelarna märker, sedan det andra ärenden väntar på, sedan resten. Ersätter att det andra ärenden väntar på står allra överst (prioordningen nedan).
 
@@ -327,6 +582,7 @@ Nisseauktionen #341 samlar köp av samtal och uppdrag. #217, #219 och #220 behå
 
 ## 2026-12-24 – Misstänkta, platser, föremål och motiv i gissningen är listor som scrollas neråt (godkänt av ägaren, ärende #684)
 Ersätter svepet mellan stora bilder i gissningen (#566, #565, beslut 2026-12-23). Svepet åt sidan tas bort helt. Samma lista i alla fyra kategorier. Ett tryck på en rad väljer den och stänger listan. Rader och bilder är minst 48 px på mobil, och bilderna är tillräckligt stora för att kännas igen. Varje rad har en ljudknapp, eftersom allt i spelet ska gå att lyssna på. Egen nisses figur och namn svepas kvar (beslut 2026-12-23). Se [designsystemet](design/DESIGN_SYSTEM.md).
+
 ## 2026-12-24 – Bokstavsgröten: så många ord man hinner på tre minuter, stegvis svårare (godkänt av ägaren, ärende #547, ersätter fem ord)
 Alla har tre minuter och löser så många ord de hinner. Antalet lösta ord avgör placeringen. Orden kommer stegvis och blir svårare, kortast först. Vuxenversionen får korta meningar på ungefär tre ord (#548). Se [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
@@ -623,6 +879,7 @@ Med upp till 30 spelare får spelarlistan på mobilen skrolla, antingen vågrät
 
 ## 2026-12-23 – Mobilvyn blir kompaktare på korta skärmar, ingen skroll (godkänt av ägaren, grillning av #429)
 På korta mobiler (under 600 px höjd) krymper marginalen i rubriken (rubriken "Tomteland" och dess avstånd) och i rutan "Snart minispel" (mindre padding), så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas. Textstorleken och antalet rader ändras inte, och vyn blir inte skrollbar. Rubriken döljs inte. Ett test som kör runda 2 med fyra spelare på 320×568 ska fallera på dagens layout och passera efter ändringen. Ersätter att spelbok-knappen kan ligga 1–3 px utanför skärmen. Se [#429](https://github.com/zaida-wiss/tomteland/issues/429).
+
 ## 2026-12-23 – Allt som ska grillas får etiketten grill (ägaren)
 Varje ärende där öppna frågor ska grillas innan bygge får etiketten `grill` i GitHub. Etiketten sätts även på ”Grilla: …”-ärenden. Ett ärende med `grill` får aldrig ha `ready-for-agent`. Ersätter ingen tidigare post; regeln är ny.
 
@@ -1056,6 +1313,7 @@ Nisseauktionen (#341) står i backlog, eftersom ingen session arbetar på den. H
 
 ## 2026-12-24 – Texten man ska läsa först är gul (ägaren, ärende #747)
 Den text man ska fokusera på först är gul, till exempel ”Placera din nisse”. Högst en sådan text per vy, och den är också fet så att färgen inte är ensam signal. I Would you rather är texterna i rutorna centrerade med luft ned och in i rutan. Under valet på mobilen är frågan därför ljus. Se [designsystemet](design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23).
+
 ## 2026-12-24 – QR-koden i TV:ns miniatyrskylt halveras, utan ram (godkänt av ägaren, ärende #441)
 QR-koden i anslutningsskylten uppe till vänster på TV:n (miniatyren) halveras från 6,5 rem till 3,25 rem. Skyltens ram tas bort, eftersom den redan ligger i glas. Ersätter förväntningen om 100 px i e2e-testet, som nu kräver 50 px. Mobilerna har ingen QR-kod i spelet. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -1067,6 +1325,7 @@ Vid 2–4 spelare gäller det som står i [julcharader](specs/minispel/julcharad
 
 ## 2026-12-24 – Layout från Lovable: flexmål, inte MVP (godkänt av ägaren, ärende #200)
 Layout får tas från Lovable-repot, till exempel auktionen. Lovable-projektets filer och bilder läggs inte in i det här repot, enligt AGENTS.md. Arbetet är ett flexmål och inte en del av MVP. Ärendet ligger i backlog och byggs efter MVP. Nissarnas profiler påverkas inte av detta, de följer beslutet 2026-12-24 om egna nisseprofiler (#765).
+
 ## 2026-12-24 – Resultat och poäng syns innan man går vidare (ägaren, ärende #760 och #495)
 Efter varje runda i ett minispel och efter varje minispel framgår resultat och poäng tydligt, på TV och mobil, innan man går vidare till nästa plats. Där står också vem som har använt fördelar och vem som har köpt nissesamtal. Bara vem och vilken sorts sak blir offentligt, aldrig mål, samtalets mottagare eller innehåll, ledtrådar eller något saldo som inte redan visas. Ersätter att TV:n bara visar hur många samtal som köpts, och att bara TV:n visar sammanställningen. Gratis anonyma tips räknas inte som ett använt samtal (tolkning). Står i [minispelsreglerna](specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
 
@@ -1148,3 +1407,42 @@ Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också m
 ## 2026-12-27 – Julcharader utan lag, poängen delas ut efteråt (ägaren, ärende #974)
 "De som gissat rätt kommer upp på resultatlistan, och man väntar tills alla tryckt på rätt bild, alternativt att tiden är ute." "Ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng." Ersätter lagen i julcharader (#554, #771), utslaget, direktutdelningen (#905) och att första rätta trycket vinner (#906). Lagspel i andra minispel rörs inte.
 Tolkningar, ej bekräftade: antalet charader är som förut (2–3 spelare två var, 4–8 spelare 4, från 9 spelare 6). Den som visat får bästa gissarens summa i stället för sina egna poäng. Resultatet efter varje charad väntar på Klar. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27).
+
+## 2026-12-28 – Spelarna röstar om nästa minispel (ägaren, ärende #1090)
+Till nästa version: ”när man trycker på minispel så skall spelarna kunna rösta om nästa minispel direkt från telefonerna. Den som får flest röster blir det.” Vad som händer vid lika är inte beslutat.
+
+## 2026-12-28 – Alla minispel håller skärmen tänd (ägaren)
+”kolla säkert att alla minispel har det, och skriv in i md filer spec, att alla minispel ska ha det i framtiden.” Skärmlåset styrs gemensamt: det är på för mobilen från att den är i rummet och för TV:n från att spelet lämnat lobbyn, så alla minispel omfattas. Regeln står i [minispel](specs/minispel/README.md#tänd-skärm-beslut-2026-12-28).
+
+## 2026-12-28 – Hinderbanan styrs som loppet, med streck att hoppa över och ducka under (ägaren, ärende #1159)
+"Vi vill ha en ny mätning, men ett grönt streck man ska hoppa över och ett gult streck man ska ducka under, man tar fart på samma sätt och man svänger genom att stanna extra länge på sidan." "Man ställer sig på en streckad mitt tills hela kroppen syns, sedan sätter man ut armbågarna från kroppen och därefter dyker zonerna upp i grönt." "Det behöver även vara gröna streck på sidorna så man ser vart armar och ben måste passera." "När jag ska ha igång rörelsesensorn skall inget annat konkurrera om skärmen." "Så länge spelet pågår och jag har kraschat ska det stå vad som hänt tills spelet är klart." Hinderstrecken ska komma i god tid. Ersätter figuren, bilden av det tomma rummet, gå ur bild och överkroppsläget (#1057). Gäller [skridskoåkningen](specs/minispel/skridskoakning.md) och [loppet](specs/minispel/skridskolopp.md).
+Tolkningar, ej bekräftade: i mitten räcker det att man syns nära mittlinjen (hela kroppen kan inte mätas), och steget släpps efter 6 sekunder. En sväng är 1,2 sekunder åt samma sida. Hindret syns minst 3 sekunder före. Den som får åka i nästa omgång får kameran då, inte beskedet.
+
+## 2026-12-28 – Skäret är diagonalt, och arm och ben åt samma sida svänger (ägaren, ärende #1159)
+"Arm och ben ska inte vara båda åt vänster, en till höger, en till vänster: vänster hand åt vänster, höger ben åt höger och så tvärtom, så man får en snabb fart i skridskor." "Är både arm och ben på samma sida i zonen så svänger man." Gäller [loppet](specs/minispel/skridskolopp.md) och [hinderbanan](specs/minispel/skridskoakning.md). Ersätter arm och ben åt samma sida som skär, och att stanna länge åt sidan för att svänga.
+Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En ensam hand eller fot ger vanlig fart. På hinderbanan byter arm och ben åt samma sida spår efter 0,4 sekunder, en gång per gång man går in, utan fart. Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder. I loppet finns ingen sväng: samma sida ger vanlig fart, och drivan vid för lång tid åt ett håll är kvar.
+
+## 2026-12-28 – Hopp- och ducklinjen syns hela tiden (ägaren, ärende #1159)
+"Vi ska ha en linje att hoppa över också." Båda strecken visas från första steget, även innan något har mätts. Ersätter för dem att strecken dyker upp först efter armbågarna; sidostrecken gör det fortfarande. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Hopplinjen ligger nära marken (ägaren, ärende #1159)
+"Hoppa över linjen är alldeles för högt, den ska vara nära marken." Den gröna linjen ligger strax ovanför fötterna, efter var de har synts, annars vid bildens nederkant. Ett litet hopp räcker. Själva hoppet mäts fortfarande som att kroppen lyfter; en nick räknas inte. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Rörelsetesten är obligatoriska före Redo (ägaren, ärende #1159)
+"Vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden." "Innan man får trycka redo." Gäller båda banorna. Ersätter att rörelsestegen går vidare av sig själva efter 20 sekunder. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går fortfarande vidare. Testet görs en gång per flik och bana. Redo räknas av sig själv när allt är grönt.
+
+## 2026-12-28 – Fem sekunders nedräkning före start, och gå närmare (ägaren, ärende #1159)
+"Låt spelarna få testa innan spelet börjar, från 5 sekunder räknas det ner även på mobilen då går det inte längre att prova." "Små barn får gå närmare kameran för att nå ut till sidorna." Gäller båda banorna. Den tidigare regeln om att minispel inte har någon nedräkning gäller inte den här startsignalen. Tipset står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – 30 sekunders övning före Redo (ägaren, ärende #1159)
+"Låt spelarna få prova 30 sekunder var med en redoknapp." Rörelsetesten har ingen tidsgräns. När allt lyst grönt får spelaren öva i upp till 30 sekunder, Redo avslutar tidigare, och sedan räknas det ned till start. Gäller båda banorna. Ersätter att Redo räknas av sig själv när allt är grönt, och de 30 sekunderna före första omgången. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: nedräkningen efter sista Redo är 8 sekunder, så att man hinner tillbaka, och de fem sista visas stort. Övningstiden gäller bara första gången.
+
+## 2026-12-28 – Gemensam uppställning före turordningen på skridskorna (ägaren, ärende #1159)
+"På skridskorna får först alla spelare samtidigt ställa in sina mobiler så att de vet hur man åker. När alla tryckt redo (man vet hur det går till) då börjar turordningen." Gäller båda banorna. Senare heat börjar utan ny väntan. Ersätter, för skridskobanorna, att varje heat väntar på Redo från dem som åker (#1075). Står i [skridskoåkningen](specs/minispel/skridskoakning.md#gemensam-uppställning-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny uppställning. Den som väntar på sin tur får öva med knappen Öva, som förut.
+
+## 2026-12-28 – Snabbast rätta får mest i Julcharader och Rita-gissa (ägaren, ärende #1201)
+"I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#snabbast-får-mest-ägaren-2026-12-28) och [Rita-gissa](specs/minispel/rita-gissa.md).
+Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.

@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
-import { PROTEST_TIME, startBet, WAGER_TIME } from './bet.js'
+import { startBet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
+import { confirmVote } from './testPlay.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 
 // Testgräns (#535): satsning på Ja eller Nej innan klockan startar, via play() och view() med styrd klocka.
@@ -13,8 +14,10 @@ const run = (game: Game, command: Command, now = 1000) => {
   expect(next, JSON.stringify(command)).toBeDefined()
   return next!
 }
-// Stopp i tid vid `now`, och protesttiden (#536) går ut utan protest.
-const stopped = (game: Game, now = 3000) => run(run(game, { type: 'stop', player: 'a' }, now), { type: 'timeout' }, now + PROTEST_TIME)
+// Stopp i tid vid `now`, och de andra röstar att den klarades (#1095).
+const stopped = (game: Game, now = 3000) => confirmVote(run(game, { type: 'stop', player: 'a' }, now), now, players)
+// Tiden tar slut, och de andra röstar att den inte klarades.
+const timedOut = (game: Game) => confirmVote(run(game, { type: 'timeout' }, 2000 + 30000), 32000, players)
 const HALF_MINUTE = ORAL_PAIRS.findIndex(p => p.adult.text === 'Säg 6 sminkprodukter')
 const start = (coins: Record<string, number> = { a: 0, b: 50, c: 50 }) => {
   const game = startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!
@@ -24,12 +27,32 @@ const tv = (game: Game, now = 1000) => view(game, undefined, now).bet!
 const mine = (game: Game, player: string, now = 1000) => view(game, player, now).bet!
 const coins = (game: Game, player: string) => game.coins?.[player] ?? 0
 
-it('öppnar satsningen innan klockan och håller den öppen i 20 sekunder, och startar inte klockan före det', () => {
+// #1013, ägaren 2026-12-27: ingen tidsgräns på satsningen. Att satsa eller avstå är att vara redo.
+it('öppnar satsningen innan klockan och håller den öppen utan tidsgräns', () => {
   const game = start()
   expect(game.bet!.stage).toBe('betting')
-  expect(WAGER_TIME).toBe(20000)
-  expect(tv(game, 6000)).toMatchObject({ stage: 'betting', remaining: 15000 })
+  expect(tv(game, 600000)).not.toHaveProperty('remaining')
+  expect(play(game, { type: 'timeout' }, at(600000))).toBeUndefined()
   expect(play(game, { type: 'begin', player: 'a' }, at(2000))).toBeUndefined()
+})
+
+it('visar utmaningen för dem som får satsa, men inte för den på tur eller TV:n förrän alla har satsat', () => {
+  let game: Game = start()
+  expect(mine(game, 'b').challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+  expect(mine(game, 'a')).not.toHaveProperty('challenge')
+  expect(tv(game)).not.toHaveProperty('challenge')
+  game = run(game, { type: 'wager', player: 'b', pick: 'yes', amount: 10 })
+  expect(mine(game, 'a')).not.toHaveProperty('challenge')
+  game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
+  expect(mine(game, 'a').challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+  expect(tv(game).challenge).toMatchObject({ text: 'Säg 6 sminkprodukter' })
+})
+
+it('säger på TV:n vilka som inte har satsat eller avstått, aldrig på mobilen', () => {
+  const game = start()
+  expect(tv(game).missing).toEqual([2, 3])
+  expect(tv(run(game, { type: 'wager', player: 'b', pick: 'yes', amount: 5 })).missing).toEqual([3])
+  expect(mine(game, 'b')).not.toHaveProperty('missing')
 })
 
 it('ger de som tittar på en satsning, men inte den som är på tur', () => {
@@ -44,12 +67,6 @@ it('går till klockan när alla anslutna har satsat eller avstått', () => {
   game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
   expect(game.bet!.stage).toBe('ready')
   expect(tv(game)).toMatchObject({ stage: 'ready' })
-})
-
-it('går till klockan efter 20 sekunder även om någon inte har satsat', () => {
-  const game = start()
-  expect(play(game, { type: 'timeout' }, at(1000 + WAGER_TIME - 1))).toBeUndefined()
-  expect(run(game, { type: 'timeout' }, 1000 + WAGER_TIME).bet!.stage).toBe('ready')
 })
 
 it('väntar inte på den som inte är ansluten', () => {
@@ -79,14 +96,14 @@ it('ger den som satsar 10 på Ja 10 mer efter en klarad utmaning och 10 mindre e
   expect(coins(cleared, 'b')).toBe(60)
   expect(coins(cleared, 'c')).toBe(50)
 
-  const failed = run(run(game, { type: 'begin', player: 'a' }, 2000), { type: 'timeout' }, 2000 + 30000)
+  const failed = timedOut(run(game, { type: 'begin', player: 'a' }, 2000))
   expect(coins(failed, 'b')).toBe(40)
 })
 
 it('ger Nej rätt när utmaningen inte klaras, och inget för den som avstår', () => {
   let game = run(start(), { type: 'wager', player: 'b', pick: 'no', amount: 20 })
   game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
-  const failed = run(run(game, { type: 'begin', player: 'a' }, 2000), { type: 'timeout' }, 2000 + 30000)
+  const failed = timedOut(run(game, { type: 'begin', player: 'a' }, 2000))
   expect(coins(failed, 'b')).toBe(70)
   expect(coins(failed, 'c')).toBe(50)
 })
@@ -96,7 +113,7 @@ it('avgör varje satsning en gång', () => {
   game = run(game, { type: 'wager', player: 'c', pick: 'abstain', amount: 0 })
   const done = stopped(run(game, { type: 'begin', player: 'a' }, 2000))
   expect(play(done, { type: 'stop', player: 'a' }, at(3500))).toBeUndefined()
-  expect(coins(run(done, { type: 'timeout' }, 3000 + PROTEST_TIME + 6000), 'b')).toBe(60)
+  expect(coins(run(done, { type: 'timeout' }, 3000 + 6000), 'b')).toBe(60)
 })
 
 it('visar satsningen bara i den egna vyn tills den är avgjord, och TV:n inte förrän då', () => {

@@ -19,7 +19,7 @@ function intro() {
 const arrived = () => [1, 2, 3].reduce(game => run(game, { type: 'host', action: 'skip' }), intro())
 
 function preparing(start = arrived()) {
-  const game = run(start, { type: 'host', action: 'skip' })
+  const game = start
   return { ...game, advantages: { a: [{ id: 'f1', kind: 'peek' as const, price: 7 }] } }
 }
 
@@ -40,7 +40,7 @@ describe('platsens resultat', () => {
     const before = { ...preparing(), coins: { a: 40 } }
     expect(view(before).result).toBeUndefined()
     const result = finished(before)
-    const rows = [{ seat: 1, earned: 50, total: 90 }, { seat: 2, earned: 50, total: 50 }, { seat: 3, earned: 50, total: 50 }]
+    const rows = [{ seat: 1, earned: 80, total: 120 }, { seat: 2, earned: 80, total: 80 }, { seat: 3, earned: 70, total: 70 }]
     expect(view(result).result?.rows).toEqual(rows)
     expect(view(result, 'c').result).toEqual(view(result).result)
   })
@@ -52,7 +52,8 @@ describe('platsens resultat', () => {
   })
 
   it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
-    const bought = run({ ...arrived(), coins: { b: 60 } }, { type: 'call', player: 'b', villager: 'hemlig-bybo' })
+    // Inga köp går före minispelet längre (ägaren 2026-12-27): köpet ligger redan på platsen.
+    const bought: Game = { ...arrived(), calls: { b: { villager: 'hemlig-bybo', phase: 'round-2' } } }
     const after = finished(preparing(bought))
     expect(view(after).result?.calls).toEqual([2])
     expect(JSON.stringify(view(after).result)).not.toContain('hemlig-bybo')

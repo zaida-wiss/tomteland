@@ -1,0 +1,27 @@
+/* Ägaren 2026-12-28 (#1140): på TV:n fyller minispelets bakgrund hela skärmen. Ingen ruta och ingen panel ligger emellan,
+   alven står nere i vänstra hörnet ovanpå bilden, och texten får en mörk skugga så att den går att läsa mot bilden. */
+.tv[data-minispel] section, .tv[data-minispel] .panel, .tv[data-minispel] .game { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html:has(main.tv[data-minispel]) .player-bar { background: none; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tv[data-minispel] .game, html:has(main.tv[data-minispel]) .player-bar { text-shadow: 0 1px 3px #000, 0 0 12px #0a1330, 0 0 4px #0a1330; }
+html:has(main.tv[data-minispel]) .narrator { left: 0; }
+/* Vilka som är klara syns vid namnen i spelarraden. Räknaren finns kvar för skärmläsare. */
+.tv[data-minispel] [data-testid="ready"] { position: absolute; width: 0; height: 0; overflow: hidden; white-space: nowrap; }
+
+/* Skridskospelen: banan är bakgrunden, ljusare toning än platsbilderna så att den syns. */
+/* Utan panel bakom texten tonas platsens bild lite mer, så att kontrasten håller med marginal även över helvit bild (WCAG AA, #1187). */
+/* #root två gånger väger tyngre än den lätta toningen för panelerna (#1122). */
+html:not([data-scene^=handelse], [data-scene^=lost]):has(main.tv[data-minispel="plats"]) #root#root { background: linear-gradient(#0d203ebd, #0d203ebd), var(--scene) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="skridsko"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan.webp) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="skridsko"] .skridsko-framme) #root#root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan-framme.webp); }
+html:has(main.tv[data-minispel="lopp"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-1.webp) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="lopp"] .lopp-framme) #root#root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-4.webp); }
+.tv[data-minispel] .skridsko-framme { background: none; }
+/* Under åkningen täcker banan hela skärmen. Nissarnas platser räknas i banans egna mått, så de följer med. */
+.tv[data-minispel] .skridsko-scen { container-type: normal; }
+.tv[data-minispel] .skridsko-bana { position: fixed; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max(100vw, calc(100vh * 1672 / 941)); height: max(100vh, calc(100vw * 941 / 1672)); border-radius: 0; }
+.tv[data-minispel] .skridsko > :not(.skridsko-scen) { position: relative; z-index: 1; }
+/* Åkarna dras ihop mot horisonten, så att alven i hörnet inte täcker den yttersta. Namnen behåller sin storlek. */
+.tv[data-minispel] .skridsko-spel { transform: scale(.72); transform-origin: 50.5% 42.3%; }
+.tv[data-minispel] .skridsko-spel :is(.skridsko-namn, strong) { font-size: 3.6vh; }
+.tv[data-minispel] .skridsko-spel .skridsko-banor .skridsko-namn { max-width: 21cqw; }
+.tv[data-minispel] .skridsko-spel .skridsko-spar-is { overflow: visible; }

@@ -1,0 +1,34 @@
+# Paketet som sprängs
+
+[Till minispelen](README.md)
+
+Byggt som eget spel i **Bara minispel** ([#1014](https://github.com/zaida-wiss/tomteland/issues/1014)). Det ingår inte i hela spelets spelordning.
+
+## Ägarens beskrivning (2026-12-27)
+
+- En spelare i taget håller i ett paket. Ju längre man håller det, desto fler tomtepengar får man.
+- Paketet sprängs slumpmässigt någon gång mellan 5 och 120 sekunder. Då får tomtenissen sot i ansiktet, på hela kroppen och på snön runt om.
+- Alla spelare syns i bilden.
+- En knapp skickar paketet till nästa tomte på tur.
+
+## Regler (beslutade av ägaren 2026-12-27)
+
+- Tre omgångar. I varje omgång går ett paket runt tills det smäller. (Ägaren 2026-12-27, ersätter sex för just det här minispelet: ”även julklappen som exploderar ska ha flera rundor. Sätt 3 rundor.”)
+- Tiden till smällen lottas mellan 5 och 120 sekunder. Den bestäms och stannar på servern.
+- Den som håller paketet får ett poäng i sekunden. Poängen syns ovanför den som håller.
+- Den som paketet smäller för får noll poäng för hela omgången. De andra behåller sina.
+- Nästa omgång börjar hos tomten efter den som smällde.
+- Alla spelande tomtar syns på TV:n, i två rader om det behövs. Paketet går från vänster till höger i den ordning tomtarna står, och sedan runt igen.
+- Den som håller skickar vidare med en knapp på mobilen. Övriga mobiler har ingen knapp.
+- Ingen förvarning. Paketet tickar och blinkar likadant hela tiden, högst tre blinkningar i sekunden. Med minskad rörelse blinkar det inte.
+- Smällen ritar sot på den befintliga tomtefiguren (ansikte och kropp) och på snön runt om. Inga nya bilder.
+
+## Val vid bygget (inte beslutade av ägaren)
+
+- Namnet ”Paketet som sprängs”.
+- Minst två spelare. Första omgången börjar hos tomten längst till vänster.
+- En poäng är en tomtepeng. Pengarna delas ut efter den tredje omgången, utan pott och placeringar.
+- Efter en smäll visas den i åtta sekunder, sedan börjar nästa omgång av sig själv.
+- Tappar den som håller anslutningen, eller lämnar, går paketet till nästa anslutna.
+- Ingen Pausa-knapp. Bryts TV:ns anslutning står klockan stilla tills spelet startas igen.
+- TV:ns Hoppa över avslutar spelet. Poängen från avslutade omgångar delas ut.

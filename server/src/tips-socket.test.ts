@@ -61,8 +61,6 @@ it('bara mottagarens mobil ringer, en gång per plats, även efter återanslutni
   tv.socket.emit('host', 'skip')
   await until(() => !!last(tv)?.news)
   tv.socket.emit('host', 'skip')
-  await until(() => !!last(tv)?.wait)
-  tv.socket.emit('host', 'skip')
   await until(() => phones.every(phone => !!last(phone)?.preparation))
   for (const phone of phones) phone.socket.emit('ready', 'round-2')
   await until(() => last(tv)?.minigame?.finished === false)
@@ -120,7 +118,8 @@ it('bara mottagarens mobil ringer, en gång per plats, även efter återanslutni
   await until(() => phones.every(phone => !!last(phone)?.phase))
   if (last(tv)?.paused) tv.socket.emit('host', 'resume')
   await until(() => !last(tv)?.paused)
-  now += WAIT_TIME
+  // Stugans sista millisekund: alla tider har passerat, men samtal ringer bara i stugan (#1117).
+  now = opened + WAIT_TIME - 1
   await until(() => !!last(phones[1])?.tip && !!last(phones[2])?.tip)
   await settle()
   expect(phones[0].views.some(view => view.tip)).toBe(false)

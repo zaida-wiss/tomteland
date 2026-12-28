@@ -7,6 +7,7 @@ Bilderna är gjorda i Leonardo.ai (fria nivån) i samma stil: filmiskt målad, r
 
 | Miljö | Fil | Används i fas (platshållare) |
 |---|---|---|
+| Detektivstugan | `detektivstugan` | fönstret efter minispelet ([#1117](https://github.com/zaida-wiss/tomteland/issues/1117)), ägarens bild |
 | Byn | `by` | lobby, introduktion, final, startsidan |
 | Gamla biblioteket | `biblioteket` | runda 1 |
 | Skogsstigen | `skogsstigen` | runda 2 |
@@ -17,7 +18,7 @@ Bilderna är gjorda i Leonardo.ai (fria nivån) i samma stil: filmiskt målad, r
 Kopplingen fas till miljö ligger i `web/src/scenes.ts` och är en platshållare tills mysteriets platser är definierade. Torget, Bastun, Pepparkaksbageriet, Renstallet och Julpostkontoret finns inte som bilder än ([#580](https://github.com/zaida-wiss/tomteland/issues/580)). Färdiga prompter: [#593](https://github.com/zaida-wiss/tomteland/issues/593)–[#599](https://github.com/zaida-wiss/tomteland/issues/599).
 
 ## Förlagor i Lovable-repot
-Miljöer som auktionssalen och biblioteket ska utgå från hur de ser ut i ägarens Lovable-repo ([beslut](../DECISIONS.md), 2026-12-21, förtydligat 2026-12-22). Repot har i dag bakgrunder för byn, verkstaden och biblioteket, men ingen för auktionssalen.
+Miljöer som auktionssalen och biblioteket ska utgå från hur de ser ut i ägarens Lovable-repo ([beslut](../DECISIONS.md), 2026-12-21, förtydligat 2026-12-22). Auktionssalen (`auktionssalen`, visas under auktionen) är hämtad ur Lovable-repot (`bg-auktionssal.jpg`) 2026-12-27.
 
 ## Val av bild
 Varje miljö gavs 4 varianter. Den med den mörkaste och lugnaste mitten valdes så att text och knappar blir läsbara. En mörk toning läggs dessutom över bilden i CSS.

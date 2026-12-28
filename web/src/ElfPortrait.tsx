@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { childBands, holeFor, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, type View } from './elfHole'
+import { childBands, holeFor, portraitBands, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, type View } from './elfHole'
 
 // Nissen är en färdig bild med ett hål. Fotot (eller ett illustrerat ansikte) ritas under bilden och syns genom hålet.
 // view 'full' visar hela nissen, 'face' zoomar från axlarna upp till luvspetsen.
@@ -65,10 +65,10 @@ export function ElfPortrait({ id, face, photo, view = 'face', crop, child }: { i
           <stop stopColor="#ffe7bd"/><stop offset=".6" stopColor="#f7b981"/><stop offset="1" stopColor="#c07a52"/>
         </radialGradient>
       </defs>
-      {small ? childBands(id).map((band, i) => {
+      {small || view === 'portratt' ? (small ? childBands(id) : portraitBands(id)).map((band, i) => {
         const sy = band.height / (band.to - band.from)
         return (
-          <g key={band.from} data-barn={i === 0 ? '' : undefined} clipPath={`url(#${uid}band${i})`}
+          <g key={band.from} data-barn={small && i === 0 ? '' : undefined} clipPath={`url(#${uid}band${i})`}
             transform={`translate(${cx - cx * band.sx} ${band.y - band.from * sy}) scale(${band.sx} ${sy})`}>
             {/* En pixel överlapp döljer skarven mellan banden. */}
             <clipPath id={`${uid}band${i}`}><rect x="0" y={band.from} width={imageWidth} height={band.to - band.from + 1}/></clipPath>

@@ -1,10 +1,10 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait, expectPlayers, skipWyr } from './helpers.js'
+import { expectPlayers, skipWyr } from './helpers.js'
 import { cutText } from './inget-kapas.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 
 const sizes = [[1920, 1080], [1280, 720], [960, 540], [1024, 768]] as const
-const names = ['Mjölkmustaschmannen', 'Pepparkaksmästaren', 'Vintermustaschmannen', 'Midvintermörkret']
+const names = ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']
 
 // Samlar allt som kapas, så att ett körningsvarv visar alla vyer och storlekar på en gång.
 async function check(tv: Page, where: string, found: string[]) {
@@ -24,7 +24,7 @@ async function join(browser: Browser, tv: Page) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
     await expectPlayers(tv, index + 1)
-    await typeNisseName(phone, name)
+    await pickNisse(phone, name)
     phones.push(phone)
   }
   return phones
@@ -57,11 +57,7 @@ test('ingen text kapas eller delas, varken på TV:n eller mobilen', async ({ bro
   await checkPhones(phones, 'would you rather', found)
   tv.removeAllListeners('dialog')
   await skipWyr(tv)
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
-  await check(tv, 'väntan', found)
-  await checkPhones(phones, 'väntan', found)
-  tv.removeAllListeners('dialog')
-  await skipWait(tv)
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
   await check(tv, 'runda', found)
   await checkPhones(phones, 'runda', found)
