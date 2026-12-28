@@ -153,6 +153,15 @@ describe('gröna steg i båda banorna', () => {
   })
 })
 
+// Ägaren 2026-12-28: ”små barn får gå närmare kameran för att nå ut till sidorna”.
+describe('tipset till den som inte når ut', () => {
+  it.each([[LOPP_STEPS, 2], [LOPP_STEPS, 3], [HINDER_STEPS, 4], [HINDER_STEPS, 5]])('säger att man kan gå närmare', (steps, at) => {
+    const guide = createSteps(steps, at)
+    guide.update(0, true, [])
+    expect(guide.update(8000, true, []).hint).toContain('Når du inte ut? Gå närmare.')
+  })
+})
+
 describe('strecken på skärmen', () => {
   it('går så långt som mätningen räknar arm och ben', () => {
     const { lines } = createFollower(64, 48).update(new Uint8Array(64 * 48), 0)

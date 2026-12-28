@@ -35,6 +35,14 @@ function beep(pitch: number) {
   } catch { /* inget ljud i den här webbläsaren */ }
 }
 
+/** De sista sekunderna före start: stora siffror och ett pip för varje, på mobilen och på TV:n. */
+export function Nedrakning({ left }: { left?: number }) {
+  useEffect(() => { if (left) beep(left === 1 ? 1320 : 880) }, [left])
+  return left ? <p className="skridsko-nedrakning" aria-live="assertive">{left}</p> : null
+}
+/** Sekunden att räkna ned med, bara under de fem sista före start. */
+export const lastFive = (stage: string, left: number) => stage === 'countdown' && left > 0 && left <= 5 ? left : undefined
+
 /** Sekunder kvar till hindret, och om det är dags att säga till. */
 function useSoon(ahead?: Ahead) {
   const [left, setLeft] = useState<number>()
@@ -61,11 +69,11 @@ function recall(key?: string): { half?: number } | undefined {
 /** Redo men väntar på andra: rösten för att starta ändå. */
 export type Waiting = { votes: number, needed: number, voted: boolean, start: () => void }
 
-export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, children }: {
+export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, count, children }: {
   steps: Step[], done: string, onFound: (found: Found, time: number) => void, ready?: () => void, waiting?: Waiting, ahead?: Ahead,
   racing?: boolean, hidden?: boolean,
   /** Var det klarade testet sparas, per spelare. Utan nyckel görs det varje gång. */
-  keep?: string, children?: ReactNode
+  keep?: string, count?: number, children?: ReactNode
 }) {
   const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
   // En flik är en spelare, och adressen skiljer rummen åt.
@@ -198,7 +206,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
           )}
         </div>
       </div>
-      {warned && ahead ? <p role="status" className="akar-strax" data-kind={ahead.kind}>{ahead.text} {soon > 0 && <span>{soon}</span>}</p> : (
+      {count ? <Nedrakning left={count} /> : warned && ahead ? <p role="status" className="akar-strax" data-kind={ahead.kind}>{ahead.text} {soon > 0 && <span>{soon}</span>}</p> : (
         <p role="status" className="skridsko-kamerastatus" data-kamerafel={camera.error || undefined}>
           {camera.error ? KAMERAFEL
             : done ? (racing ? '' : ready_text)
