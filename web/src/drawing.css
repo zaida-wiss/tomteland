@@ -221,7 +221,7 @@ main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada,
 main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 /* Ritaren ser bilden stort medan hen läser, och liten medan hen ritar. */
 .drawing-head .kort-bild { width: 3rem; flex: none }
-.drawing-head[data-stage="reading"] .kort-bild { width: min(16rem, 80vw); flex-basis: auto; margin-inline: 15% }
+.drawing-head[data-stage="reading"] .kort-bild { width: min(16rem, 70vw, 38vh); max-width: none; flex-basis: auto; margin-inline: 15% }
 .drawing-svar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem }
 .drawing-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
 /* Fler än tio spelare: lagens teckningar bredvid varandra. */
@@ -230,3 +230,7 @@ main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 .drawing-lag .drawing-board { width: 100%; max-width: 55vh; height: auto; aspect-ratio: 1 }
 /* Tre teckningar står över berättarens ruta också med 30 spelare på 720p. */
 .drawing-boards:has(> :nth-child(3)) .drawing-board { max-width: 26vh }
+
+/* När turen är slut krymper teckningen, så att ordet, bilden och de som gissade rätt ryms under den. */
+.drawing-tv:has(.drawing-svar) > .drawing-board { width: min(38vh, 80vw) }
+.drawing-lag:has(.drawing-svar) .drawing-board { max-width: 26vh }

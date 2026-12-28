@@ -21,11 +21,13 @@ Det enklaste är valt. Ändra det ägaren vill.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
 
 ## Så känns rörelserna igen
-Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten gråskala i mobilen och jämförs med en bild av det tomma rummet.
+Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.
 
-1. Gå ur bild i fem sekunder.
-2. Ställ dig så att hela du syns och stå still.
-3. Ett ben ut åt sidan = ett tag. Upp med hela kroppen = hopp. Ned med överkroppen = duckning. Ett steg i sidled = sväng.
+1. Gå ur bild i fem sekunder. Bakgrunden tas först när bilden har varit stilla i en sekund, senast efter 8,5 sekunder.
+2. Ställ dig så att hela du syns och stå still. Utgångsläget godtas bara när huvud och fötter ryms med luft över och under, kroppen är mycket högre än bred, stor nog och mitt i bilden. Annars står det vad man ska göra: backa, gå närmare eller ställ dig i mitten. Det gäller både en stående mobil och en liggande datorkamera.
+3. Ett ben ut åt sidan = ett tag. Ett litet hopp (omkring en tjugondel av kroppens höjd) = hopp. Ett grunt knäböj = duckning. Fötterna måste synas. Ett steg i sidled = sväng.
+
+En rörelse räknas inte igen förrän den har släppts ordentligt (halvvägs tillbaka, i två bilder). Bakgrunden och utgångsläget följer sakta med, så att kamerans exponering inte stör. Syns inte fötterna längre räknas inga rörelser förrän man har backat.
 
 Ingen bild sparas eller skickas. Servern får bara ord som `push` och `jump`, och räknar själv var nisserna är. Högst ett tag per 250 ms räknas. ↻ börjar om med kameran.
 
@@ -35,9 +37,9 @@ Ingen bild sparas eller skickas. Servern får bara ord som `push` och `jump`, oc
 - Vad man ska göra sägs med symbol och ord, aldrig bara färg.
 
 ## Provläget
-`/?prova=skridskor` visar kameran, vad som känns igen och hur många gånger. Ingen TV, inget rum och ingen anslutning.
+`/?prova=skridskor` visar kameran med siluetten och kroppens ruta ovanpå (heldragen när den godtas, streckad annars), vad som känns igen och hur många gånger. Ingen TV, inget rum och ingen anslutning.
 
 ## Testgränser
-- Igenkänningen (`web/src/skridsko/motion.ts`): påhittade gråskalebilder in, rörelser ut.
+- Igenkänningen (`web/src/skridsko/motion.ts`): påhittade gråskale- och färgbilder in, rörelser ut. Förhandsvisningen och siluetten speglas, så spelarens höger är till höger på skärmen.
 - Reglerna: spelmotorns `play` och `view`. Socket.IO för att mobilens rörelser når TV:n. Playwright med låtsaskamera.
 - **Inte provat:** igenkänningen på en riktig mobil, med verkligt ljus och verkliga rörelser. Trösklarna i `motion.ts` kan behöva justeras.

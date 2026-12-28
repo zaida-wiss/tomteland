@@ -13,6 +13,11 @@ type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 // Symbol och ord säger vad man ska göra, aldrig färgen.
 const HINDER: Record<Obstacle, [symbol: string, gor: string]> = { log: ['🪵', 'Hoppa!'], hole: ['🕳️', 'Hoppa eller sväng!'], branch: ['🌲', 'Ducka!'] }
 const RORELSER: [Move, symbol: string, namn: string][] = [['left', '⬅', 'Vänster'], ['jump', '⤴', 'Hoppa'], ['push', '⛸', 'Ta fart'], ['duck', '⤵', 'Ducka'], ['right', '➡', 'Höger']]
+const RATTA = {
+  back: 'Backa, hela du ska synas, och stå still.',
+  middle: 'Ställ dig mitt i bilden och stå still.',
+  closer: 'Gå närmare och stå still.'
+}
 const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
 const seconds = (ms: number) => (ms / 1000).toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s'
 
@@ -84,11 +89,14 @@ function Kamera({ move, counts }: { move: (move: Move) => void, counts?: boolean
   const camera = useMotion(move)
   return (
     <>
-      <div className="skridsko-kamera"><video ref={camera.video} playsInline muted aria-label="Din kamera" /></div>
+      <div className="skridsko-kamera">
+        <video ref={camera.video} playsInline muted aria-label="Din kamera" />
+        {counts && <canvas ref={camera.overlay} aria-hidden="true" />}
+      </div>
       <p role="status" className="skridsko-kamerastatus">
         {camera.error ? 'Kameran går inte att använda. Använd knapparna.'
           : camera.phase === 'empty' ? 'Ställ mobilen stadigt och gå ur bild.'
-          : camera.phase === 'stand' ? 'Ställ dig så att hela du syns, och stå still.'
+          : camera.phase === 'stand' ? camera.hint ? RATTA[camera.hint] : 'Ställ dig så att hela du syns, och stå still.'
           : '✓ Redo. Rör dig!'}
       </p>
       <div className="skridsko-knappar" role="group" aria-label="Rörelser">
