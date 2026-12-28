@@ -59,4 +59,7 @@
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
+- Julcharaderna: större bildkort och rullyta på mobilen – [#1039](https://github.com/zaida-wiss/tomteland/issues/1039)
+- Vallistan och berättarens logg ska få minst två tredjedelar av skärmen – [#1040](https://github.com/zaida-wiss/tomteland/issues/1040), [#1041](https://github.com/zaida-wiss/tomteland/issues/1041)
+- Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)

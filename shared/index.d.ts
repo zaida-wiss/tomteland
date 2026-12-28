@@ -20,6 +20,8 @@ export interface MinigameView {
   answer?: string
   /** Julcharader (#978): svarets bildkort, när omgången är slut. */
   answerCard?: { id: string, symbol: string }
+  /** Julcharader, när charaden är slut: felvalda kort och platserna som valde dem. */
+  wrong?: { id: string, text: string, symbol: string, seats: number[] }[]
   /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
   correct?: number[]
   /** Sant på den egna mobilen när man har gissat rätt. */
