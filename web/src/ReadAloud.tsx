@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from './Icon'
+import { duckWhile } from './julmusik'
 
 // `shared`: uppläsningen är för hela rummet, på TV:n, så hörlurstipset behövs inte.
 export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) {
@@ -19,6 +20,7 @@ export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) 
 
     const sound = new Audio()
     audio.current = sound
+    duckWhile(sound)
     sound.src = `/audio/${clip}.mp3`
     sound.volume = 0.4
     setMissing(false)
