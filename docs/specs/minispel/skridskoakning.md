@@ -117,6 +117,13 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 - Senare heat börjar utan ny uppställning. Mobilen visar ”Din tur!” och räknar ned. De sparade måtten används, och ingenting väntar på kameran.
 - Spelas samma bana en gång till i samma spel görs ingen ny uppställning.
 
+## Lika på båda sidor (ägaren 2026-12-28, #1159)
+Ägaren: ”höger sida svarar inte lika bra”. Gäller även loppet.
+
+- Känsligheten följer ljuset bakom spelaren, så att en arm eller ett ben syns också mot en mörk vägg.
+- I armbågssteget mäts båda armarnas ände, och strecken läggs lika långt ut från kroppen, också för den som inte står exakt i mitten.
+- Är bakgrunden mycket mörkare på ena sidan säger mobilen vilken, och ber spelaren tända en lampa där.
+
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).
 - Mobilen visar då stort vad man ska göra, med nedräkning och ljudsignal.
