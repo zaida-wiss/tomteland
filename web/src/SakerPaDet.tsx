@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Vantevy } from './Vantevy'
-import type { GameView } from '@tomteland/shared'
+import type { ElfProfile, GameView } from '@tomteland/shared'
+import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import './saker.css'
 
 type Bet = NonNullable<GameView['bet']>
 type Challenge = NonNullable<Bet['challenge']>
-type Pick = 'yes' | 'no'
-type Stake = { pick: Pick, amount: number }
+type Choice = 'yes' | 'no'
+type Stake = { pick: Choice, amount: number }
 const STAKES = [5, 10, 20]
 
 // Servern avgör tiden. Här visas bara det som är kvar.
@@ -36,7 +37,7 @@ function ChallengeText({ challenge, listen }: { challenge: Challenge, listen: bo
   )
 }
 
-const pickText = (pick: Pick) => pick === 'yes' ? 'Ja' : 'Nej'
+const pickText = (pick: Choice) => pick === 'yes' ? 'Ja' : 'Nej'
 
 function Result({ bet }: { bet: Bet }) {
   return (
@@ -60,10 +61,13 @@ function Wagers({ bet, names }: { bet: Bet, names?: string[] }) {
   )
 }
 
-export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
+type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
+
+export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: string[], profiles?: Profile[] }) {
   const { challenge, stage, actor, acted, team, teams } = bet
   const who = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const label = team !== undefined && teams ? `Lag ${team}: ${teams[team - 1]!.map(who).join(', ')}` : actor === undefined ? undefined : who(actor)
+  const turn = team !== undefined && teams ? teams[team - 1]! : actor === undefined ? [] : [actor]
   // TV:n visar utmaningen först när alla har satsat, så att den på tur inte ser den innan dess (#1013).
   const missing = bet.missing ?? []
   return (
@@ -72,6 +76,13 @@ export function SakerPaDetTv({ bet, names }: { bet: Bet, names?: string[] }) {
       {stage === 'done' ? <p className="saker-text">Klart!</p> : (
         <>
           {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}
+          {/* Vems tur det är, med stor bild (#799). I lag visas var och en. */}
+          <div className="saker-bilder" data-antal={turn.length}>
+            {turn.map(seat => {
+              const elf = profiles.find(p => p.seat === seat)
+              return elf && <span key={seat} className="saker-portratt" role="img" aria-label={who(seat)}><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" /></span>
+            })}
+          </div>
           <p className="saker-vem">{label}</p>
           {challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} />}
           {stage === 'betting' && <p>Satsa på Ja eller Nej i mobilen. Uppdraget står där. {acted?.length ?? 0} har satsat eller avstått.</p>}
@@ -100,8 +111,8 @@ function EndButton({ label, onClick }: { label: string, onClick: () => void }) {
 }
 
 // Satsningen (#535): Ja eller Nej och en insats, eller avstå. Det som ska väljas härnäst är det enda som syns tydligt.
-function Wager({ balance, send }: { balance: number, send: (pick: Pick | 'abstain', amount: number) => void }) {
-  const [pick, setPick] = useState<Pick>()
+function Wager({ balance, send }: { balance: number, send: (pick: Choice | 'abstain', amount: number) => void }) {
+  const [pick, setPick] = useState<Choice>()
   const [amount, setAmount] = useState<number>()
   return (
     <div className="saker-satsa">
@@ -130,7 +141,7 @@ function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
 
 // Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
 export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, protest, vote }: {
-  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Pick | 'abstain', amount: number) => void
+  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Choice | 'abstain', amount: number) => void
   protest?: () => void, vote?: (agree: boolean) => void
 }) {
   const { challenge, stage, actor, mine, me, team } = bet
