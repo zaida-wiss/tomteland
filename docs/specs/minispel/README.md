@@ -69,6 +69,8 @@ TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver 
 Alla minispel, på både TV och mobil, ligger inte som en modal ovanpå spelet. Spelytan fyller så mycket skärm som möjligt, precis mellan navbarna uppe och nere. Gäller alla minispel, inte bara ett. Fokus på den större ytan (ägaren 2026-12-26, fråga 2 av 3): uppgiften står överst som vanlig text. Själva spelet ligger stort i mitten. Bara knappen till nästa steg har tydlig kant, och högst två knappar per skärm. All text ska vara läsbar enligt WCAG 2.2 AA.
 Väntevy (ägaren 2026-12-26, fråga 3 av 3, förtydligad samma dag): gäller alla minispel. När en spelare har svarat får hen en bekräftelse: ”Ditt svar är inskickat. Titta på TV:n.” (ägaren 2026-12-27, #986). Egna uppgifter, till exempel den egna tiden eller satsningen, står kvar. Texten tar en mycket liten del av skärmen, och resten är den vackra bakgrunden. Ingen knapp med tydlig kant. Ersätter tidigare tolkning av väntevyn.
 
+På TV:n fyller minispelets bakgrund hela skärmen, före start, under spelet och på resultatet, och det gäller även nya minispel (ägaren 2026-12-28, #1140). Se [designsystemet](../../design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
+
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.
 

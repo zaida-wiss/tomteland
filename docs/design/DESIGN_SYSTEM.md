@@ -93,6 +93,17 @@ Uppe till vänster: anslutningsskylten i miniatyr och prickarna under den. Uppe 
 ## TV: stor text i minispelen (beslut 2026-12-27, ägaren, #993)
 Minispelens instruktioner, spelvyer och resultat fyller ytan mellan spelbrädet och skärmens nederkant. Innehållet förstoras så långt det ryms: ingen skroll, inget kapat, inget delat ord och inget bakom berättaren. Med många spelare krymps det hellre något än att något kapas. Platsen för berättarens textruta sparas bara när rutan syns.
 
+## Minispel i helskärm (ägaren 2026-12-28, #1140)
+
+Undantag från det frostade glaset, bara på TV:n medan ett minispel förbereds, spelas eller redovisas:
+
+- Bakgrunden täcker hela skärmen. Ingen ram, panel eller annan bakgrund bakom.
+- Skridskoåkningen och Skridskoloppet visar sin bana, övriga minispel platsens bild.
+- Alven står nere i vänster hörn, ovanpå bakgrunden, utan att täcka spelet eller tavlan.
+- I skridskospelen dras åkare, spår och hinder ihop mot horisonten, så att alven inte täcker den yttersta.
+- Platsens bild tonas så mycket att texten håller kontrasten 4,5:1.
+- Text utan panel har mörk textskugga. Resultattavlan och kort som hör till spelet behåller sin egen yta.
+
 ## Mobil
 Samma stil, men ingen fast spelarpanel. Titelskylt uppe. En enda huvudknapp längst ned, i glas med grön kant, med kort text (till exempel ”Klar” eller ”Nästa”). Detektivboken öppnas med en diskret ikon uppe till vänster, och i finalen görs slutgissningen i den (beslut 2026-12-22, #330). Övriga val (pausa, lämna, spelbok, gissa) är diskreta symbolknappar med tillgängligt namn (nivå 3). Spelbok, information och gissning ligger uppe till vänster (beslut 2026-12-24, #441). Grönt betyder bara klar eller ansluten (✓) och rött betyder varning eller att lämna. Ingen bakåtpil förrän navigeringen är beslutad. Egen nisse visas stor. Saldot visas som mynt med siffra, aldrig som ordet ”tomtepengar”. (Ur den mobilbild som ägaren visade; den är inte sparad i repot eftersom den innehåller ett foto.)
 

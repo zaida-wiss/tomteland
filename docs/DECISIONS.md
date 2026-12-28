@@ -3,6 +3,16 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Minispelets bakgrund fyller hela TV-skärmen (ägaren, [#1140](https://github.com/zaida-wiss/tomteland/issues/1140))
+Ägaren: ”hela skärmen skall fyllas ut med skridskobakgrunden. Samma i varje minispel. Minispelens bakgrund skall synas i bild. Alven skall vara nere i vänster hörn på dessa bilder istället”. Gäller före start, under spelet och på resultatet. Ersätter den inramade rutan och de frostade panelerna bakom minispelen på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
+
+Tolkningar, ej bekräftade: Skridskoåkningen och Skridskoloppet har egna banor, övriga minispel står mot platsens bild. Texten läses med mörk textskugga i stället för panel. ”0 av N klara” syns inte på TV:n utan läses bara upp av skärmläsare (det visas på spelarraden).
+
+## 2026-12-28 – Minispelet presenteras först, och en sak i taget (ägaren, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+Ägaren: ”Innan varje minispel börjar så presenteras minispelet (utan nedräkning) på skärmen, man förjar det genom att visa att man är redo. Håll fokus på skärmen. Inga ledtrådar samtidigt, ingen presentationer av byborna samtidigt som minispel.” och ”En sak i taget i turordning.” Gäller alla minispel, även Would you rather, som inte längre börjar direkt efter introt eller vid valet i menyn. Från presentationen till resultatet finns inga ledtrådar, samtal, tips eller presentationer. Berättarens spelskämt och speltips får finnas. Vyerna kommer en i taget i spelordningen, och ett nytt talklipp tystar det förra.
+
+Tolkningar (ej bekräftade): ”förjar” betyder ”startar”. En sak i taget för ljud gäller per skärm; en mobil och TV:n kan fortfarande höras samtidigt när någon själv trycker på en ljudknapp. Se [spelordningen](specs/SPELORDNING_SPEC.md#en-sak-i-taget-beslut-2026-12-28-1132).
+
 ## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
 Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
 

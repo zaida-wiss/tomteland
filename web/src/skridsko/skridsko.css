@@ -20,6 +20,7 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 /* Framme: resultatet över bilden vid kyrkan, intonat så att det inte klipper. */
 @keyframes skridsko-in { from { opacity: 0 } }
 .skridsko-framme { animation: skridsko-in 1.5s; flex: 1 0 auto; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; padding: .5rem; border-radius: 1rem; background: url(/bakgrunder/skridskobanan-framme.webp) center / cover }
+.skridsko-spel { position: absolute; inset: 0 }
 .skridsko-hinder, .skridsko-banor li { position: absolute; transform: translate(-50%, -100%); transition: left .3s linear, top .3s linear, width .3s linear }
 /* Det som ligger platt på isen står mitt på sin punkt. */
 .skridsko-hal, .skridsko-vanster, .skridsko-hoger { transform: translate(-50%, -50%) }

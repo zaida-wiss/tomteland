@@ -40,6 +40,7 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
+import { minispelvy } from './minispelvy'
 import { placeNames, sceneAt } from './scenes'
 import { Plats } from './Resultattabell'
 import { alvFor, alvar } from './alvar'
@@ -51,6 +52,7 @@ import { keepAwake } from './awake'
 import './style.css'
 import './mobile.css'
 import './minispel-ram.css'
+import './helskarm.css'
 import { Profiles, PlayerBar } from './Profiles'
 import { TittaLank, watchLink } from './TittaLank'
 import { devBridge } from './devBridge'
@@ -219,7 +221,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           <strong>{game.story.alarm}</strong>
         </div>
       )}
-      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && !game.preparation && <p role="status">Titta på TV:n. Alven berättar.</p>}
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
@@ -595,7 +597,7 @@ function App() {
   // Vem som är klar syns bara här, i spelbrädet, aldrig som ett antal (#1122).
   const klarPlatser = game && (game.news || game.summary || (!game.paused && lage(game).klar)) ? game.doneSeats ?? [] : undefined
   return (
-    <main className={tv ? 'tv' : undefined} data-playing={playing}>
+    <main className={tv ? 'tv' : undefined} data-playing={playing} data-minispel={tv ? minispelvy(game) : undefined}>
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)}
         // Ingen totalsumma bredvid ett resultat (#1101).

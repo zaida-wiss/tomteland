@@ -145,6 +145,8 @@ export interface GameView {
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
   story?: { alarm: string }
   tone?: Tone
+  /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
+  bana?: 'skridskor' | 'skridskolopp'
   preparation?: {
     /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
     round?: number
