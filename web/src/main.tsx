@@ -309,22 +309,22 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.skating && (tv
-            // Inför ett heat (#1075) visar TV:n bara vilka som väntas.
+            // Under den gemensamma uppställningen (#1159) visar TV:n vilka som är klara.
             ? !game.preparation && <SkridskoTv skating={game.skating} names={namn} profiles={profiles} />
             : (skating && <SkridskoMobil skating={game.skating} paused={!!game.paused}
                 send={move => { if (socket.connected) socket.volatile.emit('skate', move) }}
-                waiting={game.preparation && game.me && !game.preparation.watching && game.preparation.ready
+                waiting={game.preparation && game.me && game.preparation.ready
                   ? { votes: game.preparation.votes, needed: game.needed, voted: game.preparation.voted, start: () => { if (socket.connected) socket.emit('override', game.phase) } } : undefined}
-                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                ready={game.preparation && game.me && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={namn} profiles={profiles} />
             : (race && <LoppMobil race={game.race} paused={!!game.paused}
                 send={(side, trouble, full) => { if (socket.connected) socket.emit('lean', side, trouble, full) }}
                 // Gröna steg i kameran räcker som Redo (#1143).
-                waiting={game.preparation && game.me && !game.preparation.watching && game.preparation.ready
+                waiting={game.preparation && game.me && game.preparation.ready
                   ? { votes: game.preparation.votes, needed: game.needed, voted: game.preparation.voted, start: () => { if (socket.connected) socket.emit('override', game.phase) } } : undefined}
-                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                ready={game.preparation && game.me && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}

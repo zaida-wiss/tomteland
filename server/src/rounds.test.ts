@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AUCTION_ITEMS } from './auction.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { holdRound } from './rounds.js'
 import { confirmVote } from './testPlay.js'
 
 // #1075: Redo inför varje runda. Testgräns: spelmotorns play() och view() med styrd klocka.
@@ -60,19 +61,49 @@ describe('redo inför varje runda', () => {
     expect(tv(game, 500_000).preparation).toBeUndefined()
   })
 
-  it('skridskoåkningen väntar på dem som åker i heatet, och kameran finns kvar', () => {
-    const who = ['a', 'b', 'c', 'd', 'e', 'f']
-    let game = start('skridskor', who)
-    const riders = game.skating!.heats[0]!
-    const watcher = who.find(p => !riders.includes(p))!
-    expect(view(game, undefined, 0, undefined, who).preparation).toMatchObject({ round: 1, rounds: 6, missing: riders.map(p => who.indexOf(p) + 1).sort() })
-    expect(view(game, riders[0], 0, undefined, who).skating?.me).toBeDefined()
-    expect(view(game, watcher, 0, undefined, who).preparation).toMatchObject({ watching: true })
-    expect(play(game, { type: 'skate', moves: [{ player: riders[0]!, move: 'push', at: 99999 }] }, at(99999, who))).toBeUndefined()
-    expect(play(game, { type: 'timeout' }, at(99999, who))).toBeUndefined()
-    for (const player of riders) game = run(game, { type: 'ready', phase: game.phase, player }, 100_000, who)
-    expect(game.ready).toBeUndefined()
-    expect(game.skating!.start).toBeGreaterThan(100_000)
+  // Ägaren 2026-12-28 (#1159): alla ställer in mobilen samtidigt, sedan börjar turordningen.
+  describe.each([['skridskor', 'skating'], ['skridskolopp', 'race']] as const)('%s: gemensam uppställning', (minigame, key) => {
+    const who = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l']
+    const riders = (game: Game) => game[key]!.heats[0]!
+    const press = (game: Game, names: string[], now: number) =>
+      names.reduce((next, player) => run(next, { type: 'ready', phase: next.phase, player }, now, who), game)
+
+    it('väntar på alla, inte bara de första, och TV:n visar vilka som är klara', () => {
+      let game = start(minigame, who)
+      const everyone = who.map((_, i) => i + 1)
+      expect(view(game, undefined, 0, undefined, who).preparation).toMatchObject({ missing: everyone, klara: [] })
+      const waiting = who.find(p => !riders(game).includes(p))!
+      expect(view(game, waiting, 0, undefined, who).preparation).toMatchObject({ ready: false })
+      expect(view(game, waiting, 0, undefined, who).preparation).not.toHaveProperty('watching')
+      game = press(game, riders(game), 100)
+      expect(view(game, undefined, 100, undefined, who).preparation?.klara).toEqual(riders(game).map(p => who.indexOf(p) + 1).sort((x, y) => x - y))
+    })
+
+    it('står kvar i nedräkningen hur länge uppställningen än tar', () => {
+      const game = start(minigame, who)
+      expect(view(game, riders(game)[0], 500_000, undefined, who)[key]).toMatchObject({ stage: 'countdown', remaining: 8000 })
+    })
+
+    it('börjar turordningen när alla är redo', () => {
+      const game = press(start(minigame, who), who, 100_000)
+      expect(game.ready).toBeUndefined()
+      expect(game[key]!.start).toBe(108_000)
+    })
+
+    it('nästa heat startar utan ny uppställning', () => {
+      let game = press(start(minigame, who), who, 100_000)
+      game = run(game, { type: 'timeout' }, 900_000, who)
+      expect(game[key]).toMatchObject({ round: 2, start: 908_000 })
+      expect(game.ready).toBeUndefined()
+      expect(game.between).toBeUndefined()
+    })
+  })
+
+  it('har banan redan ställts upp görs det inte igen', () => {
+    const waiting = start('skridskor')
+    const released = redo(waiting, 100_000)
+    const without = { ...released, skating: undefined }
+    expect(holdRound(without, released, at(200_000)).between).toBeUndefined()
   })
 
   it('julcharaderna väntar på Redo efter resultatet, och klockan börjar sedan', () => {

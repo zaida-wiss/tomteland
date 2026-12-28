@@ -1430,3 +1430,7 @@ Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går
 ## 2026-12-28 – 30 sekunders övning före Redo (ägaren, ärende #1159)
 "Låt spelarna få prova 30 sekunder var med en redoknapp." Rörelsetesten har ingen tidsgräns. När allt lyst grönt får spelaren öva i upp till 30 sekunder, Redo avslutar tidigare, och sedan räknas det ned till start. Gäller båda banorna. Ersätter att Redo räknas av sig själv när allt är grönt, och de 30 sekunderna före första omgången. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
 Tolkningar, ej bekräftade: nedräkningen efter sista Redo är 8 sekunder, så att man hinner tillbaka, och de fem sista visas stort. Övningstiden gäller bara första gången.
+
+## 2026-12-28 – Gemensam uppställning före turordningen på skridskorna (ägaren, ärende #1159)
+"På skridskorna får först alla spelare samtidigt ställa in sina mobiler så att de vet hur man åker. När alla tryckt redo (man vet hur det går till) då börjar turordningen." Gäller båda banorna. Senare heat börjar utan ny väntan. Ersätter, för skridskobanorna, att varje heat väntar på Redo från dem som åker (#1075). Står i [skridskoåkningen](specs/minispel/skridskoakning.md#gemensam-uppställning-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny uppställning. Den som väntar på sin tur får öva med knappen Öva, som förut.

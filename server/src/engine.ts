@@ -115,6 +115,8 @@ export type Game = {
   summary?: 'round' | 'outcome' | 'scores' | 'wyr'
   /** Väntan på Redo inför nästa runda (#1075). `ready` och `overrides` gäller då den. */
   between?: Between
+  /** Skridskobanor där alla redan har ställt in mobilen (#1159). */
+  warmed?: string[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: true
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
@@ -1175,7 +1177,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...pointingView(game, player) && { pointing: pointingView(game, player) },
     ...game.ready && { preparation: {
       ...game.between && { round: game.between.round, rounds: game.between.rounds },
-      ...game.between && own && !awaited(game).includes(player) && { watching: true as const },
+      // I skridskobanornas gemensamma uppställning (#1159) visar TV:n vilka som är klara.
+      ...game.between && (game.skating || game.race) && { klara: awaited(game).flatMap(p => game.ready!.includes(p) ? [game.players.indexOf(p) + 1] : []).sort((a, b) => a - b) },
       ...own && game.advantages?.[player]?.some(a => a.kind === 'point') && noPoint(game, online) && { noPoint: noPoint(game, online) },
       about: aboutMinigame(game, present?.length ?? remaining),
       missing: awaited(game).flatMap(p => game.ready!.includes(p) ? [] : [game.players.indexOf(p) + 1]).sort((a, b) => a - b),
@@ -1190,8 +1193,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.bet && !(game.wait && !game.wait.after) && { bet: betView(game, game.bet, player, now, online) },
     ...game.letters && { letters: lettersView(game, game.letters, player, now) },
     ...game.parcel && { parcel: parcelView(game, game.parcel, player, now) },
-    ...game.skating && { skating: skatingView(game, game.skating, player, now) },
-    ...game.race && { race: raceView(game, game.race, player, now) },
+    ...game.skating && { skating: skatingView(game, game.skating, player, game.between?.at ?? now) },
+    ...game.race && { race: raceView(game, game.race, player, game.between?.at ?? now) },
     ...game.wait && { wait: { after: game.wait.after, remaining: game.wait.frozen ?? Math.max(0, game.wait.deadline - now) } },
     ...game.drawing && { drawing: drawingGameView(game, game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },

@@ -71,11 +71,11 @@ function recall(key?: string): { half?: number } | undefined {
 /** Redo men väntar på andra: rösten för att starta ändå. */
 export type Waiting = { votes: number, needed: number, voted: boolean, start: () => void }
 
-export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, count, children }: {
+export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, count, yourTurn, children }: {
   steps: Step[], done: string, onFound: (found: Found, time: number) => void, ready?: () => void, waiting?: Waiting, ahead?: Ahead,
   racing?: boolean, hidden?: boolean,
   /** Var det klarade testet sparas, per spelare. Utan nyckel görs det varje gång. */
-  keep?: string, count?: number, children?: ReactNode
+  keep?: string, count?: number, yourTurn?: boolean, children?: ReactNode
 }) {
   const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
   // En flik är en spelare, och adressen skiljer rummen åt.
@@ -227,6 +227,8 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
           )}
         </div>
       </div>
+      {/* Turen har kommit (#1159): inget test görs om, bara beskedet och nedräkningen. */}
+      {yourTurn && <p role="status" className="akar-tur">Din tur!</p>}
       {count ? <Nedrakning left={count} /> : warned && ahead ? <p role="status" className="akar-strax" data-kind={ahead.kind}>{ahead.text} {soon > 0 && <span>{soon}</span>}</p> : (
         <p role="status" className="skridsko-kamerastatus" data-kamerafel={camera.error || undefined}>
           {camera.error ? KAMERAFEL

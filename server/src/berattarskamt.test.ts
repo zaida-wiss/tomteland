@@ -24,8 +24,8 @@ function start(minigame: 'skridskolopp' | 'skridskor') {
   let game = run(newGame(), { type: 'start', players, mode: 'mini' })
   game = run(game, { type: 'host', action: 'pick', minigame })
   for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
-  // Sedan ställer de som åker först upp sig (#1075). På snabbloppet är det en (#1143).
-  for (const player of game.race?.heats[0] ?? players) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Sedan ställer alla upp sig tillsammans (#1159).
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
   if (game.race) game = together(game)
   now = (game.race ?? game.skating)!.start
   return run(game, { type: 'timeout' })

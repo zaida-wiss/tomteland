@@ -19,8 +19,8 @@ function start(count = 2, rule = false) {
   let game = run(newGame(), { type: 'start', players, mode: 'mini' }, players)
   game = run(game, { type: 'host', action: 'pick', minigame: 'skridskolopp' }, players)
   for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player }, players)
-  // Inför första heatet ställer åkarna upp sig (#1075).
-  for (const player of game.race!.heats[0]!) game = run(game, { type: 'ready', phase: game.phase, player }, players)
+  // Sedan ställer alla upp sig tillsammans (#1159).
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player }, players)
   return !rule && count < SOLO_UNDER ? together(game) : game
 }
 type Side = 'left' | 'right' | 'mid'
@@ -145,8 +145,8 @@ describe('skridskoloppet', () => {
     game = go(game)
     game = until(game, ROUND_LIMIT)
     expect(game.race!.round).toBe(2)
-    expect(game.between).toBeDefined()
-    for (const player of game.race!.heats[1]!) game = run(game, { type: 'ready', phase: game.phase, player })
+    // Ingen ny uppställning mellan heaten (#1159).
+    expect(game.between).toBeUndefined()
     expect(view(game, undefined, now).race!.remaining).toBe(COUNTDOWN)
     expect(view(game, 'p0', now).race!.turn).toBeUndefined()
   })

@@ -50,3 +50,5 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-full p.skridsko-nedrakning, .skridsko p.skridsko-nedrakning { font-size: 6rem; font-weight: bold; line-height: 1 }
 .tv .skridsko p.skridsko-nedrakning { font-size: 14vh }
 .akar-full p.akar-ova { font-size: 1.3rem; font-weight: bold }
+
+.akar-tur { margin: 0; font-size: 2rem; font-weight: 700; text-align: center; }

@@ -19,9 +19,18 @@ it('säger vilken omgång som kommer och vilka som väntas, utan att förklara s
   expect(shown).not.toContain('Snart minispel')
 })
 
-it('har Redo på mobilen, men inget att trycka på för den som inte åker i heatet', () => {
+it('har Redo på mobilen', () => {
   expect(html(game({ round: 2, rounds: 6 }))).toContain('Redo')
-  expect(html(game({ round: 2, rounds: 6, watching: true, ready: true }))).not.toContain('<button')
+})
+
+// #1159: skridskobanornas gemensamma uppställning.
+it('säger att alla ställer in samtidigt och visar vilka som är klara', () => {
+  const shown = html(game({ round: 1, rounds: 6, klara: [2], missing: [1] }, false))
+  expect(shown).toContain('Ställ in mobilerna')
+  expect(shown).toContain('Sedan turas ni om.')
+  expect(shown).toContain('Klara: Olle')
+  expect(shown).toContain('Väntar på Lisa')
+  expect(shown).not.toContain('Omgång 1')
 })
 
 it('fördelar går inte att använda mellan rundorna', () => {
