@@ -12,6 +12,8 @@ import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
+import { Julmusik } from './JulmusikTv'
+import { LoppMobil, LoppTv } from './lopp/Lopp'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { ParcelMobile, ParcelTv } from './Parcel'
 import { berattarlogg } from './berattarlogg'
@@ -153,7 +155,7 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
-  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
+  const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.race?.stage === 'done' || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
@@ -187,7 +189,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
   const drawing = !!game.drawing && !game.drawing.match?.payouts
   const skating = !!game.skating && game.skating.stage !== 'done'
-  const playing = timing || reaction || betting || letters || skating || parcel || (game.minigame && !game.minigame.finished) || drawing
+  const race = !!game.race && game.race.stage !== 'done'
+  const playing = timing || reaction || betting || letters || skating || race || parcel || (game.minigame && !game.minigame.finished) || drawing
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
   // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
@@ -203,7 +206,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
     <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -300,6 +303,10 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             ? !game.preparation && <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
             : (skating && <SkridskoMobil skating={game.skating}
                 send={move => { if (socket.connected) socket.volatile.emit('skate', move) }} />))}
+          {game.race && (tv
+            ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
+            : (race && <LoppMobil race={game.race}
+                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
@@ -365,7 +372,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && iMarginalen(
         <div className="game-tools">
-          {!game.paused && !game.wyr && !timing && !reaction && !letters && !skating && !parcel && (
+          {!game.paused && !game.wyr && !timing && !reaction && !letters && !skating && !race && !parcel && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -580,6 +587,7 @@ function App() {
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
+      {tv && !viewer && !ended && state && game && <Julmusik />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}
@@ -591,7 +599,8 @@ function App() {
         }} />}
       {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
         // På skärmen med vad som har hänt står texten redan stort (#946).
-        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
+        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText + (game.narrationFor ?? '')} text={game.narrationText} progress={narrationProgress}
+            who={narrationWho(game, profiles)} />)}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
       {!(home && entering) && <header>
@@ -709,6 +718,15 @@ function App() {
 
 // Utvecklingsvyn för samtalsskärmen (#323). Finns bara i utvecklingsbygget, aldrig i det som driftsätts.
 const samtalVisning = import.meta.env.DEV && new URLSearchParams(location.search).has('samtal')
+// Vem berättarens skämt eller tips gäller: spelarens förnamn, med nissenamnet litet. Saknas förnamnet visas nissenamnet.
+function narrationWho(game: GameView, profiles: { seat: number, playerName?: string }[]) {
+  const seat = game.narrationFor
+  if (!seat) return
+  const nisse = game.names?.[seat - 1] ?? 'Nisse ' + seat
+  const first = profiles.find(p => p.seat === seat)?.playerName?.split(' ')[0]
+  return first ? { name: first, nisse } : { name: nisse }
+}
+
 // Provläget för skridskoåkningens kamera (#1016): ingen anslutning och inget rum.
 const provaSkridskor = new URLSearchParams(location.search).get('prova') === 'skridskor'
 createRoot(document.getElementById('root')!).render(provaSkridskor ? <SkridskoProva /> : samtalVisning

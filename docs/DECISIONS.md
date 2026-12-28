@@ -15,6 +15,26 @@ Beslut: mörkblå tavla i en ram med ljusslinga och snö, rosett överst, rubrik
 
 Tolkningar, ej bekräftade: medalj bara för plats 1–3, därefter bara siffran; korten är guld, silver, brons och isblå för övriga. Många spelare får tätare kort i upp till fyra spalter. Mycket höga luvor trycks ihop på höjden ovanför ansiktet. ”Vilken plats eller bana” löses med att platsens bakgrund syns runt tavlan och att platsens namn står på tavlan, i Bara minispel minispelets rubrik ovanför. Julcharadernas kort och paketets smäll är kvar som avslöjanden mellan omgångarna, utan summan. Saknas en spelares profil visas ett ritat ansikte.
 
+## 2026-12-28 – Utvecklingsvyns knappar följer spelen och spelets gång (ägaren, [#1112](https://github.com/zaida-wiss/tomteland/issues/1112))
+Ägaren: ”uppdatera knapparna så de stämmer med spelen och spelets gång”. Knapparna står under rubriker i spelets ordning: start, varje runda, minispel, slutet och verktyg. Minispelsknapparna byggs ur menyns lista, så att ett nytt minispel får en knapp av sig självt. Ersätter att Nisserace på skridskor inte har någon knapp förrän den byggs (2026-12-23): den är byggd.
+
+Tolkningar, ej bekräftade: ”Detektivläget före nästa plats” är borttagen, eftersom den landade i samma läge som platsens ”Snart minispel”. Skridskoåkningen och Paketet som sprängs öppnas i Bara minispel, där de spelas.
+
+## 2026-12-28 – Julmusik i bakgrunden på samtliga spel (ägaren, [#1109](https://github.com/zaida-wiss/tomteland/issues/1109))
+Ägaren: ”kan man även få lite passande julmusik i bakgrunden?”, ”ja, bygg julmusiken” och ”Lägg till julmusik i bakgrunden på samtliga spel.” Musiken hörs på TV:n genom hela spelet och under alla minispel, även kommande, se [minispelsreglerna](specs/minispel/README.md#julmusik-beslut-2026-12-28-1109).
+
+Tolkningar, ej bekräftade: musiken hörs bara på TV:n, inte i mobilerna eller på tittarlänken; den börjar vid första trycket på TV:n, sänks medan något talar och stängs av med TV:ns ljudknapp (samma knapp som för berättaren); fem fria melodier spelas i tur och ordning som speldosa, syntetiserade i webbläsaren utan ljudfiler.
+
+## 2026-12-28 – Skridskoloppet (ägaren, [#1107](https://github.com/zaida-wiss/tomteland/issues/1107))
+Ett nytt minispel i Bara minispel, skilt från skridskoåkningen med hinder: rakt fram, farten beror på hur ofta man gungar i sidled, stannar man åt ett håll åker man dit och i snödrivan är man ute. Alla startar på samma linje, den snabbare syns längre fram och bilden följer den sista som är kvar genom ägarens fyra bilder till kyrkan. Tolkningarna (heat om högst fem, takt, gränser, pott) står i [specen](specs/minispel/skridskolopp.md#tolkningar-ej-bekräftade).
+
+## 2026-12-28 – Berättaren skojar och tipsar i skridskoloppen (ägaren, [#1108](https://github.com/zaida-wiss/tomteland/issues/1108))
+Ägaren: ”även skämten kan rikta sig till en specifik nisse”, och ja till att berättaren säger nissenamnet i tipsen. Skämt och tips börjar med nissenamnet, och TV:n visar förnamnet stort.
+
+Ägaren: ”jag skulle vilja att berättaren lägger in lite roliga kommentarer när någon faller i snödrivan”, ”bara i det nya loppet” och ”i det gamla loppet skall det vara skämt som passar den banan och deras hinder”. Loppet har skämt om snödrivan, hinderbanan egna för klädlinan, granbågen, isvaken och snödrivan. Banorna delar inga repliker.
+
+Och: ”om någon inte får fart ska det komma tips om hur man gör”, ”nej, inget kort, berättaren säger högt och text syns på skärmen så att det inte stör spelarna”. Gäller det nya loppet: tipset sägs av berättaren och texten står på TV:n, inget visas som kort i mobilen.
+
 ## 2026-12-28 – Resultattabellen, lika i alla minispel (ägaren, [#1101](https://github.com/zaida-wiss/tomteland/issues/1101))
 Ägaren: ”i resultatlistan efter en spelomgång eller efter ett minispel så skall det vara i tabellformat, tydligt strukturerat. Ingen totalpoäng i spelet skall visas, endast poäng som man kammade hem under minispelet. Det ska vara tydliga rader, en för varje spelare, gärna olika färger så att man tydligt ser skillnad. Efter resultatet skall det visas om. någon använt någon fördel.” Och: ”Resultattabellen skall se likadan ut på alla minispel”. Resultatet visas bara på TV:n (”nej, resultatlistan skulle endast synas på tvn”, #981 gäller). Alla minispel, även framtida, använder samma tabell med samma utseende och kolumner: Plats, Spelare och Poäng. Ersätter den lodräta listan och ”från minispelet och totalt” (2026-12-24, #760) och de egna listorna i minispelen.
 

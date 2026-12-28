@@ -15,8 +15,9 @@ const DRAWING_ROUNDS = 6
 // Det pågående minispelets runda. `order` växer för varje ny runda, även in i Rita-gissas utslag.
 function roundOf(game: Game): { key: string, round: number, rounds: number } | undefined {
   const step = (key: string, round: number, rounds: number) => ({ key, round, rounds })
-  const { series, minigame, bet, sorting, parcel, skating, drawingMatch: match } = game
+  const { series, minigame, bet, sorting, parcel, skating, race, drawingMatch: match } = game
   if (skating) return skating.finished ? undefined : step('skating', skating.round, SKATING_ROUNDS)
+  if (race) return race.finished ? undefined : step('race', race.round, race.heats.length)
   if (parcel) return parcel.stage === 'done' ? undefined : step('parcel', parcel.round, PARCEL_ROUNDS)
   if (bet) return bet.finished ? undefined : step('bet', BET_ROUNDS - bet.queue.length + 1, BET_ROUNDS)
   if (sorting) return sorting.finished ? undefined
@@ -31,15 +32,16 @@ export function holdRound(before: Game, after: Game, context?: RoundContext): Ga
   const next = roundOf(after)
   if (!next) return after
   const previous = before.phase === after.phase ? roundOf(before) : undefined
-  // I skridskoåkningen ställer åkarna upp sig även före det första heatet.
-  const fresh = previous?.key === next.key ? next.round > previous.round : next.key === 'skating'
+  // I skridskominispelen ställer åkarna upp sig även före det första heatet.
+  const fresh = previous?.key === next.key ? next.round > previous.round : next.key === 'skating' || next.key === 'race'
   if (!fresh) return after
   return { ...after, ready: [], overrides: undefined, between: { round: next.round, rounds: next.rounds, at: context.now } }
 }
 
-/** De som väntan gäller: alla kvarvarande, i skridskoåkningen bara de som åker. */
+/** De som väntan gäller: alla kvarvarande, i skridskominispelen bara de som åker. */
 export function awaited(game: Game): string[] {
-  const riders = game.between && game.skating ? game.skating.heats[game.skating.round - 1] : undefined
+  const heated = game.between ? game.skating ?? game.race : undefined
+  const riders = heated?.heats[heated.round - 1]
   return (riders ?? game.players).filter(p => !game.left.includes(p))
 }
 
@@ -58,13 +60,14 @@ export function releaseRound(game: Game, now: number): Game {
   const { between, ...rest } = game
   if (!between) return game
   const waited = now - between.at
-  const { minigame, sorting, parcel, skating, reaction, drawing } = rest
+  const { minigame, sorting, parcel, skating, race, reaction, drawing } = rest
   return {
     ...rest, ready: undefined, overrides: undefined,
     ...minigame && !minigame.finished && { minigame: { ...minigame, deadline: minigame.deadline + waited } },
     ...sorting && { sorting: { ...sorting, countdown: sorting.countdown + waited, start: sorting.start + waited } },
     ...parcel && { parcel: { ...parcel, since: parcel.since + waited, bangAt: parcel.bangAt + waited } },
     ...skating && { skating: { ...skating, start: skating.start + waited } },
+    ...race && { race: { ...race, start: race.start + waited } },
     ...reaction && { reaction: { ...reaction, start: reaction.start + waited } },
     ...drawing && { drawing: drawing.map(turn => turn.deadline === undefined ? turn : { ...turn, deadline: turn.deadline + waited }) }
   }

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { devJump, DEV_PLACES, type DevPlace } from './devJump.js'
 import { newGame, view } from './engine.js'
+import { MENU } from './mini.js'
 
 const players = ['a', 'b']
 const jump = (place: DevPlace, from = newGame()) => devJump(from, players, place, 1000)!
@@ -103,4 +104,37 @@ it('stannar vid detektivläget före platsen (#734)', () => {
 it('tar bara ett steg för en runda (#734)', () => {
   expect(devJump(newGame(), players, 'intro', 1000, [], 'wait')).toBeUndefined()
   expect(devJump(newGame(), players, 'final', 1000, [], 'detective')).toBeUndefined()
+})
+
+// Knapparna följer spelen och spelets gång: varje byggt minispel och varje skärm i spelordningen har en plats.
+it('startar varje byggt minispel så som spelet gör (menyns lista)', () => {
+  const expected: Record<string, (game: ReturnType<typeof jump>) => unknown> = {
+    'gissa-tiden': game => game.timing, sorteringskampen: game => game.sorting, ballongtavling: game => game.sorting,
+    reaktionsfoto: game => game.reaction, 'saker-pa-det-muntligt': game => game.bet, bokstavsgroten: game => game.letters, skridskolopp: game => game.race,
+    'rita-gissa': game => game.drawingMatch, skridskor: game => game.skating, paketet: game => game.parcel
+  }
+  for (const { id } of MENU) {
+    if (id === 'would-you-rather' || id === 'julcharader') continue
+    expect(DEV_PLACES, id).toContain(id)
+    expect(expected[id]?.(jump(id)), id).toBeDefined()
+  }
+})
+
+it('spelar skridskoåkningen och paketet i Bara minispel, där de finns', () => {
+  expect(jump('skridskor')).toMatchObject({ mode: 'mini', pick: 'skridskor' })
+  expect(jump('skridskolopp')).toMatchObject({ mode: 'mini', pick: 'skridskolopp' })
+  expect(jump('paketet')).toMatchObject({ mode: 'mini', pick: 'paketet' })
+  expect(jump('paketet').parcel!.bangAt).toBe(16_000)
+  expect(jump('intro', jump('skridskor')).mode).toBe('full')
+})
+
+it('går till resultatlistan efter Would you rather och sedan till vad som har hänt', () => {
+  expect(jump('wyr-scores')).toMatchObject({ summary: 'wyr' })
+  const news = jump('news')
+  expect(news).toMatchObject({ news: true })
+  expect(news.summary).toBeUndefined()
+})
+
+it('går till resultatlistan efter minispelet', () => {
+  expect(jump('scores')).toMatchObject({ phase: 'round-2', summary: 'scores' })
 })
