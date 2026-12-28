@@ -16,6 +16,9 @@ type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void, auktion?: boolean }) {
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number>()
+  // Ett samtal köpt utanför detektivstugan ringer först där (#1117). På auktionen står knapparna kvar, grå.
+  const queued = 'Samtalet är köpt och kommer i detektivstugan.'
+  if (call.queued && !auktion) return <p className="call-queued">{queued}</p>
   if (!call.open && !auktion) return null
   const poor = call.coins < call.price
   const off = poor || !call.open
@@ -32,7 +35,7 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
         )
       })}
       {/* Saldot står redan högst upp vid symbolen. Här står bara varför knapparna är gråa. */}
-      {off && <p>{call.open ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
+      {off && <p className={call.queued ? 'call-queued' : undefined}>{call.queued ? queued : call.open ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
       {open && !off && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">
           <h2>Vem vill du ringa?</h2>

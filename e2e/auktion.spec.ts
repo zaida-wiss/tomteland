@@ -204,3 +204,39 @@ test('mobilen har podierna och köpen utan ruta, och TV:n visar inga köp', asyn
   await expectMobileFit(phone)
   for (const page of [phone, other]) await page.context().close()
 })
+
+// Gråa knappar får en förklaring, och vyn ska ändå rymmas på den minsta mobilen.
+for (const [state, call, text] of [
+  ['utan råd', { price: 50, coins: 0, open: true }, 'Du har inte råd.'],
+  ['redan köpt', { price: 50, coins: 70, open: false }, 'Du har redan köpt på den här platsen.'],
+  ['väntande samtal', { price: 50, coins: 70, open: false, queued: true }, 'Samtalet är köpt och kommer i detektivstugan.']
+] as const) {
+  test(`köpen ${state} är gråa med förklaring och ryms på 320 × 568`, async ({ browser, page: tv }) => {
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+    const pages: Page[] = []
+    for (const count of [1, 2]) {
+      const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+      await giveView(phone, { auction: open(70), call })
+      await joinGame(phone, url!)
+      await expectPlayers(tv, count)
+      pages.push(phone)
+    }
+    await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    const phone = pages[0]!
+    await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
+    await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
+    await expect(phone.getByText(text)).toBeVisible()
+    for (const name of ['samtal', 'uppdrag']) {
+      const button = phone.getByRole('button', { name: new RegExp('Köp ett ' + name) })
+      await expect(button).toBeDisabled()
+      const box = (await button.boundingBox())!
+      expect(box.y + box.height, 'ovanför flikarna').toBeLessThanOrEqual(568 - 28)
+    }
+    expect(await violations(phone), state).toEqual([])
+    await expectNothingCut(phone, state)
+    await expectMobileFit(phone)
+    for (const page of pages) await page.context().close()
+  })
+}

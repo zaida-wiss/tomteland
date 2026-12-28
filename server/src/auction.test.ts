@@ -359,3 +359,14 @@ describe('köp av samtal och uppdrag under auktionen', () => {
     expect(play(game, { type: 'buymission', player: 'a' }, context)).toBeUndefined()
   })
 })
+
+// #1117: ett samtal köpt på auktionen ringer inte mitt i budgivningen utan i detektivstugan.
+describe('samtal köpt på auktionen', () => {
+  it('väntar till detektivstugan', () => {
+    const context = ctx()
+    const game = play(openAuction(afterWindow(), context), { type: 'call', player: 'a', villager: 'N05' }, context)!
+    const shop = view(game, 'a', 0, context.online).call!
+    expect(shop).toMatchObject({ queued: true, open: false })
+    expect(shop.active).toBeUndefined()
+  })
+})

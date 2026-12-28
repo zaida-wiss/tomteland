@@ -8,6 +8,11 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Bilden är auktionssalens bakgrund på TV:n, och fördelarnas bilder står på podiernas ljusringar. TV:n visar bara fördelarna. Mobilen har ett utsnitt med samma podier som går att trycka på, och längst ner Samtal och Uppdrag med det fasta priset (50) under. De köps direkt, inte genom bud, och är öppna också under budgivningen. Saldot står bara vid symbolen högst upp. Ersätter raden med saldot i auktionen och vid köpen, och att köpen bara var öppna i väntan före auktionen. Tolkningar: färre än fem fördelar fyller mitten först; pengar i det egna budet går inte att handla för; har man redan köpt, eller inte har råd, är knapparna grå med förklaring. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
+## 2026-12-28 – Detektivstugan: stugbilden, och samtal ringer bara där (ägaren, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117))
+Ägaren: ”Här är detektivstugan”, ”Här rings det både anonyma samtal och köpta samtal” och ”Ingen annanstans än här”. Ägarens bild är stugans bakgrund. Anonyma och köpta samtal ringer bara i detektivstugan. Ersätter att ett överhoppat tips ringer direkt efteråt och att ett pågående köpt samtal finns kvar när fönstret stängts.
+
+Tolkningar (ej bekräftade): ett samtal som inte hörts klart ligger kvar till nästa stuga, och inget nytt samtal går att köpa så länge. I Bara minispel finns ingen stuga och inga samtal. Stugan är tills vidare fönstret efter minispelet, före auktionen; att flytta den till efter auktionen är [#314](https://github.com/zaida-wiss/tomteland/issues/314). Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
+
 ## 2026-12-28 – Utvecklingsvyns knappar följer spelen och spelets gång (ägaren, [#1112](https://github.com/zaida-wiss/tomteland/issues/1112))
 Ägaren: ”uppdatera knapparna så de stämmer med spelen och spelets gång”. Knapparna står under rubriker i spelets ordning: start, varje runda, minispel, slutet och verktyg. Minispelsknapparna byggs ur menyns lista, så att ett nytt minispel får en knapp av sig självt. Ersätter att Nisserace på skridskor inte har någon knapp förrän den byggs (2026-12-23): den är byggd.
 

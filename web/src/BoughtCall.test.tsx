@@ -50,3 +50,16 @@ it('på auktionen står namn och pris var för sig, och knapparna finns kvar gr�
   expect(shop(70, false).match(/disabled/g)).toHaveLength(2)
   expect(shop(70, false)).toContain('Du har redan köpt på den här platsen')
 })
+
+// Ägaren 2026-12-28 (#1117): ett köpt samtal ringer bara i detektivstugan.
+it('säger att ett väntande samtal kommer i detektivstugan', () => {
+  const html = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: false, queued: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  expect(html).toContain('Samtalet är köpt och kommer i detektivstugan.')
+  expect(html).not.toContain('<button')
+})
+
+it('på auktionen står knapparna kvar grå medan samtalet väntar på detektivstugan', () => {
+  const html = renderToStaticMarkup(<CallShop auktion call={{ price: 50, coins: 20, open: false, queued: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  expect(html).toContain('Samtalet är köpt och kommer i detektivstugan.')
+  expect(html.match(/disabled/g)).toHaveLength(2)
+})

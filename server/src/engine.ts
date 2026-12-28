@@ -739,6 +739,8 @@ function spendable(game: Game, player: string) {
 function canBuy(game: Game, player: string) {
   return shopOpen(game) && !game.paused && !game.winner && !game.left.includes(player)
     && game.calls?.[player]?.phase !== game.phase && game.missionBought?.[player] !== game.phase
+    // Ett samtal som väntar på stugan får inte skrivas över av ett nytt köp (#1117).
+    && !(game.calls?.[player] && !game.calls[player]!.done)
 }
 
 // Ett uppdrag kostar lika mycket som ett samtal. Raden i listan väljs först när man startar det (#496).
@@ -763,10 +765,13 @@ function buyCall(game: Game, player: string, villager: string): Game | undefined
 
 function callView(game: Game, player: string): GameView['call'] {
   const call = game.calls?.[player]
-  const active = call && !call.done && call.phase === game.phase ? call : undefined
-  if (game.left.includes(player) || game.winner || (!shopOpen(game) && !active)) return
+  // Köpta samtal ringer bara i detektivstugan (#1117). Annars väntar de dit.
+  const unheard = call && !call.done ? call : undefined
+  const active = game.wait?.after ? unheard : undefined
+  if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
   return {
     price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
+    ...unheard && !active && { queued: true as const },
     ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
   }
 }
@@ -851,7 +856,7 @@ function extraMinigame(game: Game, active: string[]): Game | undefined {
   const order = [...game.order ?? drawOrder()]
   order[8] = drawExtra(game, active.length)
   // Det som hör till förra gången på platsen tas bort, så att samtal och misstankar går att göra igen utan att betalas två gånger.
-  const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => call.phase !== 'round-10'))
+  const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => !call.done || call.phase !== 'round-10'))
   const missionBought = game.missionBought && Object.fromEntries(Object.entries(game.missionBought).filter(([, phase]) => phase !== 'round-10'))
   return { ...game, phase: 'round-10', order, extra: true, solved: undefined, sealed: undefined, finalClock: undefined, done: [], ready: [], overrides: undefined,
     pointing: undefined, minigame: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined,

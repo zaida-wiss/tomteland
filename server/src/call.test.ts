@@ -55,11 +55,13 @@ it('stoppar köp med för lågt saldo, utanför fönstret och under paus', () =>
   expect(buy(noWindow)).toBeUndefined()
 })
 
-it('ett samtal som pågår finns kvar när fönstret tar slut, tills man lägger på', () => {
+// Ägaren 2026-12-28 (#1117): samtal ringer bara i detektivstugan.
+it('ett samtal som inte är klart när fönstret tar slut väntar till nästa stuga', () => {
   const closed = { ...buy(detective())!, wait: undefined }
-  expect(view(closed, 'a', 2000).call?.active?.villager).toBe('N05')
-  const done = play(closed, { type: 'hangup', player: 'a' }, at(3000))!
-  expect(view(done, 'a', 3000).call).toBeUndefined()
+  expect(view(closed, 'a', 2000).call).toMatchObject({ queued: true, open: false })
+  expect(view(closed, 'a', 2000).call?.active).toBeUndefined()
+  const again = { ...closed, wait: { after: true, deadline: 9000 } }
+  expect(view(again, 'a', 3000).call?.active?.villager).toBe('N05')
 })
 
 const clients: Socket[] = []
