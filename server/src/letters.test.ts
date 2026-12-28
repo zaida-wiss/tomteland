@@ -114,7 +114,7 @@ describe('Bokstavsgröten: play', () => {
       expect(play(game, { type: 'move', player: 'a', ...move }, start)).toBeUndefined()
   })
 
-  it('inget räknas efter tre minuter', () => {
+  it('inget räknas efter att tiden är ute', () => {
     const game = fresh()
     const [move] = solvingMoves(tilesOf(game, 'a'), targetOf(game, 'a'))
     expect(play(game, { type: 'move', player: 'a', ...move }, start + LETTERS_TIME)).toBeUndefined()
