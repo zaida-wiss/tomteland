@@ -493,10 +493,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
     }
-    socket.on('vote', (phase, agree) => command(() => room?.players.get(memberKey) === socket && typeof agree === 'boolean'
-      ? { type: 'vote', phase, player: memberKey, agree } : undefined))
-    socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
-      ? { type: 'protest', phase, player: memberKey } : undefined))
+    socket.on('vote', (phase, cleared) => command(() => room?.players.get(memberKey) === socket && typeof cleared === 'boolean'
+      ? { type: 'vote', phase, player: memberKey, cleared } : undefined))
     socket.on('charadeguess', (phase, card) => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
       ? { type: 'charadeguess', phase, player: memberKey, card } : undefined))
     // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.

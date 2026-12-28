@@ -1,6 +1,7 @@
 // Säker på det? Muntligt (#534): reglerna för en utmaning. Spelet bestämmer paret, och klockan styrs av servern.
 // Reglerna står i docs/specs/minispel/ska-vi-sla-vad.md. Vuxen- och barnversionen väljs av spelarens profil (#544).
 // Satsningen på Ja eller Nej (#535) är öppen innan klockan startar. Från sju spelare görs utmaningen i lag (#537).
+// Efter varje utmaning röstar de andra om den klarades, och majoriteten avgör (#1095).
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import { betClip, ORAL_PAIRS } from './betChallenges.js'
@@ -12,8 +13,6 @@ export const REWARD = 50
 export const SONG_LIMIT = 120000
 /** Insatserna. Ingen annan summa går att satsa. */
 export const STAKES = [5, 10, 20]
-/** Så länge efter Stopp har de som tittade på sig att protestera (#536). */
-export const PROTEST_TIME = 10000
 /** Från så många spelare görs utmaningen i lag. */
 export const TEAMS_FROM = 7
 /** Högst så många lag. */
@@ -80,12 +79,12 @@ export type Bet = {
   used: number[]
   pair: number
   /** Satsningen (`betting`) är öppen innan klockan startar. */
-  /** Efter en klarad utmaning går protesttiden (`protest`), och protesteras det röstar de som tittade (`vote`). */
-  stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result'
-  /** Rösterna i en protest. `agree`: utmaningen klarades inte. Vem som protesterade visas aldrig. */
+  /** Efter utmaningen röstar de som tittade (`vote`). */
+  stage: 'betting' | 'ready' | 'running' | 'vote' | 'result'
+  /** Rösterna efter utmaningen: sant betyder klarad. Hur någon röstade visas aldrig. */
   votes?: Record<string, boolean>
   attempt?: Attempt
-  /** Till när protesttiden går, eller resultatet visas. Satsningen har ingen tidsgräns (#1013). */
+  /** Till när resultatet visas. Satsningen har ingen tidsgräns (#1013). */
   until?: number
   /** Satt under paus. */
   frozenAt?: number
@@ -160,12 +159,12 @@ export function startBet(game: Game, context: RoundContext): Game | undefined {
 const version = (bet: Bet): Version => bet.children.includes(bet.queue[0]!) ? 'child' : 'adult'
 const limit = (attempt: Attempt) => attempt.seconds === null ? SONG_LIMIT : attempt.seconds * 1000
 
-/** När servern själv ska agera: då tiden tar slut och då protesttiden eller resultatet är förbi. */
+/** När servern själv ska agera: då tiden tar slut och då resultatet är förbi. */
 export function betCloses(bet: Bet): number {
   if (bet.finished) return Infinity
   if (bet.stage === 'running') return bet.attempt!.startedAt + limit(bet.attempt!)
   // Under omröstningen går ingen klocka.
-  return bet.stage === 'result' || bet.stage === 'protest' ? bet.until! : Infinity
+  return bet.stage === 'result' ? bet.until! : Infinity
 }
 
 /** De som tittade på: anslutna, kvar i spelet och inte med i laget som gjorde utmaningen. */
@@ -184,38 +183,30 @@ function payout(game: Game, bet: Bet, now: number): Game {
   return { ...game, coins, bet: { ...bet, stage: 'result', until: now + RESULT_TIME } }
 }
 
-// Avgör utmaningen. En klarad utmaning får först protesttid, om någon tittar.
+// Avgör utmaningen. Sedan röstar de som tittade. Utan någon som tittar gäller klockans utfall.
 function decide(game: Game, event: Event, online: string[]): Game | undefined {
   const bet = game.bet!
   const attempt = settle(bet.attempt!, event)
   if (!attempt) return
   const decided = { ...bet, attempt }
-  return attempt.cleared && watchers(game, bet, online).length
-    ? { ...game, bet: { ...decided, stage: 'protest', until: event.now + PROTEST_TIME } }
+  return watchers(game, bet, online).length
+    ? { ...game, bet: { ...decided, stage: 'vote', until: undefined, votes: {} } }
     : payout(game, decided, event.now)
 }
 
-// När alla anslutna som tittade har röstat: håller mer än hälften med är utmaningen inte klarad.
+// När alla anslutna som tittade har röstat avgör majoriteten. Lika räknas som klarad.
 function tally(game: Game, context: RoundContext): Game {
   const bet = game.bet!
   const voters = watchers(game, bet, context.online)
   if (!voters.every(p => p in bet.votes!)) return game
-  const agree = voters.filter(p => bet.votes![p]).length
-  const attempt = agree * 2 > voters.length ? { ...bet.attempt!, cleared: false, reward: 0 } : bet.attempt!
-  return payout(game, { ...bet, attempt }, context.now)
+  const cleared = voters.length ? voters.filter(p => bet.votes![p]).length * 2 >= voters.length : !!bet.attempt!.cleared
+  return payout(game, { ...bet, attempt: { ...bet.attempt!, cleared, reward: cleared ? REWARD : 0 } }, context.now)
 }
 
-/** Protestera, från en av dem som tittade. Protesten räknas som en röst för att utmaningen inte klarades. */
-export function betProtest(game: Game, player: string, context: RoundContext): Game | undefined {
-  const { bet } = game
-  if (!bet || bet.stage !== 'protest' || bet.until! <= context.now || !watchers(game, bet, context.online).includes(player)) return
-  return tally({ ...game, bet: { ...bet, stage: 'vote', until: undefined, votes: { [player]: true } } }, context)
-}
-
-export function betVote(game: Game, player: string, agree: boolean, context: RoundContext): Game | undefined {
+export function betVote(game: Game, player: string, cleared: boolean, context: RoundContext): Game | undefined {
   const { bet } = game
   if (!bet || bet.stage !== 'vote' || player in bet.votes! || !watchers(game, bet, context.online).includes(player)) return
-  return tally({ ...game, bet: { ...bet, votes: { ...bet.votes, [player]: agree } } }, context)
+  return tally({ ...game, bet: { ...bet, votes: { ...bet.votes, [player]: cleared } } }, context)
 }
 
 /** Mobilens tryck: Starta klockan, Stopp eller Jag missade. Bara den som är på tur. */
@@ -257,7 +248,6 @@ export function timeoutBet(game: Game, context: RoundContext): Game | undefined 
   const bet = game.bet!
   if (game.paused || betCloses(bet) > context.now) return
   if (bet.stage === 'running') return decide(game, { type: 'timeout', now: context.now }, context.online)
-  if (bet.stage === 'protest') return payout(game, bet, context.now)
   // Den som inte är ansluten väntar till sist, så att ingen blir stående på en tur.
   const rest = bet.queue.slice(1)
   const online = (player: string) => context.online.includes(player)
@@ -311,24 +301,22 @@ export function betView(game: Game, bet: Bet, player: string | undefined, now: n
     stage: bet.stage,
     actor: seat(actor),
     ...(bet.stage === 'betting' ? player !== undefined && !groupOf(bet, actor).includes(player)
-      : player === undefined || mine || bet.stage === 'protest' || bet.stage === 'vote') && { challenge: { text, seconds, hold, clip: betClip(bet.pair, version(bet)) } },
+      : player === undefined || mine || bet.stage === 'vote') && { challenge: { text, seconds, hold, clip: betClip(bet.pair, version(bet)) } },
     ...bet.stage === 'running' && seconds !== null && { remaining: Math.max(0, attempt!.startedAt + seconds * 1000 - (bet.frozenAt ?? now)) },
-    ...bet.stage === 'protest' && { remaining: Math.max(0, bet.until! - (bet.frozenAt ?? now)) },
-    // Hur många av dem som tittade och inte har röstat än, bara på TV:n. Aldrig vem som protesterade.
+    // Hur många av dem som tittade och inte har röstat än, bara på TV:n.
     ...bet.stage === 'vote' && player === undefined && { votesLeft: watchers(game, bet, online ?? game.players).filter(p => !(p in bet.votes!)).length },
     ...bet.stage === 'betting' && { acted: [...(bet.wagers ?? []).map(w => w.player), ...(bet.passed ?? [])].map(seat).sort((a, b) => a - b) },
     ...bet.stage === 'betting' && player === undefined && { missing: eligible(game, bet, online ?? game.players).map(seat) },
     ...decided && { cleared: !!attempt!.cleared, reward: attempt!.reward ?? 0 },
     ...decided && player === undefined && { wagers: (bet.wagers ?? []).map(w => ({ seat: seat(w.player), pick: w.pick, amount: w.amount, won: attempt!.cleared === (w.pick === 'yes') })) },
     ...player !== undefined && { mine },
-    ...player !== undefined && (bet.stage === 'betting' || bet.stage === 'protest' || bet.stage === 'vote' || decided) && { me: {
+    ...player !== undefined && (bet.stage === 'betting' || bet.stage === 'vote' || decided) && { me: {
       balance: game.coins?.[player] ?? 0,
       may: bet.stage === 'betting' && !game.left.includes(player) && !groupOf(bet, actor).includes(player) && !acted(bet, player),
       ...wager && { stake: { pick: wager.pick, amount: wager.amount } },
       ...(bet.passed ?? []).includes(player) && { passed: true },
       ...decided && wager && { won: attempt!.cleared === (wager.pick === 'yes') },
-      ...bet.stage === 'protest' && watchers(game, bet, [player]).length > 0 && { protest: true },
-      ...bet.stage === 'vote' && watchers(game, bet, [player]).length > 0 && !(player in bet.votes!) && { vote: true }
+      ...bet.stage === 'vote' && watchers(game, bet, [player]).length > 0 && (player in bet.votes! ? { voted: true as const } : { vote: true as const })
     } },
     ...bet.groups && team !== undefined && team >= 0 && { team: team + 1 },
     ...bet.groups && player === undefined && { teams: bet.groups.map(group => group.map(seat)) }

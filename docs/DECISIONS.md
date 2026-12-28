@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Säker på det?: alla röstar om uppdraget klarades (ägaren, [#1095](https://github.com/zaida-wiss/tomteland/issues/1095))
+Ägaren: ”efter vadslagningen så ska alla spelare rösta om de tyckte att spelaren klarade av uppdraget eller inte” och ”majoriteten vinner. Spelaren själv får inte rösta”. Beslutat: efter utmaningen röstar spelarna, majoriteten avgör både belöningen och satsningarna, och den som gjorde utmaningen röstar inte. Ersätter protesten (#536). Tolkningar, ej bekräftade: lika många röster räknas som klarat; i lag röstar ingen i laget som gjorde utmaningen; röstningen kommer även när tiden tog slut eller den på tur tryckte Jag missade, och kan då ändra utfallet; bara anslutna räknas och ingen tidsgräns finns; utan någon som får rösta gäller klockans utfall; valen är grön tumme upp ”Klarad” och röd tumme ner ”Inte klarad”.
+
 ## 2026-12-28 – Symboler på satsningsknapparna (ägaren, [#1093](https://github.com/zaida-wiss/tomteland/issues/1093))
 Ägaren: ”När man ska betta måste knapparna ha symboler. grön Tumme upp = ja, röd tumme ner = nej , peng överstruken = avstå, och pengar ska vara runda”. Texten står kvar bredvid symbolen. Tolkningar, ej bekräftade: insatserna 5, 10 och 20 är runda silvermynt med talet i; raderna med insatser på TV:n och i mobilen får samma tumme och mynt; Nisseauktionen räknas som satsning, så Avstå där får den överstrukna pengen och höjningarna +1 och +10 är runda mynt.
 

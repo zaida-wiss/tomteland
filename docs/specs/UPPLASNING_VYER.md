@@ -44,7 +44,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 
 ## Kvar i minispelen (#929)
 
-Saknar ljud: protest- och röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
+Saknar ljud: röstfrågan i Säker på det?, satsningens utfall, väntevyer ("Titta på TV:n"), resultat, poäng och spelarnas namn.
 
 ## Öppet
 
