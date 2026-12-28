@@ -6,6 +6,7 @@ import { afterEach, expect, it } from 'vitest'
 import type { ElfProfile } from '@tomteland/shared'
 import { createServer } from './server.js'
 import { nextOutfit } from './profiles.js'
+import { NISSAR } from './nisseTexter.js'
 
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer> | undefined
@@ -50,5 +51,6 @@ it('tärningen byter figur för en mobil i lobbyn', async () => {
   const [[before]] = await once(phone.emit('join', id).emit('level', 'adult'), 'roster') as [ElfProfile[]]
   const [[after]] = await once(phone.emit('outfit'), 'roster') as [ElfProfile[]]
   expect(picture(after.id)).not.toBe(picture(before.id))
-  expect(after.name).toBe(before.name)
+  // Beslut 2026-12-28: namnet följer kroppen.
+  expect(after.name).toBe(NISSAR[after.id]!.namn)
 })

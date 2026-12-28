@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
+import { NISSAR } from './nisseTexter.js'
 import { createServer } from './server.js'
 
 const clients: Socket[] = []
@@ -71,7 +72,8 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
     narrationText: expect.any(String),
     // Berättaren pratar just nu: mobilen säger ”Titta på TV:n” (#583).
     narrating: true,
-    names: [expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i), expect.stringMatching(/nisse$/i)],
+    // Namnet följer kroppen (beslut 2026-12-28).
+    names: Array(3).fill(expect.toBeOneOf(Object.values(NISSAR).map(n => n.namn))),
     me: { done: false, started: false, left: false } })
   const late = connect()
   const full = rejected(late)

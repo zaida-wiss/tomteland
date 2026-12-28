@@ -1,5 +1,5 @@
 import { MAX_PLAYERS } from './limits.js'
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -201,7 +201,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     return true
   }
   async function commit(room: Room, game: Game, started: boolean, activity = true) {
-    const session = started ? onlyPlayers(room.session) : room.session
+    const chosen = started ? onlyPlayers(room.session) : room.session
+    const session = started && game.mode !== 'mini' ? { ...chosen, profiles: withBodyNames(chosen.profiles) } : chosen
     // Riktiga namn raderas när spelet är slut.
     const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
     const villagers = started ? roundProfiles(session) : session.villagers
@@ -405,14 +406,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
 
-    // Eget namn och figur ändras bara i lobbyn.
+    // Profilen ändras i lobbyn. Nissenamnet bara i Bara minispel (beslut 2026-12-28): i lobbyn eller vid menyn.
+    const lobby = (game?: Game) => !game || game.phase === 'lobby'
+    const nameable = (game?: Game) => game?.mode === 'mini' && (lobby(game) || !!game.menu)
     function changeProfile(change: (profile: NonNullable<Session['profiles']>[string], taken: string[]) => object | undefined | false,
-      acknowledge?: (ok: boolean) => void) {
+      acknowledge?: (ok: boolean) => void, allowed = lobby) {
       return enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
         const session = room.session
         const profile = session.profiles?.[memberKey]
-        if (!profile || (session.game && session.game.phase !== 'lobby')) return
+        if (!profile || !allowed(session.game)) {
+          if (typeof acknowledge === 'function') acknowledge(false)
+          return
+        }
         const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.name)
         const next = change(profile, taken)
         if (typeof acknowledge === 'function') acknowledge(next !== false)
@@ -429,9 +435,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const fresh = () => sillyName([...taken, profile.name])
       const name = value === '' ? fresh() : cleanName(value) ?? fresh()
       // Två nissar får inte heta samma sak (skiftlägesokänsligt).
-      if (taken.some(other => other.toLowerCase() === name.toLowerCase())) return false
+      if (taken.some(other => other.toLowerCase() === name.toLowerCase()) || isOthersName(name, profile.id)) return false
       return name === profile.name ? undefined : { name }
-    }, acknowledge))
+    }, acknowledge, nameable))
     socket.on('playerName', value => void changeProfile(profile => {
       const playerName = cleanName(value)
       return playerName === profile.playerName ? undefined : { playerName }
@@ -441,9 +447,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       return value === profile.level ? undefined : { level: value }
     }, acknowledge))
     // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
-    socket.on('outfit', () => void changeProfile(profile => ({
-      id: nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)])
-    })))
+    socket.on('outfit', () => void changeProfile(profile => newBody(profile,
+      nextOutfit([profile.id, ...Object.values(room!.session.profiles ?? {}).map(p => p.id)]), room!.session.game?.mode === 'mini')))
 
     // Svep och pilar: nästa eller föregående lediga figur eller namn, var för sig.
     socket.on('browse', (what, step) => void changeProfile((profile, taken) => {
@@ -455,8 +460,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (what !== 'figure') return false
       const others = Object.entries(room!.session.profiles ?? {}).filter(([m]) => m !== memberKey).map(([, p]) => p.id)
       const id = stepOutfit(profile.id, others, step)
-      return id === profile.id ? undefined : { id }
-    }))
+      return id === profile.id ? undefined : newBody(profile, id, room!.session.game?.mode === 'mini')
+    }, undefined, what === 'name' ? nameable : lobby))
 
     socket.on('ring', () => enqueue(async () => {
       if (room?.tv !== socket || rooms.get(room.session._id) !== room) return

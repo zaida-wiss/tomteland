@@ -1,11 +1,30 @@
 import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
 import type { Game } from './engine.js'
+import { NISSAR } from './nisseTexter.js'
 import type { Session } from './store.js'
 
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
-// Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
+// Namnet följer kroppen (beslut 2026-12-28): N01–N30 har var sitt fast namn.
+export const bodyName = (id: string): string | undefined => NISSAR[id]?.namn
+
+/** Det fasta namnet på en annan kropp går aldrig att ta som eget, för det följer med den kroppen. */
+export const isOthersName = (name: string, id: string) =>
+  Object.entries(NISSAR).some(([other, nisse]) => other !== id && nisse.namn.toLowerCase() === name.toLowerCase())
+
+/** Vid kroppsbyte byts namnet med. Bara i Bara minispel ligger ett eget namn kvar. */
+export function newBody(profile: { id: string, name: string }, id: string, mini: boolean) {
+  return { id, name: mini && profile.name !== bodyName(profile.id) ? profile.name : bodyName(id) ?? profile.name }
+}
+
+/** Hela spelet börjar alltid med kroppens namn, så att inget eget namn följer med in i mysteriet. */
+export function withBodyNames(profiles: Session['profiles']): Session['profiles'] {
+  return profiles && Object.fromEntries(Object.entries(profiles).map(([member, profile]) =>
+    [member, { ...profile, name: bodyName(profile.id) ?? profile.name }]))
+}
+
+// Påhittade, tokiga nissenamn att slumpa eller bläddra bland i Bara minispel.
 export const NISSE_NAMES = [
   'Kaos-Nisse', 'Bus-Nisse', 'Pyjamas-Nisse', 'Pepparkaks-Nisse', 'Gröt-Nisse', 'Lussekatts-Nisse',
   'Snöbolls-Nisse', 'Kanel-Nisse', 'Glitter-Nisse', 'Skorstens-Nisse', 'Julskinks-Nisse', 'Pulka-Nisse',
@@ -26,11 +45,11 @@ export function assignProfiles(session: Session) {
   const available = outfits.filter(id => !Object.values(profiles).some(profile => profile.id === id))
   for (const [index, member] of Object.keys(session.members).entries()) {
     if (profiles[member]) {
-      if (!profiles[member].name) profiles[member] = { ...profiles[member], name: sillyName(Object.values(profiles).map(p => p.name)) }
+      if (!profiles[member].name) profiles[member] = { ...profiles[member], name: bodyName(profiles[member].id)! }
       continue
     }
     const [id] = available.splice(randomInt(available.length), 1)
-    profiles[member] = { id, seat: index + 1, name: sillyName(Object.values(profiles).map(p => p.name)) }
+    profiles[member] = { id, seat: index + 1, name: bodyName(id)! }
   }
   return profiles
 }
@@ -149,7 +168,6 @@ function pairs(size: number) {
 function drawVillagers(session: Session) {
   const players = Object.values(session.profiles ?? {}).sort((a, b) => a.seat - b.seat)
   const ids = shuffle(outfits.filter(id => !players.some(p => p.id === id)))
-  const names = shuffle(NISSE_NAMES.filter(name => !players.some(p => p.name.toLowerCase() === name.toLowerCase())))
   const jobs = column()
   const qualities = column()
   const habits = column()
@@ -160,9 +178,9 @@ function drawVillagers(session: Session) {
   const fears = column(10)
   const favorites = column(10)
   const allergies = column()
-  return outfits.map((_, i) => ({
-    id: players[i]?.id ?? ids[i - players.length],
-    name: players[i]?.name ?? names[i - players.length],
+  return [...players.map(p => p.id), ...ids].map((id, i) => ({
+    id,
+    name: players[i]?.name ?? bodyName(id)!,
     job: jobs[i], quality: qualities[i], habitRow: habits[i],
     uncommon: uncommon[i], common: common[i], dislikes: dislikes[i],
     hobby: hobbies[i], fear: fears[i], favorite: favorites[i], allergy: allergies[i] < 10

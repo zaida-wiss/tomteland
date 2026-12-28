@@ -1,10 +1,10 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { expectPlayers, skipWyr } from './helpers.js'
 import { cutText } from './inget-kapas.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 
 const sizes = [[1920, 1080], [1280, 720], [960, 540], [1024, 768]] as const
-const names = ['Mjölkmustaschmannen', 'Pepparkaksmästaren', 'Vintermustaschmannen', 'Midvintermörkret']
+const names = ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']
 
 // Samlar allt som kapas, så att ett körningsvarv visar alla vyer och storlekar på en gång.
 async function check(tv: Page, where: string, found: string[]) {
@@ -24,7 +24,7 @@ async function join(browser: Browser, tv: Page) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
     await expectPlayers(tv, index + 1)
-    await typeNisseName(phone, name)
+    await pickNisse(phone, name)
     phones.push(phone)
   }
   return phones

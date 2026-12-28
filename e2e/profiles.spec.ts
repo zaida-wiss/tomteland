@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { joinGame } from './intro.js'
+import { joinGame, NISSENAMN } from './intro.js'
 
 // #15 – public presentation on the TV, private profile controls on the phone.
 test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn', async ({ browser, page: tv }) => {
@@ -16,8 +16,8 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
     phones.push(phone)
     await joinGame(phone, url!, 'Nisse ' + seat)
     const mine = phone.getByRole('region', { name: 'Din nisse' })
-    const name = (await mine.locator('.name-text.nisse-name').innerText()).trim()
-    expect(name).toMatch(/nisse$/i)
+    const name = (await mine.locator('.elf-info .nisse-name').innerText()).trim()
+    expect(name).toMatch(new RegExp('^(' + NISSENAMN + ')$'))
     names.push(name)
     await expect(mine.getByRole('img', { name: 'Ansluten' })).toBeVisible()
     await expect(mine.getByRole('img', { name: / med / })).toHaveCount(1)
