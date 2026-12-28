@@ -84,3 +84,15 @@ it('rutan med gul ram har också en bock med text, och bara den', () => {
   expect(html.match(/aria-label="Rätt plats"/g)).toHaveLength(1)
   expect(html).toContain('✓')
 })
+
+// #550: det hjälpen har lagt sitter fast, syns på mer än färg och sägs till skärmläsare.
+it('en bokstav som hjälpen har lagt är märkt med lås och sägs till skärmläsare', () => {
+  const letters = mine(['n', 'e', 'r'])
+  letters.me = { ...letters.me!, placed: [2, null, null], locked: [0] }
+  const html = mobile(letters)
+  expect(html).toContain('bokstav-fast')
+  expect(html).toContain('aria-label="Sitter fast"')
+  expect(html).toMatch(/data-tile="2"[^>]*aria-disabled="true"/)
+  expect(html).toContain('Bokstaven R hoppade till ruta 1.')
+  expect(mobile(mine(['n', 'e', 'r']))).not.toContain('hoppade')
+})

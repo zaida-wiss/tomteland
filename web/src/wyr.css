@@ -47,6 +47,8 @@ main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed
 .wyr-mobile:has(.wyr-listen, .wyr-board) .wyr-question { min-height: 92px }
 /* Det man ska läsa först är gult och fet stil, med luft ned och in i rutan. Frågan är då ljus (beslut 2026-12-24). */
 .wyr-mobile h3 { margin: 0; padding: .55rem .4rem 0; color: #ffd36b; font-size: clamp(.85rem, 2dvh, 1rem); line-height: 1.1; text-align: center }
+/* Ett långt nissenamn får mindre text, så att instruktionen ryms ovanför nissen (#964). */
+.wyr-mobile h3[data-long] { font-size: .8rem }
 .wyr-mobile:has(.wyr-board) .wyr-question { color: #fff7db }
 .wyr-board {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: .4rem;
