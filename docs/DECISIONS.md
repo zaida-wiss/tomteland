@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
+Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
+
+Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bara bildrutnätet skrollar, så att frågan och tiden syns. För att bara en bild ska kunna vara rätt läggs aldrig dessa på samma hand: Lucia, Luciatåg, Ängel och Stjärngosse, Pepparkaka och Köttbulle, Spik och Skruv, Sudd och Tvål, Kakform och stjärnorna. [Specen](specs/minispel/rita-gissa.md).
+
 ## 2026-12-28 – Bakgrunden rör sig på skridskobanorna (ägaren, [#1190](https://github.com/zaida-wiss/tomteland/issues/1190))
 "Ja, bygg rörelsen i bakgrunden på båda banorna." Bakgrunden byts inte vartannat skär; bilden rör sig för varje skär: mjuk zoom mot målet, granar, lyktor och snödrivor passerar förbi i sidorna, fortare ju fortare man åker, och de stora bilderna tonar över efter hur långt man har kommit. Ersätter sidosaker och spår som rörde sig i fast takt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#bakgrunden-rör-sig-ägaren-2026-12-28-1190), med tolkningarna om vem bilden följer.
 

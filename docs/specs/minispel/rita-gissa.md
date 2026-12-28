@@ -8,7 +8,8 @@ Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issu
 
 - Varje ord har en bild ([bildprompterna](RITA_GISSA_BILDPROMPTAR.md)). De andra gissar genom att trycka på bilden.
 - Den som ritar ser först ordet med en stor bild under. När klockan går ligger ordet och bilden som miniatyr ovanför ritytan (ägaren 2026-12-28).
-- Per teckning ser alla vuxna gissare samma 20 bilder och alla barn samma 15, ur de vuxnas. Bilderna är så olika som möjligt och barnens är lätta motiv (ägaren 2026-12-28).
+- Per teckning ser alla vuxna gissare samma 40 bilder och alla barn samma 20, ur de vuxnas. Bilderna är så olika som möjligt och barnens är lätta motiv (ägaren 2026-12-28, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189)).
+- Bilderna står tre i bredd, också på 320 px. Bara bildrutnätet skrollar, så att frågan och tiden syns (ägaren 2026-12-28).
 - Upp till 10 spelare finns inga lag. Fler än 10 blir två lag och fler än 20 tre. Lagen ritar samtidigt, och TV:n visar alla teckningarna bredvid varandra.
 
 Tolkningar som ägaren inte har bekräftat, efter förebild i [Julcharader](julcharader.md):

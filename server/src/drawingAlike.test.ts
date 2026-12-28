@@ -22,25 +22,25 @@ describe('förväxlingsbara motiv', () => {
     for (const right of DRAWING_WORDS) {
       const used = DRAWING_WORDS.filter(w => w !== right)
       const hand = startTurn('a', used, limit => Math.floor(Math.random() * limit), ['b'])!.cards.b!.map(id => word.get(id)!)
-      expect(hand).toHaveLength(20)
+      expect(hand).toHaveLength(40)
       expect(hand.flatMap((a, i) => hand.slice(i + 1).filter(b => alike(a, b)).map(b => `${a}/${b}`))).toEqual([])
     }
   })
 })
 
-// Ägaren 2026-12-27: samma 20 bilder för de vuxna, samma 15 för barnen, så olika som möjligt och lätta motiv för barnen.
+// Ägaren 2026-12-27: samma bilder för de vuxna och för barnen (40 och 20 sedan 2026-12-28), så olika som möjligt och lätta motiv för barnen.
 describe('alternativen', () => {
   const byId = new Map(DRAWING_WORDS.map(w => [cardId(w), w]))
   const draw = (limit: number) => Math.floor(Math.random() * limit)
   const deal = (drawer = 'a') => startTurn(drawer, [], draw, ['b', 'c', 'kid1', 'kid2'], ['kid1', 'kid2', 'litenritare'])!
   const words = (ids: string[]) => ids.map(id => byId.get(id)!)
 
-  it('vuxna ser samma 20 och barn samma 15, ur de vuxnas, med det rätta i båda', () => {
+  it('vuxna ser samma 40 och barn samma 20, ur de vuxnas, med det rätta i båda', () => {
     const turn = deal()
     expect(turn.cards.b).toEqual(turn.cards.c)
     expect(turn.cards.kid1).toEqual(turn.cards.kid2)
-    expect(turn.cards.b).toHaveLength(20)
-    expect(turn.cards.kid1).toHaveLength(15)
+    expect(turn.cards.b).toHaveLength(40)
+    expect(turn.cards.kid1).toHaveLength(20)
     expect(turn.cards.kid1!.filter(id => !turn.cards.b!.includes(id))).toEqual([])
     expect(turn.cards.kid1).toContain(cardId(turn.word))
   })
@@ -76,4 +76,12 @@ describe('alternativen', () => {
     expect(EASY.length).toBeGreaterThanOrEqual(75)
     expect(EASY.length).toBeLessThanOrEqual(90)
   })
+})
+
+// Ägaren 2026-12-28: bara en bild får kunna vara rätt. Paren är hittade när bilderna granskades för 40 alternativ.
+describe('förväxlingsbara bilder', () => {
+  it.each([
+    ['Lucia', 'Ängel'], ['Lucia', 'Stjärngosse'], ['Luciatåg', 'Stjärngosse'], ['Pepparkaka', 'Köttbulle'], ['Spik', 'Skruv'],
+    ['Sudd', 'Tvål'], ['Kakform', 'Julgransstjärna'], ['Kakform', 'Adventsstjärna']
+  ])('%s och %s ligger aldrig på samma hand', (a, b) => { expect(alike(a, b)).toBe(true) })
 })
