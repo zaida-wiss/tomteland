@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { skipIntro, violations, expectPlayers } from './helpers.js'
-import { joinGame } from './intro.js'
+import { joinGame, NISSENAMN } from './intro.js'
 
 // #731 – TV:n går förbi Snart minispel när en mobil inte svarar.
 test('TV:n hoppar över Snart minispel först efter bekräftelse, och de redo spelar', async ({ browser, page: tv }) => {
@@ -19,7 +19,7 @@ test('TV:n hoppar över Snart minispel först efter bekräftelse, och de redo sp
   await skipIntro(tv)
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await expect(tv.getByText(/^Väntar på .+nisse$/i)).toBeVisible()
+  await expect(tv.getByText(new RegExp('^Väntar på (.+, | och )?(' + NISSENAMN + ')$'))).toBeVisible()
   const skip = tv.getByRole('button', { name: 'Sluta vänta på Redo' })
   // Ett tryck utan bekräftelse ändrar ingenting.
   tv.once('dialog', dialog => void dialog.dismiss())

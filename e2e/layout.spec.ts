@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 import { expectPlayers } from './helpers.js'
 
 async function lobby(browser: Browser, tv: Page, names: string[]) {
@@ -11,7 +11,7 @@ async function lobby(browser: Browser, tv: Page, names: string[]) {
     const phone = await browser.newPage({ viewport: { width: 360, height: 800 } })
     await joinGame(phone, url!)
     await expectPlayers(tv, index + 1)
-    await typeNisseName(phone, name)
+    await pickNisse(phone, name)
     await expect(tv.getByRole('region', { name: 'Spelpanel' }).getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }
@@ -21,7 +21,7 @@ async function lobby(browser: Browser, tv: Page, names: string[]) {
 for (const width of [1280, 700]) {
   test(`namn kapas aldrig, går över högst två rader och följs åt i storlek (${width} px bred TV)`, async ({ browser, page: tv }) => {
     await tv.setViewportSize({ width, height: 800 })
-    const phones = await lobby(browser, tv, ['Mjölkmustaschmannen', 'Kaos-Nisse', 'Tomtebloss-Nisse', 'Bus-Nisse'])
+    const phones = await lobby(browser, tv, ['Kardemumma', 'Gran', 'Skymning', 'Snö'])
     const names = tv.locator('.elf-info strong')
     await expect(names).toHaveCount(4)
     const metrics = await names.evaluateAll(nodes => nodes.map(node => {
@@ -50,7 +50,7 @@ for (const width of [1280, 700]) {
 
 test('knappar blir inte onödigt stora för att skärmen är bred', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1920, height: 1080 })
-  const phones = await lobby(browser, tv, ['Kaos-Nisse', 'Bus-Nisse'])
+  const phones = await lobby(browser, tv, ['Gran', 'Snö'])
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByTestId('phase')).toBeVisible()
   const boxes = await tv.getByRole('button').evaluateAll(nodes => nodes
@@ -81,7 +81,7 @@ test('symbolknappar har förklaring vid hovring och tillgängligt namn', async (
 })
 
 test('rundade kanter och frostat glas: ingen vass kant på ram, knappar och paneler', async ({ browser, page: tv }) => {
-  const phones = await lobby(browser, tv, ['Kaos-Nisse', 'Bus-Nisse'])
+  const phones = await lobby(browser, tv, ['Gran', 'Snö'])
   const radius = (locator: ReturnType<Page['locator']>) =>
     locator.first().evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
