@@ -153,3 +153,28 @@ it('TV:n visar en stor bild av den på tur, och av var och en i laget', () => {
   expect(pictures(shown({ team: 1, teams: [[1, 2]] }))).toBe(2)
   expect(pictures(shown({ stage: 'done' }))).toBe(0)
 })
+
+// #1093: symboler på satsningsknapparna och runda mynt. Texten står kvar, så att färg aldrig är ensam signal.
+const button = (html: string, label: string) => html.match(/<button[\s\S]*?<\/button>/g)?.find(b => b.endsWith('>' + label + '</button>')) ?? ''
+
+it('Ja har tumme upp, Nej tumme ner och Avstå en överstruken peng, alla med sin text', () => {
+  const html = wagering({ me: { balance: 50, may: true } })
+  expect(button(html, 'Ja')).toContain('data-symbol="tumme-upp"')
+  expect(button(html, 'Nej')).toContain('data-symbol="tumme-ner"')
+  expect(button(html, 'Avstå')).toContain('data-symbol="avsta"')
+  for (const svg of html.match(/<svg[^>]*data-symbol[^>]*>/g)!) expect(svg).toContain('aria-hidden="true"')
+})
+
+it('insatserna är runda mynt', () => {
+  const html = wagering({ me: { balance: 50, may: true } })
+  for (const amount of ['5', '10', '20']) expect(button(html, amount)).toContain('saker-mynt')
+})
+
+it('raderna med satsningar har tumme och mynt, på TV:n och i mobilen', () => {
+  const rows = tv({ stage: 'result', cleared: true, reward: 50, wagers: [{ seat: 2, pick: 'yes', amount: 10, won: true }, { seat: 1, pick: 'no', amount: 5, won: false }] })
+    .match(/<li[^>]*><svg[\s\S]*?<\/li>/g)!
+  expect(rows[0]).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Snöa satsade 10 på Ja/)
+  expect(rows[1]).toMatch(/data-symbol="tumme-ner"[\s\S]*data-symbol="mynt"[\s\S]*Kanel satsade 5 på Nej/)
+  const own = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: true, reward: 50, me: { balance: 60, may: false, stake: { pick: 'yes', amount: 10 }, won: true } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
+  expect(own).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Du satsade 10 på Ja/)
+})

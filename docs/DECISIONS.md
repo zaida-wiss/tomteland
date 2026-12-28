@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Symboler på satsningsknapparna (ägaren, [#1093](https://github.com/zaida-wiss/tomteland/issues/1093))
+Ägaren: ”När man ska betta måste knapparna ha symboler. grön Tumme upp = ja, röd tumme ner = nej , peng överstruken = avstå, och pengar ska vara runda”. Texten står kvar bredvid symbolen. Tolkningar, ej bekräftade: insatserna 5, 10 och 20 är runda silvermynt med talet i; raderna med insatser på TV:n och i mobilen får samma tumme och mynt; Nisseauktionen räknas som satsning, så Avstå där får den överstrukna pengen och höjningarna +1 och +10 är runda mynt.
+
 ## 2026-12-28 – Redo inför varje runda (ägaren, #1075)
 Ägaren: ”de spel som har flera rundor måste se till att spelarna är redo först med en redo knapp, inför varje runda”. Ingen klocka går förrän alla har tryckt. I skridskoåkningen väntar varje heat, även det första, bara på dem som ska åka, och deras kameraguide är igång medan de ställer upp sig. Nedräkningen börjar efter Redo (ägaren, samma dag). Ersätter att nästa runda startar av sig själv, och knappen ”Nästa fråga” i Would you rather heter nu Redo. Står i [minispelsreglerna](specs/minispel/README.md#före-varje-runda-ägaren-2026-12-28-1075).
 

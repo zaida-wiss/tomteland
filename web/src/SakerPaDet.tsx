@@ -3,6 +3,7 @@ import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
+import { Avstar, Mynt, Tumme } from './Symboler'
 import './saker.css'
 
 type Bet = NonNullable<GameView['bet']>
@@ -54,6 +55,7 @@ function Wagers({ bet, names }: { bet: Bet, names?: string[] }) {
     <ul className="saker-satsningar" aria-label="Satsningarna">
       {bet.wagers.map(w => (
         <li key={w.seat}>
+          <Tumme upp={w.pick === 'yes'} /> <Mynt />{' '}
           {names?.[w.seat - 1] ?? 'Nisse ' + w.seat} satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt, får tillbaka dubbelt' : 'fel, förlorat'}
         </li>
       ))}
@@ -120,23 +122,23 @@ function Wager({ balance, send }: { balance: number, send: (pick: Choice | 'abst
       <ReadAloud clip="saker-satsa" shared />
       <div role="group" aria-label="Ja eller Nej" className="saker-val-rad">
         {(['yes', 'no'] as const).map(value => (
-          <button key={value} className="saker-val" aria-pressed={pick === value} onClick={() => setPick(value)}>{pickText(value)}</button>
+          <button key={value} className="saker-val" aria-pressed={pick === value} onClick={() => setPick(value)}><Tumme upp={value === 'yes'} />{pickText(value)}</button>
         ))}
       </div>
       <div role="group" aria-label="Insats" className="saker-val-rad">
         {STAKES.map(value => (
-          <button key={value} className="saker-val" aria-pressed={amount === value} disabled={value > balance} onClick={() => setAmount(value)}>{value}</button>
+          <button key={value} className="saker-val saker-mynt" aria-pressed={amount === value} disabled={value > balance} onClick={() => setAmount(value)}>{value}</button>
         ))}
       </div>
       <button className="saker-satsa-knapp nasta" disabled={!pick || !amount} onClick={() => send(pick!, amount!)}>Satsa</button>
-      <button className="saker-val" onClick={() => send('abstain', 0)}>Avstå</button>
+      <button className="saker-val" onClick={() => send('abstain', 0)}><Avstar />Avstå</button>
     </div>
   )
 }
 
 // Den egna satsningen efter utfallet, med text och tecken.
 function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
-  return <p role="status">Du satsade {stake.amount} på {pickText(stake.pick)}: {won ? `rätt, +${stake.amount} tomtepengar` : `fel, −${stake.amount} tomtepengar`}</p>
+  return <p role="status"><Tumme upp={stake.pick === 'yes'} /> <Mynt /> Du satsade {stake.amount} på {pickText(stake.pick)}: {won ? `rätt, +${stake.amount} tomtepengar` : `fel, −${stake.amount} tomtepengar`}</p>
 }
 
 // Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
