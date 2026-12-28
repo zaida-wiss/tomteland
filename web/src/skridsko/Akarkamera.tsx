@@ -122,6 +122,12 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
   const x = (image: number) => `${Math.round((1 - image) * 1000) / 10}%`
   const y = (image: number) => `${Math.round(Math.min(1, Math.max(0, image)) * 1000) / 10}%`
   const out = (side: 'left' | 'right') => side === 'left' ? 1 : -1
+  // Hopplinjen ligger vid golvet, strax ovanför fötterna. Ducklinjen vid axlarna, där duck mäts. Båda hålls inne i bilden.
+  const floor = lines?.floor ?? 1
+  const hopp = Math.min(.95, Math.max(.7, floor - Math.max(.05, lines?.jumpAt ?? 0)))
+  const duck = Math.min(hopp - .15, (lines?.shoulders ?? .4) + (lines?.duckAt ?? .08))
+  // Grönt med bock när man har klarat det, och kvar så.
+  const cleared = (id: StepId) => steps.findIndex(s => s.id === id) < step
   const marked = (side: 'left' | 'right') => seen?.arm === side || (seen?.legs ? seen.leg === side : seen?.side === side)
 
   const view = (
@@ -151,11 +157,17 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
               </span>
             </span>
           ))}
-          {turns && lines && step >= 2 && (
+          {/* Hopp- och ducklinjen syns hela tiden, också innan något är mätt och när bara överkroppen syns. */}
+          {turns && !camera.error && (
             <>
-              <span className="akar-hopp" data-lit={lit.jump !== undefined || undefined} style={{ top: y(lines.shoulders - lines.jumpAt) }} aria-hidden="true">{lit.jump !== undefined ? '✓' : '⤴'} Hoppa över</span>
-              <span className="akar-duck" data-lit={lit.duck !== undefined || undefined} style={{ top: y(lines.shoulders + lines.duckAt) }} aria-hidden="true">{lit.duck !== undefined ? '✓' : '⤵'} Ducka under</span>
-              <span className="akar-du" style={{ top: y(lines.shoulders + lines.offset) }} aria-hidden="true">● du</span>
+              <span className="akar-hopp" data-lit={lit.jump !== undefined || undefined} data-next={warned && ahead?.kind === 'jump' || undefined} style={{ top: y(hopp) }} aria-hidden="true">
+                <b>{lit.jump !== undefined || cleared('hoppa') ? '✓' : '⤴'} HOPPA</b>
+              </span>
+              <span className="akar-duck" data-lit={lit.duck !== undefined || undefined} data-next={warned && ahead?.kind === 'duck' || undefined} style={{ top: y(duck) }} aria-hidden="true">
+                <b>{lit.duck !== undefined || cleared('ducka') ? '✓' : '⤵'} DUCKA</b>
+              </span>
+              {lines && <span className="akar-du" style={{ top: y(Math.min(.96, floor + lines.offset)) }} aria-hidden="true">● fötter</span>}
+              {lines && <span className="akar-du" style={{ top: y(lines.shoulders + lines.offset) }} aria-hidden="true">● du</span>}
             </>
           )}
           {charge.side && charge.charge > .3 && (
