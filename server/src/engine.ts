@@ -278,7 +278,14 @@ function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, con
 }
 
 // Läge B spelar det valda spelet, annars platsens.
-const startChosen = (game: Game, context: RoundContext) => game.mode === 'mini' ? startMini(game, context) : startMinigame(game, context)
+const startChosen = (game: Game, context: RoundContext) => game.mode === 'mini' ? startMini(game, context)
+  : game.phase === 'intro' ? startFirst(game) : startMinigame(game, context)
+
+// Would you rather, minispel 1, med alla som är kvar i spelet.
+function startFirst(game: Game): Game {
+  const wyr = startWyr(game.players.filter(p => !game.left.includes(p)), game.lastQuestionIds)
+  return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
+}
 
 const choosing = (game: Game) => !!game.pointing && !game.pointing.target && !game.pointing.cancelled
 const cancelPointing = (game: Game): Game => ({ ...game, pointing: { by: game.pointing!.by, cancelled: true } })
@@ -805,8 +812,8 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   // Efter introt spelas Would you rather, minispel 1.
   if (game.phase === 'intro' && context && !afterWyr && active.length >= 2) {
-    const wyr = startWyr(active, game.lastQuestionIds)
-    return { ...game, wyr, lastQuestionIds: wyr.questionIds, done: [] }
+    // Presenteras först, och börjar när alla är redo (#1132). Testläget utan inkoppling går direkt in.
+    return game.wired ? { ...game, ready: [], done: [] } : startFirst(game)
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
   const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined, skating: undefined, race: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, missions: game.missions && withoutStarted(game.missions), ...game.accusations && { coins: payAccusers(game) } }
@@ -893,7 +900,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   // Fel val går att ångra tills spelet har börjat.
   if (command.action === 'menu') return game.pick && game.ready && !game.paused ? toMenu(game) : undefined
   // Alven har pratat klart: alla går vidare utan att trycka Klar.
-  if (command.action === 'introdone') return game.phase === 'intro' && !game.paused && !game.wyr && !game.summary ? advance(game, context) : undefined
+  if (command.action === 'introdone') return game.phase === 'intro' && !game.ready && !game.paused && !game.wyr && !game.summary ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused || timed(game) ? undefined : { ...game, paused: true, starters: [] }
   if (command.action === 'resume') return game.paused ? { ...game, paused: false, starters: [] } : undefined
   if (command.action === 'restart') {
@@ -957,6 +964,8 @@ function skipPreparation(game: Game, context?: RoundContext): Game | undefined {
   const { ready } = connectedVotes(game, context.online)
   const cleared = { ...choosing(game) ? cancelPointing(game) : game, ready: undefined, overrides: undefined }
   if (ready.length >= 2) return startChosen(cleared, { ...context, online: ready })
+  // Would you rather kan inte hoppas över här, utan börjar för alla.
+  if (game.phase === 'intro' && game.mode !== 'mini') return startChosen(cleared, context)
   return game.mode === 'mini' ? toMenu(cleared) : { ...cleared, minigame: undefined, skipped: game.phase }
 }
 
@@ -1158,6 +1167,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     phase: game.phase, paused: game.paused, players: remaining,
     // I lobbyn visar läget vilket val som är låst. Under spelet behövs det bara i läge B.
     ...game.mode && (game.mode === 'mini' || game.phase === 'lobby') && { mode: game.mode },
+    // TV:n visar skridskobanan i helskärm även före start och på resultatet (#1140).
+    ...!game.menu && (game.pick === 'skridskor' || game.pick === 'skridskolopp') && { bana: game.pick },
     ...game.menu && { menu: MENU.map(item => ({ ...item, open: (present?.length ?? remaining) >= item.players })) },
     ...game.extra && { extra: true },
     done: present ? game.done.filter(p => present.includes(p)).length : game.done.length, ...present && { present: present.length }, starters: game.starters.length, needed: Math.floor(remaining / 2) + 1,

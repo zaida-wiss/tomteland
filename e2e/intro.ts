@@ -1,4 +1,5 @@
-import { expect, type Page } from '@playwright/test'
+import { expect } from '@playwright/test'
+import type { Page } from '@playwright/test'
 
 // Stegen efter QR-koden: hoppa över fotot, skriv namnet och välj Vuxen eller Barn (#544). Först då räknas man som spelare.
 export async function finishJoinSteps(phone: Page, name = 'Kim', level: 'Vuxen' | 'Barn' = 'Vuxen') {
@@ -40,13 +41,15 @@ async function answerCalls(phone: Page) {
   const call = phone.locator('.anonymous-call:not(.call-sheet)')
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
-    for (const name of ['Svara', 'Redo', 'Lägg på']) {
-      // Samtalet försvinner när detektivstugan stänger (#1117), också mitt i besvarandet (#1145). Då finns inget kvar att göra.
-      await expect(async () => {
-        if (await call.isVisible()) await call.getByRole('button', { name, exact: true }).click({ timeout: 1000 })
-      }).toPass()
+    try {
+      await call.getByRole('button', { name: 'Svara' }).click({ timeout: 2000 })
+      await call.getByRole('button', { name: 'Redo', exact: true }).click({ timeout: 8000 })
+      await call.getByRole('button', { name: 'Lägg på' }).click({ timeout: 8000 })
+    } catch (error) {
+      // TV:n kan stänga detektivstugan mitt i samtalet. Då tystnar det och väntar till nästa stuga (#1117).
+      if (await call.count()) throw error
     }
-    // Nästa obesvarade samtal kan ringa direkt, så vänta inte på att rutan försvinner. Då svarar hjälpen igen.
+    // Ohörda tips köar till nästa stuga (#1117) och ringer då direkt efter varandra, så nästa får tas i sin tur.
   }, { noWaitAfter: true })
 }
 
@@ -54,6 +57,29 @@ async function answerCalls(phone: Page) {
 export async function takePhoto(phone: Page) {
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
+}
+
+// Nissarnas fasta namn: namnet följer kroppen (beslut 2026-12-28).
+export const NISSENAMN = 'Kanel|Gran|Knäck|Snö|Lingon|Peppar|Stjärna|Frost|Mistel|Kotte|Glögg|Björk|Tistel|Mandel|Natt|Kardemumma|Polka|Enris|Ljus|Skymning|Krydda|Mossa|Kola|Måne|Pärla|Järnek|Saffran|Glitter|Halm|Julros'
+
+/** Bläddrar i lobbyn till kroppen med det namnet, så att ett prov inte beror på lotten. */
+export async function pickNisse(phone: Page, name: string) {
+  const own = phone.getByRole('region', { name: 'Din nisse' })
+  const figure = own.locator('.elf-portrait svg').first()
+  for (let step = 0; step < 30 && (await own.locator('.elf-info .nisse-name').first().innerText()).trim() !== name; step++) {
+    const before = await figure.getAttribute('data-nisse')
+    await own.getByRole('button', { name: 'Nästa nissefigur' }).click()
+    await expect(figure).not.toHaveAttribute('data-nisse', before!)
+  }
+  await expect(own.locator('.elf-info .nisse-name').first()).toHaveText(name)
+}
+
+/** Väljer Bara minispel och går tillbaka till lobbyn, där nissenamnet går att byta. Kräver två spelare. */
+export async function miniLobby(tv: Page) {
+  await tv.getByRole('button', { name: 'Bara minispel', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Börja om spelet' }).click()
+  await expect(tv.getByRole('button', { name: 'Bara minispel', exact: true })).toBeVisible()
 }
 
 // Namnen är text tills man trycker på dem.
