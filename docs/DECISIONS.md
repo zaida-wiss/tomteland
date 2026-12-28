@@ -13,6 +13,25 @@ Tolkningar, ej bekräftade: vinnaren står först ensam längst ner på bilden; 
 
 Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
 
+## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
+
+## 2026-12-28 – Snabbloppet: man ska komma framåt nära kameran (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”jag kan inte åka framåt och kan inte heller placera mig rätt i kameran, jag kan inte backa mer”, ”jag vill att det lyser grönt när jag är tillräckligt ute i kanten” och ”tydliga instruktioner i spelet, 3 steg av grönt utan att röra mobilen emellan”. Skridskoloppet mäter rörelsen mellan kamerabilderna: ingen tom bild, ingen helkropp. Rutor vid kanterna lyser grönt med bock. Tre steg går vidare av sig själva och det tredje gröna räknas som Redo. Ersätter att loppet väntar på ”gå ur bild” och guidefiguren. Står i [specen](specs/minispel/skridskolopp.md#kameran-ägaren-2026-12-28-1143).
+
+## 2026-12-28 – Skämt och tips får inte avbryta spelet (ägaren, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138))
+Ägaren: ”skämten får inte avbryta spelet, det skall vara ett diskret [inslag] som berättaren säger”, och efter provspel: ”det kom upp en egen vy, istället för att berättaren sade ett skämt i farten utan att avbryta spelet”. Gäller alla minispel och båda skridskoloppen. Ersätter att TV:n visar förnamnet stort vid skämt och tips (#1108, #1115). Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
+Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
+
+Tolkning, ej bekräftad: grannskapet står kvar i spelboken under varje nisse, och larmet vid ”Vad som har hänt” är oförändrat.
+
+## 2026-12-28 – Aldrig mord när barn spelar (ägaren, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133))
+”Mordet får inte spelas om det är barn med i spelet” och ”Mord får absolut inte vara mysteriet om det finns barn med och spelar”. Gäller oavsett ton. Skärper [barnversionens mysterier](DECISIONS_2026_07.md): det räcker att en spelare är barn. Se [mysteriet](specs/MYSTERY_SPEC.md#aldrig-mord-med-barn).
+
+Tolkning (säkraste valet, ej bekräftad): ett sparat spel där mord redan lottats med ett barn går tillbaka till lobbyn, och poängen i det spelet försvinner.
+
 ## 2026-12-28 – Skämt och tips till en viss nisse i alla minispel (ägaren, [#1115](https://github.com/zaida-wiss/tomteland/issues/1115))
 Ägaren: ”lägg även in skämt och tips från berättaren riktad till specifika nissar”. Berättaren säger nissenamnet och en snäll replik, och TV:n visar förnamnet stort. Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
 

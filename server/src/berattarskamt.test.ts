@@ -60,7 +60,7 @@ describe('berättarens skämt i skridskoloppet', () => {
     game = fall(lean(game, 'a'), 1)
     const clip = quip(game)!
     expect(clip).toMatch(/^berattare-drivan-/)
-    expect(view(game, undefined, now).narrationText).toBe(narrationManuscript()[clip])
+    expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[clip])
     game = run(game, { type: 'narrated', clip })
     expect(quip(game)).toBeUndefined()
   })
@@ -80,7 +80,7 @@ describe('berättarens skämt i skridskoloppet', () => {
   it('riktar skämtet till den som åkte ut', () => {
     const game = fall(lean(start('skridskolopp'), 'b'), 1)
     const spoken = view(game, undefined, now, ['Pulka-Nisse', 'Kanel-Nisse', 'Snurr-Nisse'])
-    expect(spoken.narrationFor).toBe(2)
+    expect(spoken.skamt?.seat).toBe(2)
     expect(narrationManuscript()[spoken.narration!.split('+')[0]!]).toBe('Kanel-Nisse!')
   })
 
@@ -126,7 +126,7 @@ describe('berättarens tips till den som inte får fart', () => {
     expect(tip(game)).toBeUndefined()
     game = at(game, 6500)
     expect(tip(game)).toBe('berattare-tips-still')
-    expect(view(game, undefined, now)).toMatchObject({ narrationFor: 1, narrationText: narrationManuscript()['berattare-tips-still'] })
+    expect(view(game, undefined, now)).toMatchObject({ skamt: { seat: 1, text: narrationManuscript()['berattare-tips-still'] } })
     // Nissenamnet sägs före tipset, som två klipp i följd.
     const spoken = view(game, undefined, now, ['Pulka-Nisse', 'Kanel-Nisse', 'Snurr-Nisse']).narration!
     expect(spoken.split('+').map(id => narrationManuscript()[id])).toEqual(['Pulka-Nisse!', narrationManuscript()['berattare-tips-still']])
@@ -186,6 +186,6 @@ describe('berättarens skämt på skridskobanan med hinder', () => {
     expect(clips(`berattare-krasch-${kind}-`).length).toBeGreaterThanOrEqual(3)
     const game = crash(start('skridskor'), 'a', kind)
     expect(quip(game)).toMatch(new RegExp(`^berattare-krasch-${kind}-`))
-    expect(view(game, undefined, now).narrationText).toBe(narrationManuscript()[quip(game)!])
+    expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[quip(game)!])
   })
 })

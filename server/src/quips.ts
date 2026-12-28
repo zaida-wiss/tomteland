@@ -2,6 +2,7 @@ import { randomInt } from 'node:crypto'
 import type { Game, RoundContext } from './engine.js'
 import { NISSE_NAMES } from './profiles.js'
 import type { Trouble } from './race.js'
+import { silenced } from './narration.js'
 import { hits } from './wyr.js'
 
 // #1108 och #1115: berättarens skämt och tips till en viss nisse, i alla minispel. Förinspelat, utan namn och aldrig hånfullt. Skridskoloppet har skämt om
@@ -206,16 +207,21 @@ function say(game: Game, { sort, player }: NonNullable<Said>, context: RoundCont
 
 /** Lottar en replik när något händer. `talking`: berättarens vanliga text just nu, som får tala till punkt. */
 export function comment(before: Game, after: Game, context: RoundContext, talking?: string): Game {
+  // Skämtet viker för spelet: har berättaren något nytt att säga, eller visas något annat, är det förbi och kommer inte tillbaka.
+  const q = after.quip
+  if (q && !q.done && (silenced(after) || q.phase !== after.phase || (talking && talking !== q.over && talking !== after.told))) after = { ...after, quip: { ...q, done: true } }
   const last = after.quip
   const busy = talkingNow(after, context)
   // Skridskoloppen (#1108) har egna regler: varje avåkning kan få sitt skämt.
   if (after.race || after.skating) {
+    // Talar berättaren blir det inget skämt och inget tips.
+    if (!free(after, talking)) return after
     const fall = fallen(before, after)
     const tip = after.race?.tip
     // Ett tips får vänta på sin tur, men ett fallskämt går före ett tips.
-    if (!fall) return tip && !busy && tip.at !== before.race?.tip?.at ? { ...after, quip: { clip: TIPS[tip.cause][0], at: context.now, phase: after.phase, player: tip.player } } : after
+    if (!fall) return tip && !busy && tip.at !== before.race?.tip?.at ? { ...after, quip: { clip: TIPS[tip.cause][0], at: context.now, phase: after.phase, player: tip.player, over: talking } } : after
     // Ett skämt som sägs byts inte, men ett tips får avbrytas.
-    return busy && !last!.clip.startsWith('berattare-tips-') ? after : say(after, fall, context, {})
+    return busy && !last!.clip.startsWith('berattare-tips-') ? after : say(after, fall, context, { over: talking })
   }
   const here = spot(after)
   if (!here) return after

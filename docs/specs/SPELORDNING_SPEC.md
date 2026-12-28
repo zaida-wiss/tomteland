@@ -7,7 +7,7 @@ Källa: [beslut 2026-12-26](../DECISIONS.md) om varvets ordning (#892) och [besl
 Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Minispel]` var.
 
 1. [Anslutningen](NISSAR_SPEC.md#anslutningen-beslut-2026-12-26-892) och portalen.
-2. Introduktion.
+2. Introduktion. Berättaren hälsar välkommen, ingen presenteras (beslut 2026-12-28, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)).
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
 4. Resultatlistan efter Would you rather, sedan [vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), var sin skärm.
 5. Ett varv för varje plats 2–10:
@@ -60,6 +60,8 @@ Varje minispel har en platshållare på sin plats i spelordningen, med minispele
 Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrder.ts](../../server/src/playOrder.ts)). Den visas aldrig för TV:n eller mobilerna. Alla nio minispel har en plats redan nu. Ett minispel läggs till på en rad i `BUILT` så fort det går att spela klart utan utvecklingsvyn: det startar på sin plats, tar slut av sig självt (eller med TV:ns hoppa över) och ger ett resultat. Lag, finslipning och ljud kan komma efteråt. Varje inkoppling är ett eget ärende, #723–#730 (godkänt av ägaren 2026-12-24, #720).
 
 Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (från två spelare). Säker på det? Fysiskt (#728) är inte byggt. Där spelas det byggda minispel, inte julcharader, som förekommer minst och inte ligger på platsen före eller efter ([#902](https://github.com/zaida-wiss/tomteland/issues/902)). Det extra minispelet efter en final utan rätt svar är inte heller julcharader, och inte samma som på sista platsen. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Auktionen efter Would you rather hålls vid ankomsten till plats 2; efter Klar och Nästa, eller direkt när TV:n hoppar över, börjar väntan före minispelet, och larmet hörs först då (#897). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
+
+Platsernas ordning (nio platser utan torget, [#1116](https://github.com/zaida-wiss/tomteland/issues/1116)) lottas också vid start, skilt från minispelen och från lösningen, och låses på servern. Vyn visar bara den aktuella platsen, och bakgrunden följer den ([scenes.ts](../../web/src/scenes.ts)).
 
 ## Två lägen efter portalen (beslut 2026-12-25, #816)
 - Efter portalen, när alla har skannat koden eller kommit in utan PIN, väljer den som styr TV:n ett av två lägen. Valet låses för kvällen.

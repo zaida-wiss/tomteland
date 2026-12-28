@@ -16,7 +16,7 @@ const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
 export function narrationManuscript(): Record<string, string> {
   return {
     'berattare-intro':
-      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
+      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
@@ -54,13 +54,15 @@ export function narrationManuscript(): Record<string, string> {
 export function narration(game: Game): string | undefined {
   const text = scripted(game)
   const quip = game.quip
-  // Resultatlistorna visas utan berättare (#514, #529, #760).
-  const listed = !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished)
-  if (!quip || listed || game.paused || game.phase === 'lobby' || game.phase === 'final' || game.news || game.auction || game.menu) return text
+  if (!quip || silenced(game)) return text
   // Repliken sägs klart även om omgången hinner ta slut, och texten före den spelas inte om.
   if (!quip.done && quip.phase === game.phase) return quip.clip
   return text === quip.over && spot(game)?.key === quip.key ? undefined : text
 }
+
+/** Lägen då inget skämt hörs: paus, larm, auktion, meny, resultatlistor (#514, #529, #760), lobby och final. */
+export const silenced = (game: Game) => !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished ||
+  game.paused || game.news || game.auction || game.menu) || game.phase === 'lobby' || game.phase === 'final'
 
 /** Berättarens vanliga text för läget. */
 export function scripted(game: Game): string | undefined {

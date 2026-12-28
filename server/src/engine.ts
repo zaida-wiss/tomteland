@@ -1,5 +1,5 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast, framkommet, alarmText } from './presentation.js'
+import { presentation, framkommet, alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript, scripted, larmId } from './narration.js'
@@ -11,7 +11,7 @@ import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutPa
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
-import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, GUESS_COINS, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
@@ -46,6 +46,8 @@ export type Game = {
   mystery?: Mystery
   /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
   order?: Minigame[]
+  /** Platserna 2–10 (#1116), lottade vid start. Vyn visar bara den aktuella. */
+  places?: string[]
   /** Det senast startade minispelet och dess plats (#916). */
   lastPlayed?: { phase: string, id: Minigame }
   phase: Phase
@@ -232,7 +234,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   const held = applied && holdRound(game, syncUtslag(addEarned(game, applied), context), context)
   // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
   const played = held && context ? comment(game, held, context, scripted(held)) : held
-  return played?.told && played.told !== narration(played) ? { ...played, told: undefined } : played
+  return played?.told && played.told !== scripted(played) ? { ...played, told: undefined } : played
 }
 
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -525,11 +527,12 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // Bara minispel: inget mysterium. Spelet börjar i menyn.
     if (mode === 'mini') return { ...game, mode, phase: 'round-2', players, menu: true }
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'family', profiles: players.map(player => ({ player }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) }))
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...game, mode, phase: 'intro', players, mystery, order: drawOrder(), ...context?.wired && { wired: true } }
+    return { ...game, mode, phase: 'intro', players, mystery, order: drawOrder(),
+      places: drawPlaces(sampleCatalogue.packs[0]!.places.filter(place => place !== 'torget')), ...context?.wired && { wired: true } }
   }
   if (command.type === 'sync') return game.wyr || game.news || game.summary || reactionActive(game) || lettersActive(game) || skatingActive(game) || parcelActive(game) || raceActive(game) || game.auction || game.drawing || choosing(game) ||
     game.minigame && !game.minigame.finished && game.minigame.correct?.length ? game : undefined
@@ -1137,20 +1140,21 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
   const spoken = narration(game)
-  const target = spoken && game.quip?.clip === spoken ? game.quip.player : undefined
-  const about = target === undefined ? undefined : {
-    seat: game.players.indexOf(target) + 1,
-    clip: [nameClip(names?.[game.players.indexOf(target)]), spoken].filter(Boolean).join('+')
-  }
+  // Skämt och tips (#1108, #1115) går för sig: berättarens vanliga textruta är orörd och ingen ombeds vänta.
+  const aside = spoken && game.quip?.clip === spoken ? game.quip : undefined
+  const written = aside ? scripted(game) : spoken
+  const seat = aside?.player === undefined ? undefined : game.players.indexOf(aside.player) + 1
   const tip = own && tipView(game, player, now)
   const seen: GameView = {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
-    ...player === undefined && { story: presentation(game, names), ...cast(game) && { cast: cast(game) }, ...spoken && { narration: spoken } },
-    ...spoken && { narrationText: narrationManuscript()[spoken] },
-    // Skämt och tips (#1108) gäller en viss nisse: namnet sägs först, och TV:n visar vem.
-    ...about && { narrationFor: about.seat, ...player === undefined && { narration: about.clip } },
-    ...spoken && spoken !== game.told && { narrating: true },
+    ...placeAt(game) && { place: placeAt(game) },
+    ...player === undefined && { story: presentation(game), ...spoken && { narration: spoken } },
+    ...written && { narrationText: narrationManuscript()[written] },
+    // Namnet sägs före repliken (#1108). TV:n skriver den som en liten rad.
+    ...aside && { skamt: { text: narrationManuscript()[aside.clip]!, ...seat && { seat } } },
+    ...aside && seat && player === undefined && { narration: [nameClip(names?.[seat - 1]), aside.clip].filter(Boolean).join('+') },
+    ...!aside && spoken && spoken !== game.told && { narrating: true },
     phase: game.phase, paused: game.paused, players: remaining,
     // I lobbyn visar läget vilket val som är låst. Under spelet behövs det bara i läge B.
     ...game.mode && (game.mode === 'mini' || game.phase === 'lobby') && { mode: game.mode },
@@ -1217,6 +1221,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   if (game.between) for (const key of MINIGAME_VIEWS) if (key !== 'skating' && key !== 'race') delete seen[key]
   return seen
 }
+
+const placeAt = (game: Game) => game.phase.startsWith('round-') ? game.places?.[Number(game.phase.slice(6)) - 2] : undefined
 
 // Vad som har hänt ligger i spelboken från att det visats och spelet ut (#1126).
 function alarmView(game: Game): GameView['alarm'] {

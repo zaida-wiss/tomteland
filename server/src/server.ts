@@ -93,6 +93,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   function restoreRoom(session: Session): Room {
     if (session.game) session = { ...session, game: restoreSkating(session.game) }
+    // Ett sparat mord fortsätter aldrig med barn (#1133): tillbaka till lobbyn, där mysteriet lottas om utan mord.
+    if (session.game?.mystery?.event === 'murder' && Object.values(session.profiles ?? {}).some(profile => profile.level === 'child'))
+      session = { ...session, game: { ...newGame(), lastQuestionIds: session.game.lastQuestionIds } }
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
     return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [], lean: [] }
@@ -190,7 +193,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
     const playing = online(room)
-    const child = children(room, playing)
+    // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
+    const child = children(room, order.type === 'start' ? order.players : playing)
     const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
