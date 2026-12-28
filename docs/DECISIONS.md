@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
+
 ## 2026-12-28 – Skridskoåkningen har 6 omgångar och alla får åka (ägaren, #1052, #1011)
 Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker alla i alla 6. Från 6 delas de i 6 heat om 2–5 där alla åker lika många gånger. Ersätter tolkningen samma dag att alla heat åker lika många gånger, med 4 eller 5 omgångar. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
 

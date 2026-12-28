@@ -8,6 +8,7 @@
 - Säker på det?: satsa utan tidsgräns, och uppdraget syns för utövaren först när alla har satsat – [#1013](https://github.com/zaida-wiss/tomteland/issues/1013)
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
+- Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Nytt minispel: paketet som sprängs (ska grillas) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
