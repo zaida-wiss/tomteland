@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Förslag: nissarnas synliga egenskaper efter bilderna, och allergier (väntar på ägaren) – [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)
 - Introt utan presentationen av byborna och grannskapen (i stage) – [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)
 - Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
