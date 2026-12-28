@@ -8,6 +8,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Auktionen ligger direkt i vyn, utan ruta ovanpå bakgrunden. Budet visas först för den sak man har klickat på, med kort text om den, och man kan byta sak. TV:n läser upp och skriver ut vad varje sak är medan de dolda buden läggs. Ersätter att budfältet och Bjud visas från början, och preciserar att berättaren under auktionen bara berättar om föremålen (#946). Tolkningar: ljudknappen visas när TV:n har berättat klart, men man får bjuda även innan dess; även den som saknar tomtepengar kan klicka och lyssna. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
 
+## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
+
 ## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
 Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
 
