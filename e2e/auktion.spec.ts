@@ -52,6 +52,8 @@ test('man bjuder en gång på en sak, och ett dubbeltryck ger bara ett bud', asy
   await giveView(tv, { auction: open(0) })
   const [phone, other] = await room(browser, tv, [{ balance: 7 }, { balance: 7 }])
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  // Auktionen ritas om när spelet lämnar lobbyn. Vänta på det, annars försvinner budet som just skickades (#769).
+  await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
   await phone.getByLabel('Bud').fill('3')
   await phone.getByRole('button', { name: 'Bjud' }).dblclick()
@@ -93,6 +95,7 @@ test('den öppna budgivningen syns på TV:n och mobilen, och ryms på en liten s
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('leder med 8')
   await expect(tv.getByRole('list', { name: 'Budgivningen' })).toContainText('för 5')
+  await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   await expect(phone.getByRole('button', { name: '+1', exact: true })).toBeVisible()
   await expect(phone.getByRole('button', { name: '+10', exact: true })).toBeVisible()
   await phone.getByLabel('Egen summa').fill('12')

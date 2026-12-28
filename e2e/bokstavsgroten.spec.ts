@@ -4,6 +4,7 @@ import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
+import { settle } from './settle.js'
 import { ADULT_WORDS } from '../server/src/letters.js'
 
 // Bokstäverna i raden överst.
@@ -36,6 +37,8 @@ async function solve(phone: Page) {
 }
 
 async function dragTo(phone: Page, source: Locator, target: Locator) {
+  // En bokstav som glider till sin plats kan passera över den som ska dras (#890). Vänta tills allt ligger stilla.
+  await settle(phone)
   const a = (await source.boundingBox())!, b = (await target.boundingBox())!
   await phone.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
   await phone.mouse.down()
