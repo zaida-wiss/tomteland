@@ -44,6 +44,8 @@ const SETTLE = 400
 const ADOPT = 2500
 /** Så stor del av bilden måste ha ändrats. En nick är för liten. */
 const BODY = .012
+/** Fötterna söks bara så här långt ned: rörelser högre upp är armar eller överkropp. */
+const FEET = .75
 /** Så länge arm och ben får komma efter varandra. */
 const TOGETHER = 500
 /** Så länge en ensam lem, eller två på samma sida, väntar på att det ska bli diagonalt. */
@@ -65,6 +67,8 @@ export function createFollower(width: number, height: number) {
   let legs = false
   let last: Limb | undefined
   let alone: { side?: Limb, kind?: Kind, since: number } = { since: 0 }
+  // Golvet i bilden: den lägsta rad där någon har rört sig, alltså fötterna. Syns de inte når rörelsen nederkanten.
+  let floor: number | undefined
   let armReach = ARM, legReach = LEG, elbowHalf = width * .3, shoulders = .4
   let span: number | undefined
   let still: number | undefined, standing: Uint8Array | undefined, offset = 0
@@ -101,7 +105,8 @@ export function createFollower(width: number, height: number) {
     else still ??= time
     const rested = still !== undefined && time - still >= SETTLE
     offset = standing ? vertical(frame) : 0
-    const jumpAt = Math.max(3, elbowHalf * .14), duckAt = Math.max(3, elbowHalf * .2)
+    // Ett litet hopp räcker, också för ett barn (ägaren 2026-12-28).
+    const jumpAt = Math.max(2, Math.floor(elbowHalf * .06)), duckAt = Math.max(3, elbowHalf * .2)
     const up = offset <= -jumpAt, down = offset >= duckAt
     const jump = up && !above, duck = down && !below
     above = up
@@ -159,14 +164,17 @@ export function createFollower(width: number, height: number) {
     for (let seen = 0; offset < 510 && (seen += counts[offset]!) * 2 < frame.length; offset++);
     const changed = new Uint8Array(points)
     for (let i = 0; i < frame.length; i++) if (Math.abs(frame[i]! - before[i]! - offset + 255) > CHANGED) changed[Math.floor(i / channels)] = 1
-    let sum = 0, count = 0
+    let sum = 0, count = 0, lowest = 0
     for (let i = 0; i < points; i++) {
       // En punkt utan minst två grannar är brus.
       if (!changed[i] || (changed[i - 1] ?? 0) + (changed[i + 1] ?? 0) + (changed[i - width] ?? 0) + (changed[i + width] ?? 0) < 2) continue
       sum += i % width
+      lowest = Math.floor(i / width) + 1
       count++
     }
-    if (count >= points * LEAST && count <= points * MOST) return sum / count + .5
+    if (count < points * LEAST || count > points * MOST) return
+    floor = Math.max(floor ?? 0, lowest / height)
+    return sum / count + .5
   }
 
   function turned(at: number, time: number) {
@@ -188,7 +196,7 @@ export function createFollower(width: number, height: number) {
   type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb, kind?: Kind, same?: Limb,
     span?: number, jump: boolean, duck: boolean, centred: boolean,
     /** Var strecken går, som andelar av bilden: sidostrecken från `from`, och axlarna med hopp- och ducknivå. */
-    lines: { armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
+    lines: { floor: number, armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
   function weight(frame: Uint8Array, time: number): Pick<Found, 'side' | 'seen' | 'trouble'> {
     started ??= time
     const before = past.length >= AGO ? past.shift() : past[0]
@@ -228,7 +236,7 @@ export function createFollower(width: number, height: number) {
     const stroke = next !== last ? next : undefined
     if (stroke) last = stroke
     const centred = found.seen && Math.abs((center ?? 0) - width / 2) < width * .15
-    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, jump, duck, centred, lines: { armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
+    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, jump, duck, centred, lines: { floor: floor !== undefined && floor >= FEET ? floor : 1, armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
   }
   return { update, calibrate }
 }
