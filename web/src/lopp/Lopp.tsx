@@ -78,6 +78,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
           <img key={i} className="skridsko-vy" src={bild(`loppbanan-${i + 1}`)} alt=""
             style={{ '--zoom': view.zoom, '--syns': view.shown, transformOrigin: `${MITT}% ${HORISONT[i]}%` } as CSSProperties} />
         ))}
+        <div className="skridsko-spel">
         <img className="skridsko-hinder lopp-mal" src={bild('malbage')} alt="Mål" style={{ ...at(MITT, goal.y, Math.min(70, goal.half * 2.1), 0), zIndex: 1 }} />
         <ul className="skridsko-banor" aria-label="Banan">
           {racers.map((r, i) => {
@@ -102,6 +103,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
             )
           })}
         </ul>
+        </div>
       </div>
     </div>
   )

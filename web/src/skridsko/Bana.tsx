@@ -65,13 +65,15 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
     ]),
     { key: 'mal', lane: 1.5, kind: undefined, u: skating.length + .6 - camera, image: 'mal', alt: 'Mål', wide: 1.8 }
   ]
-  const nere = 100
+  // Spåren går förbi nederkanten, så att de når dit också när lagret dras ihop i helskärm (#1140).
+  const nere = 130
   return (
     <div className="skridsko-scen">
       <div className="skridsko-bana" data-moving={skating.stage === 'racing' && skaters.length > 0}>
         {[1, halfway, arrived].map((shown, i) => (
           <img key={i} className="skridsko-vy" src={`/bakgrunder/skridskobanan${VYER[i]}.webp`} alt="" style={{ '--zoom': zoom[i], '--syns': shown } as CSSProperties} />
         ))}
+        <div className="skridsko-spel">
         {/* Spåren i isen, i perspektiv. */}
         <svg className="skridsko-spar-is" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {[0, 1, 2, 3, 4].map(k => <line key={k} x1={MITT} y1={HORISONT} x2={MITT + (k - 2) * SPAR * (nere - HORISONT) / (77 - HORISONT) * 49.5} y2={nere} />)}
@@ -109,6 +111,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
             )
           })}
         </ul>
+        </div>
       </div>
     </div>
   )

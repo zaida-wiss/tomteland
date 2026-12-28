@@ -8,6 +8,8 @@ html:has(main.tv[data-minispel]) .narrator { left: 0; }
 .tv[data-minispel] [data-testid="ready"] { position: absolute; width: 0; height: 0; overflow: hidden; white-space: nowrap; }
 
 /* Skridskospelen: banan är bakgrunden, ljusare toning än platsbilderna så att den syns. */
+/* Utan panel bakom texten tonas platsens bild lite mer, så att kontrasten håller (WCAG AA). */
+html:has(main.tv[data-minispel="plats"]) #root { background: linear-gradient(#0d203eb3, #0d203ea8 45%, #0d203eb3), var(--scene) center / cover no-repeat fixed, #142c50; }
 html:has(main.tv[data-minispel="skridsko"]) #root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan.webp) center / cover no-repeat fixed, #142c50; }
 html:has(main.tv[data-minispel="skridsko"] .skridsko-framme) #root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan-framme.webp); }
 html:has(main.tv[data-minispel="lopp"]) #root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-1.webp) center / cover no-repeat fixed, #142c50; }
@@ -17,3 +19,8 @@ html:has(main.tv[data-minispel="lopp"] .lopp-framme) #root { background-image: l
 .tv[data-minispel] .skridsko-scen { container-type: normal; }
 .tv[data-minispel] .skridsko-bana { position: fixed; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max(100vw, calc(100vh * 1672 / 941)); height: max(100vh, calc(100vw * 941 / 1672)); border-radius: 0; }
 .tv[data-minispel] .skridsko > :not(.skridsko-scen) { position: relative; z-index: 1; }
+/* Åkarna dras ihop mot horisonten, så att alven i hörnet inte täcker den yttersta. Namnen behåller sin storlek. */
+.tv[data-minispel] .skridsko-spel { transform: scale(.72); transform-origin: 50.5% 42.3%; }
+.tv[data-minispel] .skridsko-spel :is(.skridsko-namn, strong) { font-size: 3.6vh; }
+.tv[data-minispel] .skridsko-spel .skridsko-banor .skridsko-namn { max-width: 21cqw; }
+.tv[data-minispel] .skridsko-spel .skridsko-spar-is { overflow: visible; }

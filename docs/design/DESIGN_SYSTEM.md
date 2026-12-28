@@ -100,6 +100,8 @@ Undantag från det frostade glaset, bara på TV:n medan ett minispel förbereds,
 - Bakgrunden täcker hela skärmen. Ingen ram, panel eller annan bakgrund bakom.
 - Skridskoåkningen och Skridskoloppet visar sin bana, övriga minispel platsens bild.
 - Alven står nere i vänster hörn, ovanpå bakgrunden, utan att täcka spelet eller tavlan.
+- I skridskospelen dras åkare, spår och hinder ihop mot horisonten, så att alven inte täcker den yttersta.
+- Platsens bild tonas så mycket att texten håller kontrasten 4,5:1.
 - Text utan panel har mörk textskugga. Resultattavlan och kort som hör till spelet behåller sin egen yta.
 
 ## Mobil
