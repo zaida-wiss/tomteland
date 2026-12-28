@@ -77,3 +77,12 @@ it('visar bild även för motiven i äldre sparade spel', () => {
     expect(svg).toContain('<path ')
   }
 })
+
+// #1116: alla tio platser har en egen bild i listan.
+it('visar platsens bild för alla tio platser', () => {
+  const places = ['torget', 'gamla biblioteket', 'skogsstigen', 'verkstaden', 'frusna sjön', 'kyrkan',
+    'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret']
+  const sources = places.map(value => renderToStaticMarkup(<Picture value={value} />).match(/src="(\/bakgrunder\/[^"]+)"/)?.[1])
+  expect(sources.every(Boolean)).toBe(true)
+  expect(new Set(sources).size).toBe(10)
+})
