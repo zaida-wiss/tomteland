@@ -34,7 +34,7 @@ main:not(.tv) :is(.resultat li, .resultat-namn) { min-width: 0; overflow-wrap: a
 .resultattabell thead tr { display: flex; justify-content: flex-end; font-size: .8em; text-transform: lowercase; }
 .resultattabell thead th { padding: 0 .8rem; }
 /* Med flera spalter finns rubrikerna bara för skärmläsare, var och en på en punkt så att inget sticker ut. */
-.resultattabell thead.bara-upplast :is(tr, th) { display: block; width: 1px; height: 1px; padding: 0; overflow: hidden; }
+.resultattabell thead.bara-upplast :is(tr, th) { display: block; width: 0; height: 0; padding: 0; overflow: hidden; }
 .resultattabell tbody { display: grid; grid-template-columns: repeat(var(--kort), minmax(max-content, 1fr)); gap: var(--mellan); }
 /* Får korten inte plats i tavlan ska textförstoringen märka det (useStorText läser överrinningen). */
 .resultattabell tbody { overflow: hidden; }
@@ -53,7 +53,7 @@ main:not(.tv) :is(.resultat li, .resultat-namn) { min-width: 0; overflow-wrap: a
 /* Utan medalj står siffran ljus på kortet. */
 .medalj b:only-child { align-self: center; margin: 0; color: #fff7db; }
 /* Tomtens huvud med hela luvan, fritt utskuret och stående. Ansiktet är lika stort för alla. */
-.resultat-portratt { display: block; flex: none; width: 5.5rem; aspect-ratio: 3 / 4; margin-right: .5rem; }
+.resultattabell .resultat-portratt { display: block; flex: none; width: 5.5rem; aspect-ratio: 3 / 4; margin-right: .5rem; }
 .resultattabell .resultat-portratt svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px #0008); mask-image: linear-gradient(#000 88%, transparent); }
 .resultattabell .resultat-namn { display: block; white-space: nowrap; }
 .resultattabell .resultat-namn > * { display: block; }
@@ -86,3 +86,5 @@ main:not(.tv) :is(.resultat li, .resultat-namn) { min-width: 0; overflow-wrap: a
 .resultattabell.tät .resultat-namn small { max-width: 11em; white-space: normal; }
 /* Tre stora kort i en spalt: mindre porträtt så att alla syns. */
 .resultattabell.stor[data-kort="1"] tbody:has(> tr:nth-child(3)) .resultat-portratt { width: 4rem; }
+/* Stora kort: även de små raderna ska gå att läsa på håll. */
+.resultattabell.stor .resultat-namn > span, .resultattabell.stor .resultat-namn small { font-size: 1.05em; }

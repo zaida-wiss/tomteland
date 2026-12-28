@@ -48,7 +48,7 @@ export function Resultattabell({ rows, names, profiles = [] }: { rows: Resultatr
               <tr key={row.seat} data-seat={row.seat} data-place={Math.min(place(row), 4)} role="row">
                 <td><Medalj place={place(row)} /></td>
                 <th scope="row">
-                  <span className="resultat-portratt" aria-hidden="true"><ElfPortrait id={elf?.id ?? nisseIds[(row.seat - 1) % nisseIds.length]} face={elf?.face} photo={elf?.photo} view="portratt" /></span>
+                  <span className="resultat-ansikte resultat-portratt" aria-hidden="true"><ElfPortrait id={elf?.id ?? nisseIds[(row.seat - 1) % nisseIds.length]} face={elf?.face} photo={elf?.photo} view="portratt" /></span>
                   <span className="resultat-namn">
                     {/* Spelarens eget namn är störst (ägaren 2026-12-28). Utan det står nissenamnet där. */}
                     <b>{elf?.playerName || nisse}</b>
