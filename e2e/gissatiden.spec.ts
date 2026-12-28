@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { violations, expectPlayers, goOn } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -9,10 +9,15 @@ import { fyll } from './manga.js'
 // En klocktid eller ordet sekund, var som helst på skärmen. Ett portnummer i adressen (127.0.0.1:4173) är ingen tid.
 const TID = /(?<![\d.])\d{1,2}:\d\d(?!\d)|sekund/
 
+// Skärmbilder till ägaren sparas bara när mappen anges.
+const bilder = process.env.GISSATIDEN_BILDER
+const bild = async (page: Page, namn: string) => { if (bilder) await page.screenshot({ path: `${bilder}/${namn}.png` }) }
+
 // Gissa tiden (#514): gemensam start, en enda knapp, och bara stoppordningen på TV:n.
 test('alla startar tillsammans och stoppar var för sig, utan att någon tid syns', async ({ browser, page: tv }) => {
   test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
-  test.slow()
+  // Sex omgångar med riktig klocka: varje ny omgång har tio sekunders mellansteg och tio sekunders nedräkning (#1011).
+  test.setTimeout(240000)
   await tv.emulateMedia({ reducedMotion: 'reduce' })
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -34,6 +39,8 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   await expectMobileFit(first)
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
   await expectNothingCut(tv, 'TV nedräkning')
+  await expect(tv.getByText('Omgång 1 av 6', { exact: true })).toBeVisible()
+  await bild(tv, 'tv-nedrakning')
 
   await expect(stop(first)).toBeEnabled({ timeout: 15000 })
   for (const screen of [tv, ...phones]) await expect(screen.getByRole('timer')).toHaveCount(0)
@@ -71,16 +78,38 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
   const names = await tv.locator('.player-bar .mini-nisse').allInnerTexts()
   await expect(order).toHaveCount(3)
   for (const [index, name] of [names[1], names[0], names[2]].entries()) await expect(order.nth(index)).toContainText(name)
+
+  // Mellan omgångarna (#1011): tiderna utan vinnare och tomtepengar, och nästa omgång väntar på Redo från alla.
+  await expect(tv.getByText('Omgång 1 av 6 är klar. Tryck på Redo för omgång 2.')).toBeVisible()
+  const redo = (phone: typeof first) => phone.getByRole('button', { name: 'Redo', exact: true })
+  await expect(redo(first)).toBeVisible({ timeout: 15000 })
+  await expect(tv.getByText(/Vinnare|tomtepeng/)).toHaveCount(0)
+  for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
+  await expectNothingCut(tv, 'TV mellan omgångarna')
+  await expectNothingCut(first, 'mobil mellan omgångarna')
+  await expectMobileFit(first)
+  await bild(tv, 'tv-mellan-omgangarna')
+  await bild(first, 'mobil-redo')
+  for (let omgang = 2; omgang <= 6; omgang++) {
+    for (const phone of phones) await redo(phone).click({ timeout: 15000 })
+    await expect(tv.getByText(`Omgång ${omgang} av 6`, { exact: true })).toBeVisible()
+    await expect(stop(first)).toBeEnabled({ timeout: 15000 })
+    for (const phone of [second, first, third]) await stop(phone).click()
+    if (omgang < 6) await expect(tv.getByText(`Omgång ${omgang} av 6 är klar.`)).toBeVisible()
+  }
   await expect(tv.getByText('Klart!')).toBeVisible()
   // Tiderna först, sedan vinnaren efter fem sekunder (#515).
   await expect(tv.getByText('Vinnare')).toHaveCount(0)
   await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
-  await expect(tv.locator('.gissatiden-storvinnare')).toContainText('från 2 minuter')
+  await expect(tv.locator('.gissatiden-storvinnare')).toContainText('sekunder fel sammanlagt')
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV vinnare')
   // Efter ytterligare fem sekunder sorteras listan och tomtepengarna visas, utan att något nytt händer i spelet (#515).
   await expect(order.first()).toContainText('Plats 1', { timeout: 10000 })
   await expect(order.first()).toContainText('tomtepengar')
+  await expect(order.first()).toContainText('s fel')
+  await bild(tv, 'tv-slutresultat')
+  await bild(third, 'mobil-slut')
   await expectNothingCut(tv, 'TV sorterad lista')
   await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
   await expectNothingCut(tv, 'TV klart')
@@ -94,7 +123,7 @@ test('alla startar tillsammans och stoppar var för sig, utan att någon tid syn
 for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as const) {
   test(`${antal} spelares utfall ryms på TV:n ${width}×${height}`, async ({ page: tv }) => {
     test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
-    test.setTimeout(60000)
+    test.setTimeout(240000)
     await tv.setViewportSize({ width, height })
     await tv.emulateMedia({ reducedMotion: 'reduce' })
     await tv.goto('/')
@@ -107,6 +136,18 @@ for (const [width, height, antal] of [[1280, 720, 10], [1920, 1080, 30]] as cons
     for (const socket of spelare) socket.emit('stop')
     const order = tv.getByRole('list', { name: 'Har stoppat' }).getByRole('listitem')
     await expect(order).toHaveCount(antal)
+    for (let omgang = 2; omgang <= 6; omgang++) {
+      await expect(tv.getByText(`Omgång ${omgang - 1} av 6 är klar.`)).toBeVisible()
+      if (omgang === 2) await expectNothingCut(tv, 'TV mellan omgångarna')
+      // Redo öppnar efter mellansteget. Ett för tidigt tryck räknas inte.
+      await expect(async () => {
+        for (const socket of spelare) socket.emit('redo')
+        await expect(nedrakning).toBeVisible({ timeout: 500 })
+      }).toPass({ timeout: 20000 })
+      await expect(nedrakning).toHaveCount(0, { timeout: 15000 })
+      for (const socket of spelare) socket.emit('stop')
+    }
+    await expect(tv.getByText('Klart!')).toBeVisible()
     await expectNothingCut(tv, 'TV tiderna')
     await expect(tv.getByText('Vinnare')).toBeVisible({ timeout: 10000 })
     await expectNothingCut(tv, 'TV vinnaren')

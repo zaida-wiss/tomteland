@@ -871,7 +871,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
       return game.auction.opening ? leaveOpening(sold, context) : sold
     }
     if (game.wait) return endWait(game, context)
-    if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
+    if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true, results: undefined, redo: undefined } }
     if (sortingActive(game)) return { ...game, sorting: { ...game.sorting!, finished: true } }
     if (reactionActive(game)) return { ...game, reaction: { ...game.reaction!, finished: true } }
     if (betActive(game)) return { ...game, bet: { ...game.bet!, finished: true } }

@@ -9,7 +9,7 @@
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Nytt minispel: paketet som sprängs (ska grillas) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
-- Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
+- Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa, Säker på det och Gissa tiden byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)
 - Spelet ska inte gå att starta för tidigt eller klicka förbi utan att läsa (ska grillas) – [#996](https://github.com/zaida-wiss/tomteland/issues/996)
 - Tittarlänk: se TV:n på distans utan att kunna styra – [#994](https://github.com/zaida-wiss/tomteland/issues/994)

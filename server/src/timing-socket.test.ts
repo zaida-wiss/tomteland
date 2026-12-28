@@ -52,7 +52,7 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   first.emit('stop')
   first.emit('stop')
   first.emit('pause')
-  expect((await stopped).timing).toEqual({ stage: 'running', stopped: [1] })
+  expect((await stopped).timing).toEqual({ stage: 'running', round: 1, rounds: 6, stopped: [1] })
 
   const gone = seen(tv, (_, game) => game.present === 1)
   second.close()
@@ -60,13 +60,33 @@ it('startar klockan själv, tål dubbeltryck och tappad mobil, och stoppar den s
   const back = connect(token)
   const resumed = seen(back, () => true)
   back.emit('join', id).emit('level', 'adult')
-  expect((await resumed).timing).toEqual({ stage: 'running', stopped: [1], me: { stopped: false } })
+  expect((await resumed).timing).toEqual({ stage: 'running', round: 1, rounds: 6, stopped: [1], me: { stopped: false } })
 
-  const late = seen(back, timing => timing.stage === 'done')
-  const done = seen(tv, timing => timing.stage === 'done')
+  const late = seen(back, timing => timing.stage === 'ready')
   now += 270000
-  expect((await late).timing?.me).toEqual({ stopped: true, late: true })
-  expect((await done).timing).toEqual({ stage: 'done', stopped: [1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 90000, place: 1, amount: 100, winner: true }, { seat: 2, time: 360000, place: 2, amount: 0, late: true }] } })
+  expect((await late).timing?.me).toEqual({ stopped: false, late: true })
+
+  // Redo öppnar efter tio sekunder utan att något annat händer: mobilerna får en ny vy av servern (#1011).
+  for (let round = 2; round <= 6; round++) {
+    const open = Promise.all([first, back].map(phone => seen(phone, timing => !!timing.me?.redo)))
+    now += 10000
+    await open
+    const counting = seen(tv, timing => timing.stage === 'countdown' && timing.round === round)
+    first.emit('redo')
+    back.emit('redo')
+    await counting
+    const going = seen(tv, timing => timing.stage === 'running' && timing.round === round)
+    now += 10000
+    await going
+    const ended = seen(tv, timing => timing.stage === (round === 6 ? 'done' : 'ready'))
+    now += 90000
+    first.emit('stop')
+    const one = seen(tv, timing => timing.stopped.length >= 1 || timing.stage !== 'running')
+    await one
+    now += 270000
+    const view = await ended
+    if (round === 6) expect(view.timing).toEqual({ stage: 'done', round: 6, rounds: 6, stopped: [1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 90000, place: 1, amount: 100, total: 180000, winner: true }, { seat: 2, time: 360000, place: 2, amount: 0, total: 1440000, late: true }] } })
+  }
   expect(rejected).toBe(false)
 })
 

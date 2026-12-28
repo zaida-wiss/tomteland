@@ -11,7 +11,7 @@ import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game 
 import { betActive, betCloses } from './bet.js'
 import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
 import { tipView } from './tips.js'
-import { timingCloses } from './timing.js'
+import { redoOpens, timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { lettersActive } from './letters.js'
 import { MOVES, skatingActive, skatingCloses, type Move } from './skating.js'
@@ -30,6 +30,8 @@ function gameCode() {
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
+  /** När Redo senast öppnade i Gissa tiden och vyn skickades om. */
+  opened?: number
   /** Rörelser i skridskoåkningen (#1016) sedan förra gången. */
   skate: { player: string, move: Move, at: number }[]
   session: Session
@@ -221,6 +223,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         pending = pending.then(async () => {
           if (rooms.get(id) === current) await applyCommand(current, { type: 'skate', moves })
         }).catch(() => { /* Nästa tag räknas i stället. */ })
+      }
+      // Redo öppnar efter mellansteget utan att något händer i spelet: skicka en ny vy, en gång.
+      const opens = game?.timing ? redoOpens(game.timing) : Infinity
+      if (!game?.paused && opens <= now() && current.opened !== opens) {
+        current.opened = opens
+        publish(current)
       }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.

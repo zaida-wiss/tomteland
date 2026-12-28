@@ -134,15 +134,18 @@ export interface GameView {
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
-    /** `ready`: omspelet väntar på Redo från de delade ettorna (#633). */
+    /** `ready`: nästa omgång (#1011) eller omspelet för de delade ettorna (#633) väntar på Redo. */
     stage: 'countdown' | 'running' | 'done' | 'ready'
+    /** Omgången som spelas eller väntar, av `rounds` (#1011). Saknas i omspelet och i finalens utslag. */
+    round?: number
+    rounds?: number
     /** Bara under nedräkningen: tid kvar till start i millisekunder. */
     countdown?: number
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
     me?: { stopped: boolean, late?: boolean, redo?: true }
-    /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
+    /** Bara medan något väntar på Redo: vilka som ännu inte har tryckt. `open` är när Redo går att trycka. */
     redo?: { missing: number[], open: boolean }
     /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
     replay?: true
@@ -153,7 +156,8 @@ export interface GameView {
       step: 0 | 1 | 2
       /** Tid kvar till nästa steg i millisekunder. Saknas på sista steget. */
       next?: number
-      results: { seat: number, time: number, late?: true, winner?: true, shared?: true, place: number, amount: number }[]
+      /** `total`: avvikelsen summerad över omgångarna. Mellan omgångarna finns bara plats och tid. */
+      results: { seat: number, time: number, total?: number, late?: true, winner?: true, shared?: true, place?: number, amount?: number }[]
     }
   }
   /** Sorteringskampen (#518). Platser räknas från 1. Tiderna syns bara på TV:n och på deltagarens egen mobil. */

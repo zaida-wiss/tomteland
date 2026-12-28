@@ -35,7 +35,7 @@ it('går till Sorteringskampen, där förberedelsen har börjat', () => {
 it('går till Gissa tiden, där nedräkningen har börjat', () => {
   const game = jump('timing')
   expect(game.phase).toBe('round-2')
-  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, stopped: [] })
+  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, round: 1, rounds: 6, stopped: [] })
 })
 
 it('går till gissningen med pengar nog att gissa', () => {

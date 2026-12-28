@@ -32,6 +32,9 @@ Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i
 ## 2026-12-27 – 100 tomtepengar att börja med i Bara minispel (ägaren, #1021)
 Ägaren: ”ja, men bara om man spelar det som minispel. I hela spelet med mysteriet så kommer inte detta minispel först.” Varje minispel i Bara minispel börjar med 100 tomtepengar var. De räknas inte som intjänade i resultatlistan. Hela spelet ändras inte. Se [spelordningen](specs/SPELORDNING_SPEC.md#skärmarna-beslut-2026-12-27-816).
 
+## 2026-12-28 – Sex omgångar i Gissa tiden (ägaren, #1011)
+Följer av ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.” Tolkning, ej bekräftad: en omgång är att alla gissar en gång, avvikelserna summeras och potten delas efter sjätte omgången. En sen omgång räknas med hela avvikelsen, och bara den som är sen i alla sex blir utan. Övriga tolkningar står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#sex-omgångar-ägaren-2026-12-27-1011).
+
 ## 2026-12-27 – Säker på det? har sex omgångar (ägaren, #1011)
 Ägaren: ”säkert på det ska ha 6 omgångar i minispelet.” En omgång är en persons eller ett lags tur, med satsning utan tid i varje. Tolkningarna står i [Säker på det?](specs/minispel/ska-vi-sla-vad.md). Ersätter att var och en gör en utmaning.
 

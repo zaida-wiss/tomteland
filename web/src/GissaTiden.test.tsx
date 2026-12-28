@@ -174,3 +174,25 @@ it('har en ljudknapp vid instruktionen och vid beskedet om att gränsen är pass
   for (const stage of ['countdown', 'running'] as const) expect(tv({ stage, countdown: 1000, stopped: [] })).toContain('aria-label="Läs upp"')
   expect(mobile({ stage: 'running', stopped: [], me: { stopped: true, late: true } })).toContain('aria-label="Läs upp"')
 })
+
+// Sex omgångar (#1011).
+it('TV:n säger vilken omgång det är, och mellan omgångarna visas tiderna utan vinnare', () => {
+  expect(tv({ stage: 'countdown', countdown: 10000, round: 2, rounds: 6, stopped: [] })).toContain('Omgång 2 av 6')
+  const html = tv({ stage: 'ready', round: 3, rounds: 6, stopped: [], redo: { missing: [1], open: true }, reveal: { step: 0, results: [{ seat: 1, time: 110000 }] } })
+  expect(html).toContain('Omgång 2 av 6 är klar. Tryck på Redo för omgång 3.')
+  expect(html).toMatch(/Kanel.*1:50,0/)
+  expect(html).not.toMatch(/Vinnare|♛|tomtepeng|delade ettorna/)
+})
+
+it('den som passerat gränsen mellan två omgångar får beskedet och kan trycka Redo', () => {
+  const html = mobile({ stage: 'ready', round: 2, rounds: 6, stopped: [], redo: { missing: [1], open: true }, me: { stopped: false, late: true, redo: true } })
+  expect(html).toContain('gränsen är passerad')
+  expect(html).toContain('>Redo</button>')
+})
+
+it('efter sista omgången visas den sammanlagda avvikelsen för vinnaren och i den sorterade listan', () => {
+  const html = tv({ stage: 'done', round: 6, rounds: 6, stopped: [3, 1], reveal: { step: 2, results: [
+    { seat: 3, time: 89000, place: 2, amount: 40, total: 60000 }, { seat: 1, time: 129000, place: 1, amount: 60, total: 6500, winner: true }] } })
+  expect(stor(html)).toContain('6,5 sekunder fel sammanlagt')
+  expect(html).toMatch(/Gran.*60 s fel/)
+})

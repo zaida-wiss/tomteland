@@ -22,28 +22,30 @@ function begin(online = players) {
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
   game = run(game, { type: 'host', action: 'skip' }, 0)
-  return startTiming(game, at(1000, online))!
+  // Reglerna för placering och pott prövas på sista omgången, utan något samlat före den (#1011). Omgångarna: timingRounds.test.ts.
+  const started = startTiming(game, at(1000, online))!
+  return { ...started, timing: { ...started.timing!, round: 6 } }
 }
 const running = () => run(begin(), { type: 'timeout' }, START)
 
 it('räknar ner från tio, och ingen kan stoppa innan klockan går', () => {
   const game = begin()
-  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, stopped: [] })
+  expect(view(game, undefined, 1000).timing).toEqual({ stage: 'countdown', countdown: 10000, round: 6, rounds: 6, stopped: [] })
   expect(view(game, undefined, 4000).timing?.countdown).toBe(7000)
   expect(play(game, { type: 'stop', player: 'a' }, at(START - 1))).toBeUndefined()
   expect(play(game, { type: 'timeout' }, at(START - 1))).toBeUndefined()
-  expect(view(running(), undefined, START).timing).toEqual({ stage: 'running', stopped: [] })
+  expect(view(running(), undefined, START).timing).toEqual({ stage: 'running', round: 6, rounds: 6, stopped: [] })
 })
 
 it('visar vilka som har stoppat i ordning, och varje deltagare kan bara stoppa en gång', () => {
   let game = stop(stop(running(), 'c', 100000), 'a', 140000)
-  expect(view(game, undefined, 140000).timing).toEqual({ stage: 'running', stopped: [3, 1] })
+  expect(view(game, undefined, 140000).timing).toEqual({ stage: 'running', round: 6, rounds: 6, stopped: [3, 1] })
   expect(view(game, 'a', 140000).timing?.me).toEqual({ stopped: true })
   expect(view(game, 'b', 140000).timing?.me).toEqual({ stopped: false })
   expect(play(game, { type: 'stop', player: 'a' }, at(141000))).toBeUndefined()
   expect(play(game, { type: 'stop', player: 'okänd' }, at(141000))).toBeUndefined()
   game = stop(game, 'b', 150000)
-  expect(view(game, undefined, 150000).timing).toEqual({ stage: 'done', stopped: [3, 1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 3, time: 89000, place: 3, amount: 30 }, { seat: 1, time: 129000, place: 1, amount: 75, winner: true }, { seat: 2, time: 139000, place: 2, amount: 45 }] } })
+  expect(view(game, undefined, 150000).timing).toEqual({ stage: 'done', round: 6, rounds: 6, stopped: [3, 1, 2], reveal: { step: 0, next: 5000, results: [{ seat: 3, time: 89000, place: 3, amount: 30 }, { seat: 1, time: 129000, place: 1, amount: 75, winner: true }, { seat: 2, time: 139000, place: 2, amount: 45 }] } })
 })
 
 it('skickar ingen tid till någon skärm medan klockan går', () => {
@@ -60,7 +62,7 @@ it('klockan fortsätter för alla när en mobil tappar nätet, och den som komme
   game = run(game, { type: 'stop', player: 'a' }, 100000, ['a', 'c'])
   game = run(game, { type: 'stop', player: 'c' }, 110000, ['a', 'c'])
   expect(view(game, undefined, 110000).timing?.stage).toBe('running')
-  expect(view(stop(game, 'b', 200000), undefined, 200000).timing).toEqual({ stage: 'done', stopped: [1, 3, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 89000, place: 2, amount: 45 }, { seat: 3, time: 99000, place: 1, amount: 75, winner: true }, { seat: 2, time: 189000, place: 3, amount: 30 }] } })
+  expect(view(stop(game, 'b', 200000), undefined, 200000).timing).toEqual({ stage: 'done', round: 6, rounds: 6, stopped: [1, 3, 2], reveal: { step: 0, next: 5000, results: [{ seat: 1, time: 89000, place: 2, amount: 45 }, { seat: 3, time: 99000, place: 1, amount: 75, winner: true }, { seat: 2, time: 189000, place: 3, amount: 30 }] } })
 })
 
 it('stoppar den som är kvar efter sex minuter och säger det bara till den spelaren', () => {
@@ -69,7 +71,7 @@ it('stoppar den som är kvar efter sex minuter och säger det bara till den spel
   // Klockan slår till med lite fördröjning. Ett tryck efter gränsen räknas inte som ett eget stopp.
   for (const command of [{ type: 'timeout' }, { type: 'stop', player: 'c' }] as const) {
     const ended = run(game, command, LIMIT + 100)
-    expect(view(ended, undefined, LIMIT).timing).toEqual({ stage: 'done', stopped: [2, 1, 3], reveal: { step: 0, next: 5000, results: [{ seat: 2, time: 89000, place: 1, amount: 150, winner: true }, { seat: 1, time: 360000, place: 2, amount: 0, late: true }, { seat: 3, time: 360000, place: 3, amount: 0, late: true }] } })
+    expect(view(ended, undefined, LIMIT).timing).toEqual({ stage: 'done', round: 6, rounds: 6, stopped: [2, 1, 3], reveal: { step: 0, next: 5000, results: [{ seat: 2, time: 89000, place: 1, amount: 150, winner: true }, { seat: 1, time: 360000, place: 2, amount: 0, late: true }, { seat: 3, time: 360000, place: 3, amount: 0, late: true }] } })
     expect(view(ended, 'a').timing?.me).toEqual({ stopped: true, late: true })
     expect(view(ended, 'c').timing?.me).toEqual({ stopped: true, late: true })
     expect(view(ended, 'b').timing?.me).toEqual({ stopped: true })
@@ -93,7 +95,7 @@ it('är klart när alla har stoppat eller lämnat, och sedan gäller de tre minu
 
 it('den som lämnar försvinner ur listan', () => {
   const game = run(stop(running(), 'a', 100000), { type: 'leave', player: 'a' }, 110000)
-  expect(view(game, undefined, 110000).timing).toEqual({ stage: 'running', stopped: [] })
+  expect(view(game, undefined, 110000).timing).toEqual({ stage: 'running', round: 6, rounds: 6, stopped: [] })
 })
 
 it('går inte att pausa eller lämna platsen medan klockan går, men TV:n kan hoppa över', () => {
