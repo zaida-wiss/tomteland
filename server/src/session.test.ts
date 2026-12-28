@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
+import type { ElfProfile } from '@tomteland/shared'
 import { afterEach, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
@@ -390,6 +391,38 @@ it('låser byns profiler vid spelstart utan att publicera privata egenskaper', a
   await once(connect(owner).emit('create'), 'roster')
   await once(connect(token).emit('join', id).emit('level', 'adult'), 'roster')
   expect(await saved()).toEqual(first)
+})
+
+// #1168 – mysteriet lottas på nytt efter Börja om, så byborna ska följa kropparna som spelarna har då.
+it('lottar om byborna efter Börja om, så att en bytt kropp stämmer vid nästa start', async () => {
+  await start()
+  const owner = randomUUID()
+  const tv = connect(owner)
+  const [id] = await once(tv.emit('create'), 'room')
+  const phone = connect(randomUUID())
+  let latest: ElfProfile[] = []
+  tv.on('roster', (players: ElfProfile[]) => { latest = players })
+  let phase = ''
+  tv.on('game', game => { phase = game.phase })
+  phone.emit('join', id).emit('level', 'adult')
+  connect(randomUUID()).emit('join', id).emit('level', 'adult')
+  await expect.poll(() => latest.length).toBe(2)
+  tv.emit('start')
+  await expect.poll(() => phase).toBe('intro')
+  tv.emit('host', 'restart')
+  await expect.poll(() => phase).toBe('lobby')
+  const bodies = latest.map(player => player.id)
+  phone.emit('outfit')
+  await expect.poll(() => latest.map(player => player.id)).not.toEqual(bodies)
+  tv.emit('start')
+  await expect.poll(() => phase).toBe('intro')
+  await server.io.close()
+  const store = localStore(join(directory, 'sessions.sqlite'))
+  const villagers = (await store.find({ _id: String(id) }, new Date(now)))!.villagers!
+  store.close()
+  expect(villagers.slice(0, 2).map(({ id, name }) => ({ id, name }))).toEqual(latest.map(({ id, name }) => ({ id, name })))
+  expect(new Set(villagers.map(villager => villager.id)).size).toBe(30)
+  await start()
 })
 
 it('tar emot 30 spelare och avvisar den 31:a (2–30 spelare, beslut 2026-12-20)', async () => {

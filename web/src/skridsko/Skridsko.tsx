@@ -1,20 +1,21 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from '../ElfPortrait'
 import { keepAwake } from '../awake'
 import { Bana, bild, HINDER, seconds } from './Bana'
-import type { Move } from './motion'
-import { Ljus, Nivaer, Rullstol, useSensor, useStyrning } from './styrning'
-import { useMotion } from './useMotion'
+import { HINDER_STEPS } from '../lopp/steps'
+import { Akarkamera, HelaSkarmen, KAMERAFEL, type Ahead, type Found } from './Akarkamera'
+import { Rullstol, useStyrning } from './styrning'
 import './skridsko.css'
 import { Resultattabell } from '../Resultattabell'
 
 type Skating = NonNullable<GameView['skating']>
 type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 
+export { KAMERAFEL }
+export type Move = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
+
 export const RORELSER: [Move, symbol: string, namn: string][] = [['left', '⬅', 'Vänster'], ['jump', '⤴', 'Hoppa'], ['push', '⛸', 'Ta fart'], ['duck', '⤵', 'Ducka'], ['right', '➡', 'Höger']]
-export const RATTA = { back: 'Backa.', middle: 'Ställ dig i mitten.', closer: 'Gå närmare.' }
-const REDO = { full: '✓ Redo! Hela kroppen syns.', upper: '✓ Redo! Överkroppen räcker: luta, sträck upp, huka eller armarna ut.' }
 export const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
 
 // Servern äger tiden. Här räknas bara visningen ned.
@@ -70,72 +71,40 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
   )
 }
 
-// Så stor och så placerad ska man vara. Hela kroppen (huvud och fötter med luft över och under), eller i ett litet rum bara
-// överkroppen. Båda visas tills man passar in. Då står den som gäller kvar, heldragen och bockad. Aldrig bara färg.
-const FIGURER = {
-  full: ['Hela kroppen', 'M20 10a7 7 0 1 1-.1 0ZM13 26H27Q31 27 31 32L34 55L30 56L27 39V90H22L21 62H19L18 90H13V39L10 56L6 55L9 32Q9 27 13 26Z', 7],
-  upper: ['Bara överkroppen', 'M20 44a11 11 0 1 1-.1 0ZM-2 100V76Q-1 68 8 68H32Q41 68 42 76V100', 97]
-} as const
-export function Guide({ fits, mode }: { fits: boolean, mode?: keyof typeof FIGURER }) {
-  return (
-    <svg viewBox="0 0 40 100" role="img" aria-label={fits ? 'Guide: du står rätt' : 'Guide: så här ska du stå'} data-fits={fits} data-mode={fits ? mode : undefined}>
-      {(['full', 'upper'] as const).filter(id => !fits || id === mode).map(id => {
-        const [namn, form, y] = FIGURER[id]
-        return (
-          <g key={id} data-figur={id}>
-            <path d={form} className="skridsko-guide-skugga" />
-            <path d={form} className="skridsko-guide-linje" />
-            {!fits && <text x="20" y={y}>{namn}</text>}
-          </g>
-        )
-      })}
-      {fits && <><circle cx="34" cy="10" r="5.5" /><text x="34" y="13" className="skridsko-guide-bock">✓</text></>}
-    </svg>
-  )
-}
+const REDO = '✓ Redo! Hand och motsatt ben ger dubbel fart. Arm och ben åt samma sida svänger.'
+/** Vad hindret kräver, för kamerans besked. */
+const AHEAD = { hole: 'jump', line: 'duck', branch: 'duck', drift: 'turn' } as const
 
-// Kameran och det den känner igen. Man styr med kroppen: här finns inga styrknappar (#1139). `test` är provläget, som
-// också visar vad sensorn uppfattar.
-function Kamera({ move, counts, test }: { move: (move: Move) => void, counts?: boolean, test?: boolean }) {
-  const sensor = useSensor()
-  const camera = useMotion(move, test ? sensor.read : undefined)
-  const redo = camera.phase === 'ready' && camera.seen
-  const fits = redo || (camera.phase === 'stand' && camera.seen && !camera.hint)
+// Kameran är densamma som i loppet (#1159). Här räknas också vad den har sett, i övningen och i provläget.
+function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, counts?: boolean, ready?: () => void, ahead?: Ahead, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+  const [seen, setSeen] = useState<Partial<Record<Move, number>>>({})
+  function made(id: Move) {
+    move(id)
+    const shown = id === 'sprint' ? 'push' : id
+    setSeen(now => ({ ...now, [shown]: (now[shown] ?? 0) + 1 }))
+  }
+  function found({ stroke, kind, jump, duck, turn }: Found) {
+    // Arm och ben åt samma sida är en sväng och ger ingen fart i sig.
+    if (stroke && kind === 'cross') made('sprint')
+    else if (stroke && kind === 'single') made('push')
+    if (jump) made('jump')
+    if (duck) made('duck')
+    if (turn) made(turn)
+  }
   return (
-    <>
-      <div className="skridsko-kamera" style={{ '--ratio': camera.ratio } as CSSProperties}>
-        <video ref={camera.video} playsInline muted aria-label="Din kamera" />
-        {counts && <canvas ref={camera.overlay} aria-hidden="true" />}
-        {test && <Nivaer lines={camera.lines} />}
-        <Guide fits={fits} mode={camera.mode} />
-      </div>
-      <p role="status" className="skridsko-kamerastatus" data-kamerafel={camera.error || undefined}>
-        {camera.error ? KAMERAFEL
-          : camera.phase === 'empty' ? 'Ställ mobilen stadigt och gå ur bild.'
-          : redo ? REDO[camera.mode ?? 'full']
-          : camera.hint ? RATTA[camera.hint]
-          : camera.seen ? 'Stå still.'
-          : 'Ställ dig i figuren.'}
-      </p>
-      <Ljus light={camera.light} redo={redo} />
-      {!redo && camera.phase === 'stand' && <p>Händer inget? Tryck ↻ och gå helt ur bild en stund.</p>}
+    <Akarkamera steps={HINDER_STEPS} done={REDO} onFound={found} {...camera} children={<>
       {/* Bara besked om vad som känts igen, inget att trycka på. */}
-      {counts ? (
+      {counts && (
         <ul className="skridsko-sett" aria-label="Det kameran ser">
           {RORELSER.map(([id, symbol, namn]) => (
-            <li key={id} data-lit={camera.lit[id] !== undefined || undefined}>
-              <span aria-hidden="true">{camera.lit[id] !== undefined ? '✓' : symbol}</span> {namn} {camera.counts[id] ?? 0}
-            </li>
+            <li key={id}><span aria-hidden="true">{symbol}</span> <span className="akar-sr">{namn}</span> {seen[id] ?? 0}</li>
           ))}
         </ul>
-      ) : <p className="skridsko-sett">{RORELSER.filter(([id]) => camera.lit[id] !== undefined).map(([id,, namn]) => <span key={id}>✓ {namn} </span>)}</p>}
-      {test && sensor.panel(camera.light)}
-      <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={camera.again}>↻</button>
-    </>
+      )}
+      {camera.children}
+    </>} />
   )
 }
-
-export const KAMERAFEL = 'Kameran går inte att använda. Tryck på ♿ för att styra med knappar.'
 
 // Alternativet utan att hoppa och ducka (#1139): samma rörelser, lika snabbt, med tryck.
 function Knappar({ move, counts }: { move: (move: Move) => void, counts?: boolean }) {
@@ -152,49 +121,55 @@ function Knappar({ move, counts }: { move: (move: Move) => void, counts?: boolea
   )
 }
 
-function Styrning({ move, counts, test, racing }: { move: (move: Move) => void, counts?: boolean, test?: boolean, racing?: boolean }) {
+type Styr = { move: (move: Move) => void, counts?: boolean, ready?: () => void, ahead?: Ahead, racing?: boolean, hidden?: boolean, leave?: () => void }
+function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
-  return (
+  const corner = (
     <>
-      {buttons ? <Knappar move={move} counts={counts} /> : <Kamera move={move} counts={counts} test={test} />}
+      {leave && <button type="button" className="skridsko-om" aria-label="Avsluta övningen" onClick={leave}>✕</button>}
       <Rullstol on={buttons} toggle={toggle} racing={racing} />
     </>
   )
+  return buttons ? <><Knappar move={move} counts={counts} />{corner}</>
+    : <Kamera move={move} counts={counts} racing={racing} {...camera}>{corner}</Kamera>
 }
 
-export function SkridskoMobil({ skating, send }: { skating: Skating, send: (move: Move) => void }) {
+export function SkridskoMobil({ skating, send, ready, paused }: { skating: Skating, send: (move: Move) => void, ready?: () => void, paused?: boolean }) {
   // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
+  const [buttons] = useStyrning()
   const { me, stage } = skating
-  // Kraschen står kvar i mobilen tills man själv åker igen (#1077).
-  const [fallen, setFallen] = useState(me?.out)
-  useEffect(() => {
-    if (me?.out) setFallen(me.out)
-    else if (me && stage === 'racing') setFallen(undefined)
-  }, [me, stage])
-  const out = me?.out ?? (me && stage === 'racing' ? undefined : fallen)
+  // #1159: har man kraschat visas bara det, tills man själv åker igen eller spelet är slut. Servern minns det.
+  const out = me ? me.out : skating.fallen
   const crash = out && (
-    <div role="alert" className="skridsko-krasch">
-      <span aria-hidden="true">💥</span>
-      <p>{KRASCH[out.kind]}</p>
-      <p>Din tid: {seconds(out.ms)}.</p>
-      <p>Du kraschade. Titta på TV:n.</p>
-    </div>
+    <HelaSkarmen inline={paused}>
+      <div role="alert" className="skridsko-krasch">
+        <span aria-hidden="true">💥</span>
+        <p>{KRASCH[out.kind]}</p>
+        <p>Din tid: {seconds(out.ms)}.</p>
+        <p>Du kraschade. Titta på TV:n.</p>
+      </div>
+    </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !skating.turn)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !skating.turn && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
   const ahead = me?.ahead
+  const says = ahead && `I ditt spår: ${ahead.kind === 'drift' ? (ahead.side === 'left' ? '⬅' : '➡') : SYMBOL[ahead.kind]} ${HINDER[ahead.kind][1]}`
+  const resting = !!me?.out || me?.ms !== undefined
   return (
     <div className="skridsko">
       {crash}
-      {skating.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
-      {!me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
-      {!me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
+      {!crash && skating.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
+      {!crash && !me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
+      {!crash && !me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
       {me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
-      {ahead && <p role="status" className="skridsko-kamerastatus">I ditt spår: {ahead.kind === 'drift' ? (ahead.side === 'left' ? '⬅' : '➡') : SYMBOL[ahead.kind]} {HINDER[ahead.kind][1]}</p>}
+      {/* Med kameran igång sägs det på kameraskärmen. */}
+      {says && !resting && <p role={buttons ? 'status' : undefined} className="skridsko-kamerastatus">{says}</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising) && (
-        <div className="skridsko-styr" hidden={!!me?.out}>
-          <Styrning move={me ? send : () => {}} counts={!me} racing={!!me && stage === 'racing'} />
+        <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
+          <Styrning move={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
+            hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)}
+            ahead={ahead && !resting && stage === 'racing' ? { kind: AHEAD[ahead.kind], text: says!, ms: ahead.in } : undefined} />
         </div>
       )}
     </div>
@@ -209,7 +184,7 @@ export function SkridskoProva() {
       <div className="skridsko skridsko-prova">
         <h1>Prova skridskoåkningen</h1>
         <p>{GOLVET}</p>
-        <Styrning move={() => {}} counts test />
+        <Styrning move={() => {}} counts />
       </div>
     </main>
   )

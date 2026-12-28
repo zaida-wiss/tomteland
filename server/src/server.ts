@@ -205,7 +205,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const session = started && game.mode !== 'mini' ? { ...chosen, profiles: withBodyNames(chosen.profiles) } : chosen
     // Riktiga namn raderas när spelet är slut.
     const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
-    const villagers = started ? roundProfiles(session) : session.villagers
+    // Lobbyn har inga bybor: efter Börja om lottas de med kropparna som gäller vid nästa start (#1168).
+    const villagers = started ? roundProfiles(session) : game.phase === 'lobby' ? undefined : session.villagers
     const finishedAt = game.winner || (game.solved?.length && !game.tiebreak) ? session.finishedAt ?? now() : undefined
     const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
@@ -571,9 +572,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       room.skate.push({ player: memberKey, move, at: now() })
     })
     // Skridskoloppet (#1107). Mobilen skickar bara åt vilken sida man lutar, aldrig någon bild.
-    socket.on('lean', (side, trouble) => {
+    socket.on('lean', (side, trouble, full) => {
       if (room?.players.get(memberKey) !== socket || !room.session.game?.race || !SIDES.includes(side) || room.lean.length >= 200) return
-      room.lean.push({ player: memberKey, side, ...trouble && TROUBLES.includes(trouble) && { trouble }, at: now() })
+      room.lean.push({ player: memberKey, side, ...trouble && TROUBLES.includes(trouble) && { trouble }, ...full === true && { full }, at: now() })
     })
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))

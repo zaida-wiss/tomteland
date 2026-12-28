@@ -77,36 +77,47 @@ function skater({ arm = 0, leg = 0, near = false, weight = 0 }: Limbs) {
 /** Byter pose var 400:e millisekund och samlar skären. */
 function skate(poses: Limbs[], rounds = 6) {
   const follower = createFollower(W, H)
-  const strokes: string[] = []
+  const strokes: string[] = [], kinds: string[] = []
   let time = 0, last = follower.update(skater({}), 0)
   for (let step = 0; step < 40; step++, time += 50) follower.update(skater({}), time)
   for (let i = 0; i < rounds; i++) {
     for (const pose of poses) {
       for (let step = 0; step < 8; step++, time += 50) {
         last = follower.update(skater(pose), time)
-        if (last.stroke) strokes.push(last.stroke)
+        if (last.stroke) { strokes.push(last.stroke); kinds.push(last.kind!) }
       }
     }
   }
-  return { strokes, last }
+  return { strokes, kinds, last }
 }
 
-describe('ett skär är arm och ben åt samma sida', () => {
+// Ägaren 2026-12-28, senare: ”vänster hand åt vänster, höger ben åt höger och så tvärt om, så man får en snabb fart”.
+describe('ett skär är diagonalt: ena handen och andra benet', () => {
   // Bildens höger är spelarens vänster.
-  it('växlar mellan vänster och höger', () => {
-    const { strokes } = skate([{ arm: 1, leg: 1 }, {}, { arm: -1, leg: -1 }, {}])
+  it('vänster hand och höger ben, sedan höger hand och vänster ben, ger full fart och växlar', () => {
+    const { strokes, kinds } = skate([{ arm: 1, leg: -1 }, {}, { arm: -1, leg: 1 }, {}])
     expect(strokes.slice(0, 4)).toEqual(['left', 'right', 'left', 'right'])
     expect(strokes.length).toBeGreaterThanOrEqual(10)
+    expect(new Set(kinds)).toEqual(new Set(['cross']))
+  })
+
+  it('arm och ben åt samma sida räknas för sig, med sidan, så att man kan svänga', () => {
+    const { kinds, last } = skate([{ arm: 1, leg: 1 }], 1)
+    expect(kinds).toEqual(['same'])
+    expect(last.same).toBe('left')
+  })
+
+  it('en ensam hand eller fot ger vanlig fart, så att ingen fastnar', () => {
+    for (const limb of ['arm', 'leg'] as const) {
+      const { strokes, kinds } = skate([{ [limb]: 1 }, {}, { [limb]: -1 }, {}])
+      expect(strokes.length).toBeGreaterThanOrEqual(8)
+      expect(new Set(kinds)).toEqual(new Set(['single']))
+    }
   })
 
   it('säger vilken av armen och benet som syns, så att man ser vad som saknas', () => {
     expect(skate([{ arm: 1 }], 1).last).toMatchObject({ arm: 'left', leg: undefined })
     expect(skate([{ leg: -1 }], 1).last).toMatchObject({ arm: undefined, leg: 'right' })
-  })
-
-  it('kräver benet när benen har synts', () => {
-    const { strokes } = skate([{ arm: 1, leg: 1 }, {}, { arm: -1 }, {}])
-    expect(new Set(strokes)).toEqual(new Set(['left']))
   })
 
   it('räcker med arm och tyngd åt samma sida när benen inte syns, nära kameran', () => {

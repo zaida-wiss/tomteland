@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
 // Kameran är en ritad nisse, aldrig en riktig kamerabild. Den står i bild redan från början.
-export type Gung = 'still' | 'skate'
+export type Gung = 'still' | 'arms' | 'skate'
 
 export async function drawnSway(page: Page) {
   await page.addInitScript(() => {
@@ -21,6 +21,8 @@ export async function drawnSway(page: Page) {
       box('#7a1f1f', x - 70, 60, 140, 170)
       box('#1f5c33', x - 150, 230, 300, 250)
       if (way) box('#1f5c33', way > 0 ? x + 150 : x - 290, 150, 140, 40)
+      // Armarna ut åt båda hållen, för att strecken ska ställas in efter kroppen.
+      if (w.pose === 'arms') { box('#1f5c33', 30, 250, 260, 40); box('#1f5c33', 350, 250, 260, 40) }
     }, 40)
     navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(25)
   })

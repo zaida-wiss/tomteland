@@ -8,7 +8,7 @@ Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kom
 Ägaren 2026-12-28, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133). Hårt krav: ”Mord får absolut inte vara mysteriet om det finns barn med och spelar.” Gäller oavsett vald ton. Övriga händelser i tonen får lottas.
 
 - Vid start räknas alla spelare som har valt Barn, även den vars mobil är borta just då.
-- Efter lottningen går det inte att ansluta eller byta till Barn. Vid ”Börja om” lottas mysteriet på nytt.
+- Efter lottningen går det inte att ansluta eller byta till Barn. Vid ”Börja om” lottas mysteriet på nytt, även byborna (#1168).
 - Ett sparat spel med mord och en spelare som är barn fortsätter inte: det öppnas i lobbyn, och mysteriet lottas om vid nästa start.
 
 ## Presentationer och ledtrådar (ägaren 2026-12-26)
