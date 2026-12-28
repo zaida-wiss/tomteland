@@ -436,7 +436,7 @@ function App() {
   // Bakgrunden byter miljö med spelets fas (web/src/scenes.ts).
   // Bara minispel har inga platser att resa mellan (#816).
   const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
-  const scene = sceneAt(place, !!game?.auction)
+  const scene = sceneAt(place, !!game?.auction, !!game?.wait?.after)
   useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
 
   useEffect(() => {

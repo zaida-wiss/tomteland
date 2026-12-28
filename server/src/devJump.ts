@@ -28,9 +28,9 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     prepare()
     skip()
     while (game.summary) skip()
+    // Platsens anonyma tips besvaras i stugan, där de ringer (#1117), så att de inte ringer efter hoppet.
+    if (game.wait) game = { ...game, tips: game.tips?.map(tip => ({ ...tip, answered: true })) }
     skip()
-    // Platsens anonyma tips besvaras, så att de inte ringer på platsen man hoppar till.
-    for (const player of players) run({ type: 'tipheard', player, id: game.phase })
     for (const player of players) run({ type: 'done', player })
     run({ type: 'next', player: players[0] })
   }

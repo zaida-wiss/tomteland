@@ -15,6 +15,8 @@ type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 export function CallShop({ call, profiles, buy, buyMission }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void }) {
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number>()
+  // Ett samtal köpt utanför detektivstugan ringer först där (#1117).
+  if (call.queued) return <p className="call-queued">Samtalet är köpt och kommer i detektivstugan.</p>
   if (!call.open) return null
   const poor = call.coins < call.price
   const villagers = call.villagers ?? []
