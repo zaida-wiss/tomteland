@@ -85,7 +85,10 @@ test.describe('fotot syns bara genom nissens hål', () => {
 // Ägaren 2026-12-24 (#687): det genomskinliga ansiktet ryms i den avlånga ovalen, så att fotot syns överallt i hålet.
 test('varje nisses genomskinliga ansikte ryms i ovalen', async ({ page }) => {
   await page.goto('/')
-  for (const id of nisseIds.slice(0, 27)) {
+  // De 27 nyare bilderna. Efter bildbytet (ägaren 2026-12-28) ligger de tre äldre på N18, N26 och N29.
+  const nyare = nisseIds.filter(id => !['N18', 'N26', 'N29'].includes(id))
+  expect(nyare).toHaveLength(27)
+  for (const id of nyare) {
     const clear = await page.evaluate(async url => {
       const image = new Image()
       image.src = url
