@@ -46,7 +46,8 @@ async function answerCalls(phone: Page) {
         if (await call.isVisible()) await call.getByRole('button', { name, exact: true }).click({ timeout: 1000 })
       }).toPass()
     }
-  })
+    // Nästa obesvarade samtal kan ringa direkt, så vänta inte på att rutan försvinner. Då svarar hjälpen igen.
+  }, { noWaitAfter: true })
 }
 
 // Tar ett foto med kameran (Chromium har en låtsaskamera). Egen bild finns bara som kamera (#559).
