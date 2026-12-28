@@ -42,7 +42,7 @@ test('provläget: mittlinjen, armarna ut, zoner i grönt och skär, på en liten
 })
 
 test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', async ({ browser, page: tv }) => {
-  test.setTimeout(150000)
+  test.setTimeout(240000)
   await tv.emulateMedia({ reducedMotion: 'reduce' })
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
@@ -64,15 +64,24 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
   // #1159: Redo går inte att trycka på förrän rörelserna har lyst grönt.
   await expect(phones[0]!.getByRole('button', { name: 'Redo', exact: true })).toBeDisabled()
   await expect(phones[0]!.getByText('Kvar: höger, vänster')).toBeVisible()
-  // Ingen trycker på Redo inför heatet: skären räcker.
-  for (const phone of phones) await gung(phone, 'skate')
-  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 45000 })
+  // #1143: två spelare åker var för sig. Den första åker i heat 1.
+  await gung(phones[0]!, 'skate')
+  // #1159: när allt lyst grönt får man öva i upp till 30 sekunder, och Redo avslutar tidigare.
+  await expect(phones[0]!.getByText(/Öva: \d+ s kvar/)).toBeVisible({ timeout: 30000 })
+  await phones[0]!.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(phones[0]!.getByText(/Öva: \d+ s kvar/)).toHaveCount(0)
+  await expect(tv.locator('.skridsko-lage')).toContainText('Start om')
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
   await expect.poll(async () => Number(await tv.locator('.skridsko-banor li[data-seat="1"]').getAttribute('data-pos')), { timeout: 30000 }).toBeGreaterThan(20)
   if (shots) {
     await phones[0]!.screenshot({ path: shots + '/mobil-aker.png' })
     await tv.screenshot({ path: shots + '/tv-aker.png' })
   }
+  // Heat 2: den andra trycker inte på Redo. När övningstiden är slut räknas det som Redo.
+  await expect(tv.getByRole('heading', { name: 'Omgång 2 av 2' })).toBeVisible({ timeout: 70000 })
+  await gung(phones[1]!, 'skate')
+  await expect(phones[1]!.getByText(/Öva: \d+ s kvar/)).toBeVisible({ timeout: 30000 })
+  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 40000 })
   for (const phone of phones) await phone.close()
 })
 

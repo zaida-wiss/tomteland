@@ -33,7 +33,8 @@ export const HEAT = 5
 /** Färre spelare än så och var och en åker ensam. */
 export const SOLO_UNDER = 6
 export const ROUND_LIMIT = 60000
-export const FIRST_COUNTDOWN = 30000
+/** Man har redan ställt upp mobilen och övat före Redo (#1159), så första nedräkningen är lika kort som de andra. */
+export const FIRST_COUNTDOWN = 8000
 export const COUNTDOWN = 8000
 /** Så länge ett heat där någon åkt ut ligger kvar, så att det hinner synas. */
 export const LINGER = 3000

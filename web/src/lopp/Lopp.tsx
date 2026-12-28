@@ -229,7 +229,8 @@ export function LoppProva() {
 
 export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, send: (side: Side, trouble?: Trouble, full?: boolean) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
   const left = useCountdown(race.remaining)
-  const count = lastFive(race.stage, left)
+  // Under väntan på allas Redo går serverns klocka inte: då räknas inget ned.
+  const count = ready || waiting ? undefined : lastFive(race.stage, left)
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race

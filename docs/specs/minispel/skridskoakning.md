@@ -17,7 +17,7 @@ Det enklaste är valt. Ändra det ägaren vill.
 - Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
 - En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
 - Kortast sammanlagd tid vinner. Bland lika tider går den som kom längst före. Potten är 50 tomtepengar per spelare, fördelad efter placering mellan dem som har klarat minst en rad hinder eller kommit i mål.
-- 30 sekunders nedräkning före första omgången, för att ställa upp mobilen, och 8 sekunder före de andra.
+- [Övning före Redo](#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje omgång.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
 
@@ -95,6 +95,7 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 - Med ♿ går Redo att trycka på direkt.
 - De fem sista sekunderna före start räknas ned stort, med pip, på mobilen och på TV:n. Inga rörelser räknas före start. Gäller även loppet.
 - Fastnar man på en rörelse säger tipset ”Når du inte ut? Gå närmare.” (ägaren: ”små barn får gå närmare kameran för att nå ut till sidorna”).
+- När allt lyst grönt får man öva i upp till 30 sekunder, med sekunderna synliga. Redo avslutar tidigare, och när tiden är slut räknas man som redo. Testet har ingen tidsgräns. Senare ronder har ingen övningstid.
 - Den som väntar på andra kan rösta ”Starta ändå” på kameraskärmen, enligt samma majoritetsregel som annars.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)

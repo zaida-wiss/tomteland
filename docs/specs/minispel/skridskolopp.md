@@ -23,7 +23,7 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Armar och ben mäts mot en bild som sakta närmar sig det vanligaste i varje punkt, så att rummet aldrig behöver visas tomt.
 - En streckad mittlinje visar var man ställer sig. Sedan armbågarna ut: gröna streck sätts där armar och ben ska passera, efter den egna kroppen. Går det inte att mäta används ett vanligt mått.
 - Strecken lyser med bock vid ett skär, och ligger precis där mätningen räknar.
-- Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Redo går att trycka på först när rörelsestegen lyst grönt, och räknas då av sig själv.
+- Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Redo går att trycka på först när rörelsestegen lyst grönt. Sedan får man öva i upp till 30 sekunder.
 - Rörelsestegen är obligatoriska före spelarens första rond (se [hinderbanan](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159)). Bara mitten (6 sekunder) och armarna (8 sekunder) går vidare av sig själva.
 - Kameran har hela skärmen, med en instruktion i taget. ♿ och ✕ (avsluta övningen) ligger diskret i nederkanten.
 - Har man åkt i drivan visar mobilen bara det, tills loppet är slut.
@@ -39,7 +39,7 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Efter 2 sekunder åt ett håll börjar nissen driva, och når drivan från mitten på 2,5 sekunder. Varje skär för tillbaka mot mitten.
 - Heatet slutar när alla anslutna är i mål eller ute (en avåkning syns 3 sekunder), senast efter 60 sekunder.
 - Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Potten, 50 tomtepengar per spelare, delas mellan dem som kom i mål.
-- 30 sekunders nedräkning före första heatet och 8 före de andra, efter Redo. Minst 2 spelare.
+- [Övning före Redo](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje heat. Minst 2 spelare.
 - Vänster- och högerknappar finns bara bakom ♿-symbolen (ägaren). Växelvisa tryck ger samma fart som skär, och med knappar kan man inte driva.
 - Den som väntar kan öva, utan att något skickas.
 
