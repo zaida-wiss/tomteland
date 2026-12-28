@@ -1408,3 +1408,9 @@ Tolkningar, ej bekräftade: i mitten räcker det att man syns nära mittlinjen (
 ## 2026-12-28 – Skäret är diagonalt, och arm och ben åt samma sida svänger (ägaren, ärende #1159)
 "Arm och ben ska inte vara båda åt vänster, en till höger, en till vänster: vänster hand åt vänster, höger ben åt höger och så tvärtom, så man får en snabb fart i skridskor." "Är både arm och ben på samma sida i zonen så svänger man." Gäller [loppet](specs/minispel/skridskolopp.md) och [hinderbanan](specs/minispel/skridskoakning.md). Ersätter arm och ben åt samma sida som skär, och att stanna länge åt sidan för att svänga.
 Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En ensam hand eller fot ger vanlig fart. På hinderbanan byter arm och ben åt samma sida spår efter 0,4 sekunder, en gång per gång man går in, utan fart. Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder. I loppet finns ingen sväng: samma sida ger vanlig fart, och drivan vid för lång tid åt ett håll är kvar.
+
+## 2026-12-28 – Hopp- och ducklinjen syns hela tiden (ägaren, ärende #1159)
+"Vi ska ha en linje att hoppa över också." Båda strecken visas från första steget, även innan något har mätts. Ersätter för dem att strecken dyker upp först efter armbågarna; sidostrecken gör det fortfarande. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Hopplinjen ligger nära marken (ägaren, ärende #1159)
+"Hoppa över linjen är alldeles för högt, den ska vara nära marken." Den gröna linjen ligger strax ovanför fötterna, efter var de har synts, annars vid bildens nederkant. Ett litet hopp räcker. Själva hoppet mäts fortfarande som att kroppen lyfter; en nick räknas inte. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
