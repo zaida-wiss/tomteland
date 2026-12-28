@@ -76,3 +76,11 @@ export async function redoRound(tv: Page, phones: Page[], round: number, rounds:
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(title).toHaveCount(0)
 }
+
+/** Skridskobanornas gemensamma uppställning (#1159): alla trycker Redo, sedan börjar turordningen. */
+export async function setupRound(tv: Page, phones: Page[]) {
+  const title = tv.getByRole('heading', { name: 'Ställ in mobilerna' })
+  await expect(title).toBeVisible()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(title).toHaveCount(0)
+}

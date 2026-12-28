@@ -148,7 +148,7 @@ const TAP = 400
 /** Så länge kvar åt ett håll innan det räknas som att man står där. */
 const STAY = 1500
 // Kameran (#1143, #1159) är densamma som på hinderbanan. Man styr med kroppen: här finns inga styrknappar.
-function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, yourTurn?: boolean, children?: ReactNode }) {
   const [strides, setStrides] = useState(0)
   const sent = useRef('mid ')
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
@@ -204,7 +204,7 @@ function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble, full?
   )
 }
 
-type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, yourTurn?: boolean, leave?: () => void }
 function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -213,7 +213,7 @@ function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
       <Rullstol on={buttons} toggle={toggle} racing={racing} />
     </>
   )
-  return buttons ? <><Nedrakning left={camera.count} /><Knappar send={send} counts={counts} />{corner}</>
+  return buttons ? <>{camera.yourTurn && <p role="status">Din tur!</p>}<Nedrakning left={camera.count} /><Knappar send={send} counts={counts} />{corner}</>
     : <Kamera send={send} counts={counts} racing={racing} {...camera}>{corner}</Kamera>
 }
 
@@ -235,6 +235,8 @@ export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, 
   const left = useCountdown(race.remaining)
   // Under väntan på allas Redo går serverns klocka inte: då räknas inget ned.
   const count = ready || waiting ? undefined : lastFive(race.stage, left)
+  // Gemensam uppställning (#1159): alla ställer in sin kamera samtidigt, också de som åker senare.
+  const setup = !!(ready || waiting)
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race
@@ -249,20 +251,20 @@ export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, 
       </div>
     </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !race.turn && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !race.turn && !setup && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
   const resting = !!me?.out || me?.ms !== undefined
   return (
     <div className="skridsko">
       {crash}
       {!crash && race.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
-      {!crash && !me && <p>Du åker i heat {race.turn}. Titta på TV:n.</p>}
-      {!crash && !me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
+      {!crash && !me && !setup && <p>Du åker i heat {race.turn}. Titta på TV:n.</p>}
+      {!crash && !me && !setup && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
       {me?.ms !== undefined && <p role="status">I mål! Din tid: {seconds(me.ms)}. Titta på TV:n.</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
-      {(me || practising) && (
+      {(me || practising || setup) && (
         <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
-          <Styrning count={me ? count : undefined} waiting={me ? waiting : undefined} keep="lopp" send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
-            hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)} />
+          <Styrning count={me ? count : undefined} waiting={waiting} keep="lopp" send={me ? send : () => {}} counts={!me} ready={ready} yourTurn={!!me && !setup && stage === 'countdown'} racing={!!me && stage === 'racing'}
+            hidden={resting || paused || (!me && !!crash)} leave={me || setup ? undefined : () => setPractising(false)} />
         </div>
       )}
     </div>

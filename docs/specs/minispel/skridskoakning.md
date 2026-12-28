@@ -109,6 +109,14 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 - När allt lyst grönt får man öva i upp till 30 sekunder, med sekunderna synliga. Redo avslutar tidigare, och när tiden är slut räknas man som redo. Testet har ingen tidsgräns. Senare ronder har ingen övningstid.
 - Den som väntar på andra kan rösta ”Starta ändå” på kameraskärmen, enligt samma majoritetsregel som annars.
 
+## Gemensam uppställning (ägaren 2026-12-28, #1159)
+Ägaren: ”på skridskorna får först alla spelare samtidigt ställa in sina mobiler så att de vet hur man åker. När alla tryckt redo (man vet hur det går till) då börjar turordningen.” Gäller även loppet.
+
+- Före det första heatet gör alla samtidigt [testet](#testet-före-första-ronden-ägaren-2026-12-28-1159) och trycker Redo på sin egen mobil. TV:n visar vilka som är klara och vilka som väntas.
+- Turordningen börjar när alla är redo. Frånkopplade, ”Starta ändå” och ♿ fungerar som inför andra rundor, och majoriteten räknas på alla.
+- Senare heat börjar utan ny uppställning. Mobilen visar ”Din tur!” och räknar ned. De sparade måtten används, och ingenting väntar på kameran.
+- Spelas samma bana en gång till i samma spel görs ingen ny uppställning.
+
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).
 - Mobilen visar då stort vad man ska göra, med nedräkning och ljudsignal.

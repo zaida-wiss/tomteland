@@ -70,18 +70,20 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
   await expect(phones[0]!.getByText(/Öva: \d+ s kvar/)).toBeVisible({ timeout: 30000 })
   await phones[0]!.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0]!.getByText(/Öva: \d+ s kvar/)).toHaveCount(0)
-  await expect(tv.locator('.skridsko-lage')).toContainText('Start om')
+  // #1159: turordningen börjar först när alla är klara. Den andra trycker inte: övningstidens slut räknas som Redo.
+  await expect(tv.getByText(/Klara: \S/)).toBeVisible()
+  await gung(phones[1]!, 'skate')
+  await expect(phones[1]!.getByText(/Öva: \d+ s kvar/)).toBeVisible({ timeout: 30000 })
+  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 45000 })
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
   await expect.poll(async () => Number(await tv.locator('.skridsko-banor li[data-seat="1"]').getAttribute('data-pos')), { timeout: 30000 }).toBeGreaterThan(20)
   if (shots) {
     await phones[0]!.screenshot({ path: shots + '/mobil-aker.png' })
     await tv.screenshot({ path: shots + '/tv-aker.png' })
   }
-  // Heat 2: den andra trycker inte på Redo. När övningstiden är slut räknas det som Redo.
-  await expect(tv.getByRole('heading', { name: 'Omgång 2 av 2' })).toBeVisible({ timeout: 70000 })
-  await gung(phones[1]!, 'skate')
-  await expect(phones[1]!.getByText(/Öva: \d+ s kvar/)).toBeVisible({ timeout: 30000 })
-  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 40000 })
+  // Heat 2: inget test igen, bara turen och nedräkningen.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 70000 })
+  await expect(phones[1]!.getByText('Din tur!')).toBeVisible()
   for (const phone of phones) await phone.close()
 })
 
