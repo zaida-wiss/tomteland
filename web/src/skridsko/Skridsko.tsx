@@ -12,12 +12,12 @@ type Skating = NonNullable<GameView['skating']>
 type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 
 const RORELSER: [Move, symbol: string, namn: string][] = [['left', '⬅', 'Vänster'], ['jump', '⤴', 'Hoppa'], ['push', '⛸', 'Ta fart'], ['duck', '⤵', 'Ducka'], ['right', '➡', 'Höger']]
-const RATTA = { back: 'Backa.', middle: 'Ställ dig i mitten.', closer: 'Gå närmare.' }
+export const RATTA = { back: 'Backa.', middle: 'Ställ dig i mitten.', closer: 'Gå närmare.' }
 const REDO = { full: '✓ Redo! Hela kroppen syns.', upper: '✓ Redo! Överkroppen räcker: luta, sträck upp, huka eller armarna ut.' }
-const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
+export const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
 
 // Servern äger tiden. Här räknas bara visningen ned.
-function useCountdown(remaining: number) {
+export function useCountdown(remaining: number) {
   const [left, setLeft] = useState(Math.ceil(remaining / 1000))
   useEffect(() => {
     const end = Date.now() + remaining
@@ -33,7 +33,7 @@ const KRASCH = { line: 'Du åkte in i klädlinan.', branch: 'Du åkte in i granb
 const SYMBOL = { line: '⤵', branch: '⤵', hole: '⤴' }
 
 // Nissen ses bakifrån på banan (#1078). Saknas baksidan visas framsidan.
-function Nisse({ elf }: { elf: Profile }) {
+export function Nisse({ elf }: { elf: Profile }) {
   const [missing, setMissing] = useState(false)
   return missing ? <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
     : <img className="skridsko-bak" src={`/nissar/bak/${elf.id}.webp`} alt="" onError={() => setMissing(true)} />
@@ -75,7 +75,7 @@ const FIGURER = {
   full: ['Hela kroppen', 'M20 10a7 7 0 1 1-.1 0ZM13 26H27Q31 27 31 32L34 55L30 56L27 39V90H22L21 62H19L18 90H13V39L10 56L6 55L9 32Q9 27 13 26Z', 7],
   upper: ['Bara överkroppen', 'M20 44a11 11 0 1 1-.1 0ZM-2 100V76Q-1 68 8 68H32Q41 68 42 76V100', 97]
 } as const
-function Guide({ fits, mode }: { fits: boolean, mode?: keyof typeof FIGURER }) {
+export function Guide({ fits, mode }: { fits: boolean, mode?: keyof typeof FIGURER }) {
   return (
     <svg viewBox="0 0 40 100" role="img" aria-label={fits ? 'Guide: du står rätt' : 'Guide: så här ska du stå'} data-fits={fits} data-mode={fits ? mode : undefined}>
       {(['full', 'upper'] as const).filter(id => !fits || id === mode).map(id => {

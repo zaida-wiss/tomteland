@@ -6,7 +6,7 @@ import type { Session } from './store.js'
 const outfits = Array.from({ length: 30 }, (_, i) => 'N' + String(i + 1).padStart(2, '0'))
 
 // Påhittade, tokiga nissenamn som lottas ut när spelaren inte skrivit något eget namn.
-const silly = [
+export const NISSE_NAMES = [
   'Kaos-Nisse', 'Bus-Nisse', 'Pyjamas-Nisse', 'Pepparkaks-Nisse', 'Gröt-Nisse', 'Lussekatts-Nisse',
   'Snöbolls-Nisse', 'Kanel-Nisse', 'Glitter-Nisse', 'Skorstens-Nisse', 'Julskinks-Nisse', 'Pulka-Nisse',
   'Knäck-Nisse', 'Glögg-Nisse', 'Tomtebloss-Nisse', 'Granbarrs-Nisse', 'Ljus-Nisse', 'Mjölkmustasch-Nisse',
@@ -16,8 +16,8 @@ const silly = [
 
 export function sillyName(taken: string[]) {
   const used = new Set(taken.map(name => name.toLowerCase()))
-  const free = silly.filter(name => !used.has(name.toLowerCase()))
-  return free.length ? free[randomInt(free.length)] : `Stora ${silly[randomInt(silly.length)]}`
+  const free = NISSE_NAMES.filter(name => !used.has(name.toLowerCase()))
+  return free.length ? free[randomInt(free.length)] : `Stora ${NISSE_NAMES[randomInt(NISSE_NAMES.length)]}`
 }
 
 /** Allocate once per seat. Joining order and outfit survive a restart in the session document. */
@@ -64,7 +64,7 @@ export function stepOutfit(current: string, taken: string[], step: 1 | -1) {
 }
 
 export function stepName(current: string, taken: string[], step: 1 | -1) {
-  return stepFree(silly, silly.indexOf(current), new Set(taken.map(name => name.toLowerCase())), step) ?? current
+  return stepFree(NISSE_NAMES, NISSE_NAMES.indexOf(current), new Set(taken.map(name => name.toLowerCase())), step) ?? current
 }
 
 /** Föregående och nästa lediga figur, så att kanten av dem kan visas i svepet. */
@@ -149,7 +149,7 @@ function pairs(size: number) {
 function drawVillagers(session: Session) {
   const players = Object.values(session.profiles ?? {}).sort((a, b) => a.seat - b.seat)
   const ids = shuffle(outfits.filter(id => !players.some(p => p.id === id)))
-  const names = shuffle(silly.filter(name => !players.some(p => p.name.toLowerCase() === name.toLowerCase())))
+  const names = shuffle(NISSE_NAMES.filter(name => !players.some(p => p.name.toLowerCase() === name.toLowerCase())))
   const jobs = column()
   const qualities = column()
   const habits = column()

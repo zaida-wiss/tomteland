@@ -69,12 +69,14 @@ try {
     const tracked = id in nisse || id in narrator
     if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
-    const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
+    // Namnklippen (#1108) spelas tätt före nästa mening, så tystnaden i ändarna tas bort.
+    const name = id.startsWith('berattare-namn-')
+    const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', name ? '0' : narratorPause] : ['-m', model]
     const speak = spawnSync(piper, [...voice, '-f', wav], { input: uttal(text), encoding: 'utf8' })
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
     const filter = id in narrator
-      ? 'highpass=f=90,loudnorm=I=-18:TP=-2,aresample=44100'
+      ? `${name ? 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' : ''}highpass=f=90,loudnorm=I=-18:TP=-2,aresample=44100`
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
     if (convert.status !== 0) throw new Error(`ffmpeg misslyckades för ${id}: ${convert.stderr}`)

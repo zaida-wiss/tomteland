@@ -8,7 +8,7 @@ import { startTiming } from './timing.js'
 import { startSorting } from './sorting.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 import { MENU, type MiniId } from './mini.js'
-import { startPicked, type Picked } from './playOrder.js'
+import { MINIGAMES, startPicked, type Picked } from './playOrder.js'
 
 const PLACES = ['lobby', 'intro', 'wyr', 'wyr-scores', 'news', 'scores', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'parcel', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
@@ -17,7 +17,7 @@ const MINIGAME_PLACES = MENU.map(item => item.id).filter(id => id !== 'would-you
 export const DEV_PLACES = [...PLACES, ...MINIGAME_PLACES]
 export type DevPlace = typeof PLACES[number] | MiniId
 /** Spelas bara i Bara minispel: spelordningen har dem inte. */
-const MINI_ONLY: DevPlace[] = ['skridskor', 'paketet']
+const MINI_ONLY: DevPlace[] = MINIGAME_PLACES.filter(id => !(MINIGAMES as readonly string[]).includes(id))
 /** Steg inom en plats (#734): väntan efter minispelet, eller ankomsten (redo-steget), före platsen. */
 export const DEV_STEPS = ['wait', 'detective'] as const
 export type DevStep = typeof DEV_STEPS[number]
@@ -50,7 +50,8 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     run({ type: 'start', players, mode: 'mini' })
     run({ type: 'host', action: 'pick', minigame: place as MiniId })
     prepare()
-    return place === 'paketet' ? shortFuse(game) : game.skating && game
+    // Gick spelet inte att starta står menyn kvar.
+    return place === 'paketet' ? shortFuse(game) : game.menu ? undefined : game
   }
 
   run({ type: 'start', players })

@@ -44,7 +44,7 @@ test('utvecklingsvyn grupperar knapparna i spelets ordning', async ({ page }) =>
   await expect(groups.nth(1).getByRole('button')).toHaveText(['Nisseauktionen', 'Väntan efter minispelet', 'Köp samtal', 'Snart minispel', 'Utfallet', 'Resultatlistan',
     ...Array.from({ length: 9 }, (_, i) => `Runda ${i + 2}`)])
   await expect(groups.nth(2).getByRole('button')).toHaveText(['Julcharader', 'Julcharader: lag', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto',
-    'Säker på det? Muntligt', 'Bokstavsgröten', 'Rita-gissa', 'Skridskoåkning', 'Paketet som sprängs'])
+    'Säker på det? Muntligt', 'Bokstavsgröten', 'Rita-gissa', 'Skridskoåkning', 'Skridskolopp', 'Paketet som sprängs'])
   await expect(groups.nth(3).getByRole('button')).toHaveText(['Gissningen', 'Finalen'])
   await expect(groups.nth(4).getByRole('button')).toHaveText(['Nytt spel', 'Fyra mobiler'])
 })

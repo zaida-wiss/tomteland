@@ -13,6 +13,7 @@ export const SPEL: Record<string, [symbol: string, namn: string]> = {
   bokstavsgroten: ['🥣', 'Bokstavsgröten'],
   'rita-gissa': ['🎨', 'Rita-gissa'],
   skridskor: ['⛸️', 'Skridskoåkning'],
+  skridskolopp: ['🏁', 'Skridskolopp'],
   paketet: ['🎁', 'Paketet som sprängs']
 }
 

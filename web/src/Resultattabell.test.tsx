@@ -10,6 +10,7 @@ import { Resultat } from './Resultat'
 import { Resultattabell } from './Resultattabell'
 import { SakerPaDetTv } from './SakerPaDet'
 import { SkridskoTv } from './skridsko/Skridsko'
+import { LoppTv } from './lopp/Lopp'
 import { SorteringskampenTv } from './Sorteringskampen'
 
 // Skärmlåset kräver en webbläsare.
@@ -33,6 +34,7 @@ const RESULTAT: Record<string, ReactElement> = {
   tvaminuterskanslan: <GissaTidenTv names={names} timing={{ stage: 'done', stopped: [1], reveal: { step: 2, results: [{ seat: 1, time: 120000, place: 1, amount: 60, winner: true }] } }} />,
   reaktionsfoto: <Utfall names={names} results={[{ seat: 2, votes: 7, place: 1, amount: 60 }]} />,
   'rita-gissa': <DrawingTv names={names} drawing={{ stage: 'finished', word: 'Katt', strokes: [], nr: 1, match: { turn: 1, turns: 6, drawer: 1, correct: [2], points: [0, 50] } }} />,
+  skridskolopp: <LoppTv names={names} profiles={[]} race={{ stage: 'done', round: 1, rounds: 1, length: 100, tau: 1200, drift: .0004, remaining: 0, racers: [], results: [{ seat: 2, place: 1, ms: 21000, amount: 60 }] }} />,
   skridskoakning: <SkridskoTv names={names} profiles={[]} skating={{ stage: 'done', round: 1, rounds: 1, length: 100, glide: 0, remaining: 0, track: [], racers: [], results: [{ seat: 2, place: 1, ms: 41000, amount: 60 }] }} />
 }
 

@@ -110,7 +110,7 @@ it('tar bara ett steg för en runda (#734)', () => {
 it('startar varje byggt minispel så som spelet gör (menyns lista)', () => {
   const expected: Record<string, (game: ReturnType<typeof jump>) => unknown> = {
     'gissa-tiden': game => game.timing, sorteringskampen: game => game.sorting, ballongtavling: game => game.sorting,
-    reaktionsfoto: game => game.reaction, 'saker-pa-det-muntligt': game => game.bet, bokstavsgroten: game => game.letters,
+    reaktionsfoto: game => game.reaction, 'saker-pa-det-muntligt': game => game.bet, bokstavsgroten: game => game.letters, skridskolopp: game => game.race,
     'rita-gissa': game => game.drawingMatch, skridskor: game => game.skating, paketet: game => game.parcel
   }
   for (const { id } of MENU) {
@@ -122,6 +122,7 @@ it('startar varje byggt minispel så som spelet gör (menyns lista)', () => {
 
 it('spelar skridskoåkningen och paketet i Bara minispel, där de finns', () => {
   expect(jump('skridskor')).toMatchObject({ mode: 'mini', pick: 'skridskor' })
+  expect(jump('skridskolopp')).toMatchObject({ mode: 'mini', pick: 'skridskolopp' })
   expect(jump('paketet')).toMatchObject({ mode: 'mini', pick: 'paketet' })
   expect(jump('paketet').parcel!.bangAt).toBe(16_000)
   expect(jump('intro', jump('skridskor')).mode).toBe('full')

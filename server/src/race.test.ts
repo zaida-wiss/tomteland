@@ -1,0 +1,165 @@
+import { describe, expect, it } from 'vitest'
+import { newGame, play, view, type Command, type Game } from './engine.js'
+import { COUNTDOWN, FIRST_COUNTDOWN, HEAT, HOLD, LENGTH, MIN_GAP, raceCloses, ROUND_LIMIT, STRIDE } from './race.js'
+
+// Skridskoloppet (#1107). Testgräns: spelmotorns play() och view() med styrd klocka.
+const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
+let now = 1000
+const context = (online: string[]) => ({ now, online, draw: () => 0 })
+const run = (game: Game, command: Command, online = game.players) => {
+  const next = play(game, command, context(online))
+  if (!next) throw new Error('nekat: ' + JSON.stringify(command))
+  return next
+}
+function start(count = 2) {
+  now = 1000
+  const players = names(count)
+  let game = run(newGame(), { type: 'start', players, mode: 'mini' }, players)
+  game = run(game, { type: 'host', action: 'pick', minigame: 'skridskolopp' }, players)
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player }, players)
+  // Inför första heatet ställer åkarna upp sig (#1075).
+  for (const player of game.race!.heats[0]!) game = run(game, { type: 'ready', phase: game.phase, player }, players)
+  return game
+}
+type Side = 'left' | 'right' | 'mid'
+const lean = (game: Game, player: string, side: Side) => play(game, { type: 'lean', leans: [{ player, side, at: now }] }, context(game.players)) ?? game
+const go = (game: Game) => { now = game.race!.start; return run(game, { type: 'timeout' }) }
+/** Låter tiden gå till `ms` efter start och gör det servern ska göra på vägen. */
+function until(game: Game, ms: number) {
+  const end = game.race!.start + ms, round = game.race!.round
+  while (game.race!.round === round && !game.race!.finished && raceCloses(game.race!) <= end) {
+    now = raceCloses(game.race!)
+    game = run(game, { type: 'timeout' })
+  }
+  if (game.race!.round === round) now = end
+  return game
+}
+/** Gungar fram och tillbaka, ett skär var `every` millisekund, i `ms` millisekunder. */
+function sway(game: Game, how: Record<string, number>, ms: number) {
+  const round = game.race!.round, from = now - game.race!.start
+  for (let t = 50; t <= ms; t += 50) {
+    game = until(game, from + t)
+    if (game.race!.round !== round || game.race!.finished) return game
+    for (const [player, every] of Object.entries(how)) if (t % every === 0) game = lean(game, player, (t / every) % 2 ? 'left' : 'right')
+  }
+  return game
+}
+const racer = (game: Game, seat: number) => view(game, undefined, now).race!.racers.find(r => r.seat === seat)!
+
+describe('skridskoloppet', () => {
+  it('startar efter nedräkningen med alla på samma linje', () => {
+    const game = start()
+    expect(view(game, undefined, now).race).toMatchObject({ stage: 'countdown', round: 1, rounds: 1, length: LENGTH, remaining: FIRST_COUNTDOWN })
+    expect(view(game, undefined, now).race!.racers.map(r => [r.pos, r.x])).toEqual([[0, 0], [0, 0]])
+  })
+
+  it('den som gungar oftare kommer längre, och står man still saktar man in', () => {
+    let game = go(start())
+    game = sway(game, { p0: 400, p1: 800 }, 4000)
+    expect(racer(game, 1).pos).toBeGreaterThan(racer(game, 2).pos * 1.5)
+    const speed = () => { const before = racer(game, 1).pos; now += 500; return racer(game, 1).pos - before }
+    const first = speed()
+    now += 4000
+    expect(speed()).toBeLessThan(first / 5)
+  })
+
+  it('ett skär är ett byte av sida, och samma sida igen eller via mitten räknas inte', () => {
+    let game = go(start())
+    now += 100
+    game = lean(game, 'p0', 'left')
+    now += 500
+    game = lean(game, 'p0', 'mid')
+    game = lean(game, 'p0', 'left')
+    now += 1500
+    game = lean(game, 'p0', 'mid')
+    now += 30000
+    expect(racer(game, 1).pos).toBeCloseTo(STRIDE, 1)
+  })
+
+  it('att skaka snabbt ger ingen fart', () => {
+    let game = go(start())
+    game = sway(game, { p0: 500, p1: MIN_GAP - 100 }, 5000)
+    expect(racer(game, 2).pos).toBeLessThan(racer(game, 1).pos / 3)
+  })
+
+  it('stannar man åt ett håll åker man dit, ut i snödrivan och ur loppet', () => {
+    let game = go(start())
+    now += 100
+    game = lean(game, 'p0', 'left')
+    game = until(game, 100 + HOLD)
+    expect(racer(game, 1).x).toBe(0)
+    game = until(game, 100 + HOLD + 1000)
+    expect(racer(game, 1).x).toBeLessThan(-0.2)
+    game = until(game, 20000)
+    const out = racer(game, 1).out!
+    expect(out.ms).toBeGreaterThan(HOLD + 1000)
+    expect(out.ms).toBeLessThan(HOLD + 5000)
+    expect(view(game, 'p0', now).race!.me!.out).toEqual(out)
+    // Klockan står för den som är ute, och gungandet efteråt räknas inte.
+    const pos = racer(game, 1).pos
+    now += 1000
+    game = lean(game, 'p0', 'right')
+    now += 1000
+    expect(racer(game, 1)).toMatchObject({ pos, out })
+  })
+
+  it('mitten stoppar avdriften, och gungandet för tillbaka mot mitten', () => {
+    let game = go(start())
+    now += 100
+    game = lean(game, 'p0', 'right')
+    game = until(game, 100 + HOLD + 1000)
+    const x = racer(game, 1).x
+    expect(x).toBeGreaterThan(0.2)
+    game = lean(game, 'p0', 'mid')
+    now += 3000
+    expect(racer(game, 1).x).toBeCloseTo(x, 2)
+    game = lean(game, 'p0', 'left')
+    expect(racer(game, 1).x).toBeLessThan(x)
+  })
+
+  it('först i mål vinner, loppet fortsätter tills alla är klara och potten går till dem som kom i mål', () => {
+    let game = go(start(3))
+    const before = { ...game.coins }
+    game = sway(game, { p0: 600, p1: 400 }, ROUND_LIMIT)
+    expect(game.race!.finished).toBe(true)
+    const results = view(game, undefined, now).race!.results!
+    expect(results.map(r => [r.seat, r.place])).toEqual([[2, 1], [1, 2], [3, 3]])
+    expect(results[0]!.ms!).toBeLessThan(results[1]!.ms!)
+    expect(results[2]).toMatchObject({ amount: 0 })
+    expect(results[2]!.ms).toBeUndefined()
+    expect(results[0]!.amount).toBeGreaterThan(results[1]!.amount)
+    expect(results[0]!.amount + results[1]!.amount).toBe(150)
+    expect(game.coins!.p1! - before!.p1!).toBe(results[0]!.amount)
+    expect(game.summary).toBe('outcome')
+  })
+
+  it('alla får åka, högst fem i taget, en gång var', () => {
+    let game = start(12)
+    expect(game.race!.heats.map(h => h.length)).toEqual([4, 4, 4])
+    expect(game.race!.heats.flat()).toEqual(names(12))
+    expect(HEAT).toBe(5)
+    expect(view(game, 'p5', now).race).toMatchObject({ turn: 2 })
+    expect(view(game, 'p5', now).race!.me).toBeUndefined()
+    game = go(game)
+    game = until(game, ROUND_LIMIT)
+    expect(game.race!.round).toBe(2)
+    expect(game.between).toBeDefined()
+    for (const player of game.race!.heats[1]!) game = run(game, { type: 'ready', phase: game.phase, player })
+    expect(view(game, undefined, now).race!.remaining).toBe(COUNTDOWN)
+    expect(view(game, 'p0', now).race!.turn).toBeUndefined()
+  })
+
+  it('paus stoppar klockan, och värden kan hoppa över', () => {
+    let game = go(start())
+    now += 100
+    game = lean(game, 'p0', 'left')
+    // Tappar TV:n anslutningen stannar klockan.
+    game = run(game, { type: 'drop' })
+    now += 20000
+    expect(racer(game, 1).x).toBe(0)
+    game = run(game, { type: 'host', action: 'resume' })
+    expect(racer(game, 1).out).toBeUndefined()
+    game = run(game, { type: 'host', action: 'skip' })
+    expect(game.race!.finished).toBe(true)
+  })
+})
