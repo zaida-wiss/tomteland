@@ -5,7 +5,7 @@
 Samtliga 30 nissar i mysteriets karaktärsbank är möjliga skyldiga oavsett deltagarantal, även nissar utan tilldelad spelare. Mystery Creator väljer en kompatibel skyldig ur hela poolen och Validator samt detektivbok och gissningsvy ska utgå från hela poolen. Endast faktiska deltagare ingår i aktiva spelmoment. Detta ersätter tidigare beslut som begränsade skyldig till deltagande spelares nissar. Exakt 30 visuellt unika unisexnissar utgör den gemensamma karaktärsbanken för spelare och misstänkta. Alla är valbara oavsett kön; ingen könsuppdelad tilldelning. Varierade kläder, frisyrer, färger och personligheter.
 
 ## Redigerbara spelarinställningar före spelstart
-Spelaren kan välja nisseutseende, välja ett fördefinierat nissenamn eller ange eget visningsnamn, byta foto samt justera fotots storlek och placering. Sparade inställningar kan öppnas och redigeras igen; sparande låser inte valen. Samtliga valbara karaktärsinställningar är redigerbara fram till spelstart, då de låses. Mysteriets interna karaktärsidentitet ska vara oberoende av visningsnamnet. Befintliga regler för bildlager och ansiktsplacering gäller även vid redigering. Acceptans: spara, öppna igen, ändra varje val inklusive foto, storlek och placering, spara på nytt och verifiera att senaste sparade inställningar används vid spelstart. Kontrollera att redigering inte är tillgänglig efter spelstart. Unikhetsregler anges i avsnittet Unika nissar och nissenamn inom spelsessionen.
+Spelaren kan välja nisseutseende ([namnet följer med](#nissenamnet-följer-kroppen-beslut-2026-12-28-1151)), byta foto samt justera fotots storlek och placering. Sparade inställningar kan öppnas och redigeras igen; sparande låser inte valen. Samtliga valbara karaktärsinställningar är redigerbara fram till spelstart, då de låses. Mysteriets interna karaktärsidentitet ska vara oberoende av visningsnamnet. Befintliga regler för bildlager och ansiktsplacering gäller även vid redigering. Acceptans: spara, öppna igen, ändra varje val inklusive foto, storlek och placering, spara på nytt och verifiera att senaste sparade inställningar används vid spelstart. Kontrollera att redigering inte är tillgänglig efter spelstart. Unikhetsregler anges i avsnittet Unika nissar och nissenamn inom spelsessionen.
 
 **Vuxen eller barn** (ägaren, 2026-12-23, [#544](https://github.com/zaida-wiss/tomteland/issues/544)): när man skapar sin nisse väljer man om man spelar som vuxen eller barn. Valet gäller i hela spelet och styr hur svåra uppgifterna är i de minispel som har olika nivåer. Det ändrar inte jargongen eller mysteriet, som är barnvänliga för alla. Valet görs där man skriver sitt namn och är obligatoriskt: inget är förvalt, och man kan inte gå vidare förrän man har valt. Det finns ingen grön kant från start. Knappen Klar är grå tills namnet är skrivet och valet är gjort (ägaren 2026-12-24). Trycker man på den grå knappen stannar man kvar, och det som saknas får en grön kant och en kort text, enligt [designsystemet](../design/DESIGN_SYSTEM.md#kanter-fokus-och-uppmärksamhet-beslut-2026-12-23). Tolkning: reglaget är två symboler med text, Vuxen och Barn, som man trycker på, och valet kan ändras tills spelet startar. Spelet frågar aldrig efter ålder. Man räknas som spelare först när båda är ifyllda. Den som inte är klar när TV:n startar spelet är inte med. Är rummet fullt nekas man direkt när man skannar QR-koden. Valet finns kvar vid återanslutning och tas bort när spelet är slut.
 
@@ -45,12 +45,18 @@ Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbo
 
 I koden (#899): stegen sparas på telefonen, så att en omladdning inte börjar om. Valet barn eller vuxen skickas till servern sist, och först då räknas man som spelare och syns i portalen. Fram till dess håller servern ens nisse, så att ingen annan kan få den.
 
+## Nissenamnet följer kroppen (beslut 2026-12-28, #1151)
+
+Nisse N01–N30 har ett fast namn ([listan](../design/NISSE_PERSONLIGHET.md)), för spelare och bybor. Byter man kropp i lobbyn byts namnet med. Efter start går kroppen inte att byta.
+
+Bara i **Bara minispel** går nissenamnet att byta: skriva eget, slumpa eller bläddra bland ”-Nisse”-namnen. Det görs på mobilen vid menyn, och i lobbyn när läget redan är låst. Två spelare får inte ha samma namn, och en annan nisses fasta namn går inte att ta. Hela spelet startar alltid med kroppens namn.
+
 ## Spelarens namn och nissens utseende före spelstart
 
 - I mobilens inställningar skriver spelaren sitt riktiga namn i ett eget fält. Det hålls åtskilt från nissenamnet.
-- Spelaren väljer nissenamn ur spelets befintliga lista eller slumpar ett ledigt namn från samma lista. Eget nissenamn får också anges enligt GAME_SPEC.md. Två spelare får inte ha samma nissenamn i samma rum.
-- Spelaren kan slumpa om nissens utseende oberoende av namnen. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
-- I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel-Nisse”**.
+- Nissenamnet [följer kroppen](#nissenamnet-följer-kroppen-beslut-2026-12-28-1151).
+- Spelaren kan slumpa om nissens utseende; nissenamnet byts med. Välj endast lediga utseenden. Servern ska förhindra dubbletter även när två spelare slumpar samtidigt. Behåll valen vid återanslutning.
+- I presentationsrundan visas spelarens riktiga namn följt av nissenamnet inom citattecken, exempelvis **Kim ”Kanel”**.
 - Visa nissens fasta syssla tillsammans med båda namnen. Rollens platskopplingar och relationer följer GAME_SPEC.md.
 
 ## Roll, plats och samtal med bybor

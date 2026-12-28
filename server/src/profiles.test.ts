@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { roundProfiles, assignProfiles, cleanName, roster, withoutPlayerNames } from './profiles.js'
 import type { Session } from './store.js'
+import { NISSAR } from './nisseTexter.js'
 
 function session(members: string[]): Session {
   return {
@@ -14,7 +15,7 @@ function chosen(profiles: ReturnType<typeof assignProfiles>) {
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => [member, { ...profile, level: 'adult' as const }]))
 }
 
-it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nummer', () => {
+it('ger varje spelare kroppens nissenamn och aldrig bara Nisse och ett nummer', () => {
   const members = ['a', 'b', 'c', 'd']
   const full = session(members)
   full.profiles = chosen(assignProfiles(full))
@@ -23,17 +24,17 @@ it('ger varje spelare ett eget tokigt nissenamn och aldrig bara Nisse och ett nu
   for (const name of names) {
     expect(name).toBeTruthy()
     expect(name).not.toMatch(/^Nisse \d*$/)
-    expect(name).toMatch(/-Nisse$/)
+    expect(Object.values(NISSAR).map(n => n.namn)).toContain(name)
   }
 })
 
-it('har 20 olika tokiga nissenamn, ett för varje nisse', () => {
+it('har 20 olika nissenamn, ett för varje nisse', () => {
   const members = Array.from({ length: 20 }, (_, i) => 'm' + i)
   const full = session(members)
   full.profiles = chosen(assignProfiles(full))
   const names = roster(full, new Map()).map(profile => profile.name)
   expect(new Set(names).size).toBe(20)
-  for (const name of names) expect(name).toMatch(/^[^-]+-Nisse$/)
+  for (const profile of Object.values(full.profiles)) expect(profile.name).toBe(NISSAR[profile.id]!.namn)
 })
 
 it('rensar ett eget namn: trimmar, tar bort styrtecken och begränsar längden', () => {

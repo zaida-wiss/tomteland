@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 import { expectPlayers } from './helpers.js'
 
 const rules = ['button-name', 'image-alt', 'label', 'aria-allowed-attr', 'aria-required-attr', 'aria-valid-attr', 'aria-valid-attr-value', 'aria-roles', 'aria-hidden-focus', 'role-img-alt', 'svg-img-alt', 'duplicate-id-aria', 'color-contrast']
@@ -119,7 +119,7 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     phones.push(phone)
   }
   // Det längsta nissenamnet på kompisen, så att instruktionens höjd inte beror på lotten (#964).
-  await typeNisseName(phones[1]!, 'Mjölkmustasch-Nisse')
+  await pickNisse(phones[1]!, 'Kardemumma')
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()

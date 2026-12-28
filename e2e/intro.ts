@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
 // Stegen efter QR-koden: hoppa över fotot, skriv namnet och välj Vuxen eller Barn (#544). Först då räknas man som spelare.
@@ -56,6 +57,29 @@ async function answerCalls(phone: Page) {
 export async function takePhoto(phone: Page) {
   await phone.getByRole('button', { name: '📷 Ta foto' }).click()
   await phone.getByRole('button', { name: '📸 Ta bilden' }).click()
+}
+
+// Nissarnas fasta namn: namnet följer kroppen (beslut 2026-12-28).
+export const NISSENAMN = 'Kanel|Gran|Knäck|Snö|Lingon|Peppar|Stjärna|Frost|Mistel|Kotte|Glögg|Björk|Tistel|Mandel|Natt|Kardemumma|Polka|Enris|Ljus|Skymning|Krydda|Mossa|Kola|Måne|Pärla|Järnek|Saffran|Glitter|Halm|Julros'
+
+/** Bläddrar i lobbyn till kroppen med det namnet, så att ett prov inte beror på lotten. */
+export async function pickNisse(phone: Page, name: string) {
+  const own = phone.getByRole('region', { name: 'Din nisse' })
+  const figure = own.locator('.elf-portrait svg').first()
+  for (let step = 0; step < 30 && (await own.locator('.elf-info .nisse-name').first().innerText()).trim() !== name; step++) {
+    const before = await figure.getAttribute('data-nisse')
+    await own.getByRole('button', { name: 'Nästa nissefigur' }).click()
+    await expect(figure).not.toHaveAttribute('data-nisse', before!)
+  }
+  await expect(own.locator('.elf-info .nisse-name').first()).toHaveText(name)
+}
+
+/** Väljer Bara minispel och går tillbaka till lobbyn, där nissenamnet går att byta. Kräver två spelare. */
+export async function miniLobby(tv: Page) {
+  await tv.getByRole('button', { name: 'Bara minispel', exact: true }).click()
+  tv.once('dialog', dialog => void dialog.accept())
+  await tv.getByRole('button', { name: 'Börja om spelet' }).click()
+  await expect(tv.getByRole('button', { name: 'Bara minispel', exact: true })).toBeVisible()
 }
 
 // Namnen är text tills man trycker på dem.

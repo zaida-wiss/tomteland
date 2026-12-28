@@ -98,18 +98,19 @@ it('den som inte har valt räknas inte och syns inte för andra', async () => {
 it('den som inte har valt är inte med när spelet startar, och platserna räknas från 1', async () => {
   const { tv, id } = await room()
   const slow = await join(id)
-  const names = []
-  for (const name of ['Ada', 'Bo']) {
+  // Namnet följer kroppen (beslut 2026-12-28).
+  const names: string[] = []
+  for (let i = 0; i < 2; i++) {
     const phone = await join(id)
-    phone.socket.emit('nickname', name)
     await choose(phone, 'adult')
-    names.push(name)
+    await vi.waitFor(() => expect(phone.seen.roster).toHaveLength(1))
+    names.push(phone.seen.roster[0]!.name)
   }
   tv.socket.emit('start')
   await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('intro'))
   expect(tv.seen.game!.players).toBe(2)
   expect(tv.seen.game!.names).toEqual(names)
-  expect(tv.seen.roster.map(p => [p.seat, p.name])).toEqual([[1, 'Ada'], [2, 'Bo']])
+  expect(tv.seen.roster.map(p => [p.seat, p.name])).toEqual([[1, names[0]], [2, names[1]]])
   await vi.waitFor(() => expect(slow.seen.rejected).toBe(true))
   const again = connect(slow.token)
   again.socket.emit('join', id)

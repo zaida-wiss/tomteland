@@ -247,6 +247,16 @@ it('förlänger inte rummet när samma standardprofil väljs igen', async () => 
 })
 
 
+// Eget nissenamn går bara i Bara minispel (beslut 2026-12-28). Efter Börja om är lobbyn kvar i det läget.
+async function miniLobby(tv: Socket) {
+  const menu = once(tv, 'game')
+  tv.emit('start', undefined, 'mini')
+  expect((await menu)[0]).toMatchObject({ mode: 'mini' })
+  const lobby = once(tv, 'game')
+  tv.emit('host', 'restart')
+  expect((await lobby)[0]).toMatchObject({ phase: 'lobby', mode: 'mini' })
+}
+
 // Följer TV:ns senaste lista och väntar på nästa ändring, så att sena meddelanden från tidigare händelser inte förväxlas.
 function watch(tv: Socket) {
   let latest = ''
@@ -271,6 +281,7 @@ it('spelaren byter namn, och en egen bild når både TV och medspelare', async (
   const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
+  await miniLobby(tv)
   const first = (await change(phone, 'nickname', '')).map(p => p.name)
   expect((await change(phone, 'nickname', '')).map(p => p.name)[1]).toBe(first[1])
   expect((await change(phone, 'nickname', '  Pelle  ')).map(p => p.name)[0]).toBe('Pelle')
@@ -288,8 +299,8 @@ it('spelaren byter namn, och en egen bild når både TV och medspelare', async (
   expect(JSON.stringify(sent.filter(message => !shown.includes(message)))).not.toContain('data:image')
   // Start och paus ändrar spelfasen men ska lämna spelarlistan oförändrad.
   const started = once(tv, 'game')
-  tv.emit('start')
-  expect((await started)[0]).toMatchObject({ phase: 'intro' })
+  tv.emit('start', undefined, 'mini')
+  expect((await started)[0]).toMatchObject({ phase: 'round-2', mode: 'mini' })
   const paused = once(tv, 'game')
   const afterPause = once(tv, 'roster')
   other.emit('pause')
@@ -311,6 +322,7 @@ it('två nissar får inte heta samma sak, oavsett stora eller små bokstäver', 
   const change = watch(tv)
   await change(phone, 'join', id)
   await change(other, 'join', id)
+  await miniLobby(tv)
   await change(phone, 'nickname', 'Pelle')
   const answer = (client: Socket, name: string) =>
     new Promise<boolean>(resolve => client.emit('nickname', name, resolve))
