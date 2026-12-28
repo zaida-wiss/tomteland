@@ -7,7 +7,8 @@ import { MenyMobil, MenyTv } from './Meny'
 import { MENU } from '../../server/src/mini'
 
 // #816: efter portalen väljs hela spelet eller bara minispel, och läge B har en meny med en ruta per minispel.
-const games = MENU.map(item => ({ ...item, open: item.id !== 'rita-gissa' }))
+// Ett stängt spel att prova med. I dag räcker två spelare till alla.
+const games = MENU.map(item => ({ ...item, open: item.id !== 'rita-gissa', ...item.id === 'rita-gissa' && { players: 4 } }))
 
 it('TV:n har en ruta med symbol och namn för varje byggt minispel', () => {
   const html = renderToStaticMarkup(<MenyTv games={games} pick={() => {}} />)

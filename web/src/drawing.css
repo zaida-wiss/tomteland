@@ -213,3 +213,24 @@ main:not(.tv) .drawing-mobile .read-aloud button {
 /* #929: högtalaren bredvid varje ord i protesten. */
 .drawing-ord { display: flex; align-items: center; justify-content: space-between; gap: .6rem; justify-self: stretch }
 .drawing-ord .symbol-button { width: 48px; min-height: 48px; flex: none }
+
+/* Gissarens kort får skärmen: minst två tredjedelar går till det som rullas. Det egna kortet och lådorna döljs så länge. */
+.drawing-gissa { gap: .3rem }
+.drawing-gissa .kort-rutnat { max-height: calc(100dvh - 9rem) }
+main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada, .spelbok-knapp, .egna-saker) { display: none }
+main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
+/* Ritaren ser bilden stort medan hen läser, och liten medan hen ritar. */
+.drawing-head .kort-bild { width: 3rem; flex: none }
+.drawing-head[data-stage="reading"] .kort-bild { width: min(16rem, 70vw, 38vh); max-width: none; flex-basis: auto; margin-inline: 15% }
+.drawing-svar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem }
+.drawing-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
+/* Fler än tio spelare: lagens teckningar bredvid varandra. */
+.drawing-boards { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; width: 100%; align-items: start }
+.drawing-lag { display: grid; justify-items: center; gap: .5rem; min-width: 0 }
+.drawing-lag .drawing-board { width: 100%; max-width: 55vh; height: auto; aspect-ratio: 1 }
+/* Tre teckningar står över berättarens ruta också med 30 spelare på 720p. */
+.drawing-boards:has(> :nth-child(3)) .drawing-board { max-width: 26vh }
+
+/* När turen är slut krymper teckningen, så att ordet, bilden och de som gissade rätt ryms under den. */
+.drawing-tv:has(.drawing-svar) > .drawing-board { width: min(38vh, 80vw) }
+.drawing-lag:has(.drawing-svar) .drawing-board { max-width: 26vh }

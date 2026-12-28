@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import { startCharades } from './charades.js'
 import { startBet } from './bet.js'
-import { startMatch, TEAM_PLAYERS } from './drawingMatch.js'
+import { startMatch } from './drawingMatch.js'
 import type { Game, RoundContext } from './engine.js'
 import { startLettersGame } from './letters.js'
 import { startParcelGame } from './parcel.js'
@@ -25,10 +25,10 @@ const charades: Start = (game, context) => startCharades(game, context)
 // Rita-gissa startar av sig själv som lagspel (#505). Spel var för sig, för två eller tre, är inte byggt än.
 const drawing: Start = (game, context) => {
   const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
-  if (players.length < TEAM_PLAYERS) return
-  const state = startMatch(players, game.drawingWords ?? [], context.online)
+  if (players.length < 2) return
+  const state = startMatch(players, game.drawingWords ?? [], game.left, context)
   return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
-    drawing: state.turn, drawingMatch: state.match, drawingWords: state.used }
+    drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
 }
 
 /** Minispelen som går att spela på sin plats. Lägg till en rad när ett minispel är klart; ordningen påverkas inte. */
@@ -86,7 +86,7 @@ export function startPicked(game: Game, id: Picked, context: RoundContext): Game
 
 export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
 
-const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < TEAM_PLAYERS)
+const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < 2)
 
 // Julcharader spelas bara på sin egen plats (#902). En plats vars minispel inte går att spela får ett annat byggt
 // spel: det som förekommer minst, och inte samma som på platsen före eller efter. Lotten om ordningen avgör vilket,

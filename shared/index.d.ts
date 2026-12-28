@@ -64,6 +64,18 @@ export type SkateKind = 'line' | 'branch' | 'hole' | 'drift'
 /** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen. */
 export type SkateRacer = { seat: number, pos: number, lane: number, stop: number, act?: { move: SkateMove, at: number }, ms?: number, out?: { kind: SkateKind, ms: number } }
 
+export type DrawingTurnView = {
+  stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number
+  strokes: { points: [number, number][], color: string, width: number }[]
+  /** Numret på ordet i turen, från 1. */
+  nr: number
+  /** Ritaren är frånkopplad och klockan står still (#733). */
+  away?: boolean
+  word?: string
+  /** Ordets id, och om det finns en bild web/public/rita/<id>.webp. */
+  id?: string, picture?: boolean
+}
+
 export interface GameView {
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
@@ -280,49 +292,36 @@ export interface GameView {
   accuse?: { price: number, coins: number, open: boolean, target?: number, gone?: number[] }
   /** Tre minuter före (`after: false`) eller efter minispelet. `remaining` i millisekunder. */
   wait?: { after: boolean, remaining: number }
-  /** Rita-gissa (#503). Ordet finns bara hos ritaren, och först efter Jag är redo. Punkterna är tal mellan 0 och 1. */
-  drawing?: {
-    stage: 'waiting' | 'reading' | 'drawing' | 'finished', remaining?: number, word?: string
+  /** Rita-gissa (#503). Ordet finns bara hos ritaren efter Jag är redo, och hos alla när turen är slut. Punkterna är tal mellan 0 och 1. */
+  drawing?: DrawingTurnView & {
     /** Finns bara hos ritaren. */
     drawer?: boolean
-    strokes: { points: [number, number][], color: string, width: number }[]
-    /** Numret på ordet i turen, från 1, och hur många ord laget har klarat (#504). */
-    nr: number
-    solved: number
-    /** Senaste rätta svaret, som TV:n visar kort. */
-    answer?: string
-    /** Ritaren är frånkopplad och klockan står still (#733). */
-    away?: boolean
+    /** Mottagarens plats, från 1. */
+    seat?: number
     /** Ljudklippet för ordet (#509). Finns bara hos ritaren, medan turen pågår. */
     clip?: string
-    /** Protesten efter en tur i lagspelet (#508). Aldrig vem som protesterade. */
-    protest?: {
-      /** Mottagaren får trycka på Protestera. */
-      can?: boolean
-      /** En protest pågår, och så många röster saknas. */
-      active?: boolean, votesLeft?: number
-      /** Orden att rösta om, bara till den som har sin röst kvar. */
-      words?: string[]
-      /** Uppläsningen av varje ord (#929), i samma ordning som `words`. */
-      clips?: string[]
-    }
-    /** Lagspelet (#505). Spelare anges med plats från 1 och lag med nummer från 0. */
-    match?: {
-      teams: number[][]
-      /** Laget och spelaren som har turen. */
-      team: number, drawer: number
-      /** Rätta ord per lag. */
-      scores: number[]
-      /** Utslag (#511): lagen som är med. */
-      playoff?: number[]
-      /** Mottagarens eget lag. */
-      mine?: number
-      /** Vinnande lag och tomtepengar till var och en i dem. */
-      result?: { winners: number[] }
-    }
-    /** Bara hos ritaren: överhoppet är använt, och punkter i teckningar som redan tömts. */
+    /** Bara hos ritaren: ordbytet är använt, och punkter i teckningar som redan tömts. */
     skipped?: boolean
     spent?: number
+    /** Gissarens bildkort, medan klockan går. Aldrig vilket som är rätt. */
+    cards?: { id: string, text: string, clip: string, picture?: boolean }[]
+    /** Låset efter ett fel tryck. */
+    lock?: { id: number, ms: number }
+    /** Mottagaren har tryckt på rätt bild. */
+    solved?: boolean
+    /** Omgångarna. Spelare anges med plats från 1 och lag med nummer från 0. */
+    match?: {
+      turn: number, turns: number, drawer: number
+      correct: number[]
+      /** Poäng per plats. */
+      points: number[]
+      /** Bara när man är fler än tio och lagen ritar samtidigt. */
+      teams?: number[][], team?: number
+      /** Utdelade tomtepengar per plats, när spelet är slut. */
+      payouts?: number[]
+    }
+    /** Bara på TV:n när lagen ritar samtidigt: varje lags teckning. */
+    boards?: (DrawingTurnView & { team: number, drawer: number, correct: number[] })[]
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {
@@ -395,7 +394,7 @@ export interface ElfProfile {
 
 export interface ServerEvents {
   /** Bara till TV:n: det pågående strecket i Rita-gissa (#732). */
-  strokeLive: (stroke: { points: [number, number][], color: string, width: number }) => void
+  strokeLive: (stroke: { points: [number, number][], color: string, width: number }, team: number) => void
   roster: (profiles: ElfProfile[]) => void
   /** Föregående och nästa lediga figur. Bara till spelarens egen mobil i lobbyn. */
   near: (ids: [string, string]) => void
@@ -473,12 +472,10 @@ export interface ClientEvents {
   lettersSkip: () => void
   parcelPass: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
-  drawright: (nr: number) => void
   drawskip: (nr: number) => void
   drawundo: (nr: number) => void
   drawclear: (nr: number) => void
-  drawprotest: () => void
-  drawvote: (words: number[]) => void
+  drawguess: (card: string) => void
   /** Köp ett samtal av en bybo (#217), och lägg på när det är klart. */
   call: (villager: string) => void
   hangup: () => void

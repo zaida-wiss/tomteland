@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: alternativen och ritarens bild (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”de vuxna ser samma bilder och barnen ser samma bilder, men om vuxna får 20 alternativ på vilken bild som ritas, så får barnen 15 alternativ. Bilderna ska vara så olika varandra som möjligt, och ge de lättaste bilderna att rita till barnen.” ”nu verkar det finnas flera bilder av samma ord, eller för nära så man kan gissa på fel bild och det är helt rätt.” ”spelaren får först se bilden stor under texten på vad som ska ritas, sedan ser spelaren bilden i miniatyr ovanför ritbrädan i sin telefon.” Ersätter egna kort per gissare och 10 kort för barn. Tolkningar: per teckning, barnens 15 finns bland de vuxnas 20, ett barn som ritar får ett ord ur listan med lätta motiv, och förväxlingsbara ord ligger aldrig på samma hand. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
+
 ## 2026-12-28 – Auktionen: klicka på föremålet, och få det berättat (ägaren, #1074)
 Ägaren: ”Nisseauktionen skall inte vara en modal, utan man klickar på föremålet man vill buda på, sedan får man buda på det.” Och att man behöver få veta vad föremålen är: först berättar TV:n om dem, därefter finns en ljudknapp på den egna mobilen.
 
@@ -181,7 +187,7 @@ De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, bar
 En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
 ## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
-Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
+Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-26 – Gissa tiden: tidskontrollen gäller hela skärmen igen (ärende #681)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Medan klockan går får varken TV:n eller mobilen visa en klocktid eller ordet ”sekund” någonstans på skärmen, inklusive miniskylten. Ett portnummer i adressen räknas inte som tid. Ersätter den smalare kontrollen från #664.
