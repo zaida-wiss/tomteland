@@ -71,12 +71,12 @@ test('varje minispel har bakgrunden över hela TV:n, utan ruta, med alven i vän
   for (const name of GAMES) {
     await test.step(name, async () => {
       await tv.locator('.meny').getByRole('button', { name: new RegExp('^' + name.replace('?', '\\?')) }).click()
-      if (name !== 'Would you rather') {
-        await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
-        await check(name, '1-fore')
-        ready()
-        await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toHaveCount(0)
-      } else await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
+      // Alla spel presenteras först, även Would you rather (#1132).
+      await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+      await check(name, '1-fore')
+      ready()
+      await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toHaveCount(0)
+      if (name === 'Would you rather') await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
       // Skridskospelen väntar in heatet innan banan visas.
       if (BANOR[name]) await expect(async () => { ready(); await expect(tv.locator('.skridsko-bana')).toBeVisible({ timeout: 1000 }) }).toPass({ timeout: 60000 })
       await check(name, '2-spelet')
