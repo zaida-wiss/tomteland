@@ -70,6 +70,10 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 
 Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader. I hela spelet säger berättaren före övriga minispel ett klipp som inte nämner något spel (#968).
 
+### Röstning om nästa minispel (beslut 2026-12-28, [#1090](https://github.com/zaida-wiss/tomteland/issues/1090), inte byggt)
+
+I Bara minispel röstar spelarna i sina telefoner om nästa minispel, och det med flest röster startar. Vad som händer vid lika är inte beslutat.
+
 ## Öppet
 
 - Vilka som presenterar sig när, se [rummet på platsen](MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892).

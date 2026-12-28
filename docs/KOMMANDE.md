@@ -4,15 +4,12 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
-- Redo-knapp inför varje runda i minispel med flera rundor (byggd, väntar på dev) – [#1075](https://github.com/zaida-wiss/tomteland/issues/1075)
-- Auktionen: klicka på föremålet för att buda, och få föremålen berättade – [#1074](https://github.com/zaida-wiss/tomteland/issues/1074)
+- Bara minispel: spelarna röstar i telefonen om nästa minispel, flest röster vinner – [#1090](https://github.com/zaida-wiss/tomteland/issues/1090)
 - Mobilen: ingen räknare över vilka som är klara, och ”Titta på TV:n” efter Klar – [#1020](https://github.com/zaida-wiss/tomteland/issues/1020)
 - Säker på det?: satsa utan tidsgräns, och uppdraget syns för utövaren först när alla har satsat – [#1013](https://github.com/zaida-wiss/tomteland/issues/1013)
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
-- Skridskoåkningen: fyra spår med hinder i alla, nissarna glider av sig själva, synliga fall och besked i mobilen när man kraschat (byggd, väntar på merge) – [#1077](https://github.com/zaida-wiss/tomteland/issues/1077)
-- Skridskobanan: nissarna ses bakifrån (byggd, väntar på merge) – [#1078](https://github.com/zaida-wiss/tomteland/issues/1078)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Nytt minispel: paketet som sprängs (i Bara minispel, väntar på dev) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
