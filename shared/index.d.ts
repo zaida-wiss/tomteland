@@ -239,10 +239,15 @@ export interface GameView {
     round: number
     rounds: number
     length: number
+    /** Heatet som åker nu och antalet heat (#1052). */
+    heat: number
+    heats: number
+    /** Spelarens eget heat, bara på mobilen. */
+    turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
     /** Banan och alla åkare, bara på TV:n. */
-    track: { at: number, kind: 'log' | 'hole' | 'branch' }[]
+    track: { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }[]
     racers: SkateRacer[]
     /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
     results?: { seat: number, place: number, ms: number, amount: number }[]

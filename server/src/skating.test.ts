@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
-import { clears, COUNTDOWN, FIRST_COUNTDOWN, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK } from './skating.js'
+import { clears, COUNTDOWN, FIRST_COUNTDOWN, heatSizes, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK } from './skating.js'
 
 // Skridskoåkningen (#1016). Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b']
@@ -137,5 +137,46 @@ describe('skridskoåkning', () => {
     game = run(game, { type: 'host', action: 'skip' })
     expect(game.menu).toBe(true)
     expect(game.skating).toBeUndefined()
+  })
+})
+
+// #1052: upp till 5 åker samtidigt. Från 6 i heat om 2–3, med många upp till 5 i ungefär sex heat. Ingen åker ensam.
+describe('heat', () => {
+  const many = (count: number) => Array.from({ length: count }, (_, i) => 'p' + (i + 1))
+  const all = (who: string[]) => ({ now, online: who, draw: () => 0 })
+
+  it('delar spelarna i heat', () => {
+    expect([2, 5, 6, 7, 8, 12, 18, 19, 30].map(heatSizes)).toEqual([[2], [5], [3, 3], [3, 2, 2], [3, 3, 2], [3, 3, 3, 3], [3, 3, 3, 3, 3, 3], [4, 3, 3, 3, 3, 3], [5, 5, 5, 5, 5, 5]])
+  })
+
+  it('alla heat åker lika många gånger, i tur och ordning, och bara heatet flyttar sig', () => {
+    const who = many(7)
+    let game = start(who)
+    expect(view(game, undefined, now).skating).toMatchObject({ heat: 1, heats: 3, rounds: 6 })
+    expect(view(game, undefined, now).skating!.racers.map(r => r.seat)).toEqual([1, 2, 3])
+    expect(view(game, 'p1', now).skating).toMatchObject({ me: { seat: 1 }, turn: 1 })
+    expect(view(game, 'p4', now).skating!.me).toBeUndefined()
+    expect(view(game, 'p4', now).skating!.turn).toBe(2)
+    now = game.skating!.start
+    game = play(game, { type: 'timeout' }, all(who))!
+    expect(play(game, { type: 'skate', moves: [{ player: 'p4', move: 'push', at: now }] }, all(who))).toBeUndefined()
+    const raced: number[][] = []
+    for (let round = 1; round <= 6; round++) {
+      raced.push(view(game, undefined, now).skating!.racers.map(r => r.seat))
+      now = game.skating!.start + ROUND_LIMIT
+      game = play(game, { type: 'timeout' }, all(who))!
+    }
+    expect(raced).toEqual([[1, 2, 3], [4, 5], [6, 7], [1, 2, 3], [4, 5], [6, 7]])
+    expect(game.skating!.finished).toBe(true)
+    expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(7).fill(ROUND_LIMIT * 2))
+  })
+
+  it.each([[10, 4], [15, 5], [30, 6]])('med %i spelare blir det %i heat och lika många omgångar', (count, rounds) => {
+    expect(view(start(many(count)), undefined, now).skating).toMatchObject({ heats: rounds, rounds })
+  })
+
+  it('varje hål har en pil som visar vart man svänger', () => {
+    const track = view(start(), undefined, now).skating!.track
+    for (const { kind, side } of track) expect(side).toEqual(kind === 'hole' ? expect.stringMatching(/^(left|right)$/) : undefined)
   })
 })
