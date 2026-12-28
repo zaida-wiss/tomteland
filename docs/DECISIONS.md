@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-28 – Sex omgångar i Reaktionsfoto (tillämpning av ägarens beslut #1011, ärende #530 och #531)
 Tolkning, ej bekräftad: en omgång är en fras med foton, visning, collage och röstning. Rösterna läggs ihop över de sex, och potten delas en gång efter den sista. Ersätter tre fraser (2026-12-23). Övriga tolkningar i bygget står i [Reaktionsfoto](specs/minispel/reaktionsfoto.md#så-fungerar-röstningen-och-collaget-530-531).
 
+## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
+
 ## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
 Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
 

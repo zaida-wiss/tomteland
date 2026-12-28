@@ -86,4 +86,5 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko .skridsko-knappar button[data-lit] { border-color: #fff; outline: 4px solid #2e9e4f; font-weight: bold }
 .skridsko-knappar small { display: block; font-size: .7rem }
 .skridsko .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
+.skridsko .skridsko-ova { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem 1rem; border: 2px solid currentColor; background: transparent; box-shadow: none }
 .skridsko-prova { max-width: 30rem; margin: 0 auto; padding: 1rem }
