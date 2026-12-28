@@ -5,6 +5,7 @@ import { BallongInstruktioner } from './Ballongtavling'
 import { SymbolButton } from './Icon'
 import { ReadAloud } from './ReadAloud'
 import './gissatiden.css'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { SortingRules, SortingGoal } from './SortingRules'
 import { Vantevy } from './Vantevy'
 
@@ -57,7 +58,7 @@ function Redo({ name, queue, confirm, cancel }: { name: string, queue: number, c
   )
 }
 
-export function SorteringskampenTv({ sorting, names, stop, arrange, redo }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void, arrange?: Arrange, redo?: (seat: number, to: number) => void }) {
+export function SorteringskampenTv({ sorting, names, profiles, stop, arrange, redo }: { sorting: Sorting, names?: string[], profiles?: Resultatprofiler, stop?: (seat: number) => void, arrange?: Arrange, redo?: (seat: number, to: number) => void }) {
   const [asked, setAsked] = useState<number>()
   const nameOf = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const clock = useClock(sorting.clock ?? 0, sorting.stage === 'running')
@@ -119,7 +120,13 @@ export function SorteringskampenTv({ sorting, names, stop, arrange, redo }: { so
         </div>
       )}
       {sorting.stage === 'running' && <p className="gissatiden-text">Klockan: {clockText(clock)}</p>}
-      {showTimes && (
+      {showTimes && (sorting.stage === 'done' ? (
+        // Plats efter tiden. Den som inte blev klar står sist.
+        <Resultattabell names={names} profiles={profiles} rows={(sorting.times ?? []).map(time => ({
+          seat: time.seat, points: time.amount ?? 0, detail: time.stopped ? clockText(time.ms ?? 0) : 'Inte klar',
+          place: 1 + (sorting.times ?? []).filter(other => other.stopped && (!time.stopped || (other.ms ?? 0) < (time.ms ?? 0))).length
+        }))} />
+      ) : (
         <ol className="gissatiden-ordning" aria-label="Tider">
           {(sorting.times ?? []).map(time => {
             const name = names?.[time.seat - 1] ?? 'Nisse ' + time.seat
@@ -128,7 +135,6 @@ export function SorteringskampenTv({ sorting, names, stop, arrange, redo }: { so
                 {time.stopped ? <><span aria-hidden="true">✓</span> {name} {clockText(time.ms ?? 0)}</>
                   : time.missed ? <>{name}: Inte klar</>
                     : <>{name}: pågår</>}
-                {time.amount !== undefined && sorting.stage === 'done' && <> · {time.amount} tomtepengar</>}
                 {/* Reserven när mobilen inte går att använda. Diskret, och bekräftas så att inget barn stoppar av misstag. */}
                 {stop && sorting.stage === 'running' && !time.stopped && !time.missed && (
                   <SymbolButton name="stopwatch" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
@@ -140,7 +146,7 @@ export function SorteringskampenTv({ sorting, names, stop, arrange, redo }: { so
             )
           })}
         </ol>
-      )}
+      ))}
     </div>
   )
 }

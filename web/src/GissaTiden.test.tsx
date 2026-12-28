@@ -87,7 +87,7 @@ it('den som delar en lägre plats får samma symbol och text, men ingen vinnarma
 it('i sista steget sorteras listan efter plats och visar tomtepengarna', () => {
   const html = tv({ stage: 'done', stopped: [3, 1], reveal: { step: 2, results: [
     { seat: 1, time: 129000, place: 1, amount: 60, winner: true }, { seat: 3, time: 89000, place: 2, amount: 40 }] } })
-  expect(html).toMatch(/Kanel.*60 tomtepeng.*Gran.*40 tomtepeng/)
+  expect(html).toMatch(/Kanel.*<td>\+60<\/td>.*Gran.*<td>\+40<\/td>/)
   expect(html).not.toMatch(/Gran.*Kanel/)
 })
 

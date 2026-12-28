@@ -15,6 +15,31 @@ main:not(.tv) :is(.resultat li, .resultat-namn) { min-width: 0; overflow-wrap: a
 .tv .resultat.tät h3 { font-size: 1.3rem; }
 .tv .resultat.tät p { font-size: .8rem; }
 .tv .resultat.tät .resultat-namn b { display: block; }
+
+/* Den enda resultattabellen (#1101). Varje rad har en egen ljus färg med mörk text (minst 4,5:1). Färgen är aldrig
+   ensam signal: platsen, ansiktet och namnet skiljer raderna åt. */
+.resultattabell { display: flex; justify-content: center; align-items: flex-start; gap: .75rem; max-width: 100%; text-align: left; font-size: 1.2rem; line-height: 1.2; }
+.resultattabell table { border-collapse: separate; border-spacing: 0 .15rem; }
+.resultattabell thead th { font-size: .7em; font-weight: 700; color: #fff7db; padding: 0 .3rem; }
+.resultattabell tbody tr { color: #101828; text-shadow: none; }
+.resultattabell tbody :is(td, th) { padding: .05rem .3rem; background: #fff7db; font-weight: 400; vertical-align: middle; }
+.resultattabell tr[data-farg="1"] :is(td, th) { background: #cfe8ff; }
+.resultattabell tr[data-farg="2"] :is(td, th) { background: #d8f5d0; }
+.resultattabell tr[data-farg="3"] :is(td, th) { background: #ffdcd6; }
+.resultattabell tr[data-farg="4"] :is(td, th) { background: #ecdcff; }
+.resultattabell tr[data-farg="5"] :is(td, th) { background: #ffe29a; }
+.resultattabell tr > :first-child { border-radius: .4rem 0 0 .4rem; text-align: right; font-variant-numeric: tabular-nums; }
+.resultattabell tr > :last-child { border-radius: 0 .4rem .4rem 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.resultattabell tbody th { display: table-cell; }
+.resultattabell th > * { vertical-align: middle; }
+.resultattabell .resultat-ansikte { display: inline-block; width: 2.2rem; margin-right: .3rem; }
+.resultattabell .resultat-namn { display: inline-block; white-space: nowrap; }
+.resultattabell .resultat-namn small { display: block; font-size: .75em; }
+.resultattabell.tät { gap: .4rem; font-size: .8rem; line-height: 1.15; }
+.resultattabell.tät table { border-spacing: 0 .1rem; }
+.resultattabell.tät .resultat-ansikte { width: 1.7rem; margin-right: .2rem; }
+.resultattabell.tät .resultat-namn > * { display: block; }
+.resultattabell.tät :is(thead th, tbody td, tbody th) { padding-inline: .2rem; }
 .resultat p { margin: .25rem 0 0; }
 .tv .resultat { font-size: 1.2rem; }
 .tv .resultat h3 { font-size: 1.8rem; }

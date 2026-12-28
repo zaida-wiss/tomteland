@@ -6,7 +6,7 @@ import './drawing.css'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
 import { CardPicture, CharadeCards } from './CharadeCards'
-import { CharadeResult } from './CharadeResult'
+import { Resultattabell, type Resultatprofiler as Profiles } from './Resultattabell'
 import './charades.css'
 
 // Rita-gissa (#503). Teckningen ritas i en kvadrat med punkter mellan 0 och 1, så den ser lika ut på mobil och TV.
@@ -83,10 +83,8 @@ function Seconds({ remaining, paused }: { remaining: number, paused?: boolean })
   return <span aria-label={`${seconds} sekunder kvar`}> · {seconds} s</span>
 }
 
-type Profiles = Parameters<typeof CharadeResult>[0]['profiles']
-
 // Efter turen: ordet med sin bild och de som gissade rätt.
-function Answer({ turn, correct, nisse, profiles }: { turn: Drawing | Board, correct?: number[], nisse: (seat: number) => string, profiles?: Profiles }) {
+function Answer({ turn, correct, names, profiles }: { turn: Drawing | Board, correct?: number[], names?: string[], profiles?: Profiles }) {
   return (
     <>
       <div className="drawing-svar">
@@ -94,7 +92,7 @@ function Answer({ turn, correct, nisse, profiles }: { turn: Drawing | Board, cor
         <p className="drawing-answer">Ordet var: <strong>{turn.word}</strong></p>
       </div>
       {correct && (correct.length
-        ? <CharadeResult seats={correct} nisse={nisse} profiles={profiles} detail={() => '+50'} />
+        ? <Resultattabell rows={correct.map(seat => ({ seat, points: 50 }))} names={names} profiles={profiles} />
         : <p className="drawing-score">Ingen gissade rätt.</p>)}
     </>
   )
@@ -108,6 +106,9 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
   const round = match && <p className="drawing-score">{over ? 'Rita-gissa är slut' : `Omgång ${match.turn} av ${match.turns}`}</p>
   const status = (turn: Drawing | Board) => <>{STATUS[turn.stage]}{turn.remaining !== undefined && turn.stage !== 'finished' && <Seconds remaining={turn.remaining} paused={paused || turn.away} />}</>
   const away = <p className="drawing-answer" role="status"><span aria-hidden="true">⏳</span> Väntar på att ritaren ansluter igen</p>
+  // När alla lagen är klara samlas de som gissat rätt i en tabell, så att den ryms (#1101).
+  const answered = boards?.every(board => board.stage === 'finished' && board.word)
+  const guessed = boards?.flatMap(board => (board.correct ?? []).map(seat => ({ seat, points: 50, detail: teamName(board.team) }))) ?? []
   if (boards) return (
     <section className="drawing drawing-tv" data-teams={boards.length} aria-label="Rita-gissa">
       {round}
@@ -117,10 +118,12 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
             <p className="drawing-status" role="status"><strong>{teamName(board.team)}</strong> · {nisse(board.drawer)} ritar · {status(board)}</p>
             {board.away && away}
             <Board strokes={board.strokes} live={board.stage === 'drawing' ? lives?.[board.team] : undefined} />
-            {board.stage === 'finished' && board.word && <Answer turn={board} correct={board.correct} nisse={nisse} profiles={profiles} />}
+            {board.stage === 'finished' && board.word && <Answer turn={board} correct={board.correct?.length ? undefined : board.correct} />}
+            {board.stage === 'finished' && !answered && !!board.correct?.length && <p className="drawing-score">{board.correct.length} gissade rätt</p>}
           </div>
         ))}
       </div>}
+      {!over && answered && !!guessed.length && <Resultattabell rows={guessed} names={names} profiles={profiles} />}
     </section>
   )
   if (match && drawing.stage === 'waiting') return (
@@ -135,7 +138,7 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
       {!over && <p className="drawing-status" role="status">{match && `${nisse(match.drawer)} ritar · `}{status(drawing)}</p>}
       {drawing.away && away}
       {!over && <Board strokes={drawing.strokes} live={drawing.stage === 'drawing' ? live ?? lives?.[0] : undefined} />}
-      {drawing.stage === 'finished' && drawing.word && <Answer turn={drawing} correct={match?.correct} nisse={nisse} profiles={profiles} />}
+      {drawing.stage === 'finished' && drawing.word && <Answer turn={drawing} correct={match?.correct} names={names} profiles={profiles} />}
     </section>
   )
 }

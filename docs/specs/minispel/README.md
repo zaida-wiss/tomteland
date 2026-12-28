@@ -82,12 +82,22 @@ Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även f
 Efter varje avslutat minispel kommer en skärm i taget. Listor och annat som gäller alla visas bara på TV:n. Mobilen visar det egna resultatet och ”Titta på TV:n” (ägaren 2026-12-27, #981):
 
 1. **Utfallet**, minispelets egen vy (tider, ord, vinnare). Tolkning: utfallet behålls som egen skärm.
-2. **Resultatlistan**: en lodrät lista med spelarens ansikte (egen bild, annars nissens) och namn, i placeringsordning, med tomtepengar från minispelet och totalt. Många spelare delas i flera lodräta kolumner på TV:n, så att alla 30 ryms.
+2. **Resultatlistan**: [resultattabellen](#resultattabellen-ägaren-2026-12-28-1101) med vad var och en kammade hem i minispelet.
 3. Sedan de tre minuterna efter minispelet, utan minispelets utfall, och auktionen. Efter Would you rather kommer resultatlistan, sedan [vad som har hänt](../SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), sedan auktionen.
 
 På utfallet och listan trycker alla Klar, och TV:n visar överst vilka som inte har gjort det. Alla anslutna räknas, så en frånkopplad spelare stoppar ingen, och TV:n kan alltid gå vidare. Ingen tidsgräns. Inget byter skärm av sig självt. Poäng visas inte mellan rundor eller frågor.
 
-Vyn säger också vem som har använt vilken fördel och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
+Under tabellen står vem som har använt vilken fördel (ingenting om ingen har gjort det) och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
+
+## Resultattabellen (ägaren 2026-12-28, #1101)
+Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:n, efter en omgång eller efter minispelet, använder samma tabell (`web/src/Resultattabell.tsx`) med samma utseende. Ett nytt minispel läggs till i `web/src/Resultattabell.test.tsx`, som fäller tills dess.
+
+- En rad per spelare. Kolumnerna är Plats, Spelare (ansikte och namn) och Poäng. Det som hör till minispelet (tid, röster, lösta ord, satsning) står under namnet.
+- Poängen är bara det spelaren kammade hem i minispelet. Ingen totalsumma i spelet visas.
+- Raderna har olika ljusa färger. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Bara på TV:n. Mobilen visar det egna och ”Titta på TV:n” (#981).
+- Alla 30 ryms på TV:n utan skroll: högst åtta rader per spalt i högst fyra spalter.
+- Använda fördelar står under tabellen. Har ingen använt någon står ingenting.
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.

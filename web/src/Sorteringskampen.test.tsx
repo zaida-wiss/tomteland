@@ -114,7 +114,7 @@ it('TV:n visar vilken omgång det är när fler än en omgång återstår', () =
 // #519: tomtepengar syns när spelet är klart.
 it('TV:n visar tomtepengarna för dem som blev klara', () => {
   const html = tv({ stage: 'done', times: [{ seat: 2, stopped: true, ms: 29000, amount: 150 }, { seat: 1, missed: true, amount: 0 }] })
-  expect(html).toMatch(/Snöa.*150 tomtepengar/)
+  expect(html).toMatch(/Snöa.*<td>\+150<\/td>/)
 })
 
 // #520: bilder med kort text, och de två sorterna skiljs åt av formen.

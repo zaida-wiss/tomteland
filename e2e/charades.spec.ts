@@ -93,9 +93,9 @@ test('Julcharader för två: tre charader var, 50 poäng per rätt och lika myck
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByText('+150 · totalt 150')).toHaveCount(2)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: '+150', exact: true })).toHaveCount(2)
   for (const phone of phones) {
-    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +150 · totalt 150')
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +150')
     await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()

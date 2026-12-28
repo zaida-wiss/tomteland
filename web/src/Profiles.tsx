@@ -264,7 +264,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
 
 // Spelarna i TV:ns ram: samma plats genom hela spelet. Symboler före text: prick för anslutning, mynt för tomtepengar.
 // `answered` (platser): ✓ klar, ⌛ väntar. Visas när spelet väntar på alla, till exempel i Would you rather. Aldrig vad någon valde.
-export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'] }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string] }) {
+export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'], hideCoins }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string], hideCoins?: boolean }) {
   const bar = useRef<HTMLUListElement>(null)
   // Fler än åtta: högst tio per rad och bara namnet under bilden, så att 30 ryms (#591).
   const many = isMany(profiles.length)
@@ -301,7 +301,7 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
               : <span className={'mini-name nisse-name lang'}>{elf.name}</span>}
           </span>
           {elf.playerName && !many && <span className="mini-nisse nisse-name">{elf.name}</span>}
-          {!many && <Coins amount={elf.coins} />}
+          {!many && !hideCoins && <Coins amount={elf.coins} />}
         </li>
       ))}
     </ul>

@@ -6,6 +6,8 @@ import type { Game } from './engine.js'
 export function addEarned(before: Game, after: Game): Game {
   // Startpengarna när ett minispel väljs i läge B är inte intjänade (#1021).
   if (before.menu && !after.menu) return after
+  // Det som betalas ut när platsen lämnas (Misstänkt-vinsten) hör inte till nästa minispel (#1101).
+  if (before.phase !== after.phase) return after
   const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => total > (before.coins?.[player] ?? 0))
   if (!gained.length) return after
   const earned = { ...after.earned }
