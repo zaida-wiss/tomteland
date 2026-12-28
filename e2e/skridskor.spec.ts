@@ -44,7 +44,26 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
 
-  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(10)
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
+  // #1052: tio spelare delas i sex heat, ett per omgång. De som väntar får veta sin tur och kan ställa upp kameran.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 6')
+  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 2')
+  await expect(phones[4]!.locator('video:not(.awake)')).toHaveCount(1)
+  // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Dekoren står still för den som vill ha mindre rörelse.
+  const bana = tv.locator('.skridsko-bana')
+  await expect(bana.getByRole('img', { name: /^(Hoppa!|Hoppa eller sväng!|Ducka!)$/ }).first()).toBeVisible()
+  const dekor = bana.locator('.skridsko-dekor img').first()
+  await expect(dekor).toHaveCSS('animation-name', 'none')
+  await tv.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(dekor).toHaveCSS('animation-name', 'skridsko-sida')
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  // Kyrkan långt bort i början, den nära först mot slutet. Ingen zoom med mindre rörelse.
+  const vyer = bana.locator('.skridsko-vy')
+  await expect(vyer).toHaveCount(3)
+  await expect(vyer.first()).toHaveCSS('transform', 'none')
+  await expect(vyer.first()).toHaveCSS('opacity', '1')
+  await expect(vyer.last()).toHaveCSS('opacity', '0')
+  expect(await tv.locator('img').evaluateAll(all => all.filter(i => !(i as HTMLImageElement).naturalWidth).length)).toBe(0)
   await expect(tv.locator('.skridsko')).toContainText('Ta bort saker från golvet')
   await expect(phones[0]!.locator('.skridsko')).toContainText('Ta bort saker från golvet')
   if (process.env.BILDER) await tv.screenshot({ path: process.env.BILDER + '/tv-nedrakning.png' })
@@ -68,7 +87,10 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expectNothingCut(tv, 'skridsko åkning')
   await expect(phones[0]!.getByRole('button', { name: 'Pausa' })).toHaveCount(0)
   if (process.env.BILDER) {
+    await tv.emulateMedia({ reducedMotion: 'no-preference' })
+    await tv.waitForTimeout(1500)
     await tv.screenshot({ path: process.env.BILDER + '/tv-akning.png' })
+    await tv.emulateMedia({ reducedMotion: 'reduce' })
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-akning.png' })
   }
 
