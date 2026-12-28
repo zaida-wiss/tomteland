@@ -29,7 +29,7 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   await skipSummary(tv)
-  await expect(first.getByRole('heading', { name: 'Efter minispelet' })).toBeVisible()
+  await expect(first.getByRole('heading', { name: 'Detektivstugan' })).toBeVisible()
   await expectMobileFit(first)
   await first.getByRole('button', { name: 'Misstänkt: peka ut någon' }).click()
   const sheet = first.getByRole('dialog', { name: 'Misstänkt' })
