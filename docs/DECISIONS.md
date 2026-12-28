@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skämt och tips får inte avbryta spelet (ägaren, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138))
+Ägaren: ”skämten får inte avbryta spelet, det skall vara ett diskret [inslag] som berättaren säger”, och efter provspel: ”det kom upp en egen vy, istället för att berättaren sade ett skämt i farten utan att avbryta spelet”. Gäller alla minispel och båda skridskoloppen. Ersätter att TV:n visar förnamnet stort vid skämt och tips (#1108, #1115). Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
 ## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
 Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
 

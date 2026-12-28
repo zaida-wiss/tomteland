@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { isMuted, onMuteChange } from './sound'
 import { alvar, type Alv } from './alvar'
 import './narrator.css'
-import { duckWhile } from './julmusik'
+import { duckWhile, onTalk, someoneTalking } from './julmusik'
 
 // Alven som berättar. Står utanför Tomtebyn och berättar bara vad som händer där.
 export function NarratorElf({ speaking, alv = alvar[0] }: { speaking: boolean, alv?: Alv }) {
@@ -34,7 +34,7 @@ export const SLUTORD = 'Och så är sagan slut. Tack för att ni spelade. Ni var
 const READ_ON = 3000
 
 // Glasrutan bredvid berättaren i TV:ns nedre marginal (#582).
-export function NarrationCaption({ text, progress = 1, who }: { text: string, progress?: number, who?: { name: string, nisse?: string } }) {
+export function NarrationCaption({ text, progress = 1 }: { text: string, progress?: number }) {
   const [gone, setGone] = useState(false)
   const done = progress >= 1
   useEffect(() => {
@@ -55,7 +55,6 @@ export function NarrationCaption({ text, progress = 1, who }: { text: string, pr
     return () => { observer.disconnect(); style.removeProperty('--berattare-hojd') }
   }, [gone])
   return gone ? null : <div className="narration-caption" ref={box}>
-    {who && <p className="narration-vem"><strong>{who.name}</strong>{who.nisse && <small> {who.nisse}</small>}</p>}
     <Transcript text={text} progress={progress} /></div>
 }
 
@@ -67,14 +66,17 @@ export function TittaPaTv() {
 // Spelar berättarens klipp när TV:n byter vy. Följer TV:ns ljudknapp och startar av sig själv.
 // onProgress får andelen av klippet som spelats (0–1) och onEnd anropas en gång när det är slut.
 // Är ljudet av, blockerat eller saknas går tiden ändå, utifrån textens längd (fallbackMs).
-export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
-  clip?: string, alv?: Alv, fallbackMs?: number, onProgress?: (progress: number) => void, onEnd?: () => void
+// `aside`: ett skämt eller tips. Talar något annat hoppas det över (onSkip) i stället för att prata i munnen på det.
+export function Narrator({ clip, alv, fallbackMs = 6000, aside, onProgress, onEnd, onSkip }: {
+  clip?: string, alv?: Alv, fallbackMs?: number, aside?: boolean, onProgress?: (progress: number) => void, onEnd?: () => void, onSkip?: () => void
 }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const [speaking, setSpeaking] = useState(false)
   const [muted, setMuted] = useState(isMuted())
   const progress = useRef(onProgress)
   const end = useRef(onEnd)
+  const skip = useRef(onSkip)
+  skip.current = onSkip
   progress.current = onProgress
   end.current = onEnd
   useEffect(() => onMuteChange(() => setMuted(isMuted())), [])
@@ -100,6 +102,8 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
         if (share >= 1) finish()
       }, 100)
     }
+    const drop = () => { skip.current?.(); finish() }
+    if (aside && someoneTalking()) { drop(); return }
     progress.current?.(0)
     if (muted) {
       simulate()
@@ -124,9 +128,10 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
       sound.onerror = () => { setSpeaking(false); simulate() }
     })
     audio.current = sounds[0]!
+    const stop = aside ? onTalk(() => { if (!finished && someoneTalking(...sounds)) { sounds.forEach(sound => { sound.onended = null; sound.pause() }); setSpeaking(false); drop() } }) : undefined
     // Webbläsare tillåter bara ljud efter första tryck. Då börjar berättaren om, ifall klippet inte hunnit spelas.
     play().catch(() => { document.addEventListener('pointerdown', start, { once: true }); simulate() })
-    return () => { finished = true; window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sounds.forEach(sound => { sound.onended = null; sound.pause() }) }
+    return () => { finished = true; stop?.(); window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sounds.forEach(sound => { sound.onended = null; sound.pause() }) }
   }, [clip, muted, fallbackMs])
   return <div className="narrator"><NarratorElf speaking={speaking} alv={alv} /></div>
 }
