@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { auctionManuscript } from '../server/dist/auction.js'
 import { betManuscript } from '../server/dist/betChallenges.js'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { lettersManuscript } from '../server/dist/letters.js'
@@ -23,7 +24,7 @@ import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 // Reglerna i informationsrutan (#445), samma texter som webben visar.
 const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
-const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript() }
+const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript(), ...auctionManuscript() }
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
 const manuscript = { ...nisse, ...wyrManuscript(), ...rita, 'redo-knapp': 'Tryck på den gröna knappen Redo när du är redo.', ...info, ...narrator }

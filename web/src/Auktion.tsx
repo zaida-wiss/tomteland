@@ -1,8 +1,9 @@
 import { Vantevy } from './Vantevy'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { Advantage, GameView } from '@tomteland/shared'
 import { Bild } from './Bild'
 import { NAMES } from './Fordelar'
+import { ReadAloud } from './ReadAloud'
 import './auktion.css'
 
 type Auction = NonNullable<GameView['auction']>
@@ -21,14 +22,48 @@ function Kvar({ remaining }: { remaining: number }) {
   return <span role="timer"><span aria-hidden="true">⌛</span> {`${seconds} sekunder`}</span>
 }
 
+// Vad saken är: bild, kort text och en ljudknapp när TV:n har berättat klart (#1074).
+function Om({ kind, about, heard }: { kind: Kind, about?: string, heard: boolean }) {
+  return (
+    <div className="auktion-om">
+      {about && <p>{about}</p>}
+      {heard && <ReadAloud key={kind} clip={'fordel-' + kind} shared />}
+    </div>
+  )
+}
+
+// Budet på den sak man har klickat på (#1074).
+// `children` är Avstå, som står på samma rad som budet så att allt ryms på en liten skärm.
+export function Budval({ kind, about, balance, heard, bid, children }: { kind: Kind, about?: string, balance: number, heard: boolean, bid: (amount: number) => void, children?: ReactNode }) {
+  const [amount, setAmount] = useState(1)
+  return (
+    <form className="auktion-budval" aria-label={NAMES[kind]} onSubmit={event => {
+      event.preventDefault()
+      if (amount >= 1 && amount <= balance) bid(amount)
+    }}>
+      <Om kind={kind} about={about} heard={heard} />
+      {balance < 1 && <p role="status">Du har inte råd att bjuda</p>}
+      <div className="auktion-lagg">
+        {children}
+        {balance >= 1 && <>
+          <label>Bud <input type="number" min={1} max={balance} value={amount} onChange={event => setAmount(Number(event.target.value))} /></label>
+          <button className="nasta">Bjud</button>
+        </>}
+      </div>
+    </form>
+  )
+}
+
 // Den öppna budgivningen: bara på saken man bjöd dolt på, och bara när någon annan leder.
-function Hoj({ kind, war, balance, raise }: { kind: Kind, war: NonNullable<NonNullable<Auction['me']>['war']>, balance: number, raise: (amount: number) => void }) {
+function Hoj({ kind, about, heard, war, balance, raise }: { kind: Kind, about?: string, heard: boolean, war: NonNullable<NonNullable<Auction['me']>['war']>, balance: number, raise: (amount: number) => void }) {
   const [amount, setAmount] = useState('')
   const { high, leading, remaining } = war
   const min = high + 1
   const can = !leading && remaining !== undefined && balance >= min
   return (
     <div className="auktion auktion-mobil">
+      <div className="auktion-sak"><Bild name={kind} /></div>
+      <Om kind={kind} about={about} heard={heard} />
       <p role="status">{`Högsta budet på ${NAMES[kind]}: ${high}`}</p>
       {remaining === undefined
         ? <p role="status">{leading ? `Du vann för ${high}` : 'Såld till någon annan'}</p>
@@ -52,40 +87,36 @@ function Hoj({ kind, war, balance, raise }: { kind: Kind, war: NonNullable<NonNu
   )
 }
 
-// Mobilen: ett dolt bud på en sak, eller att man avstår. Sedan kan de som bjöd höja på sin sak (#492).
-export function AuktionMobil({ auction, send, pass, raise }: { auction: Auction, send: (kind: Kind, amount: number) => void, pass: () => void, raise: (amount: number) => void }) {
+// Mobilen: man klickar på en sak och bjuder dolt på den, eller avstår (#1074). Sedan kan de som bjöd höja på sin sak (#492).
+export function AuktionMobil({ auction, heard = true, send, pass, raise }: { auction: Auction, heard?: boolean, send: (kind: Kind, amount: number) => void, pass: () => void, raise: (amount: number) => void }) {
   const [choice, setChoice] = useState<Kind>()
-  const [amount, setAmount] = useState(1)
   // Samma tryck får inte ge två bud. Servern tar bara emot det första, men knappen ska också låsa sig direkt.
   const [sent, setSent] = useState(false)
   const me = auction.me
   if (!me) return <p role="status">Titta på TV:n.</p>
-  if (me.war && me.bid) return <Hoj kind={me.bid.kind} war={me.war} balance={me.balance} raise={raise} />
+  if (me.war && me.bid) return <Hoj kind={me.bid.kind} about={auction.about?.[me.bid.kind]} heard={heard} war={me.war} balance={me.balance} raise={raise} />
   if (me.bid) return <div className="auktion auktion-mobil"><Vantevy detalj={`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`} /></div>
   if (me.passed) return <div className="auktion auktion-mobil"><Vantevy skickat="Du avstod" /></div>
   if (sent) return <div className="auktion auktion-mobil"><Vantevy /></div>
-  const canBid = me.balance >= 1
+  const avsta = <button type="button" onClick={() => { setSent(true); pass() }}>Avstå</button>
   return (
-    <form className="auktion auktion-mobil" onSubmit={event => {
-      event.preventDefault()
-      if (!choice || sent || amount < 1 || amount > me.balance) return
-      setSent(true)
-      send(choice, amount)
-    }}>
+    <div className="auktion auktion-mobil">
       <p>{`Du har ${me.balance} tomtepengar`}</p>
-      <div role="group" aria-label="Välj en sak" className="auktion-val">
+      <div role="group" aria-label="Välj en sak" className="auktion-val auktion-bilder">
         {auction.items.map(kind => (
-          <button key={kind} type="button" aria-pressed={choice === kind} disabled={!canBid} onClick={() => setChoice(kind)}>
+          <button key={kind} type="button" aria-pressed={choice === kind} onClick={() => setChoice(kind)}>
             <Bild name={kind} />{NAMES[kind]}
           </button>
         ))}
       </div>
-      {canBid && <label>Bud <input type="number" min={1} max={me.balance} value={amount} onChange={event => setAmount(Number(event.target.value))} /></label>}
-      <div className="actions">
-        {canBid && <button className="nasta" disabled={!choice}>Bjud</button>}
-        <button type="button" disabled={sent} onClick={() => { setSent(true); pass() }}>Avstå</button>
-      </div>
-    </form>
+      {choice
+        ? <Budval kind={choice} about={auction.about?.[choice]} balance={me.balance} heard={heard} bid={amount => {
+            if (sent) return
+            setSent(true)
+            send(choice, amount)
+          }}>{avsta}</Budval>
+        : <div className="auktion-lagg">{avsta}</div>}
+    </div>
   )
 }
 

@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Auktionen: klicka på föremålet för att buda, och få föremålen berättade – [#1074](https://github.com/zaida-wiss/tomteland/issues/1074)
 - Mobilen: ingen räknare över vilka som är klara, och ”Titta på TV:n” efter Klar – [#1020](https://github.com/zaida-wiss/tomteland/issues/1020)
 - Säker på det?: satsa utan tidsgräns, och uppdraget syns för utövaren först när alla har satsat – [#1013](https://github.com/zaida-wiss/tomteland/issues/1013)
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)

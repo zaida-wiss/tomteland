@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-27 – Auktionen: klicka på föremålet, och få det berättat (ägaren, #1074)
+Ägaren: ”Nisseauktionen skall inte vara en modal, utan man klickar på föremålet man vill buda på, sedan får man buda på det.” Och att man behöver få veta vad föremålen är: först berättar TV:n om dem, därefter finns en ljudknapp på den egna mobilen.
+
+Auktionen ligger direkt i vyn, utan ruta ovanpå bakgrunden. Budet visas först för den sak man har klickat på, med kort text om den, och man kan byta sak. TV:n läser upp och skriver ut vad varje sak är medan de dolda buden läggs. Ersätter att budfältet och Bjud visas från början, och preciserar att berättaren under auktionen bara berättar om föremålen (#946). Tolkningar: ljudknappen visas när TV:n har berättat klart, men man får bjuda även innan dess; även den som saknar tomtepengar kan klicka och lyssna. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-28 – Bokstavsgröten: inga omgångar (ägaren, ärende #1011)
 Ägaren: Bokstavsgröten ska inte ha sex omgångar. Man gör så många ord man hinner på den utsatta tiden, en enda gång. Ersätter ”6 omgångar” för det här minispelet. Tiden är sex minuter (beslut 2026-12-25). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
