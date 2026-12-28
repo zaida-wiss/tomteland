@@ -12,6 +12,19 @@
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
 
+## Kameran (ägaren 2026-12-28, #1143)
+Ägaren: ”jag kan inte backa mer” och ”3 steg av grönt utan att röra mobilen emellan”.
+
+- Rörelsen mäts som skillnaden mot bilden en stund tidigare. Ingen tom bild, ingen helkropp: det går att stå nära med bara överkroppen i bild, och att stå i bild från början.
+- Ett skär är arm och ben ut åt samma sida, och sedan andra sidan (ägaren: ”ena armen skall vara åt höger samtidigt som benet …”). Syns inte benen i bild räcker arm och tyngden åt samma sida, och det står på skärmen.
+- Arm och ben lyser grönt var för sig. Att bara gunga ger ingen fart. Står man kvar åt ett håll driver man fortfarande dit.
+- Armar och ben mäts mot en bild som sakta närmar sig det vanligaste i varje punkt, så att rummet aldrig behöver visas tomt.
+- Rutor vid vänster och höger kant lyser grönt med bock vid ett skär åt det hållet. Den andra är märkt ”Nästa”.
+- Tre steg i stor text går vidare av sig själva: rör på dig, arm och ben åt höger, arm och ben åt vänster. Varje grönt steg piper. Alla tre gröna räknas som Redo inför heatet. Knappen Redo finns kvar.
+- Fastnar ett steg kommer ett tips efter 8 sekunder. Kantstegen släpps förbi efter 20 sekunder. Första steget kräver att någon syns.
+- `/?prova=skridskolopp` visar samma sak utan spel.
+- Tolkning, ej bekräftad: ljudsignal i stället för uppläsning.
+
 ## Tolkningar, ej bekräftade
 **Loppet**
 - Alla får åka en gång, högst fem i taget, i så få och jämnstora heat som går. Tiderna jämförs mellan heaten.

@@ -156,14 +156,14 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 Delas upp i små ärenden, se ärende #49.
 
 ## Frostat glas (beslut 2026-12-19)
-All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .46)`, `blur(16px) brightness(.5)` (dämpar ljusa bakgrunder), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. Ingen ruta ligger inuti en annan ruta, och text som bara upprepar något som redan syns tas bort. Undantag är det man trycker på eller skriver i, och välkomsten på lobbyskyltens träbräda (beslut 2026-12-24, #441).
+All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .2)`, `blur(5px) brightness(.42)` (dämpar ljusa bakgrunder, beslut 2026-12-28, #1122), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. Ingen ruta ligger inuti en annan ruta, och text som bara upprepar något som redan syns tas bort. Undantag är det man trycker på eller skriver i, och välkomsten på lobbyskyltens träbräda (beslut 2026-12-24, #441).
 
 - **Knappar:** genomskinligt glas med tunn ljus kant. Knappen till nästa steg har grön kant (samma grön som fokus, 3 px, klassen `nasta`, ägaren 2026-12-26), högst två per skärm. Aldrig ifyllda.
 - **Mobilen:** nissen, namnet, tomtepengarna och lobbyn ligger fritt på bakgrunden med snövit text, utan ruta. Mobilen visar inte om andra är anslutna. `e2e/glas.spec.ts` mäter det i alla vyer.
 
 **Resultattavlan** är undantaget från glaset (ägaren 2026-12-28, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)): en egen mörkblå tavla i ägarens julram, direkt mot bakgrunden utan panel. Se [minispelens resultat](../specs/minispel/README.md#resultat-och-poäng-beslut-2026-12-24).
 
-Paneler är samma glas, utan tjock ram. Rubriker är guld (`#ffd98a`). Bakgrundsbilden ska synas igenom. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
+Paneler är samma glas, utan tjock ram. Rubriker är guld (`#ffd98a`). Bakgrundsbilden ska synas igenom: det gäller också dialogerna (informationsrutan, Misstankar, samtalet), och toningen över scenen är lätt (beslut 2026-12-28, #1122). Ljus och guld text ska klara 4,5:1 även över helvitt. Skärmen med vad som har hänt har ingen ruta alls: händelsens bild fyller skärmen med gul text i den mörka nedre delen. Hur många som är klara står aldrig i en panel; det syns bara i spelbrädet. Fasens rubrik är liten och diskret; bara informationsnivå 1 är stor och stark.
 
 
 ## Visuell referens för Tomteland

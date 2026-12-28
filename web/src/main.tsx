@@ -13,7 +13,7 @@ import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
 import { Julmusik } from './JulmusikTv'
-import { LoppMobil, LoppTv } from './lopp/Lopp'
+import { LoppMobil, LoppProva, LoppTv } from './lopp/Lopp'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { Skamtrad } from './Skamtrad'
 import { ParcelMobile, ParcelTv } from './Parcel'
@@ -152,6 +152,26 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
   )
 }
 
+// Vad skärmen har just nu: ett pågående minispel, eller ett steg där alla trycker Klar.
+function lage(game: GameView) {
+  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
+  const reaction = !!game.reaction && game.reaction.stage !== 'done'
+  const betting = !!game.bet && game.bet.stage !== 'done'
+  const letters = !!game.letters && !game.letters.finished
+  const parcel = !!game.parcel && game.parcel.stage !== 'done'
+  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
+  const drawing = !!game.drawing && !game.drawing.match?.payouts
+  const skating = !!game.skating && game.skating.stage !== 'done'
+  const race = !!game.race && game.race.stage !== 'done'
+  const playing = timing || reaction || betting || letters || skating || race || parcel || (game.minigame && !game.minigame.finished) || drawing
+  // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
+  const bidding = !!game.auction && !game.auction.resolved
+  // Finalen är bedömd utan rätt svar: alla trycker Klar och Nästa, och ett minispel till spelas (#312).
+  const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
+  const klar = game.phase !== 'lobby' && game.phase !== 'intro' && !playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding
+  return { playing, drawing, skating, race, betting, letters, parcel, reaction, timing, bidding, again, klar }
+}
+
 function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
   const me = game.me
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
@@ -181,25 +201,12 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
       </>
     )
   }
-  const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
-  const reaction = !!game.reaction && game.reaction.stage !== 'done'
-  const betting = !!game.bet && game.bet.stage !== 'done'
-  const letters = !!game.letters && !game.letters.finished
-  const parcel = !!game.parcel && game.parcel.stage !== 'done'
-  // Rita-gissa är ett pågående spel, så det får samma layout som andra minispel. Med resultatet är matchen slut.
-  const drawing = !!game.drawing && !game.drawing.match?.payouts
-  const skating = !!game.skating && game.skating.stage !== 'done'
-  const race = !!game.race && game.race.stage !== 'done'
-  const playing = timing || reaction || betting || letters || skating || race || parcel || (game.minigame && !game.minigame.finished) || drawing
+  const { playing, drawing, skating, race, betting, letters, parcel, reaction, timing, bidding, again } = lage(game)
   const waiting = game.present ?? game.players
   const everyone = game.done >= waiting
-  // Under budgivningen finns inga Klar- eller Nästa-knappar. Buden avgörs av alla som bjuder eller avstår (#491).
-  const bidding = !!game.auction && !game.auction.resolved
   // Utfallet, resultatlistan och vad som har hänt är en skärm i taget: alla trycker Klar (#760, #946).
   const steg = !!game.summary || !!game.news
   const mini = game.mode === 'mini'
-  // Finalen är bedömd utan rätt svar: alla trycker Klar och Nästa, och ett minispel till spelas (#312).
-  const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <Plats.Provider value={mini ? undefined : placeNames[sceneAt(game.phase, !!game.auction, false, game.place)]}>
@@ -303,11 +310,13 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
             : (race && <LoppMobil race={game.race}
-                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }} />))}
+                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }}
+                // Tre gröna steg i kameran räcker som Redo (#1143).
+                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                  ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
-          {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && tv && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
             me.done && (steg || !everyone) ? (
@@ -440,7 +449,11 @@ function App() {
   // Bara minispel har inga platser att resa mellan (#816).
   const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
   const scene = sceneAt(place, !!game?.auction, !!game?.wait?.after, game?.place)
-  useEffect(() => { document.documentElement.dataset.scene = scene }, [scene])
+  // Medan larmet visas är händelsens bild bakgrunden (#1122).
+  const lost = tv && game?.winner ? game.reveal?.event : undefined
+  // Löst mysterium visar slutbilden (#1136).
+  const bild = lost ? 'lost-' + lost : game?.handelse && !game.paused ? 'handelse-' + game.handelse : scene
+  useEffect(() => { document.documentElement.dataset.scene = bild }, [bild])
 
   useEffect(() => {
     let closed = false
@@ -577,12 +590,14 @@ function App() {
     }
   }, [])
 
+  // Vem som är klar syns bara här, i spelbrädet, aldrig som ett antal (#1122).
+  const klarPlatser = game && (game.news || game.summary || (!game.paused && lage(game).klar)) ? game.doneSeats ?? [] : undefined
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
       {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)}
         // Ingen totalsumma bredvid ett resultat (#1101).
-        hideCoins={!!(game?.result || game?.summary || game?.bet?.stage === 'result')} answered={game?.wyr?.answered ?? game?.doneSeats} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : game?.doneSeats ? ['Klar', 'Väntar på att bli klar'] : undefined} />}
+        hideCoins={!!(game?.result || game?.summary || game?.bet?.stage === 'result')} answered={game?.wyr?.answered ?? klarPlatser} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : klarPlatser ? ['Klar', 'Väntar på att bli klar'] : undefined}/>}
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
@@ -727,6 +742,6 @@ function narrationWho(game: GameView, profiles: { seat: number, playerName?: str
 
 // Provläget för skridskoåkningens kamera (#1016): ingen anslutning och inget rum.
 const provaSkridskor = new URLSearchParams(location.search).get('prova') === 'skridskor'
-createRoot(document.getElementById('root')!).render(provaSkridskor ? <SkridskoProva /> : samtalVisning
+createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).get('prova') === 'skridskolopp' ? <LoppProva /> : provaSkridskor ? <SkridskoProva /> : samtalVisning
   ? <main><AnonymousCall message="Titta under bordet i bageriet." /></main>
   : <App />)

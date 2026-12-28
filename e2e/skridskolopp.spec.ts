@@ -4,6 +4,7 @@ import { expectPlayers, violations } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { joinGame } from './intro.js'
 import { fyll } from './manga.js'
+import { drawnSway } from './ritad-gungning.js'
 
 // #1107 och #1108: skridskoloppet. Mobilen gungar (här med knapparna), och TV:n visar loppet och berättaren.
 test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } })
@@ -21,6 +22,8 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   const phones: Page[] = []
   for (let i = 1; i <= 2; i++) {
     const phone = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage()
+    // Kameran står på en stilla bild, så att bara knapparna styr här. Gungningen prövas i skridskolopp-kamera.
+    await drawnSway(phone)
     await joinGame(phone, url!)
     await expectPlayers(tv, i)
     phones.push(phone)
