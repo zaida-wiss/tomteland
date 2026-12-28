@@ -47,3 +47,5 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-fot ul.skridsko-sett, .akar-fot p { font-size: .85rem }
 .akar-ensam { justify-content: center; overflow: auto }
 .akar-full .akar-fot button.akar-redo:disabled { border-style: dashed; border-color: #b9c2d0; background: #4a5568; color: #e2e8f0; opacity: 1 }
+.akar-full p.skridsko-nedrakning, .skridsko p.skridsko-nedrakning { font-size: 6rem; font-weight: bold; line-height: 1 }
+.tv .skridsko p.skridsko-nedrakning { font-size: 14vh }

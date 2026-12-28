@@ -93,6 +93,8 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 - Mitten och armarna går vidare av sig själva (överkropp och vanligt mått duger).
 - Den som klarat testet gör det inte igen i samma flik; måtten återanvänds.
 - Med ♿ går Redo att trycka på direkt.
+- De fem sista sekunderna före start räknas ned stort, med pip, på mobilen och på TV:n. Inga rörelser räknas före start. Gäller även loppet.
+- Fastnar man på en rörelse säger tipset ”Når du inte ut? Gå närmare.” (ägaren: ”små barn får gå närmare kameran för att nå ut till sidorna”).
 - Den som väntar på andra kan rösta ”Starta ändå” på kameraskärmen, enligt samma majoritetsregel som annars.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)
