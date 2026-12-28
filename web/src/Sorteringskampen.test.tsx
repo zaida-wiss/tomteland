@@ -116,3 +116,28 @@ it('TV:n visar tomtepengarna för dem som blev klara', () => {
   const html = tv({ stage: 'done', times: [{ seat: 2, stopped: true, ms: 29000, amount: 150 }, { seat: 1, missed: true, amount: 0 }] })
   expect(html).toMatch(/Snöa.*150 tomtepengar/)
 })
+
+// #520: bilder med kort text, och de två sorterna skiljs åt av formen.
+it('TV:n visar reglerna som bilder med kort text', () => {
+  const html = tv({ stage: 'preparation', remaining: 60000, materials: { bowls: 4 }, size: 2 })
+  const rules = html.match(/<ul[^>]*aria-label="Så gör ni".*?<\/ul>/)?.[0] ?? ''
+  expect(rules.match(/<svg/g)).toHaveLength(4)
+  expect(rules.match(/<figcaption/g)).toHaveLength(4)
+  expect(rules).toContain('<circle')
+  expect(rules).toContain('<rect')
+})
+
+// #521: valet av gruppstorlek syns på alla mobiler.
+it('varje mobil visar hur man tävlar, även den som väntar', () => {
+  expect(mobile({ stage: 'preparation', size: 3, me: { stopped: false } })).toContain('Alla tävlar samtidigt')
+  expect(mobile({ stage: 'preparation', size: 1, round: 1, rounds: 3 })).toContain('En i taget')
+  expect(mobile({ stage: 'countdown', size: 2, round: 1, rounds: 2 })).toContain('2 tävlar åt gången')
+})
+
+// #522: omstarten börjar med en diskret symbol och kräver en bekräftelse.
+it('TV:n kan låta den som tävlar börja om, först efter ett val till', () => {
+  const html = renderToStaticMarkup(<SorteringskampenTv names={names} redo={() => {}} sorting={{ stage: 'running', times: [{ seat: 1 }, { seat: 2, stopped: true, ms: 4000 }] }} />)
+  expect(html).toContain('aria-label="Låt Kanel börja om"')
+  expect(html).toContain('aria-label="Låt Snöa börja om"')
+  expect(html).not.toContain('Ja, börja om')
+})

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Countdown } from './GissaTiden'
 import { BallongInstruktioner } from './Ballongtavling'
 import { SymbolButton } from './Icon'
 import { ReadAloud } from './ReadAloud'
 import './gissatiden.css'
+import { SortingRules, SortingGoal } from './SortingRules'
 import { Vantevy } from './Vantevy'
 
 type Sorting = NonNullable<GameView['sorting']>
@@ -32,7 +33,32 @@ function useClock(base: number, live: boolean) {
 // TV:n före start: gruppstorlek och startordningen. Den som väntar kan flyttas med knapparna.
 export type Arrange = { size: (count: number) => void, move: (seat: number, to: number) => void }
 
-export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void, arrange?: Arrange }) {
+// Dra ett namn till en annan plats i startordningen (#521). Knapparna finns kvar för den som inte kan dra.
+function drop(event: PointerEvent, seat: number, move: Arrange['move']) {
+  const row = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-plats]')
+  if (row) move(seat, Number(row.dataset.plats))
+}
+
+// Omstarten (#522) kräver ett val till, så att ingen ogiltigförklarar en omgång av misstag.
+function Redo({ name, queue, confirm, cancel }: { name: string, queue: number, confirm: (to: number) => void, cancel: () => void }) {
+  const [to, setTo] = useState(0)
+  return (
+    <span className="sorteringskampen-omstart" role="group" aria-label={'Börja om: ' + name}>
+      {queue > 0 && (
+        <label>Plats i startkön{' '}
+          <select value={to} onChange={event => setTo(Number(event.target.value))}>
+            {Array.from({ length: queue + 1 }, (_, index) => <option key={index} value={index}>{index + 1}</option>)}
+          </select>
+        </label>
+      )}
+      <button type="button" onClick={() => confirm(Math.min(to, queue))}>Ja, börja om</button>
+      <button type="button" onClick={cancel}>Avbryt</button>
+    </span>
+  )
+}
+
+export function SorteringskampenTv({ sorting, names, stop, arrange, redo }: { sorting: Sorting, names?: string[], stop?: (seat: number) => void, arrange?: Arrange, redo?: (seat: number, to: number) => void }) {
+  const [asked, setAsked] = useState<number>()
   const nameOf = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   const clock = useClock(sorting.clock ?? 0, sorting.stage === 'running')
   const balloons = sorting.kind === 'balloons'
@@ -53,7 +79,8 @@ export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting:
             {!balloons && (
               <>
                 {sorting.materials && <p className="sorteringskampen-liten">Ni behöver {sorting.materials.bowls} skålar: två per person, med en matsked föremål i varje. Använd två olika sorter, som skiljer sig både i färg och i form.</p>}
-                <p className="gissatiden-text">Byt plats på hela innehållet i skålarna. Flytta två bollar samtidigt, en i varje hand, så länge det går. Byt inte hand på samma boll under förflyttningen. Du får korsa armarna. Om bara en boll återstår får du flytta den separat. Snabbast korrekt genomförda byte vinner.</p>
+                <SortingGoal />
+                <SortingRules />
               </>
             )}
           </div>
@@ -72,9 +99,11 @@ export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting:
             {!balloons && sorting.order && sorting.order.length > 0 && (
               <ol className="gissatiden-ordning sorteringskampen-startordning" aria-label="Startordning">
                 {sorting.order.map((seat, index) => (
-                  <li key={seat}>
+                  <li key={seat} data-plats={index}>
                     {index < (sorting.size ?? 0) && <span className="sorteringskampen-liten">Tävlar nu: </span>}
-                    {nameOf(seat)}
+                    <span className={arrange && 'sorteringskampen-dra'}
+                      onPointerDown={arrange && (event => event.currentTarget.setPointerCapture(event.pointerId))}
+                      onPointerUp={arrange && (event => drop(event, seat, arrange.move))}>{nameOf(seat)}</span>
                     {arrange && (
                       <>
                         {index > 0 && <SymbolButton glyph="▲" label={'Flytta ' + nameOf(seat) + ' upp'} onClick={() => arrange.move(seat, index - 1)} />}
@@ -104,6 +133,9 @@ export function SorteringskampenTv({ sorting, names, stop, arrange }: { sorting:
                 {stop && sorting.stage === 'running' && !time.stopped && !time.missed && (
                   <SymbolButton name="stopwatch" label={'Stoppa tiden för ' + name} onClick={() => stop(time.seat)} />
                 )}
+                {redo && !balloons && sorting.stage === 'running' && (asked === time.seat
+                  ? <Redo name={name} queue={sorting.queue ?? 0} cancel={() => setAsked(undefined)} confirm={to => { setAsked(undefined); redo(time.seat, to) }} />
+                  : <SymbolButton glyph="↺" label={'Låt ' + name + ' börja om'} onClick={() => setAsked(time.seat)} />)}
               </li>
             )
           })}
@@ -118,7 +150,10 @@ export function SorteringskampenMobil({ sorting, stop }: { sorting: Sorting, sto
   const { me, stage } = sorting
   const live = stage === 'running' && !!me && !me.stopped && !me.missed
   const clock = useClock(me?.ms ?? 0, live)
-  if (!me) return <div className="gissatiden sorteringskampen"><p role="status">Titta på TV:n.</p></div>
+  // Valet av hur man tävlar syns på alla mobiler före start (#521).
+  const mode = sorting.kind || (stage !== 'preparation' && stage !== 'countdown') ? null
+    : <p>{sorting.rounds === undefined ? 'Alla tävlar samtidigt.' : sorting.size === 1 ? 'En i taget.' : `${sorting.size} tävlar åt gången.`}</p>
+  if (!me) return <div className="gissatiden sorteringskampen">{mode}<p role="status">Titta på TV:n.</p></div>
   if (me.missed) return <div className="gissatiden sorteringskampen"><p role="status">Inte klar. Titta på TV:n.</p></div>
   if (me.stopped && stage !== 'done') return <div className="gissatiden sorteringskampen"><Vantevy detalj={'Du har stoppat på ' + clockText(me.ms ?? 0)} /></div>
   if (me.stopped) {
@@ -130,6 +165,7 @@ export function SorteringskampenMobil({ sorting, stop }: { sorting: Sorting, sto
   }
   return (
     <div className="gissatiden sorteringskampen">
+      {mode}
       {stage === 'running' && <p className="gissatiden-text">{clockText(clock)}</p>}
       {stage === 'done' ? <p role="status">Titta på TV:n.</p>
         : <button className="gissatiden-stopp nasta" disabled={stage !== 'running'} onClick={stop}>Stopp</button>}
