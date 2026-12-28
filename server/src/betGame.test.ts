@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { PROTEST_TIME, startBet } from './bet.js'
 import { betManuscript, ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns (#534): Säker på det? Muntligt i spelet, via play() och view() med styrd klocka. Barnet är b.
 const players = ['a', 'b', 'c']

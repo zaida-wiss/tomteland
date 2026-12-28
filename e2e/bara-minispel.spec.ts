@@ -97,11 +97,10 @@ for (const [width, height] of [[1280, 720], [1920, 1080], [960, 540]] as const) 
   })
 }
 
-test('med två spelare säger Rita-gissa att det behövs fyra', async ({ browser, page: tv }) => {
+test('med två spelare går Rita-gissa att välja', async ({ browser, page: tv }) => {
   const phones = await lobby(browser, tv, 2)
   await choice(tv, 'Bara minispel').click()
-  await expect(tile(tv, 'Rita-gissa')).toBeDisabled()
-  await expect(tile(tv, 'Rita-gissa')).toContainText('Minst 4 spelare')
+  await expect(tile(tv, 'Rita-gissa')).toBeEnabled()
   await tile(tv, 'Julcharader').click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByRole('button', { name: 'Hoppa över minispelet' })).toBeVisible()

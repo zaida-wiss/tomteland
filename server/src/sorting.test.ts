@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 import { sortingCloses, startSorting } from './sorting.js'
 
 // Testgräns (#518, #519, #520, #521): spelmotorns play() och view() med styrd klocka. Förberedelse från 1000, nedräkning från 61000, start vid 71000.

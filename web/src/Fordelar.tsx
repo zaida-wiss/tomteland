@@ -16,7 +16,8 @@ const KINDS: Record<Advantage['kind'], { name: string, text: string, picks?: boo
 }
 /** Fördelar används bara i förberedelsen ”Snart minispel”, och aldrig medan spelet är pausat (#632). */
 export function usable(game: GameView) {
-  return !game.paused && !!game.preparation
+  // Bara före minispelet, inte mellan dess rundor (#1075).
+  return !game.paused && !!game.preparation && !game.preparation.round
 }
 
 export const NAMES = Object.fromEntries(Object.entries(KINDS).map(([kind, { name }]) => [kind, name])) as Record<Advantage['kind'], string>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { AUCTION_ITEMS } from './auction.js'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 import { narration } from './narration.js'
 import { BOOM_TIME, ROUNDS, startParcel } from './parcel.js'
 

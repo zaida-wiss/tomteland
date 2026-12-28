@@ -27,7 +27,22 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-banor { margin: 0; padding: 0; list-style: none }
 .skridsko-banor li { display: flex; flex-direction: column; align-items: center; line-height: 1.1 }
 .skridsko-nisse { display: flex; align-items: flex-end; justify-content: center; width: 100% }
+.skridsko-nisse { position: relative }
 .skridsko-nisse svg { width: 75%; height: auto; aspect-ratio: 1 }
+.skridsko-bak { width: 42%; height: auto }
+/* Spåren i isen: vit linje med mörk skugga, så att de syns mot isen. */
+.skridsko-spar-is { position: absolute; inset: 0; width: 100%; height: 100% }
+.skridsko-spar-is line { stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px #0d203e) }
+/* Kraschen (#1077), som en stillbild: i vaken syns bara överdelen, i drivan sitter huvudet först, annars ligger nissen. */
+.skridsko-fall img { position: absolute; left: 50%; bottom: 0; width: 70%; height: auto; transform: translate(-50%, 30%) }
+.skridsko-fall span { position: absolute; right: 10%; top: 20%; font-size: 4vh }
+.skridsko-banor li[data-out] .skridsko-skridsko { display: none }
+.skridsko-banor li[data-out=hole] .skridsko-nisse > :first-child { transform: translateY(50%); clip-path: inset(0 0 50% 0) }
+.skridsko-banor li[data-out=drift] .skridsko-nisse > :first-child { transform: rotate(180deg) }
+.skridsko-banor li[data-out=drift] .skridsko-fall img { transform: translate(-50%, 15%) scale(1.2) }
+.skridsko-banor li[data-out=line] .skridsko-nisse > :first-child { transform: translateY(25%) rotate(75deg) }
+.skridsko-banor li[data-out=branch] .skridsko-nisse > :first-child { transform: translateY(20%) rotate(-65deg) }
+.skridsko-banor li[data-out=line] .skridsko-fall img, .skridsko-banor li[data-out=branch] .skridsko-fall img { bottom: 40% }
 .skridsko-namn, .skridsko-banor strong { padding: 0 .4rem; border-radius: .5rem; background: #0d203e; color: #fff; font-size: 2.6vh; white-space: nowrap }
 .skridsko-forklaring img { height: 1.6em; vertical-align: middle }
 
@@ -53,14 +68,31 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
   from { transform: scale(.3); opacity: 0 }
   to { transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh)) scale(1.4); opacity: .9 }
 }
-.skridsko-bana[data-moving=true] .skridsko-nisse { animation: skridsko-gung .6s ease-in-out infinite alternate }
+.skridsko-bana[data-moving=true] li:not([data-out]) .skridsko-nisse > :first-child { animation: skridsko-gung .6s ease-in-out infinite alternate }
+/* Rörelserna syns: hopp, duckning, spårbyte och skjuts. Och fallet. */
+@media (prefers-reduced-motion: no-preference) {
+  .skridsko-banor li[data-act=jump] .skridsko-nisse { animation: skridsko-hopp .9s ease-in-out }
+  .skridsko-banor li[data-act=duck] .skridsko-nisse { animation: skridsko-duck .9s ease-in-out; transform-origin: bottom }
+  .skridsko-banor li[data-act=left] .skridsko-nisse { animation: skridsko-vanster .5s ease-out }
+  .skridsko-banor li[data-act=right] .skridsko-nisse { animation: skridsko-hoger .5s ease-out }
+  .skridsko-banor li[data-act=push] .skridsko-nisse { animation: skridsko-skjuts .5s ease-out }
+  .skridsko-banor li[data-out] .skridsko-nisse > :first-child { animation: skridsko-fall .7s ease-in backwards }
+  .skridsko-fall span { animation: skridsko-plask .8s ease-out }
+}
+@keyframes skridsko-hopp { 40%, 60% { transform: translateY(-45%) } }
+@keyframes skridsko-duck { 25%, 75% { transform: scale(1.15, .5) } }
+@keyframes skridsko-vanster { 40% { transform: rotate(-18deg) } }
+@keyframes skridsko-hoger { 40% { transform: rotate(18deg) } }
+@keyframes skridsko-skjuts { 40% { transform: scale(1.12) translateY(-6%) } }
+@keyframes skridsko-fall { from { transform: none; clip-path: inset(0) } }
+@keyframes skridsko-plask { from { transform: scale(2.5); opacity: 0 } }
 @keyframes skridsko-gung { from { transform: translate(-4%, 0) rotate(-4deg) } to { transform: translate(4%, -4%) rotate(4deg) } }
 .skridsko-resultat { margin: 0; padding: 0; list-style: none; columns: 2 }
 /* Mindre rörelse: hindren flyttar sig ändå, men dekoren står still. */
 @media (prefers-reduced-motion: reduce) {
   .skridsko-hinder, .skridsko-banor li { transition: none }
   .skridsko-vy { transform: none; transition: opacity 1.5s linear }
-  .skridsko-dekor > *, .skridsko-bana[data-moving=true] .skridsko-nisse { animation: none !important }
+  .skridsko-dekor > *, .skridsko-bana[data-moving=true] li .skridsko-nisse > * { animation: none !important }
   .skridsko-spar, .skridsko-flinga { display: none }
   .skridsko-dekor img { transform: translate(calc(var(--dir) * (var(--i) + 3) * 5.5cqw), calc((var(--i) + 2) * 5cqh)) translate(-50%, -100%) scale(calc((var(--i) + 2) / 8)) }
 }
@@ -88,5 +120,13 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
 .skridsko .skridsko-ova { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem 1rem; border: 2px solid currentColor; background: transparent; box-shadow: none }
 .skridsko-prova { max-width: 30rem; margin: 0 auto; padding: 1rem }
-/* Långa nissenamn bryts i stället för att kapas i ytterkanten, men aldrig mitt i ett ord. */
-.skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center }
+
+/* Kraschbeskedet i mobilen: stort, med symbol och text. */
+.skridsko-krasch { padding: 1rem; border: 4px solid currentColor; border-radius: 1rem; font-size: 1.6rem; font-weight: bold }
+.skridsko-krasch > span { font-size: 4rem }
+.skridsko-styr { display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 100% }
+.skridsko-styr[hidden] { display: none }
+/* Långa nissenamn bryts i stället för att kapas i ytterspåren, men aldrig mitt i ett ord. */
+.skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center; position: relative; z-index: 1 }
+/* I ett delat spår står den andres namn ovanför, så att namnen inte krockar. */
+.skridsko-banor li[data-share="1"] .skridsko-namn { order: -1 }

@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { DRAWING_WORDS } from './drawingWords.js'
-import { DRAWING_TIME, READING_TIME, drawingView, pickWord, readyTurn, startTurn, strokeTurn, tickTurn, pauseTurn, resumeTurn, leaveTurn, type Stroke } from './drawing.js'
+import { readdirSync, existsSync } from 'node:fs'
+import { PICTURED } from './drawingPictures.js'
+import { DRAWING_TIME, READING_TIME, cardId, guessDrawing, wordPool, drawingView, pickWord, readyTurn, startTurn, strokeTurn, tickTurn, pauseTurn, resumeTurn, leaveTurn, type Stroke } from './drawing.js'
 
 // Testgräns: Rita-gissa som ren logik. pickWord() slumpar ett ord som inte använts tidigare i spelet.
 describe('pickWord', () => {
-  it('slumpar bland de 300 orden och ger aldrig ett ord som redan använts i spelet', () => {
-    const used = DRAWING_WORDS.slice(0, 299)
+  // #1046: med tillräckligt många bilder slumpas bara ord med bild.
+  it('slumpar bland orden med bild och ger aldrig ett ord som redan använts i spelet', () => {
+    const pool = wordPool(PICTURED)
     for (let i = 0; i < 50; i++) {
-      expect(pickWord(used)).toBe(DRAWING_WORDS[299])
+      expect(pickWord(pool.slice(0, -1))).toBe(pool.at(-1))
     }
   })
 
@@ -18,7 +21,7 @@ describe('pickWord', () => {
   it('kan slumpa vilket ord som helst, utan att fastna på ett', () => {
     const seen = new Set<string>()
     for (let i = 0; i < 2000; i++) seen.add(pickWord([], limit => i % limit)!)
-    expect(seen.size).toBe(300)
+    expect(seen.size).toBe(wordPool(PICTURED).length)
   })
 })
 
@@ -153,7 +156,7 @@ describe('paus och avbrott', () => {
 })
 
 describe('Rita-gissa: strecket tar bara med det som behövs', () => {
-  const turn = { drawer: 'a', word: 'Haj', stage: 'drawing' as const, deadline: 100000, strokes: [], nr: 1, solved: [], spent: 0 }
+  const turn = { drawer: 'a', word: 'Haj', stage: 'drawing' as const, deadline: 100000, strokes: [], nr: 1, cards: {}, correct: [], spent: 0 }
   const line = { points: [[0.1, 0.1]] as [number, number][], color: 'svart', width: 7 }
 
   it('sparar bara punkter, färg och tjocklek', () => {
@@ -161,9 +164,84 @@ describe('Rita-gissa: strecket tar bara med det som behövs', () => {
     expect(next.strokes).toEqual([line])
   })
 
+  // Ägaren 2026-12-28: alla färger som finns i ritbilderna.
+  it('godtar alla pennans färger', () => {
+    for (const color of ['svart', 'rött', 'orange', 'gult', 'ljusgrönt', 'grönt', 'ljusblått', 'blått', 'lila', 'rosa', 'brunt', 'ljusbrunt', 'beige', 'grått', 'vitt']) {
+      expect(strokeTurn(turn, 'a', { ...line, color }, 1000)?.strokes.at(-1)?.color).toBe(color)
+    }
+  })
+
   it('avvisar en okänd färg och en orimlig tjocklek', () => {
-    for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'rosa' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
+    for (const bad of [{ color: 'x'.repeat(1000) }, { color: 'turkos' }, { width: 0 }, { width: 15 }, { width: NaN }, { width: Infinity }]) {
       expect(strokeTurn(turn, 'a', { ...line, ...bad }, 1000)).toBeUndefined()
     }
+  })
+})
+
+// Ägaren 2026-12-27: orden får bilder, och man gissar genom att trycka på bilden.
+describe('ord och bilder', () => {
+  it('listan över bilder stämmer med filerna i web/public/rita', () => {
+    const dir = new URL('../../web/public/rita/', import.meta.url)
+    const files = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)) : []
+    expect([...PICTURED].sort()).toEqual(files.sort())
+  })
+
+  it('slumpar bara bland ord med bild när det finns minst 40, annars bland alla', () => {
+    const many = DRAWING_WORDS.slice(0, 40).map(cardId)
+    expect(wordPool(many)).toEqual(DRAWING_WORDS.slice(0, 40))
+    expect(wordPool(many.slice(0, 39))).toHaveLength(300)
+    expect(cardId('Katt')).toBe('vardag-1')
+    expect(cardId('Tomte')).toBe('jul-1')
+  })
+})
+
+describe('gissa på bilden', () => {
+  const start = () => tickTurn(readyTurn(startTurn(drawer, [], draw, guessers, ['Lisa'])!, drawer, 0)!, READING_TIME)
+  const right = 'vardag-1'
+  const wrong = () => start().cards.Pelle!.find(id => id !== right)!
+
+  // Ägaren 2026-12-27: barnen får 15 alternativ (förut 10).
+  it('varje gissare får det rätta kortet bland 20, barn bland 15, utan dubbletter', () => {
+    const turn = start()
+    for (const [who, count] of [['Pelle', 20], ['Lisa', 15]] as const) {
+      expect(new Set(turn.cards[who]).size).toBe(count)
+      expect(turn.cards[who]).toContain(right)
+    }
+    expect(turn.cards[drawer]).toBeUndefined()
+    const view = drawingView(turn, 'Pelle', READING_TIME)
+    expect(view.cards).toHaveLength(20)
+    expect(view.cards!.find(c => c.id === right)).toMatchObject({ text: turnWord, clip: 'rita-vardag-1' })
+    expect(view.word).toBeUndefined()
+    expect(drawingView(turn, drawer, READING_TIME).cards).toBeUndefined()
+    expect(drawingView(turn, undefined, READING_TIME).cards).toBeUndefined()
+  })
+
+  it('korten visas inte före klockan', () => {
+    const reading = readyTurn(startTurn(drawer, [], draw, guessers)!, drawer, 0)!
+    expect(drawingView(reading, 'Pelle', 0).cards).toBeUndefined()
+    expect(guessDrawing(reading, 'Pelle', right, 0)).toBeUndefined()
+  })
+
+  it('rätt kort ger rätt, och korten försvinner för den spelaren', () => {
+    const turn = guessDrawing(start(), 'Pelle', right, READING_TIME)!
+    expect(turn.correct).toEqual(['Pelle'])
+    expect(drawingView(turn, 'Pelle', READING_TIME)).toMatchObject({ solved: true })
+    expect(drawingView(turn, 'Pelle', READING_TIME).cards).toBeUndefined()
+    expect(guessDrawing(turn, 'Pelle', right, READING_TIME)).toBeUndefined()
+  })
+
+  it('fel kort låser spelaren i 10 sekunder', () => {
+    const locked = guessDrawing(start(), 'Pelle', wrong(), READING_TIME)!
+    expect(drawingView(locked, 'Pelle', READING_TIME).lock).toMatchObject({ ms: 10000 })
+    expect(guessDrawing(locked, 'Pelle', right, READING_TIME + 9999)).toBeUndefined()
+    expect(guessDrawing(locked, 'Pelle', right, READING_TIME + 10000)!.correct).toEqual(['Pelle'])
+  })
+
+  it('ritaren, kort utanför handen, paus och slut tid avvisas', () => {
+    const turn = start()
+    expect(guessDrawing(turn, drawer, right, READING_TIME)).toBeUndefined()
+    expect(guessDrawing(turn, 'Pelle', 'jul-100', READING_TIME)).toBeUndefined()
+    expect(guessDrawing(pauseTurn(turn, READING_TIME), 'Pelle', right, READING_TIME)).toBeUndefined()
+    expect(guessDrawing(turn, 'Pelle', right, READING_TIME + DRAWING_TIME)).toBeUndefined()
   })
 })

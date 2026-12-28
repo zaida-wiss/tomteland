@@ -1,6 +1,5 @@
 // Läge B (#816): bara minispel. Ingen berättelse, ingen auktion och inga ledtrådar. TV:n väljer spel ur menyn, och efter
 // resultatlistan kommer menyn igen. Poängen räknas inom varje minispel.
-import { TEAM_PLAYERS } from './drawingMatch.js'
 import type { Game, RoundContext } from './engine.js'
 import { MIN_PLAYERS } from './limits.js'
 import { startPicked, type Picked } from './playOrder.js'
@@ -16,7 +15,7 @@ export const START_COINS = 100
 export const MENU: { id: MiniId, players: number }[] = ([
   'would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen', 'ballongtavling', 'reaktionsfoto',
   'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'paketet'
-] as const).map(id => ({ id, players: id === 'rita-gissa' ? TEAM_PLAYERS : MIN_PLAYERS }))
+] as const).map(id => ({ id, players: MIN_PLAYERS }))
 
 /** Spelet är slut eller valet ångrat. Frasen i förra charaden ligger kvar i spelet, så att den inte upprepas. */
 export function toMenu(game: Game): Game {

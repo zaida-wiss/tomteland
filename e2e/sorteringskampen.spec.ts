@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, redoRound } from './helpers.js'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -90,6 +90,7 @@ test('TV:n låter en spelare börja om efter ett val till', async ({ browser, pa
   const second = tv.getByRole('list', { name: 'Tider' }).getByRole('listitem').filter({ hasText: 'pågår' })
   await second.getByRole('button', { name: /börja om$/ }).click()
   await second.getByRole('button', { name: 'Ja, börja om' }).click()
+  await redoRound(tv, phones, 2, 2)
   await expect(tv.getByText('Omgång 2 av 2')).toBeVisible()
   await expect(phones[0].getByText(/Du har stoppat på/)).toBeVisible()
 

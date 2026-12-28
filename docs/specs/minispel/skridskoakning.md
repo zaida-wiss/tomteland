@@ -11,11 +11,9 @@
 ## Val som ägaren inte har tagit ställning till
 Det enklaste är valt. Ändra det ägaren vill.
 
-- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång med fyra hinder, och alla tre sorterna finns på varje bana. Alla åker samma bana.
-- Vid ett hinder står nissen kvar tills rätt rörelse kommer. En rörelse upp till 1,5 sekunder före räcker. Ingen åker ut.
-- Hinder: stock = hoppa, hål = hoppa, vänster eller höger, snötung gren = ducka.
-- En omgång slutar när alla anslutna är i mål, senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
-- Kortast sammanlagd tid vinner. Potten är 50 tomtepengar per spelare, fördelad efter placering mellan dem som har kommit i mål någon gång.
+- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
+- En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
+- Kortast sammanlagd tid vinner. Bland lika tider går den som kom längst före. Potten är 50 tomtepengar per spelare, fördelad efter placering mellan dem som har klarat minst en rad hinder eller kommit i mål.
 - 30 sekunders nedräkning före första omgången, för att ställa upp mobilen, och 8 sekunder före de andra.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
@@ -25,12 +23,26 @@ Det enklaste är valt. Ändra det ägaren vill.
 
 - Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
 - Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
-- Stock, hål, grengren och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
-- En stor pil ligger på isen före varje hål och visar en väg förbi. Hålet ligger åt andra hållet.
+- Klädlina med julstrumpor, isvak, granbåge, snödriva, pilar och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
 - Fartkänslan: skär-spår och snö som far ut från flyktpunkten, gran, lykta och snödriva som sveper förbi i kanterna och ett gung på nissen. Bara när någon åker.
 - Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men dekoren står still.
 
-Tolkningar, inte bekräftade: kameran följer mitten av klungan. Pilen visar bara en väg; hopp och båda sidorna klarar hålet som förut.
+Tolkningar, inte bekräftade: kameran följer mitten av klungan.
+
+## Fyra spår och krascher (ägaren 2026-12-28, #1077)
+Ägaren: ”skridskospelet fungerar inte. De flyttar sig inte och de krockar in och man ramlar inte ner i isen”, ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något” och ”man blir informerad på skärmen” (telefonens).
+
+- Banan har fyra spår som syns på isen. Vänster och höger byter ett spår, när man vill. Nissarna börjar i olika spår. Delar två ett spår ligger de bredvid varandra.
+- Nissen glider framåt av sig själv, ett tag i sekunden. Ta fart ger ett tag till, men aldrig närmare ett hinder än ett tag.
+- Fyra rader hinder (vid 6, 12, 18 och 24 tag), och på varje rad står något i alla fyra spåren. Inget spår är fritt. Varje rad har en av varje sort och varje spår får en av varje sort, så att det är lika svårt för alla.
+- Klädlina och granbåge: ducka. Isvak: hoppa. Snödriva: går bara att åka runt, genom att byta spår. Bredvid snödrivan finns alltid ett spår att byta till.
+- Pilen i snödrivans spår är bara ett tips. Man kraschar bara om man åker in i något.
+- Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. I nästa omgång är man med igen.
+- En rörelse upp till 2 sekunder före hindret, eller 0,5 sekunder efter (kamerans fördröjning), räknas.
+- Hopp, duckning, spårbyte och skjuts syns på nissen. Med mindre rörelse visas fallet som stillbild utan animationer.
+- Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan.
+
+Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Tidsgränsen 60 sekunder ges den som kraschat, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
 
 ## Heat (ägaren 2026-12-28, #1052)
 Ägaren: skridskoåkningen ska ha 6 omgångar, och alla spelare måste få åka.
@@ -55,7 +67,7 @@ Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen A
 
 1. Gå ur bild i fem sekunder. Bakgrunden tas först när bilden har varit stilla i en sekund, senast efter 8,5 sekunder.
 2. Ställ dig så att hela du syns och stå still. I helkroppsläget godtas utgångsläget bara när huvud och fötter ryms med luft över och under, kroppen är mycket högre än bred, stor nog och mitt i bilden. Annars står det vad man ska göra: backa, gå närmare eller ställ dig i mitten. Det gäller både en stående mobil och en liggande datorkamera.
-3. Ett ben ut åt sidan = ett tag. Ett litet hopp (omkring en tjugondel av kroppens höjd) = hopp. Ett grunt knäböj = duckning. Fötterna måste synas. Ett steg i sidled = sväng.
+3. Ett ben ut åt sidan = en skjuts. Ett litet hopp (omkring en tjugondel av kroppens höjd) = hopp. Ett grunt knäböj = duckning. Fötterna måste synas. Ett steg i sidled = byta spår.
 
 En rörelse räknas inte igen förrän den har släppts ordentligt (halvvägs tillbaka, i två bilder). Bakgrunden och utgångsläget följer sakta med, så att kamerans exponering inte stör. Syns inte fötterna längre räknas inga rörelser förrän man har backat.
 

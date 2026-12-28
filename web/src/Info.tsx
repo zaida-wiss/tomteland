@@ -20,7 +20,7 @@ export function stegId(game: GameView): Steg {
   if (game.menu) return 'snart'
   if (game.phase === 'intro') return 'intro'
   if (game.preparation) return forberedelse(game.preparation.about)
-  if (game.drawing && !game.drawing.match?.result) return 'rita-gissa'
+  if (game.drawing && !game.drawing.match?.payouts) return 'rita-gissa'
   if (game.timing && game.timing.stage !== 'done') return 'gissa-tiden'
   if (game.sorting && game.sorting.stage !== 'done') return game.sorting.kind === 'balloons' ? 'ballongtavling' : 'sorteringskampen'
   if (game.reaction && game.reaction.stage !== 'done') return 'reaktionsfoto'

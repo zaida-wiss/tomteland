@@ -12,9 +12,9 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
 | [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
-| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
+| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | byggt, med bildkort (2026-12-27) |
 | [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
-| [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), en fras byggd (#529) |
+| [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt: sex omgångar, röstning och collage (#529–#531) |
 | [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), delvis byggt (#534) |
 | [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt |
@@ -49,11 +49,8 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 Vid fortsatt oavgjort görs ett nytt utslag. Inget särskilt utslagsspel byggs.
 
-Så här spelas utslaget i Rita-gissa i lag (#511, tolkning enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad):
+Rita-gissa har inget utslag längre (ägaren 2026-12-27). Utslaget i Gissa tiden:
 
-- Vart och ett av lagen på förstaplatsen får en tur var. De 60 sekunderna på klockan delas lika: 30 sekunder var för två lag, 20 för tre. Nedräkning, läsning och val av den som gissade ingår inte.
-- Flest poäng vinner. De lika lagen börjar lika, så totalen avgör.
-- Ett lag som inte längre kan spela är inte med. Finns inga ord kvar i Rita-gissa delar lagen förstaplatsen.
 - Gissa tiden har ett [eget omspel](tvaminuterskanslan.md).
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
@@ -71,6 +68,11 @@ Det går inte att pausa under ett pågående minispel; där finns bara Lämna (b
 
 ## Före start
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar en grön knapp med bock och texten Redo (beslut 2026-12-27, #967). Ingen nedräkning. Luren används bara för samtal. Samma utseende har Klar på utfallet, resultatlistan och vad som har hänt. Mobilen försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
+
+## Före varje runda (ägaren 2026-12-28, #1075)
+Spel med flera rundor väntar på Redo inför varje runda: julcharader, Säker på det?, Reaktionsfoto, Sorteringskampen och Ballongtävlingen med flera grupper, paketet som sprängs, Rita-gissa och skridskoåkningen. TV:n visar ”Omgång n av m” och vilka som väntas. Ingen klocka går, och rundans uppgift visas inte, förrän väntan är slut. I Would you rather är Redo knappen efter varje avslöjande.
+
+Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även frånkopplade, en strikt majoritet kan välja Starta ändå och TV:n kan hoppa över väntan. Fördelar går inte att använda mellan rundorna. I julcharaderna trycker man Klar på resultatet och sedan Redo. Skridskoåkningen väntar bara på dem som åker i heatet, även före det första, medan deras kamera är igång.
 
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):

@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { ritaGissaKlipp } from '../../scripts/rita-gissa-ord.mjs'
 import { wordClip } from './drawing.js'
 import { DRAWING_WORDS } from './drawingWords.js'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
-// Testgräns: Rita-gissas verktyg (#507), ljudknapp (#509), paus vid tappad anslutning (#733) och protest (#508),
+// Testgräns: Rita-gissas verktyg (#507), ljudknapp (#509), paus vid tappad anslutning (#733),
 // via play() och view(). Tiden och vilka som är anslutna kommer från context.
 function room(players: string[]) {
   let now = 1000
@@ -20,17 +21,16 @@ function room(players: string[]) {
   }
   const wait = (ms: number) => { now += ms; run({ type: 'timeout' }) }
   const connect = (list: string[]) => { online = list; run({ type: 'sync' }) }
-  const drawer = () => game.drawing!.drawer
+  const drawer = () => game.drawing![0]!.drawer
   const seen = (player?: string) => view(game, player, now, undefined, online).drawing!
   const begin = () => { run({ type: 'drawready', player: drawer() }); wait(10000) }
   const stroke = (x = 0.1) => run({ type: 'stroke', player: drawer(), stroke: { points: [[x, x]], color: 'svart', width: 7 } })
-  const right = () => { wait(1500); run({ type: 'drawright', player: drawer(), nr: game.drawing!.nr }) }
-  return { get game() { return game }, run, wait, connect, drawer, seen, begin, stroke, right }
+  return { get game() { return game }, run, wait, connect, drawer, seen, begin, stroke }
 }
 
 describe('ångra och börja om (#507)', () => {
   const two = () => { const r = room(['a', 'b']); r.begin(); r.stroke(0.1); r.stroke(0.2); return r }
-  const nr = (r: ReturnType<typeof two>) => r.game.drawing!.nr
+  const nr = (r: ReturnType<typeof two>) => r.game.drawing![0]!.nr
 
   it('Ångra tar bort senaste strecket, Börja om tömmer teckningen, och alla ser det', () => {
     const r = two()
@@ -48,7 +48,7 @@ describe('ångra och börja om (#507)', () => {
     const r = two()
     r.run({ type: 'drawundo', player: r.drawer(), nr: nr(r) })
     r.run({ type: 'drawclear', player: r.drawer(), nr: nr(r) })
-    expect(r.game.drawing!.spent).toBe(0)
+    expect(r.game.drawing![0]!.spent).toBe(0)
   })
 
   it('bara ritaren, för sitt ord och medan klockan går', () => {
@@ -75,7 +75,7 @@ describe('ljudknappen (#509)', () => {
     const other = drawer === 'a' ? 'b' : 'a'
     expect(r.seen(drawer).clip).toBeUndefined()
     r.begin()
-    expect(r.seen(drawer).clip).toBe(wordClip(r.game.drawing!.word))
+    expect(r.seen(drawer).clip).toBe(wordClip(r.game.drawing![0]!.word))
     for (const player of [other, undefined]) expect(r.seen(player).clip).toBeUndefined()
     r.wait(120000)
     for (const player of [drawer, other, undefined]) expect(r.seen(player).clip).toBeUndefined()
@@ -123,96 +123,5 @@ describe('ritaren tappar anslutningen (#733)', () => {
     r.connect(without(r.drawer()))
     r.wait(10000)
     expect(r.seen().stage).toBe('waiting')
-  })
-})
-
-describe('protest efter turen (#508)', () => {
-  const players = ['a', 'b', 'c', 'd', 'e']
-  /** Fem spelare: lag om tre och två. En tur med två rätta ord är just slut. */
-  function after(words = 2) {
-    const r = room(players)
-    r.begin()
-    for (let i = 0; i < words; i++) r.right()
-    const solved = [...r.game.drawing!.solved]
-    r.wait(120000)
-    const { teams } = r.game.drawingMatch!
-    return { r, solved, own: teams[0]!, others: teams[1]! }
-  }
-
-  it('de andra lagen kan protestera i tio sekunder, och trycker ingen går spelet vidare', () => {
-    const { r, own, others } = after()
-    for (const player of others) expect(r.seen(player).protest).toEqual({ can: true })
-    for (const player of own) expect(r.seen(player).protest).toEqual({})
-    expect(r.run({ type: 'drawprotest', player: own[0]! })).toBe(false)
-    r.wait(10000)
-    expect(r.seen().stage).toBe('waiting')
-    expect(r.run({ type: 'drawprotest', player: others[0]! })).toBe(false)
-  })
-
-  it('utan rätta ord finns inget att protestera mot, och inte heller med två spelare', () => {
-    const none = after(0)
-    expect(none.r.seen().protest).toBeUndefined()
-    expect(none.r.run({ type: 'drawprotest', player: none.others[0]! })).toBe(false)
-    const two = room(['a', 'b'])
-    two.begin()
-    two.right()
-    two.wait(120000)
-    for (const player of ['a', 'b']) expect(two.run({ type: 'drawprotest', player })).toBe(false)
-  })
-
-  it('spelet pausas, mer än hälften av de andra lagens spelare tar bort ordet, och det egna laget kan inte rösta', () => {
-    // Tre i det andra laget fås genom att lag 0 (tre spelare) protesterar mot lag 1.
-    const { r } = after(0)
-    r.wait(10000)
-    r.begin()
-    r.right()
-    r.right()
-    const [first, second] = r.game.drawing!.solved
-    r.wait(120000)
-    const [voters, own] = r.game.drawingMatch!.teams as [string[], string[]]
-    expect(voters).toHaveLength(3)
-    for (const player of own) expect(r.game.coins![player]).toBe(100)
-    expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(true)
-    r.wait(600000)
-    expect(r.seen()).toMatchObject({ stage: 'finished', protest: { active: true, votesLeft: 3 } })
-    expect(r.seen(voters[1]!).protest).toMatchObject({ words: [first, second] })
-    // #929: varje ord går att få uppläst för den som röstar.
-    expect(r.seen(voters[1]!).protest!.clips).toEqual([wordClip(first!), wordClip(second!)])
-    expect(r.seen(own[0]!).protest).toEqual({ active: true, votesLeft: 3 })
-    // Vem som protesterade lämnar aldrig servern.
-    for (const who of [undefined, own[0]!]) expect(JSON.stringify(r.seen(who).protest)).not.toContain(`"${voters[0]}"`)
-    expect(r.run({ type: 'drawvote', player: own[0]!, words: [0] })).toBe(false)
-    expect(r.run({ type: 'drawvote', player: voters[0]!, words: [7] })).toBe(false)
-    r.run({ type: 'drawvote', player: voters[0]!, words: [0] })
-    expect(r.run({ type: 'drawvote', player: voters[0]!, words: [0] })).toBe(false)
-    r.run({ type: 'drawvote', player: voters[1]!, words: [0, 1] })
-    expect(r.seen().protest).toMatchObject({ votesLeft: 1 })
-    r.run({ type: 'drawvote', player: voters[2]!, words: [] })
-    // Två av tre mot det första ordet: det räknas inte. En av tre mot det andra: det står kvar.
-    expect(r.seen()).toMatchObject({ solved: 1, match: { scores: [0, 1] } })
-    // Det strukna ordets 50 dras tillbaka (#905).
-    for (const player of own) expect(r.game.coins![player]).toBe(50)
-    expect(r.seen().protest).toBeUndefined()
-    expect(r.run({ type: 'drawprotest', player: voters[0]! })).toBe(false)
-    r.wait(10000)
-    expect(r.seen().stage).toBe('waiting')
-    expect(r.seen().match).toMatchObject({ scores: [0, 1] })
-  })
-
-  it('frånkopplade stoppar inte de andra', () => {
-    const { r, others } = after()
-    r.run({ type: 'drawprotest', player: others[0]! })
-    r.run({ type: 'drawvote', player: others[0]!, words: [0, 1] })
-    r.connect(players.filter(p => p !== others[1]))
-    expect(r.seen()).toMatchObject({ solved: 0 })
-    expect(r.seen().protest).toBeUndefined()
-  })
-
-  it('värdens paus stoppar rösterna tills spelet fortsätter', () => {
-    const { r, others } = after()
-    r.run({ type: 'host', action: 'pause' })
-    expect(r.run({ type: 'drawprotest', player: others[0]! })).toBe(false)
-    r.run({ type: 'host', action: 'resume' })
-    expect(r.run({ type: 'drawprotest', player: others[0]! })).toBe(true)
   })
 })

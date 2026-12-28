@@ -37,7 +37,7 @@ it('mellansteget i Gissa tiden använder den gröna Redo-knappen', () => {
 
 it('Rita-gissa använder den gröna Redo-knappen', () => {
   const drawing = { stage: 'waiting', strokes: [], nr: 1, drawer: 1 }
-  expectRedo(renderToStaticMarkup(<DrawingMobile drawing={drawing as never} ready={() => {}} send={() => {}} right={() => {}} skip={() => {}} />))
+  expectRedo(renderToStaticMarkup(<DrawingMobile drawing={drawing as never} ready={() => {}} send={() => {}} guess={() => {}} skip={() => {}} />))
 })
 
 it('samtalet använder den gröna Redo-knappen', () => {

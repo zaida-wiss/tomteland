@@ -238,10 +238,10 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     if (question === 1) await tv.waitForTimeout(600)
     if (question === 1) for (const screen of [tv, phones[1]]) expect(await violations(screen)).toEqual([])
     // Man går inte vidare förrän alla är klara.
-    await phones[1].getByRole('button', { name: 'Nästa fråga' }).click()
+    await phones[1].getByRole('button', { name: 'Redo' }).click()
     await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Klar för nästa fråga' })).toHaveCount(1)
     await expect(tv.getByTestId('wyr-hits')).toBeVisible()
-    await phones[0].getByRole('button', { name: 'Nästa fråga' }).click()
+    await phones[0].getByRole('button', { name: 'Redo' }).click()
   }
   // Alternativens rutor slumpas på telefonen: minst två olika ordningar under åtta frågor (annars är det en slump på 1 av 120 upphöjt till sju).
   expect(new Set(order).size).toBeGreaterThan(1)
