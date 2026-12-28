@@ -15,6 +15,8 @@
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
+- Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
+- Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
 - Nytt minispel: paketet som sprängs (i Bara minispel, väntar på dev) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)

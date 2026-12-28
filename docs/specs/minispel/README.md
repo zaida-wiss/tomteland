@@ -20,6 +20,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt |
 | [Paketet som sprängs](paketet.md) | finns | byggt, bara i Bara minispel (#1014) |
 | [Skridskoåkning](skridskoakning.md) | finns | byggd 2026-12-27, bara i Bara minispel (#1016) |
+| [Skridskolopp](skridskolopp.md) | finns | byggt 2026-12-28, bara i Bara minispel (#1107) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 
 

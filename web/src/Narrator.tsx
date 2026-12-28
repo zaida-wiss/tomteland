@@ -34,7 +34,7 @@ export const SLUTORD = 'Och så är sagan slut. Tack för att ni spelade. Ni var
 const READ_ON = 3000
 
 // Glasrutan bredvid berättaren i TV:ns nedre marginal (#582).
-export function NarrationCaption({ text, progress = 1 }: { text: string, progress?: number }) {
+export function NarrationCaption({ text, progress = 1, who }: { text: string, progress?: number, who?: { name: string, nisse?: string } }) {
   const [gone, setGone] = useState(false)
   const done = progress >= 1
   useEffect(() => {
@@ -54,7 +54,9 @@ export function NarrationCaption({ text, progress = 1 }: { text: string, progres
     observer.observe(box.current)
     return () => { observer.disconnect(); style.removeProperty('--berattare-hojd') }
   }, [gone])
-  return gone ? null : <div className="narration-caption" ref={box}><Transcript text={text} progress={progress} /></div>
+  return gone ? null : <div className="narration-caption" ref={box}>
+    {who && <p className="narration-vem"><strong>{who.name}</strong>{who.nisse && <small> {who.nisse}</small>}</p>}
+    <Transcript text={text} progress={progress} /></div>
 }
 
 // I mobilen medan berättaren pratar. Spelaren kan ändå byta vy (#583).
@@ -103,18 +105,28 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
       simulate()
       return () => { finished = true; window.clearInterval(simulated) }
     }
-    const sound = new Audio(`/audio/${clip}.mp3`)
-    audio.current = sound
-    duckWhile(sound)
-    sound.onplaying = () => { window.clearInterval(simulated); simulated = undefined; setSpeaking(true) }
-    sound.ontimeupdate = () => { if (sound.duration) progress.current?.(Math.min(1, sound.currentTime / sound.duration)) }
-    sound.onpause = () => setSpeaking(false)
-    sound.onended = () => { setSpeaking(false); finish() }
-    sound.onerror = () => { setSpeaking(false); simulate() }
-    const start = () => { void sound.play().catch(() => {}) }
+    // ”namn+replik” (#1108) spelas i följd. Alla laddas direkt, så att det inte blir någon lucka. Texten följer det sista.
+    const sounds = clip.split('+').map(part => Object.assign(new Audio(`/audio/${part}.mp3`), { preload: 'auto' }))
+    let at = 0
+    const play = () => sounds[at]!.play()
+    const start = () => { void play().catch(() => {}) }
+    sounds.forEach((sound, i) => {
+      const last = i === sounds.length - 1
+      duckWhile(sound)
+      sound.onplaying = () => { window.clearInterval(simulated); simulated = undefined; setSpeaking(true) }
+      sound.ontimeupdate = () => { if (last && sound.duration) progress.current?.(Math.min(1, sound.currentTime / sound.duration)) }
+      sound.onpause = () => { if (last) setSpeaking(false) }
+      sound.onended = () => {
+        if (!last) { at++; audio.current = sounds[at]!; start(); return }
+        setSpeaking(false)
+        finish()
+      }
+      sound.onerror = () => { setSpeaking(false); simulate() }
+    })
+    audio.current = sounds[0]!
     // Webbläsare tillåter bara ljud efter första tryck. Då börjar berättaren om, ifall klippet inte hunnit spelas.
-    sound.play().catch(() => { document.addEventListener('pointerdown', start, { once: true }); simulate() })
-    return () => { finished = true; window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sound.pause() }
+    play().catch(() => { document.addEventListener('pointerdown', start, { once: true }); simulate() })
+    return () => { finished = true; window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sounds.forEach(sound => { sound.onended = null; sound.pause() }) }
   }, [clip, muted, fallbackMs])
   return <div className="narrator"><NarratorElf speaking={speaking} alv={alv} /></div>
 }
