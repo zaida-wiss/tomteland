@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns: play() och view() för julcharader utan lag (#974, julcharader.md "Omgångar och poäng").
 const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']

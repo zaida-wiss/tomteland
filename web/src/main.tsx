@@ -296,7 +296,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.skating && (tv
-            ? <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
+            // Inför ett heat (#1075) visar TV:n bara vilka som väntas.
+            ? !game.preparation && <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
             : (skating && <SkridskoMobil skating={game.skating}
                 send={move => { if (socket.connected) socket.volatile.emit('skate', move) }} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}

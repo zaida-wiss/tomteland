@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Redo inför varje runda (ägaren, #1075)
+Ägaren: ”de spel som har flera rundor måste se till att spelarna är redo först med en redo knapp, inför varje runda”. Ingen klocka går förrän alla har tryckt. I skridskoåkningen väntar varje heat, även det första, bara på dem som ska åka, och deras kameraguide är igång medan de ställer upp sig. Nedräkningen börjar efter Redo (ägaren, samma dag). Ersätter att nästa runda startar av sig själv, och knappen ”Nästa fråga” i Would you rather heter nu Redo. Står i [minispelsreglerna](specs/minispel/README.md#före-varje-runda-ägaren-2026-12-28-1075).
+
 ## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
 Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
 

@@ -115,6 +115,10 @@ export interface GameView {
   story?: { relations: string[] } | { alarm: string }
   tone?: Tone
   preparation?: {
+    /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
+    round?: number
+    rounds?: number
+    watching?: true
     /** Vad det kommande minispelet går ut på. */
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */

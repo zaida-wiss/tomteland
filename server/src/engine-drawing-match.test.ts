@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns: lagspelet i Rita-gissa (#505) via play() och view(). Tiden kommer från context.now.
 const six = ['a', 'b', 'c', 'd', 'e', 'f']

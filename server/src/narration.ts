@@ -58,6 +58,8 @@ export function narration(game: Game): string | undefined {
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   // Klippet om julcharader sägs bara före dem (#968). I läge B, där spelet är valt, är det tyst före de andra (#816).
+  // Inför nästa runda (#1075) är berättaren tyst.
+  if (game.between) return
   if (game.ready) {
     if (playsCharades(game, game.players.filter(p => !game.left.includes(p)).length)) return 'berattare-minispel'
     return game.pick ? undefined : 'berattare-forbered'

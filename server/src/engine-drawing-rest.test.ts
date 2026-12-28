@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { ritaGissaKlipp } from '../../scripts/rita-gissa-ord.mjs'
 import { wordClip } from './drawing.js'
 import { DRAWING_WORDS } from './drawingWords.js'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns: Rita-gissas verktyg (#507), ljudknapp (#509), paus vid tappad anslutning (#733) och protest (#508),
 // via play() och view(). Tiden och vilka som är anslutna kommer från context.
