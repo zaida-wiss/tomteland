@@ -6,8 +6,9 @@ import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
 import { Vantevy } from './Vantevy'
 import { CharadeResult } from './CharadeResult'
-import { CardPicture, CharadeCards } from './CharadeCards'
+import { CharadeCards } from './CharadeCards'
 import { CharadeTeams } from './CharadeTeams'
+import { CharadeChoices } from './CharadeChoices'
 import { teamName } from './teamName'
 import './charades.css'
 
@@ -141,27 +142,22 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
     const seat = round.seat
     const own = seat ? round.payouts?.[seat - 1] ?? 0 : 0
     return (
-      <>
+      <div className="charad-eget">
         {seat && round.correct?.includes(seat) && <p role="status">Du gissade rätt: <strong>+50 poäng</strong></p>}
         {seat && round.payouts ? <p>{own ? `Du fick ${own} tomtepengar i julcharaderna.` : 'Du fick inga tomtepengar den här gången.'}</p>
           : seat && round.points && <p className="eget-lag" data-testid="own-points">Du har {round.points[seat - 1] ?? 0} poäng</p>}
         <p>Titta på TV:n.</p>
-      </>
+      </div>
     )
   }
+  const correct = round.correct ?? []
   return (
     <>
-      {round.answer && <div className="charad-svar">
-        {round.answerCard && <CardPicture {...round.answerCard} />}
-        <p role="status">Det var: <strong>{round.answer}</strong></p>
-      </div>}
-      {round.correct?.length
-        ? <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}`} />
-        : <p>Ingen gissade rätt.</p>}
-      {round.payouts && <>
-        <strong>Julcharaderna är slut.</strong>
-        <p>Den som har visat får lika mycket som den som gissat bäst.</p>
-      </>}
+      <CharadeChoices round={round} nisse={nisse} profiles={profiles} />
+      <p className="charad-poang">
+        {!correct.length && 'Ingen gissade rätt. '}
+        {round.payouts && <><strong>Julcharaderna är slut.</strong> Den som har visat får lika mycket som den som gissat bäst.</>}
+      </p>
     </>
   )
 }

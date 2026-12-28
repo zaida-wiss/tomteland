@@ -30,7 +30,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     await expect(tv.getByRole('list', { name: 'Rätt gissat' }).getByRole('listitem')).toHaveCount(27)
     for (const prompt of prompts.values()) await expect(tv.getByText('Det var: ' + prompt)).toBeVisible()
     // #978: svarets bild är inläst, inte bara symbolen.
-    await expect.poll(() => tv.locator('.charad-lag .kort-bild img').evaluateAll(imgs => imgs.map(img => (img as HTMLImageElement).naturalWidth > 0))).toEqual([true, true, true])
+    await expect.poll(() => tv.locator('.charad-lag .charad-svar .kort-bild img').evaluateAll(imgs => imgs.map(img => (img as HTMLImageElement).naturalWidth > 0))).toEqual([true, true, true])
     await tv.screenshot({ path: `test-results/charadsvar-${width}.png` })
     // Spelarraden överst delar det långa namnet redan i dag (#965). Allt annat ska rymmas helt.
     await expect.poll(async () => (await cutText(tv)).filter(cut => !cut.startsWith('delat ord: Mjölkmustasch'))).toEqual([])

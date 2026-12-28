@@ -1,5 +1,5 @@
 import type { MinigameView } from '@tomteland/shared'
-import { CardPicture } from './CharadeCards'
+import { CharadeChoices } from './CharadeChoices'
 import { CharadeResult } from './CharadeResult'
 import { teamName } from './teamName'
 
@@ -13,11 +13,10 @@ export function CharadeTeams({ round, nisse, profiles }: Props) {
         {round.acts!.map(act => (
           <section key={act.team} aria-label={teamName(act.team - 1)}>
             <p><strong>{teamName(act.team - 1)}</strong> · {nisse(act.actor)} visar</p>
-            {act.answerCard && <CardPicture {...act.answerCard} />}
-            {act.answer && <p role="status">Det var: <strong>{act.answer}</strong></p>}
-            {act.correct.length
-              ? <CharadeResult seats={act.correct} nisse={nisse} profiles={profiles} detail={() => round.finished ? '+50' : '✓'} />
-              : round.finished && <p>Ingen gissade rätt.</p>}
+            {round.finished ? <>
+              <CharadeChoices round={{ ...act, points: round.points }} nisse={nisse} profiles={profiles} tight />
+              {!act.correct.length && <p>Ingen gissade rätt.</p>}
+            </> : !!act.correct.length && <CharadeResult seats={act.correct} nisse={nisse} profiles={profiles} detail={() => '✓'} />}
           </section>
         ))}
       </div>

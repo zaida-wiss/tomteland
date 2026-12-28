@@ -79,6 +79,17 @@ describe('julcharader med lag', () => {
     expect(tv(s).acts!.map(act => act.answer).every(Boolean)).toBe(true)
   })
 
+  // #1039: efter charaden står nissarna under det de valde, i varje lag för sig.
+  it('TV:n får varje lags felval efteråt', () => {
+    let s = started(11)
+    const guessers = s.players.filter(p => !actors(s).includes(p))
+    const wrong = guessers.find(p => teamOf(s, p) === 2)!
+    s = tap(s, wrong, false)
+    s = { ...s, game: play(s.game, { type: 'timeout' }, { now: s.game.minigame!.deadline, online: s.players })! }
+    expect(tv(s).acts![0]!.wrong).toEqual([])
+    expect(tv(s).acts![1]!.wrong!.map(choice => choice.seats)).toEqual([[s.players.indexOf(wrong) + 1]])
+  })
+
   it('lämnar en som visar fortsätter det andra lagets charad', () => {
     let s = started(11)
     const [gone, other] = actors(s)

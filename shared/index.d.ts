@@ -20,6 +20,8 @@ export interface MinigameView {
   answer?: string
   /** Julcharader (#978): svarets bildkort, när omgången är slut. */
   answerCard?: { id: string, symbol: string }
+  /** Julcharader, när charaden är slut: felvalda kort och platserna som valde dem. */
+  wrong?: { id: string, text: string, symbol: string, seats: number[] }[]
   /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
   correct?: number[]
   /** Sant på den egna mobilen när man har gissat rätt. */
@@ -40,7 +42,7 @@ export interface MinigameView {
   /** Över tio spelare: det egna lagets nummer (1-baserat). */
   team?: number
   /** Över tio spelare, bara i TV:ns vy: lagens charader, som visas samtidigt. */
-  acts?: { team: number, actor: number, correct: number[], answer?: string, answerCard?: { id: string, symbol: string } }[]
+  acts?: { team: number, actor: number, correct: number[], answer?: string, answerCard?: { id: string, symbol: string }, wrong?: MinigameView['wrong'] }[]
 }
 
 /** En köpt fördel. `price` är vad köparen betalade. */

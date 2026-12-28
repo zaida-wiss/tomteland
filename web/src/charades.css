@@ -30,29 +30,61 @@
 .kort-bild { position: relative; display: grid; place-items: center; width: 100%; max-width: 6rem; aspect-ratio: 1; font-size: 3rem }
 .kort-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: .5rem }
 .kort-bild img[hidden] { display: none }
-/* Kort mobil: mindre bild, så att ett helt kort och dess högtalare syns samtidigt (#928). */
-@media (max-height: 640px) {
-  .kort-bild { max-width: 3.25rem; font-size: 2rem }
-  .kort-plats { gap: .3rem }
-}
+/* Mobilens gissning (beslut 2026-12-27): korten får hela skärmen mellan marginalsymbolerna, minst två tredjedelar.
+   Rubrik, spelarrad och platsnamn göms; bara klockan, frågan och korten är kvar. */
+main:not(.tv) .charade:has(.kort-rutnat) { position: fixed; z-index: 2; inset: 3.25rem 0 3rem; display: flex; flex-direction: column; gap: .25rem; max-width: 32rem; margin-inline: auto; padding: .25rem; border-radius: 0; background: rgb(14 30 54) }
+main:not(.tv) .charade:has(.kort-rutnat) > h3 { display: none }
+main:not(.tv) .charade:has(.kort-rutnat) > :is(p, [role="timer"], [role="status"]) { margin: 0; text-align: center }
+main:not(.tv) .charade .kort-rutnat { flex: 1; min-height: 0; max-height: none; align-content: start }
+main:not(.tv) .kort-bild { max-width: min(100%, 30dvh) }
+
 .kort-last { display: grid; justify-items: center; gap: .5rem; min-height: 8rem; align-content: center }
 .kort-last p { margin: 0; font-size: 1.25rem }
 .kort-kryss { font-size: 2.5rem; vertical-align: middle }
 .kort-last [role="timer"] { font-size: 2rem }
 
-/* Svarets bild står bredvid svaret (#978), så att listan under får plats även med 29 rätta. */
-.charad-svar { display: flex; align-items: center; justify-content: center; gap: 1rem }
-.charad-svar p { margin: 0 }
-.charad-svar .kort-bild { width: clamp(4rem, 14vmin, 9rem); max-width: none; flex: none }
-/* Lång lista (fler än 16 rätta): bilden lyfts upp bredvid rubriken och tar ingen egen höjd från listan. */
-.charad-svar:has(+ .resultat.tät) .kort-bild { width: 4.5rem; margin-top: -2.5rem }
+/* Utfallet (ägaren 2026-12-27): ett kort per val, med nissarna under. Rätt svar först. */
+.charad-val { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .5rem; margin: 0; padding: 0; list-style: none }
+.charad-val-kort { --bredd: 14rem; display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: var(--bredd); max-width: 100%; text-align: center }
+.charad-val[data-antal=flera] .charad-val-kort { --bredd: 9.5rem; font-size: .85rem }
+.charad-val[data-antal=manga] .charad-val-kort { --bredd: 6.5rem; font-size: .7rem }
+.charad-val-kort > p { margin: 0; max-width: var(--bredd); line-height: 1.2; text-wrap: balance }
+.charad-val-kort .kort-bild { width: calc(var(--bredd) * .6); max-width: none }
+.charad-val-kort.charad-svar > p strong { display: block }
+.charad-val-kort.charad-svar .kort-bild img { outline: 2px solid #ffd98a }
+.charad-nissar, .charad-ansikten { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none }
+.charad-nissar { flex-wrap: nowrap; gap: .5rem }
+.charad-nisse { display: flex; flex-direction: column; align-items: center; font-size: .75rem; line-height: 1.15; white-space: nowrap }
+.charad-nisse .charad-figur svg { width: auto; height: 5.5rem }
+.charad-namn { display: flex; flex-direction: column }
+.charad-ansikten { gap: .1rem; max-width: 18rem }
+.charad-ansikten .charad-figur { display: block; width: 1.75rem }
+.charad-figur svg { display: block; width: 100%; height: auto }
+/* Namnet hörs av en skärmläsare men tar ingen plats. */
+/* Noll i mått, så att rutan är borta även när TV-vyn förstoras. */
+.bara-upplast { position: absolute; width: 0; height: 0; overflow: hidden; white-space: nowrap }
+
+/* Poängförklaringen är ett sammanhängande stycke med jämna rader (ägaren 2026-12-27). */
+.charad-poang { margin: .25rem auto 0; max-width: 34ch; text-align: center; line-height: 1.35; text-wrap: balance }
+.charad-poang:empty { display: none }
+.charade .charad-poang strong { font-size: inherit }
+.charad-eget { display: grid; gap: .35rem; justify-items: center; margin: 0 auto; max-width: 28ch; text-align: center; text-wrap: balance }
+.charad-eget p { margin: 0 }
 
 /* Lagens charader bredvid varandra på TV:n. */
 .charad-lag { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; width: 100%; align-items: start; text-align: center }
 .charad-lag section { display: grid; justify-items: center; gap: .3rem; min-width: 0 }
-.charad-lag .kort-bild { width: min(10vh, 100%) }
-/* Tre lag med nio rätta var ska rymmas: två tätare kolumner i varje lag. */
-.tv .charad-lag .resultat ol { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, auto); gap: .15rem .6rem; font-size: .75rem; line-height: 1.15 }
-.tv .charad-lag .resultat-ansikte { width: 1.7rem }
-.tv .charad-lag .resultat-namn { white-space: normal }
+/* Tre lag ska rymmas: små kort och ansikten i varje lags spalt. */
+/* Rätt svar på egen rad, felvalen tre i bredd under det. */
+.charad-lag .charad-val { gap: .25rem }
+.charad-lag .charad-val-kort { --bredd: 6rem; min-width: 0; width: var(--bredd); font-size: .8rem; gap: .15rem }
+.charad-lag .charad-val-kort.charad-svar { width: 100%; font-size: .9rem }
+.charad-lag .charad-val-kort.charad-svar > p { max-width: 100% }
+/* Felvalen två i bredd: bild, text och ansikten, så att tre lag får plats på 720 px. */
+.charad-lag .charad-val-kort:not(.charad-svar) { flex-direction: row; justify-content: center; width: calc(50% - .25rem); text-align: left }
+.charad-lag .charad-val-kort:not(.charad-svar) .kort-bild { flex: none }
+/* Symbolens storlek får inte göra den kvadratiska bilden hög. */
+.charad-lag .charad-val-kort .kort-bild { width: min(5.5vh, 2.75rem); font-size: 1rem }
+.charad-lag .charad-val-kort.charad-svar .kort-bild { width: min(8vh, 4.5rem) }
+.charad-lag .charad-ansikten { max-width: 100% }
 .charad-lag p { margin: 0 }

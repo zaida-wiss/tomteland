@@ -127,3 +127,44 @@ it('TV:n visar varje lags charad, med form och nummer, och efteråt varje lags s
 it('mobilen säger vilket lag man är med i', () => {
   expect(text(html({ team: 2, seat: 4 }, false))).toContain('Du är med i ● Lag 2')
 })
+
+// Ägaren 2026-12-27: nissarna står under bild och text för det de valde. Fler än tre på samma val visas som ansikten.
+const six = ['Alva', 'Bo', 'Cim', 'Dan', 'Eli', 'Fia', 'Gun']
+const faces = six.map((_, i) => ({ seat: i + 1, id: 'nisse-0' + (i + 1), playerName: undefined }))
+const outcome = (extra: Partial<MinigameView>) => renderToStaticMarkup(<Charades tv names={six} profiles={faces as never} guess={none}
+  round={{ ...round, finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, ...extra }} />)
+
+it('visar varje val med bild och text och nissarna under', () => {
+  const tv = outcome({ correct: [2], wrong: [{ id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', seats: [3, 4] }] })
+  const [right, wrong] = tv.split('<li class="charad-val-kort').slice(1)
+  expect(right).toContain('child-05.webp')
+  expect(text(right!)).toContain('Det var: En katt')
+  expect(text(right!)).toContain('Bo')
+  expect(wrong).toContain('child-08.webp')
+  expect(text(wrong!)).toContain('En fågel som flyger')
+  expect(text(wrong!)).toContain('Cim')
+  expect(wrong).toContain('aria-label="Valde En fågel som flyger"')
+})
+
+it('tre på samma val visas som hela nissar, fyra eller fler som ansikten', () => {
+  const three = outcome({ correct: [2, 3, 4], wrong: [] })
+  expect(three).toContain('charad-nisse')
+  expect(three).not.toContain('charad-ansikten')
+  const four = outcome({ correct: [2], wrong: [{ id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', seats: [3, 4, 5, 6] }] })
+  expect(four).toContain('charad-ansikten')
+})
+
+it('poängen förklaras i ett sammanhängande stycke', () => {
+  const tv = outcome({ correct: [2], wrong: [], payouts: [50, 50, 0, 0] })
+  expect(tv.match(/charad-poang/g)).toHaveLength(1)
+  expect(text(tv.split('charad-poang')[1]!)).toContain('Julcharaderna är slut. Den som har visat får lika mycket som den som gissat bäst.')
+})
+
+it('lagens utfall visar vem som valde vad', () => {
+  const tv = html({ finished: true, acts: [
+    { team: 1, actor: 1, correct: [2], answer: 'Stöpa ljus', wrong: [{ id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', seats: [4] }] },
+    { team: 2, actor: 3, correct: [], answer: 'Baka knäck', wrong: [] }
+  ] })
+  expect(tv).toContain('aria-label="Valde En fågel som flyger"')
+  expect(tv).toContain('aria-label="Rätt gissat"')
+})
