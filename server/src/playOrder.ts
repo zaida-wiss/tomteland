@@ -46,8 +46,8 @@ const BUILT: Built = {
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
 const ABOUT: Record<Picked | 'skridskor' | 'skridskolopp' | 'would-you-rather', string> = {
   'would-you-rather': 'Would you rather. Välj på mobilen vad du helst skulle göra, och gissa vad de flesta väljer.',
-  skridskolopp: 'Gunga från sida till sida för att få fart. Stå inte för länge åt ett håll. Ställ mobilen så att hela du syns.',
-  skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet och ställ mobilen så att hela du syns.',
+  skridskolopp: 'Sträck ut ena handen och andra benet, och byt, för dubbel fart. Stå inte för länge åt ett håll. Följ stegen på mobilen.',
+  skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet, och följ stegen på mobilen.',
   julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
   'gissa-tiden': 'Stoppa din tid på mobilen när du tror att två minuter har gått.',
   sorteringskampen: 'Sortera era egna bollar. Stoppa din tid på mobilen när du är klar.',
