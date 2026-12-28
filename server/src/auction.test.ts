@@ -321,3 +321,41 @@ describe('föremålen berättas', () => {
     expect(auctionManuscript()['fordel-peek']).toContain(about.peek)
   })
 })
+
+// Ägaren 2026-12-28: på telefonen kan man även köpa samtal och uppdrag under auktionen. De syns inte på TV:n.
+describe('köp av samtal och uppdrag under auktionen', () => {
+  const context = ctx()
+  const shop = (game: Game, player?: string) => view(game, player, 0, context.online).call
+
+  it('varje mobil får köpa, men TV:n får inget att visa', () => {
+    const game = openAuction(afterWindow(), context)
+    expect(shop(game, 'a')).toMatchObject({ price: 50, coins: 100, open: true })
+    expect(shop(game)).toBeUndefined()
+    expect(view(game, undefined, 0, context.online).auction!.items).toEqual(['peek', 'pass'])
+  })
+
+  it('ett köpt uppdrag läggs hos köparen, och auktionen fortsätter', () => {
+    const game = play(openAuction(afterWindow(), context), { type: 'buymission', player: 'a' }, context)!
+    expect(game.coins!.a).toBe(50)
+    expect(game.missions!.a).toHaveLength(1)
+    expect(game.auction!.resolved).toBeUndefined()
+  })
+
+  it('pengar som ligger i det egna budet går inte att handla för, så saldot blir aldrig negativt', () => {
+    let game = play(openAuction(afterWindow(), context), { type: 'bid', player: 'a', kind: 'peek', amount: 60 }, context)!
+    expect(shop(game, 'a')).toMatchObject({ coins: 40 })
+    expect(play(game, { type: 'buymission', player: 'a' }, context)).toBeUndefined()
+    game = play(game, { type: 'bid', player: 'b', kind: 'pass', amount: 50 }, context)!
+    game = play(game, { type: 'buymission', player: 'b' }, context)!
+    game = play(game, { type: 'pass', player: 'c' }, context)!
+    game = unraised(game)
+    expect(game.coins).toEqual({ a: 40, b: 0, c: 100 })
+  })
+
+  it('när allt är sålt går det inte längre att köpa', () => {
+    let game = openAuction(afterWindow(), context)
+    for (const player of ['a', 'b', 'c']) game = play(game, { type: 'pass', player }, context)!
+    expect(game.auction!.resolved).toBeDefined()
+    expect(play(game, { type: 'buymission', player: 'a' }, context)).toBeUndefined()
+  })
+})

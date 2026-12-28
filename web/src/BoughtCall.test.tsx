@@ -13,7 +13,9 @@ it('visar priset innan man har öppnat och stoppar vid för lågt saldo', () => 
   expect(rich).not.toContain('disabled')
   const poor = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
   expect(poor).toContain('disabled')
-  expect(poor).toContain('Du har 20')
+  // Ägaren 2026-12-28: saldot står bara högst upp, men det ska synas varför knapparna är gråa.
+  expect(poor).toContain('Du har inte råd')
+  expect(poor).not.toContain('Du har 20')
   expect(renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: false }} profiles={[]} buy={() => {}} buyMission={() => {}} />)).toBe('')
 })
 
@@ -33,4 +35,18 @@ it('avvisar, ringer upp med bild, presenterar sig och ger sedan ledtråden', () 
   expect(view('talking')).toContain('Hej, det är Pyret')
   expect(view('talking')).not.toContain(active.clue)
   expect(view('clue')).toContain(active.clue)
+})
+
+// Ägaren 2026-12-28: längst ner i auktionsvyn finns Samtal och Uppdrag, med det fasta priset under.
+it('på auktionen står namn och pris var för sig, och knapparna finns kvar gråa när man redan har köpt', () => {
+  const shop = (coins: number, open = true) => renderToStaticMarkup(
+    <CallShop auktion call={{ price: 50, coins, open }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  for (const name of ['Samtal', 'Uppdrag']) expect(shop(70)).toContain(`<span>${name}</span><span>50 tomtepengar</span>`)
+  expect(shop(70)).toContain('aria-label="Köp ett samtal · 50 tomtepengar"')
+  expect(shop(70)).not.toContain('disabled')
+  expect(shop(20).match(/disabled/g)).toHaveLength(2)
+  expect(shop(20)).toContain('Du har inte råd')
+  expect(shop(20)).not.toContain('Du har 20')
+  expect(shop(70, false).match(/disabled/g)).toHaveLength(2)
+  expect(shop(70, false)).toContain('Du har redan köpt på den här platsen')
 })

@@ -12,22 +12,31 @@ type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 
 // Knapparna i fönstret kring minispelet: ett samtal, med listan över alla bybor (#217), eller ett uppdrag (#219).
 // Priset syns före köpet, och det blir bara ett av dem per plats.
-export function CallShop({ call, profiles, buy, buyMission }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void }) {
+// På auktionen (`auktion`) står de längst ner med namn och fast pris under, och blir gråa med förklaring i stället för att försvinna.
+export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void, auktion?: boolean }) {
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number>()
-  if (!call.open) return null
+  if (!call.open && !auktion) return null
   const poor = call.coins < call.price
+  const off = poor || !call.open
   const villagers = call.villagers ?? []
   const chosen = picked === undefined ? undefined : villagers[picked]
   return (
-    <div className="call-shop">
-      <button type="button" disabled={poor} onClick={() => setOpen(true)}><Bild name="call" /> Köp ett samtal · {call.price} tomtepengar</button>
-      <button type="button" disabled={poor} onClick={buyMission}><Bild name="mission" /> Köp ett uppdrag · {call.price} tomtepengar</button>
-      {poor && <p>Du har {call.coins} tomtepengar.</p>}
-      {open && !poor && (
+    <div className={auktion ? 'call-shop call-shop-auktion' : 'call-shop'}>
+      {([['call', 'Samtal', () => setOpen(true)], ['mission', 'Uppdrag', buyMission]] as const).map(([bild, name, click]) => {
+        const label = `Köp ett ${name.toLowerCase()} · ${call.price} tomtepengar`
+        return (
+          <button key={bild} type="button" disabled={off} onClick={click} aria-label={auktion ? label : undefined}>
+            <Bild name={bild} />{auktion ? <span><span>{name}</span><span>{`${call.price} tomtepengar`}</span></span> : ` ${label}`}
+          </button>
+        )
+      })}
+      {/* Saldot står redan högst upp vid symbolen. Här står bara varför knapparna är gråa. */}
+      {off && <p>{call.open ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
+      {open && !off && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">
           <h2>Vem vill du ringa?</h2>
-          <p>{call.price} tomtepengar. Du har {call.coins}.</p>
+          <p>{call.price} tomtepengar.</p>
           <ElfPicker label="Bybor" selected={picked} onPick={setPicked}
             choices={villagers.map((villager, seat) => {
               const player = profiles.find(p => p.id === villager.id)
