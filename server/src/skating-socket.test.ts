@@ -58,5 +58,5 @@ it('mobilens rörelser flyttar den egna nissen på TV:n', async () => {
   tv.emit('skate', 'push')
   phones[0]!.emit('skate', 'flyg' as 'push')
   phones[0]!.emit('skate', 'push')
-  expect((await moved).skating!.racers).toEqual([{ seat: 1, pos: 1 }, { seat: 2, pos: 0 }])
+  expect((await moved).skating!.racers).toMatchObject([{ seat: 1, pos: 1, act: { move: 'push' } }, { seat: 2, pos: 0 }])
 })

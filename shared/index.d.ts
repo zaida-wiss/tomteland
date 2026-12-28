@@ -58,8 +58,11 @@ export interface Mission {
 /** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
 export type Framkommet = { text: string, private?: true }
 
-/** `waiting`: hindret nissen står vid. `ms`: tiden i mål. */
-export type SkateRacer = { seat: number, pos: number, waiting?: 'log' | 'hole' | 'branch', ms?: number }
+export type SkateMove = 'push' | 'jump' | 'duck' | 'left' | 'right'
+/** `drift`: snödrivan går bara att åka runt. */
+export type SkateKind = 'line' | 'branch' | 'hole' | 'drift'
+/** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen. */
+export type SkateRacer = { seat: number, pos: number, lane: number, stop: number, act?: { move: SkateMove, at: number }, ms?: number, out?: { kind: SkateKind, ms: number } }
 
 export interface GameView {
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
@@ -261,17 +264,19 @@ export interface GameView {
     round: number
     rounds: number
     length: number
+    /** Millisekunder per tag när nissen glider av sig själv (#1077). */
+    glide: number
     /** Spelarens nästa omgång (#1052), bara på mobilen. Saknas när man har åkt klart. */
     turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
     /** Banan och alla åkare, bara på TV:n. */
-    track: { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }[]
+    track: { at: number, lane: number, kind: SkateKind, side?: 'left' | 'right' }[]
     racers: SkateRacer[]
     /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
     results?: { seat: number, place: number, ms: number, amount: number }[]
     /** Den egna nissen, bara för åkaren själv. */
-    me?: SkateRacer
+    me?: SkateRacer & { ahead?: { kind: SkateKind, side?: 'left' | 'right', in: number } }
   }
   /** Misstänkt (#324), bara i spelarens egen vy under de tre minuterna. `target`: platsen man redan har pekat ut här. */
   accuse?: { price: number, coins: number, open: boolean, target?: number, gone?: number[] }

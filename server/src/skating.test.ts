@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, view, type Command, type Game } from './engine.js'
 import { play } from './testPlay.js'
-import { clears, COUNTDOWN, FIRST_COUNTDOWN, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK } from './skating.js'
+import { clears, COUNTDOWN, FIRST_COUNTDOWN, GLIDE, GRACE, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK, type Obstacle } from './skating.js'
 
-// Skridskoåkningen (#1016). Testgräns: spelmotorns play() och view() med styrd klocka.
+// Skridskoåkningen (#1016, #1077). Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b']
 let now = 1000
-const context = (online = players) => ({ now, online, draw: () => 0 })
+let seed = 0
+const context = (online = players) => ({ now, online, draw: (max: number) => seed % max })
 const run = (game: Game, command: Command, online?: string[]) => {
   const next = play(game, command, context(online))
   if (!next) throw new Error('nekat: ' + JSON.stringify(command))
@@ -22,77 +23,185 @@ function start(who = players) {
 type Move = 'push' | 'jump' | 'duck' | 'left' | 'right'
 const skate = (game: Game, player: string, move: Move) => play(game, { type: 'skate', moves: [{ player, move, at: now }] }, context()) ?? game
 const go = (game: Game) => { now = game.skating!.start; return run(game, { type: 'timeout' }) }
+/** Låter tiden gå till `ms` efter start, och gör det servern ska göra på vägen. */
+function until(game: Game, ms: number, online?: string[]) {
+  const end = game.skating!.start + ms, round = game.skating!.round
+  while (game.skating!.round === round && !game.skating!.finished && skatingCloses(game.skating!) <= end) {
+    now = skatingCloses(game.skating!)
+    game = run(game, { type: 'timeout' }, online)
+  }
+  if (game.skating!.round === round) now = end
+  return game
+}
+const mine = (game: Game, player = 'a') => view(game, player, now).skating!.me!
+/** Det som tar nissen förbi hindret i sitt spår: byta spår för en snödriva, annars hoppa eller ducka. */
+const right = (ahead: { kind: string, side?: 'left' | 'right' }): Move => ahead.kind === 'drift' ? ahead.side! : ahead.kind === 'hole' ? 'jump' : 'duck'
+/** Byter spår tills det första hindret i spåret är av sorten `kind`. */
+function choose(game: Game, player: string, kind: Obstacle['kind']) {
+  const goal = game.skating!.track.find(o => o.at === game.skating!.track[0]!.at && o.kind === kind)!.lane
+  while (game.skating!.skaters[player]!.lane !== goal) game = skate(game, player, goal < game.skating!.skaters[player]!.lane ? 'left' : 'right')
+  return game
+}
 
-/** Åker hela banan och gör rätt rörelse vid varje hinder. */
-function lap(game: Game, player: string, pace = PUSH_GAP) {
+/** Åker en omgång. `rows`: så många hinder som spelaren klarar. `pace`: hur ofta hen tar fart (0: aldrig). */
+function race(game: Game, how: Record<string, { rows?: number, pace?: number }>) {
   const round = game.skating!.round
-  while (game.skating!.round === round && !game.skating!.finished && game.skating!.skaters[player]!.ms === undefined) {
-    now += pace
-    const waiting = view(game, player, now).skating!.me!.waiting
-    game = skate(game, player, waiting ? (waiting === 'branch' ? 'duck' : 'jump') : 'push')
+  while (game.skating!.round === round && !game.skating!.finished) {
+    now += 250
+    if (skatingCloses(game.skating!) <= now) game = run(game, { type: 'timeout' })
+    for (const [player, { rows = 99, pace = 0 }] of Object.entries(how)) {
+      if (game.skating!.round !== round || game.skating!.finished) break
+      const me = mine(game, player)
+      if (me.ahead && me.ahead.in <= 750 && game.skating!.skaters[player]!.passed < rows) game = skate(game, player, right(me.ahead))
+      else if (pace && now % pace < 250) game = skate(game, player, 'push')
+    }
   }
   return game
 }
 
 describe('skridskoåkning', () => {
-  it('börjar med en nedräkning på TV:n och en bana med alla tre sorters hinder', () => {
-    const game = start()
-    const tv = view(game, undefined, now).skating!
-    expect(tv).toMatchObject({ stage: 'countdown', round: 1, rounds: ROUNDS, length: TRACK, remaining: FIRST_COUNTDOWN })
-    expect(tv.racers).toEqual([{ seat: 1, pos: 0 }, { seat: 2, pos: 0 }])
-    expect(new Set(tv.track.map(o => o.kind))).toEqual(new Set(['log', 'hole', 'branch']))
+  it('börjar med en nedräkning, och nissarna står i egna spår', () => {
+    const tv = view(start(), undefined, now).skating!
+    expect(tv).toMatchObject({ stage: 'countdown', round: 1, rounds: ROUNDS, length: TRACK, remaining: FIRST_COUNTDOWN, glide: GLIDE })
+    expect(tv.racers.map(r => [r.seat, r.pos])).toEqual([[1, 0], [2, 0]])
+    expect(new Set(tv.racers.map(r => r.lane)).size).toBe(2)
   })
 
-  it('rätt rörelse per hinder', () => {
-    expect((['jump', 'duck', 'left', 'right'] as const).filter(m => clears('log', m))).toEqual(['jump'])
-    expect((['jump', 'duck', 'left', 'right'] as const).filter(m => clears('hole', m))).toEqual(['jump', 'left', 'right'])
-    expect((['jump', 'duck', 'left', 'right'] as const).filter(m => clears('branch', m))).toEqual(['duck'])
+  // Ägaren: ”oavsett vart man åker på banan så måste det finnas hinder”, i alla fyra spåren.
+  it.each([0, 1, 2, 3, 5, 7])('har hinder i alla fyra spåren på varje rad, och aldrig något spår som är fritt (lott %i)', n => {
+    seed = n
+    const { track } = view(start(), undefined, now).skating!
+    seed = 0
+    expect(LANES).toBe(4)
+    const rows = [...new Set(track.map(o => o.at))]
+    expect(rows.length).toBe(4)
+    for (const [i, at] of rows.entries()) {
+      expect(at - (rows[i - 1] ?? 0)).toBeGreaterThanOrEqual(6)
+      expect(track.filter(o => o.at === at).map(o => o.lane).sort()).toEqual([0, 1, 2, 3])
+      // En enda snödriva per rad, så det finns alltid ett grannspår att byta till.
+      expect(track.filter(o => o.at === at && o.kind === 'drift').length).toBe(1)
+    }
+    // Lika svårt för alla: varje spår har en av varje sort.
+    for (let lane = 0; lane < LANES; lane++) expect(track.filter(o => o.lane === lane).map(o => o.kind).sort()).toEqual(['branch', 'drift', 'hole', 'line'])
+    // Tipspilen i snödrivans spår pekar aldrig av banan.
+    for (const { kind, side, lane } of track) {
+      if (kind !== 'drift') expect(side).toBeUndefined()
+      else expect([0, 1, 2, 3]).toContain(lane + (side === 'left' ? -1 : 1))
+    }
   })
 
-  it('räknar inga tag före start, och högst ett per kort stund', () => {
+  it('rätt rörelse per hinder: ducka under linan och bågen, hoppa över vaken. Snödrivan går bara att åka runt', () => {
+    const passing = (kind: Obstacle['kind']) => (['push', 'jump', 'duck', 'left', 'right'] as const).filter(m => clears(kind, m))
+    expect([passing('line'), passing('branch'), passing('hole'), passing('drift')]).toEqual([['duck'], ['duck'], ['jump'], []])
+  })
+
+  it('man byter spår när man vill, ett åt gången, men inte av banan', () => {
+    let game = until(go(start()), 1000)
+    const lane = () => mine(game).lane
+    const lanes = [lane()]
+    for (const move of ['left', 'left', 'left', 'right', 'right', 'right', 'right', 'right'] as const) {
+      game = skate(game, 'a', move)
+      lanes.push(lane())
+    }
+    expect(lanes).toEqual([1, 0, 0, 0, 1, 2, 3, 3, 3])
+  })
+
+  it('en missad tipspil är ingen krasch: man kraschar bara i det som står i spåret', () => {
+    let game = go(start())
+    game = choose(game, 'a', 'hole')
+    const first = game.skating!.track[0]!
+    game = until(game, first.at * GLIDE - 500)
+    game = skate(game, 'a', 'jump')
+    game = until(game, first.at * GLIDE + GRACE)
+    expect(mine(game).out).toBeUndefined()
+  })
+
+  it('byter man spår för sent åker man in i det som stod i spåret', () => {
+    let game = go(start())
+    game = choose(game, 'a', 'drift')
+    const at = game.skating!.track[0]!.at * GLIDE
+    game = until(game, at + GRACE)
+    expect(mine(game).out).toEqual({ kind: 'drift', ms: at })
+    expect(play(game, { type: 'skate', moves: [{ player: 'a', move: 'right', at: now }] }, context())).toBeUndefined()
+  })
+
+  it('nissen glider framåt av sig själv, och varje tag ger en skjuts', () => {
     let game = start()
     game = skate(game, 'a', 'push')
     expect(game.skating!.skaters.a!.pos).toBe(0)
-    game = go(game)
+    game = until(go(game), 2000)
+    expect(mine(game).pos).toBe(2)
     game = skate(game, 'a', 'push')
     game = skate(game, 'a', 'push')
-    expect(game.skating!.skaters.a!.pos).toBe(1)
+    expect(mine(game).pos).toBe(3)
     now += PUSH_GAP
     game = skate(game, 'a', 'push')
-    expect(game.skating!.skaters.a!.pos).toBe(2)
+    expect(mine(game).pos).toBeCloseTo(4 + PUSH_GAP / GLIDE)
   })
 
-  it('stannar vid ett hinder tills rätt rörelse kommer, och ingen åker ut', () => {
-    let game = go(start())
-    const first = game.skating!.track[0]!
-    for (let i = 0; i < first.at + 5; i++) { now += PUSH_GAP; game = skate(game, 'a', 'push') }
-    expect(view(game, 'a', now).skating!.me).toMatchObject({ pos: first.at, waiting: first.kind })
-    game = skate(game, 'a', first.kind === 'branch' ? 'jump' : 'duck')
-    expect(view(game, 'a', now).skating!.me!.waiting).toBe(first.kind)
-    game = skate(game, 'a', first.kind === 'branch' ? 'duck' : 'jump')
-    expect(view(game, 'a', now).skating!.me!.waiting).toBeUndefined()
-    now += PUSH_GAP
-    expect(skate(game, 'a', 'push').skating!.skaters.a!.pos).toBe(first.at + 1)
-  })
-
-  it('en rörelse strax före hindret räcker', () => {
-    let game = go(start())
-    const first = game.skating!.track[0]!
-    for (let i = 0; i < first.at - 1; i++) { now += PUSH_GAP; game = skate(game, 'a', 'push') }
-    game = skate(game, 'a', first.kind === 'branch' ? 'duck' : 'jump')
+  it('en skjuts tar aldrig nissen närmare ett hinder än ett tag, så att man hinner reagera', () => {
+    let game = until(go(start()), 4500)
+    game = skate(game, 'a', 'push')
+    expect(mine(game).pos).toBe(5)
     now += PUSH_GAP
     game = skate(game, 'a', 'push')
-    expect(view(game, 'a', now).skating!.me!.waiting).toBeUndefined()
+    expect(mine(game)).toMatchObject({ pos: 5.25, ahead: { in: 750 } })
+  })
+
+  it('mobilen får veta vad som står i spåret, och att den kraschade och när', () => {
+    let game = choose(go(start()), 'a', 'line')
+    game = until(game, 4000)
+    expect(mine(game).ahead).toEqual({ kind: 'line', in: 2000 })
+    game = skate(game, 'b', 'push')
+    now = game.skating!.start + 6 * GLIDE + GRACE
+    expect(mine(game).out).toEqual({ kind: 'line', ms: 6 * GLIDE })
+    expect(mine(game).pos).toBe(6)
+    expect(view(game, undefined, now).skating!.racers[0]!.out).toEqual({ kind: 'line', ms: 6 * GLIDE })
+  })
+
+  it.each<[string, number, boolean]>([
+    ['strax före hindret', -1000, true],
+    ['precis efter, inom fördröjningen', GRACE - 100, true],
+    ['alldeles för tidigt', -4000, false],
+    ['för sent', GRACE + 100, false]
+  ])('ett hopp %s', (_, offset, clear) => {
+    let game = choose(go(start()), 'a', 'hole')
+    const at = 6 * GLIDE
+    game = until(game, at + offset)
+    game = skate(game, 'a', 'jump')
+    game = skate(game, 'b', 'push')
+    game = until(game, at + GRACE + 200)
+    expect(mine(game).out === undefined).toBe(clear)
+    if (clear) expect(mine(game)).toMatchObject({ act: { move: 'jump' } })
+  })
+
+  it('en rörelse syns på TV:n direkt', () => {
+    let game = until(go(start()), 1000)
+    game = skate(game, 'a', 'left')
+    expect(view(game, undefined, now).skating!.racers[0]).toMatchObject({ lane: 0, act: { move: 'left', at: 1000 } })
+  })
+
+  it('är alla ute slutar omgången efter en kort stund, så att fallet hinner synas', () => {
+    let game = go(start())
+    const crash = 6 * GLIDE
+    game = until(game, crash + GRACE)
+    expect(game.skating!.round).toBe(1)
+    game = until(game, crash + LINGER)
+    expect(game.skating).toMatchObject({ round: 2 })
+    expect(view(game, undefined, now).skating).toMatchObject({ stage: 'countdown', remaining: COUNTDOWN })
+  })
+
+  it('den ena kraschar och den andra åker vidare i mål', () => {
+    const game = race(go(start()), { a: {}, b: { rows: 0 } })
+    expect(game.skating!.round).toBe(2)
+    expect(game.skating!.totals).toEqual({ a: TRACK * GLIDE, b: ROUND_LIMIT })
   })
 
   it('sex omgångar, sedan vinner den med kortast sammanlagd tid och får potten efter placering', () => {
     let game = start()
     for (let round = 1; round <= ROUNDS; round++) {
       expect(game.skating!.round).toBe(round)
-      game = go(game)
-      game = lap(game, 'a')
-      game = lap(game, 'b', PUSH_GAP * 2)
-      if (round < ROUNDS) expect(view(game, undefined, now).skating).toMatchObject({ stage: 'countdown', remaining: COUNTDOWN })
+      game = race(go(game), { a: { pace: 1000 }, b: { rows: 1 } })
     }
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
@@ -101,33 +210,31 @@ describe('skridskoåkning', () => {
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 
-  it('omgången tar slut vid tidsgränsen även om någon inte är i mål', () => {
-    let game = go(start())
-    game = lap(game, 'a')
-    now = skatingCloses(game.skating!)
-    expect(now).toBe(game.skating!.start + ROUND_LIMIT)
-    game = run(game, { type: 'timeout' })
-    expect(game.skating!.round).toBe(2)
+  it('bland dem som kraschat går den som kom längst före', () => {
+    let game = start()
+    for (let round = 1; round <= ROUNDS; round++) game = race(go(game), { a: { rows: 0 }, b: { rows: 1 } })
+    expect(view(game, undefined, now).skating!.results!.map(r => r.seat)).toEqual([2, 1])
   })
 
   it('en frånkopplad väntas inte in', () => {
-    let game = go(start())
-    game = lap(game, 'a')
-    game = run(game, { type: 'sync' }, ['a'])
+    let game = choose(go(start()), 'a', 'drift')
+    for (let i = 0; i < 6; i++) { now += PUSH_GAP; game = skate(game, 'a', 'push') }
+    game = until(game, 6000, ['a'])
     expect(game.skating!.round).toBe(2)
   })
 
-  it('ett nätavbrott pausar: klockan och rörelserna stannar', () => {
-    let game = go(start())
+  it('ett nätavbrott pausar: klockan, nissen och rörelserna stannar', () => {
+    let game = until(go(start()), 2000)
     const begun = game.skating!.start
     game = run(game, { type: 'drop' })
     now += 10000
     expect(skatingCloses(game.skating!)).toBe(Infinity)
     game = skate(game, 'a', 'push')
-    expect(game.skating!.skaters.a!.pos).toBe(0)
+    expect(mine(game).pos).toBe(2)
     game = run(game, { type: 'resume', player: 'a' })
     game = run(game, { type: 'resume', player: 'b' })
     expect(game.skating!.start).toBe(begun + 10000)
+    expect(mine(game).pos).toBe(2)
   })
 
   it('går att hoppa över, och menyn kommer sedan utan spår av banan', () => {
@@ -195,8 +302,4 @@ describe('heat', () => {
     expect(view(game, 'p1', now).skating!.turn).toBeUndefined()
   })
 
-  it('varje hål har en pil som visar vart man svänger', () => {
-    const track = view(start(), undefined, now).skating!.track
-    for (const { kind, side } of track) expect(side).toEqual(kind === 'hole' ? expect.stringMatching(/^(left|right)$/) : undefined)
-  })
 })
