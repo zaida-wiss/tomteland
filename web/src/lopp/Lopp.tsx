@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { ElfProfile, GameView, RaceRacer } from '@tomteland/shared'
 import { Resultattabell } from '../Resultattabell'
 import { bild, seconds } from '../skridsko/Bana'
-import { GOLVET, Nisse, useCountdown } from '../skridsko/Skridsko'
+import { GOLVET, KAMERAFEL, Nisse, useCountdown } from '../skridsko/Skridsko'
+import { Ljus, Rullstol, useStyrning } from '../skridsko/styrning'
 import { useMotion } from '../skridsko/useMotion'
 import { keepAwake } from '../awake'
 import '../skridsko/skridsko.css'
@@ -158,7 +159,7 @@ function beep(step: number) {
 }
 
 // Kameran och vad den ser (#1143). Rörelsen mäts mellan bilderna, så att ingen tom bild och ingen helkropp behövs.
-// Knapparna gör samma sak för den som inte kan eller vill röra sig.
+// Man styr med kroppen: här finns inga styrknappar.
 function Kamera({ send, counts, ready }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean, ready?: () => void }) {
   const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
   const [steps] = useState(createSteps)
@@ -228,23 +229,52 @@ function Kamera({ send, counts, ready }: { send: (side: Side, trouble?: Trouble)
           ))}
         </ol>
       )}
-      <p role="status" className="skridsko-kamerastatus">
-        {camera.error ? 'Kameran går inte att använda. Använd knapparna.'
+      <p role="status" className="skridsko-kamerastatus" data-kamerafel={camera.error || undefined}>
+        {camera.error ? KAMERAFEL
           : done ? '✓ Redo! Arm och ben ut, ena sidan och sedan andra.'
           : `Steg ${step + 1} av ${STEPS.length}: ${STEPS[step]!.text}.`}
       </p>
       {!found.legs && step > 0 && !done && !camera.error && <p>Benen syns inte: arm och tyngd räcker.</p>}
       {hint && !camera.error && <p><span aria-hidden="true">💡</span> {hint}</p>}
+      <Ljus light={camera.light} redo={done} />
+      {counts && <p>Skär: {strides}</p>}
+      <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={camera.again}>↻</button>
+    </>
+  )
+}
+
+// Alternativet utan att röra sig (#1143): tryck växelvis, lika snabbt som skären får komma.
+function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean }) {
+  const [strides, setStrides] = useState(0)
+  const last = useRef<Side>('mid')
+  const back = useRef(0)
+  function tap(side: Side) {
+    send(side)
+    if (side !== last.current) setStrides(n => n + 1)
+    last.current = side
+    window.clearTimeout(back.current)
+    back.current = window.setTimeout(() => send('mid'), TAP)
+  }
+  return (
+    <>
       <div className="skridsko-knappar lopp-knappar" role="group" aria-label="Gunga">
         {(['left', 'right'] as const).map(id => (
-          <button key={id} type="button" aria-label={id === 'left' ? 'Vänster' : 'Höger'} data-lit={lit === id || undefined}
-            onClick={() => { lean(id); window.setTimeout(() => lean('mid'), TAP) }}>
+          <button key={id} type="button" aria-label={id === 'left' ? 'Vänster' : 'Höger'} onClick={() => tap(id)}>
             <span aria-hidden="true">{id === 'left' ? '⬅' : '➡'}</span>
           </button>
         ))}
       </div>
       {counts && <p>Skär: {strides}</p>}
-      <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={camera.again}>↻</button>
+    </>
+  )
+}
+
+function Styrning({ send, counts, ready, racing }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean, ready?: () => void, racing?: boolean }) {
+  const [buttons, toggle] = useStyrning()
+  return (
+    <>
+      {buttons ? <Knappar send={send} counts={counts} /> : <Kamera send={send} counts={counts} ready={ready} />}
+      <Rullstol on={buttons} toggle={toggle} racing={racing} />
     </>
   )
 }
@@ -284,7 +314,7 @@ export function LoppMobil({ race, send, ready }: { race: Race, send: (side: Side
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising) && (
         <div className="skridsko-styr" hidden={!!me?.out || me?.ms !== undefined}>
-          <Kamera send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} />
+          <Styrning send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'} />
         </div>
       )}
     </div>

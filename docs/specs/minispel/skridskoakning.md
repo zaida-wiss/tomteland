@@ -102,7 +102,8 @@ Ingen bild sparas eller skickas. Servern får bara ord som `push` och `jump`, oc
 - Tolkning, inte bekräftad: gränserna räknas som andelar av axelbredden (luta en femtedel, sträcka upp en tiondel, huka en sjundedel).
 
 ## Tillgänglighet och säkerhet
-- Små knappar under kameran gör samma sak som rörelserna, för den som inte kan eller vill röra sig. Det går att spela helt utan kamera.
+- Man styr med kroppen. Den diskreta ♿-symbolen ger knappar för alla rörelser efter en bekräftelse, för den som inte kan röra sig eller när kameran inte fungerar. Valet sparas i mobilen och går inte att ändra under ett åk (ägaren 2026-12-28, #1143).
+- Mobilen mäter ljuset och säger till när det är för mörkt. Provläget visar hopp- och ducknivån och ljuset.
 - TV och mobil säger före start att golvet ska vara fritt från saker.
 - Vad man ska göra sägs med symbol och ord, aldrig bara färg.
 
