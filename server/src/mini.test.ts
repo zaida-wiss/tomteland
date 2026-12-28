@@ -34,7 +34,7 @@ it('bara minispel startar i menyn, utan mysterium', () => {
     expect(seen.menu?.map(item => item.id)).toEqual(MENU.map(item => item.id))
     expect(seen.menu?.every(item => item.open)).toBe(true)
     expect(seen.story).toBeUndefined()
-    expect(seen.cast).toBeUndefined()
+    expect(seen).not.toHaveProperty('cast')
     expect(seen.wait).toBeUndefined()
     expect(seen.auction).toBeUndefined()
     expect(seen.framkommet).toBeUndefined()

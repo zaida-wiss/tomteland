@@ -16,7 +16,7 @@ const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
 export function narrationManuscript(): Record<string, string> {
   return {
     'berattare-intro':
-      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
+      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',

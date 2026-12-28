@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { existsSync } from 'node:fs'
-import { events, scenes, sceneAt, sceneFor } from './scenes'
+import { existsSync, readFileSync } from 'node:fs'
+import { events, placeNames, placeScenes, scenes, sceneAt, sceneFor } from './scenes'
 
 // Publikt gränssnitt som testas: sceneFor(fas) ger miljön (bakgrunden) för spelets fas, och varje miljö har sina bildfiler.
 // Miljöerna är platshållare tills mysteriets platser är definierade; bara kopplingen fas -> miljö ändras då.
@@ -33,13 +33,38 @@ describe('sceneFor', () => {
     expect(new Set(rounds).size).toBe(5)
   })
 
-  // Fler platsbilder saknas än, så de sista minispelen återanvänder miljöer. Torget (byn) är minispel 1.
+  // #1116: bilden följer platsen, inte rundans nummer. Namnen är mysteriets.
+  test('varje plats har sin egen bild, oavsett runda', () => {
+    const places = ['torget', 'gamla biblioteket', 'skogsstigen', 'verkstaden', 'frusna sjön',
+      'kyrkan', 'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret']
+    expect(Object.keys(placeScenes).sort()).toEqual([...places].sort())
+    expect(new Set(places.map(place => sceneAt('round-2', false, false, place))).size).toBe(10)
+    for (const place of places) expect(sceneAt('round-7', false, false, place)).toBe(placeScenes[place])
+    expect(places.slice(6).map(place => placeNames[placeScenes[place]!])).toEqual(['Bastun', 'Pepparkaksbageriet', 'Renstallet', 'Julpostkontoret'])
+    expect(sceneAt('round-2', true, false, 'bastun')).toBe('auktionssalen')
+    expect(sceneAt('round-2', false, true, 'bastun')).toBe('detektivstugan')
+  })
+
+  // Sparade spel utan platsordning går efter rundan. Torget (byn) är plats 1.
+  test('alla nio platser förekommer också utan lottad plats', () => {
+    const rounds = phases.filter(p => p.startsWith('round-')).map(sceneFor)
+    expect(new Set(rounds).size).toBe(9)
+  })
+
   test('inget senare minispel faller tillbaka till torget', () => {
     for (const phase of phases.filter(p => p.startsWith('round-'))) expect(sceneFor(phase), phase).not.toBe('by')
   })
 })
 
 describe('scenes', () => {
+  test('varje miljö har en bakgrundsregel för TV och mobil', () => {
+    const css = readFileSync(new URL('./style.css', import.meta.url), 'utf8')
+    for (const [name, files] of Object.entries(scenes)) {
+      expect(css, name + ' TV').toContain(`html[data-scene=${name}] #root { --scene: url(/bakgrunder/${files.tv}.webp) }`)
+      expect(css, name + ' mobil').toContain(`html[data-scene=${name}] #root { --scene: url(/bakgrunder/${files.mobile}.webp) }`)
+    }
+  })
+
   test('varje miljö har en TV-bild och en mobilbild', () => {
     for (const [name, files] of Object.entries(scenes)) {
       expect(existsSync(new URL(`../public/bakgrunder/${files.tv}.webp`, import.meta.url)), name + ' TV').toBe(true)
