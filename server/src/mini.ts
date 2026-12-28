@@ -2,11 +2,11 @@
 // resultatlistan kommer menyn igen. Poängen räknas inom varje minispel.
 import type { Game, RoundContext } from './engine.js'
 import { MIN_PLAYERS } from './limits.js'
-import { startPicked, type Minigame } from './playOrder.js'
+import { startPicked, type Picked } from './playOrder.js'
 import { startSkating } from './skating.js'
 import { startWyr } from './wyr.js'
 
-export type MiniId = 'would-you-rather' | 'skridskor' | Exclude<Minigame, 'saker-pa-det-fysiskt'>
+export type MiniId = 'would-you-rather' | 'skridskor' | Picked
 
 /** Startpengarna i varje minispel (#1021), så att det går att satsa direkt. Bara i läge B. */
 export const START_COINS = 100
@@ -14,13 +14,13 @@ export const START_COINS = 100
 /** En ruta per byggt minispel, med minsta antalet spelare. */
 export const MENU: { id: MiniId, players: number }[] = ([
   'would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen', 'ballongtavling', 'reaktionsfoto',
-  'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor'
+  'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'paketet'
 ] as const).map(id => ({ id, players: MIN_PLAYERS }))
 
 /** Spelet är slut eller valet ångrat. Frasen i förra charaden ligger kvar i spelet, så att den inte upprepas. */
 export function toMenu(game: Game): Game {
   return { ...game, menu: true, pick: undefined, done: [], ready: undefined, overrides: undefined, summary: undefined, wait: undefined,
-    pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined,
+    pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined,
     skating: undefined,
     drawing: undefined, drawingMatch: undefined, wyr: undefined, earned: undefined }
 }
@@ -42,6 +42,6 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
 /** När alla är redo. Går spelet inte att starta kommer menyn tillbaka. */
 export function startMini(game: Game, context: RoundContext): Game {
   // Skridskoåkningen (#1016) finns bara här: spelordningen i Hela spelet är oförändrad.
-  const started = game.pick === 'skridskor' ? startSkating(game, context) : startPicked(game, game.pick as Minigame, context)
+  const started = game.pick === 'skridskor' ? startSkating(game, context) : startPicked(game, game.pick as Picked, context)
   return started ?? toMenu(game)
 }
