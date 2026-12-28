@@ -32,7 +32,7 @@ test('provläget: mittlinjen, armarna ut, zoner i grönt och skär, på en liten
   // Armarna ute: nu syns zonerna i grönt.
   await expect(page.locator('.akar-streck')).toHaveCount(4)
   await gung(page, 'skate')
-  await expect(page.getByRole('status')).toHaveText('✓ Redo! Arm och ben ut, ena sidan och sedan andra.', { timeout: 30000 })
+  await expect(page.getByRole('status')).toHaveText('✓ Redo! Vänster hand och höger ben, sedan tvärtom: dubbel fart.', { timeout: 30000 })
   await expect(page.locator('.akar-streck[data-lit]').first()).toBeAttached()
   await expect(page.getByText(/Skär: ([5-9]|\d\d)/)).toBeVisible()
   await expect(steps.filter({ hasText: 'klart' })).toHaveCount(4)
