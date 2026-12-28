@@ -9,11 +9,12 @@ html:has(main.tv[data-minispel]) .narrator { left: 0; }
 
 /* Skridskospelen: banan är bakgrunden, ljusare toning än platsbilderna så att den syns. */
 /* Utan panel bakom texten tonas platsens bild lite mer, så att kontrasten håller (WCAG AA). */
-html:has(main.tv[data-minispel="plats"]) #root { background: linear-gradient(#0d203eb3, #0d203ea8 45%, #0d203eb3), var(--scene) center / cover no-repeat fixed, #142c50; }
-html:has(main.tv[data-minispel="skridsko"]) #root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan.webp) center / cover no-repeat fixed, #142c50; }
-html:has(main.tv[data-minispel="skridsko"] .skridsko-framme) #root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan-framme.webp); }
-html:has(main.tv[data-minispel="lopp"]) #root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-1.webp) center / cover no-repeat fixed, #142c50; }
-html:has(main.tv[data-minispel="lopp"] .lopp-framme) #root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-4.webp); }
+/* #root två gånger väger tyngre än den lätta toningen för panelerna (#1122). */
+html:not([data-scene^=handelse], [data-scene^=lost]):has(main.tv[data-minispel="plats"]) #root#root { background: linear-gradient(#0d203eb3, #0d203ea8 45%, #0d203eb3), var(--scene) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="skridsko"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan.webp) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="skridsko"] .skridsko-framme) #root#root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan-framme.webp); }
+html:has(main.tv[data-minispel="lopp"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-1.webp) center / cover no-repeat fixed, #142c50; }
+html:has(main.tv[data-minispel="lopp"] .lopp-framme) #root#root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-4.webp); }
 .tv[data-minispel] .skridsko-framme { background: none; }
 /* Under åkningen täcker banan hela skärmen. Nissarnas platser räknas i banans egna mått, så de följer med. */
 .tv[data-minispel] .skridsko-scen { container-type: normal; }
