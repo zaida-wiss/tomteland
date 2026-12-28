@@ -12,6 +12,7 @@ import { Resultat } from './Resultat'
 import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
+import { Julmusik } from './JulmusikTv'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { ParcelMobile, ParcelTv } from './Parcel'
 import { berattarlogg } from './berattarlogg'
@@ -577,6 +578,7 @@ function App() {
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
+      {tv && !viewer && !ended && state && game && <Julmusik />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
         fallbackMs={(game.narrationText?.length ?? 80) * 65}
         onProgress={setNarrationProgress}

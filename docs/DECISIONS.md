@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Julmusik i bakgrunden på samtliga spel (ägaren, [#1109](https://github.com/zaida-wiss/tomteland/issues/1109))
+Ägaren: ”kan man även få lite passande julmusik i bakgrunden?”, ”ja, bygg julmusiken” och ”Lägg till julmusik i bakgrunden på samtliga spel.” Musiken hörs på TV:n genom hela spelet och under alla minispel, även kommande, se [minispelsreglerna](specs/minispel/README.md#julmusik-beslut-2026-12-28-1109).
+
+Tolkningar, ej bekräftade: musiken hörs bara på TV:n, inte i mobilerna eller på tittarlänken; den börjar vid första trycket på TV:n, sänks medan något talar och stängs av med TV:ns ljudknapp (samma knapp som för berättaren); fem fria melodier spelas i tur och ordning som speldosa, syntetiserade i webbläsaren utan ljudfiler.
+
 ## 2026-12-28 – Resultattabellen, lika i alla minispel (ägaren, [#1101](https://github.com/zaida-wiss/tomteland/issues/1101))
 Ägaren: ”i resultatlistan efter en spelomgång eller efter ett minispel så skall det vara i tabellformat, tydligt strukturerat. Ingen totalpoäng i spelet skall visas, endast poäng som man kammade hem under minispelet. Det ska vara tydliga rader, en för varje spelare, gärna olika färger så att man tydligt ser skillnad. Efter resultatet skall det visas om. någon använt någon fördel.” Och: ”Resultattabellen skall se likadan ut på alla minispel”. Resultatet visas bara på TV:n (”nej, resultatlistan skulle endast synas på tvn”, #981 gäller). Alla minispel, även framtida, använder samma tabell med samma utseende och kolumner: Plats, Spelare och Poäng. Ersätter den lodräta listan och ”från minispelet och totalt” (2026-12-24, #760) och de egna listorna i minispelen.
 

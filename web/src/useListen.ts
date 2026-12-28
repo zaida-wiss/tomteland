@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { duckWhile } from './julmusik'
 
 // Ett klipp i taget för flera små högtalare i samma vy. Ett nytt tryck på samma symbol stoppar.
 export function useListen() {
@@ -21,6 +22,7 @@ export function useListen() {
     if (again) return
     const sound = new Audio()
     audio.current = sound
+    duckWhile(sound)
     sound.src = `/audio/${clip}.mp3`
     sound.volume = 0.4
     setPlaying(clip)
