@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
 import { newGame, play, view, type Command, type Game, type RoundContext } from './engine.js'
-import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
+import { drawOrder, MINIGAMES, startMinigame, type Minigame } from './playOrder.js'
 
 // Inkopplingarna (#723–#727, #729, #730): varje färdigt minispel startar på sin lottade plats,
 // går att ta sig förbi och spelet går vidare. Testgräns: play() och view().
@@ -202,4 +202,29 @@ it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från plats
   expect(game.minigame).toBeUndefined()
   expect(game.series).toBeUndefined()
   expect(view(game, undefined, 1000).minigame).toBeUndefined()
+})
+
+// #916: ändras antalet spelare mellan två platser får samma minispel ändå inte komma två gånger i rad.
+it('spelar aldrig samma minispel två platser i rad när antalet spelare går mellan fyra och tre', () => {
+  const recorders = (played: Minigame[]) => Object.fromEntries(MINIGAMES.map(id =>
+    [id, (game: Game) => { played.push(id); return { ...game } }]))
+  const twice: string[] = []
+  let seed = 1
+  const draw = (size: number) => (seed = (seed * 48271) % 2147483647) % size
+  for (let lot = 0; lot < 300; lot++) {
+    const order = drawOrder(draw)
+    for (const [before, after] of [[4, 3], [3, 4]] as const) {
+      for (let place = 2; place < 10; place++) {
+        const played: Minigame[] = []
+        const at = (count: number) => ({ now: 1000, online: players.slice(0, count), wired: true })
+        const game: Game = { ...newGame(), players, order, wired: true, phase: `round-${place}` as Game['phase'] }
+        const first = startMinigame(game, at(before), recorders(played))
+        const firstId = played[0] ?? 'julcharader'
+        startMinigame({ ...first, phase: `round-${place + 1}` as Game['phase'] }, at(after), recorders(played))
+        const secondId = played[firstId === 'julcharader' ? 0 : 1] ?? 'julcharader'
+        if (firstId === secondId) twice.push(`${order.join()} plats ${place} ${before}→${after}: ${firstId}`)
+      }
+    }
+  }
+  expect(twice).toEqual([])
 })
