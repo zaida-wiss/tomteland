@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { goOn, skipIntro, expectPlayers, violations } from './helpers.js'
+import { goOn, skipIntro, expectPlayers, violations, redoRound } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Alla trycker Klar på resultatet efter en charad (#974).
@@ -75,13 +75,17 @@ test('Julcharader för två: tre charader var, 50 poäng per rätt och lika myck
   expect(await violations(tv), 'TV charadresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil charadresultat').toEqual([])
   await klar(phones)
+  await redoRound(tv, phones, 2, 6)
   await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
   await expect(phones[0].getByTestId('own-points')).toHaveText('Du har 0 poäng')
   await expect(phones[1].getByTestId('own-points')).toHaveText('Du har 50 poäng')
   for (const turn of [2, 3, 4, 5, 6]) {
     await expect(tv.getByText(`Omgång ${turn} av 6`)).toBeVisible({ timeout: 15000 })
     await rightGuess(phones[(turn - 1) % 2]!, phones[turn % 2]!)
-    if (turn < 6) await klar(phones)
+    if (turn < 6) {
+      await klar(phones)
+      await redoRound(tv, phones, turn + 1, 6)
+    }
   }
   await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
   for (const phone of phones) await expect(phone.getByText('Du fick 150 tomtepengar i julcharaderna.')).toBeVisible()

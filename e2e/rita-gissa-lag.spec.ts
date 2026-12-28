@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, redoRound } from './helpers.js'
 import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -65,6 +65,8 @@ test('fyra spelare delas i två lag, och nästa lag får rita efter en tur', asy
   }
   expect(await violations(tv)).toEqual([])
   await expect(tv.getByText('Laget har klarat 0 ord')).toBeVisible()
-  await expect(tv.getByText(/ritar för ● Lag 2/)).toBeVisible({ timeout: 25000 })
+  // #1075: nästa tur väntar på Redo från dem som är kvar.
+  await redoRound(tv, phones.filter(phone => phone !== drawer), 2, 6)
+  await expect(tv.getByText(/ritar för ● Lag 2/)).toBeVisible()
   for (const phone of phones) await phone.close()
 })
