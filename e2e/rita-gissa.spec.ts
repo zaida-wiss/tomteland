@@ -56,6 +56,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
       return box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 6))
     })).toBe(true)
   }
+  // Raden skrollas tillbaka till början, där den valda svarta pennan står.
+  await drawer.locator('.drawing-colors').evaluate(el => { el.scrollLeft = 0 })
   expect(await violations(drawer)).toEqual([])
   await expectNothingCut(drawer, 'mobil ritar')
   // #509: ljudknappen finns bara hos ritaren.

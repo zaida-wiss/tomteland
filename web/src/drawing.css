@@ -85,6 +85,7 @@
 }
 
 .drawing-tools {
+  width: min(100%, 24rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -100,8 +101,10 @@
 .drawing-colors {
   display: flex;
   gap: .4rem;
+  /* Bredden kommer utifrån: raden får aldrig tänja sidan. */
   flex: 1 0 100%;
-  min-width: 0;
+  width: 0;
+  min-width: 100%;
   overflow-x: auto;
   padding: 6px;
 }
