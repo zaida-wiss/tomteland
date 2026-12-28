@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { NISSENAMN } from './intro.js'
 import { violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 
@@ -34,7 +35,7 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   await pick.getByRole('button', { name: 'Nästa nissefigur' }).click()
   await pick.getByRole('button', { name: 'Välj', exact: true }).click()
   const arrive = phone.getByRole('dialog', { name: 'Ditt nissenamn' })
-  await expect(arrive.locator('.nisse-name')).toHaveText(/nisse$/i)
+  await expect(arrive.locator('.nisse-name')).toHaveText(new RegExp('^(' + NISSENAMN + ')$'))
   await expectPlayers(tv, 0)
   await arrive.getByRole('button', { name: 'Gå in' }).click()
   await expectPlayers(tv, 1)
@@ -48,17 +49,15 @@ test('efter QR-koden: först kameran med ovalen, sedan namnet, sedan lobbyn utan
   expect((await mine.locator('strong').boundingBox())!.y).toBeGreaterThanOrEqual(figure.y + figure.height - 1)
   // Nissen är störst: halva skärmen. Under står det riktiga namnet, och nissenamnet mycket mindre med citattecken.
   expect(figure.height).toBeGreaterThanOrEqual(phone.viewportSize()!.height * .45)
-  const nick = mine.locator('.nisse-line .name-text')
+  const nick = mine.locator('.nisse-line')
   const size = (node: Element) => parseFloat(getComputedStyle(node).fontSize)
   expect(await nick.evaluate(size)).toBeLessThanOrEqual(await mine.locator('strong').evaluate(size) * .6)
   expect((await nick.boundingBox())!.y).toBeGreaterThanOrEqual((await mine.locator('strong').boundingBox())!.y)
   expect(await nick.evaluate(node => [getComputedStyle(node, '::before').content, getComputedStyle(node, '::after').content])).toEqual(['"”"', '"”"'])
-  // Små tärningar till höger, i samma kolumn: en vid figuren och en vid nissenamnet. Ingen bakgrund.
-  const dice = [mine.getByRole('button', { name: 'Slumpa ny nissefigur' }), mine.getByRole('button', { name: 'Slumpa nytt nissenamn' })]
-  const [body, name] = await Promise.all(dice.map(async die => (await die.boundingBox())!))
-  expect(body!.x).toBeGreaterThanOrEqual(figure.x + figure.width - 1)
-  expect(Math.abs(body!.x - name!.x)).toBeLessThan(2)
-  expect(name!.x).toBeGreaterThanOrEqual((await nick.boundingBox())!.x + (await nick.boundingBox())!.width - 1)
+  // En liten tärning till höger om figuren, utan bakgrund. Namnet följer kroppen och har ingen egen (beslut 2026-12-28).
+  const dice = [mine.getByRole('button', { name: 'Slumpa ny nissefigur' })]
+  expect((await dice[0]!.boundingBox())!.x).toBeGreaterThanOrEqual(figure.x + figure.width - 1)
+  await expect(mine.getByRole('button', { name: 'Slumpa nytt nissenamn' })).toHaveCount(0)
   for (const die of dice) {
     await expect(die).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     expect(await die.evaluate(size)).toBeLessThanOrEqual(18)

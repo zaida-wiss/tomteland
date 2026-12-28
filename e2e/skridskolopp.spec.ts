@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import type { GameView } from '@tomteland/shared'
 import { expectPlayers, violations } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
-import { joinGame } from './intro.js'
+import { joinGame, NISSENAMN } from './intro.js'
 import { fyll } from './manga.js'
 
 // #1107 och #1108: skridskoloppet. Mobilen gungar (här med knapparna), och TV:n visar loppet och berättaren.
@@ -72,7 +72,7 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   await expect(lane(3)).toHaveAttribute('data-out', 'drift', { timeout: 15000 })
   // En liten textrad i kanten med namnet först. Ingen ruta, ingen ny vy, och det går inte att trycka på den.
   const line = tv.locator('.skamtrad')
-  await expect(line).toHaveText(/-Nisse: /)
+  await expect(line).toHaveText(new RegExp('(' + NISSENAMN + '): '))
   await expect(tv.locator('.narration-caption')).toHaveCount(0)
   await expect(tv.locator('.tv > header')).toBeVisible()
   await expect(line).toHaveCSS('pointer-events', 'none')

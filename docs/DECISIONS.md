@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Nissenamnet följer kroppen; eget namn bara i Bara minispel (ägaren, [#1151](https://github.com/zaida-wiss/tomteland/issues/1151))
+Ägaren: ”endast om man bara spelar minispel ska man kunna byta namn på nissen”. Nisse N01–N30 har ett fast namn, för spelare och bybor. Byter man kropp i lobbyn byts namnet med; efter start går kroppen inte att byta. Spelarens riktiga namn väljs fritt som förut. Ersätter att man väljer, slumpar eller skriver nissenamn i alla lägen, och att nissenamnen lottas ur listan med ”-Nisse”-namn. Se [nissar](specs/NISSAR_SPEC.md#nissenamnet-följer-kroppen-beslut-2026-12-28-1151).
+
+Tolkningar, ej bekräftade: läget väljs efter lobbyn, så namnet går att byta först när Bara minispel är valt, på mobilen vid menyn (och i lobbyn efter Börja om). Där går det att skriva, slumpa eller bläddra bland ”-Nisse”-namnen. En annan nisses fasta namn går inte att ta. Startar hela spelet gäller alltid kroppens namn.
+
 ## 2026-12-28 – Skämt och tips får inte avbryta spelet (ägaren, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138))
 Ägaren: ”skämten får inte avbryta spelet, det skall vara ett diskret [inslag] som berättaren säger”, och efter provspel: ”det kom upp en egen vy, istället för att berättaren sade ett skämt i farten utan att avbryta spelet”. Gäller alla minispel och båda skridskoloppen. Ersätter att TV:n visar förnamnet stort vid skämt och tips (#1108, #1115). Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
 
