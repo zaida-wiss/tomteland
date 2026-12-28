@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, view, type Command, type Game } from './engine.js'
 import { play } from './testPlay.js'
-import { clears, COUNTDOWN, FIRST_COUNTDOWN, GLIDE, GRACE, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK, type Obstacle } from './skating.js'
+import { clears, COUNTDOWN, EARLY, FIRST_COUNTDOWN, GLIDE, GRACE, WARN, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK, type Obstacle } from './skating.js'
 
 // Skridskoåkningen (#1016, #1077). Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b']
@@ -129,23 +129,24 @@ describe('skridskoåkning', () => {
     let game = start()
     game = skate(game, 'a', 'push')
     expect(game.skating!.skaters.a!.pos).toBe(0)
-    game = until(go(game), 2000)
-    expect(mine(game).pos).toBe(2)
+    game = until(go(game), 1000)
+    expect(mine(game).pos).toBe(1)
     game = skate(game, 'a', 'push')
+    game = skate(game, 'a', 'push')
+    expect(mine(game).pos).toBe(2)
+    now += PUSH_GAP
+    game = skate(game, 'a', 'push')
+    expect(mine(game).pos).toBeCloseTo(3)
+  })
+
+  // Ägaren 2026-12-28 (#1159): hindret ska synas i god tid. Ersätter att en skjuts fick ta nissen till ett tag före.
+  it('en skjuts tar aldrig nissen närmare ett hinder än tre tag, så att man hinner reagera', () => {
+    let game = until(go(start()), 2500)
     game = skate(game, 'a', 'push')
     expect(mine(game).pos).toBe(3)
     now += PUSH_GAP
     game = skate(game, 'a', 'push')
-    expect(mine(game).pos).toBeCloseTo(4 + PUSH_GAP / GLIDE)
-  })
-
-  it('en skjuts tar aldrig nissen närmare ett hinder än ett tag, så att man hinner reagera', () => {
-    let game = until(go(start()), 4500)
-    game = skate(game, 'a', 'push')
-    expect(mine(game).pos).toBe(5)
-    now += PUSH_GAP
-    game = skate(game, 'a', 'push')
-    expect(mine(game)).toMatchObject({ pos: 5.25, ahead: { in: 750 } })
+    expect(mine(game)).toMatchObject({ pos: 3.25, ahead: { in: 2750 } })
   })
 
   it('mobilen får veta vad som står i spåret, och att den kraschade och när', () => {
@@ -219,7 +220,11 @@ describe('skridskoåkning', () => {
   it('en frånkopplad väntas inte in', () => {
     let game = choose(go(start()), 'a', 'drift')
     for (let i = 0; i < 6; i++) { now += PUSH_GAP; game = skate(game, 'a', 'push') }
-    game = until(game, 6000, ['a'])
+    // Den frånkopplade duckar undan sitt första hinder och är alltså inte klar när omgången ska sluta. Skjutsen
+    // stannar tre tag före hindret (#1159), så fallet och eftersläpet kommer senare än förr.
+    now = game.skating!.start + 4000
+    game = skate(game, 'b', 'duck')
+    game = until(game, 6800, ['a'])
     expect(game.skating!.round).toBe(2)
   })
 
@@ -302,4 +307,29 @@ describe('heat', () => {
     expect(view(game, 'p1', now).skating!.turn).toBeUndefined()
   })
 
+})
+
+// Ägaren 2026-12-28 (#1159): ”strecket hoppa över och under måste komma i god tid”.
+describe('gott om tid före hindren', () => {
+  it('skären tar aldrig nissen närmare ett hinder än att beskedet hinner synas', () => {
+    let game = go(start())
+    for (let i = 0; i < 3; i++) {
+      now += PUSH_GAP
+      game = skate(game, 'a', 'push')
+      expect(mine(game).ahead!.in).toBeGreaterThanOrEqual(WARN)
+    }
+    expect(EARLY).toBeGreaterThanOrEqual(2500)
+  })
+})
+
+describe('den som har kraschat', () => {
+  it('får veta vad som hände tills man själv åker igen eller spelet är slut, också nästa omgång', () => {
+    let game = go(start(Array.from({ length: 6 }, (_, i) => 'p' + (i + 1))))
+    const rider = game.skating!.heats[0]![0]!
+    game = until(game, ROUND_LIMIT)
+    expect(game.skating!.round).toBe(2)
+    const now2 = view(game, rider, now).skating!
+    if (!game.skating!.heats[1]!.includes(rider)) expect(now2.fallen).toMatchObject({ kind: expect.any(String), ms: expect.any(Number) })
+    else expect(now2.fallen).toBeUndefined()
+  })
 })

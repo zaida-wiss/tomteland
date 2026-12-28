@@ -174,3 +174,15 @@ describe('ensam i turordning', () => {
     expect(game.race!.heats.flat()).toEqual(names(count))
   })
 })
+
+describe('den som har åkt i drivan', () => {
+  it('får veta det även när nästa heat körs, tills loppet är slut', () => {
+    let game = go(start(6))
+    const out = game.race!.heats[0]![0]!
+    now += 100
+    game = lean(game, out, 'left')
+    game = until(game, ROUND_LIMIT)
+    expect(game.race!.round).toBe(2)
+    expect(view(game, out, now).race!.fallen).toMatchObject({ ms: expect.any(Number) })
+  })
+})

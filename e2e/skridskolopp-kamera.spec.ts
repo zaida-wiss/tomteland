@@ -4,16 +4,20 @@ import { expectNothingCut } from './inget-kapas.js'
 import { joinGame } from './intro.js'
 import { drawnSway, gung } from './ritad-gungning.js'
 
-// #1143: man kommer framåt utan tom bild, nära kameran, och tre gröna steg räcker för att bli redo.
+// #1143: man kommer framåt utan tom bild, nära kameran, och gröna steg räcker för att bli redo.
 const shots = process.env.BILDER
 
-test('provläget: tre steg av grönt, och kanterna lyser vid ett skär', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 })
+test('provläget: mittlinjen, armarna ut, zoner i grönt och skär, på en liten mobil', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
   await drawnSway(page)
   await page.goto('/?prova=skridskolopp')
   const steps = page.getByRole('list', { name: 'Gör så här' }).getByRole('listitem')
-  await expect(steps).toHaveCount(3)
-  await expect(page.getByRole('status')).toContainText('Steg 1 av 3')
+  await expect(steps).toHaveCount(4)
+  await expect(page.getByRole('status')).toContainText('Steg 1 av 4')
+  await expect(page.locator('.akar-mitt')).toBeVisible()
+  // #1159: inga zoner förrän man står i mitten, och kameran har hela skärmen.
+  await expect(page.locator('.akar-streck')).toHaveCount(0)
+  expect(await page.locator('.akar-full').boundingBox()).toMatchObject({ x: 0, y: 0, width: 320, height: 640 })
   // Man styr med kroppen: inga styrknappar förrän man själv har valt dem.
   await expect(page.getByRole('button', { name: /^(Vänster|Höger)$/ })).toHaveCount(0)
   // Den som står stilla får inga skär.
@@ -23,11 +27,15 @@ test('provläget: tre steg av grönt, och kanterna lyser vid ett skär', async (
   await expectNothingCut(page, 'lopp steg')
   if (shots) await page.screenshot({ path: shots + '/lopp-steg-1.png', fullPage: true })
 
+  await gung(page, 'arms')
+  await expect(steps.filter({ hasText: 'klart' })).toHaveCount(2, { timeout: 20000 })
+  // Armarna ute: nu syns zonerna i grönt.
+  await expect(page.locator('.akar-streck')).toHaveCount(4)
   await gung(page, 'skate')
-  await expect(page.getByRole('status')).toHaveText('✓ Redo! Arm och ben ut, ena sidan och sedan andra.', { timeout: 15000 })
-  await expect(page.locator('.lopp-kant[data-lit]').first()).toContainText('✓')
+  await expect(page.getByRole('status')).toHaveText('✓ Redo! Arm och ben ut, ena sidan och sedan andra.', { timeout: 30000 })
+  await expect(page.locator('.akar-streck[data-lit]').first()).toBeAttached()
   await expect(page.getByText(/Skär: ([5-9]|\d\d)/)).toBeVisible()
-  await expect(steps.filter({ hasText: 'klart' })).toHaveCount(3)
+  await expect(steps.filter({ hasText: 'klart' })).toHaveCount(4)
   expect(await violations(page)).toEqual([])
   await expectNothingCut(page, 'lopp redo')
   if (shots) await page.screenshot({ path: shots + '/lopp-steg-klart.png', fullPage: true })
@@ -55,7 +63,7 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
   await expect(phones[0]!.getByRole('list', { name: 'Gör så här' })).toBeVisible()
   // Ingen trycker på Redo inför heatet: skären räcker.
   for (const phone of phones) await gung(phone, 'skate')
-  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 20000 })
+  await expect(tv.locator('.skridsko-lage')).toContainText('Start om', { timeout: 45000 })
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
   await expect.poll(async () => Number(await tv.locator('.skridsko-banor li[data-seat="1"]').getAttribute('data-pos')), { timeout: 30000 }).toBeGreaterThan(20)
   if (shots) {
@@ -63,4 +71,27 @@ test('i spelet: arm och ben gör en redo utan tryck och för nissen framåt', as
     await tv.screenshot({ path: shots + '/tv-aker.png' })
   }
   for (const phone of phones) await phone.close()
+})
+
+test('provläget för hinderbanan: samma steg, gröna zoner och streck att hoppa över och ducka under', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await drawnSway(page)
+  await page.goto('/?prova=skridskor')
+  const steps = page.getByRole('list', { name: 'Gör så här' }).getByRole('listitem')
+  await expect(steps).toHaveCount(6)
+  await expect(page.getByRole('status')).toContainText('Ställ dig på strecket i mitten')
+  // Man måste röra sig för att synas: figuren sträcker ut armarna först när kameran är igång.
+  await page.waitForTimeout(1500)
+  await gung(page, 'arms')
+  await expect(steps.filter({ hasText: 'klart' })).toHaveCount(2, { timeout: 20000 })
+  await expect(page.locator('.akar-streck')).toHaveCount(4)
+  await expect(page.locator('.akar-hopp')).toContainText('Hoppa över')
+  await expect(page.locator('.akar-duck')).toContainText('Ducka under')
+  await expect(page.locator('.akar-hopp')).toHaveCSS('border-top-style', 'solid')
+  await expect(page.locator('.akar-duck')).toHaveCSS('border-top-style', 'dashed')
+  // Bara rullstolssymbolen ger knappar.
+  await expect(page.getByRole('button', { name: /^(Vänster|Höger|Hoppa|Ducka|Ta fart)$/ })).toHaveCount(0)
+  expect(await violations(page)).toEqual([])
+  await expectNothingCut(page, 'hinder steg')
+  if (shots) await page.screenshot({ path: shots + '/hinder-steg.png' })
 })

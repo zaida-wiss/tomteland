@@ -33,6 +33,17 @@ const ARMS_ABOVE = .6
 const LEGS_BELOW = .65
 /** Midjan börjar här. */
 const WAIST = .5
+/** Sidostrecken sätts vid armbågen: drygt halvvägs från kroppens mitt till handen. */
+const ELBOW = .55
+/** Så stor del av bredden armen ska nå ut för att räknas som utsträckt. */
+const OUTSTRETCHED = .15
+
+// Hopp och duck (#1159): hur mycket överkroppen har flyttat sig uppåt eller nedåt mot bilden när man sist stod stilla.
+/** Så länge stilla innan bilden blir det nya utgångsläget, och så länge innan också en huk blir det. */
+const SETTLE = 400
+const ADOPT = 2500
+/** Så stor del av bilden måste ha ändrats. En nick är för liten. */
+const BODY = .012
 /** Så länge arm och ben får komma efter varandra. */
 const TOGETHER = 500
 type Limb = 'left' | 'right'
@@ -41,6 +52,7 @@ export function createFollower(width: number, height: number) {
   const past: Uint8Array[] = []
   let center: number | undefined
   let started: number | undefined
+  let moving = false
   // Åt vilket håll man är på väg, hur långt ut man har varit, när man senast rörde sig dit och var man vände sist.
   let heading = 0, far = 0, moved = 0, middle = 0
   const turns: { high?: number, low?: number } = {}
@@ -48,12 +60,57 @@ export function createFollower(width: number, height: number) {
   const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
   let legs = false
   let last: Limb | undefined
+  let armReach = ARM, legReach = LEG, elbowHalf = width * .3, shoulders = .4
+  let span: number | undefined
+  let still: number | undefined, standing: Uint8Array | undefined, offset = 0
+  let above = false, below = false
+
+  /** Armarnas utsträckta halva bredd, i punkter. Då sätts sidostrecken för just den här spelaren. */
+  function calibrate(half: number) {
+    elbowHalf = half
+    armReach = Math.min(.4, Math.max(.12, half * ELBOW / width))
+    // Benen når inte lika långt ut som armbågarna.
+    legReach = Math.min(LEG, armReach * .8)
+  }
+
+  /** Hur många punktrader innehållet har flyttat sig nedåt sedan utgångsläget. 0 när det inte är en höjdrörelse. */
+  function vertical(frame: Uint8Array) {
+    const channels = frame.length / (width * height)
+    const changed: number[] = []
+    for (let i = 0; i < frame.length; i += channels) if (Math.abs(frame[i]! - standing![i]!) > CHANGED) changed.push(i)
+    if (changed.length < width * height * BODY) return 0
+    const reach = Math.floor(height / 4), row = width * channels
+    const cost = (down: number) => changed.reduce((sum, i) => sum + Math.abs(frame[i]! - standing![Math.min(frame.length - row + i % row, Math.max(i % row, i - down * row))]!), 0)
+    const none = cost(0)
+    let best = 0, least = none
+    for (let down = -reach; down <= reach; down++) {
+      const next = down ? cost(down) : none
+      if (next < least) { least = next; best = down }
+    }
+    // Rörelser i sidled förklaras inte av en förflyttning i höjdled.
+    return least < none * .5 ? best : 0
+  }
+
+  function rise(frame: Uint8Array, time: number, moving: boolean) {
+    if (moving) still = undefined
+    else still ??= time
+    const rested = still !== undefined && time - still >= SETTLE
+    offset = standing ? vertical(frame) : 0
+    const jumpAt = Math.max(3, elbowHalf * .14), duckAt = Math.max(3, elbowHalf * .2)
+    const up = offset <= -jumpAt, down = offset >= duckAt
+    const jump = up && !above, duck = down && !below
+    above = up
+    below = down
+    if (rested && (!standing || !up && !down || time - still! >= ADOPT)) standing = frame.slice()
+    return { jump, duck, offset: offset / height, jumpAt: jumpAt / height, duckAt: duckAt / height }
+  }
 
   /** Vilken sida armen och benet är ute åt just nu. Båda sidorna på en gång är ingendera. */
   function limbs(frame: Uint8Array) {
     rest ??= frame.slice()
     const points = width * height, channels = frame.length / points
     const from = turns.high !== undefined && turns.low !== undefined ? middle : width / 2
+    let low = 0, high = 0, rows = 0, far = 0
     const out = new Uint8Array(points)
     for (let i = 0; i < frame.length; i++) {
       const diff = frame[i]! - rest[i]!
@@ -66,15 +123,25 @@ export function createFollower(width: number, height: number) {
       const dx = i % width + .5 - from, y = Math.floor(i / width) / height
       // Bilden är inte spegelvänd: spelarens vänster är bildens höger.
       const side = dx > 0 ? 'left' : 'right'
-      if (y < ARMS_ABOVE && Math.abs(dx) > width * ARM) arm[side]++
-      if (y >= LEGS_BELOW && Math.abs(dx) > width * LEG) leg[side]++
-      if (y >= WAIST && y < LEGS_BELOW && Math.abs(dx) > width * LEG) waist[side]++
+      if (y < ARMS_ABOVE && Math.abs(dx) > width * OUTSTRETCHED) {
+        low = Math.min(low, dx)
+        high = Math.max(high, dx)
+        rows += y
+        far++
+      }
+      if (y < ARMS_ABOVE && Math.abs(dx) > width * armReach) arm[side]++
+      if (y >= LEGS_BELOW && Math.abs(dx) > width * legReach) leg[side]++
+      if (y >= WAIST && y < LEGS_BELOW && Math.abs(dx) > width * legReach) waist[side]++
     }
     const one = ({ left, right }: Record<Limb, number>, least: number): Limb | undefined =>
       left >= least && left >= right * 2 ? 'left' : right >= least && right >= left * 2 ? 'right' : undefined
     // Ett ben når längre ut än midjan ovanför. Gör det inte det är det kroppen själv, nära kameran.
     for (const side of ['left', 'right'] as const) if (waist[side] >= 4) leg[side] = 0
-    return { arm: one(arm, 6), leg: one(leg, 4) }
+    // Båda armarna ungefär lika långt ut: då går det att mäta dem.
+    const out2 = -low >= width * OUTSTRETCHED && high >= width * OUTSTRETCHED && Math.min(-low, high) > Math.max(-low, high) * .6
+    span = out2 ? (high - low) / 2 : undefined
+    if (out2) shoulders = rows / far
+    return { arm: one(arm, 6), leg: one(leg, 4), from: from / width }
   }
 
   // En punkt har ett värde (gråskala) eller tre (färg).
@@ -113,12 +180,16 @@ export function createFollower(width: number, height: number) {
   }
 
   /** Bilden är inte spegelvänd: spelarens vänster är bildens höger. */
-  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb }
+  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb,
+    span?: number, jump: boolean, duck: boolean, centred: boolean,
+    /** Var strecken går, som andelar av bilden: sidostrecken från `from`, och axlarna med hopp- och ducknivå. */
+    lines: { armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
   function weight(frame: Uint8Array, time: number): Pick<Found, 'side' | 'seen' | 'trouble'> {
     started ??= time
     const before = past.length >= AGO ? past.shift() : past[0]
     past.push(frame.slice())
     const found = before && movement(frame, before)
+    moving = found !== undefined
     if (found !== undefined) {
       if (center === undefined) center = middle = far = found
       else center = (center + found) / 2
@@ -131,14 +202,16 @@ export function createFollower(width: number, height: number) {
   /** En bild in: var tyngden är, vilken arm och vilket ben som är ute, och om det blev ett skär. */
   function update(frame: Uint8Array, time: number): Found {
     const found = weight(frame, time)
-    const { arm, leg } = limbs(frame)
+    const { arm, leg, from } = limbs(frame)
+    const { jump, duck, offset, jumpAt, duckAt } = rise(frame, time, moving)
     if (arm) armAt[arm] = time
     if (leg) { legAt[leg] = time; legs = true }
     const recent = (at?: number) => at !== undefined && time - at < TOGETHER
     // Ett skär är arm och ben åt samma sida. Syns inte benen räcker armen och tyngden.
     const stroke = (['left', 'right'] as const).find(side => side !== last && recent(armAt[side]) && (legs ? recent(legAt[side]) : found.side === side))
     if (stroke) last = stroke
-    return { ...found, arm, leg, legs, stroke }
+    const centred = found.seen && Math.abs((center ?? 0) - width / 2) < width * .15
+    return { ...found, arm, leg, legs, stroke, span, jump, duck, centred, lines: { armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
   }
-  return { update }
+  return { update, calibrate }
 }

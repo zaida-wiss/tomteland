@@ -55,7 +55,7 @@ export type Racer = {
   ms?: number
   out?: { ms: number }
 }
-type Run = { pos: number, ms?: number, out?: true }
+type Run = { pos: number, ms?: number, out?: true, outMs?: number }
 export type Race = {
   round: number
   /** Vilka som åker i varje heat. Alla åker en gång. */
@@ -199,7 +199,7 @@ export function syncRace(game: Game, context: RoundContext): Game {
 
 function endHeat(game: Game, race: Race, context: RoundContext): Game {
   const runs = { ...race.runs }
-  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const } }
+  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const, outMs: r.out.ms } }
   if (race.round < race.heats.length) {
     const round = race.round + 1
     const next = race.heats[round - 1]!.filter(p => !game.left.includes(p))
@@ -240,6 +240,8 @@ export function raceView(game: Game, race: Race, player: string | undefined, now
     remaining: Math.max(0, (stage === 'countdown' ? race.start : race.start + ROUND_LIMIT) - at),
     racers: player === undefined ? Object.entries(race.racers).filter(([p]) => !game.left.includes(p)).map(([p, r]) => state(p, r)) : [],
     ...player === undefined && race.results && { results: race.results.map(({ player: name, ...result }) => ({ seat: seat(name), ...result })) },
-    ...mine && { me: state(player!, mine) }
+    ...mine && { me: state(player!, mine) },
+    // Den som åkte i drivan får veta det tills loppet är slut (#1159).
+    ...!mine && player !== undefined && !race.finished && race.runs[player]?.out && { fallen: { ms: race.runs[player].outMs ?? 0 } }
   }
 }

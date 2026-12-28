@@ -305,13 +305,15 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.skating && (tv
             // Inför ett heat (#1075) visar TV:n bara vilka som väntas.
             ? !game.preparation && <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
-            : (skating && <SkridskoMobil skating={game.skating}
-                send={move => { if (socket.connected) socket.volatile.emit('skate', move) }} />))}
+            : (skating && <SkridskoMobil skating={game.skating} paused={!!game.paused}
+                send={move => { if (socket.connected) socket.volatile.emit('skate', move) }}
+                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                  ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
-            : (race && <LoppMobil race={game.race}
+            : (race && <LoppMobil race={game.race} paused={!!game.paused}
                 send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }}
-                // Tre gröna steg i kameran räcker som Redo (#1143).
+                // Gröna steg i kameran räcker som Redo (#1143).
                 ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}

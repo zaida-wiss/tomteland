@@ -296,6 +296,8 @@ export interface GameView {
   /** Skridskoloppet (#1107). Kameran lämnar aldrig mobilen. `tau` är glidets tidskonstant i ms, `drift` avdriften per ms. */
   race?: {
     stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: avåkningen, när man inte längre är med i heatet (#1159). */
+    fallen?: { ms: number }
     round: number
     rounds: number
     length: number
@@ -315,6 +317,8 @@ export interface GameView {
   /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
   skating?: {
     stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: kraschen från en tidigare omgång, tills man själv åker igen (#1159). */
+    fallen?: { kind: SkateKind, ms: number }
     round: number
     rounds: number
     length: number
