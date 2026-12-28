@@ -73,14 +73,27 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 | --- | --- |
 | Ena handen och andra benet utåt, sedan tvärtom | Ta fart, dubbelt |
 | En hand eller fot utåt | Ta fart |
-| Upp förbi det gröna heldragna strecket | Hoppa |
+| Ett litet hopp över det gröna heldragna strecket vid golvet | Hoppa |
 | Ner förbi det gula streckade strecket | Ducka |
 | Arm och ben åt samma sida (0,4 sekunder) | Byt spår dit, utan fart |
 
 - Stegen: mitten, armbågarna ut, hoppa, ducka, vänster, höger.
+- Hopp- och ducklinjen syns hela tiden i kamerabilden, vågräta över hela bredden med HOPPA och DUCKA och pil, också med bara överkroppen (ägaren 2026-12-28: ”Vi ska ha en linje att hoppa över också”). Den lyser när man passerar, och förstärks när hindret närmar sig.
+- Hopplinjen ligger nära golvet, strax ovanför fötterna, efter var fötterna har synts; syns de inte ligger den vid bildens nederkant (ägaren 2026-12-28: ”den ska vara nära marken”). Ett litet hopp räcker. Klarat hopp eller duck lämnar en bock på linjen.
 - Hopp och duck mäts på hur överkroppen flyttar sig i höjdled, mot läget när man sist stod stilla. En nick räcker inte.
 - Medan arm och ben hålls åt samma sida visas en mätare. En sväng per gång man går in.
 - Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder.
+
+## Testet före första ronden (ägaren 2026-12-28, #1159)
+Ägaren: ”vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden”, ”innan man får trycka redo”. Gäller även loppet.
+
+- Varje klarad rörelse lyser grönt med bock. Rörelsestegen går aldrig vidare av sig själva.
+- Redo är grå med texten ”Kvar: …” tills de är gröna.
+- Fastnar man efter 8 sekunder kommer ett tips och ↻.
+- Mitten och armarna går vidare av sig själva (överkropp och vanligt mått duger).
+- Den som klarat testet gör det inte igen i samma flik; måtten återanvänds.
+- Med ♿ går Redo att trycka på direkt.
+- Den som väntar på andra kan rösta ”Starta ändå” på kameraskärmen, enligt samma majoritetsregel som annars.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).

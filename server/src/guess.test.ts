@@ -86,8 +86,11 @@ describe('gissningsvyn', () => {
   })
 
   it('visar antal rätt för alla efter en felgissning, aldrig kombinationen', () => {
-    const base = reach('round-7')
-    const { solution } = base.mystery!
+    const reached = reach('round-7')
+    const { solution } = reached.mystery!
+    // Platsen man står på visas öppet och lottas skilt från lösningen (#1116). Slumpen får inte göra dem lika här.
+    const elsewhere = sampleCatalogue.packs[0]!.places.find(place => place !== solution.place)!
+    const base = { ...reached, places: reached.places!.map(() => elsewhere) }
     const game = run(base, { type: 'guess', player: 'b', culprit: solution.culprit, item: 'fel', place: 'fel', motive: 'fel' })
     const expected = [{ seat: 2, correct: 1 }]
     expect(view(game).guessResults).toEqual(expected)

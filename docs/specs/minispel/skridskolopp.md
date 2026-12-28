@@ -23,8 +23,8 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Armar och ben mäts mot en bild som sakta närmar sig det vanligaste i varje punkt, så att rummet aldrig behöver visas tomt.
 - En streckad mittlinje visar var man ställer sig. Sedan armbågarna ut: gröna streck sätts där armar och ben ska passera, efter den egna kroppen. Går det inte att mäta används ett vanligt mått.
 - Strecken lyser med bock vid ett skär, och ligger precis där mätningen räknar.
-- Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Alla gröna räknas som Redo, och en liten Redo-knapp finns kvar.
-- Fastnar ett steg kommer ett tips efter 8 sekunder. Mitten släpps efter 6, armarna efter 8 och rörelserna efter 20 sekunder. Första steget kräver att någon syns.
+- Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Redo går att trycka på först när rörelsestegen lyst grönt, och räknas då av sig själv.
+- Rörelsestegen är obligatoriska före spelarens första rond (se [hinderbanan](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159)). Bara mitten (6 sekunder) och armarna (8 sekunder) går vidare av sig själva.
 - Kameran har hela skärmen, med en instruktion i taget. ♿ och ✕ (avsluta övningen) ligger diskret i nederkanten.
 - Har man åkt i drivan visar mobilen bara det, tills loppet är slut.
 - `/?prova=skridskolopp` visar samma sak utan spel.

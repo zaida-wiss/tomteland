@@ -14,9 +14,19 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-streck { position: absolute; width: 8px; margin-left: -4px; background: #2fd463; box-shadow: 0 0 0 2px #06192d }
 .akar-streck b { position: absolute; top: 45%; left: 50%; transform: translateX(-50%); padding: 0 .15rem; border-radius: .4rem; background: #06192d; font-size: 1rem; white-space: nowrap }
 .akar-streck[data-lit] { width: 16px; margin-left: -8px; background: #fff }
-.akar-hopp, .akar-duck { position: absolute; left: 0; right: 0; border-top: 7px solid #2fd463; filter: drop-shadow(0 0 2px #000); font-size: 1rem; font-weight: bold; text-align: left; line-height: 1.2; text-shadow: 0 0 3px #000, 0 0 3px #000 }
-.akar-duck { border-top: 7px dashed #ffd21f; text-align: right }
-.akar-hopp[data-lit], .akar-duck[data-lit] { border-top-width: 14px }
+.akar-hopp, .akar-duck { position: absolute; left: 0; right: 0; z-index: 1; border-top: 8px solid #2fd463; outline: 0; filter: drop-shadow(0 -2px 0 #fff) drop-shadow(0 0 3px #000); font-size: 1rem; font-weight: bold; line-height: 1.2; text-align: left }
+/* Hopplinjen ligger nära golvet: etiketten står ovanför strecket. */
+.akar-hopp { border-top: 0; border-bottom: 8px solid #2fd463; transform: translateY(-100%) }
+.akar-duck { border-top: 8px dashed #ffd21f; filter: drop-shadow(0 0 3px #000); text-align: right }
+/* Etiketten i strecket egen färg, så att den inte förväxlas med sidostrecken. */
+.akar-hopp b { border-radius: .4rem .4rem 0 0 }
+.akar-duck b { border-radius: 0 0 .4rem .4rem }
+.akar-hopp b, .akar-duck b { display: inline-block; padding: 0 .4rem; background: #2fd463; color: #06192d; white-space: nowrap }
+.akar-duck b { background: #ffd21f }
+.akar-hopp[data-next] { border-bottom-width: 14px; font-size: 1.4rem }
+.akar-duck[data-next] { border-top-width: 14px; font-size: 1.4rem }
+.akar-hopp[data-lit] { border-bottom-width: 16px; border-bottom-color: #fff }
+.akar-duck[data-lit] { border-top-width: 16px; border-top-color: #fff }
 .akar-du { position: absolute; left: 50%; transform: translate(-50%, -50%); padding: 0 .3rem; border-radius: 1rem; background: #06192d; font-size: .9rem; white-space: nowrap }
 .akar-laddar { position: absolute; bottom: 30%; padding: .2rem .4rem; border-radius: .5rem; background: #06192d; font-size: 1.4rem }
 .akar-laddar[data-side=left] { left: .3rem }
@@ -36,3 +46,4 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-full .akar-fot button.akar-redo { min-width: 6rem; min-height: 2.75rem; padding: .2rem 1.2rem; border: 2px solid #fff; background: #16662f; font-weight: bold }
 .akar-fot ul.skridsko-sett, .akar-fot p { font-size: .85rem }
 .akar-ensam { justify-content: center; overflow: auto }
+.akar-full .akar-fot button.akar-redo:disabled { border-style: dashed; border-color: #b9c2d0; background: #4a5568; color: #e2e8f0; opacity: 1 }

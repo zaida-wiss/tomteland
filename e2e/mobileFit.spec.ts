@@ -22,6 +22,13 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     const taller = await phone.addStyleTag({ content: '.own .nisse-line { padding-bottom: 12px }' })
     await expectMobileFit(phone)
     await taller.evaluate(element => (element as Element).remove())
+    // #1161: också det riktiga namnet går att skriva med tangentbordet framme.
+    await phone.locator('.own strong .name-text').click()
+    await phone.setViewportSize({ width: viewport.width, height: 300 })
+    await expect(phone.getByLabel('Ditt namn', { exact: true })).toBeInViewport()
+    await expectMobileFit(phone)
+    await phone.getByLabel('Ditt namn', { exact: true }).press('Enter')
+    await phone.setViewportSize(viewport)
     // Eget nissenamn går bara i Bara minispel (beslut 2026-12-28), så det tangentbordet prövas där.
     const friend = await browser.newPage({ viewport, isMobile: true })
     await joinGame(friend, url!)
