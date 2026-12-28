@@ -12,7 +12,7 @@ export const bild = (name: string) => `/skridsko/${name}.webp`
 // Bakgrundsbildens flyktpunkt och isens bredd, i procent av bilden.
 const MITT = 50.5, HORISONT = 42.3, NARA = 96
 /** Ett spårs bredd som andel av halva isen. Fyra spår, 0 längst till vänster. */
-const SPAR = .4
+const SPAR = .36
 const spar = (lane: number, half: number) => MITT + (lane - 1.5) * SPAR * half
 /** `ahead`: tag framför kameran. Längre bort blir allt mindre och närmare horisonten. */
 function place(ahead: number) {
@@ -89,7 +89,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
           {racers.map(({ seat, pos, here, lane, act, ms, out }) => {
             const { size, y, half: is } = place(Math.min(12, Math.max(0, here - camera)))
             // Längst ner är isen bredare än bilden. Nissar och namn hålls inom den.
-            const half = Math.min(is, 60)
+            const half = Math.min(is, 55)
             // Två i samma spår delar på bredden, så att ingen ligger ovanpå någon annan.
             const sharing = racers.filter(r => r.lane === lane)
             const width = SPAR * half / sharing.length, share = sharing.findIndex(r => r.seat === seat)
