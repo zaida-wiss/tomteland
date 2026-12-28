@@ -1161,8 +1161,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.news && { news: true },
     ...game.summary && { summary: game.summary === 'wyr' ? 'scores' as const : game.summary },
-    // Vilka som har tryckt Klar, så att TV:n kan visa vem som saknas.
-    ...(game.news || game.summary) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },
+    // Vilka som har tryckt Klar, så att spelbrädet kan visa vem som saknas (#1122).
+    ...(game.news || game.summary || game.done.length > 0) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },
     ...resultView(game) && { result: resultView(game) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).

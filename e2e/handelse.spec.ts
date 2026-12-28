@@ -54,6 +54,12 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
 
   const alarm = tv.locator('.story')
   await expect(alarm).toContainText('slår larm!')
+  // #1122: händelsen är gul och stor. Vem som är klar syns bara i spelbrädet, inte som ett antal.
+  const text = alarm.locator('strong')
+  await expect(text).toHaveCSS('color', 'rgb(255, 217, 138)')
+  expect(parseFloat(await text.evaluate(node => getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(28)
+  await expect(tv.locator('main')).not.toContainText(/\d+ av \d+ klara/)
+  await expect(tv.locator('.player-bar').getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(2)
   await onlyShows(tv, 'händelse')
   expect((await clip).ok()).toBe(true)
   await expect(tv.getByRole('button', { name: 'Hoppa vidare' })).toBeVisible()
@@ -72,7 +78,9 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await expectNothingCut(phones[0], 'mobil händelse')
   await expectMobileFit(phones[0])
 
-  for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Klar', exact: true }).click()
+  await expect(tv.locator('.player-bar').getByRole('img', { name: 'Klar', exact: true })).toHaveCount(1)
+  await phones[1].getByRole('button', { name: 'Klar', exact: true }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
   await expect(tv.getByText('slår larm')).toHaveCount(0)
   // Berättaren säger bara vad sakerna på auktionen är (#1074).
