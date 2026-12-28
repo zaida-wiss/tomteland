@@ -5,6 +5,10 @@
 .lopp-bana li .skridsko-bak { width: 85% }
 /* Fötterna står på punkten, och namnet under dem, så att skylten inte gömmer nissen. */
 .lopp-bana li .skridsko-namn { position: absolute; top: 100%; max-width: none; width: max-content; font-size: 2.1vh }
+.lopp-bana li .skridsko-namn { left: 50%; transform: translateX(-50%) }
+/* Vid kanten växer skylten inåt, så att inget namn kapas. */
+.lopp-bana li[data-edge=left] .skridsko-namn { left: calc(50% - 8cqw); transform: none }
+.lopp-bana li[data-edge=right] .skridsko-namn { left: auto; right: calc(50% - 8cqw); transform: none }
 .lopp-bana li:nth-child(even) .skridsko-namn { margin-top: 2.6vh }
 .lopp-bana li > strong { position: absolute; bottom: 25%; z-index: 2; font-size: 2.1vh }
 .lopp-bana li[data-out] .skridsko-nisse > :first-child { transform: rotate(150deg) }

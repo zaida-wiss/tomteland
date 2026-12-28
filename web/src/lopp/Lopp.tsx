@@ -89,7 +89,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
             const elf = profiles.find(p => p.seat === r.seat)
             const moving = race.stage === 'racing' && r.ms === undefined && !r.out && r.v > 1
             return (
-              <li key={r.seat} data-seat={r.seat} data-pos={Math.round(r.pos)} data-x={round(r.x)} data-out={r.out ? 'drift' : undefined} data-moving={moving || undefined}
+              <li key={r.seat} data-seat={r.seat} data-pos={Math.round(r.pos)} data-x={round(r.x)} data-out={r.out ? 'drift' : undefined} data-moving={moving || undefined} data-edge={x < 20 ? 'left' : x > 80 ? 'right' : undefined}
                 style={{ ...at(x, y, half * .4, size), zIndex: 2 + Math.round(size * 100) }}>
                 {r.ms !== undefined ? <strong>🏁 {seconds(r.ms)}</strong> : r.out ? <strong>💥 {seconds(r.out.ms)}</strong> : null}
                 <span className="skridsko-nisse">
