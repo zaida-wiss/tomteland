@@ -71,3 +71,8 @@ it('säger inte att sagan är slut förrän gissningarna är bedömda eller en v
   expect(narration({ ...final, solved: ['a'] })).toBe('berattare-slut')
   expect(narration({ ...final, winner: 'a' })).toBe('berattare-slut')
 })
+
+// #1135: byborna presenteras inte längre, så berättaren lovar inte det.
+it('berättarens inledning lovar ingen presentation av nissarna eller byborna', () => {
+  expect(narrationManuscript()['berattare-intro']).not.toMatch(/möta|byborna|nissarna/i)
+})

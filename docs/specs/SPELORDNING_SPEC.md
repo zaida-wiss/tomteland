@@ -7,7 +7,7 @@ Källa: [beslut 2026-12-26](../DECISIONS.md) om varvets ordning (#892) och [besl
 Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Minispel]` var.
 
 1. [Anslutningen](NISSAR_SPEC.md#anslutningen-beslut-2026-12-26-892) och portalen.
-2. Introduktion.
+2. Introduktion. Berättaren hälsar välkommen, ingen presenteras (beslut 2026-12-28, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)).
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
 4. Resultatlistan efter Would you rather, sedan [vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), var sin skärm.
 5. Ett varv för varje plats 2–10:

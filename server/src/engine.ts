@@ -1,5 +1,5 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast, framkommet, alarmText } from './presentation.js'
+import { presentation, framkommet, alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript, scripted, larmId } from './narration.js'
@@ -1150,7 +1150,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
     ...placeAt(game) && { place: placeAt(game) },
-    ...player === undefined && { story: presentation(game, names), ...cast(game) && { cast: cast(game) }, ...spoken && { narration: spoken } },
+    ...player === undefined && { story: presentation(game), ...spoken && { narration: spoken } },
     ...spoken && { narrationText: narrationManuscript()[spoken] },
     // Skämt och tips (#1108) gäller en viss nisse: namnet sägs först, och TV:n visar vem.
     ...about && { narrationFor: about.seat, ...player === undefined && { narration: about.clip } },
