@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 // Stegen efter QR-koden: hoppa över fotot, skriv namnet och välj Vuxen eller Barn (#544). Först då räknas man som spelare.
 export async function finishJoinSteps(phone: Page, name = 'Kim', level: 'Vuxen' | 'Barn' = 'Vuxen') {
@@ -40,9 +40,12 @@ async function answerCalls(phone: Page) {
   const call = phone.locator('.anonymous-call:not(.call-sheet)')
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
-    await call.getByRole('button', { name: 'Svara' }).click()
-    await call.getByRole('button', { name: 'Redo', exact: true }).click()
-    await call.getByRole('button', { name: 'Lägg på' }).click()
+    for (const name of ['Svara', 'Redo', 'Lägg på']) {
+      // Samtalet försvinner när detektivstugan stänger (#1117), också mitt i besvarandet (#1145). Då finns inget kvar att göra.
+      await expect(async () => {
+        if (await call.isVisible()) await call.getByRole('button', { name, exact: true }).click({ timeout: 1000 })
+      }).toPass()
+    }
   })
 }
 
