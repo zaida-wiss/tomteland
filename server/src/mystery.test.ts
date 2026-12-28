@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { devJump } from './devJump.js'
 import { newGame, play, view, type Phase } from './engine.js'
 import { createMystery } from './mystery.js'
 import { sampleCatalogue } from './story-blocks.js'
@@ -132,4 +133,24 @@ it('ersätter en ensam personlighetsantydning med ett neutralt block och sparar 
 it('provkatalogen håller familjeläget till försvinnande och stöld', () => {
   const events = sampleCatalogue.packs.filter(p => p.tone === 'family').map(p => p.event)
   expect(new Set(events)).toEqual(new Set(['disappearance', 'theft']))
+})
+
+it.each(['family', 'traditional', 'playful'] as const)('lottar aldrig mord när ett barn är med, i %s', tone => {
+  const group = [{ player: 'a' }, { player: 'b', child: true }]
+  const events = new Set<string>()
+  for (let index = 0; index < 8; index++) {
+    const result = createMystery(sampleCatalogue, { tone, profiles: group }, size => index % size)
+    if (result.ok) events.add(result.mystery.event)
+  }
+  const allowed = sampleCatalogue.packs.filter(pack => pack.tone === tone && pack.event !== 'murder').map(pack => pack.event)
+  expect([...events].sort()).toEqual(allowed.sort())
+})
+
+it('utvecklingsvyns hopp och bara minispel ger aldrig mord med barn', () => {
+  const players = ['a', 'b']
+  for (let round = 0; round < 40; round++) {
+    const jumped = devJump(newGame(), players, 'round-2', 0, ['b'])!
+    expect(jumped.mystery!.event).not.toBe('murder')
+  }
+  expect(play(newGame(), { type: 'start', players, mode: 'mini' })!.mystery).toBeUndefined()
 })

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
-import { placeScenes, scenes, sceneAt, sceneFor } from './scenes'
+import { placeNames, placeScenes, scenes, sceneAt, sceneFor } from './scenes'
 
 // Publikt gränssnitt som testas: sceneFor(fas) ger miljön (bakgrunden) för spelets fas, och varje miljö har sina bildfiler.
 // Miljöerna är platshållare tills mysteriets platser är definierade; bara kopplingen fas -> miljö ändras då.
@@ -40,6 +40,7 @@ describe('sceneFor', () => {
     expect(Object.keys(placeScenes).sort()).toEqual([...places].sort())
     expect(new Set(places.map(place => sceneAt('round-2', false, false, place))).size).toBe(10)
     for (const place of places) expect(sceneAt('round-7', false, false, place)).toBe(placeScenes[place])
+    expect(places.slice(6).map(place => placeNames[placeScenes[place]!])).toEqual(['Bastun', 'Pepparkaksbageriet', 'Renstallet', 'Julpostkontoret'])
     expect(sceneAt('round-2', true, false, 'bastun')).toBe('auktionssalen')
     expect(sceneAt('round-2', false, true, 'bastun')).toBe('detektivstugan')
   })

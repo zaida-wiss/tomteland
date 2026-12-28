@@ -4,6 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
+- Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
 - Auktionen: fördelarna på podier, och Samtal och Uppdrag längst ner i mobilen (i stage) – [#1123](https://github.com/zaida-wiss/tomteland/issues/1123)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101)
@@ -18,6 +20,7 @@
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
+- Berättarens skämt och tips till en viss nisse i alla minispel – [#1115](https://github.com/zaida-wiss/tomteland/issues/1115)
 - Nytt minispel: paketet som sprängs (i Bara minispel, väntar på dev) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)

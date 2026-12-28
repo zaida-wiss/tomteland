@@ -37,7 +37,8 @@ it('säger till den som gissat rätt att vänta, utan kort', () => {
 it('visar svaret och de rätta med summan efter varje charad på TV:n', () => {
   const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4] }))
   expect(shown).toContain('Det var: En katt')
-  expect(shown).toMatch(/Bo \+50 poäng · totalt 50 .*Dan \+50 poäng · totalt 50/)
+  expect(shown).toMatch(/Bo \+50 poäng .*Dan \+50 poäng/)
+  expect(shown).not.toContain('totalt')
   expect(shown).not.toContain('tomtepengar')
   expect(text(html({ finished: true, answer: 'En katt', correct: [] }))).toContain('Ingen gissade rätt.')
 })

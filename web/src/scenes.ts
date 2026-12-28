@@ -24,6 +24,13 @@ export const placeScenes: Record<string, Scene> = {
   stallet: 'stallet', julpostkontoret: 'julpostkontoret'
 }
 
+/** Platsens namn, så att man ser var i spelet man är (#1103). */
+export const placeNames: Record<Scene, string> = {
+  by: 'Byn', biblioteket: 'Biblioteket', skogsstigen: 'Skogsstigen', tomteverkstaden: 'Tomteverkstaden',
+  'frusna-sjon': 'Frusna sjön', kyrkan: 'Kyrkan', bastun: 'Bastun', pepparkaksbageriet: 'Pepparkaksbageriet', stallet: 'Renstallet',
+  julpostkontoret: 'Julpostkontoret', auktionssalen: 'Auktionssalen', detektivstugan: 'Detektivstugan'
+}
+
 // Reserv för spel som sparades innan platsordningen fanns.
 const byPhase: Record<string, Scene> = {
   'round-2': 'biblioteket', 'round-3': 'skogsstigen', 'round-4': 'tomteverkstaden',

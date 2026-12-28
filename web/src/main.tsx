@@ -40,7 +40,8 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
-import { sceneAt } from './scenes'
+import { placeNames, sceneAt } from './scenes'
+import { Plats } from './Resultattabell'
 import { alvFor, alvar } from './alvar'
 import { createRoot } from 'react-dom/client'
 import { QRCodeSVG } from 'qrcode.react'
@@ -201,10 +202,11 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
   const again = !!game.final?.closed && !game.winner && !game.final.tiebreak
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
+    <Plats.Provider value={mini ? undefined : placeNames[sceneAt(game.phase, !!game.auction, false, game.place)]}>
     <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.narrationFor && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.phase === 'intro' && game.cast && !game.paused && castStage && !game.wyr && (
         <div className="story"><Cast cast={game.cast} names={game.names} profiles={profiles} onDone={introDone} /></div>
       )}
@@ -379,6 +381,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
         </div>
       )}
     </div>
+    </Plats.Provider>
   )
 }
 

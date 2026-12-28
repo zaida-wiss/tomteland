@@ -256,3 +256,10 @@ main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 .drawing-tv:has(> .resultattabell) .drawing-svar { gap: .5rem }
 .drawing-tv:has(> .resultattabell) .drawing-svar .kort-bild { width: 7vh }
 .drawing-tv:has(> .resultattabell) :is(.drawing-status, .drawing-answer, .drawing-score) { font-size: 1rem }
+/* Tabellen ska få hela bredden, inte bara teckningarnas. */
+.drawing-tv:has(.resultattabell) { width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; align-self: stretch; }
+/* Efter turen står teckningen och ordet till vänster och resultattavlan till höger, så att båda syns ovanför berättaren. */
+.drawing-tv:not([data-teams]):has(.resultattabell) { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+.drawing-tv:not([data-teams]):has(.resultattabell) > * { grid-column: 1; }
+.drawing-tv:not([data-teams]):has(.resultattabell) > .resultattabell { grid-column: 2; grid-row: 1 / span 6; }
+.drawing-tv:not([data-teams]):has(.resultattabell) .drawing-board { width: min(100%, 30vh); }
