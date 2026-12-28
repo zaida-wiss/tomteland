@@ -5,8 +5,8 @@ import { POT_PER_PLAYER, prizes } from './pot.js'
 
 // Skridskoåkningen (#1016): serverns regler. Mobilen tolkar kameran och skickar bara rörelser. Servern räknar var
 // nisserna är. Reglerna står i docs/specs/minispel/SKRIDSKOAKNING.md.
-export type Move = 'push' | 'jump' | 'duck' | 'left' | 'right'
-export const MOVES: Move[] = ['push', 'jump', 'duck', 'left', 'right']
+export type Move = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
+export const MOVES: Move[] = ['sprint', 'push', 'jump', 'duck', 'left', 'right']
 export type Obstacle = { at: number, lane: number, kind: 'line' | 'branch' | 'hole' | 'drift', side?: 'left' | 'right' }
 type Kind = Obstacle['kind']
 /** Spår framåt på banan, 0 längst till vänster. */
@@ -27,9 +27,11 @@ export const COUNTDOWN = 8000
 export const PUSH_GAP = 250
 /** Så länge ett tag i banan tar när nissen glider av sig själv. */
 export const GLIDE = 1000
-/** En rörelse så länge före ett hinder räcker, och så länge efter (kamerans fördröjning). */
-const EARLY = 2000
-export const GRACE = 500
+/** En rörelse så länge före ett hinder räcker, och så länge efter (kamerans fördröjning). Generöst, för barn (#1159). */
+export const EARLY = 2500
+export const GRACE = 700
+/** Så länge före ett hinder som man minst hinner se det: en skjuts tar aldrig nissen närmare än så (#1159). */
+export const WARN = 3000
 /** Så länge en omgång där någon kraschat ligger kvar, så att fallet hinner synas. */
 export const LINGER = 3000
 
@@ -66,6 +68,8 @@ export type Skating = {
   reach: Record<string, number>
   /** De som har klarat ett hinder eller kommit i mål minst en gång, och därför får del av potten. */
   arrived: string[]
+  /** Vad var och en senast kraschade i, tills hen själv åker igen (#1159). */
+  crashed?: Record<string, NonNullable<Skater['out']>>
   /** Sätts medan spelet är pausat. */
   frozen?: number
   finished?: boolean
@@ -184,10 +188,13 @@ function advance(skating: Skating, from: Skater, move: Move, at: number): Skater
   if (rel < 0) return
   let skater = glide(skating.track, from, rel)
   if (done(skater)) return skater === from ? undefined : skater
+  // Ett diagonalt skär (`sprint`) är samma skjuts, dubbelt så lång (#1159).
+  const reach = move === 'sprint' ? 2 : 1
+  if (move === 'sprint') move = 'push'
   if (move === 'push' && rel - (skater.pushed ?? -PUSH_GAP) >= PUSH_GAP) {
-    // Skjutsen tar aldrig nissen närmare ett hinder än ett tag, så att man hinner se det och göra något.
-    const from = position(skater, rel), end = skater.passed < PLACES.length ? target(skater) - 1 : TRACK
-    skater = { ...skater, pos: Math.max(from, Math.min(end, from + 1)), since: rel, pushed: rel }
+    // Skjutsen stannar en bit före nästa hinder, så att man hinner se det och göra något.
+    const from = position(skater, rel), end = skater.passed < PLACES.length ? target(skater) - WARN / GLIDE : TRACK
+    skater = { ...skater, pos: Math.max(from, Math.min(end, from + reach)), since: rel, pushed: rel }
   }
   // Byta spår får man när man vill, ett åt gången.
   const step = move === 'left' ? -1 : move === 'right' ? 1 : 0
@@ -244,11 +251,16 @@ function endRound(game: Game, skating: Skating, context: RoundContext): Game {
     totals[p] = (totals[p] ?? 0) + (skating.skaters[p]!.ms ?? ROUND_LIMIT)
     reach[p] = (reach[p] ?? 0) + skating.skaters[p]!.pos
   }
+  const crashed = { ...skating.crashed }
+  for (const p of raced) {
+    if (skating.skaters[p]!.out) crashed[p] = skating.skaters[p]!.out
+    else delete crashed[p]
+  }
   const arrived = players.filter(p => skating.arrived.includes(p) || skating.skaters[p]?.ms !== undefined || !!skating.skaters[p]?.passed)
   if (skating.round < ROUNDS) {
     const round = skating.round + 1
     const next = skating.heats[round - 1]!.filter(p => !game.left.includes(p))
-    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, arrived, checked: undefined } }
+    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, arrived, crashed, checked: undefined } }
   }
   // Potten delas efter sammanlagd tid, sedan sträcka, mellan dem som har klarat något.
   const order = [...players].sort((a, b) => totals[a]! - totals[b]! || reach[b]! - reach[a]!)
@@ -290,6 +302,7 @@ export function skatingView(game: Game, skating: Skating, player: string | undef
     track: player === undefined ? skating.track : [],
     racers: player === undefined ? Object.entries(skating.skaters).filter(([p]) => !game.left.includes(p)).map(([p, skater]) => state(p, skater)) : [],
     ...player === undefined && skating.results && { results: skating.results.map(r => ({ seat: seat(r.player), place: r.place, ms: r.ms, amount: r.amount })) },
-    ...mine && { me: own(player!, mine) }
+    ...mine && { me: own(player!, mine) },
+    ...!mine && player !== undefined && !skating.finished && skating.crashed?.[player] && { fallen: skating.crashed[player] }
   }
 }

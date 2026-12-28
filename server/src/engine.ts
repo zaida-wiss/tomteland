@@ -152,7 +152,7 @@ const SAMPLE_CLUE = 'Provledtråd: jag såg fotspår i snön bakom bageriet.'
 export type Command =
   | { type: 'start', players: string[], tone?: Tone, mode?: 'mini' }
   | { type: 'host', action: 'pick', minigame: MiniId }
-  | { type: 'lean', leans: { player: string, side: Side, trouble?: Trouble, at: number }[] }
+  | { type: 'lean', leans: { player: string, side: Side, trouble?: Trouble, full?: boolean, at: number }[] }
   | { type: 'skate', moves: { player: string, move: Move, at: number }[] }
   | { type: 'host', action: 'menu' }
   | { type: 'ready' | 'override', phase: Phase, player: string }

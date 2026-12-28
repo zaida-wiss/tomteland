@@ -55,7 +55,7 @@ export type Racer = {
   ms?: number
   out?: { ms: number }
 }
-type Run = { pos: number, ms?: number, out?: true }
+type Run = { pos: number, ms?: number, out?: true, outMs?: number }
 export type Race = {
   round: number
   /** Vilka som åker i varje heat. Alla åker en gång. */
@@ -104,7 +104,7 @@ function glide(racer: Racer, rel: number): Racer {
 }
 
 /** Spelaren har börjat luta åt ett håll, eller ställt sig i mitten igen. */
-function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble): Racer | undefined {
+function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble, full?: boolean): Racer | undefined {
   if (rel < 0) return
   let racer = glide(from, rel)
   if (done(racer)) return racer === from ? undefined : racer
@@ -114,7 +114,7 @@ function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble): Rac
   const at = racer.since
   // För tätt efter förra bytet räknas inte, och då börjar väntan om: skakningar ger ingen fart alls.
   if (at - (racer.stride?.at ?? -MIN_GAP) >= MIN_GAP) {
-    racer = { ...racer, v: racer.v + STRIDE * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
+    racer = { ...racer, v: racer.v + STRIDE * (full ? 2 : 1) * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
   }
   return { ...racer, stride: { side, at } }
 }
@@ -152,13 +152,13 @@ export function startRace(game: Game, context: RoundContext): Game | undefined {
 }
 
 /** Lutningar från mobilerna, samlade sedan förra gången. Inget resultat när ingen av dem räknas. */
-export function leanRacers(game: Game, leans: { player: string, side: Side, trouble?: Trouble, at: number }[]): Game | undefined {
+export function leanRacers(game: Game, leans: { player: string, side: Side, trouble?: Trouble, full?: boolean, at: number }[]): Game | undefined {
   const { race } = game
   if (!race || race.finished || game.paused) return
   const racers = { ...race.racers }
   let changed = false
-  for (const { player, side, trouble, at } of leans) {
-    const racer = racers[player] && leanRacer(racers[player], side, at - race.start, trouble)
+  for (const { player, side, trouble, full, at } of leans) {
+    const racer = racers[player] && leanRacer(racers[player], side, at - race.start, trouble, full)
     if (racer) { racers[player] = racer; changed = true }
   }
   return changed ? { ...game, race: { ...race, running: true, racers } } : undefined
@@ -199,7 +199,7 @@ export function syncRace(game: Game, context: RoundContext): Game {
 
 function endHeat(game: Game, race: Race, context: RoundContext): Game {
   const runs = { ...race.runs }
-  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const } }
+  for (const [p, r] of Object.entries(race.racers)) runs[p] = { pos: r.pos, ...r.ms !== undefined && { ms: r.ms }, ...r.out && { out: true as const, outMs: r.out.ms } }
   if (race.round < race.heats.length) {
     const round = race.round + 1
     const next = race.heats[round - 1]!.filter(p => !game.left.includes(p))
@@ -240,6 +240,8 @@ export function raceView(game: Game, race: Race, player: string | undefined, now
     remaining: Math.max(0, (stage === 'countdown' ? race.start : race.start + ROUND_LIMIT) - at),
     racers: player === undefined ? Object.entries(race.racers).filter(([p]) => !game.left.includes(p)).map(([p, r]) => state(p, r)) : [],
     ...player === undefined && race.results && { results: race.results.map(({ player: name, ...result }) => ({ seat: seat(name), ...result })) },
-    ...mine && { me: state(player!, mine) }
+    ...mine && { me: state(player!, mine) },
+    // Den som åkte i drivan får veta det tills loppet är slut (#1159).
+    ...!mine && player !== undefined && !race.finished && race.runs[player]?.out && { fallen: { ms: race.runs[player].outMs ?? 0 } }
   }
 }

@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Nissenamnet följer kroppen, och eget namn går bara i Bara minispel (i stage) – [#1151](https://github.com/zaida-wiss/tomteland/issues/1151)
 - Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
 - Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
@@ -27,6 +28,7 @@
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Skridskoloppet: prova på riktig mobil att man kommer framåt nära kameran, med tre gröna steg (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
 - Skridskoloppet: ett skär är arm och ben ut åt samma sida, gröna var för sig: prova på riktig mobil (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
+- Hinderbanan med samma kamera som loppet, streck att hoppa över och ducka under: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
 - Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
 - Berättarens skämt och tips till en viss nisse i alla minispel – [#1115](https://github.com/zaida-wiss/tomteland/issues/1115)
 - Skämt och tips får inte avbryta spelet: en liten textrad i kanten, ingen egen vy – [#1138](https://github.com/zaida-wiss/tomteland/issues/1138)
