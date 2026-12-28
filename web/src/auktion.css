@@ -7,7 +7,20 @@
 .auktion-bud li[data-won="true"] { font-weight: bold }
 .auktion-val { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem }
 .auktion-val button { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; border-radius: 1.2rem; color: #fff7db; font: inherit; background: var(--glas); border: 1px solid var(--glas-kant) }
-.auktion-val button[aria-pressed="true"] { border: 3px solid #ffd36b }
+.auktion-val button[aria-pressed="true"] { border: 3px solid var(--fokus) }
+/* Föremålen är bilder att klicka på, med namnet under (#1074). Tre i bredd ryms på 320 px. */
+.auktion-bilder { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem }
+.auktion-bilder button { flex: 0 1 30%; flex-direction: column; gap: .1rem; min-width: 0; padding: .3rem .2rem; font-size: .85rem; line-height: 1.15 }
+.auktion-bilder .fordel-bild, .auktion-sak .fordel-bild { width: 2.5rem; height: 2.5rem }
+.auktion-sak { display: flex; justify-content: center }
+.auktion-budval { display: grid; gap: .4rem }
+.auktion-om { display: flex; align-items: center; justify-content: center; gap: .5rem }
+.auktion-lagg { display: flex; align-items: center; justify-content: center; gap: .5rem }
+.auktion-lagg button { padding-inline: .8rem }
+.auktion input { width: 3.5rem }
+/* Auktionen ligger direkt i vyn, inte i en ruta ovanpå bakgrunden (#1074). Texten har en egen mörk platta för kontrasten. */
+main:not(.tv) .panel > .game:has(.auktion-mobil)::before { display: none }
+.auktion-mobil p { justify-self: center; padding: .1rem .7rem; border-radius: 1rem; background: rgb(12 24 48 / .82) }
 .auktion label { display: flex; align-items: center; justify-content: center; gap: .5rem }
-.auktion input { width: 6rem; min-height: 44px; font: inherit }
+.auktion input { min-height: 44px; font: inherit }
 .auktion-vantar { opacity: .85 }

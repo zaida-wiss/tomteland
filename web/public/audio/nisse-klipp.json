@@ -163,5 +163,10 @@
   "reaktion-36": "Paketet har ditt namn på sig. Det morrar.",
   "gissa-tiden-tv": "Vänd mobilen med baksidan uppåt. Tryck på stopp när du tror att två minuter har gått.",
   "gissa-tiden-tv-utslag": "Vänd mobilen med baksidan uppåt. Tryck på stopp när du tror att trettio sekunder har gått.",
-  "gissa-tiden-sen": "Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida."
+  "gissa-tiden-sen": "Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.",
+  "fordel-reveal": "Avslöja uppdrag: Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.",
+  "fordel-peek": "Tjuvkika: Välj en spelare och få hens nyaste ledtråd.",
+  "fordel-pass": "Friköp: Skicka uppgiften vidare när du blir utpekad.",
+  "fordel-hacker": "Hacker: Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.",
+  "fordel-point": "Peka ut: Bestäm vem som får göra en uppgift."
 }

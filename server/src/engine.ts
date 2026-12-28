@@ -21,7 +21,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { MENU, pickMinigame, startMini, toMenu, type MiniId } from './mini.js'
 import { addEarned, resultView } from './result.js'
-import { hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
+import { ITEMS, hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
 
 export type { Phase, RoundContext }
 
@@ -38,6 +38,8 @@ export type Game = {
   mystery?: Mystery
   /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
   order?: Minigame[]
+  /** Det senast startade minispelet och dess plats (#916). */
+  lastPlayed?: { phase: string, id: Minigame }
   phase: Phase
   players: string[]
   left: string[]
@@ -943,6 +945,7 @@ function auctionView(game: Game, auction: Auction, player: string | undefined, n
   return {
     ...sales && player === undefined && { war: sales.map(({ leader, ...time }) => ({ kind: leader.kind, seat: seat(leader.player), amount: leader.amount, ...time })) },
     items: auction.items,
+    about: Object.fromEntries(auction.items.map(kind => [kind, ITEMS[kind].text])),
     resolved: auction.resolved !== undefined,
     acted: [...auction.bids.map(b => b.player), ...auction.passed].map(seat).sort((a, b) => a - b),
     // Buden visas bara på TV:n, och bara när alla har bjudit eller avstått.

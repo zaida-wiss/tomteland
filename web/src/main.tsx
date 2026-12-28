@@ -251,7 +251,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
           {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={game.names ?? []} />
-            : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction}
+            : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction} heard={!game.narrating}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }}
                 raise={amount => { if (socket.connected) socket.emit('raise', amount) }} />)}
@@ -277,7 +277,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
                 send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
           {game.bet && (tv || betting) && (tv
-            ? <SakerPaDetTv bet={game.bet} names={game.names} />
+            ? <SakerPaDetTv bet={game.bet} names={game.names} profiles={profiles} />
             : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
