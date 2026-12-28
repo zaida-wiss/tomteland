@@ -1088,7 +1088,7 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive }
+  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive, event: game.mystery!.event }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).

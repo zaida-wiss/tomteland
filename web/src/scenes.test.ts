@@ -53,3 +53,8 @@ test('varje händelse har en bild', () => {
   expect(events).toEqual(['theft', 'disappearance', 'murder', 'kidnapping'])
   for (const event of events) expect(existsSync(new URL(`../public/handelser/${event}.webp`, import.meta.url)), event).toBe(true)
 })
+
+// #1136: när mysteriet är löst har händelsen en slutbild.
+test('varje händelse har en slutbild', () => {
+  for (const event of events) expect(existsSync(new URL(`../public/handelser/${event}-lost.webp`, import.meta.url)), event).toBe(true)
+})

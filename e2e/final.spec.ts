@@ -1,3 +1,4 @@
+import { svagText } from './glas.js'
 import { test, expect, type Page } from '@playwright/test'
 import { skipSummary, skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -193,11 +194,17 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   await expect.poll(() => ready).toBe(true)
 
   show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
-    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken' } })
+    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken', event: 'theft' } })
   const reveal = tv.getByRole('group', { name: 'Avslöjandet' })
   const next = reveal.getByRole('button', { name: 'Nästa', exact: true })
   await expect(reveal.getByText('Kalle löste mysteriet!')).toBeVisible()
   await expect(reveal.getByText('lykta', { exact: false })).toHaveCount(0)
+  // #1136: slutbilden fyller skärmen, utan ruta, med vinnaren längst ner.
+  await expect(tv.locator('html')).toHaveAttribute('data-scene', 'lost-theft')
+  await expect(tv.locator('#root')).toHaveCSS('background-image', /\/handelser\/theft-lost\.webp/)
+  await expect(tv.locator('main > section').last()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  expect((await reveal.getByText('Kalle löste mysteriet!').boundingBox())!.y).toBeGreaterThan(tv.viewportSize()!.height * .6)
+  expect(await svagText(tv), 'TV slutbild, kontrast').toEqual([])
   expect(await violations(tv)).toEqual([])
 
   await next.click()

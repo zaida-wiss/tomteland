@@ -77,6 +77,16 @@ html[data-scene^=handelse] #root { background: linear-gradient(#06122b99, #06122
 @media (orientation: portrait) { html[data-scene^=handelse] #root { background: linear-gradient(#06122bb3, #06122ba6 50%, #06122bbf), var(--scene) var(--scene-x) bottom / cover no-repeat fixed, #142c50 } }
 html[data-scene^=handelse] main section { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
 html[data-scene^=handelse] main .panel > .game::before { display: none }
+
+/* Löst mysterium (#1136): slutbilden fyller TV:n. Vinnaren står först ensam längst ner, sedan visas resten på glas över bilden. */
+html[data-scene=lost-theft] #root { --scene: url(/handelser/theft-lost.webp) }
+html[data-scene=lost-disappearance] #root { --scene: url(/handelser/disappearance-lost.webp) }
+html[data-scene=lost-murder] #root { --scene: url(/handelser/murder-lost.webp) }
+html[data-scene=lost-kidnapping] #root { --scene: url(/handelser/kidnapping-lost.webp) }
+html[data-scene^=lost] #root:has(> main.tv) { background: linear-gradient(#06122b00 55%, #06122bd9 85%), var(--scene) center bottom / cover no-repeat fixed, #142c50 }
+html[data-scene^=lost] main:has(.avslojande[data-step="0"]) section { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+html[data-scene^=lost] main:has(.avslojande[data-step="0"]) .game { position: fixed; left: 18vw; right: 4vw; bottom: 4vh; margin: 0; text-shadow: 0 2px 4px #000, 0 0 16px #000 }
+html[data-scene^=lost] .avslojande[data-step="0"] .vinnare { color: var(--guld); font-size: clamp(1.75rem, 3.2vw, 3rem) }
 /* Texten står i bildens mörkare nedre del, till höger om berättaren. */
 html[data-scene^=handelse] .story strong { position: fixed; left: 18vw; right: 4vw; bottom: 7vh; max-width: 60rem; margin-inline: auto; text-shadow: 0 2px 4px #000, 0 0 16px #000 }
 

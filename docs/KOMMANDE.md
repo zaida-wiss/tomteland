@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
 - Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
 - Händelsens bild och text går att läsa igen i spelboken – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
