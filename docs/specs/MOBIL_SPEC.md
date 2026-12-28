@@ -19,7 +19,7 @@ Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) komm
 - köpa uppdrag
 - fylla i detektivboken med ledtrådar
 
-**Samtal ringer bara här** (beslut 2026-12-28, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117)): både anonyma och köpta samtal. Ett samtal som inte hörts klart när stugan stängs ligger kvar till nästa stuga, och mobilen säger att ett köpt samtal kommer där (tolkning). Bara minispel har ingen stuga och inga samtal. Stugan har ägarens bild som bakgrund, och på TV:n står namnet och tiden direkt på korktavlan.
+**Samtal ringer bara här** (beslut 2026-12-28, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117)): både anonyma och köpta samtal. Ett samtal som inte hörts klart när stugan stängs ligger kvar till nästa stuga, och mobilen säger att ett köpt samtal kommer där (tolkning). Bara minispel har ingen stuga och inga samtal. Stugan har ägarens bild som bakgrund, och på TV:n sitter namnet och tiden på en liten glasplatta på korktavlan.
 
 Byggt i dag: stugan är fönstret på 3 minuter efter minispelet, före auktionen. Ordningen och de 5 minuterna ovan byggs i [#314](https://github.com/zaida-wiss/tomteland/issues/314).
 

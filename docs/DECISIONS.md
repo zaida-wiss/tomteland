@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Vad som har hänt ligger överst i spelboken (ägaren, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126))
+Ägaren: ”Vad som har hänt skall man även kunna se uppe i spelboken”. Larmet ligger överst i spelboken på mobilen, med samma text som på TV:n och en ljudknapp för det befintliga klippet, från att det visats och spelet ut. Bara minispel har inget mysterium och inget larm. En bild ovanför texten kommer med ägarens bilder ([#1122](https://github.com/zaida-wiss/tomteland/issues/1122)).
+
 ## 2026-12-28 – Auktionen: fördelarna på podierna, och Samtal och Uppdrag längst ner (ägaren, [#1123](https://github.com/zaida-wiss/tomteland/issues/1123))
 Ägaren skickade en bild av auktionssalen med fem tomma podier: ”här ska föremålen placeras ut”, ”fördelarna”. ”på telefonskärmen kan man även köpa samtal och uppdrag, dessa syns inte på tvn.” ”här nere skall det även finnas samtal och uppdrag, längst ner, med ett fast pris under”. ”det ska inte stå hur många tomtepengar spelaren har. Det står högst upp bredvid tomteppengs-symbolen”.
 
