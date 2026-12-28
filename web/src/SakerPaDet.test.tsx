@@ -142,3 +142,14 @@ it('har en ljudknapp vid utmaningen, även för den på tur medan klockan går',
 it('har en ljudknapp vid frågan om man vill satsa', () => {
   expect(wagering({ me: { balance: 50, may: true } })).toContain('aria-label="Läs upp"')
 })
+
+// #799: TV:n visar vems tur det är med namn och stor bild.
+it('TV:n visar en stor bild av den på tur, och av var och en i laget', () => {
+  const profiles = [{ seat: 1, id: 'N01' }, { seat: 2, id: 'N02' }]
+  const shown = (bet: Partial<Bet>) => renderToStaticMarkup(<SakerPaDetTv bet={{ stage: 'betting', actor: 1, ...bet }} names={names} profiles={profiles} />)
+  const pictures = (html: string) => html.match(/class="saker-portratt"/g)?.length ?? 0
+  expect(pictures(shown({}))).toBe(1)
+  expect(shown({})).toContain('aria-label="Kanel"')
+  expect(pictures(shown({ team: 1, teams: [[1, 2]] }))).toBe(2)
+  expect(pictures(shown({ stage: 'done' }))).toBe(0)
+})
