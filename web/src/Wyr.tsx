@@ -190,7 +190,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
                 </button>
               ))}
               <div className="wyr-slot" data-testid="wyr-slot">
-                <h3 aria-live="polite">{active === 'mine' ? 'Placera din nisse' : `Placera din nissekompis ${buddyName}`}</h3>
+                <h3 aria-live="polite" data-long={active === 'buddy' && buddyName && buddyName.length > 11 || undefined}>{active === 'mine' ? 'Placera din nisse' : `Placera din nissekompis ${buddyName}`}</h3>
               </div>
             </div>
             {token('mine', mySeat, pick)}

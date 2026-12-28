@@ -22,7 +22,8 @@ async function fill(phone: Page) {
 
 // Finalen (#125): hemliga gissningar som försegla på mobilen; TV:n visar bara vem som är klar.
 test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', async ({ browser, page: tv }) => {
-  test.slow()
+  // Tio rundor med samtal tar drygt en minut även utan belastning (#1028, #1026).
+  test.setTimeout(test.info().timeout * 6)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')

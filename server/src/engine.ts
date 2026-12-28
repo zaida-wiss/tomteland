@@ -11,7 +11,7 @@ import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, GUESS_COINS, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
-import { moveWaiting, setSortingSize, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
+import { moveWaiting, redoSorting, setSortingSize, skipSorting, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -177,7 +177,7 @@ export type Command =
   /** Spelaren har hört det anonyma tipset och lägger på. */
   | { type: 'tipheard', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove', seat?: number, step?: HostStep, size?: number, to?: number }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo', seat?: number, step?: HostStep, size?: number, to?: number }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -846,6 +846,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   // Sorteringskampen (#521): TV:n väljer gruppstorlek och flyttar väntande deltagare före start.
   if (command.action === 'sortsize') return context && command.size !== undefined ? setSortingSize(game, command.size, context) : undefined
   if (command.action === 'sortmove') return context && command.seat !== undefined && command.to !== undefined ? moveWaiting(game, command.seat, command.to, context) : undefined
+  if (command.action === 'sortredo') return context && command.seat !== undefined && command.to !== undefined ? redoSorting(game, command.seat, command.to, context) : undefined
   if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
   if (command.action === 'skip') {
     if (command.step === 'preparation') return skipPreparation(game, context)
@@ -865,7 +866,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
     }
     if (game.wait) return endWait(game, context)
     if (timingActive(game)) return { ...game, timing: { ...game.timing!, finished: true } }
-    if (sortingActive(game)) return { ...game, sorting: { ...game.sorting!, finished: true } }
+    if (sortingActive(game)) return skipSorting(game)
     if (reactionActive(game)) return { ...game, reaction: { ...game.reaction!, finished: true } }
     if (betActive(game)) return { ...game, bet: { ...game.bet!, finished: true } }
     if (lettersActive(game)) return skipLetters(game)
