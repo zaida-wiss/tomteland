@@ -123,7 +123,7 @@ export function SorteringskampenTv({ sorting, names, profiles, stop, arrange, re
       {showTimes && (sorting.stage === 'done' ? (
         // Plats efter tiden. Den som inte blev klar står sist.
         <Resultattabell names={names} profiles={profiles} rows={(sorting.times ?? []).map(time => ({
-          seat: time.seat, points: time.amount ?? 0, detail: time.stopped ? clockText(time.ms ?? 0) : 'Inte klar',
+          seat: time.seat, points: time.amount ?? 0, detail: time.stopped ? clockText(time.ms ?? 0) : 'Inte klar', clock: !!time.stopped,
           place: 1 + (sorting.times ?? []).filter(other => other.stopped && (!time.stopped || (other.ms ?? 0) < (time.ms ?? 0))).length
         }))} />
       ) : (

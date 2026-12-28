@@ -48,7 +48,7 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
       <h2>Skridskoåkning</h2>
       {skating.results ? (
         <div className="skridsko-framme">
-          <Resultattabell names={names} profiles={profiles} rows={skating.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: seconds(ms) }))} />
+          <Resultattabell names={names} profiles={profiles} rows={skating.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: seconds(ms), clock: true }))} />
         </div>
       ) : skating.stage === 'done' ? <p>Klart!</p> : (
         <>

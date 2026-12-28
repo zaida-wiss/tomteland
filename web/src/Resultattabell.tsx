@@ -1,53 +1,67 @@
+import { createContext, useContext } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { ElfProfile } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
+import { nisseIds } from './elfHole'
+import { Avdelare, Klocka, Krans, Lager, Medalj } from './ResultatDekor'
 import './resultat.css'
 
-export type Resultatrad = { seat: number, points: number, place?: number, detail?: ReactNode }
+/** Platsen man är på. Sätts i main.tsx när spelet har platser (inte i Bara minispel). */
+export const Plats = createContext<string | undefined>(undefined)
+
+export type Resultatrad = { seat: number, points: number, place?: number, detail?: ReactNode, clock?: boolean }
 export type Resultatprofiler = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[]
 
+/** Antal kort per rad (ägaren 2026-12-28: ”flex på cardesen … så alla syns, oavsett om det är 2 eller 30 spelare”). */
+const perRow = (count: number) => count <= 3 ? 1 : count <= 12 ? 2 : count <= 24 ? 3 : 4
+
 /**
- * Den enda resultattabellen, för alla minispel, även framtida (#1101, ägaren 2026-12-28): Plats, Spelare och Poäng.
- * `points` är bara det spelaren kammade hem i minispelet, aldrig en totalsumma. Det som hör till minispelet
- * (tid, röster, lösta ord) står under namnet i `detail`. Saknas plats räknas den ur poängen.
+ * Den enda resultattabellen, för alla minispel, även framtida (#1101, #1103): ett kort per spelare med plats, spelare
+ * och poäng. `points` är bara det spelaren kammade hem i minispelet, aldrig en totalsumma. Det som hör till minispelet
+ * (tid, röster, lösta ord) står under namnet i `detail`, med en klocka om det är en tid (`clock`).
+ * Saknas plats räknas den ur poängen.
  */
 export function Resultattabell({ rows, names, profiles = [] }: { rows: Resultatrad[], names?: string[], profiles?: Resultatprofiler }) {
+  const plats = useContext(Plats)
   const placed = rows.every(row => row.place !== undefined)
   const sorted = [...rows].sort((a, b) => placed ? a.place! - b.place! : b.points - a.points)
-  const place = (row: Resultatrad) => placed ? row.place : 1 + rows.filter(other => other.points > row.points).length
-  // Högst åtta rader per spalt och högst fyra spalter, så att alla 30 ryms på TV:n. Spalterna läses uppifrån och ned.
-  const columns = Math.ceil(sorted.length / 8)
-  const size = Math.ceil(sorted.length / columns)
+  const place = (row: Resultatrad) => placed ? row.place! : 1 + rows.filter(other => other.points > row.points).length
+  const size = rows.length <= 4 ? 'stor' : rows.length <= 8 ? 'mellan' : 'tät'
   return (
-    <div className={sorted.length > 16 ? 'resultattabell tät' : 'resultattabell'} style={{ '--rader': size } as CSSProperties}>
-      {Array.from({ length: columns }, (_, column) => (
-        <table key={column}>
-          <caption className="bara-upplast">Resultat{columns > 1 && `, del ${column + 1} av ${columns}`}</caption>
-          <thead>
-            <tr><th scope="col">Plats</th><th scope="col">Spelare</th><th scope="col">Poäng</th></tr>
-          </thead>
-          <tbody>
-            {sorted.slice(column * size, (column + 1) * size).map((row, index) => {
-              const elf = profiles.find(profile => profile.seat === row.seat)
-              return (
-                // Färgen skiljer raderna åt, men platsen, ansiktet och namnet gör det också.
-                <tr key={row.seat} data-seat={row.seat} data-farg={(column * size + index) % 6}>
-                  <td>{place(row)}</td>
-                  <th scope="row">
-                    <span className="resultat-ansikte" aria-hidden="true">{elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" />}</span>
-                    <span className="resultat-namn">
-                      {elf?.playerName && <span>{elf.playerName} </span>}
-                      <b>{names?.[row.seat - 1] ?? 'Nisse ' + row.seat}</b>
-                      {row.detail && <small> {row.detail}</small>}
-                    </span>
-                  </th>
-                  <td>+{row.points}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      ))}
+    <div className={'resultattabell ' + size} style={{ '--kort': perRow(rows.length) } as CSSProperties} data-kort={perRow(rows.length)}>
+      <Krans />
+      {plats && <p className="resultat-plats">{plats}</p>}
+      <h3 className="resultat-rubrik"><Lager /><span>Resultat</span><Lager /></h3>
+      <Avdelare />
+      {/* Rollerna behåller tabellen för skärmläsare när korten läggs ut med flex. */}
+      <table role="table">
+        <caption className="bara-upplast">Resultat</caption>
+        <thead role="rowgroup" className={perRow(rows.length) > 1 ? 'bara-upplast' : undefined}>
+          <tr role="row"><th scope="col"><span className="bara-upplast">Plats</span></th><th scope="col"><span className="bara-upplast">Spelare</span></th><th scope="col">Poäng</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          {sorted.map(row => {
+            const elf = profiles.find(profile => profile.seat === row.seat)
+            const nisse = names?.[row.seat - 1] ?? 'Nisse ' + row.seat
+            return (
+              // Guld, silver och brons skiljer de tre första, men medaljens siffra säger platsen.
+              <tr key={row.seat} data-seat={row.seat} data-place={Math.min(place(row), 4)} role="row">
+                <td><Medalj place={place(row)} /></td>
+                <th scope="row">
+                  <span className="resultat-portratt" aria-hidden="true"><ElfPortrait id={elf?.id ?? nisseIds[(row.seat - 1) % nisseIds.length]} face={elf?.face} photo={elf?.photo} view="portratt" /></span>
+                  <span className="resultat-namn">
+                    {/* Spelarens eget namn är störst (ägaren 2026-12-28). Utan det står nissenamnet där. */}
+                    <b>{elf?.playerName || nisse}</b>
+                    {elf?.playerName && <span> ”{nisse}”</span>}
+                    {row.detail && <small>{row.clock && <Klocka />} {row.detail}</small>}
+                  </span>
+                </th>
+                <td>+{row.points}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
     </div>
   )
 }

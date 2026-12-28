@@ -256,3 +256,5 @@ main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 .drawing-tv:has(> .resultattabell) .drawing-svar { gap: .5rem }
 .drawing-tv:has(> .resultattabell) .drawing-svar .kort-bild { width: 7vh }
 .drawing-tv:has(> .resultattabell) :is(.drawing-status, .drawing-answer, .drawing-score) { font-size: 1rem }
+/* Tabellen ska få hela bredden, inte bara teckningarnas. */
+.drawing-tv:has(.resultattabell) { width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; align-self: stretch; }
