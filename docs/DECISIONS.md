@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridskoåkningen: fyra spår, fritt spårbyte och krasch (ägaren, #1077, #1078)
+Ägaren: ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något”, ”man blir informerad på skärmen” (telefonens) och ”byt ut stocken till en klädlina istället med julstrumpor att ducka under”. Nissarna glider framåt av sig själva och ses bakifrån. Ersätter att nissen står och väntar vid hindret, att ingen åker ut, stocken att hoppa över och att pilen visar vägen förbi ett hål. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
+
 ## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
 Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
 
