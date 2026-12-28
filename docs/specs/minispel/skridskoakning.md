@@ -38,9 +38,17 @@ Tolkningar, inte bekräftade: kameran följer mitten av klungan. Pilen visar bar
 - Alltid 6 omgångar, och en omgång är ett heat.
 - 2–5 spelare: alla åker i alla 6 omgångar.
 - 6–30 spelare: 6 heat om 2–5. Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra. Ingen åker ensam.
-- Den som väntar ser på mobilen vilken omgång den åker i och kan ställa upp kameran. Den som har åkt klart tittar på TV:n.
+- Den som väntar ser på mobilen vilken omgång den åker i, och kan [öva](#öva-medan-man-väntar-ägaren-2026-12-28-1071). Den som har åkt klart tittar på TV:n.
 
 Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir små: två åk för 6–11 spelare, ett för 12–30.
+
+## Öva medan man väntar (ägaren 2026-12-28, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”.
+
+- Den som väntar har en enda diskret knapp, ”Öva”. Den visar samma sak som [provläget](#provläget): kameran med guiden och räknarna.
+- Övningen skickar ingenting och påverkar inte heatet som åks.
+- När det blir ens tur går samma kamera över till åket, utan ny fråga. Räknarna försvinner.
+- Den som inte övar får kameran först när det är ens tur.
 
 ## Så känns rörelserna igen
 Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.

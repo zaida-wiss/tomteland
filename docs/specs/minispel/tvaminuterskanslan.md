@@ -10,6 +10,7 @@ Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i sp
 Stilla natt används som presentationsmusik när tävlingen presenteras. Inspelningen ska vara egen eller ha en licens som tillåter användning och distribution enligt befintlig ljudspec. Exakt inspelning och tidpunkt för uttoning är öppna; uttoning före nedräkningen föreslås för att inte ge en tidsledtråd.
 
 ## Spelflöde
+- Spelet spelas en gång, inte i sex omgångar (ägaren 2026-12-28, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Omspelet för delade ettor nedan är kvar.
 - Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
 - Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
 - TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
