@@ -279,7 +279,8 @@ describe('auktion direkt efter Would you rather', () => {
     const context = ctx()
     const game = afterQuestions(context)
     expect(view(game).story).toBeUndefined()
-    expect(view(game).narration).toBeUndefined()
+    // Berättaren säger bara vad sakerna är (#1074).
+    expect(view(game).narration).toBe('berattare-auktion')
     const next = play(game, { type: 'host', action: 'skip' }, context)!
     expect(view(next).story).toBeUndefined()
     // Redo-steget kommer direkt efter auktionen (ägaren 2026-12-27), med sitt eget klipp.
