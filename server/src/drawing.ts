@@ -202,8 +202,8 @@ const isUnit = (value: unknown): value is number => typeof value === 'number' &&
 export const MAX_POINTS_PER_STROKE = 500
 export const MAX_POINTS_PER_TURN = 10000
 
-// Samma fem färger som i mobilvyn. Tjockleken är i skärmpunkter.
-const COLORS = ['rött', 'gult', 'blått', 'svart', 'vitt']
+// Samma färger som i mobilvyn. Tjockleken är i skärmpunkter.
+const COLORS = ['svart', 'rött', 'orange', 'gult', 'ljusgrönt', 'grönt', 'ljusblått', 'blått', 'lila', 'rosa', 'brunt', 'ljusbrunt', 'beige', 'grått', 'vitt']
 const MAX_WIDTH = 14
 
 /** Ett streck från ritaren, medan klockan går. Punkterna är tal mellan 0 och 1, så det ser lika ut på mobil och TV. */

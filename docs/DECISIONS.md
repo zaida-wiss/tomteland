@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: fler färger (ägaren, [#1054](https://github.com/zaida-wiss/tomteland/issues/1054))
+Ägaren: ”jag inser att man behöver kunna skrolla bland alla färger som finns med i bilderna.” Pennan har femton färger i en rad som skrollas i sidled. Ersätter de fem färgerna (2026-12-23). Tolkning: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt. [Specen](specs/minispel/rita-gissa.md).
+
 ## 2026-12-28 – Rita-gissa: alternativen och ritarens bild (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
 Ägaren: ”de vuxna ser samma bilder och barnen ser samma bilder, men om vuxna får 20 alternativ på vilken bild som ritas, så får barnen 15 alternativ. Bilderna ska vara så olika varandra som möjligt, och ge de lättaste bilderna att rita till barnen.” ”nu verkar det finnas flera bilder av samma ord, eller för nära så man kan gissa på fel bild och det är helt rätt.” ”spelaren får först se bilden stor under texten på vad som ska ritas, sedan ser spelaren bilden i miniatyr ovanför ritbrädan i sin telefon.” Ersätter egna kort per gissare och 10 kort för barn. Tolkningar: per teckning, barnens 15 finns bland de vuxnas 20, ett barn som ritar får ett ord ur listan med lätta motiv, och förväxlingsbara ord ligger aldrig på samma hand. [Specen](specs/minispel/rita-gissa.md).
 

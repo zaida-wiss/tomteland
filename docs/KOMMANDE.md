@@ -64,6 +64,7 @@
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
 - Barnläget ändrar misstankegraden själv och gråar det uteslutna (grillas) – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
 - Rita-gissa med bildkort, utan lag upp till tio spelare (byggt, med bilder till alla 300 ord) – [#1046](https://github.com/zaida-wiss/tomteland/issues/1046)
+- Rita-gissa med femton färger i en skrollbar rad – [#1054](https://github.com/zaida-wiss/tomteland/issues/1054)
 - Julcharaderna: större bildkort och rullyta på mobilen – [#1039](https://github.com/zaida-wiss/tomteland/issues/1039)
 - Vallistan och berättarens logg ska få minst två tredjedelar av skärmen – [#1040](https://github.com/zaida-wiss/tomteland/issues/1040), [#1041](https://github.com/zaida-wiss/tomteland/issues/1041)
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)

@@ -44,8 +44,10 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await drawer.getByTestId('drawing-word').evaluate(el => { el.textContent = 'Adventsljusstake' })
   // Pennans knappar är tryckytor på minst 48×48 px (beslut 2026-12-24), och inget kapas medan man ritar.
   const tools = drawer.getByRole('group', { name: 'Penna' }).getByRole('button')
-  await expect(tools).toHaveCount(8)
+  // Femton färger och tre tjocklekar (ägaren 2026-12-28). Färgraden skrollas i sidled.
+  await expect(tools).toHaveCount(18)
   for (const tool of await tools.all()) {
+    await tool.scrollIntoViewIfNeeded()
     const size = (await tool.boundingBox())!
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
     // Hela knappen går att trycka på: inget ligger över den, till exempel fliken längst ned.
@@ -54,6 +56,8 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
       return box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 6))
     })).toBe(true)
   }
+  // Raden skrollas tillbaka till början, där den valda svarta pennan står.
+  await drawer.locator('.drawing-colors').evaluate(el => { el.scrollLeft = 0 })
   expect(await violations(drawer)).toEqual([])
   await expectNothingCut(drawer, 'mobil ritar')
   // #509: ljudknappen finns bara hos ritaren.
@@ -63,7 +67,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
     expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(48)
   }
   // Färgen är aldrig ensam signal: valet syns på bocken (även på svart) och på en ljus ring mot den mörka plattan.
-  for (const color of ['svart', 'gult', 'rött', 'vitt', 'blått', 'svart']) {
+  for (const color of ['svart', 'rött', 'orange', 'gult', 'ljusgrönt', 'grönt', 'ljusblått', 'blått', 'lila', 'rosa', 'brunt', 'ljusbrunt', 'beige', 'grått', 'vitt', 'svart']) {
     const button = drawer.getByRole('button', { name: color, exact: true })
     await button.click()
     await expect(button).toHaveText('✓')
