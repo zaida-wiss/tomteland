@@ -525,7 +525,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // Bara minispel: inget mysterium. Spelet börjar i menyn.
     if (mode === 'mini') return { ...game, mode, phase: 'round-2', players, menu: true }
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'family', profiles: players.map(player => ({ player }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) }))
     })
     if (!result.ok) return
     const { mystery } = result
