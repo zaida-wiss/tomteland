@@ -196,7 +196,7 @@ it('synkar en julcharad och samma vinnare på TV och mobiler', async () => {
   phones[1].emit('charadeguess', 'round-2', card)
   const results = await Promise.all(outcome)
   // Enda gissaren hade rätt: charaden är slut och resultatet visas (#974).
-  for (const result of results) expect(result.minigame).toMatchObject({ correct: [2], points: [0, 50], actor: 1, finished: true })
+  for (const result of results) expect(result.minigame).toMatchObject({ correct: [2], points: [0, 80], actor: 1, finished: true })
 })
 
 it('pausar allas julcharad vid avbrott och behåller den visandes privata uppdrag', async () => {

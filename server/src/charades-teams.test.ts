@@ -65,18 +65,31 @@ describe('julcharader med lag', () => {
     expect(mine(s, actors(s)[0]!, clock(s)).cards).toBeUndefined()
   })
 
-  it('rätt ger 50 poäng, och charaden tar slut när alla lag har gissat klart', () => {
+  it('rätt ger 80 poäng till först i laget, och charaden tar slut när alla lag har gissat klart', () => {
     let s = started(11)
     const guessers = s.players.filter(p => !actors(s).includes(p))
     const first = guessers.find(p => teamOf(s, p) === 1)!
     s = tap(s, first)
-    expect(tv(s).points![s.players.indexOf(first)]).toBe(50)
+    expect(tv(s).points![s.players.indexOf(first)]).toBe(80)
     expect(tv(s).acts![0]!.correct).toEqual([s.players.indexOf(first) + 1])
     for (const who of guessers.filter(p => teamOf(s, p) === 1 && p !== first)) s = tap(s, who)
     expect(tv(s).finished).toBe(false)
     for (const who of guessers.filter(p => teamOf(s, p) === 2)) s = tap(s, who)
     expect(tv(s).finished).toBe(true)
     expect(tv(s).acts!.map(act => act.answer).every(Boolean)).toBe(true)
+  })
+
+  // #1201: varje lag har sin egen fras, så ordningen räknas inom laget.
+  it('räknar ordningen inom varje lag för sig', () => {
+    let s = started(11)
+    const guessers = s.players.filter(p => !actors(s).includes(p))
+    const [one, two] = guessers.filter(p => teamOf(s, p) === 1)
+    const other = guessers.find(p => teamOf(s, p) === 2)!
+    s = tap(tap(tap(s, one!), other), two!)
+    expect([one!, other, two!].map(p => tv(s).points![s.players.indexOf(p)])).toEqual([80, 80, 70])
+    expect(tv(s).acts!.map(act => act.won)).toEqual([[80, 70], [80]])
+    const seat = s.players.indexOf(other) + 1
+    expect(mine(s, two!).won![mine(s, two!).correct!.indexOf(seat)]).toBe(80)
   })
 
   // #1039: efter charaden står nissarna under det de valde, i varje lag för sig.

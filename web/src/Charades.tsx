@@ -128,7 +128,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
                 : !tv && <p>{namn(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
-                : !tv && !cards && !round.solved && <p>Rätt gissning ger dig 50 poäng.</p>}
+                : !tv && !cards && !round.solved && <p>Den som gissar rätt först får mest poäng.</p>}
               {tv && !!round.correct?.length && <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={() => '✓'} />}
             </>
           )}
@@ -146,7 +146,7 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
     const own = seat ? round.payouts?.[seat - 1] ?? 0 : 0
     return (
       <div className="charad-eget">
-        {seat && round.correct?.includes(seat) && <p role="status">Du gissade rätt: <strong>+50 poäng</strong></p>}
+        {seat && round.correct?.includes(seat) && <p role="status">Du gissade rätt: <strong>+{round.won?.[round.correct.indexOf(seat)]} poäng</strong></p>}
         {seat && round.payouts ? <p>{own ? `Du fick ${own} tomtepengar i julcharaderna.` : 'Du fick inga tomtepengar den här gången.'}</p>
           : seat && round.points && <p className="eget-lag" data-testid="own-points">Du har {round.points[seat - 1] ?? 0} poäng</p>}
         <p>Titta på TV:n.</p>
