@@ -4,15 +4,15 @@ import { createSteps, createTurn, HINDER_STEPS, LOPP_STEPS, TURN_HOLD } from './
 
 // #1159: armbredd, hopp, duck och sväng. Bilder in, besked ut. Ingen tom bild och ingen helkropp.
 const W = 64, H = 48
-type Pose = { half?: number, arms?: number, down?: number, nod?: number, near?: boolean, x?: number }
-function frame({ arms = 0, down = 0, nod = 0, near = false, x = 32 }: Pose) {
+type Pose = { feet?: number, half?: number, arms?: number, down?: number, nod?: number, near?: boolean, x?: number }
+function frame({ arms = 0, down = 0, nod = 0, near = false, x = 32, feet }: Pose) {
   const pixels = new Uint8Array(W * H).fill(190)
   const box = (l: number, r: number, t: number, b: number) => {
     for (let y = Math.max(0, t); y < Math.min(H, b); y++) for (let p = Math.max(0, l); p < Math.min(W, r); p++) pixels[y * W + p] = 40
   }
   const wide = near ? 16 : 5, head = near ? 8 : 3, top = near ? 8 : 8, neck = near ? 26 : 15
   box(x - head, x + head, top + down + nod, neck + down + nod)
-  box(x - wide, x + wide, neck + down, H)
+  box(x - wide, x + wide, neck + down, feet === undefined ? H : feet + down)
   if (arms) { box(x - arms, x - wide, neck + down, neck + down + 4); box(x + wide, x + arms, neck + down, neck + down + 4) }
   return pixels
 }
@@ -68,6 +68,39 @@ describe('hopp över grönt och duck under gult', () => {
     const { hold } = watch()
     hold({ near: pose.near }, 1500)
     expect(hold(pose, 800).events).toEqual([])
+  })
+})
+
+// Ägaren 2026-12-28: ”hoppa över linjen är alldeles för högt, den ska vara nära marken”.
+describe('hopplinjen ligger nära golvet', () => {
+  it.each([['vid fötterna', 38], ['längre ned', 45]])('sätts efter fötternas läge, %s', (_, feet) => {
+    const { hold } = watch()
+    hold({ feet }, 500)
+    hold({ feet, x: 40 }, 500)
+    expect(hold({ feet }, 1500).last.lines.floor).toBeCloseTo(feet / H, 1)
+  })
+
+  it('flyttas inte upp av att bara armarna rör sig', () => {
+    const { hold } = watch()
+    hold({}, 500)
+    expect(hold({ arms: 24 }, 300).last.lines.floor).toBeGreaterThanOrEqual(.95)
+  })
+
+  it('ligger vid bildens nederkant när fötterna inte syns', () => {
+    const { hold } = watch()
+    hold({}, 500)
+    hold({ x: 40 }, 500)
+    expect(hold({}, 1500).last.lines.floor).toBeGreaterThanOrEqual(.95)
+  })
+
+  it.each<[string, Pose, number]>([
+    ['ett barn långt bort', { feet: 40 }, 16], ['en vuxen långt bort', { feet: 44 }, 26],
+    ['ett barn nära kameran', { near: true }, 20], ['en vuxen nära kameran', { near: true }, 30]
+  ])('räknar ett litet hopp för %s', (_, pose, half) => {
+    const { hold, follower } = watch()
+    follower.calibrate(half)
+    hold(pose, 1500)
+    expect(hold({ ...pose, down: -2 }, 400).events).toEqual(['jump'])
   })
 })
 
