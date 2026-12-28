@@ -8,6 +8,14 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
 
+## 2026-12-28 – Vad som har hänt ligger överst i spelboken (ägaren, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126))
+Ägaren: ”Vad som har hänt skall man även kunna se uppe i spelboken”. Larmet ligger överst i spelboken på mobilen, med samma text som på TV:n och en ljudknapp för det befintliga klippet, från att det visats och spelet ut. Bara minispel har inget mysterium och inget larm. En bild ovanför texten kommer med ägarens bilder ([#1122](https://github.com/zaida-wiss/tomteland/issues/1122)).
+
+## 2026-12-28 – Auktionen: fördelarna på podierna, och Samtal och Uppdrag längst ner (ägaren, [#1123](https://github.com/zaida-wiss/tomteland/issues/1123))
+Ägaren skickade en bild av auktionssalen med fem tomma podier: ”här ska föremålen placeras ut”, ”fördelarna”. ”på telefonskärmen kan man även köpa samtal och uppdrag, dessa syns inte på tvn.” ”här nere skall det även finnas samtal och uppdrag, längst ner, med ett fast pris under”. ”det ska inte stå hur många tomtepengar spelaren har. Det står högst upp bredvid tomteppengs-symbolen”.
+
+Bilden är auktionssalens bakgrund på TV:n, och fördelarnas bilder står på podiernas ljusringar. TV:n visar bara fördelarna. Mobilen har ett utsnitt med samma podier som går att trycka på, och längst ner Samtal och Uppdrag med det fasta priset (50) under. De köps direkt, inte genom bud, och är öppna också under budgivningen. Saldot står bara vid symbolen högst upp. Ersätter raden med saldot i auktionen och vid köpen, och att köpen bara var öppna i väntan före auktionen. Tolkningar: färre än fem fördelar fyller mitten först; pengar i det egna budet går inte att handla för; har man redan köpt, eller inte har råd, är knapparna grå med förklaring. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-28 – Detektivstugan: stugbilden, och samtal ringer bara där (ägaren, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117))
 Ägaren: ”Här är detektivstugan”, ”Här rings det både anonyma samtal och köpta samtal” och ”Ingen annanstans än här”. Ägarens bild är stugans bakgrund. Anonyma och köpta samtal ringer bara i detektivstugan. Ersätter att ett överhoppat tips ringer direkt efteråt och att ett pågående köpt samtal finns kvar när fönstret stängts.
 

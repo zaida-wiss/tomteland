@@ -258,7 +258,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }}
                 raise={amount => { if (socket.connected) socket.emit('raise', amount) }} />)}
-          {!drawing && game.call && <CallShop call={game.call} profiles={profiles}
+          {!drawing && game.call && <CallShop call={game.call} profiles={profiles} auktion={bidding}
             buy={villager => { if (socket.connected) socket.emit('call', villager) }}
             buyMission={() => { if (socket.connected) socket.emit('buyMission') }} />}
           {!drawing && game.call?.active && <BoughtCall key={game.call.active.villager} call={game.call.active}
@@ -345,7 +345,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
-      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet}
+      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet} alarm={game.alarm}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(

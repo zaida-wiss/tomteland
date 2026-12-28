@@ -6,7 +6,7 @@ import { quipManuscript, spot } from './quips.js'
 import { sampleCatalogue } from './story-blocks.js'
 
 // Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
-const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
+export const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
 const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
   pack.villagers.map(reporter => [larmId(reporter, pack.event), alarmText(reporter, pack.alarm)])))
 
