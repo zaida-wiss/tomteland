@@ -22,6 +22,12 @@ describe('sceneFor', () => {
     expect(sceneAt('round-2', false)).toBe('biblioteket')
   })
 
+  // Ägaren 2026-12-28 (#1117): detektivstugan har sin egen bild.
+  test('detektivstugan visar stugan, men auktionen går före', () => {
+    for (const phase of phases) expect(sceneAt(phase, false, true)).toBe('detektivstugan')
+    expect(sceneAt('round-2', true, true)).toBe('auktionssalen')
+  })
+
   test('varje runda har sin egen miljö', () => {
     const rounds = ['round-2', 'round-3', 'round-4', 'round-5', 'round-6'].map(sceneFor)
     expect(new Set(rounds).size).toBe(5)

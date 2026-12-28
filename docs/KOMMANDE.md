@@ -51,6 +51,7 @@
 - Bättre väg från lösa trådar till ärenden – [#273](https://github.com/zaida-wiss/tomteland/issues/273)
 - Tavlan: tydlig block-märkning – [#277](https://github.com/zaida-wiss/tomteland/issues/277)
 - Tavlan: korten flyttas automatiskt – [#280](https://github.com/zaida-wiss/tomteland/issues/280)
+- Detektivstugan: stugbilden, och samtal ringer bara där – [#1117](https://github.com/zaida-wiss/tomteland/issues/1117)
 - Detektivstugan: högst 5 minuter eller tills alla tryckt Klar – [#314](https://github.com/zaida-wiss/tomteland/issues/314)
 - Finalens design enligt målbilden – [#328](https://github.com/zaida-wiss/tomteland/issues/328)
 - Detektivboken: ikon uppe till vänster, med slutgissningen – [#330](https://github.com/zaida-wiss/tomteland/issues/330)
