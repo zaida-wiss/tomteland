@@ -51,7 +51,13 @@ export const ALIKE: readonly (readonly string[])[] = [
   ['Dator', 'TV'],
   ['Moln', 'Regn'],
   ['Blomma', 'Ros', 'Solros'],
-  ['Sjö', 'Strand']
+  ['Sjö', 'Strand'],
+  // Sedda när bilderna granskades för 40 alternativ (#1189).
+  ['Lucia', 'Luciatåg', 'Ängel', 'Stjärngosse'],
+  ['Pepparkaka', 'Köttbulle'],
+  ['Spik', 'Skruv'],
+  ['Sudd', 'Tvål'],
+  ['Kakform', 'Julgransstjärna', 'Adventsstjärna']
 ]
 
 const TWINS = new Map<string, Set<string>>()
