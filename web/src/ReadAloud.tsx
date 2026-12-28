@@ -32,6 +32,8 @@ export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) 
       setMissing(failed)
     }
     sound.onended = () => finish(false)
+    // Tystad av ett annat klipp (#1132).
+    sound.onpause = () => { if (!sound.ended) finish(false) }
     sound.play().catch(() => finish(true))
   }
 

@@ -40,9 +40,14 @@ async function answerCalls(phone: Page) {
   const call = phone.locator('.anonymous-call:not(.call-sheet)')
   await phone.addLocatorHandler(call, async () => {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
-    await call.getByRole('button', { name: 'Svara' }).click()
-    await call.getByRole('button', { name: 'Redo', exact: true }).click()
-    await call.getByRole('button', { name: 'Lägg på' }).click()
+    try {
+      await call.getByRole('button', { name: 'Svara' }).click({ timeout: 2000 })
+      await call.getByRole('button', { name: 'Redo', exact: true }).click({ timeout: 8000 })
+      await call.getByRole('button', { name: 'Lägg på' }).click({ timeout: 8000 })
+    } catch (error) {
+      // TV:n kan stänga detektivstugan mitt i samtalet. Då tystnar det och väntar till nästa stuga (#1117).
+      if (await call.count()) throw error
+    }
   })
 }
 

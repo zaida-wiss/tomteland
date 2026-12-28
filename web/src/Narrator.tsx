@@ -115,7 +115,8 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
       duckWhile(sound)
       sound.onplaying = () => { window.clearInterval(simulated); simulated = undefined; setSpeaking(true) }
       sound.ontimeupdate = () => { if (last && sound.duration) progress.current?.(Math.min(1, sound.currentTime / sound.duration)) }
-      sound.onpause = () => { if (last) setSpeaking(false) }
+      // Tystad av ett annat klipp (#1132): repliken räknas som sagd, så att spelet inte väntar på den.
+      sound.onpause = () => { if (!sound.ended) { setSpeaking(false); finish() } }
       sound.onended = () => {
         if (!last) { at++; audio.current = sounds[at]!; start(); return }
         setSpeaking(false)
@@ -126,7 +127,7 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
     audio.current = sounds[0]!
     // Webbläsare tillåter bara ljud efter första tryck. Då börjar berättaren om, ifall klippet inte hunnit spelas.
     play().catch(() => { document.addEventListener('pointerdown', start, { once: true }); simulate() })
-    return () => { finished = true; window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sounds.forEach(sound => { sound.onended = null; sound.pause() }) }
+    return () => { finished = true; window.clearInterval(simulated); document.removeEventListener('pointerdown', start); sounds.forEach(sound => { sound.onended = null; sound.onpause = null; sound.pause() }) }
   }, [clip, muted, fallbackMs])
   return <div className="narrator"><NarratorElf speaking={speaking} alv={alv} /></div>
 }

@@ -33,6 +33,8 @@ export function useListen() {
       setFailed(error)
     }
     sound.onended = () => finish(false)
+    // Tystad av ett annat klipp (#1132).
+    sound.onpause = () => { if (!sound.ended) finish(false) }
     sound.play().catch(() => finish(true))
   }
 

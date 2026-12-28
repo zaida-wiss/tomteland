@@ -55,7 +55,8 @@ const DUCKED = 0.2
 const talking = new Set<EventTarget>()
 const duckListeners = new Set<() => void>()
 
-// Anropas för varje talklipp. Musiken är sänkt så länge minst ett klipp hörs.
+// Anropas för varje talklipp. Musiken är sänkt så länge minst ett klipp hörs. En sak i taget (#1132): när ett klipp
+// börjar höras tystnar de andra.
 export function duckWhile(clip: Partial<EventTarget>) {
   if (!clip.addEventListener) return
   const target = clip as EventTarget
@@ -64,7 +65,10 @@ export function duckWhile(clip: Partial<EventTarget>) {
     else talking.delete(target)
     duckListeners.forEach(listener => listener())
   }
-  target.addEventListener('playing', set(true))
+  target.addEventListener('playing', () => {
+    for (const other of [...talking]) if (other !== target) (other as Partial<HTMLMediaElement>).pause?.()
+    set(true)()
+  })
   for (const event of ['pause', 'ended', 'error']) target.addEventListener(event, set(false))
 }
 

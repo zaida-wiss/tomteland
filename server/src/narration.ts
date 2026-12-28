@@ -69,6 +69,8 @@ export function narration(game: Game): string | undefined {
   // Inför nästa runda (#1075) är berättaren tyst.
   if (game.between) return
   if (game.ready) {
+    // Före Would you rather nämns inget annat spel (#1132).
+    if (game.phase === 'intro') return 'berattare-forbered'
     if (playsCharades(game, game.players.filter(p => !game.left.includes(p)).length)) return 'berattare-minispel'
     return game.pick ? undefined : 'berattare-forbered'
   }

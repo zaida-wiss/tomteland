@@ -8,6 +8,8 @@ export function presentation(game: Game, names: string[] = []): GameView['story'
   const { mystery, phase } = game
   if (!mystery) return
   if (phase === 'intro') {
+    // Under presentationen av första minispelet presenteras ingen annan (#1132).
+    if (game.ready || game.wyr) return
     return {
       relations: mystery.relations.map(({ player, role, villager }) =>
         `${names[game.players.indexOf(player)] ?? `Nisse ${game.players.indexOf(player) + 1}`} ${role} ${villager}.`)
@@ -20,7 +22,7 @@ export function presentation(game: Game, names: string[] = []): GameView['story'
 // Rollbesättningen i introt: varje nisse med sin bybo och alla byns bybor. Inget om lösningen eller vem som larmar.
 export function cast(game: Game): GameView['cast'] {
   const { mystery, phase } = game
-  if (!mystery || phase !== 'intro') return
+  if (!mystery || phase !== 'intro' || game.ready || game.wyr) return
   return {
     nissar: mystery.relations.map(({ player, role, villager }) => ({ seat: game.players.indexOf(player) + 1, relation: `${role} ${villager}` })),
     byborna: [...mystery.villagers]

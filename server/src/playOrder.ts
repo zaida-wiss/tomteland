@@ -44,7 +44,8 @@ const BUILT: Built = {
   paketet: startParcelGame
 }
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
-const ABOUT: Record<Picked | 'skridskor' | 'skridskolopp', string> = {
+const ABOUT: Record<Picked | 'skridskor' | 'skridskolopp' | 'would-you-rather', string> = {
+  'would-you-rather': 'Would you rather. Välj på mobilen vad du helst skulle göra, och gissa vad de flesta väljer.',
   skridskolopp: 'Gunga från sida till sida för att få fart. Stå inte för länge åt ett håll. Ställ mobilen så att hela du syns.',
   skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet och ställ mobilen så att hela du syns.',
   julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
@@ -73,7 +74,7 @@ const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charade
 
 /** Förklaringen i förberedelsen. Bara den aktuella platsens spel, aldrig kommande. */
 export function aboutMinigame(game: Game, present: number): string {
-  return ABOUT[(game.pick ?? playedAt(game, present)) as keyof typeof ABOUT]
+  return ABOUT[(game.pick ?? (game.phase === 'intro' ? 'would-you-rather' : playedAt(game, present))) as keyof typeof ABOUT]
 }
 
 /** Det valda spelet i läge B (#816), utan spelordning. Inget resultat när det inte går att starta. */

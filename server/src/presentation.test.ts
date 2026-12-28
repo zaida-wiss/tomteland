@@ -12,11 +12,12 @@ it('presenterar nissarna utan att röja händelsen eller identiteter före larme
   expect(JSON.stringify(intro)).not.toContain('private-member')
   expect(view(game, players[0]).story).toBeUndefined()
   for (const player of players) game = play(game, { type: 'done', player })!
-  // Under Would you rather, minispel 1, syns fortfarande bara relationerna. Larmet kommer när det är slut.
+  // Under Would you rather, minispel 1, presenteras ingen. Larmet kommer när det är slut.
   const context = { now: 1000, online: players }
   game = play(game, { type: 'next', player: players[1] }, context)!
   expect(game.wyr).toBeDefined()
-  expect(view(game).story).toEqual(intro)
+  // Ägaren 2026-12-28 (#1132): ingen presentation av byns invånare samtidigt som ett minispel.
+  expect(view(game).story).toBeUndefined()
   // Förbi Would you rather och resultatlistan (#760).
   game = play(game, { type: 'host', action: 'skip' }, context)!
   game = play(game, { type: 'host', action: 'skip' }, context)!

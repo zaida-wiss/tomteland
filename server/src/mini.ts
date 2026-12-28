@@ -26,7 +26,7 @@ export function toMenu(game: Game): Game {
     drawing: undefined, drawingMatch: undefined, wyr: undefined, earned: undefined }
 }
 
-/** Ett val i menyn. Would you rather börjar direkt, de andra med förberedelsen där alla trycker Redo. */
+/** Ett val i menyn. Alla spel börjar med presentationen där alla trycker Redo (#1132). */
 export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Game | undefined {
   const present = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   const chosen = MENU.find(item => item.id === id)
@@ -35,13 +35,15 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
   const phase = `round-${(Number(game.phase.slice(6)) - 1) % 9 + 2}` as Game['phase']
   const coins = Object.fromEntries(game.players.filter(p => !game.left.includes(p)).map(p => [p, START_COINS]))
   const next: Game = { ...game, menu: undefined, phase, coins, earned: undefined, done: [] }
-  if (id !== 'would-you-rather') return { ...next, pick: id, ready: [] }
-  const wyr = startWyr(present, game.lastQuestionIds)
-  return { ...next, pick: id, wyr, lastQuestionIds: wyr.questionIds }
+  return { ...next, pick: id, ready: [] }
 }
 
 /** När alla är redo. Går spelet inte att starta kommer menyn tillbaka. */
 export function startMini(game: Game, context: RoundContext): Game {
+  if (game.pick === 'would-you-rather') {
+    const wyr = startWyr(game.players.filter(p => !game.left.includes(p) && context.online.includes(p)), game.lastQuestionIds)
+    return { ...game, ready: undefined, overrides: undefined, wyr, lastQuestionIds: wyr.questionIds }
+  }
   // Skridskoåkningen (#1016) finns bara här: spelordningen i Hela spelet är oförändrad.
   // Skridskoloppet (#1107) likaså.
   const started = game.pick === 'skridskor' ? startSkating(game, context) : game.pick === 'skridskolopp' ? startRace(game, context)
