@@ -55,6 +55,8 @@ Ordningen lottas när spelet startar och sparas med spelet på servern ([playOrd
 
 Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reaktionsfoto, Säker på det? Muntligt, Bokstavsgröten och Rita-gissa (från två spelare). Säker på det? Fysiskt (#728) är inte byggt. Där spelas det byggda minispel, inte julcharader, som förekommer minst och inte ligger på platsen före eller efter ([#902](https://github.com/zaida-wiss/tomteland/issues/902)). Det extra minispelet efter en final utan rätt svar är inte heller julcharader, och inte samma som på sista platsen. Auktionen säljs bara i utvecklingsläget tills fördelarna går att använda (#491). Auktionen efter Would you rather hålls vid ankomsten till plats 2; efter Klar och Nästa, eller direkt när TV:n hoppar över, börjar väntan före minispelet, och larmet hörs först då (#897). Webbläsartesterna spelar julcharader på alla platser (TV:n ber om det när den ansluter), så att de går likadant varje gång; inkopplingarna testas mot spelmotorn.
 
+Platsernas ordning (nio platser utan torget, [#1116](https://github.com/zaida-wiss/tomteland/issues/1116)) lottas också vid start, skilt från minispelen och från lösningen, och låses på servern. Vyn visar bara den aktuella platsen, och bakgrunden följer den ([scenes.ts](../../web/src/scenes.ts)).
+
 ## Två lägen efter portalen (beslut 2026-12-25, #816)
 - Efter portalen, när alla har skannat koden eller kommit in utan PIN, väljer den som styr TV:n ett av två lägen. Valet låses för kvällen.
 - **A, långt spel:** minispelen blandas i ett mysterium, som i dag.
