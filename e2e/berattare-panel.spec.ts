@@ -1,10 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import { fyll } from './manga.js'
-import { skipIntro } from './helpers.js'
+import { skipWyr } from './helpers.js'
 import { jump } from './hopp.js'
 
 // #568: berättarens ruta får aldrig täcka spelarlistan eller innehållet i spelytan på TV:n. Riktigt flöde till runda 2,
-// utan devJump: spelare går med, spelet startas, introt hoppas över i TV:ns UI. Rutan mäts medan den syns.
+// utan devJump: spelare går med, spelet startas och Would you rather hoppas över i TV:ns UI. Rutan mäts medan den syns.
 for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const count of [2, 30]) {
   test(`berättarens ruta täcker inget i runda 2 med ${count} spelare på ${width}×${height}`, async ({ page: tv }) => {
     test.setTimeout(120000)
@@ -15,7 +15,8 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const c
     await tv.getByRole('button', { name: 'Hela spelet' }).click()
     await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
     const intro = await mata(tv)
-    await skipIntro(tv)
+    // #1135: introt går vidare av sig självt när berättaren pratat klart, så knappen för att hoppa över det hinner försvinna.
+    await skipWyr(tv)
     await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
     const runda = await mata(tv)
     expect(intro.seen + runda.seen, 'rutan syntes inte under mätningen').toBeGreaterThan(0)
