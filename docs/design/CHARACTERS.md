@@ -9,6 +9,8 @@ Varje nisse är en färdig bild med ett avlångt hål för ansiktet, i samma for
 - Testat i `web/src/elfHole.test.ts` (unika id, hålets läge, vyerna) och `e2e/nissehal.spec.ts` (inga fotopixlar utanför hålet).
 - Status 2026-12-22: 30 egna bilder finns (N01–N30). N01–N27 är nya, med transparent bakgrund, hela figuren synlig, var sitt avlånga hål (rx 78–84, ry 104–112) på duken 600×1240. N28–N30 är äldre Leonardo-bilder med eget, runt hål ([#710](https://github.com/zaida-wiss/tomteland/issues/710)). Ägaren vill byta ut de äldre allt eftersom nya unika nissar skapas; liknande frisyrer och strumpbyxor är tillåtna, men kläderna ska vara olika. Klädbeskrivningarna i tabellen nedan gäller de äldre bilderna och är inte uppdaterade.
 
+Förslag, inte godkänt: [synliga egenskaper per bild och allergier](NISSE_EGENSKAPER.md) (#1148).
+
 ## Gemensamma regler
 - 30 unika färdiga karaktärer (20 klara), slumpas utan dubbletter; MVP har 2–30 spelare.
 - Korta rundade sagoproportioner, stora huvuden, samma ansiktsplacering, skala, frontperspektiv, neutral pose och ljussättning.
