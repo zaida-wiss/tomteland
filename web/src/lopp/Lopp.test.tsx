@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import type { GameView, RaceRacer } from '@tomteland/shared'
-import { journey, LoppTv } from './Lopp'
+import { journey, LoppMobil, LoppTv } from './Lopp'
 
 // Skärmlåset kräver en webbläsare.
 vi.mock('../awake', () => ({ keepAwake: () => () => {} }))
@@ -58,5 +58,14 @@ describe('skridskoloppet på TV:n', () => {
     const html = tv([], { stage: 'done', results: [{ seat: 2, place: 1, ms: 21500, amount: 60 }, { seat: 1, place: 2, amount: 0 }] })
     expect(html).toContain('21,5 s')
     expect(html).toContain('Nådde inte målet')
+  })
+})
+
+describe('de sista fem sekunderna före loppet', () => {
+  it('räknas ner på mobilen och på TV:n', () => {
+    const race: Race = { stage: 'countdown', round: 1, rounds: 1, length: 100, tau: 1200, drift: .0004, remaining: 3000, racers: [], me: racer(1) }
+    for (const html of [renderToStaticMarkup(<LoppMobil race={race} send={() => {}} />), renderToStaticMarkup(<LoppTv race={race} profiles={[]} />)]) {
+      expect(html).toMatch(/class="skridsko-nedrakning"[^>]*>3</)
+    }
   })
 })

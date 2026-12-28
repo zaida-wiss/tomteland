@@ -105,8 +105,8 @@ const SKAMT = {
 type Sort = keyof typeof SKAMT
 /** Tipsen till den som inte får fart i loppet, efter orsaken. */
 const TIPS: Record<Trouble | 'still', [id: string, text: string]> = {
-  still: ['berattare-tips-still', 'Ett litet tips! Gunga från sida till sida, så tar du fart.'],
-  small: ['berattare-tips-sma', 'Ett litet tips! Gunga lite längre åt sidorna.'],
+  still: ['berattare-tips-still', 'Ett litet tips! Sträck ut ena handen och andra benet, och byt sedan, så tar du fart.'],
+  small: ['berattare-tips-sma', 'Ett litet tips! Sträck ut handen och benet lite längre åt sidorna.'],
   unseen: ['berattare-tips-syns', 'Ett litet tips! Backa lite, så att kameran ser dig.']
 }
 

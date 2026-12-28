@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Bana, journey } from './Bana'
-import { SkridskoMobil } from './Skridsko'
+import { SkridskoMobil, SkridskoTv } from './Skridsko'
 
 // Skärmlåset behöver en webbläsare.
 vi.mock('../awake', () => ({ keepAwake: () => {} }))
@@ -99,5 +99,21 @@ describe('spår och krascher', () => {
   it('säger i mobilen vad som står i ens spår', () => {
     const html = renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={{ ...base, me: { seat: 1, pos: 2, lane: 1, stop: 6, ahead: { kind: 'line', in: 4000 } } }} />)
     expect(html).toContain('I ditt spår: ⤵ Ducka!')
+  })
+})
+
+// Ägaren 2026-12-28: ”från 5 sekunder räknas det ner även på mobilen”.
+describe('de sista fem sekunderna före start', () => {
+  type Skating = Parameters<typeof Bana>[0]['skating']
+  const skating = (remaining: number): Skating => ({ stage: 'countdown', round: 1, rounds: 6, length: 30, glide: 1000, remaining, track: [], racers: [], me: { seat: 1, pos: 0, lane: 1, stop: 6 } })
+
+  it('räknas ner stort på mobilen och på TV:n', () => {
+    for (const html of [renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={skating(4000)} />), renderToStaticMarkup(<SkridskoTv skating={skating(4000)} profiles={[]} />)]) {
+      expect(html).toMatch(/class="skridsko-nedrakning"[^>]*>4</)
+    }
+  })
+
+  it('syns inte före dess', () => {
+    expect(renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={skating(9000)} />)).not.toContain('skridsko-nedrakning')
   })
 })

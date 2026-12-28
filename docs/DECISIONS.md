@@ -1423,3 +1423,6 @@ Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En 
 ## 2026-12-28 – Rörelsetesten är obligatoriska före Redo (ägaren, ärende #1159)
 "Vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden." "Innan man får trycka redo." Gäller båda banorna. Ersätter att rörelsestegen går vidare av sig själva efter 20 sekunder. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
 Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går fortfarande vidare. Testet görs en gång per flik och bana. Redo räknas av sig själv när allt är grönt.
+
+## 2026-12-28 – Fem sekunders nedräkning före start, och gå närmare (ägaren, ärende #1159)
+"Låt spelarna få testa innan spelet börjar, från 5 sekunder räknas det ner även på mobilen då går det inte längre att prova." "Små barn får gå närmare kameran för att nå ut till sidorna." Gäller båda banorna. Den tidigare regeln om att minispel inte har någon nedräkning gäller inte den här startsignalen. Tipset står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).

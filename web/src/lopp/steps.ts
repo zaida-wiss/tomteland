@@ -22,7 +22,8 @@ const GIVE_UP: Partial<Record<StepId, number>> = { mitt: 6000, armar: 8000 }
 const HINTS: Record<StepId, string> = {
   mitt: 'Tänd en lampa och se till att du syns.', armar: 'Gå ett steg bakåt eller närmare.',
   hoppa: 'Hoppa lite högre, eller sträck upp dig.', ducka: 'Huka lite djupare.',
-  vanster: 'Sträck armen och benet längre ut åt sidan.', hoger: 'Sträck armen och benet längre ut åt sidan.'
+  // Små barn når ut om de går närmare, och det går bra eftersom de är kortare.
+  vanster: 'Sträck längre ut. Når du inte ut? Gå närmare.', hoger: 'Sträck längre ut. Når du inte ut? Gå närmare.'
 }
 /** Sägs när inställningen släpps förbi, så att ingen undrar. */
 const NOTES: Partial<Record<StepId, string>> = { mitt: 'Vi använder det som syns, till exempel överkroppen.', armar: 'Vi använder ett vanligt mått på strecken.' }

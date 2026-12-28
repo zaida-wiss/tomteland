@@ -198,3 +198,12 @@ describe('berättarens skämt på skridskobanan med hinder', () => {
     expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[quip(game)!])
   })
 })
+
+// Ägaren 2026-12-28 (#1159): skäret är diagonalt, så berättaren säger inte längre ”gunga”.
+describe('berättarens tips om skären', () => {
+  it('lär ut hand och ben, inte att gunga', () => {
+    const tips = Object.entries(narrationManuscript()).filter(([id]) => id.startsWith('berattare-tips-')).map(([, text]) => text)
+    expect(tips.join(' ')).not.toMatch(/gung/i)
+    expect(tips.join(' ')).toMatch(/handen/)
+  })
+})
