@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Hopp och duck ska räknas fast huvud eller fötter inte syns (ägaren, [#1159](https://github.com/zaida-wiss/tomteland/issues/1159))
+Ägaren: ”skulle vi kunna se om knäna kommer upp i hopp istället? och om huvudet kommer under det gula strecken i duckning? även om vissa kropsdelar inte syns i bild hela tiden”, ”framförallt hoppa och ducka är svårt nu”. Mätningen går på det som syns, och tidsfönstret i hinderbanan är 3,5 sekunder före och 1,2 sekunder efter. Ersätter 2,5 och 0,7 sekunder. Testet före Redo är fortfarande obligatoriskt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#bara-det-som-syns-ägaren-2026-12-28-1159).
+
+Tolkning, ej bekräftad: ”knäna upp” mäts som att det som syns flyttas uppåt, eftersom knän inte går att peka ut utan poseigenkänning.
+
 ## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
 Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
 

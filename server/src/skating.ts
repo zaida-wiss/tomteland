@@ -28,8 +28,8 @@ export const PUSH_GAP = 250
 /** Så länge ett tag i banan tar när nissen glider av sig själv. */
 export const GLIDE = 1000
 /** En rörelse så länge före ett hinder räcker, och så länge efter (kamerans fördröjning). Generöst, för barn (#1159). */
-export const EARLY = 2500
-export const GRACE = 700
+export const EARLY = 3500
+export const GRACE = 1200
 /** Så länge före ett hinder som man minst hinner se det: en skjuts tar aldrig nissen närmare än så (#1159). */
 export const WARN = 3000
 /** Så länge en omgång där någon kraschat ligger kvar, så att fallet hinner synas. */

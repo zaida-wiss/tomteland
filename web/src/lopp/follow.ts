@@ -54,8 +54,25 @@ const OUTSTRETCHED = .15
 /** Så länge stilla innan bilden blir det nya utgångsläget, och så länge innan också en huk blir det. */
 const SETTLE = 400
 const ADOPT = 2500
-/** Så stor del av bilden måste ha ändrats. En nick är för liten. */
-const BODY = .012
+/** Så stor del av bilden måste ha ändrats. */
+const BODY = .008
+/** Så många punkter i sidled man får ha flyttat sig samtidigt. */
+const SIDEWAYS = 10
+/** Så mycket av skillnaden höjdrörelsen ska förklara, och så mycket bättre än bara i sidled. */
+const EXPLAINED = .7
+const BETTER = .8
+/** Så nära i skillnad per punkt, 0–255, att två förflyttningar förklarar bilden lika bra. */
+const ALIKE = 6
+/** Hur mycket större eller mindre man kan ha blivit, och så mycket bättre det ska förklara än en förflyttning i höjdled. */
+const ZOOMS = [.6, .75, .85, .92, 1.08, 1.18, 1.35, 1.6, 2]
+const ZOOMED = .7
+/** Så länge bakåt som jämförs, och så länge utan stillhet innan det görs. */
+const BACK = 500
+const UNRESTED = 1000
+/** Så länge efter ett hopp som en duck inte räknas, och tvärtom. */
+const REBOUND = 1000
+/** Så länge efter att ett ben synts som benen räknas. Därefter räcker armen (fötterna kan vara utanför bild). */
+const LEGS_SEEN = 2500
 /** Fötterna söks bara så här långt ned: rörelser högre upp är armar eller överkropp. */
 const FEET = .75
 /** Så länge arm och ben får komma efter varandra. */
@@ -78,7 +95,6 @@ export function createFollower(width: number, height: number) {
   // Kroppens mitt i bilden, uppmätt med armarna ute.
   let body: number | undefined
   const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
-  let legs = false
   let last: Limb | undefined
   let alone: { side?: Limb, kind?: Kind, since: number } = { since: 0 }
   // Golvet i bilden: den lägsta rad där någon har rört sig, alltså fötterna. Syns de inte når rörelsen nederkanten.
@@ -87,6 +103,8 @@ export function createFollower(width: number, height: number) {
   let span: number | undefined, spanAt: number | undefined
   let still: number | undefined, standing: Uint8Array | undefined, offset = 0
   let above = false, below = false
+  const recent: { frame: Uint8Array, time: number }[] = []
+  let stood = -Infinity, jumped = -Infinity, ducked = -Infinity
 
   /** Armarnas utsträckta halva bredd, och kroppens mitt, i punkter. Då sätts varje sidas streck för just den här spelaren. */
   function calibrate(half: number, at?: number) {
@@ -97,36 +115,83 @@ export function createFollower(width: number, height: number) {
     legReach = Math.min(LEG, armReach * .8)
   }
 
-  /** Hur många punktrader innehållet har flyttat sig nedåt sedan utgångsläget. 0 när det inte är en höjdrörelse. */
-  function vertical(frame: Uint8Array) {
+  /**
+   * Hur många punktrader det som syns har flyttat sig nedåt sedan `then`. 0 när det inte är en höjdrörelse. Åt sidan får
+   * det ha flyttat sig samtidigt, och det jämförs åt båda håll, eftersom det som var utanför bild inte går att slå upp.
+   */
+  function vertical(frame: Uint8Array, then: Uint8Array) {
     const channels = frame.length / (width * height)
     const changed: number[] = []
-    for (let i = 0; i < frame.length; i += channels) if (Math.abs(frame[i]! - standing![i]!) > CHANGED) changed.push(i)
-    if (changed.length < width * height * BODY) return 0
-    const reach = Math.floor(height / 4), row = width * channels
-    const cost = (down: number) => changed.reduce((sum, i) => sum + Math.abs(frame[i]! - standing![Math.min(frame.length - row + i % row, Math.max(i % row, i - down * row))]!), 0)
-    const none = cost(0)
-    let best = 0, least = none
-    for (let down = -reach; down <= reach; down++) {
-      const next = down ? cost(down) : none
-      if (next < least) { least = next; best = down }
+    for (let i = 0; i < width * height; i++) {
+      const now = frame[i * channels]!, was = then[i * channels]!
+      if (Math.abs(now - was) > limit(Math.max(now, was), CHANGED)) changed.push(i)
     }
-    // Rörelser i sidled förklaras inte av en förflyttning i höjdled.
-    return least < none * .5 ? best : 0
+    if (changed.length < width * height * BODY) return 0
+    // Utanför bilden antas det se ut som i kanten.
+    const at = (image: Uint8Array, x: number, y: number) =>
+      image[(Math.min(height - 1, Math.max(0, y)) * width + Math.min(width - 1, Math.max(0, x))) * channels]!
+    // Den sämre riktningen gäller, så att vägg som flyttas till vägg inte förklarar något.
+    const cost = (down: number, side: number) => {
+      let ahead = 0, back = 0
+      for (const i of changed) {
+        const x = i % width, y = (i - x) / width
+        ahead += Math.abs(frame[i * channels]! - at(then, x - side, y - down))
+        back += Math.abs(then[i * channels]! - at(frame, x + side, y + down))
+      }
+      return Math.max(ahead, back) / changed.length
+    }
+    const none = cost(0, 0), reach = Math.floor(height / 2)
+    // Bästa förklaringen utan höjdrörelse, alltså bara i sidled, och bästa med.
+    let flat = none, least = Infinity
+    const costs: [number, number][] = []
+    for (let down = -reach; down <= reach; down++) {
+      let next = Infinity
+      for (let side = -SIDEWAYS; side <= SIDEWAYS; side += 2) next = Math.min(next, cost(down, side))
+      if (!down) flat = next
+      else { costs.push([down, next]); least = Math.min(least, next) }
+    }
+    // Lika bra förklaringar: den minsta förflyttningen gäller, så att en nick inte blir stor.
+    const best = costs.filter(([, c]) => c <= least + ALIKE).reduce((a, [down]) => Math.abs(down) < Math.abs(a) ? down : a, height)
+    if (!(least < none * EXPLAINED && least < flat * BETTER) || Math.abs(best) < 2) return 0
+    // Den som går närmare eller längre bort blir större eller mindre, också åt sidorna. Det är varken hopp eller duck.
+    for (const scale of ZOOMS) for (const cy of [.5, .75, 1]) for (const cx of [.25, .5, .75]) {
+      let ahead = 0, back = 0
+      for (const i of changed) {
+        const x = i % width + .5, y = (i - i % width) / width + .5, ox = width * cx, oy = height * cy
+        ahead += Math.abs(frame[i * channels]! - at(then, Math.floor(ox + (x - ox) / scale), Math.floor(oy + (y - oy) / scale)))
+        back += Math.abs(then[i * channels]! - at(frame, Math.floor(ox + (x - ox) * scale), Math.floor(oy + (y - oy) * scale)))
+      }
+      if (Math.max(ahead, back) / changed.length < least * ZOOMED) return 0
+    }
+    return best
   }
 
   function rise(frame: Uint8Array, time: number, moving: boolean) {
     if (moving) still = undefined
     else still ??= time
     const rested = still !== undefined && time - still >= SETTLE
-    offset = standing ? vertical(frame) : 0
-    // Ett litet hopp räcker, också för ett barn (ägaren 2026-12-28).
-    const jumpAt = Math.max(2, Math.floor(elbowHalf * .06)), duckAt = Math.max(3, elbowHalf * .2)
-    const up = offset <= -jumpAt, down = offset >= duckAt
-    const jump = up && !above, duck = down && !below
+    // Ett litet hopp räcker, också för ett barn (ägaren 2026-12-28). En nick är mindre än en duck.
+    const jumpAt = 2, duckAt = Math.min(5, Math.max(3.5, elbowHalf * .15))
+    const rows = standing ? vertical(frame, standing) : 0
+    offset = rows
+    let up = rows <= -jumpAt, down = rows >= duckAt
+    // Den som skär står aldrig stilla. Då jämförs med strax innan, och det krävs lite mer.
+    while (recent.length && time - recent[0]!.time > BACK) recent.shift()
+    if (!up && !down && recent.length && time - stood >= UNRESTED) {
+      const lately = vertical(frame, recent[0]!.frame)
+      up = lately <= -duckAt
+      down = lately >= duckAt
+      if (up || down) offset = lately
+    }
+    recent.push({ frame: frame.slice(), time })
+    // Landningen efter ett hopp är ingen duck, och att resa sig är inget hopp.
+    const jump = up && !above && time - ducked >= REBOUND, duck = down && !below && time - jumped >= REBOUND
+    if (jump) jumped = time
+    if (duck) ducked = time
     above = up
     below = down
-    if (rested && (!standing || !up && !down || time - still! >= ADOPT)) standing = frame.slice()
+    if (rested) stood = time
+    if (rested && (!standing || !rows || time - still! >= ADOPT)) standing = frame.slice()
     return { jump, duck, offset: offset / height, jumpAt: jumpAt / height, duckAt: duckAt / height }
   }
 
@@ -253,7 +318,8 @@ export function createFollower(width: number, height: number) {
     const { arm, leg, from } = limbs(frame)
     const { jump, duck, offset, jumpAt, duckAt } = rise(frame, time, moving)
     if (arm) armAt[arm] = time
-    if (leg) { legAt[leg] = time; legs = true }
+    if (leg) legAt[leg] = time
+    const legs = Object.values(legAt).some(at => time - at < LEGS_SEEN)
     const recent = (at?: number) => at !== undefined && time - at < TOGETHER
     // Ett skär är diagonalt, ena handen och andra benet (#1159). Sidan namnges efter handen.
     const cross = (['left', 'right'] as const).find(side => {
