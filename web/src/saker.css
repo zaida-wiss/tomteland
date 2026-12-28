@@ -24,6 +24,15 @@ main:not(.tv):has(.saker) {
   & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
 
+/* På en låg mobil får texten och knappen dela på höjden, så att även den längsta utmaningen ryms. */
+@media (max-height: 42rem) {
+  main:not(.tv):has(.saker) {
+    & .saker { gap: .4rem }
+    & .saker-text { font-size: 1.15rem }
+    & .saker-knapp { width: min(70vw, 32dvh, 16rem) }
+  }
+}
+
 /* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */
 .saker-satsa .read-aloud { flex-basis: 100%; width: 100% }
 
