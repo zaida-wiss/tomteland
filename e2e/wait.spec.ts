@@ -42,7 +42,7 @@ test('Tre minuter efter minispelet syns på TV och mobil, och spelboken går att
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   await skipSummary(tv)
   for (const screen of [tv, ...phones]) {
-    await expect(screen.getByRole('heading', { name: 'Efter minispelet' })).toBeVisible()
+    await expect(screen.getByRole('heading', { name: 'Detektivstugan' })).toBeVisible()
     await expect(screen.getByRole('timer')).toHaveText(/^⌛ [23]:\d\d kvar$/)
     for (const name of ['Klar', 'Nästa']) await expect(screen.getByRole('button', { name, exact: true })).toHaveCount(0)
   }

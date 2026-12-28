@@ -53,6 +53,8 @@ html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon.webp) 
 @media (orientation: portrait) { html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon-m.webp) } }
 html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen.webp) }
 @media (orientation: portrait) { html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen-m.webp) } }
+html[data-scene=detektivstugan] #root { --scene: url(/bakgrunder/detektivstugan.webp) }
+@media (orientation: portrait) { html[data-scene=detektivstugan] #root { --scene: url(/bakgrunder/detektivstugan-m.webp) } }
 html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
 @media (orientation: portrait) { html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan-m.webp) } }
 #root {
@@ -196,6 +198,9 @@ video.awake {
 .gather button { min-width: 10rem }
 .wait [role="timer"] { color: #ffd36b; font-weight: bold; font-size: 2rem; font-variant-numeric: tabular-nums }
 .tv .wait [role="timer"] { font-size: 4rem }
+/* Detektivstugan (#1117): på TV:n sitter innehållet som en lapp på korktavlan i bilden. Plattan är bara så stor som
+   texten, inte en stor ruta framför stugan, men all text står ändå på glas (#585). */
+html[data-scene=detektivstugan] .tv[data-playing=true] section:has(.wait) { flex: 0 0 auto; align-self: center; width: fit-content; min-width: 34%; max-width: 100%; height: fit-content; min-height: 0; margin-inline: auto }
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
 .story h3 { margin: 0 0 .45rem; color: #ffd98a; font: 400 1.5rem var(--script) }
 .story p:first-of-type { margin-bottom: .6rem }

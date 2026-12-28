@@ -15,6 +15,19 @@ Beslut: mörkblå tavla i en ram med ljusslinga och snö, rosett överst, rubrik
 
 Tolkningar, ej bekräftade: medalj bara för plats 1–3, därefter bara siffran; korten är guld, silver, brons och isblå för övriga. Många spelare får tätare kort i upp till fyra spalter. Mycket höga luvor trycks ihop på höjden ovanför ansiktet. ”Vilken plats eller bana” löses med att platsens bakgrund syns runt tavlan och att platsens namn står på tavlan, i Bara minispel minispelets rubrik ovanför. Julcharadernas kort och paketets smäll är kvar som avslöjanden mellan omgångarna, utan summan. Saknas en spelares profil visas ett ritat ansikte.
 
+## 2026-12-28 – Vad som har hänt ligger överst i spelboken (ägaren, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126))
+Ägaren: ”Vad som har hänt skall man även kunna se uppe i spelboken”. Larmet ligger överst i spelboken på mobilen, med samma text som på TV:n och en ljudknapp för det befintliga klippet, från att det visats och spelet ut. Bara minispel har inget mysterium och inget larm. En bild ovanför texten kommer med ägarens bilder ([#1122](https://github.com/zaida-wiss/tomteland/issues/1122)).
+
+## 2026-12-28 – Auktionen: fördelarna på podierna, och Samtal och Uppdrag längst ner (ägaren, [#1123](https://github.com/zaida-wiss/tomteland/issues/1123))
+Ägaren skickade en bild av auktionssalen med fem tomma podier: ”här ska föremålen placeras ut”, ”fördelarna”. ”på telefonskärmen kan man även köpa samtal och uppdrag, dessa syns inte på tvn.” ”här nere skall det även finnas samtal och uppdrag, längst ner, med ett fast pris under”. ”det ska inte stå hur många tomtepengar spelaren har. Det står högst upp bredvid tomteppengs-symbolen”.
+
+Bilden är auktionssalens bakgrund på TV:n, och fördelarnas bilder står på podiernas ljusringar. TV:n visar bara fördelarna. Mobilen har ett utsnitt med samma podier som går att trycka på, och längst ner Samtal och Uppdrag med det fasta priset (50) under. De köps direkt, inte genom bud, och är öppna också under budgivningen. Saldot står bara vid symbolen högst upp. Ersätter raden med saldot i auktionen och vid köpen, och att köpen bara var öppna i väntan före auktionen. Tolkningar: färre än fem fördelar fyller mitten först; pengar i det egna budet går inte att handla för; har man redan köpt, eller inte har råd, är knapparna grå med förklaring. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
+## 2026-12-28 – Detektivstugan: stugbilden, och samtal ringer bara där (ägaren, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117))
+Ägaren: ”Här är detektivstugan”, ”Här rings det både anonyma samtal och köpta samtal” och ”Ingen annanstans än här”. Ägarens bild är stugans bakgrund. Anonyma och köpta samtal ringer bara i detektivstugan. Ersätter att ett överhoppat tips ringer direkt efteråt och att ett pågående köpt samtal finns kvar när fönstret stängts.
+
+Tolkningar (ej bekräftade): ett samtal som inte hörts klart ligger kvar till nästa stuga, och inget nytt samtal går att köpa så länge. I Bara minispel finns ingen stuga och inga samtal. Stugan är tills vidare fönstret efter minispelet, före auktionen; att flytta den till efter auktionen är [#314](https://github.com/zaida-wiss/tomteland/issues/314). Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
+
 ## 2026-12-28 – Utvecklingsvyns knappar följer spelen och spelets gång (ägaren, [#1112](https://github.com/zaida-wiss/tomteland/issues/1112))
 Ägaren: ”uppdatera knapparna så de stämmer med spelen och spelets gång”. Knapparna står under rubriker i spelets ordning: start, varje runda, minispel, slutet och verktyg. Minispelsknapparna byggs ur menyns lista, så att ett nytt minispel får en knapp av sig självt. Ersätter att Nisserace på skridskor inte har någon knapp förrän den byggs (2026-12-23): den är byggd.
 

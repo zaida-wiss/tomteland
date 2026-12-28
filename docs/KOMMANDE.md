@@ -6,6 +6,7 @@
 
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
+- Auktionen: fördelarna på podier, och Samtal och Uppdrag längst ner i mobilen (i stage) – [#1123](https://github.com/zaida-wiss/tomteland/issues/1123)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101)
 - Säker på det?: alla röstar efter utmaningen om den klarades (i stage) – [#1095](https://github.com/zaida-wiss/tomteland/issues/1095)
 - Satsningen: tumme upp, tumme ner och överstruken peng på knapparna, och runda mynt (i stage) – [#1093](https://github.com/zaida-wiss/tomteland/issues/1093)
@@ -27,6 +28,7 @@
 - Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Grilla: nissarnas platsanknytning, roll och vilka som presenterar sig när – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
+- Vad som har hänt överst i spelboken – [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)
 - Spelboken: fäll ut en nisse och läs mer, infälld syns bara ansiktet – [#893](https://github.com/zaida-wiss/tomteland/issues/893)
 - Olika ledtrådar i samtalen som utesluter nissar eller väcker misstanke – [#904](https://github.com/zaida-wiss/tomteland/issues/904)
 - Android: tangentbordet öppnas inte när spelaren ska skriva sitt namn – [#788](https://github.com/zaida-wiss/tomteland/issues/788)
@@ -52,6 +54,7 @@
 - Bättre väg från lösa trådar till ärenden – [#273](https://github.com/zaida-wiss/tomteland/issues/273)
 - Tavlan: tydlig block-märkning – [#277](https://github.com/zaida-wiss/tomteland/issues/277)
 - Tavlan: korten flyttas automatiskt – [#280](https://github.com/zaida-wiss/tomteland/issues/280)
+- Detektivstugan: stugbilden, och samtal ringer bara där – [#1117](https://github.com/zaida-wiss/tomteland/issues/1117)
 - Detektivstugan: högst 5 minuter eller tills alla tryckt Klar – [#314](https://github.com/zaida-wiss/tomteland/issues/314)
 - Finalens design enligt målbilden – [#328](https://github.com/zaida-wiss/tomteland/issues/328)
 - Detektivboken: ikon uppe till vänster, med slutgissningen – [#330](https://github.com/zaida-wiss/tomteland/issues/330)
