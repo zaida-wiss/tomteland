@@ -59,12 +59,12 @@ for (const [width, height] of [[1280, 720], [1920, 1080], [960, 540]] as const) 
       for (const name of GAMES) {
         await test.step(name, async () => {
           await tv.locator('.meny').getByRole('button', { name: new RegExp('^' + name.replace('?', '\\?')) }).click()
-          if (name !== 'Would you rather') {
-            await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
-            await check(name, '1-fore')
-            players.forEach((socket, i) => socket.emit('ready', views[i]!.phase))
-            await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toHaveCount(0)
-          } else await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
+          // Alla spel presenteras först, även Would you rather (#1132).
+          await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+          await check(name, '1-fore')
+          players.forEach((socket, i) => socket.emit('ready', views[i]!.phase))
+          await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toHaveCount(0)
+          if (name === 'Would you rather') await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
           await check(name, '2-spelet')
           tv.once('dialog', dialog => void dialog.accept())
           await tv.getByRole('button', { name: name === 'Would you rather' ? 'Hoppa över Would you rather' : 'Hoppa över minispelet' }).click()
