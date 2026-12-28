@@ -70,3 +70,25 @@ main:not(.tv) .kort-bild { max-width: min(100%, 30dvh) }
 .charade .charad-poang strong { font-size: inherit }
 .charad-eget { display: grid; gap: .35rem; justify-items: center; margin: 0 auto; max-width: 28ch; text-align: center; text-wrap: balance }
 .charad-eget p { margin: 0 }
+
+/* Lagens charader bredvid varandra på TV:n. */
+.charad-lag { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; width: 100%; align-items: start; text-align: center }
+.charad-lag section { display: grid; justify-items: center; gap: .3rem; min-width: 0 }
+/* Tre lag ska rymmas: små kort och ansikten i varje lags spalt. */
+/* Rätt svar på egen rad, felvalen tre i bredd under det. */
+.charad-lag .charad-val { gap: .25rem }
+.charad-lag .charad-val-kort { --bredd: 6rem; min-width: 0; width: var(--bredd); font-size: .8rem; gap: .15rem }
+.charad-lag section > p { font-size: .9rem }
+.charad-lag .charad-val-kort.charad-svar { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; font-size: .9rem }
+.charad-lag .charad-val-kort.charad-svar > p { max-width: 68% }
+.charad-lag .charad-val-kort.charad-svar strong { font-size: .95rem }
+/* Felvalen två i bredd: bild, text och ansikten, så att tre lag får plats på 720 px. */
+.charad-lag .charad-val-kort:not(.charad-svar) { flex-direction: row; justify-content: center; width: calc(50% - .25rem); text-align: left }
+.charad-lag .charad-val-kort:not(.charad-svar) .kort-bild { flex: none }
+/* Symbolens storlek får inte göra den kvadratiska bilden hög. */
+.charad-lag .charad-val-kort .kort-bild { width: min(5vh, 2.25rem); font-size: 1rem }
+.charad-lag .charad-val-kort.charad-svar .kort-bild { width: min(7vh, 3.5rem) }
+.charad-lag .charad-val-kort:not(.charad-svar) { font-size: .72rem; position: relative }
+.charad-lag .charad-val-kort:not(.charad-svar) > p { line-height: 1.1 }
+.charad-lag .charad-ansikten { max-width: 100% }
+.charad-lag p { margin: 0 }

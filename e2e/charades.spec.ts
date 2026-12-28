@@ -154,10 +154,13 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
   }, { timeout: 30000 }).toBe(true)
   await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await actor.getByTestId('charade-prompt').innerText()
+  // Ägaren 2026-12-27: tre lag visar samtidigt. Gissaren måste höra till samma lag som den som visar här.
+  const team = (await actor.getByText(/Du är med i/).first().innerText()).match(/Lag \d/)![0]
+  const name = (await tv.locator('.charad-lag section', { hasText: team }).locator('p').first().innerText()).match(/· (.+) visar/)![1]!
   let guesser = phones[0]
   await expect.poll(async () => {
     for (const phone of phones) {
-      if (!await phone.locator('.kort').first().isVisible()) continue
+      if (!await phone.getByText('Vad visar ' + name + '?').isVisible()) continue
       guesser = phone
       return true
     }

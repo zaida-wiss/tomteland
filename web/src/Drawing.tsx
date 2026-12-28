@@ -1,6 +1,7 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { useCountdown } from './GissaTiden'
+import { teamName } from './teamName'
 import './drawing.css'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
@@ -75,8 +76,6 @@ function Board({ strokes, live, interactive, onPointerDown, onPointerMove, onPoi
 }
 
 type Board = NonNullable<Drawing['boards']>[number]
-// Varje lag har en egen form och ett nummer, så att färg aldrig behövs för att skilja dem åt.
-const teamName = (team: number) => `${['▲', '●', '■'][team]} Lag ${team + 1}`
 
 // Servern skickar bara en vy vid händelser, så sekunderna räknas ner här (#737).
 function Seconds({ remaining, paused }: { remaining: number, paused?: boolean }) {
