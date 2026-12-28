@@ -117,3 +117,47 @@ describe('de sista fem sekunderna före start', () => {
     expect(renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={skating(9000)} />)).not.toContain('skridsko-nedrakning')
   })
 })
+
+// Testgräns (#1190): bilden vid sidorna av banan ur serverns vy. Den styrs bara av hur långt man har åkt.
+describe('rörelsen vid sidorna av banan', () => {
+  const banan = (...pos: number[]) => renderToStaticMarkup(<Bana racer={() => ({ name: 'Nisse', portrait: null })} skating={{
+    stage: 'racing', round: 1, rounds: 6, length: 30, glide: 1000, remaining: 1000, track: [], racers: pos.map((p, i) => ({ seat: i + 1, pos: p, lane: i, stop: 30 }))
+  }} />)
+  const saker = (html: string) => new Map([...html.matchAll(/data-sak="([\w-]+)"[^>]*?translate\(([-\d.]+)cqw, ([-\d.]+)cqh\) scale\(([\d.]+)\)/g)]
+    .map(([, key, x, y, scale]) => [key!, { x: Number(x), y: Number(y), scale: Number(scale) }]))
+
+  it('har granar, lyktor och snödrivor på båda sidor om isen, aldrig på den', () => {
+    const things = [...saker(banan(3))]
+    for (const kind of ['gran', 'lykta', 'driva']) for (const side of ['v', 'h']) expect(things.some(([key]) => key.startsWith(`${kind}-${side}`)), kind + side).toBe(true)
+    for (const [key, { x, y }] of things.filter(([key]) => /^(gran|lykta|driva)-/.test(key))) {
+      const isHalf = (y - 42.3) / (77 - 42.3) * 49.5
+      expect(key.includes('-v') ? 50.5 - x : x - 50.5, key).toBeGreaterThan(isHalf)
+    }
+  })
+
+  it('står helt stilla när ingen kommer framåt', () => {
+    expect(saker(banan(3, 5))).toEqual(saker(banan(3, 5)))
+  })
+
+  it('kommer närmare och förbi när klungan åker, mer ju längre man har kommit', () => {
+    const before = saker(banan(3)), little = saker(banan(3.2)), much = saker(banan(4))
+    const same = [...before.keys()].filter(key => little.has(key) && much.has(key))
+    expect(same.length).toBeGreaterThan(5)
+    for (const key of same) {
+      expect(little.get(key)!.scale, key).toBeGreaterThan(before.get(key)!.scale)
+      expect(much.get(key)!.scale, key).toBeGreaterThan(little.get(key)!.scale)
+      expect(much.get(key)!.y, key).toBeGreaterThan(before.get(key)!.y)
+    }
+  })
+
+  // Samma kamera som hindren: mitten av klungan.
+  it('följer klungan som hindren', () => {
+    expect(saker(banan(2, 6))).toEqual(saker(banan(4)))
+  })
+
+  it('ligger under hinder och åkare', () => {
+    const html = banan(3)
+    expect(html.indexOf('skridsko-omgivning')).toBeGreaterThan(-1)
+    expect(html.indexOf('skridsko-omgivning')).toBeLessThan(html.indexOf('skridsko-banor'))
+  })
+})
