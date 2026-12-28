@@ -108,3 +108,8 @@ it('pengar som betalas ut när platsen lämnas räknas inte till nästa minispel
   const after = { ...before, phase: 'round-3' as const, coins: { a: 100 }, earned: undefined }
   expect(addEarned(before, after).earned).toBeUndefined()
 })
+
+it('spelbrädet får veta vem som är klar på alla Klar-steg, inte bara på resultatskärmarna (#1122)', () => {
+  const game: Game = { ...finished(), summary: undefined, news: undefined, done: ['a'] }
+  expect(view(game).doneSeats).toEqual([1])
+})

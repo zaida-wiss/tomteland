@@ -1091,7 +1091,7 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive }
+  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive, event: game.mystery!.event }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -1185,9 +1185,11 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.drawing && { drawing: drawingGameView(game, game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.news && { news: true },
+    // Sorten är redan sagd i larmet (#1122). Inget annat om mysteriet följer med.
+    ...game.news && game.mystery && { handelse: game.mystery.event },
     ...game.summary && { summary: game.summary === 'wyr' ? 'scores' as const : game.summary },
-    // Vilka som har tryckt Klar, så att TV:n kan visa vem som saknas.
-    ...(game.news || game.summary) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },
+    // Vilka som har tryckt Klar, så att spelbrädet kan visa vem som saknas (#1122).
+    ...(game.news || game.summary || game.done.length > 0) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },
     ...resultView(game) && { result: resultView(game) },
     ...game.winner && { winner: game.players.indexOf(game.winner) + 1 },
     // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).
@@ -1226,7 +1228,7 @@ const placeAt = (game: Game) => game.phase.startsWith('round-') ? game.places?.[
 function alarmView(game: Game): GameView['alarm'] {
   const { mystery, phase } = game
   if (!mystery || phase === 'lobby' || phase === 'intro' || game.wyr || game.summary === 'wyr') return
-  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.event) }
+  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.event), event: mystery.event }
 }
 
 const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result', 'guessResults'] as const
