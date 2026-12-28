@@ -37,7 +37,7 @@
 - Den som väntar kan öva, utan att något skickas.
 
 **Berättaren**
-- Skämt och tips börjar med nissenamnet (ett klipp per namn, följt av repliken). TV:n visar spelarens förnamn stort och nissenamnet litet, eller bara nissenamnet om förnamn saknas. Ett namn utanför de 30 fasta sägs inte. Skämten är förinspelade. En replik i taget: faller flera samtidigt sägs en, och samma kommer aldrig två gånger i rad. Ett skämt går före ett tips.
+- Skämt och tips börjar med nissenamnet (ett klipp per namn, följt av repliken). TV:n skriver repliken som en [liten textrad i kanten](README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115) med förnamnet först, eller nissenamnet om förnamn saknas, utan att loppet påverkas ([#1138](https://github.com/zaida-wiss/tomteland/issues/1138)). Ett namn utanför de 30 fasta sägs inte. Skämten är förinspelade. En replik i taget: faller flera samtidigt sägs en, och samma kommer aldrig två gånger i rad. Ett skämt går före ett tips.
 - Tips efter 6 sekunder till den som inte har tagit ett skär på 4 sekunder, en gång per spelare och heat och minst 9 sekunder mellan tipsen. Tipset följer orsaken: står stilla, för små rörelser eller syns inte i kameran.
 - Inga tips i övningsläget: berättaren hörs av alla och skulle störa dem som åker.
 

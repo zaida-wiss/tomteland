@@ -55,6 +55,13 @@ const DUCKED = 0.2
 const talking = new Set<EventTarget>()
 const duckListeners = new Set<() => void>()
 
+// Talar någon annan än `own` just nu? Ett skämt klipper aldrig av någon, det hoppas hellre över.
+export const someoneTalking = (...own: EventTarget[]) => [...talking].some(clip => !own.includes(clip))
+export function onTalk(listener: () => void) {
+  duckListeners.add(listener)
+  return () => { duckListeners.delete(listener) }
+}
+
 // Anropas för varje talklipp. Musiken är sänkt så länge minst ett klipp hörs.
 export function duckWhile(clip: Partial<EventTarget>) {
   if (!clip.addEventListener) return

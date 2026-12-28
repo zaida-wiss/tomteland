@@ -24,6 +24,7 @@
 - Skridskoloppet: ett skär är arm och ben ut åt samma sida, gröna var för sig – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
 - Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
 - Berättarens skämt och tips till en viss nisse i alla minispel – [#1115](https://github.com/zaida-wiss/tomteland/issues/1115)
+- Skämt och tips får inte avbryta spelet: en liten textrad i kanten, ingen egen vy – [#1138](https://github.com/zaida-wiss/tomteland/issues/1138)
 - Nytt minispel: paketet som sprängs (i Bara minispel, väntar på dev) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)

@@ -84,6 +84,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
+  place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
     rows: { seat: number, earned: number, total: number }[]
@@ -133,8 +135,8 @@ export interface GameView {
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
-  /** Platsen som berättarens skämt eller tips gäller (#1108). */
-  narrationFor?: number
+  /** Skämtet eller tipset som sägs just nu, och till vem (#1108, #1115). TV:n skriver det som en liten rad. */
+  skamt?: { text: string, seat?: number }
   /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
   narrating?: boolean
   names?: string[]

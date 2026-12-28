@@ -67,15 +67,26 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   }
   const skating = Promise.all([sway(phones[0]!, 300), sway(phones[1]!, 600)])
 
-  // Den som lutade kvar hamnar i snödrivan, och berättaren säger något om det.
+  // Spelytan före skämtet: den får inte flytta sig en pixel när berättaren säger något (ägaren 2026-12-28).
+  const yta = () => tv.evaluate(() => JSON.stringify([document.querySelector('.game > h2'), document.querySelector('.skridsko-banor')].map(e => e!.getBoundingClientRect())))
+  const before = await yta()
+
+  // Den som lutade kvar hamnar i snödrivan, och berättaren säger något om det i farten.
   await expect(lane(3)).toHaveAttribute('data-out', 'drift', { timeout: 15000 })
-  // Berättaren säger nissenamnet och sedan skämtet, och TV:n visar förnamnet eller nissenamnet stort.
-  await expect(tv.locator('.narration-vem strong')).toHaveText(/-Nisse$/)
+  // En liten textrad i kanten med namnet först. Ingen ruta, ingen ny vy, och det går inte att trycka på den.
+  const line = tv.locator('.skamtrad')
+  await expect(line).toHaveText(/-Nisse: /)
+  await expect(tv.locator('.narration-caption')).toHaveCount(0)
+  await expect(tv.locator('.tv > header')).toBeVisible()
+  await expect(line).toHaveCSS('pointer-events', 'none')
+  expect((await line.boundingBox())!.height).toBeLessThan(60)
+  expect(await yta()).toBe(before)
   await expect.poll(() => played.find(clip => clip.startsWith('berattare-drivan-'))).toBeDefined()
   expect(played.some(clip => clip.startsWith('berattare-namn-'))).toBe(true)
   if (shots) await tv.screenshot({ path: shots + '/tv-snodrivan.png' })
-  // Den som står stilla får ett tips, med namnet i texten.
-  await expect(tv.locator('.narration-caption')).toContainText('Ett litet tips!', { timeout: 25000 })
+  // Den som står stilla får ett tips på samma sätt, medan loppet går.
+  await expect(line).toContainText('Ett litet tips!', { timeout: 25000 })
+  expect(await yta()).toBe(before)
   if (shots) {
     await tv.screenshot({ path: shots + '/tv-tips.png' })
     await phones[0]!.screenshot({ path: shots + '/mobil-akning.png' })
