@@ -92,3 +92,6 @@ main:not(.tv) .kort-bild { max-width: min(100%, 30dvh) }
 .charad-lag .charad-val-kort:not(.charad-svar) > p { line-height: 1.1 }
 .charad-lag .charad-ansikten { max-width: 100% }
 .charad-lag p { margin: 0 }
+/* Spelarens eget namn störst, nissenamnet litet under (#1134). */
+.namn-eget { font-size: 1.25em; font-weight: 700; }
+.namn-eget + b, .namn-eget + span > b { font-size: .8em; font-weight: 400; }

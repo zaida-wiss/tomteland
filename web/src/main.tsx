@@ -40,6 +40,7 @@ import { AuktionMobil, AuktionTv } from './Auktion'
 import { enableBell } from './sound'
 import { Charades } from './Charades'
 import { useCallback, useEffect, useState } from 'react'
+import { visningsnamn } from './namn'
 import { placeNames, sceneAt } from './scenes'
 import { Plats } from './Resultattabell'
 import { alvFor, alvar } from './alvar'
@@ -154,6 +155,9 @@ function RoundBadge({ game }: { game: GameView | undefined }) {
 
 function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[], castStage: boolean, introDone: () => void }) {
   const me = game.me
+  // Spelarnas förnamn i stället för nissenamnen (#1134). Mysteriets vyer behåller nissenamnen (game.names),
+  // eftersom ledtrådar och berättartexter nämner dem.
+  const namn = visningsnamn(game.names, profiles)
   // Minispelens instruktioner och resultat förstoras på TV:n så att de fyller skärmen (#993).
   const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.race?.stage === 'done' || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
@@ -217,12 +221,12 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       )}
       {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
       {game.wyr && !game.paused && (tv
-        ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
-        : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}
+        ? <WyrTv wyr={game.wyr} names={namn} profiles={profiles} />
+        : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={namn} profiles={profiles}
             send={(pick, guess) => { if (socket.connected) socket.emit('wyr', pick, guess) }}
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.drawing && (tv
-        ? <DrawingTv drawing={game.drawing} names={game.names} profiles={profiles} paused={game.paused} lives={liveStrokes} />
+        ? <DrawingTv drawing={game.drawing} names={namn} profiles={profiles} paused={game.paused} lives={liveStrokes} />
         : <DrawingMobile paused={game.paused} drawing={game.drawing}
             ready={() => { if (socket.connected) socket.emit('drawready') }}
             send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
@@ -240,14 +244,14 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
       ) : (
         <>
           {game.pointing && (tv
-            ? <PekaUtTv pointing={game.pointing} names={game.names ?? []} />
+            ? <PekaUtTv pointing={game.pointing} names={namn ?? []} />
             : <PekaUtMobil pointing={game.pointing} choose={seat => { if (socket.connected) socket.emit('point', seat) }}
                 choices={(game.pointing.choices ?? []).map(seat => {
                   const elf = profiles.find(p => p.seat === seat)
-                  return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+                  return { seat, name: namn?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
                 })} />)}
           {/* Den som väljer vem som pekas ut har bara det att göra. */}
-          {game.preparation && !drawing && !game.pointing?.choices && <Preparation game={game} choose={action => {
+          {game.preparation && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.menu && (tv
@@ -255,7 +259,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             : <MenyMobil />)}
           {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
-            ? <AuktionTv auction={game.auction} names={game.names ?? []} />
+            ? <AuktionTv auction={game.auction} names={namn ?? []} />
             : !game.auction.resolved && <AuktionMobil key={'auktion-' + game.phase} auction={game.auction} heard={!game.narrating}
                 send={(kind, amount) => { if (socket.connected) socket.emit('bid', kind, amount) }}
                 pass={() => { if (socket.connected) socket.emit('pass') }}
@@ -268,48 +272,48 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
           {me && !playing && !steg && game.phase === 'round-5' && game.wait && <GissningsRegler />}
           {game.timing && (tv
-            ? <GissaTidenTv timing={game.timing} names={game.names} profiles={profiles} />
+            ? <GissaTidenTv timing={game.timing} names={namn} profiles={profiles} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
-            ? <SorteringskampenTv sorting={game.sorting} names={game.names} profiles={profiles}
-                stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
+            ? <SorteringskampenTv sorting={game.sorting} names={namn} profiles={profiles}
+                stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (namn?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
                 arrange={viewer ? undefined : { size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }}
                 redo={viewer ? undefined : (seat, to) => { if (socket.connected) socket.emit('host', 'sortredo', seat, to) }} />
             : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
-            ? <ReaktionTv reaction={game.reaction} names={game.names} profiles={profiles}
+            ? <ReaktionTv reaction={game.reaction} names={namn} profiles={profiles}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
-            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction} names={game.names}
+            : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction} names={namn}
                 vote={seat => { if (socket.connected) socket.emit('reactionvote', seat) }}
                 send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
           {game.bet && (tv || betting) && (tv
-            ? <SakerPaDetTv bet={game.bet} names={game.names} profiles={profiles} />
-            : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
+            ? <SakerPaDetTv bet={game.bet} names={namn} profiles={profiles} />
+            : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={namn}
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
                 missed={() => { if (socket.connected) socket.emit('missed') }}
                 wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }}
                 vote={cleared => { if (socket.connected) socket.emit('vote', game.phase, cleared) }} />)}
           {game.parcel && (tv
-            ? <ParcelTv parcel={game.parcel} names={game.names} profiles={profiles} paused={game.paused} />
+            ? <ParcelTv parcel={game.parcel} names={namn} profiles={profiles} paused={game.paused} />
             : !game.paused && <ParcelMobile parcel={game.parcel} pass={() => { if (socket.connected) socket.emit('parcelPass') }} />)}
           {game.letters && (tv
-            ? <BokstavsgrotenTv letters={game.letters} names={game.names} profiles={profiles} />
+            ? <BokstavsgrotenTv letters={game.letters} names={namn} profiles={profiles} />
             : <BokstavsgrotenMobil letters={game.letters}
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.skating && (tv
             // Inför ett heat (#1075) visar TV:n bara vilka som väntas.
-            ? !game.preparation && <SkridskoTv skating={game.skating} names={game.names} profiles={profiles} />
+            ? !game.preparation && <SkridskoTv skating={game.skating} names={namn} profiles={profiles} />
             : (skating && <SkridskoMobil skating={game.skating}
                 send={move => { if (socket.connected) socket.volatile.emit('skate', move) }} />))}
           {game.race && (tv
-            ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
+            ? !game.preparation && <LoppTv race={game.race} names={namn} profiles={profiles} />
             : (race && <LoppMobil race={game.race}
                 send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
-              {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
+              {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={namn} profiles={profiles} />}
           {!playing && !game.menu && !game.preparation && !game.wait && !game.wyr && !drawing && (!game.final || again) && !game.winner && !bidding && game.phase !== 'intro' && tv && <p data-testid="ready" aria-live="polite">{game.done} av {waiting} klara</p>}
           {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
@@ -335,8 +339,8 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal
             ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} profiles={profiles} />
-            : game.winner && <Vinnare winner={game.winner} names={game.names} />}
-          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={game.names} />}
+            : game.winner && <Vinnare winner={game.winner} names={namn} />}
+          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} names={game.names}
@@ -688,7 +692,7 @@ function App() {
       {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
-          return { seat, name: game.names?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+          return { seat, name: visningsnamn(game.names, peers)?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
         })}
         use={(id, target) => {
           if (!socket.connected) return

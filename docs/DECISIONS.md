@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
+Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
+
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet inom parentes. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+
 ## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
 Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
 

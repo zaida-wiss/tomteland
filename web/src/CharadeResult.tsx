@@ -19,7 +19,7 @@ export function CharadeResult({ seats, nisse, detail, profiles = [] }: Props) {
             <li key={seat}>
               <span className="resultat-ansikte" aria-hidden="true">{elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" />}</span>
               <span className="resultat-namn">
-                {elf?.playerName && <span>{elf.playerName} </span>}
+                {elf?.playerName && <span className="namn-eget">{elf.playerName} </span>}
                 <span><b>{nisse(seat)}</b> {detail(seat)}</span>
               </span>
             </li>
