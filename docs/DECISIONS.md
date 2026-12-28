@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
+Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
+
+Tolkning, ej bekräftad: grannskapet står kvar i spelboken under varje nisse, och larmet vid ”Vad som har hänt” är oförändrat.
+
 ## 2026-12-28 – Aldrig mord när barn spelar (ägaren, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133))
 ”Mordet får inte spelas om det är barn med i spelet” och ”Mord får absolut inte vara mysteriet om det finns barn med och spelar”. Gäller oavsett ton. Skärper [barnversionens mysterier](DECISIONS_2026_07.md): det räcker att en spelare är barn. Se [mysteriet](specs/MYSTERY_SPEC.md#aldrig-mord-med-barn).
 

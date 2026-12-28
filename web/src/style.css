@@ -202,8 +202,6 @@ video.awake {
    texten, inte en stor ruta framför stugan, men all text står ändå på glas (#585). */
 html[data-scene=detektivstugan] .tv[data-playing=true] section:has(.wait) { flex: 0 0 auto; align-self: center; width: fit-content; min-width: 34%; max-width: 100%; height: fit-content; min-height: 0; margin-inline: auto }
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
-.story h3 { margin: 0 0 .45rem; color: #ffd98a; font: 400 1.5rem var(--script) }
-.story p:first-of-type { margin-bottom: .6rem }
 /* Inga onödiga textrutor (#585): spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare. */
 [data-playing=true] header p { display: none }
 main[data-playing=true] > header, .tv[data-playing=true] [data-testid=phase] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
