@@ -25,6 +25,8 @@ Gissningar öppnas efter sjätte minispelet.
 
 TV:n visar bara händelsen, till exempel ”Postbudet slår larm! …”, och berättaren läser upp samma text med ett förinspelat klipp per text. Texten står inte också i berättarens ruta. Mobilen har knappen Klar. När alla anslutna har tryckt, eller TV:n går vidare, börjar auktionen. Ingen tidsgräns. Larmet visas och sägs inte igen.
 
+Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor längst ner i bildens mörka del (beslut 2026-12-28, #1122). Bilderna finns per sorts händelse i `web/public/handelser/` (`theft`, `disappearance`, `murder`, `kidnapping`). Mobilen visar samma bild beskuren. Servern skickar bara händelsens sort, som redan framgår av larmet. Vilka som har tryckt Klar syns i spelarlistan, inte som ett antal.
+
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
 ## Regler

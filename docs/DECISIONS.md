@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Händelsens bild, transparent glas och ingen räknare i panelerna (ägaren, [#1122](https://github.com/zaida-wiss/tomteland/issues/1122))
+Ägaren: ”Gul text på händelsen. Det skall inte stå hur många som är klara. Det visas i spelbrädet endast. Vi jobbar med transparent glas så vi kan se bakgrundsbilden igenom modalerna” och ”när man får höra mysteriet så skall man se bilden till mysteriet, berättaren läser upp texten och man ser texten nere på skärmen där skärmen är mörkare”. Ägaren har gett en bild per sorts händelse. Ersätter `rgba(13, 32, 62, .46)` och `blur(16px)` (#585), de täta dialogrutorna, textraden i en panel och ”N av M klara” på TV:n. Se [spelordningen](specs/SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946) och [designsystemet](design/DESIGN_SYSTEM.md#frostat-glas-beslut-2026-12-19).
+
+Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
+
 ## 2026-12-28 – Detektivstugan: stugbilden, och samtal ringer bara där (ägaren, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117))
 Ägaren: ”Här är detektivstugan”, ”Här rings det både anonyma samtal och köpta samtal” och ”Ingen annanstans än här”. Ägarens bild är stugans bakgrund. Anonyma och köpta samtal ringer bara i detektivstugan. Ersätter att ett överhoppat tips ringer direkt efteråt och att ett pågående köpt samtal finns kvar när fönstret stängts.
 

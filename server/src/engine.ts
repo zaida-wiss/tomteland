@@ -1165,6 +1165,8 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.drawing && { drawing: drawingGameView(game, game.drawing, player, now) },
     ...game.wyr && { wyr: wyrView(game, game.wyr, player) },
     ...game.news && { news: true },
+    // Sorten är redan sagd i larmet (#1122). Inget annat om mysteriet följer med.
+    ...game.news && game.mystery && { handelse: game.mystery.event },
     ...game.summary && { summary: game.summary === 'wyr' ? 'scores' as const : game.summary },
     // Vilka som har tryckt Klar, så att spelbrädet kan visa vem som saknas (#1122).
     ...(game.news || game.summary || game.done.length > 0) && { doneSeats: game.done.map(p => game.players.indexOf(p) + 1).sort((a, b) => a - b) },

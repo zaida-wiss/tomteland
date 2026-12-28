@@ -4,6 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
+- Händelsens bild och text går att läsa igen i spelboken – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101)
 - Säker på det?: alla röstar efter utmaningen om den klarades (i stage) – [#1095](https://github.com/zaida-wiss/tomteland/issues/1095)

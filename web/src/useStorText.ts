@@ -10,7 +10,8 @@ const STEP = 0.05
 function fits(game: HTMLElement) {
   if (document.documentElement.scrollHeight > innerHeight) return false
   const caption = document.querySelector('.narration-caption')?.getBoundingClientRect()
-  const floor = Math.min(innerHeight, caption?.height ? caption.top : innerHeight) - 4
+  // TV:ns säkra yta: inget innehåll i de nedersta fem procenten.
+  const floor = Math.min(innerHeight * .95, caption?.height ? caption.top : innerHeight) - 4
   const frame = game.getBoundingClientRect()
   // Berättaren står fast nere till vänster och får aldrig skymma text.
   const elf = document.querySelector('.narrator-elf')?.getBoundingClientRect()

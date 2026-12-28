@@ -32,6 +32,12 @@ it('efter Would you rather visas bara vad som har hänt, och berättaren läser 
   const phone = view(game, 'a', 1000)
   expect(phone.news).toBe(true)
   expect(phone).not.toHaveProperty('story')
+  // #1122: vilken sorts händelse är redan sagd i larmet. Med den visar skärmarna rätt bild.
+  expect(tv.handelse).toBe(game.mystery!.event)
+  expect(phone.handelse).toBe(game.mystery!.event)
+  expect(view(klar(game)).handelse).toBeUndefined()
+  // Klippet som spelas är larmet för just den bybon och händelsen.
+  expect(tv.narration).toBe(`berattare-larm-${game.mystery!.reporter}-${game.mystery!.event}`)
 })
 
 it('auktionen börjar när alla anslutna har tryckt Klar', () => {

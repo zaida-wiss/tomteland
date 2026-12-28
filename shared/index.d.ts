@@ -127,6 +127,8 @@ export interface GameView {
   menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
+  /** Sorten på det som har hänt, medan larmet visas (#1122). Väljer bilden. */
+  handelse?: 'murder' | 'disappearance' | 'theft' | 'kidnapping'
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
