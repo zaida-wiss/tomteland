@@ -27,6 +27,9 @@ Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker al
 ## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
 En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
 
+## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
+Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
+
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 
