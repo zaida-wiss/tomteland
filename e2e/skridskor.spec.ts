@@ -31,7 +31,7 @@ test('provläget visar kameran och räknar rörelserna, utan spel och utan TV', 
   for (const layer of ['video:not(.awake)', '.skridsko-kamera canvas']) await expect(page.locator(layer)).toHaveCSS('transform', /^matrix\(-1,/)
   await page.getByRole('button', { name: 'Hoppa', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Hoppa', exact: true })).toContainText(/Hoppa \d/)
-  await expect(page.getByRole('status')).toContainText('stå still', { timeout: 10000 })
+  await expect(page.getByRole('status')).toHaveText(/^(Ställ dig i figuren|Backa|Gå närmare|Ställ dig i mitten|Stå still)\.$/, { timeout: 12000 })
   expect(await violations(page)).toEqual([])
   await expectNothingCut(page, 'provläget')
 })

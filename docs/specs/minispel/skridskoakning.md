@@ -24,12 +24,37 @@ Det enklaste är valt. Ändra det ägaren vill.
 Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.
 
 1. Gå ur bild i fem sekunder. Bakgrunden tas först när bilden har varit stilla i en sekund, senast efter 8,5 sekunder.
-2. Ställ dig så att hela du syns och stå still. Utgångsläget godtas bara när huvud och fötter ryms med luft över och under, kroppen är mycket högre än bred, stor nog och mitt i bilden. Annars står det vad man ska göra: backa, gå närmare eller ställ dig i mitten. Det gäller både en stående mobil och en liggande datorkamera.
+2. Ställ dig så att hela du syns och stå still. I helkroppsläget godtas utgångsläget bara när huvud och fötter ryms med luft över och under, kroppen är mycket högre än bred, stor nog och mitt i bilden. Annars står det vad man ska göra: backa, gå närmare eller ställ dig i mitten. Det gäller både en stående mobil och en liggande datorkamera.
 3. Ett ben ut åt sidan = ett tag. Ett litet hopp (omkring en tjugondel av kroppens höjd) = hopp. Ett grunt knäböj = duckning. Fötterna måste synas. Ett steg i sidled = sväng.
 
 En rörelse räknas inte igen förrän den har släppts ordentligt (halvvägs tillbaka, i två bilder). Bakgrunden och utgångsläget följer sakta med, så att kamerans exponering inte stör. Syns inte fötterna längre räknas inga rörelser förrän man har backat.
 
 Ingen bild sparas eller skickas. Servern får bara ord som `push` och `jump`, och räknar själv var nisserna är. Högst ett tag per 250 ms räknas. ↻ börjar om med kameran.
+
+## Guiden i kamerabilden (ägaren 2026-12-28, #1057)
+Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”.
+
+- Ovanpå kamerabilden ligger en ljus, stående figur. Huvudet börjar en tiondel ned och fötterna slutar en tiondel upp, så att man ser hur stor man ska vara.
+- Båda lägena visas tills man passar in: hela kroppen (streckad) och bara överkroppen (prickad), med text. Sedan står den som gäller kvar, heldragen med en bock. Aldrig bara färg.
+- En kort mening i taget: Gå ur bild, Ställ dig i figuren, Backa, Gå närmare, Ställ dig i mitten, Stå still, Redo (med vilket läge som gäller).
+- Kamerans vidaste vinkel (minsta zoom) väljs när webbläsaren stödjer det.
+- Samma i spelet och i provläget. Ingen annan text på mobilen utöver varningen om golvet.
+- Rutan följer kamerans form, stående eller liggande.
+
+## Läget för litet utrymme (ägaren 2026-12-28)
+Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet” och ”ja, lägg till läget för litet utrymme”.
+
+| Rörelse | Hela kroppen | Bara överkroppen |
+| --- | --- | --- |
+| Vänster, höger | steg i sidled | luta åt sidan |
+| Hoppa | litet hopp | res eller sträck upp dig snabbt |
+| Ducka | grunt knäböj | huka |
+| Ta fart | ett ben ut åt sidan | armarna ut åt sidorna |
+
+- Spelet väljer själv. Överkroppsläget tas när huvud och axlar har synts stilla i 2,5 sekunder och resten av kroppen är utanför bildens nederkant, även sittande. Ett ansikte som fyller bilden godtas inte.
+- Hela kroppen går före: så fort den ryms och står stilla byter spelet tillbaka.
+- En nickning eller huvudvridning räknas inte. Axlarna måste följa med.
+- Tolkning, inte bekräftad: gränserna räknas som andelar av axelbredden (luta en femtedel, sträcka upp en tiondel, huka en sjundedel).
 
 ## Tillgänglighet och säkerhet
 - Små knappar under kameran gör samma sak som rörelserna, för den som inte kan eller vill röra sig. Det går att spela helt utan kamera.
