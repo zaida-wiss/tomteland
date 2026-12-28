@@ -35,19 +35,25 @@ it('säger till den som gissat rätt att vänta, utan kort', () => {
 })
 
 it('visar svaret och de rätta med summan efter varje charad på TV:n', () => {
-  const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4] }))
+  const shown = text(html({ finished: true, answer: 'En katt', correct: [2, 4], won: [80, 70] }))
   expect(shown).toContain('Det var: En katt')
-  expect(shown).toMatch(/Bo \+50 poäng .*Dan \+50 poäng/)
+  expect(shown).toMatch(/Bo \+80 poäng .*Dan \+70 poäng/)
   expect(shown).not.toContain('totalt')
   expect(shown).not.toContain('tomtepengar')
   expect(text(html({ finished: true, answer: 'En katt', correct: [] }))).toContain('Ingen gissade rätt.')
 })
 
+// #1201: med fler än tre rätta syns bara ansikten, men poängen ska ändå gå att läsa.
+it('visar var och ens poäng även när bara ansiktena får plats', () => {
+  const tv = html({ finished: true, answer: 'En katt', correct: [1, 2, 3, 4], won: [80, 70, 60, 50] })
+  for (const points of [80, 70, 60, 50]) expect(tv).toContain(`<small>+${points}</small>`)
+})
+
 // #981: mobilen har bara det egna.
 it('mobilen visar efter charaden bara det egna och hänvisar till TV:n', () => {
-  const done = { finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [2] }
+  const done = { finished: true, answer: 'En katt', answerCard: { id: 'child-05', symbol: '🐈' }, correct: [2], won: [80] }
   const right = text(html({ ...done, seat: 2 }, false))
-  expect(right).toContain('Du gissade rätt: +50 poäng')
+  expect(right).toContain('Du gissade rätt: +80 poäng')
   expect(right).toContain('Du har 50 poäng')
   expect(right).toContain('Titta på TV:n')
   const wrong = html({ ...done, seat: 3 }, false)

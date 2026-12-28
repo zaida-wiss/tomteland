@@ -45,7 +45,7 @@ it('räknar hur många punkter som får ritas i nästa streck', () => {
 
 const none = () => undefined
 const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', strokes: [], nr: 2, drawer: true, word: 'Hund', id: 'vardag-2', ...extra }} ready={none} send={none} guess={none} skip={none} />)
-const match = { turn: 2, turns: 6, drawer: 2, points: [50, 0, 100], correct: [1, 3] }
+const match = { turn: 2, turns: 6, drawer: 2, points: [50, 0, 100], correct: [1, 3], won: [80, 70] }
 const names = ['Ada', 'Bo', 'Cia']
 const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, match, ...extra }} />)
 const guesser = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, match, seat: 1, ...extra }} ready={none} send={none} guess={none} skip={none} />)
@@ -93,8 +93,13 @@ it('TV:n visar vems tur det är och omgången, aldrig några lag', () => {
 
 it('TV:n visar efter turen ordet, bilden och de som gissade rätt', () => {
   const html = tvHtml({ stage: 'finished', word: 'Katt', id: 'vardag-1', picture: true })
-  for (const text of ['Ordet var', 'Katt', '/rita/vardag-1.webp', 'Ada', 'Cia', '+50']) expect(html).toContain(text)
+  for (const text of ['Ordet var', 'Katt', '/rita/vardag-1.webp', 'Ada', 'Cia', '+80', '+70']) expect(html).toContain(text)
   expect(tvHtml({ stage: 'finished', word: 'Katt', match: { ...match, correct: [] } })).toContain('Ingen gissade rätt')
+})
+
+// #1201: poängen beror på ordningen.
+it('mobilen säger vad den egna rätta gissningen gav', () => {
+  expect(guesser({ solved: true, seat: 3 })).toContain('Rätt! +70 poäng.')
 })
 
 it('när spelet är slut visar TV:n det och mobilen det egna', () => {
@@ -136,7 +141,7 @@ it('TV:n säger att spelet väntar när ritaren är frånkopplad', () => {
 
 // Fler än tio spelare: lagen ritar samtidigt och TV:n visar alla teckningarna.
 it('TV:n visar varje lags teckning för sig, med form och nummer så att färg inte behövs', () => {
-  const board = (team: number, drawer: number) => ({ team, drawer, stage: 'drawing' as const, remaining: 90000, strokes: [stroke], nr: 1, correct: [] })
+  const board = (team: number, drawer: number) => ({ team, drawer, stage: 'drawing' as const, remaining: 90000, strokes: [stroke], nr: 1, correct: [], won: [] })
   const html = renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'drawing', strokes: [], nr: 1, match, boards: [board(0, 1), board(1, 2)] }} />)
   expect(html.match(/<svg/g)).toHaveLength(2)
   for (const text of ['▲ Lag 1', '● Lag 2', 'Ada ritar', 'Bo ritar']) expect(html).toContain(text)

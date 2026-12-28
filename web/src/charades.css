@@ -59,6 +59,8 @@ main:not(.tv) .kort-bild { max-width: min(100%, 30dvh) }
 .charad-namn { display: flex; flex-direction: column }
 .charad-ansikten { gap: .1rem; max-width: 18rem }
 .charad-ansikten .charad-figur { display: block; width: 1.75rem }
+.charad-ansikten li { display: flex; flex-direction: column; align-items: center }
+.charad-ansikten small { font-size: .7rem; line-height: 1; font-weight: 700 }
 .charad-figur svg { display: block; width: 100%; height: auto }
 /* Namnet hörs av en skärmläsare men tar ingen plats. */
 /* Noll i mått, så att rutan är borta även när TV-vyn förstoras. */

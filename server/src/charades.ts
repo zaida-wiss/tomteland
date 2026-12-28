@@ -5,6 +5,7 @@ import type { Kind } from './auction.js'
 import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
 import { splitTeams } from './drawingMatch.js'
+import { guessReward } from './guessReward.js'
 
 export type RoundContext = {
   now: number
@@ -140,8 +141,10 @@ function deal(list: CardList, prompt: string, guessers: string[], context: Round
     return [player, hand.map(index => cardId(list, index))]
   }))
 }
-// Varje rätt gissning ger så många poäng, som blir tomtepengar när minispelet är slut (#974).
-const guessPoints = 50
+// Poängen för var och en bland de rätta, som blir tomtepengar när minispelet är slut (#974). Ordningen räknas bland dem
+// som gissade samma ord, alltså inom laget när lagen visar samtidigt (#1201). `correct` står i den ordning trycken kom.
+const rewards = ({ correct = [], picks }: Pick<Charade, 'correct' | 'picks'>) =>
+  correct.map((player, i) => guessReward(correct.slice(0, i).filter(before => picks?.[before] === picks?.[player]).length))
 
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
@@ -345,9 +348,10 @@ export function guessCard(game: Game, player: string, id: string, context: Round
   const picks = { ...round.picks, [player]: id }
   if (card(id).text !== actOf(round, player).prompt) return { ...game, minigame: { ...round, picks, locks: { ...round.locks, [player]: left - lockTime } } }
   const points = [...game.series?.points ?? game.players.map(() => 0)]
-  points[game.players.indexOf(player)]! += guessPoints
+  const next = { ...round, picks, correct: [...round.correct ?? [], player] }
+  points[game.players.indexOf(player)]! += rewards(next).at(-1)!
   // Att alla nu har rätt avgörs av syncCharade, som körs efter varje kommando.
-  return { ...game, minigame: { ...round, picks, correct: [...round.correct ?? [], player] }, ...game.series && { series: { ...game.series, points } } }
+  return { ...game, minigame: next, ...game.series && { series: { ...game.series, points } } }
 }
 
 // Felen i utfallet: varje kort med platserna som har det som senaste val, flest först.
@@ -373,6 +377,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
   const hand = player && visible && !solved && !isActor(round, player) && round.participants.includes(player) ? round.cards[player] : undefined
   const act = actOf(round, player)
   const seat = (p: string) => game.players.indexOf(p) + 1
+  const won = rewards(round)
   const series = game.series
   const lock = hand && round.locks?.[player!]
   return {
@@ -382,6 +387,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
       : { acts: round.acts.map(each => ({
           team: each.team + 1, actor: seat(each.actor),
           correct: (round.correct ?? []).filter(p => each.players.includes(p)).map(seat),
+          won: won.filter((_, i) => each.players.includes(round.correct![i]!)),
           ...round.finished && {
             answer: each.prompt, answerCard: answerCard(each),
             wrong: wrongPicks(game, { ...round, picks: Object.fromEntries(Object.entries(round.picks ?? {}).filter(([p]) => each.players.includes(p))) })
@@ -396,6 +402,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
     ...lock !== undefined && left > lock && { lock: { id: lock, ms: left - lock } },
     ...round.finished && (player || !round.acts) && { answer: act.prompt, answerCard: answerCard(act), ...!round.acts && { wrong: wrongPicks(game, round) } },
     correct: (round.correct ?? []).map(seat),
+    won,
     ...solved && { solved },
     ...series && {
       turn: series.index + 1, turns: series.turns, points: series.points,

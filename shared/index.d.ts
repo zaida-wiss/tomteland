@@ -24,6 +24,8 @@ export interface MinigameView {
   wrong?: { id: string, text: string, symbol: string, seats: number[] }[]
   /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
   correct?: number[]
+  /** Poängen för var och en i `correct` (#1201): den som gissat rätt först får mest. */
+  won?: number[]
   /** Sant på den egna mobilen när man har gissat rätt. */
   solved?: boolean
   balance?: number
@@ -42,7 +44,7 @@ export interface MinigameView {
   /** Över tio spelare: det egna lagets nummer (1-baserat). */
   team?: number
   /** Över tio spelare, bara i TV:ns vy: lagens charader, som visas samtidigt. */
-  acts?: { team: number, actor: number, correct: number[], answer?: string, answerCard?: { id: string, symbol: string }, wrong?: MinigameView['wrong'] }[]
+  acts?: { team: number, actor: number, correct: number[], won?: number[], answer?: string, answerCard?: { id: string, symbol: string }, wrong?: MinigameView['wrong'] }[]
 }
 
 /** En köpt fördel. `price` är vad köparen betalade. */
@@ -364,6 +366,7 @@ export interface GameView {
     match?: {
       turn: number, turns: number, drawer: number
       correct: number[]
+      won: number[]
       /** Poäng per plats. */
       points: number[]
       /** Bara när man är fler än tio och lagen ritar samtidigt. */
@@ -372,7 +375,7 @@ export interface GameView {
       payouts?: number[]
     }
     /** Bara på TV:n när lagen ritar samtidigt: varje lags teckning. */
-    boards?: (DrawingTurnView & { team: number, drawer: number, correct: number[] })[]
+    boards?: (DrawingTurnView & { team: number, drawer: number, correct: number[], won: number[] })[]
   }
   /** Would you rather (första minispelet). Val och gissningar syns först vid avslöjandet. Platser räknas från 1. */
   wyr?: {

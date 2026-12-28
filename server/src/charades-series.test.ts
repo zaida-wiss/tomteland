@@ -180,18 +180,32 @@ describe('resultatet efter varje charad', () => {
 })
 
 describe('poäng och tomtepengar', () => {
-  it('ger 50 poäng per rätt gissning, summerar dem, och delar inte ut något under spelet', () => {
+  it('ger 80 poäng till snabbaste rätta, summerar dem, och delar inte ut något under spelet', () => {
     let s = started(4)
     const [a, b] = guessersOf(s)
     s = tap(s, a)
-    expect(seen(s).points![s.players.indexOf(a)]).toBe(50)
+    expect(seen(s).points![s.players.indexOf(a)]).toBe(80)
     s = klar(timeout(tap(s, b)))
     const again = guessersOf(s).includes(a) ? a : b
     s = tap(s, again)
-    expect(seen(s).points![s.players.indexOf(again)]).toBe(100)
+    // a var först förra charaden (80) och b tvåa (70). Nu är den som trycker ensam först.
+    expect(seen(s).points![s.players.indexOf(again)]).toBe(again === a ? 160 : 150)
     expect(seen(s, again).balance).toBe(0)
     expect(s.game.coins).toBeUndefined()
     expect(seen(s)).not.toHaveProperty('payouts')
+  })
+
+  // #1201: ordningen bland de rätta räknas på servern. Fel och inget svar ger 0.
+  it('ger fallande poäng i den ordning de tryckte rätt, och 0 för fel eller inget svar', () => {
+    let s = started(5)
+    const [first, second, wrong, silent] = guessersOf(s)
+    const hand = view(s.game, wrong, s.now + 13000).minigame!.cards!
+    const miss = hand.find(c => c.text !== view(s.game, actorOf(s), s.now + 13000).minigame!.prompt)!.id
+    s = { ...s, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: wrong, card: miss }, ctx(s.now + 13000, s.players))! }
+    s = tap(tap(s, second), first)
+    const points = (p: string) => seen(s).points![s.players.indexOf(p)]
+    expect([second, first, wrong, silent].map(points)).toEqual([80, 70, 0, 0])
+    expect(seen(s)).toMatchObject({ correct: [second, first].map(p => s.players.indexOf(p) + 1), won: [80, 70] })
   })
 
   it('delar ut efter sista charaden, och den som har visat får lika mycket som bästa gissaren', () => {
@@ -201,11 +215,11 @@ describe('poäng och tomtepengar', () => {
     s = turn(s, ['a'])
     s = turn(s, ['a'])
     s = turn(turn(turn(s, ['c']), []), [])
-    // Gissat rätt: a 100, b 50, c 50. Alla har visat, så alla får 100.
-    expect(seen(s).payouts).toEqual([100, 100, 100])
-    expect(s.game.coins).toEqual({ a: 100, b: 100, c: 100 })
+    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Alla har visat, så alla får 160.
+    expect(seen(s).payouts).toEqual([160, 160, 160])
+    expect(s.game.coins).toEqual({ a: 160, b: 160, c: 160 })
     const list = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
-    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[100, 100], [100, 100], [100, 100]])
+    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[160, 160], [160, 160], [160, 160]])
   })
 
   it('den som inte har visat får sina egna poäng', () => {
@@ -241,7 +255,7 @@ describe('poäng och tomtepengar', () => {
     s = tap(s, guesser)
     const game = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
     expect(view(game).minigame).toMatchObject({ finished: true })
-    expect(game.coins).toEqual({ [guesser]: 50, [actor]: 50 })
+    expect(game.coins).toEqual({ [guesser]: 80, [actor]: 80 })
     expect(view(game).summary).toBe('outcome')
   })
 
@@ -251,7 +265,7 @@ describe('poäng och tomtepengar', () => {
     s = { ...s, game: play(s.game, { type: 'leave', player: 'c' }, ctx(s.now, ['a', 'b']))!, players: s.players }
     while (!seen(s).finished) s = turn(s)
     expect(s.game.coins?.c).toBeUndefined()
-    expect(s.game.coins).toEqual({ a: 50, b: 50 })
+    expect(s.game.coins).toEqual({ a: 80, b: 80 })
   })
 })
 
@@ -282,7 +296,7 @@ describe('lämnar och paus', () => {
     s = turn(s, ['b'])
     const game = play(s.game, { type: 'leave', player: 'a' }, ctx(s.now, ['b']))!
     expect(view(game).minigame).toMatchObject({ finished: true })
-    expect(game.coins).toEqual({ b: 50 })
+    expect(game.coins).toEqual({ b: 80 })
   })
 })
 

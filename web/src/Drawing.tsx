@@ -84,7 +84,7 @@ function Seconds({ remaining, paused }: { remaining: number, paused?: boolean })
 }
 
 // Efter turen: ordet med sin bild och de som gissade rätt.
-function Answer({ turn, correct, names, profiles }: { turn: Drawing | Board, correct?: number[], names?: string[], profiles?: Profiles }) {
+function Answer({ turn, correct, won, names, profiles }: { turn: Drawing | Board, correct?: number[], won?: number[], names?: string[], profiles?: Profiles }) {
   return (
     <>
       <div className="drawing-svar">
@@ -92,7 +92,7 @@ function Answer({ turn, correct, names, profiles }: { turn: Drawing | Board, cor
         <p className="drawing-answer">Ordet var: <strong>{turn.word}</strong></p>
       </div>
       {correct && (correct.length
-        ? <Resultattabell rows={correct.map(seat => ({ seat, points: 50 }))} names={names} profiles={profiles} />
+        ? <Resultattabell rows={correct.map((seat, i) => ({ seat, points: won![i]! }))} names={names} profiles={profiles} />
         : <p className="drawing-score">Ingen gissade rätt.</p>)}
     </>
   )
@@ -108,7 +108,7 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
   const away = <p className="drawing-answer" role="status"><span aria-hidden="true">⏳</span> Väntar på att ritaren ansluter igen</p>
   // När alla lagen är klara samlas de som gissat rätt i en tabell, så att den ryms (#1101).
   const answered = boards?.every(board => board.stage === 'finished' && board.word)
-  const guessed = boards?.flatMap(board => (board.correct ?? []).map(seat => ({ seat, points: 50, detail: teamName(board.team) }))) ?? []
+  const guessed = boards?.flatMap(board => (board.correct ?? []).map((seat, i) => ({ seat, points: board.won[i]!, detail: teamName(board.team) }))) ?? []
   if (boards) return (
     <section className="drawing drawing-tv" data-teams={boards.length} aria-label="Rita-gissa">
       {round}
@@ -138,7 +138,7 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
       {!over && <p className="drawing-status" role="status">{match && `${nisse(match.drawer)} ritar · `}{status(drawing)}</p>}
       {drawing.away && away}
       {!over && <Board strokes={drawing.strokes} live={drawing.stage === 'drawing' ? live ?? lives?.[0] : undefined} />}
-      {drawing.stage === 'finished' && drawing.word && <Answer turn={drawing} correct={match?.correct} names={names} profiles={profiles} />}
+      {drawing.stage === 'finished' && drawing.word && <Answer turn={drawing} correct={match?.correct} won={match?.won} names={names} profiles={profiles} />}
     </section>
   )
 }
@@ -177,7 +177,7 @@ export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendL
         <CharadeCards key={drawing.nr} cards={drawing.cards} lock={drawing.lock} guess={guess} folder="rita" label="Vad ritas?" />
       </section>
     )
-    return <div className="drawing">{team}<p role="status">{drawing.solved ? 'Rätt! +50 poäng.' : 'Titta på TV:n.'}</p></div>
+    return <div className="drawing">{team}<p role="status">{drawing.solved && seat ? `Rätt! +${match?.won[match.correct.indexOf(seat)]} poäng.` : 'Titta på TV:n.'}</p></div>
   }
   const limit = strokeLimit(drawing.strokes, drawing.spent)
   const drawingNow = drawing.stage === 'drawing' && !paused

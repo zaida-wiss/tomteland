@@ -45,7 +45,7 @@ it('bara gissarna får trycka, och det första rätta trycket ger poäng en gån
   for (const card of ['', 'family-00', 'family-31']) expect(play(game, { ...tap, card }, context)).toBeUndefined()
   const result = play(game, tap, context)!
   // Charaden fortsätter tills alla har gissat rätt. Poängen blir tomtepengar först efteråt (#974).
-  expect(view(result).minigame).toMatchObject({ finished: false, turn: 1, actor: 1, correct: [2], points: [0, 50, 0] })
+  expect(view(result).minigame).toMatchObject({ finished: false, turn: 1, actor: 1, correct: [2], points: [0, 80, 0] })
   expect(view(result, 'b').minigame).toMatchObject({ solved: true, balance: 0 })
   expect(view(result).minigame).not.toHaveProperty('balance')
   expect(play(result, tap, context)).toBeUndefined()
@@ -64,7 +64,7 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   const card = view(resumed, 'b', 103000).minigame!.cards!.find(c => c.text === view(resumed, 'a', 103000).minigame!.prompt)!.id
   const tap = { type: 'charadeguess', phase: resumed.phase, player: 'c', card } as const
   expect(play(resumed, tap, { now: 103000, online })).toBeUndefined()
-  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 50, 0] })
+  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 80, 0] })
 })
 
 // Flera charader i rad (charades-series.test.ts). Här sätts en enda charad upp direkt, utan omgångar och poäng.

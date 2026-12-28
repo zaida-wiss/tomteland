@@ -35,14 +35,15 @@ describe('Rita-gissa: alla gissar själva', () => {
     expect(m.seen().match).not.toHaveProperty('teams')
   })
 
-  it('rätt bild ger 50 poäng, och turen tar slut när alla har gissat rätt', () => {
+  it('rätt bild ger 80 poäng till den första och 70 till den andra, och turen tar slut när alla har gissat rätt', () => {
     const m = match(['a', 'b', 'c'])
     m.begin()
     m.guess('b')
     expect(m.seen().stage).toBe('drawing')
-    expect(m.seen().match).toMatchObject({ points: [0, 50, 0], correct: [2] })
+    expect(m.seen().match).toMatchObject({ points: [0, 80, 0], correct: [2], won: [80] })
     m.guess('c')
     expect(m.seen()).toMatchObject({ stage: 'finished', word: m.turn().word })
+    expect(m.seen().match).toMatchObject({ points: [0, 80, 70], correct: [2, 3], won: [80, 70] })
     expect(m.game.coins?.b ?? 0).toBe(0)
   })
 
@@ -69,7 +70,7 @@ describe('Rita-gissa: alla gissar själva', () => {
       m.wait(10000)
     }
     expect(drawers).toEqual(Array.from({ length: 6 }, (_, i) => players[i % count]))
-    const top = drawers.filter(d => d !== 'a').length * 50
+    const top = drawers.filter(d => d !== 'a').length * 80
     // Den som har ritat får lika mycket som den som gissat bäst.
     for (const player of players) expect(m.game.coins![player]).toBe(top)
     expect(m.seen().match!.payouts).toEqual(players.map(() => top))
@@ -136,7 +137,7 @@ describe('Rita-gissa: alla gissar själva', () => {
     m.guess('b')
     expect(m.run({ type: 'host', action: 'skip' })).toBe(true)
     expect(m.seen().match!.payouts).toBeDefined()
-    expect(m.game.coins).toEqual({ a: 50, b: 50 })
+    expect(m.game.coins).toEqual({ a: 80, b: 80 })
   })
 
   it('med bara en spelare kvar är spelet slut', () => {

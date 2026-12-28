@@ -186,7 +186,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Rätt bild: turen är slut, och TV:n visar ordet och vem som gissade rätt.
   await guesser.locator(`.kort-rutnat .kort[aria-label="${second}"]`).click({ timeout: 20000 })
   await expect(tv.getByText('Ordet var')).toBeVisible()
-  await expect(tv.locator('.drawing-tv').getByText('+50')).toBeVisible()
+  await expect(tv.locator('.drawing-tv').getByText('+80')).toBeVisible()
   expect(await violations(tv)).toEqual([])
   await expectNothingCut(tv, 'TV ordet')
   for (const phone of phones) await phone.close()
