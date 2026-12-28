@@ -85,6 +85,7 @@
 }
 
 .drawing-tools {
+  width: min(100%, 24rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -95,6 +96,20 @@
 .drawing-pen {
   display: contents;
 }
+
+/* Färgerna skrollas i sidled i en egen rad. Luften runt om rymmer ringen runt den valda färgen. */
+.drawing-colors {
+  display: flex;
+  gap: .4rem;
+  /* Bredden kommer utifrån: raden får aldrig tänja sidan. */
+  flex: 1 0 100%;
+  width: 0;
+  min-width: 100%;
+  overflow-x: auto;
+  padding: 6px;
+}
+
+.drawing-colors > button { flex: 0 0 48px }
 
 .drawing-color,
 .drawing-width {

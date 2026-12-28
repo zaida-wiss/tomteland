@@ -107,7 +107,12 @@ function schedule(order: Minigame[], present: number): Minigame[] {
 // Det som faktiskt kommer att spelas. Spel som sparades innan ordningen fanns spelar julcharader.
 function playedAt(game: Game, present: number): Minigame {
   if (!game.wired || !minigameAt(game)) return 'julcharader'
-  return schedule(game.order!, present)[Number(game.phase.slice(6)) - 2]!
+  const place = Number(game.phase.slice(6)) - 2
+  const plan = schedule(game.order!, present)
+  const planned = plan[place]!
+  // Ändrat antal spelare kan ge platsen samma minispel som det nyss spelade (#916). Då tas ett annat.
+  if (game.lastPlayed?.phase !== `round-${place + 1}` || game.lastPlayed.id !== planned) return planned
+  return MINIGAMES.find(id => id !== 'julcharader' && id !== planned && id !== plan[place + 1] && playable(id, present))!
 }
 
 /** Minispelet efter en final utan rätt svar (#312): aldrig julcharader, och inte samma som på sista platsen. */
@@ -123,6 +128,7 @@ export function startMinigame(game: Game, context: RoundContext, start = built(g
   const id = game.wired ? playedAt(game, present) : minigameAt(game)
   const other = id && id !== 'julcharader' ? start[id]?.(game, context) : undefined
   // En julcharad från platsen innan får inte ligga kvar och synas bredvid det nya minispelet.
-  if (other) return { ...other, minigame: undefined, series: undefined }
-  return charades(game, context) ?? { ...game, minigame: undefined }
+  const lastPlayed = id && { phase: game.phase, id: other ? id : 'julcharader' as const }
+  if (other) return { ...other, lastPlayed, minigame: undefined, series: undefined }
+  return { ...charades(game, context) ?? { ...game, minigame: undefined }, lastPlayed }
 }

@@ -22,7 +22,7 @@ Tolkningar som ägaren inte har bekräftat, efter förebild i [Julcharader](julc
 Sedan tidigare beslut:
 
 - Man ritar med fingret på sin egen mobil. Teckningen syns stort på TV:n medan den växer fram (2026-12-23).
-- Pennan har tre tjocklekar och fem färger: rött, gult, blått, svart och vitt. Man kan ångra senaste strecket och börja om. Svart mellantjock penna är förvald, och varje färg har ett namn för skärmläsare.
+- Pennan har tre tjocklekar och femton färger i en rad som skrollas i sidled: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt (ägaren 2026-12-28). Man kan ångra senaste strecket och börja om. Svart mellantjock penna är förvald, och varje färg har ett namn för skärmläsare.
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter.
 - Ordet får bytas en gång per tur, så länge ingen har gissat rätt.
 - Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp.

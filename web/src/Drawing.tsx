@@ -20,15 +20,25 @@ const MAX_POINTS_PER_TURN = 10000
 
 // Färgerna har namn, så att skärmläsare och den som inte ser färgerna kan välja.
 export const COLORS = [
-  { name: 'rött', css: '#d62828', check: '#ffffff' },
-  { name: 'gult', css: '#f2c200', check: '#161616' },
-  { name: 'blått', css: '#1f5bd6', check: '#ffffff' },
   { name: 'svart', css: '#161616', check: '#ffffff' },
+  { name: 'rött', css: '#d62828', check: '#ffffff' },
+  { name: 'orange', css: '#f77f00', check: '#161616' },
+  { name: 'gult', css: '#f2c200', check: '#161616' },
+  { name: 'ljusgrönt', css: '#7ac943', check: '#161616' },
+  { name: 'grönt', css: '#1b7f3a', check: '#ffffff' },
+  { name: 'ljusblått', css: '#6ec6f5', check: '#161616' },
+  { name: 'blått', css: '#1f5bd6', check: '#ffffff' },
+  { name: 'lila', css: '#7b3fb5', check: '#ffffff' },
+  { name: 'rosa', css: '#f48fb1', check: '#161616' },
+  { name: 'brunt', css: '#6b3e1f', check: '#ffffff' },
+  { name: 'ljusbrunt', css: '#b5793f', check: '#161616' },
+  { name: 'beige', css: '#ebc6a0', check: '#161616' },
+  { name: 'grått', css: '#808080', check: '#161616' },
   { name: 'vitt', css: '#ffffff', check: '#161616' }
 ]
 // Tre tjocklekar, i pixlar på skärmen. Svart mellantjock penna är förvald.
 export const WIDTHS = [{ name: 'tunn', px: 3 }, { name: 'mellan', px: 7 }, { name: 'tjock', px: 14 }]
-const DEFAULT_COLOR = 3
+const DEFAULT_COLOR = 0
 const DEFAULT_WIDTH = 1
 // Så ofta skickas det pågående strecket till TV:n (#732).
 const LIVE_EVERY = 100
@@ -223,10 +233,13 @@ export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendL
         interactive={drawingNow} onPointerDown={down} onPointerMove={move} onPointerUp={event => { if (current.current && event.pointerId === finger.current) finish() }} />}
       {drawingNow && <div className="drawing-tools">
         <div className="drawing-pen" role="group" aria-label="Penna">
-          {COLORS.map((item, index) => (
-            <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
-              style={{ background: item.css, color: item.check }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
-          ))}
+          {/* Alla färger får plats i en rad som skrollas i sidled, så att ritytan inte krymper. */}
+          <div className="drawing-colors">
+            {COLORS.map((item, index) => (
+              <button key={item.name} className="drawing-color" aria-label={item.name} aria-pressed={index === color}
+                style={{ background: item.css, color: item.check }} onClick={() => setColor(index)}>{index === color ? '✓' : ''}</button>
+            ))}
+          </div>
           {WIDTHS.map((item, index) => (
             <button key={item.name} className="drawing-width" aria-label={`Tjocklek ${item.name}`} aria-pressed={index === width}
               onClick={() => setWidth(index)}><span style={{ height: item.px }} /></button>
