@@ -263,16 +263,16 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             onHangUp={() => { if (socket.connected) socket.emit('hangup') }} />}
           {me && !playing && !steg && game.phase === 'round-5' && game.wait && <GissningsRegler />}
           {game.timing && (tv
-            ? <GissaTidenTv timing={game.timing} names={game.names} />
+            ? <GissaTidenTv timing={game.timing} names={game.names} profiles={profiles} />
             : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
-            ? <SorteringskampenTv sorting={game.sorting} names={game.names}
+            ? <SorteringskampenTv sorting={game.sorting} names={game.names} profiles={profiles}
                 stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (game.names?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
                 arrange={viewer ? undefined : { size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }}
                 redo={viewer ? undefined : (seat, to) => { if (socket.connected) socket.emit('host', 'sortredo', seat, to) }} />
             : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
-            ? <ReaktionTv reaction={game.reaction} names={game.names}
+            ? <ReaktionTv reaction={game.reaction} names={game.names} profiles={profiles}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
             : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction} names={game.names}
                 vote={seat => { if (socket.connected) socket.emit('reactionvote', seat) }}
@@ -289,7 +289,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             ? <ParcelTv parcel={game.parcel} names={game.names} profiles={profiles} paused={game.paused} />
             : !game.paused && <ParcelMobile parcel={game.parcel} pass={() => { if (socket.connected) socket.emit('parcelPass') }} />)}
           {game.letters && (tv
-            ? <BokstavsgrotenTv letters={game.letters} names={game.names} />
+            ? <BokstavsgrotenTv letters={game.letters} names={game.names} profiles={profiles} />
             : <BokstavsgrotenMobil letters={game.letters}
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
@@ -571,7 +571,9 @@ function App() {
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing}>
       {tv && !ended && state && <RoundBadge game={game} />}
-      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)} answered={game?.wyr?.answered ?? game?.doneSeats} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : game?.doneSeats ? ['Klar', 'Väntar på att bli klar'] : undefined} />}
+      {tv && !ended && state && <PlayerBar profiles={withPhoto(profiles)}
+        // Ingen totalsumma bredvid ett resultat (#1101).
+        hideCoins={!!(game?.result || game?.summary || game?.bet?.stage === 'result')} answered={game?.wyr?.answered ?? game?.doneSeats} labels={game?.wyr?.stage === 'reveal' ? ['Klar för nästa fråga', 'Väntar på att bli klar'] : game?.doneSeats ? ['Klar', 'Väntar på att bli klar'] : undefined} />}
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}

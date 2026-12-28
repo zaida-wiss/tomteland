@@ -3,6 +3,7 @@ import { AUCTION_ITEMS } from './auction.js'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Game } from './engine.js'
 import { narration } from './narration.js'
+import { addEarned } from './result.js'
 
 // #760: efter varje minispel visas utfallet, sedan resultatlistan, en sak i taget, tills alla har tryckt Klar.
 const players = ['a', 'b', 'c']
@@ -99,4 +100,11 @@ it('efter sista Would you rather-frågan kommer resultatlistan, sedan vad som ha
   game = klar(game)
   expect(view(game).auction).toBeDefined()
   expect(view(game).result).toBeUndefined()
+})
+
+// #1101: resultatet visar bara det man kammade hem i minispelet. Misstänkt-vinsten för förra platsen hör inte dit.
+it('pengar som betalas ut när platsen lämnas räknas inte till nästa minispel', () => {
+  const before = { ...newGame(), players, phase: 'round-2' as const, coins: { a: 0 } }
+  const after = { ...before, phase: 'round-3' as const, coins: { a: 100 }, earned: undefined }
+  expect(addEarned(before, after).earned).toBeUndefined()
 })

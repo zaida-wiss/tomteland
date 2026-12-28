@@ -58,7 +58,7 @@ test('alla startar tillsammans och stoppar var för sig, och bara TV:n visar all
   await expectNothingCut(tv, 'TV en kvar')
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: /^Stoppa tiden för / }).click()
-  await expect(tv.getByRole('list', { name: 'Tider' }).locator('li').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(3)
+  await expect(tv.locator('.resultattabell tbody tr').filter({ hasText: /\d:\d\d,\d/ })).toHaveCount(3)
 })
 
 // #522: en ogiltigförklarad spelare börjar om, och de andras tider står kvar.
@@ -96,5 +96,5 @@ test('TV:n låter en spelare börja om efter ett val till', async ({ browser, pa
 
   await expect(stop(1)).toBeEnabled({ timeout: 90000 })
   await stop(1).click()
-  await expect(tv.getByRole('list', { name: 'Tider' }).getByRole('listitem').filter({ hasText: 'tomtepengar' })).toHaveCount(2)
+  await expect(tv.locator('.resultattabell tbody tr').filter({ hasText: /\+\d+/ })).toHaveCount(2)
 })

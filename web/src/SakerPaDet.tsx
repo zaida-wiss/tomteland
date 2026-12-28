@@ -5,6 +5,7 @@ import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import { Avstar, Mynt, Tumme } from './Symboler'
 import './saker.css'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 
 type Bet = NonNullable<GameView['bet']>
 type Challenge = NonNullable<Bet['challenge']>
@@ -49,17 +50,13 @@ function Result({ bet }: { bet: Bet }) {
 }
 
 // Satsningen syns för alla när den är avgjord. Varje rad säger vad som hände, inte bara med färg.
-function Wagers({ bet, names }: { bet: Bet, names?: string[] }) {
+function Wagers({ bet, names, profiles }: { bet: Bet, names?: string[], profiles?: Resultatprofiler }) {
   if (!bet.wagers?.length) return null
   return (
-    <ul className="saker-satsningar" aria-label="Satsningarna">
-      {bet.wagers.map(w => (
-        <li key={w.seat}>
-          <Tumme upp={w.pick === 'yes'} /> <Mynt />{' '}
-          {names?.[w.seat - 1] ?? 'Nisse ' + w.seat} satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt, får tillbaka dubbelt' : 'fel, förlorat'}
-        </li>
-      ))}
-    </ul>
+    <Resultattabell names={names} profiles={profiles} rows={bet.wagers.map(w => ({
+      seat: w.seat, points: w.won ? w.amount : 0,
+      detail: <><Tumme upp={w.pick === 'yes'} /> <Mynt /> satsade {w.amount} på {pickText(w.pick)}: {w.won ? 'rätt, får tillbaka dubbelt' : 'fel, förlorat'}</>
+    }))} />
   )
 }
 
@@ -72,6 +69,8 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
   const turn = team !== undefined && teams ? teams[team - 1]! : actor === undefined ? [] : [actor]
   // TV:n visar utmaningen först när alla har satsat, så att den på tur inte ser den innan dess (#1013).
   const missing = bet.missing ?? []
+  // Vid satsningarnas tabell får porträttet och uppdraget inte plats med alla 30 (#1101).
+  const table = stage === 'result' && !!bet.wagers?.length
   return (
     <div className="saker">
       <h2>Säker på det?</h2>
@@ -79,21 +78,21 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
         <>
           {teams && <ol className="saker-lag" aria-label="Lagen">{teams.map((members, i) => <li key={i}>Lag {i + 1}: {members.map(who).join(', ')}</li>)}</ol>}
           {/* Vems tur det är, med stor bild (#799). I lag visas var och en. */}
-          <div className="saker-bilder" data-antal={turn.length}>
+          {!table && <div className="saker-bilder" data-antal={turn.length}>
             {turn.map(seat => {
               const elf = profiles.find(p => p.seat === seat)
               return elf && <span key={seat} className="saker-portratt" role="img" aria-label={who(seat)}><ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view="head" /></span>
             })}
-          </div>
+          </div>}
           <p className="saker-vem">{label}</p>
-          {challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} />}
+          {!table && challenge && <ChallengeText challenge={challenge} listen={stage !== 'running'} />}
           {stage === 'betting' && <p>Satsa på Ja eller Nej i mobilen. Uppdraget står där. {acted?.length ?? 0} har satsat eller avstått.</p>}
           {stage === 'betting' && missing.length > 0 && <p role="status">Väntar på {missing.length > 6 ? `${missing.length} nissar` : missing.map(who).join(', ')}</p>}
           {stage === 'ready' && challenge && duration(challenge) && <p>{duration(challenge)}</p>}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'vote' && <p role="status">Klarade {team !== undefined ? 'lag ' + team : label} uppdraget? Rösta i mobilen. {bet.votesLeft === 1 ? '1 röst saknas' : `${bet.votesLeft ?? 0} röster saknas`}.</p>}
           {stage === 'result' && <Result bet={bet} />}
-          {stage === 'result' && <Wagers bet={bet} names={names} />}
+          {stage === 'result' && <Wagers bet={bet} names={names} profiles={profiles} />}
         </>
       )}
     </div>
@@ -200,7 +199,6 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, vote }
           </>
         )}
       {stage === 'result' && me?.stake && <OwnStake stake={me.stake} won={me.won} />}
-      {stage === 'result' && me && <p>Du har {me.balance} tomtepengar.</p>}
-    </div>
+          </div>
   )
 }

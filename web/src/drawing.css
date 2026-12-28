@@ -249,3 +249,10 @@ main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 /* När turen är slut krymper teckningen, så att ordet, bilden och de som gissade rätt ryms under den. */
 .drawing-tv:has(.drawing-svar) > .drawing-board { width: min(38vh, 80vw) }
 .drawing-lag:has(.drawing-svar) .drawing-board { max-width: 26vh }
+/* Lagens gemensamma resultattabell (#1101): teckningarna och orden krymper så att alla rader ryms. */
+.drawing-tv:has(> .resultattabell) { gap: .3rem }
+.drawing-tv:has(> .resultattabell) .drawing-lag { gap: .2rem }
+.drawing-tv:has(> .resultattabell) .drawing-lag .drawing-board { max-width: 12vh }
+.drawing-tv:has(> .resultattabell) .drawing-svar { gap: .5rem }
+.drawing-tv:has(> .resultattabell) .drawing-svar .kort-bild { width: 7vh }
+.drawing-tv:has(> .resultattabell) :is(.drawing-status, .drawing-answer, .drawing-score) { font-size: 1rem }

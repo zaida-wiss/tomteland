@@ -6,6 +6,7 @@ import { Bana, bild, HINDER, seconds } from './Bana'
 import type { Move } from './motion'
 import { useMotion } from './useMotion'
 import './skridsko.css'
+import { Resultattabell } from '../Resultattabell'
 
 type Skating = NonNullable<GameView['skating']>
 type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
@@ -47,11 +48,7 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
       <h2>Skridskoåkning</h2>
       {skating.results ? (
         <div className="skridsko-framme">
-          <ol className="skridsko-resultat" aria-label="Resultat">
-            {skating.results.map(({ seat, place, ms, amount }) => (
-              <li key={seat}><strong>{place}. </strong><span>{name(seat)}</span> <span>{seconds(ms)}</span>{!!amount && <span> +{amount} 🪙</span>}</li>
-            ))}
-          </ol>
+          <Resultattabell names={names} profiles={profiles} rows={skating.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: seconds(ms) }))} />
         </div>
       ) : skating.stage === 'done' ? <p>Klart!</p> : (
         <>

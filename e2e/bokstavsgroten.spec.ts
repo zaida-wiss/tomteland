@@ -127,8 +127,8 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
-  const result = tv.getByRole('list', { name: 'Resultat' }).getByRole('listitem')
-  await expect(result.first()).toContainText('+100 🪙')
+  const result = tv.getByRole('table').locator('tbody tr')
+  await expect(result.first()).toContainText('+100')
   await expect(first.locator('[data-tile]')).toHaveCount(0)
   await expectNothingCut(tv, 'TV resultat')
   await expectMobileFit(first)

@@ -74,5 +74,3 @@ main:not(.tv):has(.reaktion) {
 @keyframes reaktion-visa { from { opacity: 0 } to { opacity: 1 } }
 @keyframes reaktion-rulla { from { opacity: 0; transform: rotate(-160deg) scale(.3) } to { opacity: 1; transform: none } }
 
-.reaktion-utfall { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rader), auto); justify-content: center; gap: .2rem 2rem; margin: 0; padding: 0; list-style: none }
-.reaktion-utfall li span, .reaktion-utfall li b { white-space: nowrap }
