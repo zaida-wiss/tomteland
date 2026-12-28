@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Nissarna har fötterna på isen (ägaren, [#1207](https://github.com/zaida-wiss/tomteland/issues/1207))
+”Nissen får gärna ha fötterna på isen även om nissen inte har några skridskor.” Gäller båda skridskobanorna, på alla avstånd. Bara i ett hopp är nissen i luften. Tolkning, ej bekräftad: en liten skugga under fötterna, och namnet står under dem också på hinderbanan.
+
 ## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
 Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
 
