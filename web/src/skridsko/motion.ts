@@ -69,7 +69,8 @@ function measure(mask: Uint8Array, width: number, height: number): Body | undefi
     area += row
     sum += rowSum
   }
-  if (area < width * height * SMALL || bottom - top < height * .25) return
+  // Även en som står långt bort ska få veta att den ska gå närmare.
+  if (area < width * height * .01 || bottom - top < height * .25) return
   let left = 0, right = width - 1
   while (columns[left]! < 2 && left < right) left++
   while (columns[right]! < 2 && right > left) right--
