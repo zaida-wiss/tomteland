@@ -112,24 +112,32 @@ it('TV:n visar satsningarna först när utmaningen är avgjord, och lagen', () =
   expect(teamed).toMatch(/Lag 1: Kanel/)
 })
 
-// #536: protest efter Stopp.
-it('TV:n visar protesttiden och sedan ”Protest pågår”, aldrig vem som protesterade eller utfallet före rösterna', () => {
-  expect(tv({ stage: 'protest', remaining: 10000 })).toMatch(/protestera.*role="timer"[^>]*>10</s)
+// #1095: efter varje utmaning röstar de andra om den klarades.
+it('TV:n frågar efter rösterna och säger hur många som saknas, aldrig utfallet före dem', () => {
   const voting = tv({ stage: 'vote', votesLeft: 2 })
-  expect(voting).toContain('Protest pågår')
+  expect(voting).toMatch(/Klarade Kanel uppdraget\?.*mobilen/s)
   expect(voting).toContain('2 röster saknas')
-  expect(voting).not.toContain('Klarad')
+  expect(tv({ stage: 'vote', votesLeft: 1 })).toContain('1 röst saknas')
+  expect(voting).not.toMatch(/Klarad!|Inte klarad|role="timer"/)
 })
 
-it('den som tittade får knappen Protestera och sedan två val, men inte den som gjorde utmaningen', () => {
-  const watcher = { mine: false, me: { balance: 0, may: false, protest: true as const } }
-  expect(mine({ stage: 'protest', ...watcher })).toContain('>Protestera</button>')
-  expect(mine({ stage: 'protest', mine: true })).not.toContain('<button')
+it('den som tittade får två val med tumme och text, men inte den som gjorde utmaningen', () => {
   const voting = mine({ stage: 'vote', mine: false, me: { balance: 0, may: false, vote: true } })
-  expect(voting).toContain('>Inte klarad</button>')
-  expect(voting).toContain('>Klarad</button>')
-  expect(mine({ stage: 'vote', mine: false, me: { balance: 0, may: false } })).not.toContain('<button')
-  expect(mine({ stage: 'vote', mine: true })).toContain('Protest pågår')
+  expect(voting).toContain('Klarade Kanel uppdraget?')
+  expect(voting).toMatch(/data-symbol="tumme-upp"[^>]*>(?:(?!<\/button>)[\s\S])*<\/svg>Klarad<\/button>/)
+  expect(voting).toMatch(/data-symbol="tumme-ner"[^>]*>(?:(?!<\/button>)[\s\S])*<\/svg>Inte klarad<\/button>/)
+  const actor = mine({ stage: 'vote', mine: true, me: { balance: 0, may: false } })
+  expect(actor).not.toContain('<button class="saker-val"')
+  expect(actor).toContain('De andra röstar om du klarade det')
+  const team = mine({ stage: 'vote', mine: false, team: 1, me: { balance: 0, may: false } })
+  expect(team).not.toContain('<button class="saker-val"')
+  expect(team).toContain('De andra röstar')
+})
+
+it('den som har röstat får veta att rösten är inskickad', () => {
+  const voted = mine({ stage: 'vote', mine: false, me: { balance: 0, may: false, voted: true } })
+  expect(voted).toContain('Din röst är inskickad')
+  expect(voted).not.toContain('<button class="saker-val"')
 })
 
 // #929 och #1013: den på tur kan få utmaningen uppläst både före och under klockan. TV:n är tyst medan klockan går.
@@ -152,4 +160,29 @@ it('TV:n visar en stor bild av den på tur, och av var och en i laget', () => {
   expect(shown({})).toContain('aria-label="Kanel"')
   expect(pictures(shown({ team: 1, teams: [[1, 2]] }))).toBe(2)
   expect(pictures(shown({ stage: 'done' }))).toBe(0)
+})
+
+// #1093: symboler på satsningsknapparna och runda mynt. Texten står kvar, så att färg aldrig är ensam signal.
+const button = (html: string, label: string) => html.match(/<button[\s\S]*?<\/button>/g)?.find(b => b.endsWith('>' + label + '</button>')) ?? ''
+
+it('Ja har tumme upp, Nej tumme ner och Avstå en överstruken peng, alla med sin text', () => {
+  const html = wagering({ me: { balance: 50, may: true } })
+  expect(button(html, 'Ja')).toContain('data-symbol="tumme-upp"')
+  expect(button(html, 'Nej')).toContain('data-symbol="tumme-ner"')
+  expect(button(html, 'Avstå')).toContain('data-symbol="avsta"')
+  for (const svg of html.match(/<svg[^>]*data-symbol[^>]*>/g)!) expect(svg).toContain('aria-hidden="true"')
+})
+
+it('insatserna är runda mynt', () => {
+  const html = wagering({ me: { balance: 50, may: true } })
+  for (const amount of ['5', '10', '20']) expect(button(html, amount)).toContain('saker-mynt')
+})
+
+it('raderna med satsningar har tumme och mynt, på TV:n och i mobilen', () => {
+  const rows = tv({ stage: 'result', cleared: true, reward: 50, wagers: [{ seat: 2, pick: 'yes', amount: 10, won: true }, { seat: 1, pick: 'no', amount: 5, won: false }] })
+    .match(/<li[^>]*><svg[\s\S]*?<\/li>/g)!
+  expect(rows[0]).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Snöa satsade 10 på Ja/)
+  expect(rows[1]).toMatch(/data-symbol="tumme-ner"[\s\S]*data-symbol="mynt"[\s\S]*Kanel satsade 5 på Nej/)
+  const own = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: true, reward: 50, me: { balance: 60, may: false, stake: { pick: 'yes', amount: 10 }, won: true } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
+  expect(own).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Du satsade 10 på Ja/)
 })

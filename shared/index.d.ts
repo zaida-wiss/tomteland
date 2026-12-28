@@ -226,8 +226,8 @@ export interface GameView {
   /** Säker på det? (#534). `challenge` finns bara för TV:n och den som är på tur. Platser räknas från 1. */
   bet?: {
     /** `betting`: satsningen på Ja eller Nej är öppen (#535), innan klockan startar. */
-    /** `protest`: de som tittade kan protestera (#536). `vote`: protest pågår. */
-    stage: 'betting' | 'ready' | 'running' | 'protest' | 'vote' | 'result' | 'done'
+    /** `vote`: de som tittade röstar om utmaningen klarades (#1095). */
+    stage: 'betting' | 'ready' | 'running' | 'vote' | 'result' | 'done'
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
     challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
@@ -235,7 +235,7 @@ export interface GameView {
     remaining?: number
     cleared?: boolean
     reward?: number
-    /** Under protesten, bara på TV:n: hur många röster som saknas. */
+    /** Under omröstningen, bara på TV:n: hur många röster som saknas. */
     votesLeft?: number
     /** Bara på mobilen: om det är den egna turen. */
     mine?: boolean
@@ -246,7 +246,7 @@ export interface GameView {
     /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */
     wagers?: { seat: number, pick: 'yes' | 'no', amount: number, won: boolean }[]
     /** Bara för deltagaren själv: saldo, den egna satsningen och om den vanns. */
-    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean, protest?: true, vote?: true }
+    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean, vote?: true, voted?: true }
     /** Från sju spelare (#537): vilket lag som gör utmaningen på TV:n, och vilket lag man själv är med i. Platser räknas från 1. */
     team?: number
     /** Från sju spelare (#537), bara på TV:n: lagen med sina platser. */
@@ -432,8 +432,7 @@ export interface ClientEvents {
   visibility: (hidden: boolean, acknowledge?: () => void) => void
   /** Gissarens tryck på ett bildkort i julcharader (#906). */
   charadeguess: (phase: Phase, card: string) => void
-  protest: (phase: Phase) => void
-  vote: (phase: Phase, agree: boolean) => void
+  vote: (phase: Phase, cleared: boolean) => void
   /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
   guess: (seat: number, item: string, place: string, motive: string) => void
   /** Finalens förseglade slutgissning: 0–2 gissningar. */

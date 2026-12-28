@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Säker på det?: alla röstar om uppdraget klarades (ägaren, [#1095](https://github.com/zaida-wiss/tomteland/issues/1095))
+Ägaren: ”efter vadslagningen så ska alla spelare rösta om de tyckte att spelaren klarade av uppdraget eller inte” och ”majoriteten vinner. Spelaren själv får inte rösta”. Beslutat: efter utmaningen röstar spelarna, majoriteten avgör både belöningen och satsningarna, och den som gjorde utmaningen röstar inte. Ersätter protesten (#536). Tolkningar, ej bekräftade: lika många röster räknas som klarat; i lag röstar ingen i laget som gjorde utmaningen; röstningen kommer även när tiden tog slut eller den på tur tryckte Jag missade, och kan då ändra utfallet; bara anslutna räknas och ingen tidsgräns finns; utan någon som får rösta gäller klockans utfall; valen är grön tumme upp ”Klarad” och röd tumme ner ”Inte klarad”.
+
+## 2026-12-28 – Symboler på satsningsknapparna (ägaren, [#1093](https://github.com/zaida-wiss/tomteland/issues/1093))
+Ägaren: ”När man ska betta måste knapparna ha symboler. grön Tumme upp = ja, röd tumme ner = nej , peng överstruken = avstå, och pengar ska vara runda”. Texten står kvar bredvid symbolen. Tolkningar, ej bekräftade: insatserna 5, 10 och 20 är runda silvermynt med talet i; raderna med insatser på TV:n och i mobilen får samma tumme och mynt; Nisseauktionen räknas som satsning, så Avstå där får den överstrukna pengen och höjningarna +1 och +10 är runda mynt.
+
 ## 2026-12-28 – Redo inför varje runda (ägaren, #1075)
 Ägaren: ”de spel som har flera rundor måste se till att spelarna är redo först med en redo knapp, inför varje runda”. Ingen klocka går förrän alla har tryckt. I skridskoåkningen väntar varje heat, även det första, bara på dem som ska åka, och deras kameraguide är igång medan de ställer upp sig. Nedräkningen börjar efter Redo (ägaren, samma dag). Ersätter att nästa runda startar av sig själv, och knappen ”Nästa fråga” i Would you rather heter nu Redo. Står i [minispelsreglerna](specs/minispel/README.md#före-varje-runda-ägaren-2026-12-28-1075).
 
@@ -1278,3 +1284,9 @@ Tolkningar: minispelets egen utfallsvy är en egen skärm före listan, också m
 ## 2026-12-27 – Julcharader utan lag, poängen delas ut efteråt (ägaren, ärende #974)
 "De som gissat rätt kommer upp på resultatlistan, och man väntar tills alla tryckt på rätt bild, alternativt att tiden är ute." "Ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng." Ersätter lagen i julcharader (#554, #771), utslaget, direktutdelningen (#905) och att första rätta trycket vinner (#906). Lagspel i andra minispel rörs inte.
 Tolkningar, ej bekräftade: antalet charader är som förut (2–3 spelare två var, 4–8 spelare 4, från 9 spelare 6). Den som visat får bästa gissarens summa i stället för sina egna poäng. Resultatet efter varje charad väntar på Klar. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27).
+
+## 2026-12-28 – Spelarna röstar om nästa minispel (ägaren, ärende #1090)
+Till nästa version: ”när man trycker på minispel så skall spelarna kunna rösta om nästa minispel direkt från telefonerna. Den som får flest röster blir det.” Vad som händer vid lika är inte beslutat.
+
+## 2026-12-28 – Alla minispel håller skärmen tänd (ägaren)
+”kolla säkert att alla minispel har det, och skriv in i md filer spec, att alla minispel ska ha det i framtiden.” Skärmlåset styrs gemensamt: det är på för mobilen från att den är i rummet och för TV:n från att spelet lämnat lobbyn, så alla minispel omfattas. Regeln står i [minispel](specs/minispel/README.md#tänd-skärm-beslut-2026-12-28).

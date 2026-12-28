@@ -108,12 +108,11 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   const result = seen(tvAgain, bet => bet.stage === 'result')
   now += 2000
   const challenge = ORAL_PAIRS.find(p => p.child.text === shown)!.child
-  const protest = seen(tvAgain, bet => bet.stage === 'protest')
+  const voting = seen(tvAgain, bet => bet.stage === 'vote')
   if (challenge.hold) now += challenge.seconds! * 1000
   else { first.emit('stop'); first.emit('stop') }
-  // Protesttiden (#536) går ut utan protest.
-  await protest
-  now += 10000
+  // #1095: den andra, som inte gjorde utmaningen, röstar.
+  second.emit('vote', (await voting).phase, true)
   expect((await result).bet).toMatchObject({ cleared: true, reward: 50 })
   expect(await coins).toBe(50)
 

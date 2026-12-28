@@ -284,8 +284,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
                 stop={() => { if (socket.connected) socket.emit('stop') }}
                 missed={() => { if (socket.connected) socket.emit('missed') }}
                 wager={(pick, amount) => { if (socket.connected) socket.emit('wager', pick, amount) }}
-                protest={() => { if (socket.connected) socket.emit('protest', game.phase) }}
-                vote={agree => { if (socket.connected) socket.emit('vote', game.phase, agree) }} />)}
+                vote={cleared => { if (socket.connected) socket.emit('vote', game.phase, cleared) }} />)}
           {game.parcel && (tv
             ? <ParcelTv parcel={game.parcel} names={game.names} profiles={profiles} paused={game.paused} />
             : !game.paused && <ParcelMobile parcel={game.parcel} pass={() => { if (socket.connected) socket.emit('parcelPass') }} />)}
