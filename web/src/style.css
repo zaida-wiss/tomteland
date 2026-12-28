@@ -55,6 +55,8 @@ html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon.webp) 
 @media (orientation: portrait) { html[data-scene=frusna-sjon] #root { --scene: url(/bakgrunder/frusna-sjon-m.webp) } }
 html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen.webp) }
 @media (orientation: portrait) { html[data-scene=auktionssalen] #root { --scene: url(/bakgrunder/auktionssalen-m.webp) } }
+html[data-scene=detektivstugan] #root { --scene: url(/bakgrunder/detektivstugan.webp) }
+@media (orientation: portrait) { html[data-scene=detektivstugan] #root { --scene: url(/bakgrunder/detektivstugan-m.webp) } }
 html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
 @media (orientation: portrait) { html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan-m.webp) } }
 #root {
@@ -198,6 +200,8 @@ video.awake {
 .gather button { min-width: 10rem }
 .wait [role="timer"] { color: #ffd36b; font-weight: bold; font-size: 2rem; font-variant-numeric: tabular-nums }
 .tv .wait [role="timer"] { font-size: 4rem }
+/* Detektivstugan (#1117): på TV:n står innehållet direkt på korktavlan i bilden, utan platta bakom. */
+html[data-scene=detektivstugan] .tv[data-playing=true] section:has(.wait) { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: 0 2px 6px #000 }
 .story { line-height: 1.5; max-width: 46rem; margin-inline: auto }
 /* Händelsen (#1122): gul och stor, så att den läses från soffan. */
 .story strong { display: block; color: var(--guld); font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.3; text-wrap: balance }

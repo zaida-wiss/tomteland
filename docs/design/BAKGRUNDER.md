@@ -7,6 +7,7 @@ Bilderna är gjorda i Leonardo.ai (fria nivån) i samma stil: filmiskt målad, r
 
 | Miljö | Fil | Används i fas (platshållare) |
 |---|---|---|
+| Detektivstugan | `detektivstugan` | fönstret efter minispelet ([#1117](https://github.com/zaida-wiss/tomteland/issues/1117)), ägarens bild |
 | Byn | `by` | lobby, introduktion, final, startsidan |
 | Gamla biblioteket | `biblioteket` | runda 1 |
 | Skogsstigen | `skogsstigen` | runda 2 |

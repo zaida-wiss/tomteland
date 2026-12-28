@@ -34,3 +34,10 @@ it('avvisar, ringer upp med bild, presenterar sig och ger sedan ledtråden', () 
   expect(view('talking')).not.toContain(active.clue)
   expect(view('clue')).toContain(active.clue)
 })
+
+// Ägaren 2026-12-28 (#1117): ett köpt samtal ringer bara i detektivstugan.
+it('säger att ett väntande samtal kommer i detektivstugan', () => {
+  const html = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: false, queued: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  expect(html).toContain('Samtalet är köpt och kommer i detektivstugan.')
+  expect(html).not.toContain('<button')
+})
