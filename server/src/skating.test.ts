@@ -322,6 +322,19 @@ describe('gott om tid före hindren', () => {
   })
 })
 
+describe('diagonala skär', () => {
+  it('tar nissen dubbelt så långt som ett vanligt, men aldrig närmare hindret', () => {
+    let game = go(start())
+    now += PUSH_GAP
+    game = play(game, { type: 'skate', moves: [{ player: 'a', move: 'sprint', at: now }] }, context())!
+    expect(mine(game).pos).toBeCloseTo(2.25)
+    expect(game.skating!.skaters.a!.act?.move).toBe('push')
+    now += PUSH_GAP
+    game = play(game, { type: 'skate', moves: [{ player: 'a', move: 'sprint', at: now }] }, context())!
+    expect(mine(game).pos).toBe(3)
+  })
+})
+
 describe('den som har kraschat', () => {
   it('får veta vad som hände tills man själv åker igen eller spelet är slut, också nästa omgång', () => {
     let game = go(start(Array.from({ length: 6 }, (_, i) => 'p' + (i + 1))))

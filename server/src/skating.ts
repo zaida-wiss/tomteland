@@ -5,8 +5,8 @@ import { POT_PER_PLAYER, prizes } from './pot.js'
 
 // Skridskoåkningen (#1016): serverns regler. Mobilen tolkar kameran och skickar bara rörelser. Servern räknar var
 // nisserna är. Reglerna står i docs/specs/minispel/SKRIDSKOAKNING.md.
-export type Move = 'push' | 'jump' | 'duck' | 'left' | 'right'
-export const MOVES: Move[] = ['push', 'jump', 'duck', 'left', 'right']
+export type Move = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
+export const MOVES: Move[] = ['sprint', 'push', 'jump', 'duck', 'left', 'right']
 export type Obstacle = { at: number, lane: number, kind: 'line' | 'branch' | 'hole' | 'drift', side?: 'left' | 'right' }
 type Kind = Obstacle['kind']
 /** Spår framåt på banan, 0 längst till vänster. */
@@ -188,10 +188,13 @@ function advance(skating: Skating, from: Skater, move: Move, at: number): Skater
   if (rel < 0) return
   let skater = glide(skating.track, from, rel)
   if (done(skater)) return skater === from ? undefined : skater
+  // Ett diagonalt skär (`sprint`) är samma skjuts, dubbelt så lång (#1159).
+  const reach = move === 'sprint' ? 2 : 1
+  if (move === 'sprint') move = 'push'
   if (move === 'push' && rel - (skater.pushed ?? -PUSH_GAP) >= PUSH_GAP) {
     // Skjutsen stannar en bit före nästa hinder, så att man hinner se det och göra något.
     const from = position(skater, rel), end = skater.passed < PLACES.length ? target(skater) - WARN / GLIDE : TRACK
-    skater = { ...skater, pos: Math.max(from, Math.min(end, from + 1)), since: rel, pushed: rel }
+    skater = { ...skater, pos: Math.max(from, Math.min(end, from + reach)), since: rel, pushed: rel }
   }
   // Byta spår får man när man vill, ett åt gången.
   const step = move === 'left' ? -1 : move === 'right' ? 1 : 0

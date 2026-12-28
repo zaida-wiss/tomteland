@@ -46,6 +46,10 @@ const ADOPT = 2500
 const BODY = .012
 /** Så länge arm och ben får komma efter varandra. */
 const TOGETHER = 500
+/** Så länge en ensam lem, eller två på samma sida, väntar på att det ska bli diagonalt. */
+const PARTNER = 250
+/** `cross`: ena handen och andra benet. `same`: arm och ben åt samma sida. `single`: en hand eller fot. */
+export type Kind = 'cross' | 'same' | 'single'
 type Limb = 'left' | 'right'
 
 export function createFollower(width: number, height: number) {
@@ -60,6 +64,7 @@ export function createFollower(width: number, height: number) {
   const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
   let legs = false
   let last: Limb | undefined
+  let alone: { side?: Limb, kind?: Kind, since: number } = { since: 0 }
   let armReach = ARM, legReach = LEG, elbowHalf = width * .3, shoulders = .4
   let span: number | undefined
   let still: number | undefined, standing: Uint8Array | undefined, offset = 0
@@ -180,7 +185,7 @@ export function createFollower(width: number, height: number) {
   }
 
   /** Bilden är inte spegelvänd: spelarens vänster är bildens höger. */
-  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb,
+  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb, kind?: Kind, same?: Limb,
     span?: number, jump: boolean, duck: boolean, centred: boolean,
     /** Var strecken går, som andelar av bilden: sidostrecken från `from`, och axlarna med hopp- och ducknivå. */
     lines: { armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
@@ -207,11 +212,23 @@ export function createFollower(width: number, height: number) {
     if (arm) armAt[arm] = time
     if (leg) { legAt[leg] = time; legs = true }
     const recent = (at?: number) => at !== undefined && time - at < TOGETHER
-    // Ett skär är arm och ben åt samma sida. Syns inte benen räcker armen och tyngden.
-    const stroke = (['left', 'right'] as const).find(side => side !== last && recent(armAt[side]) && (legs ? recent(legAt[side]) : found.side === side))
+    // Ett skär är diagonalt, ena handen och andra benet (#1159). Sidan namnges efter handen.
+    const cross = (['left', 'right'] as const).find(side => {
+      const other = side === 'left' ? 'right' : 'left'
+      return (arm === side || leg === other) && recent(armAt[side]) && recent(legAt[other])
+    })
+    // Arm och ben åt samma sida. Syns inte benen räcker armen och tyngden.
+    const same = arm && (legs ? arm === leg : found.side === arm) ? arm : undefined
+    const side = legs && same ? same : arm && !leg ? arm : leg && !arm ? leg : undefined
+    const kind: Kind = legs && same ? 'same' : 'single'
+    if (side !== alone.side || kind !== alone.kind) alone = { side, kind, since: time }
+    // En diagonal börjar ofta med bara ena lemmen, så den ensamma väntar ett ögonblick.
+    const plain = alone.side && time - alone.since >= PARTNER ? alone.side : undefined
+    const next = cross ?? plain
+    const stroke = next !== last ? next : undefined
     if (stroke) last = stroke
     const centred = found.seen && Math.abs((center ?? 0) - width / 2) < width * .15
-    return { ...found, arm, leg, legs, stroke, span, jump, duck, centred, lines: { armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
+    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, jump, duck, centred, lines: { armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
   }
   return { update, calibrate }
 }

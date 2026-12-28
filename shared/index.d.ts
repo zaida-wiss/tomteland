@@ -62,7 +62,7 @@ export interface Mission {
 /** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
 export type Framkommet = { text: string, private?: true }
 
-export type SkateMove = 'push' | 'jump' | 'duck' | 'left' | 'right'
+export type SkateMove = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
 /** `drift`: snödrivan går bara att åka runt. */
 export type Lean = 'left' | 'right' | 'mid'
 /** `x`: -1 (snödrivan till vänster) till 1. `driftIn`: så länge tills nissen börjar dra åt `side`. */
@@ -516,9 +516,9 @@ export interface ClientEvents {
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   /** Skridskoåkningen (#1016): en rörelse som kameran eller en knapp har gett. */
-  skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
+  skate: (move: 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right') => void
   /** Skridskoloppet (#1107): åt vilken sida spelaren lutar, och varför det inte blir några skär. */
-  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen') => void
+  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen', full?: boolean) => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   parcelPass: () => void

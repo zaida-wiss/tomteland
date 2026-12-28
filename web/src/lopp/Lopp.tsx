@@ -130,7 +130,7 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
               : <span><span role="timer">{left}</span> s kvar</span>}
           </p>
           {/* Bara före start: under loppet får banan hela skärmen. */}
-          {race.stage === 'countdown' && <p className="skridsko-forklaring"><span>✋🦵 Arm och ben åt ena sidan, sedan andra</span><span>❄ Stå inte länge åt ett håll</span></p>}
+          {race.stage === 'countdown' && <p className="skridsko-forklaring"><span>✋🦵 Ena handen och andra benet utåt, byt: dubbel fart</span><span>❄ Stå inte länge åt ett håll</span></p>}
           <Bana race={race} names={names} profiles={profiles} />
         </>
       )}
@@ -143,15 +143,15 @@ const TAP = 400
 /** Så länge kvar åt ett håll innan det räknas som att man står där. */
 const STAY = 1500
 // Kameran (#1143, #1159) är densamma som på hinderbanan. Man styr med kroppen: här finns inga styrknappar.
-function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
   const [strides, setStrides] = useState(0)
   const sent = useRef('mid ')
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
 
-  function lean(to: Side, trouble?: Trouble) {
+  function lean(to: Side, trouble?: Trouble, full?: boolean) {
     if (sent.current === `${to} ${trouble ?? ''}`) return
     sent.current = `${to} ${trouble ?? ''}`
-    send(to, trouble)
+    send(to, trouble, full)
   }
   function found(seen: Found, time: number) {
     if (seen.side !== held.current.side) held.current = { ...held.current, side: seen.side, since: time }
@@ -159,14 +159,14 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
       // Ett skär: åt den sidan, och sedan mitten igen.
       held.current.stroke = time
       setStrides(n => n + 1)
-      lean(seen.stroke)
+      lean(seen.stroke, undefined, seen.kind === 'cross')
     } else if (time - held.current.stroke >= TAP) {
       // Den som blir stående åt ett håll åker dit, som förut. Ett kort utslag är ingenting.
       lean(seen.side !== 'mid' && time - held.current.since >= STAY ? seen.side : 'mid', seen.trouble)
     }
   }
   return (
-    <Akarkamera steps={LOPP_STEPS} done="✓ Redo! Arm och ben ut, ena sidan och sedan andra." onFound={found} {...camera} children={<>
+    <Akarkamera steps={LOPP_STEPS} done="✓ Redo! Vänster hand och höger ben, sedan tvärtom: dubbel fart." onFound={found} {...camera} children={<>
       {counts && <p>Skär: {strides}</p>}
       {camera.children}
     </>} />
@@ -174,7 +174,7 @@ function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trou
 }
 
 // Alternativet utan att röra sig (#1143): tryck växelvis, lika snabbt som skären får komma.
-function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean }) {
+function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean }) {
   const [strides, setStrides] = useState(0)
   const last = useRef<Side>('mid')
   const back = useRef(0)
@@ -199,7 +199,7 @@ function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble) => vo
   )
 }
 
-type Styr = { send: (side: Side, trouble?: Trouble) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, leave?: () => void }
 function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -226,7 +226,7 @@ export function LoppProva() {
   )
 }
 
-export function LoppMobil({ race, send, ready, paused }: { race: Race, send: (side: Side, trouble?: Trouble) => void, ready?: () => void, paused?: boolean }) {
+export function LoppMobil({ race, send, ready, paused }: { race: Race, send: (side: Side, trouble?: Trouble, full?: boolean) => void, ready?: () => void, paused?: boolean }) {
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race

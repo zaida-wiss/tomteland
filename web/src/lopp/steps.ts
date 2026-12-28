@@ -8,10 +8,10 @@ const START: Step[] = [
   { id: 'mitt', icon: '🧍', text: 'Ställ dig på strecket i mitten' },
   { id: 'armar', icon: '🙆', text: 'Armbågarna ut från kroppen' }
 ]
-export const LOPP_STEPS: Step[] = [...START, { id: 'hoger', icon: '➡', text: 'Arm och ben åt höger' }, { id: 'vanster', icon: '⬅', text: 'Arm och ben åt vänster' }]
+export const LOPP_STEPS: Step[] = [...START, { id: 'hoger', icon: '➡', text: 'Höger hand och vänster ben utåt' }, { id: 'vanster', icon: '⬅', text: 'Vänster hand och höger ben utåt' }]
 export const HINDER_STEPS: Step[] = [...START,
   { id: 'hoppa', icon: '⤴', text: 'Hoppa över det gröna strecket' }, { id: 'ducka', icon: '⤵', text: 'Ducka under det gula strecket' },
-  { id: 'vanster', icon: '⬅', text: 'Stanna länge till vänster' }, { id: 'hoger', icon: '➡', text: 'Stanna länge till höger' }]
+  { id: 'vanster', icon: '⬅', text: 'Sväng: arm och ben åt vänster' }, { id: 'hoger', icon: '➡', text: 'Sväng: arm och ben åt höger' }]
 
 /** Så länge innan tipset visas. */
 const HINT = 8000
@@ -21,7 +21,7 @@ const LONG = 20000
 const HINTS: Record<StepId, string> = {
   mitt: 'Tänd en lampa och se till att du syns.', armar: 'Gå ett steg bakåt eller närmare.',
   hoppa: 'Hoppa lite högre, eller sträck upp dig.', ducka: 'Huka lite djupare.',
-  vanster: 'Luta dig längre åt sidan och stanna kvar.', hoger: 'Luta dig längre åt sidan och stanna kvar.'
+  vanster: 'Sträck armen och benet längre ut åt sidan.', hoger: 'Sträck armen och benet längre ut åt sidan.'
 }
 /** Sägs när inställningen släpps förbi, så att ingen undrar. */
 const NOTES: Partial<Record<StepId, string>> = { mitt: 'Vi använder det som syns, till exempel överkroppen.', armar: 'Vi använder ett vanligt mått på strecken.' }
@@ -49,15 +49,17 @@ export function createSteps(steps: Step[]) {
   return { update }
 }
 
-/** Så länge ute på en sida innan det blir en sväng. Ett skär är kortare. */
-export const TURN_HOLD = 1200
+/** Så länge arm och ben ska vara åt samma sida för att det ska bli en sväng, så att ett skär inte svänger. */
+export const TURN_HOLD = 400
+/** Utan synliga ben räcker armen och tyngden, hållna längre. */
+export const TURN_HOLD_ARM = 900
 
 export function createTurn() {
   let side: Side = 'mid', since = 0, turned = false
-  function update(time: number, now: Side): { charge: number, side?: Side, turn?: 'left' | 'right' } {
+  function update(time: number, now: Side, hold = TURN_HOLD): { charge: number, side?: Side, turn?: 'left' | 'right' } {
     if (now !== side) { side = now; since = time; turned = false }
     if (side === 'mid') return { charge: 0 }
-    const charge = Math.min(1, (time - since) / TURN_HOLD)
+    const charge = Math.min(1, (time - since) / hold)
     if (!charge) return { charge }
     const turn = charge === 1 && !turned ? side : undefined
     if (turn) turned = true

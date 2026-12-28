@@ -12,18 +12,18 @@
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
 
-## Kameran (ägaren 2026-12-28, #1143, #1159)
+## Kameran (ägaren 2026-12-28, #1143)
 Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
 
 Ägaren: ”jag kan inte backa mer” och ”3 steg av grönt utan att röra mobilen emellan”.
 
 - Rörelsen mäts som skillnaden mot bilden en stund tidigare. Ingen tom bild, ingen helkropp: det går att stå nära med bara överkroppen i bild, och att stå i bild från början.
-- Ett skär är arm och ben ut åt samma sida, och sedan andra sidan (ägaren: ”ena armen skall vara åt höger samtidigt som benet …”). Syns inte benen i bild räcker arm och tyngden åt samma sida, och det står på skärmen.
+- Ett skär är diagonalt: vänster hand och höger ben utåt, sedan höger hand och vänster ben. Det ger dubbel fart. En ensam hand eller fot, eller arm och ben på samma sida, ger vanlig fart. Syns inte benen räcker armen, och det står på skärmen.
 - Arm och ben lyser grönt var för sig. Att bara gunga ger ingen fart. Står man kvar åt ett håll driver man fortfarande dit.
 - Armar och ben mäts mot en bild som sakta närmar sig det vanligaste i varje punkt, så att rummet aldrig behöver visas tomt.
 - En streckad mittlinje visar var man ställer sig. Sedan armbågarna ut: gröna streck sätts där armar och ben ska passera, efter den egna kroppen. Går det inte att mäta används ett vanligt mått.
 - Strecken lyser med bock vid ett skär, och ligger precis där mätningen räknar.
-- Fyra steg går vidare av sig själva: mitten, armbågarna ut, arm och ben åt höger, arm och ben åt vänster. Varje grönt steg piper. Alla gröna räknas som Redo, och en liten Redo-knapp finns kvar.
+- Fyra steg går vidare av sig själva: mitten, armbågarna ut, höger hand och vänster ben, vänster hand och höger ben. Varje grönt steg piper. Alla gröna räknas som Redo, och en liten Redo-knapp finns kvar.
 - Fastnar ett steg kommer ett tips efter 8 sekunder. Mitten släpps efter 6, armarna efter 8 och rörelserna efter 20 sekunder. Första steget kräver att någon syns.
 - Kameran har hela skärmen, med en instruktion i taget. ♿ och ✕ (avsluta övningen) ligger diskret i nederkanten.
 - Har man åkt i drivan visar mobilen bara det, tills loppet är slut.

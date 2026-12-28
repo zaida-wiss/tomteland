@@ -314,7 +314,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
             : (race && <LoppMobil race={game.race} paused={!!game.paused}
-                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }}
+                send={(side, trouble, full) => { if (socket.connected) socket.emit('lean', side, trouble, full) }}
                 // Gröna steg i kameran räcker som Redo (#1143).
                 ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}

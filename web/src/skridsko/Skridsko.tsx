@@ -13,7 +13,7 @@ type Skating = NonNullable<GameView['skating']>
 type Profile = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo'>
 
 export { KAMERAFEL }
-export type Move = 'push' | 'jump' | 'duck' | 'left' | 'right'
+export type Move = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
 
 export const RORELSER: [Move, symbol: string, namn: string][] = [['left', '⬅', 'Vänster'], ['jump', '⤴', 'Hoppa'], ['push', '⛸', 'Ta fart'], ['duck', '⤵', 'Ducka'], ['right', '➡', 'Höger']]
 export const GOLVET = 'Ta bort saker från golvet innan ni börjar.'
@@ -71,7 +71,7 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
   )
 }
 
-const REDO = '✓ Redo! Ta fart, hoppa, ducka och stanna länge åt sidan för att svänga.'
+const REDO = '✓ Redo! Hand och motsatt ben ger dubbel fart. Arm och ben åt samma sida svänger.'
 /** Vad hindret kräver, för kamerans besked. */
 const AHEAD = { hole: 'jump', line: 'duck', branch: 'duck', drift: 'turn' } as const
 
@@ -80,10 +80,13 @@ function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, count
   const [seen, setSeen] = useState<Partial<Record<Move, number>>>({})
   function made(id: Move) {
     move(id)
-    setSeen(now => ({ ...now, [id]: (now[id] ?? 0) + 1 }))
+    const shown = id === 'sprint' ? 'push' : id
+    setSeen(now => ({ ...now, [shown]: (now[shown] ?? 0) + 1 }))
   }
-  function found({ stroke, jump, duck, turn }: Found) {
-    if (stroke) made('push')
+  function found({ stroke, kind, jump, duck, turn }: Found) {
+    // Arm och ben åt samma sida är en sväng och ger ingen fart i sig.
+    if (stroke && kind === 'cross') made('sprint')
+    else if (stroke && kind === 'single') made('push')
     if (jump) made('jump')
     if (duck) made('duck')
     if (turn) made(turn)

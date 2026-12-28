@@ -566,9 +566,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       room.skate.push({ player: memberKey, move, at: now() })
     })
     // Skridskoloppet (#1107). Mobilen skickar bara åt vilken sida man lutar, aldrig någon bild.
-    socket.on('lean', (side, trouble) => {
+    socket.on('lean', (side, trouble, full) => {
       if (room?.players.get(memberKey) !== socket || !room.session.game?.race || !SIDES.includes(side) || room.lean.length >= 200) return
-      room.lean.push({ player: memberKey, side, ...trouble && TROUBLES.includes(trouble) && { trouble }, at: now() })
+      room.lean.push({ player: memberKey, side, ...trouble && TROUBLES.includes(trouble) && { trouble }, ...full === true && { full }, at: now() })
     })
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))

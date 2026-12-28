@@ -186,3 +186,15 @@ describe('den som har åkt i drivan', () => {
     expect(view(game, out, now).race!.fallen).toMatchObject({ ms: expect.any(Number) })
   })
 })
+
+describe('diagonala skär', () => {
+  it('ger dubbelt så mycket fart som ett vanligt', () => {
+    const speed = (full?: true) => {
+      let game = go(start())
+      now += 1000
+      game = play(game, { type: 'lean', leans: [{ player: game.race!.heats[0]![0]!, side: 'left', at: now, ...full && { full } }] }, context(game.players))!
+      return view(game, game.race!.heats[0]![0]!, now).race!.me!.v
+    }
+    expect(speed(true)).toBeCloseTo(speed() * 2)
+  })
+})

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { createFollower } from '../lopp/follow'
-import { createSteps, createTurn, type Step, type StepId } from '../lopp/steps'
+import { createSteps, createTurn, type Step, type StepId, TURN_HOLD, TURN_HOLD_ARM } from '../lopp/steps'
 import { Ljus } from './styrning'
 import { useCamera } from './useCamera'
 import './akarkamera.css'
@@ -78,7 +78,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, ahead, rac
     if (follower.current?.height !== height) follower.current = { height, eye: createFollower(width, height) }
     const eye = follower.current.eye
     const found: Found = eye.update(pixels, time)
-    const turn = turner.update(time, found.side)
+    const turn = turner.update(time, found.same ?? 'mid', found.legs ? TURN_HOLD : TURN_HOLD_ARM)
     if (turns) {
       found.turn = turn.turn
       setCharge(turn)

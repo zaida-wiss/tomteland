@@ -66,18 +66,20 @@ Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir
 - Den som inte övar får kameran först när det är ens tur.
 
 ## Kameran och rörelserna (ägaren 2026-12-28, #1159)
-Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-12-28-1143-1159). Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning i mobilen, och servern får bara ord som `push` och `jump`. Ingen bild sparas eller skickas.
+Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-12-28-1143). Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning i mobilen, och servern får bara ord som `push` och `jump`. Ingen bild sparas eller skickas.
 
 | Gör så | Händer |
 | --- | --- |
-| Arm och ben ut åt ena sidan, sedan andra | Ta fart |
+| Ena handen och andra benet utåt, sedan tvärtom | Ta fart, dubbelt |
+| En hand eller fot utåt | Ta fart |
 | Upp förbi det gröna heldragna strecket | Hoppa |
 | Ner förbi det gula streckade strecket | Ducka |
-| Stanna länge (1,2 sekunder) åt en sida | Byt spår dit |
+| Arm och ben åt samma sida (0,4 sekunder) | Byt spår dit, utan fart |
 
 - Stegen: mitten, armbågarna ut, hoppa, ducka, vänster, höger.
 - Hopp och duck mäts på hur överkroppen flyttar sig i höjdled, mot läget när man sist stod stilla. En nick räcker inte.
-- Medan man stannar åt sidan visas en mätare, så att man ser att en sväng laddas.
+- Medan arm och ben hålls åt samma sida visas en mätare. En sväng per gång man går in.
+- Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).

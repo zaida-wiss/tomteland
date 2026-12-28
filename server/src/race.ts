@@ -104,7 +104,7 @@ function glide(racer: Racer, rel: number): Racer {
 }
 
 /** Spelaren har börjat luta åt ett håll, eller ställt sig i mitten igen. */
-function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble): Racer | undefined {
+function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble, full?: boolean): Racer | undefined {
   if (rel < 0) return
   let racer = glide(from, rel)
   if (done(racer)) return racer === from ? undefined : racer
@@ -114,7 +114,7 @@ function leanRacer(from: Racer, side: Side, rel: number, trouble?: Trouble): Rac
   const at = racer.since
   // För tätt efter förra bytet räknas inte, och då börjar väntan om: skakningar ger ingen fart alls.
   if (at - (racer.stride?.at ?? -MIN_GAP) >= MIN_GAP) {
-    racer = { ...racer, v: racer.v + STRIDE * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
+    racer = { ...racer, v: racer.v + STRIDE * (full ? 2 : 1) * 1000 / TAU, counted: at, x: racer.x - Math.sign(racer.x) * Math.min(PULL, Math.abs(racer.x)) }
   }
   return { ...racer, stride: { side, at } }
 }
@@ -152,13 +152,13 @@ export function startRace(game: Game, context: RoundContext): Game | undefined {
 }
 
 /** Lutningar från mobilerna, samlade sedan förra gången. Inget resultat när ingen av dem räknas. */
-export function leanRacers(game: Game, leans: { player: string, side: Side, trouble?: Trouble, at: number }[]): Game | undefined {
+export function leanRacers(game: Game, leans: { player: string, side: Side, trouble?: Trouble, full?: boolean, at: number }[]): Game | undefined {
   const { race } = game
   if (!race || race.finished || game.paused) return
   const racers = { ...race.racers }
   let changed = false
-  for (const { player, side, trouble, at } of leans) {
-    const racer = racers[player] && leanRacer(racers[player], side, at - race.start, trouble)
+  for (const { player, side, trouble, full, at } of leans) {
+    const racer = racers[player] && leanRacer(racers[player], side, at - race.start, trouble, full)
     if (racer) { racers[player] = racer; changed = true }
   }
   return changed ? { ...game, race: { ...race, running: true, racers } } : undefined
