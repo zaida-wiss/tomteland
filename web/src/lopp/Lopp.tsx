@@ -3,7 +3,7 @@ import type { ElfProfile, GameView, RaceRacer } from '@tomteland/shared'
 import { Resultattabell } from '../Resultattabell'
 import { bild, seconds } from '../skridsko/Bana'
 import { GOLVET, Nisse, useCountdown } from '../skridsko/Skridsko'
-import { Akarkamera, HelaSkarmen, type Found } from '../skridsko/Akarkamera'
+import { Akarkamera, HelaSkarmen, type Waiting, type Found } from '../skridsko/Akarkamera'
 import { Rullstol, useStyrning } from '../skridsko/styrning'
 import { keepAwake } from '../awake'
 import '../skridsko/skridsko.css'
@@ -143,7 +143,7 @@ const TAP = 400
 /** Så länge kvar åt ett håll innan det räknas som att man står där. */
 const STAY = 1500
 // Kameran (#1143, #1159) är densamma som på hinderbanan. Man styr med kroppen: här finns inga styrknappar.
-function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
   const [strides, setStrides] = useState(0)
   const sent = useRef('mid ')
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
@@ -199,7 +199,7 @@ function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble, full?
   )
 }
 
-type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, racing?: boolean, hidden?: boolean, leave?: () => void }
 function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -226,7 +226,7 @@ export function LoppProva() {
   )
 }
 
-export function LoppMobil({ race, send, ready, paused }: { race: Race, send: (side: Side, trouble?: Trouble, full?: boolean) => void, ready?: () => void, paused?: boolean }) {
+export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, send: (side: Side, trouble?: Trouble, full?: boolean) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race
@@ -253,7 +253,7 @@ export function LoppMobil({ race, send, ready, paused }: { race: Race, send: (si
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising) && (
         <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
-          <Styrning send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
+          <Styrning waiting={me ? waiting : undefined} keep="lopp" send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
             hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)} />
         </div>
       )}

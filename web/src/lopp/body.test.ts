@@ -135,14 +135,21 @@ describe('gröna steg i båda banorna', () => {
     for (const done of ['mitt', 'armar', 'hoppa', 'ducka', 'vanster', 'hoger'] as const) expect(steps.update(time += 100, true, [done]).step).toBe(HINDER_STEPS.findIndex(s => s.id === done) + 1)
   })
 
-  it('fastnar aldrig när hela kroppen eller armarna inte ryms, men kräver att någon syns', () => {
+  // Ägaren 2026-12-28: testerna är obligatoriska, ”innan man får trycka redo”.
+  it('inställningen fastnar aldrig, men rörelserna måste göras, och någon måste synas', () => {
     const steps = createSteps(LOPP_STEPS)
     expect(steps.update(60000, false, []).step).toBe(0)
     expect(steps.update(66100, true, []).step).toBe(1)
     const next = steps.update(75000, true, [])
     expect(next.step).toBe(2)
     expect(next.note).toMatch(/överkroppen|vanligt mått/)
-    expect(steps.update(96000, true, []).step).toBe(3)
+    for (const time of [96000, 600000]) expect(steps.update(time, true, [])).toMatchObject({ step: 2, hint: expect.any(String), remaining: ['höger', 'vänster'] })
+    expect(steps.update(600100, true, ['hoger'])).toMatchObject({ step: 3, remaining: ['vänster'] })
+    expect(steps.update(600200, true, ['vanster'])).toMatchObject({ step: 4, remaining: [] })
+  })
+
+  it('den som redan har klarat testet börjar efter det', () => {
+    expect(createSteps(HINDER_STEPS, HINDER_STEPS.length).update(0, false, [])).toMatchObject({ step: 6, remaining: [] })
   })
 })
 

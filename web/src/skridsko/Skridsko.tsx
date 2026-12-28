@@ -4,7 +4,7 @@ import { ElfPortrait } from '../ElfPortrait'
 import { keepAwake } from '../awake'
 import { Bana, bild, HINDER, seconds } from './Bana'
 import { HINDER_STEPS } from '../lopp/steps'
-import { Akarkamera, HelaSkarmen, KAMERAFEL, type Ahead, type Found } from './Akarkamera'
+import { Akarkamera, HelaSkarmen, type Waiting, KAMERAFEL, type Ahead, type Found } from './Akarkamera'
 import { Rullstol, useStyrning } from './styrning'
 import './skridsko.css'
 import { Resultattabell } from '../Resultattabell'
@@ -76,7 +76,7 @@ const REDO = '✓ Redo! Hand och motsatt ben ger dubbel fart. Arm och ben åt sa
 const AHEAD = { hole: 'jump', line: 'duck', branch: 'duck', drift: 'turn' } as const
 
 // Kameran är densamma som i loppet (#1159). Här räknas också vad den har sett, i övningen och i provläget.
-function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, counts?: boolean, ready?: () => void, ahead?: Ahead, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, ahead?: Ahead, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
   const [seen, setSeen] = useState<Partial<Record<Move, number>>>({})
   function made(id: Move) {
     move(id)
@@ -121,7 +121,7 @@ function Knappar({ move, counts }: { move: (move: Move) => void, counts?: boolea
   )
 }
 
-type Styr = { move: (move: Move) => void, counts?: boolean, ready?: () => void, ahead?: Ahead, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, ahead?: Ahead, racing?: boolean, hidden?: boolean, leave?: () => void }
 function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -134,7 +134,7 @@ function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
     : <Kamera move={move} counts={counts} racing={racing} {...camera}>{corner}</Kamera>
 }
 
-export function SkridskoMobil({ skating, send, ready, paused }: { skating: Skating, send: (move: Move) => void, ready?: () => void, paused?: boolean }) {
+export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skating: Skating, send: (move: Move) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
   // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const [buttons] = useStyrning()
@@ -167,7 +167,7 @@ export function SkridskoMobil({ skating, send, ready, paused }: { skating: Skati
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising) && (
         <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
-          <Styrning move={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
+          <Styrning waiting={me ? waiting : undefined} keep="hinder" move={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
             hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)}
             ahead={ahead && !resting && stage === 'racing' ? { kind: AHEAD[ahead.kind], text: says!, ms: ahead.in } : undefined} />
         </div>
