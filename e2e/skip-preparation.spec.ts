@@ -19,7 +19,8 @@ test('TV:n hoppar över Snart minispel först efter bekräftelse, och de redo sp
   await skipIntro(tv)
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await expect(tv.getByText(new RegExp('^Väntar på (.+, | och )?(' + NISSENAMN + ')$'))).toBeVisible()
+  // Minispelen visar förnamnet (#1134). Alla heter Kim här, så nissenamnet står efter.
+  await expect(tv.getByText(new RegExp('^Väntar på (.+, | och )?Kim · (' + NISSENAMN + ')$'))).toBeVisible()
   const skip = tv.getByRole('button', { name: 'Sluta vänta på Redo' })
   // Ett tryck utan bekräftelse ändrar ingenting.
   tv.once('dialog', dialog => void dialog.dismiss())

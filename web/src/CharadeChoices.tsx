@@ -39,7 +39,7 @@ function Choosers({ seats, label, nisse, profiles = [], detail, faces: always }:
           <li key={seat} className={faces ? undefined : 'charad-nisse'}>
             <span className="charad-figur" aria-hidden="true">{elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={faces ? 'head' : 'full'} />}</span>
             <span className={faces ? 'bara-upplast' : 'charad-namn'}>
-              {elf?.playerName && <span>{elf.playerName} </span>}
+              {elf?.playerName && <span className="namn-eget">{elf.playerName} </span>}
               <b>{nisse(seat)}</b>{detail && <> <span>{detail(seat)}</span></>}
             </span>
           </li>

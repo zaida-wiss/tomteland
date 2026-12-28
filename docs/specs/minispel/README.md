@@ -108,6 +108,10 @@ Spel med flera rundor väntar på Redo inför varje runda: julcharader, Säker p
 
 Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även frånkopplade, en strikt majoritet kan välja Starta ändå och TV:n kan hoppa över väntan. Fördelar går inte att använda mellan rundorna. I julcharaderna trycker man Klar på resultatet och sedan Redo. Skridskoåkningen väntar bara på dem som åker i heatet, även före det första, medan deras kamera är igång.
 
+## Namn (ägaren 2026-12-28, #1134)
+
+Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
+
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):
 Efter varje avslutat minispel kommer en skärm i taget. Listor och annat som gäller alla visas bara på TV:n. Mobilen visar det egna resultatet och ”Titta på TV:n” (ägaren 2026-12-27, #981):

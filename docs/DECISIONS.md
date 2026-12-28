@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
+Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
+
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
 
