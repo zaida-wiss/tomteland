@@ -31,6 +31,28 @@ Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först oc
 ## Tänd skärm (beslut 2026-12-28)
 Alla minispel, även kommande, håller skärmen tänd på mobil och TV medan de pågår, också för den som väntar eller övar. Det sker för hela spelet i [awake.ts](../../../web/src/awake.ts); ett nytt minispel eller en ny sida utanför spelet får inte stänga av det.
 
+## Berättarens skämt och tips (ägaren 2026-12-28, #1115)
+Berättaren kan tilltala en viss nisse: nissenamnet och sedan en förinspelad replik, med förnamnet stort på TV:n. Aldrig hånfullt, och det ska fungera för små barn. Ett nytt minispel får sina repliker i [quips.ts](../../../server/src/quips.ts).
+
+Tolkningar, ej bekräftade:
+- Högst en kommentar per omgång, lottad, aldrig samma två gånger i rad.
+- Aldrig innan berättarens vanliga text är sagd, och den spelas inte om efteråt.
+- Aldrig något hemligt: inga uppdrag, rätta svar, val eller satsningar.
+- Tyst på resultatlistorna och under ballongtävlingen.
+
+| Spel | Skämt när | Tips när |
+|---|---|---|
+| Julcharader | någon gissar rätt först | ingen har gissat efter 45 sekunder (till den som visar) |
+| Would you rather | rätt gissning om kompisen avslöjas | någon inte har svarat efter 30 sekunder |
+| Paketet | det smäller | – |
+| Säker på det? | utfallet visas | den på tur inte har börjat efter 20 sekunder |
+| Bokstavsgröten | första ordet löses | någon inte har löst något efter en minut |
+| Rita-gissa | någon gissar rätt först | tavlan är tom efter 20 sekunder |
+| Sorteringskampen | den första blir klar | – |
+| Reaktionsfoto | – | någon inte har tagit sitt foto efter 20 sekunder |
+| Gissa tiden, Ballongtävlingen | – | – |
+| Skridskoloppen | se [skridskolopp](skridskolopp.md) och [skridskoåkning](skridskoakning.md) | |
+
 ## Valens ordning
 Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma funktion som i Would you rather (ägaren 2026-12-23). Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #592.
 
@@ -95,9 +117,13 @@ Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:
 
 - En rad per spelare. Kolumnerna är Plats, Spelare (ansikte och namn) och Poäng. Det som hör till minispelet (tid, röster, lösta ord, satsning) står under namnet.
 - Poängen är bara det spelaren kammade hem i minispelet. Ingen totalsumma i spelet visas.
-- Raderna har olika ljusa färger. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Utseendet (#1103): mörkblå tavla i ägarens ram med rosett, rubriken Resultat och ett kort per spelare. Plats 1–3 har guld-, silver- och bronsmedalj och kort i samma ton, övriga siffran och ett isblått kort. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Spelarens eget namn står störst, nissenamnet litet inom citattecken.
+- Porträttet är nissens huvud med hela luvan, stående 3:4, utan cirkel eller ram. Ansiktet är lika stort för alla.
+- Tavlan står direkt mot platsens bakgrund, utan panel bakom, och fyller nästan hela bredden. Platsens namn står på tavlan; i Bara minispel står minispelets rubrik ovanför.
+- Varje minispel avslutas med tabellen. Kort och scener mellan omgångarna visar ingen totalsumma.
 - Bara på TV:n. Mobilen visar det egna och ”Titta på TV:n” (#981).
-- Alla 30 ryms på TV:n utan skroll: högst åtta rader per spalt i högst fyra spalter.
+- Alla 2–30 spelare syns utan skroll i 1280 × 720 och 960 × 540. Korten läggs i en spalt upp till 3 spelare, två upp till 12, tre upp till 24 och fyra därefter, och blir tätare från 9.
 - Använda fördelar står under tabellen. Har ingen använt någon står ingenting.
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)

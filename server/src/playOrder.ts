@@ -64,6 +64,12 @@ export function drawOrder(draw: (size: number) => number = randomInt): Minigame[
   return MINIGAMES.map(() => left.splice(draw(left.length), 1)[0])
 }
 
+/** Platserna på plats 2–10 (#1116), i lottad ordning. Tar bara listan, aldrig lösningen. */
+export function drawPlaces(places: string[], draw: (size: number) => number = randomInt): string[] {
+  const left = [...places]
+  return places.map(() => left.splice(draw(left.length), 1)[0]!)
+}
+
 /** Saknas i spel som sparades innan ordningen fanns. */
 export function minigameAt(game: Game): Minigame | undefined {
   return game.phase.startsWith('round-') ? game.order?.[Number(game.phase.slice(6)) - 2] : undefined

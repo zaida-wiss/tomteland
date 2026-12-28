@@ -15,6 +15,7 @@ import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { closes as lettersCloses, lettersActive } from './letters.js'
 import { parcelActive, parcelCloses } from './parcel.js'
+import { nudgeDue } from './quips.js'
 import { raceActive, raceCloses, SIDES, TROUBLES, type Side, type Trouble } from './race.js'
 import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS, type DevPlace } from './devJump.js'
@@ -92,6 +93,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   function restoreRoom(session: Session): Room {
     if (session.game) session = { ...session, game: restoreSkating(session.game) }
+    // Ett sparat mord fortsätter aldrig med barn (#1133): tillbaka till lobbyn, där mysteriet lottas om utan mord.
+    if (session.game?.mystery?.event === 'murder' && Object.values(session.profiles ?? {}).some(profile => profile.level === 'child'))
+      session = { ...session, game: { ...newGame(), lastQuestionIds: session.game.lastQuestionIds } }
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
     return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [], lean: [] }
@@ -189,7 +193,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   async function applyCommand(room: Room, order: Command, activity = true) {
     const session = room.session
     const playing = online(room)
-    const child = children(room, playing)
+    // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
+    const child = children(room, order.type === 'start' ? order.players : playing)
     const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
@@ -236,7 +241,14 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
       const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? lettersCloses(game.letters!) : game && parcelActive(game) ? parcelCloses(game.parcel!) : game?.skating ? skatingCloses(game.skating) : game?.race ? raceCloses(game.race) : round && !round.finished ? closesAt(round) : Infinity, Math.min(Infinity, ...game?.drawing?.map(turn => turn.frozen === undefined ? turn.deadline ?? Infinity : Infinity) ?? []), game?.auction?.war ? nextSale(game.auction.war) : Infinity)
-      if (game?.paused || game?.between || closes > now()) continue
+      if (game?.paused || game?.between) continue
+      if (closes > now()) {
+        // Spelens egna tidsgränser går före. Ett tips (#1115) skickas bara när ingen har gått ut.
+        if (game && nudgeDue(game, now())) pending = pending.then(async () => {
+          if (rooms.get(id) === current) await applyCommand(current, { type: 'nudge' }, false)
+        }).catch(() => { /* Tipset får komma nästa varv. */ })
+        continue
+      }
       pending = pending.then(async () => {
         expire()
         if (rooms.get(id) === current && current.session.game === game) {

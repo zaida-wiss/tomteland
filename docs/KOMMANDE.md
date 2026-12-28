@@ -4,6 +4,9 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Introt utan presentationen av byborna och grannskapen (i stage) – [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)
+- Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
+- Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
 - Auktionen: fördelarna på podier, och Samtal och Uppdrag längst ner i mobilen (i stage) – [#1123](https://github.com/zaida-wiss/tomteland/issues/1123)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101)
@@ -18,6 +21,7 @@
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
+- Berättarens skämt och tips till en viss nisse i alla minispel – [#1115](https://github.com/zaida-wiss/tomteland/issues/1115)
 - Nytt minispel: paketet som sprängs (i Bara minispel, väntar på dev) – [#1014](https://github.com/zaida-wiss/tomteland/issues/1014)
 - Alla minispel spelas i 6 omgångar (julcharader, Rita-gissa och Säker på det byggda, övriga kvar) – [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)
 - Mobilens skärm ska inte slockna från QR-skanningen, och QR-adressen ska ta mobilen tillbaka till sin plats, även när man hoppat ur av misstag – [#1001](https://github.com/zaida-wiss/tomteland/issues/1001)
@@ -33,7 +37,7 @@
 - Android: tangentbordet öppnas inte när spelaren ska skriva sitt namn – [#788](https://github.com/zaida-wiss/tomteland/issues/788)
 - Visa alltid helkroppsbild på den nisse det berör, stor bild – [#791](https://github.com/zaida-wiss/tomteland/issues/791)
 - Spelet: ta bort onödig text om vem man väntar på – [#796](https://github.com/zaida-wiss/tomteland/issues/796)
-- Rummet på platsen: 5 nissar presenterar sig i bild och röst, i stället för introts presentation – [#795](https://github.com/zaida-wiss/tomteland/issues/795), [#209](https://github.com/zaida-wiss/tomteland/issues/209)
+- Rummet på platsen: 5 nissar presenterar sig i bild och röst, efter att introts presentation tagits bort – [#795](https://github.com/zaida-wiss/tomteland/issues/795), [#209](https://github.com/zaida-wiss/tomteland/issues/209)
 - Riktiga bilder för fördelar och köp i stället för symboler – [#797](https://github.com/zaida-wiss/tomteland/issues/797)
 - Rita-gissa mobil: mer rityta, mindre knappar, grön färg och reglage för pennans storlek – [#798](https://github.com/zaida-wiss/tomteland/issues/798)
 - TV: visa vems tur det är i varje minispel och runda, med namn och stor bild – [#799](https://github.com/zaida-wiss/tomteland/issues/799)

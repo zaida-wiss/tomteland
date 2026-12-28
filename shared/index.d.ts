@@ -84,6 +84,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
+  place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
     rows: { seat: number, earned: number, total: number }[]
@@ -139,8 +141,7 @@ export interface GameView {
   narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
-  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
-  story?: { relations: string[] } | { alarm: string }
+  story?: { alarm: string }
   tone?: Tone
   preparation?: {
     /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */

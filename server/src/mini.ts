@@ -22,7 +22,7 @@ export const MENU: { id: MiniId, players: number }[] = ([
 export function toMenu(game: Game): Game {
   return { ...game, menu: true, pick: undefined, done: [], ready: undefined, overrides: undefined, summary: undefined, wait: undefined,
     pointing: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined,
-    skating: undefined, race: undefined, quip: undefined,
+    skating: undefined, race: undefined, quip: undefined, nudge: undefined,
     drawing: undefined, drawingMatch: undefined, wyr: undefined, earned: undefined }
 }
 

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { ClientEvents, ElfProfile, GameView, ServerEvents } from '@tomteland/shared'
 import { createServer } from './server.js'
 import { newGame } from './engine.js'
+import { localStore, type Session } from './store.js'
 import { withoutLevels } from './profiles.js'
 
 // #544: vuxen eller barn. Den som inte har valt är ansluten men räknas inte som spelare.
@@ -50,6 +51,18 @@ async function join(id: string, token?: string) {
   await roster
   expect(phone.seen.roster).toHaveLength(1)
   return phone
+}
+
+/** Byter servern mot en där det sparade spelet, med mysteriets facit, går att läsa. */
+async function recordedServer() {
+  await server.io.close()
+  const store = localStore(':memory:')
+  let saved: Session | undefined
+  server = createServer({ ...store, save: session => { saved = session; return store.save(session) } })
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+  url = 'http://127.0.0.1:' + (server.http.address() as AddressInfo).port
+  return { store, saved: () => saved! }
 }
 
 const choose = (phone: { socket: Client }, level: unknown) =>
@@ -125,6 +138,84 @@ it('nekar direkt när 30 har skannat, även om någon inte har valt', async () =
   late.socket.emit('join', id)
   await rejected
   expect(late.seen.rejected).toBe(true)
+})
+
+it('mord lottas aldrig när ett barn är med, även om barnets mobil är borta vid start', async () => {
+  const store = await recordedServer()
+  const { tv, id } = await room()
+  const adult = await join(id)
+  const child = await join(id)
+  await choose(adult, 'adult')
+  await choose(child, 'child')
+  child.socket.close()
+  // Händelsen lottas: många omstarter så att ett mord skulle ha hunnit komma.
+  for (let round = 0; round < 40; round++) {
+    tv.socket.emit('start', 'traditional')
+    await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('intro'))
+    expect(store.saved().game?.mystery?.event).toBeDefined()
+    expect(store.saved().game?.mystery?.event).not.toBe('murder')
+    tv.socket.emit('host', 'restart')
+    await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('lobby'))
+  }
+})
+
+it('ett barn som väljer efter att mysteriet lottats kommer inte med, och vuxen kan inte bli barn', async () => {
+  const { tv, id } = await room()
+  const slow = await join(id)
+  const [a, b] = [await join(id), await join(id)]
+  await choose(a, 'adult')
+  await choose(b, 'adult')
+  tv.socket.emit('start', 'traditional')
+  await vi.waitFor(() => expect(a.seen.game?.phase).toBe('intro'))
+  await vi.waitFor(() => expect(slow.seen.rejected).toBe(true))
+  slow.socket.emit('level', 'child')
+  a.socket.emit('level', 'child')
+  const late = connect()
+  late.socket.emit('join', id)
+  await vi.waitFor(() => expect(late.seen.rejected).toBe(true))
+  a.socket.emit('pause')
+  await vi.waitFor(() => expect(a.seen.game?.paused).toBe(true))
+  expect(tv.seen.roster.map(p => p.level)).toEqual(['adult', 'adult'])
+})
+
+it('mord lottas inte efter omstart när någon har bytt till barn', async () => {
+  const store = await recordedServer()
+  const { tv, id } = await room()
+  const [a, b] = [await join(id), await join(id)]
+  await choose(a, 'adult')
+  await choose(b, 'adult')
+  for (let round = 0; round < 40; round++) {
+    tv.socket.emit('start', 'traditional')
+    await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('intro'))
+    if (round) expect(store.saved().game?.mystery?.event).not.toBe('murder')
+    tv.socket.emit('host', 'restart')
+    await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('lobby'))
+    if (!round) expect(await choose(b, 'child')).toBe(true)
+  }
+})
+
+it.each([
+  { level: 'child' as const, phase: 'lobby' },
+  { level: 'adult' as const, phase: 'intro' }
+])('ett sparat mord med en $level som spelar öppnas i $phase', async ({ level, phase }) => {
+  const first = await recordedServer()
+  const token = randomUUID()
+  const tv = connect(token)
+  const id = await new Promise<string>(resolve => { tv.socket.once('room', resolve); tv.socket.emit('create') })
+  const [a, b] = [await join(id), await join(id)]
+  await choose(a, 'adult')
+  await choose(b, level)
+  tv.socket.emit('start')
+  await vi.waitFor(() => expect(tv.seen.game?.phase).toBe('intro'))
+  const session = first.saved()
+  await server.io.close()
+  // Ett spel som sparades innan spärren fanns.
+  const game = session.game!
+  const second = await recordedServer()
+  await second.store.save({ ...session, version: 0, game: { ...game, mystery: { ...game.mystery!, event: 'murder' } } })
+  const back = connect(token)
+  back.socket.emit('create')
+  await vi.waitFor(() => expect(back.seen.game?.phase).toBe(phase))
 })
 
 it('valet tas bort först när spelet är slut', () => {
