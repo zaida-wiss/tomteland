@@ -89,7 +89,7 @@ test('mobil foto, redigerare och kamera följer tillgänglighetsreglerna', async
   expect(await violations(phone), 'mobil bildredigerare').toEqual([])
   await expect(phone.getByRole('button', { name: 'Ta foto' })).toBeVisible()
   await phone.getByRole('button', { name: 'Ta foto' }).click()
-  await expect(phone.locator('video')).toBeVisible()
+  await expect(phone.locator('video:not(.awake)')).toBeVisible()
   expect(await violations(phone), 'mobil kamera').toEqual([])
   for (const p of phones) await p.close()
 })

@@ -12,18 +12,23 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
 | [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
-| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | beslutat 2026-12-23, inte byggt |
+| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | byggt, med bildkort (2026-12-27) |
 | [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
-| [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), en fras byggd (#529) |
+| [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt: sex omgångar, röstning och collage (#529–#531) |
 | [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), delvis byggt (#534) |
 | [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
-| [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
+| [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt |
+| [Paketet som sprängs](paketet.md) | finns | byggt, bara i Bara minispel (#1014) |
+| [Skridskoåkning](skridskoakning.md) | finns | byggd 2026-12-27, bara i Bara minispel (#1016) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 
 
 Specerna fylls på under grillningen. Varje svar skrivs in i specen direkt, så att det inte bara finns i chatten.
 
 Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först och Julcharader är med. Pictionary (rita-gissa) och Sorteringskampen är också med. Alla tio står i tabellen ovan. Ny spec för varje minispel frågas först om lagindelning, körsätt och tidsgräns ([Spelarantal](../SPELARANTAL_SPEC.md)).
+
+## Tänd skärm (beslut 2026-12-28)
+Alla minispel, även kommande, håller skärmen tänd på mobil och TV medan de pågår, också för den som väntar eller övar. Det sker för hela spelet i [awake.ts](../../../web/src/awake.ts); ett nytt minispel eller en ny sida utanför spelet får inte stänga av det.
 
 ## Valens ordning
 Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma funktion som i Would you rather (ägaren 2026-12-23). Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #592.
@@ -47,11 +52,8 @@ Ett omspel vid lika resultat ska vara en kraftigt förkortad version av utslagsm
 
 Vid fortsatt oavgjort görs ett nytt utslag. Inget särskilt utslagsspel byggs.
 
-Så här spelas utslaget i Rita-gissa i lag (#511, tolkning enligt rekommendation, delegerat av ägaren 2026-12-26, ej bekräftad):
+Rita-gissa har inget utslag längre (ägaren 2026-12-27). Utslaget i Gissa tiden:
 
-- Vart och ett av lagen på förstaplatsen får en tur var. De 60 sekunderna på klockan delas lika: 30 sekunder var för två lag, 20 för tre. Nedräkning, läsning och val av den som gissade ingår inte.
-- Flest poäng vinner. De lika lagen börjar lika, så totalen avgör.
-- Ett lag som inte längre kan spela är inte med. Finns inga ord kvar i Rita-gissa delar lagen förstaplatsen.
 - Gissa tiden har ett [eget omspel](tvaminuterskanslan.md).
 
 Förtydligande 2026-12-18: Vid permanent frivilligt utträde deltar spelaren inte längre i turordning, minispel eller andra aktiva spelmoment. Nissekaraktären visas fortfarande i spelpanelen på TV:n och är fortsatt en möjlig skyldig. Utträdet ändrar inte mysteriets handling eller lösning.
@@ -70,17 +72,32 @@ Det går inte att pausa under ett pågående minispel; där finns bara Lämna (b
 ## Före start
 TV:n visar Snart minispel och vilka som saknas. Varje mobil visar en grön knapp med bock och texten Redo (beslut 2026-12-27, #967). Ingen nedräkning. Luren används bara för samtal. Samma utseende har Klar på utfallet, resultatlistan och vad som har hänt. Mobilen försöker vibrera eller spela en signal. Alla aktiva spelare måste vara redo innan klockan börjar gå. Alternativt kan redo spelare uttryckligen välja Starta ändå. Det kräver en strikt majoritet av alla kvarvarande spelare, inklusive frånkopplade. Den som inte är redo vid sådan start får följa charaden som åskådare. En mobil som tappar kontakten före start behöver bekräfta på nytt.
 
+## Före varje runda (ägaren 2026-12-28, #1075)
+Spel med flera rundor väntar på Redo inför varje runda: julcharader, Säker på det?, Reaktionsfoto, Sorteringskampen och Ballongtävlingen med flera grupper, paketet som sprängs, Rita-gissa och skridskoåkningen. TV:n visar ”Omgång n av m” och vilka som väntas. Ingen klocka går, och rundans uppgift visas inte, förrän väntan är slut. I Would you rather är Redo knappen efter varje avslöjande.
+
+Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även frånkopplade, en strikt majoritet kan välja Starta ändå och TV:n kan hoppa över väntan. Fördelar går inte att använda mellan rundorna. I julcharaderna trycker man Klar på resultatet och sedan Redo. Skridskoåkningen väntar bara på dem som åker i heatet, även före det första, medan deras kamera är igång.
+
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):
 Efter varje avslutat minispel kommer en skärm i taget. Listor och annat som gäller alla visas bara på TV:n. Mobilen visar det egna resultatet och ”Titta på TV:n” (ägaren 2026-12-27, #981):
 
 1. **Utfallet**, minispelets egen vy (tider, ord, vinnare). Tolkning: utfallet behålls som egen skärm.
-2. **Resultatlistan**: en lodrät lista med spelarens ansikte (egen bild, annars nissens) och namn, i placeringsordning, med tomtepengar från minispelet och totalt. Många spelare delas i flera lodräta kolumner på TV:n, så att alla 30 ryms.
+2. **Resultatlistan**: [resultattabellen](#resultattabellen-ägaren-2026-12-28-1101) med vad var och en kammade hem i minispelet.
 3. Sedan de tre minuterna efter minispelet, utan minispelets utfall, och auktionen. Efter Would you rather kommer resultatlistan, sedan [vad som har hänt](../SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), sedan auktionen.
 
 På utfallet och listan trycker alla Klar, och TV:n visar överst vilka som inte har gjort det. Alla anslutna räknas, så en frånkopplad spelare stoppar ingen, och TV:n kan alltid gå vidare. Ingen tidsgräns. Inget byter skärm av sig självt. Poäng visas inte mellan rundor eller frågor.
 
-Vyn säger också vem som har använt vilken fördel och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
+Under tabellen står vem som har använt vilken fördel (ingenting om ingen har gjort det) och vem som har köpt nissesamtal på platsen ([ärende #495](https://github.com/zaida-wiss/tomteland/issues/495)). Aldrig vem som var målet, vem man ringde eller vad som sades.
+
+## Resultattabellen (ägaren 2026-12-28, #1101)
+Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:n, efter en omgång eller efter minispelet, använder samma tabell (`web/src/Resultattabell.tsx`) med samma utseende. Ett nytt minispel läggs till i `web/src/Resultattabell.test.tsx`, som fäller tills dess.
+
+- En rad per spelare. Kolumnerna är Plats, Spelare (ansikte och namn) och Poäng. Det som hör till minispelet (tid, röster, lösta ord, satsning) står under namnet.
+- Poängen är bara det spelaren kammade hem i minispelet. Ingen totalsumma i spelet visas.
+- Raderna har olika ljusa färger. Färgen är aldrig ensam signal, och texten klarar WCAG 2.2 AA.
+- Bara på TV:n. Mobilen visar det egna och ”Titta på TV:n” (#981).
+- Alla 30 ryms på TV:n utan skroll: högst åtta rader per spalt i högst fyra spalter.
+- Använda fördelar står under tabellen. Har ingen använt någon står ingenting.
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.

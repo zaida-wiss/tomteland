@@ -1,0 +1,103 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
+import { Bana, journey } from './Bana'
+import { SkridskoMobil } from './Skridsko'
+
+// Skärmlåset behöver en webbläsare.
+vi.mock('../awake', () => ({ keepAwake: () => {} }))
+
+// Testgräns (#1052): hur långt man har kommit in, vilka bilder som syns ut.
+describe('resan mot kyrkan', () => {
+  it('börjar med kyrkan långt bort, utan zoom', () => {
+    expect(journey(0)).toEqual({ zoom: [1, 1, 1], halfway: 0, arrived: 0 })
+  })
+
+  it('zoomar långsamt i varje bild medan den syns', () => {
+    for (const [index, from, to] of [[0, 0, .3], [1, .5, .75], [2, .95, 1]] as const) {
+      expect(journey(to).zoom[index]).toBeGreaterThan(journey(from).zoom[index])
+      expect(journey(to).zoom[index]).toBeLessThan(1.3)
+    }
+  })
+
+  it('tonar i lång korstoning, utan hopp, till halvvägs och sedan framme', () => {
+    const strokes = Array.from({ length: 31 }, (_, pos) => journey(pos / 30))
+    for (const part of ['halfway', 'arrived'] as const) {
+      const shown = strokes.map(s => s[part])
+      expect([shown[0], shown.at(-1)]).toEqual([0, 1])
+      // Varje tag ändrar bara lite, och toningen pågår i många tag.
+      expect(Math.max(...shown.slice(1).map((v, i) => v - shown[i]!))).toBeLessThan(.15)
+      expect(shown.filter(v => v > 0 && v < 1).length).toBeGreaterThanOrEqual(8)
+    }
+    expect(journey(.6)).toMatchObject({ halfway: 1, arrived: 0 })
+  })
+
+  it('håller sig inom banan', () => {
+    expect(journey(-1)).toEqual(journey(0))
+    expect(journey(2)).toEqual(journey(1))
+  })
+
+  // Alla tre ligger i sidan från början, så att de är hämtade innan de tonas in.
+  it('har alla tre bilderna från start och visar dem i ordning till mål', () => {
+    const at = (pos: number) => renderToStaticMarkup(<Bana racer={() => ({ name: 'Nisse', portrait: null })} skating={{
+      stage: 'racing', round: 1, rounds: 6, length: 30, glide: 1000, remaining: 1000, track: [], racers: [{ seat: 1, pos, lane: 1, stop: 30 }]
+    }} />)
+    expect([...at(0).matchAll(/class="skridsko-vy" src="([^"]+)"/g)].map(m => m[1])).toEqual([
+      '/bakgrunder/skridskobanan.webp', '/bakgrunder/skridskobanan-halvvags.webp', '/bakgrunder/skridskobanan-framme.webp'
+    ])
+    const top = (pos: number) => [...at(pos).matchAll(/--syns:([\d.]+)/g)].map(m => Number(m[1]) > .5).lastIndexOf(true)
+    expect([0, 18, 30].map(top)).toEqual([0, 1, 2])
+  })
+})
+
+
+// Testgräns (#1077): vad banan och mobilen visar av spår, hinder och krascher.
+describe('spår och krascher', () => {
+  type Skating = Parameters<typeof Bana>[0]['skating']
+  const base: Skating = { stage: 'racing', round: 1, rounds: 6, length: 30, glide: 1000, remaining: 1000, track: [], racers: [] }
+  const banan = (skating: Partial<Skating>) => renderToStaticMarkup(<Bana racer={() => ({ name: 'Nisse', portrait: null })} skating={{ ...base, ...skating }} />)
+  const vansterkant = (html: string, seat: number) => Number(html.match(new RegExp(`data-seat="${seat}"[^>]*?style="left:([\\d.]+)%`))![1])
+  const bredd = (html: string, seat: number) => Number(html.match(new RegExp(`data-seat="${seat}"[^>]*?width:([\\d.]+)%`))![1])
+
+  it('ritar hindren var för sig i fyra spår, från vänster till höger', () => {
+    const html = banan({ track: [0, 1, 2, 3].map(lane => ({ at: 6, lane, kind: (['line', 'branch', 'hole', 'drift'] as const)[lane]!, ...lane === 3 && { side: 'left' as const } })), racers: [{ seat: 1, pos: 4, lane: 1, stop: 6 }] })
+    const hinder = [...html.matchAll(/data-lane="(\d)" data-kind="(\w+)"[^>]*?style="left:([\d.]+)%/g)]
+    expect(hinder.map(m => [m[1], m[2]])).toEqual([['0', 'line'], ['1', 'branch'], ['2', 'hole'], ['3', 'drift']])
+    const x = hinder.map(m => Number(m[3]))
+    expect([...x].sort((a, b) => a - b)).toEqual(x)
+    // Fyra spår målade i isen, och tipspilen i snödrivans spår.
+    expect((html.match(/<line /g) ?? []).length).toBe(5)
+    expect(html).toContain('alt="Tips: byt spår åt vänster"')
+  })
+
+  it('två i samma spår ligger bredvid varandra, aldrig ovanpå', () => {
+    const html = banan({ racers: [{ seat: 1, pos: 4, lane: 1, stop: 6 }, { seat: 2, pos: 4, lane: 1, stop: 6 }] })
+    expect(Math.abs(vansterkant(html, 1) - vansterkant(html, 2))).toBeGreaterThanOrEqual((bredd(html, 1) + bredd(html, 2)) / 2)
+  })
+
+  it.each(['line', 'branch', 'hole', 'drift'] as const)('visar kraschen (%s) och den stoppade tiden vid namnet, utan textruta', kind => {
+    const html = banan({ racers: [{ seat: 1, pos: 6, lane: 1, stop: 6, out: { kind, ms: 6000 } }] })
+    expect(html).toContain(`data-out="${kind}"`)
+    expect(html).toContain('💥 6,0 s')
+    expect(html).not.toMatch(/Du |role="alert"/)
+  })
+
+  it('visar senaste rörelsen på nissen', () => {
+    expect(banan({ racers: [{ seat: 1, pos: 4, lane: 1, stop: 6, act: { move: 'jump', at: 4000 } }] })).toContain('data-act="jump"')
+  })
+
+  it.each([
+    ['line', 'Du åkte in i klädlinan.'], ['branch', 'Du åkte in i granbågen.'], ['hole', 'Du plumsade i isvaken.'], ['drift', 'Du hamnade i snödrivan.']
+  ] as const)('säger i mobilen vad man åkte in i (%s) och vilken tid man fick', (kind, text) => {
+    const html = renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={{ ...base, me: { seat: 1, pos: 6, lane: 1, stop: 6, out: { kind, ms: 14000 } } }} />)
+    expect(html).toMatch(/role="alert"/)
+    expect(html).toContain(text)
+    expect(html).toContain('Din tid: 14,0 s.')
+    expect(html).toContain('Du kraschade. Titta på TV:n.')
+    expect(html).toContain('💥')
+  })
+
+  it('säger i mobilen vad som står i ens spår', () => {
+    const html = renderToStaticMarkup(<SkridskoMobil send={() => {}} skating={{ ...base, me: { seat: 1, pos: 2, lane: 1, stop: 6, ahead: { kind: 'line', in: 4000 } } }} />)
+    expect(html).toContain('I ditt spår: ⤵ Ducka!')
+  })
+})

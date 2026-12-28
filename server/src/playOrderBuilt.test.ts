@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { narration, narrationManuscript } from './narration.js'
 import { once as nodeOnce } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -9,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
 import { newGame, play, view, type Command, type Game, type RoundContext } from './engine.js'
-import { drawOrder, startMinigame, type Minigame } from './playOrder.js'
+import { drawOrder, MINIGAMES, startMinigame, type Minigame } from './playOrder.js'
 
 // Inkopplingarna (#723–#727, #729, #730): varje färdigt minispel startar på sin lottade plats,
 // går att ta sig förbi och spelet går vidare. Testgräns: play() och view().
@@ -27,7 +29,6 @@ function preparing(id: Minigame, who = players, wired = true) {
   game = { ...game, order: [id, ...game.order!.filter(other => other !== id)] }
   game = run(game, { type: 'host', action: 'introdone' }, at)
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
-  game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
   return run(game, { type: 'host', action: 'skip' }, at)
@@ -93,8 +94,25 @@ function evening(who: string[], order = drawOrder()) {
   })
 }
 
+// #968: berättaren beskriver julcharader bara före julcharader, och inget spel före de andra.
+it('klippet före minispelet passar spelet på platsen', () => {
+  const who = crowd(4)
+  const at = { now: 1000, online: who, wired: true }
+  const started = { ...run(newGame(), { type: 'start', players: who }, at), order: drawOrder() }
+  const heard = started.order.map((_, index) => {
+    const place: Game = { ...started, phase: `round-${index + 2}` as Game['phase'], ready: [] }
+    const charadesHere = !!startMinigame(place, at).minigame
+    expect(narration(place)).toBe(charadesHere ? 'berattare-minispel' : 'berattare-forbered')
+    return charadesHere
+  })
+  expect(heard.filter(Boolean)).toHaveLength(1)
+  const neutral = narrationManuscript()['berattare-forbered']!
+  expect(neutral).not.toMatch(/julfras|utan ett enda ord|bildkort|ballong|boll|foto|bokstav/i)
+  expect(existsSync(new URL('../../web/public/audio/berattare-forbered.mp3', import.meta.url))).toBe(true)
+})
+
 describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
-  const playable = PLAYED.map(([id]) => id).filter(id => count >= 4 || id !== 'rita-gissa').sort()
+  const playable = PLAYED.map(([id]) => id).sort()
   const nights = () => Array.from({ length: 100 }, () => evening(crowd(count)))
 
   it('spelar julcharader på exakt en plats', () => {
@@ -110,8 +128,8 @@ describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
   })
 })
 
-it('en plats med Säker på det? Fysiskt, eller Rita-gissa för två eller tre, spelar ett annat byggt minispel', () => {
-  for (const [id, count] of [['saker-pa-det-fysiskt', 2], ['saker-pa-det-fysiskt', 30], ['rita-gissa', 2], ['rita-gissa', 3]] as const) {
+it('en plats med Säker på det? Fysiskt spelar ett annat byggt minispel', () => {
+  for (const [id, count] of [['saker-pa-det-fysiskt', 2], ['saker-pa-det-fysiskt', 30]] as const) {
     const order: Minigame[] = [id, ...drawOrder().filter(other => other !== id)]
     expect(evening(crowd(count), order)[0]).not.toBe('julcharader')
   }
@@ -184,4 +202,29 @@ it.each(BUILT)('%s visar inte den förra julcharaden som ligger kvar från plats
   expect(game.minigame).toBeUndefined()
   expect(game.series).toBeUndefined()
   expect(view(game, undefined, 1000).minigame).toBeUndefined()
+})
+
+// #916: ändras antalet spelare mellan två platser får samma minispel ändå inte komma två gånger i rad.
+it('spelar aldrig samma minispel två platser i rad när antalet spelare går mellan fyra och tre', () => {
+  const recorders = (played: Minigame[]) => Object.fromEntries(MINIGAMES.map(id =>
+    [id, (game: Game) => { played.push(id); return { ...game } }]))
+  const twice: string[] = []
+  let seed = 1
+  const draw = (size: number) => (seed = (seed * 48271) % 2147483647) % size
+  for (let lot = 0; lot < 300; lot++) {
+    const order = drawOrder(draw)
+    for (const [before, after] of [[4, 3], [3, 4]] as const) {
+      for (let place = 2; place < 10; place++) {
+        const played: Minigame[] = []
+        const at = (count: number) => ({ now: 1000, online: players.slice(0, count), wired: true })
+        const game: Game = { ...newGame(), players, order, wired: true, phase: `round-${place}` as Game['phase'] }
+        const first = startMinigame(game, at(before), recorders(played))
+        const firstId = played[0] ?? 'julcharader'
+        startMinigame({ ...first, phase: `round-${place + 1}` as Game['phase'] }, at(after), recorders(played))
+        const secondId = played[firstId === 'julcharader' ? 0 : 1] ?? 'julcharader'
+        if (firstId === secondId) twice.push(`${order.join()} plats ${place} ${before}→${after}: ${firstId}`)
+      }
+    }
+  }
+  expect(twice).toEqual([])
 })

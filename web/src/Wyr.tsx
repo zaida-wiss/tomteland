@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
+import { ReadyButton } from './ReadyCall'
 import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
@@ -169,7 +170,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
             ? <Vantevy skickat="Du är klar för nästa fråga" />
             : <>
               <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
-              <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>
+              <ReadyButton text="Redo" onClick={next} />
             </>}
         </>
       ) : wyr.me.answered ? (
@@ -190,7 +191,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
                 </button>
               ))}
               <div className="wyr-slot" data-testid="wyr-slot">
-                <h3 aria-live="polite">{active === 'mine' ? 'Placera din nisse' : `Placera din nissekompis ${buddyName}`}</h3>
+                <h3 aria-live="polite" data-long={active === 'buddy' && buddyName && buddyName.length > 11 || undefined}>{active === 'mine' ? 'Placera din nisse' : `Placera din nissekompis ${buddyName}`}</h3>
               </div>
             </div>
             {token('mine', mySeat, pick)}

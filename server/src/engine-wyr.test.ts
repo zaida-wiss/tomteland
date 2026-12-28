@@ -82,9 +82,9 @@ describe('Would you rather i spelmotorn', () => {
     const tv = view(game, undefined)
     expect(tv.phase).toBe('round-2')
     expect(tv.wyr).toBeUndefined()
-    // Redo-steget kommer efter de tre minuterna före minispelet (#322).
-    expect(tv.wait).toMatchObject({ after: false })
-    expect(view(play(game, { type: 'host', action: 'skip' }, context)!, undefined).preparation).toBeDefined()
+    // Redo-steget kommer direkt, utan väntetid före minispelet (ägaren 2026-12-27).
+    expect(tv.wait).toBeUndefined()
+    expect(tv.preparation).toBeDefined()
   })
 
   it('sparar spelarnas poäng per drag när frågorna är klara, och visar dem aldrig i vyn', () => {

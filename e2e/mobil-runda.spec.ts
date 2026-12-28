@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipWait, expectPlayers, skipWyr } from './helpers.js'
+import { expectPlayers, skipWyr } from './helpers.js'
 import { joinGame, typeNisseName } from './intro.js'
 
 // Beslut 2026-12-23 (grillning av #429): på korta mobiler (under 600 px höjd) krymper marginalen i rubriken
@@ -32,9 +32,7 @@ test('runda 2 med fyra spelare ryms på 320×568: spelbok-knappen syns helt', as
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
   tv.removeAllListeners('dialog')
   await skipWyr(tv)
-  await expect(tv.getByRole('button', { name: 'Hoppa över väntetiden' })).toBeVisible()
-  tv.removeAllListeners('dialog')
-  await skipWait(tv)
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   await expect(tv.getByTestId('phase')).toHaveText('Runda 2')
   for (const [index, phone] of phones.entries()) {
     const box = await phone.getByRole('button', { name: /Spelbok/ }).boundingBox()

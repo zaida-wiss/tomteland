@@ -5,6 +5,11 @@
 .saker-vem { font-size: 1.4rem }
 .saker-text { overflow-wrap: anywhere; color: #ffd98a; font-size: 1.5rem; font-weight: bold }
 .tv .saker-vem { font-size: 1.8rem }
+.saker-bilder { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
+.saker-portratt { display: block; width: auto; height: min(24vh, 16rem); aspect-ratio: 3 / 4 }
+.saker-portratt svg { width: 100%; height: 100% }
+/* I lag (#537) delar bilderna på platsen. */
+.saker-bilder:not([data-antal="1"]) .saker-portratt { height: min(12vh, 8rem) }
 .tv .saker-text { max-width: 30ch; font-size: 2.4rem }
 .saker-resultat { font-size: 1.6rem }
 /* Satsningen på Ja eller Nej (#535) och lagen (#537). Det som ska väljas härnäst är det enda som syns tydligt. */
@@ -22,6 +27,15 @@ main:not(.tv):has(.saker) {
   & .saker-knapp { width: min(70vw, 40dvh, 16rem); aspect-ratio: 1; padding: .5rem; border-radius: 50%; font-size: 1.8rem }
   & .saker-knapp[aria-disabled="true"] { opacity: .6 }
   & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
+}
+
+/* På en låg mobil får texten och knappen dela på höjden, så att även den längsta utmaningen ryms. */
+@media (max-height: 42rem) {
+  main:not(.tv):has(.saker) {
+    & .saker { gap: .4rem }
+    & .saker-text { font-size: 1.15rem }
+    & .saker-knapp { width: min(70vw, 32dvh, 16rem) }
+  }
 }
 
 /* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */

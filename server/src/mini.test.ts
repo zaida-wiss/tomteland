@@ -20,9 +20,9 @@ const ready = (game: Game, who = players) => who.reduce((g, player) => run(g, { 
 const klar = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'done', player }, who), game)
 
 // Vad TV:n visar av det valda spelet när det pågår.
-const RUNNING: Record<Exclude<MiniId, 'would-you-rather'>, 'minigame' | 'timing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'drawing'> = {
+const RUNNING: Record<Exclude<MiniId, 'would-you-rather'>, 'minigame' | 'timing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'skating' | 'drawing' | 'parcel'> = {
   julcharader: 'minigame', 'gissa-tiden': 'timing', sorteringskampen: 'sorting', ballongtavling: 'sorting',
-  reaktionsfoto: 'reaction', 'saker-pa-det-muntligt': 'bet', bokstavsgroten: 'letters', 'rita-gissa': 'drawing'
+  reaktionsfoto: 'reaction', 'saker-pa-det-muntligt': 'bet', bokstavsgroten: 'letters', 'rita-gissa': 'drawing', skridskor: 'skating', paketet: 'parcel'
 }
 
 it('bara minispel startar i menyn, utan mysterium', () => {
@@ -46,12 +46,12 @@ it('bara minispel startar i menyn, utan mysterium', () => {
   }
 })
 
-it('menyn har alla byggda minispel, och Rita-gissa öppnas först vid fyra spelare', () => {
+it('menyn har alla byggda minispel, och Rita-gissa går att välja redan vid två spelare', () => {
   expect(MENU.map(item => item.id)).toEqual(['would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen',
-    'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa'])
+    'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'paketet'])
   const two = start(['a', 'b'])
-  expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([{ id: 'rita-gissa', players: 4, open: false }])
-  expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeUndefined()
+  expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([])
+  expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeDefined()
 })
 
 it('det går inte att gå vidare i mysteriet från menyn', () => {

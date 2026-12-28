@@ -22,7 +22,8 @@ async function fill(phone: Page) {
 
 // Finalen (#125): hemliga gissningar som försegla på mobilen; TV:n visar bara vem som är klar.
 test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', async ({ browser, page: tv }) => {
-  test.slow()
+  // Tio rundor med samtal tar drygt en minut även utan belastning (#1028, #1026).
+  test.setTimeout(test.info().timeout * 6)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
@@ -38,7 +39,6 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)
-    if (round > 2) await skipWait(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()

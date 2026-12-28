@@ -1,4 +1,6 @@
+import { auctionManuscript } from './auction.js'
 import type { Game } from './engine.js'
+import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 
@@ -17,11 +19,19 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
+    // Före övriga minispel: nämner inget spel, så att det aldrig säger fel (#968).
+    'berattare-forbered':
+      'Aha. Nu börjar det roliga. Ett minispel närmar sig. ' +
+      'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
       'Ni andra letar upp rätt kort på mobilen, allihop. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
+    'berattare-paketet':
+      'Paketet tickar! Ju längre ni vågar hålla i det, desto bättre. Men skicka vidare på mobilen innan det smäller. Vi spelar tre omgångar.',
     'berattare-bokstavsgroten':
-      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
+    // Medan de dolda buden läggs (#1074). Samma ord som mobilen har om varje sak.
+    'berattare-auktion': `Nu är det auktion. Det här kan ni bjuda på. ${Object.values(auctionManuscript()).join(' ')}`,
     ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
@@ -45,13 +55,19 @@ export function narration(game: Game): string | undefined {
   // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
-  // Under auktionen säger berättaren inget som inte hör dit (#946).
+  // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
+  if (game.auction) return game.auction.resolved || game.auction.war ? undefined : 'berattare-auktion'
   // Resultatet visas utan berättare (#760).
-  if (game.auction || game.summary) return
+  if (game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
-  // Klippet beskriver julcharader. I läge B, där spelet är valt, sägs det bara före dem (#816).
-  if (game.ready) return game.pick && game.pick !== 'julcharader' ? undefined : 'berattare-minispel'
+  // Klippet om julcharader sägs bara före dem (#968). I läge B, där spelet är valt, är det tyst före de andra (#816).
+  // Inför nästa runda (#1075) är berättaren tyst.
+  if (game.between) return
+  if (game.ready) {
+    if (playsCharades(game, game.players.filter(p => !game.left.includes(p)).length)) return 'berattare-minispel'
+    return game.pick ? undefined : 'berattare-forbered'
+  }
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
   if (game.timing && (!game.timing.finished || game.wait)) return
   if (game.sorting && (!game.sorting.finished || game.wait)) return
@@ -59,6 +75,8 @@ export function narration(game: Game): string | undefined {
   if (game.reaction && (!game.reaction.finished || game.wait)) return
   if (game.bet && (!game.bet.finished || game.wait)) return
   if (game.letters && !game.letters.finished) return 'berattare-bokstavsgroten'
+  if (game.parcel && game.parcel.stage !== 'done') return 'berattare-paketet'
+  if (game.parcel && game.wait) return
   // Tyst medan resultatet visas.
   if (game.letters && game.wait) return
   const round = game.minigame

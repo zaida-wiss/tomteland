@@ -19,7 +19,7 @@ main:not(.tv):has(.gissatiden) {
 .gissatiden-ordning li.gissatiden-rad::before { content: none }
 .gissatiden-rad > :first-child::before { content: counter(plats) '. ' }
 .gissatiden-ordning.sorterad .gissatiden-rad > :first-child::before { content: none }
-.gissatiden-tid, .gissatiden-pris { font-variant-numeric: tabular-nums }
+.gissatiden-tid { font-variant-numeric: tabular-nums }
 .gissatiden-vinnare { font-weight: 700; color: #ffd36b }
 /* Många spelare (#515): namnet på en rad och resten på nästa, så att alla ryms på TV:n. */
 .gissatiden-ordning.manga { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: .1rem .25rem }
@@ -57,3 +57,24 @@ main:not(.tv):has(.gissatiden) {
 .tv .sorteringskampen-startordning:has(li:nth-child(11)) { width: 100%; margin: 0; gap: 0 .5rem }
 .tv .sorteringskampen-startordning:has(li:nth-child(11)) li { font-size: .9rem; line-height: 1.1 }
 .tv .sorteringskampen-startordning:has(li:nth-child(11)) .symbol-button { width: 1.6rem; height: 1.6rem; min-height: 0; margin-left: 0 }
+/* #520: reglerna som bilder med kort text. #521: namnet går att dra. #522: valet att börja om. */
+.sorteringskampen-regler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin: 0; padding: 0; list-style: none }
+.sorteringskampen figure { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: center; margin: 0; text-align: left }
+.sorteringskampen figure svg { height: 5rem; width: auto }
+.sorteringskampen figcaption { font-size: 1.3rem; line-height: 1.3 }
+.sorteringskampen-dra { cursor: grab; touch-action: none; user-select: none }
+.sorteringskampen-omstart { display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-left: .6rem; font-size: 1.1rem }
+.sorteringskampen-mal { display: grid; justify-items: center; gap: .25rem }
+.sorteringskampen-mal svg { height: 5rem; max-width: 100% }
+.sorteringskampen-mal p { font-size: 1.5rem; text-align: center }
+/* Med många i startordningen (#520) står bilderna på en rad och blir mindre, så att allt ryms. */
+.tv .sorteringskampen:has(.sorteringskampen-startordning li:nth-child(11)) {
+  gap: .25rem;
+  & .sorteringskampen-regler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem }
+  & figure { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; text-align: center }
+  & figure svg { height: 2.2rem }
+  & figcaption { font-size: .95rem; line-height: 1.15 }
+  & .sorteringskampen-mal { display: flex; justify-content: center; align-items: center; gap: .75rem }
+  & .sorteringskampen-mal svg { height: 2rem }
+  & .sorteringskampen-mal p { font-size: 1.1rem }
+}

@@ -50,11 +50,12 @@ it('en frånkopplad nisse stoppar inte skärmen', () => {
   expect(game.auction).toBeDefined()
 })
 
-it('TV:ns hoppa över går till auktionen, och utan auktion till väntan', () => {
+it('TV:ns hoppa över går till auktionen, och utan auktion till redo-steget', () => {
   expect(run(news(), { type: 'host', action: 'skip' }).auction).toBeDefined()
   const without = play(news(), { type: 'host', action: 'skip' }, { now: 1000, online: players })!
   expect(without.auction).toBeUndefined()
-  expect(without.wait).toMatchObject({ after: false })
+  expect(without.wait).toBeUndefined()
+  expect(view(without).preparation).toBeDefined()
 })
 
 it('står kvar under paus', () => {
@@ -75,7 +76,10 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
   expect(game.auction).toBeDefined()
   for (const player of [undefined, ...players]) {
     const seen = view(game, player, 1000)
-    for (const key of ['story', 'narration', 'narrationText', 'narrating', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
+    // Berättaren säger bara vad sakerna på auktionen är (#1074).
+    expect(seen.narration).toBe(player ? undefined : 'berattare-auktion')
+    expect(seen.narrationText).toBe(narrationManuscript()['berattare-auktion'])
+    for (const key of ['story', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
       expect((seen as unknown as Record<string, unknown>)[key], key).toBeUndefined()
     }
   }
@@ -88,7 +92,7 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
 it('larmet visas inte igen senare på platsen', () => {
   let game = opening()
   game = run(game, { type: 'host', action: 'skip' })
-  expect(game.wait).toBeDefined()
+  expect(view(game).preparation).toBeDefined()
   expect(view(game).story).toBeUndefined()
 })
 

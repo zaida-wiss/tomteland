@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
-import { PROTEST_TIME, startBet } from './bet.js'
+import { startBet } from './bet.js'
 import { devJump } from './devJump.js'
-import { newGame, play, type Command, type Game } from './engine.js'
+import { newGame, type Command, type Game } from './engine.js'
+import { confirmVote, play } from './testPlay.js'
 import { TRAITS } from './wyr.js'
 
 // Testgräns (#1011, ägaren 2026-12-27): Säker på det? har sex omgångar, en persons eller lags tur var.
@@ -26,7 +27,7 @@ function playTurn(game: Game, players: string[], now: number): Game {
   }
   next = run(next, { type: 'begin', player: actor }, players, now)
   next = run(next, { type: 'timeout' }, players, now + 200000)
-  if (next.bet!.stage === 'protest') next = run(next, { type: 'timeout' }, players, now + 200000 + PROTEST_TIME)
+  next = confirmVote(next, now + 200000, players)
   return run(next, { type: 'timeout' }, players, now + 300000)
 }
 function playAll(game: Game, players: string[]) {

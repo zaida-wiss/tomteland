@@ -4,6 +4,7 @@ import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
+import { settle } from './settle.js'
 import { ADULT_WORDS } from '../server/src/letters.js'
 
 // Bokstäverna i raden överst.
@@ -36,6 +37,8 @@ async function solve(phone: Page) {
 }
 
 async function dragTo(phone: Page, source: Locator, target: Locator) {
+  // En bokstav som glider till sin plats kan passera över den som ska dras (#890). Vänta tills allt ligger stilla.
+  await settle(phone)
   const a = (await source.boundingBox())!, b = (await target.boundingBox())!
   await phone.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
   await phone.mouse.down()
@@ -62,7 +65,7 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   await jump(tv, 'letters')
 
   await expect(tv.getByText('Flytta på bokstäverna tills det blir ett ord.')).toBeVisible()
-  await expect(tv.getByRole('timer', { name: 'Tid kvar' })).toHaveText(/^[23]:\d\d$/)
+  await expect(tv.getByRole('timer', { name: 'Tid kvar' })).toHaveText(/^[56]:\d\d$/)
   await expect(tiles(first).first()).toBeVisible()
   // Ingen instruktion på mobilen, och ingen klocka.
   await expect(first.getByText(/Flytta|Titta på TV/)).toBeHidden()
@@ -124,8 +127,8 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
 
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
-  const result = tv.getByRole('list', { name: 'Resultat' }).getByRole('listitem')
-  await expect(result.first()).toContainText('+100 🪙')
+  const result = tv.getByRole('table').locator('tbody tr')
+  await expect(result.first()).toContainText('+100')
   await expect(first.locator('[data-tile]')).toHaveCount(0)
   await expectNothingCut(tv, 'TV resultat')
   await expectMobileFit(first)

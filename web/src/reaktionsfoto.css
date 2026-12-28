@@ -1,5 +1,5 @@
 /* Reaktionsfoto (#529): ett fokus, frasen på TV:n och kameran på mobilen. */
-.reaktion { display: grid; gap: .5rem; justify-items: center; align-content: center; color: #fff7db }
+.reaktion { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .5rem; justify-items: center; align-content: center; color: #fff7db }
 .reaktion p { margin: 0 }
 .reaktion .countdown { color: #ffd36b }
 .tv .reaktion-fras { max-width: 30ch; font-size: 2.6rem; text-align: center; text-wrap: balance }
@@ -31,3 +31,46 @@ main:not(.tv):has(.reaktion) {
   main:not(.tv) .reaktion { gap: .15rem }
   main:not(.tv) .reaktion .countdown { font-size: 3.5rem }
 }
+
+/* #530: röstlistan, bara namn. Med många spelare får listan rulla. */
+.reaktion-rost { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; width: 100%; max-width: 24rem; max-height: calc(100dvh - 14rem); overflow-y: auto; padding: .2rem }
+
+/* #531: mörkröd sammet med granris, pärlband och guldglitter i kanterna. Allt är eget, ritat här. */
+.tv .reaktion .reaktion-rosta .countdown { font-size: 1.6rem; vertical-align: middle }
+.tv .reaktion:has(.collage) { gap: .2rem }
+.tv .reaktion:has(.collage) .reaktion-fras { max-width: 70ch; font-size: 1.2rem }
+.collage {
+  display: grid; grid-template-columns: repeat(var(--kolumner), auto); justify-content: center; align-items: start; gap: .4rem .5rem;
+  box-sizing: border-box; padding: 1.9rem 1rem 1.2rem; border-radius: 1rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M0 3h48M6 3l-5 11M6 3l4 12M18 3l-6 12M18 3l3 13M30 3l-5 12M30 3l5 11M42 3l-4 13M42 3l5 10' stroke='%232f7d46' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") top / 48px 22px repeat-x,
+    radial-gradient(circle, #fff 0 3px, #d9c9b0 4px, transparent 5px) bottom .35rem left / 16px 12px repeat-x,
+    radial-gradient(circle, #ffd36b 0 1.5px, transparent 2px) left / 23px 31px repeat-y,
+    radial-gradient(circle, #ffd36b 0 1.5px, transparent 2px) right / 19px 27px repeat-y,
+    radial-gradient(circle, #ffe9a8 0 1px, transparent 2px) bottom 1.2rem left / 37px 100% repeat-x,
+    radial-gradient(ellipse at 50% 35%, #7c1626, #4a0a15 70%, #33060e);
+}
+.collage .ram { display: grid; justify-items: center; align-content: start; gap: .1rem; margin: 0 }
+.collage .ram > div { position: relative; display: flex }
+/* Fasta mått efter antalet rader. TV:n förstorar sedan hela vyn så långt den ryms (useStorText). */
+.collage img { height: 12rem; aspect-ratio: 3 / 4; object-fit: cover; border: 4px solid #ffd36b; border-radius: .5rem; box-shadow: 0 0 0 2px #7a4b00, 0 4px 10px #0008 }
+.collage[style*="--rader: 1"] { column-gap: 1.6rem }
+.collage[style*="--rader: 2"] img { height: 7rem }
+.collage[style*="--rader: 3"] img { height: 4.2rem; border-width: 3px }
+.collage .ram-1 img { border-style: double; border-width: 7px }
+.collage .ram-2 img { border-radius: 1.4rem }
+.collage .ram-3 img { border-style: ridge; border-width: 6px; border-radius: 0 }
+.collage .ram-4 img { outline: 2px dashed #ffe9a8; outline-offset: 2px }
+/* Klistermärket sitter i ett hörn, delvis utanför, aldrig över mitten av fotot. */
+.klister { position: absolute; top: -12%; width: 34%; max-width: 3.5rem; filter: drop-shadow(0 2px 2px #0009) }
+.klister-0, .klister-2, .klister-4 { right: -12% }
+.klister-1, .klister-3 { left: -12% }
+.collage figcaption { padding: 0 .3rem; border-radius: .4rem; background: #06192d; color: #fff7db; font-size: .85rem; line-height: 1.15; text-align: center }
+/* Fotona rullar fram ett efter ett, inom sin egen plats så att inget hamnar utanför. Med minskad rörelse tonar de bara. */
+.collage .ram { animation: reaktion-visa .6s ease-out both }
+@media (prefers-reduced-motion: no-preference) {
+  .collage .ram { animation: reaktion-rulla .9s cubic-bezier(.2, .8, .2, 1) both }
+}
+@keyframes reaktion-visa { from { opacity: 0 } to { opacity: 1 } }
+@keyframes reaktion-rulla { from { opacity: 0; transform: rotate(-160deg) scale(.3) } to { opacity: 1; transform: none } }
+

@@ -108,18 +108,25 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   const result = seen(tvAgain, bet => bet.stage === 'result')
   now += 2000
   const challenge = ORAL_PAIRS.find(p => p.child.text === shown)!.child
-  const protest = seen(tvAgain, bet => bet.stage === 'protest')
+  const voting = seen(tvAgain, bet => bet.stage === 'vote')
   if (challenge.hold) now += challenge.seconds! * 1000
   else { first.emit('stop'); first.emit('stop') }
-  // Protesttiden (#536) går ut utan protest.
-  await protest
-  now += 10000
+  // #1095: den andra, som inte gjorde utmaningen, röstar.
+  second.emit('vote', (await voting).phase, true)
   expect((await result).bet).toMatchObject({ cleared: true, reward: 50 })
   expect(await coins).toBe(50)
 
   // Efter resultatet går turen vidare av sig själv.
-  const next = seen(second, bet => bet.stage === 'betting')
+  // #1075: nästa omgång väntar på Redo från alla.
+  const held = new Promise<GameView>(resolve => {
+    const listen = (game: GameView) => { if (game.preparation) { second.off('game', listen); resolve(game) } }
+    second.on('game', listen)
+  })
   now += 6000
+  const { preparation, phase } = await held
+  expect(preparation).toMatchObject({ round: 2, rounds: 6 })
+  const next = seen(second, bet => bet.stage === 'betting')
+  for (const phone of [first, second]) phone.emit('ready', phase)
   expect((await next).bet).toMatchObject({ actor: 2, mine: true })
   // Den som är barn tittar nu och avstår, så att klockan kan starta för den andra.
   const cleared = seen(second, bet => bet.stage === 'ready')

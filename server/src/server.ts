@@ -13,7 +13,9 @@ import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
 import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
-import { lettersActive } from './letters.js'
+import { closes as lettersCloses, lettersActive } from './letters.js'
+import { parcelActive, parcelCloses } from './parcel.js'
+import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
@@ -29,6 +31,8 @@ function gameCode() {
 
 type Client = Socket<ClientEvents, ServerEvents>
 type Room = {
+  /** Rörelser i skridskoåkningen (#1016) sedan förra gången. */
+  skate: { player: string, move: Move, at: number }[]
   session: Session
   tv?: Client
   /** Tittare på distans (#994): får samma vy som TV:n och får inte göra något. */
@@ -84,9 +88,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const rooms = new Map<string, Room>()
 
   function restoreRoom(session: Session): Room {
+    if (session.game) session = { ...session, game: restoreSkating(session.game) }
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
-    return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map() }
+    return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [] }
   }
 
   const online = (room: Room) => [...room.players.keys()].filter(member => isPlayer(room.session, member))
@@ -212,10 +217,17 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (game?.tips) for (const [member, client] of current.players) {
         if (tipView(game, member, now())?.id !== current.tips.get(member)) publish(current, client)
       }
+      // Skridskoåkningens rörelser (#1016) samlas, så att spelet sparas och skickas ut högst en gång per varv, hur många som än åker.
+      if (current.skate.length) {
+        const moves = current.skate.splice(0)
+        pending = pending.then(async () => {
+          if (rooms.get(id) === current) await applyCommand(current, { type: 'skate', moves })
+        }).catch(() => { /* Nästa tag räknas i stället. */ })
+      }
       const round = game?.minigame
       // Finalens klocka (#567) går före allt annat. Ett pågående fönster går före minispelets klocka.
-      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? game.letters!.deadline : round && !round.finished ? closesAt(round) : Infinity, game?.drawing && game.drawing.frozen === undefined ? game.drawing.deadline ?? Infinity : Infinity, game?.auction?.war ? nextSale(game.auction.war) : Infinity)
-      if (game?.paused || closes > now()) continue
+      const closes = game?.finalClock && !game.timing?.utslag ? game.finalClock.deadline : Math.min(game?.wait ? game.wait.deadline : game?.bet && !game.bet.finished ? betCloses(game.bet) : game?.timing && !game.timing.finished ? timingCloses(game.timing) : game?.sorting && !game.sorting.finished ? sortingCloses(game.sorting) : game?.reaction && !game.reaction.finished ? reactionCloses(game.reaction) : game && lettersActive(game) ? lettersCloses(game.letters!) : game && parcelActive(game) ? parcelCloses(game.parcel!) : game?.skating ? skatingCloses(game.skating) : round && !round.finished ? closesAt(round) : Infinity, Math.min(Infinity, ...game?.drawing?.map(turn => turn.frozen === undefined ? turn.deadline ?? Infinity : Infinity) ?? []), game?.auction?.war ? nextSale(game.auction.war) : Infinity)
+      if (game?.paused || game?.between || closes > now()) continue
       pending = pending.then(async () => {
         expire()
         if (rooms.get(id) === current && current.session.game === game) {
@@ -339,7 +351,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       // Den som inte har valt nivå syns inte för de andra än.
       publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
       // Ritaren är tillbaka: klockan går igen (#733).
-      if (active.session.game?.drawing?.away && active.session.game.drawing.drawer === memberKey) await applyCommand(active, { type: 'sync' }, false)
+      if (active.session.game?.drawing?.some(turn => turn.away && turn.drawer === memberKey)) await applyCommand(active, { type: 'sync' }, false)
       return true
     }
 
@@ -469,11 +481,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
     socket.on('host', (action, target, to) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'menu'].includes(action)) return
+      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'sortredo', 'menu'].includes(action)) return
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking' || target === 'preparation') && { step: target } }
       // Sorteringskampen (#521): gruppstorlek, och en väntande deltagare till en ny plats.
       if (action === 'sortsize') return typeof target === 'number' && Number.isInteger(target) ? { type: 'host', action, size: target } : undefined
-      if (action === 'sortmove') return typeof target === 'number' && typeof to === 'number' && Number.isInteger(target) && Number.isInteger(to) ? { type: 'host', action, seat: target, to } : undefined
+      if (action === 'sortmove' || action === 'sortredo') return typeof target === 'number' && typeof to === 'number' && Number.isInteger(target) && Number.isInteger(to) ? { type: 'host', action, seat: target, to } : undefined
       return { type: 'host', action, ...typeof target === 'number' && Number.isInteger(target) && { seat: target } }
     }))
     // Ett sent besked om ett klipp som redan har bytts ändrar ingenting.
@@ -482,10 +494,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       socket.on(type, phase => command(() => room?.players.get(memberKey) === socket
         ? { type, phase, player: memberKey } : undefined))
     }
-    socket.on('vote', (phase, agree) => command(() => room?.players.get(memberKey) === socket && typeof agree === 'boolean'
-      ? { type: 'vote', phase, player: memberKey, agree } : undefined))
-    socket.on('protest', phase => command(() => room?.players.get(memberKey) === socket
-      ? { type: 'protest', phase, player: memberKey } : undefined))
+    socket.on('vote', (phase, cleared) => command(() => room?.players.get(memberKey) === socket && typeof cleared === 'boolean'
+      ? { type: 'vote', phase, player: memberKey, cleared } : undefined))
     socket.on('charadeguess', (phase, card) => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
       ? { type: 'charadeguess', phase, player: memberKey, card } : undefined))
     // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.
@@ -521,12 +531,19 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('strokeLive', stroke => {
       const game = room?.session.game
       if (!game?.drawing || game.paused || room?.players.get(memberKey) !== socket || !isStroke(stroke)) return
-      const accepted = strokeTurn(tickTurn(game.drawing, now()), memberKey, stroke, now())
-      if (accepted) for (const screen of [room.tv, ...room.viewers]) screen?.emit('strokeLive', accepted.strokes.at(-1)!)
+      const turn = game.drawing.find(turn => turn.drawer === memberKey)
+      const accepted = turn && strokeTurn(tickTurn(turn, now()), memberKey, stroke, now())
+      if (accepted) for (const screen of [room.tv, ...room.viewers]) screen?.emit('strokeLive', accepted.strokes.at(-1)!, accepted.team ?? 0)
     })
     socket.on('lettersMove', (from, to, seen) => command(() => room?.players.get(memberKey) === socket
       && Number.isInteger(from) && (to === null || Number.isInteger(to)) && typeof seen === 'string'
       ? { type: 'lettersmove', player: memberKey, from, to, seen } : undefined))
+    socket.on('parcelPass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'parcelpass', player: memberKey } : undefined))
+    // Skridskoåkningen (#1016). Mobilen skickar bara vilken rörelse den har känt igen, aldrig någon bild.
+    socket.on('skate', move => {
+      if (room?.players.get(memberKey) !== socket || !room.session.game?.skating || !MOVES.includes(move) || room.skate.length >= 200) return
+      room.skate.push({ player: memberKey, move, at: now() })
+    })
     socket.on('lettersSkip', () => command(() => room?.players.get(memberKey) === socket
       ? { type: 'lettersskip', player: memberKey } : undefined))
     // Köpt fördel (#632). Mobilen anger fördel och vald plats; servern kontrollerar båda.
@@ -540,13 +557,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!room?.session.villagers?.some(v => v.id === villager)) return
       command(() => room?.players.get(memberKey) === socket ? { type: 'call', player: memberKey, villager } : undefined)
     })
-    for (const type of ['drawright', 'drawskip', 'drawundo', 'drawclear'] as const) {
+    for (const type of ['drawskip', 'drawundo', 'drawclear'] as const) {
       socket.on(type, nr => command(() => room?.players.get(memberKey) === socket && Number.isInteger(nr)
         ? { type, player: memberKey, nr } : undefined))
     }
-    socket.on('drawprotest', () => command(() => room?.players.get(memberKey) === socket ? { type: 'drawprotest', player: memberKey } : undefined))
-    socket.on('drawvote', words => command(() => room?.players.get(memberKey) === socket && Array.isArray(words) && words.length <= 100
-      ? { type: 'drawvote', player: memberKey, words } : undefined))
+    socket.on('drawguess', card => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
+      ? { type: 'drawguess', player: memberKey, card } : undefined))
     // Säker på det? (#535): ett vad på Ja eller Nej, eller att avstå. Insatsen kontrolleras av spelet.
     socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain'].includes(pick)
       ? { type: 'wager', player: memberKey, pick, amount: Number(amount) } : undefined))
@@ -574,6 +590,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(true)
       })
     })
+    socket.on('reactionvote', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
+      ? { type: 'reactionvote', player: memberKey, seat } : undefined))
     socket.on('reactionPhotos', acknowledge => {
       if (typeof acknowledge !== 'function') return
       enqueue(async () => {
@@ -629,8 +647,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
         const game = current.session.game
         const round = game?.minigame
-        if (!tvLeft && game?.drawing && (game.drawing.drawer === memberKey || game.drawing.votes)) {
-          // Ritarens klocka stannar (#733), och en protest väntar inte på den som kopplat från (#508).
+        if (!tvLeft && game?.drawing?.some(turn => turn.drawer === memberKey || turn.stage === 'drawing')) {
+          // Ritarens klocka stannar (#733), och turen väntar inte på en gissare som kopplat från.
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (tvLeft && game && (game.wait || betActive(game)) && !game.paused) {
           // Utan TV ska ingen förlora tid för samtal, uppdrag och utmaningar, inte ens när fliken legat i bakgrunden (#338).
@@ -650,12 +668,21 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         } else if (!tvLeft && game?.bet?.stage === 'running' && !game.bet.finished && !game.paused && game.bet.queue[0] === memberKey) {
           // Utan mobil kan den som är på tur varken stoppa eller säga att hen missade.
           await applyCommand(current, { type: 'host', action: 'pause' }, false)
+        } else if (game && skatingActive(game)) {
+          // Utan TV ser ingen banan. En åkare som försvinner väntas inte in.
+          if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (game && lettersActive(game)) {
           // Ett nätavbrott pausar (minispelsreglerna). En mobil i bakgrunden gör det inte: då avgörs bara om alla andra är klara.
           const lost = !hidden && !game.paused && (tvLeft || memberKey in game.letters!.players)
           if (!await applyCommand(current, { type: lost ? 'drop' : 'sync' }, false)) publish(current)
+        } else if (game && parcelActive(game)) {
+          // TV:ns avbrott stannar klockan. Den som håller och kopplar från lämnar paketet till nästa (#1014).
+          if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (!tvLeft && (game?.summary || game?.news)) {
           // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
+        } else if (!tvLeft && game?.reaction?.phase === 'voting' && !game.reaction.finished) {
+          // Röstningen i Reaktionsfoto väntar inte på den som kopplat från (#530).
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.

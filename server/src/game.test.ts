@@ -246,7 +246,8 @@ it('går vidare från charadresultatet när den sista som saknas kopplar från',
   await pressed
   const moved = view(tv, game => !game.summary)
   phones[1].close()
-  expect(await moved).toMatchObject({ minigame: { turn: 2 } })
+  // #1075: nästa charad väntar på Redo.
+  expect(await moved).toMatchObject({ preparation: { round: 2, rounds: 6 } })
 })
 
 it('visar en frånkopplad nisse som saknad direkt när gruppen väntar', async () => {

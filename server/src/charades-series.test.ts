@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns: play() och view() för julcharader utan lag (#974, julcharader.md "Omgångar och poäng").
 const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
@@ -12,7 +13,7 @@ function started(count: number, traits?: Record<string, number[]>): { game: Game
   for (const player of players) game = play(game, { type: 'done', player })!
   game = play(game, { type: 'next', player: players[0] }, context)!
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
-  for (let step = 0; step < 4; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
+  for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000, players }
@@ -295,10 +296,40 @@ describe('nästa julcharad', () => {
     for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'done', player })!
     game = play(game, { type: 'next', player: 'a' }, context)!
-    game = play(game, { type: 'host', action: 'skip' }, context)!
     for (const player of s.players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
     expect(view(game, undefined, s.now).minigame).toMatchObject({ turn: 1, turns: 6, points: [0, 0, 0, 0] })
     expect(view(game, undefined, s.now).minigame).not.toHaveProperty('payouts')
     expect(new Set(game.minigame!.played).size).toBe(7)
+  })
+})
+
+// Ägaren 2026-12-27: efter charaden visas vem som valde vad.
+describe('vem som valde vad', () => {
+  const wrongCard = (s: State, guesser: string, now: number) => {
+    const answer = view(s.game, actorOf(s), now).minigame!.prompt
+    return view(s.game, guesser, now).minigame!.cards!.find(c => c.text !== answer)!
+  }
+
+  it('visar varje fel kort med platserna som har det som senaste val, först när charaden är slut', () => {
+    let s = started(3)
+    const [first, second] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    const card = wrongCard(s, first!, now)
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: card.id }, ctx(now, s.players))! }
+    expect(seen(s).wrong).toBeUndefined()
+    s = tap(s, second!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([{ id: card.id, text: card.text, symbol: card.symbol, seats: seats(s, [first!]) }])
+  })
+
+  it('den som sedan väljer rätt står inte kvar på det felaktiga kortet', () => {
+    let s = started(3)
+    const [first] = guessersOf(s)
+    const now = s.game.minigame!.deadline - 120000
+    s = { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: first!, card: wrongCard(s, first!, now).id }, ctx(now, s.players))! }
+    s = { ...s, now: now + 10000 }
+    s = tap(s, first!)
+    s = timeout(s)
+    expect(seen(s).wrong).toEqual([])
   })
 })

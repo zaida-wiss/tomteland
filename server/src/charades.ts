@@ -4,6 +4,7 @@ import type { Game } from './engine.js'
 import type { Kind } from './auction.js'
 import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
+import { splitTeams } from './drawingMatch.js'
 
 export type RoundContext = {
   now: number
@@ -34,7 +35,19 @@ export type Charade = {
   cards: Record<string, string[]>
   // Fel tryck (#906): klockans återstående tid när spelarens lås släpper. Står stilla under paus, som klockan.
   locks?: Record<string, number>
+  // Över tio spelare (ägaren 2026-12-27) visar ett i varje lag samtidigt. `actor`, `prompt` och `list` är det första lagets.
+  acts?: Act[]
+  // Varje gissares senaste valda kort, för utfallet på TV:n. Saknas i spel som sparades före dess.
+  picks?: Record<string, string>
 }
+
+export type Act = { team: number, actor: string, prompt: string, list: CardList, players: string[] }
+
+// Lagets charad för en spelare. Utan lag finns bara en.
+export const actsOf = (round: Charade): Act[] =>
+  round.acts ?? [{ team: 0, actor: round.actor, prompt: round.prompt, list: round.list, players: round.participants }]
+const actOf = (round: Charade, player: string | undefined) => actsOf(round).find(act => act.players?.includes(player!)) ?? actsOf(round)[0]!
+export const isActor = (round: Charade, player: string) => actsOf(round).some(act => act.actor === player)
 
 // Julcharader utan lag (#974): alla gissar själva, poängen summeras över charaderna och delas ut efteråt.
 export type Series = {
@@ -49,6 +62,8 @@ export type Series = {
   shown: string[]
   done?: boolean
   payouts?: number[]
+  // Över tio spelare: lagen, fasta under hela minispelet.
+  teams?: string[][]
 }
 
 // Sex omgångar oavsett antal spelare (ägaren 2026-12-27, #1011).
@@ -78,8 +93,9 @@ export function charadeManuscript(): Record<string, string> {
 
 function speech(round: Charade, player: string | undefined): string[] | undefined {
   if (!player || !round.participants.includes(player)) return
-  if (player !== round.actor) return ['charad-gissa']
-  return ['charad-visa', promptClip(round.prompt)]
+  const act = actOf(round, player)
+  if (player !== act.actor) return ['charad-gissa']
+  return ['charad-visa', promptClip(act.prompt)]
 }
 
 // Nedräkning 3-2-1, sedan 10 sekunders läsning och en timer på 2 minuter.
@@ -104,7 +120,7 @@ function card(id: string) {
 }
 
 // Spel sparade före bildkorten saknar listan. Då visas svaret utan bild.
-function answerCard({ list, prompt }: Charade) {
+function answerCard({ list, prompt }: Pick<Charade, 'list' | 'prompt'>) {
   const index = list ? listOf(list).indexOf(prompt) : -1
   if (index < 0) return undefined
   const { id, symbol } = card(cardId(list, index))
@@ -142,6 +158,22 @@ function inTurn(game: Game, participants: string[]): string[] {
   return [...order.slice(first), ...order.slice(0, first)]
 }
 
+// Flera lag: varje lag får sin egen visande, fras och sina egna kort, med samma klocka.
+function together(game: Game, cast: { team: number, actor: string, players: string[] }[], context: RoundContext): Charade {
+  let played = game.minigame?.played ?? []
+  const rounds = cast.map(({ actor, players }) => {
+    const round = prompted({ ...game, minigame: { ...game.minigame!, played } }, actor, players, context)
+    played = round.played
+    return round
+  })
+  const acts = cast.map((entry, i) => ({ ...entry, prompt: rounds[i]!.prompt, list: rounds[i]!.list }))
+  return {
+    ...rounds[0]!, played, acts,
+    participants: cast.flatMap(entry => entry.players),
+    cards: Object.assign({}, ...rounds.map(round => round.cards))
+  }
+}
+
 // Ett uppdrag ur kortleken. Kortleken börjar om när uppdragen är slut, men aldrig med det nyss spelade.
 function prompted(game: Game, actor: string, participants: string[], context: RoundContext): Charade {
   const played = game.minigame?.played ?? []
@@ -164,11 +196,12 @@ export function startCharades(game: Game, context: RoundContext): Game {
   // Poängen från en tidigare runda ska inte följa med till den här.
   if (!game.phase.startsWith('round-') || participants.length < minPresent) return { ...game, series: undefined, minigame: undefined }
   // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
+  const teams = splitTeams(participants, context.draw ?? randomInt)
   return nextTurn({
     ...game,
     series: {
       players: participants, turns: turnCount, index: 0, shown: [], points: game.players.map(() => 0),
-      ...participants.length <= turnCount && { order: inTurn(game, participants) }
+      ...teams.length > 1 ? { teams } : participants.length <= turnCount && { order: inTurn(game, participants) }
     }
   }, context)
 }
@@ -180,24 +213,31 @@ export function nextTurn(game: Game, context: RoundContext): Game {
   const present = playing(game)
   const index = series.index
   if (index >= series.turns || present.length < minPresent) return endCharades(game)
-  const actor = series.order ? rotate(game, present) : draw(game, present, context)
-  const ready = context.online.includes(actor) && present.filter(p => context.online.includes(p)).length >= minPresent
+  // Ett lag med färre än två kvar står över.
+  const cast = (series.teams ?? [series.players]).flatMap((all, team) => {
+    const players = all.filter(p => present.includes(p))
+    if (players.length < minPresent) return []
+    const order = series.teams ? all.length <= turnCount ? all : undefined : series.order
+    return [{ team, players, actor: order ? rotate(game, order, players) : draw(game, players, context) }]
+  })
+  if (!cast.length) return endCharades(game)
+  const ready = cast.every(act => context.online.includes(act.actor) && act.players.filter(p => context.online.includes(p)).length >= minPresent)
   // En charad som börjar under paus, när den som visade lämnade, fryses direkt.
   return syncCharade({
     ...game,
     ...!ready && !game.paused && { paused: true, starters: [] },
-    series: { ...series, shown: [...series.shown, actor] },
-    minigame: prompted(game, actor, present, context)
+    series: { ...series, shown: [...series.shown, ...cast.map(act => act.actor)] },
+    minigame: series.teams ? together(game, cast, context) : prompted(game, cast[0]!.actor, present, context)
   }, context)
 }
 
 // Turas om: den som har visat minst, i fast ordning. Med fyra eller fler går de extra omgångarna
 // först till dem som gärna står i centrum (#556). Vid två och tre visar alla lika ofta (#577).
-function rotate(game: Game, present: string[]): string {
-  const { order, shown } = game.series!
+function rotate(game: Game, order: string[], present: string[]): string {
+  const { shown } = game.series!
   const times = (player: string) => shown.filter(p => p === player).length
-  const later = (player: string) => order!.length > 3 && times(player) > 0 && stillsam(game)(player) ? 1 : 0
-  return order!.filter(p => present.includes(p))
+  const later = (player: string) => order.length > 3 && times(player) > 0 && stillsam(game)(player) ? 1 : 0
+  return order.filter(p => present.includes(p))
     .sort((a, b) => later(a) - later(b) || times(a) - times(b))[0]!
 }
 
@@ -254,8 +294,14 @@ export function syncCharade(game: Game, context: RoundContext): Game {
   if (!round || round.finished) return game
   const participants = round.participants.filter(p => !game.left.includes(p) &&
     (game.paused || round.frozen === undefined || context.online.includes(p)))
-  if (!participants.includes(round.actor) || participants.length < 2) {
-    return { ...game, minigame: { ...round, participants, finished: true } }
+  // Ett lags charad utgår om den som visar lämnar eller ingen kan gissa. Utan någon kvar är omgången slut.
+  const acts = actsOf(round).map(act => ({ ...act, players: act.players.filter(p => participants.includes(p)) }))
+    .filter(act => act.players.includes(act.actor) && act.players.length >= 2)
+  if (!acts.length) return { ...game, minigame: { ...round, participants, finished: true } }
+  if (round.acts && (acts.length !== round.acts.length || participants.length !== round.participants.length)) {
+    const kept = acts.flatMap(act => act.players)
+    const { actor, prompt, list } = acts[0]!
+    return syncCharade({ ...game, minigame: { ...round, actor, prompt, list, acts, participants: kept } }, context)
   }
   if (game.paused && round.frozen === undefined) {
     return { ...game, minigame: { ...round, frozen: timeLeft(round, context.now) } }
@@ -272,7 +318,7 @@ export function syncCharade(game: Game, context: RoundContext): Game {
 
 function allSolved(round: Charade, context: RoundContext): boolean {
   const correct = round.correct ?? []
-  return !!correct.length && round.participants.every(p => p === round.actor || correct.includes(p) || !context.online.includes(p))
+  return !!correct.length && round.participants.every(p => isActor(round, p) || correct.includes(p) || !context.online.includes(p))
 }
 
 const timeLeft = (round: Charade, now: number) => round.frozen ?? Math.max(0, round.deadline - now)
@@ -291,16 +337,30 @@ export function timeout(game: Game, context: RoundContext): Game | undefined {
 // Ett tryck på ett kort (#906): rätt kort ger poäng, fel kort låser spelaren. Bara medan klockan går.
 export function guessCard(game: Game, player: string, id: string, context: RoundContext): Game | undefined {
   const round = game.minigame
-  if (!round || round.finished || game.paused || game.left.includes(player) || player === round.actor || round.correct?.includes(player) ||
+  if (!round || round.finished || game.paused || game.left.includes(player) || isActor(round, player) || round.correct?.includes(player) ||
       !round.participants.includes(player) || !round.cards[player]?.includes(id)) return
   const left = timeLeft(round, context.now)
   const lock = round.locks?.[player]
   if (left <= 0 || left > playTime || lock !== undefined && left > lock) return
-  if (card(id).text !== round.prompt) return { ...game, minigame: { ...round, locks: { ...round.locks, [player]: left - lockTime } } }
+  const picks = { ...round.picks, [player]: id }
+  if (card(id).text !== actOf(round, player).prompt) return { ...game, minigame: { ...round, picks, locks: { ...round.locks, [player]: left - lockTime } } }
   const points = [...game.series?.points ?? game.players.map(() => 0)]
   points[game.players.indexOf(player)]! += guessPoints
   // Att alla nu har rätt avgörs av syncCharade, som körs efter varje kommando.
-  return { ...game, minigame: { ...round, correct: [...round.correct ?? [], player] }, ...game.series && { series: { ...game.series, points } } }
+  return { ...game, minigame: { ...round, picks, correct: [...round.correct ?? [], player] }, ...game.series && { series: { ...game.series, points } } }
+}
+
+// Felen i utfallet: varje kort med platserna som har det som senaste val, flest först.
+function wrongPicks(game: Game, round: Charade) {
+  const byCard = new Map<string, number[]>()
+  for (const [player, id] of Object.entries(round.picks ?? {})) {
+    if (game.left.includes(player) || round.correct?.includes(player)) continue
+    byCard.set(id, [...byCard.get(id) ?? [], game.players.indexOf(player) + 1])
+  }
+  return [...byCard].map(([id, seats]) => {
+    const { text, symbol } = card(id)
+    return { id, text, symbol, seats: seats.sort((a, b) => a - b) }
+  }).sort((a, b) => b.seats.length - a.seats.length)
 }
 
 export function charadeView(game: Game, round: Charade, player: string | undefined, now: number): MinigameView {
@@ -310,12 +370,23 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
   const clock = playTime
   // Korten följer med redan under läsningen, så att mobilen kan visa dem när klockan startar. Aldrig vilket som är rätt.
   const solved = !!player && !!round.correct?.includes(player)
-  const hand = player && visible && !solved && player !== round.actor && round.participants.includes(player) ? round.cards[player] : undefined
+  const hand = player && visible && !solved && !isActor(round, player) && round.participants.includes(player) ? round.cards[player] : undefined
+  const act = actOf(round, player)
   const seat = (p: string) => game.players.indexOf(p) + 1
   const series = game.series
   const lock = hand && round.locks?.[player!]
   return {
-    actor: game.players.indexOf(round.actor) + 1,
+    actor: game.players.indexOf(act.actor) + 1,
+    ...round.acts && (player
+      ? round.participants.includes(player) && { team: act.team + 1 }
+      : { acts: round.acts.map(each => ({
+          team: each.team + 1, actor: seat(each.actor),
+          correct: (round.correct ?? []).filter(p => each.players.includes(p)).map(seat),
+          ...round.finished && {
+            answer: each.prompt, answerCard: answerCard(each),
+            wrong: wrongPicks(game, { ...round, picks: Object.fromEntries(Object.entries(round.picks ?? {}).filter(([p]) => each.players.includes(p))) })
+          }
+        })) }),
     countdown: Math.max(0, total - clock - readingTime),
     reading: Math.min(readingTime, Math.max(0, total - clock)),
     remaining: Math.min(total, clock),
@@ -323,7 +394,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
     finished: round.finished,
     ...hand && { cards: hand.map(card) },
     ...lock !== undefined && left > lock && { lock: { id: lock, ms: left - lock } },
-    ...round.finished && { answer: round.prompt, answerCard: answerCard(round) },
+    ...round.finished && (player || !round.acts) && { answer: act.prompt, answerCard: answerCard(act), ...!round.acts && { wrong: wrongPicks(game, round) } },
     correct: (round.correct ?? []).map(seat),
     ...solved && { solved },
     ...series && {
@@ -335,9 +406,9 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
       seat: game.players.indexOf(player) + 1
     },
     ...visible && speech(round, player) && { speech: speech(round, player) },
-    ...player === round.actor && visible && {
-      prompt: round.prompt,
-      guessers: round.participants.filter(p => p !== player).map(p => game.players.indexOf(p) + 1)
+    ...player === act.actor && visible && {
+      prompt: act.prompt,
+      guessers: act.players.filter(p => p !== player).map(seat)
     }
   }
 }

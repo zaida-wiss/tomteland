@@ -1,6 +1,7 @@
 # Fördelar (köps på Nisseauktionen)
 
 [Bildprompt för köpen och fördelarna](FORDELAR_BILDPROMPT.md)
+Fördelar och köp visas med bilder i stället för symboler, se [designsystemet](../design/DESIGN_SYSTEM.md) (#797).
 Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och användning är grillade i #462.
 
 ## Beslutat för alla fördelar

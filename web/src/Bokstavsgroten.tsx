@@ -3,6 +3,7 @@ import type { GameView } from '@tomteland/shared'
 import { Icon, SymbolButton } from './Icon'
 import './bokstavsgroten.css'
 import { Vantevy } from './Vantevy'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 
 type Letters = NonNullable<GameView['letters']>
 type Move = (from: number, to: number | null) => void
@@ -21,7 +22,7 @@ function Clock({ remaining }: { remaining: number }) {
 }
 
 // TV:n: vad man ska göra, klockan och hur många ord var och en har löst. Aldrig vilka ord.
-export function BokstavsgrotenTv({ letters, names }: { letters: Letters, names?: string[] }) {
+export function BokstavsgrotenTv({ letters, names, profiles }: { letters: Letters, names?: string[], profiles?: Resultatprofiler }) {
   return (
     <div className="bokstavsgroten">
       <h2>Bokstavsgröten</h2>
@@ -31,15 +32,13 @@ export function BokstavsgrotenTv({ letters, names }: { letters: Letters, names?:
           <Clock remaining={letters.remaining} />
         </>
       )}
-      <ul className={letters.scores.length > 8 ? 'bokstav-lista tät' : 'bokstav-lista'} aria-label={letters.finished ? 'Resultat' : 'Lösta ord'}>
-        {letters.scores.map(({ seat, solved, place, amount }) => (
-          <li key={seat}>
-            {place !== undefined && <strong>{place}. </strong>}
-            <span>{names?.[seat - 1] ?? 'Nisse ' + seat}</span> <span>{solved} ord</span>
-            {!!amount && <> <span>+{amount} 🪙</span></>}
-          </li>
-        ))}
-      </ul>
+      {letters.finished
+        ? <Resultattabell names={names} profiles={profiles} rows={letters.scores.map(({ seat, solved, place, amount }) => ({ seat, place, points: amount ?? 0, detail: `${solved} ord` }))} />
+        : (
+          <ul className={letters.scores.length > 8 ? 'bokstav-lista tät' : 'bokstav-lista'} aria-label="Lösta ord">
+            {letters.scores.map(({ seat, solved }) => <li key={seat}><span>{names?.[seat - 1] ?? 'Nisse ' + seat}</span> <span>{solved} ord</span></li>)}
+          </ul>
+        )}
     </div>
   )
 }
@@ -63,7 +62,7 @@ function useJustSolved(solved: string[]) {
 // Bokstäverna ligger i raden överst och placeras i rutorna, genom att dra, eller genom att trycka på en bokstav och sedan
 // på rutan. En bokstav som får lämna sin ruta glider tillbaka till sin plats i raden (#794). `groups` är antal bokstäver i
 // varje ord. Orden står för sig, så att de inte bryts mitt i.
-function Tiles({ tiles, groups, placed, hint, move }: { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, move: Move }) {
+function Tiles({ tiles, groups, placed, hint, locked = [], move }: { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], move: Move }) {
   const [picked, setPicked] = useState<number>()
   const drag = useRef<{ from: number, x: number, y: number } | undefined>(undefined)
   const dragged = useRef(false)
@@ -94,7 +93,10 @@ function Tiles({ tiles, groups, placed, hint, move }: { tiles: string[], groups:
     if (under) place(start.from, under.dataset.slot === undefined ? null : Number(under.dataset.slot))
   }
 
-  const tile = (index: number, slot?: number) => (
+  const tile = (index: number, slot?: number) => slot !== undefined && locked.includes(slot) ? (
+    // Hjälpen har lagt den (#550): den går inte att flytta, och låset under visar det utan färg.
+    <button type="button" className="bokstav bokstav-fast" data-tile={index} aria-disabled="true">{tiles[index]}</button>
+  ) : (
     <button type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
       onPointerDown={event => {
         // Bara det första fingret drar. Ett andra som vilar på skärmen får inte ta över.
@@ -148,6 +150,7 @@ function Tiles({ tiles, groups, placed, hint, move }: { tiles: string[], groups:
                 ? <button type="button" className="bokstav-tom" aria-label={`Ruta ${slot + 1}, tom`} onClick={() => { if (picked !== undefined) place(picked, slot) }} />
                 : tile(index, slot)}
               {slot === hint && <span className="bokstav-bock" role="img" aria-label="Rätt plats">✓</span>}
+              {locked.includes(slot) && <span className="bokstav-bock" role="img" aria-label="Sitter fast">🔒</span>}
             </span>
           )
         })}
@@ -186,7 +189,9 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   const solved = letters.me?.solved ?? []
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
-  const { tiles, groups, placed, hint } = letters.me
+  const { tiles, groups, placed, hint, locked } = letters.me
+  // Skärmläsare får veta vilken bokstav hjälpen flyttade sist.
+  const moved = locked?.at(-1)
   if (!letters.finished && !tiles.length) return <div className="bokstavsgroten"><Vantevy detalj={`Du har löst ${solved.length} ord`} /></div>
   if (letters.finished) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
@@ -194,7 +199,8 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   return (
     <div className="bokstavsgroten">
       <p role="status" className="bokstav-ratt">{fresh && <><span aria-hidden="true">✓</span> {fresh}</>}</p>
-      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} move={move} />
+      <p role="status" className="bokstav-sagt">{moved !== undefined && `Bokstaven ${tiles[placed[moved]!]?.toUpperCase()} hoppade till ruta ${moved + 1}.`}</p>
+      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} locked={locked} move={move} />
       <div className="bokstav-val">
         <button type="button" className="symbol-button" aria-label="Lyssna" title="Lyssna" onClick={listen}><Icon name="sound" /></button>
         <SymbolButton name="skip" label="Hoppa över ordet" onClick={skip} />

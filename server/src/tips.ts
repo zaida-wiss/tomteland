@@ -73,7 +73,7 @@ export function dealTips(game: Game, duration: number, draw: (size: number) => n
 
 const playing = (game: Game) => (game.minigame && !game.minigame.finished) || timingActive(game) || sortingActive(game)
   || reactionActive(game) || betActive(game) || lettersActive(game)
-  || (game.drawing && (game.drawing.stage !== 'finished' || (game.drawingMatch && !game.drawingMatch.result)))
+  || (game.drawing && (game.drawing.some(turn => turn.stage !== 'finished') || (game.drawingMatch && !game.drawingMatch.result)))
 
 // Spelarens äldsta obesvarade tips som har börjat ringa. Är fönstret över ringer det direkt, men aldrig under
 // paus, ett minispel, en auktion eller när spelet är avgjort. Då väntar det.

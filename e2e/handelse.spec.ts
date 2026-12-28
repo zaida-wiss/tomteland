@@ -39,7 +39,7 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
 
   // Först resultatlistan, för sig. Alla trycker Klar och TV:n visar vem som saknas (#760).
-  await expect(tv.locator('.resultat li')).toHaveCount(2)
+  await expect(tv.locator('.resultat tbody tr')).toHaveCount(2)
   await expect(tv.locator('.resultat-ansikte svg')).toHaveCount(2)
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'resultat')
   await expect(tv.locator('.player-bar').getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(2)
@@ -75,7 +75,8 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
   await expect(tv.getByText('slår larm')).toHaveCount(0)
-  await expect(tv.locator('.narration-caption')).toHaveCount(0)
+  // Berättaren säger bara vad sakerna på auktionen är (#1074).
+  await expect(tv.locator('.narration-caption .transcript')).toHaveAttribute('aria-label', /^Nu är det auktion\./)
   for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toBeVisible()
   await expectNothingCut(tv, 'TV auktion')
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'auktion')
@@ -88,7 +89,7 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await expect(tv.locator('.bokstavsgroten')).toContainText('Klart!')
   await onlyShows(tv, 'utfall')
   await goOn(tv)
-  await expect(tv.locator('.resultat li')).toHaveCount(2)
+  await expect(tv.locator('.resultat tbody tr')).toHaveCount(2)
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'resultat')
   await goOn(tv)
   await expect(tv.locator('.resultat')).toHaveCount(0)
@@ -112,7 +113,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
     await goOn(tv)
-    const rows = tv.locator('.resultat li')
+    const rows = tv.locator('.resultat tbody tr')
     await expect(rows).toHaveCount(30)
     // Spelarraden delar det längsta nissenamnet på 1280×720 redan i dag (#965). Allt annat ska rymmas helt.
     await expect.poll(async () => (await cutText(tv)).filter(cut => cut !== 'delat ord: Mjölkmustasch')).toEqual([])

@@ -9,6 +9,7 @@ import { joinStep, type JoinProgress } from './joinSteps'
 import { keepJoin, savedJoin } from './session'
 import { PhotoEditor } from './PhotoEditor'
 import { useSwipe } from './useSwipe'
+import { MyntBild } from './Symboler'
 import './profiles.css'
 
 const connection = { online: 'Ansluten', offline: 'Frånkopplad', left: 'Har lämnat' }
@@ -19,9 +20,7 @@ function Coins({ amount }: { amount: number }) {
   return (
     <span className="coins">
       <svg role="img" aria-label={amount + ' tomtepengar'} viewBox="0 0 24 24" width="22" height="22">
-        {/* Silvermynt med en tomte i mörkgrå konturer (#320). */}
-        <circle cx="12" cy="12" r="11" fill="#d5dade" stroke="#8b939b" strokeWidth="1.5" />
-        <path d="M7 11.5Q8 5 14.5 5Q17 5.5 16.5 8Q17 10 17 11.5ZM6.5 11.5H17.5M8 11.5Q7.5 19 12 19.5Q16.5 19 16 11.5M10.3 14.6Q12 13.6 13.7 14.6" fill="none" stroke="#454d55" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" />
+        <MyntBild />
       </svg>
       <b aria-hidden="true">{amount}</b>
     </span>
@@ -265,7 +264,7 @@ function PhotoControls({ id, face, photo, setPhoto, editing, setEditing }: {
 
 // Spelarna i TV:ns ram: samma plats genom hela spelet. Symboler före text: prick för anslutning, mynt för tomtepengar.
 // `answered` (platser): ✓ klar, ⌛ väntar. Visas när spelet väntar på alla, till exempel i Would you rather. Aldrig vad någon valde.
-export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'] }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string] }) {
+export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar på svar'], hideCoins }: { profiles: ElfProfile[], answered?: number[], labels?: [string, string], hideCoins?: boolean }) {
   const bar = useRef<HTMLUListElement>(null)
   // Fler än åtta: högst tio per rad och bara namnet under bilden, så att 30 ryms (#591).
   const many = isMany(profiles.length)
@@ -302,7 +301,7 @@ export function PlayerBar({ profiles, answered, labels = ['Har svarat', 'Väntar
               : <span className={'mini-name nisse-name lang'}>{elf.name}</span>}
           </span>
           {elf.playerName && !many && <span className="mini-nisse nisse-name">{elf.name}</span>}
-          {!many && <Coins amount={elf.coins} />}
+          {!many && !hideCoins && <Coins amount={elf.coins} />}
         </li>
       ))}
     </ul>
