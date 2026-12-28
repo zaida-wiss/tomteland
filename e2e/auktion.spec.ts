@@ -8,7 +8,9 @@ import { expectMobileFit } from './mobileFit.js'
 
 // #491: nisseauktionen efter ett minispel. Auktionen läggs in i vyn på vägen från servern, så att den syns utan att spelet når dit.
 type Auction = NonNullable<GameView['auction']>
-const open = (balance: number): Auction => ({ items: ['reveal', 'hacker', 'point'], resolved: false, acted: [2], me: { balance, passed: false } })
+// Alla fem sakerna, så att den trångaste skärmen mäts.
+const about = { reveal: 'Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.', hacker: 'Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.' }
+const open = (balance: number): Auction => ({ items: ['reveal', 'peek', 'pass', 'hacker', 'point'], about, resolved: false, acted: [2], me: { balance, passed: false } })
 
 async function room(browser: Browser, tv: Page, phones: { balance: number }[]) {
   await tv.goto('/')
@@ -31,8 +33,21 @@ test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna 
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
   await expect(rich.getByRole('group', { name: 'Välj en sak' })).toBeVisible()
+  // #1074: auktionen ligger i vyn, och budet visas först för den sak man klickar på. Man kan byta sak.
+  await expect(rich.getByRole('dialog')).toHaveCount(0)
+  await expect(rich.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
+  await rich.getByRole('button', { name: 'Peka ut', exact: true }).click()
+  await rich.getByRole('button', { name: 'Hacker', exact: true }).click()
+  await expect(rich.getByRole('button', { name: 'Hacker', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rich.getByRole('form', { name: 'Hacker' })).toBeVisible()
   await expect(rich.getByRole('button', { name: 'Bjud' })).toBeVisible()
+  // Ljudknappen kommer när TV:n har berättat klart.
+  await expect(rich.getByRole('button', { name: 'Läs upp' })).toBeVisible({ timeout: 25000 })
+  const sound = rich.waitForRequest(request => request.url().endsWith('/audio/fordel-hacker.mp3'))
+  await rich.getByRole('button', { name: 'Läs upp' }).click()
+  await sound
   // Har man inga tomtepengar finns inget bud att lägga, bara att avstå.
+  await poor.getByRole('button', { name: 'Hacker', exact: true }).click()
   await expect(poor.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
   await expect(poor.getByRole('button', { name: 'Avstå' })).toBeVisible()
   await expect(tv.getByRole('button', { name: 'Hoppa över auktionen' })).toBeVisible()
@@ -45,6 +60,7 @@ test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna 
   await expectNothingCut(tv, 'TV auktion')
   await expectNothingCut(rich, 'mobil auktion')
   await expectMobileFit(rich)
+  await expectNothingCut(poor, 'mobil utan pengar')
   for (const phone of [rich, poor]) await phone.context().close()
 })
 

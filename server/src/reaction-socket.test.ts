@@ -76,9 +76,10 @@ it('bara TV:n i samma spel får fotona, bara under frasen, och de sparas aldrig'
   expect(await fetchPhotos(second)).toEqual([])
   expect(await fetchPhotos(otherTv)).toEqual([])
 
-  const done = stage(tv, 'done')
+  // Bara ett foto: ingen röstning (#530), nästa fras börjar och fotot är borta.
+  const next = stage(tv, 'countdown')
   now += 5000
-  await done
+  await next
   expect(await fetchPhotos(tv)).toEqual([])
   expect(saved.join('')).not.toContain('base64')
 })
@@ -91,4 +92,38 @@ it('raderar fotot direkt när TV:n hoppar över minispelet', async () => {
   tv.emit('host', 'skip')
   await done
   expect(await fetchPhotos(tv)).toEqual([])
+})
+
+const voteOpen = async () => {
+  const { tv, first, second } = await game([])
+  expect(await sendPhoto(first, PHOTO)).toBe(true)
+  expect(await sendPhoto(second, PHOTO)).toBe(true)
+  const showing = stage(tv, 'showing')
+  now += 40000
+  await showing
+  const voting = stage(first, 'voting')
+  now += 5000
+  return { tv, first, second, view: await voting }
+}
+
+it('röstningen går via mobilen, och TV:n har fotona tills alla har röstat', async () => {
+  const { tv, first, second, view } = await voteOpen()
+  expect(view.reaction!.me).toEqual({ sent: true, voted: false, candidates: [2] })
+  expect(JSON.stringify(view.reaction)).not.toContain('base64')
+  expect(await fetchPhotos(tv)).toHaveLength(2)
+  // Man kan inte rösta på sig själv.
+  first.emit('reactionvote', 1)
+  first.emit('reactionvote', 2)
+  const next = stage(tv, 'countdown')
+  second.emit('reactionvote', 1)
+  await next
+  expect(await fetchPhotos(tv)).toEqual([])
+})
+
+it('röstningen väntar inte på en mobil som kopplar från', async () => {
+  const { tv, first, second } = await voteOpen()
+  const next = stage(tv, 'countdown')
+  first.emit('reactionvote', 2)
+  second.close()
+  await next
 })

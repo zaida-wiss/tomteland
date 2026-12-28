@@ -6,6 +6,26 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-28 – Redo inför varje runda (ägaren, #1075)
 Ägaren: ”de spel som har flera rundor måste se till att spelarna är redo först med en redo knapp, inför varje runda”. Ingen klocka går förrän alla har tryckt. I skridskoåkningen väntar varje heat, även det första, bara på dem som ska åka, och deras kameraguide är igång medan de ställer upp sig. Nedräkningen börjar efter Redo (ägaren, samma dag). Ersätter att nästa runda startar av sig själv, och knappen ”Nästa fråga” i Would you rather heter nu Redo. Står i [minispelsreglerna](specs/minispel/README.md#före-varje-runda-ägaren-2026-12-28-1075).
 
+## 2026-12-28 – Sex omgångar i Reaktionsfoto (tillämpning av ägarens beslut #1011, ärende #530 och #531)
+Tolkning, ej bekräftad: en omgång är en fras med foton, visning, collage och röstning. Rösterna läggs ihop över de sex, och potten delas en gång efter den sista. Ersätter tre fraser (2026-12-23). Övriga tolkningar i bygget står i [Reaktionsfoto](specs/minispel/reaktionsfoto.md#så-fungerar-röstningen-och-collaget-530-531).
+
+## 2026-12-28 – Julcharader: lag bara över tio spelare (ägaren, [#1058](https://github.com/zaida-wiss/tomteland/issues/1058))
+Ägaren: ”så ska även charader vara.” Samma regel som Rita-gissa: upp till 10 utan lag, 11–20 två lag som visar samtidigt, 21–30 tre. TV:n visar alla. Ersätter att julcharaderna aldrig har lag (#974). Tolkningar: varje lag har en egen visande och fras och gissar bara på sin egen, lagen slumpas en gång per minispel och är så lika stora som möjligt. [Specen](specs/minispel/julcharader.md).
+
+## 2026-12-28 – Rita-gissa: fler färger (ägaren, [#1054](https://github.com/zaida-wiss/tomteland/issues/1054))
+Ägaren: ”jag inser att man behöver kunna skrolla bland alla färger som finns med i bilderna.” Pennan har femton färger i en rad som skrollas i sidled. Ersätter de fem färgerna (2026-12-23). Tolkning: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-28 – Rita-gissa: alternativen och ritarens bild (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”de vuxna ser samma bilder och barnen ser samma bilder, men om vuxna får 20 alternativ på vilken bild som ritas, så får barnen 15 alternativ. Bilderna ska vara så olika varandra som möjligt, och ge de lättaste bilderna att rita till barnen.” ”nu verkar det finnas flera bilder av samma ord, eller för nära så man kan gissa på fel bild och det är helt rätt.” ”spelaren får först se bilden stor under texten på vad som ska ritas, sedan ser spelaren bilden i miniatyr ovanför ritbrädan i sin telefon.” Ersätter egna kort per gissare och 10 kort för barn. Tolkningar: per teckning, barnens 15 finns bland de vuxnas 20, ett barn som ritar får ett ord ur listan med lätta motiv, och förväxlingsbara ord ligger aldrig på samma hand. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-27 – Rita-gissa: tryck på bilden, och lag bara över tio spelare (ägaren, [#1046](https://github.com/zaida-wiss/tomteland/issues/1046))
+Ägaren: ”pictionary skall få bilder till sig. Både som de andra kan se och som den som ritar får se innan den börjar rita. Man gissar rätt genom att trycka på bilden och det sker inte i lag.” Sedan: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.” Ersätter lagspelet från fyra spelare (2026-12-23), knappen Rätt, protesten (#508, #929) och utslaget i lag (#511), och minst fyra spelare (#902). Tolkningar, inte bekräftade: poäng och lås som i julcharaderna (50 per rätt, 10 sekunder), ritaren får lika mycket som den som gissat bäst, från två spelare, varje lag har en egen ritare och gissar på sitt eget lags bild.
+
+## 2026-12-28 – Auktionen: klicka på föremålet, och få det berättat (ägaren, #1074)
+Ägaren: ”Nisseauktionen skall inte vara en modal, utan man klickar på föremålet man vill buda på, sedan får man buda på det.” Och att man behöver få veta vad föremålen är: först berättar TV:n om dem, därefter finns en ljudknapp på den egna mobilen.
+
+Auktionen ligger direkt i vyn, utan ruta ovanpå bakgrunden. Budet visas först för den sak man har klickat på, med kort text om den, och man kan byta sak. TV:n läser upp och skriver ut vad varje sak är medan de dolda buden läggs. Ersätter att budfältet och Bjud visas från början, och preciserar att berättaren under auktionen bara berättar om föremålen (#946). Tolkningar: ljudknappen visas när TV:n har berättat klart, men man får bjuda även innan dess; även den som saknar tomtepengar kan klicka och lyssna. Se [mobilspecen](specs/MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
+
 ## 2026-12-28 – Skridskoåkningen: fyra spår, fritt spårbyte och krasch (ägaren, #1077, #1078)
 Ägaren: ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något”, ”man blir informerad på skärmen” (telefonens) och ”byt ut stocken till en klädlina istället med julstrumpor att ducka under”. Nissarna glider framåt av sig själva och ses bakifrån. Ersätter att nissen står och väntar vid hindret, att ingen åker ut, stocken att hoppa över och att pilen visar vägen förbi ett hål. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
 
@@ -179,7 +199,7 @@ De som gissar väljer på sin mobil i stället för att ropa: 20 alternativ, bar
 En plats utan byggt minispel får ett annat byggt minispel, inte julcharader. Ersätter att julcharader är reserv, även för Säker på det? Fysiskt (#728) och Rita-gissa för två eller tre (#725). Räcker spelen inte till alla platser upprepas ett annat spel än julcharader (enligt rekommendation, delegerat av ägaren). Står i [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
 ## 2026-12-26 – Rita-gissa: verktyg, levande streck, paus och protest (beslut enligt rekommendation, delegerat av ägaren, ärende #507, #508, #509, #732, #733)
-Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md#så-är-verktygen-och-protesten-byggda-beslut-enligt-rekommendation-delegerat-av-ägaren-2026-12-26).
+Ärende #506 (spel för två eller tre) byggs inte: beslutet 2026-12-24 om julcharader för så få (#725) gäller. Detaljerna står i [Rita-gissa](specs/minispel/rita-gissa.md).
 
 ## 2026-12-26 – Gissa tiden: tidskontrollen gäller hela skärmen igen (ärende #681)
 Beslut enligt rekommendation, delegerat av ägaren 2026-12-26. Medan klockan går får varken TV:n eller mobilen visa en klocktid eller ordet ”sekund” någonstans på skärmen, inklusive miniskylten. Ett portnummer i adressen räknas inte som tid. Ersätter den smalare kontrollen från #664.

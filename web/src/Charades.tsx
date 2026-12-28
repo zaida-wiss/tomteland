@@ -5,9 +5,11 @@ import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
 import { Vantevy } from './Vantevy'
-import { ElfPortrait } from './ElfPortrait'
 import { CharadeResult } from './CharadeResult'
-import { CardPicture, CharadeCards } from './CharadeCards'
+import { CharadeCards } from './CharadeCards'
+import { CharadeTeams } from './CharadeTeams'
+import { CharadeChoices } from './CharadeChoices'
+import { teamName } from './teamName'
 import './charades.css'
 
 function Clock({ remaining }: { remaining: number }) {
@@ -81,7 +83,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
   useEndSound(round, true)
-  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && ` · ${nisse(round.actor)} visar. Alla andra gissar.`}</p> : null
+  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && !round.acts && ` · ${nisse(round.actor)} visar. Alla andra gissar.`}{round.team && ` · Du är med i ${teamName(round.team - 1)}`}</p> : null
   const points = (seat: number) => round.points?.[seat - 1] ?? 0
   const own = !tv && round.seat !== undefined && round.points
     && <p className="eget-lag" data-testid="own-points">Du har {points(round.seat)} poäng</p>
@@ -90,6 +92,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
     return <div className="charade">
       <h3>Julcharader</h3>
       {own}
+      {round.team && <p>Du är med i {teamName(round.team - 1)}</p>}
       <p>Se till att bara du ser skärmen.</p>
       <ReadyCall onReady={() => setOpened(true)} />
     </div>
@@ -100,12 +103,14 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
       <h3>Julcharader</h3>
       {/* Med korten framme visas bara klockan och korten, så att de ryms på en liten mobil. */}
       {!round.finished && !cards && <>{omgang}{own}</>}
-      {round.finished ? <Finished round={round} tv={tv} nisse={nisse} profiles={profiles} />
+      {round.finished ? tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+        : <Finished round={round} tv={tv} nisse={nisse} profiles={profiles} />
       : (
         <>
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
           {counting ? null : reading ? <span role="status">{round.prompt ? 'Läs uppdraget. ' : ''}Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
-          {counting ? null : round.prompt ? (
+          {counting ? null : tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+          : round.prompt ? (
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
               <strong data-testid="charade-prompt">{round.prompt}</strong>
@@ -115,7 +120,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
           ) : (
             <>
               {round.seat && !cards && <p>Du är {nisse(round.seat)}.</p>}
-              {cards ? <p>Vad visar {nisse(round.actor)}?</p>
+              {cards ? <p>{round.team && `${teamName(round.team - 1)} · `}Vad visar {nisse(round.actor)}?</p>
                 : round.solved ? <Vantevy detalj="Rätt!" />
                 : !tv && <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
@@ -146,51 +151,13 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
     )
   }
   const correct = round.correct ?? []
-  const choices = [
-    ...round.answer ? [{ id: round.answerCard?.id, symbol: round.answerCard?.symbol, text: round.answer, right: true, seats: correct }] : [],
-    ...(round.wrong ?? []).map(choice => ({ ...choice, right: false }))
-  ]
   return (
     <>
-      {/* Varje val med bild och text, och nissarna som valde det under (ägaren 2026-12-27). Rätt svar först. */}
-      <ul className="charad-val" data-antal={choices.length > 8 ? 'manga' : choices.length > 3 ? 'flera' : 'fa'}>
-        {choices.map(choice => (
-          <li key={choice.id ?? choice.text} className={choice.right ? 'charad-val-kort charad-svar' : 'charad-val-kort'}>
-            {choice.id && <CardPicture id={choice.id} symbol={choice.symbol!} />}
-            {choice.right ? <p role="status">Det var: <strong>{choice.text}</strong></p> : <p>{choice.text}</p>}
-            <Choosers seats={choice.seats} label={choice.right ? 'Rätt gissat' : 'Valde ' + choice.text} nisse={nisse} profiles={profiles}
-              detail={choice.right ? seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}` : undefined} />
-          </li>
-        ))}
-      </ul>
+      <CharadeChoices round={round} nisse={nisse} profiles={profiles} />
       <p className="charad-poang">
         {!correct.length && 'Ingen gissade rätt. '}
         {round.payouts && <><strong>Julcharaderna är slut.</strong> Den som har visat får lika mycket som den som gissat bäst.</>}
       </p>
     </>
-  )
-}
-
-// Upp till tre på samma val syns som hela nissar med namn. Fler blir ansikten, så att alla får plats.
-function Choosers({ seats, label, nisse, profiles = [], detail }: {
-  seats: number[], label: string, nisse: (seat: number) => string, profiles?: Props['profiles'], detail?: (seat: number) => string
-}) {
-  if (!seats.length) return null
-  const faces = seats.length > 3
-  return (
-    <ul className={faces ? 'charad-ansikten' : 'charad-nissar'} aria-label={label}>
-      {seats.map(seat => {
-        const elf = profiles.find(profile => profile.seat === seat)
-        return (
-          <li key={seat} className={faces ? undefined : 'charad-nisse'}>
-            <span className="charad-figur" aria-hidden="true">{elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={faces ? 'head' : 'full'} />}</span>
-            <span className={faces ? 'bara-upplast' : 'charad-namn'}>
-              {elf?.playerName && <span>{elf.playerName} </span>}
-              <b>{nisse(seat)}</b>{detail && <> <span>{detail(seat)}</span></>}
-            </span>
-          </li>
-        )
-      })}
-    </ul>
   )
 }

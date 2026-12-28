@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { acceptPhoto, finishReaction, fetchPhotos, reactionStage, startReaction, newVault, MAX_PHOTO_LENGTH } from './reaction.js'
 
@@ -65,3 +66,34 @@ describe('foto', () => {
     expect(reactionStage(reaction, WINDOW_END + 5000)).toBe('done')
   })
 })
+
+// Sex fraser och potten (#530, sex omgångar enligt #1011).
+describe('sex fraser', () => {
+  it('har alltid olika väntade reaktioner i samma spel', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      let calls = seed
+      const phrases = drawPhrases(size => (calls++ * 7 + seed) % size)
+      expect(phrases).toHaveLength(6)
+      expect(new Set(phrases.map(reactionType)).size).toBe(6)
+    }
+  })
+
+  it('följer rubrikerna i specen', () => {
+    const file = readFileSync(new URL('../../docs/specs/minispel/REAKTIONSFOTO_FRASER.md', import.meta.url), 'utf8')
+    const expected = file.split(/^## /m).slice(1).flatMap(part => [...part.matchAll(/^\d+\. (.+)$/gm)].map(match => [match[1], part.split('\n')[0]]))
+    expect(PHRASES.map(phrase => [phrase, reactionType(phrase)])).toEqual(expected)
+  })
+})
+
+describe('placeringar', () => {
+  it('delar lika platser lika, och det som blir över går till den första av dem', () => {
+    expect(placements(['a', 'b', 'c'], { a: 1, b: 1 }, 150)).toEqual([
+      { player: 'a', votes: 1, place: 1, amount: 60 },
+      { player: 'b', votes: 1, place: 1, amount: 60 },
+      { player: 'c', votes: 0, place: 3, amount: 30 }
+    ])
+  })
+})
+
+import { drawPhrases, placements } from './reaction.js'
+import { PHRASES, reactionType } from './reactionPhrases.js'

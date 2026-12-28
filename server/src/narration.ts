@@ -1,3 +1,4 @@
+import { auctionManuscript } from './auction.js'
 import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
@@ -29,6 +30,8 @@ export function narrationManuscript(): Record<string, string> {
       'Paketet tickar! Ju längre ni vågar hålla i det, desto bättre. Men skicka vidare på mobilen innan det smäller. Vi spelar tre omgångar.',
     'berattare-bokstavsgroten':
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
+    // Medan de dolda buden läggs (#1074). Samma ord som mobilen har om varje sak.
+    'berattare-auktion': `Nu är det auktion. Det här kan ni bjuda på. ${Object.values(auctionManuscript()).join(' ')}`,
     ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
@@ -52,9 +55,10 @@ export function narration(game: Game): string | undefined {
   // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
-  // Under auktionen säger berättaren inget som inte hör dit (#946).
+  // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
+  if (game.auction) return game.auction.resolved || game.auction.war ? undefined : 'berattare-auktion'
   // Resultatet visas utan berättare (#760).
-  if (game.auction || game.summary) return
+  if (game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
   // Klippet om julcharader sägs bara före dem (#968). I läge B, där spelet är valt, är det tyst före de andra (#816).

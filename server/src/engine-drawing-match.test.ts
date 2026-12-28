@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, view, type Game } from './engine.js'
 import { play } from './testPlay.js'
+import { cardId } from './drawing.js'
 
-// Testgräns: lagspelet i Rita-gissa (#505) via play() och view(). Tiden kommer från context.now.
+// Testgräns: Rita-gissa (ägaren 2026-12-27) via play() och view(). Tiden kommer från context.now.
 const six = ['a', 'b', 'c', 'd', 'e', 'f']
 
 function match(players = six) {
   let now = 1000
-  const context = () => ({ now, online: players })
+  let online = players
+  const context = () => ({ now, online })
   let game: Game = play(newGame(), { type: 'start', players })!
   game = play(game, { type: 'drawstart', player: players[0]! }, context())!
   const run = (command: Parameters<typeof play>[1]) => {
@@ -16,163 +18,103 @@ function match(players = six) {
     return !!next
   }
   const wait = (ms: number) => { now += ms; run({ type: 'timeout' }) }
-  const drawer = () => game.drawing!.drawer
+  const connect = (list: string[]) => { online = list; run({ type: 'sync' }) }
+  const turn = (team = 0) => game.drawing![team]!
+  const drawer = (team = 0) => turn(team).drawer
   const seen = (player?: string) => view(game, player, now).drawing!
-  /** Spelar turen klart med `words` rätta ord. Står sedan kvar i pausen före nästa tur. */
-  const turn = (words: number) => {
-    const player = drawer()
-    run({ type: 'drawready', player })
-    wait(10000)
-    for (let i = 0; i < words; i++) { wait(1500); run({ type: 'drawright', player, nr: game.drawing!.nr }) }
-    wait(120000)
-  }
-  return { get game() { return game }, run, wait, turn, drawer, seen }
+  const begin = () => { for (const each of game.drawing!) run({ type: 'drawready', player: each.drawer }); wait(10000) }
+  /** Gissar rätt på det egna lagets bild. */
+  const guess = (player: string) => run({ type: 'drawguess', player, card: cardId((game.drawing!.find(t => t.cards[player]) ?? turn()).word) })
+  return { get game() { return game }, run, wait, connect, turn, drawer, seen, begin, guess }
 }
 
-const teamOf = (teams: number[][], player: string, players = six) => teams.findIndex(team => team.includes(players.indexOf(player) + 1))
-
-const total = (game: Game) => Object.values(game.coins ?? {}).reduce((sum, amount) => sum + amount, 0)
-
-describe('Rita-gissa: lag', () => {
-  it('sex spelare: tre lag om två, sex turer, och var och en i laget får 50 per rätt ord, direkt och en gång', () => {
-    const m = match()
-    const { teams } = m.seen().match!
-    expect(teams.map(team => team.length)).toEqual([2, 2, 2])
-    expect(teams.flat().sort()).toEqual([1, 2, 3, 4, 5, 6])
-    const drawers: string[] = []
-    for (let i = 0; i < 6; i++) {
-      expect(m.seen().match!.team).toBe(i % 3)
-      expect(m.seen().stage).toBe('waiting')
-      expect(teamOf(teams, m.drawer())).toBe(i % 3)
-      drawers.push(m.drawer())
-      // Andra laget klarar två ord per tur, de andra inget.
-      m.turn(i % 3 === 1 ? 2 : 0)
-      expect(m.seen().match!.result).toBeUndefined()
-      m.wait(10000)
-    }
-    // En ny person ritar andra gången.
-    expect(new Set(drawers).size).toBe(6)
-    expect(m.seen().match).toMatchObject({ scores: [0, 4, 0], result: { winners: [1] } })
-    for (const seat of teams[1]!) expect(m.game.coins![six[seat - 1]!]).toBe(200)
-    expect(Object.values(m.game.coins!).reduce((sum, amount) => sum + amount, 0)).toBe(400)
-    m.wait(10000)
-    m.run({ type: 'sync' })
-    expect(Object.values(m.game.coins!).reduce((sum, amount) => sum + amount, 0)).toBe(400)
+describe('Rita-gissa: alla gissar själva', () => {
+  it('startar utan lag, redan från två spelare', () => {
+    const m = match(['a', 'b'])
+    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { turn: 1, turns: 6, drawer: 1 } })
+    expect(m.seen().match).not.toHaveProperty('teams')
   })
 
-  it('hela laget, även den som ritar, får 50 direkt vid rätt ord, och överhopp ger inget (#905)', () => {
-    const m = match()
-    const team = m.seen().match!.teams[0]!.map(seat => six[seat - 1]!)
-    const player = m.drawer()
-    m.run({ type: 'drawready', player })
-    m.wait(10000)
-    m.run({ type: 'drawskip', player, nr: m.game.drawing!.nr })
-    expect(total(m.game)).toBe(0)
-    m.wait(1500)
-    m.run({ type: 'drawright', player, nr: m.game.drawing!.nr })
-    expect(team).toContain(player)
-    expect(m.game.coins).toEqual(Object.fromEntries(team.map(p => [p, 50])))
-    // Ett dubbeltryck ger inget mer.
-    m.run({ type: 'drawright', player, nr: m.game.drawing!.nr - 1 })
-    m.run({ type: 'host', action: 'skip' })
-    expect(total(m.game)).toBe(100)
+  it('rätt bild ger 50 poäng, och turen tar slut när alla har gissat rätt', () => {
+    const m = match(['a', 'b', 'c'])
+    m.begin()
+    m.guess('b')
+    expect(m.seen().stage).toBe('drawing')
+    expect(m.seen().match).toMatchObject({ points: [0, 50, 0], correct: [2] })
+    m.guess('c')
+    expect(m.seen()).toMatchObject({ stage: 'finished', word: m.turn().word })
+    expect(m.game.coins?.b ?? 0).toBe(0)
   })
 
-  // #1011, ägaren 2026-12-27: sex omgångar, lika många per lag.
-  it.each([4, 5])('%i spelare: två lag ritar tre turer var, och lagets medlemmar turas om', count => {
+  it('en frånkopplad gissare väntas inte in', () => {
+    const m = match(['a', 'b', 'c'])
+    m.begin()
+    m.guess('b')
+    m.connect(['a', 'b'])
+    expect(m.seen().stage).toBe('finished')
+  })
+
+  it.each([2, 3, 6])('%i spelare turas om i fast ordning under sex omgångar, och pengarna delas ut sist', count => {
     const players = six.slice(0, count)
     const m = match(players)
     const drawers: string[] = []
     for (let i = 0; i < 6; i++) {
-      expect(m.seen().match!.team).toBe(i % 2)
+      expect(m.seen().match!.turn).toBe(i + 1)
       drawers.push(m.drawer())
-      m.turn(i % 2 === 0 ? 1 : 0)
+      m.begin()
+      // Bara spelare a gissar rätt när någon annan ritar.
+      if (m.drawer() !== 'a') m.guess('a')
+      m.wait(120000)
+      if (i < 5) expect(m.game.coins).toBeUndefined()
       m.wait(10000)
     }
-    expect(m.seen().match!.result).toEqual({ winners: [0] })
-    // Ingen i ett lag ritar en gång till förrän alla i laget har ritat.
-    expect(new Set(drawers).size).toBe(count)
-    for (const team of [0, 1]) {
-      const own = drawers.filter((_, i) => i % 2 === team)
-      const size = m.seen().match!.teams[team]!.length
-      expect(own).toEqual(own.map((_, i) => own[i % size]))
-    }
-  })
-
-  it('två lag vid 4 och 5 spelare, tre från 6, så lika stora som möjligt', () => {
-    for (const [count, sizes] of [[4, [2, 2]], [5, [3, 2]], [7, [3, 2, 2]], [30, [10, 10, 10]]] as const) {
-      const players = Array.from({ length: count }, (_, i) => `p${i}`)
-      expect(match(players).seen().match!.teams.map(team => team.length)).toEqual(sizes)
-    }
-  })
-
-  it('under 4 spelare finns inga lag', () => {
-    expect(match(['a', 'b', 'c']).seen().match).toBeUndefined()
-  })
-
-  it('varje spelare får veta sitt lag, och ingen ny match startar medan den pågår', () => {
-    const m = match()
-    const { teams } = m.seen().match!
-    for (const player of six) expect(m.seen(player).match!.mine).toBe(teamOf(teams, player))
-    expect(m.seen().match!.mine).toBeUndefined()
-    m.turn(0)
-    expect(m.run({ type: 'drawstart', player: 'a' })).toBe(false)
-  })
-
-  /** Sex turer där lag 0 och 1 klarar ett ord var per tur och lag 2 inget. */
-  const tied = () => {
-    const m = match()
-    for (let i = 0; i < 6; i++) { m.turn(i % 3 === 2 ? 0 : 1); m.wait(10000) }
-    return m
-  }
-
-  it('lika på förstaplatsen: utslag i Rita-gissa bara mellan de lagen, inget utöver de rätta orden (#511)', () => {
-    const m = tied()
-    expect(m.seen().match!.result).toBeUndefined()
-    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { team: 0, playoff: [0, 1] } })
-    expect(teamOf(m.seen().match!.teams, m.drawer())).toBe(0)
-    expect(total(m.game)).toBe(400)
-  })
-
-  it('utslagets teckningstid är sammanlagt 60 sekunder, och rätta ord ger 50 även där', () => {
-    const m = tied()
-    for (const [team, words] of [[0, 0], [1, 1]] as const) {
-      expect(m.seen().match!.team).toBe(team)
-      const player = m.drawer()
-      m.run({ type: 'drawready', player })
-      m.wait(10000)
-      expect(m.seen()).toMatchObject({ stage: 'drawing', remaining: 30000 })
-      for (let i = 0; i < words; i++) { m.wait(1500); m.run({ type: 'drawright', player, nr: m.game.drawing!.nr }) }
-      m.wait(30000)
-      expect(m.seen().stage).toBe('finished')
-      m.wait(10000)
-    }
-    expect(m.seen().match!.result).toEqual({ winners: [1] })
+    expect(drawers).toEqual(Array.from({ length: 6 }, (_, i) => players[i % count]))
+    const top = drawers.filter(d => d !== 'a').length * 50
+    // Den som har ritat får lika mycket som den som gissat bäst.
+    for (const player of players) expect(m.game.coins![player]).toBe(top)
+    expect(m.seen().match!.payouts).toEqual(players.map(() => top))
     m.wait(10000)
     m.run({ type: 'sync' })
-    expect(total(m.game)).toBe(500)
+    expect(m.game.coins!.a).toBe(top)
   })
 
-  it('blir utslaget lika görs ett nytt, tills någon vinner', () => {
-    const m = tied()
-    for (let i = 0; i < 2; i++) { m.turn(1); m.wait(10000) }
-    expect(m.seen().match!.result).toBeUndefined()
-    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { team: 0, playoff: [0, 1] } })
-    m.turn(1); m.wait(10000); m.turn(0); m.wait(10000)
-    expect(m.seen().match!.result).toEqual({ winners: [0] })
-    expect(total(m.game)).toBe(700)
+  it('med sju till tio spelare ritar sex olika', () => {
+    const m = match(Array.from({ length: 9 }, (_, i) => `p${i}`))
+    const drawers: string[] = []
+    for (let i = 0; i < 6; i++) { drawers.push(m.drawer()); m.begin(); m.wait(120000); m.wait(10000) }
+    expect(new Set(drawers).size).toBe(6)
+    expect(m.seen().match!.payouts).toBeDefined()
   })
 
-  it('lämnar ett helt lag under utslaget vinner det andra', () => {
-    const m = tied()
-    for (const seat of m.seen().match!.teams[1]!) m.run({ type: 'leave', player: six[seat - 1]! })
-    m.turn(0); m.wait(10000)
-    expect(m.seen().match!.result).toEqual({ winners: [0] })
+  it('en ny match startar inte medan den pågår, och ett ord kommer aldrig två gånger', () => {
+    const m = match()
+    m.begin()
+    m.wait(120000)
+    expect(m.run({ type: 'drawstart', player: 'a' })).toBe(false)
+    m.wait(10000)
+    expect(new Set(m.game.drawingWords).size).toBe(2)
+  })
+
+  it('ritaren får byta ord en gång, med nya kort, men inte efter att någon gissat rätt', () => {
+    const m = match(['a', 'b', 'c'])
+    m.begin()
+    const word = m.turn().word
+    expect(m.run({ type: 'drawskip', player: 'b', nr: 1 })).toBe(false)
+    expect(m.run({ type: 'drawskip', player: 'a', nr: 1 })).toBe(true)
+    expect(m.turn().word).not.toBe(word)
+    expect(m.seen('b').cards!.map(card => card.id)).toContain(cardId(m.turn().word))
+    expect(m.run({ type: 'drawskip', player: 'a', nr: 2 })).toBe(false)
+    m.wait(120000)
+    m.wait(10000)
+    m.begin()
+    m.guess('a')
+    expect(m.run({ type: 'drawskip', player: 'b', nr: 1 })).toBe(false)
   })
 
   it('pausen håller kvar väntan mellan turerna', () => {
     const m = match()
-    m.turn(0)
+    m.begin()
+    m.wait(120000)
     m.run({ type: 'host', action: 'pause' })
     m.wait(60000)
     expect(m.seen().stage).toBe('finished')
@@ -181,25 +123,79 @@ describe('Rita-gissa: lag', () => {
     expect(m.seen().stage).toBe('waiting')
   })
 
-  it('lämnar den som ska rita tar en annan i laget över, och ett tomt lag hoppas över', () => {
+  it('lämnar den som ska rita tar nästa över samma omgång', () => {
     const m = match()
-    const first = m.drawer()
-    m.run({ type: 'leave', player: first })
-    expect(m.drawer()).not.toBe(first)
-    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { team: 0 } })
-
-    const second = m.seen().match!.teams[1]!.map(seat => six[seat - 1]!)
-    for (const player of second) m.run({ type: 'leave', player })
-    m.turn(0)
-    m.wait(10000)
-    expect(m.seen().match!.team).toBe(2)
+    m.run({ type: 'leave', player: 'a' })
+    expect(m.drawer()).toBe('b')
+    expect(m.seen()).toMatchObject({ stage: 'waiting', match: { turn: 1, drawer: 2 } })
   })
 
-  it('lämnar hela laget före matchens sista tur avgörs matchen ändå', () => {
-    const m = match()
-    for (let i = 0; i < 5; i++) { m.turn(i % 3 === 0 ? 1 : 0); m.wait(10000) }
-    for (const seat of m.seen().match!.teams[2]!) m.run({ type: 'leave', player: six[seat - 1]! })
+  it('TV:ns hoppa över avslutar spelet, och det som gissats delas ut', () => {
+    const m = match(['a', 'b', 'c'])
+    m.begin()
+    m.guess('b')
+    expect(m.run({ type: 'host', action: 'skip' })).toBe(true)
+    expect(m.seen().match!.payouts).toBeDefined()
+    expect(m.game.coins).toEqual({ a: 50, b: 50 })
+  })
+
+  it('med bara en spelare kvar är spelet slut', () => {
+    const m = match(['a', 'b'])
+    m.begin()
+    m.run({ type: 'leave', player: 'b' })
     m.wait(10000)
-    expect(m.seen().match!.result).toEqual({ winners: [0] })
+    expect(m.seen().match!.payouts).toBeDefined()
+  })
+})
+
+// Ägaren 2026-12-27: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20.”
+describe('Rita-gissa: lag bara när man är fler än tio', () => {
+  const crowd = (count: number) => Array.from({ length: count }, (_, i) => `p${i}`)
+
+  it.each([[10, 1], [11, 2], [20, 2], [21, 3], [30, 3]])('%i spelare: %i teckning(ar) samtidigt, lagen så lika stora som möjligt', (count, teams) => {
+    const m = match(crowd(count))
+    expect(m.game.drawing).toHaveLength(teams)
+    const sizes = m.game.drawingMatch!.teams.map(team => team.length)
+    expect(sizes).toHaveLength(teams)
+    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1)
+    expect(new Set(m.game.drawing!.map(t => t.word)).size).toBe(teams)
+    if (teams > 1) expect(m.seen().boards).toHaveLength(teams)
+    else expect(m.seen().boards).toBeUndefined()
+  })
+
+  it('varje lag har en egen ritare och gissar bara på sitt lags bild', () => {
+    const m = match(crowd(12))
+    m.begin()
+    for (const t of m.game.drawing!) {
+      const team = m.game.drawingMatch!.teams[t.team!]!
+      expect(team).toContain(t.drawer)
+      expect(Object.keys(t.cards).sort()).toEqual(team.filter((p: string) => p !== t.drawer).sort())
+    }
+    const guesser = Object.keys(m.turn(1).cards)[0]!
+    m.run({ type: 'drawguess', player: guesser, card: cardId(m.turn(0).word) })
+    expect(m.game.drawingMatch!.points[guesser] ?? 0).toBe(0)
+    // Mobilen ser sitt eget lags ord, aldrig det andras.
+    expect(m.seen(m.drawer(0)).word).toBe(m.turn(0).word)
+    expect(m.seen(m.drawer(1)).word).toBe(m.turn(1).word)
+  })
+
+  it('TV:n får varje lags streck för sig', () => {
+    const m = match(crowd(12))
+    m.begin()
+    m.run({ type: 'stroke', player: m.drawer(1), stroke: { points: [[0.2, 0.2]], color: 'svart', width: 7 } })
+    expect(m.seen().boards!.map(board => board.strokes.length)).toEqual([0, 1])
+  })
+
+  it('nästa omgång börjar först när alla lag är klara', () => {
+    const m = match(crowd(12))
+    m.begin()
+    for (const player of Object.keys(m.turn(0).cards)) m.guess(player)
+    expect(m.game.drawing!.map(t => t.stage)).toEqual(['finished', 'drawing'])
+    m.wait(10000)
+    expect(m.seen().match!.turn).toBe(1)
+    m.wait(120000)
+    m.wait(10000)
+    expect(m.seen().match!.turn).toBe(2)
+    expect(m.game.drawing!.map(t => t.stage)).toEqual(['waiting', 'waiting'])
   })
 })

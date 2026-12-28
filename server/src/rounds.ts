@@ -9,22 +9,19 @@ import { sortingView } from './sorting.js'
 /** `at` är när väntan började. */
 export type Between = { round: number, rounds: number, at: number }
 
-/** Turer i en match Rita-gissa (drawingMatch.ts). */
-const DRAWING_TURNS = 6
+/** Omgångar i en match Rita-gissa (drawingMatch.ts). */
+const DRAWING_ROUNDS = 6
 
 // Det pågående minispelets runda. `order` växer för varje ny runda, även in i Rita-gissas utslag.
-function roundOf(game: Game): { key: string, order: number, round: number, rounds: number } | undefined {
-  const step = (key: string, round: number, rounds: number, order = round) => ({ key, order, round, rounds })
+function roundOf(game: Game): { key: string, round: number, rounds: number } | undefined {
+  const step = (key: string, round: number, rounds: number) => ({ key, round, rounds })
   const { series, minigame, bet, sorting, parcel, skating, drawingMatch: match } = game
   if (skating) return skating.finished ? undefined : step('skating', skating.round, SKATING_ROUNDS)
   if (parcel) return parcel.stage === 'done' ? undefined : step('parcel', parcel.round, PARCEL_ROUNDS)
   if (bet) return bet.finished ? undefined : step('bet', BET_ROUNDS - bet.queue.length + 1, BET_ROUNDS)
   if (sorting) return sorting.finished ? undefined
     : step('sorting', sorting.round, sortingView(game, sorting, undefined, 0).rounds ?? sorting.round)
-  if (match) {
-    const turns = match.playoff?.length ?? DRAWING_TURNS
-    return match.result ? undefined : step('drawing', match.turn + 1, turns, (match.playoff ? DRAWING_TURNS : 0) + match.turn + 1)
-  }
+  if (match) return match.result ? undefined : step('drawing', match.round + 1, DRAWING_ROUNDS)
   if (series && !series.done && minigame) return step('charades', series.index + 1, series.turns)
 }
 
@@ -35,7 +32,7 @@ export function holdRound(before: Game, after: Game, context?: RoundContext): Ga
   if (!next) return after
   const previous = before.phase === after.phase ? roundOf(before) : undefined
   // I skridskoåkningen ställer åkarna upp sig även före det första heatet.
-  const fresh = previous?.key === next.key ? next.order > previous.order : next.key === 'skating'
+  const fresh = previous?.key === next.key ? next.round > previous.round : next.key === 'skating'
   if (!fresh) return after
   return { ...after, ready: [], overrides: undefined, between: { round: next.round, rounds: next.rounds, at: context.now } }
 }
@@ -69,6 +66,6 @@ export function releaseRound(game: Game, now: number): Game {
     ...parcel && { parcel: { ...parcel, since: parcel.since + waited, bangAt: parcel.bangAt + waited } },
     ...skating && { skating: { ...skating, start: skating.start + waited } },
     ...reaction && { reaction: { ...reaction, start: reaction.start + waited } },
-    ...drawing?.deadline !== undefined && { drawing: { ...drawing, deadline: drawing.deadline + waited } }
+    ...drawing && { drawing: drawing.map(turn => turn.deadline === undefined ? turn : { ...turn, deadline: turn.deadline + waited }) }
   }
 }
