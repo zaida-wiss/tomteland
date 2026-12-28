@@ -121,3 +121,7 @@ it('porträttet visar huvudet med luvan, utan krans eller cirkel, även för en 
   expect(html).toContain('data-view="portratt"')
   expect(html).not.toContain('ring.webp')
 })
+
+it('tiden har klocksymbolen även i skridskoloppet', () => {
+  expect(renderToStaticMarkup(RESULTAT.skridskolopp!)).toContain('resultat-klocka')
+})
