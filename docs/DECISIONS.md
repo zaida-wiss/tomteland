@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Bakgrunden rör sig på skridskobanorna (ägaren, [#1190](https://github.com/zaida-wiss/tomteland/issues/1190))
+"Ja, bygg rörelsen i bakgrunden på båda banorna." Bakgrunden byts inte vartannat skär; bilden rör sig för varje skär: mjuk zoom mot målet, granar, lyktor och snödrivor passerar förbi i sidorna, fortare ju fortare man åker, och de stora bilderna tonar över efter hur långt man har kommit. Ersätter sidosaker och spår som rörde sig i fast takt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#bakgrunden-rör-sig-ägaren-2026-12-28-1190), med tolkningarna om vem bilden följer.
+
 ## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
 Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
 

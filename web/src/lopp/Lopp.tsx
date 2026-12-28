@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import type { ElfProfile, GameView, RaceRacer } from '@tomteland/shared'
 import { Resultattabell } from '../Resultattabell'
 import { bild, seconds } from '../skridsko/Bana'
+import { Omgivning } from '../skridsko/Omgivning'
 import { GOLVET, Nisse, useCountdown } from '../skridsko/Skridsko'
 import { Akarkamera, HelaSkarmen, Nedrakning, lastFive, type Waiting, type Found } from '../skridsko/Akarkamera'
 import { Rullstol, useStyrning } from '../skridsko/styrning'
@@ -71,6 +72,8 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
   const active = racers.filter(r => r.ms === undefined && !r.out)
   // Bilden följer den sista som är kvar. Är ingen kvar stannar den hos den som kom längst.
   const camera = active.length ? Math.min(...active.map(r => r.pos)) : Math.max(0, ...racers.map(r => r.pos))
+  // Sidorna (#1190) följer mitten av klungan, så att de rör sig när någon åker. Alla räknas, så att de aldrig backar.
+  const klungan = racers.reduce((sum, r) => sum + r.pos, 0) / (racers.length || 1)
   const views = journey(camera / race.length)
   const horizon = views.reduce((y, view, i) => y + (HORISONT[i]! - y) * view.shown, HORISONT[0]!)
   const goal = place(tag(race.length, camera), horizon)
@@ -82,6 +85,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
             style={{ '--zoom': view.zoom, '--syns': view.shown, transformOrigin: `${MITT}% ${HORISONT[i]}%` } as CSSProperties} />
         ))}
         <div className="skridsko-spel">
+        <Omgivning camera={klungan / 4} mitt={MITT} horisont={horizon} nara={NARA} bredd={BREDD} />
         <img className="skridsko-hinder lopp-mal" src={bild('malbage')} alt="Mål" style={{ ...at(MITT, goal.y, Math.min(70, goal.half * 2.1), 0), zIndex: 1 }} />
         <ul className="skridsko-banor" aria-label="Banan">
           {racers.map((r, i) => {
