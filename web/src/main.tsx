@@ -219,7 +219,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           <strong>{game.story.alarm}</strong>
         </div>
       )}
-      {me && game.phase === 'intro' && !game.paused && !game.wyr && <p role="status">Titta på TV:n. Alven berättar.</p>}
+      {me && game.phase === 'intro' && !game.paused && !game.wyr && !game.preparation && <p role="status">Titta på TV:n. Alven berättar.</p>}
       {game.wyr && !game.paused && (tv
         ? <WyrTv wyr={game.wyr} names={game.names} profiles={profiles} />
         : <WyrMobile key={game.wyr.question} mySeat={mySeat} wyr={game.wyr} names={game.names} profiles={profiles}

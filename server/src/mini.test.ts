@@ -109,6 +109,9 @@ it('poängen börjar om i varje minispel', () => {
 
 it('Would you rather väljs från menyn och slutar med resultatlistan och menyn', () => {
   let game = pick(start(), 'would-you-rather')
+  // Presenteras först, som alla spel (#1132).
+  expect(view(game).wyr).toBeUndefined()
+  game = ready(game)
   expect(view(game).wyr).toBeDefined()
   expect(view(game).preparation).toBeUndefined()
   game = host(game, 'skip')
@@ -163,7 +166,7 @@ it('alla börjar med 100 tomtepengar i varje minispel, utan att de räknas som i
     const game = pick(start(), id)
     expect(game.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
     expect(game.earned).toBeUndefined()
-    const scores = host(id === 'would-you-rather' ? game : ready(game), 'skip')
+    const scores = host(ready(game), 'skip')
     expect(scores.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
   }
 })

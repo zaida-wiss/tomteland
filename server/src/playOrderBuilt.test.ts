@@ -28,6 +28,8 @@ function preparing(id: Minigame, who = players, wired = true) {
   let game = run(newGame(), { type: 'start', players: who }, at)
   game = { ...game, order: [id, ...game.order!.filter(other => other !== id)] }
   game = run(game, { type: 'host', action: 'introdone' }, at)
+  // Inkopplat presenteras Would you rather först och börjar när alla är redo (#1132).
+  if (wired) for (const player of who) game = run(game, { type: 'ready', phase: game.phase, player }, at)
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
   game = run(game, { type: 'host', action: 'skip' }, at)
   game = run(game, { type: 'host', action: 'skip' }, at)
