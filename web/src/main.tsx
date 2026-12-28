@@ -13,8 +13,9 @@ import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
 import { Julmusik } from './JulmusikTv'
-import { LoppMobil, LoppTv } from './lopp/Lopp'
+import { LoppMobil, LoppProva, LoppTv } from './lopp/Lopp'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
+import { Skamtrad } from './Skamtrad'
 import { ParcelMobile, ParcelTv } from './Parcel'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
@@ -212,7 +213,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
     <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.narrationFor && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.story && !game.paused && !playing && !game.drawing && (
         <div className="story">
           <strong>{game.story.alarm}</strong>
@@ -309,7 +310,10 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
             : (race && <LoppMobil race={game.race}
-                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }} />))}
+                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }}
+                // Tre gröna steg i kameran räcker som Redo (#1143).
+                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                  ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
@@ -420,12 +424,18 @@ function App() {
   const [replaced, setReplaced] = useState(false)
   const [ended, setEnded] = useState<'left' | 'ended'>()
   const [narrationProgress, setNarrationProgress] = useState(0)
+  // Skämtet som hoppades över, för att något annat talade.
+  const [skipped, setSkipped] = useState<string>()
   const [near, setNear] = useState<[string, string]>()
   // Mobilerna sparar varje replik i detektivboken. TV:n skriver ut den och har ingen egen logg.
   useEffect(() => {
     const rum = currentRoom()
     if (!tv && game?.narrationText && rum) berattarlogg(localStorage, roomKey(rum)).lagg(game.narrationText)
   }, [game?.narrationText])
+  useEffect(() => {
+    const rum = currentRoom()
+    if (!tv && game?.skamt && rum) berattarlogg(localStorage, roomKey(rum)).lagg(game.skamt.text)
+  }, [game?.skamt?.text])
   const playing = !!game && game.phase !== 'lobby' && !game.me?.left
 
   const [sleepy, setSleepy] = useState(false)
@@ -591,8 +601,10 @@ function App() {
         end={() => { if (socket.connected) socket.emit('end') }} />}
       {tv && !viewer && !ended && state && game && <Julmusik />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
-        fallbackMs={(game.narrationText?.length ?? 80) * 65}
-        onProgress={setNarrationProgress}
+        fallbackMs={((game.skamt?.text ?? game.narrationText)?.length ?? 80) * 65}
+        aside={!!game.skamt} onSkip={() => setSkipped(game.narration)}
+        // Skämtet rör inte den vanliga textrutan.
+        onProgress={game.skamt ? undefined : setNarrationProgress}
         onEnd={() => {
           if (game.narration && socket.connected) socket.emit('narrated', game.narration)
           // Alven har pratat klart: alla går vidare utan att trycka Klar.
@@ -600,8 +612,8 @@ function App() {
         }} />}
       {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
         // På skärmen med vad som har hänt står texten redan stort (#946).
-        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText + (game.narrationFor ?? '')} text={game.narrationText} progress={narrationProgress}
-            who={narrationWho(game, profiles)} />)}
+        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
+      {tv && !ended && state && game && <Skamtrad text={game.skamt?.text} who={narrationWho(game, profiles)} hidden={!!skipped && skipped === game.narration} />}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
       {!(home && entering) && <header>
@@ -719,17 +731,15 @@ function App() {
 
 // Utvecklingsvyn för samtalsskärmen (#323). Finns bara i utvecklingsbygget, aldrig i det som driftsätts.
 const samtalVisning = import.meta.env.DEV && new URLSearchParams(location.search).has('samtal')
-// Vem berättarens skämt eller tips gäller: spelarens förnamn, med nissenamnet litet. Saknas förnamnet visas nissenamnet.
+// Vem berättarens skämt eller tips gäller: spelarens förnamn, annars nissenamnet.
 function narrationWho(game: GameView, profiles: { seat: number, playerName?: string }[]) {
-  const seat = game.narrationFor
+  const seat = game.skamt?.seat
   if (!seat) return
-  const nisse = game.names?.[seat - 1] ?? 'Nisse ' + seat
-  const first = profiles.find(p => p.seat === seat)?.playerName?.split(' ')[0]
-  return first ? { name: first, nisse } : { name: nisse }
+  return profiles.find(p => p.seat === seat)?.playerName?.split(' ')[0] || game.names?.[seat - 1] || 'Nisse ' + seat
 }
 
 // Provläget för skridskoåkningens kamera (#1016): ingen anslutning och inget rum.
 const provaSkridskor = new URLSearchParams(location.search).get('prova') === 'skridskor'
-createRoot(document.getElementById('root')!).render(provaSkridskor ? <SkridskoProva /> : samtalVisning
+createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).get('prova') === 'skridskolopp' ? <LoppProva /> : provaSkridskor ? <SkridskoProva /> : samtalVisning
   ? <main><AnonymousCall message="Titta under bordet i bageriet." /></main>
   : <App />)
