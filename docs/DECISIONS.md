@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Sex omgångar i Reaktionsfoto (tillämpning av ägarens beslut #1011, ärende #530 och #531)
+Tolkning, ej bekräftad: en omgång är en fras med foton, visning, collage och röstning. Rösterna läggs ihop över de sex, och potten delas en gång efter den sista. Ersätter tre fraser (2026-12-23). Övriga tolkningar i bygget står i [Reaktionsfoto](specs/minispel/reaktionsfoto.md#så-fungerar-röstningen-och-collaget-530-531).
+
 ## 2026-12-28 – Julcharader: lag bara över tio spelare (ägaren, [#1058](https://github.com/zaida-wiss/tomteland/issues/1058))
 Ägaren: ”så ska även charader vara.” Samma regel som Rita-gissa: upp till 10 utan lag, 11–20 två lag som visar samtidigt, 21–30 tre. TV:n visar alla. Ersätter att julcharaderna aldrig har lag (#974). Tolkningar: varje lag har en egen visande och fras och gissar bara på sin egen, lagen slumpas en gång per minispel och är så lika stora som möjligt. [Specen](specs/minispel/julcharader.md).
 

@@ -591,6 +591,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(true)
       })
     })
+    socket.on('reactionvote', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
+      ? { type: 'reactionvote', player: memberKey, seat } : undefined))
     socket.on('reactionPhotos', acknowledge => {
       if (typeof acknowledge !== 'function') return
       enqueue(async () => {
@@ -679,6 +681,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
           if (!await applyCommand(current, { type: tvLeft && !game.paused ? 'drop' : 'sync' }, false)) publish(current)
         } else if (!tvLeft && (game?.summary || game?.news)) {
           // Skärmen där alla trycker Klar väntar inte på den som kopplat från (#760, #946, #974).
+          if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
+        } else if (!tvLeft && game?.reaction?.phase === 'voting' && !game.reaction.finished) {
+          // Röstningen i Reaktionsfoto väntar inte på den som kopplat från (#530).
           if (!await applyCommand(current, { type: 'sync' }, false)) publish(current)
         } else if (game?.wyr) {
           // Would you rather väntar inte på någon som kopplat från.
