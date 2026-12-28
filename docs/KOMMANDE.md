@@ -5,6 +5,10 @@
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
 - Nissenamnet följer kroppen, och eget namn går bara i Bara minispel (i stage) – [#1151](https://github.com/zaida-wiss/tomteland/issues/1151)
+- Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
+- Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
+- Händelsens bild och text går att läsa igen i spelboken – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)
+- Förslag: nissarnas synliga egenskaper efter bilderna, och allergier (väntar på ägaren) – [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)
 - Introt utan presentationen av byborna och grannskapen (i stage) – [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)
 - Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
@@ -21,6 +25,8 @@
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
+- Skridskoloppet: prova på riktig mobil att man kommer framåt nära kameran, med tre gröna steg (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
+- Skridskoloppet: ett skär är arm och ben ut åt samma sida, gröna var för sig: prova på riktig mobil (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
 - Berättaren skojar när någon åker ut och tipsar den som inte får fart – [#1108](https://github.com/zaida-wiss/tomteland/issues/1108)
 - Berättarens skämt och tips till en viss nisse i alla minispel – [#1115](https://github.com/zaida-wiss/tomteland/issues/1115)
 - Skämt och tips får inte avbryta spelet: en liten textrad i kanten, ingen egen vy – [#1138](https://github.com/zaida-wiss/tomteland/issues/1138)

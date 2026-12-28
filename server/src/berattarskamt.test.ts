@@ -16,12 +16,17 @@ const run = (game: Game, command: Command) => {
   if (!next) throw new Error('nekat: ' + JSON.stringify(command))
   return next
 }
+/** Alla i samma heat, som när man är minst sex: under det åker man ensam (#1143), och reglerna för ett delat heat prövas här. */
+const together = (game: Game): Game => ({ ...game, race: { ...game.race!, heats: [game.players], racers: Object.fromEntries(game.players.map(p => [p, { ...Object.values(game.race!.racers)[0]! }])) } })
 function start(minigame: 'skridskolopp' | 'skridskor') {
   now = 1000
   draw = 0
   let game = run(newGame(), { type: 'start', players, mode: 'mini' })
   game = run(game, { type: 'host', action: 'pick', minigame })
-  for (let i = 0; i < 2; i++) for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Sedan ställer de som åker först upp sig (#1075). På snabbloppet är det en (#1143).
+  for (const player of game.race?.heats[0] ?? players) game = run(game, { type: 'ready', phase: game.phase, player })
+  if (game.race) game = together(game)
   now = (game.race ?? game.skating)!.start
   return run(game, { type: 'timeout' })
 }

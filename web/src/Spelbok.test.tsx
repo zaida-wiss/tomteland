@@ -10,12 +10,13 @@ const fonster: { parent?: unknown } = {}
 fonster.parent = fonster
 vi.stubGlobal('window', fonster)
 afterEach(() => minne.clear())
-const alarm = { text: 'Postbudet slår larm! Säcken är borta.', clip: 'berattare-larm-x' }
+const alarm = { text: 'Postbudet slår larm! Säcken är borta.', clip: 'berattare-larm-x', event: 'theft' as const }
 const bok = (oppen: boolean, larm?: typeof alarm) => renderToStaticMarkup(<Spelbok rum="r" oppen={oppen} alarm={larm} />)
 
 it('visar larmet överst, före flikarna, med en ljudknapp', () => {
   const html = bok(true, alarm)
   expect(html).toContain(alarm.text)
+  expect(html).toContain('src="/handelser/theft.webp"')
   expect(html).toContain('aria-label="Läs upp"')
   expect(html.indexOf(alarm.text)).toBeLessThan(html.indexOf('role="tablist"'))
 })

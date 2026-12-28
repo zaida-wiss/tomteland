@@ -66,6 +66,7 @@ export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla,
         <>
           {alarm && (
             <div className="spelbok-larm">
+              <img src={`/handelser/${alarm.event}.webp`} alt="" />
               <p>{alarm.text}</p>
               <ReadAloud key={alarm.clip} clip={alarm.clip} shared />
             </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createDetector, type Hint, type Mode, type Move, type Phase } from './motion'
+import { createDetector, type Hint, type Light, type Lines, type Mode, type Move, type Phase } from './motion'
 
 // Kameran läses i liten upplösning, i mobilen. Ingen bild sparas eller skickas.
 const WIDTH = 64
@@ -16,13 +16,16 @@ async function widest(track?: MediaStreamTrack) {
 type Found = ReturnType<ReturnType<typeof createDetector>['update']>
 
 /** `onFrame` får varje tolkad bild, för den som vill läsa mer än rörelserna (#1107). */
-export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found, time: number) => void) {
+export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found, time: number) => void,
+  onImage?: (pixels: Uint8Array, width: number, height: number, time: number) => void) {
   const video = useRef<HTMLVideoElement>(null)
   // Finns bara i provläget: siluetten och kroppens ruta ritas ovanpå kamerabilden.
   const overlay = useRef<HTMLCanvasElement>(null)
   const [hint, setHint] = useState<Hint>()
   const [mode, setMode] = useState<Mode>()
   const [seen, setSeen] = useState(false)
+  const [light, setLight] = useState<Light>()
+  const [lines, setLines] = useState<Lines>()
   // Bildens bredd genom höjd, så att rutan och guiden följer kameran.
   const [ratio, setRatio] = useState(3 / 4)
   const [phase, setPhase] = useState<Phase>('empty')
@@ -34,6 +37,8 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
   move.current = onMove
   const read = useRef(onFrame)
   read.current = onFrame
+  const image = useRef(onImage)
+  image.current = onImage
 
   useEffect(() => {
     let stopped = false
@@ -46,6 +51,8 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
     setHint(undefined)
     setMode(undefined)
     setSeen(false)
+    setLight(undefined)
+    setLines(undefined)
     setError(false)
 
     function sample() {
@@ -62,11 +69,14 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
       const colors = new Uint8Array(WIDTH * height * 3)
       for (let i = 0; i < colors.length; i++) colors[i] = data[Math.floor(i / 3) * 4 + i % 3]!
       const time = performance.now()
+      image.current?.(colors, WIDTH, height, time)
       const found = detector.update(colors, time)
       setPhase(found.phase)
       setHint(found.hint)
       setMode(found.mode)
       setSeen(!!found.body)
+      setLight(found.light)
+      setLines(found.lines)
       setRatio(source.videoWidth / source.videoHeight)
       draw(found, height)
       read.current?.(found, time)
@@ -117,5 +127,5 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
     }
   }, [attempt])
 
-  return { video, overlay, phase, hint, mode, seen, ratio, error, lit, counts, again: () => setAttempt(n => n + 1) }
+  return { video, overlay, phase, hint, mode, seen, light, lines, ratio, error, lit, counts, again: () => setAttempt(n => n + 1) }
 }

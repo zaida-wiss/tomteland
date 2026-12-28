@@ -32,6 +32,12 @@ it('efter Would you rather visas bara vad som har hänt, och berättaren läser 
   const phone = view(game, 'a', 1000)
   expect(phone.news).toBe(true)
   expect(phone).not.toHaveProperty('story')
+  // #1122: vilken sorts händelse är redan sagd i larmet. Med den visar skärmarna rätt bild.
+  expect(tv.handelse).toBe(game.mystery!.event)
+  expect(phone.handelse).toBe(game.mystery!.event)
+  expect(view(klar(game)).handelse).toBeUndefined()
+  // Klippet som spelas är larmet för just den bybon och händelsen.
+  expect(tv.narration).toBe(`berattare-larm-${game.mystery!.reporter}-${game.mystery!.event}`)
 })
 
 it('auktionen börjar när alla anslutna har tryckt Klar', () => {
@@ -119,7 +125,8 @@ it('varje händelsetext som kan visas har ett eget klipp, inläst från just den
 it('varje mobil har larmet med klipp från att det visats och spelet ut, aldrig TV:n', () => {
   const game = news()
   const alarm = view(game, undefined, 1000).narrationText!
-  const expected = { text: alarm, clip: narration(game)! }
+  // Händelsens sort väljer bilden i boken (#1122).
+  const expected = { text: alarm, clip: narration(game)!, event: game.mystery!.event }
   expect(view(game, 'a', 1000).alarm).toEqual(expected)
   for (const phase of ['round-2', 'round-7', 'final'] as const) {
     expect(view({ ...game, news: undefined, phase }, 'b', 1000).alarm).toEqual(expected)
