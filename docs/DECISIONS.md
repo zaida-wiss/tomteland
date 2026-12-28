@@ -6,7 +6,7 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
 
-Parningen, ej granskad av ägaren: N02↔N12, N03↔N20, N06↔N21, N08↔N24, N18↔N28 och N26↔N30. Gran, Knäck, Peppar, Frost, Kotte, Glögg, Tistel, Enris, Halm och Järnek har de pojkiga eller neutrala figurerna, övriga 20 de tjejiga.
+Parningen, godkänd av ägaren 2026-12-28: N02↔N12, N03↔N20, N06↔N21, N08↔N24, N18↔N28 och N26↔N30. Gran, Knäck, Peppar, Frost, Kotte, Glögg, Tistel, Enris, Halm och Järnek har de pojkiga eller neutrala figurerna, övriga 20 de tjejiga.
 
 ## 2026-12-28 – Nissenamnet följer kroppen; eget namn bara i Bara minispel (ägaren, [#1151](https://github.com/zaida-wiss/tomteland/issues/1151))
 Ägaren: ”endast om man bara spelar minispel ska man kunna byta namn på nissen”. Nisse N01–N30 har ett fast namn, för spelare och bybor. Byter man kropp i lobbyn byts namnet med; efter start går kroppen inte att byta. Spelarens riktiga namn väljs fritt som förut. Ersätter att man väljer, slumpar eller skriver nissenamn i alla lägen, och att nissenamnen lottas ur listan med ”-Nisse”-namn. Se [nissar](specs/NISSAR_SPEC.md#nissenamnet-följer-kroppen-beslut-2026-12-28-1151).
