@@ -32,7 +32,7 @@
 .kort-bild img[hidden] { display: none }
 /* Mobilens gissning (beslut 2026-12-27): korten får hela skärmen mellan marginalsymbolerna, minst två tredjedelar.
    Rubrik, spelarrad och platsnamn göms; bara klockan, frågan och korten är kvar. */
-main:not(.tv) .charade:has(.kort-rutnat) { position: fixed; z-index: 2; inset: 3.25rem 0 3rem; display: flex; flex-direction: column; gap: .25rem; max-width: 32rem; margin-inline: auto; padding: .25rem; border-radius: 0; background: rgb(14 30 54) }
+main:not(.tv) .charade:has(.kort-rutnat) { position: fixed; z-index: 2; inset: 3.25rem 0 3rem; display: flex; flex-direction: column; gap: .25rem; max-width: 32rem; margin-inline: auto; padding: .25rem; border-radius: 0; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
 main:not(.tv) .charade:has(.kort-rutnat) > h3 { display: none }
 main:not(.tv) .charade:has(.kort-rutnat) > :is(p, [role="timer"], [role="status"]) { margin: 0; text-align: center }
 main:not(.tv) .charade .kort-rutnat { flex: 1; min-height: 0; max-height: none; align-content: start }

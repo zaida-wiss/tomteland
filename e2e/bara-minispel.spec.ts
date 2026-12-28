@@ -62,6 +62,9 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
   }
 
   await tile(tv, 'Would you rather').click()
+  // Presenteras först, som alla spel (#1132).
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()

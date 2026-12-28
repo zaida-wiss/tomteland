@@ -179,7 +179,8 @@ describe('avslöjandet (#128)', () => {
   }
   const truth = (game: Game) => {
     const { culprit, item, place, motive } = game.mystery!.solution
-    return { culprit: players.indexOf(culprit) + 1, item, place, motive }
+    // Sorten väljer slutbilden (#1136) och följer bara med lösningen.
+    return { culprit: players.indexOf(culprit) + 1, item, place, motive, event: game.mystery!.event }
   }
 
   it('TV:n får lösningen när en vinnare är utsedd, mobilerna aldrig', () => {

@@ -84,6 +84,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
+  place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
     rows: { seat: number, earned: number, total: number }[]
@@ -97,7 +99,7 @@ export interface GameView {
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
   /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
-  alarm?: { text: string, clip: string }
+  alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
@@ -129,19 +131,22 @@ export interface GameView {
   menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
+  /** Sorten på det som har hänt, medan larmet visas (#1122). Väljer bilden. */
+  handelse?: 'murder' | 'disappearance' | 'theft' | 'kidnapping'
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
-  /** Platsen som berättarens skämt eller tips gäller (#1108). */
-  narrationFor?: number
+  /** Skämtet eller tipset som sägs just nu, och till vem (#1108, #1115). TV:n skriver det som en liten rad. */
+  skamt?: { text: string, seat?: number }
   /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
   narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
-  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
-  story?: { relations: string[] } | { alarm: string }
+  story?: { alarm: string }
   tone?: Tone
+  /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
+  bana?: 'skridskor' | 'skridskolopp'
   preparation?: {
     /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
     round?: number
@@ -402,7 +407,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
-  reveal?: { culprit: number, item: string, place: string, motive: string }
+  reveal?: { culprit: number, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean

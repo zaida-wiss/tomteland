@@ -31,6 +31,34 @@ Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först oc
 ## Tänd skärm (beslut 2026-12-28)
 Alla minispel, även kommande, håller skärmen tänd på mobil och TV medan de pågår, också för den som väntar eller övar. Det sker för hela spelet i [awake.ts](../../../web/src/awake.ts); ett nytt minispel eller en ny sida utanför spelet får inte stänga av det.
 
+## Berättarens skämt och tips (ägaren 2026-12-28, #1115)
+Berättaren kan tilltala en viss nisse: nissenamnet och sedan en förinspelad replik. Aldrig hånfullt, och det ska fungera för små barn. Ett nytt minispel får sina repliker i [quips.ts](../../../server/src/quips.ts).
+
+**Avbryter aldrig spelet** (ägaren 2026-12-28, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138)):
+- Berättaren säger repliken i farten. Inget pausas eller fördröjs, inga klockor eller turer påverkas och spelaren behöver inte göra något.
+- TV:n skriver den som en liten textrad i nederkanten, med förnamnet först. Ingen ruta eller ny vy, inget stort namn, spelet flyttar sig inte och raden går inte att trycka på. Raden står kvar några sekunder.
+- Mobilerna ändras inte av skämtet och ber inte om att man tittar upp. Repliken sparas i berättarloggen.
+- Talar något annat på TV:n, eller får berättaren något nytt att säga, hoppas repliken över eller tystnar. Den spelas aldrig upp i efterhand.
+
+Tolkningar, ej bekräftade:
+- Högst en kommentar per omgång, lottad, aldrig samma två gånger i rad.
+- Aldrig innan berättarens vanliga text är sagd, och den spelas inte om efteråt.
+- Aldrig något hemligt: inga uppdrag, rätta svar, val eller satsningar.
+- Tyst på resultatlistorna och under ballongtävlingen.
+
+| Spel | Skämt när | Tips när |
+|---|---|---|
+| Julcharader | någon gissar rätt först | ingen har gissat efter 45 sekunder (till den som visar) |
+| Would you rather | rätt gissning om kompisen avslöjas | någon inte har svarat efter 30 sekunder |
+| Paketet | det smäller | – |
+| Säker på det? | utfallet visas | den på tur inte har börjat efter 20 sekunder |
+| Bokstavsgröten | första ordet löses | någon inte har löst något efter en minut |
+| Rita-gissa | någon gissar rätt först | tavlan är tom efter 20 sekunder |
+| Sorteringskampen | den första blir klar | – |
+| Reaktionsfoto | – | någon inte har tagit sitt foto efter 20 sekunder |
+| Gissa tiden, Ballongtävlingen | – | – |
+| Skridskoloppen | se [skridskolopp](skridskolopp.md) och [skridskoåkning](skridskoakning.md) | |
+
 ## Valens ordning
 Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma funktion som i Would you rather (ägaren 2026-12-23). Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #592.
 
@@ -40,6 +68,8 @@ TV:n presenterar minispelet för alla. Mobilen visar det varje spelare behöver 
 ## Yta och modal (ägaren 2026-12-26, #834)
 Alla minispel, på både TV och mobil, ligger inte som en modal ovanpå spelet. Spelytan fyller så mycket skärm som möjligt, precis mellan navbarna uppe och nere. Gäller alla minispel, inte bara ett. Fokus på den större ytan (ägaren 2026-12-26, fråga 2 av 3): uppgiften står överst som vanlig text. Själva spelet ligger stort i mitten. Bara knappen till nästa steg har tydlig kant, och högst två knappar per skärm. All text ska vara läsbar enligt WCAG 2.2 AA.
 Väntevy (ägaren 2026-12-26, fråga 3 av 3, förtydligad samma dag): gäller alla minispel. När en spelare har svarat får hen en bekräftelse: ”Ditt svar är inskickat. Titta på TV:n.” (ägaren 2026-12-27, #986). Egna uppgifter, till exempel den egna tiden eller satsningen, står kvar. Texten tar en mycket liten del av skärmen, och resten är den vackra bakgrunden. Ingen knapp med tydlig kant. Ersätter tidigare tolkning av väntevyn.
+
+På TV:n fyller minispelets bakgrund hela skärmen, före start, under spelet och på resultatet, och det gäller även nya minispel (ägaren 2026-12-28, #1140). Se [designsystemet](../../design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
 
 ## Acceptans
 Testa 2–30 spelare, resultat, belöning, avbrott och återinträde. Verifiera rörelsesensorer på iOS/Android.

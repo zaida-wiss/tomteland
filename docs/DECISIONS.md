@@ -8,6 +8,56 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet inom parentes. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
 
+## 2026-12-28 – Minispelets bakgrund fyller hela TV-skärmen (ägaren, [#1140](https://github.com/zaida-wiss/tomteland/issues/1140))
+Ägaren: ”hela skärmen skall fyllas ut med skridskobakgrunden. Samma i varje minispel. Minispelens bakgrund skall synas i bild. Alven skall vara nere i vänster hörn på dessa bilder istället”. Gäller före start, under spelet och på resultatet. Ersätter den inramade rutan och de frostade panelerna bakom minispelen på TV:n. Se [designsystemet](design/DESIGN_SYSTEM.md#minispel-i-helskärm-ägaren-2026-12-28-1140).
+
+Tolkningar, ej bekräftade: Skridskoåkningen och Skridskoloppet har egna banor, övriga minispel står mot platsens bild. Texten läses med mörk textskugga i stället för panel. ”0 av N klara” syns inte på TV:n utan läses bara upp av skärmläsare (det visas på spelarraden).
+
+## 2026-12-28 – Minispelet presenteras först, och en sak i taget (ägaren, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+Ägaren: ”Innan varje minispel börjar så presenteras minispelet (utan nedräkning) på skärmen, man förjar det genom att visa att man är redo. Håll fokus på skärmen. Inga ledtrådar samtidigt, ingen presentationer av byborna samtidigt som minispel.” och ”En sak i taget i turordning.” Gäller alla minispel, även Would you rather, som inte längre börjar direkt efter introt eller vid valet i menyn. Från presentationen till resultatet finns inga ledtrådar, samtal, tips eller presentationer. Berättarens spelskämt och speltips får finnas. Vyerna kommer en i taget i spelordningen, och ett nytt talklipp tystar det förra.
+
+Tolkningar (ej bekräftade): ”förjar” betyder ”startar”. En sak i taget för ljud gäller per skärm; en mobil och TV:n kan fortfarande höras samtidigt när någon själv trycker på en ljudknapp. Se [spelordningen](specs/SPELORDNING_SPEC.md#en-sak-i-taget-beslut-2026-12-28-1132).
+
+## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
+
+## 2026-12-28 – Snabbloppet: under sex spelare åker man ensam (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”är man under 6 spelare så åker man ensam och i turordning på skridskorna” och ”på åka fort”. 2–5 spelare ger ett heat per spelare, från 6 delas de som förut i heat om högst fem. Hinderbanans grupper är oförändrade.
+
+## 2026-12-28 – Slutbild när mysteriet är löst (ägaren, [#1136](https://github.com/zaida-wiss/tomteland/issues/1136))
+Ägaren: ”slutbild, när äventyret är löst”, med en bild per sorts händelse. Bilden fyller TV:n när en vinnare är utsedd. Sorten skickas tillsammans med lösningen, aldrig tidigare än lösningen. Filer: `web/public/handelser/<händelse>-lost.webp`. Se [spelordningen](specs/SPELORDNING_SPEC.md#slutbilden-beslut-2026-12-28-1136).
+
+Tolkningar, ej bekräftade: vinnaren står först ensam längst ner på bilden; efter Nästa visas lösningen på glas över samma bild. Mobilen visar ingen slutbild.
+
+## 2026-12-28 – Händelsens bild, transparent glas och ingen räknare i panelerna (ägaren, [#1122](https://github.com/zaida-wiss/tomteland/issues/1122))
+Ägaren: ”Gul text på händelsen. Det skall inte stå hur många som är klara. Det visas i spelbrädet endast. Vi jobbar med transparent glas så vi kan se bakgrundsbilden igenom modalerna” och ”när man får höra mysteriet så skall man se bilden till mysteriet, berättaren läser upp texten och man ser texten nere på skärmen där skärmen är mörkare”. Ägaren har gett en bild per sorts händelse. Ersätter `rgba(13, 32, 62, .46)` och `blur(16px)` (#585), de täta dialogrutorna, textraden i en panel och ”N av M klara” på TV:n. Se [spelordningen](specs/SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946) och [designsystemet](design/DESIGN_SYSTEM.md#frostat-glas-beslut-2026-12-19).
+
+Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
+
+## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
+
+## 2026-12-28 – Snabbloppet: man ska komma framåt nära kameran (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”jag kan inte åka framåt och kan inte heller placera mig rätt i kameran, jag kan inte backa mer”, ”jag vill att det lyser grönt när jag är tillräckligt ute i kanten” och ”tydliga instruktioner i spelet, 3 steg av grönt utan att röra mobilen emellan”. Skridskoloppet mäter rörelsen mellan kamerabilderna: ingen tom bild, ingen helkropp. Rutor vid kanterna lyser grönt med bock. Tre steg går vidare av sig själva och det tredje gröna räknas som Redo. Ersätter att loppet väntar på ”gå ur bild” och guidefiguren. Står i [specen](specs/minispel/skridskolopp.md#kameran-ägaren-2026-12-28-1143).
+
+## 2026-12-28 – Skämt och tips får inte avbryta spelet (ägaren, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138))
+Ägaren: ”skämten får inte avbryta spelet, det skall vara ett diskret [inslag] som berättaren säger”, och efter provspel: ”det kom upp en egen vy, istället för att berättaren sade ett skämt i farten utan att avbryta spelet”. Gäller alla minispel och båda skridskoloppen. Ersätter att TV:n visar förnamnet stort vid skämt och tips (#1108, #1115). Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
+Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
+
+Tolkning, ej bekräftad: grannskapet står kvar i spelboken under varje nisse, och larmet vid ”Vad som har hänt” är oförändrat.
+
+## 2026-12-28 – Aldrig mord när barn spelar (ägaren, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133))
+”Mordet får inte spelas om det är barn med i spelet” och ”Mord får absolut inte vara mysteriet om det finns barn med och spelar”. Gäller oavsett ton. Skärper [barnversionens mysterier](DECISIONS_2026_07.md): det räcker att en spelare är barn. Se [mysteriet](specs/MYSTERY_SPEC.md#aldrig-mord-med-barn).
+
+Tolkning (säkraste valet, ej bekräftad): ett sparat spel där mord redan lottats med ett barn går tillbaka till lobbyn, och poängen i det spelet försvinner.
+
+## 2026-12-28 – Skämt och tips till en viss nisse i alla minispel (ägaren, [#1115](https://github.com/zaida-wiss/tomteland/issues/1115))
+Ägaren: ”lägg även in skämt och tips från berättaren riktad till specifika nissar”. Berättaren säger nissenamnet och en snäll replik, och TV:n visar förnamnet stort. Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
+
 ## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
 Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
 

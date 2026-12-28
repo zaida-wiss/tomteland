@@ -1,3 +1,4 @@
+import { svagText } from './glas.js'
 import { test, expect, type Page } from '@playwright/test'
 import { skipSummary, skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
@@ -52,7 +53,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
   const list = tv.getByRole('list', { name: 'Slutgissningar' })
   await expect(list.getByText('Väntar')).toHaveCount(2)
-  await expect(tv.getByTestId('ready')).toHaveCount(0)
+  await expect(tv.locator('.player-bar .answered')).toHaveCount(0)
 
   // Diskussionen först (#367). TV:n startar betänketiden, då går det att försegla.
   tv.once('dialog', dialog => void dialog.accept())
@@ -149,7 +150,7 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
     await expect(screen.getByText(/utslag/)).toHaveCount(0)
-    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    await expect(screen.locator('.player-bar .answered')).toHaveCount(0)
     expect(await violations(screen)).toEqual([])
   }
   await expectMobileFit(phone)
@@ -158,7 +159,7 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: undefined })
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
-    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    await expect(screen.locator('.player-bar .answered')).toHaveCount(0)
   }
   await context.close()
 })
@@ -193,11 +194,17 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   await expect.poll(() => ready).toBe(true)
 
   show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
-    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken' } })
+    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken', event: 'theft' } })
   const reveal = tv.getByRole('group', { name: 'Avslöjandet' })
   const next = reveal.getByRole('button', { name: 'Nästa', exact: true })
   await expect(reveal.getByText('Kalle löste mysteriet!')).toBeVisible()
   await expect(reveal.getByText('lykta', { exact: false })).toHaveCount(0)
+  // #1136: slutbilden fyller skärmen, utan ruta, med vinnaren längst ner.
+  await expect(tv.locator('html')).toHaveAttribute('data-scene', 'lost-theft')
+  await expect(tv.locator('#root')).toHaveCSS('background-image', /\/handelser\/theft-lost\.webp/)
+  await expect(tv.locator('main > section').last()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  expect((await reveal.getByText('Kalle löste mysteriet!').boundingBox())!.y).toBeGreaterThan(tv.viewportSize()!.height * .6)
+  expect(await svagText(tv), 'TV slutbild, kontrast').toEqual([])
   expect(await violations(tv)).toEqual([])
 
   await next.click()

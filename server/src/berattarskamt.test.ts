@@ -14,12 +14,17 @@ const run = (game: Game, command: Command) => {
   if (!next) throw new Error('nekat: ' + JSON.stringify(command))
   return next
 }
+/** Alla i samma heat, som när man är minst sex: under det åker man ensam (#1143), och reglerna för ett delat heat prövas här. */
+const together = (game: Game): Game => ({ ...game, race: { ...game.race!, heats: [game.players], racers: Object.fromEntries(game.players.map(p => [p, { ...Object.values(game.race!.racers)[0]! }])) } })
 function start(minigame: 'skridskolopp' | 'skridskor') {
   now = 1000
   draw = 0
   let game = run(newGame(), { type: 'start', players, mode: 'mini' })
   game = run(game, { type: 'host', action: 'pick', minigame })
-  for (let i = 0; i < 2; i++) for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Sedan ställer de som åker först upp sig (#1075). På snabbloppet är det en (#1143).
+  for (const player of game.race?.heats[0] ?? players) game = run(game, { type: 'ready', phase: game.phase, player })
+  if (game.race) game = together(game)
   now = (game.race ?? game.skating)!.start
   return run(game, { type: 'timeout' })
 }
@@ -60,7 +65,7 @@ describe('berättarens skämt i skridskoloppet', () => {
     game = fall(lean(game, 'a'), 1)
     const clip = quip(game)!
     expect(clip).toMatch(/^berattare-drivan-/)
-    expect(view(game, undefined, now).narrationText).toBe(narrationManuscript()[clip])
+    expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[clip])
     game = run(game, { type: 'narrated', clip })
     expect(quip(game)).toBeUndefined()
   })
@@ -80,7 +85,7 @@ describe('berättarens skämt i skridskoloppet', () => {
   it('riktar skämtet till den som åkte ut', () => {
     const game = fall(lean(start('skridskolopp'), 'b'), 1)
     const spoken = view(game, undefined, now, ['Pulka-Nisse', 'Kanel-Nisse', 'Snurr-Nisse'])
-    expect(spoken.narrationFor).toBe(2)
+    expect(spoken.skamt?.seat).toBe(2)
     expect(narrationManuscript()[spoken.narration!.split('+')[0]!]).toBe('Kanel-Nisse!')
   })
 
@@ -126,7 +131,7 @@ describe('berättarens tips till den som inte får fart', () => {
     expect(tip(game)).toBeUndefined()
     game = at(game, 6500)
     expect(tip(game)).toBe('berattare-tips-still')
-    expect(view(game, undefined, now)).toMatchObject({ narrationFor: 1, narrationText: narrationManuscript()['berattare-tips-still'] })
+    expect(view(game, undefined, now)).toMatchObject({ skamt: { seat: 1, text: narrationManuscript()['berattare-tips-still'] } })
     // Nissenamnet sägs före tipset, som två klipp i följd.
     const spoken = view(game, undefined, now, ['Pulka-Nisse', 'Kanel-Nisse', 'Snurr-Nisse']).narration!
     expect(spoken.split('+').map(id => narrationManuscript()[id])).toEqual(['Pulka-Nisse!', narrationManuscript()['berattare-tips-still']])
@@ -186,6 +191,6 @@ describe('berättarens skämt på skridskobanan med hinder', () => {
     expect(clips(`berattare-krasch-${kind}-`).length).toBeGreaterThanOrEqual(3)
     const game = crash(start('skridskor'), 'a', kind)
     expect(quip(game)).toMatch(new RegExp(`^berattare-krasch-${kind}-`))
-    expect(view(game, undefined, now).narrationText).toBe(narrationManuscript()[quip(game)!])
+    expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[quip(game)!])
   })
 })

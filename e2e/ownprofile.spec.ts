@@ -185,7 +185,7 @@ test('bilden är kvar på vinnarvyn och tas bort vid Avsluta', async ({ browser,
 })
 
 // #655: hela vägen i ett riktigt flöde, med fotot taget i första steget efter QR-koden.
-test('bilden syns i portalen, i kön och när nissarna presenteras', async ({ browser, page: tv }) => {
+test('bilden syns i portalen, i kön och när spelet har börjat', async ({ browser, page: tv }) => {
   test.slow()
   // Fejkad Audio: alven pratar klart direkt, så att presentationen börjar.
   await tv.addInitScript(() => {
@@ -232,8 +232,9 @@ test('bilden syns i portalen, i kön och när nissarna presenteras', async ({ br
     await expect(portal.locator(photo)).toBeVisible()
   }
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
-  await expect(tv.getByText('Nissarna', { exact: true })).toBeVisible()
-  await expect(tv.locator('.cast figure').locator(photo)).toBeVisible()
+  // Introt går vidare till Would you rather (#1135), och bilden följer med i spelarpanelen.
+  await expect(tv.getByText(/fråga 1 av 8/i)).toBeVisible()
+  await expect(tv.locator(photo).first()).toBeVisible()
   for (const phone of phones) await phone.close()
 })
 

@@ -340,3 +340,61 @@ describe('överkroppsläget', () => {
     expect(send(torso(), 3000)).toMatchObject({ phase: 'ready', mode: 'upper', moves: [] })
   })
 })
+
+// #1143: nivålinjer och ljus. Stående bild 48 × 64.
+type Skate = { x?: number, lift?: number, duck?: number }
+function skater({ x = 24, lift = 0, duck = 0 }: Skate = {}, wall = 200, cloth = 40) {
+  const pixels = new Uint8Array(W * H).fill(wall)
+  const box = (l: number, r: number, t: number, b: number) => {
+    for (let y = Math.max(0, t); y < Math.min(H, b); y++) for (let p = Math.max(0, l); p < Math.min(W, r); p++) pixels[y * W + p] = cloth
+  }
+  box(x - 3, x + 3, 12 + duck - lift, 20 + duck - lift)
+  box(x - 5, x + 5, 20 + duck - lift, 42 - lift)
+  box(x - 4, x - 2, 42 - lift, 58 - lift)
+  box(x + 2, x + 4, 42 - lift, 58 - lift)
+  return pixels
+}
+function floor(wall = 200, cloth = 40) {
+  const detector = createDetector(W, H)
+  let time = 0
+  const send = (pose: Skate | undefined, ms: number) => {
+    const moves: Move[] = []
+    let found!: ReturnType<typeof detector.update>
+    for (const end = time + ms; time < end; time += 50) {
+      found = detector.update(skater(pose ?? { x: -40 }, wall, cloth), time)
+      moves.push(...found.moves)
+    }
+    return { moves, found }
+  }
+  const ready = (pose: Skate = {}) => { send(undefined, EMPTY_WAIT + 2000); return send(pose, 2500).found.phase }
+  return { send, ready }
+}
+
+describe('nivålinjer (#1143)', () => {
+  it('lägger hopplinjen, ducklinjen och golvet efter spelarens längd', () => {
+    const { send, ready } = floor()
+    ready()
+    const { lines } = send({}, 300).found
+    expect(lines!.floor).toBeCloseTo(58 / H, 1)
+    expect(lines!.jump).toBeLessThan(lines!.floor!)
+    expect(lines!.duck).toBeGreaterThan(12 / H)
+  })
+
+  it('hopp är fötterna över hopplinjen, och en nick eller ett steg närmare är inget hopp eller duck', () => {
+    const { send, ready } = floor()
+    ready()
+    expect(send({ duck: 3 }, 500).moves).toEqual([])
+    expect(send({ lift: 6 }, 500).moves).toEqual(['jump'])
+    send({}, 500)
+    expect(send({ duck: 10 }, 500).moves).toEqual(['duck'])
+  })
+})
+
+describe('ljuset (#1143)', () => {
+  const light = (wall: number, cloth: number) => { const { send, ready } = floor(wall, cloth); ready(); return send({}, 300).found.light }
+  it('säger till när det är mörkt, när fötterna syns dåligt och inget när det är ljust', () => {
+    expect(light(45, 5)).toBe('dark')
+    expect(light(150, 125)).toBe('faint')
+    expect(light(200, 40)).toBeUndefined()
+  })
+})

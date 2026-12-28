@@ -5,7 +5,7 @@ import type { Catalogue, ClueTemplate, Pack, Solution, Tone } from './story-bloc
 
 export type { Tone }
 
-type Config = { tone: Tone, profiles: { player: string, hint?: string }[] }
+type Config = { tone: Tone, profiles: { player: string, hint?: string, child?: boolean }[] }
 type Clue = ClueTemplate & { value: string, recipient?: string }
 export type Mystery = Readonly<{
   packId: string
@@ -43,7 +43,9 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS || !distinct(players)) return { ok: false, rule: 'participants' }
   if (!catalogue.intro.trim() || !distinct(catalogue.packs.map(p => p.id))) return { ok: false, rule: 'catalogue' }
   const pick = <T>(options: T[]) => options[draw(options.length)]
-  const compatible = catalogue.packs.filter(pack => pack.tone === tone && complete(pack))
+  // Med barn i spelet lottas aldrig mord, oavsett ton (#1133).
+  const noMurder = profiles.some(p => p.child)
+  const compatible = catalogue.packs.filter(pack => pack.tone === tone && complete(pack) && !(noMurder && pack.event === 'murder'))
   if (!compatible.length) return { ok: false, rule: 'no-pack' }
   const pack = pick(compatible)
   const solution = {

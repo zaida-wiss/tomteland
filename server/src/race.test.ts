@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
-import { COUNTDOWN, FIRST_COUNTDOWN, HEAT, HOLD, LENGTH, MIN_GAP, raceCloses, ROUND_LIMIT, STRIDE } from './race.js'
+import { COUNTDOWN, FIRST_COUNTDOWN, HEAT, HOLD, LENGTH, MIN_GAP, raceCloses, ROUND_LIMIT, SOLO_UNDER, STRIDE } from './race.js'
 
 // Skridskoloppet (#1107). Testgräns: spelmotorns play() och view() med styrd klocka.
 const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
@@ -11,7 +11,9 @@ const run = (game: Game, command: Command, online = game.players) => {
   if (!next) throw new Error('nekat: ' + JSON.stringify(command))
   return next
 }
-function start(count = 2) {
+/** Alla i samma heat, som när man är minst sex: under det åker man ensam (#1143), och reglerna för ett delat heat prövas här. */
+const together = (game: Game): Game => ({ ...game, race: { ...game.race!, heats: [game.players], racers: Object.fromEntries(game.players.map(p => [p, { ...Object.values(game.race!.racers)[0]! }])) } })
+function start(count = 2, rule = false) {
   now = 1000
   const players = names(count)
   let game = run(newGame(), { type: 'start', players, mode: 'mini' }, players)
@@ -19,7 +21,7 @@ function start(count = 2) {
   for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player }, players)
   // Inför första heatet ställer åkarna upp sig (#1075).
   for (const player of game.race!.heats[0]!) game = run(game, { type: 'ready', phase: game.phase, player }, players)
-  return game
+  return !rule && count < SOLO_UNDER ? together(game) : game
 }
 type Side = 'left' | 'right' | 'mid'
 const lean = (game: Game, player: string, side: Side) => play(game, { type: 'lean', leans: [{ player, side, at: now }] }, context(game.players)) ?? game
@@ -161,5 +163,14 @@ describe('skridskoloppet', () => {
     expect(racer(game, 1).out).toBeUndefined()
     game = run(game, { type: 'host', action: 'skip' })
     expect(game.race!.finished).toBe(true)
+  })
+})
+
+// Ägaren 2026-12-28 (#1143): under 6 spelare åker man ensam i turordning på snabbloppet.
+describe('ensam i turordning', () => {
+  it.each([[2, [1, 1]], [5, [1, 1, 1, 1, 1]], [6, [3, 3]], [11, [4, 4, 3]]])('%i spelare ger heat om %j', (count, sizes) => {
+    const game = start(count, true)
+    expect(game.race!.heats.map(heat => heat.length)).toEqual(sizes)
+    expect(game.race!.heats.flat()).toEqual(names(count))
   })
 })

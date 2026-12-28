@@ -12,9 +12,22 @@
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
 
+## Kameran (ägaren 2026-12-28, #1143)
+Ägaren: ”jag kan inte backa mer” och ”3 steg av grönt utan att röra mobilen emellan”.
+
+- Rörelsen mäts som skillnaden mot bilden en stund tidigare. Ingen tom bild, ingen helkropp: det går att stå nära med bara överkroppen i bild, och att stå i bild från början.
+- Ett skär är arm och ben ut åt samma sida, och sedan andra sidan (ägaren: ”ena armen skall vara åt höger samtidigt som benet …”). Syns inte benen i bild räcker arm och tyngden åt samma sida, och det står på skärmen.
+- Arm och ben lyser grönt var för sig. Att bara gunga ger ingen fart. Står man kvar åt ett håll driver man fortfarande dit.
+- Armar och ben mäts mot en bild som sakta närmar sig det vanligaste i varje punkt, så att rummet aldrig behöver visas tomt.
+- Rutor vid vänster och höger kant lyser grönt med bock vid ett skär åt det hållet. Den andra är märkt ”Nästa”.
+- Tre steg i stor text går vidare av sig själva: rör på dig, arm och ben åt höger, arm och ben åt vänster. Varje grönt steg piper. Alla tre gröna räknas som Redo inför heatet. Knappen Redo finns kvar.
+- Fastnar ett steg kommer ett tips efter 8 sekunder. Kantstegen släpps förbi efter 20 sekunder. Första steget kräver att någon syns.
+- `/?prova=skridskolopp` visar samma sak utan spel.
+- Tolkning, ej bekräftad: ljudsignal i stället för uppläsning.
+
 ## Tolkningar, ej bekräftade
 **Loppet**
-- Alla får åka en gång, högst fem i taget, i så få och jämnstora heat som går. Tiderna jämförs mellan heaten.
+- Alla får åka en gång. Under sex spelare åker man ensam i turordning (ägaren). Från sex delas de i så få och jämnstora heat som går, högst fem i taget. Tiderna jämförs mellan heaten.
 - Banan är 100 lång. Ett skär är ett byte från ena sidan till den andra och för nissen 2,5, så farten följer takten: två skär i sekunden ger ungefär 20 sekunder. Utan skär dör glidet ut på några sekunder.
 - Skär tätare än 0,3 sekunder räknas inte, så att skakningar inte ger fart.
 - Utslaget mäts mot kroppens bredd (15 procent åt sidan), så att man inte behöver nå bildens kanter.
@@ -22,11 +35,11 @@
 - Heatet slutar när alla anslutna är i mål eller ute (en avåkning syns 3 sekunder), senast efter 60 sekunder.
 - Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Potten, 50 tomtepengar per spelare, delas mellan dem som kom i mål.
 - 30 sekunders nedräkning före första heatet och 8 före de andra, efter Redo. Minst 2 spelare.
-- Vänster- och högerknapparna i mobilen gör samma sak som att gunga. Med knappar kan man inte driva.
+- Vänster- och högerknappar finns bara bakom ♿-symbolen (ägaren). Växelvisa tryck ger samma fart som skär, och med knappar kan man inte driva.
 - Den som väntar kan öva, utan att något skickas.
 
 **Berättaren**
-- Skämt och tips börjar med nissenamnet (ett klipp per namn, följt av repliken). TV:n visar spelarens förnamn stort och nissenamnet litet, eller bara nissenamnet om förnamn saknas. Ett namn utanför de 30 fasta sägs inte. Skämten är förinspelade. En replik i taget: faller flera samtidigt sägs en, och samma kommer aldrig två gånger i rad. Ett skämt går före ett tips.
+- Skämt och tips börjar med nissenamnet (ett klipp per namn, följt av repliken). TV:n skriver repliken som en [liten textrad i kanten](README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115) med förnamnet först, eller nissenamnet om förnamn saknas, utan att loppet påverkas ([#1138](https://github.com/zaida-wiss/tomteland/issues/1138)). Ett namn utanför de 30 fasta sägs inte. Skämten är förinspelade. En replik i taget: faller flera samtidigt sägs en, och samma kommer aldrig två gånger i rad. Ett skämt går före ett tips.
 - Tips efter 6 sekunder till den som inte har tagit ett skär på 4 sekunder, en gång per spelare och heat och minst 9 sekunder mellan tipsen. Tipset följer orsaken: står stilla, för små rörelser eller syns inte i kameran.
 - Inga tips i övningsläget: berättaren hörs av alla och skulle störa dem som åker.
 

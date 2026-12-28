@@ -69,7 +69,8 @@ it('TV:n visar vilka platser som har agerat, men inga bud', () => {
   expect(html).toContain('Nisseauktion')
   expect(html).toContain('Avslöja uppdrag')
   expect(html).toContain('Mjölkmustaschmannen')
-  expect(html).toContain('1 av 4')
+  // #1122: hur många som är klara står inte i panelen.
+  expect(html).not.toMatch(/\d+ av \d+/)
   expect(html).not.toContain('Vinnare')
   expect(html).not.toContain('Pepparkaksmästaren')
 })
