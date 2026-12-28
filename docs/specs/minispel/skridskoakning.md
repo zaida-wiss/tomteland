@@ -38,6 +38,7 @@ Tolkningar, inte bekräftade: kameran följer mitten av klungan.
 - Banan har fyra spår som syns på isen. Vänster och höger byter ett spår, när man vill. Nissarna börjar i olika spår. Delar två ett spår ligger de bredvid varandra.
 - Nissen glider framåt av sig själv, ett tag i sekunden. Ta fart ger ett tag till, men aldrig närmare ett hinder än [beskedet hinner synas](#gott-om-tid-ägaren-2026-12-28-1159).
 - Fyra rader hinder (vid 6, 12, 18 och 24 tag), och på varje rad står något i alla fyra spåren. Inget spår är fritt. Varje rad har en av varje sort och varje spår får en av varje sort, så att det är lika svårt för alla.
+- Klädlinan och granbågen står på höga stolpar (ägaren 2026-12-28, #1159: ”nu tror man att man ska hoppa”, ”samma med granslingorna”): linan och slingan hänger i huvud- till axelhöjd på åkaren, med fri glipa under.
 - Klädlina och granbåge: ducka. Isvak: hoppa. Snödriva: går bara att åka runt, genom att byta spår. Bredvid snödrivan finns alltid ett spår att byta till.
 - Pilen i snödrivans spår är bara ett tips. Man kraschar bara om man åker in i något.
 - Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
