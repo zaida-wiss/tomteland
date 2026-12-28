@@ -3,9 +3,12 @@
 /* Vad som har hänt (#1126): utan egen platta, spelbokens glas räcker. Liten text, så att boken ryms utan att sidan rullar. */
 .spelbok-larm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; width: 100%; text-align: left }
 .spelbok-larm img { grid-column: 1 / -1; width: 100%; height: 14vh; object-fit: cover; border-radius: .6rem }
+/* Låga mobiler har inte plats för bilden: då står bara texten och ljudknappen. */
+@media (max-height: 700px) { .spelbok-larm img { display: none } }
 .spelbok-larm p { margin: 0; color: #fff7db; font-size: .85rem; line-height: 1.3 }
 /* Listan lämnar plats för larmet. Med tangentbordet framme får anteckningarna hela ytan. */
-.spelbok-larm ~ .misstankar { max-height: calc(56vh - 7rem) }
+.spelbok-larm ~ .misstankar { max-height: calc(70vh - 7rem) }
+@media (min-height: 701px) { .spelbok-larm ~ .misstankar { max-height: calc(56vh - 7rem) } }
 @media (max-height: 420px) { .spelbok-larm { display: none } }
 .spelbok textarea {
   width: 100%; font: inherit; color: #fff7db; resize: vertical;

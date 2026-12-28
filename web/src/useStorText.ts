@@ -10,8 +10,7 @@ const STEP = 0.05
 function fits(game: HTMLElement) {
   if (document.documentElement.scrollHeight > innerHeight) return false
   const caption = document.querySelector('.narration-caption')?.getBoundingClientRect()
-  // TV:ns säkra yta: inget innehåll i de nedersta fem procenten.
-  const floor = Math.min(innerHeight * .95, caption?.height ? caption.top : innerHeight) - 4
+  const floor = Math.min(innerHeight, caption?.height ? caption.top : innerHeight) - 4
   const frame = game.getBoundingClientRect()
   // Berättaren står fast nere till vänster och får aldrig skymma text.
   const elf = document.querySelector('.narrator-elf')?.getBoundingClientRect()
@@ -24,6 +23,8 @@ function fits(game: HTMLElement) {
     const box = element.getBoundingClientRect()
     // Glasrutor får gå längre ner än golvet, men inte det man ska se: bilder, knappar och text.
     if (box.right > frame.right + 1 || box.left < frame.left - 1) return false
+    // Tabellrader hålls inom TV:ns säkra yta, inte i de nedersta fem procenten.
+    if (element.tagName === 'TR' && box.bottom > innerHeight * .95) return false
     if (box.bottom > floor && element.matches('img, svg, button, select')) return false
     const overflow = getComputedStyle(element).overflow
     if (overflow !== 'visible' && (element.scrollHeight > element.clientHeight + 4 || element.scrollWidth > element.clientWidth + 1)) return false

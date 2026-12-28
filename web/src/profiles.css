@@ -156,6 +156,8 @@ label.button { display: inline-block; padding: .4rem .8rem; border-radius: 2rem;
   width: fit-content; max-width: 100%; margin-inline: auto; box-sizing: border-box; padding: .1rem .5rem; border-radius: .7rem;
   background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: var(--glas-text);
 }
+/* Gå in-animationen gör att glaset inte dämpar det som ligger bakom nissarnas skyltar. De får tonen inifrån (#1122). */
+.tv:has(> .invite) .roster .elf-info :is(strong, .nisse-line) { box-shadow: inset 0 0 0 3rem rgba(13, 32, 62, .4) }
 .tv:has(> .invite) .roster .elf-info { align-content: start }
 .tv:has(> .invite) .roster .elf-info :is(strong, .nisse-line) { color: #fff; opacity: 1 }
 /* Pricken och namnet på samma rad, även när namnet är långt. Till vänster finns plats för tärningen. */
