@@ -14,6 +14,8 @@ test('provläget: tre steg av grönt, och kanterna lyser vid ett skär', async (
   const steps = page.getByRole('list', { name: 'Gör så här' }).getByRole('listitem')
   await expect(steps).toHaveCount(3)
   await expect(page.getByRole('status')).toContainText('Steg 1 av 3')
+  // Man styr med kroppen: inga styrknappar förrän man själv har valt dem.
+  await expect(page.getByRole('button', { name: /^(Vänster|Höger)$/ })).toHaveCount(0)
   // Den som står stilla får inga skär.
   await page.waitForTimeout(1500)
   await expect(page.getByText('Skär: 0')).toBeVisible()

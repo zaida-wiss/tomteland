@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
+
+## 2026-12-28 – Snabbloppet: under sex spelare åker man ensam (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”är man under 6 spelare så åker man ensam och i turordning på skridskorna” och ”på åka fort”. 2–5 spelare ger ett heat per spelare, från 6 delas de som förut i heat om högst fem. Hinderbanans grupper är oförändrade.
+
 ## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
 Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
 

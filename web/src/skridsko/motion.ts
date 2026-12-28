@@ -9,6 +9,10 @@ export type Hint = 'back' | 'middle' | 'closer'
 /** `full`: hela kroppen syns. `upper`: litet utrymme, bara överkroppen syns, även sittande. */
 export type Mode = 'full' | 'upper'
 type Torso = { top: number, neck: number, center: number, wide: number }
+/** `dark`: rummet är för mörkt. `faint`: den som åker skiljer sig dåligt från golv och vägg. */
+export type Light = 'dark' | 'faint'
+/** Nivåerna som andelar av bildens höjd, uppifrån: golvet, hopplinjen för fötterna och ducklinjen för huvudet. */
+export type Lines = { floor?: number, jump: number, duck: number }
 
 /** Så länge man har på sig att gå ur bild. */
 export const EMPTY_WAIT = 5000
@@ -27,6 +31,10 @@ const SMALL = .04
 /** Så mycket en punkt måste skilja sig från det tomma rummet, 0–255. Lägst i en lugn bild, högst i en brusig. */
 const LEAST = 16
 const MOST = 30
+/** Mörkare i genomsnitt än så, 0–255, är för mörkt. */
+const DARK = 60
+/** Skiljer sig den som åker mindre än så från rummet syns fötterna dåligt. */
+const FAINT = 45
 
 // En punkt har ett värde (gråskala) eller tre (färg). Färg skiljer kläder från en vägg med samma gråton.
 // Ljuset i hela rummet kan ändras. Medianskillnaden räknas bort, så att bara det som avviker från resten blir kvar.
@@ -51,7 +59,14 @@ function silhouette(frame: Uint8Array, background: ArrayLike<number>, width: num
   const raw = new Uint8Array(points)
   for (let i = 0; i < points; i++) raw[i] = far[i]! > limit ? 1 : 0
   // En punkt utan minst två grannar är brus.
-  return raw.map((on, i) => on && Number(i % width > 0 && raw[i - 1]) + Number(i % width < width - 1 && raw[i + 1]!) + Number(raw[i - width] ?? 0) + Number(raw[i + width] ?? 0) >= 2 ? 1 : 0)
+  const mask = raw.map((on, i) => on && Number(i % width > 0 && raw[i - 1]) + Number(i % width < width - 1 && raw[i + 1]!) + Number(raw[i - width] ?? 0) + Number(raw[i + width] ?? 0) >= 2 ? 1 : 0)
+  return Object.assign(mask, { far })
+}
+
+function lightOf(brightness: number, mask?: Uint8Array & { far: Float32Array }): Light | undefined {
+  if (brightness < DARK) return 'dark'
+  const far = mask ? [...mask.far].filter((_, i) => mask[i]).sort((a, b) => a - b) : []
+  if (far.length && far[Math.floor(far.length / 2)]! < FAINT) return 'faint'
 }
 
 /** Kroppens mått, eller inget när det som syns är för litet för att vara en människa. */
@@ -164,6 +179,16 @@ export function createDetector(width: number, height: number) {
   let held: Partial<Record<Move, boolean>> = {}
   const last: Partial<Record<Move, number>> = {}
 
+  function lines(): Lines | undefined {
+    if (!stand) return
+    if (stand.mode === 'upper') {
+      const { top, wide } = stand.body
+      return { jump: (top - wide * .1) / height, duck: (top + wide * .15) / height }
+    }
+    const { top, bottom } = stand.body, tall = bottom - top
+    return { floor: (bottom + 1) / height, jump: (bottom + 1 - Math.max(1.5, tall * .045)) / height, duck: (top + tall * .12) / height }
+  }
+
   // Utgångsläget tas, eller byter läge, när någon har stått stilla så att det syns.
   function settle(mode: Mode, body: Body, parts: Torso | undefined, time: number) {
     const values = mode === 'full' ? [body.top, body.bottom, body.center] : [parts!.top, parts!.neck, parts!.center]
@@ -199,7 +224,7 @@ export function createDetector(width: number, height: number) {
     for (const key in from) (from as Record<string, number>)[key]! += (to[key]! - from[key]!) * FOLLOW
   }
 
-  function update(frame: Uint8Array, time: number): { phase: Phase, moves: Move[], mask?: Uint8Array, body?: Body, hint?: Hint, mode?: Mode } {
+  function read(frame: Uint8Array, time: number): { phase: Phase, moves: Move[], mask?: Uint8Array, body?: Body, hint?: Hint, mode?: Mode } {
     started ??= time
     if (!background) {
       // Bakgrunden tas inte förrän bilden har varit stilla en stund.
@@ -252,6 +277,12 @@ export function createDetector(width: number, height: number) {
     const moves = count(upperPosture(now, stand.body, width), still, time)
     if (!MOVES.some(move => still[move])) follow(stand.body, now)
     return { ...ready, moves }
+  }
+  /** En bild in: vad som känns igen, nivåerna och hur ljust det är. */
+  function update(frame: Uint8Array, time: number) {
+    const found = read(frame, time)
+    const brightness = Math.round(frame.reduce((sum, v) => sum + v, 0) / frame.length)
+    return { ...found, lines: lines(), brightness, light: lightOf(brightness, found.mask as Parameters<typeof lightOf>[1]) }
   }
   return { update }
 }

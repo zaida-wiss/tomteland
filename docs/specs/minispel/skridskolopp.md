@@ -27,7 +27,7 @@
 
 ## Tolkningar, ej bekräftade
 **Loppet**
-- Alla får åka en gång, högst fem i taget, i så få och jämnstora heat som går. Tiderna jämförs mellan heaten.
+- Alla får åka en gång. Under sex spelare åker man ensam i turordning (ägaren). Från sex delas de i så få och jämnstora heat som går, högst fem i taget. Tiderna jämförs mellan heaten.
 - Banan är 100 lång. Ett skär är ett byte från ena sidan till den andra och för nissen 2,5, så farten följer takten: två skär i sekunden ger ungefär 20 sekunder. Utan skär dör glidet ut på några sekunder.
 - Skär tätare än 0,3 sekunder räknas inte, så att skakningar inte ger fart.
 - Utslaget mäts mot kroppens bredd (15 procent åt sidan), så att man inte behöver nå bildens kanter.
@@ -35,7 +35,7 @@
 - Heatet slutar när alla anslutna är i mål eller ute (en avåkning syns 3 sekunder), senast efter 60 sekunder.
 - Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Potten, 50 tomtepengar per spelare, delas mellan dem som kom i mål.
 - 30 sekunders nedräkning före första heatet och 8 före de andra, efter Redo. Minst 2 spelare.
-- Vänster- och högerknapparna i mobilen gör samma sak som att gunga. Med knappar kan man inte driva.
+- Vänster- och högerknappar finns bara bakom ♿-symbolen (ägaren). Växelvisa tryck ger samma fart som skär, och med knappar kan man inte driva.
 - Den som väntar kan öva, utan att något skickas.
 
 **Berättaren**
