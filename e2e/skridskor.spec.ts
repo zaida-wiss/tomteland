@@ -33,18 +33,18 @@ async function lobby(browser: Browser, tv: Page, count: number) {
 test('provläget visar kameran och räknar rörelserna, utan spel och utan TV', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.goto('/?prova=skridskor')
-  await expect(page.getByRole('status')).toContainText('gå ur bild')
+  await expect(page.getByRole('status')).toContainText('Ställ dig på strecket i mitten')
   await expect.poll(() => page.locator('video:not(.awake)').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0)
   // Förhandsvisningen och siluetten är en spegel: spelarens höger är till höger på skärmen.
-  for (const layer of ['video:not(.awake)', '.skridsko-kamera canvas']) await expect(page.locator(layer)).toHaveCSS('transform', /^matrix\(-1,/)
+  await expect(page.locator('video:not(.awake)')).toHaveCSS('transform', /^matrix\(-1,/)
   // #1143: man styr med kroppen. Inga styrknappar förrän man själv väljer dem.
-  await expect(page.getByRole('list', { name: 'Det kameran ser' })).toContainText('Hoppa 0')
+  await expect(page.getByRole('list', { name: 'Det kameran ser' })).toContainText(/Hoppa \d+/)
   await expect(page.getByRole('button', { name: 'Hoppa', exact: true })).toHaveCount(0)
   await valjKnappar(page)
   await page.getByRole('button', { name: 'Hoppa', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Hoppa', exact: true })).toContainText('Hoppa 1')
   await knappar(page).click()
-  await expect(page.getByRole('status')).toHaveText(/^(Ställ dig i figuren|Backa|Gå närmare|Ställ dig i mitten|Stå still)\.$/, { timeout: 12000 })
+  await expect(page.getByRole('status')).toContainText(/^(Steg \d av 6|✓ Redo)/, { timeout: 12000 })
   expect(await violations(page)).toEqual([])
   await expectNothingCut(page, 'provläget')
 })
@@ -120,6 +120,9 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expect(besked).toContainText(/Du (åkte in i|plumsade i|hamnade i)/)
   await expect(besked).toContainText(/Din tid: \d+,\d s\./)
   await expect(besked).toContainText('Du kraschade. Titta på TV:n.')
+  // #1159: bara beskedet, ingen kamera och inga knappar att styra med.
+  await expect(phones[0]!.locator('.akar-full:not(.akar-ensam)')).toBeHidden()
+  await expect(phones[0]!.getByRole('button', { name: 'Vänster', exact: true })).toHaveCount(0)
   expect(await violations(phones[0]!)).toEqual([])
   await expectNothingCut(phones[0]!, 'krasch mobil')
   if (process.env.BILDER) {
@@ -127,6 +130,9 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await tv.screenshot({ path: process.env.BILDER + '/tv-krasch.png' })
   }
   // #1075: nästa heat väntar på Redo från dem som åker. Beskedet står kvar hos den som kraschade.
+  // #1159: inget annat konkurrerar med beskedet, inte heller rösträknaren inför nästa heat.
+  await expect(phones[0]!.getByText('röster för att starta ändå')).toBeHidden()
+  await expect(besked).toBeVisible()
   await redoRound(tv, phones.slice(4, 8), 2, 6)
   await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6')
   await expect(besked).toBeVisible()
@@ -159,8 +165,8 @@ test('den som väntar övar utan att påverka heatet, och kameran följer med ti
     media.getUserMedia = constraints => { w.asked++; return real(constraints) }
   })
   await waiting.getByRole('button', { name: 'Öva' }).click()
-  await expect(waiting.getByRole('img', { name: /^Guide/ })).toBeVisible()
-  await expect(waiting.getByRole('list', { name: 'Det kameran ser' })).toContainText('Vänster 0')
+  await expect(waiting.getByRole('list', { name: 'Gör så här' })).toBeVisible()
+  await expect(waiting.getByRole('list', { name: 'Det kameran ser' })).toContainText(/Vänster \d+/)
   await expect(waiting.getByRole('button', { name: 'Öva' })).toHaveCount(0)
   if (process.env.BILDER) await waiting.screenshot({ path: process.env.BILDER + '/mobil-ova.png' })
   expect(await violations(waiting)).toEqual([])

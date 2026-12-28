@@ -62,7 +62,7 @@ export interface Mission {
 /** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
 export type Framkommet = { text: string, private?: true }
 
-export type SkateMove = 'push' | 'jump' | 'duck' | 'left' | 'right'
+export type SkateMove = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
 /** `drift`: snödrivan går bara att åka runt. */
 export type Lean = 'left' | 'right' | 'mid'
 /** `x`: -1 (snödrivan till vänster) till 1. `driftIn`: så länge tills nissen börjar dra åt `side`. */
@@ -298,6 +298,8 @@ export interface GameView {
   /** Skridskoloppet (#1107). Kameran lämnar aldrig mobilen. `tau` är glidets tidskonstant i ms, `drift` avdriften per ms. */
   race?: {
     stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: avåkningen, när man inte längre är med i heatet (#1159). */
+    fallen?: { ms: number }
     round: number
     rounds: number
     length: number
@@ -317,6 +319,8 @@ export interface GameView {
   /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
   skating?: {
     stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: kraschen från en tidigare omgång, tills man själv åker igen (#1159). */
+    fallen?: { kind: SkateKind, ms: number }
     round: number
     rounds: number
     length: number
@@ -512,9 +516,9 @@ export interface ClientEvents {
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   /** Skridskoåkningen (#1016): en rörelse som kameran eller en knapp har gett. */
-  skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
+  skate: (move: 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right') => void
   /** Skridskoloppet (#1107): åt vilken sida spelaren lutar, och varför det inte blir några skär. */
-  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen') => void
+  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen', full?: boolean) => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   parcelPass: () => void

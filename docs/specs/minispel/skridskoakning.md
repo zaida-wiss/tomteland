@@ -36,12 +36,12 @@ Tolkningar, inte bekräftade: kameran följer mitten av klungan.
 Ägaren: ”skridskospelet fungerar inte. De flyttar sig inte och de krockar in och man ramlar inte ner i isen”, ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något” och ”man blir informerad på skärmen” (telefonens).
 
 - Banan har fyra spår som syns på isen. Vänster och höger byter ett spår, när man vill. Nissarna börjar i olika spår. Delar två ett spår ligger de bredvid varandra.
-- Nissen glider framåt av sig själv, ett tag i sekunden. Ta fart ger ett tag till, men aldrig närmare ett hinder än ett tag.
+- Nissen glider framåt av sig själv, ett tag i sekunden. Ta fart ger ett tag till, men aldrig närmare ett hinder än [beskedet hinner synas](#gott-om-tid-ägaren-2026-12-28-1159).
 - Fyra rader hinder (vid 6, 12, 18 och 24 tag), och på varje rad står något i alla fyra spåren. Inget spår är fritt. Varje rad har en av varje sort och varje spår får en av varje sort, så att det är lika svårt för alla.
 - Klädlina och granbåge: ducka. Isvak: hoppa. Snödriva: går bara att åka runt, genom att byta spår. Bredvid snödrivan finns alltid ett spår att byta till.
 - Pilen i snödrivans spår är bara ett tips. Man kraschar bara om man åker in i något.
-- Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. I nästa omgång är man med igen.
-- En rörelse upp till 2 sekunder före hindret, eller 0,5 sekunder efter (kamerans fördröjning), räknas.
+- Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
+- Se [gott om tid](#gott-om-tid-ägaren-2026-12-28-1159) för när en rörelse räknas.
 - Hopp, duckning, spårbyte och skjuts syns på nissen. Med mindre rörelse visas fallet som stillbild utan animationer.
 - Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan.
 
@@ -60,57 +60,42 @@ Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir
 ## Öva medan man väntar (ägaren 2026-12-28, #1071)
 Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”.
 
-- Den som väntar har en enda diskret knapp, ”Öva”. Den visar samma sak som [provläget](#provläget): kameran med guiden och räknarna.
+- Den som väntar har en enda diskret knapp, ”Öva”. Den visar samma sak som [provläget](#provläget): kameran med stegen, strecken och räknarna.
 - Övningen skickar ingenting och påverkar inte heatet som åks.
 - När det blir ens tur går samma kamera över till åket, utan ny fråga. Räknarna försvinner.
 - Den som inte övar får kameran först när det är ens tur.
 
-## Så känns rörelserna igen
-Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.
+## Kameran och rörelserna (ägaren 2026-12-28, #1159)
+Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-12-28-1143). Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning i mobilen, och servern får bara ord som `push` och `jump`. Ingen bild sparas eller skickas.
 
-1. Gå ur bild i fem sekunder. Bakgrunden tas först när bilden har varit stilla i en sekund, senast efter 8,5 sekunder.
-2. Ställ dig så att hela du syns och stå still. I helkroppsläget godtas utgångsläget bara när huvud och fötter ryms med luft över och under, kroppen är mycket högre än bred, stor nog och mitt i bilden. Annars står det vad man ska göra: backa, gå närmare eller ställ dig i mitten. Det gäller både en stående mobil och en liggande datorkamera.
-3. Ett ben ut åt sidan = en skjuts. Ett litet hopp (omkring en tjugondel av kroppens höjd) = hopp. Ett grunt knäböj = duckning. Fötterna måste synas. Ett steg i sidled = byta spår.
+| Gör så | Händer |
+| --- | --- |
+| Ena handen och andra benet utåt, sedan tvärtom | Ta fart, dubbelt |
+| En hand eller fot utåt | Ta fart |
+| Upp förbi det gröna heldragna strecket | Hoppa |
+| Ner förbi det gula streckade strecket | Ducka |
+| Arm och ben åt samma sida (0,4 sekunder) | Byt spår dit, utan fart |
 
-En rörelse räknas inte igen förrän den har släppts ordentligt (halvvägs tillbaka, i två bilder). Bakgrunden och utgångsläget följer sakta med, så att kamerans exponering inte stör. Syns inte fötterna längre räknas inga rörelser förrän man har backat.
+- Stegen: mitten, armbågarna ut, hoppa, ducka, vänster, höger.
+- Hopp och duck mäts på hur överkroppen flyttar sig i höjdled, mot läget när man sist stod stilla. En nick räcker inte.
+- Medan arm och ben hålls åt samma sida visas en mätare. En sväng per gång man går in.
+- Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder.
 
-Ingen bild sparas eller skickas. Servern får bara ord som `push` och `jump`, och räknar själv var nisserna är. Högst ett tag per 250 ms räknas. ↻ börjar om med kameran.
-
-## Guiden i kamerabilden (ägaren 2026-12-28, #1057)
-Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”.
-
-- Ovanpå kamerabilden ligger en ljus, stående figur. Huvudet börjar en tiondel ned och fötterna slutar en tiondel upp, så att man ser hur stor man ska vara.
-- Båda lägena visas tills man passar in: hela kroppen (streckad) och bara överkroppen (prickad), med text. Sedan står den som gäller kvar, heldragen med en bock. Aldrig bara färg.
-- En kort mening i taget: Gå ur bild, Ställ dig i figuren, Backa, Gå närmare, Ställ dig i mitten, Stå still, Redo (med vilket läge som gäller).
-- Kamerans vidaste vinkel (minsta zoom) väljs när webbläsaren stödjer det.
-- Samma i spelet och i provläget. Ingen annan text på mobilen utöver varningen om golvet.
-- Rutan följer kamerans form, stående eller liggande.
-
-## Läget för litet utrymme (ägaren 2026-12-28)
-Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet” och ”ja, lägg till läget för litet utrymme”.
-
-| Rörelse | Hela kroppen | Bara överkroppen |
-| --- | --- | --- |
-| Vänster, höger | steg i sidled | luta åt sidan |
-| Hoppa | litet hopp | res eller sträck upp dig snabbt |
-| Ducka | grunt knäböj | huka |
-| Ta fart | ett ben ut åt sidan | armarna ut åt sidorna |
-
-- Spelet väljer själv. Överkroppsläget tas när huvud och axlar har synts stilla i 2,5 sekunder och resten av kroppen är utanför bildens nederkant, även sittande. Ett ansikte som fyller bilden godtas inte.
-- Hela kroppen går före: så fort den ryms och står stilla byter spelet tillbaka.
-- En nickning eller huvudvridning räknas inte. Axlarna måste följa med.
-- Tolkning, inte bekräftad: gränserna räknas som andelar av axelbredden (luta en femtedel, sträcka upp en tiondel, huka en sjundedel).
+## Gott om tid (ägaren 2026-12-28, #1159)
+- Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).
+- Mobilen visar då stort vad man ska göra, med nedräkning och ljudsignal.
+- En rörelse upp till 2,5 sekunder före hindret, eller 0,7 sekunder efter, räknas.
 
 ## Tillgänglighet och säkerhet
 - Man styr med kroppen. Den diskreta ♿-symbolen ger knappar för alla rörelser efter en bekräftelse, för den som inte kan röra sig eller när kameran inte fungerar. Valet sparas i mobilen och går inte att ändra under ett åk (ägaren 2026-12-28, #1143).
-- Mobilen mäter ljuset och säger till när det är för mörkt. Provläget visar hopp- och ducknivån och ljuset.
+- Mobilen mäter ljuset och säger till när det är för mörkt.
 - TV och mobil säger före start att golvet ska vara fritt från saker.
 - Vad man ska göra sägs med symbol och ord, aldrig bara färg.
 
 ## Provläget
-`/?prova=skridskor` visar kameran med siluetten och kroppens ruta ovanpå (heldragen när den godtas, streckad annars), vad som känns igen och hur många gånger. Ingen TV, inget rum och ingen anslutning.
+`/?prova=skridskor` visar samma kamera, steg och streck, och räknar rörelserna. Ingen TV, inget rum och ingen anslutning.
 
 ## Testgränser
-- Igenkänningen (`web/src/skridsko/motion.ts`): påhittade gråskale- och färgbilder in, rörelser ut. Förhandsvisningen och siluetten speglas, så spelarens höger är till höger på skärmen.
-- Reglerna: spelmotorns `play` och `view`. Socket.IO för att mobilens rörelser når TV:n. Playwright med låtsaskamera.
-- **Inte provat:** igenkänningen på en riktig mobil, med verkligt ljus och verkliga rörelser. Trösklarna i `motion.ts` kan behöva justeras.
+- Igenkänningen (`web/src/lopp/follow.ts` och `steps.ts`): påhittade bildrutor in, rörelser och steg ut.
+- Reglerna: spelmotorns `play` och `view`. Socket.IO för att mobilens rörelser når TV:n. Playwright med låtsaskamera och ritad figur.
+- **Inte provat:** igenkänningen på en riktig mobil, med verkligt ljus och verkliga rörelser.
