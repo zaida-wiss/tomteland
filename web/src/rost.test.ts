@@ -18,3 +18,15 @@ it('två talklipp hörs aldrig samtidigt', () => {
   first.play()
   expect([first.paused, second.paused]).toEqual([false, true])
 })
+
+// #1138: ett skämt i förbifarten klipper aldrig av någon.
+it('ett skämt tystar inte den som redan talar', () => {
+  const [other, quip] = [new Clip(), new Clip()]
+  duckWhile(other)
+  duckWhile(quip, true)
+  other.play()
+  quip.play()
+  expect(other.paused).toBe(false)
+  other.pause()
+  quip.pause()
+})

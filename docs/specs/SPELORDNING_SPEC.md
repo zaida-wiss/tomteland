@@ -38,7 +38,7 @@ Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en l
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
 
-## En sak i taget (beslut 2026-12-28, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+## En sak i taget (beslut 2026-12-28, #1132)
 
 - Varje minispel, även Would you rather, presenteras först på TV:n, utan nedräkning. Det börjar när alla visat Redo (Starta ändå och TV:ns Sluta vänta på Redo gäller).
 - Från presentationen till resultatet visas och hörs inga ledtrådar, anonyma eller köpta samtal, tips om mysteriet eller presentationer av byns invånare. Berättarens spelskämt och speltips får finnas.

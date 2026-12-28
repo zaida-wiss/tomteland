@@ -234,7 +234,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   const held = applied && holdRound(game, syncUtslag(addEarned(game, applied), context), context)
   // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
   const played = held && context ? comment(game, held, context, scripted(held)) : held
-  return played?.told && played.told !== narration(played) ? { ...played, told: undefined } : played
+  return played?.told && played.told !== scripted(played) ? { ...played, told: undefined } : played
 }
 
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -1149,21 +1149,21 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const present = online ? game.players.filter(p => !game.left.includes(p) && online.includes(p)) : undefined
   const own = player !== undefined && game.players.includes(player)
   const spoken = narration(game)
-  const target = spoken && game.quip?.clip === spoken ? game.quip.player : undefined
-  const about = target === undefined ? undefined : {
-    seat: game.players.indexOf(target) + 1,
-    clip: [nameClip(names?.[game.players.indexOf(target)]), spoken].filter(Boolean).join('+')
-  }
+  // Skämt och tips (#1108, #1115) går för sig: berättarens vanliga textruta är orörd och ingen ombeds vänta.
+  const aside = spoken && game.quip?.clip === spoken ? game.quip : undefined
+  const written = aside ? scripted(game) : spoken
+  const seat = aside?.player === undefined ? undefined : game.players.indexOf(aside.player) + 1
   const tip = own && tipView(game, player, now)
   const seen: GameView = {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
     ...placeAt(game) && { place: placeAt(game) },
     ...player === undefined && { story: presentation(game), ...spoken && { narration: spoken } },
-    ...spoken && { narrationText: narrationManuscript()[spoken] },
-    // Skämt och tips (#1108) gäller en viss nisse: namnet sägs först, och TV:n visar vem.
-    ...about && { narrationFor: about.seat, ...player === undefined && { narration: about.clip } },
-    ...spoken && spoken !== game.told && { narrating: true },
+    ...written && { narrationText: narrationManuscript()[written] },
+    // Namnet sägs före repliken (#1108). TV:n skriver den som en liten rad.
+    ...aside && { skamt: { text: narrationManuscript()[aside.clip]!, ...seat && { seat } } },
+    ...aside && seat && player === undefined && { narration: [nameClip(names?.[seat - 1]), aside.clip].filter(Boolean).join('+') },
+    ...!aside && spoken && spoken !== game.told && { narrating: true },
     phase: game.phase, paused: game.paused, players: remaining,
     // I lobbyn visar läget vilket val som är låst. Under spelet behövs det bara i läge B.
     ...game.mode && (game.mode === 'mini' || game.phase === 'lobby') && { mode: game.mode },

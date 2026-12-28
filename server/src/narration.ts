@@ -54,13 +54,15 @@ export function narrationManuscript(): Record<string, string> {
 export function narration(game: Game): string | undefined {
   const text = scripted(game)
   const quip = game.quip
-  // Resultatlistorna visas utan berättare (#514, #529, #760).
-  const listed = !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished)
-  if (!quip || listed || game.paused || game.phase === 'lobby' || game.phase === 'final' || game.news || game.auction || game.menu) return text
+  if (!quip || silenced(game)) return text
   // Repliken sägs klart även om omgången hinner ta slut, och texten före den spelas inte om.
   if (!quip.done && quip.phase === game.phase) return quip.clip
   return text === quip.over && spot(game)?.key === quip.key ? undefined : text
 }
+
+/** Lägen då inget skämt hörs: paus, larm, auktion, meny, resultatlistor (#514, #529, #760), lobby och final. */
+export const silenced = (game: Game) => !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished ||
+  game.paused || game.news || game.auction || game.menu) || game.phase === 'lobby' || game.phase === 'final'
 
 /** Berättarens vanliga text för läget. */
 export function scripted(game: Game): string | undefined {
