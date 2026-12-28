@@ -46,7 +46,7 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
       ) : skating.stage === 'done' ? <p>Klart!</p> : (
         <>
           <p className="skridsko-lage">
-            <span>Omgång {skating.round} av {skating.rounds}{skating.heats > 1 && ` · Heat ${skating.heat} av ${skating.heats}`}</span>
+            <span>Omgång {skating.round} av {skating.rounds}</span>
             {skating.stage === 'countdown'
               ? <strong> · {skating.round === 1 ? 'Ställ upp mobilerna. ' + GOLVET + ' ' : ''}Start om <span role="timer">{left}</span></strong>
               : <span> · <span role="timer">{left}</span> s kvar</span>}
@@ -124,7 +124,7 @@ export function SkridskoMobil({ skating, send }: { skating: Skating, send: (move
   return (
     <div className="skridsko">
       {skating.round === 1 && skating.stage === 'countdown' && <p>{GOLVET}</p>}
-      {!skating.me && <p>Ditt heat: {skating.turn} av {skating.heats}. Nu åker heat {skating.heat}.</p>}
+      {!skating.me && <p>Du åker i omgång {skating.turn}. Nu åker omgång {skating.round}.</p>}
       {skating.me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
       <Kamera move={send} />
     </div>

@@ -82,7 +82,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
             const off = (i - (skating.racers.length - 1) / 2) / skating.racers.length * 1.5
             const { name, portrait } = racer(seat)
             return (
-              <li key={seat} data-seat={seat} data-pos={pos} style={at(MITT + off * half, y, 22 * size, size + .01)}>
+              <li key={seat} data-seat={seat} data-pos={pos} style={at(MITT + off * Math.min(half, 55), y, 22 * size, size + .01)}>
                 {ms !== undefined ? <strong>🏁 {seconds(ms)}</strong> : waiting ? <strong>{HINDER[waiting][1]}</strong> : null}
                 <span className="skridsko-nisse">{portrait}<span aria-hidden="true">⛸</span></span>
                 <span className="skridsko-namn">{name}</span>

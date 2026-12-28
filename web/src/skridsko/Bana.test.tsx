@@ -35,7 +35,7 @@ describe('resan mot kyrkan', () => {
   // Alla tre ligger i sidan från början, så att de är hämtade innan de tonas in.
   it('har alla tre bilderna från start och visar dem i ordning till mål', () => {
     const at = (pos: number) => renderToStaticMarkup(<Bana racer={() => ({ name: 'Nisse', portrait: null })} skating={{
-      stage: 'racing', round: 1, rounds: 6, heat: 1, heats: 1, length: 30, remaining: 1000, track: [], racers: [{ seat: 1, pos }]
+      stage: 'racing', round: 1, rounds: 6, length: 30, remaining: 1000, track: [], racers: [{ seat: 1, pos }]
     }} />)
     expect([...at(0).matchAll(/class="skridsko-vy" src="([^"]+)"/g)].map(m => m[1])).toEqual([
       '/bakgrunder/skridskobanan.webp', '/bakgrunder/skridskobanan-halvvags.webp', '/bakgrunder/skridskobanan-framme.webp'

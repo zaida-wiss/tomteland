@@ -11,7 +11,7 @@
 ## Val som ägaren inte har tagit ställning till
 Det enklaste är valt. Ändra det ägaren vill.
 
-- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)), färre när heaten inte går jämnt upp (se [heat](#heat-ägaren-2026-12-28-1052)). En bana är 30 tag lång med fyra hinder, och alla tre sorterna finns på varje bana. Alla åker samma bana.
+- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång med fyra hinder, och alla tre sorterna finns på varje bana. Alla åker samma bana.
 - Vid ett hinder står nissen kvar tills rätt rörelse kommer. En rörelse upp till 1,5 sekunder före räcker. Ingen åker ut.
 - Hinder: stock = hoppa, hål = hoppa, vänster eller höger, snötung gren = ducka.
 - En omgång slutar när alla anslutna är i mål, senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
@@ -33,9 +33,14 @@ Det enklaste är valt. Ändra det ägaren vill.
 Tolkningar, inte bekräftade: kameran följer mitten av klungan. Pilen visar bara en väg; hopp och båda sidorna klarar hålet som förut.
 
 ## Heat (ägaren 2026-12-28, #1052)
-Upp till 5 spelare åker alla samtidigt. Från 6 delas de i heat om 2–3, och med många upp till 5 per heat i ungefär sex heat. Ingen åker ensam. Exempel: 6 = 3+3, 7 = 3+2+2, 30 = 6 heat om 5.
+Ägaren: skridskoåkningen ska ha 6 omgångar, och alla spelare måste få åka.
 
-Tolkning, inte bekräftad: en omgång är ett heat, och alla heat åker lika många gånger. Därför blir det 6 omgångar med 1, 2, 3 eller 6 heat, 4 omgångar med 4 heat och 5 med 5 heat. Den som väntar ser sitt heat på mobilen och kan ställa upp kameran.
+- Alltid 6 omgångar, och en omgång är ett heat.
+- 2–5 spelare: alla åker i alla 6 omgångar.
+- 6–30 spelare: 6 heat om 2–5. Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra. Ingen åker ensam.
+- Den som väntar ser på mobilen vilken omgång den åker i och kan ställa upp kameran. Den som har åkt klart tittar på TV:n.
+
+Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir små: två åk för 6–11 spelare, ett för 12–30.
 
 ## Så känns rörelserna igen
 Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.

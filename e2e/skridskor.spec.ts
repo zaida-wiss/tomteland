@@ -44,11 +44,11 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
 
-  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(3)
-  // #1052: tio spelare delas i fyra heat. De som väntar får veta sin tur och kan ställa upp kameran under tiden.
-  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 1 av 4')
-  await expect(phones[3]!.locator('.skridsko')).toContainText('Ditt heat: 2 av 4')
-  await expect(phones[3]!.locator('video:not(.awake)')).toHaveCount(1)
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
+  // #1052: tio spelare delas i sex heat, ett per omgång. De som väntar får veta sin tur och kan ställa upp kameran.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 6')
+  await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 2')
+  await expect(phones[4]!.locator('video:not(.awake)')).toHaveCount(1)
   // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Dekoren står still för den som vill ha mindre rörelse.
   const bana = tv.locator('.skridsko-bana')
   await expect(bana.getByRole('img', { name: /^(Hoppa!|Hoppa eller sväng!|Ducka!)$/ }).first()).toBeVisible()

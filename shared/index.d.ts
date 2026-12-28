@@ -239,10 +239,7 @@ export interface GameView {
     round: number
     rounds: number
     length: number
-    /** Heatet som åker nu och antalet heat (#1052). */
-    heat: number
-    heats: number
-    /** Spelarens eget heat, bara på mobilen. */
+    /** Spelarens nästa omgång (#1052), bara på mobilen. Saknas när man har åkt klart. */
     turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
