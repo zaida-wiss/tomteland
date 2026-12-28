@@ -243,6 +243,8 @@ export interface GameView {
      * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
     me?: {
       tiles: string[], groups: number[], placed: (number | null)[], solved: string[]
+      /** Rutorna som hjälpen har fyllt åt ett barn (#550). De bokstäverna sitter fast. */
+      locked?: number[]
       /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
       hint?: number
     }

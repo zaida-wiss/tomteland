@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Bokstavsgröten: inga omgångar (ägaren, ärende #1011)
+Ägaren: Bokstavsgröten ska inte ha sex omgångar. Man gör så många ord man hinner på den utsatta tiden, en enda gång. Ersätter ”6 omgångar” för det här minispelet. Tiden är sex minuter (beslut 2026-12-25). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-28 – Bokstavsgröten: hjälpta ord räknas (ärende #550)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-24: ett ord som barnhjälpen gör färdigt räknas som löst.
+
 ## 2026-12-28 – Skridskoåkningen har 6 omgångar och alla får åka (ägaren, #1052, #1011)
 Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker alla i alla 6. Från 6 delas de i 6 heat om 2–5 där alla åker lika många gånger. Ersätter tolkningen samma dag att alla heat åker lika många gånger, med 4 eller 5 omgångar. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
 

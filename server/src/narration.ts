@@ -28,7 +28,7 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-paketet':
       'Paketet tickar! Ju längre ni vågar hålla i det, desto bättre. Men skicka vidare på mobilen innan det smäller. Vi spelar tre omgångar.',
     'berattare-bokstavsgroten':
-      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
     ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
