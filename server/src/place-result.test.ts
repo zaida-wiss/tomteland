@@ -40,7 +40,7 @@ describe('platsens resultat', () => {
     const before = { ...preparing(), coins: { a: 40 } }
     expect(view(before).result).toBeUndefined()
     const result = finished(before)
-    const rows = [{ seat: 1, earned: 50, total: 90 }, { seat: 2, earned: 50, total: 50 }, { seat: 3, earned: 50, total: 50 }]
+    const rows = [{ seat: 1, earned: 80, total: 120 }, { seat: 2, earned: 80, total: 80 }, { seat: 3, earned: 70, total: 70 }]
     expect(view(result).result?.rows).toEqual(rows)
     expect(view(result, 'c').result).toEqual(view(result).result)
   })

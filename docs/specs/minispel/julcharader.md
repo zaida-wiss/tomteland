@@ -25,16 +25,26 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Varje kort visar en bild och frasen (ägaren 2026-12-27). Tills bilden finns visas en enkel symbol. Bilden läggs in som `web/public/charader/<lista>-<nr>.webp` (512 × 512), utan kodändring. `<lista>` är `family`, `traditional`, `playful` eller `child`, och `<nr>` är frasens nummer i [fraslistan](JULCHARADER_FRASER.md) med två siffror, till exempel `child-05.webp` för ”En katt”. Prompter finns i [bildprompterna](JULCHARADER_BILDPROMPTAR.md).
 - Charaden pågår tills alla anslutna gissare har valt rätt, eller tiden är ute (ägaren 2026-12-27). En frånkopplad väntas aldrig in. Den som har gissat rätt ser det och väntar.
 - Det går att trycka först när klockan går, alltså efter läsningen (tolkning).
-- TV:n visar under charaden vilka som har gissat rätt, med ansikte och namn i den ordning de tryckte. Efteråt visar TV:n ett kort per val, rätt svar först, med bild, text och nissarna som valde det under, tills alla har tryckt Klar. Upp till tre på samma val visas som hela nissar med namn, de rätta med +50 poäng och ingen totalsumma (ägaren 2026-12-28, #1103); fler än tre visas bara som ansikten (ägaren 2026-12-27, #1047). Mobilen visar bara det egna resultatet och ”Titta på TV:n” (#981). TV:n kan gå vidare. Sedan börjar nästa charad. Efter den sista kommer [resultatlistan](README.md#resultat-och-poäng-beslut-2026-12-24).
+- TV:n visar under charaden vilka som har gissat rätt, med ansikte och namn i den ordning de tryckte. Efteråt visar TV:n ett kort per val, rätt svar först, med bild, text och nissarna som valde det under, tills alla har tryckt Klar. Upp till tre på samma val visas som hela nissar med namn, de rätta med sina poäng och ingen totalsumma (ägaren 2026-12-28, #1103); fler än tre visas bara som ansikten (ägaren 2026-12-27, #1047). Mobilen visar bara det egna resultatet och ”Titta på TV:n” (#981). TV:n kan gå vidare. Sedan börjar nästa charad. Efter den sista kommer [resultatlistan](README.md#resultat-och-poäng-beslut-2026-12-24).
 
 ## Omgångar och poäng (beslut 2026-12-27)
 Ägaren: ”ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng.” Ersätter lagen (#554, #771), potten och direktutdelningen (#905). Byggt i [#974](https://github.com/zaida-wiss/tomteland/issues/974).
 
-- Alla gissar för sig själva. Varje rätt gissning ger 50 poäng, en gång per charad.
+- Alla gissar för sig själva och får poäng för en rätt gissning en gång per charad. Hur många beror på [ordningen](#snabbast-får-mest-ägaren-2026-12-28).
 - Poängen summeras över alla charader. Tomtepengarna delas ut när minispelet är slut.
 - Den som har visat får lika mycket som den gissare som fått mest (tolkning: det ersätter de egna gissningspoängen, det läggs inte ihop).
 - Hoppar TV:n över minispelet delas det som hittills är intjänat ut. Den som har lämnat får inget (tolkning).
 - Ingen vinnare utses och inget utslag spelas.
+
+### Snabbast får mest (ägaren 2026-12-28)
+Ägaren: ”i pictionary och charader ska man få mer poäng om man var snabbare än de andra”, ”de som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0” ([#1201](https://github.com/zaida-wiss/tomteland/issues/1201)). Samma regel i [Rita-gissa](rita-gissa.md). Siffrorna och resten är tolkningar som ägaren inte har bekräftat:
+
+- Den som gissar rätt först får 80 poäng, sedan 10 mindre per plats och aldrig under 20: 80, 70, 60, 50, 40, 30, 20, 20 …
+- Fel kort eller inget rätt svar ger 0. Fel tryck före det rätta drar inget, men tar tid.
+- Ordningen är den servern tar emot de rätta trycken i. Ett rätt svar går inte att ändra.
+- Över tio spelare räknas ordningen inom laget, eftersom varje lag har en egen fras. Lagen tävlar inte mot varandra.
+- Den som visar får som förut lika mycket som den som gissat bäst.
+- TV:ns resultat visar var och ens poäng, mobilen den egna.
 
 ### Antal charader och vem som visar
 Sex charader oavsett antal spelare (ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
