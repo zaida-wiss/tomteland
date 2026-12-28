@@ -2,7 +2,7 @@ import type { GameView } from '@tomteland/shared'
 import './meny.css'
 
 // Menyn i läge B (#816). Symbolen och namnet säger vilket spel det är, aldrig färgen.
-const SPEL: Record<string, [symbol: string, namn: string]> = {
+export const SPEL: Record<string, [symbol: string, namn: string]> = {
   'would-you-rather': ['🤔', 'Would you rather'],
   julcharader: ['🎭', 'Julcharader'],
   'gissa-tiden': ['⏱️', 'Gissa tiden'],
