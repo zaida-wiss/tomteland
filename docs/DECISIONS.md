@@ -8,6 +8,11 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
 
+## 2026-12-28 – Julmusik i bakgrunden på samtliga spel (ägaren, [#1109](https://github.com/zaida-wiss/tomteland/issues/1109))
+Ägaren: ”kan man även få lite passande julmusik i bakgrunden?”, ”ja, bygg julmusiken” och ”Lägg till julmusik i bakgrunden på samtliga spel.” Musiken hörs på TV:n genom hela spelet och under alla minispel, även kommande, se [minispelsreglerna](specs/minispel/README.md#julmusik-beslut-2026-12-28-1109).
+
+Tolkningar, ej bekräftade: musiken hörs bara på TV:n, inte i mobilerna eller på tittarlänken; den börjar vid första trycket på TV:n, sänks medan något talar och stängs av med TV:ns ljudknapp (samma knapp som för berättaren); fem fria melodier spelas i tur och ordning som speldosa, syntetiserade i webbläsaren utan ljudfiler.
+
 ## 2026-12-28 – Skridskoloppet (ägaren, [#1107](https://github.com/zaida-wiss/tomteland/issues/1107))
 Ett nytt minispel i Bara minispel, skilt från skridskoåkningen med hinder: rakt fram, farten beror på hur ofta man gungar i sidled, stannar man åt ett håll åker man dit och i snödrivan är man ute. Alla startar på samma linje, den snabbare syns längre fram och bilden följer den sista som är kvar genom ägarens fyra bilder till kyrkan. Tolkningarna (heat om högst fem, takt, gränser, pott) står i [specen](specs/minispel/skridskolopp.md#tolkningar-ej-bekräftade).
 

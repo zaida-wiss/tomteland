@@ -4,6 +4,7 @@ import { Icon, SymbolButton } from './Icon'
 import './bokstavsgroten.css'
 import { Vantevy } from './Vantevy'
 import { Resultattabell, type Resultatprofiler } from './Resultattabell'
+import { duckWhile } from './julmusik'
 
 type Letters = NonNullable<GameView['letters']>
 type Move = (from: number, to: number | null) => void
@@ -181,6 +182,7 @@ function useGlide(area: RefObject<HTMLDivElement | null>, word: string, board: s
 function listen() {
   const sound = new Audio('/audio/bokstavsgroten-hjalp.mp3')
   sound.volume = 0.4
+  duckWhile(sound)
   void sound.play().catch(() => {})
 }
 

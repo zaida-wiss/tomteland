@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { isMuted, onMuteChange } from './sound'
 import { alvar, type Alv } from './alvar'
 import './narrator.css'
+import { duckWhile } from './julmusik'
 
 // Alven som berättar. Står utanför Tomtebyn och berättar bara vad som händer där.
 export function NarratorElf({ speaking, alv = alvar[0] }: { speaking: boolean, alv?: Alv }) {
@@ -111,6 +112,7 @@ export function Narrator({ clip, alv, fallbackMs = 6000, onProgress, onEnd }: {
     const start = () => { void play().catch(() => {}) }
     sounds.forEach((sound, i) => {
       const last = i === sounds.length - 1
+      duckWhile(sound)
       sound.onplaying = () => { window.clearInterval(simulated); simulated = undefined; setSpeaking(true) }
       sound.ontimeupdate = () => { if (last && sound.duration) progress.current?.(Math.min(1, sound.currentTime / sound.duration)) }
       sound.onpause = () => { if (last) setSpeaking(false) }
