@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
+import { ReadyButton } from './ReadyCall'
 import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPortrait } from './ElfPortrait'
@@ -169,7 +170,7 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
             ? <Vantevy skickat="Du är klar för nästa fråga" />
             : <>
               <p role="status">Titta på TV:n: nu syns var alla ställde sig.</p>
-              <button className="wyr-main nasta" onClick={next}>Nästa fråga</button>
+              <ReadyButton text="Redo" onClick={next} />
             </>}
         </>
       ) : wyr.me.answered ? (

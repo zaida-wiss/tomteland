@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, redoRound } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -80,6 +80,8 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
   await expectNothingCut(tv, 'TV resultat')
 
+  // #1075: nästa omgång väntar på Redo.
+  await redoRound(tv, phones, 2, 6)
   // Nästa i tur: den första avstår och den andra startar.
   await expect(first.getByRole('group', { name: 'Ja eller Nej' })).toBeVisible({ timeout: 10000 })
   await first.getByRole('button', { name: 'Avstå', exact: true }).click()

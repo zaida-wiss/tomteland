@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { expectPlayers, violations } from './helpers.js'
+import { expectPlayers, violations, redoRound } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { joinGame } from './intro.js'
 
@@ -43,6 +43,8 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await tv.locator('.meny').getByRole('button', { name: /^Skridskoåkning/ }).click()
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  // #1075: de som åker i första heatet ställer upp sig och trycker Redo.
+  await redoRound(tv, phones.slice(0, 4), 1, 6)
 
   await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
   // #1052: tio spelare delas i sex heat, ett per omgång. De som väntar får veta sin tur och kan öva.
@@ -107,7 +109,9 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
     await phones[0]!.screenshot({ path: process.env.BILDER + '/mobil-krasch.png' })
     await tv.screenshot({ path: process.env.BILDER + '/tv-krasch.png' })
   }
-  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6', { timeout: 15000 })
+  // #1075: nästa heat väntar på Redo från dem som åker. Beskedet står kvar hos den som kraschade.
+  await redoRound(tv, phones.slice(4, 8), 2, 6)
+  await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6')
   await expect(besked).toBeVisible()
 
   tv.once('dialog', dialog => void dialog.accept())
@@ -124,6 +128,7 @@ test('den som väntar övar utan att påverka heatet, och kameran följer med ti
   await tv.locator('.meny').getByRole('button', { name: /^Skridskoåkning/ }).click()
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await redoRound(tv, phones.slice(0, 2), 1, 6)
 
   // Sex spelare ger två per heat. Den tredje åker i omgång 2.
   const waiting = phones[2]!
@@ -157,7 +162,7 @@ test('den som väntar övar utan att påverka heatet, och kameran följer med ti
   await Promise.all(phones.slice(0, 2).map(async phone => {
     const hint = phone.getByRole('status').filter({ hasText: 'I ditt spår:' })
     const end = Date.now() + 60000
-    while (Date.now() < end && (await tv.locator('.skridsko-lage').innerText()).includes('Omgång 1') && !await phone.getByText('I mål!').isVisible() && !await phone.getByRole('alert').isVisible()) {
+    while (Date.now() < end && !await tv.getByRole('heading', { name: 'Omgång 2 av 6' }).isVisible() && !await phone.getByText('I mål!').isVisible() && !await phone.getByRole('alert').isVisible()) {
       const text = await hint.innerText({ timeout: 500 }).catch(() => '')
       const move = RORELSE.find(([pattern]) => pattern.test(text))?.[1]
       if (move) await phone.getByRole('button', { name: move, exact: true }).click({ timeout: 2000 }).catch(() => {})
@@ -165,6 +170,8 @@ test('den som väntar övar utan att påverka heatet, och kameran följer med ti
     }
     await expect(phone.getByRole('alert')).toHaveCount(0)
   }))
+  // #1075: heat 2 väntar på Redo från dem som åker, med kameran kvar.
+  await redoRound(tv, phones.slice(2, 4), 2, 6)
   await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 2 av 6')
 
   // Min tur: samma kamera, ingen ny fråga, och räknarna är borta.

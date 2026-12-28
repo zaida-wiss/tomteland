@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 import { clears, COUNTDOWN, FIRST_COUNTDOWN, GLIDE, GRACE, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK, type Obstacle } from './skating.js'
 
 // Skridskoåkningen (#1016, #1077). Testgräns: spelmotorns play() och view() med styrd klocka.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { newGame, play, view, type Game } from './engine.js'
+import { newGame, view, type Game } from './engine.js'
+import { play } from './testPlay.js'
 import { cardId } from './drawing.js'
 
 // Testgräns: Rita-gissa (ägaren 2026-12-27) via play() och view(). Tiden kommer från context.now.

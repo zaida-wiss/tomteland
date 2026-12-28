@@ -118,8 +118,16 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   expect(await coins).toBe(50)
 
   // Efter resultatet går turen vidare av sig själv.
-  const next = seen(second, bet => bet.stage === 'betting')
+  // #1075: nästa omgång väntar på Redo från alla.
+  const held = new Promise<GameView>(resolve => {
+    const listen = (game: GameView) => { if (game.preparation) { second.off('game', listen); resolve(game) } }
+    second.on('game', listen)
+  })
   now += 6000
+  const { preparation, phase } = await held
+  expect(preparation).toMatchObject({ round: 2, rounds: 6 })
+  const next = seen(second, bet => bet.stage === 'betting')
+  for (const phone of [first, second]) phone.emit('ready', phase)
   expect((await next).bet).toMatchObject({ actor: 2, mine: true })
   // Den som är barn tittar nu och avstår, så att klockan kan starta för den andra.
   const cleared = seen(second, bet => bet.stage === 'ready')

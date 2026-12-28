@@ -68,3 +68,11 @@ export async function violations(page: Page) {
   const result = await new AxeBuilder({ page }).withRules(rules).analyze()
   return result.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
 }
+
+// #1075: inför varje ny runda trycker alla Redo. `phones` är de som väntas.
+export async function redoRound(tv: Page, phones: Page[], round: number, rounds: number) {
+  const title = tv.getByRole('heading', { name: `Omgång ${round} av ${rounds}` })
+  await expect(title).toBeVisible({ timeout: 45000 })
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(title).toHaveCount(0)
+}

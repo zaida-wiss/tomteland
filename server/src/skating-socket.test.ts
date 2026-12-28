@@ -43,7 +43,11 @@ it('mobilens rörelser flyttar den egna nissen på TV:n', async () => {
   const prepared = view(phones[0]!, game => !!game.preparation)
   tv.emit('pick', 'skridskor')
   const { phase } = await prepared
-  const countdown = view(tv, game => !!game.skating)
+  // #1075: efter förberedelsen ställer åkarna upp sig och trycker Redo inför heatet.
+  const lining = view(tv, game => game.preparation?.round === 1)
+  for (const phone of phones) phone.emit('ready', phase)
+  await lining
+  const countdown = view(tv, game => !!game.skating && !game.preparation)
   for (const phone of phones) phone.emit('ready', phase)
   await countdown
   const racing = view(tv, game => game.skating?.stage === 'racing')
