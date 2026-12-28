@@ -76,6 +76,8 @@ html[data-scene=kyrkan] #root { --scene: url(/bakgrunder/kyrkan.webp) }
 /* TV:n har all text på glas, så där är toningen lätt och scenen syns genom panelerna (#1122). Mobilens text ligger fritt och behåller den mörkare. */
 /* Bara toningen ändras: bildens mått och läge står kvar. Lobbyn har inga paneler och behåller den mörkare. */
 #root:has(> main.tv):not(:has(.tv > .invite)) { background-image: linear-gradient(#0d203e73, #0d203e40 45%, #0d203e73), var(--scene) }
+/* Mobilens text ligger fritt: jämn toning som klarar minst 5:1 för ljus och gul text även över helvit bild (#1187). */
+#root:has(> main:not(.tv)) { background-image: linear-gradient(#0d203ebd, #0d203ebd), var(--scene) }
 
 /* Vad som har hänt (#1122): händelsens bild fyller skärmen, utan ruta över. Den stående mobilen beskär kring det viktiga. */
 html[data-scene=handelse-theft] #root { --scene: url(/handelser/theft.webp); --scene-x: 60% }
