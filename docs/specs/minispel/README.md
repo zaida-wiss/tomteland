@@ -31,6 +31,28 @@ Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först oc
 ## Tänd skärm (beslut 2026-12-28)
 Alla minispel, även kommande, håller skärmen tänd på mobil och TV medan de pågår, också för den som väntar eller övar. Det sker för hela spelet i [awake.ts](../../../web/src/awake.ts); ett nytt minispel eller en ny sida utanför spelet får inte stänga av det.
 
+## Berättarens skämt och tips (ägaren 2026-12-28, #1115)
+Berättaren kan tilltala en viss nisse: nissenamnet och sedan en förinspelad replik, med förnamnet stort på TV:n. Aldrig hånfullt, och det ska fungera för små barn. Ett nytt minispel får sina repliker i [quips.ts](../../../server/src/quips.ts).
+
+Tolkningar, ej bekräftade:
+- Högst en kommentar per omgång, lottad, aldrig samma två gånger i rad.
+- Aldrig innan berättarens vanliga text är sagd, och den spelas inte om efteråt.
+- Aldrig något hemligt: inga uppdrag, rätta svar, val eller satsningar.
+- Tyst på resultatlistorna och under ballongtävlingen.
+
+| Spel | Skämt när | Tips när |
+|---|---|---|
+| Julcharader | någon gissar rätt först | ingen har gissat efter 45 sekunder (till den som visar) |
+| Would you rather | rätt gissning om kompisen avslöjas | någon inte har svarat efter 30 sekunder |
+| Paketet | det smäller | – |
+| Säker på det? | utfallet visas | den på tur inte har börjat efter 20 sekunder |
+| Bokstavsgröten | första ordet löses | någon inte har löst något efter en minut |
+| Rita-gissa | någon gissar rätt först | tavlan är tom efter 20 sekunder |
+| Sorteringskampen | den första blir klar | – |
+| Reaktionsfoto | – | någon inte har tagit sitt foto efter 20 sekunder |
+| Gissa tiden, Ballongtävlingen | – | – |
+| Skridskoloppen | se [skridskolopp](skridskolopp.md) och [skridskoåkning](skridskoakning.md) | |
+
 ## Valens ordning
 Hemliga val ligger i blandad ordning på varje telefon och varje val, med samma funktion som i Would you rather (ägaren 2026-12-23). Skalor med naturlig ordning, till exempel misstanke 0–5 och insatsen 5, 10, 20, blandas inte (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #592.
 
