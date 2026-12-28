@@ -128,3 +128,16 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center; position: relative; z-index: 1 }
 /* I ett delat spår står den andres namn ovanför, så att namnen inte krockar. */
 .skridsko-banor li[data-share="1"] .skridsko-namn { order: -1 }
+
+/* Vad kameran har känt igen (#1139). Inget av det går att trycka på. */
+.skridsko ul.skridsko-sett { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; margin: 0; padding: 0; list-style: none }
+.skridsko-sett li[data-lit] { font-weight: bold; text-decoration: underline }
+.skridsko p.skridsko-sett { min-height: 1.5em; font-weight: bold }
+.skridsko-niva { position: absolute; left: 0; right: 0; border-top: 2px dashed #fff; color: #fff; text-shadow: 0 0 3px #0d203e, 0 0 3px #0d203e; font-size: .8rem; text-align: left; z-index: 1 }
+.skridsko p.skridsko-ljus[data-light] { padding: .3rem .8rem; border: 3px solid currentColor; border-radius: .6rem; font-size: 1.2rem; font-weight: bold }
+.skridsko p.skridsko-rullstol { align-self: flex-end; min-height: 2.75rem }
+.skridsko .skridsko-rullstol button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 2px solid transparent; background: transparent; box-shadow: none; font-size: 1.3rem }
+.skridsko .skridsko-rullstol button[aria-pressed=true] { border-color: currentColor }
+/* Symbolen ligger i marginalen bredvid ↻, utan att ta egen höjd. */
+.skridsko .skridsko-om + .skridsko-rullstol { margin-top: -3.25rem }
+.skridsko-rullstol > span { display: flex; align-items: center; gap: .3rem }

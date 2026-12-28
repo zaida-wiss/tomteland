@@ -8,6 +8,12 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar (ej bekräftade): ”förjar” betyder ”startar”. En sak i taget för ljud gäller per skärm; en mobil och TV:n kan fortfarande höras samtidigt när någon själv trycker på en ljudknapp. Se [spelordningen](specs/SPELORDNING_SPEC.md#en-sak-i-taget-beslut-2026-12-28-1132).
 
+## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
+
+## 2026-12-28 – Snabbloppet: under sex spelare åker man ensam (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”är man under 6 spelare så åker man ensam och i turordning på skridskorna” och ”på åka fort”. 2–5 spelare ger ett heat per spelare, från 6 delas de som förut i heat om högst fem. Hinderbanans grupper är oförändrade.
+
 ## 2026-12-28 – Slutbild när mysteriet är löst (ägaren, [#1136](https://github.com/zaida-wiss/tomteland/issues/1136))
 Ägaren: ”slutbild, när äventyret är löst”, med en bild per sorts händelse. Bilden fyller TV:n när en vinnare är utsedd. Sorten skickas tillsammans med lösningen, aldrig tidigare än lösningen. Filer: `web/public/handelser/<händelse>-lost.webp`. Se [spelordningen](specs/SPELORDNING_SPEC.md#slutbilden-beslut-2026-12-28-1136).
 
