@@ -11,6 +11,6 @@ export function visningsnamn(names: string[] | undefined, profiles: Namngiven[])
   const delat = (name: string) => first.filter(other => other?.toLocaleLowerCase('sv') === name.toLocaleLowerCase('sv')).length > 1
   return names.map((nisse, i) => {
     const name = first[i]
-    return !name ? nisse : delat(name) ? `${name} (${nisse})` : name
+    return !name ? nisse : delat(name) ? `${name} · ${nisse}` : name
   })
 }

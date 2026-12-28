@@ -11,7 +11,7 @@ describe('namnet som visas i minispelen (ägaren 2026-12-28)', () => {
 
   it('får nissenamnet efter sig när två har samma förnamn, så att de går att skilja åt', () => {
     expect(visningsnamn(nisse, [{ seat: 1, playerName: 'Kim' }, { seat: 2, playerName: 'kim' }, { seat: 3, playerName: 'Bo' }]))
-      .toEqual(['Kim (Bus-Nisse)', 'kim (Gröt-Nisse)', 'Bo'])
+      .toEqual(['Kim · Bus-Nisse', 'kim · Gröt-Nisse', 'Bo'])
   })
 
   it('är oförändrat utan namnlista', () => {

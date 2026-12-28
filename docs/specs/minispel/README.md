@@ -110,7 +110,7 @@ Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även f
 
 ## Namn (ägaren 2026-12-28, #1134)
 
-Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet inom parentes. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
+Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
 
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):

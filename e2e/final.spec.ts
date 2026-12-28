@@ -130,7 +130,7 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
 
   all({ phase: 'final', names: ['Kalle', 'Lisa'], final: { ...judged, tiebreak: [1, 2] } })
   for (const screen of [tv, phone]) {
-    await expect(screen.getByText('Lika! Kalle och Lisa löste mysteriet. Ett utslag avgör.')).toBeVisible()
+    await expect(screen.getByText('Lika! Kim och Lisa löste mysteriet. Ett utslag avgör.')).toBeVisible()
     expect(await violations(screen)).toEqual([])
   }
   await expectMobileFit(phone)
