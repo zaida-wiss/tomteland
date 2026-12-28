@@ -450,7 +450,9 @@ function App() {
   const place = game?.mode === 'mini' && game.phase !== 'lobby' ? 'mini' : game?.phase
   const scene = sceneAt(place, !!game?.auction, !!game?.wait?.after, game?.place)
   // Medan larmet visas är händelsens bild bakgrunden (#1122).
-  const bild = game?.handelse && !game.paused ? 'handelse-' + game.handelse : scene
+  const lost = tv && game?.winner ? game.reveal?.event : undefined
+  // Löst mysterium visar slutbilden (#1136).
+  const bild = lost ? 'lost-' + lost : game?.handelse && !game.paused ? 'handelse-' + game.handelse : scene
   useEffect(() => { document.documentElement.dataset.scene = bild }, [bild])
 
   useEffect(() => {
