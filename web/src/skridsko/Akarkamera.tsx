@@ -65,7 +65,7 @@ export function HelaSkarmen({ inline, children }: { inline?: boolean, children: 
 }
 
 /** Vad kameran har lärt sig om en spelare som klarat testet, så att det bara görs en gång. */
-function recall(key?: string): { half?: number } | undefined {
+function recall(key?: string): { half?: number, at?: number } | undefined {
   try { return key ? JSON.parse(sessionStorage.getItem(key) ?? 'null') ?? undefined : undefined } catch { return undefined }
 }
 /** Redo men väntar på andra: rösten för att starta ändå. */
@@ -82,6 +82,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
   const key = keep && typeof location !== 'undefined' ? `tomteland.akar.${keep}.${location.pathname}${location.search}` : undefined
   const [saved] = useState(() => recall(key))
   const half = useRef(saved?.half)
+  const at = useRef(saved?.at)
   const [guide] = useState(() => createSteps(steps, saved ? steps.length : 0))
   const [turner] = useState(createTurn)
   const [{ step, hint, note, remaining }, setStep] = useState(() => ({ ...guide.update(0, false, []), hint: undefined as string | undefined }))
@@ -100,7 +101,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
   const camera = useCamera((pixels, width, height, time) => {
     if (follower.current?.height !== height) {
       follower.current = { height, eye: createFollower(width, height) }
-      if (half.current) follower.current.eye.calibrate(half.current)
+      if (half.current) follower.current.eye.calibrate(half.current, at.current)
     }
     const eye = follower.current.eye
     const found: Found = eye.update(pixels, time)
@@ -119,7 +120,8 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
     const measure = steps[current.current]?.id === 'armar'
     if (held('arms', measure && found.span !== undefined, ARMS)) {
       half.current = found.span!
-      eye.calibrate(found.span!)
+      at.current = found.spanAt
+      eye.calibrate(found.span!, found.spanAt)
       made.push('armar')
     }
     if (found.jump) { made.push('hoppa'); flash('jump', time) }
@@ -138,7 +140,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
 
   const done = step === steps.length
   useEffect(() => {
-    if (done && key) try { sessionStorage.setItem(key, JSON.stringify({ half: half.current })) } catch { /* privat läge: testet görs om */ }
+    if (done && key) try { sessionStorage.setItem(key, JSON.stringify({ half: half.current, at: at.current })) } catch { /* privat läge: testet görs om */ }
   }, [done, key])
   // Fastnar man går det att börja om med kameran och mätningen.
   const again = () => { follower.current = undefined; camera.again() }
@@ -239,6 +241,8 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
       {!!practice && <p className="akar-ova">Öva: <span role="timer">{practice}</span> s kvar. Redo startar.</p>}
       {/* Ett tips i taget. */}
       {!camera.error && !racing && (camera.dark ? <Ljus light="dark" redo={done} />
+        // Mörk bakgrund på ena sidan gör den sidan svagare.
+        : seen?.dim ? <p><span aria-hidden="true">💡</span> Det är mörkt till {seen.dim === 'left' ? 'vänster' : 'höger'}. Tänd en lampa där, eller flytta dig.</p>
         : hint ? <p><span aria-hidden="true">💡</span> {hint}</p>
         : note && !done ? <p>{note}</p>
         : step === 0 ? <Ljus redo={done} />
