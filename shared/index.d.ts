@@ -241,10 +241,12 @@ export interface GameView {
     round: number
     rounds: number
     length: number
+    /** Spelarens nästa omgång (#1052), bara på mobilen. Saknas när man har åkt klart. */
+    turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
     /** Banan och alla åkare, bara på TV:n. */
-    track: { at: number, kind: 'log' | 'hole' | 'branch' }[]
+    track: { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }[]
     racers: SkateRacer[]
     /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
     results?: { seat: number, place: number, ms: number, amount: number }[]

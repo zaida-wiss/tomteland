@@ -7,7 +7,7 @@ import { POT_PER_PLAYER, prizes } from './pot.js'
 // nisserna är. Reglerna står i docs/specs/minispel/SKRIDSKOAKNING.md.
 export type Move = 'push' | 'jump' | 'duck' | 'left' | 'right'
 export const MOVES: Move[] = ['push', 'jump', 'duck', 'left', 'right']
-export type Obstacle = { at: number, kind: 'log' | 'hole' | 'branch' }
+export type Obstacle = { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }
 
 export const ROUNDS = 6
 /** Banan mäts i tag. */
@@ -26,6 +26,8 @@ const EARLY = 1500
 export type Skater = { pos: number, passed: number, pushed?: number, move?: { move: Move, at: number }, ms?: number }
 export type Skating = {
   round: number
+  /** Vilka som åker i varje omgång (#1052): ett heat per omgång. */
+  heats: string[][]
   /** När omgången börjar, efter nedräkningen. */
   start: number
   running?: true
@@ -55,15 +57,26 @@ function drawTrack(draw: Draw): Obstacle[] {
     const j = draw(i + 1);
     [kinds[i], kinds[j]] = [kinds[j]!, kinds[i]!]
   }
-  return PLACES.map((at, index) => ({ at, kind: kinds[index]! }))
+  // Pilen före ett hål visar en väg förbi. Alla rörelser som klarar hålet räknas ändå.
+  return PLACES.map((at, index) => ({ at, kind: kinds[index]!, ...kinds[index] === 'hole' && { side: draw(2) ? 'right' as const : 'left' as const } }))
 }
 
 const lineUp = (players: string[]): Record<string, Skater> => Object.fromEntries(players.map(p => [p, { pos: 0, passed: 0 }]))
 
+// Alltid sex omgångar (#1052). Upp till fem åker alla i alla. Fler delas i sex heat om två till fem, där var och en åker
+// lika många gånger, så få gånger som går, så att heaten blir små. Ingen åker ensam.
+function schedule(players: string[]): string[][] {
+  if (players.length <= 5) return Array.from({ length: ROUNDS }, () => players)
+  const times = Math.ceil(2 * ROUNDS / players.length)
+  const queue = Array.from({ length: times }, () => players).flat()
+  return Array.from({ length: ROUNDS }, (_, i) => queue.splice(0, Math.ceil(queue.length / (ROUNDS - i))))
+}
+
 export function startSkating(game: Game, context: RoundContext): Game | undefined {
   const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (players.length < 2) return
-  const skating: Skating = { round: 1, start: context.now + FIRST_COUNTDOWN, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(players), totals: {}, arrived: [] }
+  const heats = schedule(players)
+  const skating: Skating = { round: 1, heats, start: context.now + FIRST_COUNTDOWN, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(heats[0]!), totals: {}, arrived: [] }
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, skating }
 }
 
@@ -117,12 +130,15 @@ export function syncSkating(game: Game, context: RoundContext): Game {
 }
 
 function endRound(game: Game, skating: Skating, context: RoundContext): Game {
-  const players = Object.keys(skating.skaters).filter(p => !game.left.includes(p))
+  const players = [...new Set(skating.heats.flat())].filter(p => !game.left.includes(p))
+  const raced = players.filter(p => skating.skaters[p])
   const totals = { ...skating.totals }
-  for (const p of players) totals[p] = (totals[p] ?? 0) + (skating.skaters[p]!.ms ?? ROUND_LIMIT)
-  const arrived = players.filter(p => skating.arrived.includes(p) || skating.skaters[p]!.ms !== undefined)
+  for (const p of raced) totals[p] = (totals[p] ?? 0) + (skating.skaters[p]!.ms ?? ROUND_LIMIT)
+  const arrived = players.filter(p => skating.arrived.includes(p) || skating.skaters[p]?.ms !== undefined)
   if (skating.round < ROUNDS) {
-    return { ...game, skating: { ...skating, round: skating.round + 1, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(players), totals, arrived } }
+    const round = skating.round + 1
+    const next = skating.heats[round - 1]!.filter(p => !game.left.includes(p))
+    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, arrived } }
   }
   // Potten delas efter sammanlagd tid mellan dem som har kommit i mål någon gång.
   const order = [...players].sort((a, b) => totals[a]! - totals[b]!)
@@ -146,8 +162,11 @@ export function skatingView(game: Game, skating: Skating, player: string | undef
   }
   const state = (name: string, skater: Skater) => ({ seat: seat(name), pos: skater.pos, ...waitingFor(skater) && { waiting: waitingFor(skater) }, ...skater.ms !== undefined && { ms: skater.ms } })
   const mine = player === undefined ? undefined : skating.skaters[player]
+  const next = player === undefined ? -1 : skating.heats.findIndex((heat, i) => i >= skating.round - 1 && heat.includes(player))
   return {
     stage, round: skating.round, rounds: ROUNDS, length: TRACK,
+    // Spelarens nästa omgång, också den som åker nu.
+    ...next >= 0 && { turn: next + 1 },
     remaining: Math.max(0, (stage === 'countdown' ? skating.start : skating.start + ROUND_LIMIT) - at),
     // Banan och de andra visas på TV:n.
     track: player === undefined ? skating.track : [],

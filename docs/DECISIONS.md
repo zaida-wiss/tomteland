@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridskoåkningen har 6 omgångar och alla får åka (ägaren, #1052, #1011)
+Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker alla i alla 6. Från 6 delas de i 6 heat om 2–5 där alla åker lika många gånger. Ersätter tolkningen samma dag att alla heat åker lika många gånger, med 4 eller 5 omgångar. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
+
+## 2026-12-28 – Skridskobanan i perspektiv och heat (ägaren, #1052)
+Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, ”hur ska vi får en känsla av att vi rör oss annars?”, ”om det är fler än 4 spelare skall 2 köra samtidigt”, ”eller fler än 5”, ”två eller 3 i taget” och ”är man väldigt många så kan upp till 5 åkare åka samtidigt”. Upp till 5 åker samtidigt, sedan heat om 2–3 och som mest 5, ungefär sex heat. Ingen åker ensam. Ägaren: ”alla bilderna skall med i spelet, så man får en känsla av att man kommer till mål”. Alla tre bakgrunderna (start, halvvägs och framme vid kyrkan) visas i ordning under åket, med mjuka övergångar (”mjuka övergångar mellan spelbilderna”). Ägarens hinder, pilar och sidoföremål används. Ersätter de parallella banorna med symboler. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+
 ## 2026-12-28 – Skridskoåkningen får ett läge för litet utrymme (ägaren, #1057)
 Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet”, ”ja, lägg till läget för litet utrymme” och ”nu kan jag hoppa, fast jag egentligen bara står nära kameran och nickar”. Bara överkroppen behöver synas, även sittande. Spelet väljer läget och säger vilket som gäller. Hela kroppen går före. En nickning räknas inte. Ersätter att utgångsläget bara godtas med hela kroppen. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#läget-för-litet-utrymme-ägaren-2026-12-28).
 

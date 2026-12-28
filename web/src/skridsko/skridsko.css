@@ -12,21 +12,58 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .tv .game:has(> .skridsko) { display: flex; flex-direction: column; min-height: 0 }
 .tv .skridsko h2 { margin: 0 }
 .skridsko-forklaring { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem }
-.skridsko-banor { flex: 1 1 0; display: grid; gap: .3rem 1.5rem; width: 100%; min-height: 0; margin: 0; padding: 0; list-style: none }
-.skridsko-banor li { display: grid; grid-template-columns: minmax(0, 8em) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: .5rem; min-height: 0; font-size: 2.6vh }
-.skridsko-namn { align-self: center; overflow-wrap: anywhere; text-align: right; line-height: 1.1 }
-.skridsko-is { position: relative; align-self: center; height: 100%; max-height: 5.5rem; min-height: 0; margin: 0 1.8rem; border: 2px solid #fff; border-radius: 1rem; background: linear-gradient(#dff1ff, #a9d4f2) }
-/* Vad man ska göra, eller tiden i mål, ligger på den egna banan. */
-.skridsko-status[data-side=left] { left: 0 }
-.skridsko-status[data-side=right] { right: 0 }
-.skridsko-status { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); padding: 0 .5rem; border-radius: .6rem; background: #0d203e; color: #fff; white-space: nowrap; line-height: 1.2 }
-.skridsko-status:empty { display: none }
-.skridsko-hinder, .skridsko-nisse { position: absolute; top: 50%; transform: translate(-50%, -50%) }
-.skridsko-hinder { line-height: 1 }
-.skridsko-nisse { display: flex; align-items: flex-end; height: 100%; transition: left .3s linear }
-.skridsko-nisse svg { height: 100%; width: auto; aspect-ratio: 1 }
+/* Banan (#1052): bakgrundsbilden behåller sin form, så att flyktpunkten stämmer. */
+.skridsko-scen { flex: 1 1 0; display: grid; place-items: center; width: 100%; min-height: 0; container-type: size }
+.skridsko-bana { position: relative; width: min(100cqw, 100cqh * 1672 / 941); height: min(100cqh, 100cqw * 941 / 1672); overflow: hidden; border-radius: 1rem; container-type: size }
+/* Man åker mot kyrkan: varje bild zoomas sakta mot flyktpunkten och tonar över till nästa, närmare kyrkan. */
+.skridsko-vy { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--syns); transform: scale(var(--zoom)); transform-origin: 50.5% 42.3%; transition: transform 1.5s linear, opacity 1.5s linear }
+/* Framme: resultatet över bilden vid kyrkan, intonat så att det inte klipper. */
+@keyframes skridsko-in { from { opacity: 0 } }
+.skridsko-framme { animation: skridsko-in 1.5s; flex: 1 1 0; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding: 1rem; border-radius: 1rem; background: url(/bakgrunder/skridskobanan-framme.webp) center / cover }
+.skridsko .skridsko-framme ol { padding: .5rem 1rem; border-radius: 1rem; background: #0d203e; color: #fff }
+.skridsko-hinder, .skridsko-banor li { position: absolute; transform: translate(-50%, -100%); transition: left .3s linear, top .3s linear, width .3s linear }
+/* Det som ligger platt på isen står mitt på sin punkt. */
+.skridsko-hal, .skridsko-vanster, .skridsko-hoger { transform: translate(-50%, -50%) }
+.skridsko-banor { margin: 0; padding: 0; list-style: none }
+.skridsko-banor li { display: flex; flex-direction: column; align-items: center; line-height: 1.1 }
+.skridsko-nisse { display: flex; align-items: flex-end; justify-content: center; width: 100% }
+.skridsko-nisse svg { width: 75%; height: auto; aspect-ratio: 1 }
+.skridsko-namn, .skridsko-banor strong { padding: 0 .4rem; border-radius: .5rem; background: #0d203e; color: #fff; font-size: 2.6vh; white-space: nowrap }
+.skridsko-forklaring img { height: 1.6em; vertical-align: middle }
+
+/* Fartkänslan: allt nedan far ut från flyktpunkten, fortare ju närmare det kommer, och bara när någon åker. */
+.skridsko-dekor > * { position: absolute; left: 50.5%; top: 42.3%; animation: 4s cubic-bezier(.6, 0, .9, .6) calc(var(--i) * -.67s) infinite paused }
+.skridsko-bana[data-moving=true] .skridsko-dekor > * { animation-play-state: running }
+.skridsko-dekor img { height: auto; animation-name: skridsko-sida }
+.skridsko-gran { width: 17cqw }
+.skridsko-lykta { width: 6cqw }
+.skridsko-driva { width: 20cqw }
+.skridsko-spar { width: .5cqw; height: 14cqh; border-radius: 50%; background: #fff; animation-name: skridsko-spar !important; animation-duration: 1.2s !important; animation-delay: calc(var(--i) * -.17s) !important }
+.skridsko-flinga { width: .7cqw; aspect-ratio: 1; border-radius: 50%; background: #fff; animation-name: skridsko-flinga !important; animation-delay: calc(var(--i) * -.25s) !important }
+@keyframes skridsko-sida {
+  from { transform: translate(-50%, -100%) scale(.05); opacity: 0 }
+  30% { opacity: 1 }
+  to { transform: translate(calc(var(--dir) * 62cqw), 62cqh) translate(-50%, -100%) scale(1.3); opacity: 1 }
+}
+@keyframes skridsko-spar {
+  from { transform: translate(-50%, 0) scale(.1); opacity: 0 }
+  to { transform: translate(calc(var(--x) * 1cqw), 62cqh) translate(-50%, 0) scale(1); opacity: .8 }
+}
+@keyframes skridsko-flinga {
+  from { transform: scale(.3); opacity: 0 }
+  to { transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh)) scale(1.4); opacity: .9 }
+}
+.skridsko-bana[data-moving=true] .skridsko-nisse { animation: skridsko-gung .6s ease-in-out infinite alternate }
+@keyframes skridsko-gung { from { transform: translate(-4%, 0) rotate(-4deg) } to { transform: translate(4%, -4%) rotate(4deg) } }
 .skridsko-resultat { margin: 0; padding: 0; list-style: none; columns: 2 }
-@media (prefers-reduced-motion: reduce) { .skridsko-nisse { transition: none } }
+/* Mindre rörelse: hindren flyttar sig ändå, men dekoren står still. */
+@media (prefers-reduced-motion: reduce) {
+  .skridsko-hinder, .skridsko-banor li { transition: none }
+  .skridsko-vy { transform: none; transition: opacity 1.5s linear }
+  .skridsko-dekor > *, .skridsko-bana[data-moving=true] .skridsko-nisse { animation: none !important }
+  .skridsko-spar, .skridsko-flinga { display: none }
+  .skridsko-dekor img { transform: translate(calc(var(--dir) * (var(--i) + 3) * 5.5cqw), calc((var(--i) + 2) * 5cqh)) translate(-50%, -100%) scale(calc((var(--i) + 2) / 8)) }
+}
 
 /* Mobilen: kamerabilden, vad som känns igen och små knappar. Bilden speglas, som i en spegel. */
 .skridsko-kamera { position: relative; width: min(100%, calc(48vh * var(--ratio, .75))); aspect-ratio: var(--ratio, .75); overflow: hidden; border-radius: 1rem; background: #0d203e }
