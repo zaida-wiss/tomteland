@@ -1,0 +1,8 @@
+/* Bilderna för fördelar och köp (#797). Storleken följer platsen, och träffytan är knappens. */
+.fordel-bild { flex: none; width: 2.5rem; height: 2.5rem; object-fit: contain }
+main:not(.tv) .fordelar .lada-panel li .fordel-bild { width: 3.5rem; height: 3.5rem }
+.auktion-tv .fordel-bild { width: 2.5em; height: 2.5em }
+.call-shop > button { display: flex; align-items: center; justify-content: center; gap: .3rem }
+.call-shop > button .fordel-bild { width: 1.75rem; height: 1.75rem }
+main:not(.tv) .uppdrag-symbol { padding: 0 }
+.uppdrag-symbol .fordel-bild { width: 2.25rem; height: 2.25rem }

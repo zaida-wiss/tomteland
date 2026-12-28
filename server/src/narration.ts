@@ -1,4 +1,5 @@
 import type { Game } from './engine.js'
+import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 
@@ -16,6 +17,10 @@ export function narrationManuscript(): Record<string, string> {
       'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
+      'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
+    // Före övriga minispel: nämner inget spel, så att det aldrig säger fel (#968).
+    'berattare-forbered':
+      'Aha. Nu börjar det roliga. Ett minispel närmar sig. ' +
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
@@ -50,8 +55,11 @@ export function narration(game: Game): string | undefined {
   if (game.auction || game.summary) return
   // Tyst under fönstret före minispelet (#322).
   if (game.wyr || (game.wait && !game.wait.after)) return
-  // Klippet beskriver julcharader. I läge B, där spelet är valt, sägs det bara före dem (#816).
-  if (game.ready) return game.pick && game.pick !== 'julcharader' ? undefined : 'berattare-minispel'
+  // Klippet om julcharader sägs bara före dem (#968). I läge B, där spelet är valt, är det tyst före de andra (#816).
+  if (game.ready) {
+    if (playsCharades(game, game.players.filter(p => !game.left.includes(p)).length)) return 'berattare-minispel'
+    return game.pick ? undefined : 'berattare-forbered'
+  }
   // Tyst medan deltagarna känner efter hur tiden går och medan resultatet visas (#514).
   if (game.timing && (!game.timing.finished || game.wait)) return
   if (game.sorting && (!game.sorting.finished || game.wait)) return

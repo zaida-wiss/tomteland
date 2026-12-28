@@ -17,6 +17,7 @@ import { timingManuscript } from '../server/dist/timing.js'
 import { tipManuscript } from '../server/dist/tips.js'
 import { wyrManuscript } from '../server/dist/wyrQuestions.js'
 import { ritaGissaKlipp } from './rita-gissa-ord.mjs'
+import { uttal } from './uttal.mjs'
 import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 
 // Reglerna i informationsrutan (#445), samma texter som webben visar.
@@ -68,7 +69,7 @@ try {
     if (tracked ? !behoverSkapas(existsSync(target), lists[klippfil(id)][id], text) : existsSync(target)) continue
     const wav = join(work, `${id}.wav`)
     const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', narratorPause] : ['-m', model]
-    const speak = spawnSync(piper, [...voice, '-f', wav], { input: text, encoding: 'utf8' })
+    const speak = spawnSync(piper, [...voice, '-f', wav], { input: uttal(text), encoding: 'utf8' })
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
     const filter = id in narrator

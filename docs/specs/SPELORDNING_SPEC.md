@@ -68,7 +68,7 @@ Inkopplade: julcharader, Gissa tiden, Sorteringskampen, Ballongtävlingen, Reakt
 3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
 4. Poängen börjar om i varje minispel, på 100 tomtepengar var, så att det går att satsa direkt (ägaren 2026-12-27, [#1021](https://github.com/zaida-wiss/tomteland/issues/1021)). Startpengarna räknas inte som intjänade. Hela spelet har inga startpengar. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
 
-Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader.
+Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader. I hela spelet säger berättaren före övriga minispel ett klipp som inte nämner något spel (#968).
 
 ## Öppet
 
