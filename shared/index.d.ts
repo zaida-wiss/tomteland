@@ -176,6 +176,8 @@ export interface GameView {
     materials?: { bowls: number }
     /** Bara TV:n före start: startordningen som platsnummer. Den som tävlar nu står först. */
     order?: number[]
+    /** Bara TV:n medan klockan går: hur många som står i startkön bakom gruppen (#522). */
+    queue?: number
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
     me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
   }
@@ -484,7 +486,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'menu', target?: number | HostStep, to?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'menu', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void
