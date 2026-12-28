@@ -28,6 +28,16 @@ function useCountdown(remaining: number) {
   return left
 }
 
+const KRASCH = { line: 'Du åkte in i klädlinan.', branch: 'Du åkte in i granbågen.', hole: 'Du plumsade i isvaken.', drift: 'Du hamnade i snödrivan.' }
+const SYMBOL = { line: '⤵', branch: '⤵', hole: '⤴' }
+
+// Nissen ses bakifrån på banan (#1078). Saknas baksidan visas framsidan.
+function Nisse({ elf }: { elf: Profile }) {
+  const [missing, setMissing] = useState(false)
+  return missing ? <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} />
+    : <img className="skridsko-bak" src={`/nissar/bak/${elf.id}.webp`} alt="" onError={() => setMissing(true)} />
+}
+
 // TV:n: nissarna på isen. Bara nissar och siffror, aldrig någon kamerabild.
 export function SkridskoTv({ skating, names, profiles }: { skating: Skating, names?: string[], profiles: Profile[] }) {
   const left = useCountdown(skating.remaining)
@@ -51,10 +61,10 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
               ? <strong> · {skating.round === 1 ? 'Ställ upp mobilerna. ' + GOLVET + ' ' : ''}Start om <span role="timer">{left}</span></strong>
               : <span> · <span role="timer">{left}</span> s kvar</span>}
           </p>
-          <p className="skridsko-forklaring">{Object.values(HINDER).map(([image, gor]) => <span key={gor}><img src={bild(image)} alt="" /> {gor}</span>)}</p>
+          <p className="skridsko-forklaring">{Object.values(HINDER).map(([image, gor]) => <span key={image}><img src={bild(image)} alt="" /> {gor}</span>)}</p>
           <Bana skating={skating} racer={seat => {
             const elf = profiles.find(p => p.seat === seat)
-            return { name: name(seat), portrait: elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} /> }
+            return { name: name(seat), portrait: elf && <Nisse elf={elf} /> }
           }} />
         </>
       )}
@@ -122,15 +132,38 @@ function Kamera({ move, counts }: { move: (move: Move) => void, counts?: boolean
 export function SkridskoMobil({ skating, send }: { skating: Skating, send: (move: Move) => void }) {
   // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
-  if (skating.stage === 'done' || (!skating.me && !skating.turn)) return <p role="status">Titta på TV:n.</p>
+  const { me, stage } = skating
+  // Kraschen står kvar i mobilen tills man själv åker igen (#1077).
+  const [fallen, setFallen] = useState(me?.out)
+  useEffect(() => {
+    if (me?.out) setFallen(me.out)
+    else if (me && stage === 'racing') setFallen(undefined)
+  }, [me, stage])
+  const out = me?.out ?? (me && stage === 'racing' ? undefined : fallen)
+  const crash = out && (
+    <div role="alert" className="skridsko-krasch">
+      <span aria-hidden="true">💥</span>
+      <p>{KRASCH[out.kind]}</p>
+      <p>Din tid: {seconds(out.ms)}.</p>
+      <p>Du kraschade. Titta på TV:n.</p>
+    </div>
+  )
+  if (stage === 'done' || (!me && !skating.turn)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  const ahead = me?.ahead
   return (
     <div className="skridsko">
-      {skating.round === 1 && skating.stage === 'countdown' && <p>{GOLVET}</p>}
-      {!skating.me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
-      {!skating.me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
-      {skating.me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
+      {crash}
+      {skating.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
+      {!me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
+      {!me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
+      {me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
+      {ahead && <p role="status" className="skridsko-kamerastatus">I ditt spår: {ahead.kind === 'drift' ? (ahead.side === 'left' ? '⬅' : '➡') : SYMBOL[ahead.kind]} {HINDER[ahead.kind][1]}</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
-      {(skating.me || practising) && <Kamera move={skating.me ? send : () => {}} counts={!skating.me} />}
+      {(me || practising) && (
+        <div className="skridsko-styr" hidden={!!me?.out}>
+          <Kamera move={me ? send : () => {}} counts={!me} />
+        </div>
+      )}
     </div>
   )
 }
