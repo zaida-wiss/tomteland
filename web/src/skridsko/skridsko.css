@@ -42,7 +42,7 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-banor li[data-out=drift] .skridsko-fall img { transform: translate(-50%, 15%) scale(1.2) }
 .skridsko-banor li[data-out=line] .skridsko-nisse > :first-child { transform: translateY(25%) rotate(75deg) }
 .skridsko-banor li[data-out=branch] .skridsko-nisse > :first-child { transform: translateY(20%) rotate(-65deg) }
-.skridsko-banor li[data-out=line] .skridsko-fall img, .skridsko-banor li[data-out=branch] .skridsko-fall img { bottom: 40% }
+.skridsko-banor li[data-out=line] .skridsko-fall img, .skridsko-banor li[data-out=branch] .skridsko-fall img { bottom: 15% }
 .skridsko-namn, .skridsko-banor strong { padding: 0 .4rem; border-radius: .5rem; background: #0d203e; color: #fff; font-size: 2.6vh; white-space: nowrap }
 .skridsko-forklaring img { height: 1.6em; vertical-align: middle }
 
