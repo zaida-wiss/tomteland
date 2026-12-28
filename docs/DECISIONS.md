@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Minispelet presenteras först, och en sak i taget (ägaren, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+Ägaren: ”Innan varje minispel börjar så presenteras minispelet (utan nedräkning) på skärmen, man förjar det genom att visa att man är redo. Håll fokus på skärmen. Inga ledtrådar samtidigt, ingen presentationer av byborna samtidigt som minispel.” och ”En sak i taget i turordning.” Gäller alla minispel, även Would you rather, som inte längre börjar direkt efter introt eller vid valet i menyn. Från presentationen till resultatet finns inga ledtrådar, samtal, tips eller presentationer. Berättarens spelskämt och speltips får finnas. Vyerna kommer en i taget i spelordningen, och ett nytt talklipp tystar det förra.
+
+Tolkningar (ej bekräftade): ”förjar” betyder ”startar”. En sak i taget för ljud gäller per skärm; en mobil och TV:n kan fortfarande höras samtidigt när någon själv trycker på en ljudknapp. Se [spelordningen](specs/SPELORDNING_SPEC.md#en-sak-i-taget-beslut-2026-12-28-1132).
+
 ## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
 Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
 

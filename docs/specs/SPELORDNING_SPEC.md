@@ -38,6 +38,13 @@ Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en l
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
 
+## En sak i taget (beslut 2026-12-28, [#1132](https://github.com/zaida-wiss/tomteland/issues/1132))
+
+- Varje minispel, även Would you rather, presenteras först på TV:n, utan nedräkning. Det börjar när alla visat Redo (Starta ändå och TV:ns Sluta vänta på Redo gäller).
+- Från presentationen till resultatet visas och hörs inga ledtrådar, anonyma eller köpta samtal, tips om mysteriet eller presentationer av byns invånare. Berättarens spelskämt och speltips får finnas.
+- Vyerna kommer en i taget: presentation, minispel, utfall, resultatlista, sedan väntan, auktion och nästa plats.
+- Ett nytt talklipp tystar det förra.
+
 ## Placeholder
 
 Tills minispelen är byggda används `[Minispel]` i stället för ett namn. Platsernas namn är bekräftade och står i [gissning och final](GISSNING_FINAL_SPEC.md). Ett riktigt minispel byts in utan att ordningen ändras.
@@ -69,7 +76,7 @@ Platsernas ordning (nio platser utan torget, [#1116](https://github.com/zaida-wi
 
 1. I lobbyn har TV:n två stora knappar, **Hela spelet** och **Bara minispel**, i stället för Starta spelet. Valet låses för kvällen: efter Börja om spelet finns bara det valda kvar. Avsluta spelet låser upp.
 2. **Bara minispel** visar en meny med en ruta för varje byggt minispel, med symbol och namn. Ett spel som kräver fler spelare än som är med går inte att välja, och rutan säger hur många som behövs (Rita-gissa: 4).
-3. Ett valt spel börjar med Snart minispel och Redo, utom Would you rather som börjar direkt. Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
+3. Ett valt spel börjar med Snart minispel och Redo, även Would you rather (beslut 2026-12-28, #1132). Därefter spelet, utfallet, [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24) och menyn igen.
 4. Poängen börjar om i varje minispel, på 100 tomtepengar var, så att det går att satsa direkt (ägaren 2026-12-27, [#1021](https://github.com/zaida-wiss/tomteland/issues/1021)). Startpengarna räknas inte som intjänade. Hela spelet har inga startpengar. Inget mysterium, inga ledtrådar, ingen auktion och inga nissesamtal, och därför varken spelbok eller gissningar.
 
 Tolkningar: fel val ångras med en diskret bakåtsymbol på TV:n så länge spelet inte har börjat. Mobilen visar bara att nästa spel väljs på TV:n. Berättaren förklarar bara julcharader, eftersom det förinspelade klippet beskriver charader. I hela spelet säger berättaren före övriga minispel ett klipp som inte nämner något spel (#968).

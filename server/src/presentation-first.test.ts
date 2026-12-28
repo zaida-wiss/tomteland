@@ -33,7 +33,7 @@ function quiet(game: Game) {
     expect(seen.call?.active).toBeUndefined()
     expect(seen.accuse).toBeUndefined()
     expect(seen.story).toBeUndefined()
-    expect(seen.cast).toBeUndefined()
+    expect(seen).not.toHaveProperty('cast')
   }
   expect(narration(game) ?? '').not.toMatch(/intro|larm|auktion|tips/)
 }

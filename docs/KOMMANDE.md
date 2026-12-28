@@ -31,6 +31,7 @@
 - Mobilen ren från text, med hänvisning till TV:n för det som gäller alla – [#982](https://github.com/zaida-wiss/tomteland/issues/982)
 - Varvet: resultatet leder till auktionen, fördelar och uppdrag görs på platsen – [#900](https://github.com/zaida-wiss/tomteland/issues/900)
 - Grilla: nissarnas platsanknytning, roll och vilka som presenterar sig när – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
+- Minispelen presenteras före start, och en sak i taget – [#1132](https://github.com/zaida-wiss/tomteland/issues/1132)
 - Vad som har hänt överst i spelboken – [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)
 - Spelboken: fäll ut en nisse och läs mer, infälld syns bara ansiktet – [#893](https://github.com/zaida-wiss/tomteland/issues/893)
 - Olika ledtrådar i samtalen som utesluter nissar eller väcker misstanke – [#904](https://github.com/zaida-wiss/tomteland/issues/904)
