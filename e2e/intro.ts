@@ -48,7 +48,8 @@ async function answerCalls(phone: Page) {
       // TV:n kan stänga detektivstugan mitt i samtalet. Då tystnar det och väntar till nästa stuga (#1117).
       if (await call.count()) throw error
     }
-  })
+    // Ohörda tips köar till nästa stuga (#1117) och ringer då direkt efter varandra, så nästa får tas i sin tur.
+  }, { noWaitAfter: true })
 }
 
 // Tar ett foto med kameran (Chromium har en låtsaskamera). Egen bild finns bara som kamera (#559).
