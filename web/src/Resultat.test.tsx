@@ -4,12 +4,12 @@ import { Resultat } from './Resultat'
 
 const rows = [{ seat: 1, earned: 0, total: 40 }, { seat: 2, earned: 30, total: 30 }]
 
-it('visar poängen från minispelet och totalt, mest först', () => {
+it('visar bara poängen från minispelet, ingen totalsumma, mest först', () => {
   const html = renderToStaticMarkup(<Resultat tv names={['Anna', 'Bo']} result={{ rows }} />)
   expect(html).toContain('Resultat och poäng')
   expect(html.indexOf('Bo')).toBeLessThan(html.indexOf('Anna'))
   expect(html).toContain('+30')
-  expect(html).toContain('totalt 40')
+  expect(html).not.toMatch(/totalt|\+40|>40</)
   expect(html).not.toContain('fördelar')
 })
 
@@ -18,10 +18,10 @@ it('säger vem som köpte nissesamtal, eller att ingen gjorde det', () => {
   expect(renderToStaticMarkup(<Resultat tv result={{ rows, calls: [] }} />)).toContain('Inga nissesamtal köptes')
 })
 
-it('säger vem som använde vilken fördel, eller att ingen gjorde det', () => {
+it('säger vem som använde vilken fördel, och ingenting om ingen gjorde det', () => {
   const used = renderToStaticMarkup(<Resultat tv names={['Anna', 'Bo']} result={{ rows, advantages: [{ seat: 1, kind: 'peek' }] }} />)
   expect(used).toContain('Använda fördelar: Anna (Tjuvkika)')
-  expect(renderToStaticMarkup(<Resultat tv result={{ rows, advantages: [] }} />)).toContain('Inga fördelar användes')
+  expect(renderToStaticMarkup(<Resultat tv result={{ rows, advantages: [] }} />)).not.toContain('fördelar')
 })
 
 // #760, ägaren 2026-12-27: en lodrät lista med spelarens ansikte och namn, i placeringsordning.
@@ -36,17 +36,17 @@ it('visar ansikte, spelarens namn och nissens namn för varje rad, egen bild fö
   expect(html).toContain('Kim')
 })
 
-it('30 spelare fördelas i lodräta kolumner om högst åtta på TV:n', () => {
+it('30 spelare läggs ut som kort, fyra i bredd på TV:n', () => {
   const many = Array.from({ length: 30 }, (_, i) => ({ seat: i + 1, earned: 30 - i, total: 30 }))
-  expect(renderToStaticMarkup(<Resultat tv result={{ rows: many }} />)).toContain('--rader:8')
+  expect(renderToStaticMarkup(<Resultat tv result={{ rows: many }} />)).toContain('--kort:4')
 })
 
 // #981, ägaren 2026-12-27: listan visas bara på TV:n. Mobilen har det egna och hänvisar dit.
 it('mobilen visar bara det egna resultatet och hänvisar till TV:n', () => {
   const html = renderToStaticMarkup(<Resultat tv={false} seat={2} names={['Anna', 'Bo']} result={{ rows, calls: [1], advantages: [] }} />)
-  expect(html).toContain('Du fick +30 · totalt 30')
+  expect(html).toContain('<p>Du fick +30</p>')
   expect(html).toContain('Titta på TV:n')
-  for (const other of ['<li', 'Anna', 'totalt 40', 'Nissesamtal', 'fördelar']) expect(html).not.toContain(other)
+  for (const other of ['<li', '<table', 'Anna', 'totalt', 'Nissesamtal', 'fördelar']) expect(html).not.toContain(other)
 })
 
 it('den som inte har någon rad får bara hänvisningen', () => {

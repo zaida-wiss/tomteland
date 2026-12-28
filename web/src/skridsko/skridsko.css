@@ -19,8 +19,8 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-vy { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--syns); transform: scale(var(--zoom)); transform-origin: 50.5% 42.3%; transition: transform 1.5s linear, opacity 1.5s linear }
 /* Framme: resultatet över bilden vid kyrkan, intonat så att det inte klipper. */
 @keyframes skridsko-in { from { opacity: 0 } }
-.skridsko-framme { animation: skridsko-in 1.5s; flex: 1 1 0; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 0; padding: 1rem; border-radius: 1rem; background: url(/bakgrunder/skridskobanan-framme.webp) center / cover }
-.skridsko .skridsko-framme ol { padding: .5rem 1rem; border-radius: 1rem; background: #0d203e; color: #fff }
+.skridsko-framme { animation: skridsko-in 1.5s; flex: 1 0 auto; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; padding: .5rem; border-radius: 1rem; background: url(/bakgrunder/skridskobanan-framme.webp) center / cover }
+.skridsko-spel { position: absolute; inset: 0 }
 .skridsko-hinder, .skridsko-banor li { position: absolute; transform: translate(-50%, -100%); transition: left .3s linear, top .3s linear, width .3s linear }
 /* Det som ligger platt på isen står mitt på sin punkt. */
 .skridsko-hal, .skridsko-vanster, .skridsko-hoger { transform: translate(-50%, -50%) }
@@ -87,7 +87,6 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 @keyframes skridsko-fall { from { transform: none; clip-path: inset(0) } }
 @keyframes skridsko-plask { from { transform: scale(2.5); opacity: 0 } }
 @keyframes skridsko-gung { from { transform: translate(-4%, 0) rotate(-4deg) } to { transform: translate(4%, -4%) rotate(4deg) } }
-.skridsko-resultat { margin: 0; padding: 0; list-style: none; columns: 2 }
 /* Mindre rörelse: hindren flyttar sig ändå, men dekoren står still. */
 @media (prefers-reduced-motion: reduce) {
   .skridsko-hinder, .skridsko-banor li { transition: none }
@@ -97,27 +96,13 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
   .skridsko-dekor img { transform: translate(calc(var(--dir) * (var(--i) + 3) * 5.5cqw), calc((var(--i) + 2) * 5cqh)) translate(-50%, -100%) scale(calc((var(--i) + 2) / 8)) }
 }
 
-/* Mobilen: kamerabilden, vad som känns igen och små knappar. Bilden speglas, som i en spegel. */
-.skridsko-kamera { position: relative; width: min(100%, calc(48vh * var(--ratio, .75))); aspect-ratio: var(--ratio, .75); overflow: hidden; border-radius: 1rem; background: #0d203e }
-.skridsko-kamera video, .skridsko-kamera canvas { width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1) }
-.skridsko-kamera canvas { position: absolute; inset: 0; image-rendering: pixelated }
-/* Guiden: en stående figur ovanpå kamerabilden. Vit linje med mörk kant syns mot både ljust och mörkt. */
-.skridsko-kamera svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
-.skridsko-kamera svg path { fill: none; stroke-linejoin: round; stroke-dasharray: 3 2.5 }
-.skridsko-guide-skugga { stroke: #0d203e; stroke-width: 2.4 }
-.skridsko-guide-linje { stroke: #fff; stroke-width: 1.1 }
-/* Överkroppen prickad, så att de två figurerna går att skilja åt. */
-.skridsko-kamera svg [data-figur=upper] path { stroke-dasharray: 1 2 }
-.skridsko-kamera svg[data-fits=true] path[class] { stroke-dasharray: none }
-.skridsko-kamera svg circle { fill: #0d203e; stroke: #fff; stroke-width: .8 }
-.skridsko-kamera svg text { fill: #fff; stroke: #0d203e; stroke-width: 1.2; paint-order: stroke; font-size: 5px; font-weight: bold; text-anchor: middle }
-.skridsko-kamera svg text.skridsko-guide-bock { font-size: 8px }
-.skridsko p.skridsko-kamerastatus { font-size: 1.4rem; font-weight: bold }
+/* Mobilen: knapparna bakom rullstolssymbolen och beskeden. */
+:is(.skridsko, .akar-full) p.skridsko-kamerastatus { font-size: 1.4rem; font-weight: bold }
 .skridsko-knappar { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap }
-.skridsko .skridsko-knappar button { min-width: 3rem; min-height: 3rem; padding: .3rem; border: 2px solid transparent; font-size: 1.3rem; line-height: 1.2 }
-.skridsko .skridsko-knappar button[data-lit] { border-color: #fff; outline: 4px solid #2e9e4f; font-weight: bold }
+:is(.skridsko, .akar-full) .skridsko-knappar button { min-width: 3rem; min-height: 3rem; padding: .3rem; border: 2px solid transparent; font-size: 1.3rem; line-height: 1.2 }
+:is(.skridsko, .akar-full) .skridsko-knappar button[data-lit] { border-color: #fff; outline: 4px solid #2e9e4f; font-weight: bold }
 .skridsko-knappar small { display: block; font-size: .7rem }
-.skridsko .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
+:is(.skridsko, .akar-full) .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
 .skridsko .skridsko-ova { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem 1rem; border: 2px solid currentColor; background: transparent; box-shadow: none }
 .skridsko-prova { max-width: 30rem; margin: 0 auto; padding: 1rem }
 
@@ -130,3 +115,13 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center; position: relative; z-index: 1 }
 /* I ett delat spår står den andres namn ovanför, så att namnen inte krockar. */
 .skridsko-banor li[data-share="1"] .skridsko-namn { order: -1 }
+
+/* Vad kameran har känt igen (#1139). Inget av det går att trycka på. */
+:is(.skridsko, .akar-full) ul.skridsko-sett { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; margin: 0; padding: 0; list-style: none }
+.skridsko-sett li[data-lit] { font-weight: bold; text-decoration: underline }
+.skridsko p.skridsko-sett { min-height: 1.5em; font-weight: bold }
+:is(.skridsko, .akar-full) p.skridsko-ljus[data-light] { padding: .3rem .8rem; border: 3px solid currentColor; border-radius: .6rem; font-size: 1.2rem; font-weight: bold }
+:is(.skridsko, .akar-full) p.skridsko-rullstol { align-self: flex-end; min-height: 2.75rem }
+:is(.skridsko, .akar-full) .skridsko-rullstol button { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 2px solid transparent; background: transparent; box-shadow: none; font-size: 1.3rem }
+:is(.skridsko, .akar-full) .skridsko-rullstol button[aria-pressed=true] { border-color: currentColor }
+.skridsko-rullstol > span { display: flex; align-items: center; gap: .3rem }

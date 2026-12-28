@@ -64,7 +64,7 @@ test('Julcharader för två: tre charader var, 50 poäng per rätt och lika myck
   await phones[1].getByRole('button', { name: phrase, exact: true }).click()
   // Enda gissaren hade rätt: TV:n visar svaret och listan tills båda har tryckt Klar (#974).
   await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
-  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng · totalt 50')
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+50 poäng')
   // Mobilen har bara det egna och hänvisar till TV:n (#981).
   await expect(phones[1].getByText('Du gissade rätt: +50 poäng')).toBeVisible()
   for (const phone of phones) {
@@ -93,9 +93,9 @@ test('Julcharader för två: tre charader var, 50 poäng per rätt och lika myck
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByText('+150 · totalt 150')).toHaveCount(2)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: '+150', exact: true })).toHaveCount(2)
   for (const phone of phones) {
-    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +150 · totalt 150')
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +150')
     await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()

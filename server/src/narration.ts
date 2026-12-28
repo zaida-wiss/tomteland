@@ -2,10 +2,11 @@ import { auctionManuscript } from './auction.js'
 import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
+import { quipManuscript, spot } from './quips.js'
 import { sampleCatalogue } from './story-blocks.js'
 
 // Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
-const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
+export const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
 const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
   pack.villagers.map(reporter => [larmId(reporter, pack.event), alarmText(reporter, pack.alarm)])))
 
@@ -15,7 +16,7 @@ const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
 export function narrationManuscript(): Record<string, string> {
   return {
     'berattare-intro':
-      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet. Nu ska ni möta nissarna och byborna.',
+      'Välkomna till Tomteland. Det doftar kanel, och någon i byn gömmer en hemlighet.',
     'berattare-minispel':
       'Aha. Nu börjar det roliga. Ett minispel närmar sig. En av er ska visa en julfras utan ett enda ord, och ni andra gissar på bildkort i mobilen. ' +
       'Titta på mobilen, och tryck på den gröna knappen Redo när ni är redo. Jag väntar. Jag har ju all tid i världen.',
@@ -33,6 +34,7 @@ export function narrationManuscript(): Record<string, string> {
     // Medan de dolda buden läggs (#1074). Samma ord som mobilen har om varje sak.
     'berattare-auktion': `Nu är det auktion. Det här kan ni bjuda på. ${Object.values(auctionManuscript()).join(' ')}`,
     ...larm(),
+    ...quipManuscript(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
     // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
@@ -48,7 +50,22 @@ export function narrationManuscript(): Record<string, string> {
   }
 }
 
+/** Det berättaren säger nu: ett skämt eller tips till en viss nisse (#1108, #1115), annars den vanliga texten. */
 export function narration(game: Game): string | undefined {
+  const text = scripted(game)
+  const quip = game.quip
+  if (!quip || silenced(game)) return text
+  // Repliken sägs klart även om omgången hinner ta slut, och texten före den spelas inte om.
+  if (!quip.done && quip.phase === game.phase) return quip.clip
+  return text === quip.over && spot(game)?.key === quip.key ? undefined : text
+}
+
+/** Lägen då inget skämt hörs: paus, larm, auktion, meny, resultatlistor (#514, #529, #760), lobby och final. */
+export const silenced = (game: Game) => !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished ||
+  game.paused || game.news || game.auction || game.menu) || game.phase === 'lobby' || game.phase === 'final'
+
+/** Berättarens vanliga text för läget. */
+export function scripted(game: Game): string | undefined {
   if (game.phase === 'lobby') return
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
@@ -65,6 +82,8 @@ export function narration(game: Game): string | undefined {
   // Inför nästa runda (#1075) är berättaren tyst.
   if (game.between) return
   if (game.ready) {
+    // Före Would you rather nämns inget annat spel (#1132).
+    if (game.phase === 'intro') return 'berattare-forbered'
     if (playsCharades(game, game.players.filter(p => !game.left.includes(p)).length)) return 'berattare-minispel'
     return game.pick ? undefined : 'berattare-forbered'
   }

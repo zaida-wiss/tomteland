@@ -105,8 +105,8 @@ it('efter utfallet säger mobilen med text vad man satsade och vad det gav', () 
 it('TV:n visar satsningarna först när utmaningen är avgjord, och lagen', () => {
   expect(tv({ stage: 'betting', acted: [2] })).toMatch(/1 har satsat eller avstått/)
   const decided = tv({ stage: 'result', cleared: true, reward: 50, wagers: [{ seat: 2, pick: 'yes', amount: 10, won: true }, { seat: 1, pick: 'no', amount: 5, won: false }] })
-  expect(decided).toContain('Snöa satsade 10 på Ja: rätt, får tillbaka dubbelt')
-  expect(decided).toContain('Kanel satsade 5 på Nej: fel, förlorat')
+  expect(decided).toMatch(/Snöa<\/b><small>.*?satsade 10 på Ja: rätt<\/small>.*?<td>\+10<\/td>/)
+  expect(decided).toMatch(/Kanel<\/b><small>.*?satsade 5 på Nej: fel<\/small>.*?<td>\+0<\/td>/)
   const teamed = tv({ team: 2, teams: [[1], [2]] })
   expect(teamed).toMatch(/Lag 2: Snöa/)
   expect(teamed).toMatch(/Lag 1: Kanel/)
@@ -180,9 +180,9 @@ it('insatserna är runda mynt', () => {
 
 it('raderna med satsningar har tumme och mynt, på TV:n och i mobilen', () => {
   const rows = tv({ stage: 'result', cleared: true, reward: 50, wagers: [{ seat: 2, pick: 'yes', amount: 10, won: true }, { seat: 1, pick: 'no', amount: 5, won: false }] })
-    .match(/<li[^>]*><svg[\s\S]*?<\/li>/g)!
-  expect(rows[0]).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Snöa satsade 10 på Ja/)
-  expect(rows[1]).toMatch(/data-symbol="tumme-ner"[\s\S]*data-symbol="mynt"[\s\S]*Kanel satsade 5 på Nej/)
+    .match(/<tr data-seat[\s\S]*?<\/tr>/g)!
+  expect(rows[0]).toMatch(/Snöa[\s\S]*data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*satsade 10 på Ja/)
+  expect(rows[1]).toMatch(/Kanel[\s\S]*data-symbol="tumme-ner"[\s\S]*data-symbol="mynt"[\s\S]*satsade 5 på Nej/)
   const own = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: true, reward: 50, me: { balance: 60, may: false, stake: { pick: 'yes', amount: 10 }, won: true } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
   expect(own).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Du satsade 10 på Ja/)
 })

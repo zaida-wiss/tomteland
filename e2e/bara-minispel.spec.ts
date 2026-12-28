@@ -24,7 +24,7 @@ async function lobby(browser: Browser, tv: Page, count: number) {
 const choice = (tv: Page, name: string) => tv.getByRole('button', { name, exact: true })
 const tile = (tv: Page, name: string) => tv.locator('.meny').getByRole('button', { name: new RegExp('^' + name.replace('?', '\\?')) })
 
-const GAMES = ['Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto', 'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Paketet som sprängs', 'Skridskoåkning']
+const GAMES = ['Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto', 'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Paketet som sprängs', 'Skridskoåkning', 'Skridskolopp']
 
 test('varje minispel går att starta från menyn och slutar med resultatlistan och menyn', async ({ browser, page: tv }) => {
   test.setTimeout(150000)
@@ -34,7 +34,7 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
   await expectNothingCut(tv, 'val')
   await choice(tv, 'Bara minispel').click()
 
-  await expect(tv.locator('.meny button')).toHaveCount(11)
+  await expect(tv.locator('.meny button')).toHaveCount(12)
   await expect(tv.locator('.meny button:disabled')).toHaveCount(0)
   await expect(tv.getByRole('group', { name: 'Var i spelet' })).toHaveText('Bara minispel')
   expect(await violations(tv)).toEqual([])
@@ -56,23 +56,26 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
       tv.once('dialog', dialog => void dialog.accept())
       await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
       await skipSummary(tv)
-      await expect(tv.locator('.meny button')).toHaveCount(11)
+      await expect(tv.locator('.meny button')).toHaveCount(12)
       await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toHaveCount(0)
     })
   }
 
   await tile(tv, 'Would you rather').click()
+  // Presenteras först, som alla spel (#1132).
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
-  await expect(tv.locator('.meny button')).toHaveCount(11)
+  await expect(tv.locator('.meny button')).toHaveCount(12)
 
   // Ett fel val går att ångra, och valet av läge är låst även när spelet börjar om.
   await tile(tv, 'Gissa tiden').click()
   await tv.getByRole('button', { name: 'Tillbaka till menyn' }).click()
-  await expect(tv.locator('.meny button')).toHaveCount(11)
+  await expect(tv.locator('.meny button')).toHaveCount(12)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Börja om spelet' }).click()
   await expect(choice(tv, 'Bara minispel')).toBeVisible()
@@ -88,7 +91,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080], [960, 540]] as const) 
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const spelare = await fyll(tv, Array.from({ length: 30 }, (_, i) => `Nisse ${i + 1}`))
     await choice(tv, 'Bara minispel').click()
-    await expect(tv.locator('.meny button')).toHaveCount(11)
+    await expect(tv.locator('.meny button')).toHaveCount(12)
     await expectNothingCut(tv, 'meny 30')
     for (const button of await tv.locator('.meny button').all()) await expect(button).toBeInViewport({ ratio: 1 })
     await tile(tv, 'Bokstavsgröten').click()

@@ -14,8 +14,8 @@ main.tv:has(.parcel-tv) { width: 100%; max-width: none }
 .parcel-figur > svg:not(.parcel-sot) { position: absolute; inset: 0; width: 100%; height: 100% }
 .parcel-tv li[data-soot] .parcel-figur > svg:not(.parcel-sot) { filter: brightness(.3) grayscale(.7) }
 .parcel-sot { position: absolute; inset: 0; width: 100%; height: 100% }
-.parcel-namn, .parcel-totalt { font-size: max(.75rem, 2.4vh); line-height: 1.2; max-width: 100% }
-.parcel-tv[data-crowded] :is(.parcel-namn, .parcel-totalt) { font-size: max(.65rem, 1.6vh) }
+.parcel-namn { font-size: max(.75rem, 2.4vh); line-height: 1.2; max-width: 100% }
+.parcel-tv[data-crowded] .parcel-namn { font-size: max(.65rem, 1.6vh) }
 /* Den som håller markeras med ram, inte bara med färg: paketet och poängen står där. */
 .parcel-tv li[data-holds] { outline: .4vh solid; outline-offset: -.2vh; border-radius: 1vh }
 .parcel-tv li.parcel-paket { position: absolute; inset: 0; pointer-events: none }

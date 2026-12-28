@@ -8,6 +8,7 @@ import { misstankar, type Grad, type Kategori } from './misstankar'
 import { Misstankslista, type Post } from './Misstankslista'
 import { berattarlogg } from './berattarlogg'
 import { ElfPortrait } from './ElfPortrait'
+import { ReadAloud } from './ReadAloud'
 import { caption, Picture } from './Valslista'
 import './gissning.css'
 import './spelbok.css'
@@ -31,7 +32,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla, framkommet }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'] }) {
+export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla, framkommet, alarm }: { rum: string, names?: string[], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], alarm?: GameView['alarm'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [egen, setEgen] = useState(false)
@@ -63,6 +64,13 @@ export function Spelbok({ rum, names = [], profiles = [], choices, oppen, vaxla,
       {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
+          {alarm && (
+            <div className="spelbok-larm">
+              <img src={`/handelser/${alarm.event}.webp`} alt="" />
+              <p>{alarm.text}</p>
+              <ReadAloud key={alarm.clip} clip={alarm.clip} shared />
+            </div>
+          )}
           <div role="tablist" className="spelbok-flikar">
             <button role="tab" aria-selected={flik === 'anteckningar'} onClick={() => setFlik('anteckningar')}>✏️ Anteckningar</button>
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>

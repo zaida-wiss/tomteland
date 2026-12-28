@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { violations, expectPlayers, skipWyr, skipSummary } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 
 // Misstänkt (#324): knappen finns under de tre minuterna, och listan visar de andra med namn och nissenamn.
 test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att peka ut', async ({ browser, page: tv }) => {
@@ -15,8 +15,8 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
     await joinGame(phone, url!, name)
     await expectPlayers(tv, count)
     // Det längsta nissenamnet på den andra, så att provet inte beror på lotten (#965).
-    if (count === 2) await typeNisseName(phone, 'Mjölkmustasch-Nisse')
-    else await typeNisseName(phone, 'Skorstens-Nisse')
+    if (count === 2) await pickNisse(phone, 'Kardemumma')
+    else await pickNisse(phone, 'Skymning')
     phones.push(phone)
   }
   await tv.getByRole('button', { name: 'Hela spelet' }).click()
@@ -29,7 +29,7 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   await skipSummary(tv)
-  await expect(first.getByRole('heading', { name: 'Efter minispelet' })).toBeVisible()
+  await expect(first.getByRole('heading', { name: 'Detektivstugan' })).toBeVisible()
   await expectMobileFit(first)
   await first.getByRole('button', { name: 'Misstänkt: peka ut någon' }).click()
   const sheet = first.getByRole('dialog', { name: 'Misstänkt' })

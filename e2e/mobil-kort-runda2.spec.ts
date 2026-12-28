@@ -1,11 +1,11 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { expectPlayers, skipWyr } from './helpers.js'
 import { nisseIds, viewBoxFor } from '../web/src/elfHole.js'
-import { joinGame, typeNisseName } from './intro.js'
+import { joinGame, pickNisse } from './intro.js'
 
 // #473/#429: på en kort mobil (320×568) med fyra spelare ryms hela rundan utan att sidan skrollar,
 // och spelbok-knappen i marginalen syns hela vägen ner.
-const names = ['Mjölkmustaschmannen', 'Pepparkaksmästaren', 'Vintermustaschmannen', 'Midvintermörkret']
+const names = ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']
 
 // Figuren slumpas. Den högsta (N29) ska också rymmas, så den används på varje mobil.
 const tallest = nisseIds.map(id => viewBoxFor(id, 'face')).reduce((a, b) => b.height > a.height ? b : a)
@@ -19,7 +19,7 @@ async function join(browser: Browser, tv: Page) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 } })
     await joinGame(phone, url!)
     await expectPlayers(tv, index + 1)
-    await typeNisseName(phone, name)
+    await pickNisse(phone, name)
     phones.push(phone)
   }
   return phones

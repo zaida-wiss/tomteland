@@ -42,12 +42,9 @@ test('introt: texten skrivs ut medan alven pratar och Would you rather startar i
     await expect(phone.getByText('Titta på TV:n. Alven berättar.')).toBeVisible()
     await expect(phone.getByRole('button', { name: 'Klar' })).toHaveCount(0)
   }
-  // Alven pratar klart: alla nissar och bybor presenteras, sedan går mobilerna vidare utan tryck.
-  await expect(tv.getByText('Nissarna', { exact: true })).toBeVisible()
-  await expect(tv.locator('.cast figcaption')).toContainText(/hjälper till hos|är granne med/)
-  await expect(tv.getByText('Byborna', { exact: true })).toBeVisible({ timeout: 10000 })
-  await expect(tv.locator('[data-bybo]')).toBeVisible()
+  // Alven pratar klart: ingen presentation av byborna (#1135), mobilerna går direkt vidare utan tryck.
   // Efter introt spelas Would you rather innan första rundan.
-  for (const screen of [tv, ...phones]) await expect(screen.getByText(/fråga 1 av 8/i)).toBeVisible({ timeout: 20000 })
+  for (const screen of [tv, ...phones]) await expect(screen.getByText(/fråga 1 av 8/i)).toBeVisible({ timeout: 10000 })
+  await expect(tv.getByText(/granne med|hjälper till hos|Byborna/)).toHaveCount(0)
   for (const phone of phones) await phone.close()
 })

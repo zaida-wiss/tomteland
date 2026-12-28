@@ -3,6 +3,8 @@ import type { GameView } from '@tomteland/shared'
 import { Icon, SymbolButton } from './Icon'
 import './bokstavsgroten.css'
 import { Vantevy } from './Vantevy'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
+import { duckWhile } from './julmusik'
 
 type Letters = NonNullable<GameView['letters']>
 type Move = (from: number, to: number | null) => void
@@ -21,7 +23,7 @@ function Clock({ remaining }: { remaining: number }) {
 }
 
 // TV:n: vad man ska göra, klockan och hur många ord var och en har löst. Aldrig vilka ord.
-export function BokstavsgrotenTv({ letters, names }: { letters: Letters, names?: string[] }) {
+export function BokstavsgrotenTv({ letters, names, profiles }: { letters: Letters, names?: string[], profiles?: Resultatprofiler }) {
   return (
     <div className="bokstavsgroten">
       <h2>Bokstavsgröten</h2>
@@ -31,15 +33,13 @@ export function BokstavsgrotenTv({ letters, names }: { letters: Letters, names?:
           <Clock remaining={letters.remaining} />
         </>
       )}
-      <ul className={letters.scores.length > 8 ? 'bokstav-lista tät' : 'bokstav-lista'} aria-label={letters.finished ? 'Resultat' : 'Lösta ord'}>
-        {letters.scores.map(({ seat, solved, place, amount }) => (
-          <li key={seat}>
-            {place !== undefined && <strong>{place}. </strong>}
-            <span>{names?.[seat - 1] ?? 'Nisse ' + seat}</span> <span>{solved} ord</span>
-            {!!amount && <> <span>+{amount} 🪙</span></>}
-          </li>
-        ))}
-      </ul>
+      {letters.finished
+        ? <Resultattabell names={names} profiles={profiles} rows={letters.scores.map(({ seat, solved, place, amount }) => ({ seat, place, points: amount ?? 0, detail: `${solved} ord` }))} />
+        : (
+          <ul className={letters.scores.length > 8 ? 'bokstav-lista tät' : 'bokstav-lista'} aria-label="Lösta ord">
+            {letters.scores.map(({ seat, solved }) => <li key={seat}><span>{names?.[seat - 1] ?? 'Nisse ' + seat}</span> <span>{solved} ord</span></li>)}
+          </ul>
+        )}
     </div>
   )
 }
@@ -182,6 +182,7 @@ function useGlide(area: RefObject<HTMLDivElement | null>, word: string, board: s
 function listen() {
   const sound = new Audio('/audio/bokstavsgroten-hjalp.mp3')
   sound.volume = 0.4
+  duckWhile(sound)
   void sound.play().catch(() => {})
 }
 

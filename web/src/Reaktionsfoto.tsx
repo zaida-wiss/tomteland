@@ -4,6 +4,7 @@ import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
 import { useCountdown } from './GissaTiden'
 import './reaktionsfoto.css'
+import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { ReadAloud } from './ReadAloud'
 import { blandaOrdning } from './wyrOrder'
 
@@ -57,20 +58,13 @@ export function Collage({ photos, names }: { photos: Photo[], names?: string[] }
 }
 
 // #530: utfallet efter sista omgången. Ställningen syns inte förrän då.
-export function Utfall({ results, names }: { results: NonNullable<Reaction['results']>, names?: string[] }) {
-  return (
-    <ol className="reaktion-utfall" style={{ '--rader': Math.ceil(results.length / Math.ceil(results.length / 10)) } as CSSProperties}>
-      {results.map(({ seat, votes, place, amount }) => (
-        <li key={seat}>
-          <span>{`${place}.`}</span> <b>{nisse(names, seat)}</b> <span>{`${votes} ${votes === 1 ? 'röst' : 'röster'}`}</span> <span>{`+${amount} tomtepengar`}</span>
-        </li>
-      ))}
-    </ol>
-  )
+export function Utfall({ results, names, profiles }: { results: NonNullable<Reaction['results']>, names?: string[], profiles?: Resultatprofiler }) {
+  return <Resultattabell names={names} profiles={profiles} rows={results.map(({ seat, votes, place, amount }) => (
+    { seat, place, points: amount, detail: `${votes} ${votes === 1 ? 'röst' : 'röster'}` }))} />
 }
 
 // TV:n: frasen, ett foto i taget i 2 sekunder, och sedan collaget medan man röstar. Vem som saknar foto står aldrig någonstans.
-export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reaction, names?: string[], fetchPhotos: () => Promise<Photo[]> }) {
+export function ReaktionTv({ reaction, names, profiles, fetchPhotos }: { reaction: Reaction, names?: string[], profiles?: Resultatprofiler, fetchPhotos: () => Promise<Photo[]> }) {
   const { stage, phrase, clip, remaining, round, rounds, results } = reaction
   const visible = stage === 'showing' || stage === 'voting'
   const [photos, setPhotos] = useState<Photo[]>([])
@@ -106,7 +100,7 @@ export function ReaktionTv({ reaction, names, fetchPhotos }: { reaction: Reactio
           <figcaption>{name}</figcaption>
         </figure>
       )}
-      {stage === 'done' && (results?.length ? <Utfall results={results} names={names} /> : <p>Klart!</p>)}
+      {stage === 'done' && (results?.length ? <Utfall results={results} names={names} profiles={profiles} /> : <p>Klart!</p>)}
     </div>
   )
 }

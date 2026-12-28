@@ -34,3 +34,17 @@ test('utvecklingsvyn visar en platshållare per minispel', async ({ page }) => {
   await expect(page.getByRole('listitem')).toHaveCount(9)
   await expect(page.getByRole('listitem').filter({ hasText: 'Gissa tiden' })).toContainText('Stoppa din tid')
 })
+
+// Knapparna står i spelets ordning, under rubriker, med varje byggt minispel.
+test('utvecklingsvyn grupperar knapparna i spelets ordning', async ({ page }) => {
+  await page.goto('/dev/')
+  const groups = page.locator('#places section')
+  await expect(groups.locator('h2')).toHaveText(['Spelets gång: start', 'Varje runda', 'Minispel', 'Spelets gång: slutet', 'Verktyg'])
+  await expect(groups.nth(0).getByRole('button')).toHaveText(['Lobbyn', 'Introt', 'Would you rather', 'Resultat efter Would you rather', 'Vad som har hänt'])
+  await expect(groups.nth(1).getByRole('button')).toHaveText(['Nisseauktionen', 'Väntan efter minispelet', 'Köp samtal', 'Snart minispel', 'Utfallet', 'Resultatlistan',
+    ...Array.from({ length: 9 }, (_, i) => `Runda ${i + 2}`)])
+  await expect(groups.nth(2).getByRole('button')).toHaveText(['Julcharader', 'Julcharader: lag', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto',
+    'Säker på det? Muntligt', 'Bokstavsgröten', 'Rita-gissa', 'Skridskoåkning', 'Skridskolopp', 'Paketet som sprängs'])
+  await expect(groups.nth(3).getByRole('button')).toHaveText(['Gissningen', 'Finalen'])
+  await expect(groups.nth(4).getByRole('button')).toHaveText(['Nytt spel', 'Fyra mobiler'])
+})

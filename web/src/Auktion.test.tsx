@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { GameView } from '@tomteland/shared'
 import { existsSync } from 'node:fs'
-import { AuktionMobil, AuktionTv, Budval } from './Auktion'
+import { AuktionMobil, AuktionTv, Budval, podier } from './Auktion'
 
 type Auction = NonNullable<GameView['auction']>
 const names = ['Mjölkmustaschmannen', 'Pepparkaksmästaren', 'Vintermustaschmannen', 'Midvintermörkret']
@@ -69,7 +69,8 @@ it('TV:n visar vilka platser som har agerat, men inga bud', () => {
   expect(html).toContain('Nisseauktion')
   expect(html).toContain('Avslöja uppdrag')
   expect(html).toContain('Mjölkmustaschmannen')
-  expect(html).toContain('1 av 4')
+  // #1122: hur många som är klara står inte i panelen.
+  expect(html).not.toMatch(/\d+ av \d+/)
   expect(html).not.toContain('Vinnare')
   expect(html).not.toContain('Pepparkaksmästaren')
 })
@@ -127,4 +128,34 @@ it('höjningarna är runda mynt', () => {
   const war = { ...open, me: { balance: 40, passed: false, bid: { kind: 'hacker' as const, amount: 3 }, war: { high: 5, leading: false, remaining: 9000 } } }
   const html = renderToStaticMarkup(<AuktionMobil auction={war} send={() => {}} pass={() => {}} raise={() => {}} />)
   for (const step of ['+1', '+10']) expect(html).toContain('class="saker-mynt">' + step + '</button>')
+})
+
+// Ägaren 2026-12-28: fördelarna står på podierna i bilden. Färre än fem fylls från mitten.
+it('fördelarna får var sitt podium, och mitten fylls först', () => {
+  expect(podier(1)).toEqual([3])
+  expect(podier(2)).toEqual([2, 3])
+  expect(podier(3)).toEqual([2, 3, 4])
+  expect(podier(4)).toEqual([1, 2, 3, 4])
+  expect(podier(5)).toEqual([1, 2, 3, 4, 5])
+  // Fler än bilden har podier: en vanlig rad, så att inget hamnar ovanpå något annat.
+  expect(podier(6)).toEqual([])
+})
+
+it('TV:n och mobilen ställer sakerna på podierna', () => {
+  const two = { ...open, me: { balance: 7, passed: false } }
+  expect(renderToStaticMarkup(<AuktionTv auction={two} names={names} />).match(/data-podie="[23]"/g)).toHaveLength(2)
+  expect(renderToStaticMarkup(<AuktionMobil auction={two} send={() => {}} pass={() => {}} raise={() => {}} />).match(/data-podie="[23]"/g)).toHaveLength(2)
+})
+
+it('TV:n säljer inga samtal eller uppdrag', () => {
+  const html = renderToStaticMarkup(<AuktionTv auction={open} names={names} />)
+  expect(html).not.toContain('Köp ett')
+  expect(html).not.toContain('/fordelar/call.webp')
+  expect(html).not.toContain('/fordelar/mission.webp')
+})
+
+// Ägaren 2026-12-28: saldot står redan högst upp vid symbolen.
+it('mobilen upprepar inte hur många tomtepengar man har', () => {
+  const html = renderToStaticMarkup(<AuktionMobil auction={{ ...open, me: { balance: 7, passed: false } }} send={() => {}} pass={() => {}} raise={() => {}} />)
+  expect(html).not.toContain('tomtepengar')
 })

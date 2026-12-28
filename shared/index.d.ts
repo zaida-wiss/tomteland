@@ -62,8 +62,11 @@ export interface Mission {
 /** Något som framkommit om en nisse. `private`: bara den här spelaren har fått veta det. */
 export type Framkommet = { text: string, private?: true }
 
-export type SkateMove = 'push' | 'jump' | 'duck' | 'left' | 'right'
+export type SkateMove = 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right'
 /** `drift`: snödrivan går bara att åka runt. */
+export type Lean = 'left' | 'right' | 'mid'
+/** `x`: -1 (snödrivan till vänster) till 1. `driftIn`: så länge tills nissen börjar dra åt `side`. */
+export type RaceRacer = { seat: number, pos: number, v: number, x: number, side: Lean, driftIn?: number, ms?: number, out?: { ms: number } }
 export type SkateKind = 'line' | 'branch' | 'hole' | 'drift'
 /** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen. */
 export type SkateRacer = { seat: number, pos: number, lane: number, stop: number, act?: { move: SkateMove, at: number }, ms?: number, out?: { kind: SkateKind, ms: number } }
@@ -81,6 +84,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
+  place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
     rows: { seat: number, earned: number, total: number }[]
@@ -93,6 +98,8 @@ export interface GameView {
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
+  /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
+  alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
@@ -124,17 +131,22 @@ export interface GameView {
   menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
+  /** Sorten på det som har hänt, medan larmet visas (#1122). Väljer bilden. */
+  handelse?: 'murder' | 'disappearance' | 'theft' | 'kidnapping'
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
+  /** Skämtet eller tipset som sägs just nu, och till vem (#1108, #1115). TV:n skriver det som en liten rad. */
+  skamt?: { text: string, seat?: number }
   /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
   narrating?: boolean
   names?: string[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
-  cast?: { nissar: { seat: number, relation: string }[], byborna: string[] }
-  story?: { relations: string[] } | { alarm: string }
+  story?: { alarm: string }
   tone?: Tone
+  /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
+  bana?: 'skridskor' | 'skridskolopp'
   preparation?: {
     /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
     round?: number
@@ -158,6 +170,8 @@ export interface GameView {
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
     active?: { villager: string, name: string, clue: string }
+    /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
+    queued?: true
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
@@ -281,9 +295,32 @@ export interface GameView {
       hint?: number
     }
   }
+  /** Skridskoloppet (#1107). Kameran lämnar aldrig mobilen. `tau` är glidets tidskonstant i ms, `drift` avdriften per ms. */
+  race?: {
+    stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: avåkningen, när man inte längre är med i heatet (#1159). */
+    fallen?: { ms: number }
+    round: number
+    rounds: number
+    length: number
+    tau: number
+    drift: number
+    /** Spelarens heat, bara på mobilen. Saknas när man har åkt klart. */
+    turn?: number
+    /** Millisekunder till start, eller kvar av heatet. */
+    remaining: number
+    /** Alla i heatet, bara på TV:n. */
+    racers: RaceRacer[]
+    /** Efter sista heatet, bara på TV:n. `ms` saknas för den som inte kom i mål. */
+    results?: { seat: number, place: number, ms?: number, amount: number }[]
+    /** Den egna nissen, bara för åkaren själv. */
+    me?: RaceRacer
+  }
   /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
   skating?: {
     stage: 'countdown' | 'racing' | 'done'
+    /** Bara på mobilen: kraschen från en tidigare omgång, tills man själv åker igen (#1159). */
+    fallen?: { kind: SkateKind, ms: number }
     round: number
     rounds: number
     length: number
@@ -374,7 +411,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
-  reveal?: { culprit: number, item: string, place: string, motive: string }
+  reveal?: { culprit: number, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean
@@ -479,7 +516,9 @@ export interface ClientEvents {
   /** Bokstavsgröten: flytta en bokstav i det egna ordet, eller hoppa över ordet. */
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   /** Skridskoåkningen (#1016): en rörelse som kameran eller en knapp har gett. */
-  skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
+  skate: (move: 'sprint' | 'push' | 'jump' | 'duck' | 'left' | 'right') => void
+  /** Skridskoloppet (#1107): åt vilken sida spelaren lutar, och varför det inte blir några skär. */
+  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen', full?: boolean) => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   parcelPass: () => void
@@ -530,5 +569,5 @@ export interface ClientEvents {
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
   /** Bara i utvecklingsläget: minispelen för plats 2–10, till utvecklingsvyns platshållare (#843). */
   devOrder: (reply: (order: string[]) => void) => void
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'parcel' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'parcel' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final' | 'wyr-scores' | 'news' | 'scores' | (string & {}), step?: 'wait' | 'detective') => void
 }

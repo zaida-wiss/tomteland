@@ -20,9 +20,9 @@ const ready = (game: Game, who = players) => who.reduce((g, player) => run(g, { 
 const klar = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'done', player }, who), game)
 
 // Vad TV:n visar av det valda spelet när det pågår.
-const RUNNING: Record<Exclude<MiniId, 'would-you-rather'>, 'minigame' | 'timing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'skating' | 'drawing' | 'parcel'> = {
+const RUNNING: Record<Exclude<MiniId, 'would-you-rather'>, 'minigame' | 'timing' | 'sorting' | 'reaction' | 'bet' | 'letters' | 'skating' | 'race' | 'drawing' | 'parcel'> = {
   julcharader: 'minigame', 'gissa-tiden': 'timing', sorteringskampen: 'sorting', ballongtavling: 'sorting',
-  reaktionsfoto: 'reaction', 'saker-pa-det-muntligt': 'bet', bokstavsgroten: 'letters', 'rita-gissa': 'drawing', skridskor: 'skating', paketet: 'parcel'
+  reaktionsfoto: 'reaction', 'saker-pa-det-muntligt': 'bet', bokstavsgroten: 'letters', 'rita-gissa': 'drawing', skridskor: 'skating', skridskolopp: 'race', paketet: 'parcel'
 }
 
 it('bara minispel startar i menyn, utan mysterium', () => {
@@ -34,7 +34,7 @@ it('bara minispel startar i menyn, utan mysterium', () => {
     expect(seen.menu?.map(item => item.id)).toEqual(MENU.map(item => item.id))
     expect(seen.menu?.every(item => item.open)).toBe(true)
     expect(seen.story).toBeUndefined()
-    expect(seen.cast).toBeUndefined()
+    expect(seen).not.toHaveProperty('cast')
     expect(seen.wait).toBeUndefined()
     expect(seen.auction).toBeUndefined()
     expect(seen.framkommet).toBeUndefined()
@@ -48,7 +48,7 @@ it('bara minispel startar i menyn, utan mysterium', () => {
 
 it('menyn har alla byggda minispel, och Rita-gissa går att välja redan vid två spelare', () => {
   expect(MENU.map(item => item.id)).toEqual(['would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen',
-    'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'paketet'])
+    'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'skridskolopp', 'paketet'])
   const two = start(['a', 'b'])
   expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([])
   expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeDefined()
@@ -109,6 +109,9 @@ it('poängen börjar om i varje minispel', () => {
 
 it('Would you rather väljs från menyn och slutar med resultatlistan och menyn', () => {
   let game = pick(start(), 'would-you-rather')
+  // Presenteras först, som alla spel (#1132).
+  expect(view(game).wyr).toBeUndefined()
+  game = ready(game)
   expect(view(game).wyr).toBeDefined()
   expect(view(game).preparation).toBeUndefined()
   game = host(game, 'skip')
@@ -163,7 +166,7 @@ it('alla börjar med 100 tomtepengar i varje minispel, utan att de räknas som i
     const game = pick(start(), id)
     expect(game.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
     expect(game.earned).toBeUndefined()
-    const scores = host(id === 'would-you-rather' ? game : ready(game), 'skip')
+    const scores = host(ready(game), 'skip')
     expect(scores.coins).toEqual({ a: 100, b: 100, c: 100, d: 100 })
   }
 })

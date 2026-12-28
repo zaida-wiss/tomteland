@@ -14,3 +14,8 @@
 .rosten { opacity: .85; }
 .berattaren-logg { max-height: 40vh; overflow-y: auto; padding-left: 1.2rem; }
 .final-clock { text-align: center; margin: .5rem 0; }
+
+/* Skämt och tips (#1108, #1115): en liten lugn textrad i nederkanten. Utanför flödet, så att spelet aldrig flyttar sig,
+   och den går inte att trycka på eller fokusera. */
+.skamtrad { position: fixed; left: calc(1.2rem + clamp(8rem, 13vw, 14rem) + .6rem); right: 5vw; bottom: 1vh; z-index: 6; margin: 0; pointer-events: none; font-size: 1rem; line-height: 1.25; }
+.skamtrad span { display: inline-block; padding: .1rem .6rem; border-radius: .7rem; background: var(--glas); border: 1px solid var(--glas-kant); color: var(--glas-text); }
