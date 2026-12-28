@@ -1,0 +1,50 @@
+import { test, expect, type Page } from '@playwright/test'
+import { expectPlayers, violations } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { expectMobileFit } from './mobileFit.js'
+import { finishJoinSteps } from './intro.js'
+
+const shots = process.env.GROTEN_BILDER
+
+// Barnläget (#549) slås på med valet Barn när man går med. Hjälpen (#550), utan hopp i utvecklingsläget.
+test('ett barn får korta ord och hjälp, och den vuxna får ingen', async ({ browser, page: tv }) => {
+  test.skip(process.env.TEST_DEV === '1', 'Långt test mot lokala servrar.')
+  test.setTimeout(90000)
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!
+  const phones: Page[] = []
+  for (const [name, level] of [['Robin', 'Barn'], ['Kim', 'Vuxen']] as const) {
+    const phone = await (await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true })).newPage()
+    await phone.goto(url)
+    await finishJoinSteps(phone, name, level)
+    phones.push(phone)
+    await expectPlayers(tv, phones.length)
+  }
+  const [child, adult] = phones
+  await tv.getByRole('button', { name: 'Bara minispel', exact: true }).click()
+  await tv.locator('.meny').getByRole('button', { name: /^Bokstavsgröten/ }).click()
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+
+  const tiles = (phone: Page) => phone.getByRole('group', { name: 'Bokstäver' }).locator('[data-home]')
+  await expect(tiles(child!)).toHaveCount(2)
+  await expect.poll(() => tiles(adult!).count()).toBeGreaterThan(7)
+  await expect(tv.getByRole('timer', { name: 'Tid kvar' })).toHaveText(/^[56]:\d\d$/)
+  if (shots) {
+    await tv.screenshot({ path: `${shots}/tv-spelet.png` })
+    await child!.screenshot({ path: `${shots}/mobil-barn.png` })
+  }
+
+  // Efter 20 sekunder sitter en bokstav fast hos barnet, inte hos den vuxna.
+  await expect(child!.getByRole('img', { name: 'Sitter fast' })).toHaveCount(1, { timeout: 25000 })
+  await expect(child!.getByRole('status').filter({ hasText: /hoppade till ruta 1/ })).toBeAttached()
+  await expect(adult!.getByRole('img', { name: 'Sitter fast' })).toHaveCount(0)
+  await expectNothingCut(child!, 'mobil hjälp')
+  await expectMobileFit(child!)
+  expect(await violations(child!)).toEqual([])
+  if (shots) await child!.screenshot({ path: `${shots}/mobil-hjalp.png` })
+
+  for (const phone of phones) await phone.context().close()
+})

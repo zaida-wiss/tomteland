@@ -139,3 +139,63 @@ describe('skridskoåkning', () => {
     expect(game.skating).toBeUndefined()
   })
 })
+
+// #1052: alltid 6 omgångar, och alla får åka lika många gånger. Upp till 5 åker samtidigt. Ingen åker ensam.
+describe('heat', () => {
+  const many = (count: number) => Array.from({ length: count }, (_, i) => 'p' + (i + 1))
+  const all = (who: string[]) => ({ now, online: who, draw: () => 0 })
+  /** Platserna som åker i varje omgång, tills spelet är slut. */
+  function race(count: number) {
+    const who = many(count)
+    let game = start(who)
+    const raced: number[][] = []
+    while (!game.skating!.finished && raced.length < 40) {
+      const tv = view(game, undefined, now).skating!
+      expect(tv).toMatchObject({ round: raced.length + 1, rounds: ROUNDS })
+      raced.push(tv.racers.map(r => r.seat))
+      now = game.skating!.start + ROUND_LIMIT
+      game = play(game, { type: 'timeout' }, all(who))!
+    }
+    return { raced, game }
+  }
+
+  it.each(Array.from({ length: 29 }, (_, i) => i + 2))('%i spelare: 6 omgångar och alla åker lika många gånger', count => {
+    const { raced, game } = race(count)
+    expect(raced).toHaveLength(6)
+    for (const heat of raced) {
+      expect(heat.length).toBeGreaterThanOrEqual(2)
+      expect(heat.length).toBeLessThanOrEqual(5)
+      expect(new Set(heat).size).toBe(heat.length)
+    }
+    const times = many(count).map((_, i) => raced.filter(heat => heat.includes(i + 1)).length)
+    expect(new Set(times).size).toBe(1)
+    expect(times[0]).toBeGreaterThanOrEqual(1)
+    if (count <= 5) expect(times[0]).toBe(6)
+    // Lika många åk, så att de sammanlagda tiderna går att jämföra. Alla får ett resultat.
+    expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(count).fill(ROUND_LIMIT * times[0]!))
+  })
+
+  it('den som väntar får veta sin omgång och kan inte flytta sig', () => {
+    const who = many(10)
+    let game = start(who)
+    expect(view(game, 'p1', now).skating).toMatchObject({ me: { seat: 1 }, turn: 1 })
+    expect(view(game, 'p5', now).skating!.me).toBeUndefined()
+    expect(view(game, 'p5', now).skating!.turn).toBe(2)
+    now = game.skating!.start
+    game = play(game, { type: 'timeout' }, all(who))!
+    expect(play(game, { type: 'skate', moves: [{ player: 'p5', move: 'push', at: now }] }, all(who))).toBeUndefined()
+  })
+
+  it('den som har åkt klart får ingen ny omgång', () => {
+    const who = many(30)
+    let game = start(who)
+    now = game.skating!.start + ROUND_LIMIT
+    game = play(game, { type: 'timeout' }, all(who))!
+    expect(view(game, 'p1', now).skating!.turn).toBeUndefined()
+  })
+
+  it('varje hål har en pil som visar vart man svänger', () => {
+    const track = view(start(), undefined, now).skating!.track
+    for (const { kind, side } of track) expect(side).toEqual(kind === 'hole' ? expect.stringMatching(/^(left|right)$/) : undefined)
+  })
+})

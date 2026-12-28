@@ -25,8 +25,10 @@ export function narrationManuscript(): Record<string, string> {
     'berattare-charad':
       'Tre, två, ett. Den som visar tittar på sin mobil och agerar utan ord. Håll uppdraget hemligt. ' +
       'Ni andra letar upp rätt kort på mobilen, allihop. Väljer ni fel får ni vänta i tio sekunder. Ni har två minuter. Tiden går, mina vänner.',
+    'berattare-paketet':
+      'Paketet tickar! Ju längre ni vågar hålla i det, desto bättre. Men skicka vidare på mobilen innan det smäller. Vi spelar tre omgångar.',
     'berattare-bokstavsgroten':
-      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på tre minuter.',
+      'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
     ...larm(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
@@ -67,6 +69,8 @@ export function narration(game: Game): string | undefined {
   if (game.reaction && (!game.reaction.finished || game.wait)) return
   if (game.bet && (!game.bet.finished || game.wait)) return
   if (game.letters && !game.letters.finished) return 'berattare-bokstavsgroten'
+  if (game.parcel && game.parcel.stage !== 'done') return 'berattare-paketet'
+  if (game.parcel && game.wait) return
   // Tyst medan resultatet visas.
   if (game.letters && game.wait) return
   const round = game.minigame

@@ -237,6 +237,18 @@ export interface GameView {
     teams?: number[][]
   }
   /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
+  /** Paketet som sprängs (#1014). När det smäller lämnar aldrig servern. */
+  parcel?: {
+    round: number
+    rounds: number
+    stage: 'playing' | 'boom' | 'done'
+    /** Platsnummer på den som håller, eller som det smällde för. */
+    holder: number
+    mine?: boolean
+    /** Millisekunder som den som håller har haft paketet i omgången. */
+    ms?: number
+    players: { seat: number, points: number, total: number, soot: boolean }[]
+  }
   letters?: {
     /** Millisekunder kvar. */
     remaining: number
@@ -247,6 +259,8 @@ export interface GameView {
      * vilken bokstav (plats i `tiles`) som ligger i varje ruta, och de egna lösta orden. */
     me?: {
       tiles: string[], groups: number[], placed: (number | null)[], solved: string[]
+      /** Rutorna som hjälpen har fyllt åt ett barn (#550). De bokstäverna sitter fast. */
+      locked?: number[]
       /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
       hint?: number
     }
@@ -257,10 +271,12 @@ export interface GameView {
     round: number
     rounds: number
     length: number
+    /** Spelarens nästa omgång (#1052), bara på mobilen. Saknas när man har åkt klart. */
+    turn?: number
     /** Millisekunder till start, eller kvar av omgången. */
     remaining: number
     /** Banan och alla åkare, bara på TV:n. */
-    track: { at: number, kind: 'log' | 'hole' | 'branch' }[]
+    track: { at: number, kind: 'log' | 'hole' | 'branch', side?: 'left' | 'right' }[]
     racers: SkateRacer[]
     /** Efter sista omgången, bara på TV:n: sammanlagd tid och tomtepengar. */
     results?: { seat: number, place: number, ms: number, amount: number }[]
@@ -449,6 +465,7 @@ export interface ClientEvents {
   skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
+  parcelPass: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawskip: (nr: number) => void
   drawundo: (nr: number) => void
@@ -494,5 +511,5 @@ export interface ClientEvents {
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
   /** Bara i utvecklingsläget: minispelen för plats 2–10, till utvecklingsvyns platshållare (#843). */
   devOrder: (reply: (order: string[]) => void) => void
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'parcel' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
 }
