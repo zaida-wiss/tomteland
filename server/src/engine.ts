@@ -1,8 +1,8 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
-import { presentation, cast, framkommet } from './presentation.js'
+import { presentation, cast, framkommet, alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { narration, narrationManuscript } from './narration.js'
+import { narration, narrationManuscript, larmId } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
 import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
@@ -1169,6 +1169,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...player === undefined && game.winner && { reveal: revealView(game) },
     ...guessResults(game) && { guessResults: guessResults(game) },
     ...own && game.mystery && { choices: choices(game.mystery) },
+    ...own && alarmView(game) && { alarm: alarmView(game) },
     guessOpen: guessOpen(game),
     ...own && guessOpen(game) && { guess: guessView(game, player) },
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
@@ -1192,6 +1193,13 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   // Inför nästa runda visas bara Redo. Skridskokamerorna står kvar, så att man kan ställa upp sig.
   if (game.between) for (const key of MINIGAME_VIEWS) if (key !== 'skating' && key !== 'race') delete seen[key]
   return seen
+}
+
+// Vad som har hänt ligger i spelboken från att det visats och spelet ut (#1126).
+function alarmView(game: Game): GameView['alarm'] {
+  const { mystery, phase } = game
+  if (!mystery || phase === 'lobby' || phase === 'intro' || game.wyr || game.summary === 'wyr') return
+  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.event) }
 }
 
 const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result', 'guessResults'] as const

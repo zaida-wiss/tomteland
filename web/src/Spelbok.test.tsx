@@ -1,0 +1,26 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { afterEach, expect, it, vi } from 'vitest'
+import { Spelbok } from './Spelbok'
+
+// Ägaren 2026-12-28 (#1126): larmet ligger överst i spelboken, med uppläsning av det befintliga klippet.
+const minne = new Map<string, string>()
+vi.stubGlobal('localStorage', { getItem: (k: string) => minne.get(k) ?? null, setItem: (k: string, v: string) => { minne.set(k, v) }, removeItem: (k: string) => { minne.delete(k) } })
+// Utan webbläsare: inget fönster, så utvecklingens exempelbok fylls inte i.
+const fonster: { parent?: unknown } = {}
+fonster.parent = fonster
+vi.stubGlobal('window', fonster)
+afterEach(() => minne.clear())
+const alarm = { text: 'Postbudet slår larm! Säcken är borta.', clip: 'berattare-larm-x' }
+const bok = (oppen: boolean, larm?: typeof alarm) => renderToStaticMarkup(<Spelbok rum="r" oppen={oppen} alarm={larm} />)
+
+it('visar larmet överst, före flikarna, med en ljudknapp', () => {
+  const html = bok(true, alarm)
+  expect(html).toContain(alarm.text)
+  expect(html).toContain('aria-label="Läs upp"')
+  expect(html.indexOf(alarm.text)).toBeLessThan(html.indexOf('role="tablist"'))
+})
+
+it('visar inget larm i en stängd bok eller innan något har hänt', () => {
+  expect(bok(false, alarm)).not.toContain(alarm.text)
+  expect(bok(true)).not.toContain('Läs upp')
+})
