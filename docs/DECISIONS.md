@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
+Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
+
 ## 2026-12-28 – Bokstavsgröten: inga omgångar (ägaren, ärende #1011)
 Ägaren: Bokstavsgröten ska inte ha sex omgångar. Man gör så många ord man hinner på den utsatta tiden, en enda gång. Ersätter ”6 omgångar” för det här minispelet. Tiden är sex minuter (beslut 2026-12-25). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
 
