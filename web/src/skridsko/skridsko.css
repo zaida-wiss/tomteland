@@ -126,7 +126,7 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko-krasch > span { font-size: 4rem }
 .skridsko-styr { display: flex; flex-direction: column; align-items: center; gap: .5rem; width: 100% }
 .skridsko-styr[hidden] { display: none }
-/* Långa nissenamn bryts, så att de ryms även i ett ytterspår. */
-.skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; white-space: normal; text-align: center; position: relative; z-index: 1 }
+/* Långa nissenamn bryts i stället för att kapas i ytterspåren, men aldrig mitt i ett ord. */
+.skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center; position: relative; z-index: 1 }
 /* I ett delat spår står den andres namn ovanför, så att namnen inte krockar. */
 .skridsko-banor li[data-share="1"] .skridsko-namn { order: -1 }
