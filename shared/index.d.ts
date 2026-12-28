@@ -99,7 +99,7 @@ export interface GameView {
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
   /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
-  alarm?: { text: string, clip: string }
+  alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
@@ -131,6 +131,8 @@ export interface GameView {
   menu?: { id: string, players: number, open: boolean }[]
   /** Vad som har hänt visas på en egen skärm efter Would you rather, före auktionen (#946). */
   news?: boolean
+  /** Sorten på det som har hänt, medan larmet visas (#1122). Väljer bilden. */
+  handelse?: 'murder' | 'disappearance' | 'theft' | 'kidnapping'
   /** Klipp-id för berättarrösten. Bara TV:n får det. */
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
@@ -403,7 +405,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
-  reveal?: { culprit: number, item: string, place: string, motive: string }
+  reveal?: { culprit: number, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean

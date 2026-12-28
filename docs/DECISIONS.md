@@ -3,6 +3,22 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridsko: man styr med kroppen, knappar bara bakom rullstolssymbolen (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”det ska inte gå att styra med knappar”, ”då ska man kunna klicka på en liten symbol i rullstol” och ”endast funktionshindrade ska kunna trycka på knappar. Annars ska alla styra med kroppen”. Båda skridskoloppen och övningen har inga styrknappar. Den diskreta ♿-symbolen är alternativet (WCAG 2.5.4), kräver en bekräftelse, sparas i mobilen och syns inte för andra. Under ett åk går den inte att ändra, utom när kameran inte fungerar. Ersätter reservknapparna.
+
+## 2026-12-28 – Snabbloppet: under sex spelare åker man ensam (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”är man under 6 spelare så åker man ensam och i turordning på skridskorna” och ”på åka fort”. 2–5 spelare ger ett heat per spelare, från 6 delas de som förut i heat om högst fem. Hinderbanans grupper är oförändrade.
+
+## 2026-12-28 – Slutbild när mysteriet är löst (ägaren, [#1136](https://github.com/zaida-wiss/tomteland/issues/1136))
+Ägaren: ”slutbild, när äventyret är löst”, med en bild per sorts händelse. Bilden fyller TV:n när en vinnare är utsedd. Sorten skickas tillsammans med lösningen, aldrig tidigare än lösningen. Filer: `web/public/handelser/<händelse>-lost.webp`. Se [spelordningen](specs/SPELORDNING_SPEC.md#slutbilden-beslut-2026-12-28-1136).
+
+Tolkningar, ej bekräftade: vinnaren står först ensam längst ner på bilden; efter Nästa visas lösningen på glas över samma bild. Mobilen visar ingen slutbild.
+
+## 2026-12-28 – Händelsens bild, transparent glas och ingen räknare i panelerna (ägaren, [#1122](https://github.com/zaida-wiss/tomteland/issues/1122))
+Ägaren: ”Gul text på händelsen. Det skall inte stå hur många som är klara. Det visas i spelbrädet endast. Vi jobbar med transparent glas så vi kan se bakgrundsbilden igenom modalerna” och ”när man får höra mysteriet så skall man se bilden till mysteriet, berättaren läser upp texten och man ser texten nere på skärmen där skärmen är mörkare”. Ägaren har gett en bild per sorts händelse. Ersätter `rgba(13, 32, 62, .46)` och `blur(16px)` (#585), de täta dialogrutorna, textraden i en panel och ”N av M klara” på TV:n. Se [spelordningen](specs/SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946) och [designsystemet](design/DESIGN_SYSTEM.md#frostat-glas-beslut-2026-12-19).
+
+Tolkningar, ej bekräftade: ”spelbrädet” är spelarlistan högst upp på TV:n, som visar timglas eller bock per spelare. Mobilen visar samma bild beskuren, utan text. Julmusiken spelar vidare, sänkt medan berättaren talar. ”N av M har bjudit eller avstått” på auktionen är borttagen; namnen står kvar. Räknare för annat än vilka som är klara (röster för att starta ändå, saknade röster, Starta efter paus) står kvar.
+
 ## 2026-12-28 – Snabbloppet: ett skär är arm och ben åt samma sida (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
 Ägaren: ”ena armen skall vara åt höger samtidigt som benet skall vara åt höger och så tvärt om, då ska man komma framåt”. Växlingen mellan sidorna ger fart. De tre gröna stegen är: du syns, arm och ben åt höger, arm och ben åt vänster (spelarens egen höger). Arm och ben lyser var för sig. Syns inte benen räcker arm och överkroppens tyngd åt samma sida. Ersätter att enbart gungning ger fart.
 

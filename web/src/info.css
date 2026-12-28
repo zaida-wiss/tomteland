@@ -1,12 +1,12 @@
 /* Informationsrutan (#445): täcker skärmen, stor text att läsa och en stor kryssruta för att stänga. */
 .info-ruta {
   box-sizing: border-box; width: min(100% - 1rem, 30rem); max-height: calc(100dvh - 1rem); overflow: auto;
-  padding: .75rem 1rem; text-align: left; color: #fff7db; background: #142c50; border: 2px solid #fff7db; border-radius: 1rem;
+  padding: .75rem 1rem; text-align: left; color: #fff7db; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); border: 2px solid #fff7db; border-radius: 1rem;
   & h2 { margin: 0; font-size: 1.25rem }
   & h3 { margin: .75rem 0 0; font-size: 1rem }
   & p { margin: .5rem 0 }
 }
-.info-ruta::backdrop { background: rgba(0, 0, 0, .6) }
+.info-ruta::backdrop { background: rgba(0, 0, 0, .35) }
 main:not(.tv) .info-ruta .read-aloud button { width: 48px; min-height: 48px }
 .info-klart { display: flex; gap: .75rem; align-items: center; min-height: 48px; margin-top: .75rem }
 .info-klart input { flex: none; width: 2rem; height: 2rem; margin: 0 }
