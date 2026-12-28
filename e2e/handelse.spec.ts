@@ -75,7 +75,8 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   for (const phone of phones) await phone.getByRole('button', { name: 'Klar', exact: true }).click()
   await expect(tv.getByRole('heading', { name: 'Nisseauktion' })).toBeVisible()
   await expect(tv.getByText('slår larm')).toHaveCount(0)
-  await expect(tv.locator('.narration-caption')).toHaveCount(0)
+  // Berättaren säger bara vad sakerna på auktionen är (#1074).
+  await expect(tv.locator('.narration-caption .transcript')).toHaveAttribute('aria-label', /^Nu är det auktion\./)
   for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toBeVisible()
   await expectNothingCut(tv, 'TV auktion')
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'auktion')
