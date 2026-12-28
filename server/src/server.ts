@@ -15,7 +15,7 @@ import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
 import { closes as lettersCloses, lettersActive } from './letters.js'
 import { parcelActive, parcelCloses } from './parcel.js'
-import { MOVES, skatingActive, skatingCloses, type Move } from './skating.js'
+import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from './skating.js'
 import { devJump, DEV_PLACES, DEV_STEPS } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
@@ -88,6 +88,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   const rooms = new Map<string, Room>()
 
   function restoreRoom(session: Session): Room {
+    if (session.game) session = { ...session, game: restoreSkating(session.game) }
     const game = session.game
     if (game?.ready) session = { ...session, game: { ...game, ...connectedVotes(game, []) } }
     return { session, viewers: new Set(), players: new Map(), photos: new Map(), vault: newVault(), tips: new Map(), skate: [] }

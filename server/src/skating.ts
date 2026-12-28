@@ -101,6 +101,17 @@ function drawTrack(draw: Draw): Obstacle[] {
 
 const lineUp = (players: string[]): Record<string, Skater> => Object.fromEntries(players.map((p, i) => [p, { pos: 0, lane: START[i % LANES]!, since: 0, passed: 0, did: {} }]))
 
+/**
+ * Ett spel som sparades före spåren (#1077) saknar `did` och hindrens `lane` och kan inte räknas vidare (#1092).
+ * Åkningen räknas då som avslutad, så att servern inte kraschar och startar om i en ring.
+ */
+export function restoreSkating(game: Game, draw: Draw = randomInt): Game {
+  const { skating } = game
+  if (!skating) return game
+  if (skating.track.every(o => o.lane !== undefined) && Object.values(skating.skaters).every(s => s.did)) return game
+  return { ...game, skating: { ...skating, finished: true, track: drawTrack(draw), skaters: lineUp(Object.keys(skating.skaters)), reach: skating.reach ?? {} } }
+}
+
 // Alltid sex omgångar (#1052). Upp till fem åker alla i alla. Fler delas i sex heat om två till fem, där var och en åker
 // lika många gånger, så få gånger som går, så att heaten blir små. Ingen åker ensam.
 function schedule(players: string[]): string[][] {
