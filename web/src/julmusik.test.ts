@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { duckWhile, parseTune, startJulmusik, TUNES } from './julmusik'
+import { duckWhile, onTalk, someoneTalking, parseTune, startJulmusik, TUNES } from './julmusik'
 import { setMuted } from './sound'
 
 // Testgräns (#1109): julmusiken på TV:n.
@@ -142,4 +142,23 @@ describe('julmusiken hörs under samtliga spel', () => {
     const mount = readFileSync(join(root, 'main.tsx'), 'utf8').split('\n').find(line => line.includes('<Julmusik'))
     expect(mount?.trim()).toBe('{tv && !viewer && !ended && state && game && <Julmusik />}')
   })
+})
+
+// Ägaren 2026-12-28: ett skämt klipper aldrig av någon annan, det hoppas hellre över.
+test('berättaren kan se om något annat talar, och får veta när någon börjar', () => {
+  const other = new EventTarget(), quip = new EventTarget()
+  duckWhile(other)
+  duckWhile(quip)
+  const heard = vi.fn()
+  const stop = onTalk(heard)
+  expect(someoneTalking()).toBe(false)
+  quip.dispatchEvent(new Event('playing'))
+  expect(someoneTalking(quip)).toBe(false)
+  other.dispatchEvent(new Event('playing'))
+  expect(someoneTalking(quip)).toBe(true)
+  expect(heard).toHaveBeenCalledTimes(2)
+  other.dispatchEvent(new Event('ended'))
+  quip.dispatchEvent(new Event('ended'))
+  expect(someoneTalking()).toBe(false)
+  stop()
 })

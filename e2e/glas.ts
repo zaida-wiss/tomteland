@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-const GLAS = 'rgba(13, 32, 62, 0.46)'
+const GLAS = 'rgba(13, 32, 62, 0.2)'
 
 /** Synlig text som inte står på det gemensamma glaset (#585). Knappar, fält, rundmärket och bilder har egna färger. */
 export function utanGlas(page: Page) {

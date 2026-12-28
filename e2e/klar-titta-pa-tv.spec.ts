@@ -19,7 +19,10 @@ test('efter Klar står det Titta på TV:n i mobilen, utan räknare', async ({ br
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
 
   for (const phone of phones) await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toBeVisible()
-  await expect(tv.getByTestId('ready')).toHaveText('0 av 2 klara')
+  // #1122: inget antal i panelen. Vem som är klar syns i spelbrädet.
+  const bar = tv.locator('.player-bar')
+  await expect(bar.getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(2)
+  await expect(tv.locator('main')).not.toContainText(/\d+ av \d+ klara/)
   for (const phone of phones) await expect(phone.getByTestId('ready')).toHaveCount(0)
   await phones[0].getByRole('button', { name: 'Klar', exact: true }).click()
   // Hänvisningen står en gång, inte två.
@@ -27,6 +30,7 @@ test('efter Klar står det Titta på TV:n i mobilen, utan räknare', async ({ br
   await expect(phones[0].getByText(/Titta på TV:n/)).toHaveCount(1)
   await phones[0].screenshot({ path: 'test-results/efter-klar.png' })
   await expect(phones[0].getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
-  await expect(tv.getByTestId('ready')).toHaveText('1 av 2 klara')
+  await expect(bar.getByRole('img', { name: 'Klar', exact: true })).toHaveCount(1)
+  await expect(bar.getByRole('img', { name: 'Väntar på att bli klar' })).toHaveCount(1)
   for (const phone of phones) await phone.context().close()
 })

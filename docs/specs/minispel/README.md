@@ -32,7 +32,13 @@ Tio minispel är bestämda (ägaren, 2026-12-23). Would you rather är först oc
 Alla minispel, även kommande, håller skärmen tänd på mobil och TV medan de pågår, också för den som väntar eller övar. Det sker för hela spelet i [awake.ts](../../../web/src/awake.ts); ett nytt minispel eller en ny sida utanför spelet får inte stänga av det.
 
 ## Berättarens skämt och tips (ägaren 2026-12-28, #1115)
-Berättaren kan tilltala en viss nisse: nissenamnet och sedan en förinspelad replik, med förnamnet stort på TV:n. Aldrig hånfullt, och det ska fungera för små barn. Ett nytt minispel får sina repliker i [quips.ts](../../../server/src/quips.ts).
+Berättaren kan tilltala en viss nisse: nissenamnet och sedan en förinspelad replik. Aldrig hånfullt, och det ska fungera för små barn. Ett nytt minispel får sina repliker i [quips.ts](../../../server/src/quips.ts).
+
+**Avbryter aldrig spelet** (ägaren 2026-12-28, [#1138](https://github.com/zaida-wiss/tomteland/issues/1138)):
+- Berättaren säger repliken i farten. Inget pausas eller fördröjs, inga klockor eller turer påverkas och spelaren behöver inte göra något.
+- TV:n skriver den som en liten textrad i nederkanten, med förnamnet först. Ingen ruta eller ny vy, inget stort namn, spelet flyttar sig inte och raden går inte att trycka på. Raden står kvar några sekunder.
+- Mobilerna ändras inte av skämtet och ber inte om att man tittar upp. Repliken sparas i berättarloggen.
+- Talar något annat på TV:n, eller får berättaren något nytt att säga, hoppas repliken över eller tystnar. Den spelas aldrig upp i efterhand.
 
 Tolkningar, ej bekräftade:
 - Högst en kommentar per omgång, lottad, aldrig samma två gånger i rad.
