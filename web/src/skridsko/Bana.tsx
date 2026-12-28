@@ -10,7 +10,7 @@ export const HINDER: Record<Kind, [bild: string, gor: string]> = { log: ['stock'
 export const bild = (name: string) => `/skridsko/${name}.webp`
 
 // Bakgrundsbildens flyktpunkt och isens bredd, i procent av bilden.
-const MITT = 50.5, HORISONT = 39.7, NARA = 96
+const MITT = 50.5, HORISONT = 42.3, NARA = 96
 /** `ahead`: tag framför kameran. Längre bort blir allt mindre och närmare horisonten. */
 function place(ahead: number) {
   const size = 3 / (3 + ahead)
@@ -18,6 +18,18 @@ function place(ahead: number) {
   return { size, y, half: (y - HORISONT) / (77 - HORISONT) * 49.5 }
 }
 const at = (x: number, y: number, width: number, size: number): CSSProperties => ({ left: x + '%', top: y + '%', width: width + '%', zIndex: Math.round(size * 100) })
+
+const between = (value: number, from: number, to: number) => Math.min(1, Math.max(0, (value - from) / (to - from)))
+/** Resan mot kyrkan (0 = start, 1 = mål): zoomen i varje bild och hur mycket av bilderna halvvägs och framme som syns.
+ * Toningarna är långa, så att det aldrig hoppar till. */
+export function journey(progress: number) {
+  const p = between(progress, 0, 1)
+  return {
+    zoom: [1 + between(p, 0, .6) * .2, 1 + between(p, .25, .95) * .2, 1 + between(p, .65, 1) * .08] as const,
+    halfway: between(p, .25, .6), arrived: between(p, .65, .95)
+  }
+}
+const VYER = ['', '-halvvags', '-framme']
 
 // Sant en liten stund efter varje tag, så att omgivningen bara far förbi när någon åker.
 function useMoving(distance: number) {
@@ -40,6 +52,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
   const followed = skaters.length ? skaters : skating.racers
   // Kameran följer mitten av klungan, så att varje tag för världen närmare.
   const camera = followed.reduce((sum, r) => sum + r.pos, 0) / (followed.length || 1) - 1
+  const { zoom, halfway, arrived } = journey((camera + 1) / skating.length)
   const things = [
     ...skating.track.flatMap(({ at: spot, kind, side }) => [
       // Hålet ligger på andra sidan än pilen pekar.
@@ -51,6 +64,9 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
   return (
     <div className="skridsko-scen">
       <div className="skridsko-bana" data-moving={moving}>
+        {[1, halfway, arrived].map((shown, i) => (
+          <img key={i} className="skridsko-vy" src={`/bakgrunder/skridskobanan${VYER[i]}.webp`} alt="" style={{ '--zoom': zoom[i], '--syns': shown } as CSSProperties} />
+        ))}
         <div className="skridsko-dekor" aria-hidden="true">
           {flera(7).map(i => <span key={i} className="skridsko-spar" style={{ '--x': (i - 3) * 17, '--i': i * 3 % 7 } as CSSProperties} />)}
           {SIDOR.map((name, i) => <img key={i} src={bild(name)} alt="" className={'skridsko-' + name} style={{ '--dir': i % 2 ? 1 : -1, '--i': i } as CSSProperties} />)}

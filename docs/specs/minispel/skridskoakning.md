@@ -23,7 +23,8 @@ Det enklaste är valt. Ändra det ägaren vill.
 ## Banan på TV:n (ägaren 2026-12-28, #1052)
 Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, och det måste kännas att man rör sig.
 
-- Banan ses snett bakifrån på ägarens bakgrundsbild. Alla i heatet åker på samma is.
+- Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
+- Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
 - Stock, hål, grengren och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
 - En stor pil ligger på isen före varje hål och visar en väg förbi. Hålet ligger åt andra hållet.
 - Fartkänslan: skär-spår och snö som far ut från flyktpunkten, gran, lykta och snödriva som sveper förbi i kanterna och ett gung på nissen. Bara när någon åker.

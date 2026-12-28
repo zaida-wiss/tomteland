@@ -57,6 +57,12 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await tv.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(dekor).toHaveCSS('animation-name', 'skridsko-sida')
   await tv.emulateMedia({ reducedMotion: 'reduce' })
+  // Kyrkan långt bort i början, den nära först mot slutet. Ingen zoom med mindre rörelse.
+  const vyer = bana.locator('.skridsko-vy')
+  await expect(vyer).toHaveCount(3)
+  await expect(vyer.first()).toHaveCSS('transform', 'none')
+  await expect(vyer.first()).toHaveCSS('opacity', '1')
+  await expect(vyer.last()).toHaveCSS('opacity', '0')
   expect(await tv.locator('img').evaluateAll(all => all.filter(i => !(i as HTMLImageElement).naturalWidth).length)).toBe(0)
   await expect(tv.locator('.skridsko')).toContainText('Ta bort saker från golvet')
   await expect(phones[0]!.locator('.skridsko')).toContainText('Ta bort saker från golvet')

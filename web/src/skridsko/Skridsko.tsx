@@ -36,11 +36,13 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
     <div className="skridsko">
       <h2>Skridskoåkning</h2>
       {skating.results ? (
-        <ol className="skridsko-resultat" aria-label="Resultat">
-          {skating.results.map(({ seat, place, ms, amount }) => (
-            <li key={seat}><strong>{place}. </strong><span>{name(seat)}</span> <span>{seconds(ms)}</span>{!!amount && <span> +{amount} 🪙</span>}</li>
-          ))}
-        </ol>
+        <div className="skridsko-framme">
+          <ol className="skridsko-resultat" aria-label="Resultat">
+            {skating.results.map(({ seat, place, ms, amount }) => (
+              <li key={seat}><strong>{place}. </strong><span>{name(seat)}</span> <span>{seconds(ms)}</span>{!!amount && <span> +{amount} 🪙</span>}</li>
+            ))}
+          </ol>
+        </div>
       ) : skating.stage === 'done' ? <p>Klart!</p> : (
         <>
           <p className="skridsko-lage">
