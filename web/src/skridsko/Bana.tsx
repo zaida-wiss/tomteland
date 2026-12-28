@@ -1,8 +1,9 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { Omgivning } from './Omgivning'
 
-// Skridskobanan på TV:n (#1052): sedd snett bakifrån. Bakgrunden står still, så fartkänslan kommer från det som rör sig
-// ovanpå: hinder och pilar från horisonten, spår i isen, saker längs kanten och snö.
+// Skridskobanan på TV:n (#1052): sedd snett bakifrån. Fartkänslan kommer från det som rör sig med klungan (#1190): zoomen
+// mot kyrkan, hinder och pilar från horisonten, saker längs kanten, spår i isen och snö.
 type Skating = NonNullable<GameView['skating']>
 type Kind = Skating['track'][number]['kind']
 
@@ -46,9 +47,6 @@ function useElapsed(skating: Skating) {
   return elapsed?.of === skating ? elapsed.ms : 0
 }
 
-const SIDOR = ['gran', 'lykta', 'driva', 'gran', 'lykta', 'driva']
-const flera = (count: number) => Array.from({ length: count }, (_, i) => i)
-
 export function Bana({ skating, racer }: { skating: Skating, racer: (seat: number) => { name: string, portrait: ReactNode } }) {
   const elapsed = useElapsed(skating)
   const racers = skating.racers.map(r => ({ ...r, here: r.ms !== undefined || r.out ? r.pos : Math.min(r.stop, r.pos + elapsed / skating.glide) }))
@@ -78,11 +76,7 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
         <svg className="skridsko-spar-is" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {[0, 1, 2, 3, 4].map(k => <line key={k} x1={MITT} y1={HORISONT} x2={MITT + (k - 2) * SPAR * (nere - HORISONT) / (77 - HORISONT) * 49.5} y2={nere} />)}
         </svg>
-        <div className="skridsko-dekor" aria-hidden="true">
-          {flera(7).map(i => <span key={i} className="skridsko-spar" style={{ '--x': (i - 3) * 17, '--i': i * 3 % 7 } as CSSProperties} />)}
-          {SIDOR.map((name, i) => <img key={i} src={bild(name)} alt="" className={'skridsko-' + name} style={{ '--dir': i % 2 ? 1 : -1, '--i': i } as CSSProperties} />)}
-          {flera(16).map(i => <span key={i} className="skridsko-flinga" style={{ '--x': (i * 37 % 16 - 7.5) * 8, '--y': i * 23 % 16 * 6 - 30, '--i': i } as CSSProperties} />)}
-        </div>
+        <Omgivning camera={camera} mitt={MITT} horisont={HORISONT} nara={NARA} bredd={49.5 / (77 - HORISONT)} />
         {things.filter(t => t.u > -.6 && t.u < 14).map(({ key, lane, kind, u, image, alt, wide }) => {
           const { size, y, half } = place(u)
           return <img key={key} data-lane={kind && lane} data-kind={kind} className={'skridsko-hinder skridsko-' + image} src={bild(image)} alt={alt} style={at(spar(lane, half), y, wide * half, size)} />

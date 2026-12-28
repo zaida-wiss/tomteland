@@ -16,6 +16,8 @@ export type Ahead = { kind: 'jump' | 'duck' | 'turn', text: string, ms: number }
 export const KAMERAFEL = 'Kameran går inte att använda. Tryck på ♿ för att styra med knappar.'
 /** Så länge före ett hinder som beskedet visas. Samma som servern ger (`WARN`). */
 export const WARN = 3000
+/** Så länge man får öva när testet är klart, innan det räknas som Redo. */
+const PRACTICE = 30
 /** Så länge man ska stå i mitten, och hålla armarna ute, för att det ska räknas. */
 const CENTRED = 800
 const ARMS = 600
@@ -34,6 +36,14 @@ function beep(pitch: number) {
     tone.onended = () => void sound.close()
   } catch { /* inget ljud i den här webbläsaren */ }
 }
+
+/** De sista sekunderna före start: stora siffror och ett pip för varje, på mobilen och på TV:n. */
+export function Nedrakning({ left }: { left?: number }) {
+  useEffect(() => { if (left) beep(left === 1 ? 1320 : 880) }, [left])
+  return left ? <p className="skridsko-nedrakning" aria-live="assertive">{left}</p> : null
+}
+/** Sekunden att räkna ned med, bara under de fem sista före start. */
+export const lastFive = (stage: string, left: number) => stage === 'countdown' && left > 0 && left <= 5 ? left : undefined
 
 /** Sekunder kvar till hindret, och om det är dags att säga till. */
 function useSoon(ahead?: Ahead) {
@@ -55,23 +65,24 @@ export function HelaSkarmen({ inline, children }: { inline?: boolean, children: 
 }
 
 /** Vad kameran har lärt sig om en spelare som klarat testet, så att det bara görs en gång. */
-function recall(key?: string): { half?: number } | undefined {
+function recall(key?: string): { half?: number, at?: number } | undefined {
   try { return key ? JSON.parse(sessionStorage.getItem(key) ?? 'null') ?? undefined : undefined } catch { return undefined }
 }
 /** Redo men väntar på andra: rösten för att starta ändå. */
 export type Waiting = { votes: number, needed: number, voted: boolean, start: () => void }
 
-export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, children }: {
+export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, ahead, racing, hidden, keep, count, yourTurn, children }: {
   steps: Step[], done: string, onFound: (found: Found, time: number) => void, ready?: () => void, waiting?: Waiting, ahead?: Ahead,
   racing?: boolean, hidden?: boolean,
   /** Var det klarade testet sparas, per spelare. Utan nyckel görs det varje gång. */
-  keep?: string, children?: ReactNode
+  keep?: string, count?: number, yourTurn?: boolean, children?: ReactNode
 }) {
   const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
   // En flik är en spelare, och adressen skiljer rummen åt.
   const key = keep && typeof location !== 'undefined' ? `tomteland.akar.${keep}.${location.pathname}${location.search}` : undefined
   const [saved] = useState(() => recall(key))
   const half = useRef(saved?.half)
+  const at = useRef(saved?.at)
   const [guide] = useState(() => createSteps(steps, saved ? steps.length : 0))
   const [turner] = useState(createTurn)
   const [{ step, hint, note, remaining }, setStep] = useState(() => ({ ...guide.update(0, false, []), hint: undefined as string | undefined }))
@@ -90,7 +101,7 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
   const camera = useCamera((pixels, width, height, time) => {
     if (follower.current?.height !== height) {
       follower.current = { height, eye: createFollower(width, height) }
-      if (half.current) follower.current.eye.calibrate(half.current)
+      if (half.current) follower.current.eye.calibrate(half.current, at.current)
     }
     const eye = follower.current.eye
     const found: Found = eye.update(pixels, time)
@@ -109,7 +120,8 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
     const measure = steps[current.current]?.id === 'armar'
     if (held('arms', measure && found.span !== undefined, ARMS)) {
       half.current = found.span!
-      eye.calibrate(found.span!)
+      at.current = found.spanAt
+      eye.calibrate(found.span!, found.spanAt)
       made.push('armar')
     }
     if (found.jump) { made.push('hoppa'); flash('jump', time) }
@@ -128,14 +140,33 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
 
   const done = step === steps.length
   useEffect(() => {
-    if (done && key) try { sessionStorage.setItem(key, JSON.stringify({ half: half.current })) } catch { /* privat läge: testet görs om */ }
+    if (done && key) try { sessionStorage.setItem(key, JSON.stringify({ half: half.current, at: at.current })) } catch { /* privat läge: testet görs om */ }
   }, [done, key])
   // Fastnar man går det att börja om med kameran och mätningen.
   const again = () => { follower.current = undefined; camera.again() }
   useEffect(() => { if (step) beep(440 + step * 110) }, [step])
   const start = useRef(ready)
   start.current = ready
-  useEffect(() => { if (done) start.current?.() }, [done, !!ready])
+  // Den som just klarat testet får öva en stund. Har man redan övat räknas man som redo direkt.
+  const practised = useRef(!!saved)
+  const [practice, setPractice] = useState<number>()
+  useEffect(() => {
+    if (!done || !ready) return
+    if (practised.current) return start.current?.()
+    const end = Date.now() + PRACTICE * 1000
+    const update = () => {
+      const left = Math.ceil((end - Date.now()) / 1000)
+      setPractice(Math.max(0, left))
+      if (left <= 0) start.current?.()
+    }
+    update()
+    const timer = window.setInterval(update, 250)
+    return () => {
+      window.clearInterval(timer)
+      setPractice(undefined)
+      practised.current = true
+    }
+  }, [done, !!ready])
   const soon = useSoon(ahead)
   const warned = soon !== undefined
   useEffect(() => { if (warned) beep(880) }, [warned, ahead?.kind])
@@ -198,15 +229,20 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
           )}
         </div>
       </div>
-      {warned && ahead ? <p role="status" className="akar-strax" data-kind={ahead.kind}>{ahead.text} {soon > 0 && <span>{soon}</span>}</p> : (
+      {/* Turen har kommit (#1159): inget test görs om, bara beskedet och nedräkningen. */}
+      {yourTurn && <p role="status" className="akar-tur">Din tur!</p>}
+      {count ? <Nedrakning left={count} /> : warned && ahead ? <p role="status" className="akar-strax" data-kind={ahead.kind}>{ahead.text} {soon > 0 && <span>{soon}</span>}</p> : (
         <p role="status" className="skridsko-kamerastatus" data-kamerafel={camera.error || undefined}>
           {camera.error ? KAMERAFEL
             : done ? (racing ? '' : ready_text)
             : `Steg ${step + 1} av ${steps.length}: ${steps[step]!.text}.`}
         </p>
       )}
+      {!!practice && <p className="akar-ova">Öva: <span role="timer">{practice}</span> s kvar. Redo startar.</p>}
       {/* Ett tips i taget. */}
       {!camera.error && !racing && (camera.dark ? <Ljus light="dark" redo={done} />
+        // Mörk bakgrund på ena sidan gör den sidan svagare.
+        : seen?.dim ? <p><span aria-hidden="true">💡</span> Det är mörkt till {seen.dim === 'left' ? 'vänster' : 'höger'}. Tänd en lampa där, eller flytta dig.</p>
         : hint ? <p><span aria-hidden="true">💡</span> {hint}</p>
         : note && !done ? <p>{note}</p>
         : step === 0 ? <Ljus redo={done} />

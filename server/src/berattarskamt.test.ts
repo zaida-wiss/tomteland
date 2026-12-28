@@ -24,8 +24,8 @@ function start(minigame: 'skridskolopp' | 'skridskor') {
   let game = run(newGame(), { type: 'start', players, mode: 'mini' })
   game = run(game, { type: 'host', action: 'pick', minigame })
   for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
-  // Sedan ställer de som åker först upp sig (#1075). På snabbloppet är det en (#1143).
-  for (const player of game.race?.heats[0] ?? players) game = run(game, { type: 'ready', phase: game.phase, player })
+  // Sedan ställer alla upp sig tillsammans (#1159).
+  for (const player of players) game = run(game, { type: 'ready', phase: game.phase, player })
   if (game.race) game = together(game)
   now = (game.race ?? game.skating)!.start
   return run(game, { type: 'timeout' })
@@ -196,5 +196,14 @@ describe('berättarens skämt på skridskobanan med hinder', () => {
     const game = crash(start('skridskor'), 'a', kind)
     expect(quip(game)).toMatch(new RegExp(`^berattare-krasch-${kind}-`))
     expect(view(game, undefined, now).skamt?.text).toBe(narrationManuscript()[quip(game)!])
+  })
+})
+
+// Ägaren 2026-12-28 (#1159): skäret är diagonalt, så berättaren säger inte längre ”gunga”.
+describe('berättarens tips om skären', () => {
+  it('lär ut hand och ben, inte att gunga', () => {
+    const tips = Object.entries(narrationManuscript()).filter(([id]) => id.startsWith('berattare-tips-')).map(([, text]) => text)
+    expect(tips.join(' ')).not.toMatch(/gung/i)
+    expect(tips.join(' ')).toMatch(/handen/)
   })
 })

@@ -1,6 +1,6 @@
 /* Would you rather: frostat glas, symbolrutor och ett fokus per skärm (DESIGN_SYSTEM.md). */
 .wyr { display: grid; gap: .9rem; color: #fff7db; width: 100% }
-.wyr-count { opacity: .75 }
+.wyr-count { opacity: .9 }
 .wyr-question { margin: 0; font: 400 1.6rem/1.25 var(--script); color: #ffd36b; text-align: center }
 .wyr-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem }
 .wyr-option, .wyr-choices button {
@@ -18,7 +18,7 @@
 .wyr-hits { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; font-size: 1.1rem }
 .wyr-hits li { display: flex; align-items: center; gap: .4rem; padding: .3rem .8rem }
 .wyr-hits .wyr-portrait { width: 2.4rem }
-.wyr-calm { margin: 0; text-align: center; opacity: .8 }
+.wyr-calm { margin: 0; text-align: center; opacity: .9 }
 .wyr-name { padding: .1rem .6rem; color: var(--glas-text); font-weight: bold; overflow-wrap: anywhere; max-width: 100% }
 .wyr-name > span { display: block }
 .wyr-key { display: flex; gap: .5rem; justify-content: center }

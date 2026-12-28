@@ -148,10 +148,11 @@ export interface GameView {
   /** Vilken skridskobana TV:n ska ha i bakgrunden, från förberedelsen till resultatet (#1140). */
   bana?: 'skridskor' | 'skridskolopp'
   preparation?: {
-    /** Bara mellan rundor (#1075). `watching`: man åker inte i nästa heat och har inget att trycka på. */
+    /** Bara mellan rundor (#1075). */
     round?: number
     rounds?: number
-    watching?: true
+    /** Skridskobanornas gemensamma uppställning (#1159): platserna som är klara. */
+    klara?: number[]
     /** Vad det kommande minispelet går ut på. */
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */

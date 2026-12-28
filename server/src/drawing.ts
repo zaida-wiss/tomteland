@@ -27,10 +27,10 @@ export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
 /** Ett utslag (#511) har sammanlagt högst så lång tid på klockan, delat lika mellan dem som är med. */
 export const PLAYOFF_TIME = 60000
-// Som i julcharaderna: fel kort låser så länge, och så många kort får en vuxen och ett barn.
+// Fel kort låser så länge, som i julcharaderna. Så många kort får en vuxen och ett barn (ägaren 2026-12-28).
 const LOCK_TIME = 10000
-const ADULT_CARDS = 20
-const CHILD_CARDS = 15
+const ADULT_CARDS = 40
+const CHILD_CARDS = 20
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -84,16 +84,24 @@ type Draw = (limit: number) => number
 // Fyller handen så olika som möjligt: aldrig förväxlingsbara motiv, och nästa kort ur den kategori som har minst.
 function fill(hand: string[], count: number, draw: Draw, prefer: readonly string[] = []): string[] {
   const full = [...hand]
-  while (full.length < count) {
-    const open = POOL.filter(word => !full.some(held => held === word || alike(held, word)))
-    if (!open.length) break
+  // Det som går att lägga till och antalet per kategori hålls uppdaterade, så att 40 kort delas snabbt.
+  let open = POOL.filter(word => !full.some(held => held === word || alike(held, word)))
+  const held = new Map<string, number>()
+  const tally = (word: string) => held.set(category(word), (held.get(category(word)) ?? 0) + 1)
+  full.forEach(tally)
+  while (full.length < count && open.length) {
     const preferred = open.filter(word => prefer.includes(word))
-    const from = preferred.length ? preferred : open
-    const held = full.map(category)
-    const times = (word: string) => held.filter(kind => kind === category(word)).length
-    const least = Math.min(...from.map(times))
-    const choices = from.filter(word => times(word) === least)
-    full.push(choices[draw(choices.length)]!)
+    let least = Infinity
+    let choices: string[] = []
+    for (const word of preferred.length ? preferred : open) {
+      const times = held.get(category(word)) ?? 0
+      if (times < least) { least = times; choices = [] }
+      if (times === least) choices.push(word)
+    }
+    const next = choices[draw(choices.length)]!
+    full.push(next)
+    tally(next)
+    open = open.filter(word => word !== next && !alike(next, word))
   }
   return full
 }
@@ -103,7 +111,7 @@ function shuffle(hand: string[], draw: Draw): string[] {
   return hand.map(() => left.splice(draw(left.length), 1)[0]!)
 }
 
-// Alla vuxna gissare får samma 20 bilder och alla barn samma 15. Barnens är lätta motiv och finns bland de vuxnas.
+// Alla vuxna gissare får samma 40 bilder och alla barn samma 20. Barnens är lätta motiv och finns bland de vuxnas.
 function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
   const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
   const young = shuffle(small, draw).map(cardId)

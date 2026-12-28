@@ -4,7 +4,7 @@ import { ElfPortrait } from '../ElfPortrait'
 import { keepAwake } from '../awake'
 import { Bana, bild, HINDER, seconds } from './Bana'
 import { HINDER_STEPS } from '../lopp/steps'
-import { Akarkamera, HelaSkarmen, type Waiting, KAMERAFEL, type Ahead, type Found } from './Akarkamera'
+import { Akarkamera, HelaSkarmen, Nedrakning, lastFive, type Waiting, KAMERAFEL, type Ahead, type Found } from './Akarkamera'
 import { Rullstol, useStyrning } from './styrning'
 import './skridsko.css'
 import { Resultattabell } from '../Resultattabell'
@@ -54,6 +54,7 @@ export function SkridskoTv({ skating, names, profiles }: { skating: Skating, nam
         </div>
       ) : skating.stage === 'done' ? <p>Klart!</p> : (
         <>
+          <Nedrakning left={lastFive(skating.stage, left)} />
           <p className="skridsko-lage">
             <span>Omgång {skating.round} av {skating.rounds}</span>
             {skating.stage === 'countdown'
@@ -76,7 +77,7 @@ const REDO = '✓ Redo! Hand och motsatt ben ger dubbel fart. Arm och ben åt sa
 const AHEAD = { hole: 'jump', line: 'duck', branch: 'duck', drift: 'turn' } as const
 
 // Kameran är densamma som i loppet (#1159). Här räknas också vad den har sett, i övningen och i provläget.
-function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, ahead?: Ahead, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ move, counts, ...camera }: { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, ahead?: Ahead, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
   const [seen, setSeen] = useState<Partial<Record<Move, number>>>({})
   function made(id: Move) {
     move(id)
@@ -121,7 +122,7 @@ function Knappar({ move, counts }: { move: (move: Move) => void, counts?: boolea
   )
 }
 
-type Styr = { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, ahead?: Ahead, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { move: (move: Move) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, ahead?: Ahead, racing?: boolean, hidden?: boolean, yourTurn?: boolean, leave?: () => void }
 function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -130,11 +131,16 @@ function Styrning({ move, counts, racing, leave, ...camera }: Styr) {
       <Rullstol on={buttons} toggle={toggle} racing={racing} />
     </>
   )
-  return buttons ? <><Knappar move={move} counts={counts} />{corner}</>
+  return buttons ? <>{camera.yourTurn && <p role="status">Din tur!</p>}<Nedrakning left={camera.count} /><Knappar move={move} counts={counts} />{corner}</>
     : <Kamera move={move} counts={counts} racing={racing} {...camera}>{corner}</Kamera>
 }
 
 export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skating: Skating, send: (move: Move) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
+  const left = useCountdown(skating.remaining)
+  // Under väntan på allas Redo går serverns klocka inte: då räknas inget ned.
+  const count = ready || waiting ? undefined : lastFive(skating.stage, left)
+  // Gemensam uppställning (#1159): alla ställer in sin kamera samtidigt, också de som åker senare.
+  const setup = !!(ready || waiting)
   // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const [buttons] = useStyrning()
@@ -151,7 +157,7 @@ export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skati
       </div>
     </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !skating.turn && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !skating.turn && !setup && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
   const ahead = me?.ahead
   const says = ahead && `I ditt spår: ${ahead.kind === 'drift' ? (ahead.side === 'left' ? '⬅' : '➡') : SYMBOL[ahead.kind]} ${HINDER[ahead.kind][1]}`
   const resting = !!me?.out || me?.ms !== undefined
@@ -159,16 +165,16 @@ export function SkridskoMobil({ skating, send, ready, paused, waiting }: { skati
     <div className="skridsko">
       {crash}
       {!crash && skating.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
-      {!crash && !me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
-      {!crash && !me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
+      {!crash && !me && !setup && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
+      {!crash && !me && !setup && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
       {me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
       {/* Med kameran igång sägs det på kameraskärmen. */}
       {says && !resting && <p role={buttons ? 'status' : undefined} className="skridsko-kamerastatus">{says}</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
-      {(me || practising) && (
+      {(me || practising || setup) && (
         <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
-          <Styrning waiting={me ? waiting : undefined} keep="hinder" move={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
-            hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)}
+          <Styrning count={me ? count : undefined} waiting={waiting} keep="hinder" move={me ? send : () => {}} counts={!me} ready={ready} yourTurn={!!me && !setup && stage === 'countdown'} racing={!!me && stage === 'racing'}
+            hidden={resting || paused || (!me && !!crash)} leave={me || setup ? undefined : () => setPractising(false)}
             ahead={ahead && !resting && stage === 'racing' ? { kind: AHEAD[ahead.kind], text: says!, ms: ahead.in } : undefined} />
         </div>
       )}

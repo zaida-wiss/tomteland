@@ -26,24 +26,23 @@ function roundOf(game: Game): { key: string, round: number, rounds: number } | u
   if (series && !series.done && minigame) return step('charades', series.index + 1, series.turns)
 }
 
+const skate = (key: string) => key === 'skating' || key === 'race'
+
 /** Ställer spelet i väntan om kommandot förde minispelet till en ny runda. */
 export function holdRound(before: Game, after: Game, context?: RoundContext): Game {
   if (!context || after.between) return after
   const next = roundOf(after)
   if (!next) return after
   const previous = before.phase === after.phase ? roundOf(before) : undefined
-  // I skridskominispelen ställer åkarna upp sig även före det första heatet.
-  const fresh = previous?.key === next.key ? next.round > previous.round : next.key === 'skating' || next.key === 'race'
+  // Skridskobanorna (#1159) har en enda uppställning för alla före det första heatet. Sedan turas de om utan väntan.
+  const fresh = skate(next.key) ? previous?.key !== next.key && !after.warmed?.includes(next.key)
+    : previous?.key === next.key && next.round > previous.round
   if (!fresh) return after
   return { ...after, ready: [], overrides: undefined, between: { round: next.round, rounds: next.rounds, at: context.now } }
 }
 
-/** De som väntan gäller: alla kvarvarande, i skridskominispelen bara de som åker. */
-export function awaited(game: Game): string[] {
-  const heated = game.between ? game.skating ?? game.race : undefined
-  const riders = heated?.heats[heated.round - 1]
-  return (riders ?? game.players).filter(p => !game.left.includes(p))
-}
+/** De som väntan gäller: alla kvarvarande. */
+export const awaited = (game: Game): string[] => game.players.filter(p => !game.left.includes(p))
 
 /** Väntan gäller tills alla berörda är redo, en majoritet vill starta ändå eller minispelet har tagit slut. */
 export function stillWaiting(game: Game, context?: RoundContext): boolean {
@@ -61,8 +60,10 @@ export function releaseRound(game: Game, now: number): Game {
   if (!between) return game
   const waited = now - between.at
   const { minigame, sorting, parcel, skating, race, reaction, drawing } = rest
+  const banana = skating ? 'skating' : race ? 'race' : undefined
   return {
     ...rest, ready: undefined, overrides: undefined,
+    ...banana && { warmed: [...new Set([...rest.warmed ?? [], banana])] },
     ...minigame && !minigame.finished && { minigame: { ...minigame, deadline: minigame.deadline + waited } },
     ...sorting && { sorting: { ...sorting, countdown: sorting.countdown + waited, start: sorting.start + waited } },
     ...parcel && { parcel: { ...parcel, since: parcel.since + waited, bangAt: parcel.bangAt + waited } },

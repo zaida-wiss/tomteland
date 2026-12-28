@@ -25,6 +25,18 @@ const QUIET = 3000
 /** Så mycket bilden i bakgrunden flyttar sig per bildruta, 0–255. */
 const DRIFT = 2
 const LIMB = 40
+// Mörk vägg bakom ena sidan (ägaren: ”höger sida svarar inte lika bra”): där skiljer sig armen lite från bakgrunden. Gränsen
+// följer därför ljuset i varje punkt, ner till strax över kamerabruset.
+const FAINTEST = 14
+const CONTRAST = .25
+const limit = (behind: number, most: number) => Math.min(most, Math.max(FAINTEST, behind * CONTRAST))
+/** Så mörk ska ena sidans bakgrund vara, och så mycket mörkare än andra sidan, för att det ska sägas. */
+const DIM = 80
+const UNEVEN = 50
+/** Så långt från den uppmätta kroppsmitten, som del av bredden, som sidostreckens mitt får flytta sig. */
+const DRIFTED = .08
+/** Så mycket av armarnas längd på ena sidan som minst ska synas på andra, sett från bildens mitt. */
+const EVEN = .45
 /** Så långt från mitten, som del av bredden, som armen och benet ska nå. */
 const ARM = .22
 const LEG = .19
@@ -62,7 +74,9 @@ export function createFollower(width: number, height: number) {
   // Åt vilket håll man är på väg, hur långt ut man har varit, när man senast rörde sig dit och var man vände sist.
   let heading = 0, far = 0, moved = 0, middle = 0
   const turns: { high?: number, low?: number } = {}
-  let rest: Uint8Array | undefined
+  let rest: Float32Array | undefined
+  // Kroppens mitt i bilden, uppmätt med armarna ute.
+  let body: number | undefined
   const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
   let legs = false
   let last: Limb | undefined
@@ -70,12 +84,13 @@ export function createFollower(width: number, height: number) {
   // Golvet i bilden: den lägsta rad där någon har rört sig, alltså fötterna. Syns de inte når rörelsen nederkanten.
   let floor: number | undefined
   let armReach = ARM, legReach = LEG, elbowHalf = width * .3, shoulders = .4
-  let span: number | undefined
+  let span: number | undefined, spanAt: number | undefined
   let still: number | undefined, standing: Uint8Array | undefined, offset = 0
   let above = false, below = false
 
-  /** Armarnas utsträckta halva bredd, i punkter. Då sätts sidostrecken för just den här spelaren. */
-  function calibrate(half: number) {
+  /** Armarnas utsträckta halva bredd, och kroppens mitt, i punkter. Då sätts varje sidas streck för just den här spelaren. */
+  function calibrate(half: number, at?: number) {
+    body = at ?? body
     elbowHalf = half
     armReach = Math.min(.4, Math.max(.12, half * ELBOW / width))
     // Benen når inte lika långt ut som armbågarna.
@@ -117,15 +132,19 @@ export function createFollower(width: number, height: number) {
 
   /** Vilken sida armen och benet är ute åt just nu. Båda sidorna på en gång är ingendera. */
   function limbs(frame: Uint8Array) {
-    rest ??= frame.slice()
+    rest ??= Float32Array.from(frame)
     const points = width * height, channels = frame.length / points
-    const from = turns.high !== undefined && turns.low !== undefined ? middle : width / 2
+    const learned = turns.high !== undefined && turns.low !== undefined ? middle : undefined
+    // En svagt synlig sida drar den inlärda mitten åt den andra, så den får inte lämna den uppmätta kroppen.
+    const from = body === undefined ? learned ?? width / 2 : Math.min(body + width * DRIFTED, Math.max(body - width * DRIFTED, learned ?? body))
     let low = 0, high = 0, rows = 0, far = 0
     const out = new Uint8Array(points)
     for (let i = 0; i < frame.length; i++) {
       const diff = frame[i]! - rest[i]!
-      if (Math.abs(diff) > LIMB) out[Math.floor(i / channels)] = 1
-      rest[i]! += Math.sign(diff) * Math.min(DRIFT, Math.abs(diff))
+      const least = limit(rest[i]!, LIMB), much = Math.abs(diff)
+      if (much > least) out[Math.floor(i / channels)] = 1
+      // Det som syns svagt tas upp långsammare i bakgrunden, annars hinner det försvinna innan rörelsen räknas.
+      rest[i]! += Math.sign(diff) * Math.min(much > LIMB ? DRIFT : DRIFT * (least / LIMB) ** 2, much)
     }
     const arm = { left: 0, right: 0 }, leg = { left: 0, right: 0 }, waist = { left: 0, right: 0 }
     for (let i = 0; i < points; i++) {
@@ -148,10 +167,26 @@ export function createFollower(width: number, height: number) {
     // Ett ben når längre ut än midjan ovanför. Gör det inte det är det kroppen själv, nära kameran.
     for (const side of ['left', 'right'] as const) if (waist[side] >= 4) leg[side] = 0
     // Båda armarna ungefär lika långt ut: då går det att mäta dem.
-    const out2 = -low >= width * OUTSTRETCHED && high >= width * OUTSTRETCHED && Math.min(-low, high) > Math.max(-low, high) * .6
+    const out2 = -low >= width * OUTSTRETCHED && high >= width * OUTSTRETCHED && Math.min(-low, high) > Math.max(-low, high) * EVEN
     span = out2 ? (high - low) / 2 : undefined
+    spanAt = out2 ? from + (high + low) / 2 : undefined
     if (out2) shoulders = rows / far
     return { arm: one(arm, 6), leg: one(leg, 4), from: from / width }
+  }
+
+  /** Vilken av spelarens sidor som har en mycket mörkare bakgrund än den andra. */
+  function dim() {
+    const sum = [0, 0], count = [0, 0], channels = rest!.length / (width * height)
+    for (let i = 0; i < rest!.length; i++) {
+      const x = Math.floor(i / channels) % width
+      if (x >= width / 4 && x < width * .75) continue
+      const half = x < width / 2 ? 0 : 1
+      sum[half]! += rest![i]!
+      count[half]!++
+    }
+    const [low, high] = [sum[0]! / count[0]!, sum[1]! / count[1]!]
+    // Bilden är inte spegelvänd: bildens vänstra halva är spelarens högra sida.
+    return low < DIM && high - low > UNEVEN ? 'right' as const : high < DIM && low - high > UNEVEN ? 'left' as const : undefined
   }
 
   // En punkt har ett värde (gråskala) eller tre (färg).
@@ -163,7 +198,7 @@ export function createFollower(width: number, height: number) {
     let offset = 0
     for (let seen = 0; offset < 510 && (seen += counts[offset]!) * 2 < frame.length; offset++);
     const changed = new Uint8Array(points)
-    for (let i = 0; i < frame.length; i++) if (Math.abs(frame[i]! - before[i]! - offset + 255) > CHANGED) changed[Math.floor(i / channels)] = 1
+    for (let i = 0; i < frame.length; i++) if (Math.abs(frame[i]! - before[i]! - offset + 255) > limit(Math.max(frame[i]!, before[i]!), CHANGED)) changed[Math.floor(i / channels)] = 1
     let sum = 0, count = 0, lowest = 0
     for (let i = 0; i < points; i++) {
       // En punkt utan minst två grannar är brus.
@@ -194,7 +229,7 @@ export function createFollower(width: number, height: number) {
 
   /** Bilden är inte spegelvänd: spelarens vänster är bildens höger. */
   type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb, kind?: Kind, same?: Limb,
-    span?: number, jump: boolean, duck: boolean, centred: boolean,
+    span?: number, spanAt?: number, dim?: Limb, jump: boolean, duck: boolean, centred: boolean,
     /** Var strecken går, som andelar av bilden: sidostrecken från `from`, och axlarna med hopp- och ducknivå. */
     lines: { floor: number, armTo: number, legFrom: number, from: number, arm: number, leg: number, shoulders: number, offset: number, jumpAt: number, duckAt: number } }
   function weight(frame: Uint8Array, time: number): Pick<Found, 'side' | 'seen' | 'trouble'> {
@@ -236,7 +271,7 @@ export function createFollower(width: number, height: number) {
     const stroke = next !== last ? next : undefined
     if (stroke) last = stroke
     const centred = found.seen && Math.abs((center ?? 0) - width / 2) < width * .15
-    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, jump, duck, centred, lines: { floor: floor !== undefined && floor >= FEET ? floor : 1, armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
+    return { ...found, arm, leg, legs, stroke, ...stroke && { kind: cross ? 'cross' as const : kind }, same, span, spanAt, dim: dim(), jump, duck, centred, lines: { floor: floor !== undefined && floor >= FEET ? floor : 1, armTo: ARMS_ABOVE, legFrom: LEGS_BELOW, from, arm: armReach, leg: legReach, shoulders, offset, jumpAt, duckAt } }
   }
   return { update, calibrate }
 }

@@ -100,8 +100,10 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expect(lines).toHaveCount(1)
   await drawer.mouse.up()
   await expect(lines).toHaveCount(1)
-  const drawn = (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
-  expect(drawn.at(-1)![0]).toBeCloseTo(0.8, 1)
+  // Antalet är redan ett medan det pågående strecket visas, så vänta in slutpunkten från det färdiga strecket.
+  const points = async () => (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
+  await expect.poll(async () => (await points()).at(-1)![0]).toBeCloseTo(0.8, 1)
+  const drawn = await points()
   expect(Math.min(...drawn.map(([, y]) => y!))).toBeGreaterThan(0.15)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')
@@ -134,7 +136,20 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Ägaren 2026-12-27: gissaren trycker på bilden. Korten får minst två tredjedelar av skärmen.
   const second = (await shown.innerText()).trim()
   const cards = guesser.locator('.kort-rutnat')
-  await expect(cards.locator('.kort')).toHaveCount(20)
+  await expect(cards.locator('.kort')).toHaveCount(40)
+  // Ägaren 2026-12-28: tre bilder i bredd också på 320 px, och bara rutnätet skrollar.
+  const columns = await cards.locator('.kort').evaluateAll(list => new Set(list.map(card => Math.round(card.getBoundingClientRect().x))).size)
+  expect(columns).toBe(3)
+  for (const card of await cards.locator('.kort').all()) {
+    const size = (await card.boundingBox())!
+    expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(44)
+  }
+  await cards.locator('.kort').last().scrollIntoViewIfNeeded()
+  expect(await cards.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+  expect(await guesser.evaluate(() => document.documentElement.scrollWidth <= innerWidth && scrollY === 0)).toBe(true)
+  await expect(guesser.locator('.drawing-status [aria-label$="sekunder kvar"]')).toBeInViewport()
+  await cards.evaluate(el => { el.scrollTop = 0 })
+  if (process.env.SKARMBILD) await guesser.screenshot({ path: process.env.SKARMBILD })
   const grid = (await cards.boundingBox())!
   expect(grid.height, 'kortens höjd av 568').toBeGreaterThanOrEqual(568 * 2 / 3)
   expect(await violations(guesser)).toEqual([])

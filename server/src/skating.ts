@@ -20,8 +20,8 @@ export const TRACK = 30
 /** Hindrens platser på banan. Alla åker samma bana. */
 const PLACES = [6, 12, 18, 24]
 export const ROUND_LIMIT = 60000
-/** Före första omgången ställer man upp mobilen. */
-export const FIRST_COUNTDOWN = 30000
+/** Man har redan ställt upp mobilen och övat före Redo (#1159), så första nedräkningen är lika kort som de andra. */
+export const FIRST_COUNTDOWN = 8000
 export const COUNTDOWN = 8000
 /** Snabbare tag än så räknas inte. */
 export const PUSH_GAP = 250

@@ -4,6 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Riktiga namn i spelet, eget namn störst (i stage; mysteriets vyer väntar på beslut) – [#1134](https://github.com/zaida-wiss/tomteland/issues/1134)
+- Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Nissebilderna passar namnet (i stage, godkänd av ägaren 2026-12-28) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Nissenamnet följer kroppen, och eget namn går bara i Bara minispel (i stage) – [#1151](https://github.com/zaida-wiss/tomteland/issues/1151)
 - Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
@@ -25,6 +27,7 @@
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
 - Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
+- Skridskobanorna: bakgrunden rör sig med framfarten (i stage) – [#1190](https://github.com/zaida-wiss/tomteland/issues/1190)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Skridskoloppet: prova på riktig mobil att man kommer framåt nära kameran, med tre gröna steg (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
 - Skridskoloppet: ett skär är arm och ben ut åt samma sida, gröna var för sig: prova på riktig mobil (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
@@ -89,6 +92,7 @@
 - Rita-gissa med bildkort, utan lag upp till tio spelare (byggt, med bilder till alla 300 ord) – [#1046](https://github.com/zaida-wiss/tomteland/issues/1046)
 - Julcharader: lag bara över tio spelare, och lagen visar samtidigt – [#1058](https://github.com/zaida-wiss/tomteland/issues/1058)
 - Rita-gissa med femton färger i en skrollbar rad – [#1054](https://github.com/zaida-wiss/tomteland/issues/1054)
+- Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd – [#1189](https://github.com/zaida-wiss/tomteland/issues/1189)
 - Julcharaderna: större bildkort och rullyta på mobilen – [#1039](https://github.com/zaida-wiss/tomteland/issues/1039)
 - Vallistan och berättarens logg ska få minst två tredjedelar av skärmen – [#1040](https://github.com/zaida-wiss/tomteland/issues/1040), [#1041](https://github.com/zaida-wiss/tomteland/issues/1041)
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)

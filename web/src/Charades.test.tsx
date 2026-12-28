@@ -169,3 +169,8 @@ it('lagens utfall visar vem som valde vad', () => {
   expect(tv).toContain('aria-label="Valde En fågel som flyger"')
   expect(tv).toContain('aria-label="Rätt gissat"')
 })
+
+it('säger spelarens eget namn om den som visar, och skriver det före nissenamnet i listorna', () => {
+  expect(text(html({ actor: 2 }))).toContain('Robin visar')
+  expect(html({ correct: [2] })).toContain('<span class="namn-eget">Robin </span>')
+})

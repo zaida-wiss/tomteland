@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import type { ElfProfile, GameView, RaceRacer } from '@tomteland/shared'
 import { Resultattabell } from '../Resultattabell'
 import { bild, seconds } from '../skridsko/Bana'
+import { Omgivning } from '../skridsko/Omgivning'
 import { GOLVET, Nisse, useCountdown } from '../skridsko/Skridsko'
-import { Akarkamera, HelaSkarmen, type Waiting, type Found } from '../skridsko/Akarkamera'
+import { Akarkamera, HelaSkarmen, Nedrakning, lastFive, type Waiting, type Found } from '../skridsko/Akarkamera'
 import { Rullstol, useStyrning } from '../skridsko/styrning'
 import { keepAwake } from '../awake'
 import '../skridsko/skridsko.css'
@@ -71,6 +72,8 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
   const active = racers.filter(r => r.ms === undefined && !r.out)
   // Bilden följer den sista som är kvar. Är ingen kvar stannar den hos den som kom längst.
   const camera = active.length ? Math.min(...active.map(r => r.pos)) : Math.max(0, ...racers.map(r => r.pos))
+  // Sidorna (#1190) följer mitten av klungan, så att de rör sig när någon åker. Alla räknas, så att de aldrig backar.
+  const klungan = racers.reduce((sum, r) => sum + r.pos, 0) / (racers.length || 1)
   const views = journey(camera / race.length)
   const horizon = views.reduce((y, view, i) => y + (HORISONT[i]! - y) * view.shown, HORISONT[0]!)
   const goal = place(tag(race.length, camera), horizon)
@@ -82,6 +85,7 @@ function Bana({ race, names, profiles }: { race: Race, names?: string[], profile
             style={{ '--zoom': view.zoom, '--syns': view.shown, transformOrigin: `${MITT}% ${HORISONT[i]}%` } as CSSProperties} />
         ))}
         <div className="skridsko-spel">
+        <Omgivning camera={klungan / 4} mitt={MITT} horisont={horizon} nara={NARA} bredd={BREDD} />
         <img className="skridsko-hinder lopp-mal" src={bild('malbage')} alt="Mål" style={{ ...at(MITT, goal.y, Math.min(70, goal.half * 2.1), 0), zIndex: 1 }} />
         <ul className="skridsko-banor" aria-label="Banan">
           {racers.map((r, i) => {
@@ -123,6 +127,7 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
         </div>
       ) : race.stage === 'done' ? <p>Klart!</p> : (
         <>
+          <Nedrakning left={lastFive(race.stage, left)} />
           <p className="skridsko-lage">
             {race.rounds > 1 && <span>Heat {race.round} av {race.rounds} · </span>}
             {race.stage === 'countdown'
@@ -143,7 +148,7 @@ const TAP = 400
 /** Så länge kvar åt ett håll innan det räknas som att man står där. */
 const STAY = 1500
 // Kameran (#1143, #1159) är densamma som på hinderbanan. Man styr med kroppen: här finns inga styrknappar.
-function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, racing?: boolean, hidden?: boolean, children?: ReactNode }) {
+function Kamera({ send, counts, ...camera }: { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, yourTurn?: boolean, children?: ReactNode }) {
   const [strides, setStrides] = useState(0)
   const sent = useRef('mid ')
   const held = useRef<{ side: Side, since: number, stroke: number }>({ side: 'mid', since: 0, stroke: -TAP })
@@ -199,7 +204,7 @@ function Knappar({ send, counts }: { send: (side: Side, trouble?: Trouble, full?
   )
 }
 
-type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, racing?: boolean, hidden?: boolean, leave?: () => void }
+type Styr = { send: (side: Side, trouble?: Trouble, full?: boolean) => void, counts?: boolean, ready?: () => void, waiting?: Waiting, keep?: string, count?: number, racing?: boolean, hidden?: boolean, yourTurn?: boolean, leave?: () => void }
 function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
   const [buttons, toggle] = useStyrning()
   const corner = (
@@ -208,7 +213,7 @@ function Styrning({ send, counts, racing, leave, ...camera }: Styr) {
       <Rullstol on={buttons} toggle={toggle} racing={racing} />
     </>
   )
-  return buttons ? <><Knappar send={send} counts={counts} />{corner}</>
+  return buttons ? <>{camera.yourTurn && <p role="status">Din tur!</p>}<Nedrakning left={camera.count} /><Knappar send={send} counts={counts} />{corner}</>
     : <Kamera send={send} counts={counts} racing={racing} {...camera}>{corner}</Kamera>
 }
 
@@ -227,6 +232,11 @@ export function LoppProva() {
 }
 
 export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, send: (side: Side, trouble?: Trouble, full?: boolean) => void, ready?: () => void, paused?: boolean, waiting?: Waiting }) {
+  const left = useCountdown(race.remaining)
+  // Under väntan på allas Redo går serverns klocka inte: då räknas inget ned.
+  const count = ready || waiting ? undefined : lastFive(race.stage, left)
+  // Gemensam uppställning (#1159): alla ställer in sin kamera samtidigt, också de som åker senare.
+  const setup = !!(ready || waiting)
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race
@@ -241,20 +251,20 @@ export function LoppMobil({ race, send, ready, paused, waiting }: { race: Race, 
       </div>
     </HelaSkarmen>
   )
-  if (stage === 'done' || (!me && !race.turn && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
+  if (stage === 'done' || (!me && !race.turn && !setup && !crash)) return crash ? <div className="skridsko">{crash}</div> : <p role="status">Titta på TV:n.</p>
   const resting = !!me?.out || me?.ms !== undefined
   return (
     <div className="skridsko">
       {crash}
       {!crash && race.round === 1 && stage === 'countdown' && <p>{GOLVET}</p>}
-      {!crash && !me && <p>Du åker i heat {race.turn}. Titta på TV:n.</p>}
-      {!crash && !me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
+      {!crash && !me && !setup && <p>Du åker i heat {race.turn}. Titta på TV:n.</p>}
+      {!crash && !me && !setup && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
       {me?.ms !== undefined && <p role="status">I mål! Din tid: {seconds(me.ms)}. Titta på TV:n.</p>}
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
-      {(me || practising) && (
+      {(me || practising || setup) && (
         <div className="skridsko-styr" hidden={resting || (!me && !!crash)}>
-          <Styrning waiting={me ? waiting : undefined} keep="lopp" send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} racing={!!me && stage === 'racing'}
-            hidden={resting || paused || (!me && !!crash)} leave={me ? undefined : () => setPractising(false)} />
+          <Styrning count={me ? count : undefined} waiting={waiting} keep="lopp" send={me ? send : () => {}} counts={!me} ready={ready} yourTurn={!!me && !setup && stage === 'countdown'} racing={!!me && stage === 'racing'}
+            hidden={resting || paused || (!me && !!crash)} leave={me || setup ? undefined : () => setPractising(false)} />
         </div>
       )}
     </div>

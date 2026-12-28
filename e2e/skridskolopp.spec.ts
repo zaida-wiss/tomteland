@@ -44,7 +44,8 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
     for (const [i, socket] of sockets.entries()) socket.emit('ready', views[i]!.phase)
   }
   await ready()
-  await expect(tv.getByRole('heading', { name: 'Omgång 1 av 2' })).toBeVisible()
+  // #1159: alla ställer in mobilen samtidigt, också de som åker i andra heatet.
+  await expect(tv.getByRole('heading', { name: 'Ställ in mobilerna' })).toBeVisible()
   for (const phone of phones) {
     await phone.getByRole('button', { name: 'Styr med knappar' }).click()
     await phone.getByRole('button', { name: 'Ja, styr med knappar' }).click()
@@ -61,8 +62,14 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   if (shots) await tv.screenshot({ path: shots + '/tv-start.png' })
 
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
+  // #1190: med mindre rörelse passerar inget förbi. Annars står sidorna stilla tills den sista kvar kommer framåt.
+  const sidorna = tv.locator('.skridsko-omgivning')
+  await expect(sidorna).toBeHidden()
   drifter!.emit('lean', 'left')
   await tv.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(sidorna).toBeVisible()
+  const lage = () => sidorna.locator('img').evaluateAll(all => all.map(i => (i as HTMLElement).style.transform).join())
+  const vilande = await lage()
   const lane = (seat: number) => tv.locator(`.skridsko-banor li[data-seat="${seat}"]`)
   const skated = Date.now()
   // Den första gungar oftare än den andra.
@@ -73,6 +80,7 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
     }
   }
   const skating = Promise.all([sway(phones[0]!, 300), sway(phones[1]!, 600)])
+  await expect.poll(lage, { message: 'sidorna rör sig när någon åker' }).not.toBe(vilande)
 
   // Spelytan före skämtet: den får inte flytta sig en pixel när berättaren säger något (ägaren 2026-12-28).
   const yta = () => tv.evaluate(() => JSON.stringify([document.querySelector('.game > h2'), document.querySelector('.skridsko-banor')].map(e => e!.getBoundingClientRect())))
@@ -105,8 +113,8 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   await skating
 
   // Den som aldrig gungar håller heatet öppet till tidsgränsen. I det andra heatet lutar alla kvar och åker ut.
-  await expect(tv.getByRole('heading', { name: 'Omgång 2 av 2' })).toBeVisible({ timeout: 60000 })
-  for (const [i, socket] of sockets.entries()) socket.emit('ready', views[i]!.phase)
+  // Nästa heat börjar utan ny uppställning.
+  await expect(tv.locator('.skridsko-lage')).toContainText('Heat 2 av 2', { timeout: 60000 })
   await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 20000 })
   for (const socket of sockets) socket.emit('lean', 'left')
   await expect(tv.locator('.lopp-framme .resultattabell')).toBeVisible({ timeout: 60000 })

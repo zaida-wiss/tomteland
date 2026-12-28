@@ -3,6 +3,19 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
+Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
+
+Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bara bildrutnätet skrollar, så att frågan och tiden syns. För att bara en bild ska kunna vara rätt läggs aldrig dessa på samma hand: Lucia, Luciatåg, Ängel och Stjärngosse, Pepparkaka och Köttbulle, Spik och Skruv, Sudd och Tvål, Kakform och stjärnorna. [Specen](specs/minispel/rita-gissa.md).
+
+## 2026-12-28 – Bakgrunden rör sig på skridskobanorna (ägaren, [#1190](https://github.com/zaida-wiss/tomteland/issues/1190))
+"Ja, bygg rörelsen i bakgrunden på båda banorna." Bakgrunden byts inte vartannat skär; bilden rör sig för varje skär: mjuk zoom mot målet, granar, lyktor och snödrivor passerar förbi i sidorna, fortare ju fortare man åker, och de stora bilderna tonar över efter hur långt man har kommit. Ersätter sidosaker och spår som rörde sig i fast takt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#bakgrunden-rör-sig-ägaren-2026-12-28-1190), med tolkningarna om vem bilden följer.
+
+## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
+Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
+
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
 
@@ -1418,3 +1431,14 @@ Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En 
 ## 2026-12-28 – Rörelsetesten är obligatoriska före Redo (ägaren, ärende #1159)
 "Vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden." "Innan man får trycka redo." Gäller båda banorna. Ersätter att rörelsestegen går vidare av sig själva efter 20 sekunder. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
 Tolkningar, ej bekräftade: mitten och armarna räknas som inställning och går fortfarande vidare. Testet görs en gång per flik och bana. Redo räknas av sig själv när allt är grönt.
+
+## 2026-12-28 – Fem sekunders nedräkning före start, och gå närmare (ägaren, ärende #1159)
+"Låt spelarna få testa innan spelet börjar, från 5 sekunder räknas det ner även på mobilen då går det inte längre att prova." "Små barn får gå närmare kameran för att nå ut till sidorna." Gäller båda banorna. Den tidigare regeln om att minispel inte har någon nedräkning gäller inte den här startsignalen. Tipset står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – 30 sekunders övning före Redo (ägaren, ärende #1159)
+"Låt spelarna få prova 30 sekunder var med en redoknapp." Rörelsetesten har ingen tidsgräns. När allt lyst grönt får spelaren öva i upp till 30 sekunder, Redo avslutar tidigare, och sedan räknas det ned till start. Gäller båda banorna. Ersätter att Redo räknas av sig själv när allt är grönt, och de 30 sekunderna före första omgången. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: nedräkningen efter sista Redo är 8 sekunder, så att man hinner tillbaka, och de fem sista visas stort. Övningstiden gäller bara första gången.
+
+## 2026-12-28 – Gemensam uppställning före turordningen på skridskorna (ägaren, ärende #1159)
+"På skridskorna får först alla spelare samtidigt ställa in sina mobiler så att de vet hur man åker. När alla tryckt redo (man vet hur det går till) då börjar turordningen." Gäller båda banorna. Senare heat börjar utan ny väntan. Ersätter, för skridskobanorna, att varje heat väntar på Redo från dem som åker (#1075). Står i [skridskoåkningen](specs/minispel/skridskoakning.md#gemensam-uppställning-ägaren-2026-12-28-1159).
+Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny uppställning. Den som väntar på sin tur får öva med knappen Öva, som förut.

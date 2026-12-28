@@ -17,7 +17,7 @@ Det enklaste är valt. Ändra det ägaren vill.
 - Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
 - En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
 - Kortast sammanlagd tid vinner. Bland lika tider går den som kom längst före. Potten är 50 tomtepengar per spelare, fördelad efter placering mellan dem som har klarat minst en rad hinder eller kommit i mål.
-- 30 sekunders nedräkning före första omgången, för att ställa upp mobilen, och 8 sekunder före de andra.
+- [Övning före Redo](#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje omgång.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
 
@@ -27,10 +27,21 @@ Det enklaste är valt. Ändra det ägaren vill.
 - Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
 - Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
 - Klädlina med julstrumpor, isvak, granbåge, snödriva, pilar och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
-- Fartkänslan: skär-spår och snö som far ut från flyktpunkten, gran, lykta och snödriva som sveper förbi i kanterna och ett gung på nissen. Bara när någon åker.
-- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men dekoren står still.
+- Fartkänslan: se [bakgrunden rör sig](#bakgrunden-rör-sig-ägaren-2026-12-28-1190). Nissen gungar medan någon åker.
+- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men inget annat rör sig.
 
 Tolkningar, inte bekräftade: kameran följer mitten av klungan.
+
+## Bakgrunden rör sig (ägaren 2026-12-28, #1190)
+Ägaren: ”ja, bygg rörelsen i bakgrunden på båda banorna”. Gäller även [loppet](skridskolopp.md). Bakgrundsbilden byts inte vartannat skär, utan rör sig för varje skär:
+
+- Zoomen mot kyrkan och toningen mellan de stora bilderna följer hur långt man har kommit.
+- Granar, lyktor och snödrivor passerar förbi utanför isen, i samma perspektiv som hindren, och skär-spår och snö glider mot en. Allt flyttas bara av åkarnas framfart: fortare ju fortare de åker, och står de stilla står det stilla.
+- Sakerna ligger under hinder, spårlinjer, åkare och alven. Hinder, streck, spår och när ett hopp eller en duck räknas är oförändrade.
+- Med mindre rörelse (`prefers-reduced-motion`) zoomas inget och inget passerar förbi.
+- Bara TV:n, med `transform` och `opacity` och ägarens befintliga delbilder. Mobilen visar ingen bana.
+
+Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som hindren (mitten av dem som åker). I loppet följer sidorna mitten av alla i heatet, så att de rör sig när någon åker och aldrig backar, medan de stora bilderna fortsatt följer den sista kvar.
 
 ## Fyra spår och krascher (ägaren 2026-12-28, #1077)
 Ägaren: ”skridskospelet fungerar inte. De flyttar sig inte och de krockar in och man ramlar inte ner i isen”, ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något” och ”man blir informerad på skärmen” (telefonens).
@@ -38,6 +49,7 @@ Tolkningar, inte bekräftade: kameran följer mitten av klungan.
 - Banan har fyra spår som syns på isen. Vänster och höger byter ett spår, när man vill. Nissarna börjar i olika spår. Delar två ett spår ligger de bredvid varandra.
 - Nissen glider framåt av sig själv, ett tag i sekunden. Ta fart ger ett tag till, men aldrig närmare ett hinder än [beskedet hinner synas](#gott-om-tid-ägaren-2026-12-28-1159).
 - Fyra rader hinder (vid 6, 12, 18 och 24 tag), och på varje rad står något i alla fyra spåren. Inget spår är fritt. Varje rad har en av varje sort och varje spår får en av varje sort, så att det är lika svårt för alla.
+- Klädlinan och granbågen står på höga stolpar (ägaren 2026-12-28, #1159: ”nu tror man att man ska hoppa”, ”samma med granslingorna”): linan och slingan hänger i huvud- till axelhöjd på åkaren, med fri glipa under.
 - Klädlina och granbåge: ducka. Isvak: hoppa. Snödriva: går bara att åka runt, genom att byta spår. Bredvid snödrivan finns alltid ett spår att byta till.
 - Pilen i snödrivans spår är bara ett tips. Man kraschar bara om man åker in i något.
 - Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
@@ -92,7 +104,25 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 - Mitten och armarna går vidare av sig själva (överkropp och vanligt mått duger).
 - Den som klarat testet gör det inte igen i samma flik; måtten återanvänds.
 - Med ♿ går Redo att trycka på direkt.
+- De fem sista sekunderna före start räknas ned stort, med pip, på mobilen och på TV:n. Inga rörelser räknas före start. Gäller även loppet.
+- Fastnar man på en rörelse säger tipset ”Når du inte ut? Gå närmare.” (ägaren: ”små barn får gå närmare kameran för att nå ut till sidorna”).
+- När allt lyst grönt får man öva i upp till 30 sekunder, med sekunderna synliga. Redo avslutar tidigare, och när tiden är slut räknas man som redo. Testet har ingen tidsgräns. Senare ronder har ingen övningstid.
 - Den som väntar på andra kan rösta ”Starta ändå” på kameraskärmen, enligt samma majoritetsregel som annars.
+
+## Gemensam uppställning (ägaren 2026-12-28, #1159)
+Ägaren: ”på skridskorna får först alla spelare samtidigt ställa in sina mobiler så att de vet hur man åker. När alla tryckt redo (man vet hur det går till) då börjar turordningen.” Gäller även loppet.
+
+- Före det första heatet gör alla samtidigt [testet](#testet-före-första-ronden-ägaren-2026-12-28-1159) och trycker Redo på sin egen mobil. TV:n visar vilka som är klara och vilka som väntas.
+- Turordningen börjar när alla är redo. Frånkopplade, ”Starta ändå” och ♿ fungerar som inför andra rundor, och majoriteten räknas på alla.
+- Senare heat börjar utan ny uppställning. Mobilen visar ”Din tur!” och räknar ned. De sparade måtten används, och ingenting väntar på kameran.
+- Spelas samma bana en gång till i samma spel görs ingen ny uppställning.
+
+## Lika på båda sidor (ägaren 2026-12-28, #1159)
+Ägaren: ”höger sida svarar inte lika bra”. Gäller även loppet.
+
+- Känsligheten följer ljuset bakom spelaren, så att en arm eller ett ben syns också mot en mörk vägg.
+- I armbågssteget mäts båda armarnas ände, och strecken läggs lika långt ut från kroppen, också för den som inte står exakt i mitten.
+- Är bakgrunden mycket mörkare på ena sidan säger mobilen vilken, och ber spelaren tända en lampa där.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).

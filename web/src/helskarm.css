@@ -8,9 +8,9 @@ html:has(main.tv[data-minispel]) .narrator { left: 0; }
 .tv[data-minispel] [data-testid="ready"] { position: absolute; width: 0; height: 0; overflow: hidden; white-space: nowrap; }
 
 /* Skridskospelen: banan är bakgrunden, ljusare toning än platsbilderna så att den syns. */
-/* Utan panel bakom texten tonas platsens bild lite mer, så att kontrasten håller (WCAG AA). */
+/* Utan panel bakom texten tonas platsens bild lite mer, så att kontrasten håller med marginal även över helvit bild (WCAG AA, #1187). */
 /* #root två gånger väger tyngre än den lätta toningen för panelerna (#1122). */
-html:not([data-scene^=handelse], [data-scene^=lost]):has(main.tv[data-minispel="plats"]) #root#root { background: linear-gradient(#0d203eb3, #0d203ea8 45%, #0d203eb3), var(--scene) center / cover no-repeat fixed, #142c50; }
+html:not([data-scene^=handelse], [data-scene^=lost]):has(main.tv[data-minispel="plats"]) #root#root { background: linear-gradient(#0d203ebd, #0d203ebd), var(--scene) center / cover no-repeat fixed, #142c50; }
 html:has(main.tv[data-minispel="skridsko"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan.webp) center / cover no-repeat fixed, #142c50; }
 html:has(main.tv[data-minispel="skridsko"] .skridsko-framme) #root#root { background-image: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/bakgrunder/skridskobanan-framme.webp); }
 html:has(main.tv[data-minispel="lopp"]) #root#root { background: linear-gradient(#0d203e66, #0d203e26 45%, #0d203e66), url(/skridsko/loppbanan-1.webp) center / cover no-repeat fixed, #142c50; }

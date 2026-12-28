@@ -200,16 +200,16 @@ describe('gissa på bilden', () => {
   const right = 'vardag-1'
   const wrong = () => start().cards.Pelle!.find(id => id !== right)!
 
-  // Ägaren 2026-12-27: barnen får 15 alternativ (förut 10).
-  it('varje gissare får det rätta kortet bland 20, barn bland 15, utan dubbletter', () => {
+  // Ägaren 2026-12-28 (#1189): vuxna får 40 alternativ och barn 20 (förut 20 och 15).
+  it('varje gissare får det rätta kortet bland 40, barn bland 20, utan dubbletter', () => {
     const turn = start()
-    for (const [who, count] of [['Pelle', 20], ['Lisa', 15]] as const) {
+    for (const [who, count] of [['Pelle', 40], ['Lisa', 20]] as const) {
       expect(new Set(turn.cards[who]).size).toBe(count)
       expect(turn.cards[who]).toContain(right)
     }
     expect(turn.cards[drawer]).toBeUndefined()
     const view = drawingView(turn, 'Pelle', READING_TIME)
-    expect(view.cards).toHaveLength(20)
+    expect(view.cards).toHaveLength(40)
     expect(view.cards!.find(c => c.id === right)).toMatchObject({ text: turnWord, clip: 'rita-vardag-1' })
     expect(view.word).toBeUndefined()
     expect(drawingView(turn, drawer, READING_TIME).cards).toBeUndefined()
