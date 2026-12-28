@@ -2,6 +2,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test'
 import { expectPlayers, violations, setupRound } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { joinGame } from './intro.js'
+import { expectFeetOnIce } from './fotter.js'
 
 // #1016: skridskoåkningen. Mobilen tolkar kameran (här en låtsaskamera). Knappar finns bara bakom rullstolssymbolen (#1143).
 test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } })
@@ -109,6 +110,8 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   // #1077: fyra spår med hinder i alla. Man byter spår när man vill, och nissarna glider av sig själva.
   for (const spar of [0, 1, 2, 3]) await expect(bana.locator(`.skridsko-hinder[data-lane="${spar}"]`).first()).toBeAttached()
   await expect(lane(1)).toHaveAttribute('data-lane', '1')
+  // #1207: alla står på isen, på alla TV-storlekar.
+  await expectFeetOnIce(tv)
   await phones[0]!.getByRole('button', { name: 'Vänster', exact: true }).click()
   await expect(lane(1)).toHaveAttribute('data-lane', '0')
   await expect(lane(1)).toHaveAttribute('data-act', 'left')

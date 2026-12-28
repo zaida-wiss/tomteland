@@ -55,7 +55,7 @@ Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som h
 - Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
 - Se [gott om tid](#gott-om-tid-ägaren-2026-12-28-1159) för när en rörelse räknas.
 - Hopp, duckning, spårbyte och skjuts syns på nissen. Med mindre rörelse visas fallet som stillbild utan animationer.
-- Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan.
+- Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan. Fötterna står på isen, med en liten skugga under och namnet nedanför, utom i hopp (#1207). Baksidesbilden slutar därför vid fötterna, utan genomskinlig marginal under.
 
 Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Tidsgränsen 60 sekunder ges den som kraschat, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
 
