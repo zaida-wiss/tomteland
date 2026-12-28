@@ -2,12 +2,13 @@
 import { startReactionGame } from './reaction.js'
 import { startBet } from './bet.js'
 import { startLettersGame } from './letters.js'
+import { startParcelGame } from './parcel.js'
 import { AUCTION_ITEMS } from './auction.js'
 import { startTiming } from './timing.js'
 import { startSorting } from './sorting.js'
 import { newGame, play, type Command, type Game } from './engine.js'
 
-export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'auction', 'guess', 'call',
+export const DEV_PLACES = ['lobby', 'intro', 'wyr', 'charades-start', 'charades-play', 'charades-result', 'timing', 'drawing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'parcel', 'auction', 'guess', 'call',
   'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10', 'final'] as const
 export type DevPlace = typeof DEV_PLACES[number]
 /** Steg inom en plats (#734): väntan efter minispelet, eller ankomsten (redo-steget), före platsen. */
@@ -76,6 +77,11 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
   if (place === 'reaction') return startReactionGame(game, context)
   if (place === 'bet') return startBet(game, context)
   if (place === 'letters') return startLettersGame(game, context)
+  if (place === 'parcel') {
+    // Kort stubin i hoppet, så att smällen går att titta på. I spelet lottas 5–120 sekunder.
+    const started = startParcelGame(game, context)
+    return started && { ...started, parcel: { ...started.parcel!, bangAt: context.now + 15_000 } }
+  }
   if (place === 'charades-play' || place === 'charades-result') {
     prepare()
     if (place === 'charades-result') skip()

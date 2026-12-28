@@ -30,6 +30,15 @@ Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker al
 ## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
 En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
 
+## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
+Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
+
+## 2026-12-27 – Julcharadernas utfall: nissarna står under det de valde (ägaren, #1047)
+Ägaren: ”nissarna ska presenteras under bild och text vart dom blev placerade. Är det fler än 3 nissar på samma val så skall det vara en ansiktbild istället så alla får plats” och poängtexten ”ska vara lätt och sammanhängande och följa sina linjer”. TV:n visar efter charaden ett kort per val (rätt svar först) med bild, text och de nissar som hade det som senaste val. Upp till tre visas som hela nissar med namn (de rätta med poängen), fler än tre bara som ansikten. Den som inte valde något kort visas inte. Poängförklaringen är ett centrerat stycke, och mobilens egna rader har samma mittlinje.
+
+## 2026-12-27 – Det som rullar får minst två tredjedelar av skärmen (ägaren, #1039)
+Ägaren: ”när det är skroll så skall mina 2/3 av skärmen gå till innehållet på skrollen” (tolkat som minst två tredjedelar). Gäller alla vyer som rullar. I julcharaderna fyller bildkorten mobilen under gissningen: rubrik och spelarrad göms, och bara klockan, frågan, korten och marginalsymbolerna syns. Vallistan (#1040) och berättarens logg (#1041) uppfyller inte regeln än.
+
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 
