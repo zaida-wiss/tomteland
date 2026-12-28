@@ -6,6 +6,7 @@
 
 - Riktiga namn i spelet, eget namn störst (i stage; mysteriets vyer väntar på beslut) – [#1134](https://github.com/zaida-wiss/tomteland/issues/1134)
 - Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
+- Nissebilderna passar namnet (i stage, godkänd av ägaren 2026-12-28) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Nissenamnet följer kroppen, och eget namn går bara i Bara minispel (i stage) – [#1151](https://github.com/zaida-wiss/tomteland/issues/1151)
 - Slutbild i helskärm när mysteriet är löst (i stage) – [#1136](https://github.com/zaida-wiss/tomteland/issues/1136)
 - Händelsens bild med gul text, transparent glas och ingen räknare i panelerna (i stage) – [#1122](https://github.com/zaida-wiss/tomteland/issues/1122)

@@ -11,7 +11,7 @@ Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en pu
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
 
-Parningen, ej granskad av ägaren: N02↔N12, N03↔N20, N06↔N21, N08↔N24, N18↔N28 och N26↔N30. Gran, Knäck, Peppar, Frost, Kotte, Glögg, Tistel, Enris, Halm och Järnek har de pojkiga eller neutrala figurerna, övriga 20 de tjejiga.
+Parningen, godkänd av ägaren 2026-12-28: N02↔N12, N03↔N20, N06↔N21, N08↔N24, N18↔N28 och N26↔N30. Gran, Knäck, Peppar, Frost, Kotte, Glögg, Tistel, Enris, Halm och Järnek har de pojkiga eller neutrala figurerna, övriga 20 de tjejiga.
 
 ## 2026-12-28 – Nissenamnet följer kroppen; eget namn bara i Bara minispel (ägaren, [#1151](https://github.com/zaida-wiss/tomteland/issues/1151))
 Ägaren: ”endast om man bara spelar minispel ska man kunna byta namn på nissen”. Nisse N01–N30 har ett fast namn, för spelare och bybor. Byter man kropp i lobbyn byts namnet med; efter start går kroppen inte att byta. Spelarens riktiga namn väljs fritt som förut. Ersätter att man väljer, slumpar eller skriver nissenamn i alla lägen, och att nissenamnen lottas ur listan med ”-Nisse”-namn. Se [nissar](specs/NISSAR_SPEC.md#nissenamnet-följer-kroppen-beslut-2026-12-28-1151).
@@ -1413,3 +1413,9 @@ Tolkningar, ej bekräftade: i mitten räcker det att man syns nära mittlinjen (
 ## 2026-12-28 – Skäret är diagonalt, och arm och ben åt samma sida svänger (ägaren, ärende #1159)
 "Arm och ben ska inte vara båda åt vänster, en till höger, en till vänster: vänster hand åt vänster, höger ben åt höger och så tvärtom, så man får en snabb fart i skridskor." "Är både arm och ben på samma sida i zonen så svänger man." Gäller [loppet](specs/minispel/skridskolopp.md) och [hinderbanan](specs/minispel/skridskoakning.md). Ersätter arm och ben åt samma sida som skär, och att stanna länge åt sidan för att svänga.
 Tolkningar, ej bekräftade: diagonalt ger dubbel fart mot ett vanligt skär. En ensam hand eller fot ger vanlig fart. På hinderbanan byter arm och ben åt samma sida spår efter 0,4 sekunder, en gång per gång man går in, utan fart. Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder. I loppet finns ingen sväng: samma sida ger vanlig fart, och drivan vid för lång tid åt ett håll är kvar.
+
+## 2026-12-28 – Hopp- och ducklinjen syns hela tiden (ägaren, ärende #1159)
+"Vi ska ha en linje att hoppa över också." Båda strecken visas från första steget, även innan något har mätts. Ersätter för dem att strecken dyker upp först efter armbågarna; sidostrecken gör det fortfarande. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).
+
+## 2026-12-28 – Hopplinjen ligger nära marken (ägaren, ärende #1159)
+"Hoppa över linjen är alldeles för högt, den ska vara nära marken." Den gröna linjen ligger strax ovanför fötterna, efter var de har synts, annars vid bildens nederkant. Ett litet hopp räcker. Själva hoppet mäts fortfarande som att kroppen lyfter; en nick räknas inte. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).

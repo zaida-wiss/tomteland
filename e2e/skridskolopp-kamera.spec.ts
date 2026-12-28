@@ -85,13 +85,40 @@ test('provläget för hinderbanan: samma steg, gröna zoner och streck att hoppa
   await gung(page, 'arms')
   await expect(steps.filter({ hasText: 'klart' })).toHaveCount(2, { timeout: 20000 })
   await expect(page.locator('.akar-streck')).toHaveCount(4)
-  await expect(page.locator('.akar-hopp')).toContainText('Hoppa över')
-  await expect(page.locator('.akar-duck')).toContainText('Ducka under')
-  await expect(page.locator('.akar-hopp')).toHaveCSS('border-top-style', 'solid')
+  await expect(page.locator('.akar-hopp')).toContainText('HOPPA')
+  await expect(page.locator('.akar-duck')).toContainText('DUCKA')
+  await expect(page.locator('.akar-hopp')).toHaveCSS('border-bottom-style', 'solid')
+  // Armrörelser lurar inte linjen uppåt: den ligger kvar nära golvet.
+  const picture = (await page.locator('.akar-bild').boundingBox())!, low = (await page.locator('.akar-hopp').boundingBox())!
+  expect(low.y + low.height).toBeGreaterThan(picture.y + picture.height * .75)
   await expect(page.locator('.akar-duck')).toHaveCSS('border-top-style', 'dashed')
   // Bara rullstolssymbolen ger knappar.
   await expect(page.getByRole('button', { name: /^(Vänster|Höger|Hoppa|Ducka|Ta fart)$/ })).toHaveCount(0)
   expect(await violations(page)).toEqual([])
   await expectNothingCut(page, 'hinder steg')
   if (shots) await page.screenshot({ path: shots + '/hinder-steg.png' })
+})
+
+// Ägaren 2026-12-28 (#1159): ”Vi ska ha en linje att hoppa över också”. Båda strecken syns hela tiden.
+test('hopp- och ducklinjen syns från första stund, med pil och ord, på en liten mobil', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await drawnSway(page)
+  await page.goto('/?prova=skridskor')
+  await expect(page.getByRole('status')).toContainText('Steg 1 av 6')
+  const hopp = page.locator('.akar-hopp'), duck = page.locator('.akar-duck')
+  await expect(hopp).toContainText('⤴ HOPPA')
+  await expect(duck).toContainText('⤵ DUCKA')
+  const picture = (await page.locator('.akar-bild').boundingBox())!
+  for (const line of [hopp, duck]) {
+    const box = (await line.boundingBox())!
+    expect(box.width).toBeGreaterThanOrEqual(picture.width - 1)
+    expect(box.y).toBeGreaterThanOrEqual(picture.y - 1)
+    expect(box.y + box.height).toBeLessThanOrEqual(picture.y + picture.height + 1)
+  }
+  // Hopplinjen ligger nära golvet, under ducklinjen.
+  const low = (await hopp.boundingBox())!
+  expect(low.y + low.height).toBeGreaterThan(picture.y + picture.height * .75)
+  expect((await duck.boundingBox())!.y).toBeLessThan(low.y)
+  await expectNothingCut(page, 'hopplinjen')
+  if (shots) await page.screenshot({ path: shots + '/hinder-linjer.png' })
 })
