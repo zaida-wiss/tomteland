@@ -20,6 +20,8 @@ export interface MinigameView {
   answer?: string
   /** Julcharader (#978): svarets bildkort, när omgången är slut. */
   answerCard?: { id: string, symbol: string }
+  /** Julcharader, när charaden är slut: felvalda kort och platserna som valde dem. */
+  wrong?: { id: string, text: string, symbol: string, seats: number[] }[]
   /** Julcharader (#974): platserna som har gissat rätt, i den ordning de tryckte. */
   correct?: number[]
   /** Sant på den egna mobilen när man har gissat rätt. */
@@ -221,6 +223,18 @@ export interface GameView {
     teams?: number[][]
   }
   /** Bokstavsgröten (#547). TV:n får klockan och antal lösta ord, aldrig ord eller bokstäver. Platser räknas från 1. */
+  /** Paketet som sprängs (#1014). När det smäller lämnar aldrig servern. */
+  parcel?: {
+    round: number
+    rounds: number
+    stage: 'playing' | 'boom' | 'done'
+    /** Platsnummer på den som håller, eller som det smällde för. */
+    holder: number
+    mine?: boolean
+    /** Millisekunder som den som håller har haft paketet i omgången. */
+    ms?: number
+    players: { seat: number, points: number, total: number, soot: boolean }[]
+  }
   letters?: {
     /** Millisekunder kvar. */
     remaining: number
@@ -450,6 +464,7 @@ export interface ClientEvents {
   skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
+  parcelPass: () => void
   /** Laget gissade rätt, eller ritaren hoppar över. `nr` är ordet som trycket gäller. */
   drawright: (nr: number) => void
   drawskip: (nr: number) => void
@@ -497,5 +512,5 @@ export interface ClientEvents {
   /** Bara lokal utveckling (#245). Servern lyssnar inte annars. */
   /** Bara i utvecklingsläget: minispelen för plats 2–10, till utvecklingsvyns platshållare (#843). */
   devOrder: (reply: (order: string[]) => void) => void
-  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
+  devJump: (place: 'lobby' | 'intro' | 'wyr' | 'charades-start' | 'charades-play' | 'charades-result' | 'timing' | 'drawing' | 'sorting' | 'balloons' | 'reaction' | 'bet' | 'letters' | 'parcel' | 'auction' | 'guess' | 'call' | 'round-2' | 'round-3' | 'round-4' | 'round-5' | 'round-6' | 'round-7' | 'round-8' | 'round-9' | 'round-10' | 'final', step?: 'wait' | 'detective') => void
 }
