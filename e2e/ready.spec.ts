@@ -18,7 +18,8 @@ test('två redo av tre behöver två aktiva röster för att starta ändå', asy
   await skipIntro(tv)
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
-  await expect(tv.getByText(new RegExp('^Väntar på (.+, | och )?(' + NISSENAMN + ')$'))).toBeVisible()
+  // Minispelen visar förnamnet (#1134). Alla heter Kim här, så nissenamnet står efter.
+  await expect(tv.getByText(new RegExp('^Väntar på (.+, | och )?Kim · (' + NISSENAMN + ')$'))).toBeVisible()
   await phones[0].getByRole('button', { name: 'Starta ändå' }).click()
   await expect(tv.getByText('1 av 2 röster för att starta ändå')).toBeVisible()
   await phones[1].getByRole('button', { name: 'Starta ändå' }).click()

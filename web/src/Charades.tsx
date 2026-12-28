@@ -1,3 +1,4 @@
+import { visningsnamn } from './namn'
 import { useEffect, useState } from 'react'
 import type { MinigameView } from '@tomteland/shared'
 import type { ElfProfile } from '@tomteland/shared'
@@ -78,12 +79,14 @@ type Props = {
 export function Charades({ round, tv, names, profiles, guess }: Props) {
   const [opened, setOpened] = useState(false)
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
+  // Meningarna säger spelarens förnamn (#1134). Listorna visar både eget namn och nissenamn.
+  const namn = (seat: number) => visningsnamn(names, profiles ?? [])?.[seat - 1] ?? nisse(seat)
   // Pip och slutljud spelas i alla telefoner och på TV:n (TV:n kan stängas av med ljudknappen).
   const step = useCountdown(round.countdown, true)
   const counting = step > 0
   const reading = useReading(round.countdown, round.reading)
   useEndSound(round, true)
-  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && !round.acts && ` · ${nisse(round.actor)} visar. Alla andra gissar.`}{round.team && ` · Du är med i ${teamName(round.team - 1)}`}</p> : null
+  const omgang = round.turns ? <p className="omgang">Omgång {round.turn} av {round.turns}{tv && !round.acts && ` · ${namn(round.actor)} visar. Alla andra gissar.`}{round.team && ` · Du är med i ${teamName(round.team - 1)}`}</p> : null
   const points = (seat: number) => round.points?.[seat - 1] ?? 0
   const own = !tv && round.seat !== undefined && round.points
     && <p className="eget-lag" data-testid="own-points">Du har {points(round.seat)} poäng</p>
@@ -103,13 +106,13 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
       <h3>Julcharader</h3>
       {/* Med korten framme visas bara klockan och korten, så att de ryms på en liten mobil. */}
       {!round.finished && !cards && <>{omgang}{own}</>}
-      {round.finished ? tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+      {round.finished ? tv && round.acts ? <CharadeTeams round={round} namn={namn} nisse={nisse} profiles={profiles} />
         : <Finished round={round} tv={tv} nisse={nisse} profiles={profiles} />
       : (
         <>
           {counting && <strong role="timer" className="countdown" aria-label="Nedräkning">{step}</strong>}
           {counting ? null : reading ? <span role="status">{round.prompt ? 'Läs uppdraget. ' : ''}Tiden startar snart.</span> : <Clock remaining={round.remaining} />}
-          {counting ? null : tv && round.acts ? <CharadeTeams round={round} nisse={nisse} profiles={profiles} />
+          {counting ? null : tv && round.acts ? <CharadeTeams round={round} namn={namn} nisse={nisse} profiles={profiles} />
           : round.prompt ? (
             <>
               <p>Det är din tur. Utan att prata ska du få dina medspelare att gissa vad du gör.</p>
@@ -119,10 +122,10 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
             </>
           ) : (
             <>
-              {round.seat && !cards && <p>Du är {nisse(round.seat)}.</p>}
-              {cards ? <p>{round.team && `${teamName(round.team - 1)} · `}Vad visar {nisse(round.actor)}?</p>
+              {round.seat && !cards && <p>Du är {namn(round.seat)}.</p>}
+              {cards ? <p>{round.team && `${teamName(round.team - 1)} · `}Vad visar {namn(round.actor)}?</p>
                 : round.solved ? <Vantevy detalj="Rätt!" />
-                : !tv && <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
+                : !tv && <p>{namn(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 : !tv && !cards && !round.solved && <p>Rätt gissning ger dig 50 poäng.</p>}

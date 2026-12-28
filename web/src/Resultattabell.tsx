@@ -10,7 +10,7 @@ import './resultat.css'
 export const Plats = createContext<string | undefined>(undefined)
 
 export type Resultatrad = { seat: number, points: number, place?: number, detail?: ReactNode, clock?: boolean }
-export type Resultatprofiler = Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[]
+export type Resultatprofiler = (Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'> & { name?: string })[]
 
 /** Antal kort per rad (ägaren 2026-12-28: ”flex på cardesen … så alla syns, oavsett om det är 2 eller 30 spelare”). */
 const perRow = (count: number) => count <= 3 ? 1 : count <= 12 ? 2 : count <= 24 ? 3 : 4
@@ -42,7 +42,7 @@ export function Resultattabell({ rows, names, profiles = [] }: { rows: Resultatr
         <tbody role="rowgroup">
           {sorted.map(row => {
             const elf = profiles.find(profile => profile.seat === row.seat)
-            const nisse = names?.[row.seat - 1] ?? 'Nisse ' + row.seat
+            const nisse = elf?.name ?? names?.[row.seat - 1] ?? 'Nisse ' + row.seat
             return (
               // Guld, silver och brons skiljer de tre första, men medaljens siffra säger platsen.
               <tr key={row.seat} data-seat={row.seat} data-place={Math.min(place(row), 4)} role="row">
