@@ -277,7 +277,7 @@ function Game({ game, players, mySeat, profiles, castStage, introDone, liveStrok
             : <ReaktionMobil key={game.reaction.phrase} reaction={game.reaction}
                 send={photo => socket.connected ? socket.timeout(5000).emitWithAck('reactionPhoto', photo).catch(() => false) : Promise.resolve(false)} />)}
           {game.bet && (tv || betting) && (tv
-            ? <SakerPaDetTv bet={game.bet} names={game.names} />
+            ? <SakerPaDetTv bet={game.bet} names={game.names} profiles={profiles} />
             : <SakerPaDetMobil key={`${game.phase}-${game.bet.actor}`} bet={game.bet} names={game.names}
                 begin={() => { enableBell(); if (socket.connected) socket.emit('begin') }}
                 stop={() => { if (socket.connected) socket.emit('stop') }}
