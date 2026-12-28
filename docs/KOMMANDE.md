@@ -72,3 +72,4 @@
 - Vallistan och berättarens logg ska få minst två tredjedelar av skärmen – [#1040](https://github.com/zaida-wiss/tomteland/issues/1040), [#1041](https://github.com/zaida-wiss/tomteland/issues/1041)
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)
+- Utvecklingsvyns knappar följer spelen och spelets gång – [#1112](https://github.com/zaida-wiss/tomteland/issues/1112)

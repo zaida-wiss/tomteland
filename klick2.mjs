@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test'
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+const page = await browser.newPage({ viewport: { width: 1800, height: 900 } })
+page.on('console', m => console.log('console', m.text().slice(0,200)))
+page.on('websocket', ws => { const who = Math.random().toString(36).slice(2,5); console.log(who, 'open', ws.url())
+  for (const dir of ['framesent','framereceived']) ws.on(dir, ({ payload }) => console.log(who, dir.slice(5), String(payload).slice(0,110))) })
+await page.goto('http://localhost:5341/dev/')
+await page.waitForTimeout(5000)
+for (const f of page.frames()) console.log('FRAME', f.url())
+await browser.close()
