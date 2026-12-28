@@ -29,9 +29,21 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 @media (prefers-reduced-motion: reduce) { .skridsko-nisse { transition: none } }
 
 /* Mobilen: kamerabilden, vad som känns igen och små knappar. Bilden speglas, som i en spegel. */
-.skridsko-kamera { position: relative; width: min(100%, 36vh); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1rem; background: #0d203e }
+.skridsko-kamera { position: relative; width: min(100%, calc(48vh * var(--ratio, .75))); aspect-ratio: var(--ratio, .75); overflow: hidden; border-radius: 1rem; background: #0d203e }
 .skridsko-kamera video, .skridsko-kamera canvas { width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1) }
 .skridsko-kamera canvas { position: absolute; inset: 0; image-rendering: pixelated }
+/* Guiden: en stående figur ovanpå kamerabilden. Vit linje med mörk kant syns mot både ljust och mörkt. */
+.skridsko-kamera svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.skridsko-kamera svg path { fill: none; stroke-linejoin: round; stroke-dasharray: 3 2.5 }
+.skridsko-guide-skugga { stroke: #0d203e; stroke-width: 2.4 }
+.skridsko-guide-linje { stroke: #fff; stroke-width: 1.1 }
+/* Överkroppen prickad, så att de två figurerna går att skilja åt. */
+.skridsko-kamera svg [data-figur=upper] path { stroke-dasharray: 1 2 }
+.skridsko-kamera svg[data-fits=true] path[class] { stroke-dasharray: none }
+.skridsko-kamera svg circle { fill: #0d203e; stroke: #fff; stroke-width: .8 }
+.skridsko-kamera svg text { fill: #fff; stroke: #0d203e; stroke-width: 1.2; paint-order: stroke; font-size: 5px; font-weight: bold; text-anchor: middle }
+.skridsko-kamera svg text.skridsko-guide-bock { font-size: 8px }
+.skridsko p.skridsko-kamerastatus { font-size: 1.4rem; font-weight: bold }
 .skridsko-knappar { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap }
 .skridsko .skridsko-knappar button { min-width: 3rem; min-height: 3rem; padding: .3rem; border: 2px solid transparent; font-size: 1.3rem; line-height: 1.2 }
 .skridsko .skridsko-knappar button[data-lit] { border-color: #fff; outline: 4px solid #2e9e4f; font-weight: bold }
