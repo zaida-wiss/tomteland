@@ -52,7 +52,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   for (const phone of phones) await expect(phone.getByRole('button', { name: 'Avstå' })).toHaveCount(0)
   const list = tv.getByRole('list', { name: 'Slutgissningar' })
   await expect(list.getByText('Väntar')).toHaveCount(2)
-  await expect(tv.getByTestId('ready')).toHaveCount(0)
+  await expect(tv.locator('.player-bar .answered')).toHaveCount(0)
 
   // Diskussionen först (#367). TV:n startar betänketiden, då går det att försegla.
   tv.once('dialog', dialog => void dialog.accept())
@@ -149,7 +149,7 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
     await expect(screen.getByText(/utslag/)).toHaveCount(0)
-    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    await expect(screen.locator('.player-bar .answered')).toHaveCount(0)
     expect(await violations(screen)).toEqual([])
   }
   await expectMobileFit(phone)
@@ -158,7 +158,7 @@ test('finalen visar en vinnare, eller vilka som måste göra upp i ett utslag', 
   all({ phase: 'final', names: ['Kalle', 'Lisa'], winner: 2, final: undefined })
   for (const screen of [tv, phone]) {
     await expect(screen.getByText('Lisa löste mysteriet!')).toBeVisible()
-    await expect(screen.getByTestId('ready')).toHaveCount(0)
+    await expect(screen.locator('.player-bar .answered')).toHaveCount(0)
   }
   await context.close()
 })

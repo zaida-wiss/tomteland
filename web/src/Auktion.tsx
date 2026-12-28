@@ -170,10 +170,8 @@ export function AuktionTv({ auction, names }: { auction: Auction, names: string[
             </li>
           ))}
         </ul>
-      ) : (
-        <p aria-live="polite">{`${auction.acted.length} av ${names.length} har bjudit eller avstått`}</p>
-      )}
-      {!auction.results && !auction.war && acted.length > 0 && <p className="auktion-klara">{acted.join(', ')}</p>}
+      ) : null}
+      {!auction.results && !auction.war && acted.length > 0 && <p className="auktion-klara" aria-live="polite">{acted.join(', ')}</p>}
     </section>
   )
 }
