@@ -6,13 +6,16 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-28 – Sex omgångar i Reaktionsfoto (tillämpning av ägarens beslut #1011, ärende #530 och #531)
 Tolkning, ej bekräftad: en omgång är en fras med foton, visning, collage och röstning. Rösterna läggs ihop över de sex, och potten delas en gång efter den sista. Ersätter tre fraser (2026-12-23). Övriga tolkningar i bygget står i [Reaktionsfoto](specs/minispel/reaktionsfoto.md#så-fungerar-röstningen-och-collaget-530-531).
 
+## 2026-12-28 – Sorteringskampen har en omgång (ägaren, #1011)
+Ägaren: ”Sorteringskampen ska inte heller ha 6 rundor, bara 1”. Varje tävlande eller grupp tävlar en gång, som det är byggt. Undantag från ”Alla minispel i 6 omgångar” (2026-12-27). Se [Sorteringskampen](specs/minispel/sorteringskampen.md#tävlingsflöde).
+
 ## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
 En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
 
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 
-Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
+Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Rättelse samma dag: i `tomteland-dev` räknas `dev` inte som Production, så regeln stoppade även dev-sidan. `ignoreCommand` släpper därför igenom Production och grenen `dev`. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
 
 ## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
 Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
