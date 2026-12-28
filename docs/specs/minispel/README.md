@@ -20,6 +20,7 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt |
 | [Paketet som sprängs](paketet.md) | finns | byggt, bara i Bara minispel (#1014) |
 | [Skridskoåkning](skridskoakning.md) | finns | byggd 2026-12-27, bara i Bara minispel (#1016) |
+| [Skridskolopp](skridskolopp.md) | finns | byggt 2026-12-28, bara i Bara minispel (#1107) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 
 
@@ -103,3 +104,6 @@ Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
 Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Mobilen visar bara det egna (#981). Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
 Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.
+
+## Julmusik (beslut 2026-12-28, #1109)
+Julmusik hörs i bakgrunden på TV:n genom hela spelet och under samtliga minispel, även nya. Inget minispel får stänga av den; bara TV:ns ljudknapp gör det. Den börjar vid första trycket på TV:n och sänks medan berättaren eller ett annat talklipp hörs. Ett nytt talklipp anropar `duckWhile` i [julmusik.ts](../../../web/src/julmusik.ts). Mobilerna och tittarlänken spelar ingen musik. Melodierna och deras ursprung står i [ljudmappens anteckning](../../../web/public/audio/README.md#julmusiken).
