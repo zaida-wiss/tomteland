@@ -4,6 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Skridsko: hopp, duck och sväng räknas fast huvud eller fötter inte syns: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
+- Undersök poseigenkänning i mobilen för skridskostyrningen (väntar på ägaren) – [#1208](https://github.com/zaida-wiss/tomteland/issues/1208)
 - Riktiga namn i spelet, eget namn störst (i stage; mysteriets vyer väntar på beslut) – [#1134](https://github.com/zaida-wiss/tomteland/issues/1134)
 - Nissebilderna passar namnet (i stage, väntar på ägarens granskning) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
 - Nissebilderna passar namnet (i stage, godkänd av ägaren 2026-12-28) – [#1154](https://github.com/zaida-wiss/tomteland/issues/1154)
@@ -100,3 +102,4 @@
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)
 - Utvecklingsvyns knappar följer spelen och spelets gång – [#1112](https://github.com/zaida-wiss/tomteland/issues/1112)
 - Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)
+- Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)

@@ -55,7 +55,7 @@ Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som h
 - Krasch: nissen är ute ur omgången och klockan stannar. TV:n visar fallet (i vaken syns bara överdelen, i drivan med huvudet först, annars ligger nissen) och tiden vid namnet, ingen textruta. Mobilen säger stort vad man åkte in i, tiden och ”Du kraschade. Titta på TV:n.”, och läses upp. Beskedet är det enda på mobilen tills man själv åker igen eller spelet är slut (#1159). I nästa omgång är man med igen.
 - Se [gott om tid](#gott-om-tid-ägaren-2026-12-28-1159) för när en rörelse räknas.
 - Hopp, duckning, spårbyte och skjuts syns på nissen. Med mindre rörelse visas fallet som stillbild utan animationer.
-- Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan.
+- Nissarna ses bakifrån (`web/public/nissar/bak/`, #1078). Saknas en baksida visas framsidan. Fötterna står på isen, med en liten skugga under och namnet nedanför, utom i hopp (#1207). Baksidesbilden slutar därför vid fötterna, utan genomskinlig marginal under.
 
 Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Tidsgränsen 60 sekunder ges den som kraschat, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
 
@@ -127,7 +127,16 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 ## Gott om tid (ägaren 2026-12-28, #1159)
 - Ta fart tar aldrig nissen närmare ett hinder än 3 sekunder (`WARN`).
 - Mobilen visar då stort vad man ska göra, med nedräkning och ljudsignal.
-- En rörelse upp till 2,5 sekunder före hindret, eller 0,7 sekunder efter, räknas.
+- En rörelse upp till 3,5 sekunder före hindret, eller 1,2 sekunder efter, räknas (ägaren 2026-12-28: ”framförallt hoppa och ducka är svårt”).
+
+## Bara det som syns (ägaren 2026-12-28, #1159)
+Ägaren: ”om knäna kommer upp i hopp istället” och ”om huvudet kommer under det gula strecket i duckning, även om vissa kroppsdelar inte syns i bild hela tiden”. Gäller även loppet där det är samma kod.
+
+- Hopp är att det som syns flyttas tydligt uppåt, duck att det flyttas nedåt förbi det gula strecket. Varken huvud eller fötter behöver synas.
+- Man får samtidigt ha flyttat sig i sidled, och behöver inte ha stått still först: under skären jämförs med en halv sekund tidigare.
+- En nick och att gå närmare eller längre bort räknas inte.
+- Syns inga ben (senaste 2,5 sekunderna) räcker armen för att svänga.
+- En räknad rörelse visas med tjockt grönt streck och bock.
 
 ## Tillgänglighet och säkerhet
 - Man styr med kroppen. Den diskreta ♿-symbolen ger knappar för alla rörelser efter en bekräftelse, för den som inte kan röra sig eller när kameran inte fungerar. Valet sparas i mobilen och går inte att ändra under ett åk (ägaren 2026-12-28, #1143).

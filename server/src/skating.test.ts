@@ -319,6 +319,9 @@ describe('gott om tid före hindren', () => {
       expect(mine(game).ahead!.in).toBeGreaterThanOrEqual(WARN)
     }
     expect(EARLY).toBeGreaterThanOrEqual(2500)
+    // Ägaren 2026-12-28: ”framförallt hoppa och ducka är svårt”. Den som rör sig när skylten kommer, eller lite sent, klarar sig.
+    expect(EARLY).toBeGreaterThanOrEqual(WARN + 500)
+    expect(GRACE).toBeGreaterThanOrEqual(1200)
   })
 })
 

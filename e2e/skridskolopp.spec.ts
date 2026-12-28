@@ -5,6 +5,7 @@ import { expectNothingCut } from './inget-kapas.js'
 import { joinGame, NISSENAMN } from './intro.js'
 import { fyll } from './manga.js'
 import { drawnSway } from './ritad-gungning.js'
+import { expectFeetOnIce } from './fotter.js'
 
 // #1107 och #1108: skridskoloppet. Mobilen styr här med knapparna bakom rullstolssymbolen (#1143), och TV:n visar loppet
 // och berättaren.
@@ -65,6 +66,8 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   // #1190: med mindre rörelse passerar inget förbi. Annars står sidorna stilla tills den sista kvar kommer framåt.
   const sidorna = tv.locator('.skridsko-omgivning')
   await expect(sidorna).toBeHidden()
+  // #1207: alla står på isen, på alla TV-storlekar.
+  await expectFeetOnIce(tv)
   drifter!.emit('lean', 'left')
   await tv.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(sidorna).toBeVisible()
@@ -109,6 +112,10 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
   await expect.poll(async () => Number(await lane(1).getAttribute('data-pos')), { timeout: 30000 }).toBeGreaterThan(60)
   expect(Number(await lane(1).getAttribute('data-pos'))).toBeGreaterThan(Number(await lane(2).getAttribute('data-pos')))
   await expectNothingCut(tv, 'lopp åkning')
+  // Också när de är olika långt bort.
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await expectFeetOnIce(tv)
+  await tv.emulateMedia({ reducedMotion: 'no-preference' })
   if (shots) await tv.screenshot({ path: shots + '/tv-akning.png' })
   await skating
 
