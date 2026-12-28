@@ -91,3 +91,4 @@
 - Julcharaderna: nissarna under det de valde, och snyggare poängtext – [#1047](https://github.com/zaida-wiss/tomteland/issues/1047)
 - Ingen alvfilm och ingen väntetid före minispelet, klart i stage – [#1030](https://github.com/zaida-wiss/tomteland/issues/1030)
 - Utvecklingsvyns knappar följer spelen och spelets gång – [#1112](https://github.com/zaida-wiss/tomteland/issues/1112)
+- Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)
