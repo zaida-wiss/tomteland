@@ -19,6 +19,10 @@ Efter auktionen i varje varv ([spelordningen](SPELORDNING_SPEC.md#sekvens)) komm
 - köpa uppdrag
 - fylla i detektivboken med ledtrådar
 
+**Samtal ringer bara här** (beslut 2026-12-28, [#1117](https://github.com/zaida-wiss/tomteland/issues/1117)): både anonyma och köpta samtal. Ett samtal som inte hörts klart när stugan stängs ligger kvar till nästa stuga, och mobilen säger att ett köpt samtal kommer där (tolkning). Bara minispel har ingen stuga och inga samtal. Stugan har ägarens bild som bakgrund, och på TV:n sitter namnet och tiden på en liten glasplatta på korktavlan.
+
+Byggt i dag: stugan är fönstret på 3 minuter efter minispelet, före auktionen. Ordningen och de 5 minuterna ovan byggs i [#314](https://github.com/zaida-wiss/tomteland/issues/314).
+
 ### Rummet på platsen (beslut 2026-12-26, #892)
 
 Efter detektivstugan går man till en ny plats och kommer in i ett rum. 5 nissar syns i bild och presenterar sig själva: de säger vilken platsen är och hur de hänger ihop med den. Ingen textskärm. Det de säger är ordagrant texten om dem i [spelboken](#spelboken-beslut-2026-12-23). Alla 30 har presenterat sig senast vid runda 6. Presentationerna ger bara personlighet, karaktär och vad nissen gör, inga ledtrådar; kunskapen gör att senare ledtrådar går att koppla till nissar.
@@ -70,13 +74,13 @@ Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis 
 
 Tipstexterna är provtexter tills mysteriet ger riktiga tips (#11). Det finns 30, så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #213).
 
-Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden ringer de tips som är kvar direkt. Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
+Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden väntar de tips som är kvar till nästa stuga (beslut 2026-12-28, #1117). Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 
 ### Köpta samtal (beslut 2026-12-22)
 
 Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
 
-Ett samtal som köps i detektivstugan startar direkt vid köpet. Varje spelare får göra högst ett köp, samtal eller uppdrag, per plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #217 och #220.
+Ett samtal som köps i detektivstugan startar direkt vid köpet. Köps det utanför stugan väntar det dit (beslut 2026-12-28, #1117). Varje spelare får göra högst ett köp, samtal eller uppdrag, per plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #217 och #220.
 
 ### Nisseauktionen (beslut 2026-12-22)
 

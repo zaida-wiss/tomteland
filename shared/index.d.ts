@@ -165,6 +165,8 @@ export interface GameView {
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
     active?: { villager: string, name: string, clue: string }
+    /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
+    queued?: true
   }
   /** Gissa tiden (#514). Ingen tid finns med när klockan går. Platser räknas från 1. */
   timing?: {
