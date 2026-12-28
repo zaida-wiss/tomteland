@@ -1,5 +1,5 @@
 # Sorteringskampen
-Status: godkända spelregler 2026-12-20; grundläget, där alla tävlar samtidigt, är byggt (#518). Resultat, material, grupper och omstart återstår. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
+Status: godkända spelregler 2026-12-20; byggt (#518–#522). Instruktionsklippet saknas ännu. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
 
 ## Syfte och material
 En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara bollar. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
@@ -12,10 +12,22 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 - Detta ersätter tidigare koncept om sortering av en blandad hög.
 
 ## Tävlingsflöde
+Spelet har en omgång, inte sex: varje tävlande eller grupp tävlar en gång (ägaren 2026-12-28, undantag från [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). En omstart är inte en ny omgång. Spelar man i grupper går grupperna efter varandra, och TV:n räknar dem som ”Omgång 1 av 3”.
 Alla samtidigt är standard. Före start kan spelansvarig välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
 60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning (beslut 2026-12-24). Vid tidsgränsen stoppas tidtagningen automatiskt. Ej slutfört uppdrag ger 0 tomtepengar. Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget får ingen några tomtepengar (beslut 2026-12-23). Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelansvarig kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Tar batteriet slut eller blir mobilen offline fortsätter tiden på TV:n, och den går att stoppa där (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
 
 Stopp från TV:n kräver en bekräftelse (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #518.
+
+## Byggt i #520–522
+Rekommenderade småval (2026-12-28, delegerat av ägaren):
+
+- TV:n visar reglerna som fyra bilder med kort text, samt en bild av start och mål. De två sorterna är röda klot och gröna klossar, så att formen skiljer dem.
+- Varje mobil visar före start om alla tävlar samtidigt, en i taget eller i grupper.
+- Startordningen ändras genom att dra ett namn, eller med pilarna.
+- Omstart väljs med en symbol vid namnet medan omgången pågår, och bekräftas med plats i startkön. Efter att potten är delad går det inte.
+- Omgångens pott väntar tills omstarten är spelad. Den nya tiden rankas i den omgång där den avbröts, och ingår inte i potten för gruppen den spelas om i.
+- Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga i omgången.
+- Lagläge finns inte, så omstart av ett helt lag är inte byggt. Ballongtävlingen har ingen omstart.
 
 ## Avbrott och omstart i lagspel
 Vid avbrott i lagspel avgör spelansvarig om det berörda lagets spelrunda ska ogiltigförklaras och startas om. Vid omstart nollställs samtliga tider för lagets aktuella spelrunda, även redan avslutade deltagares tider. Annars fortsätter laget utan den avbrutna spelaren. Andra lag påverkas inte. Ingen automatisk omstart. Vid individuell omstart bestämmer spelansvarig startpositionen; deltagaren placeras inte automatiskt sist.
