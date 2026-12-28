@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Mord lottas aldrig när barn spelar (i stage) – [#1133](https://github.com/zaida-wiss/tomteland/issues/1133)
 - Resultattabellen: samma tabell i alla minispel, utan totalsumma, med använda fördelar under, som julig resultattavla (i stage) – [#1101](https://github.com/zaida-wiss/tomteland/issues/1101), [#1103](https://github.com/zaida-wiss/tomteland/issues/1103)
 - Julmusik i bakgrunden på TV:n under samtliga spel (i stage) – [#1109](https://github.com/zaida-wiss/tomteland/issues/1109)
 - Auktionen: fördelarna på podier, och Samtal och Uppdrag längst ner i mobilen (i stage) – [#1123](https://github.com/zaida-wiss/tomteland/issues/1123)
