@@ -8,6 +8,11 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkning (säkraste valet, ej bekräftad): ett sparat spel där mord redan lottats med ett barn går tillbaka till lobbyn, och poängen i det spelet försvinner.
 
+## 2026-12-28 – Skämt och tips till en viss nisse i alla minispel (ägaren, [#1115](https://github.com/zaida-wiss/tomteland/issues/1115))
+Ägaren: ”lägg även in skämt och tips från berättaren riktad till specifika nissar”. Berättaren säger nissenamnet och en snäll replik, och TV:n visar förnamnet stort. Står i [minispelsreglerna](specs/minispel/README.md#berättarens-skämt-och-tips-ägaren-2026-12-28-1115).
+
+Tolkningar, ej bekräftade: högst en kommentar per omgång (skridskoloppen har egna regler), aldrig innan berättarens vanliga text är sagd, aldrig om något hemligt, och inte på resultatlistorna eller under ballongtävlingen, där berättaren redan är tyst (#514, #526, #529, #760).
+
 ## 2026-12-28 – Resultattavlan efter ägarens förebild, lika i alla minispel (ägaren, [#1103](https://github.com/zaida-wiss/tomteland/issues/1103))
 Alla minispel, även framtida, avslutas med samma tavla. Ägaren visade en förebild (”nej såhär”) och la sedan till, ordagrant:
 
