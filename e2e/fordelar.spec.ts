@@ -149,7 +149,7 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
 
 // #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
 test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
-  const [phone, other] = await start(browser, tv, [5, 0], [2], [undefined, LONGEST])
+  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel', LONGEST])
   const region = drawer(phone)
   const use = region.getByRole('button', { name: 'Använd', exact: true })
   const check = async (view: string) => {

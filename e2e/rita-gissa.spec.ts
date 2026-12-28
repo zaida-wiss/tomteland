@@ -100,8 +100,10 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   await expect(lines).toHaveCount(1)
   await drawer.mouse.up()
   await expect(lines).toHaveCount(1)
-  const drawn = (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
-  expect(drawn.at(-1)![0]).toBeCloseTo(0.8, 1)
+  // Antalet är redan ett medan det pågående strecket visas, så vänta in slutpunkten från det färdiga strecket.
+  const points = async () => (await lines.getAttribute('points'))!.split(' ').map(pair => pair.split(',').map(Number))
+  await expect.poll(async () => (await points()).at(-1)![0]).toBeCloseTo(0.8, 1)
+  const drawn = await points()
   expect(Math.min(...drawn.map(([, y]) => y!))).toBeGreaterThan(0.15)
   await expect(tv.getByText(word, { exact: true })).toHaveCount(0)
   await expectNothingCut(tv, 'TV teckning')

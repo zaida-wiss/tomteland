@@ -116,6 +116,8 @@ test('Would you rather: hemliga val, avslöjande på TV:n och åtta frågor för
     phone.on('websocket', socket => socket.on('framesent', frame => frames.push(String(frame.payload))))
     await joinGame(phone, url!)
     await expectPlayers(tv, count)
+    // Den första får en bestämd nisse, så att lotten inte kan ge den det namn som kompisen ska välja.
+    if (count === 1) await pickNisse(phone, 'Kanel')
     phones.push(phone)
   }
   // Det längsta nissenamnet på kompisen, så att instruktionens höjd inte beror på lotten (#964).
