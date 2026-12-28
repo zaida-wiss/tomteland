@@ -5,6 +5,7 @@ import { beep } from './sound'
 import { ReadAloud } from './ReadAloud'
 import { ReadyCall } from './ReadyCall'
 import { Vantevy } from './Vantevy'
+import { ElfPortrait } from './ElfPortrait'
 import { CharadeResult } from './CharadeResult'
 import { CardPicture, CharadeCards } from './CharadeCards'
 import './charades.css'
@@ -136,27 +137,60 @@ function Finished({ round, tv, nisse, profiles }: Pick<Props, 'round' | 'tv' | '
     const seat = round.seat
     const own = seat ? round.payouts?.[seat - 1] ?? 0 : 0
     return (
-      <>
+      <div className="charad-eget">
         {seat && round.correct?.includes(seat) && <p role="status">Du gissade rätt: <strong>+50 poäng</strong></p>}
         {seat && round.payouts ? <p>{own ? `Du fick ${own} tomtepengar i julcharaderna.` : 'Du fick inga tomtepengar den här gången.'}</p>
           : seat && round.points && <p className="eget-lag" data-testid="own-points">Du har {round.points[seat - 1] ?? 0} poäng</p>}
         <p>Titta på TV:n.</p>
-      </>
+      </div>
     )
   }
+  const correct = round.correct ?? []
+  const choices = [
+    ...round.answer ? [{ id: round.answerCard?.id, symbol: round.answerCard?.symbol, text: round.answer, right: true, seats: correct }] : [],
+    ...(round.wrong ?? []).map(choice => ({ ...choice, right: false }))
+  ]
   return (
     <>
-      {round.answer && <div className="charad-svar">
-        {round.answerCard && <CardPicture {...round.answerCard} />}
-        <p role="status">Det var: <strong>{round.answer}</strong></p>
-      </div>}
-      {round.correct?.length
-        ? <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}`} />
-        : <p>Ingen gissade rätt.</p>}
-      {round.payouts && <>
-        <strong>Julcharaderna är slut.</strong>
-        <p>Den som har visat får lika mycket som den som gissat bäst.</p>
-      </>}
+      {/* Varje val med bild och text, och nissarna som valde det under (ägaren 2026-12-27). Rätt svar först. */}
+      <ul className="charad-val" data-antal={choices.length > 8 ? 'manga' : choices.length > 3 ? 'flera' : 'fa'}>
+        {choices.map(choice => (
+          <li key={choice.id ?? choice.text} className={choice.right ? 'charad-val-kort charad-svar' : 'charad-val-kort'}>
+            {choice.id && <CardPicture id={choice.id} symbol={choice.symbol!} />}
+            {choice.right ? <p role="status">Det var: <strong>{choice.text}</strong></p> : <p>{choice.text}</p>}
+            <Choosers seats={choice.seats} label={choice.right ? 'Rätt gissat' : 'Valde ' + choice.text} nisse={nisse} profiles={profiles}
+              detail={choice.right ? seat => `+50 poäng · totalt ${round.points?.[seat - 1] ?? 0}` : undefined} />
+          </li>
+        ))}
+      </ul>
+      <p className="charad-poang">
+        {!correct.length && 'Ingen gissade rätt. '}
+        {round.payouts && <><strong>Julcharaderna är slut.</strong> Den som har visat får lika mycket som den som gissat bäst.</>}
+      </p>
     </>
+  )
+}
+
+// Upp till tre på samma val syns som hela nissar med namn. Fler blir ansikten, så att alla får plats.
+function Choosers({ seats, label, nisse, profiles = [], detail }: {
+  seats: number[], label: string, nisse: (seat: number) => string, profiles?: Props['profiles'], detail?: (seat: number) => string
+}) {
+  if (!seats.length) return null
+  const faces = seats.length > 3
+  return (
+    <ul className={faces ? 'charad-ansikten' : 'charad-nissar'} aria-label={label}>
+      {seats.map(seat => {
+        const elf = profiles.find(profile => profile.seat === seat)
+        return (
+          <li key={seat} className={faces ? undefined : 'charad-nisse'}>
+            <span className="charad-figur" aria-hidden="true">{elf && <ElfPortrait id={elf.id} face={elf.face} photo={elf.photo} view={faces ? 'head' : 'full'} />}</span>
+            <span className={faces ? 'bara-upplast' : 'charad-namn'}>
+              {elf?.playerName && <span>{elf.playerName} </span>}
+              <b>{nisse(seat)}</b>{detail && <> <span>{detail(seat)}</span></>}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
