@@ -38,6 +38,8 @@ export type Game = {
   mystery?: Mystery
   /** Minispelen på plats 2–10 (#476), lottade vid start. Aldrig i vyn. */
   order?: Minigame[]
+  /** Det senast startade minispelet och dess plats (#916). */
+  lastPlayed?: { phase: string, id: Minigame }
   phase: Phase
   players: string[]
   left: string[]
