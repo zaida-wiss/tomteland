@@ -44,7 +44,7 @@ export type Act = { team: number, actor: string, prompt: string, list: CardList,
 // Lagets charad för en spelare. Utan lag finns bara en.
 export const actsOf = (round: Charade): Act[] =>
   round.acts ?? [{ team: 0, actor: round.actor, prompt: round.prompt, list: round.list, players: round.participants }]
-const actOf = (round: Charade, player: string | undefined) => actsOf(round).find(act => act.players.includes(player!)) ?? actsOf(round)[0]!
+const actOf = (round: Charade, player: string | undefined) => actsOf(round).find(act => act.players?.includes(player!)) ?? actsOf(round)[0]!
 export const isActor = (round: Charade, player: string) => actsOf(round).some(act => act.actor === player)
 
 // Julcharader utan lag (#974): alla gissar själva, poängen summeras över charaderna och delas ut efteråt.
