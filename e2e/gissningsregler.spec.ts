@@ -29,7 +29,8 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
     await skipSummary(tv)
     // Utan väntetid före minispelet (ägaren 2026-12-27) visas reglerna i fönstret efter femte minispelet, före den första gissningen.
     if (round === 5) {
-      await expect(rules).toBeVisible()
+      // Ohörda samtal från tidigare stugor ringer först, ett i taget (#1117), och det tar längre än fem sekunder.
+      await expect(rules).toBeVisible({ timeout: 30000 })
       await expectMobileFit(first)
       expect(await violations(first)).toEqual([])
     } else await expect(rules).toHaveCount(0)
