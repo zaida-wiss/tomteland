@@ -116,3 +116,15 @@ it('den som leder, eller vars sak är såld, har inget att höja', () => {
     expect(html.replace(/<div class="read-aloud">.*?<\/div>/, '')).not.toContain('<button')
   }
 })
+
+// #1093: överstruken peng på Avstå, och höjningarna är runda mynt.
+it('Avstå har en överstruken peng, med texten kvar', () => {
+  const html = renderToStaticMarkup(<AuktionMobil auction={open} send={() => {}} pass={() => {}} raise={() => {}} />)
+  expect(html).toMatch(/<button[^>]*><svg[^>]*data-symbol="avsta"[\s\S]*?<\/svg>Avstå<\/button>/)
+})
+
+it('höjningarna är runda mynt', () => {
+  const war = { ...open, me: { balance: 40, passed: false, bid: { kind: 'hacker' as const, amount: 3 }, war: { high: 5, leading: false, remaining: 9000 } } }
+  const html = renderToStaticMarkup(<AuktionMobil auction={war} send={() => {}} pass={() => {}} raise={() => {}} />)
+  for (const step of ['+1', '+10']) expect(html).toContain('class="saker-mynt">' + step + '</button>')
+})

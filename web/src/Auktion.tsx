@@ -4,6 +4,7 @@ import type { Advantage, GameView } from '@tomteland/shared'
 import { Bild } from './Bild'
 import { NAMES } from './Fordelar'
 import { ReadAloud } from './ReadAloud'
+import { Avstar } from './Symboler'
 import './auktion.css'
 
 type Auction = NonNullable<GameView['auction']>
@@ -72,7 +73,7 @@ function Hoj({ kind, about, heard, war, balance, raise }: { kind: Kind, about?: 
       {remaining !== undefined && !leading && !can && <p role="status">Du har inte råd att höja</p>}
       {can && <>
         <div className="auktion-val" role="group" aria-label="Höj">
-          {[1, 10].map(step => <button key={step} type="button" disabled={high + step > balance} onClick={() => raise(high + step)}>{`+${step}`}</button>)}
+          {[1, 10].map(step => <button key={step} type="button" disabled={high + step > balance} onClick={() => raise(high + step)} className="saker-mynt">{`+${step}`}</button>)}
         </div>
         <form onSubmit={event => {
           event.preventDefault()
@@ -98,7 +99,7 @@ export function AuktionMobil({ auction, heard = true, send, pass, raise }: { auc
   if (me.bid) return <div className="auktion auktion-mobil"><Vantevy detalj={`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`} /></div>
   if (me.passed) return <div className="auktion auktion-mobil"><Vantevy skickat="Du avstod" /></div>
   if (sent) return <div className="auktion auktion-mobil"><Vantevy /></div>
-  const avsta = <button type="button" onClick={() => { setSent(true); pass() }}>Avstå</button>
+  const avsta = <button type="button" onClick={() => { setSent(true); pass() }}><Avstar />Avstå</button>
   return (
     <div className="auktion auktion-mobil">
       <p>{`Du har ${me.balance} tomtepengar`}</p>

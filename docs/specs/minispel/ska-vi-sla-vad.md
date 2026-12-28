@@ -29,6 +29,8 @@ Inga.
 
 - Protest (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #536): protesttid ges bara när utmaningen skulle bli klarad och någon tittar. Protesten räknas som en röst för ”inte klarad”. Omröstningen har ingen tidsgräns, och frånkopplade räknas inte.
 
+- Knapparna har symboler och text (ägaren 2026-12-28, [#1093](https://github.com/zaida-wiss/tomteland/issues/1093)): grön tumme upp för Ja, röd tumme ner för Nej, överstruken peng för Avstå. Insatserna är runda mynt, och raderna med insatser visar tumme och mynt.
+
 ## Grillhistorik
 Inga.
 

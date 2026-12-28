@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Satsningen: tumme upp, tumme ner och överstruken peng på knapparna, och runda mynt (i stage) – [#1093](https://github.com/zaida-wiss/tomteland/issues/1093)
 - Bara minispel: spelarna röstar i telefonen om nästa minispel, flest röster vinner – [#1090](https://github.com/zaida-wiss/tomteland/issues/1090)
 - Mobilen: ingen räknare över vilka som är klara, och ”Titta på TV:n” efter Klar – [#1020](https://github.com/zaida-wiss/tomteland/issues/1020)
 - Säker på det?: satsa utan tidsgräns, och uppdraget syns för utövaren först när alla har satsat – [#1013](https://github.com/zaida-wiss/tomteland/issues/1013)
