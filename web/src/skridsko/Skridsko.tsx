@@ -120,13 +120,17 @@ function Kamera({ move, counts }: { move: (move: Move) => void, counts?: boolean
 }
 
 export function SkridskoMobil({ skating, send }: { skating: Skating, send: (move: Move) => void }) {
+  // Den som väntar väljer själv att öva (#1071). Kameran står sedan kvar och går över till åket utan ny fråga.
+  const [practising, setPractising] = useState(false)
   if (skating.stage === 'done' || (!skating.me && !skating.turn)) return <p role="status">Titta på TV:n.</p>
   return (
     <div className="skridsko">
       {skating.round === 1 && skating.stage === 'countdown' && <p>{GOLVET}</p>}
-      {!skating.me && <p>Du åker i omgång {skating.turn}. Nu åker omgång {skating.round}.</p>}
+      {!skating.me && <p>Du åker i omgång {skating.turn}. Titta på TV:n.</p>}
+      {!skating.me && !practising && <button type="button" className="skridsko-ova" onClick={() => setPractising(true)}>⛸ Öva</button>}
       {skating.me?.ms !== undefined && <p role="status">I mål! Titta på TV:n.</p>}
-      <Kamera move={send} />
+      {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
+      {(skating.me || practising) && <Kamera move={skating.me ? send : () => {}} counts={!skating.me} />}
     </div>
   )
 }
