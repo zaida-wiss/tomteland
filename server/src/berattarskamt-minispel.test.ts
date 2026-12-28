@@ -100,6 +100,36 @@ it('paketet smäller: berättaren säger vem, när paketets egen text är sagd',
   now = spel.parcel!.bangAt
   spel = play(spel, { type: 'timeout' }, ctx())!
   const shown = view(spel, undefined, now, ['Pulka-Nisse', 'Kanel-Nisse'])
-  expect(shown.narrationFor).toBe(players.indexOf(spel.parcel!.holder) + 1)
+  expect(shown.skamt?.seat).toBe(players.indexOf(spel.parcel!.holder) + 1)
   expect(shown.narration).toMatch(/^berattare-namn-\d+\+berattare-paket-1$/)
+})
+
+// Ägaren 2026-12-28: ”skämten får inte avbryta spelet”.
+describe('skämtet avbryter ingenting', () => {
+  const quip = { clip: 'berattare-charad-gissat-1', at: context.now, phase: base.phase, player: 'b', over: 'berattare-charad' }
+  const said = { minigame: { ...minigame, correct: ['b'] }, told: 'berattare-charad', quip }
+
+  it('står för sig, så att berättarens textruta är orörd och ingen mobil ber om tystnad', () => {
+    const shown = view(game(said), undefined, context.now)
+    expect(shown.skamt).toEqual({ text: narrationManuscript()[quip.clip], seat: 2 })
+    expect(shown.narrationText).toBe(narrationManuscript()['berattare-charad'])
+    expect(shown.narrating).toBeUndefined()
+    expect(view(game(said), 'a', context.now).narrating).toBeUndefined()
+  })
+
+  it('viker när spelet har något nytt att säga, och kommer inte tillbaka', () => {
+    const next = comment(game(said), game({ ...said, minigame: undefined, parcel: { round: 1, stage: 'playing' } }), context, 'berattare-paketet')
+    expect(next.quip!.done).toBe(true)
+    expect(narration(next)).toBe('berattare-paketet')
+  })
+
+  it.each([['paus', { paused: true }], ['resultatlista', { summary: {} }], ['ny fas', { phase: 'round-3' }]])('spelas inte upp i efterhand: %s', (_, stop) => {
+    expect(comment(game(said), game({ ...said, ...stop }), context).quip!.done).toBe(true)
+  })
+
+  it('väntar inte på sin tur i skridskoloppet: talar berättaren blir det inget skämt', () => {
+    const race = (out: object | undefined) => ({ race: { racers: { a: { out }, b: {} } } })
+    expect(after(race(undefined), race({ ms: 1 }), 'berattare-forbered')).toBeUndefined()
+    expect(after(race(undefined), { ...race({ ms: 1 }), told: 'berattare-forbered' }, 'berattare-forbered')).toBeDefined()
+  })
 })
