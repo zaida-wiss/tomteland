@@ -11,7 +11,7 @@
 ## Val som ägaren inte har tagit ställning till
 Det enklaste är valt. Ändra det ägaren vill.
 
-- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). En bana är 30 tag lång med fyra hinder, och alla tre sorterna finns på varje bana. Alla åker samma bana.
+- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång med fyra hinder, och alla tre sorterna finns på varje bana. Alla åker samma bana.
 - Vid ett hinder står nissen kvar tills rätt rörelse kommer. En rörelse upp till 1,5 sekunder före räcker. Ingen åker ut.
 - Hinder: stock = hoppa, hål = hoppa, vänster eller höger, snötung gren = ducka.
 - En omgång slutar när alla anslutna är i mål, senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
@@ -19,6 +19,28 @@ Det enklaste är valt. Ändra det ägaren vill.
 - 30 sekunders nedräkning före första omgången, för att ställa upp mobilen, och 8 sekunder före de andra.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.
+
+## Banan på TV:n (ägaren 2026-12-28, #1052)
+Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, och det måste kännas att man rör sig.
+
+- Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
+- Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
+- Stock, hål, grengren och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
+- En stor pil ligger på isen före varje hål och visar en väg förbi. Hålet ligger åt andra hållet.
+- Fartkänslan: skär-spår och snö som far ut från flyktpunkten, gran, lykta och snödriva som sveper förbi i kanterna och ett gung på nissen. Bara när någon åker.
+- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men dekoren står still.
+
+Tolkningar, inte bekräftade: kameran följer mitten av klungan. Pilen visar bara en väg; hopp och båda sidorna klarar hålet som förut.
+
+## Heat (ägaren 2026-12-28, #1052)
+Ägaren: skridskoåkningen ska ha 6 omgångar, och alla spelare måste få åka.
+
+- Alltid 6 omgångar, och en omgång är ett heat.
+- 2–5 spelare: alla åker i alla 6 omgångar.
+- 6–30 spelare: 6 heat om 2–5. Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra. Ingen åker ensam.
+- Den som väntar ser på mobilen vilken omgång den åker i och kan ställa upp kameran. Den som har åkt klart tittar på TV:n.
+
+Tolkning, inte bekräftad: så få åk per spelare som går, så att heaten blir små: två åk för 6–11 spelare, ett för 12–30.
 
 ## Så känns rörelserna igen
 Mobilen ställs upp stående så att hela kroppen syns, med framkameran. Ingen AI-modell och ingen tjänst: bilden läses i liten upplösning (64 punkter bred, i färg, så att mörka kläder syns mot en mörk vägg) i mobilen och jämförs med en bild av det tomma rummet.
