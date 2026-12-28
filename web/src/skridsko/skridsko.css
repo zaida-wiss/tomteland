@@ -88,3 +88,5 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 .skridsko .skridsko-om { min-width: 2.75rem; min-height: 2.75rem; padding: 0; background: transparent; box-shadow: none; font-size: 1.3rem }
 .skridsko .skridsko-ova { min-width: 2.75rem; min-height: 2.75rem; padding: .3rem 1rem; border: 2px solid currentColor; background: transparent; box-shadow: none }
 .skridsko-prova { max-width: 30rem; margin: 0 auto; padding: 1rem }
+/* Långa nissenamn bryts i stället för att kapas i ytterkanten, men aldrig mitt i ett ord. */
+.skridsko-banor .skridsko-namn { width: max-content; max-width: 15cqw; min-width: min-content; white-space: normal; text-align: center }
