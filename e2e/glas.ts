@@ -7,7 +7,8 @@ export function utanGlas(page: Page) {
   return page.evaluate(glas => {
     // Mobilen: nissen, namnet, tomtepengarna och lobbyn ligger fritt på bakgrunden.
     // TV:n: välkomsten står på lobbyskyltens träbräda (ägarens förlaga 2026-12-24, #441).
-    const FRITT = 'main:not(.tv) .own, main:not(.tv) .panel > :not(.game), main:not(.tv):has(.own) > header'
+    // TV:ns minispel står utan panel direkt mot sin bakgrund (ägaren 2026-12-28, #1140). Kontrasten mäts ändå.
+    const FRITT = 'main.tv[data-minispel] *, main:not(.tv) .own, main:not(.tv) .panel > :not(.game), main:not(.tv):has(.own) > header'
     const found: string[] = []
     const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {

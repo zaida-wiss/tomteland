@@ -57,7 +57,7 @@ export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: G
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet"><Icon name="play" /></button>
         : !timing && !reaction && !letters && !skating && !race && !parcel && <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}
-      {game.phase === 'intro' && !game.paused && !game.wyr && (
+      {game.phase === 'intro' && !game.paused && !game.wyr && !game.preparation && (
         <button onClick={() => sure('Hoppa över introt?', () => host('introdone'))} aria-label="Hoppa över introt" title="Hoppa över introt"><Icon name="skip" /></button>
       )}
       {(game.news || game.summary) && !game.paused && (
