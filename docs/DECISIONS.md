@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Snabbloppet: man ska komma framåt nära kameran (ägaren, [#1143](https://github.com/zaida-wiss/tomteland/issues/1143))
+Ägaren: ”jag kan inte åka framåt och kan inte heller placera mig rätt i kameran, jag kan inte backa mer”, ”jag vill att det lyser grönt när jag är tillräckligt ute i kanten” och ”tydliga instruktioner i spelet, 3 steg av grönt utan att röra mobilen emellan”. Skridskoloppet mäter rörelsen mellan kamerabilderna: ingen tom bild, ingen helkropp. Rutor vid kanterna lyser grönt med bock. Tre steg går vidare av sig själva och det tredje gröna räknas som Redo. Ersätter att loppet väntar på ”gå ur bild” och guidefiguren. Står i [specen](specs/minispel/skridskolopp.md#kameran-ägaren-2026-12-28-1143).
+
 ## 2026-12-28 – Introt presenterar inte längre byborna eller grannskapen (ägaren, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135))
 Ägaren: ”ta bort den gamla versionen av presentation av bagare och vilka nissar som bor granne med vem”. TV:n visar ingen presentation av nissarna eller byborna (bagaren, postbudet, snickaren) och ingen lista över vem som är granne med eller hjälper till hos vem. Berättaren säger inte längre att man ska möta dem. När inledningen är uppläst startar Would you rather. Ersätter presentationen av alla nissar och bybor (2026-12-19, [#117](https://github.com/zaida-wiss/tomteland/issues/117)). Tas bort nu, utan att vänta på ersättningen i [#795](https://github.com/zaida-wiss/tomteland/issues/795).
 

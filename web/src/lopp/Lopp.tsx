@@ -2,11 +2,14 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { ElfProfile, GameView, RaceRacer } from '@tomteland/shared'
 import { Resultattabell } from '../Resultattabell'
 import { bild, seconds } from '../skridsko/Bana'
-import { GOLVET, Guide, Nisse, RATTA, useCountdown } from '../skridsko/Skridsko'
+import { GOLVET, Nisse, useCountdown } from '../skridsko/Skridsko'
 import { useMotion } from '../skridsko/useMotion'
+import { keepAwake } from '../awake'
 import '../skridsko/skridsko.css'
 import './lopp.css'
-import { createSway, type Side, type Trouble } from './sway'
+import { createFollower } from './follow'
+import { createSteps, STEPS } from './steps'
+import type { Side, Trouble } from './sway'
 
 // Skridskoloppet (#1107): raka vägen till kyrkan. TV:n ser banan snett bakifrån och följer den sista som är kvar.
 type Race = NonNullable<GameView['race']>
@@ -136,46 +139,81 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
 /** Så länge en knapptryckning lutar, innan nissen är i mitten igen. */
 const TAP = 400
 
-// Kameran och vad den ser. Knapparna gör samma sak för den som inte kan eller vill röra sig.
-function Kamera({ send, counts }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean }) {
-  const [sway] = useState(createSway)
+// Ljudsignal när ett steg blir grönt, för den som står en bit ifrån mobilen. Går den inte att spela syns det ändå.
+function beep(step: number) {
+  try {
+    const sound = new AudioContext(), tone = sound.createOscillator(), level = sound.createGain()
+    tone.frequency.value = 440 + step * 220
+    level.gain.value = .2
+    tone.connect(level).connect(sound.destination)
+    tone.start()
+    tone.stop(sound.currentTime + .25)
+    tone.onended = () => void sound.close()
+  } catch { /* inget ljud i den här webbläsaren */ }
+}
+
+// Kameran och vad den ser (#1143). Rörelsen mäts mellan bilderna, så att ingen tom bild och ingen helkropp behövs.
+// Knapparna gör samma sak för den som inte kan eller vill röra sig.
+function Kamera({ send, counts, ready }: { send: (side: Side, trouble?: Trouble) => void, counts?: boolean, ready?: () => void }) {
+  const follower = useRef<{ height: number, eye: ReturnType<typeof createFollower> }>(undefined)
+  const [steps] = useState(createSteps)
+  const [{ step, hint }, setStep] = useState<{ step: number, hint?: string }>({ step: 0 })
   const [side, setSide] = useState<Side>('mid')
   const [strides, setStrides] = useState(0)
+  const [next, setNext] = useState<Side>('left')
   const sent = useRef('mid ')
   const last = useRef<Side>('mid')
   const out = useRef(send)
   out.current = send
 
-  function lean(next: Side, trouble?: Trouble) {
-    if (sent.current === `${next} ${trouble ?? ''}`) return
-    sent.current = `${next} ${trouble ?? ''}`
-    setSide(next)
-    out.current(next, trouble)
-    if (next === 'mid' || next === last.current) return
-    last.current = next
+  function lean(to: Side, trouble?: Trouble) {
+    if (sent.current === `${to} ${trouble ?? ''}`) return
+    sent.current = `${to} ${trouble ?? ''}`
+    setSide(to)
+    out.current(to, trouble)
+    if (to === 'mid' || to === last.current) return
+    last.current = to
+    setNext(to === 'left' ? 'right' : 'left')
     setStrides(n => n + 1)
   }
-  const camera = useMotion(() => {}, (found, time) => {
-    const { side, trouble } = sway.update(time, found)
+  const camera = useMotion(() => {}, undefined, (pixels, width, height, time) => {
+    if (follower.current?.height !== height) follower.current = { height, eye: createFollower(width, height) }
+    const { side, seen, trouble } = follower.current.eye.update(pixels, time)
+    setStep(steps.update(time, { seen, side }))
     lean(side, trouble)
   })
-  const redo = camera.phase === 'ready' && camera.seen
-  const fits = redo || (camera.phase === 'stand' && camera.seen && !camera.hint)
+  useEffect(() => { if (step) beep(step) }, [step])
+  // Alla tre gröna: då är man redo, utan att röra mobilen.
+  const done = step === STEPS.length
+  const start = useRef(ready)
+  start.current = ready
+  useEffect(() => { if (done) start.current?.() }, [done, !!ready])
   return (
     <>
       <div className="skridsko-kamera" style={{ '--ratio': camera.ratio } as CSSProperties}>
         <video ref={camera.video} playsInline muted aria-label="Din kamera" />
-        {counts && <canvas ref={camera.overlay} aria-hidden="true" />}
-        <Guide fits={fits} mode={camera.mode} />
+        {(['left', 'right'] as const).map(id => (
+          <span key={id} className="lopp-kant" data-side={id} data-lit={side === id || undefined} data-next={next === id || undefined} aria-hidden="true">
+            <strong>{side === id ? '✓' : id === 'left' ? '⬅' : '➡'}</strong>
+            {next === id && side !== id && <small>Nästa</small>}
+          </span>
+        ))}
       </div>
+      {!camera.error && (
+        <ol className="lopp-steg" aria-label="Gör så här">
+          {STEPS.map(({ icon, text }, i) => (
+            <li key={text} data-done={i < step || undefined} aria-current={i === step ? 'step' : undefined}>
+              <span aria-hidden="true">{i < step ? '✓' : icon}</span> {text}{i < step && <span className="lopp-klart"> – klart</span>}
+            </li>
+          ))}
+        </ol>
+      )}
       <p role="status" className="skridsko-kamerastatus">
         {camera.error ? 'Kameran går inte att använda. Använd knapparna.'
-          : camera.phase === 'empty' ? 'Ställ mobilen stadigt och gå ur bild.'
-          : redo ? '✓ Redo! Gunga från sida till sida.'
-          : camera.hint ? RATTA[camera.hint]
-          : camera.seen ? 'Stå still.'
-          : 'Ställ dig i figuren.'}
+          : done ? '✓ Redo! Gunga från sida till sida.'
+          : `Steg ${step + 1} av ${STEPS.length}: ${STEPS[step]!.text}.`}
       </p>
+      {hint && !camera.error && <p><span aria-hidden="true">💡</span> {hint}</p>}
       <div className="skridsko-knappar lopp-knappar" role="group" aria-label="Gunga">
         {(['left', 'right'] as const).map(id => (
           <button key={id} type="button" aria-label={id === 'left' ? 'Vänster' : 'Höger'} data-lit={side === id || undefined}
@@ -190,7 +228,21 @@ function Kamera({ send, counts }: { send: (side: Side, trouble?: Trouble) => voi
   )
 }
 
-export function LoppMobil({ race, send }: { race: Race, send: (side: Side, trouble?: Trouble) => void }) {
+// Provläget (?prova=skridskolopp): stegen, kanterna och skären, utan TV och utan spel.
+export function LoppProva() {
+  useEffect(() => keepAwake(true, () => {}), [])
+  return (
+    <main>
+      <div className="skridsko skridsko-prova">
+        <h1>Prova skridskoloppet</h1>
+        <p>{GOLVET}</p>
+        <Kamera send={() => {}} counts />
+      </div>
+    </main>
+  )
+}
+
+export function LoppMobil({ race, send, ready }: { race: Race, send: (side: Side, trouble?: Trouble) => void, ready?: () => void }) {
   // Den som väntar väljer själv att öva. Kameran står sedan kvar och går över till åket utan ny fråga.
   const [practising, setPractising] = useState(false)
   const { me, stage } = race
@@ -211,7 +263,7 @@ export function LoppMobil({ race, send }: { race: Race, send: (side: Side, troub
       {/* Samma kamera i övning och åk. I övningen skickas ingenting, så heatet påverkas inte. */}
       {(me || practising) && (
         <div className="skridsko-styr" hidden={!!me?.out || me?.ms !== undefined}>
-          <Kamera send={me ? send : () => {}} counts={!me} />
+          <Kamera send={me ? send : () => {}} counts={!me} ready={me ? ready : undefined} />
         </div>
       )}
     </div>
