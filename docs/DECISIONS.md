@@ -3,6 +3,16 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Skridskoloppet (ägaren, [#1107](https://github.com/zaida-wiss/tomteland/issues/1107))
+Ett nytt minispel i Bara minispel, skilt från skridskoåkningen med hinder: rakt fram, farten beror på hur ofta man gungar i sidled, stannar man åt ett håll åker man dit och i snödrivan är man ute. Alla startar på samma linje, den snabbare syns längre fram och bilden följer den sista som är kvar genom ägarens fyra bilder till kyrkan. Tolkningarna (heat om högst fem, takt, gränser, pott) står i [specen](specs/minispel/skridskolopp.md#tolkningar-ej-bekräftade).
+
+## 2026-12-28 – Berättaren skojar och tipsar i skridskoloppen (ägaren, [#1108](https://github.com/zaida-wiss/tomteland/issues/1108))
+Ägaren: ”även skämten kan rikta sig till en specifik nisse”, och ja till att berättaren säger nissenamnet i tipsen. Skämt och tips börjar med nissenamnet, och TV:n visar förnamnet stort.
+
+Ägaren: ”jag skulle vilja att berättaren lägger in lite roliga kommentarer när någon faller i snödrivan”, ”bara i det nya loppet” och ”i det gamla loppet skall det vara skämt som passar den banan och deras hinder”. Loppet har skämt om snödrivan, hinderbanan egna för klädlinan, granbågen, isvaken och snödrivan. Banorna delar inga repliker.
+
+Och: ”om någon inte får fart ska det komma tips om hur man gör”, ”nej, inget kort, berättaren säger högt och text syns på skärmen så att det inte stör spelarna”. Gäller det nya loppet: tipset sägs av berättaren och texten står på TV:n, inget visas som kort i mobilen.
+
 ## 2026-12-28 – Resultattabellen, lika i alla minispel (ägaren, [#1101](https://github.com/zaida-wiss/tomteland/issues/1101))
 Ägaren: ”i resultatlistan efter en spelomgång eller efter ett minispel så skall det vara i tabellformat, tydligt strukturerat. Ingen totalpoäng i spelet skall visas, endast poäng som man kammade hem under minispelet. Det ska vara tydliga rader, en för varje spelare, gärna olika färger så att man tydligt ser skillnad. Efter resultatet skall det visas om. någon använt någon fördel.” Och: ”Resultattabellen skall se likadan ut på alla minispel”. Resultatet visas bara på TV:n (”nej, resultatlistan skulle endast synas på tvn”, #981 gäller). Alla minispel, även framtida, använder samma tabell med samma utseende och kolumner: Plats, Spelare och Poäng. Ersätter den lodräta listan och ”från minispelet och totalt” (2026-12-24, #760) och de egna listorna i minispelen.
 

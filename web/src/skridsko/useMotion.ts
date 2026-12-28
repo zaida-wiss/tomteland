@@ -13,7 +13,10 @@ async function widest(track?: MediaStreamTrack) {
   if (zoom) await track!.applyConstraints({ advanced: [{ zoom: zoom.min } as MediaTrackConstraintSet] }).catch(() => {})
 }
 
-export function useMotion(onMove: (move: Move) => void) {
+type Found = ReturnType<ReturnType<typeof createDetector>['update']>
+
+/** `onFrame` får varje tolkad bild, för den som vill läsa mer än rörelserna (#1107). */
+export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found, time: number) => void) {
   const video = useRef<HTMLVideoElement>(null)
   // Finns bara i provläget: siluetten och kroppens ruta ritas ovanpå kamerabilden.
   const overlay = useRef<HTMLCanvasElement>(null)
@@ -29,6 +32,8 @@ export function useMotion(onMove: (move: Move) => void) {
   const [attempt, setAttempt] = useState(0)
   const move = useRef(onMove)
   move.current = onMove
+  const read = useRef(onFrame)
+  read.current = onFrame
 
   useEffect(() => {
     let stopped = false
@@ -64,6 +69,7 @@ export function useMotion(onMove: (move: Move) => void) {
       setSeen(!!found.body)
       setRatio(source.videoWidth / source.videoHeight)
       draw(found, height)
+      read.current?.(found, time)
       for (const next of found.moves) {
         move.current(next)
         setLit(now => ({ ...now, [next]: time }))

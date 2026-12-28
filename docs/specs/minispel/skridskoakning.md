@@ -8,6 +8,9 @@
 - ”Stockar över isen där man måste hoppa, samt hål i isen där man måste hoppa eller svänga åt höger eller vänster”, ”samt någonting där man måste ducka.”
 - ”Ja, bygg detta minispel så kan jag prova.”
 
+## Berättaren skojar (ägaren 2026-12-28, #1108)
+”Skämt som passar den banan och deras hinder”: när någon kraschar säger berättaren på TV:n nissenamnet och en replik om just det hindret. TV:n visar förnamnet stort och texten (ägaren: ”även skämten kan rikta sig till en specifik nisse”). En i taget, aldrig samma två gånger i rad. Texterna står i [quips.ts](../../../server/src/quips.ts). Skridskoloppets tips hör inte hit.
+
 ## Val som ägaren inte har tagit ställning till
 Det enklaste är valt. Ändra det ägaren vill.
 
