@@ -91,6 +91,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
     return <div className="charade">
       <h3>Julcharader</h3>
       {own}
+      {round.team && <p>Du är med i {teamName(round.team - 1)}</p>}
       <p>Se till att bara du ser skärmen.</p>
       <ReadyCall onReady={() => setOpened(true)} />
     </div>
@@ -118,7 +119,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
           ) : (
             <>
               {round.seat && !cards && <p>Du är {nisse(round.seat)}.</p>}
-              {cards ? <p>Vad visar {nisse(round.actor)}?</p>
+              {cards ? <p>{round.team && `${teamName(round.team - 1)} · `}Vad visar {nisse(round.actor)}?</p>
                 : round.solved ? <Vantevy detalj="Rätt!" />
                 : !tv && <p>{nisse(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}

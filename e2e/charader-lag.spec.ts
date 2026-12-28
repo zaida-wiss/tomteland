@@ -22,7 +22,7 @@ test('elva spelare: två charader samtidigt på TV:n, och varje mobil vet sitt l
   await jump(tv, 'charades-play')
 
   await expect(tv.locator('.charad-lag section')).toHaveCount(2)
-  for (const phone of phones) await expect(phone.getByText(/Du är med i [▲●] Lag [12]/)).toBeVisible()
+  for (const phone of phones) await expect(phone.getByText(/[▲●] Lag [12]/).first()).toBeVisible()
   for (const size of [{ width: 1920, height: 1080 }, { width: 1280, height: 720 }]) {
     await tv.setViewportSize(size)
     await expectNothingCut(tv, `TV två charader ${size.height}p`)

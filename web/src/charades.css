@@ -50,5 +50,9 @@
 /* Lagens charader bredvid varandra på TV:n. */
 .charad-lag { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; width: 100%; align-items: start; text-align: center }
 .charad-lag section { display: grid; justify-items: center; gap: .3rem; min-width: 0 }
-.charad-lag .kort-bild { width: min(16vh, 100%) }
+.charad-lag .kort-bild { width: min(10vh, 100%) }
+/* Tre lag med nio rätta var ska rymmas: två tätare kolumner i varje lag. */
+.tv .charad-lag .resultat ol { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, auto); gap: .15rem .6rem; font-size: .75rem; line-height: 1.15 }
+.tv .charad-lag .resultat-ansikte { width: 1.7rem }
+.tv .charad-lag .resultat-namn { white-space: normal }
 .charad-lag p { margin: 0 }
