@@ -46,12 +46,12 @@ it('bara minispel startar i menyn, utan mysterium', () => {
   }
 })
 
-it('menyn har alla byggda minispel, och Rita-gissa öppnas först vid fyra spelare', () => {
+it('menyn har alla byggda minispel, och Rita-gissa går att välja redan vid två spelare', () => {
   expect(MENU.map(item => item.id)).toEqual(['would-you-rather', 'julcharader', 'gissa-tiden', 'sorteringskampen',
     'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'bokstavsgroten', 'rita-gissa', 'skridskor', 'paketet'])
   const two = start(['a', 'b'])
-  expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([{ id: 'rita-gissa', players: 4, open: false }])
-  expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeUndefined()
+  expect(view(two, undefined, 1000, undefined, ['a', 'b']).menu?.filter(item => !item.open)).toEqual([])
+  expect(play(two, { type: 'host', action: 'pick', minigame: 'rita-gissa' }, context(['a', 'b']))).toBeDefined()
 })
 
 it('det går inte att gå vidare i mysteriet från menyn', () => {

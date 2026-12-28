@@ -109,6 +109,25 @@ it('visar kortets symbol och bild vid det rätta svaret på TV:n', () => {
   expect(shown).toContain('🐈')
 })
 
+// Ägaren 2026-12-27: över tio spelare visar lagen samtidigt, och TV:n visar alla.
+it('TV:n visar varje lags charad, med form och nummer, och efteråt varje lags svar', () => {
+  const acts = [{ team: 1, actor: 1, correct: [2] }, { team: 2, actor: 3, correct: [] }]
+  const playing = text(html({ acts }))
+  expect(playing).toContain('▲ Lag 1')
+  expect(playing).toContain('Alva visar')
+  expect(playing).toContain('● Lag 2')
+  expect(playing).toContain('Cim visar')
+  expect(playing).not.toContain('Alla andra gissar')
+  const done = text(html({ finished: true, acts: [{ ...acts[0]!, answer: 'Stöpa ljus' }, { ...acts[1]!, answer: 'Baka knäck' }] }))
+  expect(done).toContain('Stöpa ljus')
+  expect(done).toContain('Baka knäck')
+  expect(done).toContain('Ingen gissade rätt.')
+})
+
+it('mobilen säger vilket lag man är med i', () => {
+  expect(text(html({ team: 2, seat: 4 }, false))).toContain('Du är med i ● Lag 2')
+})
+
 // Ägaren 2026-12-27: nissarna står under bild och text för det de valde. Fler än tre på samma val visas som ansikten.
 const six = ['Alva', 'Bo', 'Cim', 'Dan', 'Eli', 'Fia', 'Gun']
 const faces = six.map((_, i) => ({ seat: i + 1, id: 'nisse-0' + (i + 1), playerName: undefined }))
@@ -139,4 +158,13 @@ it('poängen förklaras i ett sammanhängande stycke', () => {
   const tv = outcome({ correct: [2], wrong: [], payouts: [50, 50, 0, 0] })
   expect(tv.match(/charad-poang/g)).toHaveLength(1)
   expect(text(tv.split('charad-poang')[1]!)).toContain('Julcharaderna är slut. Den som har visat får lika mycket som den som gissat bäst.')
+})
+
+it('lagens utfall visar vem som valde vad', () => {
+  const tv = html({ finished: true, acts: [
+    { team: 1, actor: 1, correct: [2], answer: 'Stöpa ljus', wrong: [{ id: 'child-08', text: 'En fågel som flyger', symbol: '🐦', seats: [4] }] },
+    { team: 2, actor: 3, correct: [], answer: 'Baka knäck', wrong: [] }
+  ] })
+  expect(tv).toContain('aria-label="Valde En fågel som flyger"')
+  expect(tv).toContain('aria-label="Rätt gissat"')
 })

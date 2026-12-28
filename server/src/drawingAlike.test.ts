@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest'
+import { DRAWING_WORDS } from './drawingWords.js'
+import { ALIKE, alike } from './drawingAlike.js'
+import { cardId, skipTurn, readyTurn, tickTurn, startTurn, READING_TIME } from './drawing.js'
+import { EASY, category } from './drawingKinds.js'
+
+// Testgräns: förväxlingsbara motiv. Ägaren 2026-12-27: ett felsvar får aldrig kunna vara "helt rätt".
+describe('förväxlingsbara motiv', () => {
+  it('varje ord i grupperna finns i ordlistan', () => {
+    expect(ALIKE.flat().filter(word => !DRAWING_WORDS.includes(word))).toEqual([])
+  })
+
+  it('ägarens exempel räknas som förväxlingsbara, i båda riktningar', () => {
+    for (const [a, b] of [['Tomte', 'Nisse'], ['Gran', 'Julgran'], ['Kopp', 'Glöggmugg'], ['Hus', 'Iglo'], ['Dörr', 'Julkrans'], ['Gris', 'Marsipangris']]) {
+      expect(alike(a!, b!) && alike(b!, a!), `${a}/${b}`).toBe(true)
+    }
+    expect(alike('Katt', 'Hund')).toBe(false)
+  })
+
+  it('en hand har aldrig två kort ur samma grupp, inte heller ett som liknar det rätta', () => {
+    const word = new Map(DRAWING_WORDS.map(w => [cardId(w), w]))
+    for (const right of DRAWING_WORDS) {
+      const used = DRAWING_WORDS.filter(w => w !== right)
+      const hand = startTurn('a', used, limit => Math.floor(Math.random() * limit), ['b'])!.cards.b!.map(id => word.get(id)!)
+      expect(hand).toHaveLength(20)
+      expect(hand.flatMap((a, i) => hand.slice(i + 1).filter(b => alike(a, b)).map(b => `${a}/${b}`))).toEqual([])
+    }
+  })
+})
+
+// Ägaren 2026-12-27: samma 20 bilder för de vuxna, samma 15 för barnen, så olika som möjligt och lätta motiv för barnen.
+describe('alternativen', () => {
+  const byId = new Map(DRAWING_WORDS.map(w => [cardId(w), w]))
+  const draw = (limit: number) => Math.floor(Math.random() * limit)
+  const deal = (drawer = 'a') => startTurn(drawer, [], draw, ['b', 'c', 'kid1', 'kid2'], ['kid1', 'kid2', 'litenritare'])!
+  const words = (ids: string[]) => ids.map(id => byId.get(id)!)
+
+  it('vuxna ser samma 20 och barn samma 15, ur de vuxnas, med det rätta i båda', () => {
+    const turn = deal()
+    expect(turn.cards.b).toEqual(turn.cards.c)
+    expect(turn.cards.kid1).toEqual(turn.cards.kid2)
+    expect(turn.cards.b).toHaveLength(20)
+    expect(turn.cards.kid1).toHaveLength(15)
+    expect(turn.cards.kid1!.filter(id => !turn.cards.b!.includes(id))).toEqual([])
+    expect(turn.cards.kid1).toContain(cardId(turn.word))
+  })
+
+  it('alternativen sprids över kategorierna', () => {
+    for (let i = 0; i < 200; i++) {
+      const turn = deal()
+      for (const hand of [turn.cards.b!, turn.cards.kid1!]) {
+        expect(new Set(words(hand).map(category)).size).toBeGreaterThanOrEqual(8)
+      }
+    }
+  })
+
+  it('barnens alternativ är lätta motiv, utom möjligen det rätta', () => {
+    for (let i = 0; i < 200; i++) {
+      const turn = deal()
+      expect(words(turn.cards.kid1!).filter(w => w !== turn.word && !EASY.includes(w))).toEqual([])
+    }
+  })
+
+  it('ett barn som ritar får ett lätt ord, också efter Byt ord', () => {
+    for (let i = 0; i < 100; i++) {
+      const turn = deal('litenritare')
+      expect(EASY).toContain(turn.word)
+      const drawing = tickTurn(readyTurn(turn, 'litenritare', 0)!, READING_TIME)
+      expect(EASY).toContain(skipTurn(drawing, 'litenritare', 1, [turn.word], READING_TIME, draw)!.word)
+    }
+  })
+
+  it('listan med lätta motiv har ungefär 80 ord ur ordlistan, utan dubbletter', () => {
+    expect(EASY.filter(w => !DRAWING_WORDS.includes(w))).toEqual([])
+    expect(new Set(EASY).size).toBe(EASY.length)
+    expect(EASY.length).toBeGreaterThanOrEqual(75)
+    expect(EASY.length).toBeLessThanOrEqual(90)
+  })
+})

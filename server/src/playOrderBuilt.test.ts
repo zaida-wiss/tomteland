@@ -112,7 +112,7 @@ it('klippet före minispelet passar spelet på platsen', () => {
 })
 
 describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
-  const playable = PLAYED.map(([id]) => id).filter(id => count >= 4 || id !== 'rita-gissa').sort()
+  const playable = PLAYED.map(([id]) => id).sort()
   const nights = () => Array.from({ length: 100 }, () => evening(crowd(count)))
 
   it('spelar julcharader på exakt en plats', () => {
@@ -128,8 +128,8 @@ describe.each([2, 3, 4, 30])('ett spel med %i spelare', count => {
   })
 })
 
-it('en plats med Säker på det? Fysiskt, eller Rita-gissa för två eller tre, spelar ett annat byggt minispel', () => {
-  for (const [id, count] of [['saker-pa-det-fysiskt', 2], ['saker-pa-det-fysiskt', 30], ['rita-gissa', 2], ['rita-gissa', 3]] as const) {
+it('en plats med Säker på det? Fysiskt spelar ett annat byggt minispel', () => {
+  for (const [id, count] of [['saker-pa-det-fysiskt', 2], ['saker-pa-det-fysiskt', 30]] as const) {
     const order: Minigame[] = [id, ...drawOrder().filter(other => other !== id)]
     expect(evening(crowd(count), order)[0]).not.toBe('julcharader')
   }

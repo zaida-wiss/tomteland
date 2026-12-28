@@ -76,7 +76,10 @@ it.each([['efter Would you rather', opening], ['efter ett minispel', afterMiniga
   expect(game.auction).toBeDefined()
   for (const player of [undefined, ...players]) {
     const seen = view(game, player, 1000)
-    for (const key of ['story', 'narration', 'narrationText', 'narrating', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
+    // Berättaren säger bara vad sakerna på auktionen är (#1074).
+    expect(seen.narration).toBe(player ? undefined : 'berattare-auktion')
+    expect(seen.narrationText).toBe(narrationManuscript()['berattare-auktion'])
+    for (const key of ['story', 'news', 'tip', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'drawing', 'result', 'wyr']) {
       expect((seen as unknown as Record<string, unknown>)[key], key).toBeUndefined()
     }
   }
