@@ -232,6 +232,9 @@ main:not(.tv) .drawing-mobile .read-aloud button {
 /* Gissarens kort får skärmen: minst två tredjedelar går till det som rullas. Det egna kortet och lådorna döljs så länge. */
 .drawing-gissa { gap: .3rem }
 .drawing-gissa .kort-rutnat { max-height: calc(100dvh - 9rem) }
+/* Tre bilder i bredd, också på 320 px (ägaren 2026-12-28). Bara rutnätet skrollar. */
+.drawing-gissa .kort-rutnat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem }
+.drawing-gissa .kort-rutnat .kort { padding: .25rem; font-size: .8rem }
 main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada, .spelbok-knapp, .egna-saker) { display: none }
 main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 /* Ritaren ser bilden stort medan hen läser, och liten medan hen ritar. */

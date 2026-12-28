@@ -27,10 +27,10 @@ export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
 /** Ett utslag (#511) har sammanlagt högst så lång tid på klockan, delat lika mellan dem som är med. */
 export const PLAYOFF_TIME = 60000
-// Som i julcharaderna: fel kort låser så länge, och så många kort får en vuxen och ett barn.
+// Fel kort låser så länge, som i julcharaderna. Så många kort får en vuxen och ett barn (ägaren 2026-12-28).
 const LOCK_TIME = 10000
-const ADULT_CARDS = 20
-const CHILD_CARDS = 15
+const ADULT_CARDS = 40
+const CHILD_CARDS = 20
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -103,7 +103,7 @@ function shuffle(hand: string[], draw: Draw): string[] {
   return hand.map(() => left.splice(draw(left.length), 1)[0]!)
 }
 
-// Alla vuxna gissare får samma 20 bilder och alla barn samma 15. Barnens är lätta motiv och finns bland de vuxnas.
+// Alla vuxna gissare får samma 40 bilder och alla barn samma 20. Barnens är lätta motiv och finns bland de vuxnas.
 function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
   const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
   const young = shuffle(small, draw).map(cardId)

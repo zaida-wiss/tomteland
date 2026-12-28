@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Rita-gissa: 40 bilder för vuxna, 20 för barn, tre i bredd (ägaren, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189))
+Ägaren: ”i rita och gissa ska barnen få 20 bilder, varav en är rätt. 3 bilder i bredd, med skroll. Vuxna får 40 bilder där en är rätt.” Gäller gissarens val på mobilen, efter spelarens eget val av barn eller vuxen. Ersätter 20 för vuxna och 15 för barn (#1046).
+
+Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bara bildrutnätet skrollar, så att frågan och tiden syns. För att bara en bild ska kunna vara rätt läggs aldrig dessa på samma hand: Lucia, Luciatåg, Ängel och Stjärngosse, Pepparkaka och Köttbulle, Spik och Skruv, Sudd och Tvål, Kakform och stjärnorna. [Specen](specs/minispel/rita-gissa.md).
+
 ## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
 Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
 
