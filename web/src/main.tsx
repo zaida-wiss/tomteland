@@ -13,7 +13,7 @@ import { SakerPaDetMobil, SakerPaDetTv } from './SakerPaDet'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
 import { SkridskoMobil, SkridskoProva, SkridskoTv } from './skridsko/Skridsko'
 import { Julmusik } from './JulmusikTv'
-import { LoppMobil, LoppTv } from './lopp/Lopp'
+import { LoppMobil, LoppProva, LoppTv } from './lopp/Lopp'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { Skamtrad } from './Skamtrad'
 import { ParcelMobile, ParcelTv } from './Parcel'
@@ -303,7 +303,10 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.race && (tv
             ? !game.preparation && <LoppTv race={game.race} names={game.names} profiles={profiles} />
             : (race && <LoppMobil race={game.race}
-                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }} />))}
+                send={(side, trouble) => { if (socket.connected) socket.emit('lean', side, trouble) }}
+                // Tre gröna steg i kameran räcker som Redo (#1143).
+                ready={game.preparation && game.me && !game.preparation.watching && !game.preparation.ready
+                  ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={game.names} profiles={profiles} />}
@@ -727,6 +730,6 @@ function narrationWho(game: GameView, profiles: { seat: number, playerName?: str
 
 // Provläget för skridskoåkningens kamera (#1016): ingen anslutning och inget rum.
 const provaSkridskor = new URLSearchParams(location.search).get('prova') === 'skridskor'
-createRoot(document.getElementById('root')!).render(provaSkridskor ? <SkridskoProva /> : samtalVisning
+createRoot(document.getElementById('root')!).render(new URLSearchParams(location.search).get('prova') === 'skridskolopp' ? <LoppProva /> : provaSkridskor ? <SkridskoProva /> : samtalVisning
   ? <main><AnonymousCall message="Titta under bordet i bageriet." /></main>
   : <App />)

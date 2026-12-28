@@ -16,7 +16,8 @@ async function widest(track?: MediaStreamTrack) {
 type Found = ReturnType<ReturnType<typeof createDetector>['update']>
 
 /** `onFrame` får varje tolkad bild, för den som vill läsa mer än rörelserna (#1107). */
-export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found, time: number) => void) {
+export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found, time: number) => void,
+  onImage?: (pixels: Uint8Array, width: number, height: number, time: number) => void) {
   const video = useRef<HTMLVideoElement>(null)
   // Finns bara i provläget: siluetten och kroppens ruta ritas ovanpå kamerabilden.
   const overlay = useRef<HTMLCanvasElement>(null)
@@ -34,6 +35,8 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
   move.current = onMove
   const read = useRef(onFrame)
   read.current = onFrame
+  const image = useRef(onImage)
+  image.current = onImage
 
   useEffect(() => {
     let stopped = false
@@ -62,6 +65,7 @@ export function useMotion(onMove: (move: Move) => void, onFrame?: (found: Found,
       const colors = new Uint8Array(WIDTH * height * 3)
       for (let i = 0; i < colors.length; i++) colors[i] = data[Math.floor(i / 3) * 4 + i % 3]!
       const time = performance.now()
+      image.current?.(colors, WIDTH, height, time)
       const found = detector.update(colors, time)
       setPhase(found.phase)
       setHint(found.hint)
