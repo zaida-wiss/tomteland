@@ -85,7 +85,8 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
 })
 
 test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning', async ({ browser, page: tv }) => {
-  test.slow()
+  // Alla rundor och alla listval tar drygt en minut även utan belastning (#1028).
+  test.setTimeout(test.info().timeout * 6)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')

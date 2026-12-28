@@ -30,7 +30,11 @@ export type Sorting = {
   finished: boolean
   /** Utfallet för alla omgångar som är klara, i ordning. Tomtepengarna betalas ut en gång per omgång. */
   results: Result[]
+  /** Omgångar vars pott väntar på en omstart (#522). `redo` är de som ännu inte har spelat om. */
+  held?: Held[]
 }
+type Done = { player: string, ms?: number, missed?: true }
+type Held = { round: number, done: Done[], redo: string[] }
 
 export const PREPARATION = 60000
 const COUNTDOWN = 10000
@@ -103,6 +107,24 @@ export function moveWaiting(game: Game, seat: number, to: number, context: Round
   return { ...game, sorting: arrange({ ...sorting, waiting }) }
 }
 
+/** TV:n ogiltigförklarar en tävlandes omgång (#522). Spelaren ställs i startkön på plats `to`, och omgångens pott väntar. */
+export function redoSorting(game: Game, seat: number, to: number, context: RoundContext): Game | undefined {
+  const { sorting } = game
+  const player = game.players[seat - 1]
+  if (!sorting || sorting.finished || sorting.kind || context.now < sorting.start || context.now >= sorting.start + LIMIT
+    || !sorting.participants.includes(player)) return
+  const participants = sorting.participants.filter(p => p !== player)
+  const queue = sorting.waiting.filter(p => !sorting.participants.includes(p))
+  if (!Number.isInteger(to) || to < 0 || to > queue.length) return
+  queue.splice(to, 0, player)
+  const held = sorting.held ?? []
+  // Den som redan väntar på sin omstart hör kvar till sin första omgång.
+  const next = held.some(entry => entry.redo.includes(player)) ? held
+    : held.some(entry => entry.round === sorting.round) ? held.map(entry => entry.round === sorting.round ? { ...entry, redo: [...entry.redo, player] } : entry)
+    : [...held, { round: sorting.round, done: [], redo: [player] }]
+  return { ...game, sorting: { ...sorting, running: true, waiting: [...participants, ...queue], participants, stops: sorting.stops.filter(stop => stop.player !== player), held: next } }
+}
+
 /** Tar bort den som har lämnat. När en omgång är klar betalas dess pott ut en gång och nästa omgång börjar, eller spelet slutar. Frånkopplade väntas in. */
 export function syncSorting(game: Game, now?: number): Game {
   const { sorting } = game
@@ -110,29 +132,54 @@ export function syncSorting(game: Game, now?: number): Game {
   const waiting = sorting.waiting.filter(p => !game.left.includes(p))
   const participants = sorting.participants.filter(p => !game.left.includes(p))
   const stops = sorting.stops.filter(stop => participants.includes(stop.player))
+  const held = sorting.held?.map(entry => ({ ...entry, done: entry.done.filter(d => !game.left.includes(d.player)), redo: entry.redo.filter(p => !game.left.includes(p)) }))
   // Före start följer gruppen väntelistan. Under klockan behålls den som den är.
-  const next = arrangeable(sorting, now ?? sorting.start) ? arrange({ ...sorting, waiting, size: Math.min(sorting.size, Math.max(waiting.length, 1)) })
-    : { ...sorting, waiting, participants, stops }
-  if (stops.length < participants.length) return { ...game, sorting: next }
-  const outcome = outcomeOf(game, participants, stops, sorting)
-  const coins = { ...game.coins }
-  for (const { player, amount } of outcome) if (amount > 0) coins[player] = (coins[player] ?? 0) + amount
-  const results = [...sorting.results, ...outcome]
+  const next = arrangeable(sorting, now ?? sorting.start) ? arrange({ ...sorting, waiting, held, size: Math.min(sorting.size, Math.max(waiting.length, 1)) })
+    : { ...sorting, waiting, participants, stops, held }
   const rest = waiting.filter(p => !participants.includes(p))
-  if (!rest.length) return { ...game, coins, sorting: { ...next, waiting: [], participants, stops, finished: true, results } }
+  if (stops.length < participants.length) {
+    // Den som skulle börja om har lämnat före sin nya start: potterna som väntade på hen betalas.
+    if (!held?.some(entry => !entry.redo.length && entry.round < sorting.round)) return { ...game, sorting: next }
+    return settle(game, next, held.filter(entry => entry.round < sorting.round), held.filter(entry => entry.round >= sorting.round))
+  }
+  // Klockan är stoppad för alla: tiderna läggs till sin omgång. En omstart hör till den omgång där den avbröts.
+  const entries = held?.map(entry => ({ ...entry, done: [...entry.done], redo: [...entry.redo] })) ?? []
+  let current = entries.find(entry => entry.round === sorting.round)
+  if (!current) entries.push(current = { round: sorting.round, done: [], redo: [] })
+  for (const stop of stops) {
+    const entry = entries.find(e => e.redo.includes(stop.player)) ?? current
+    entry.redo = entry.redo.filter(p => p !== stop.player)
+    entry.done.push({ player: stop.player, ...stop.missed ? { missed: true as const } : { ms: stop.at - sorting.start } })
+  }
+  if (!rest.length) return settle(game, { ...next, waiting: [], participants, stops, finished: true }, entries, [])
   const countdown = (now ?? sorting.start) + PREPARATION
-  const following = arrange({ ...next, waiting: rest, round: sorting.round + 1, countdown, start: countdown + COUNTDOWN, running: false, counting: undefined, stops: [], results })
-  return { ...game, coins, sorting: following }
+  const following = arrange({ ...next, waiting: rest, round: sorting.round + 1, countdown, start: countdown + COUNTDOWN, running: false, counting: undefined, stops: [] })
+  return settle(game, following, entries, [])
 }
 
-// Potten för omgången är 50 per deltagare i gruppen. Den delas efter placering bland dem som blev klara. Ballongtävlingen delar inte ut något.
-function outcomeOf(game: Game, participants: string[], stops: Sorting['stops'], sorting: Sorting): Result[] {
-  const done = stops.filter(stop => !stop.missed)
-  const pot = sorting.kind ? 0 : POT_PER_PLAYER * participants.length
-  const prize = prizes(pot, done.length)
-  const placed = done.map((stop, index) => ({ player: stop.player, round: sorting.round, place: index + 1, amount: prize[index], ms: stop.at - sorting.start }))
+// Betalar ut de omgångar som ingen längre väntar på, och håller kvar resten.
+function settle(game: Game, sorting: Sorting, entries: Held[], later: Held[]): Game {
+  const outcome = entries.filter(entry => !entry.redo.length).flatMap(entry => outcomeOf(game, entry, sorting.kind))
+  const held = [...entries.filter(entry => entry.redo.length), ...later]
+  const coins = { ...game.coins }
+  for (const { player, amount } of outcome) if (amount > 0) coins[player] = (coins[player] ?? 0) + amount
+  const results = [...sorting.results, ...outcome].sort((a, b) => a.round - b.round)
+  return { ...game, coins, sorting: { ...sorting, results, held: held.length ? held : undefined } }
+}
+
+/** TV:n hoppar över. Omstarter som inte blev av hindrar inte dem som blev klara från att få sin del. */
+export function skipSorting(game: Game): Game {
+  const { held, ...sorting } = game.sorting!
+  return settle(game, { ...sorting, finished: true }, (held ?? []).map(entry => ({ ...entry, redo: [] })), [])
+}
+
+// Potten för omgången är 50 per deltagare i den. Den delas efter placering bland dem som blev klara. Ballongtävlingen delar inte ut något.
+function outcomeOf(game: Game, { round, done }: Held, kind: Sorting['kind']): Result[] {
+  const finishers = done.filter(d => !d.missed).sort((a, b) => a.ms! - b.ms!)
+  const prize = prizes(kind ? 0 : POT_PER_PLAYER * done.length, finishers.length)
+  const placed = finishers.map((d, index) => ({ player: d.player, round, place: index + 1, amount: prize[index], ms: d.ms }))
   // Den som inte blev klar listas i platsordning, inte i slumpad startordning.
-  const late = stops.filter(stop => stop.missed).sort((a, b) => game.players.indexOf(a.player) - game.players.indexOf(b.player)).map(stop => ({ player: stop.player, round: sorting.round, amount: 0, missed: true as const }))
+  const late = done.filter(d => d.missed).sort((a, b) => game.players.indexOf(a.player) - game.players.indexOf(b.player)).map(d => ({ player: d.player, round, amount: 0, missed: true as const }))
   return [...placed, ...late]
 }
 
@@ -140,7 +187,8 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
   const stage = sorting.finished ? 'done' : sorting.running ? 'running' : now < sorting.countdown ? 'preparation' : 'countdown'
   const elapsed = (at: number) => at - sorting.start
   const seatOf = (name: string) => game.players.indexOf(name) + 1
-  const rounds = sorting.round - 1 + Math.ceil(sorting.waiting.length / sorting.size)
+  const queue = sorting.waiting.filter(p => !sorting.participants.includes(p)).length
+  const rounds = sorting.finished ? sorting.round : sorting.round + Math.ceil(queue / sorting.size)
   const view: NonNullable<GameView['sorting']> = { ...sorting.kind && { kind: sorting.kind }, stage, size: sorting.size, ...rounds > 1 && { round: sorting.round, rounds } }
   if (stage === 'preparation') view.remaining = sorting.countdown - now
   if (stage === 'countdown') view.remaining = sorting.start - now
@@ -151,6 +199,7 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
     // TV:n: startordningen före start, sedan klockan och gruppens tider. Efter att alla är klara visas allas resultat.
     if (stage === 'preparation' || stage === 'countdown') view.order = sorting.waiting.map(seatOf)
     if (stage === 'running') view.clock = elapsed(now)
+    if (stage === 'running' && queue > 0) view.queue = queue
     if (stage === 'done') {
       view.times = sorting.results.map(result => ({ seat: seatOf(result.player), ...rounds > 1 && { round: result.round }, ...result.missed ? { missed: true as const } : { stopped: true as const, ms: result.ms }, amount: result.amount }))
     } else if (stage === 'running') {
@@ -164,6 +213,12 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
   const result = sorting.results.find(r => r.player === player)
   if (result) {
     view.me = result.missed ? { stopped: false, missed: true, amount: 0 } : { stopped: true, ms: result.ms, amount: result.amount }
+    return view
+  }
+  // Klar, men potten väntar på en omstart: den egna tiden syns ändå.
+  const waits = sorting.held?.flatMap(entry => entry.done).find(d => d.player === player)
+  if (waits) {
+    view.me = waits.missed ? { stopped: false, missed: true } : { stopped: true, ms: waits.ms }
     return view
   }
   if (!sorting.participants.includes(player)) return view

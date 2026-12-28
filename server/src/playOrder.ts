@@ -4,6 +4,7 @@ import { startBet } from './bet.js'
 import { startMatch, TEAM_PLAYERS } from './drawingMatch.js'
 import type { Game, RoundContext } from './engine.js'
 import { startLettersGame } from './letters.js'
+import { startParcelGame } from './parcel.js'
 import { startReactionGame } from './reaction.js'
 import { startSorting } from './sorting.js'
 import { startTiming } from './timing.js'
@@ -13,9 +14,11 @@ import { startTiming } from './timing.js'
 export const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
   'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
 export type Minigame = typeof MINIGAMES[number]
+/** Det som går att välja i menyn. Paketet (#1014) finns bara där, inte i spelordningen. */
+export type Picked = Exclude<Minigame, 'saker-pa-det-fysiskt'> | 'paketet'
 
 type Start = (game: Game, context: RoundContext) => Game | undefined
-type Built = Partial<Record<Minigame, Start>>
+type Built = Partial<Record<Minigame | 'paketet', Start>>
 
 const charades: Start = (game, context) => startCharades(game, context)
 
@@ -37,10 +40,11 @@ const BUILT: Built = {
   reaktionsfoto: startReactionGame,
   'saker-pa-det-muntligt': startBet,
   'bokstavsgroten': startLettersGame,
-  'rita-gissa': drawing
+  'rita-gissa': drawing,
+  paketet: startParcelGame
 }
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
-const ABOUT: Record<Exclude<Minigame, 'saker-pa-det-fysiskt'> | 'skridskor', string> = {
+const ABOUT: Record<Picked | 'skridskor', string> = {
   skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet och ställ mobilen så att hela du syns.',
   julcharader: 'En nisse visar en julfras utan ord. Ni andra väljer rätt bildkort i mobilen.',
   'gissa-tiden': 'Stoppa din tid på mobilen när du tror att två minuter har gått.',
@@ -49,7 +53,8 @@ const ABOUT: Record<Exclude<Minigame, 'saker-pa-det-fysiskt'> | 'skridskor', str
   reaktionsfoto: 'Ni får en mening. Ta en bild av er reaktion med mobilen.',
   'saker-pa-det-muntligt': 'Säker på det? En i taget får en muntlig utmaning på tid.',
   bokstavsgroten: 'Flytta bokstäverna på mobilen tills det blir ett julord.',
-  'rita-gissa': 'En i laget ritar på mobilen och laget gissar högt.'
+  'rita-gissa': 'En i laget ritar på mobilen och laget gissar högt.',
+  paketet: 'Skicka paketet vidare innan det smäller. Du får en tomtepeng i sekunden medan du håller det.'
 }
 
 export function drawOrder(draw: (size: number) => number = randomInt): Minigame[] {
@@ -71,7 +76,7 @@ export function aboutMinigame(game: Game, present: number): string {
 }
 
 /** Det valda spelet i läge B (#816), utan spelordning. Inget resultat när det inte går att starta. */
-export function startPicked(game: Game, id: Minigame, context: RoundContext): Game | undefined {
+export function startPicked(game: Game, id: Picked, context: RoundContext): Game | undefined {
   const started = BUILT[id]?.(game, context)
   if (!started) return
   // Julcharader med för få kvar ger inget spel.

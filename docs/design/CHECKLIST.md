@@ -14,6 +14,7 @@ Gäller varje ändring som syns på TV eller mobil. Regelverket är `docs/design
 - [ ] **Kontrast:** text minst 4,5:1 (stor text 3:1), ikoner och kanter minst 3:1. Räknat, inte gissat.
 - [ ] **Tryckytor:** minst 24×24 px (WCAG), i praktiken mycket större. TV: stora ytor.
 - [ ] **TV:** ramens delar på sina fasta platser, text och knappar inom säker yta (innersta 90 %).
+- [ ] **Skroll:** det som rullar får minst två tredjedelar av skärmens höjd.
 - [ ] **Rörelse:** respekterar `prefers-reduced-motion`. Rörelse är aldrig enda signalen.
 - [ ] **Ljud:** allt som sägs finns även som text. Fungerar utan ljud.
 - [ ] **Mobil och TV är två designer:** ändringen är kontrollerad mot rätt del av designsystemet.

@@ -17,6 +17,7 @@ const places: [Place, string][] = [
   ['reaction', 'Reaktionsfoto'],
   ['bet', 'Säker på det? Muntligt'],
   ['letters', 'Bokstavsgröten'],
+  ['parcel', 'Paketet som sprängs'],
   ['auction', 'Nisseauktionen'],
   ['guess', 'Gissningen'],
   ['call', 'Köp samtal'],

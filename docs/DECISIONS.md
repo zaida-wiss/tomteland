@@ -3,10 +3,49 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-28 – Den som väntar kan öva skridskoåkningen (ägaren, #1071)
+Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”. En diskret knapp ”Öva” visar provvyn utan att påverka heatet, och kameran går över till åket när det blir ens tur. Ersätter att den väntandes kamera visas direkt. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#öva-medan-man-väntar-ägaren-2026-12-28-1071).
+
+## 2026-12-28 – Gissa tiden spelas en gång (ägaren, ärende #1011)
+Ägaren: ”tvåminuterskänslan ska bara ha en gång”. Gissa tiden har en enda omgång. Ersätter ”6 omgångar” för det här minispelet. Omspelet för delade ettor (#633) är kvar. Står i [Gissa tiden](specs/minispel/tvaminuterskanslan.md#spelflöde).
+
+## 2026-12-28 – Bokstavsgröten: inga omgångar (ägaren, ärende #1011)
+Ägaren: Bokstavsgröten ska inte ha sex omgångar. Man gör så många ord man hinner på den utsatta tiden, en enda gång. Ersätter ”6 omgångar” för det här minispelet. Tiden är sex minuter (beslut 2026-12-25). Står i [Bokstavsgröten](specs/minispel/bokstavsgroten.md).
+
+## 2026-12-28 – Bokstavsgröten: hjälpta ord räknas (ärende #550)
+Beslut enligt rekommendation, delegerat av ägaren 2026-12-24: ett ord som barnhjälpen gör färdigt räknas som löst.
+
+## 2026-12-28 – Skridskoåkningen har 6 omgångar och alla får åka (ägaren, #1052, #1011)
+Alltid 6 omgångar (heat), och alla spelare måste få åka. Upp till 5 åker alla i alla 6. Från 6 delas de i 6 heat om 2–5 där alla åker lika många gånger. Ersätter tolkningen samma dag att alla heat åker lika många gånger, med 4 eller 5 omgångar. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
+
+## 2026-12-28 – Skridskobanan i perspektiv och heat (ägaren, #1052)
+Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, ”hur ska vi får en känsla av att vi rör oss annars?”, ”om det är fler än 4 spelare skall 2 köra samtidigt”, ”eller fler än 5”, ”två eller 3 i taget” och ”är man väldigt många så kan upp till 5 åkare åka samtidigt”. Upp till 5 åker samtidigt, sedan heat om 2–3 och som mest 5, ungefär sex heat. Ingen åker ensam. Ägaren: ”alla bilderna skall med i spelet, så man får en känsla av att man kommer till mål”. Alla tre bakgrunderna (start, halvvägs och framme vid kyrkan) visas i ordning under åket, med mjuka övergångar (”mjuka övergångar mellan spelbilderna”). Ägarens hinder, pilar och sidoföremål används. Ersätter de parallella banorna med symboler. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+
+## 2026-12-28 – Skridskoåkningen får ett läge för litet utrymme (ägaren, #1057)
+Ägaren: ”man vill ju ha telefonen stående, men i webcam blir det liggande och jag får inte plats med hela kroppen i rummet”, ”ja, lägg till läget för litet utrymme” och ”nu kan jag hoppa, fast jag egentligen bara står nära kameran och nickar”. Bara överkroppen behöver synas, även sittande. Spelet väljer läget och säger vilket som gäller. Hela kroppen går före. En nickning räknas inte. Ersätter att utgångsläget bara godtas med hela kroppen. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#läget-för-litet-utrymme-ägaren-2026-12-28).
+
+## 2026-12-28 – Skridskokameran visar hur man ska stå (ägaren, #1057)
+Ägaren: ”det måste visa tydligt hur man ska stå i kanmeran, hur mycket man ska synas och hur utzoomad man ska vara”. En guidefigur i kamerabilden, en kort mening i taget och kamerans vidaste vinkel. Ersätter de längre texterna under kameran. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#guiden-i-kamerabilden-ägaren-2026-12-28-1057).
+
+## 2026-12-28 – Sorteringskampen har en omgång (ägaren, #1011)
+Ägaren: ”Sorteringskampen ska inte heller ha 6 rundor, bara 1”. Varje tävlande eller grupp tävlar en gång, som det är byggt. Undantag från ”Alla minispel i 6 omgångar” (2026-12-27). Se [Sorteringskampen](specs/minispel/sorteringskampen.md#tävlingsflöde).
+
+## 2026-12-28 – Sorteringskampen: omstart, startordning och bilder (rekommenderade småval, delegerat av ägaren, #520, #521, #522)
+En spelare kan börja om medan omgången pågår, inte efter att potten är delad. Omgångens pott väntar tills omstarten är spelad, och den nya tiden rankas i den omgång där den avbröts. Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga. Ballongtävlingen har ingen omstart. Reglerna visas som fyra bilder med kort text i stället för ett stycke, och de två sorterna är klot och klossar. Se [Sorteringskampen](specs/minispel/sorteringskampen.md#byggt-i-520522).
+
+## 2026-12-27 – Paketet som sprängs (ägaren, #1014)
+Nytt minispel. Tre omgångar (ägaren: ”Sätt 3 rundor”, ersätter de sex som först gällde för det här spelet), ett paket per omgång tills det smäller efter 5–120 slumpade sekunder. Ett poäng i sekunden medan man håller paketet, synligt ovanför hållaren. Den som det smäller för får noll poäng den omgången; nästa omgång börjar hos tomten efter. Alla spelare syns på TV:n, i två rader om det behövs, och paketet går från vänster till höger. Ingen förvarning. Smällen ritar sot på de befintliga tomtefigurerna och på snön, utan nya bilder. Se [paketet](specs/minispel/paketet.md), där också valen vid bygget står. Spelet finns i Bara minispel; hela spelets spelordning är oförändrad.
+
+## 2026-12-27 – Julcharadernas utfall: nissarna står under det de valde (ägaren, #1047)
+Ägaren: ”nissarna ska presenteras under bild och text vart dom blev placerade. Är det fler än 3 nissar på samma val så skall det vara en ansiktbild istället så alla får plats” och poängtexten ”ska vara lätt och sammanhängande och följa sina linjer”. TV:n visar efter charaden ett kort per val (rätt svar först) med bild, text och de nissar som hade det som senaste val. Upp till tre visas som hela nissar med namn (de rätta med poängen), fler än tre bara som ansikten. Den som inte valde något kort visas inte. Poängförklaringen är ett centrerat stycke, och mobilens egna rader har samma mittlinje.
+
+## 2026-12-27 – Det som rullar får minst två tredjedelar av skärmen (ägaren, #1039)
+Ägaren: ”när det är skroll så skall mina 2/3 av skärmen gå till innehållet på skrollen” (tolkat som minst två tredjedelar). Gäller alla vyer som rullar. I julcharaderna fyller bildkorten mobilen under gissningen: rubrik och spelarrad göms, och bara klockan, frågan, korten och marginalsymbolerna syns. Vallistan (#1040) och berättarens logg (#1041) uppfyller inte regeln än.
+
 ## 2026-12-28 – Inga Vercel-byggen för arbetsgrenar (ägaren)
 Vercel bygger inte `feat/` och `chore/`, på samma sätt som `fix/`, `docs/`, `claude/` och `stage`. Dagsgränsen för utläggningar ska räcka till `dev` och `main`. Inställningen står i [vercel.json](../vercel.json).
 
-Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
+Ägaren: ”endast merge från dev skall bygga i main”. Projektet `tomteland` ska bara bygga `main`. `ignoreCommand` avbryter allt utom Production. Rättelse samma dag: i `tomteland-dev` räknas `dev` inte som Production, så regeln stoppade även dev-sidan. `ignoreCommand` släpper därför igenom Production och grenen `dev`. Avbrutna byggen räknas mot dagsgränsen, så förhandsbyggen stängs även av i Vercels inställningar för `tomteland`.
 
 ## 2026-12-27 – Ingen alvfilm och ingen väntetid före minispelet (ägaren, #1030)
 Ägaren: ”Ta bort tomten med den gröna bakgrunden och nedräkningen inför varje minispel. Vi har bytt ut detta mot en redoknapp som alla ska trycka på.” Alvens övergångsfilmer på TV:n är borttagna och ”Snart minispel” kommer direkt när man når platsen. Ersätter de tre minuterna före minispelet (2026-12-22, #322) och övergångsfilmerna. De tre minuterna efter minispelet och minispelens egna nedräkningar står kvar. Följd: samtal, uppdrag och Misstänkt går tills vidare bara i fönstret efter minispelet, tills detektivstugan (#892) är byggd. Gissningsreglerna (#129) visas nu i fönstret efter femte minispelet (tolkning), eftersom de inte ryms tillsammans med redo-steget.
