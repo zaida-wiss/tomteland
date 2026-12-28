@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
@@ -9,9 +10,17 @@ describe('vercel.json', () => {
     for (const gren of ['feat/*', 'fix/*', 'chore/*', 'docs/*', 'claude/*', 'stage']) expect(off[gren], gren).toBe(false)
   })
 
-  // Exit 0 hoppar över bygget. main är Production i tomteland, dev i tomteland-dev.
-  it('bygger bara Production: main i tomteland och dev i tomteland-dev', () => {
-    expect(JSON.parse(readFileSync('vercel.json', 'utf8')).ignoreCommand).toBe('[ "$VERCEL_ENV" != "production" ]')
+  // Exit 0 hoppar över bygget. I tomteland-dev är dev inte Production för Vercel, så grenen måste släppas igenom.
+  const hoppas = (env, ref) => spawnSync('sh', ['-c', JSON.parse(readFileSync('vercel.json', 'utf8')).ignoreCommand],
+    { env: { VERCEL_ENV: env, VERCEL_GIT_COMMIT_REF: ref } }).status === 0
+
+  it('bygger Production och dev', () => {
+    expect(hoppas('production', 'main')).toBe(false)
+    expect(hoppas('preview', 'dev')).toBe(false)
+  })
+
+  it('hoppar över andra förhandsbyggen', () => {
+    for (const gren of ['stage', 'feat/x', 'main-x', 'devx']) expect(hoppas('preview', gren), gren).toBe(true)
   })
 
   it('bygger fortfarande dev och main', () => {
