@@ -84,6 +84,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
+  place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
   result?: {
     rows: { seat: number, earned: number, total: number }[]
