@@ -1,0 +1,18 @@
+/* Skridskoloppet (#1107). Bygger på skridskoåkningens stilar. */
+.lopp-bana .skridsko-vy { transition: transform 1.5s linear, opacity 1.5s linear }
+.skridsko-framme.lopp-framme { background-image: url(/skridsko/loppbanan-4.webp) }
+.lopp-mal { height: auto }
+.lopp-bana li .skridsko-bak { width: 85% }
+/* Fötterna står på punkten, och namnet under dem, så att skylten inte gömmer nissen. */
+.lopp-bana li .skridsko-namn { position: absolute; top: 100%; max-width: none; width: max-content; font-size: 2.1vh }
+.lopp-bana li:nth-child(even) .skridsko-namn { margin-top: 2.6vh }
+.lopp-bana li > strong { position: absolute; bottom: 25%; z-index: 2; font-size: 2.1vh }
+.lopp-bana li[data-out] .skridsko-nisse > :first-child { transform: rotate(150deg) }
+.lopp-is { position: absolute; left: 50%; bottom: -12%; width: 110%; height: auto; transform: translate(-85%, 0); opacity: .85; pointer-events: none }
+.lopp-sno { position: absolute; left: 50%; bottom: -10%; width: 160%; max-width: none; height: auto; transform: translateX(-50%); pointer-events: none }
+.skridsko .lopp-knappar button { min-width: 6rem; min-height: 3.5rem; font-size: 2rem }
+@media (prefers-reduced-motion: no-preference) {
+  .lopp-bana li[data-moving] .skridsko-nisse > :first-child { animation: skridsko-gung .6s ease-in-out infinite alternate }
+  .lopp-sno { animation: skridsko-plask .8s ease-out }
+}
+@media (prefers-reduced-motion: reduce) { .lopp-bana .skridsko-vy { transform: none } }

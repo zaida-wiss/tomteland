@@ -64,6 +64,9 @@ export type Framkommet = { text: string, private?: true }
 
 export type SkateMove = 'push' | 'jump' | 'duck' | 'left' | 'right'
 /** `drift`: snödrivan går bara att åka runt. */
+export type Lean = 'left' | 'right' | 'mid'
+/** `x`: -1 (snödrivan till vänster) till 1. `driftIn`: så länge tills nissen börjar dra åt `side`. */
+export type RaceRacer = { seat: number, pos: number, v: number, x: number, side: Lean, driftIn?: number, ms?: number, out?: { ms: number } }
 export type SkateKind = 'line' | 'branch' | 'hole' | 'drift'
 /** `lane`: spåret, 0–3. `stop`: nästa rad hinder eller målet. `ms`: tiden i mål. `out`: kraschen. */
 export type SkateRacer = { seat: number, pos: number, lane: number, stop: number, act?: { move: SkateMove, at: number }, ms?: number, out?: { kind: SkateKind, ms: number } }
@@ -128,6 +131,8 @@ export interface GameView {
   narration?: string
   /** Samma text som berättaren säger. TV:n skriver ut den medan klippet spelas, och mobilerna sparar den i spelboken (#346). */
   narrationText?: string
+  /** Platsen som berättarens skämt eller tips gäller (#1108). */
+  narrationFor?: number
   /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
   narrating?: boolean
   names?: string[]
@@ -280,6 +285,25 @@ export interface GameView {
       /** Rutan med gul ram: rätt bokstav efter en minut utan rätt (#793). */
       hint?: number
     }
+  }
+  /** Skridskoloppet (#1107). Kameran lämnar aldrig mobilen. `tau` är glidets tidskonstant i ms, `drift` avdriften per ms. */
+  race?: {
+    stage: 'countdown' | 'racing' | 'done'
+    round: number
+    rounds: number
+    length: number
+    tau: number
+    drift: number
+    /** Spelarens heat, bara på mobilen. Saknas när man har åkt klart. */
+    turn?: number
+    /** Millisekunder till start, eller kvar av heatet. */
+    remaining: number
+    /** Alla i heatet, bara på TV:n. */
+    racers: RaceRacer[]
+    /** Efter sista heatet, bara på TV:n. `ms` saknas för den som inte kom i mål. */
+    results?: { seat: number, place: number, ms?: number, amount: number }[]
+    /** Den egna nissen, bara för åkaren själv. */
+    me?: RaceRacer
   }
   /** Skridskoåkningen (#1016). Kameran lämnar aldrig mobilen. Platser räknas från 1, banan mäts i tag. */
   skating?: {
@@ -480,6 +504,8 @@ export interface ClientEvents {
   /** `seen` är ordningen som spelaren såg, så att ett sent drag inte träffar fel bokstav. */
   /** Skridskoåkningen (#1016): en rörelse som kameran eller en knapp har gett. */
   skate: (move: 'push' | 'jump' | 'duck' | 'left' | 'right') => void
+  /** Skridskoloppet (#1107): åt vilken sida spelaren lutar, och varför det inte blir några skär. */
+  lean: (side: 'left' | 'right' | 'mid', trouble?: 'small' | 'unseen') => void
   lettersMove: (from: number, to: number | null, seen: string) => void
   lettersSkip: () => void
   parcelPass: () => void

@@ -5,7 +5,7 @@ import { cutText } from './inget-kapas.js'
 import { fyll } from './manga.js'
 
 // Ägaren 2026-12-27: på TV:n ska minispelens instruktioner och resultat synas stort och fylla skärmen.
-const GAMES = ['Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto', 'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Would you rather', 'Paketet som sprängs', 'Skridskoåkning']
+const GAMES = ['Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto', 'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Would you rather', 'Paketet som sprängs', 'Skridskoåkning', 'Skridskolopp']
 const shots = process.env.STOR_TEXT_BILDER
 
 // Spelarraden överst delar långa namn redan i dag (#965).
@@ -77,7 +77,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080], [960, 540]] as const) 
           await expect(result).toBeVisible()
           await check(name, '4-resultat')
           await goOn(tv)
-          await expect(tv.locator('.meny button')).toHaveCount(11)
+          await expect(tv.locator('.meny button')).toHaveCount(12)
         })
       }
       for (const socket of players) socket.disconnect()

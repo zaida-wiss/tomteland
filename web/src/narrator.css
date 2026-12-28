@@ -14,3 +14,8 @@
 .rosten { opacity: .85; }
 .berattaren-logg { max-height: 40vh; overflow-y: auto; padding-left: 1.2rem; }
 .final-clock { text-align: center; margin: .5rem 0; }
+
+/* Vem skämtet eller tipset gäller (#1108): förnamnet stort, nissenamnet litet. */
+.narration-caption:has(.narration-vem) { display: flex; flex-direction: column; align-items: flex-start }
+.narration-caption .narration-vem { margin: 0; font-size: 1.6em; line-height: 1.1 }
+.narration-vem small { font-size: .5em }

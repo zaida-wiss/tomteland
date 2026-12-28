@@ -2,6 +2,7 @@ import { auctionManuscript } from './auction.js'
 import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
+import { quipManuscript } from './quips.js'
 import { sampleCatalogue } from './story-blocks.js'
 
 // Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
@@ -33,6 +34,7 @@ export function narrationManuscript(): Record<string, string> {
     // Medan de dolda buden läggs (#1074). Samma ord som mobilen har om varje sak.
     'berattare-auktion': `Nu är det auktion. Det här kan ni bjuda på. ${Object.values(auctionManuscript()).join(' ')}`,
     ...larm(),
+    ...quipManuscript(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',
     // Spelas bara när någon trycker på ljudknappen under ballongtävlingens förberedelse (#526).
@@ -57,6 +59,8 @@ export function narration(game: Game): string | undefined {
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
   if (game.auction) return game.auction.resolved || game.auction.war ? undefined : 'berattare-auktion'
+  // Skämtet om den som just åkte ut (#1108) sägs klart, även om heatet hinner ta slut.
+  if (game.quip && !game.quip.done && (game.skating || game.race)) return game.quip.clip
   // Resultatet visas utan berättare (#760).
   if (game.summary) return
   // Tyst under fönstret före minispelet (#322).

@@ -1,0 +1,94 @@
+import { test, expect, type Page } from '@playwright/test'
+import type { GameView } from '@tomteland/shared'
+import { expectPlayers, violations } from './helpers.js'
+import { expectNothingCut } from './inget-kapas.js'
+import { joinGame } from './intro.js'
+import { fyll } from './manga.js'
+
+// #1107 och #1108: skridskoloppet. Mobilen gungar (här med knapparna), och TV:n visar loppet och berättaren.
+test.use({ launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } })
+const shots = process.env.BILDER
+
+test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först i mål vinner', async ({ browser, page: tv }) => {
+  test.setTimeout(180000)
+  await tv.emulateMedia({ reducedMotion: 'reduce' })
+  await tv.setViewportSize({ width: 1280, height: 720 })
+  const played: string[] = []
+  tv.on('request', request => { const clip = /\/audio\/(berattare-[\w-]+)\.mp3/.exec(request.url()); if (clip) played.push(clip[1]!) })
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones: Page[] = []
+  for (let i = 1; i <= 2; i++) {
+    const phone = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage()
+    await joinGame(phone, url!)
+    await expectPlayers(tv, i)
+    phones.push(phone)
+  }
+  // Två spelare utan webbläsare: den ena lutar kvar åt vänster, den andra står stilla.
+  const [drifter, still] = await fyll(tv, [undefined, undefined], 2)
+  const views: (GameView | undefined)[] = []
+  for (const [i, socket] of [drifter!, still!].entries()) socket.on('game', game => { views[i] = game })
+
+  await tv.getByRole('button', { name: 'Bara minispel', exact: true }).click()
+  await tv.locator('.meny').getByRole('button', { name: /^Skridskolopp/ }).click()
+  await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  const ready = async () => {
+    for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+    for (const [i, socket] of [drifter!, still!].entries()) socket.emit('ready', views[i]!.phase)
+  }
+  await ready()
+  await expect(tv.getByRole('heading', { name: 'Omgång 1 av 1' })).toBeVisible()
+  await ready()
+
+  await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(4)
+  await expect(tv.getByRole('heading', { name: 'Skridskolopp' })).toBeVisible()
+  expect(await tv.locator('img').evaluateAll(all => all.filter(i => !(i as HTMLImageElement).naturalWidth).length)).toBe(0)
+  await expectNothingCut(tv, 'lopp nedräkning')
+  await expectNothingCut(phones[0]!, 'lopp mobil')
+  expect(await violations(tv)).toEqual([])
+  expect(await violations(phones[0]!)).toEqual([])
+  if (shots) await tv.screenshot({ path: shots + '/tv-start.png' })
+
+  await expect(tv.locator('.skridsko-lage')).toContainText('s kvar', { timeout: 45000 })
+  drifter!.emit('lean', 'left')
+  await tv.emulateMedia({ reducedMotion: 'no-preference' })
+  const lane = (seat: number) => tv.locator(`.skridsko-banor li[data-seat="${seat}"]`)
+  const skated = Date.now()
+  // Den första gungar oftare än den andra.
+  const sway = async (phone: Page, every: number) => {
+    for (let i = 0; Date.now() - skated < 45000 && !await phone.getByText('I mål!').isVisible() && !await tv.locator('.lopp-framme').isVisible(); i++) {
+      await phone.getByRole('button', { name: i % 2 ? 'Höger' : 'Vänster', exact: true }).click({ timeout: 2000 }).catch(() => {})
+      await phone.waitForTimeout(every)
+    }
+  }
+  const skating = Promise.all([sway(phones[0]!, 300), sway(phones[1]!, 600)])
+
+  // Den som lutade kvar hamnar i snödrivan, och berättaren säger något om det.
+  await expect(lane(3)).toHaveAttribute('data-out', 'drift', { timeout: 15000 })
+  // Berättaren säger nissenamnet och sedan skämtet, och TV:n visar förnamnet eller nissenamnet stort.
+  await expect(tv.locator('.narration-vem strong')).toHaveText(/-Nisse$/)
+  await expect.poll(() => played.find(clip => clip.startsWith('berattare-drivan-'))).toBeDefined()
+  expect(played.some(clip => clip.startsWith('berattare-namn-'))).toBe(true)
+  if (shots) await tv.screenshot({ path: shots + '/tv-snodrivan.png' })
+  // Den som står stilla får ett tips, med namnet i texten.
+  await expect(tv.locator('.narration-caption')).toContainText('Ett litet tips!', { timeout: 25000 })
+  if (shots) {
+    await tv.screenshot({ path: shots + '/tv-tips.png' })
+    await phones[0]!.screenshot({ path: shots + '/mobil-akning.png' })
+  }
+  await expect.poll(async () => Number(await lane(1).getAttribute('data-pos')), { timeout: 30000 }).toBeGreaterThan(60)
+  expect(Number(await lane(1).getAttribute('data-pos'))).toBeGreaterThan(Number(await lane(2).getAttribute('data-pos')))
+  await expectNothingCut(tv, 'lopp åkning')
+  if (shots) await tv.screenshot({ path: shots + '/tv-akning.png' })
+  await skating
+
+  // Den som aldrig gungar håller loppet öppet till tidsgränsen.
+  await expect(tv.locator('.lopp-framme .resultattabell')).toBeVisible({ timeout: 60000 })
+  await expect(tv.locator('.lopp-framme')).toContainText('Nådde inte målet')
+  await expectNothingCut(tv, 'lopp resultat')
+  if (shots) await tv.screenshot({ path: shots + '/tv-resultat.png' })
+  for (const phone of phones) await phone.close()
+  drifter!.disconnect()
+  still!.disconnect()
+})
