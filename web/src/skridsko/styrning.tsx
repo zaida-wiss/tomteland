@@ -1,5 +1,4 @@
 import { useState, useSyncExternalStore } from 'react'
-import type { createDetector, Light, Lines } from './motion'
 
 // Gemensamt för båda skridskoloppens mobiler (#1139).
 const KEY = 'tomteland.skridsko.knappar'
@@ -48,36 +47,12 @@ export function Rullstol({ on, toggle, racing }: { on: boolean, toggle: () => vo
   )
 }
 
-/** Ljuset avgör om fötterna syns. Mätt i mobilen, ur samma lilla bild. */
-export function Ljus({ light, redo }: { light?: Light, redo: boolean }) {
+/** Ljuset i rummet. Mätt i mobilen, ur samma lilla bild. */
+export function Ljus({ light, redo }: { light?: 'dark', redo: boolean }) {
   if (!light && redo) return null
   return (
     <p className="skridsko-ljus" data-light={light}>
-      <span aria-hidden="true">💡</span> {light === 'dark' ? 'För mörkt. Tänd fler lampor.'
-        : light === 'faint' ? 'Fötterna syns dåligt mot golvet. Tänd en lampa.'
-        : 'Ha ljust i rummet, så att fötterna syns.'}
+      <span aria-hidden="true">💡</span> {light ? 'För mörkt. Tänd fler lampor.' : 'Ha ljust i rummet, så att du syns.'}
     </p>
   )
-}
-
-/** Hopplinjen för fötterna och ducklinjen för huvudet, i provläget. */
-export function Nivaer({ lines }: { lines?: Lines }) {
-  if (!lines) return null
-  return (
-    <>
-      {([['Hopp', lines.jump], ['Duck', lines.duck]] as const).map(([name, at]) => (
-        <span key={name} className="skridsko-niva" style={{ top: at * 100 + '%' }} aria-hidden="true">{name}</span>
-      ))}
-    </>
-  )
-}
-
-type Found = ReturnType<ReturnType<typeof createDetector>['update']>
-
-/** Provläget: ljuset så som sensorn mäter det. Inget sparas eller skickas. */
-export function useSensor() {
-  const [brightness, setBrightness] = useState(0)
-  const read = (found: Found) => setBrightness(found.brightness)
-  const panel = (light?: Light) => <p>Ljus: {brightness} av 255, {light === 'dark' ? 'för mörkt' : light === 'faint' ? 'svag kontrast' : 'bra'}</p>
-  return { read, panel }
 }

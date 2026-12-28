@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest'
+import { createFollower } from './follow'
+import { createSteps, createTurn, HINDER_STEPS, LOPP_STEPS, TURN_HOLD } from './steps'
+
+// #1159: armbredd, hopp, duck och sväng. Bilder in, besked ut. Ingen tom bild och ingen helkropp.
+const W = 64, H = 48
+type Pose = { half?: number, arms?: number, down?: number, nod?: number, near?: boolean, x?: number }
+function frame({ arms = 0, down = 0, nod = 0, near = false, x = 32 }: Pose) {
+  const pixels = new Uint8Array(W * H).fill(190)
+  const box = (l: number, r: number, t: number, b: number) => {
+    for (let y = Math.max(0, t); y < Math.min(H, b); y++) for (let p = Math.max(0, l); p < Math.min(W, r); p++) pixels[y * W + p] = 40
+  }
+  const wide = near ? 16 : 5, head = near ? 8 : 3, top = near ? 8 : 8, neck = near ? 26 : 15
+  box(x - head, x + head, top + down + nod, neck + down + nod)
+  box(x - wide, x + wide, neck + down, H)
+  if (arms) { box(x - arms, x - wide, neck + down, neck + down + 4); box(x + wide, x + arms, neck + down, neck + down + 4) }
+  return pixels
+}
+
+function watch() {
+  const follower = createFollower(W, H)
+  let time = 0
+  const hold = (pose: Pose, ms: number) => {
+    const events: string[] = []
+    let last!: ReturnType<typeof follower.update>
+    for (const end = time + ms; time < end; time += 50) {
+      last = follower.update(frame(pose), time)
+      if (last.jump) events.push('jump')
+      if (last.duck) events.push('duck')
+    }
+    return { events, last }
+  }
+  return { hold, follower }
+}
+
+describe('strecken ställs in efter armarna', () => {
+  it.each([['ett litet barn', 16], ['en vuxen', 26], ['nära kameran', 30]])('sätter sidostrecken vid armbågarna för %s', (_, half) => {
+    const { hold, follower } = watch()
+    hold({}, 1500)
+    const span = hold({ arms: half }, 800).last.span!
+    expect(span).toBeGreaterThan(half - 4)
+    expect(span).toBeLessThan(half + 4)
+    follower.calibrate(span)
+    const { arm, leg } = hold({}, 200).last.lines
+    expect(arm).toBeGreaterThan(half * .45 / W)
+    expect(arm).toBeLessThan(half * .7 / W)
+    // Benen når inte lika långt som armarna.
+    expect(leg).toBeLessThan(arm)
+  })
+
+  it('har ett standardmått tills armarna har mätts', () => {
+    const { arm, leg } = watch().hold({}, 500).last.lines
+    expect([arm, leg]).toEqual([.22, .19])
+  })
+})
+
+describe('hopp över grönt och duck under gult', () => {
+  it.each([['långt bort', false], ['nära kameran, bara överkroppen', true]])('%s', (_, near) => {
+    const { hold } = watch()
+    hold({ near }, 1500)
+    expect(hold({ near, down: -5 }, 400).events).toEqual(['jump'])
+    expect(hold({ near }, 1000).events).toEqual([])
+    expect(hold({ near, down: 7 }, 400).events).toEqual(['duck'])
+    expect(hold({ near }, 1000).events).toEqual([])
+  })
+
+  it.each<[string, Pose]>([['nickar', { near: true, nod: 3 }], ['går åt sidan', { x: 42 }], ['sträcker ut armarna', { arms: 24 }]])('ger inget för den som %s', (_, pose) => {
+    const { hold } = watch()
+    hold({ near: pose.near }, 1500)
+    expect(hold(pose, 800).events).toEqual([])
+  })
+})
+
+describe('sväng genom att stanna länge på sidan', () => {
+  it('svänger först efter en lång stund, en gång, och inte förrän man varit i mitten igen', () => {
+    const turn = createTurn()
+    expect(turn.update(0, 'left')).toEqual({ charge: 0 })
+    expect(turn.update(TURN_HOLD / 2, 'left')).toEqual({ charge: .5, side: 'left' })
+    expect(turn.update(TURN_HOLD, 'left').turn).toBe('left')
+    expect(turn.update(TURN_HOLD * 3, 'left').turn).toBeUndefined()
+    turn.update(TURN_HOLD * 3 + 100, 'mid')
+    turn.update(TURN_HOLD * 3 + 200, 'right')
+    expect(turn.update(TURN_HOLD * 4 + 300, 'right').turn).toBe('right')
+  })
+
+  it('ett vanligt skär svänger inte', () => {
+    const turn = createTurn()
+    const turns = Array.from({ length: 40 }, (_, i) => turn.update(i * 100, i % 8 < 4 ? 'left' : 'right').turn)
+    expect(turns.filter(Boolean)).toEqual([])
+  })
+})
+
+describe('gröna steg i båda banorna', () => {
+  it('börjar likadant: strecket och armarna, sedan banans egna rörelser', () => {
+    expect(LOPP_STEPS.map(s => s.id)).toEqual(['mitt', 'armar', 'hoger', 'vanster'])
+    expect(HINDER_STEPS.map(s => s.id)).toEqual(['mitt', 'armar', 'hoppa', 'ducka', 'vanster', 'hoger'])
+  })
+
+  it('går vidare när varje sak är gjord', () => {
+    const steps = createSteps(HINDER_STEPS)
+    let time = 0
+    for (const done of ['mitt', 'armar', 'hoppa', 'ducka', 'vanster', 'hoger'] as const) expect(steps.update(time += 100, true, [done]).step).toBe(HINDER_STEPS.findIndex(s => s.id === done) + 1)
+  })
+
+  it('fastnar aldrig när hela kroppen eller armarna inte ryms, men kräver att någon syns', () => {
+    const steps = createSteps(LOPP_STEPS)
+    expect(steps.update(60000, false, []).step).toBe(0)
+    expect(steps.update(66100, true, []).step).toBe(1)
+    const next = steps.update(75000, true, [])
+    expect(next.step).toBe(2)
+    expect(next.note).toMatch(/överkroppen|vanligt mått/)
+    expect(steps.update(96000, true, []).step).toBe(3)
+  })
+})
+
+describe('strecken på skärmen', () => {
+  it('går så långt som mätningen räknar arm och ben', () => {
+    const { lines } = createFollower(64, 48).update(new Uint8Array(64 * 48), 0)
+    expect(lines).toMatchObject({ armTo: .6, legFrom: .65, from: .5 })
+  })
+})

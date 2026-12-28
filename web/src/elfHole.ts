@@ -12,39 +12,39 @@ const oval = (cx: number, cy: number, ry: number): Hole => ({ shape: 'ellipse', 
 
 const nissar: Record<string, { height: number, hole: Hole }> = {
   N01: { height: 1240, hole: oval(292, 380, 104) },
-  N02: { height: 1240, hole: oval(292, 380, 104) },
-  N03: { height: 1240, hole: oval(293, 397, 112) },
+  N02: { height: 1240, hole: oval(293, 373, 108) },
+  N03: { height: 1240, hole: oval(293, 378, 104) },
   N04: { height: 1240, hole: oval(291, 387, 108) },
   N05: { height: 1240, hole: oval(292, 390, 108) },
-  N06: { height: 1240, hole: oval(293, 385, 104) },
+  N06: { height: 1240, hole: oval(290, 383, 104) },
   N07: { height: 1240, hole: oval(292, 380, 104) },
-  N08: { height: 1240, hole: oval(292, 386, 112) },
+  N08: { height: 1240, hole: oval(292, 380, 104) },
   N09: { height: 1240, hole: oval(292, 384, 104) },
   N10: { height: 1240, hole: oval(292, 382, 104) },
   N11: { height: 1240, hole: oval(292, 375, 108) },
-  N12: { height: 1240, hole: oval(293, 373, 108) },
+  N12: { height: 1240, hole: oval(292, 380, 104) },
   N13: { height: 1240, hole: oval(293, 367, 104) },
   N14: { height: 1240, hole: oval(293, 376, 104) },
   N15: { height: 1240, hole: oval(291, 386, 108) },
   N16: { height: 1240, hole: oval(292, 388, 108) },
   N17: { height: 1240, hole: oval(292, 385, 104) },
-  N18: { height: 1240, hole: oval(291, 389, 108) },
+  N18: { height: 1411, hole: { shape: 'ellipse', cx: 287.5, cy: 495.0, rx: 128.0, ry: 125.5 } },
   N19: { height: 1240, hole: oval(292, 380, 104) },
-  N20: { height: 1240, hole: oval(293, 378, 104) },
-  N21: { height: 1240, hole: oval(290, 383, 104) },
+  N20: { height: 1240, hole: oval(293, 397, 112) },
+  N21: { height: 1240, hole: oval(293, 385, 104) },
   N22: { height: 1240, hole: oval(292, 380, 104) },
   N23: { height: 1240, hole: oval(292, 380, 104) },
-  N24: { height: 1240, hole: oval(292, 380, 104) },
+  N24: { height: 1240, hole: oval(292, 386, 112) },
   N25: { height: 1240, hole: oval(292, 380, 104) },
-  N26: { height: 1240, hole: oval(292, 380, 104) },
+  N26: { height: 1555, hole: { shape: 'ellipse', cx: 280.5, cy: 590.0, rx: 121.0, ry: 110.5 } },
   N27: { height: 1240, hole: oval(294, 381, 104) },
-  N28: { height: 1411, hole: { shape: 'ellipse', cx: 287.5, cy: 495.0, rx: 128.0, ry: 125.5 } },
+  N28: { height: 1240, hole: oval(291, 389, 108) },
   N29: { height: 1563, hole: { shape: 'ellipse', cx: 296.5, cy: 627.5, rx: 111.0, ry: 114.0 } },
-  N30: { height: 1555, hole: { shape: 'ellipse', cx: 280.5, cy: 590.0, rx: 121.0, ry: 110.5 } },
+  N30: { height: 1240, hole: oval(292, 380, 104) },
 }
 
 // Var figuren börjar och var fötterna slutar i varje bild N01–N30, så att alla kan stå på samma linje.
-const figures: [number, number][] = [[83, 1118], [82, 1084], [81, 1120], [105, 1152], [54, 1075], [101, 905], [93, 1007], [80, 1198], [68, 1055], [66, 957], [40, 966], [40, 945], [75, 941], [59, 977], [26, 1048], [76, 1033], [87, 1011], [46, 970], [194, 888], [191, 856], [198, 802], [214, 809], [176, 811], [177, 881], [169, 917], [189, 949], [176, 935], [4, 1407], [4, 1559], [5, 1551]]
+const figures: [number, number][] = [[83, 1118], [40, 945], [191, 856], [105, 1152], [54, 1075], [198, 802], [93, 1007], [177, 881], [68, 1055], [66, 957], [40, 966], [82, 1084], [75, 941], [59, 977], [26, 1048], [76, 1033], [87, 1011], [4, 1407], [194, 888], [81, 1120], [101, 905], [214, 809], [176, 811], [80, 1198], [169, 917], [5, 1551], [176, 935], [46, 970], [4, 1559], [189, 949]]
 
 export const nisseIds = Object.keys(nissar)
 
