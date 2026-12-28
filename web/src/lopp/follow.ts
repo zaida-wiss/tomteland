@@ -20,6 +20,23 @@ const STILL = 700
 /** Så länge utan att någon syns innan orsaken sägs. */
 const QUIET = 3000
 
+// Armar och ben (#1143) mäts mot en bild som sakta närmar sig det vanligaste i varje punkt. Det som hålls ute en kort stund
+// skiljer sig från den, utan att rummet behöver visas tomt först.
+/** Så mycket bilden i bakgrunden flyttar sig per bildruta, 0–255. */
+const DRIFT = 2
+const LIMB = 40
+/** Så långt från mitten, som del av bredden, som armen och benet ska nå. */
+const ARM = .22
+const LEG = .19
+/** Armen söks ovanför, benet under de här delarna av höjden. */
+const ARMS_ABOVE = .6
+const LEGS_BELOW = .65
+/** Midjan börjar här. */
+const WAIST = .5
+/** Så länge arm och ben får komma efter varandra. */
+const TOGETHER = 500
+type Limb = 'left' | 'right'
+
 export function createFollower(width: number, height: number) {
   const past: Uint8Array[] = []
   let center: number | undefined
@@ -27,6 +44,38 @@ export function createFollower(width: number, height: number) {
   // Åt vilket håll man är på väg, hur långt ut man har varit, när man senast rörde sig dit och var man vände sist.
   let heading = 0, far = 0, moved = 0, middle = 0
   const turns: { high?: number, low?: number } = {}
+  let rest: Uint8Array | undefined
+  const armAt: Partial<Record<Limb, number>> = {}, legAt: Partial<Record<Limb, number>> = {}
+  let legs = false
+  let last: Limb | undefined
+
+  /** Vilken sida armen och benet är ute åt just nu. Båda sidorna på en gång är ingendera. */
+  function limbs(frame: Uint8Array) {
+    rest ??= frame.slice()
+    const points = width * height, channels = frame.length / points
+    const from = turns.high !== undefined && turns.low !== undefined ? middle : width / 2
+    const out = new Uint8Array(points)
+    for (let i = 0; i < frame.length; i++) {
+      const diff = frame[i]! - rest[i]!
+      if (Math.abs(diff) > LIMB) out[Math.floor(i / channels)] = 1
+      rest[i]! += Math.sign(diff) * Math.min(DRIFT, Math.abs(diff))
+    }
+    const arm = { left: 0, right: 0 }, leg = { left: 0, right: 0 }, waist = { left: 0, right: 0 }
+    for (let i = 0; i < points; i++) {
+      if (!out[i] || (out[i - 1] ?? 0) + (out[i + 1] ?? 0) + (out[i - width] ?? 0) + (out[i + width] ?? 0) < 2) continue
+      const dx = i % width + .5 - from, y = Math.floor(i / width) / height
+      // Bilden är inte spegelvänd: spelarens vänster är bildens höger.
+      const side = dx > 0 ? 'left' : 'right'
+      if (y < ARMS_ABOVE && Math.abs(dx) > width * ARM) arm[side]++
+      if (y >= LEGS_BELOW && Math.abs(dx) > width * LEG) leg[side]++
+      if (y >= WAIST && y < LEGS_BELOW && Math.abs(dx) > width * LEG) waist[side]++
+    }
+    const one = ({ left, right }: Record<Limb, number>, least: number): Limb | undefined =>
+      left >= least && left >= right * 2 ? 'left' : right >= least && right >= left * 2 ? 'right' : undefined
+    // Ett ben når längre ut än midjan ovanför. Gör det inte det är det kroppen själv, nära kameran.
+    for (const side of ['left', 'right'] as const) if (waist[side] >= 4) leg[side] = 0
+    return { arm: one(arm, 6), leg: one(leg, 4) }
+  }
 
   // En punkt har ett värde (gråskala) eller tre (färg).
   function movement(frame: Uint8Array, before: Uint8Array) {
@@ -64,7 +113,8 @@ export function createFollower(width: number, height: number) {
   }
 
   /** Bilden är inte spegelvänd: spelarens vänster är bildens höger. */
-  function update(frame: Uint8Array, time: number): { side: Side, seen: boolean, trouble?: Trouble } {
+  type Found = { side: Side, seen: boolean, trouble?: Trouble, arm?: Limb, leg?: Limb, legs: boolean, stroke?: Limb }
+  function weight(frame: Uint8Array, time: number): Pick<Found, 'side' | 'seen' | 'trouble'> {
     started ??= time
     const before = past.length >= AGO ? past.shift() : past[0]
     past.push(frame.slice())
@@ -77,6 +127,18 @@ export function createFollower(width: number, height: number) {
     if (center === undefined) return { side: 'mid', seen: false, ...time - started > QUIET && { trouble: 'unseen' as const } }
     const way = heading && time - moved < STILL ? heading : Math.abs(center - middle) < width * OUT ? 0 : Math.sign(center - middle)
     return { side: way > 0 ? 'left' : way < 0 ? 'right' : 'mid', seen: true }
+  }
+  /** En bild in: var tyngden är, vilken arm och vilket ben som är ute, och om det blev ett skär. */
+  function update(frame: Uint8Array, time: number): Found {
+    const found = weight(frame, time)
+    const { arm, leg } = limbs(frame)
+    if (arm) armAt[arm] = time
+    if (leg) { legAt[leg] = time; legs = true }
+    const recent = (at?: number) => at !== undefined && time - at < TOGETHER
+    // Ett skär är arm och ben åt samma sida. Syns inte benen räcker armen och tyngden.
+    const stroke = (['left', 'right'] as const).find(side => side !== last && recent(armAt[side]) && (legs ? recent(legAt[side]) : found.side === side))
+    if (stroke) last = stroke
+    return { ...found, arm, leg, legs, stroke }
   }
   return { update }
 }

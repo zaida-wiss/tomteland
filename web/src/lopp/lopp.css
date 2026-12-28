@@ -22,14 +22,17 @@
 @media (prefers-reduced-motion: reduce) { .lopp-bana .skridsko-vy { transform: none } }
 
 /* Kanterna (#1143): lyser grönt med bock när man är tillräckligt långt ut. Bilden är speglad, så vänster är till vänster. */
-.lopp-kant { position: absolute; top: 0; bottom: 0; width: 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed #fff; box-sizing: border-box; background: rgb(13 32 62 / .35); color: #fff; font-size: 2rem; z-index: 1 }
+.lopp-kant { position: absolute; top: 0; bottom: 0; width: 26%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed #fff; box-sizing: border-box; background: rgb(13 32 62 / .35); color: #fff; font-size: 2rem; z-index: 1 }
 .lopp-kant[data-side=left] { left: 0; border-radius: 1rem 0 0 1rem }
 .lopp-kant[data-side=right] { right: 0; border-radius: 0 1rem 1rem 0 }
 .lopp-kant[data-next] { border-width: 5px }
 .lopp-kant[data-lit] { border-style: solid; background: rgb(22 120 55 / .85) }
 .lopp-kant small { font-size: 1rem; font-weight: bold }
-/* Stegen läses på några meters håll. */
-.skridsko ol.lopp-steg { display: flex; flex-direction: column; gap: .3rem; width: 100%; margin: 0; padding: 0; list-style: none; font-size: 1.3rem }
-.lopp-steg li { padding: .2rem .6rem; border: 3px dashed transparent; border-radius: .6rem }
-.lopp-steg li[aria-current] { border-color: currentColor; font-size: 1.8rem; font-weight: bold }
+/* Stegen: tre brickor, och det aktuella i stor text under, så att allt ryms och går att läsa på håll. */
+.skridsko ol.lopp-steg { display: flex; justify-content: center; gap: .5rem; margin: 0; padding: 0; list-style: none; font-size: 1.5rem }
+.lopp-steg li { min-width: 4rem; padding: .1rem .4rem; border: 3px dashed transparent; border-radius: .6rem }
+.lopp-steg li[aria-current] { border-color: currentColor }
 .lopp-steg li[data-done] { border: 3px solid currentColor; background: #16662f; color: #fff; font-weight: bold }
+.lopp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.lopp-kant [data-del] { font-size: 1rem; font-weight: bold; padding: 0 .3rem; border: 2px dashed currentColor; border-radius: .4rem; margin-top: .2rem }
+.lopp-kant [data-del][data-on] { border-style: solid; background: #16662f; color: #fff }
