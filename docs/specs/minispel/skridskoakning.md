@@ -27,10 +27,21 @@ Det enklaste är valt. Ändra det ägaren vill.
 - Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
 - Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
 - Klädlina med julstrumpor, isvak, granbåge, snödriva, pilar och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
-- Fartkänslan: skär-spår och snö som far ut från flyktpunkten, gran, lykta och snödriva som sveper förbi i kanterna och ett gung på nissen. Bara när någon åker.
-- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men dekoren står still.
+- Fartkänslan: se [bakgrunden rör sig](#bakgrunden-rör-sig-ägaren-2026-12-28-1190). Nissen gungar medan någon åker.
+- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men inget annat rör sig.
 
 Tolkningar, inte bekräftade: kameran följer mitten av klungan.
+
+## Bakgrunden rör sig (ägaren 2026-12-28, #1190)
+Ägaren: ”ja, bygg rörelsen i bakgrunden på båda banorna”. Gäller även [loppet](skridskolopp.md). Bakgrundsbilden byts inte vartannat skär, utan rör sig för varje skär:
+
+- Zoomen mot kyrkan och toningen mellan de stora bilderna följer hur långt man har kommit.
+- Granar, lyktor och snödrivor passerar förbi utanför isen, i samma perspektiv som hindren, och skär-spår och snö glider mot en. Allt flyttas bara av åkarnas framfart: fortare ju fortare de åker, och står de stilla står det stilla.
+- Sakerna ligger under hinder, spårlinjer, åkare och alven. Hinder, streck, spår och när ett hopp eller en duck räknas är oförändrade.
+- Med mindre rörelse (`prefers-reduced-motion`) zoomas inget och inget passerar förbi.
+- Bara TV:n, med `transform` och `opacity` och ägarens befintliga delbilder. Mobilen visar ingen bana.
+
+Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som hindren (mitten av dem som åker). I loppet följer sidorna mitten av alla i heatet, så att de rör sig när någon åker och aldrig backar, medan de stora bilderna fortsatt följer den sista kvar.
 
 ## Fyra spår och krascher (ägaren 2026-12-28, #1077)
 Ägaren: ”skridskospelet fungerar inte. De flyttar sig inte och de krockar in och man ramlar inte ner i isen”, ”sätt upp 4 spår framåt på banan, så att det kommer hinder på 4 banor”, ”man får byta spår om man vill”, ”oavsett vart man åker på banan så måste det finnas hinder”, ”man åker ut när man krashat”, ”klockan stoppas för den spelare som åkt in i något” och ”man blir informerad på skärmen” (telefonens).

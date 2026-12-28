@@ -67,13 +67,18 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expect(tv.locator('.skridsko-lage')).toContainText('Omgång 1 av 6')
   await expect(phones[4]!.locator('.skridsko')).toContainText('Du åker i omgång 2')
   await expect(phones[4]!.locator('video:not(.awake)')).toHaveCount(0)
-  // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Dekoren står still för den som vill ha mindre rörelse.
+  // Banan i perspektiv: alla på samma is, med hinder på väg mot dem. Inget passerar förbi för den som vill ha mindre rörelse.
   const bana = tv.locator('.skridsko-bana')
   await expect(bana.getByRole('img', { name: /^(Hoppa!|Ducka!|Byt spår!)$/ }).first()).toBeVisible()
-  const dekor = bana.locator('.skridsko-dekor img').first()
-  await expect(dekor).toHaveCSS('animation-name', 'none')
+  const sidorna = bana.locator('.skridsko-omgivning')
+  await expect(sidorna).toBeHidden()
   await tv.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect(dekor).toHaveCSS('animation-name', 'skridsko-sida')
+  await expect(sidorna).toBeVisible()
+  // #1190: före start har ingen åkt, så sidorna står helt stilla.
+  const lage = () => sidorna.locator('img').evaluateAll(all => all.map(i => (i as HTMLElement).style.transform).join())
+  const fore = await lage()
+  await tv.waitForTimeout(500)
+  expect(await lage()).toBe(fore)
   await tv.emulateMedia({ reducedMotion: 'reduce' })
   // Kyrkan långt bort i början, den nära först mot slutet. Ingen zoom med mindre rörelse.
   const vyer = bana.locator('.skridsko-vy')
