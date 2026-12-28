@@ -2,14 +2,14 @@ import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { presentation, cast, framkommet, alarmText } from './presentation.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { narration, narrationManuscript, larmId } from './narration.js'
+import { narration, narrationManuscript, scripted, larmId } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
 import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
-import { comment, nameClip, type Quip } from './quips.js'
+import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, drawExtra, drawOrder, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
@@ -39,6 +39,8 @@ export type Game = {
   race?: Race
   /** Berättarens skämt när någon åker ut (#1108). */
   quip?: Quip
+  /** När berättaren får tipsa den som kört fast (#1115). */
+  nudge?: Nudge
   /** Låses vid start: minispelen spelas på sina lottade platser (#720). */
   wired?: true
   mystery?: Mystery
@@ -153,6 +155,7 @@ export type Command =
   | { type: 'host', action: 'menu' }
   | { type: 'ready' | 'override', phase: Phase, player: string }
   | { type: 'timeout' }
+  | { type: 'nudge' }
   /** Ändrar inget själv, men låter spelet reagera på att anslutningar ändrats (till exempel Would you rather). */
   | { type: 'sync' }
   | { type: 'charadeguess', phase: Phase, player: string, card: string }
@@ -226,7 +229,9 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     return said !== game.told ? { ...game, told: said } : undefined
   }
   const applied = playOn(game, command, context)
-  const played = applied && holdRound(game, syncUtslag(addEarned(game, context ? comment(game, applied, context) : applied), context), context)
+  const held = applied && holdRound(game, syncUtslag(addEarned(game, applied), context), context)
+  // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
+  const played = held && context ? comment(game, held, context, scripted(held)) : held
   return played?.told && played.told !== narration(played) ? { ...played, told: undefined } : played
 }
 
@@ -510,6 +515,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     if (command.type === 'sync') return game
     if (!['ready', 'override', 'leave', 'pause', 'resume', 'host'].includes(command.type)) return
   }
+  // Berättarens tips (#1115) är ett eget kommando, så att det aldrig tar spelens tidsgränser.
+  if (command.type === 'nudge') return context && nudgeDue(game, context.now) ? nudged(game, context, scripted(game)) : undefined
   if (command.type === 'start') {
     const count = new Set(command.players).size
     const mode = command.mode ?? 'full'
