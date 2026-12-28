@@ -727,8 +727,17 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
 }
 
 // Ett köp, samtal eller uppdrag, per spelare och plats. Det stoppar också dubbeltryck (#220).
+// Köpen är öppna i väntan efter minispelet och under auktionen, tills allt är sålt.
+const shopOpen = (game: Game) => !!game.wait || (!!game.auction && !game.auction.resolved)
+
+// Pengarna i det egna budet är reserverade, så att ett köp aldrig kan göra saldot negativt.
+function spendable(game: Game, player: string) {
+  const bid = game.auction && !game.auction.resolved ? game.auction.bids.find(b => b.player === player) : undefined
+  return (game.coins?.[player] ?? 0) - (bid?.amount ?? 0)
+}
+
 function canBuy(game: Game, player: string) {
-  return !!game.wait && !game.paused && !game.winner && !game.left.includes(player)
+  return shopOpen(game) && !game.paused && !game.winner && !game.left.includes(player)
     && game.calls?.[player]?.phase !== game.phase && game.missionBought?.[player] !== game.phase
     // Ett samtal som väntar på stugan får inte skrivas över av ett nytt köp (#1117).
     && !(game.calls?.[player] && !game.calls[player]!.done)
@@ -737,7 +746,7 @@ function canBuy(game: Game, player: string) {
 // Ett uppdrag kostar lika mycket som ett samtal. Raden i listan väljs först när man startar det (#496).
 function buyMission(game: Game, player: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
-  if (!game.players.includes(player) || !canBuy(game, player) || coins < CALL_PRICE) return
+  if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     missions: { ...game.missions, [player]: [...game.missions?.[player] ?? [], { id: randomUUID() }] },
@@ -747,7 +756,7 @@ function buyMission(game: Game, player: string): Game | undefined {
 
 function buyCall(game: Game, player: string, villager: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
-  if (!canBuy(game, player) || coins < CALL_PRICE) return
+  if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     calls: { ...game.calls, [player]: { villager, phase: game.phase } }
@@ -759,9 +768,9 @@ function callView(game: Game, player: string): GameView['call'] {
   // Köpta samtal ringer bara i detektivstugan (#1117). Annars väntar de dit.
   const unheard = call && !call.done ? call : undefined
   const active = game.wait?.after ? unheard : undefined
-  if (game.left.includes(player) || game.winner || (!game.wait && !unheard)) return
+  if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
   return {
-    price: CALL_PRICE, coins: game.coins?.[player] ?? 0, open: canBuy(game, player),
+    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
     ...unheard && !active && { queued: true as const },
     ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
   }
