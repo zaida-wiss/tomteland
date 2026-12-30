@@ -7,6 +7,8 @@ Vid paus fryser klockan. Om en deltagare tappar nätet pausas tävlingen automat
 
 Mobilen rapporterar när sidan blir dold eller synlig via `visibilitychange`. Om servern har fått signalen att sidan är dold när kontakten bryts fortsätter klockan. Vid återanslutning efter ett sådant appbyte får spelaren direkt fortsätta. Om operativsystemet bryter anslutningen före signalen kan servern inte särskilja ett appbyte från ett nätfel. Detta behöver testas på fysiska enheter i #4.
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Lag över tio spelare (beslut 2026-12-28)
 Ägaren: ”endast om man är fler än 10 spelare blir det lag, men då syns två samtidigt på tv, eller 3 om det är över 20”, och ”så ska även charader vara”. Tolkningar som ägaren inte har bekräftat:
 
@@ -48,7 +50,7 @@ Den som gissar rätt får poäng efter hur snabbt det gick: 80 direkt när klock
 - TV:ns resultat visar var och ens poäng, mobilen den egna.
 
 ### Antal charader och vem som visar
-Sex charader oavsett antal spelare (ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
+Minst sex charader, och fler när det behövs för att alla ska få visa (ägaren 2026-12-30, [alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288); ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
 
 - Upp till 6 spelare turas om i fast ordning, flera varv.
 - Vid 2 och 3 spelare visar alla lika ofta, även den som inte gärna står i centrum (#577).

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView, HostStep } from '@tomteland/shared'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Icon } from './Icon'
+import { Forval } from './Forval'
 import { ValjMysterium } from './ValjMysterium'
 import './meny.css'
 
@@ -38,7 +39,7 @@ export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckni
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
 // `remote` är mobilen som har fått TV-kontrollen (#1213): bara det som för spelet framåt.
-export function HostBar({ game, host, end, viewer, remote }: { viewer?: boolean, remote?: boolean, game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
+export function HostBar({ game, host, end, viewer, remote }: { viewer?: boolean, remote?: boolean, game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep | number) => void, end: () => void }) {
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
@@ -60,6 +61,7 @@ export function HostBar({ game, host, end, viewer, remote }: { viewer?: boolean,
   return (
     <div className={remote ? 'tv-kontrollen' : 'host-bar'} role="group" aria-label={remote ? 'TV-kontrollen' : 'TV:ns val'}>
       {remote ? <span><Icon name="remote" />Du styr TV:n</span> : <SoundButton />}
+      <Forval game={game} host={host} />
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet"><Icon name="play" /></button>
         : !timing && !reaction && !letters && !skating && !race && !parcel && <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}

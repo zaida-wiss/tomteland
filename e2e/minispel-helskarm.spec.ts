@@ -90,6 +90,13 @@ test('varje minispel har bakgrunden över hela TV:n, utan ruta, med alven i vän
       await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()
       await check(name, '4-resultat')
       await goOn(tv)
+      // #1288: vissa spel spelas ett varv till. Även den vyn ska rymmas, sedan går TV:n tillbaka till menyn.
+      const again = tv.getByRole('heading', { name: 'Omgång 2 av 2' })
+      await expect(tv.locator('.meny button').first().or(again)).toBeVisible()
+      if (await again.isVisible()) {
+        await check(name, '5-omgang-2')
+        await tv.getByRole('button', { name: 'Tillbaka till menyn' }).click()
+      }
       await expect(tv.locator('.meny button')).toHaveCount(12)
     })
   }

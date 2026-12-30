@@ -37,3 +37,11 @@ it('ljudknappen stoppar medan rösten hörs och säger till om den inte går att
 it('säger inget meddelande innan man har svarat', () => {
   expect(renderToStaticMarkup(<CallView answered={false} message="Hemligt" onAnswer={() => {}} />)).not.toContain('Hemligt')
 })
+
+// #1230 (ägaren 2026-12-30): vid svara-knappen står uppmaningen, och den går att få uppläst. Efter svaret är den borta.
+it('ber om hörlurar vid svara-knappen, med ljudknapp', () => {
+  const ringing = renderToStaticMarkup(<CallView answered={false} message="Hej" onAnswer={() => {}} />)
+  expect(ringing).toContain('Ta på dig hörlurar eller sänk volymen')
+  expect(ringing).toContain('aria-label="Läs upp uppmaningen"')
+  expect(renderToStaticMarkup(<CallView answered message="Hej" onAnswer={() => {}} />)).not.toContain('sänk volymen')
+})

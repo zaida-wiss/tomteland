@@ -2,6 +2,8 @@
 Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#457](https://github.com/zaida-wiss/tomteland/issues/457). Tidtagningen och TV:ns förberedelsevy är byggda (#525, #526) och nås från utvecklingsvyn. Resultatlistan finns, och poängen går [på tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218) (#1218). Bygget: [#524](https://github.com/zaida-wiss/tomteland/issues/524).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
+I Bara minispel spelas det en gång till så att alla får köra två gånger ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288), ägaren 2026-12-30).
+
 ## Idé
 Spelarna blåser upp en ballong i en mugg för att flytta ett antal muggar från en plats till en annan. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
