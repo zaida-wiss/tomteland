@@ -27,12 +27,13 @@ function finished(game: Game) {
   for (const player of online) game = run(game, { type: 'ready', phase: game.phase, player })
   // Hoppar till sista av de sex charaderna (#577), så att minispelet tar slut efter den.
   game = { ...game, series: { ...game.series!, index: 5 } }
-  for (const player of ['b', 'c']) {
+  // b trycker en sekund in och c efter drygt 20 sekunder, och får därför tio poäng mindre.
+  for (const [player, at] of [['b', 15000], ['c', 35000]] as const) {
     const card = view(game, player, 15000).minigame!.cards!.find(c => c.text === view(game, 'a', 15000).minigame!.prompt)!.id
-    game = run(game, { type: 'charadeguess', phase: game.phase, player, card }, 15000)
+    game = run(game, { type: 'charadeguess', phase: game.phase, player, card }, at)
   }
   // Förbi utfallet till resultatlistan (#760).
-  return run(game, { type: 'host', action: 'skip' }, 15000)
+  return run(game, { type: 'host', action: 'skip' }, 35000)
 }
 
 describe('platsens resultat', () => {

@@ -38,7 +38,7 @@ Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelsern
 - Utslaget mäts mot kroppens bredd (15 procent åt sidan), så att man inte behöver nå bildens kanter.
 - Efter 2 sekunder åt ett håll börjar nissen driva, och når drivan från mitten på 2,5 sekunder. Varje skär för tillbaka mot mitten.
 - Heatet slutar när alla anslutna är i mål eller ute (en avåkning syns 3 sekunder), senast efter 60 sekunder.
-- Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Potten, 50 tomtepengar per spelare, delas mellan dem som kom i mål.
+- Placering: i mål efter tid, sedan de som var kvar på banan efter sträcka, sist de som åkte ut. Den som kom i mål får [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218), 80 till 20 över minuten, som tomtepengar. Övriga får 0 (ägaren 2026-12-30, #1218, ersätter potten).
 - [Övning före Redo](skridskoakning.md#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje heat. Minst 2 spelare.
 - Vänster- och högerknappar finns bara bakom ♿-symbolen (ägaren). Växelvisa tryck ger samma fart som skär, och med knappar kan man inte driva.
 - Den som väntar kan öva, utan att något skickas.

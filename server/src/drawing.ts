@@ -3,6 +3,7 @@ import { DRAWING_WORDS } from './drawingWords.js'
 import { PICTURED } from './drawingPictures.js'
 import { alike } from './drawingAlike.js'
 import { EASY, category } from './drawingKinds.js'
+import { timePoints } from './timePoints.js'
 
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
 
@@ -51,6 +52,8 @@ export type Turn = {
   cards: Record<string, string[]>
   /** De som har tryckt på rätt bild, i ordning. */
   correct: string[]
+  /** Poängen för var och en av de rätta, i samma ordning (#1218). */
+  won?: number[]
   /** Fel tryck: klockans återstående tid när spelarens lås släpper. Står stilla under paus, som klockan. */
   locks?: Record<string, number>
   /** Ritaren är ett barn och får lätta ord. */
@@ -163,7 +166,8 @@ export function guessDrawing(turn: Turn, player: string, id: string, now: number
   const lock = turn.locks?.[player]
   if (time <= 0 || lock !== undefined && time > lock) return
   if (id !== cardId(turn.word)) return { ...turn, locks: { ...turn.locks, [player]: time - LOCK_TIME } }
-  return { ...turn, correct: [...turn.correct, player] }
+  const limit = turn.time ?? DRAWING_TIME
+  return { ...turn, correct: [...turn.correct, player], won: [...turn.won ?? [], timePoints(limit - time, limit)] }
 }
 
 // Ångra och Börja om (#507): de borttagna punkterna räknas inte mot turens gräns (beslut 2026-12-24).

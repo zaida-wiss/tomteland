@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { POT_PER_PLAYER, prizes } from './pot.js'
+import { timePoints } from './timePoints.js'
 
 // Skridskoåkningen (#1016): serverns regler. Mobilen tolkar kameran och skickar bara rörelser. Servern räknar var
 // nisserna är. Reglerna står i docs/specs/minispel/SKRIDSKOAKNING.md.
@@ -66,8 +66,8 @@ export type Skating = {
   totals: Record<string, number>
   /** Sammanlagd sträcka: bland dem med samma tid går den som kom längst före. */
   reach: Record<string, number>
-  /** De som har klarat ett hinder eller kommit i mål minst en gång, och därför får del av potten. */
-  arrived: string[]
+  /** Poängen för tiden i de omgångar man kom i mål (#1218). Saknas i spel sparade före dess. */
+  points?: Record<string, number>
   /** Vad var och en senast kraschade i, tills hen själv åker igen (#1159). */
   crashed?: Record<string, NonNullable<Skater['out']>>
   /** Sätts medan spelet är pausat. */
@@ -129,7 +129,7 @@ export function startSkating(game: Game, context: RoundContext): Game | undefine
   const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (players.length < 2) return
   const heats = schedule(players)
-  const skating: Skating = { round: 1, heats, start: context.now + FIRST_COUNTDOWN, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(heats[0]!), totals: {}, reach: {}, arrived: [] }
+  const skating: Skating = { round: 1, heats, start: context.now + FIRST_COUNTDOWN, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(heats[0]!), totals: {}, reach: {} }
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, skating }
 }
 
@@ -247,29 +247,29 @@ function endRound(game: Game, skating: Skating, context: RoundContext): Game {
   const raced = players.filter(p => skating.skaters[p])
   const totals = { ...skating.totals }
   const reach = { ...skating.reach }
+  const points = { ...skating.points }
   for (const p of raced) {
     totals[p] = (totals[p] ?? 0) + (skating.skaters[p]!.ms ?? ROUND_LIMIT)
     reach[p] = (reach[p] ?? 0) + skating.skaters[p]!.pos
+    const { ms } = skating.skaters[p]!
+    points[p] = (points[p] ?? 0) + (ms === undefined ? 0 : timePoints(ms, ROUND_LIMIT))
   }
   const crashed = { ...skating.crashed }
   for (const p of raced) {
     if (skating.skaters[p]!.out) crashed[p] = skating.skaters[p]!.out
     else delete crashed[p]
   }
-  const arrived = players.filter(p => skating.arrived.includes(p) || skating.skaters[p]?.ms !== undefined || !!skating.skaters[p]?.passed)
   if (skating.round < ROUNDS) {
     const round = skating.round + 1
     const next = skating.heats[round - 1]!.filter(p => !game.left.includes(p))
-    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, arrived, crashed, checked: undefined } }
+    return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, points, crashed, checked: undefined } }
   }
-  // Potten delas efter sammanlagd tid, sedan sträcka, mellan dem som har klarat något.
-  const order = [...players].sort((a, b) => totals[a]! - totals[b]! || reach[b]! - reach[a]!)
-  const prize = prizes(POT_PER_PLAYER * players.length, arrived.length)
-  let paid = 0
-  const results = order.map((player, index) => ({ player, place: index + 1, ms: totals[player]!, amount: arrived.includes(player) ? prize[paid++]! : 0 }))
+  // Flest poäng vinner. Vid lika går kortast sammanlagd tid före, sedan längst sträcka.
+  const order = [...players].sort((a, b) => (points[b] ?? 0) - (points[a] ?? 0) || totals[a]! - totals[b]! || reach[b]! - reach[a]!)
+  const results = order.map((player, index) => ({ player, place: index + 1, ms: totals[player]!, amount: points[player] ?? 0 }))
   const coins = { ...game.coins }
   for (const { player, amount } of results) if (amount) coins[player] = (coins[player] ?? 0) + amount
-  return { ...game, coins, skating: { ...skating, totals, reach, arrived, finished: true, results } }
+  return { ...game, coins, skating: { ...skating, totals, reach, points, finished: true, results } }
 }
 
 export const skipSkating = (game: Game): Game => ({ ...game, skating: { ...game.skating!, finished: true } })

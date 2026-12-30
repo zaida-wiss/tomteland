@@ -15,7 +15,6 @@ import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, time
 import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
-import { guessReward } from './guessReward.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
 import { moveWaiting, redoSorting, setSortingSize, skipSorting, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { castVote, reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
@@ -325,7 +324,7 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
       const match = game.drawingMatch
       if (!next || !match) return
       if (next.correct.length === current.correct.length) return put(next)
-      return { ...put(next)!, drawingMatch: { ...match, points: { ...match.points, [command.player]: (match.points[command.player] ?? 0) + guessReward(current.correct.length) } } }
+      return { ...put(next)!, drawingMatch: { ...match, points: { ...match.points, [command.player]: (match.points[command.player] ?? 0) + next.won!.at(-1)! } } }
     }
   }
 }
@@ -998,7 +997,7 @@ function drawingGameView(game: Game, turns: Turn[], player: string | undefined, 
       boards: turns.map(turn => ({
         ...drawingView(turn, undefined, now), team: turn.team ?? 0,
         drawer: game.players.indexOf(turn.drawer) + 1, correct: turn.correct.map(p => game.players.indexOf(p) + 1),
-        won: turn.correct.map((_, rank) => guessReward(rank))
+        won: turn.won ?? []
       }))
     }
   }
