@@ -199,8 +199,10 @@ it('ett avslutat spel sparas med tidpunkten då det blev klart', async () => {
 // #632: en köpt fördel används från mobilen i förberedelsen före minispelet, och försvinner ur spelarens panel.
 it('en köpt fördel används från mobilen och försvinner, och TV:n får aldrig se den', async () => {
   const advantage = { id: 'f1', kind: 'peek' as const, price: 40 }
-  const { tv, phones, players } = await roundSeven('round-7', ([first]) => ({
-    ready: [], advantages: { [first]: [advantage] }
+  const { tv, phones, players } = await roundSeven('round-7', ([first, second]) => ({
+    ready: [], advantages: { [first]: [advantage] },
+    // Den andra har hört ett fritt samtal, så att Tjuvkika (#497) har något att visa.
+    tips: [{ player: second, phase: 'round-6', rings: 1, text: 0, answered: true }]
   }))
   const phone = collect(phones[0])
   const screen = collect(tv)

@@ -57,5 +57,7 @@ I dagens kod får alla samma ledtrådar i olika ordning (2026-12-26). Det är [e
 
 Delade ledtrådar och köpta samtal ger inte alla fyra tidigare (tolkning 2026-12-30, ej bekräftad, samma som [Validator](MYSTERY_VALIDATOR_SPEC.md#progression)).
 
+Tjuvkika ger en annan spelares ledtråd men aldrig den sista (samtal 9). Utan den finns alltid minst två möjliga föremål, hur många ledtrådar man än har samlat. Den räknas som köpt information i spridningsgränsen nedan (tolkning 2026-12-30, ej bekräftad, [#497](https://github.com/zaida-wiss/tomteland/issues/497)).
+
 ## Spridningsgräns för köpt information (2026-12-20, ändrad 2026-12-26)
 Identisk köpt information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller inte de fria samtalen (ägaren 2026-12-26). Den gäller sammantaget över köpta samtal och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.

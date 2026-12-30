@@ -1,6 +1,11 @@
 /* Fördelarna i sin låda (#449, #632). Själva lådan finns i lada.css. */
 /* Fördelen är en knapp: symbol och namn (#632). */
 main:not(.tv) .fordelar .lada-panel li button { display: grid; justify-items: center; align-content: start; gap: .25rem; min-width: 0; min-height: 48px; margin: 0; padding: .25rem; font: inherit; font-size: 1rem; line-height: 1.2; text-align: center; color: inherit; background: none; border: 0; box-shadow: none }
+/* Vad fördelen visade (#497): text och ljudknapp. */
+.fordel-svar { display: grid; justify-items: center; gap: .5rem; width: 100%; color: #fff7db; text-align: center }
+.fordel-svar h2 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; margin: 0; font: 400 1.4rem/1.25 var(--script); color: #ffd36b }
+.fordel-svar p { margin: 0; line-height: 1.35 }
+.fordel-svar .fordel-bild { width: 2rem; height: 2rem }
 /* Vald fördel (#632): vad den gör, vem den gäller och Använd. */
 .fordelar-val { display: grid; justify-items: center; gap: .5rem; padding: .75rem .5rem; position: relative; text-align: center }
 .fordelar-val h3 { display: flex; align-items: center; gap: .4rem; margin: 0; padding: 0 48px; font-size: 1.1rem; min-height: 48px }

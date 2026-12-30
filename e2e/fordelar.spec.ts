@@ -1,6 +1,7 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
+import { giveView } from './spelvy.js'
 import { violations, expectPlayers, skipWyr } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -187,4 +188,35 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   await region.getByRole('button', { name: 'Tillbaka' }).click()
   await expect(region.getByRole('listitem')).toHaveCount(5)
   for (const screen of [phone, other]) await screen.close()
+})
+
+// #497: svaret från Tjuvkika ryms på den minsta mobilen och läses upp del för del.
+test('Tjuvkika: svaret syns före minispelet, ryms på mobilen och läses upp', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+  await giveView(phone, {
+    answer: { kind: 'peek', nr: 1, seat: 1, found: true, text: 'Psst … jag har hört något. Den skyldige har inte en grön luva. Det hände där man måste ha mössan på.', clip: 'ledtrad-psst+ledtrad-plats-kall' },
+    preparation: { about: 'Gör charader.', missing: [1], votes: 0, voted: false, ready: false }
+  })
+  const clips: string[] = []
+  phone.on('request', request => { if (request.url().endsWith('.mp3')) clips.push(new URL(request.url()).pathname) })
+  await joinGame(phone, url!)
+  await expectPlayers(tv, 1)
+  const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
+  await joinGame(other, url!)
+  await expectPlayers(tv, 2)
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await expect(phone.getByRole('heading', { name: /^Tjuvkika:/ })).toBeVisible()
+  expect(await violations(phone), 'mobil Tjuvkika').toEqual([])
+  await expectNothingCut(phone, 'mobil Tjuvkika')
+  await expectMobileFit(phone)
+  await phone.locator('.fordel-svar').getByRole('button', { name: 'Läs upp' }).click()
+  await expect.poll(() => clips).toContain('/audio/ledtrad-plats-kall.mp3')
+  await phone.screenshot({ path: 'test-results/tjuvkika-mobil.png' })
+  // Först när svaret är stängt kommer förberedelsen tillbaka.
+  await phone.locator('.fordel-svar').getByRole('button', { name: 'Stäng' }).click()
+  await expect(phone.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const page of [phone, other]) await page.context().close()
 })

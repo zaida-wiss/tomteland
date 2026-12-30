@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Advantage, GameView } from '@tomteland/shared'
-import { Fordelar, FordelVal, usable } from './Fordelar'
+import { Fordelar, FordelSvar, FordelVal, usable } from './Fordelar'
 
 const advantage = (kind: Advantage['kind']) => ({ id: 'f1', kind, price: 40 })
 const choices = [{ seat: 2, name: 'Glimma' }, { seat: 3, name: 'Pontus' }]
@@ -55,4 +55,18 @@ it('användning är inte tillåten under minispel, efter minispel, under Would y
   expect(usable(view({ wait: { after: false, remaining: 1000 } }))).toBe(false)
   expect(usable(view({ preparation: { about: 'x', missing: [], votes: 0, voted: false, ready: false }, paused: true }))).toBe(false)
   expect(usable(view({}))).toBe(false)
+})
+
+// #497: bara den som tjuvkikade får se svaret, med text och uppläsning.
+it('Tjuvkika visar vems ledtråd det är, texten och en ljudknapp', () => {
+  const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'peek', nr: 1, seat: 2, found: true, text: 'Det var inte vanten.', clip: 'ledtrad-psst' }} names={['Anna', 'Glimma']} close={() => {}} />)
+  expect(html).toContain('Glimma')
+  expect(html).toContain('Det var inte vanten.')
+  expect(html).toContain('aria-label="Läs upp"')
+})
+
+it('fanns inget nytt får man veta att fördelen är kvar', () => {
+  const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'peek', nr: 1, seat: 2, found: false }} names={['Anna', 'Glimma']} close={() => {}} />)
+  expect(html).toContain('Glimma har ingen ny ledtråd. Din Tjuvkika är kvar.')
+  expect(html).not.toContain('Läs upp')
 })

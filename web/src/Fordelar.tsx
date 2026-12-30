@@ -4,6 +4,7 @@ import { Icon } from './Icon'
 import { Bild } from './Bild'
 import { ElfPicker, type Choice } from './ElfPicker'
 import { Lada } from './Lada'
+import { ReadAloud } from './ReadAloud'
 import './fordelar.css'
 
 // `picks`: man väljer en spelare före Använd. Vid Peka ut väljer man efter (#493).
@@ -21,6 +22,19 @@ export function usable(game: GameView) {
 }
 
 export const NAMES = Object.fromEntries(Object.entries(KINDS).map(([kind, { name }]) => [kind, name])) as Record<Advantage['kind'], string>
+
+// Vad den använda fördelen visade (#497, #498). Bara på den egna mobilen.
+export function FordelSvar({ answer: { kind, seat, found, text, clip }, names = [], close }: { answer: NonNullable<GameView['answer']>, names?: string[], close: () => void }) {
+  const who = names[seat - 1] ?? 'Nisse ' + seat
+  return (
+    <div className="fordel-svar" role="status">
+      <h2><Bild name={kind} />{KINDS[kind].name}: {who}</h2>
+      {found ? <p>{text}</p> : <p>{`${who} har ingen ny ledtråd. Din ${KINDS[kind].name} är kvar.`}</p>}
+      {found && clip && <ReadAloud clip={clip} />}
+      <button type="button" className="nasta" onClick={close}>Stäng</button>
+    </div>
+  )
+}
 
 type ValProps = {
   advantage: Advantage, choices: Choice[], usable: boolean, target?: number

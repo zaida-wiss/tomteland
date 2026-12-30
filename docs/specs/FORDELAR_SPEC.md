@@ -9,7 +9,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
-- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). I dag säljs därför Hacker ([#362](https://github.com/zaida-wiss/tomteland/issues/362)) och Peka ut; utvecklingsläget säljer alla fem. Alla fem ska byggas klart och säljas på varje auktion (ägaren 2026-12-30).
+- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). Alla fem säljs på varje auktion så snart de fungerar, så att man inte vet i förväg vilka som blir bra att använda (ägaren 2026-12-30, [#341](https://github.com/zaida-wiss/tomteland/issues/341)). I dag säljs Tjuvkika, Hacker och Peka ut; utvecklingsläget säljer alla fem.
 
 ## Så visas fördelarna (beslut 2026-12-23, #462)
 - Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
@@ -40,6 +40,13 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 | Peka ut | bud (ersätter fast 50). Bara för nöje. Se [PEKA_UT_SPEC](PEKA_UT_SPEC.md) | [beslut 2026-12-22](../DECISIONS.md) |
 
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
+
+## Tjuvkika (tolkningar 2026-12-30, ej bekräftade, #497)
+- ”Nyaste” är den ledtråd den valda spelaren senast har hört, i fria samtal, köpta samtal eller med Tjuvkika.
+- Man får bara en ledtråd som säger något man inte redan har hört eller köpt. Ledtråden hamnar i spelboken med de andra.
+- Svaret visas på den egna mobilen före minispelet, med ljudknapp.
+- Finns inget nytt får man veta det direkt och i sammanställningen, och fördelen är kvar. En köpt fördel förbrukas aldrig utan verkan.
+- Lösbarheten: Tjuvkika ger aldrig den sista ledtråden och räknas som köpt information ([mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26)).
 
 ## Hacker (#362)
 Man väljer en spelare i förberedelsen, står över platsens minispel och får dubbelt så många tomtepengar som hen tjänar där. Gäller alla minispel i spelordningen, också dem med [poäng på tid](minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218). Den valda behåller sina.

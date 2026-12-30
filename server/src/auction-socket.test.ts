@@ -4,9 +4,10 @@ import { randomUUID } from 'node:crypto'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
+import { AUCTION_ITEMS, ITEMS, SOLD_ITEMS } from './auction.js'
 import { createServer } from './server.js'
 
-// #1219: auktionen hålls även utan utvecklingsläget, med det som går att använda till salu (#362: Hacker). Testgräns: servern över socket.
+// #1219: auktionen hålls även utan utvecklingsläget, med det som går att använda till salu (#362, #497). Testgräns: servern över socket.
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
 
@@ -41,12 +42,14 @@ async function firstAuction(devTools: boolean) {
   })
 }
 
-it('säljer Hacker och Peka ut i spelet', async () => {
+it('säljer bara det som går att använda i spelet, och berättaren säger bara det', async () => {
   const game = await firstAuction(false)
-  expect(game.auction!.items).toEqual(['hacker', 'point'])
-  expect(game.narration).toBe('berattare-auktion')
-  expect(game.narrationText).toContain('Hacker')
-  expect(game.narrationText).toContain('Peka ut')
+  expect(game.auction!.items).toEqual(SOLD_ITEMS)
+  expect(game.narration!.split('+')[0]).toMatch(/^berattare-auktion/)
+  for (const kind of AUCTION_ITEMS) {
+    if (SOLD_ITEMS.includes(kind)) expect(game.narrationText, kind).toContain(ITEMS[kind].name)
+    else expect(game.narrationText, kind).not.toContain(ITEMS[kind].name)
+  }
 })
 
 it('säljer alla fem i utvecklingsläget', async () => {

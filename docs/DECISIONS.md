@@ -3,8 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Välja mysterium före start (ägaren, [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)). Inte byggt
+Ägaren: ”då tycker jag man ska kunna välja mysterium när man ska spela hela.” och ”man ska kunna välja vilket spel man ska ha så att det säkert är något som ingen har spelat. Man ska kunna se innan spelet börjar vilket mysterium man spelar.” Rubrik och bild för det valda mysteriet syns på TV:n före start, även när det lottats, och går att byta innan start. Listan avslöjar varken vad eller varför. Tolkning: lottat är förvalt.
+
 ## 2026-12-30 – Varje mysterium har en fast, rolig förklaring (ägaren, [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)). Inte byggt
-Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” Varje mysterium har en egen fast förklaring. **Vad** (föremål) och **varför** (motiv) hör därför till mysteriet, medan **vem** och **var** lottas vid varje spel. Förklaringen stämmer för alla lottade vem och var och visas vid avslöjandet. Larm och introtexter avslöjar inte vad eller varför, och ledtrådarna sållar fortfarande alla fyra. Sanningen lämnar inte servern före avslöjandet.
+Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” Varje mysterium har en egen fast förklaring. **Vad** (föremål) och **varför** (motiv) hör därför till mysteriet, medan **vem** och **var** lottas vid varje spel. Förklaringen stämmer för alla lottade vem och var, passar den skyldiges karaktär (ägaren: ”Så länge det passar ihop med karaktären också.”) och visas vid avslöjandet. Alla 30 kan fortfarande misstänkas och vara skyldiga. Larm och introtexter avslöjar inte vad eller varför, och ledtrådarna sållar fortfarande alla fyra. Sanningen lämnar inte servern före avslöjandet.
 
 Följden, som ägaren godtar: vad och varför står i det offentliga repot och är desamma när samma mysterium spelas igen. Det ersätter för dem att alla fyra lottas, och är ett undantag från att inga lösningar läggs i repot.
 
@@ -19,6 +22,9 @@ Följden, som ägaren godtar: vad och varför står i det offentliga repot och �
 
 ## 2026-12-30 – Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266))
 Ägaren: ”det går bra att kunna peka ut den skyldiga tidigare, men det ska vara svårare att få alla 4 kategorier.” Ersätter att ingen entydig lösning får finnas före tionde minispelet (2026-12-18) och före det sista varvets samtal (2026-12-26), för vem. Alla fyra tillsammans ska fortfarande vara svåra att få före slutet.
+
+## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
+Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
 
 ## 2026-12-30 – Hålet i isen och 20 nya barnvänliga mysterier (ägaren, [#1265](https://github.com/zaida-wiss/tomteland/issues/1265))
 Ägaren: ”Och det vill jag ha med, men jag vill ju också ha 20 liknande mysterium som är barnvänliga.” Familjeläget har nu 23 mysterier. Skyldig, föremål, plats och motiv lottas och låses vid start, som förut.
