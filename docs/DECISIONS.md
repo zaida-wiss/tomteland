@@ -11,6 +11,9 @@ Tolkningar, ej bekräftade: den som använder den läser ”Du gör ett tjuvknep
 ## 2026-12-30 – Nya bilder på de fem fördelarna (ägaren, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). Byggt
 De fem knapparna får ägarens målade bilder: bruten rulle (Avslöja uppdrag), kikare (Tjuvkika), hänglås med nyckel (Friköp), vante som lägger ett mynt i en pung (Tjuvknep) och träpil med rosett (Peka ut). Ersätter kuvert, penningpåse, dator och vante från 2026-12-27. Namnet står kvar i text på knappen och är dess tillgängliga namn. Bilderna syns överallt där fördelen visas, även på auktionen. Samtal och uppdrag är oförändrade.
 
+## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
+Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
+
 ## 2026-12-30 – Varje nisse hör till en plats efter sin syssla (ägaren, [#901](https://github.com/zaida-wiss/tomteland/issues/901)). Byggt
 Ägaren: ja, koppla varje nisse till en plats efter rollen, så länge det inte gör mysteriet för förutsägbart att lösa. Platsen är fast och står i nissens text. Tolkningar, ej bekräftade: tre nissar per plats; fem av 30 skyldiga hör till platsen där det hände, aldrig två vid samma plats; parningen och meningarna är förslag. Står i [nissarna](specs/NISSAR_SPEC.md#varje-nisses-plats-i-byn-ägaren-2026-12-30).
 
