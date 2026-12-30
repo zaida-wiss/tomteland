@@ -11,7 +11,7 @@ import { localStore, type Session } from './store.js'
 import { newGame, play, view, WAIT_TIME, type Game } from './engine.js'
 import { createMystery } from './mystery.js'
 import { sampleCatalogue } from './story-blocks.js'
-import { clueManuscript, confirmations, possibilities, sentence } from './clues.js'
+import { clueManuscript, clueText, confirmations, possibilities, sentence } from './clues.js'
 import { NISSE_IDS } from './nisseTexter.js'
 
 // Testgräns (#904): createMystery() för ledtrådarna, och play()/view() för vem som får vad.
@@ -62,6 +62,12 @@ it.each([2, 10, 11, 21, 30])('%i spelare får samma nio ledtrådar i egen ordnin
         expect(choices[clue.field]).toEqual(expect.arrayContaining(clue.out))
       }
     }
+  }
+})
+
+it('inget samtal blir för långt för en liten mobil', () => {
+  for (let run = 0; run < 500; run++) {
+    for (const call of make(2).calls) expect(clueText(call).length).toBeLessThanOrEqual(220)
   }
 })
 

@@ -43,6 +43,21 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await buyer.getByRole('button', { name: 'Svara' }).click({ timeout: 12000 })
   await expect(buyer.getByText(/^Psst/)).toBeVisible({ timeout: 6000 })
   await expectMobileFit(buyer)
+  // #904: vilken ledtråd och allergi det blir lottas, så prova också det längsta som kan stå där (clues.test.ts: 220 tecken).
+  const spoke = await buyer.locator('.anonymous-call-message').allInnerTexts()
+  await buyer.evaluate(() => {
+    const lines = document.querySelectorAll('.anonymous-call-message')
+    const allergy = document.createElement('p')
+    allergy.className = 'anonymous-call-message extra'
+    allergy.textContent = 'Jag tål inte pälsdjur, inte ens renar.'
+    lines[0]!.after(allergy)
+    lines[lines.length - 1]!.append(' Skymning somnade i soffan bredvid sin syster, mitt i sina funderingar. Det var inte Skymning.'.repeat(3).slice(0, 225 - lines[lines.length - 1]!.textContent!.length))
+  })
+  await expectMobileFit(buyer)
+  await buyer.evaluate(texts => {
+    document.querySelector('.anonymous-call-message.extra')!.remove()
+    document.querySelectorAll('.anonymous-call-message').forEach((line, i) => { line.textContent = texts[i]! })
+  }, spoke)
   expect(await violations(buyer)).toEqual([])
   // #1224: hälsningen hörs direkt och ledtråden när den kommer. Ljudknappen läser upp allt igen.
   // #1148: en nisse med allergi säger den efter hälsningen. Vem som har en lottas, så raden på skärmen avgör.

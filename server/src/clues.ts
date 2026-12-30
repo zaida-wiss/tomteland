@@ -222,7 +222,11 @@ export function createCalls(choices: Choices, solution: Solution, draw: Draw, al
   const spare = confirmations({ calls: [facts] })
   while (facts.length < 5 && spare.length) facts.push(spare.shift()!)
   const calls: Clue[][] = Array.from({ length: 5 }, () => [])
-  facts.forEach((fact, index) => calls[index % 5]!.push(fact))
+  // Längsta meningen först, alltid till det kortaste samtalet, så att inget samtal blir en vägg av text på en liten mobil.
+  const length = (call: Clue[]) => clueText(call).length
+  for (const fact of [...facts].sort((a, b) => length([b]) - length([a]))) {
+    [...calls].sort((a, b) => length(a) - length(b))[0]!.push(fact)
+  }
   const late = shuffle([fields.culprit.last, fields.motive.last, fields.place.last], draw)
   return [...calls, ...late.map(clue => [clue]), [fields.item.last]]
 }

@@ -67,6 +67,10 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   const message = phone.locator('.anonymous-call-message')
   const text = await message.innerText()
   await fits('meddelandet')
+  // #904: vilken ledtråd det blir lottas, så prova också den längsta (clues.test.ts: 220 tecken och hälsningen).
+  await message.evaluate(line => { line.textContent = 'Psst … jag har hört något. ' + 'Det var inte Skymning. '.repeat(10).slice(0, 220) })
+  await fits('längsta meddelandet')
+  await message.evaluate((line, original) => { line.textContent = original }, text)
   await mitt('meddelandet')
   const rost = [
     '/audio/samtal-lyft.mp3 play-and-record',
