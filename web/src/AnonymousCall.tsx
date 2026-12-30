@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Icon } from './Icon'
+import { LaggPa, Lurar } from './Lurar'
 import { CallSoundButton } from './CallSoundButton'
 import { beep, enableBell } from './sound'
 import { useCallVoice } from './useCallVoice'
@@ -24,16 +24,11 @@ export function CallView({ answered, message, sound, onAnswer, onSound, onHangup
         <rect x="6" y="52" width="52" height="8" rx="4" fill="#ffffff" />
       </svg>
       <h2>Anonym Nisse ringer</h2>
-      {!answered && (
-        <div className="anonymous-call-buttons">
-          <button type="button" className="call-decline" aria-label="Lägg på" disabled><Icon name="phone" /></button>
-          <button type="button" className="call-answer" aria-label="Svara" onClick={onAnswer}><Icon name="phone" /></button>
-        </div>
-      )}
+      {!answered && <Lurar onAnswer={onAnswer} />}
       {answered && <>
         <p className="anonymous-call-message">{message}</p>
         {onSound && <CallSoundButton sound={sound} onClick={onSound} />}
-        {onHangup && <button type="button" className="call-decline nasta" aria-label="Lägg på" onClick={onHangup}><Icon name="phone" /></button>}
+        {onHangup && <LaggPa onClick={onHangup} />}
       </>}
     </section>
   )

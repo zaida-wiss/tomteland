@@ -1,8 +1,11 @@
 .call-shop { display: grid; grid-template-columns: 1fr 1fr; justify-items: stretch; gap: .3rem; text-align: center }
-.call-shop > p { grid-column: 1 / -1 }
-.call-shop > p { margin: 0 }
-/* Två val i bredd, så att de får plats på en liten mobil (#219). */
-main:not(.tv) .call-shop > button { margin: 0; padding: .2rem .3rem; font-size: .8rem; line-height: 1.15 }
+.call-shop > p { grid-column: 1 / -1; margin: 0; font-size: .8rem }
+/* Samtal och Uppdrag, likadana i auktionen och detektivstugan (#1283): bilden till vänster, namnet med priset under.
+   Två val i bredd, så att de får plats på en liten mobil (#219). */
+main:not(.tv) .call-shop > button { margin: 0; min-height: 48px; padding: .15rem .2rem; gap: .3rem }
+.call-shop > button > span { display: grid; text-align: left; line-height: 1.15 }
+.call-shop > button > span > span:first-child { font-size: .95rem }
+.call-shop > button > span > span:last-child { font-size: .72rem; white-space: nowrap }
 /* Listan och samtalet täcker hela skärmen. Över fördelslådans flik och symbolerna. */
 .call-sheet {
   position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
@@ -13,4 +16,3 @@ main:has(.call-sheet) .fordelar { display: none }
 .call-sheet .elf-picker-wrap { max-width: 24rem }
 .call-sheet-val { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
 .call-bild { width: min(10rem, 20dvh) }
-.call-sheet .call-answer { min-width: 4rem; min-height: 4rem; border-radius: 50%; font-size: 1.8rem; background: #2e7d32 }

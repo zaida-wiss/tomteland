@@ -76,7 +76,7 @@ Ramen byter aldrig plats mellan lobby, intro, rundor och final. Bara innehållet
 | Plats | Del | Innehåll |
 |---|---|---|
 | Uppe till vänster | Anslutningsskylten i miniatyr | Skylten ryms helt på spelbrädet, med texten till vänster om QR-koden, som är minst 5,5 rem, och text på minst 12 px (beslut 2026-12-27, #1004). När spelet startar flyttar skylten från lobbyn hit och blir liten: QR-kod, rumskod och länk, snyggt samlade på minimal yta (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). |
-| Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)) |
+| Uppe till vänster, under skylten | Prickar (rundmärket) | Inget nummer för runda eller rum visas. Tio små prickar, en per plats. Aktuell plats är större, fylld och lyser svagt, besökta är små och fyllda, kommande är små ringar. Väldigt diskret, på minimal yta: bara en hint om hur långt man har kommit. Efter prickarna finns en liten stjärna för finalen. I finalen är alla prickar fyllda, och stjärnan är större och lyser. Ingen synlig text, men det tillgängliga namnet är ”Plats 3 av 10” (beslut 2026-12-23, [#464](https://github.com/zaida-wiss/tomteland/issues/464)). I detektivstugan och auktionssalen, som är egna platser mellan de vanliga, är den lämnade platsen besökt, ingen prick är aktuell och namnet är till exempel ”Detektivstugan, efter plats 3 av 10” (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)) |
 | I innehållet, under spelarlistan | Titelskylt | Spelets eller minispelets namn, med en rad instruktion, som frostat glas. Placeringen är inte bekräftad av ägaren. |
 | Uppe till höger | TV:ns val | ⏸/▶ ⏭ ↻ ⏹ 🔊, diskret |
 | Högst upp i mitten | TV-kontrollen | En diskret fjärrkontroll, från att spelet har startat. Har en spelare kontrollen står namnet bredvid. Spelarlistan börjar under den ([sessionsspecen](../specs/SESSION_SPEC.md#tv-kontrollen-beslut-2026-12-30-1213)). |
@@ -166,6 +166,18 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 
 ## Genomförande
 Delas upp i små ärenden, se ärende #49.
+
+## Samma moment, samma utseende (ägaren 2026-12-30, [#1283](https://github.com/zaida-wiss/tomteland/issues/1283))
+Ett moment som återkommer har samma stil och uppbyggnad varje gång (ägaren). Raderna i tabellen är tolkningar, ej bekräftade. Ny kod använder de gemensamma delarna. `web/src/sammaStil.test.tsx` vaktar reglerna.
+
+| Del | Regel |
+|---|---|
+| Momentets namn | Auktionen (”Nisseauktion”) och detektivstugan har namnet överst som rubrik, i alla lägen, på TV och mobil (klassen `moment`). På mobilen ersätter namnet rundans rubrik, som finns kvar för skärmläsare. |
+| Tid som är kvar | ⌛, tiden och ”kvar”, i guld. Under en minut ”45 sekunder kvar”, annars ”2:59 kvar” (`TidKvar`). Spelklockor med en enda stor siffra är inte del av regeln. |
+| Start och stopp i tidtagningar | Grön Start och röd Stopp med symbol och text (`KlockKnapp`, #1262). |
+| Klar och Redo | Grön knapp med bock och text (`ReadyButton`, #967). |
+| Samtal | Grön lur svarar, röd liggande lur lägger på, likadant för anonyma och köpta samtal (`Lurar`). |
+| Köpen Samtal och Uppdrag | Bild, namn och pris under, likadant i auktionen och detektivstugan (`CallShop`). |
 
 ## Frostat glas (beslut 2026-12-19)
 All text som ska läsas står på samma glas som berättarens ruta: `rgba(13, 32, 62, .2)`, `blur(5px) brightness(.42)` (dämpar ljusa bakgrunder, beslut 2026-12-28, #1122), kant `#ffffff38`, text `#fff7db`. Gäller TV och mobil genom hela spelet (beslut 2026-12-23, #585). Måtten står en gång i koden, som `--glas` i `web/src/style.css`. Text som hör ihop delar platta. Ingen ruta ligger inuti en annan ruta, och text som bara upprepar något som redan syns tas bort. Undantag är det man trycker på eller skriver i, och välkomsten på lobbyskyltens träbräda (beslut 2026-12-24, #441).
