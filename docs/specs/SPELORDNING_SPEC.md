@@ -10,14 +10,17 @@ Ett spel går alltid i den här ordningen. Platserna 2–10 har ett slumpat `[Mi
 2. Introduktion. Berättaren hälsar välkommen, ingen presenteras (beslut 2026-12-28, [#1135](https://github.com/zaida-wiss/tomteland/issues/1135)).
 3. Would you rather på torget, plats 1. Alltid först, alltid samma.
 4. Resultatlistan efter Would you rather, sedan [vad som har hänt](#vad-som-har-hänt-beslut-2026-12-27-946), var sin skärm.
-5. Ett varv för varje plats 2–10:
-   1. Auktion, även i första varvet ([Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22)).
-   2. [Detektivstugan](MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892): samtal med ledtrådar. Högst 5 minuter, eller tills alla tryckt Klar.
-   3. Ny plats: [rummet där 5 nissar presenterar sig](MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892).
-   4. På platsen aktiverar man [fördelar och uppdrag](MOBIL_SPEC.md#på-platsen-och-efter-minispelet-beslut-2026-12-26-892).
-   5. `[Minispel]`.
-   6. Utfallet och sedan [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24), var för sig: hur det gick, hur uppdragen gick och vilka som klarade sig.
-6. Final, efter sista platsens resultat. Alltid sist.
+5. [Auktionssalen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), före den första platsen efter torget. Här hålls ingen detektivstuga (#897).
+6. Ett varv för varje plats 2–10:
+   1. Ny plats: [rummet där 5 nissar presenterar sig](MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892).
+   2. På platsen aktiverar man [fördelar och uppdrag](MOBIL_SPEC.md#på-platsen-och-efter-minispelet-beslut-2026-12-26-892).
+   3. `[Minispel]`.
+   4. Utfallet och sedan [resultatlistan](minispel/README.md#resultat-och-poäng-beslut-2026-12-24), var för sig: hur det gick, hur uppdragen gick och vilka som klarade sig.
+   5. [Detektivstugan](MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892): samtal med ledtrådar. Högst 5 minuter, eller tills alla tryckt Klar.
+   6. Auktionssalen, utom efter sista platsen. Sedan går man till nästa plats.
+7. Final, efter sista platsen. Alltid sist.
+
+Detektivstugan och auktionssalen är egna centrala platser mellan två platser, i den ordningen. De hör varken till platsen man lämnar eller till den man går till, och kommer aldrig mitt i ett minispel (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
 
 Gissningar öppnas efter sjätte minispelet.
 
@@ -43,7 +46,7 @@ När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren
 - Varvets ordning är alltid densamma.
 - Man kommer alltid till auktionssalen, en gång på varje plats (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)): efter Would you rather och sedan efter varje plats minispel till och med plats 9, aldrig mitt i ett minispel. Alla saker som går att använda säljs varje gång, även Peka ut när julcharaderna är spelade, så att man inte vet i förväg vad som blir bra att ha. Det gäller oavsett vad som köpts tidigare och om någon har råd.
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
-- Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
+- Final kommer alltid sist. Efter sista platsen hålls ingen auktion.
 
 ## En sak i taget (beslut 2026-12-28, #1132)
 
