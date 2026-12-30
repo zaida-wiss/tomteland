@@ -30,6 +30,23 @@ Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem
 ## Layout
 - Bokstäverna ligger bara i en rad överst, där varje bokstav har ett understreck. De krymper så att alla ryms och dras därifrån till sin ruta (ägaren 2026-12-25, ärende #792). Inga lösa bokstäver nere. Tolkning: ingen extra yta ska finnas.
 
+## Läsljud
+Ägaren 2026-12-30, [#1222](https://github.com/zaida-wiss/tomteland/issues/1222).
+
+Barnet trycker på en bokstav och hör hur den låter: ljudet, inte bokstavens namn. Vuxna hör inget.
+
+Tolkningar, ej bekräftade:
+- Samma tryck väljer bokstaven som förut. Ingenting flyttas förrän man trycker på en ruta, så det går att lyssna på en bokstav i taget i raden. Ett drag spelar inget ljud. Även bokstäver som sitter fast går att höra.
+- Vokalerna har sitt långa ljud, c, s och z låter som s, q som k, w som v och x som ks. b, d, g, h, k, p och t får ett kort ”ə” efter sig.
+- Klippen är gjorda i förväg med nissrösten, utan telefonfilter ([röstskripten](../../../scripts/README.md)). De är inte provlyssnade, och hållbara konsonanter blir korta ([#1236](https://github.com/zaida-wiss/tomteland/issues/1236)).
+
+## Bild på ordet
+Ägaren 2026-12-30, [#1225](https://github.com/zaida-wiss/tomteland/issues/1225).
+
+När barnet har klarat ett ord visas en liten bild intill ordet i samma stund som bocken. Vuxna får ingen bild (tolkning). Bilderna är Rita-gissas.
+
+Utan bild än: hö, by, tå, gås, mys, hej, lax, röd, kola, skål, sång, glad, varm, sylt, knäck, stall och kanel ([#1235](https://github.com/zaida-wiss/tomteland/issues/1235)). Tolkningar: jul visar julgranen, ugn spisen, godis en klubba, paket och klapp en julklapp, säck tomtesäcken, bock julbocken och bulle en lussekatt.
+
 ## Gul ram när man fastnar (ägaren 2026-12-25, ärende #793)
 - Om man inte har fått en enda bokstav på rätt plats på en minut, blir ramen på platshållaren gul när en rätt bokstav läggs på den.
 - Tiden räknas från det senare av två tillfällen: när ordet startade, eller när spelaren senast placerade ut en rätt bokstav.

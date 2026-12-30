@@ -96,3 +96,13 @@ it('en bokstav som hjälpen har lagt är märkt med lås och sägs till skärml�
   expect(html).toContain('Bokstaven R hoppade till ruta 1.')
   expect(mobile(mine(['n', 'e', 'r']))).not.toContain('hoppade')
 })
+
+// #1225: barnet ser en liten bild på ordet hen just klarat.
+it('visar en liten bild på det klarade ordet för barnet, inte för den vuxna', () => {
+  const shown = (child: boolean, word = 'hus') => renderToStaticMarkup(<BokstavsgrotenMobil child={child} letters={mine(['n', 'e', 'r'], [word])} move={() => {}} skip={() => {}} />)
+  expect(shown(true)).toContain('src="/rita/vardag-66.webp"')
+  expect(shown(false)).not.toContain('<img')
+  // Ett ord utan bild visas som förut.
+  expect(shown(true, 'hej')).not.toContain('<img')
+  expect(shown(true, 'hej')).toContain('hej')
+})

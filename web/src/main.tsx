@@ -305,7 +305,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
             : !game.paused && <ParcelMobile parcel={game.parcel} pass={() => { if (socket.connected) socket.emit('parcelPass') }} />)}
           {game.letters && (tv
             ? <BokstavsgrotenTv letters={game.letters} names={namn} profiles={profiles} />
-            : <BokstavsgrotenMobil letters={game.letters}
+            : <BokstavsgrotenMobil child={child} letters={game.letters}
                 move={(from, to) => { if (socket.connected) socket.emit('lettersMove', from, to, game.letters!.me!.tiles.join('')) }}
                 skip={() => { if (socket.connected) socket.emit('lettersSkip') }} />)}
           {game.skating && (tv

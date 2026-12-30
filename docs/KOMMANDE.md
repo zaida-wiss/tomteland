@@ -113,3 +113,4 @@
 - Bokstavsgröten: tryck på en bokstav och hör läsljudet – [#1222](https://github.com/zaida-wiss/tomteland/issues/1222)
 - Auktionen och detektivstugan får aldrig komma mitt i ett minispel – [#1223](https://github.com/zaida-wiss/tomteland/issues/1223)
 - Samtalen hörs i örat direkt efter gröna knappen, med text – [#1224](https://github.com/zaida-wiss/tomteland/issues/1224)
+- Bokstavsgröten: en liten bild på ordet när barnet har klarat det – [#1225](https://github.com/zaida-wiss/tomteland/issues/1225)
