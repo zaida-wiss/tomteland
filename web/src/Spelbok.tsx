@@ -72,7 +72,8 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
       {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
-          {alarm && (
+          {/* Listan behöver höjden (#1237): larmet står över anteckningarna och repliken, inte över misstankarna. */}
+          {alarm && flik !== 'misstankar' && (
             <div className="spelbok-larm">
               <img src={`/handelser/${alarm.event}.webp`} alt="" />
               <p>{alarm.text}</p>
