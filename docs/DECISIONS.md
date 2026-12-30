@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
+Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
 ## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
 Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
 

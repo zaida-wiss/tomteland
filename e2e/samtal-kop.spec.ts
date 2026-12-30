@@ -41,19 +41,20 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await expect(buyer.getByText('Jag är upptagen, kan jag ringa upp om en stund?')).toBeVisible()
   await expectMobileFit(buyer)
   await buyer.getByRole('button', { name: 'Svara' }).click({ timeout: 12000 })
-  await expect(buyer.getByText(/^Provledtråd/)).toBeVisible({ timeout: 6000 })
+  await expect(buyer.getByText(/^Psst/)).toBeVisible({ timeout: 6000 })
   await expectMobileFit(buyer)
   expect(await violations(buyer)).toEqual([])
   // #1224: hälsningen hörs direkt och ledtråden när den kommer. Ljudknappen läser upp allt igen.
-  const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', 'samtal-provledtrad']
-    .map(clip => expect.stringMatching(new RegExp(`^/audio/${clip}\\.mp3 play-and-record$`)))
-  await expect.poll(spoken).toEqual(rost)
+  const klipp = (clip: string) => expect.stringMatching(new RegExp(`^/audio/${clip}\\.mp3 play-and-record$`))
+  const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', 'ledtrad-psst'].map(klipp)
+  // Sedan en mening i taget. Testet väntar inte ut alla, bara att den första kommer.
+  await expect.poll(async () => (await spoken()).slice(0, 3)).toEqual(rost)
   await buyer.getByRole('button', { name: 'Läs upp' }).click()
-  await expect.poll(spoken).toEqual([...rost, ...rost])
+  await expect.poll(async () => (await spoken()).filter(clip => clip.includes('ledtrad-psst')).length).toBe(2)
   await expect(other.getByRole('dialog')).toHaveCount(0)
-  await expect(other.getByText(/Provledtråd|Jag är upptagen/)).toHaveCount(0)
+  await expect(other.getByText(/Psst|Jag är upptagen/)).toHaveCount(0)
   await buyer.getByRole('button', { name: 'Lägg på' }).click()
-  await expect(buyer.getByText(/^Provledtråd/)).toHaveCount(0)
+  await expect(buyer.getByText(/^Psst/)).toHaveCount(0)
   // Ett köp per plats.
   await expect(shop).toHaveCount(0)
   for (const phone of phones) await phone.close()

@@ -113,7 +113,7 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
   useEffect(() => {
     if (state.phase !== 'clue' || told.current) return
     told.current = true
-    voice.add([call.clip])
+    voice.add(call.clip.split('+'))
   }, [state.phase, voice, call.clip])
 
   return <BoughtCallView call={call} portrait={portrait} phase={state.phase} sound={sound} onHangUp={onHangUp}
@@ -124,6 +124,6 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
     }}
     onSound={() => {
       if (sound.playing) voice.stop()
-      else voice.play(['samtal-lyft', call.hello, ...state.phase === 'clue' ? [call.clip] : []])
+      else voice.play(['samtal-lyft', call.hello, ...state.phase === 'clue' ? call.clip.split('+') : []])
     }} />
 }

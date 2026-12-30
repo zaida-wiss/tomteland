@@ -16,23 +16,28 @@ function valid(tone: 'family' | 'traditional' | 'playful' = 'family', group = pr
   return { mystery: created.mystery, choices, pack }
 }
 
-const withClues = (mystery: Mystery, clues: Mystery['clues']): Mystery => ({ ...mystery, clues })
+type Calls = Mystery['calls']
+const withCalls = (mystery: Mystery, calls: Calls): Mystery => ({ ...mystery, calls })
+// Ändrar första meningen i ett samtal.
+const change = (mystery: Mystery, call: number, patch: Partial<Calls[number][number]>) =>
+  withCalls(mystery, mystery.calls.map((clues, index) => index === call ? [{ ...clues[0]!, ...patch }, ...clues.slice(1)] : clues))
+const add = (mystery: Mystery, call: number, clue: Calls[number][number]) =>
+  withCalls(mystery, mystery.calls.map((clues, index) => index === call ? [...clues, clue] : clues))
+// Sista samtalet gäller föremålet, det sista som löser sig.
+const itemDecoy = (mystery: Mystery) => mystery.calls[8]![0]!
 
-it('underkänner ett mysterium där en deltagare får färre individuella observationer än de andra', () => {
+it('underkänner ett mysterium där en deltagare får färre ledtrådar än de andra', () => {
   const { mystery, choices } = valid()
-  const missing = mystery.clues.findIndex(clue => clue.recipient === 'b')
-  const clues = mystery.clues.filter((_, index) => index !== missing)
-  expect(validateMystery(withClues(mystery, clues), choices)).toMatchObject({
-    ok: false, rule: 'unfair-distribution', block: 'iakttagelse'
-  })
+  const order = { ...mystery.order, b: mystery.order.b!.slice(1) }
+  expect(validateMystery({ ...mystery, order }, choices)).toMatchObject({ ok: false, rule: 'unfair-distribution' })
+  const late = { ...mystery.order, b: [...mystery.order.b!].reverse() }
+  expect(validateMystery({ ...mystery, order: late }, choices)).toMatchObject({ ok: false, rule: 'unfair-distribution' })
 })
 
 it('underkänner en låst lösning som inte är ett av de möjliga valen, även när fältet bara har ett val', () => {
   const { mystery, choices } = valid()
-  // Ett fält med ett enda val behöver inga faktaledtrådar: valet är redan givet.
   const single = { ...choices, place: ['torget'] }
-  const clues = mystery.clues.filter(clue => clue.field !== 'place')
-  const outside = { ...withClues(mystery, clues), solution: { ...mystery.solution, place: 'källaren' } }
+  const outside = { ...mystery, solution: { ...mystery.solution, place: 'källaren' } }
   expect(validateMystery(outside, single)).toMatchObject({ ok: false, rule: 'solution' })
   const unknownCulprit = { ...mystery, solution: { ...mystery.solution, culprit: 'främling' } }
   expect(validateMystery(unknownCulprit, choices)).toMatchObject({ ok: false, rule: 'solution' })
@@ -53,55 +58,50 @@ it('underkänner en personlighetsantydning som bara en spelare har gett, men god
   expect(validateMystery(mystery, choices, context([undefined, undefined, undefined, undefined]))).toEqual({ ok: true })
 })
 
-// Karakteriseringstester: reglerna fanns redan från #9 men testades bara via createMystery.
-const change = (mystery: Mystery, id: string, patch: Partial<Mystery['clues'][number]>) =>
-  withClues(mystery, mystery.clues.map(clue => clue.id === id ? { ...clue, ...patch } : clue))
-
 it('underkänner motsägelse, saknad referens och oåtkomlig ledtråd med regel, runda och block-ID', () => {
   const { mystery, choices } = valid()
-  const wrong = choices.item.find(item => item !== mystery.solution.item)!
-  expect(validateMystery(change(mystery, 'föremålsfynd', { value: wrong }), choices))
-    .toMatchObject({ ok: false, rule: 'contradiction', block: 'föremålsfynd', round: 3 })
-  expect(validateMystery(change(mystery, 'spår', { value: 'finns inte' }), choices))
-    .toMatchObject({ ok: false, rule: 'reference', block: 'spår', round: 5 })
-  expect(validateMystery(change(mystery, 'avsikt', { round: 11 as 10 }), choices))
-    .toMatchObject({ ok: false, rule: 'reference', block: 'avsikt' })
-  const unreachable = mystery.clues.filter(clue => clue.id !== 'vittne')
-  expect(validateMystery(withClues(mystery, unreachable), choices))
-    .toMatchObject({ ok: false, rule: 'missing-shared-fact', round: 10 })
+  const { field, id } = mystery.calls[2]![0]!
+  expect(validateMystery(change(mystery, 2, { out: [mystery.solution[field]] }), choices))
+    .toMatchObject({ ok: false, rule: 'contradiction', block: id, round: 3 })
+  expect(validateMystery(change(mystery, 2, { out: ['finns inte'] }), choices))
+    .toMatchObject({ ok: false, rule: 'reference', block: id, round: 3 })
+  // En ledtråd som inte utesluter något säger ingenting om misstanken.
+  expect(validateMystery(change(mystery, 2, { out: [] }), choices)).toMatchObject({ ok: false, rule: 'reference', block: id })
+  expect(validateMystery(withCalls(mystery, mystery.calls.slice(0, 8)), choices)).toMatchObject({ ok: false, rule: 'reference' })
+  const harmless = choices.culprit.filter(culprit => culprit !== mystery.solution.culprit).slice(0, 1)
+  const unreachable = change(mystery, 8, { field: 'culprit', out: harmless })
+  expect(validateMystery(unreachable, choices)).toMatchObject({ ok: false, rule: 'unsolvable', round: 9 })
 })
 
-it('underkänner för tidig entydighet men låter rykten vilseleda utan att ändra något', () => {
+it('underkänner för tidig entydighet, i vilket tidigare samtal den sista ledtråden än hamnar', () => {
   const { mystery, choices } = valid()
-  const early = change(mystery, 'vittne', { round: 9 })
-  expect(validateMystery(early, choices)).toMatchObject({ ok: false, rule: 'early-solution' })
-  const wrong = choices.place.find(place => place !== mystery.solution.place)!
-  expect(validateMystery(change(mystery, 'mummel', { value: wrong }), choices)).toEqual({ ok: true })
-  expect(validateMystery(change(mystery, 'mummel', { value: 'okänd plats' }), choices))
-    .toMatchObject({ ok: false, rule: 'reference', block: 'mummel' })
+  for (const call of [0, 4, 7]) {
+    expect(validateMystery(add(mystery, call, itemDecoy(mystery)), choices))
+      .toMatchObject({ ok: false, rule: 'early-solution', round: 8 })
+  }
 })
 
 it('håller diagnostiken fri från lösningens värden', () => {
   const { mystery, choices } = valid()
   const failures = [
-    validateMystery(change(mystery, 'föremålsfynd', { value: 'fel' }), choices),
-    validateMystery(change(mystery, 'vittne', { round: 9 }), choices),
+    validateMystery(change(mystery, 2, { out: [mystery.solution[mystery.calls[2]![0]!.field]] }), choices),
+    validateMystery(add(mystery, 7, itemDecoy(mystery)), choices),
     validateMystery({ ...mystery, solution: { ...mystery.solution, place: 'utanför' } }, choices),
-    validateMystery(withClues(mystery, mystery.clues.filter(clue => clue.id !== 'vittne')), choices)
+    validateMystery(change(mystery, 8, { out: [] }), choices)
   ]
   for (const failure of failures) {
     expect(failure.ok).toBe(false)
     // Spelarnamn kan vara korta ('b'), så jämför hela fält i stället för delsträngar.
-    for (const field of Object.values(failure)) {
-      expect(Object.values(mystery.solution)).not.toContain(field)
+    for (const value of Object.values(failure)) {
+      expect(Object.values(mystery.solution)).not.toContain(value)
     }
   }
 })
 
-it('förblir lösbart utan privata ledtrådar, till exempel när spelare har lämnat', () => {
+it('förblir lösbart när spelare har lämnat, för var och en har alla ledtrådar själv', () => {
   const { mystery, choices } = valid()
-  const shared = withClues(mystery, mystery.clues.filter(clue => clue.audience === 'shared'))
-  expect(validateMystery(shared, choices)).toEqual({ ok: true })
+  const alone = { ...mystery, relations: mystery.relations.slice(0, 1), order: { a: mystery.order.a! } }
+  expect(validateMystery(alone, choices)).toEqual({ ok: true })
 })
 
 it.each(['family', 'traditional', 'playful'] as const)('godkänner varje skapat mysterium för 2–30 spelare i %s', tone => {

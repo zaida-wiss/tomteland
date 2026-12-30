@@ -123,6 +123,8 @@ export interface GameView {
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
+  /** Ledtrådarna spelaren själv har hört (#904), med vad de utesluter. Aldrig till TV:n. */
+  clues?: { id: string, text: string, out: Partial<Record<'culprit' | 'item' | 'place' | 'motive', string[]>> }[]
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
   summary?: 'round' | 'outcome' | 'scores'
   /** Platserna som har tryckt Klar på en sådan skärm. */
