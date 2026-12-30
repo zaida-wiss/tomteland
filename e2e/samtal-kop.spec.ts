@@ -45,7 +45,9 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await expectMobileFit(buyer)
   expect(await violations(buyer)).toEqual([])
   // #1224: hälsningen hörs direkt och ledtråden när den kommer. Ljudknappen läser upp allt igen.
-  const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', 'samtal-provledtrad']
+  // #1148: en nisse med allergi säger den efter hälsningen. Vem som har en lottas, så raden på skärmen avgör.
+  const allergisk = await buyer.getByText(/^Jag tål inte/).count() > 0
+  const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', ...allergisk ? ['samtal-allergi-[a-z]+'] : [], 'samtal-provledtrad']
     .map(clip => expect.stringMatching(new RegExp(`^/audio/${clip}\\.mp3 play-and-record$`)))
   await expect.poll(spoken).toEqual(rost)
   await buyer.getByRole('button', { name: 'Läs upp' }).click()

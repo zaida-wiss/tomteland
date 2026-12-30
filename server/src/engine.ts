@@ -97,6 +97,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
   calls?: Record<string, { villager: string, phase: Phase, done?: boolean }>
+  /** Nissarna som varje spelare har pratat med (#1221). Bara ägaren får veta vad de berättade. */
+  heard?: Record<string, string[]>
   /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
   missionBought?: Record<string, Phase>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
@@ -123,7 +125,7 @@ export type Game = {
   news?: true
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
-  /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
+  /** Sådant som framkommit om en nisse (`about`: spelarens nyckel, eller nissens id N01–N30, #1221). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
   found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
@@ -301,7 +303,8 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
     if (game.drawingMatch && !game.drawingMatch.result) return
     const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
     const state = players.length >= 2 ? startMatch(players, game.drawingWords ?? [], game.left, context) : undefined
-    return state && { ...game, drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
+    return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
+      drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
   }
   // Gissaren hör till turen med hens kort, alla andra kommandon till ritarens egen tur.
   const index = game.drawing?.findIndex(turn => command.type === 'drawguess' ? !!turn.cards[command.player] : turn.drawer === command.player) ?? -1
@@ -646,7 +649,13 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'buymission') return buyMission(game, player)
   if (command.type === 'hangup') {
     const call = game.calls?.[player]
-    return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
+    if (!call || call.done) return
+    // Den man har pratat med har presenterat sig (#1221). Listan ligger kvar efter nästa samtal.
+    const heard = game.heard?.[player] ?? []
+    return {
+      ...game, calls: { ...game.calls, [player]: { ...call, done: true } },
+      heard: { ...game.heard, [player]: heard.includes(call.villager) ? heard : [...heard, call.villager] }
+    }
   }
   if (command.type === 'tipheard') return context && hangUp(game, player, command.id, context.now)
   // Mellan två rundor (#1075) går minispelet inte, så Redo tas emot.
