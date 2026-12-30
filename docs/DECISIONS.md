@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
+Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
+
+Tolkningar, ej bekräftade: texten visas vid alla samtal, anonyma och köpta, och går att få uppläst med en ljudknapp bredvid. Den försvinner när man har svarat. Står i [mobilen](specs/MOBIL_SPEC.md#så-hörs-ett-samtal-beslut-2026-12-30).
+
 ## 2026-12-30 – Ledtrådarna i spelboken går att få upplästa (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303), [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)). Byggt
 Både barn och vuxna får sina ledtrådar i spelboken, och varje ledtråd går att läsa upp. Barn kan spela upp samtalet igen efter att de har lagt på, med en ljudknapp vid ledtråden. Tolkningar, ej bekräftade: vuxna får samma knapp; ledtråden står både i listan och som egen punkt i anteckningarna. Står i [mobilen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 
