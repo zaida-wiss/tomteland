@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import { devJump, DEV_PLACES, type DevPlace } from './devJump.js'
 import { newGame, view } from './engine.js'
 import { MENU } from './mini.js'
+import { play } from './testPlay.js'
 
 const players = ['a', 'b']
 const jump = (place: DevPlace, from = newGame()) => devJump(from, players, place, 1000)!
@@ -25,6 +26,18 @@ it('går till julcharadens start, pågående spel och resultat', () => {
 
 it('går till Rita-gissa, där den första spelaren har startat en tur', () => {
   expect(jump('drawing').drawing).toMatchObject([{ drawer: 'a', stage: 'waiting' }])
+})
+
+// #1232: hoppet ska inte lämna Redo-steget öppet under matchen.
+it('efter hoppet till Rita-gissa finns inget Redo-steg, och matchens slut ger utfallet', () => {
+  let game = jump('drawing')
+  expect(view(game, 'a', 1000).preparation).toBeUndefined()
+  for (let now = 1000; !game.drawingMatch!.result && now < 10_000_000; now += 200_000) {
+    for (const turn of game.drawing!) game = play(game, { type: 'drawready', player: turn.drawer }, { now, online: players }) ?? game
+    for (const later of [now + 10_000, now + 150_000, now + 190_000]) game = play(game, { type: 'timeout' }, { now: later, online: players }) ?? game
+  }
+  expect(game.drawingMatch!.result).toBeDefined()
+  expect(game.summary).toBe('outcome')
 })
 
 it('går till Sorteringskampen, där förberedelsen har börjat', () => {
