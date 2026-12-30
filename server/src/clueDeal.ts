@@ -34,10 +34,12 @@ export function clueForSale(game: Game, player: string): Ref | undefined {
   if (!order) return
   const reached = (id: string) => Object.values(game.bought ?? {}).filter(refs => refs.includes(id)).length
   const dealt = game.tips?.filter(tip => tip.player === player).length ?? 0
+  // Det man redan har fått, också via Tjuvkika, säljs inte en gång till.
+  const known = new Set(heardSentences(game, player).map(clue => clue.id))
   for (let call = dealt; call < CALLS; call++) {
     const left = clues(game, order[call]!, player)
     if (left.length < 2) continue
-    const clue = left.find(c => !(call === CALLS - 1 && c.field === 'item') && reached(c.id) < limit(game.players.length))
+    const clue = left.find(c => !known.has(c.id) && !(call === CALLS - 1 && c.field === 'item') && reached(c.id) < limit(game.players.length))
     if (clue) return clue.id
   }
 }
@@ -51,9 +53,10 @@ export function clueToPeek(game: Game, player: string, target: string): Ref | un
   const heard = heardRefs(game, target)
   const log = (game.clueLog?.[target] ?? []).filter(ref => heard.includes(ref))
   const oldestFirst = [...heard.filter(ref => !log.includes(ref)), ...log]
-  const mine = new Set([...heardRefs(game, player), ...game.bought?.[player] ?? []].flatMap(ref => clues(game, ref).map(clue => clue.id)))
-  return oldestFirst.reverse().find(ref => ref !== CALLS - 1
-    && clues(game, ref).some(clue => !mine.has(clue.id))
+  const mine = new Set([...heardRefs(game, player), ...game.bought?.[player] ?? []].flatMap(ref => clues(game, ref, player).map(clue => clue.id)))
+  const last = game.mystery?.order?.[target]?.[CALLS - 1]
+  return oldestFirst.reverse().find(ref => ref !== last
+    && clues(game, ref, target).some(clue => !mine.has(clue.id))
     && holders(game, player, ref) < limit(game.players.length))
 }
 

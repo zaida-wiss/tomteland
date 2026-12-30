@@ -790,8 +790,8 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   }
 }
 
-function answerView(game: Game, { kind, target, ref, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
-  const said = ref === undefined ? undefined : spokenClue(game, ref)
+function answerView(game: Game, player: string, { kind, target, ref, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
+  const said = ref === undefined ? undefined : spokenClue(game, ref, player)
   return { kind, nr, seat: game.players.indexOf(target) + 1, found: ref !== undefined, ...said && { text: said.message, clip: said.clip } }
 }
 
@@ -1285,7 +1285,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...own && accuseView(game, player) && { accuse: accuseView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     // Vad fördelen visade: bara för den som använde den, och bara före minispelet.
-    ...own && game.ready && game.answers?.[player] && { answer: answerView(game, game.answers[player]!) },
+    ...own && game.ready && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player, now) },

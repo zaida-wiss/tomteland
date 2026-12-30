@@ -199,7 +199,7 @@ function facts(field: Field, choices: string[], solution: string, decoy: string,
   }
   clues.forEach(add)
   for (const value of [...left]) add(single(value))
-  for (const clue of [...result]) {
+  for (const clue of [...result].reverse()) {
     const others = new Set(result.filter(other => other !== clue).flatMap(other => other.out))
     if (clue.out.every(value => others.has(value))) result = result.filter(other => other !== clue)
   }
@@ -256,7 +256,8 @@ export function createCalls(choices: Choices, solution: Solution, players: strin
     const pick = (trait: Trait) => shared(trait, choices[field], solved, decoy, draw)
     if (field !== 'culprit') return shuffle(traits.filter(t => t.field === field), draw).map(pick).filter(c => !!c).slice(0, 1)
     const first = pick(half)
-    const [visible] = shuffle(other.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)), draw)
+    // Bara drag som tar bort några få, så att ingen mening löser för mycket på en gång.
+    const [visible] = shuffle(other.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)).filter(c => c.out.length <= 8), draw)
     const some = shuffle(shares.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)), draw).slice(0, 3)
     return [...first ? [first] : [], ...some, ...visible ? [visible] : []]
   }
