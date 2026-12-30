@@ -35,7 +35,7 @@ import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
 import { Fordelar, FordelSvar, usable } from './Fordelar'
-import { PekaUtMobil, PekaUtTv } from './PekaUt'
+import { PekaUtMobil, PekaUtTv, Slippa } from './PekaUt'
 import { Misstankt } from './Misstankt'
 import { Uppdrag } from './Uppdrag'
 import { AuktionMobil, AuktionTv } from './Auktion'
@@ -189,6 +189,16 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
   // Svaret från en fördel (#497) visas ensamt tills man stänger det. `nr` är nytt för varje användning.
   const [seen, setSeen] = useState<number>()
   const answer = !tv && game.answer?.nr !== seen ? game.answer : undefined
+  // Hur man kan slippa (#494). ”Jag gör uppgiften” stänger rutan, tills valet ändras.
+  const escapeKey = game.phase + JSON.stringify(game.escape)
+  const [stayed, setStayed] = useState<string>()
+  const escape = !tv && !game.paused && stayed !== escapeKey ? game.escape : undefined
+  const slippa = escape && <Slippa key={escapeKey} escape={escape} choices={escape.choices.map(seat => {
+      const elf = profiles.find(p => p.seat === seat)
+      return { seat, name: namn?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
+    })}
+    pass={target => { if (!socket.connected || !escape.pass) return; if (target === undefined) socket.emit('use', escape.pass); else socket.emit('use', escape.pass, target) }}
+    pay={() => { if (socket.connected) socket.emit('payfree') }} stay={() => setStayed(escapeKey)} />
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
   // Den gröna kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
   const room = currentRoom()
@@ -264,9 +274,10 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
                   const elf = profiles.find(p => p.seat === seat)
                   return { seat, name: namn?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
                 })} />)}
+          {!!escape?.choices.length && slippa}
           {answer && <FordelSvar answer={answer} names={namn} close={() => setSeen(answer.nr)} />}
           {/* Den som väljer vem som pekas ut har bara det att göra. */}
-          {game.preparation && !answer && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
+          {game.preparation && !answer && !escape?.choices.length && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.menu && (tv
@@ -338,6 +349,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles} child={child}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
+          {escape && !escape.choices.length && slippa}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={namn} profiles={profiles} />}
           {!playing && !(game.hack && !game.summary) && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
@@ -725,7 +737,7 @@ function App() {
       {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
       {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
         onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint} noHack={game.preparation?.noHack}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint} noHack={game.preparation?.noHack} escape={game.escape}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
           return { seat, name: visningsnamn(game.names, peers)?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }

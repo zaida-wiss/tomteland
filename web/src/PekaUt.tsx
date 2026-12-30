@@ -30,3 +30,31 @@ export function PekaUtMobil({ pointing, choices, choose }: { pointing: Pointing,
     </div>
   )
 }
+
+type SlippaProps = {
+  escape: NonNullable<GameView['escape']>, choices: Choice[]
+  pass: (target?: number) => void, pay: () => void, stay?: () => void
+}
+
+// Så kan man slippa (#494, #557): skicka vidare med Friköp, betala dubbelt eller göra uppgiften.
+export function Slippa({ escape, choices, pass, pay, stay }: SlippaProps) {
+  const [picking, setPicking] = useState(false)
+  const [picked, setPicked] = useState<number>()
+  const others = choices.filter(choice => escape.choices.includes(choice.seat))
+  // Den lottade visaren väljer ingen: en ny lottas.
+  if (!escape.choices.length) return <div className="pekaut"><button type="button" onClick={() => pass()}><Icon name="use" />Använd Friköp</button></div>
+  if (picking) return (
+    <div className="pekaut">
+      <ElfPicker label="Välj en spelare" choices={others} selected={picked} onPick={setPicked} />
+      <button type="button" className="nasta" disabled={!others.some(c => c.seat === picked)} onClick={() => pass(picked)}><Icon name="use" />Skicka vidare</button>
+      <button type="button" onClick={() => setPicking(false)}><Icon name="back" />Tillbaka</button>
+    </div>
+  )
+  return (
+    <div className="pekaut">
+      {escape.pass && <button type="button" onClick={() => setPicking(true)}><Icon name="use" />Skicka vidare med Friköp</button>}
+      {escape.price !== undefined && <button type="button" onClick={pay}>{`Betala ${escape.price} tomtepengar`}</button>}
+      <button type="button" className="nasta" onClick={stay}>Jag gör uppgiften</button>
+    </div>
+  )
+}
