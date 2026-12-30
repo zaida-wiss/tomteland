@@ -28,3 +28,10 @@ it('ordbilderna hör till barnord och filerna finns', () => {
     expect(existsSync(`web/public/rita/${bild}.webp`), bild).toBe(true)
   }
 })
+
+// #1236: läsljuden är ägarens egna inspelningar. Skriptet får aldrig skriva över dem med datorröst.
+it('märker varje läsljud som inspelat, så att röstskriptet inte skapar det', () => {
+  for (const [bokstav, klipp] of Object.entries(LJUD)) expect(klipp.inspelad, bokstav).toBe(true)
+  const skript = readFileSync('scripts/voice.mjs', 'utf8')
+  expect(skript).toContain('sound?.inspelad')
+})
