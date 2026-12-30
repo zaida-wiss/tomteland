@@ -128,7 +128,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
                 : !tv && <p>{namn(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
               {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
-                : !tv && !cards && !round.solved && <p>Den som gissar rätt först får mest poäng.</p>}
+                : !tv && !cards && !round.solved && <p>Ju snabbare du gissar rätt, desto mer poäng.</p>}
               {tv && !!round.correct?.length && <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={() => '✓'} />}
             </>
           )}

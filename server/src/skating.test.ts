@@ -198,16 +198,17 @@ describe('skridskoåkning', () => {
     expect(game.skating!.totals).toEqual({ a: TRACK * GLIDE, b: ROUND_LIMIT })
   })
 
-  it('sex omgångar, sedan vinner den med kortast sammanlagd tid och får potten efter placering', () => {
+  // #1218: poäng efter tiden i varje omgång. En minut ger 80 till 20, och den som kraschar får 0.
+  it('sex omgångar, sedan vinner den med flest poäng på tid', () => {
     let game = start()
     for (let round = 1; round <= ROUNDS; round++) {
       expect(game.skating!.round).toBe(round)
-      game = race(go(game), { a: { pace: 1000 }, b: { rows: 1 } })
+      game = race(go(game), { a: {}, b: { rows: 1 } })
     }
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
-    // 100 att börja med i Bara minispel (#1021), och potten på 100.
-    expect(game.coins).toEqual({ a: 160, b: 140 })
+    // 100 att börja med i Bara minispel (#1021). Sex åk på 30 sekunder ger 50 poäng var.
+    expect(game.coins).toEqual({ a: 400, b: 100 })
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 

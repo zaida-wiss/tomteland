@@ -15,7 +15,7 @@ async function rightGuess(actor: Page, guesser: Page) {
   return phrase
 }
 
-test('Julcharader för två: tre charader var, 80 poäng till snabbaste rätta och lika mycket till båda efteråt, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+test('Julcharader för två: tre charader var, poäng efter tiden och lika mycket till båda efteråt, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   test.setTimeout(210000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -64,9 +64,12 @@ test('Julcharader för två: tre charader var, 80 poäng till snabbaste rätta o
   await phones[1].getByRole('button', { name: phrase, exact: true }).click()
   // Enda gissaren hade rätt: TV:n visar svaret och listan tills båda har tryckt Klar (#974).
   await expect(tv.getByText('Det var: ' + phrase)).toBeVisible()
-  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText('+80 poäng')
+  // Poängen går på tiden (#1218): efter felsvarets lås är den under 80.
+  await expect(tv.getByRole('list', { name: 'Rätt gissat' })).toContainText(/\+[67]\d poäng/)
   // Mobilen har bara det egna och hänvisar till TV:n (#981).
-  await expect(phones[1].getByText('Du gissade rätt: +80 poäng')).toBeVisible()
+  const mine = phones[1].getByText(/Du gissade rätt: \+\d+ poäng/)
+  await expect(mine).toBeVisible()
+  const first = (await mine.textContent())!.match(/\d+/)![0]
   for (const phone of phones) {
     await expect(phone.getByText('Titta på TV:n.')).toBeVisible()
     await expect(phone.getByRole('list', { name: 'Rätt gissat' })).toHaveCount(0)
@@ -78,7 +81,7 @@ test('Julcharader för två: tre charader var, 80 poäng till snabbaste rätta o
   await redoRound(tv, phones, 2, 6)
   await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
   await expect(phones[0].getByTestId('own-points')).toHaveText('Du har 0 poäng')
-  await expect(phones[1].getByTestId('own-points')).toHaveText('Du har 80 poäng')
+  await expect(phones[1].getByTestId('own-points')).toHaveText(`Du har ${first} poäng`)
   for (const turn of [2, 3, 4, 5, 6]) {
     await expect(tv.getByText(`Omgång ${turn} av 6`)).toBeVisible({ timeout: 15000 })
     await rightGuess(phones[(turn - 1) % 2]!, phones[turn % 2]!)
@@ -88,14 +91,20 @@ test('Julcharader för två: tre charader var, 80 poäng till snabbaste rätta o
     }
   }
   await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
-  for (const phone of phones) await expect(phone.getByText('Du fick 240 tomtepengar i julcharaderna.')).toBeVisible()
+  // Båda har visat och får därför lika mycket som den bästa gissaren. Tre gissningar ger högst 240.
+  const paid = phones[0].getByText(/Du fick \d+ tomtepengar i julcharaderna\./)
+  await expect(paid).toBeVisible()
+  const top = Number((await paid.textContent())!.match(/\d+/)![0])
+  expect(top).toBeGreaterThan(180)
+  expect(top).toBeLessThanOrEqual(240)
+  for (const phone of phones) await expect(phone.getByText(`Du fick ${top} tomtepengar i julcharaderna.`)).toBeVisible()
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: '+240', exact: true })).toHaveCount(2)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: `+${top}`, exact: true })).toHaveCount(2)
   for (const phone of phones) {
-    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText('Du fick +240')
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText(`Du fick +${top}`)
     await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()

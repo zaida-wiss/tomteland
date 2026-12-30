@@ -14,7 +14,7 @@ En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matske
 ## Tävlingsflöde
 Spelet har en omgång, inte sex: varje tävlande eller grupp tävlar en gång (ägaren 2026-12-28, undantag från [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). En omstart är inte en ny omgång. Spelar man i grupper går grupperna efter varandra, och TV:n räknar dem som ”Omgång 1 av 3”.
 Alla samtidigt är standard. Före start kan spelansvarig välja en i taget eller flera åt gången och ange gruppstorlek efter material och antal deltagare. Synkronisera valt läge till mobilerna innan start. Slumpa och visa startordning/grupper i förväg; väntande deltagare kan flyttas med drag and drop på TV:n. Pågående och avslutade deltagare flyttas inte.
-60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning (beslut 2026-12-24). Vid tidsgränsen stoppas tidtagningen automatiskt. Ej slutfört uppdrag ger 0 tomtepengar. Tomtepengar som inte delas ut till deltagare med ej slutfört uppdrag fördelas mellan deltagarna som slutfört uppdraget enligt befintlig fördelningsmodell. Om ingen slutför uppdraget får ingen några tomtepengar (beslut 2026-12-23). Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelansvarig kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Tar batteriet slut eller blir mobilen offline fortsätter tiden på TV:n, och den går att stoppa där (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde, pott och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
+60 sekunders förberedelse mellan omgångar, följt av 10 sekunders nedräkning. Starta tidtagning automatiskt. Maximal speltid är sex minuter (360 sekunder) per omgång, exklusive förberedelse och nedräkning (beslut 2026-12-24). Vid tidsgränsen stoppas tidtagningen automatiskt. Den som blir klar får [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 direkt, ett poäng mindre var sjätte sekund och 20 vid sex minuter (ägaren 2026-12-30, #1218, ersätter potten efter placering; fördelningen över sex minuter är en tolkning). Ej slutfört uppdrag ger 0 tomtepengar. Varje aktiv deltagare kan endast stoppa sin egen tid via mobilen. Spelansvarig kan via TV:n stoppa en enskild deltagares tid och ogiltigförklara en påbörjad spelrunda vid oväntat avbrott. Ogiltigförklarad spelrunda ger inget giltigt resultat; deltagaren återgår till startkön och kan flyttas med drag and drop. Vid omstart börjar tiden från noll. Övriga deltagares tider påverkas inte. Visa pågående tider på TV och respektive deltagares mobil, inte övriga mobiler. Tar batteriet slut eller blir mobilen offline fortsätter tiden på TV:n, och den går att stoppa där (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Uppdatera resultatlistan live, snabbast först. Befintliga regler för paus, återinträde och lika placeringar gäller; detaljer som kräver ytterligare beslut ska inte antas.
 
 Stopp från TV:n kräver en bekräftelse (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #518.
 
@@ -24,9 +24,9 @@ Rekommenderade småval (2026-12-28, delegerat av ägaren):
 - TV:n visar reglerna som fyra bilder med kort text, samt en bild av start och mål. De två sorterna är röda klot och gröna klossar, så att formen skiljer dem.
 - Varje mobil visar före start om alla tävlar samtidigt, en i taget eller i grupper.
 - Startordningen ändras genom att dra ett namn, eller med pilarna.
-- Omstart väljs med en symbol vid namnet medan omgången pågår, och bekräftas med plats i startkön. Efter att potten är delad går det inte.
-- Omgångens pott väntar tills omstarten är spelad. Den nya tiden rankas i den omgång där den avbröts, och ingår inte i potten för gruppen den spelas om i.
-- Hoppar TV:n över, eller lämnar den som skulle börja om, delas potten mellan övriga i omgången.
+- Omstart väljs med en symbol vid namnet medan omgången pågår, och bekräftas med plats i startkön. Efter att omgångens poäng är utdelade går det inte.
+- Omgångens poäng väntar tills omstarten är spelad. Den nya tiden rankas i den omgång där den avbröts, och inte i gruppen den spelas om i.
+- Hoppar TV:n över, eller lämnar den som skulle börja om, får övriga i omgången sina poäng.
 - Lagläge finns inte, så omstart av ett helt lag är inte byggt. Ballongtävlingen har ingen omstart.
 
 ## Avbrott och omstart i lagspel
@@ -46,7 +46,7 @@ Byggt i #518: TV:n har en liten stoppsymbol vid var och en vars tid går, och va
 - Gemensam start, individuella stopp, obehöriga stopp avvisas, live-sorterade resultat och ändrad väntande turordning utan påverkan på tider.
 - Testa individuellt stopp av spelansvarig, ogiltigförklaring, återgång till startkö, ändrad startposition och omstart från noll utan påverkan på andra deltagare.
 - I tillämpligt lagläge: testa omstart, vald av spelansvarig, av endast berört lag, nollställning av redan avslutade tider och fortsatt spel utan avbruten deltagare.
-- Testa omfördelning till deltagare som slutfört uppdraget enligt befintlig fördelningsmodell.
+- Testa poäng efter tiden: 80 direkt, ett mindre var sjätte sekund, och 0 för den som inte blev klar.
 - Testa automatiskt stopp vid 360 sekunder och 0 tomtepengar för ej slutfört uppdrag; förberedelse och nedräkning räknas inte in.
 - Verifiera med befintliga testgränser för spelmotor, Socket.IO och Playwright samt fysiska enheter.
 - Den som inte blev klar visas sist i resultatlistan som ”Inte klar”, utan tid (tolkning).

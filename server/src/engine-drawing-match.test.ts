@@ -35,12 +35,13 @@ describe('Rita-gissa: alla gissar själva', () => {
     expect(m.seen().match).not.toHaveProperty('teams')
   })
 
-  it('rätt bild ger 80 poäng till den första och 70 till den andra, och turen tar slut när alla har gissat rätt', () => {
+  it('rätt bild ger 80 poäng direkt och 70 efter 20 sekunder, och turen tar slut när alla har gissat rätt', () => {
     const m = match(['a', 'b', 'c'])
     m.begin()
     m.guess('b')
     expect(m.seen().stage).toBe('drawing')
     expect(m.seen().match).toMatchObject({ points: [0, 80, 0], correct: [2], won: [80] })
+    m.wait(20000)
     m.guess('c')
     expect(m.seen()).toMatchObject({ stage: 'finished', word: m.turn().word })
     expect(m.seen().match).toMatchObject({ points: [0, 80, 70], correct: [2, 3], won: [80, 70] })
