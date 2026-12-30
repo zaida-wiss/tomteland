@@ -185,7 +185,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
     if (viewer) return null
     return tv ? (
       <HostControls players={players} mode={game.mode}
-        start={mode => { if (!socket.connected) return; if (mode === 'mini') socket.emit('start', undefined, mode); else socket.emit('start') }} />
+        start={(mode, story) => { if (socket.connected) socket.emit('start', undefined, mode === 'mini' ? mode : undefined, story) }} />
     ) : (
       <>
         <TittaPaTv />

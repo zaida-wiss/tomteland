@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { expectPlayers, skipWyr } from './helpers.js'
+import { expectPlayers, skipWyr, helaSpelet } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame, pickNisse } from './intro.js'
 
@@ -47,7 +47,7 @@ test('ingen text kapas eller delas, varken på TV:n eller mobilen', async ({ bro
   await check(tv, 'lobby', found)
   await checkPhones(phones, 'lobby', found)
   tv.on('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await check(tv, 'intro', found)
   await checkPhones(phones, 'intro', found)

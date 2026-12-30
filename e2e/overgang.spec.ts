@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Ägaren 2026-12-27: ingen alv med grön bakgrund och ingen nedräkning före minispelet. Redo-knappen kommer direkt.
@@ -19,7 +19,7 @@ async function start(browser: Browser, tv: Page) {
 
 test('första rundan börjar direkt med redo-knappen, utan film och utan väntetid', async ({ browser, page: tv }) => {
   const [first] = await start(browser, tv)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   await expect(first.getByRole('button', { name: 'Redo', exact: true })).toBeVisible()

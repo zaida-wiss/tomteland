@@ -16,8 +16,10 @@ export const EASY: readonly string[] = [
 // Kategorierna följer ordlistans ordning (RITA_GISSA_ORD.md): sista numret i varje avsnitt.
 const LAST: [number, string][] = [
   [35, 'djur'], [65, 'mat'], [109, 'hemmet'], [128, 'fordon och vägar'], [145, 'natur'], [155, 'kroppen'], [170, 'kläder'],
-  [200, 'saker'], [227, 'julpynt'], [251, 'julmat'], [272, 'julfirande'], [300, 'vinter']
+  [216, 'saker'], [243, 'julpynt'], [267, 'julmat'], [288, 'julfirande'], [316, 'vinter']
 ]
 
 const KINDS = new Map(DRAWING_WORDS.map((word, index) => [word, LAST.find(([last]) => index < last)![1]]))
+// De nya orden (#1291) står sist bland vardagsorden. Frukten och grönsakerna bland dem är mat.
+for (const word of ['Apelsin', 'Zucchini', 'Palsternacka', 'Lime', 'Persika', 'Plommon']) KINDS.set(word, 'mat')
 export const category = (word: string) => KINDS.get(word)!

@@ -438,7 +438,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är nissens bild-id. */
-  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
+  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean
@@ -532,7 +532,7 @@ export interface ClientEvents {
   myRoom: () => void
   ring: () => void
   /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
-  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  start: (tone?: Tone, mode?: 'full' | 'mini', story?: string) => void
   /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
   pick: (minigame: string) => void
   override: (phase: Phase) => void

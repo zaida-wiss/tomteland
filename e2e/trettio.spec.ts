@@ -4,7 +4,7 @@ import { jump } from './hopp.js'
 import { settle } from './settle.js'
 import { cutText } from './inget-kapas.js'
 import { joinGame } from './intro.js'
-import { skipWyr, skipSummary } from './helpers.js'
+import { skipWyr, skipSummary, helaSpelet } from './helpers.js'
 
 // #591: upp till 30 nissar ryms på TV:n. Högst tio per rad, namnet under bilden och anslutningen som ram.
 const NAMN = ['Kim', 'Alexandra', 'Bo', 'Maximilian', 'Mjölkmustaschmannen', 'Robin', 'Charlie', undefined, 'Alex', 'Sam']
@@ -124,7 +124,7 @@ test('alla nissenamn står hela i Misstänkt på mobilen', async ({ browser, pag
   const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
   await joinGame(phone, url!, 'Kim')
   await expect(tv.locator('.player-bar > li')).toHaveCount(30)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)

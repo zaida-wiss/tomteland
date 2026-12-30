@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, violations, expectPlayers } from './helpers.js'
+import { skipIntro, violations, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame, NISSENAMN } from './intro.js'
 
 // #731 – TV:n går förbi Snart minispel när en mobil inte svarar.
@@ -15,7 +15,7 @@ test('TV:n hoppar över Snart minispel först efter bekräftelse, och de redo sp
     await expectPlayers(tv, i)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await expect(tv.getByText('Snart minispel', { exact: true })).toBeVisible()
   for (const phone of phones.slice(0, 2)) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

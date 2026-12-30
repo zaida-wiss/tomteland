@@ -133,10 +133,10 @@ it('startar varje byggt minispel så som spelet gör (menyns lista)', () => {
   }
 })
 
-it('spelar skridskoåkningen och paketet i Bara minispel, där de finns', () => {
+it('spelar skridskoåkningen i Bara minispel, och loppet och paketet på sina platser i Hela spelet (#1231)', () => {
   expect(jump('skridskor')).toMatchObject({ mode: 'mini', pick: 'skridskor' })
-  expect(jump('skridskolopp')).toMatchObject({ mode: 'mini', pick: 'skridskolopp' })
-  expect(jump('paketet')).toMatchObject({ mode: 'mini', pick: 'paketet' })
+  expect(jump('skridskolopp')).toMatchObject({ phase: 'round-2', race: {} })
+  expect(jump('paketet')).toMatchObject({ phase: 'round-2', parcel: {} })
   expect(jump('paketet').parcel!.bangAt).toBe(16_000)
   expect(jump('intro', jump('skridskor')).mode).toBe('full')
 })

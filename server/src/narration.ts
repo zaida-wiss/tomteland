@@ -36,6 +36,8 @@ export function narrationManuscript(): Record<string, string> {
     // I spelet säljs bara Peka ut (#1219).
     'berattare-auktion-point': `Nu är det auktion. Det här kan ni bjuda på. ${auctionManuscript()['fordel-point']}`,
     ...larm(),
+    // Rubriken läses upp när mysteriet väljs (#1277).
+    ...Object.fromEntries(sampleCatalogue.packs.map(pack => [`berattare-rubrik-${pack.story}`, pack.title])),
     ...quipManuscript(),
     'berattare-pausat':
       'Spelet står stilla. Ta er tid. Tryck på Starta på mobilen när ni vill fortsätta. Jag är inte på väg någonstans.',

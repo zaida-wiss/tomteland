@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
-import { expectPlayers, skipWyr } from './helpers.js'
+import { expectPlayers, skipWyr, helaSpelet } from './helpers.js'
 import { nisseIds, viewBoxFor } from '../web/src/elfHole.js'
 import { joinGame, pickNisse } from './intro.js'
 
@@ -31,7 +31,7 @@ test('runda 2 på en kort mobil: ingen skrollning och spelboken syns', async ({ 
   await tv.goto('/')
   const phones = await join(browser, tv)
   tv.on('dialog', dialog => void dialog.accept())
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()

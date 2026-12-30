@@ -1,6 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { joinGame, pickNisse } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 async function lobby(browser: Browser, tv: Page, names: string[]) {
   await tv.goto('/')
@@ -51,7 +51,7 @@ for (const width of [1280, 700]) {
 test('knappar blir inte onödigt stora för att skärmen är bred', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1920, height: 1080 })
   const phones = await lobby(browser, tv, ['Gran', 'Snö'])
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toBeVisible()
   const boxes = await tv.getByRole('button').evaluateAll(nodes => nodes
     .filter(node => (node as HTMLElement).offsetParent !== null)
@@ -84,7 +84,7 @@ test('rundade kanter och frostat glas: ingen vass kant på ram, knappar och pane
   const phones = await lobby(browser, tv, ['Gran', 'Snö'])
   const radius = (locator: ReturnType<Page['locator']>) =>
     locator.first().evaluate(node => parseFloat(getComputedStyle(node).borderTopLeftRadius))
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toBeVisible()
   // Ingen träram: hela bakgrunden syns (#400).
   await expect(tv.locator('.frame')).toHaveCount(0)

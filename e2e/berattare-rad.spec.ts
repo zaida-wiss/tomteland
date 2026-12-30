@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { expectMobileFit } from './mobileFit.js'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Klippen tar slut när testet säger till, så att det går att se skärmarna både medan berättaren pratar och efteråt.
@@ -39,7 +39,7 @@ test('medan berättaren pratar säger mobilen Titta på TV:n, men spelboken går
     phones.push(phone)
   }
   const [phone] = phones
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
   await expect(phone.getByText('Titta på TV:n')).toHaveCount(1)
   await expectMobileFit(phone)

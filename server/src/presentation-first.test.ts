@@ -107,6 +107,8 @@ describe('hela spelet', () => {
     let game = host(host(host(host(ready(intro())))))
     const order = [step(game)]
     game = ready(game)
+    // Före loppet ställer alla in mobilen och trycker Redo en gång till (#1159).
+    if (game.between) game = ready(game)
     order.push(step(game))
     for (let i = 0; i < 4; i++) {
       game = host(game)

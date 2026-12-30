@@ -1,6 +1,6 @@
 # Skridskolopp
 
-Ärende [#1107](https://github.com/zaida-wiss/tomteland/issues/1107), berättarens kommentarer [#1108](https://github.com/zaida-wiss/tomteland/issues/1108). Byggt 2026-12-28, finns bara i **Bara minispel**. Ett eget spel: [skridskoåkningen](skridskoakning.md) med hinder är oförändrad.
+Ärende [#1107](https://github.com/zaida-wiss/tomteland/issues/1107), berättarens kommentarer [#1108](https://github.com/zaida-wiss/tomteland/issues/1108). Byggt 2026-12-28. Spelas på frusna sjön i Hela spelet (ägaren 2026-12-30, [#1284](https://github.com/zaida-wiss/tomteland/issues/1284)) och går att välja i Bara minispel. Först Snart minispel och Redo, sedan den gemensamma uppställningen och heaten, utfall och resultatlista. Ett eget spel: [skridskoåkningen](skridskoakning.md) med hinder är oförändrad.
 
 ## Ägarens beslut (2026-12-28)
 - En skridskotävling rakt fram, utan hinder. Farten beror på hur ofta man gungar i sidled framför kameran.
@@ -11,6 +11,9 @@
 - ”Om någon inte får fart ska det komma tips om hur man gör”, ”inget kort, berättaren säger högt och text syns på skärmen så att det inte stör spelarna”.
 
 - ”Även skämten kan rikta sig till en specifik nisse.” Ägaren sa ja till att berättaren säger vilken nisse tipset gäller.
+
+## Flera bredvid varandra (ägaren 2026-12-30, #1284)
+”Och där ska man också kunna åka flera bredvid varandra om man är många.” Tolkning, ej bekräftad: heaten nedan uppfyller det. Från sex spelare åker högst fem åt gången bredvid varandra, och alla i heatet syns på TV:n. Under sex åker man en i taget.
 
 ## Kameran (ägaren 2026-12-28, #1143)
 Samma kamera används på [hinderbanan](skridskoakning.md#kameran-och-rörelserna-ägaren-2026-12-28-1159).

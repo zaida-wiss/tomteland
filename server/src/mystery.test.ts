@@ -32,7 +32,7 @@ const profiles = ['a', 'b', 'c', 'd'].map(player => ({ player }))
 
 it('kombinerar endast block för rätt jargong och händelse och kan variera inom samma katalog', () => {
   const tailored = {
-    ...sampleCatalogue.packs[0], id: 'example', tone: 'playful' as const,
+    ...sampleCatalogue.packs[0], answer: undefined, id: 'example', tone: 'playful' as const,
     event: 'theft' as const, villagers: ['V1', 'V2'],
     items: ['I1', 'I2'], places: ['P1', 'P2'], motives: ['M1', 'M2'],
     sides: ['S1', 'S2']

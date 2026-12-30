@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView, HostStep } from '@tomteland/shared'
 import { enableBell, isMuted, setMuted } from './sound'
 import { Icon } from './Icon'
+import { ValjMysterium } from './ValjMysterium'
 import './meny.css'
 
 // Efter portalen väljer den som styr TV:n läge (#816). Valet låses för kvällen, så sedan finns bara det valda.
-export function HostControls({ players, mode, start }: { players: number, mode?: 'full' | 'mini', start: (mode: 'full' | 'mini') => void }) {
+export function HostControls({ players, mode, start }: { players: number, mode?: 'full' | 'mini', start: (mode: 'full' | 'mini', story?: string) => void }) {
+  // Hela spelet börjar med att välja mysterium (#1277).
+  const [choosing, setChoosing] = useState(false)
+  if (choosing) return <ValjMysterium back={() => setChoosing(false)} start={story => start('full', story)} />
   return (
     <div className="game lagesval">
       {/* 2–30 nissar överallt (beslut 2026-12-22, #640). Samma gränser som server/src/limits.ts. */}
       {([['full', 'Hela spelet', '🕵️'], ['mini', 'Bara minispel', '🎲']] as const).filter(([id]) => !mode || mode === id).map(([id, name, symbol]) => (
-        <button key={id} className="nasta" disabled={players < 2 || players > 30} onClick={() => start(id)}>
+        <button key={id} className="nasta" disabled={players < 2 || players > 30} onClick={() => id === 'full' ? setChoosing(true) : start(id)}>
           <span aria-hidden="true">{symbol} </span>{name}
         </button>
       ))}
