@@ -29,10 +29,11 @@ function WyrBild({ question, option }: { question?: string, option: number }) {
   return <img className="wyr-bild" src={`/wyr/${question}-${option}.webp`} alt="" draggable={false} onError={() => setMissing(true)} />
 }
 
+// Beloppen följer WYR_POINTS på servern, inklusive 3 för att ha svarat (#1241).
 const outcomes = [
-  { symbol: '🔍', text: 'Bara min gissning var rätt', amount: 50 },
-  { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 10 },
-  { symbol: '🔍🎯', text: 'Jag gissade rätt och någon gissade rätt om mig', amount: 60 }
+  { symbol: '🔍', text: 'Bara min gissning var rätt', amount: 8 },
+  { symbol: '🎯', text: 'Bara den andra gissade rätt om mig', amount: 5 },
+  { symbol: '🔍🎯', text: 'Jag gissade rätt och någon gissade rätt om mig', amount: 10 }
 ]
 
 function ResultName({ seat, name, hits = [] }: { seat: number, name: string, hits: Wyr['hits'] }) {
@@ -78,6 +79,7 @@ export function WyrTv({ wyr, names = [], profiles }: Omit<Props, 'send' | 'next'
         {outcomes.map(result => (
           <span key={result.symbol} data-result={result.symbol}>{result.symbol} {result.text} · 🪙 +{result.amount}</span>
         ))}
+        <span>Övriga som svarat · 🪙 +3</span>
       </div>}
       {!reveal && <p className="wyr-calm">Ingen tidsgräns. Alla väljer i lugn och ro.</p>}
       {reveal ? (

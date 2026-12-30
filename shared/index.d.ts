@@ -171,6 +171,10 @@ export interface GameView {
     rounds?: number
     /** Skridskobanornas gemensamma uppställning (#1159): platserna som är klara. */
     klara?: number[]
+    /** Kortare spel går att välja (#1288), och om det är valt. Bara för den som styr TV:n. */
+    short?: boolean
+    /** Vilka som får rita eller visa (#1288): alla tills någon väljs bort. */
+    actors?: { seat: number, on: boolean }[]
     /** Vad det kommande minispelet går ut på. */
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
@@ -593,7 +597,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'menu', target?: number | HostStep, to?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'menu' | 'short' | 'actor', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

@@ -2,6 +2,8 @@
 
 Status 2026-12-20. Samlar ägarens beslut (se `docs/DECISIONS.md`, posterna 2026-12-20) och skiljer **byggt** från **inte byggt** och **öppet**. **Frågebanken (40 frågor) är beslutad:** `docs/specs/WYR_QUESTIONS.md`. Bakgrund och förslag: `docs/specs/WYR_QUESTION_BANK_DRAFT.md`. Uppföljning: ärende #158.
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Syfte
 Åtta frågor ger en spelprofil som hjälper till att sätta ihop lag. Frågorna ska också fungera som ett socialt moment: man ser vem man väntar på och gissar var en annan nisse står.
 

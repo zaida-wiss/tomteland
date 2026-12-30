@@ -1,3 +1,4 @@
+import { accuracyPoints } from './timePoints.js'
 import type { GameView } from '@tomteland/shared'
 import { ownStart, pressStart, startsItself, startWaiting, waitsForStart } from './childStart.js'
 import type { Game, RoundContext } from './engine.js'
@@ -21,10 +22,10 @@ export type Timing = {
   /** Utfallet i stoppordning, med platser och tomtepengar. Betalas ut en gång när spelet blir klart. */
   results?: Result[]
   /** Omspelet för dem som delade första plats (#633). `previous` är de andra raderna från tidigare omgångar, `pot` är det de delade. */
-  replay?: { previous: Result[], pot: number }
+  replay?: { previous: Result[], points: number }
   /** Medan omspelet väntar på Redo (#633): de delade ettorna som har tryckt. Klockan startar först när alla berörda har tryckt. */
   redo?: string[]
-  /** Utslaget i finalen (#852): kortare, utan pott, bara för dem som ligger lika. */
+  /** Utslaget i finalen (#852): kortare, utan poäng, bara för dem som ligger lika. */
   utslag?: true
 }
 
@@ -32,7 +33,6 @@ const COUNTDOWN = 10000
 const LIMIT = 6 * 60000
 const TARGET = 120000
 const SHOW = 5000
-const POT = 50
 // Mellansteget (tider, vinnare, platser) visas i två steg innan omspelets nedräkning börjar (beslut 2026-12-25, #633).
 const INTERMISSION = 2 * SHOW
 // Utslaget är ett kraftigt förkortat spel, högst 60 sekunder (#852).
@@ -40,7 +40,7 @@ const rules = (timing: Timing) => timing.utslag ? { target: TARGET / 4, limit: 6
 
 /** Nytt utslag i finalen. Det väntar på Redo från alla som ska spela. */
 export function startUtslag(game: Game, participants: string[], now: number, children?: string[]): Game {
-  const timing: Timing = { participants, children, start: now, running: false, stops: [], finished: false, ends: now - INTERMISSION, redo: [], replay: { pot: 0, previous: [] }, utslag: true }
+  const timing: Timing = { participants, children, start: now, running: false, stops: [], finished: false, ends: now - INTERMISSION, redo: [], replay: { points: 0, previous: [] }, utslag: true }
   return { ...game, timing }
 }
 
@@ -103,60 +103,39 @@ function expire(game: Game, timing: Timing): Game {
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, ...late] } }
 }
 
-// Andelar i bråk av potten för dem som är i tid. Två till fyra enligt tabellen, fem eller fler: plats 1 får hälften, resten linjärt.
-function shares(count: number): number[] {
-  if (count <= 0) return []
-  if (count === 1) return [1]
-  if (count === 2) return [0.6, 0.4]
-  if (count === 3) return [0.5, 0.3, 0.2]
-  if (count === 4) return [0.4, 0.3, 0.2, 0.1]
-  const parts = (count * (count - 1)) / 2
-  return [0.5, ...Array.from({ length: count - 1 }, (_, index) => 0.5 * (count - 1 - index) / parts)]
-}
-
-// Heltal för varje plats. Avrundningen hamnar hos vinnaren, så att hela potten delas ut.
-function prizes(pot: number, count: number): number[] {
-  const values = shares(count).map(share => Math.floor(pot * share + 1e-9))
-  if (values.length) values[0] += pot - values.reduce((sum, value) => sum + value, 0)
-  return values
-}
-
 // Tiden räknas från spelarens egen start. För den som aldrig stoppade visas hela tidsgränsen.
 const elapsed = (timing: Timing, stop: { player: string, at: number, late?: true }) => stop.at - (stop.late ? timing.start : ownStart(timing, stop.player))
 const distance = (timing: Timing, stop: { player: string, at: number }) => Math.abs(elapsed(timing, stop) - rules(timing).target)
 
-// Närmast två minuter först. Lika avstånd delar plats och andelarna lika. Den som stoppades sent får 0 och hamnar sist.
-function results(timing: Timing, pot: number): Result[] {
+// Närmast två minuter först, lika avstånd delar plats. Poängen följer hur nära man kom (#1241), den som stoppades
+// sent får 0 och hamnar sist. I omspelet om förstaplatsen har alla redan sina poäng från första omgången.
+function results(timing: Timing): Result[] {
   const inTime = timing.stops.filter(stop => !stop.late)
   const ordered = [...inTime].sort((a, b) => distance(timing, a) - distance(timing, b))
-  const prize = prizes(pot, inTime.length)
   const placed = new Map<string, { place: number, amount: number, shared?: true }>()
   for (let from = 0; from < ordered.length;) {
     let to = from
     while (to < ordered.length && distance(timing, ordered[to]) === distance(timing, ordered[from])) to++
-    const sum = prize.slice(from, to).reduce((total, value) => total + value, 0)
-    const each = Math.floor(sum / (to - from))
-    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount: each, ...to - from > 1 && { shared: true as const } })
+    const amount = timing.utslag ? 0 : timing.replay?.points ?? accuracyPoints(distance(timing, ordered[from]))
+    for (const stop of ordered.slice(from, to)) placed.set(stop.player, { place: from + 1, amount, ...to - from > 1 && { shared: true as const } })
     from = to
   }
-  const winner = ordered[0] && placed.get(ordered[0].player)!
-  if (winner) winner.amount += prize.reduce((total, value) => total + value, 0) - [...placed.values()].reduce((total, row) => total + row.amount, 0)
   let last = inTime.length
   return timing.stops.map(stop => {
-    const won = placed.get(stop.player) ?? { place: ++last, amount: 0 }
+    const won = placed.get(stop.player) ?? { place: ++last, amount: timing.replay?.points ?? 0 }
     return { player: stop.player, time: elapsed(timing, stop), ...won, ...stop.late && { late: true as const } }
   })
 }
 
 /** Gör spelet klart: beräknar utfallet en gång. Delar två eller fler första plats, startar omspelet för dem (en chans var, upprepas tills en vinnare finns). Frånkopplade har redan lämnat listan. */
 export function finishTiming(timing: Timing, now: number): Timing {
-  const outcome = results(timing, timing.replay?.pot ?? POT * timing.participants.length)
+  const outcome = results(timing)
   const tied = outcome.filter(row => row.place === 1 && !row.late).map(row => row.player)
   if (tied.length >= 2) {
     // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
-    const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
+    const points = outcome.find(row => row.player === tied[0])!.amount
     const previous = [...timing.replay?.previous ?? [], ...outcome.filter(row => !tied.includes(row.player))]
-    return { participants: tied, children: timing.children, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [], ...timing.utslag && { utslag: true } }
+    return { participants: tied, children: timing.children, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { points, previous }, redo: [], ...timing.utslag && { utslag: true } }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }

@@ -27,10 +27,10 @@ export async function skipWyr(tv: Page) {
   if (await auction.isVisible()) await skipAuction(tv)
 }
 
-// Lämnar spelet: rutan öppnas, och knappen hålls in tills servern har bekräftat (#1306).
+// Lämnar spelet: rutan öppnas, och den röda knappen bekräftar (#1319).
 export async function leaveGame(phone: Page) {
   await phone.getByRole('button', { name: 'Lämna spelet', exact: true }).click()
-  await phone.getByRole('button', { name: 'Håll in för att lämna' }).click({ delay: 2200 })
+  await phone.getByRole('button', { name: 'Ja, lämna' }).click()
   await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')
 }
 

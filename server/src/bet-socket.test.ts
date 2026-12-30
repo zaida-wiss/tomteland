@@ -114,8 +114,9 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   else { first.emit('stop'); first.emit('stop') }
   // #1095: den andra, som inte gjorde utmaningen, röstar.
   second.emit('vote', (await voting).phase, true)
-  expect((await result).bet).toMatchObject({ cleared: true, reward: 50 })
-  expect(await coins).toBe(50)
+  expect((await result).bet).toMatchObject({ cleared: true, reward: 26 })
+  // Två spelare: tre turer var, och 80 delat på tre (#1242).
+  expect(await coins).toBe(26)
 
   // Efter resultatet går turen vidare av sig själv.
   // #1075: nästa omgång väntar på Redo från alla.

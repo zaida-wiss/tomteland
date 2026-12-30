@@ -4,6 +4,8 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- ”Ta på dig hörlurar eller sänk volymen” när nissen ringer (i stage) – [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)
+- Alla får köra i varje minispel, med kortare spel och val av ritare som tillval (i stage); prova med många spelare på riktig TV – [#1288](https://github.com/zaida-wiss/tomteland/issues/1288)
 - Hörda ledtrådar går att få upplästa i spelboken (i stage) – [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)
 - Varje nisse hör till en plats efter sin syssla (i stage) – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
 - Spelboken stängs med ett kryss uppe till höger (i stage) – [#1304](https://github.com/zaida-wiss/tomteland/issues/1304)
@@ -120,6 +122,7 @@
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
 - Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (byggt) – [#1306](https://github.com/zaida-wiss/tomteland/issues/1306)
+- Lämna bekräftas med en röd knapp i stället för att hålla in (byggt) – [#1319](https://github.com/zaida-wiss/tomteland/issues/1319)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
