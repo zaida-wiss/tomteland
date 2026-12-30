@@ -29,7 +29,7 @@ Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor 
 
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
-Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)).
+Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)). På fliken Misstankar visas det inte, så att listan får två tredjedelar av mobilskärmen (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)).
 
 ## Slutbilden (beslut 2026-12-28, #1136)
 
@@ -41,6 +41,7 @@ När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren
 - Räcker de byggda spelen inte till alla platser upprepas ett annat spel än julcharader, inte två gånger i rad (enligt rekommendation, delegerat av ägaren 2026-12-26).
 - Ordningen mellan `[Minispel]`-platserna slumpas vid spelstart och låses på servern, på samma sätt som mysteriet ([MYSTERY_SPEC](MYSTERY_SPEC.md)).
 - Varvets ordning är alltid densamma.
+- Peka ut säljs bara så länge julcharaderna inte är spelade ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231)). Finns inget annat till salu hålls ingen auktion. Detektivstugan hålls som vanligt, och samtal och uppdrag köps där (tolkning, ej bekräftad).
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
 

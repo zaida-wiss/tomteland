@@ -102,6 +102,8 @@ export interface GameView {
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
+  /** Samma sak per nisse (N01–N30), också för nissar utan spelare (#1221). Fylls i av servern, bara i den egna vyn. */
+  nisseFramkommet?: Record<string, Framkommet[]>
   /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
   alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
@@ -177,7 +179,8 @@ export interface GameView {
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
     /** `hello` och `clip` är röstklippen för hälsningen och ledtråden (#1224). */
-    active?: { villager: string, name: string, clue: string, hello: string, clip: string }
+    /** `allergy`: det nissen säger om sin allergi, och klippet för det (#1148). Saknas för den som inte har någon. */
+    active?: { villager: string, name: string, clue: string, hello: string, clip: string, allergy?: { text: string, clip: string } }
     /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
     queued?: true
   }

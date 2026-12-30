@@ -77,7 +77,8 @@ describe('Rita-gissa i spelmotorn', () => {
   const later = { now: 20000, online }
 
   it('ritaren får byta ord en gång per tur: teckningen töms och ordet syns inte för andra', () => {
-    const before = ready()
+    // Påhittat ord (#1243): flera riktiga ord, till exempel Gran och Ljus, är också nissenamn i TV:ns vy.
+    const before = secret(ready())
     const word = before.drawing![0]!.word
     const game = play(before, { type: 'drawskip', player: 'a', nr: 1 }, later)!
     expect(view(game, undefined, 20000).drawing).toMatchObject({ nr: 2, strokes: [] })

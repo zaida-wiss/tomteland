@@ -50,6 +50,22 @@ test('ett barn får korta ord och hjälp, och den vuxna får ingen', async ({ br
   await expect.poll(() => heard.includes(child!)).toBe(true)
   expect(heard).not.toContain(adult)
 
+  // #1246: barnet ser också hur munnen formas, för den bokstav hen tryckte på senast. Den vuxna ser inget.
+  const mouth = child!.getByRole('img', { name: /^Så formas munnen/ })
+  for (const index of [1, 0]) {
+    const letter = tiles(child!).nth(index).getByRole('button')
+    const text = (await letter.textContent())!
+    await letter.tap()
+    await expect(mouth).toHaveAccessibleName(`Så formas munnen för ${text.toUpperCase()}`)
+    await expect(mouth).toHaveJSProperty('complete', true)
+    await expect.poll(() => mouth.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    await letter.tap()
+  }
+  await expect(adult!.getByRole('img', { name: /^Så formas munnen/ })).toHaveCount(0)
+  await expectNothingCut(child!, 'mobil munbild')
+  await expectMobileFit(child!)
+  if (shots) await child!.screenshot({ path: `${shots}/mobil-mun.png` })
+
   // Efter 20 sekunder sitter en bokstav fast hos barnet, inte hos den vuxna.
   await expect(child!.getByRole('img', { name: 'Sitter fast' })).toHaveCount(1, { timeout: 25000 })
   await expect(child!.getByRole('status').filter({ hasText: /hoppade till ruta 1/ })).toBeAttached()
