@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { complete, resultText, tiebreakText, winnerText, type Val } from './gissningstext'
+import { Ansikte } from './Ansikte'
 import { GissningsVal, type Profiles } from './GissningsVal'
 import { SymbolButton } from './Icon'
 import './gissning.css'
@@ -46,20 +47,26 @@ export function Gissning({ guess, nissar, profiles, send, open, close }: Props) 
 }
 
 // Syns för alla, även TV:n: bara antal rätt, aldrig vilka delar.
-export function GissningsResultat({ results, names }: { results: NonNullable<GameView['guessResults']>, names?: string[] }) {
+export function GissningsResultat({ results, names, profiles }: { results: NonNullable<GameView['guessResults']>, names?: string[], profiles?: Profiles }) {
   return (
     <ul className="gissning-resultat" role="status" aria-label="Gissningar">
-      {results.map((result, index) => <li key={index}>🔎 {resultText(result, names)}</li>)}
+      {results.map((result, index) => <li key={index}><Ansikte seat={result.seat} profiles={profiles} />🔎 {resultText(result, names)}</li>)}
     </ul>
   )
 }
 
 // Spelet är avgjort i förtid. Syns samtidigt på TV:n och i alla telefoner.
-export function Vinnare({ winner, names }: { winner: number, names?: string[] }) {
-  return <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+export function Vinnare({ winner, names, profiles }: { winner: number, names?: string[], profiles?: Profiles }) {
+  return <div className="vinnare-ruta">
+    <Ansikte seat={winner} profiles={profiles} />
+    <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+  </div>
 }
 
 // Flera rätta med lika högsta saldo: ingen vinner förrän utslaget (#127) är spelat.
-export function Lika({ tied, names }: { tied: number[], names?: string[] }) {
-  return <p className="vinnare" role="status"><span aria-hidden="true">⚖️</span> {tiebreakText(tied, names)}</p>
+export function Lika({ tied, names, profiles }: { tied: number[], names?: string[], profiles?: Profiles }) {
+  return <p className="vinnare" role="status">
+    <span className="lika-ansikten">{tied.map(seat => <Ansikte key={seat} seat={seat} profiles={profiles} />)}</span>
+    <span aria-hidden="true">⚖️</span> {tiebreakText(tied, names)}
+  </p>
 }
