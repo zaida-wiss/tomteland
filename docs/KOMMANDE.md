@@ -109,3 +109,7 @@
 - Alla 30 nissar kan misstänkas och vara skyldiga – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
 - Auktionen påslagen i spelet, med bara Peka ut – [#1219](https://github.com/zaida-wiss/tomteland/issues/1219)
+- Informationen om nissarna fylls på under spelet – [#1221](https://github.com/zaida-wiss/tomteland/issues/1221)
+- Bokstavsgröten: tryck på en bokstav och hör läsljudet – [#1222](https://github.com/zaida-wiss/tomteland/issues/1222)
+- Auktionen och detektivstugan får aldrig komma mitt i ett minispel – [#1223](https://github.com/zaida-wiss/tomteland/issues/1223)
+- Samtalen hörs i örat direkt efter gröna knappen, med text – [#1224](https://github.com/zaida-wiss/tomteland/issues/1224)
