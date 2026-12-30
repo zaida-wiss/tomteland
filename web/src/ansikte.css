@@ -16,4 +16,6 @@
 .tv .ansiktslista:has(> li:nth-child(11)) li { width: 12.5% }
 .tv .ansiktslista:has(> li:nth-child(11)) .mysterie-ansikte { width: min(100%, 9vh) }
 .tv .ansiktslista:has(> li:nth-child(11)) .nisse-namn { font-size: max(15px, 2.2vh) }
-.tv .vinnare .mysterie-ansikte { width: min(24vh, 100%) }
+.tv .vinnare-ruta .mysterie-ansikte { width: min(24vh, 100%) }
+/* Ansiktet lyfter raden ovanför vinnaren upp i bildens ljusare del, så den får en mörk platta. */
+html[data-scene^=lost] main.tv .game:has(.avslojande[data-step="0"]) > p[role=status] { justify-self: center; padding: .1rem .7rem; border-radius: 1rem; background: rgb(12 24 48 / .85) }

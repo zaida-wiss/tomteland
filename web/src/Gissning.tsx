@@ -57,7 +57,10 @@ export function GissningsResultat({ results, names, profiles }: { results: NonNu
 
 // Spelet är avgjort i förtid. Syns samtidigt på TV:n och i alla telefoner.
 export function Vinnare({ winner, names, profiles }: { winner: number, names?: string[], profiles?: Profiles }) {
-  return <p className="vinnare" role="status"><Ansikte seat={winner} profiles={profiles} /><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+  return <div className="vinnare-ruta">
+    <Ansikte seat={winner} profiles={profiles} />
+    <p className="vinnare" role="status"><span aria-hidden="true">🏆</span> {winnerText(winner, names)}</p>
+  </div>
 }
 
 // Flera rätta med lika högsta saldo: ingen vinner förrän utslaget (#127) är spelat.

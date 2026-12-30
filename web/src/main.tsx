@@ -348,7 +348,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {tv && game.winner && game.reveal
             ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
             : game.winner && <Vinnare winner={game.winner} names={namn} profiles={profiles} />}
-          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} profiles={profiles} />}
+          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} profiles={tv ? profiles : undefined} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} profiles={profiles} />}
           {me && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}

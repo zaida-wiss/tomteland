@@ -132,7 +132,6 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
     await tv.setViewportSize({ width, height })
     const { context, showTv } = await setup(browser, tv)
     const many = alla.map(p => p.name)
-    const seats = alla.map(p => p.seat)
     await showTv({ ...bedomd, names: many }, alla)
     const next = tv.getByRole('button', { name: 'Nästa', exact: true })
     for (let i = 0; i < 3; i++) await next.click()
