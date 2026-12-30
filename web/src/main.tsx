@@ -324,7 +324,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
           {escape && !escape.choices.length && slippa}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={namn} profiles={profiles} />}
-          {!playing && !(game.hack && !game.summary) && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
+          {!playing && !(game.hack && !game.summary) && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && !game.wyr && (
             // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
             me.done && (steg || !everyone) ? (
               // Utfallet och resultatet hänvisar redan till TV:n; där räcker en bock.
