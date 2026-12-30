@@ -14,9 +14,6 @@ it('TV:ns lista har samma mysterier och rubriker som servern, var och en med bil
   }
 })
 
-it('ägarens startbilder finns inlagda', () => {
-  for (const story of ['disappearance', 'ishal', 'morotsnasa', 'grot', 'skaggkam', 'skumtomtar', 'etiketter', 'julkulor', 'russin', 'snurra', 'mustasch',
-    'snobollar', 'noter', 'karameller', 'julbock', 'kalke', 'stovel', 'onskelista', 'gokur', 'kalsonger', 'pip', 'brev']) {
-    expect(existsSync(new URL(`../public/mysterier/${story}.webp`, import.meta.url)), story).toBe(true)
-  }
+it('varje mysterium har ägarens startbild', () => {
+  for (const { story } of MYSTERIER) expect(existsSync(new URL(`../public/mysterier/${story}.webp`, import.meta.url)), story).toBe(true)
 })
