@@ -79,8 +79,17 @@ test('nissarna åker på TV:n när mobilerna ger rörelser', async ({ browser, p
   await expect(bana.getByRole('img', { name: /^(Hoppa!|Ducka!|Byt spår!)$/ }).first()).toBeVisible()
   const sidorna = bana.locator('.skridsko-omgivning')
   await expect(sidorna).toBeHidden()
+  // #1052: en gemensam slingrande isbana. Med mindre rörelse är den rak och utan svängpilar.
+  const pilar = bana.getByRole('img', { name: /^Sväng åt (höger|vänster)$/ })
+  const mittspar = bana.locator('[data-spar="2"]')
+  const rakt = await mittspar.getAttribute('points')
+  await expect(pilar).toHaveCount(0)
   await tv.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(sidorna).toBeVisible()
+  await expect(pilar.first()).toBeVisible()
+  expect(await mittspar.getAttribute('points')).not.toBe(rakt)
+  expect(await pilar.evaluateAll(all => all.every(i => (i as HTMLImageElement).naturalWidth > 0))).toBe(true)
+  if (process.env.BILDER) await tv.screenshot({ path: process.env.BILDER + '/tv-nedrakning-rorelse.png' })
   // #1190: före start har ingen åkt, så sidorna står helt stilla.
   const lage = () => sidorna.locator('img').evaluateAll(all => all.map(i => (i as HTMLElement).style.transform).join())
   const fore = await lage()
