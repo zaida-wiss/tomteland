@@ -5,7 +5,7 @@ Utkast, 2026-12-19. Bygger på ägarens referensbilder (`docs/design/referens/`)
 ## Stil
 - **Tecknad på ett verklighetstroget sätt**, genom hela spelet: TV, mobiler, nissar, bakgrunder, skyltar och minispel. Ingen blandning med annan stil. (Beslut.)
 - **Hellre symboler än text** (ägaren, 2026-12-19). Synlig text är kort och används bara när en symbol inte räcker. Varje symbol har ett tillgängligt namn (`aria-label`) och går att förstå utan färg. (Beslut.)
-- **Undantag: fördelar och köp** (ägaren, 2026-12-27, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). De visas som ett vardagsföremål med transparent bakgrund i stället för en symbol: kuvert (Avslöja uppdrag), kikare (Tjuvkika), penningpåse (Friköp), dator (Hacker), pekande vante (Peka ut), telefon (samtal) och anteckningstavla (uppdrag). Namnet står i text bredvid, så bilden har inget eget tillgängligt namn. Filer: `web/public/fordelar/`.
+- **Undantag: fördelar och köp** (ägaren, 2026-12-27, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). De visas som ett vardagsföremål med transparent bakgrund i stället för en symbol: bruten rulle (Avslöja uppdrag), kikare (Tjuvkika), hänglås med nyckel (Friköp), vante som lägger ett mynt i en pung (Tjuvknep), träpil med rosett (Peka ut, ägaren 2026-12-30), telefon (samtal) och anteckningstavla (uppdrag). Namnet står i text bredvid, så bilden har inget eget tillgängligt namn. Filer: `web/public/fordelar/`.
 - **Ren spelplan.** Få element, stora tydliga ytor, mycket luft. (Beslut.)
 - Reducerad rörelse respekteras (`prefers-reduced-motion`).
 
@@ -175,7 +175,9 @@ Ett moment som återkommer har samma stil och uppbyggnad varje gång (ägaren). 
 | Momentets namn | Auktionen (”Nisseauktion”) och detektivstugan har namnet överst som rubrik, i alla lägen, på TV och mobil (klassen `moment`). På mobilen ersätter namnet rundans rubrik, som finns kvar för skärmläsare. |
 | Tid som är kvar | ⌛, tiden och ”kvar”, i guld. Under en minut ”45 sekunder kvar”, annars ”2:59 kvar” (`TidKvar`). Spelklockor med en enda stor siffra är inte del av regeln. |
 | Start och stopp i tidtagningar | Grön Start och röd Stopp med symbol och text (`KlockKnapp`, #1262). |
-| Klar och Redo | Grön knapp med bock och text (`ReadyButton`, #967). |
+| Klar och Redo | Grön knapp med bock och text (`ReadyButton`, #967), även i kameravyerna (#1302). |
+| Starta ändå | Vanlig glasknapp, likadan inför ett minispel och i kameravyn (`StartaAnda`, #1302). |
+| Starta kameran | Knappen till nästa steg, med ritad kamerasymbol och text, aldrig emoji (#1302). |
 | Samtal | Grön lur svarar, röd liggande lur lägger på, likadant för anonyma och köpta samtal (`Lurar`). |
 | Köpen Samtal och Uppdrag | Bild, namn och pris under, likadant i auktionen och detektivstugan (`CallShop`). |
 

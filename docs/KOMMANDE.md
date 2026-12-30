@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Kameravyernas Redo och Starta har samma stil som resten (i stage) – [#1302](https://github.com/zaida-wiss/tomteland/issues/1302)
 - Man kan lägga på mer pengar i Säker på det? (i stage) – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
 - ”Ta på dig hörlurar eller sänk volymen” när nissen ringer (i stage) – [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)
 - Alla får köra i varje minispel, med kortare spel och val av ritare som tillval (i stage); prova med många spelare på riktig TV – [#1288](https://github.com/zaida-wiss/tomteland/issues/1288)
@@ -103,7 +104,7 @@
 - Protestera mot uppdrag som ingen har sett – [#501](https://github.com/zaida-wiss/tomteland/issues/501)
 - Reaktionsfoto, minispelet med delarna #529–#531 – [#528](https://github.com/zaida-wiss/tomteland/issues/528)
 - Säker på det?, två minispel: muntligt och fysiskt – [#533](https://github.com/zaida-wiss/tomteland/issues/533)
-- Fördelen Hacker: kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
+- Fördelen Tjuvknep (hette Hacker, [#1313](https://github.com/zaida-wiss/tomteland/issues/1313)): kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)

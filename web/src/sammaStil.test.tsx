@@ -3,6 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { GameView } from '@tomteland/shared'
 import { AuktionMobil, AuktionTv } from './Auktion'
+import { Akarkamera } from './skridsko/Akarkamera'
+import { Preparation } from './Preparation'
+import { ReadyButton } from './ReadyCall'
 import { CallView } from './AnonymousCall'
 import { BoughtCallView, CallShop } from './BoughtCall'
 import { FinalClock } from './Slutgissning'
@@ -64,8 +67,31 @@ it('ett anonymt och ett köpt samtal har samma knappar', () => {
 
 // Klar och Redo är alltid den gröna knappen med bock (#967). NameStep är ett formulär.
 it('ingen skärm har en egen Klar- eller Redo-knapp utan bock', () => {
-  const own = readdirSync(new URL('.', import.meta.url))
+  // Även kameravyerna i undermapparna (#1302).
+  const own = readdirSync(new URL('.', import.meta.url), { recursive: true, encoding: 'utf8' })
     .filter(file => file.endsWith('.tsx') && !file.endsWith('.test.tsx') && file !== 'NameStep.tsx')
     .filter(file => /<button[^>]*>\s*(Klar|Redo)\s*<\/button>|>(Klar|Redo)<\/button>/.test(readFileSync(new URL(file, import.meta.url), 'utf8')))
   expect(own).toEqual([])
+})
+
+// #1302: kameravyerna ligger i en egen överlagring men har samma knappar som resten.
+const kamera = (props: Partial<Parameters<typeof Akarkamera>[0]>) =>
+  renderToStaticMarkup(<Akarkamera steps={[{ id: 'mitten', text: 'Stå i mitten' } as never]} done="Redo!" onFound={nothing} {...props} />)
+const knapp = (html: string, text: string) => html.match(new RegExp(`<button(?:(?!</button>).)*${text}</button>`))?.[0]
+
+it('skridskokamerans Redo är den gröna knappen med bock', () => {
+  const vanlig = renderToStaticMarkup(<ReadyButton text="Redo" disabled onClick={nothing} />)
+  expect(knapp(kamera({ ready: nothing }), 'Redo')!.replace(/ aria-describedby="[^"]*"/, '')).toBe(vanlig)
+})
+
+it('Starta ändå ser likadan ut i skridskokameran som inför ett minispel', () => {
+  const game = { preparation: { about: '', missing: [1], votes: 0, ready: true, voted: false }, me: {}, needed: 2 } as unknown as GameView
+  const vanlig = knapp(renderToStaticMarkup(<Preparation game={game} choose={nothing} />), 'Starta ändå')
+  expect(vanlig).toBeDefined()
+  expect(knapp(kamera({ waiting: { votes: 0, needed: 2, voted: false, start: nothing } }), 'Starta ändå')).toBe(vanlig)
+})
+
+it('ingen knapp som startar kameran har en emoji som symbol', () => {
+  const source = readFileSync(new URL('Reaktionsfoto.tsx', import.meta.url), 'utf8')
+  expect(source).toMatch(/<button className="nasta" onClick=\{startCamera\}><Icon name="camera" \/>Starta kameran<\/button>/)
 })
