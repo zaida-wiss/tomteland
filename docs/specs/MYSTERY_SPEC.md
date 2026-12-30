@@ -33,7 +33,7 @@ Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla av
 Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
 
 ## Välj mysterium (ägaren 2026-12-30, #1277)
-**Hela spelet** visar de 30 mysterierna med bild och rubrik. Inget slumpas och inget är förvalt. Det valda visas för alla på TV:n med rubrik, bild och uppläst rubrik, och går att byta tills man trycker **Starta**. Listan säger vad som har hänt, aldrig vad som användes eller varför. Larmet kommer efter Would you rather. Bilderna i `web/public/mysterier/` är platshållare.
+**Hela spelet** visar de 30 mysterierna med bild och rubrik. Inget slumpas och inget är förvalt. Det valda visas för alla på TV:n med rubrik, bild och uppläst rubrik, och går att byta tills man trycker **Starta**. Listan säger vad som har hänt, aldrig vad som användes eller varför. Larmet kommer efter Would you rather. Ägarens startbild läggs som `web/public/mysterier/<namn>.webp` (960×600) och visas av sig själv; annars visas platshållaren `<namn>.svg`.
 
 ## Fast lösning (ägaren 2026-12-30, #1275)
 Allt är förbestämt: varje mysterium har en fast **vem**, **vad**, **var** och **varför** och en rolig förklaring skriven för just den skyldige och dess karaktär (`server/src/losningar.ts`). Inget lottas i lösningen. Ledtrådarna sållar fortfarande alla fyra och delas olika mellan spelarna. Förklaringen visas på TV:n när någon har vunnit, och lämnar inte servern före det. Lösningarna står i det offentliga repot och är desamma när mysteriet spelas igen; ägaren godtar det. Mord och kidnappning, som inte visas i familjeläget, lottar allt som förut.
