@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
+Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
+
 ## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
 Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
 
