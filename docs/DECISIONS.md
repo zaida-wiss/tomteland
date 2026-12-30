@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
+Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
+
+Tolkningar, ej bekräftade: texten visas vid alla samtal, anonyma och köpta, och går att få uppläst med en ljudknapp bredvid. Den försvinner när man har svarat. Står i [mobilen](specs/MOBIL_SPEC.md#så-hörs-ett-samtal-beslut-2026-12-30).
+
 ## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
 Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
 

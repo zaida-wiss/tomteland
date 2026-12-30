@@ -3,7 +3,7 @@ import { Icon } from './Icon'
 import { duckWhile } from './julmusik'
 
 // `shared`: uppläsningen är för hela rummet, på TV:n, så hörlurstipset behövs inte.
-export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) {
+export function ReadAloud({ clip, shared, name = 'Läs upp' }: { clip: string, shared?: boolean, name?: string }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const [missing, setMissing] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -44,7 +44,7 @@ export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) 
     sound.play().catch(() => finish(true))
   }
 
-  const label = playing ? 'Stoppa uppläsning' : 'Läs upp'
+  const label = playing ? 'Stoppa uppläsning' : name
 
   return (
     <div className="read-aloud">
