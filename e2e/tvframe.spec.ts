@@ -118,7 +118,7 @@ for (const antal of [2, 30]) {
 }
 
 // Ägaren 2026-12-24 (#441): ”den ska rymmas i marginalen och texten ändrar placering utifrån om spelbrädan är hög eller låg”.
-test('anslutningsskylten ryms på spelbrädet, med texten till vänster om koden (#1003)', async ({ browser, page: tv }) => {
+test('anslutningsskylten ryms på spelbrädet, med koden till vänster om texten (#1318)', async ({ browser, page: tv }) => {
   await tv.setViewportSize({ width: 1280, height: 720 })
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -144,15 +144,17 @@ test('anslutningsskylten ryms på spelbrädet, med texten till vänster om koden
       for (const text of [tv.getByTestId('number'), mini.getByRole('link', { name: 'Gå med' })]) {
         const t = await box(text)
         expect(t.x + t.width).toBeLessThanOrEqual(skylt.x + skylt.width + 1)
-        expect(t.x + t.width).toBeLessThanOrEqual(qr.x + 1)
+        expect(t.x).toBeGreaterThanOrEqual(qr.x + qr.width - 1)
       }
+      // Koden är större än före #1318 (5,5 rem).
+      expect(qr.width).toBeGreaterThanOrEqual(await tv.evaluate(() => 6.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) - .5))
     }, `${width}x${height}`).toPass({ timeout: 5000 })
   }
   for (const phone of phones) await phone.close()
 })
 
 // Ägarens förlaga 2026-12-24: välkomsten på träskyltens bräda och därunder rutan med QR-kod, ”Spelnummer”,
-// numret stort, adressen och ”Gå med”. Ersätter halveringen i lobbyn. Måtten är andelar av lobbybilden.
+// numret stort, adressen och ”Gå med”, sedan #1318 till höger om koden. Ersätter halveringen i lobbyn. Måtten är andelar av lobbybilden.
 test('lobbyskylten följer ägarens förlaga', async ({ page: tv }) => {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -165,13 +167,14 @@ test('lobbyskylten följer ägarens förlaga', async ({ page: tv }) => {
     await driftnamn(skylt)
     const ruta = (await skylt.boundingBox())!, valkommen = (await brada.boundingBox())!
     const qr = (await skylt.locator('> svg').boundingBox())!
-    expect(ruta.width).toBeCloseTo(width * .11, 0)
-    expect(qr.height).toBeCloseTo(sh * .128, 0)
+    expect(ruta.width).toBeCloseTo(width * .2, 0)
+    expect(qr.height).toBeCloseTo(sh * .16, 0)
     const px = (selector: string) => skylt.locator(selector).evaluate(e => parseFloat(getComputedStyle(e).fontSize))
     expect(await px('.number')).toBeCloseTo(sh * .026, 0)
     for (const text of [skylt.getByText('Spelnummer'), skylt.getByTestId('number'), skylt.getByRole('link', { name: 'Gå med' })]) {
       const t = (await text.boundingBox())!
-      expect(t.y).toBeGreaterThanOrEqual(qr.y + qr.height)
+      expect(t.x).toBeGreaterThanOrEqual(qr.x + qr.width - 1)
+      expect(t.x + t.width).toBeLessThanOrEqual(ruta.x + ruta.width + 1)
       expect(t.y + t.height).toBeLessThanOrEqual(ruta.y + ruta.height)
     }
     // Brädan ligger mitt över rutan, ovanför den, med välkomsten på två rader.

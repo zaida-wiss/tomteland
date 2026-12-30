@@ -73,12 +73,12 @@ for (const [width, height] of [[960, 540], [1280, 720], [1920, 1080]] as const) 
     await mini.locator('p:last-of-type').evaluate(p => { p.textContent = 'tomteland-dev.vercel.app' })
     await expect(async () => {
       const skylt = (await mini.boundingBox())!, qr = (await mini.locator('> svg').boundingBox())!
-      // 5,5 rem följer TV:ns textstorlek: 66 px på 960 × 540 och 88 px på 1280 × 720 (förut 3,25 rem).
-      expect(qr.width).toBeGreaterThanOrEqual(await tv.evaluate(() => 5.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) - .5))
+      // 6,5 rem följer TV:ns textstorlek: 78 px på 960 × 540 och minst 104 px på 1280 × 720 (#1318, förut 5,5 rem).
+      expect(qr.width).toBeGreaterThanOrEqual(await tv.evaluate(() => 6.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) - .5))
       for (const text of [tv.getByTestId('number'), mini.getByRole('link', { name: 'Gå med' }), mini.getByRole('link', { name: 'Titta på distans' })]) {
         const t = (await text.boundingBox())!
-        expect(t.x).toBeGreaterThanOrEqual(skylt.x)
-        expect(t.x + t.width).toBeLessThanOrEqual(qr.x + 1)
+        expect(t.x).toBeGreaterThanOrEqual(qr.x + qr.width - 1)
+        expect(t.x + t.width).toBeLessThanOrEqual(skylt.x + skylt.width + 1)
         expect(t.y + t.height).toBeLessThanOrEqual(skylt.y + skylt.height + 1)
       }
       const badge = (await tv.locator('.frame-badge').boundingBox())!
