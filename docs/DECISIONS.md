@@ -3,6 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Hacker heter Tjuvknep (ägaren, [#1313](https://github.com/zaida-wiss/tomteland/issues/1313))
+Ägaren: ”Tjuv. Tjuvknep. Ja, det blir bra. Ändra till det istället.” Fördelen Hacker heter Tjuvknep överallt där spelaren ser eller hör den. Regeln är oförändrad (#362), och interna namn i koden heter fortfarande `hacker`. Äldre beslut som säger Hacker gäller Tjuvknep.
+
+Tolkningar, ej bekräftade: den som använder den läser ”Du gör ett tjuvknep mot …”, och vid ett andra försök ”Du använder redan ett tjuvknep.”
+
+## 2026-12-30 – Nya bilder på de fem fördelarna (ägaren, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). Byggt
+De fem knapparna får ägarens målade bilder: bruten rulle (Avslöja uppdrag), kikare (Tjuvkika), hänglås med nyckel (Friköp), vante som lägger ett mynt i en pung (Tjuvknep) och träpil med rosett (Peka ut). Ersätter kuvert, penningpåse, dator och vante från 2026-12-27. Namnet står kvar i text på knappen och är dess tillgängliga namn. Bilderna syns överallt där fördelen visas, även på auktionen. Samtal och uppdrag är oförändrade.
+
 ## 2026-12-30 – Kameravyernas Redo och Starta har samma stil som resten ([#1302](https://github.com/zaida-wiss/tomteland/issues/1302)). Byggt
 Följer ägarens besked om samma stil överallt (#1283). Tolkningar, ej bekräftade: skridskokamerans Redo är den gröna knappen med bock, utan egen ljudknapp; ”Starta ändå” är samma glasknapp som inför ett minispel; ”Starta kameran” får en ritad kamera i stället för emoji. Står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283).
 
@@ -98,7 +106,7 @@ Tolkningar, ej bekräftade: rykte om en nisse vid sjön är struket. Hålet var 
 Tolkningar, ej bekräftade: väntetiderna, att tiden räknas från barnets eget tryck, att ”Jag missade” också är röd och att de två knapparna är ifyllda.
 
 ## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
-Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#tjuvknep-362).
 
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
