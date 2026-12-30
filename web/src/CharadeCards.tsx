@@ -34,7 +34,7 @@ export function CardPicture({ id, symbol, folder = 'charader' }: { id: string, s
  * Gissarens bildkort (#906), också i Rita-gissa. Under låset efter ett fel tryck visas inga alternativ alls.
  * Med `folder` visas bilden bara för de kort som har en; utan bild står bara ordet.
  */
-export function CharadeCards({ cards, lock, guess, folder, label = 'Vad visas?' }: { cards: Card[], lock: MinigameView['lock'], guess: (card: string) => void, folder?: string, label?: string }) {
+export function CharadeCards({ cards, lock, guess, folder, label = 'Vad visas?', child }: { child?: boolean, cards: Card[], lock: MinigameView['lock'], guess: (card: string) => void, folder?: string, label?: string }) {
   const seconds = useLock(lock)
   const { listen, playing, failed, stop } = useListen()
   // Under låset finns inga kort, så då ska inget kort heller höras.
@@ -53,13 +53,14 @@ export function CharadeCards({ cards, lock, guess, folder, label = 'Vad visas?' 
             {(!folder || card.picture) && <CardPicture id={card.id} symbol={card.symbol} folder={folder} />}
             <span>{card.text}</span>
           </button>
-          {/* #928: en egen knapp utanför kortet, så att den som vill höra frasen aldrig gissar av misstag. */}
-          <button type="button" className="symbol-button kort-lyssna" aria-label={`Lyssna på: ${card.text}`} title={`Lyssna på: ${card.text}`} onClick={() => listen(card.clip)}>
+          {/* #928: en egen knapp utanför kortet, så att den som vill höra frasen aldrig gissar av misstag.
+              Bara för den som spelar som barn (#1194). */}
+          {child && <button type="button" className="symbol-button kort-lyssna" aria-label={`Lyssna på: ${card.text}`} title={`Lyssna på: ${card.text}`} onClick={() => listen(card.clip)}>
             <Icon name={playing === card.clip ? 'stop' : 'sound'} />
-          </button>
+          </button>}
         </div>
       ))}
-      {failed && <p role="status" className="kort-ljudfel">Kunde inte spela upp.</p>}
+      {child && failed && <p role="status" className="kort-ljudfel">Kunde inte spela upp.</p>}
     </div>
   )
 }

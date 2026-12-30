@@ -74,9 +74,11 @@ function useEndSound(round: MinigameView, loud: boolean) {
 type Props = {
   round: MinigameView, tv: boolean, names?: string[], profiles?: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[]
   guess: (card: string) => void
+  /** Den egna spelaren spelar som barn (#1194). */
+  child?: boolean
 }
 
-export function Charades({ round, tv, names, profiles, guess }: Props) {
+export function Charades({ round, tv, names, profiles, guess, child }: Props) {
   const [opened, setOpened] = useState(false)
   const nisse = (seat: number) => names?.[seat - 1] ?? 'Nisse ' + seat
   // Meningarna säger spelarens förnamn (#1134). Listorna visar både eget namn och nissenamn.
@@ -126,7 +128,7 @@ export function Charades({ round, tv, names, profiles, guess }: Props) {
               {cards ? <p>{round.team && `${teamName(round.team - 1)} · `}Vad visar {namn(round.actor)}?</p>
                 : round.solved ? <Vantevy detalj="Rätt!" />
                 : !tv && <p>{namn(round.actor)} visar en charad. Försök gissa vad som händer.</p>}
-              {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} />}
+              {cards && <CharadeCards cards={cards} lock={round.lock} guess={guess} child={child} />}
               {round.spectator ? <p>Du tittar på tills charaden är slut.</p>
                 : !tv && !cards && !round.solved && <p>Den som gissar rätt först får mest poäng.</p>}
               {tv && !!round.correct?.length && <CharadeResult seats={round.correct} nisse={nisse} profiles={profiles} detail={() => '✓'} />}
