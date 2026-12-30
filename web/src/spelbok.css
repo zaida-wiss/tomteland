@@ -1,4 +1,7 @@
-.spelbok { display: grid; gap: .5rem; width: 100%; justify-items: center }
+.spelbok { display: grid; gap: var(--lucka, .5rem); width: 100%; justify-items: center }
+/* Krysset (#1304) delar rad med det som står överst i boken, så att boken inte blir högre. 52px är marginalens symboler. */
+.spelbok .spelbok-stang { position: sticky; top: 52px; z-index: 2; justify-self: end; width: 48px; height: 48px; min-height: 48px; margin: 0 0 -48px; padding: 0; color: #ffd36b; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
+.spelbok .spelbok-stang + * { box-sizing: border-box; min-height: 48px; margin-top: calc(-1 * var(--lucka, .5rem)); padding-right: calc(48px + var(--lucka, .5rem)) }
 .spelbok label { display: grid; gap: .25rem; width: 100%; text-align: left }
 /* Vad som har hänt (#1126): utan egen platta, spelbokens glas räcker. Liten text, så att boken ryms utan att sidan rullar. */
 .spelbok-larm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; width: 100%; text-align: left }
