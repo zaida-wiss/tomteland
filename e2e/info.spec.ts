@@ -27,7 +27,7 @@ test('informationssymbolen √∂ppnar reglerna i lobbyn och under minispel, och st√
   await klart.click()
   await expect(ruta).toBeHidden()
 
-  await jump(tv, 'charades-play')
+  await jump(tv, 'charades-play', phones)
   const box = (await info.boundingBox())!
   expect(box.y).toBeLessThan(10)
   expect(box.x).toBeLessThan(160)

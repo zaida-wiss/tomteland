@@ -41,8 +41,11 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     // Lobbyn först: spelet har inte startat.
     for (const phone of phones) expect.soft(await covered(phone), 'lobby').toEqual([])
     await phones[0].screenshot({ path: `test-results/895/${viewport.width}-lobby-1.png` })
-    for (const place of ['intro', 'wyr', 'final', 'charades-play', 'charades-result', 'auction', 'drawing', 'timing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'round-3', 'call', 'guess'] as const) {
-      await jump(tv, place)
+    // Den driftsatta servern har inget hopp: där går det bara framåt, till de platser spelet självt når (#1247).
+    const places = process.env.TEST_DEV === '1' ? ['intro', 'wyr', 'charades-play', 'charades-result', 'guess', 'final'] as const
+      : ['intro', 'wyr', 'final', 'charades-play', 'charades-result', 'auction', 'drawing', 'timing', 'sorting', 'balloons', 'reaction', 'bet', 'letters', 'round-3', 'call', 'guess'] as const
+    for (const place of places) {
+      await jump(tv, place, phones)
       for (const [index, phone] of phones.entries()) {
         await expect(phone.locator('.spelbok-knapp')).toBeAttached()
         await phone.waitForTimeout(300)
