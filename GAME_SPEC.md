@@ -23,7 +23,7 @@ Läs bara den gren du behöver.
 | Spelordning: introduktion, fast minispel per plats, fasta moment och final | [Spelordning](docs/specs/SPELORDNING_SPEC.md) |
 | Nissar, namn, roller, relationer | [Nissar](docs/specs/NISSAR_SPEC.md) |
 | Hemligheter, signaler och mobilvy | [Mobilen](docs/specs/MOBIL_SPEC.md) |
-| Fördelar som köps på Nisseauktionen (Peka ut, Friköp, Hacker, Tjuvkika, Avslöja uppdrag) | [Fördelar](docs/specs/FORDELAR_SPEC.md) · [Peka ut](docs/specs/PEKA_UT_SPEC.md) |
+| Fördelar som köps på Nisseauktionen (Peka ut, Friköp, Tjuvknep, Tjuvkika, Avslöja uppdrag) | [Fördelar](docs/specs/FORDELAR_SPEC.md) · [Peka ut](docs/specs/PEKA_UT_SPEC.md) |
 | Gissning, utslag och final | [Gissning och final](docs/specs/GISSNING_FINAL_SPEC.md) |
 | Mysteriet, ledtrådar, lösbarhet | [Mysteriet](docs/specs/MYSTERY_SPEC.md) · [Creator](docs/specs/MYSTERY_CREATOR_SPEC.md) · [Validator](docs/specs/MYSTERY_VALIDATOR_SPEC.md) |
 | Detektivbok, samtal, pengar, design, acceptanskriterier, öppna frågor | [Speldetaljer](docs/specs/SPELDETALJER_SPEC.md) |

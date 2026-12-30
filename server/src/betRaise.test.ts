@@ -12,7 +12,11 @@ const run = (game: Game, command: Command, now = 1000) => {
   expect(next, JSON.stringify(command)).toBeDefined()
   return next!
 }
-const start = (): Game => ({ ...startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!, coins: { a: 0, b: 30, c: 30 } })
+// Utmaningen lottas. Par 0 stoppas med Stopp; en som man gör hela tiden går inte att stoppa (#1342).
+const start = (): Game => {
+  const game = startBet(devJump(newGame(), players, 'charades-start', 1000)!, at(1000))!
+  return { ...game, bet: { ...game.bet!, pair: 0 }, coins: { a: 0, b: 30, c: 30 } }
+}
 const wager = (player: string, amount: number) => ({ type: 'wager', player, pick: 'yes', amount }) as const
 const raise = (player: string, amount: number) => ({ type: 'wager', player, pick: 'raise', amount }) as const
 const me = (game: Game, player: string, now = 3000) => view(game, player, now).bet!.me

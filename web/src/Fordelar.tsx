@@ -12,7 +12,7 @@ const KINDS: Record<Advantage['kind'], { name: string, text: string, picks?: boo
   reveal: { name: 'Avslöja uppdrag', text: 'Välj en spelare. Du får veta om hen har ett uppdrag, och då misslyckas det.', picks: true },
   peek: { name: 'Tjuvkika', text: 'Välj en spelare. Du får hens nyaste ledtråd som du inte redan har.', picks: true },
   pass: { name: 'Friköp', text: 'Skicka uppgiften vidare när du blir utpekad.' },
-  hacker: { name: 'Hacker', text: 'Välj en spelare. Du står över minispelet och får dubbelt så många tomtepengar som hen tjänar.', picks: true },
+  hacker: { name: 'Tjuvknep', text: 'Välj en spelare. Du står över minispelet och får dubbelt så många tomtepengar som hen tjänar.', picks: true },
   point: { name: 'Peka ut', text: 'Bestäm vem som får göra en uppgift.' }
 }
 /** Fördelar används bara i förberedelsen ”Snart minispel”, och aldrig medan spelet är pausat (#632). */
@@ -46,7 +46,7 @@ type ValProps = {
   escape?: GameView['escape']
 }
 type NoHack = NonNullable<GameView['preparation']>['noHack']
-const NO_HACK = { done: 'Du hackar redan någon. Den här finns kvar.', pointed: 'Du är utpekad och kan inte stå över.', few: 'Minst två måste spela minispelet.' }
+const NO_HACK = { done: 'Du använder redan ett tjuvknep. Den här finns kvar.', pointed: 'Du är utpekad och kan inte stå över.', few: 'Minst två måste spela minispelet.' }
 type NoPoint = NonNullable<GameView['preparation']>['noPoint']
 const NO_POINT = { taken: 'Någon annan har redan använt Peka ut. Din finns kvar.', game: 'Går att använda före julcharader.' }
 

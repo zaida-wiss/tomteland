@@ -12,7 +12,7 @@ const open: Auction = { items: ['reveal', 'hacker'], resolved: false, acted: [1]
 it('mobilen visar varje sak som en klickbar bild, och att man kan avstå, men inget bud än', () => {
   const html = renderToStaticMarkup(<AuktionMobil auction={open} send={() => {}} pass={() => {}} raise={() => {}} />)
   expect(html).toContain('Avslöja uppdrag')
-  expect(html).toContain('Hacker')
+  expect(html).toContain('Tjuvknep')
   expect(html.match(/<button[^>]*aria-pressed="false"[^>]*><img class="fordel-bild"/g)).toHaveLength(2)
   expect(html).toContain('Avstå')
   expect(html).not.toContain('<input')
@@ -50,7 +50,7 @@ it.each(['reveal', 'peek', 'pass', 'hacker', 'point'])('uppläsningen om %s är 
 it('efter ett bud visas det egna budet och inga fler val', () => {
   const bid = { ...open, me: { balance: 7, passed: false, bid: { kind: 'hacker' as const, amount: 3 } } }
   const html = renderToStaticMarkup(<AuktionMobil auction={bid} send={() => {}} pass={() => {}} raise={() => {}} />)
-  expect(html).toContain('Ditt bud: Hacker, 3')
+  expect(html).toContain('Ditt bud: Tjuvknep, 3')
   expect(html).toContain('Titta på TV:n')
   expect(html).not.toContain('Avstå')
   expect(html).not.toContain('max="7"')
@@ -101,7 +101,7 @@ it('TV:n visar högsta budet, vem som leder, nedräkningen och vad som är sålt
 it('den som har blivit överbjuden kan höja med +1, +10 eller en egen summa', () => {
   const me = { balance: 20, passed: false, bid: { kind: 'hacker' as const, amount: 3 }, war: { high: 8, leading: false, remaining: 5000 } }
   const html = renderToStaticMarkup(<AuktionMobil auction={{ ...open, me }} send={() => {}} pass={() => {}} raise={() => {}} />)
-  expect(html).toContain('Högsta budet på Hacker: 8')
+  expect(html).toContain('Högsta budet på Tjuvknep: 8')
   expect(html).toContain('+1')
   expect(html).toContain('+10')
   expect(html).toContain('min="9"')

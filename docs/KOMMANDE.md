@@ -105,7 +105,7 @@
 - Protestera mot uppdrag som ingen har sett – [#501](https://github.com/zaida-wiss/tomteland/issues/501)
 - Reaktionsfoto, minispelet med delarna #529–#531 – [#528](https://github.com/zaida-wiss/tomteland/issues/528)
 - Säker på det?, två minispel: muntligt och fysiskt – [#533](https://github.com/zaida-wiss/tomteland/issues/533)
-- Fördelen Hacker: kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
+- Fördelen Tjuvknep (hette Hacker, [#1313](https://github.com/zaida-wiss/tomteland/issues/1313)): kopiera och dubbla en spelares poäng – [#362](https://github.com/zaida-wiss/tomteland/issues/362)
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)

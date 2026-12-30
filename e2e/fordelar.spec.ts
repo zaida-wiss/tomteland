@@ -10,7 +10,7 @@ import { QUESTIONS } from '../server/src/wyrQuestions.js'
 
 // #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
 const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
-const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
+const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Tjuvknep', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
 // Det längsta nissenamnet. Har man den kroppen, ska det varken delas eller knuffa ut något (#758).

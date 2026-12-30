@@ -17,7 +17,7 @@ test('den som hackar ser vem, utan Klar och Nästa, och vyn är tillgänglig uta
   await joinGame(await (await browser.newContext()).newPage(), url!)
   await expectPlayers(tv, 2)
   await helaSpelet(tv)
-  await expect(phone.getByText(/^Du hackar .+\. Titta på TV:n\.$/)).toBeVisible()
+  await expect(phone.getByText(/^Du gör ett tjuvknep mot .+\. Titta på TV:n\.$/)).toBeVisible()
   await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Nästa', exact: true })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Pausa' })).toHaveCount(0)
