@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – Mysteriets vyer visar nissenamnet och spelarens ansikte stort (ägaren, [#1184](https://github.com/zaida-wiss/tomteland/issues/1184)). Byggt
 Ägaren: mysteriets sidor visar nissenamnet, och spelarens ansikte ska visas som en stor bild. Tolkningar, ej bekräftade: vinnaren och utslaget på mobilen behåller förnamnet (#1134); med fler än tio spelare visar TV:ns lista över förseglingar bara namnen, eftersom spelarraden redan visar ansiktena. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#så-visas-spelaren-i-mysteriet-1184).
 
+## 2026-12-30 – Kameravyernas Redo och Starta har samma stil som resten ([#1302](https://github.com/zaida-wiss/tomteland/issues/1302)). Byggt
+Följer ägarens besked om samma stil överallt (#1283). Tolkningar, ej bekräftade: skridskokamerans Redo är den gröna knappen med bock, utan egen ljudknapp; ”Starta ändå” är samma glasknapp som inför ett minispel; ”Starta kameran” får en ritad kamera i stället för emoji. Står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283).
+
 ## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
 Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
 

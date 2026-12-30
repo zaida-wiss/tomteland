@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { ReadyButton, StartaAnda } from '../ReadyCall'
 import { createFollower } from '../lopp/follow'
 import { createSteps, createTurn, type Step, type StepId, TURN_HOLD, TURN_HOLD_ARM } from '../lopp/steps'
 import { Ljus } from './styrning'
@@ -249,9 +250,9 @@ export function Akarkamera({ steps, done: ready_text, onFound, ready, waiting, a
         : !done && seen && !seen.legs && step > 1 ? <p>Benen syns inte: arm och tyngd räcker.</p> : null)}
       <div className="akar-fot">
         {/* Redo går inte att trycka på förrän rörelserna har lyst grönt. */}
-        {ready && <button type="button" className="akar-redo" disabled={remaining.length > 0} aria-describedby={remaining.length ? 'akar-kvar' : undefined} onClick={ready}>Redo</button>}
+        {ready && <ReadyButton text="Redo" disabled={remaining.length > 0} describedBy={remaining.length ? 'akar-kvar' : undefined} onClick={ready} />}
         {ready && remaining.length > 0 && <small id="akar-kvar">Kvar: {remaining.join(', ')}</small>}
-        {waiting && <button type="button" className="akar-redo" disabled={waiting.voted} onClick={waiting.start}>Starta ändå</button>}
+        {waiting && <StartaAnda disabled={waiting.voted} onClick={waiting.start} />}
         {waiting && <small>{waiting.votes} av {waiting.needed} röster</small>}
         {(camera.error || hint && !done) && <button type="button" className="skridsko-om" aria-label="Börja om med kameran" onClick={again}>↻</button>}
         {children}
