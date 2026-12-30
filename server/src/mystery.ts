@@ -2,12 +2,12 @@ import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { validateMystery, type Failure } from './mystery-validation.js'
 import { randomInt } from 'node:crypto'
 import { NISSE_IDS } from './nisseTexter.js'
-import { createCalls, createOrder, type Clue } from './clues.js'
+import { createCalls, createOrder, type Allergies, type Clue } from './clues.js'
 import type { Catalogue, Pack, Solution, Tone } from './story-blocks.js'
 
 export type { Tone }
 
-type Config = { tone: Tone, profiles: { player: string, hint?: string, child?: boolean }[] }
+type Config = { tone: Tone, allergies?: Allergies, profiles: { player: string, hint?: string, child?: boolean }[] }
 export type Mystery = Readonly<{
   packId: string
   tone: Tone
@@ -39,7 +39,7 @@ function complete(pack: Pack) {
     [pack.villagers, pack.roles, pack.items, pack.places, pack.motives, pack.sides].every(distinct)
 }
 
-export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
+export function createMystery(catalogue: Catalogue, { tone, profiles, allergies }: Config,
   draw: (size: number) => number = randomInt): Result {
   const players = profiles.map(p => p.player)
   if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS || !distinct(players)) return { ok: false, rule: 'participants' }
@@ -57,7 +57,7 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   const candidates = {
     culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }
-  const calls = createCalls(candidates, solution, draw)
+  const calls = createCalls(candidates, solution, draw, allergies)
   const order = createOrder(players, draw)
   const reporter = pick(pack.villagers)
   const sharedHints = pack.hints.filter(id => profiles.filter(profile => profile.hint === id).length >= 2)

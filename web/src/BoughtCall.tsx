@@ -80,6 +80,7 @@ export function BoughtCallView({ call, portrait, phase, sound, onAnswer, onSound
         </div>
       )}
       {(phase === 'talking' || phase === 'clue') && <p className="anonymous-call-message">Hej, det är {call.name}.</p>}
+      {(phase === 'talking' || phase === 'clue') && call.allergy && <p className="anonymous-call-message">{call.allergy.text}</p>}
       {phase === 'clue' && <p className="anonymous-call-message">{call.clue}</p>}
       {(phase === 'talking' || phase === 'clue') && <CallSoundButton sound={sound} onClick={() => onSound?.()} />}
       {phase === 'clue' && <button type="button" className="nasta" onClick={onHangUp}>Lägg på</button>}
@@ -116,14 +117,17 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
     voice.add(call.clip.split('+'))
   }, [state.phase, voice, call.clip])
 
+  // Nissens presentation: hälsningen och, för den som har en, allergin (#1148).
+  const hello = [call.hello, ...call.allergy ? [call.allergy.clip] : []]
+
   return <BoughtCallView call={call} portrait={portrait} phase={state.phase} sound={sound} onHangUp={onHangUp}
     onAnswer={() => {
       enableBell()
-      voice.play(['samtal-lyft', call.hello])
+      voice.play(['samtal-lyft', ...hello])
       dispatch({ type: 'answer' })
     }}
     onSound={() => {
       if (sound.playing) voice.stop()
-      else voice.play(['samtal-lyft', call.hello, ...state.phase === 'clue' ? call.clip.split('+') : []])
+      else voice.play(['samtal-lyft', ...hello, ...state.phase === 'clue' ? call.clip.split('+') : []])
     }} />
 }

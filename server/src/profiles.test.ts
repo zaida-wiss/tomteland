@@ -93,3 +93,11 @@ it.each([2, 30])('låser 30 profiler inklusive bybor vid %i deltagare', count =>
   expect(rows.filter(p => p.allergy)).toHaveLength(10)
   expect(roundProfiles(JSON.parse(JSON.stringify({ ...full, villagers: rows })))).toEqual(rows)
 })
+
+// #1148: lottningen säger vilken allergi, inte bara om.
+it('låser vilken allergi var och en har, i den godkända fördelningen', () => {
+  const full = session(['m0', 'm1'])
+  full.profiles = chosen(assignProfiles(full))
+  const allergies = roundProfiles(full).flatMap(p => p.allergy ?? [])
+  expect([...allergies].sort()).toEqual(['glitter', 'gran', 'mjolk', 'mjolk', 'notter', 'notter', 'notter', 'palsdjur', 'palsdjur', 'saffran'])
+})

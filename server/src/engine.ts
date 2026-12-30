@@ -11,10 +11,10 @@ import { lettersActive, lettersView, play as playLetters, skipLetters, syncLette
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
 import { helloClip } from './callClips.js'
-import { forSale, heardClues, spoken as spokenClue, type Ref } from './heard.js'
+import { clueForSale, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
-import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, charadesAhead, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
@@ -98,6 +98,8 @@ export type Game = {
   coins?: Record<string, number>
   /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
   calls?: Record<string, { villager: string, phase: Phase, clue?: Ref, done?: boolean }>
+  /** Nissarna som varje spelare har pratat med (#1221). Bara ägaren får veta vad de berättade. */
+  heard?: Record<string, string[]>
   /** Ledtrådarna ur köpta samtal (#904). */
   bought?: Record<string, Ref[]>
   /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
@@ -126,7 +128,7 @@ export type Game = {
   news?: true
   /** Auktionen efter ett minispel (#491). Finns bara när något ska säljas. */
   auction?: Auction
-  /** Sådant som framkommit om en nisse (`about`). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
+  /** Sådant som framkommit om en nisse (`about`: spelarens nyckel, eller nissens id N01–N30, #1221). Utan `player` har alla fått veta det, annars bara den spelaren (#685). */
   found?: { about: string, text: string, player?: string }[]
   /** Offentligt resultat av tidiga gissningar: bara antal rätt, aldrig kombinationen. */
   guesses?: { player: string, correct: number }[]
@@ -304,7 +306,8 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
     if (game.drawingMatch && !game.drawingMatch.result) return
     const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
     const state = players.length >= 2 ? startMatch(players, game.drawingWords ?? [], game.left, context) : undefined
-    return state && { ...game, drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
+    return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
+      drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
   }
   // Gissaren hör till turen med hens kort, alla andra kommandon till ritarens egen tur.
   const index = game.drawing?.findIndex(turn => command.type === 'drawguess' ? !!turn.cards[command.player] : turn.drawer === command.player) ?? -1
@@ -518,7 +521,7 @@ function endWait(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   // Auktionen hålls efter varje minispel utom det sista (#491).
   if (game.wait!.after) {
-    const auction = auctionOpens(game) ? openAuction(context?.auction ?? []) : undefined
+    const auction = auctionOpens(game) ? openAuction(forSale(game, context?.auction ?? [])) : undefined
     return { ...game, wait: undefined, ...auction && { auction } }
   }
   return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, series: undefined }
@@ -540,7 +543,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // Bara minispel: inget mysterium. Spelet börjar i menyn.
     if (mode === 'mini') return { ...game, mode, phase: 'round-2', players, menu: true }
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) })), allergies: context?.allergies
     })
     if (!result.ok) return
     const { mystery } = result
@@ -649,7 +652,13 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'buymission') return buyMission(game, player)
   if (command.type === 'hangup') {
     const call = game.calls?.[player]
-    return call && !call.done ? { ...game, calls: { ...game.calls, [player]: { ...call, done: true } } } : undefined
+    if (!call || call.done) return
+    // Den man har pratat med har presenterat sig (#1221). Listan ligger kvar efter nästa samtal.
+    const heard = game.heard?.[player] ?? []
+    return {
+      ...game, calls: { ...game.calls, [player]: { ...call, done: true } },
+      heard: { ...game.heard, [player]: heard.includes(call.villager) ? heard : [...heard, call.villager] }
+    }
   }
   if (command.type === 'tipheard') return context && hangUp(game, player, command.id, context.now)
   // Mellan två rundor (#1075) går minispelet inte, så Redo tas emot.
@@ -780,7 +789,7 @@ function buyMission(game: Game, player: string): Game | undefined {
 function buyCall(game: Game, player: string, villager: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
   if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
-  const clue = forSale(game, player)
+  const clue = clueForSale(game, player)
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     calls: { ...game.calls, [player]: { villager, phase: game.phase, ...clue !== undefined && { clue } } },
@@ -844,7 +853,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
 function leaveNews(game: Game, context?: RoundContext): Game {
   const next = { ...game, news: undefined, done: [] }
   const active = game.players.filter(p => !game.left.includes(p))
-  const opening = active.length >= 2 ? openAuction(context?.auction ?? []) : undefined
+  const opening = active.length >= 2 ? openAuction(forSale(game, context?.auction ?? [], true)) : undefined
   return opening ? { ...next, auction: { ...opening, opening: true } } : arrive(next, context)
 }
 
@@ -992,6 +1001,12 @@ function settle(game: Game): Game {
 // Auktion efter alla minispel utom det sista, som följs av finalen.
 function auctionOpens(game: Game) {
   return game.phase.startsWith('round-') && Number(game.phase.slice(6)) < 10
+}
+
+// Peka ut går bara att använda före julcharaderna (#493). När de är spelade säljs den inte (#1231).
+// Auktionen efter Would you rather hålls före plats 2, de andra efter platsens eget minispel.
+function forSale(game: Game, items: Kind[], opening = false): Kind[] {
+  return charadesAhead(game, opening) ? items : items.filter(kind => kind !== 'point')
 }
 
 // Mobilen ser sitt eget lags tur. TV:n får dessutom alla teckningarna när lagen ritar samtidigt.

@@ -51,7 +51,8 @@ it('det köpta samtalet har ett klipp för hälsningen och ett för ledtråden',
   expect(manuscript[active.hello]).toMatch(/^Hej, det är .+\.$/)
   const sentences = clueManuscript()
   expect(active.clip.split('+').map(clip => sentences[clip]).join(' ')).toBe(active.clue)
-  expect(Object.keys(manuscript)).toHaveLength(30)
+  // 30 hälsningar och de sex allergierna (#1148).
+  expect(Object.keys(manuscript)).toHaveLength(36)
 })
 
 it('bara köparen får samtalet', () => {

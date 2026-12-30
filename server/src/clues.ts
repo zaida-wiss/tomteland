@@ -1,5 +1,6 @@
 // Ledtrådarna i samtalen (#904). Sanningen stannar här: en ledtråd säger bara vad den utesluter.
 // TEXTERNA ÄR UTKAST, INTE GODKÄNDA (bara tonen och föremålens namn är godkända). Se kommentaren på #904.
+import { ALLERGIES, type Allergy } from './allergies.js'
 import type { Solution } from './story-blocks.js'
 
 export type Field = keyof Solution
@@ -138,6 +139,27 @@ export function clueManuscript(): Record<string, string> {
 
 const free = (field: Field, value: string): Clue => ({ id: FREE[value]?.id ?? 'fri-' + value, field, out: [value] })
 
+/** Vilken allergi varje nisse har i det här spelet (#1148). Utan allergi: inget värde. */
+export type Allergies = Record<string, Allergy | undefined>
+
+// Vad nissen inte tål, i meningarna "Den skyldige tål inte …".
+const ALLERGENS: Record<Allergy, string> = { notter: 'nötter', mjolk: 'mjölk', palsdjur: 'pälsdjur', saffran: 'saffran', gran: 'gran', glitter: 'glitter' }
+const NONE = 'Den skyldige har ingen allergi.'
+const SOME = 'Den skyldige har en allergi.'
+for (const id of Object.keys(ALLERGIES) as Allergy[]) {
+  TEXTS['allergi-' + id] = `Den skyldige tål inte ${ALLERGENS[id]}.`
+  TEXTS['inte-allergi-' + id] = `Den skyldige tål ${ALLERGENS[id]}.`
+}
+TEXTS['allergi-ingen'] = NONE
+TEXTS['inte-allergi-ingen'] = SOME
+
+function allergyTrait(allergies: Allergies, culprits: string[]): Trait {
+  return { field: 'culprit', groups: [...Object.keys(ALLERGIES) as Allergy[], undefined].map(allergy => {
+    const key = 'allergi-' + (allergy ?? 'ingen')
+    return { key, yes: TEXTS[key]!, no: TEXTS['inte-' + key]!, members: culprits.filter(id => allergies[id] === allergy) }
+  }) }
+}
+
 /** Hur många lösningar som går ihop med ledtrådarna. */
 export function possibilities(choices: Choices, clues: Clue[]) {
   return (Object.keys(choices) as Field[]).reduce((product, field) => {
@@ -169,8 +191,8 @@ function shared(trait: Trait, choices: string[], solution: string, decoy: string
 }
 
 // Fakta för ett fält: egenskaper och namn som tar bort allt utom svaret och en lockkandidat, och sist den.
-function narrow(field: Field, choices: string[], solution: string, draw: Draw) {
-  const traits = TRAITS.filter(trait => trait.field === field)
+function narrow(field: Field, choices: string[], solution: string, draw: Draw, extra: Trait[]) {
+  const traits = [...TRAITS, ...extra].filter(trait => trait.field === field)
   const alike = (value: string) => traits.filter(trait => trait.groups.some(g => g.members.includes(value) && g.members.includes(solution))).length
   const others = choices.filter(value => value !== solution)
   const best = Math.max(...others.map(alike))
@@ -191,9 +213,10 @@ function narrow(field: Field, choices: string[], solution: string, draw: Draw) {
 export const CALLS = 9
 
 /** De nio ledtrådarna: fem med det mesta, sedan en lockkandidat i taget. Den sista löser föremålet. */
-export function createCalls(choices: Choices, solution: Solution, draw: Draw): Clue[][] {
+export function createCalls(choices: Choices, solution: Solution, draw: Draw, allergies?: Allergies): Clue[][] {
+  const extra = allergies ? [allergyTrait(allergies, choices.culprit)] : []
   const fields = Object.fromEntries((Object.keys(choices) as Field[])
-    .map(field => [field, narrow(field, choices[field], solution[field], draw)])) as Record<Field, ReturnType<typeof narrow>>
+    .map(field => [field, narrow(field, choices[field], solution[field], draw, extra)])) as Record<Field, ReturnType<typeof narrow>>
   const facts = shuffle(Object.values(fields).flatMap(field => field.facts), draw)
   // Ett litet utbud kan ge färre fakta än samtal. Då bekräftar resten något redan uteslutet.
   const spare = confirmations({ calls: [facts] })

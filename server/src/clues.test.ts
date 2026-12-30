@@ -1,5 +1,13 @@
+import { once as nodeOnce } from 'node:events'
 import { existsSync } from 'node:fs'
-import { expect, it } from 'vitest'
+import { randomUUID } from 'node:crypto'
+import type { AddressInfo } from 'node:net'
+import { io, type Socket } from 'socket.io-client'
+import { afterEach, expect, it } from 'vitest'
+import { allergyRows } from './allergies.js'
+import { aboutNissar } from './heard.js'
+import { createServer } from './server.js'
+import { localStore, type Session } from './store.js'
 import { newGame, play, view, WAIT_TIME, type Game } from './engine.js'
 import { createMystery } from './mystery.js'
 import { sampleCatalogue } from './story-blocks.js'
@@ -7,6 +15,24 @@ import { clueManuscript, confirmations, possibilities, sentence } from './clues.
 import { NISSE_IDS } from './nisseTexter.js'
 
 // Testgräns (#904): createMystery() för ledtrådarna, och play()/view() för vem som får vad.
+const clients: Socket[] = []
+let server: ReturnType<typeof createServer> | undefined
+afterEach(async () => {
+  for (const socket of clients.splice(0)) socket.close()
+  await server?.io.close()
+  server = undefined
+})
+const once = (socket: Socket, event: string) => new Promise<unknown[]>(resolve => socket.once(event, (...args) => resolve(args)))
+const phase = (socket: Socket, wanted: string) => new Promise<void>(resolve => {
+  const listen = (game: { phase: string }) => { if (game.phase === wanted) { socket.off('game', listen); resolve() } }
+  socket.on('game', listen)
+})
+function connect() {
+  const { port } = server!.http.address() as AddressInfo
+  const socket = io('http://127.0.0.1:' + port, { auth: { token: randomUUID() }, reconnection: false })
+  clients.push(socket)
+  return socket
+}
 const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
 const make = (count: number) => {
   const created = createMystery(sampleCatalogue, { tone: 'family', profiles: names(count).map(player => ({ player })) })
@@ -137,4 +163,84 @@ it('en ledtråd som inte hunnit höras ringer i finalen, före gissningen', () =
   expect(tip(game, 'p0')).toBeDefined()
   while (tip(game, 'p0')) game = hangup(game, 'p0')
   expect(heard(game, 'p0')).toHaveLength(9)
+})
+
+// #1148: den skyldige går att sålla på allergi, efter årets lottning.
+const allergies = () => Object.fromEntries(NISSE_IDS.map((id, i) => [id, allergyRows()[i]]))
+const allergic = (lottery = allergies()) => {
+  const created = createMystery(sampleCatalogue, { tone: 'family', profiles: [{ player: 'a' }, { player: 'b' }], allergies: lottery })
+  if (!created.ok) throw new Error(created.rule)
+  return created.mystery
+}
+
+it('allergiledtrådarna stämmer med den skyldiges allergi, och lösningen är fortfarande entydig först till sist', () => {
+  const lottery = allergies()
+  let used = 0
+  for (let run = 0; run < 200; run++) {
+    const { calls, solution } = allergic(lottery)
+    expect(possibilities(choices, calls.slice(0, 8).flat())).toBeGreaterThan(1)
+    expect(possibilities(choices, calls.flat())).toBe(1)
+    for (const clue of calls.flat().filter(clue => clue.id.includes('allergi'))) {
+      used++
+      expect(clue.out).not.toContain(solution.culprit)
+      expect(sentence(clue.id)).toMatch(/^Den skyldige/)
+      // Alla med samma allergi går samma väg.
+      expect(new Set(clue.out.map(id => clue.out.includes(id))).size).toBe(1)
+      for (const id of NISSE_IDS) {
+        const same = NISSE_IDS.filter(other => lottery[other] === lottery[id])
+        expect(same.every(other => clue.out.includes(other) === clue.out.includes(id))).toBe(true)
+      }
+    }
+  }
+  expect(used).toBeGreaterThan(20)
+})
+
+it('en hörd allergiledtråd skriver upp i spelboken vilka som har allergin', () => {
+  const villagers = NISSE_IDS.map((id, i) => ({ id, allergy: allergyRows()[i] }))
+  const lottery = Object.fromEntries(villagers.map(v => [v.id, v.allergy]))
+  let game = window(2)
+  let mystery = allergic(lottery)
+  const has = () => mystery.calls.findIndex(call => call.some(clue => clue.id.includes('allergi')))
+  while (has() < 0 || has() > 4) mystery = allergic(lottery)
+  const id = mystery.calls[has()]!.find(clue => clue.id.includes('allergi'))!.id
+  game = { ...game, mystery: { ...mystery, order: { p0: mystery.order.a!, p1: mystery.order.b! } } }
+  expect(aboutNissar(game, 'p0', villagers)).toEqual({})
+  game = { ...game, tips: [{ player: 'p0', phase: 'round-2', rings: 1, text: mystery.order.a!.indexOf(has()), answered: true }] }
+  const told = aboutNissar(game, 'p0', villagers)
+  const value = id.split('allergi-')[1]!
+  const expected = villagers.filter(v => value === 'ingen' ? v.allergy : v.allergy === value).map(v => v.id)
+  expect(Object.keys(told).sort()).toEqual(expected.sort())
+  for (const entries of Object.values(told)) expect(entries[0]!.text).toMatch(/^Tål inte /)
+  expect(aboutNissar(game, 'p1', villagers)).toEqual({})
+})
+
+it('servern lottar allergierna före mysteriet, så att ledtrådarna stämmer med bybornas', async () => {
+  let saved: Session | undefined
+  const store = localStore(':memory:')
+  server = createServer({ ...store, find: store.find.bind(store), save: async session => { saved = session; await store.save(session) },
+    countFailures: store.countFailures.bind(store), recordFailure: store.recordFailure.bind(store), purge: store.purge.bind(store), close: store.close.bind(store) })
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+  const tv = connect()
+  const [id] = await once(tv.emit('create'), 'room')
+  for (const phone of [connect(), connect()]) await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
+  let found = 0
+  for (let run = 0; run < 20 && !found; run++) {
+    const started = phase(tv, 'intro')
+    tv.emit('start')
+    await started
+    const { villagers, game } = saved!
+    for (const clue of game!.mystery!.calls.flat().filter(clue => clue.id.includes('allergi'))) {
+      found++
+      const culprit = villagers!.find(v => v.id === game!.mystery!.solution.culprit)!.allergy ?? 'ingen'
+      const [negated, value] = [clue.id.startsWith('inte-'), clue.id.split('allergi-')[1]]
+      expect(culprit === value).toBe(!negated)
+    }
+    if (!found) {
+      const reset = phase(tv, 'lobby')
+      tv.emit('host', 'restart')
+      await reset
+    }
+  }
+  expect(found).toBeGreaterThan(0)
 })

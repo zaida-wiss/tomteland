@@ -21,6 +21,7 @@ Koden står i `server/src/clues.ts`. **Texterna är utkast som ägaren inte har 
 
 - Nio samtal, ett per plats. Samtal 1–5 innehåller det mesta, 6–8 friar var sin sista misstänkt (skyldig, motiv, plats) och samtal 9 det sista föremålet. Alla får samma, i egen ordning för 1–5 och 6–8. Samtal 9 är sist för alla.
 - Den skyldige sållas på drag som syns i bilderna: hår, luvans färg och om luvan har bjällra eller tofs ([tabellen](../design/NISSE_EGENSKAPER.md)), och sedan på namn. Sysslorna används inte, eftersom spelet inte visar dem.
+- Den skyldige sållas också på allergin, som lottas före mysteriet. Vem som inte tål vad får man veta av nissen; när man har hört en sådan ledtråd står de nissarnas allergi dessutom i spelboken, så att de egna samtalen räcker.
 - Ett samtal har en eller flera meningar och börjar ”Psst … jag har hört något.”
 - Köpta samtal ger en ledtråd i förväg, aldrig den sista. Finns inget nytt bekräftar de något som redan är uteslutet. Delade eller köpta ledtrådar ger därför aldrig en entydig lösning före sista varvet.
 - En ledtråd som inte hunnit höras när spelet går till finalen ringer där, före gissningen.

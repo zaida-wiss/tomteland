@@ -16,6 +16,8 @@ export type RoundContext = {
   draw?: (size: number) => number
   /** Fördelarna som får säljas på nästa auktion (#491). Tom eller saknad: ingen auktion. */
   auction?: Kind[]
+  /** Byns allergier (#1148), lottade före mysteriet så att ledtrådarna stämmer (#904). */
+  allergies?: import('./clues.js').Allergies
   // Spelare som har valt barn (#544). De får barnfraser i stället för jargongens.
   child?: string[]
 }
