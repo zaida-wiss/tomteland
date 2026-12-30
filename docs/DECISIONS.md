@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Kameravyernas Redo och Starta har samma stil som resten ([#1302](https://github.com/zaida-wiss/tomteland/issues/1302)). Byggt
+Följer ägarens besked om samma stil överallt (#1283). Tolkningar, ej bekräftade: skridskokamerans Redo är den gröna knappen med bock, utan egen ljudknapp; ”Starta ändå” är samma glasknapp som inför ett minispel; ”Starta kameran” får en ritad kamera i stället för emoji. Står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283).
+
 ## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
 Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
 
