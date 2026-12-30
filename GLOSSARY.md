@@ -58,7 +58,7 @@ Levande domänordlista för spelutvecklingen. Uppdateras löpande när begrepp b
 | Roll i tomtebyn | Den funktion som nissen får genom lottning och som presenteras tillsammans med namnen. Skiljs från uppgifter i minispelen. |
 | Bybo | En av tomtebyns exakt 30 nissar. Varje bybo har en egen roll i byn och kan vara spelad eller ospelad. |
 | Anonymt tips | Samtal utan namn och roll som spelet ringer av sig självt och som bara ger en liten ledtråd. Varje spelare får ett på varje plats. Kallades även ”Dagens tips”. |
-| Köpt samtal | Samtal som en spelare köper av en bybo. Bybon ringer upp med bild, och spelaren bedömer själv ledtrådens trovärdighet. |
+| Köpt samtal | Samtal som en spelare köper av en bybo. Bybon ringer upp med bild. I första versionen är ledtråden alltid sann. |
 | Uppdrag | Hemlig utmaning som en spelare köper och försöker utföra utan att någon trycker på Misstänkt-knappen eller använder Avslöja uppdrag. |
 | Misstänkt-knappen | Gissning som alla kan göra på att en spelare utför ett uppdrag. Kostar 50 tomtepengar och ger 100 vid rätt. Skild från Avslöja uppdrag och från misstankegraden i detektivboken. |
 | Avslöja uppdrag | Fördel som man bjuder på: man väljer en spelare och får säkert veta om hen har ett uppdrag, och då misslyckas det. |
