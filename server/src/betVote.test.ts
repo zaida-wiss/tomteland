@@ -7,6 +7,8 @@ import { play } from './testPlay.js'
 
 // Testgräns (#1095): efter varje utmaning röstar alla andra om den klarades, via play() och view() med styrd klocka.
 // Spelare a är på tur, b, c och d tittar.
+// #1242: en klarad utmaning ger 80 delat på antalet turer man har.
+// Med fyra spelare har a två av sex turer: 40.
 const players = ['a', 'b', 'c', 'd']
 const at = (now: number, online = players) => ({ now, online, child: [] as string[] })
 const run = (game: Game, command: Command, now = 1000, online = players) => {
@@ -53,14 +55,14 @@ it('majoriteten säger inte klarad: ingen belöning, och Nej vinner vadet', () =
 
 it('majoriteten säger klarad: belöning, och Nej förlorar vadet', () => {
   const game = vote(vote(vote(stopped(), 'b', false), 'c', true), 'd', true)
-  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 50 })
-  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([50, 40])
+  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 40 })
+  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([40, 40])
 })
 
 it('lika många röster räknas som klarad', () => {
   let game = vote(stopped(), 'b', false, 40000, ['a', 'b', 'c'])
   game = vote(game, 'c', true, 40000, ['a', 'b', 'c'])
-  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 50 })
+  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 40 })
 })
 
 it('den som gjorde utmaningen kan inte rösta, och ingen röstar två gånger', () => {
@@ -89,15 +91,15 @@ it('röstar också när tiden har tagit slut, och majoriteten avgör', () => {
   let game = timedOut()
   expect(game.bet!.stage).toBe('vote')
   for (const player of ['b', 'c', 'd']) game = vote(game, player, true)
-  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 50 })
-  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([50, 40])
+  expect(view(game, undefined, 40000).bet).toMatchObject({ cleared: true, reward: 40 })
+  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([40, 40])
 })
 
 it('utan någon som tittar gäller utfallet som förut', () => {
   const alone = (game: Game) => run(game, { type: 'stop', player: 'a' }, 3000, ['a'])
   const game = alone(running())
   expect(game.bet!.stage).toBe('result')
-  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([50, 40])
+  expect([coins(game, 'a'), coins(game, 'b')]).toEqual([40, 40])
   const late = run(running(), { type: 'timeout' }, 32000, ['a'])
   expect(late.bet!.stage).toBe('result')
   expect(coins(late, 'a')).toBe(0)

@@ -31,7 +31,8 @@ for (const count of [2, 4, 10, 30]) {
     const views: (GameView | undefined)[] = []
     players.forEach((socket, i) => socket.on('game', game => { views[i] = game }))
     await jump(tv, 'charades-play', players)
-    await expect(tv.getByText(/Omgång 1 av 6/)).toBeVisible()
+    // Så många turer att alla får visa (#1288).
+    await expect(tv.getByText(`Omgång 1 av ${count > 6 ? 10 : 6}`)).toBeVisible()
     const teams = count > 20 ? 3 : 1
     await expect.poll(() => views.filter(view => view?.minigame?.cards).length, { timeout: 20000 }).toBe(count - teams)
     // Över tio spelare visar varje lag sin egen fras (ägaren 2026-12-27).

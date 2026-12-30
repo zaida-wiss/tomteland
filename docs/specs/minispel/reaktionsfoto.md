@@ -2,6 +2,8 @@
 Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#455](https://github.com/zaida-wiss/tomteland/issues/455). Byggt: foton och visning ([#529](https://github.com/zaida-wiss/tomteland/issues/529)), sex omgångar med röstning och pott ([#530](https://github.com/zaida-wiss/tomteland/issues/530)), collaget ([#531](https://github.com/zaida-wiss/tomteland/issues/531)) och ljudknappen vid frasen (#929). Bygget: [#528](https://github.com/zaida-wiss/tomteland/issues/528).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Idé
 Spelarna reagerar på en fras och tas i bild. Sedan röstar alla fram vem som hade bäst reaktion på bilden. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 
