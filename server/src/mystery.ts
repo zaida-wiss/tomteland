@@ -1,6 +1,7 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { validateMystery, type Failure } from './mystery-validation.js'
 import { randomInt } from 'node:crypto'
+import { NISSE_IDS } from './nisseTexter.js'
 import type { Catalogue, ClueTemplate, Pack, Solution, Tone } from './story-blocks.js'
 
 export type { Tone }
@@ -49,11 +50,11 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   if (!compatible.length) return { ok: false, rule: 'no-pack' }
   const pack = pick(compatible)
   const solution = {
-    culprit: pick(profiles).player, item: pick(pack.items),
+    culprit: pick(NISSE_IDS as string[]), item: pick(pack.items),
     place: pick(pack.places), motive: pick(pack.motives)
   }
   const candidates = {
-    culprit: players, item: pack.items, place: pack.places, motive: pack.motives
+    culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }
   const clues = pack.clues.flatMap<Clue>(template => {
     const value = template.kind === 'fact' ? solution[template.field] : pick(candidates[template.field])

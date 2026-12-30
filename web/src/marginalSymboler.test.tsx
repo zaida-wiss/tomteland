@@ -9,7 +9,7 @@ const guess = (canGuess: boolean) => ({ canGuess, attemptsLeft: 1, options: { cu
 
 // #441: Spelbok och Gissa är fasta symboler i marginalen, utan synlig text, med tillgängligt namn (beslut 2026-12-24).
 it('gissningen har ingen egen knapp utanför marginalen: den ritas bara när marginalsymbolen har öppnat den', () => {
-  const props = { names: [], profiles: [], send: () => {} }
+  const props = { nissar: [], profiles: [], send: () => {} }
   expect(renderToStaticMarkup(<Gissning {...props} guess={guess(true)} open={false} />)).toBe('')
   expect(renderToStaticMarkup(<Gissning {...props} guess={guess(true)} open />)).toContain('gissning-val')
   expect(renderToStaticMarkup(<Gissning {...props} guess={guess(false)} open />)).toBe('')

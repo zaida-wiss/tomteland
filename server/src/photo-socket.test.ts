@@ -142,7 +142,7 @@ async function resumed(phase: Game['phase']) {
   }
   await has(tv, { 1: photo, 2: other })
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { tv, phones, id, tokens, answer: { seat: players.indexOf(culprit) + 1, item, place, motive } }
+  return { tv, phones, id, tokens, answer: { culprit, item, place, motive } }
 }
 
 const winner = (socket: Socket) => new Promise<void>(resolve => socket.on('game', (game: { winner?: number, final?: { closed: boolean } }) => {
@@ -153,7 +153,7 @@ const winner = (socket: Socket) => new Promise<void>(resolve => socket.on('game'
 it('behåller bilderna när en vinnare är utsedd, även för den som ansluter igen, tills Avsluta', async () => {
   const { tv, phones, answer, id, tokens } = await resumed('round-7')
   const decided = winner(tv)
-  phones[0].emit('guess', answer.seat, answer.item, answer.place, answer.motive)
+  phones[0].emit('guess', answer.culprit, answer.item, answer.place, answer.motive)
   await decided
   await flush(phones[0])
   for (const socket of [tv, ...phones]) await has(socket, { 1: photo, 2: other })
@@ -187,7 +187,7 @@ it('tar bort ett avslutat spels bilder vid midnatt om ingen trycker Avsluta', as
   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
   const { tv, phones, answer } = await resumed('round-7')
   const decided = winner(tv)
-  phones[0].emit('guess', answer.seat, answer.item, answer.place, answer.motive)
+  phones[0].emit('guess', answer.culprit, answer.item, answer.place, answer.motive)
   await decided
 
   later = 25 * 3600000

@@ -80,6 +80,8 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
   /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
   & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
+  /* Larmet tar plats över listan; utan avdraget hamnar sista raden bakom flikarna nertill (#1217). */
+  & .spelbok-larm ~ .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem) - 4rem)) }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
