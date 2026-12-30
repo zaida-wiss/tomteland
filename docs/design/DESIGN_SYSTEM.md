@@ -167,7 +167,7 @@ Tomtepengar, rundor och status visas som symbol + siffra. Egna ikoner ritas i sa
 ## Genomförande
 Delas upp i små ärenden, se ärende #49.
 
-## Samma moment, samma utseende (ägaren 2026-12-30, [#1283](https://github.com/zaida-wiss/tomteland/issues/1283))
+## Samma moment, samma utseende (ägaren 2026-12-30, #1283)
 Ett moment som återkommer har samma stil och uppbyggnad varje gång (ägaren). Raderna i tabellen är tolkningar, ej bekräftade. Ny kod använder de gemensamma delarna. `web/src/sammaStil.test.tsx` vaktar reglerna.
 
 | Del | Regel |
