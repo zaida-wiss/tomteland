@@ -1,6 +1,7 @@
 import { TidKvar } from './TidKvar'
 import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView } from '@tomteland/shared'
+import { Ansikte } from './Ansikte'
 import { complete, elfName, nisseName, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
 
@@ -87,12 +88,15 @@ export function FinalClock({ clock, paused = false }: { clock: NonNullable<Final
 }
 
 // TV:n: vem som har förseglat, aldrig vad. Symbol och ord, inte bara färg.
-export function Slutgissningar({ final, names }: { final: Final, names?: string[] }) {
+export function Slutgissningar({ final, names, profiles }: { final: Final, names?: string[], profiles?: Profiles }) {
   const seats = [...final.sealed, ...final.waiting].sort((a, b) => a - b)
+  // Fler än tio ryms inte med stora ansikten bredvid spelarraden, som redan visar allas (#1184).
+  const stora = seats.length <= 10
   return (
-    <ul className="slutgissningar" aria-label="Slutgissningar">
+    <ul className={stora ? 'slutgissningar ansiktslista' : 'slutgissningar'} aria-label="Slutgissningar">
       {seats.map(seat => <li key={seat}>
-        {nisseName(seat, names)} {final.sealed.includes(seat)
+        {stora && <Ansikte seat={seat} profiles={profiles} />}
+        <span className="nisse-namn">{nisseName(seat, names)}</span> {final.sealed.includes(seat)
           ? <span className="klar"><span aria-hidden="true">✓</span> Förseglad</span>
           : <span><span aria-hidden="true">⌛</span> Väntar</span>}
       </li>)}

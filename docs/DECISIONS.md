@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Mysteriets vyer visar nissenamnet och spelarens ansikte stort (ägaren, [#1184](https://github.com/zaida-wiss/tomteland/issues/1184)). Byggt
+Ägaren: mysteriets sidor visar nissenamnet, och spelarens ansikte ska visas som en stor bild. Tolkningar, ej bekräftade: vinnaren och utslaget på mobilen behåller förnamnet (#1134); med fler än tio spelare visar TV:ns lista över förseglingar bara namnen, eftersom spelarraden redan visar ansiktena. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#så-visas-spelaren-i-mysteriet-1184).
+
 ## 2026-12-30 – Hacker heter Tjuvknep (ägaren, [#1313](https://github.com/zaida-wiss/tomteland/issues/1313))
 Ägaren: ”Tjuv. Tjuvknep. Ja, det blir bra. Ändra till det istället.” Fördelen Hacker heter Tjuvknep överallt där spelaren ser eller hör den. Regeln är oförändrad (#362), och interna namn i koden heter fortfarande `hacker`. Äldre beslut som säger Hacker gäller Tjuvknep.
 
@@ -167,7 +170,7 @@ Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bar
 ## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
 Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
 
-Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag, beslutat 2026-12-30 ([#1184](https://github.com/zaida-wiss/tomteland/issues/1184)):** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
 
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
