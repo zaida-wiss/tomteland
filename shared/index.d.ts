@@ -189,8 +189,10 @@ export interface GameView {
   call?: {
     price: number
     coins: number
-    /** Man kan köpa nu: ett fönster är öppet och man har inte redan köpt på platsen. */
+    /** Man kan köpa ett samtal nu: ett fönster är öppet och det finns en ny ledtråd att få (#1325). */
     open: boolean
+    /** `false` när ett samtal går att köpa men inte ett uppdrag, efter ett samtal på platsen. */
+    mission?: false
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */

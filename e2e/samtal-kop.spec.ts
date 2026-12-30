@@ -76,8 +76,10 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await expect(other.getByText(/Psst|Jag är upptagen/)).toHaveCount(0)
   await buyer.getByRole('button', { name: 'Lägg på' }).click()
   await expect(buyer.getByText(/^Psst/)).toHaveCount(0)
-  // Ett köp per plats.
-  await expect(shop).toHaveCount(0)
+  // Ägaren 2026-12-30 (#1325): man kan köpa fler än ett samtal.
+  await expect(shop).toBeVisible()
+  await expectMobileFit(buyer)
+  expect(await violations(buyer)).toEqual([])
   for (const phone of phones) await phone.close()
 })
 
