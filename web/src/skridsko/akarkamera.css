@@ -45,10 +45,8 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; width: 100% }
 .akar-fot .skridsko-rullstol { margin: 0 0 0 auto; align-self: center }
 .akar-full button { color: #fff }
-.akar-full .akar-fot button.akar-redo { min-width: 6rem; min-height: 2.75rem; padding: .2rem 1.2rem; border: 2px solid #fff; background: #16662f; font-weight: bold }
 .akar-fot ul.skridsko-sett, .akar-fot p { font-size: .85rem }
 .akar-ensam { justify-content: center; overflow: auto }
-.akar-full .akar-fot button.akar-redo:disabled { border-style: dashed; border-color: #b9c2d0; background: #4a5568; color: #e2e8f0; opacity: 1 }
 .akar-full p.skridsko-nedrakning, .skridsko p.skridsko-nedrakning { font-size: 6rem; font-weight: bold; line-height: 1 }
 .tv .skridsko p.skridsko-nedrakning { font-size: 14vh }
 .akar-full p.akar-ova { font-size: 1.3rem; font-weight: bold }

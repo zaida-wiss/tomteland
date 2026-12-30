@@ -175,7 +175,9 @@ Ett moment som återkommer har samma stil och uppbyggnad varje gång (ägaren). 
 | Momentets namn | Auktionen (”Nisseauktion”) och detektivstugan har namnet överst som rubrik, i alla lägen, på TV och mobil (klassen `moment`). På mobilen ersätter namnet rundans rubrik, som finns kvar för skärmläsare. |
 | Tid som är kvar | ⌛, tiden och ”kvar”, i guld. Under en minut ”45 sekunder kvar”, annars ”2:59 kvar” (`TidKvar`). Spelklockor med en enda stor siffra är inte del av regeln. |
 | Start och stopp i tidtagningar | Grön Start och röd Stopp med symbol och text (`KlockKnapp`, #1262). |
-| Klar och Redo | Grön knapp med bock och text (`ReadyButton`, #967). |
+| Klar och Redo | Grön knapp med bock och text (`ReadyButton`, #967), även i kameravyerna (#1302). |
+| Starta ändå | Vanlig glasknapp, likadan inför ett minispel och i kameravyn (`StartaAnda`, #1302). |
+| Starta kameran | Knappen till nästa steg, med ritad kamerasymbol och text, aldrig emoji (#1302). |
 | Samtal | Grön lur svarar, röd liggande lur lägger på, likadant för anonyma och köpta samtal (`Lurar`). |
 | Köpen Samtal och Uppdrag | Bild, namn och pris under, likadant i auktionen och detektivstugan (`CallShop`). |
 

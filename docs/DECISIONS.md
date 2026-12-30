@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Kameravyernas Redo och Starta har samma stil som resten ([#1302](https://github.com/zaida-wiss/tomteland/issues/1302)). Byggt
+Följer ägarens besked om samma stil överallt (#1283). Tolkningar, ej bekräftade: skridskokamerans Redo är den gröna knappen med bock, utan egen ljudknapp; ”Starta ändå” är samma glasknapp som inför ett minispel; ”Starta kameran” får en ritad kamera i stället för emoji. Står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283).
+
 ## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
 Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
 
