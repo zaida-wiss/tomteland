@@ -40,6 +40,10 @@ type Room = {
   lean: { player: string, side: Side, trouble?: Trouble, at: number }[]
   session: Session
   tv?: Client
+  /** TV-kontrollen (#1213): spelaren som får styra, tills TV:n tar tillbaka den. Bara i minnet. */
+  remote?: string
+  /** Alla som har haft kontrollen: deras sena tryck ignoreras i stället för att nekas. */
+  lent?: Set<string>
   /** Tittare på distans (#994): får samma vy som TV:n och får inte göra något. */
   viewers: Set<Client>
   players: Map<string, Client>
@@ -122,6 +126,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     sentPhotos.set(client, new Map([...visible].map(([seat, photo]) => [seat, photo.version])))
   }
 
+  // TV-kontrollen (#1213) hör till en spelare i spelet. Den som har lämnat eller tagits bort har den inte längre.
+  const holder = ({ remote, session }: Room) => remote && isPlayer(session, remote) && !session.game?.left.includes(remote) ? remote : undefined
+
   function publish(room: Room, only?: Client) {
     if (overnight(room.session)) room.photos.clear()
     // TV:n och tittarna får samma vy.
@@ -150,7 +157,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
     if (screens.length) {
       const shown = view(game, undefined, timestamp, names, playing)
-      for (const screen of screens) screen.emit('game', shown)
+      const held = holder(room)
+      const remote = held ? room.session.profiles?.[held]?.seat : undefined
+      // Bara TV:n behöver veta vem som har kontrollen, inte tittarna.
+      for (const screen of screens) screen.emit('game', screen === room.tv && remote ? { ...shown, remote } : shown)
     }
     const villagers = room.session.villagers?.map(({ id, name }) => ({ id, name }))
     for (const [member, client] of receivers) {
@@ -158,6 +168,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       room.tips.set(member, own.tip?.id)
       if (own.call?.open) own.call.villagers = villagers
       if (own.call?.active) own.call.active.name = villagers?.find(v => v.id === own.call!.active!.villager)?.name ?? ''
+      if (member === holder(room)) own.remote = room.session.profiles?.[member]?.seat
       client.emit('game', own)
     }
   }
@@ -212,6 +223,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)
     room.session = updated
+    // Nytt spel: TV-kontrollen (#1213) börjar hos TV:n igen.
+    if (game.phase === 'lobby') room.remote = undefined
     pruneVault(game, room.vault)
     // Den som inte hann välja är inte med och får veta det.
     for (const [member, client] of room.players) if (!(member in updated.members)) {
@@ -475,10 +488,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
 
     // Every accepted game command counts as game activity for the 14 days.
-    function command(build: () => Command | undefined) {
+    function command(build: () => Command | 'ignore' | undefined) {
       enqueue(async () => {
         if (!room || rooms.get(room.session._id) !== room) return reject()
         const order = build()
+        // Ett sent tryck från TV-kontrollen (#1213), till exempel just när TV:n tog tillbaka den: bara vyn skickas om.
+        if (order === 'ignore') return publish(room)
         if (!order || !await applyCommand(room, order)) {
           // Ett nekat kommando från en giltig TV eller spelare (dubbeltryck, utgången tid, två samtidigt) skickar om vyn (#894).
           // Bara det som inte går att tolka, eller en spelare som har lämnat, nekas.
@@ -508,8 +523,20 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       for (const client of [current.tv, ...current.viewers, ...current.players.values()]) client?.emit('ended')
     }))
     // Val som bara TV:n har. Ett dubbeltryck eller ett val som inte gäller just nu kastar ingen ur spelet.
+    // TV-kontrollen (#1213): spelaren får bara det som för spelet framåt, och bara medan TV:n är kvar.
+    // Betänketiden i finalen går inte att korta: då avgörs spelet.
+    const remoteMay = (action: string, step: unknown) => !!room?.tv && room.players.get(memberKey) === socket && holder(room) === memberKey &&
+      (['pause', 'resume', 'introdone'].includes(action) || (action === 'skip' && step !== 'thinking'))
+    socket.on('handover', seat => enqueue(async () => {
+      if (!room || rooms.get(room.session._id) !== room || room.tv !== socket) return
+      const { session } = room
+      if (!session.game || session.game.phase === 'lobby') return
+      room.remote = seat === null ? undefined : Object.keys(session.profiles ?? {}).find(member => session.profiles![member]!.seat === seat && isPlayer(session, member))
+      if (room.remote) (room.lent ??= new Set()).add(room.remote)
+      publish(room)
+    }))
     socket.on('host', (action, target, to) => command(() => {
-      if (room?.tv !== socket || !['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'sortredo', 'menu'].includes(action)) return
+      if (!(room?.tv === socket ? ['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'sortredo', 'menu'].includes(action) : remoteMay(action, target))) return room?.players.get(memberKey) === socket && room.lent?.has(memberKey) ? 'ignore' : undefined
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking' || target === 'preparation') && { step: target } }
       // Sorteringskampen (#521): gruppstorlek, och en väntande deltagare till en ny plats.
       if (action === 'sortsize') return typeof target === 'number' && Number.isInteger(target) ? { type: 'host', action, size: target } : undefined

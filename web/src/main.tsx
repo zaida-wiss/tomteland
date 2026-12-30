@@ -1,5 +1,6 @@
 import { useStorText } from './useStorText'
 import { HostBar, HostControls, SoundButton } from './HostControls'
+import { TvKontroll } from './TvKontroll'
 import { MenyMobil, MenyTv } from './Meny'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
@@ -217,6 +218,9 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <Plats.Provider value={mini ? undefined : placeNames[sceneAt(game.phase, !!game.auction, false, game.place)]}>
     <div ref={stor.ref} data-stor={stor.active || undefined} className={playing ? 'game minispel-ram' : 'game'}>
+      {/* TV-kontrollen (#1213): mobilen som har fått den styr skärmen härifrån. */}
+      {!tv && game.remote && <HostBar remote game={game} end={() => {}}
+        host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }} />}
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
       {me && !tv && game.narrating && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
@@ -613,6 +617,9 @@ function App() {
       {tv && !ended && state && game && <HostBar game={game} viewer={viewer}
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }}
         end={() => { if (socket.connected) socket.emit('end') }} />}
+      {tv && !viewer && !ended && state && game && game.phase !== 'lobby' && <TvKontroll holder={game.remote}
+        players={profiles.filter(p => p.status !== 'left').map(p => ({ seat: p.seat, name: p.playerName ? p.playerName + ' · ' + p.name : p.name }))}
+        hand={seat => { if (socket.connected) socket.emit('handover', seat) }} />}
       {tv && !viewer && !ended && state && game && <Julmusik />}
       {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
         fallbackMs={((game.skamt?.text ?? game.narrationText)?.length ?? 80) * 65}
