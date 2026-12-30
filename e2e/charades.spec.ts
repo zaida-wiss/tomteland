@@ -48,14 +48,8 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
   await expect(tv.locator('.kort')).toHaveCount(0)
   await expect(phones[0].locator('.kort')).toHaveCount(0)
   expect(await violations(phones[1]), 'mobil bildkort').toEqual([])
-  // #928: högtalaren läser upp kortet utan att gissa. Ett fel kort får inget lås av att läsas upp.
-  const other = phones[1].locator(`.kort-rutnat .kort:not([aria-label="${phrase}"])`).first()
-  const otherText = await other.getAttribute('aria-label')
-  const clip = phones[1].waitForRequest(/\/audio\/charad-uppdrag-\d+\.mp3/)
-  await phones[1].getByRole('button', { name: `Lyssna på: ${otherText}`, exact: true }).click()
-  await clip
-  await expect(cards).toHaveCount(20)
-  await expect(phones[1].getByText(/Fel svar/)).toHaveCount(0)
+  // #1194: den vuxna har ingen ljudknapp på bildkorten. Barnets knapp provas i charader-yta.spec.ts.
+  await expect(phones[1].locator('.kort-lyssna')).toHaveCount(0)
   // Fel kort: alternativen försvinner i tio sekunder.
   await phones[1].locator(`.kort-rutnat .kort:not([aria-label="${phrase}"])`).first().click()
   await expect(phones[1].getByText(/Fel svar/)).toBeVisible()

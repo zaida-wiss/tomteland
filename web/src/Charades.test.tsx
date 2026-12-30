@@ -7,8 +7,8 @@ const none = () => undefined
 const round: MinigameView = { actor: 1, countdown: 0, reading: 0, remaining: 30000, finished: false, turn: 2, turns: 4, points: [100, 50, 0, 50], correct: [] }
 const names = ['Alva', 'Bo', 'Cim', 'Dan']
 const profiles = [{ seat: 2, id: 'nisse-01', face: undefined, photo: undefined, playerName: 'Robin' }]
-const html = (extra: Partial<MinigameView>, tv = true) => renderToStaticMarkup(
-  <Charades round={{ ...round, ...extra }} tv={tv} names={names} profiles={profiles as never} guess={none} />)
+const html = (extra: Partial<MinigameView>, tv = true, child = false) => renderToStaticMarkup(
+  <Charades round={{ ...round, ...extra }} tv={tv} child={child} names={names} profiles={profiles as never} guess={none} />)
 const text = (markup: string) => markup.replace(/<[^>]+>/g, ' ').replace(/ +/g, ' ')
 
 // #974: inga lag. Alla gissar själva.
@@ -83,12 +83,19 @@ it('visar korten för gissaren, med tillgängligt namn, symbol och bildfil efter
 })
 
 // #928: varje kort går att få uppläst. Högtalaren är en egen knapp utanför kortet, så att den aldrig gissar.
-it('har en egen högtalare vid varje kort, utanför kortets knapp', () => {
-  const shown = html(playing, false)
+it('barnet har en egen högtalare vid varje kort, utanför kortets knapp', () => {
+  const shown = html(playing, false, true)
   const buttons = shown.match(/<button[\s\S]*?<\/button>/g)!
   for (const card of cards) expect(buttons.filter(b => b.includes(`aria-label="Lyssna på: ${card.text}"`))).toHaveLength(1)
   expect(buttons.filter(b => b.includes('class="kort"'))).toHaveLength(2)
   for (const card of buttons.filter(b => b.includes('class="kort"'))) expect(card.slice(7)).not.toContain('<button')
+})
+
+// #1194: vuxna läser själva, så de har ingen ljudknapp på korten.
+it('den vuxna har korten utan ljudknapp', () => {
+  const shown = html(playing, false)
+  expect(shown).toContain('aria-label="En katt"')
+  expect(shown).not.toContain('Lyssna på')
 })
 
 it('visar inga kort under läsningen, och aldrig på TV:n', () => {
