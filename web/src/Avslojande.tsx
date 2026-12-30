@@ -25,8 +25,8 @@ export function Avslojande({ winner, reveal, profiles, names, nissar }: Props) {
           <div><dt>Var</dt><dd><span className="losning-bild" aria-hidden="true"><Picture value={reveal.place} /></span>{caption(reveal.place)}</dd></div>
           <div><dt>Varför</dt><dd><span className="losning-bild" aria-hidden="true"><Picture value={reveal.motive} /></span>{caption(reveal.motive)}</dd></div>
         </dl>}
-        {/* Platshållare tills berättelsepaketet (#11) förklarar sambanden. */}
-        {step === 2 && <><h3>Så hänger det ihop</h3><p>Den berättelsen är inte skriven än.</p></>}
+        {/* Mysteriets förklaring (#1275). Mord och kidnappning har ingen än. */}
+        {step === 2 && <><h3>Så hänger det ihop</h3><p className="forklaring">{reveal.story ?? 'Den berättelsen är inte skriven än.'}</p></>}
         {step === LAST && <ul className="nissar" aria-label="Alla nissar">
           {profiles.map(profile => <li key={profile.seat}><ElfPortrait {...profile} /><span>{nisseName(profile.seat, names)}</span></li>)}
         </ul>}

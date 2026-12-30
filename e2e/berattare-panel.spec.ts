@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { fyll } from './manga.js'
-import { skipWyr } from './helpers.js'
+import { skipWyr, helaSpelet } from './helpers.js'
 import { jump } from './hopp.js'
 
 // #568: berättarens ruta får aldrig täcka spelarlistan eller innehållet i spelytan på TV:n. Riktigt flöde till runda 2,
@@ -12,7 +12,7 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) for (const c
     await tv.goto('/')
     await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
     const spelare = await fyll(tv, Array.from({ length: count }, () => undefined))
-    await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    await helaSpelet(tv)
     await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
     const intro = await mata(tv)
     // #1135: introt går vidare av sig självt när berättaren pratat klart, så knappen för att hoppa över det hinner försvinna.

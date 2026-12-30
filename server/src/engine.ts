@@ -1,7 +1,7 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { presentation, framkommet, alarmText } from './presentation.js'
 import { NISSAR, NISSE_IDS } from './nisseTexter.js'
-import { sampleCatalogue } from './story-blocks.js'
+import { explanation, sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript, narrationWords, scripted, larmId } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
@@ -168,7 +168,7 @@ export const CALL_PRICE = 50
 // Provtext tills ledtrådarna från mysteriet finns (#11).
 
 export type Command =
-  | { type: 'start', players: string[], tone?: Tone, mode?: 'mini' }
+  | { type: 'start', players: string[], tone?: Tone, mode?: 'mini', story?: string }
   | { type: 'host', action: 'pick', minigame: MiniId }
   | { type: 'lean', leans: { player: string, side: Side, trouble?: Trouble, full?: boolean, at: number }[] }
   | { type: 'skate', moves: { player: string, move: Move, at: number }[] }
@@ -555,7 +555,9 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const players = [...new Set(command.players)]
     // Bara minispel: inget mysterium. Spelet börjar i menyn.
     if (mode === 'mini') return { ...game, mode, phase: 'round-2', players, menu: true }
-    const result = createMystery(sampleCatalogue, {
+    // TV:n har valt mysteriet (#1277). Utan val, som i utvecklingsläget, tas ett av dem.
+    const packs = command.story === undefined ? sampleCatalogue.packs : sampleCatalogue.packs.filter(pack => pack.story === command.story)
+    const result = createMystery({ ...sampleCatalogue, packs }, {
       tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) })), allergies: context?.allergies
     })
     if (!result.ok) return
@@ -1238,7 +1240,8 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { culprit, item, place, motive, event: game.mystery!.event }
+  const told = explanation(game.mystery!.story ?? game.mystery!.event, culprit)
+  return { culprit, item, place, motive, event: game.mystery!.event, ...told && { story: told } }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).

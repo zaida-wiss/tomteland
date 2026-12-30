@@ -24,14 +24,14 @@ function reach(phase: Game['phase']): Game {
 }
 
 describe('alla 30 nissar (#1217)', () => {
-  it('den skyldige kan lottas till vilken som helst av de 30', () => {
-    const lottade = alla.map((_, index) => {
-      const result = createMystery(sampleCatalogue, { tone: 'family', profiles: players.map(player => ({ player })) },
-        size => size === 30 ? index : 0)
+  // Ägaren 2026-12-30 (#1275, #1265): lösningen är fast, och varje nisse är skyldig i ett av familjens 30 mysterier.
+  it('var och en av de 30 är skyldig i ett mysterium', () => {
+    const skyldiga = sampleCatalogue.packs.filter(pack => pack.tone === 'family' && pack.story !== 'murder' && pack.story !== 'kidnapping').map(pack => {
+      const result = createMystery({ ...sampleCatalogue, packs: [pack] }, { tone: 'family', profiles: players.map(player => ({ player })) })
       if (!result.ok) throw new Error(result.rule)
       return result.mystery.solution.culprit
     })
-    expect(lottade).toEqual(alla)
+    expect(skyldiga.sort()).toEqual(alla)
   })
 
   it('gissningen erbjuder alla 30, och vyn bär bild-id och namn för var och en', () => {

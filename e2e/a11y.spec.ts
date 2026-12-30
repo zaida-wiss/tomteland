@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test'
-import { skipIntro, violations, expectPlayers, skipWyr } from './helpers.js'
+import { skipIntro, violations, expectPlayers, skipWyr, helaSpelet } from './helpers.js'
 import { jump } from './hopp.js'
 import { finishNameStep, joinGame } from './intro.js'
 
@@ -29,7 +29,7 @@ test('TV och mobil följer tillgänglighetsreglerna i lobby, introduktion och ch
   const phones = await room(browser, tv)
   expect(await violations(tv), 'TV lobby').toEqual([])
   expect(await violations(phones[0]), 'mobil lobby').toEqual([])
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   expect(await violations(tv), 'TV introduktion').toEqual([])
   expect(await violations(phones[0]), 'mobil introduktion').toEqual([])
@@ -59,7 +59,7 @@ test('TV och mobil följer tillgänglighetsreglerna i startsidan, namnvyn, Would
   expect(await violations(phones[0]), 'mobil namn').toEqual([])
   await finishNameStep(phones[0])
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()

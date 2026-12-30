@@ -517,10 +517,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
       })
     }
-    socket.on('start', (selected, mode) => command(() => {
+    socket.on('start', (selected, mode, story) => command(() => {
       const tone = selected ?? 'family'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
-      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members), ...mode === 'mini' && { mode } }
+      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members), ...mode === 'mini' && { mode },
+        ...typeof story === 'string' && { story } }
     }))
     // Läge B (#816): bara TV:n väljer nästa minispel. Okända val nekas av spelmotorn.
     socket.on('pick', minigame => command(() => room?.tv === socket && typeof minigame === 'string'
