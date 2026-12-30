@@ -1153,6 +1153,7 @@ function auctionView(game: Game, auction: Auction, player: string | undefined, n
   return {
     ...sales && player === undefined && { war: sales.map(({ leader, ...time }) => ({ kind: leader.kind, seat: seat(leader.player), amount: leader.amount, ...time })) },
     items: auction.items,
+    ...auction.opening && { opening: true },
     about: Object.fromEntries(auction.items.map(kind => [kind, ITEMS[kind].text])),
     resolved: auction.resolved !== undefined,
     acted: [...auction.bids.map(b => b.player), ...auction.passed].map(seat).sort((a, b) => a - b),
