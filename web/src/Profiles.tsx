@@ -193,7 +193,8 @@ export function Profiles({ room, shared, profiles, game, remove, rename, setPhot
   if (!mine) return null
   // Anslutningen (#899): foto (går att hoppa över), namn och Vuxen eller Barn, nisse, ansiktet, nissenamnet och lobbyn.
   // Valet Vuxen eller Barn skickas sist: först då räknas man som spelare och syns i portalen (#544).
-  if (lobby && !mine.level) {
+  // Den som kommer mitt i spelet går igenom samma steg (#1317).
+  if ((lobby || game.joining) && !mine.level) {
     const step = joinStep(progress)
     return (
       <div role="region" aria-label="Din nisse" className="roster own">
@@ -204,6 +205,14 @@ export function Profiles({ room, shared, profiles, game, remove, rename, setPhot
         {step === 'face' && <PhotoEditor first raw={progress.raw} id={mine.id} face={mine.face} cancel={() => forward({ raw: undefined })}
           save={value => { setPhoto?.(value); forward({ raw: undefined }) }} />}
         {step === 'arrive' && <ArriveStep elf={mine} done={() => { introduce?.(progress.name!); choose?.(progress.level!) }} />}
+      </div>
+    )
+  }
+  if (game.joining) {
+    return (
+      <div role="region" aria-label="Din nisse" className="roster own own-stor" style={{ '--name-size': nameSize([mine]) } as React.CSSProperties}>
+        <Profile elf={mine} view="full" />
+        <p role="status">Du är med från nästa steg. Titta på TV:n så länge.</p>
       </div>
     )
   }

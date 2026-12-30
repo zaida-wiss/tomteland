@@ -57,7 +57,22 @@ export function assignProfiles(session: Session) {
 
 /** I lobbyn räknas man först när man har valt vuxen eller barn (#544). När spelet har startat är alla medlemmar med. */
 export function isPlayer(session: Session, member: string) {
-  return !!session.profiles?.[member]?.level || (!!session.game && session.game.phase !== 'lobby')
+  return session.game && session.game.phase !== 'lobby' ? session.game.players.includes(member) : !!session.profiles?.[member]?.level
+}
+
+/** Har skannat mitt i spelet men är inte med än (#1317). */
+export const isArriving = (session: Session, member: string) =>
+  !!session.game && session.game.phase !== 'lobby' && !session.game.players.includes(member)
+
+/** Platsnumren följer spelets ordning, också för dem som kom in efter start. De som väntar står sist. */
+export function seated(session: Session, game: Game): Session['profiles'] {
+  const { profiles } = session
+  if (!profiles || game.phase === 'lobby') return profiles
+  let next = game.players.length
+  return Object.fromEntries(Object.keys(session.members).filter(member => profiles[member]).map(member => {
+    const index = game.players.indexOf(member)
+    return [member, { ...profiles[member]!, seat: index < 0 ? ++next : index + 1 }]
+  }))
 }
 
 /** Vid start: den som inte har valt är inte med. Platserna numreras om från 1, som i spelet. */
@@ -90,7 +105,7 @@ export function stepName(current: string, taken: string[], step: 1 | -1) {
 /** Föregående och nästa lediga figur, så att kanten av dem kan visas i svepet. */
 export function nearOutfits(session: Session, member: string): [string, string] | undefined {
   const profile = session.profiles?.[member]
-  if (!profile || (session.game && session.game.phase !== 'lobby')) return
+  if (!profile || (session.game && session.game.phase !== 'lobby' && !isArriving(session, member))) return
   const taken = Object.entries(session.profiles ?? {}).filter(([m]) => m !== member).map(([, p]) => p.id)
   return [stepOutfit(profile.id, taken, -1), stepOutfit(profile.id, taken, 1)]
 }

@@ -1631,3 +1631,14 @@ Tolkningar, ej bekräftade: svängarna är bara utseende och ändrar inga regler
 ## 2026-12-30 – Lämna bekräftas med en röd knapp (ägaren, #1319)
 Man ska inte hålla in i två sekunder. Det ska vara en bekräftelse med en röd knapp för att lämna spelet. Ersätter håll-in från #1306.
 Tolkning, ej bekräftad: knappen heter ”Ja, lämna” och har en symbol, ligger under ”Stanna kvar” mitt på skärmen och aldrig där Lämna-symbolen satt.
+
+## 2026-12-30 – Ny spelare kommer in mitt i spelet (ägaren, #1317)
+”Man måste också kunna komma in som ny tomtenisse mitt i spelet.” Den nya får inte ledtrådarna som delades ut före, utan börjar skaffa nya från där spelet är. Står i [nissarna](specs/NISSAR_SPEC.md#ny-nisse-mitt-i-spelet-ägaren-2026-12-30-1317). Ersätter att ingen ny kan gå med efter start. Kravet att alla är redo (#996) gäller bara starten.
+
+Tolkningar, ej bekräftade:
+- ”Nästa steg” är första gången inget minispel, ingen fråga och ingen auktion pågår.
+- Den nya får samma samtalsordning som en av de första spelarna, från den plats i ordningen där de andra nu är. Lösningen ändras inte.
+- Saldot börjar på noll i Hela spelet och på samma som alla andra i Bara minispel.
+- Ett barn kan inte komma in i ett spel med mord.
+- TV:n visar den nya först när hen är med.
+
