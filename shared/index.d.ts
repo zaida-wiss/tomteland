@@ -86,6 +86,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** TV-kontrollen (#1213): platsen för den som har fått styra. TV:n ser den alltid, en mobil bara när det är hens egen. */
+  remote?: number
   /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
   place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
@@ -478,6 +480,8 @@ export interface ServerEvents {
 }
 
 export interface ClientEvents {
+  /** TV:n lämnar kontrollen till en spelares mobil, eller tar tillbaka den med `null` (#1213). */
+  handover: (seat: number | null) => void
   visibility: (hidden: boolean, acknowledge?: () => void) => void
   /** Gissarens tryck på ett bildkort i julcharader (#906). */
   charadeguess: (phase: Phase, card: string) => void
