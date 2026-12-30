@@ -4,6 +4,8 @@
 
 I Bara minispel spelas det en gång till från 12 spelare, så att alla får köra två gånger ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288), ägaren 2026-12-30).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Ägarens beslut (2026-12-27)
 - ”En skridskoåkning för nissarna … man styr med kroppen. För att åka snabbt måste dina ben röra sig ut åt sidorna.”
 - Det visas på TV:n, och ”bara nissarna ska synas på tv:n”.

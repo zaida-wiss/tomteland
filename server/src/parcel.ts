@@ -3,6 +3,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
+import { parcelPoints } from './timePoints.js'
 
 export const ROUNDS = 3
 /** Så länge smällen visas innan nästa omgång börjar. */
@@ -85,10 +86,14 @@ function explode(parcel: Parcel, now: number): Parcel {
   return { ...parcel, stage: 'boom', held, totals, until: now + BOOM_TIME }
 }
 
-// En poäng är en tomtepeng.
+// Flest sekunder ger 80 tomtepengar, de andra i förhållande till det, så att spelet väger som de andra (#1242).
 function finish(game: Game, parcel: Parcel): Game {
   const coins = { ...game.coins }
-  for (const player of parcel.players) if (parcel.totals[player]) coins[player] = (coins[player] ?? 0) + parcel.totals[player]
+  const best = Math.max(0, ...parcel.players.map(p => parcel.totals[p] ?? 0))
+  for (const player of parcel.players) {
+    const points = parcelPoints(parcel.totals[player] ?? 0, best)
+    if (points) coins[player] = (coins[player] ?? 0) + points
+  }
   return { ...game, coins, parcel: { ...parcel, stage: 'done', held: {}, frozen: undefined } }
 }
 

@@ -37,24 +37,3 @@ it('fördelar går inte att använda mellan rundorna', () => {
   expect(usable(game({}))).toBe(true)
   expect(usable(game({ round: 2, rounds: 6 }))).toBe(false)
 })
-
-// #1288: valen före ett spel. Förvalt får alla köra, och inget av valen krävs.
-const controls = (view: GameView) => renderToStaticMarkup(<Preparation game={view} choose={() => {}} host={() => {}} />)
-const actors = [{ seat: 1, on: true }, { seat: 2, on: false }]
-
-it('erbjuder kortare spel och val av vilka som visar, hopfällt och inte förvalt', () => {
-  const shown = controls(game({ short: false, actors }, false))
-  expect(shown).toContain('aria-pressed="false">Kortare spel')
-  expect(shown).toContain('<details><summary>Välj vilka som ritar eller visar</summary>')
-  expect(shown).toContain('✓ Lisa')
-  expect(shown).not.toContain('✓ Olle')
-})
-
-it('markerar det valda med mer än färg', () => {
-  expect(controls(game({ short: true }, false))).toContain('✓ Kortare spel')
-})
-
-it('visar inga val utan styrning eller när spelet inte har några', () => {
-  expect(html(game({ short: false, actors }, false))).not.toContain('Kortare spel')
-  expect(controls(game({}, false))).not.toContain('<button')
-})

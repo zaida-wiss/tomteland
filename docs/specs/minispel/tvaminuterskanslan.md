@@ -5,6 +5,8 @@ Status: grundregler beslutade 2026-12-20; implementation återstår. Ingår blan
 
 I Bara minispel spelas det en gång till så att alla får köra två gånger ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288), ägaren 2026-12-30).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Syfte och förberedelser
 Tidsuppfattning och koncentration. Inga synliga eller tillgängliga klockor i spelrummet. Alla deltagare har sin mobil. TV:n informerar om normal andningsfrekvens för vuxna och barn; barnvärden är åldersberoende. Faktavärden och uppläsningsmanus ska verifieras före implementation. Deltagarna andas naturligt; ingen förändring av andningen krävs.
 

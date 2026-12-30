@@ -3,6 +3,8 @@
 # Rita-gissa (Pictionary)
 Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 316 ord har bild. Finns bara i Bara minispel (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Beslutat
 Ägaren 2026-12-27 ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)):
 

@@ -1,21 +1,11 @@
 import type { GameView } from '@tomteland/shared'
 import { ReadyCall } from './ReadyCall'
-import './preparation.css'
 
-type Props = {
-  game: GameView
-  choose: (action: 'ready' | 'override') => void
-  /** Bara för den som styr TV:n (#1288). */
-  host?: (action: 'short' | 'actor', seat?: number) => void
-}
-
-export function Preparation({ game, choose, host }: Props) {
+export function Preparation({ game, choose }: { game: GameView, choose: (action: 'ready' | 'override') => void }) {
   const waiting = game.preparation!
   // Skridskobanornas gemensamma uppställning (#1159).
   const setup = !!waiting.klara
-  const name = (seat: number) => game.names?.[seat - 1] ?? 'Nisse ' + seat
-  const list = (seats: number[]) => seats.length > 6 ? seats.length + ' nissar' : seats.map(name).join(', ')
-  const mark = (on: boolean) => on ? '✓ ' : ''
+  const list = (seats: number[]) => seats.length > 6 ? seats.length + ' nissar' : seats.map(seat => game.names?.[seat - 1] ?? 'Nisse ' + seat).join(', ')
   return (
     <div className="gather">
       {/* Mellan rundorna (#1075) är spelet redan förklarat. */}
@@ -28,15 +18,6 @@ export function Preparation({ game, choose, host }: Props) {
         ? <ReadyCall onReady={() => choose('ready')} />
         : <button disabled={waiting.voted} onClick={() => choose('override')}>Starta ändå</button>)}
       <small>{waiting.votes} av {game.needed} röster för att starta ändå</small>
-      {/* Valen (#1288) är diskreta och aldrig ett steg man måste ta: förvalt får alla köra. */}
-      {host && (waiting.short !== undefined || waiting.actors) && <div className="forval">
-        {waiting.short !== undefined && <button aria-pressed={waiting.short} onClick={() => host('short')}>{mark(waiting.short)}Kortare spel</button>}
-        {waiting.actors && <details>
-          <summary>Välj vilka som ritar eller visar</summary>
-          <p>De som inte är valda gissar bara.</p>
-          {waiting.actors.map(({ seat, on }) => <button key={seat} aria-pressed={on} onClick={() => host('actor', seat)}>{mark(on)}{name(seat)}</button>)}
-        </details>}
-      </div>}
     </div>
   )
 }

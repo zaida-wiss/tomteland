@@ -2,6 +2,8 @@
 Status: två av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#456](https://github.com/zaida-wiss/tomteland/issues/456). Muntligt för en spelare i taget är byggt ([#534](https://github.com/zaida-wiss/tomteland/issues/534)) och nås bara från utvecklingsvyn. Fysiskt saknas. Bygget: [#533](https://github.com/zaida-wiss/tomteland/issues/533).
 Gemensamma regler: [minispelsreglerna](README.md). Ärendehantering: [grillning av minispel](../../agents/issue-tracker.md#grillning-av-minispel).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Idé
 Två tävlingar i ”Säker på det?”. Spelarna satsar tomtepengar på om en spelare klarar en teoretisk utmaning, respektive en fysisk utmaning. Källa: ägarens röst 2026-12-23, transkriberad och otydlig i detaljer.
 

@@ -279,7 +279,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {/* Den som väljer vem som pekas ut har bara det att göra. */}
           {game.preparation && !answer && !escape?.choices.length && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
-          }} host={viewer ? undefined : (action, seat) => { if (socket.connected) socket.emit('host', action, seat) }} />}
+          }} />}
           {game.menu && (tv
             ? <MenyTv games={game.menu} pick={viewer ? undefined : id => { if (socket.connected) socket.emit('pick', id) }} />
             : <MenyMobil />)}

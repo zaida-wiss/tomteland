@@ -216,11 +216,12 @@ describe('poäng och tomtepengar', () => {
     s = turn(s, ['a'])
     s = turn(s, ['a'])
     s = turn(turn(turn(s, ['c']), []), [])
-    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Alla har visat, så alla får 160.
-    expect(seen(s).payouts).toEqual([160, 160, 160])
-    expect(s.game.coins).toEqual({ a: 160, b: 160, c: 160 })
+    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Var och en kunde gissa fyra gånger, så snittet är
+    // 40, 20 och 20 (#1242). Alla har visat, så alla får 40.
+    expect(seen(s).payouts).toEqual([40, 40, 40])
+    expect(s.game.coins).toEqual({ a: 40, b: 40, c: 40 })
     const list = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
-    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[160, 160], [160, 160], [160, 160]])
+    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[40, 40], [40, 40], [40, 40]])
   })
 
   it('den som inte har visat får sina egna poäng', () => {
@@ -232,7 +233,8 @@ describe('poäng och tomtepengar', () => {
       actors.push(actor)
       s = turn(s, actor === best ? [] : [best])
     }
-    const top = seen(s).points![s.players.indexOf(best)]
+    // Snittet av de charader man kunde gissa (#1242).
+    const top = Math.round(seen(s).points![s.players.indexOf(best)]! / actors.filter(actor => actor !== best).length)
     expect(top).toBeGreaterThan(0)
     for (const [index, player] of s.players.entries()) {
       expect(seen(s).payouts![index]).toBe(actors.includes(player) || player === best ? top : 0)
@@ -266,7 +268,8 @@ describe('poäng och tomtepengar', () => {
     s = { ...s, game: play(s.game, { type: 'leave', player: 'c' }, ctx(s.now, ['a', 'b']))!, players: s.players }
     while (!seen(s).finished) s = turn(s)
     expect(s.game.coins?.c).toBeUndefined()
-    expect(s.game.coins).toEqual({ a: 80, b: 80 })
+    // En rätt gissning på tre möjliga: 80 delat på tre (#1242).
+    expect(s.game.coins).toEqual({ a: 27, b: 27 })
   })
 })
 

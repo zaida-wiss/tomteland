@@ -1,3 +1,4 @@
+import { average } from './timePoints.js'
 import { randomInt } from 'node:crypto'
 import { startTurn, type Turn } from './drawing.js'
 
@@ -104,7 +105,9 @@ export function startMatch(players: string[], used: string[], left: string[], co
 /** Ritaren lämnade innan hen var redo: en annan i laget tar över turen. */
 export function replaceDrawer(match: Match, team: number, used: string[], left: string[], context: Context): { match: Match, turn: Turn, used: string[] } | undefined {
   const turn = teamTurn(match, team, used, left, context)
-  return turn && { match: { ...match, drawn: [...match.drawn, turn.drawer] }, turn, used: [...used, turn.word] }
+  // Den som lämnade ritade aldrig, så turen räknas inte.
+  const gone = turn ? match.drawn.map(p => left.includes(p)).lastIndexOf(true) : -1
+  return turn && { match: { ...match, drawn: [...match.drawn.filter((_, i) => i !== gone), turn.drawer] }, turn, used: [...used, turn.word] }
 }
 
 /** Nästa omgång, eller så är spelet slut. */
@@ -115,8 +118,13 @@ export function advanceMatch(match: Match, turns: Turn[], used: string[], left: 
 /** Poängen blir tomtepengar. Den som har ritat får lika mycket som den som gissat bäst. Den som har lämnat får inget. */
 export function endMatch(match: Match, left: string[]): Match {
   const stays = match.teams.flat().filter(p => !left.includes(p))
-  const top = Math.max(0, ...stays.map(p => match.points[p] ?? 0))
-  return { ...match, result: { payouts: Object.fromEntries(stays.map(p => [p, match.drawn.includes(p) ? top : match.points[p] ?? 0])) } }
+  // Snittet av de teckningar man kunde gissa, så att antalet turer inte ger fler poäng (#1242).
+  const score = (player: string) => {
+    const team = match.teams.find(members => members.includes(player))!
+    return average(match.points[player] ?? 0, match.drawn.filter(drawer => team.includes(drawer) && drawer !== player).length)
+  }
+  const top = Math.max(0, ...stays.map(score))
+  return { ...match, result: { payouts: Object.fromEntries(stays.map(p => [p, match.drawn.includes(p) ? top : score(p)])) } }
 }
 
 /** Vad en spelare får veta. Spelare anges med plats från 1 och lag med nummer från 0. */

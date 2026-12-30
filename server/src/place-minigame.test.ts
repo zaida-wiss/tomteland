@@ -139,7 +139,7 @@ it('platsordningen lottas fortfarande av samma blandare', () => {
 })
 
 // Ägaren 2026-12-30 (#1285): ”de poängen man har samlat ihop under spelets gång som ska vara med i poänglistan.”
-it('julpostkontoret: poängen per sekund summeras över rundorna och står hela i resultatlistan', () => {
+it('julpostkontoret: sekunderna summeras över rundorna och avgör poängen i resultatlistan', () => {
   const players = crowd(3)
   let game = ready(arrive('julpostkontoret', players), players)
   const before = { ...game.coins }
@@ -165,9 +165,12 @@ it('julpostkontoret: poängen per sekund summeras över rundorna och står hela 
   expect(rounds).toEqual([1, 2, 3])
   game = skip(game, players)
   const rows = view(game, undefined, now).result!.rows
+  // Flest sekunder ger 80, de andra i förhållande till det (#1242).
+  const best = Math.max(...Object.values(expected))
   players.forEach((player, index) => {
+    const points = Math.round(80 * (expected[player] ?? 0) / best)
     const row = rows.find(each => each.seat === index + 1)!
-    expect(row.earned, player).toBe(expected[player] ?? 0)
-    expect(row.total, player).toBe((before[player] ?? 0) + (expected[player] ?? 0))
+    expect(row.earned, player).toBe(points)
+    expect(row.total, player).toBe((before[player] ?? 0) + points)
   })
 })

@@ -8,6 +8,7 @@ import { betClip, ORAL_PAIRS } from './betChallenges.js'
 import { stillsam } from './charades.js'
 import type { Game, RoundContext } from './engine.js'
 import { hacking } from './hacker.js'
+import { challengeReward } from './timePoints.js'
 import { turnsFor, waitedFirst, wanted } from './turns.js'
 
 export const REWARD = 50
@@ -187,12 +188,15 @@ function watchers(game: Game, bet: Bet, online: string[]) {
 
 // Betalar ut en gång: vinsten till varje i laget, och satsningarna efter utfallet.
 function payout(game: Game, bet: Bet, now: number): Game {
-  const attempt = bet.attempt!
+  // En klarad utmaning är värd mindre ju fler turer man har, så att alla turer tillsammans ger högst 80 (#1242).
+  const group = groupOf(bet, bet.queue[0]!)
+  const turns = [...bet.shown ?? [], ...bet.queue].filter(p => group.includes(p)).length
+  const attempt = { ...bet.attempt!, reward: bet.attempt!.reward ? challengeReward(turns) : 0 }
   const coins = { ...game.coins }
   const pay = (player: string, amount: number) => { coins[player] = (coins[player] ?? 0) + amount }
   if (attempt.reward) for (const player of groupOf(bet, bet.queue[0]!)) if (!game.left.includes(player)) pay(player, attempt.reward)
   for (const wager of bet.wagers ?? []) if (!game.left.includes(wager.player)) pay(wager.player, attempt.cleared === (wager.pick === 'yes') ? wager.amount : -wager.amount)
-  return { ...game, coins, bet: { ...bet, stage: 'result', until: now + RESULT_TIME } }
+  return { ...game, coins, bet: { ...bet, attempt, stage: 'result', until: now + RESULT_TIME } }
 }
 
 // Avgör utmaningen. Sedan röstar de som tittade. Utan någon som tittar gäller klockans utfall.

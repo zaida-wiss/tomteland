@@ -6,7 +6,7 @@ import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
 import { splitTeams } from './drawingMatch.js'
 import { remember, turnsFor, wanted } from './turns.js'
-import { timePoints } from './timePoints.js'
+import { average, timePoints } from './timePoints.js'
 
 export type RoundContext = {
   now: number
@@ -349,8 +349,14 @@ export function endCharades(game: Game): Game {
   if (!series || series.done) return game
   if (game.short) game = { ...game, waited: remember(game.waited, series.players, series.shown) }
   const stays = (player: string) => !game.left.includes(player)
-  const top = Math.max(0, ...series.points.filter((_, seat) => stays(game.players[seat]!)))
-  const payouts = game.players.map((player, seat) => !stays(player) ? 0 : series.shown.includes(player) ? top : series.points[seat]!)
+  // Snittet av de charader man kunde gissa, så att antalet turer inte ger fler poäng (#1242).
+  const scores = game.players.map((player, seat) => {
+    const team = series.teams?.find(members => members.includes(player)) ?? series.players
+    const chances = series.shown.filter(actor => team.includes(actor) && actor !== player).length
+    return average(series.points[seat]!, chances)
+  })
+  const top = Math.max(0, ...scores.filter((_, seat) => stays(game.players[seat]!)))
+  const payouts = game.players.map((player, seat) => !stays(player) ? 0 : series.shown.includes(player) ? top : scores[seat]!)
   const coins = { ...game.coins }
   game.players.forEach((player, seat) => { if (payouts[seat]) coins[player] = (coins[player] ?? 0) + payouts[seat]! })
   return { ...game, ...payouts.some(Boolean) && { coins }, series: { ...series, done: true, payouts } }

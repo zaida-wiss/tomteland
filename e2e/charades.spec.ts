@@ -149,7 +149,7 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
   await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   // Den som visar lottas, så mobilen letas upp när förberedelsen är över.
-  await expect(tv.getByText(/Omgång 1 av 6/)).toBeVisible()
+  await expect(tv.getByText(/Omgång 1 av 10/)).toBeVisible()
   let actor = phones[0]
   await expect.poll(async () => {
     for (const phone of phones) {

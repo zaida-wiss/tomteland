@@ -71,7 +71,8 @@ describe('Rita-gissa: alla gissar själva', () => {
       m.wait(10000)
     }
     expect(drawers).toEqual(Array.from({ length: 6 }, (_, i) => players[i % count]))
-    const top = drawers.filter(d => d !== 'a').length * 80
+    // a gissade alltid rätt direkt, så snittet av de teckningar a kunde gissa är 80 (#1242).
+    const top = 80
     // Den som har ritat får lika mycket som den som gissat bäst.
     for (const player of players) expect(m.game.coins![player]).toBe(top)
     expect(m.seen().match!.payouts).toEqual(players.map(() => top))

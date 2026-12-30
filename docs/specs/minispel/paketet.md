@@ -4,6 +4,8 @@
 
 Byggt som eget spel i Bara minispel ([#1014](https://github.com/zaida-wiss/tomteland/issues/1014)). I Hela spelet spelas det på julpostkontoret (ägaren 2026-12-30, [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)): Snart minispel och Redo, Redo före varje ny omgång, sedan utfall och resultatlista som de andra spelen.
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Ägarens beskrivning (2026-12-27)
 
 - En spelare i taget håller i ett paket. Ju längre man håller det, desto fler tomtepengar får man.
