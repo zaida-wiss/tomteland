@@ -8,6 +8,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 
 Tolkningar, ej bekräftade: texten visas vid alla samtal, anonyma och köpta, och går att få uppläst med en ljudknapp bredvid. Den försvinner när man har svarat. Står i [mobilen](specs/MOBIL_SPEC.md#så-hörs-ett-samtal-beslut-2026-12-30).
 
+## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
+Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
+
 ## 2026-12-30 – Varje nisse hör till en plats efter sin syssla (ägaren, [#901](https://github.com/zaida-wiss/tomteland/issues/901)). Byggt
 Ägaren: ja, koppla varje nisse till en plats efter rollen, så länge det inte gör mysteriet för förutsägbart att lösa. Platsen är fast och står i nissens text. Tolkningar, ej bekräftade: tre nissar per plats; fem av 30 skyldiga hör till platsen där det hände, aldrig två vid samma plats; parningen och meningarna är förslag. Står i [nissarna](specs/NISSAR_SPEC.md#varje-nisses-plats-i-byn-ägaren-2026-12-30).
 
