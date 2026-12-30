@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – 16 nya ord i Rita-gissa som liknar andra (ägaren, [#1291](https://github.com/zaida-wiss/tomteland/issues/1291)). Byggt
+Ägaren: ”Jag tror också att vi behöver få in några fler ord som är lite mer lik någon annan i form och färg.” och ”Innan vi lägger in dem så ska de också ha fått en bild.” Ordlistan går från 300 till 316 ord, alla med bild.
+
+Tolkningar, ej bekräftade: de vuxna får alltid med det rätta ordets par bland korten; barnens kort är oförändrade; Mugg visas aldrig med Kopp eller Glöggmugg, och Gummistövel aldrig med Skor eller Stövlar.
+
 ## 2026-12-30 – Rita-gissa: 50 bildkort för vuxna, 25 för barn (ägaren, [#1290](https://github.com/zaida-wiss/tomteland/issues/1290)). Byggt
 Ägaren: ”jag tror att barnversionen ska ha 25 bilder att välja på och vuxenversionen ska ha 50 bilder att välja på.” Ersätter 40 och 20 (#1189). Barnens kort ingår fortfarande i de vuxnas. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 
@@ -19,6 +24,11 @@ Ingår i beslutet att alla fem säljs. Avslöja uppdrag går även i detektivstu
 
 ## 2026-12-30 – Friköp är byggt och säljs (tolkningar ej bekräftade, #494 och #557)
 Ingår i beslutet att alla fem fördelar säljs. Gäller den utpekade och den lottade visaren, och förbrukas aldrig utan verkan. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
+
+## 2026-12-30 – Fasta egenheter och en stor ledtrådsbank (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269))
+Ägaren, om egenheterna: ”Ja, de ska vara fasta för varje mysterium.” Och om ledtrådarna: ”det ska vara väldigt många ledtrådar också i och med att man både kan köpa telefonsamtal men att alla också tar emot och alla ska få lite olika information i spelet. Så alla ska inte få alla ledtrådar utan bara tillräckligt många så att man mot slutet börjar förstå vad det kan vara.” Rädslor, förtjusningar, samlingar och allergier lottas därför inte per spel. Varje mysterium har en bank med sanna meningar, och köpta samtal tas ur den. Ersätter att köp tar meningar ur ens egna kommande samtal, och att inget säljs när de är slut.
+
+Tolkningar, ej bekräftade: vilken nisse som har vad i varje mysterium är framräknat ur mysteriets namn, inte handplockat. Vilka meningar som hamnar i vems samtal lottas fortfarande. Var och en kan fortfarande lösa allt med sina nio egna samtal (ägaren 2026-12-26). Siffrorna står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 
 ## 2026-12-30 – Välja mysterium före start (ägaren, [#1277](https://github.com/zaida-wiss/tomteland/issues/1277))
 Ägaren: ”då tycker jag man ska kunna välja mysterium när man ska spela hela.” och ”man ska kunna välja vilket spel man ska ha så att det säkert är något som ingen har spelat. Man ska kunna se innan spelet börjar vilket mysterium man spelar.” Ägarens sista besked: inget slumpval och inget förval, utan ett tryck på **Hela spelet** visar mysterierna att välja bland. Det valda visas med rubrik, bild och uppläsning för alla på TV:n och går att byta före start. Larmet kommer som förut efter Would you rather. Listan avslöjar varken vad som användes eller varför. Bilderna i spelet är platshållare tills ägaren har gjort egna. Ersätter tolkningen att lottat var förvalt. Står i [mysteriet](specs/MYSTERY_SPEC.md#välj-mysterium-ägaren-2026-12-30-1277).
@@ -38,7 +48,7 @@ Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen st
 
 ## 2026-12-30 – Varje samtal avslöjar något, olika för olika spelare (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)). Byggt
 Ägaren: ”vi behöver också se till att ledtrådarna placeras ut under spelets gång. Och att alla spelare inte får samma ledtrådar.” ”Varje samtal måste avslöja någonting.” ”samtalet ska ju avslöja någonting som kan komma närmare i någon av de 4 kategorierna.” ”det behövs många samtal innan man har löst hela mysteriet.” Varje samtal, anonymt eller köpt, ger en sann ledtråd som minskar alternativen i vem, vad, var eller varför. Det säger aldrig rakt ut att en nisse är skyldig eller oskyldig. Ledtrådarna delas ut jämnt under hela spelet, olika för olika spelare. Ersätter att alla får samma ledtrådar (2026-12-26) och att ett köpt samtal kan bekräfta något redan uteslutet.
-Tolkningar vid bygget, ej bekräftade: vilka egenheterna är (texterna är utkast), att de lottas för varje spel, att köpta samtal tar meningar ur ens egna kommande samtal och inte går att köpa när inget nytt finns, och att ingen ledtråd längre namnger en nisse.
+Tolkningar vid bygget, ej bekräftade: vilka egenheterna är (texterna är utkast), att de lottas för varje spel och att köp tar ur egna samtal (båda ersatta, se Fasta egenheter och en stor ledtrådsbank), och att ingen ledtråd längre namnger en nisse.
 
 ## 2026-12-30 – Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266))
 Ägaren: ”det går bra att kunna peka ut den skyldiga tidigare, men det ska vara svårare att få alla 4 kategorier.” Ersätter att ingen entydig lösning får finnas före tionde minispelet (2026-12-18) och före det sista varvets samtal (2026-12-26), för vem. Alla fyra tillsammans ska fortfarande vara svåra att få före slutet.

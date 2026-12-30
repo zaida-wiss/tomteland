@@ -213,6 +213,23 @@ const ruledOut = (trait: Trait, choices: string[], solution: string, decoy: stri
 
 export const CALLS = 9
 
+// Alla sanna meningar utom dem om lockkandidaterna, som bara samtal 6–9 sållar bort: annars gick allt att köpa sig
+// till i förväg. Ingen mening sållar bort mer än hälften av nissarna.
+function bankOf(choices: Choices, solution: Solution, decoys: Record<Field, string>, traits: Trait[],
+  single: (field: Field) => (value: string) => Clue): Clue[] {
+  const grouped = traits.flatMap(({ field, groups }) => groups.flatMap((group): Clue[] => {
+    if (group.members.includes(solution[field])) {
+      return [{ id: group.key, field, out: choices[field].filter(value => !group.members.includes(value)) }]
+    }
+    return group.no ? [{ id: 'inte-' + group.key, field, out: choices[field].filter(value => group.members.includes(value)) }] : []
+  }))
+  const singles = (Object.keys(choices) as Field[]).flatMap(field =>
+    choices[field].filter(value => value !== solution[field]).map(single(field)))
+  const all = [...grouped, ...singles].filter(({ field, out }) => out.length && !out.includes(decoys[field])
+    && (field !== 'culprit' || out.length <= Math.ceil(choices.culprit.length / 2)))
+  return [...new Map(all.map(clue => [clue.id, clue])).values()]
+}
+
 export type Deal = {
   /** Varje mening som kan sägas i spelet, efter sitt ID. */
   clues: Record<string, Clue>
@@ -220,6 +237,8 @@ export type Deal = {
   calls: string[][]
   /** Varje spelares nio samtal i ordning, som platser i `calls`. */
   order: Record<string, number[]>
+  /** Banken (#1266): alla sanna meningar som går att köpa. Saknas i sparade spel. */
+  bank?: string[]
 }
 
 /**
@@ -273,5 +292,9 @@ export function createCalls(choices: Choices, solution: Solution, players: strin
     const places = [...shuffle(calls.slice(0, 5), draw), ...shuffle(calls.slice(5, 8), draw), calls[8]!]
     deal.order[player] = places.map(save)
   }
+  deal.bank = shuffle(bankOf(choices, solution, decoys, traits, single), draw).map(clue => {
+    deal.clues[clue.id] = clue
+    return clue.id
+  })
   return deal
 }

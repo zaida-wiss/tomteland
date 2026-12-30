@@ -1,5 +1,6 @@
 import { MAX_PLAYERS } from './limits.js'
 import { saidInCall } from './allergies.js'
+import { storyAllergies } from './egenheter.js'
 import { aboutNissar } from './heard.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
 import { NISSE_IDS } from './nisseTexter.js'
@@ -215,7 +216,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
     const child = children(room, order.type === 'start' ? order.players : playing)
     // Byborna lottas före mysteriet, så att ledtrådarna kan sålla på deras allergier (#904, #1148).
-    const villagers = order.type === 'start' && order.mode !== 'mini' ? roundProfiles(started(room.session, order.mode)) : undefined
+    const drawn = order.type === 'start' && order.mode !== 'mini' ? roundProfiles(started(room.session, order.mode)) : undefined
+    // Ett valt mysterium har fasta allergier (ägaren 2026-12-30).
+    const fixed = order.type === 'start' && order.story ? storyAllergies(order.story) : undefined
+    const villagers = drawn && (fixed ? drawn.map(villager => ({ ...villager, allergy: fixed[villager.id] })) : drawn)
     const allergies = villagers && Object.fromEntries(villagers.map(v => [v.id, typeof v.allergy === 'string' ? v.allergy : undefined]))
     const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, allergies, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
     if (!game) return false
