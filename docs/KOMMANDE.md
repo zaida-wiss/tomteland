@@ -128,6 +128,7 @@
 - Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (byggt) – [#1306](https://github.com/zaida-wiss/tomteland/issues/1306)
 - Lämna bekräftas med en röd knapp i stället för att hålla in (byggt) – [#1319](https://github.com/zaida-wiss/tomteland/issues/1319)
 - Ny spelare kommer in mitt i spelet (byggt) – [#1317](https://github.com/zaida-wiss/tomteland/issues/1317)
+- TV:ns QR-kod till vänster och större (byggt) – [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
