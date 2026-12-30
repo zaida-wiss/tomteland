@@ -10,7 +10,8 @@ import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syn
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
-import { CLUE_CLIP, helloClip, SAMPLE_CLUE } from './callClips.js'
+import { helloClip } from './callClips.js'
+import { clueForSale, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, charadesAhead, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -96,9 +97,11 @@ export type Game = {
   traits?: Record<string, number[]>
   coins?: Record<string, number>
   /** Senast köpta samtalet per spelare (#217). `phase` är platsen: högst ett köp på den. */
-  calls?: Record<string, { villager: string, phase: Phase, done?: boolean }>
+  calls?: Record<string, { villager: string, phase: Phase, clue?: Ref, done?: boolean }>
   /** Nissarna som varje spelare har pratat med (#1221). Bara ägaren får veta vad de berättade. */
   heard?: Record<string, string[]>
+  /** Ledtrådarna ur köpta samtal (#904). */
+  bought?: Record<string, Ref[]>
   /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
   missionBought?: Record<string, Phase>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
@@ -540,7 +543,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     // Bara minispel: inget mysterium. Spelet börjar i menyn.
     if (mode === 'mini') return { ...game, mode, phase: 'round-2', players, menu: true }
     const result = createMystery(sampleCatalogue, {
-      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) }))
+      tone: command.tone ?? 'family', profiles: players.map(player => ({ player, child: context?.child?.includes(player) })), allergies: context?.allergies
     })
     if (!result.ok) return
     const { mystery } = result
@@ -786,9 +789,11 @@ function buyMission(game: Game, player: string): Game | undefined {
 function buyCall(game: Game, player: string, villager: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
   if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
+  const clue = clueForSale(game, player)
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
-    calls: { ...game.calls, [player]: { villager, phase: game.phase } }
+    calls: { ...game.calls, [player]: { villager, phase: game.phase, ...clue !== undefined && { clue } } },
+    ...clue !== undefined && { bought: { ...game.bought, [player]: [...game.bought?.[player] ?? [], clue] } }
   }
 }
 
@@ -801,8 +806,13 @@ function callView(game: Game, player: string): GameView['call'] {
   return {
     price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
     ...unheard && !active && { queued: true as const },
-    ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE, hello: helloClip(active.villager), clip: CLUE_CLIP } }
+    ...active?.clue !== undefined && { active: bought(game, active.villager, active.clue) }
   }
+}
+
+function bought(game: Game, villager: string, ref: Ref) {
+  const { message, clip } = spokenClue(game, ref)
+  return { villager, name: '', clue: message, hello: helloClip(villager), clip }
 }
 
 // De spelare som Would you rather väntar på: kvar i spelet och anslutna.
@@ -1234,6 +1244,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     ...game.phase === 'final' && (!game.winner || game.solved) && { final: finalView(game, player, now) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...own && callView(game, player) && { call: callView(game, player) },
+    ...own && game.mystery?.calls && heardClues(game, player).length && { clues: heardClues(game, player) },
     ...own && accuseView(game, player) && { accuse: accuseView(game, player) },
     ...own && game.advantages?.[player] && { advantages: game.advantages[player], targets: targets(game, player) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },

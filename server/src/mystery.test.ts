@@ -14,7 +14,7 @@ it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', ()
   // or the unreleased clue plan. Compare each view across private changes.
   const mystery = game.mystery!
   const changed = {
-    ...mystery, clues: [],
+    ...mystery, calls: [], order: {},
     solution: { culprit: 'alternative', item: 'other', place: 'somewhere', motive: 'secret' }
   }
   const phases: Phase[] = ['intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10']
@@ -74,48 +74,15 @@ it.each(['family', 'traditional', 'playful'] as const)('planerar introduktion, l
   }
 })
 
-it('ger varje spelare ett privat försprång och en gemensam väg till samma fakta senast i tionde minispelet', () => {
-  const result = createMystery(sampleCatalogue, { tone: 'family', profiles })
-  if (!result.ok) throw new Error(result.rule)
-  const { clues, solution } = result.mystery
-  const shared = clues.filter(clue => !clue.recipient && clue.kind === 'fact')
-  for (const [field, value] of Object.entries(solution)) {
-    expect(shared).toContainEqual(expect.objectContaining({ field, value }))
-  }
-  expect(shared.find(clue => clue.field === 'culprit')?.round).toBe(10)
-  for (const { player } of profiles) {
-    const own = clues.filter(clue => clue.recipient === player)
-    expect(own).toHaveLength(1)
-    expect(shared.some(clue => clue.field === own[0].field && clue.value === own[0].value &&
-      clue.round > own[0].round)).toBe(true)
-  }
-  expect(clues.some(clue => clue.kind === 'rumour' && clue.round === 1)).toBe(true)
-})
-
 it('underkänner saknade block, dubbla ID:n och ogiltiga spelargrupper innan någon lösning används', () => {
   const base = sampleCatalogue.packs[0]
   const config = { tone: base.tone, profiles }
   for (const packs of [[], [base, base], [{ ...base, villagers: [] }], [{ ...base, items: [''] }],
-    [{ ...base, clues: [...base.clues, base.clues[0]] }], [{ ...base, alarm: '' }]]) {
+    [{ ...base, motives: [...base.motives, base.motives[0]] }], [{ ...base, alarm: '' }]]) {
     expect(createMystery({ ...sampleCatalogue, packs }, config)).toMatchObject({ ok: false })
   }
   for (const bad of [[profiles[0]], [profiles[0], profiles[0]], [...profiles, ...Array.from({ length: 27 }, (_, i) => ({ player: 'p' + i }))]]) {
     expect(createMystery(sampleCatalogue, { tone: 'family', profiles: bad })).toMatchObject({ ok: false })
-  }
-})
-
-it('stoppar tidig entydighet även när privata fakta delas och kräver en offentlig lösning utan rykten', () => {
-  const base = sampleCatalogue.packs[0]
-  const final = base.clues.find(c => c.round === 10)!
-  const earlier = base.clues.filter(c => c !== final)
-  for (const clues of [
-    [...base.clues, { ...final, id: 'early', round: 9 as const, audience: 'individual' as const }],
-    [...earlier, { ...final, kind: 'rumour' as const }],
-    [...earlier, { ...final, audience: 'individual' as const }]
-  ]) {
-    const created = createMystery({ ...sampleCatalogue, packs: [{ ...base, clues }] }, { tone: base.tone, profiles })
-    expect(created.ok).toBe(false)
-    expect(created).not.toHaveProperty('mystery')
   }
 })
 

@@ -159,7 +159,8 @@ describe('finalvyn', () => {
       const { reveal, ...shown } = view(closed, player)
       if (player) expect(reveal).toBeUndefined()
       expect(view(closed, player).choices).toEqual(view(final, player).choices)
-      const seen = JSON.stringify({ ...shown, choices: undefined })
+      // Larmet och ledtrådarna kan nämna samma ord som lösningen utan att röja den (#904).
+      const seen = JSON.stringify({ ...shown, choices: undefined, alarm: undefined, clues: undefined })
       for (const secret of [solution.item, solution.place, solution.motive]) expect(seen).not.toContain(secret)
     }
     const settled = { ...view(closed).final!, clock: undefined }

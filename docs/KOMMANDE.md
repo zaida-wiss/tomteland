@@ -4,7 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
-- Spelledaren kan lämna TV-kontrollen till en spelare – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
+- Spelledaren kan lämna TV-kontrollen till en spelare (i stage) – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
 - Skridsko: hopp, duck och sväng räknas fast huvud eller fötter inte syns: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
 - Undersök poseigenkänning i mobilen för skridskostyrningen (väntar på ägaren) – [#1208](https://github.com/zaida-wiss/tomteland/issues/1208)
 - Riktiga namn i spelet, eget namn störst (i stage; mysteriets vyer väntar på beslut) – [#1134](https://github.com/zaida-wiss/tomteland/issues/1134)
@@ -90,7 +90,7 @@
 - Större småtext på små TV-ytor – [#383](https://github.com/zaida-wiss/tomteland/issues/383)
 - Nisserace på skridskor, stretch goal (ingen spec än) – [#459](https://github.com/zaida-wiss/tomteland/issues/459)
 - Barn får lättare minispel, bland annat färre bokstäver (grillas) – [#944](https://github.com/zaida-wiss/tomteland/issues/944)
-- Barnläget ändrar misstankegraden själv och gråar det uteslutna – [#949](https://github.com/zaida-wiss/tomteland/issues/949)
+- Barnläget ändrar misstankegraden själv och gråar det uteslutna – [#949](https://github.com/zaida-wiss/tomteland/issues/949) (byggt)
 - Bilder till köp och fördelar, bildprompt klar – [#1023](https://github.com/zaida-wiss/tomteland/issues/1023)
 - Rita-gissa med bildkort, utan lag upp till tio spelare (byggt, med bilder till alla 300 ord) – [#1046](https://github.com/zaida-wiss/tomteland/issues/1046)
 - Julcharader: lag bara över tio spelare, och lagen visar samtidigt – [#1058](https://github.com/zaida-wiss/tomteland/issues/1058)
@@ -105,7 +105,7 @@
 - Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
-- Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215)
+- Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
 - Auktionen påslagen i spelet, med bara Peka ut (i stage) – [#1219](https://github.com/zaida-wiss/tomteland/issues/1219)

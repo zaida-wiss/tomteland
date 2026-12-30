@@ -56,7 +56,7 @@ export function AnonymousCall({ message, clip, onHangup }: { message: string, cl
     return () => window.clearInterval(timer)
   }, [answered])
 
-  const say = () => { if (clip) voice.play(['samtal-lyft', clip]) }
+  const say = () => { if (clip) voice.play(['samtal-lyft', ...clip.split('+')]) }
 
   return (
     <CallView

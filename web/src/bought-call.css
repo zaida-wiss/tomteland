@@ -12,5 +12,5 @@ main:has(.call-sheet) .fordelar { display: none }
 .call-sheet h2, .call-sheet p { margin: 0 }
 .call-sheet .elf-picker-wrap { max-width: 24rem }
 .call-sheet-val { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem }
-.call-bild { width: min(10rem, 30dvh) }
+.call-bild { width: min(10rem, 20dvh) }
 .call-sheet .call-answer { min-width: 4rem; min-height: 4rem; border-radius: 50%; font-size: 1.8rem; background: #2e7d32 }

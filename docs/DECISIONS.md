@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
+Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
 ## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
 Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
 
@@ -23,7 +26,7 @@ Tolkningar (tagna enligt rekommendation, inte bekräftade): en sekunds tystnad s
 Tolkningar, ej bekräftade: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden (ett poäng i sekunden på en minut, var sjätte sekund på sex minuter). I skridskoåkningen ger varje omgång poäng och de läggs ihop. Bokstavsgröten (flest ord), Gissa tiden (närmast), Paketet (längst), Reaktionsfoto (röster), Säker på det? och Would you rather räknas som att de inte går på tid och är oförändrade.
 
 ## 2026-12-30 – Frågor tagna muntligt (ägaren)
-- **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen.
+- **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen. Vad spelaren får styra med mera står i [sessionsspecen](specs/SESSION_SPEC.md#tv-kontrollen-beslut-2026-12-30-1213) som tolkningar, ej bekräftade.
 - **Ljudknappen på bildkorten** ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)): den som spelar som barn har knappen under kortet, vuxna har ingen. Gäller Julcharader och Rita-gissa.
 - **Allergier** ([#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): nötter 3, mjölk 2, pälsdjur (renar) 2, saffran, gran och glitter 1 var. Allergin berättas när nissen presenteras. Varje nisse har några vanliga och några ovanliga drag, så att man kan sålla bort nissar steg för steg.
 - **Allergin i samtalet** (tolkning, ej bekräftad, [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): i ett köpt samtal säger nissen allergin efter hälsningen (”Jag tål inte nötter.”). Den utan allergi säger ingenting.
