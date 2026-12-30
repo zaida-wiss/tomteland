@@ -1170,7 +1170,6 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 
 | Beslut | Implementerat |
 |---|---|
-| Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
 
 ## Senaste godkännanden

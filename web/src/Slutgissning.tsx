@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView } from '@tomteland/shared'
-import { complete, nisseName, type Val } from './gissningstext'
+import { complete, elfName, nisseName, type Val } from './gissningstext'
 import { GissningsVal, type Profiles } from './GissningsVal'
 
 type Final = NonNullable<GameView['final']>
@@ -9,7 +9,7 @@ type Answer = Parameters<ClientEvents['seal']>[0][number]
 type Props = {
   me: NonNullable<Final['me']>
   profiles: Profiles
-  names?: string[]
+  nissar?: GameView['nissar']
   send: (guesses: Answer[]) => void
   /** Öppen diskussion före betänketiden (#367): ingen gissning än. */
   discussion?: boolean
@@ -17,10 +17,10 @@ type Props = {
   price?: number
 }
 
-const answer = (val: Val): Answer => ({ seat: val.culprit!, item: val.item!, place: val.place!, motive: val.motive! })
+const answer = (val: Val): Answer => ({ culprit: val.culprit!, item: val.item!, place: val.place!, motive: val.motive! })
 
 // Finalen på mobilen: upp till de försök som är kvar, förseglade på en gång efter en bekräftelse.
-export function Slutgissning({ me, profiles, names, send, discussion, price }: Props) {
+export function Slutgissning({ me, profiles, nissar, send, discussion, price }: Props) {
   const [open, setOpen] = useState(false)
   const [first, setFirst] = useState<Answer>()
   const [val, setVal] = useState<Val>({})
@@ -44,8 +44,8 @@ export function Slutgissning({ me, profiles, names, send, discussion, price }: P
     <div className="gissning">
     {price && <p role="status">En ny gissning kostar {price} tomtepengar.</p>}
     <button className="gissning-knapp" aria-expanded={open} onClick={() => setOpen(!open)}><span aria-hidden="true">🔎</span> Slutgissning</button>
-    {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} names={names}>
-      {first && <p>Gissning 1: {nisseName(first.seat, names)} är sparad.</p>}
+    {open && <GissningsVal key={first ? 2 : 1} label="Dina val" options={me.options} val={val} change={setVal} profiles={profiles} nissar={nissar}>
+      {first && <p>Gissning 1: {elfName(first.culprit, nissar)} är sparad.</p>}
       <button className="gissning-huvud nasta" disabled={!complete(val)}
         onClick={() => setConfirming([...first ? [first] : [], answer(val)])}>Försegla</button>
       <div className="gissning-rad">
