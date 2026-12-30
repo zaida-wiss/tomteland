@@ -3,6 +3,29 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Välja mysterium före start (ägaren, [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)). Inte byggt
+Ägaren: ”då tycker jag man ska kunna välja mysterium när man ska spela hela.” och ”man ska kunna välja vilket spel man ska ha så att det säkert är något som ingen har spelat. Man ska kunna se innan spelet börjar vilket mysterium man spelar.” Rubrik och bild för det valda mysteriet syns på TV:n före start, även när det lottats, och går att byta innan start. Listan avslöjar varken vad eller varför. Tolkning: lottat är förvalt.
+
+## 2026-12-30 – Varje mysterium har en fast, rolig förklaring (ägaren, [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)). Inte byggt
+Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” Varje mysterium har en egen fast förklaring. **Vad** (föremål) och **varför** (motiv) hör därför till mysteriet, medan **vem** och **var** lottas vid varje spel. Förklaringen stämmer för alla lottade vem och var, passar den skyldiges karaktär (ägaren: ”Så länge det passar ihop med karaktären också.”) och visas vid avslöjandet. Alla 30 kan fortfarande misstänkas och vara skyldiga. Larm och introtexter avslöjar inte vad eller varför, och ledtrådarna sållar fortfarande alla fyra. Sanningen lämnar inte servern före avslöjandet.
+
+Följden, som ägaren godtar: vad och varför står i det offentliga repot och är desamma när samma mysterium spelas igen. Det ersätter för dem att alla fyra lottas, och är ett undantag från att inga lösningar läggs i repot.
+
+## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Inte byggt
+Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
+
+## 2026-12-30 – Nissarnas egenheter i nivåer, huvudvägen till vem (ägaren, [#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)). Inte byggt
+Ägaren: ”Så att alla nissar har någonting som man delar med hälften. […] någonting som man delar med en fjärdedel […] ungefär en åttondel […] Och sen någonting som är helt unikt.” ”De ska både vara överdrivet förtjusta i saker men också rädda för saker.” ”det ska ju vara det som gör att man kan komma framåt i att lösa mysteriet.” Och: ”nissarnas karaktärer ska vara lite olika beroende på vilket mysterium det blir.” Varje nisse har förtjusningar och rädslor, delade och egna, barnvänliga, och några har allergier. Ledtrådar om dem sållar steg för steg bland de misstänkta och är huvudvägen till vem. Karaktärerna skiljer sig mellan mysterierna.
+
+## 2026-12-30 – Varje samtal avslöjar något, olika för olika spelare (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)). Inte byggt
+Ägaren: ”vi behöver också se till att ledtrådarna placeras ut under spelets gång. Och att alla spelare inte får samma ledtrådar.” ”Varje samtal måste avslöja någonting.” ”samtalet ska ju avslöja någonting som kan komma närmare i någon av de 4 kategorierna.” ”det behövs många samtal innan man har löst hela mysteriet.” Varje samtal, anonymt eller köpt, ger en sann ledtråd som minskar alternativen i vem, vad, var eller varför. Det säger aldrig rakt ut att en nisse är skyldig eller oskyldig. Ledtrådarna delas ut jämnt under hela spelet, olika för olika spelare. Ersätter att alla får samma ledtrådar (2026-12-26) och att ett köpt samtal kan bekräfta något redan uteslutet.
+
+## 2026-12-30 – Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266))
+Ägaren: ”det går bra att kunna peka ut den skyldiga tidigare, men det ska vara svårare att få alla 4 kategorier.” Ersätter att ingen entydig lösning får finnas före tionde minispelet (2026-12-18) och före det sista varvets samtal (2026-12-26), för vem. Alla fyra tillsammans ska fortfarande vara svåra att få före slutet.
+
+## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
+Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
+
 ## 2026-12-30 – Hålet i isen och 20 nya barnvänliga mysterier (ägaren, [#1265](https://github.com/zaida-wiss/tomteland/issues/1265))
 Ägaren: ”Och det vill jag ha med, men jag vill ju också ha 20 liknande mysterium som är barnvänliga.” Familjeläget har nu 23 mysterier. Skyldig, föremål, plats och motiv lottas och låses vid start, som förut.
 

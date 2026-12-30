@@ -42,6 +42,21 @@ export function clueForSale(game: Game, player: string): Ref | undefined {
   }
 }
 
+// Identisk köpt information, räknat bland de andra (spridningsgränsen).
+const holders = (game: Game, player: string, ref: Ref) =>
+  Object.entries(game.bought ?? {}).filter(([other, refs]) => other !== player && refs.includes(ref)).length
+
+/** Tjuvkika (#497): den valdas nyaste ledtråd som ger något nytt, aldrig den sista (MYSTERY_SPEC, lösbarheten). */
+export function clueToPeek(game: Game, player: string, target: string): Ref | undefined {
+  const heard = heardRefs(game, target)
+  const log = (game.clueLog?.[target] ?? []).filter(ref => heard.includes(ref))
+  const oldestFirst = [...heard.filter(ref => !log.includes(ref)), ...log]
+  const mine = new Set([...heardRefs(game, player), ...game.bought?.[player] ?? []].flatMap(ref => clues(game, ref).map(clue => clue.id)))
+  return oldestFirst.reverse().find(ref => ref !== CALLS - 1
+    && clues(game, ref).some(clue => !mine.has(clue.id))
+    && holders(game, player, ref) < limit(game.players.length))
+}
+
 function heardRefs(game: Game, player: string): Ref[] {
   if (!game.mystery?.calls) return []
   const call = game.calls?.[player]

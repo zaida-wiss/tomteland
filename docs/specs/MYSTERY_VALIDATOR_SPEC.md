@@ -3,21 +3,21 @@ Status: kravspecifikation, baserad på GAME_SPEC.md och docs/DECISIONS.md.
 ## Syfte
 Kontrollera att ett genererat mysterium är sammanhängande, rättvist och lösbart innan det används.
 ## Kontroller
-Alla referenser och kompatibilitetsvillkor måste vara giltiga. Exakt en låst lösning ska överensstämma med verifierbara fakta. Rykten och chansningar får inte behandlas som säkra fakta. Berättelse, relationer och ledtrådar måste vara förenliga med lösningen. Nödvändig information får inte permanent förloras genom tävlingsresultat. Personlighetsantydningar får inte identifiera en unik spelare genom ett ensamt svar.
+Alla referenser och kompatibilitetsvillkor måste vara giltiga. Exakt en låst lösning ska överensstämma med verifierbara fakta. I första versionen är [alla ledtrådar sanna](MYSTERY_SPEC.md#sanna-ledtrådar-i-första-versionen-ägaren-2026-12-30); chansningar får inte behandlas som säkra fakta. Berättelse, relationer och ledtrådar måste vara förenliga med lösningen. Nödvändig information får inte permanent förloras genom tävlingsresultat. Personlighetsantydningar får inte identifiera en unik spelare genom ett ensamt svar.
 ## Progression
-Kontrollera möjliga lösningar efter varje minispel, inklusive all delbar ledtrådsinformation och möjliga köpta samtal, men utan gissningsrespons. Före det sista varvets samtal måste flera lösningar vara möjliga; efter sjätte ska en tidig gissning vara en chansning på cirka 10 %. Efter det sista varvets samtal ska verifierbara, tillgängliga fakta räcka till exakt en lösning. Tidig korrekt chansgissning är tillåten. Individuella observationsmöjligheter ska fördelas rättvist. Kontrollera alternativa utfall och tillgängliga motsvarigheter till ljudledtrådar.
+Kontrollera möjliga lösningar efter varje minispel, inklusive all delbar ledtrådsinformation och möjliga köpta samtal, men utan gissningsrespons. Före det sista varvets samtal måste flera kombinationer av alla fyra vara möjliga (vem får gå att lösa tidigare, ägaren 2026-12-30); efter sjätte ska en tidig gissning vara en chansning på cirka 10 %. Efter det sista varvets samtal ska verifierbara, tillgängliga fakta räcka till exakt en lösning. Tidig korrekt chansgissning är tillåten. Individuella observationsmöjligheter ska fördelas rättvist. Kontrollera alternativa utfall och tillgängliga motsvarigheter till ljudledtrådar.
 Så mäts det (#904, tolkning ej bekräftad): varje mening utesluter kandidater. Antalet lösningar är produkten av det som står kvar per fält. Efter fem samtal ska minst tio vara möjliga. Regelnamnen är `reference`, `contradiction`, `unfair-distribution`, `early-solution` och `unsolvable`.
 
 ## Gränssnitt
 Indata: genererat mysterium, katalog, sessionskonfiguration och ledtrådsplan. Utdata: godkänd/underkänd samt diagnostik med berörd regel, runda och innehålls-ID. Diagnostik får inte exponera lösningen för spelare.
 ## Acceptans
-Tester ska underkänna motsägelse, saknad referens, för tidig entydighet, flera slutlösningar, oåtkomlig nödvändig ledtråd och orättvis fördelning. Godkänn giltiga fall för 2–30 spelare. Testa även vilseledande rykten och personlighetssvar utan delade mönster.
+Tester ska underkänna motsägelse, saknad referens, för tidig entydighet, flera slutlösningar, oåtkomlig nödvändig ledtråd och orättvis fördelning. Godkänn giltiga fall för 2–30 spelare. Testa även personlighetssvar utan delade mönster.
 ## Öppet
 Exakt representation av fakta och logiska villkor, hur informationsvärde och rättvisa mäts, valideringsalgoritm och prestanda. Inga teknikval låsta.
 
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
-- Godkänt: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
+- Ersatt 2026-12-30, se [mysteriet](MYSTERY_SPEC.md#beslutat-2026-12-30-men-inte-byggt). Tidigare: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
 
 
 ## 2026-12-18 – Nisse kvar vid permanent utträde
