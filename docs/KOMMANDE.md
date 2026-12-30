@@ -119,6 +119,7 @@
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
 - Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (byggt) – [#1306](https://github.com/zaida-wiss/tomteland/issues/1306)
+- Lämna bekräftas med en röd knapp i stället för att hålla in (byggt) – [#1319](https://github.com/zaida-wiss/tomteland/issues/1319)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
