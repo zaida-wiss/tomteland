@@ -6,7 +6,7 @@ import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
 import { createServer } from './server.js'
 
-// #1219: auktionen hålls även utan utvecklingsläget, med bara Peka ut till salu. Testgräns: servern över socket.
+// #1219: auktionen hålls även utan utvecklingsläget, med det som går att använda till salu (#362: Hacker). Testgräns: servern över socket.
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
 
@@ -41,12 +41,12 @@ async function firstAuction(devTools: boolean) {
   })
 }
 
-it('säljer bara Peka ut i spelet, och berättaren säger bara det', async () => {
+it('säljer Hacker och Peka ut i spelet', async () => {
   const game = await firstAuction(false)
-  expect(game.auction!.items).toEqual(['point'])
-  expect(game.narration).toBe('berattare-auktion-point')
+  expect(game.auction!.items).toEqual(['hacker', 'point'])
+  expect(game.narration).toBe('berattare-auktion')
+  expect(game.narrationText).toContain('Hacker')
   expect(game.narrationText).toContain('Peka ut')
-  expect(game.narrationText).not.toMatch(/Hacker|Friköp|Tjuvkika|Avslöja/)
 })
 
 it('säljer alla fem i utvecklingsläget', async () => {

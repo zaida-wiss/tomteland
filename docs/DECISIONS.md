@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
 
