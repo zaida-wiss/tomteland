@@ -174,7 +174,8 @@ export interface GameView {
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
-    active?: { villager: string, name: string, clue: string }
+    /** `hello` och `clip` är röstklippen för hälsningen och ledtråden (#1224). */
+    active?: { villager: string, name: string, clue: string, hello: string, clip: string }
     /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
     queued?: true
   }

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { expectPlayers, skipIntro, skipSummary, skipWait, violations } from './helpers.js'
 import { cutText } from './inget-kapas.js'
+import { fakeCallAudio, playedClips } from './samtalsljud.js'
 import { finishJoinSteps } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -14,14 +15,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   const phones = []
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 } })).newPage()
-    await phone.addInitScript(() => {
-      const played: string[] = []
-      Object.assign(window, { played, Audio: class {
-        src = ''
-        play() { played.push(this.src); return Promise.resolve() }
-        pause() {}
-      } })
-    })
+    await fakeCallAudio(phone)
     await phone.goto(url!)
     await finishJoinSteps(phone)
     await expectPlayers(tv, count)
@@ -67,14 +61,21 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await fits('ringer')
   await mitt('ringer')
 
+  // #1224: rösten startar i trycket på gröna luren, i samtalsläge, och texten står där utan Redo.
   await phone.getByRole('button', { name: 'Svara' }).click()
-  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(phone.getByRole('button', { name: 'Redo', exact: true })).toHaveCount(0)
   const message = phone.locator('.anonymous-call-message')
   const text = await message.innerText()
   await fits('meddelandet')
   await mitt('meddelandet')
+  const rost = [
+    '/audio/samtal-lyft.mp3 play-and-record',
+    expect.stringMatching(/^\/audio\/anonymt-tips-prov-\d+\.mp3 play-and-record$/)
+  ]
+  await expect.poll(() => playedClips(phone)).toEqual(rost)
+  // Ljudknappen läser upp det igen.
   await phone.getByRole('button', { name: 'Läs upp' }).click()
-  expect(await phone.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual([expect.stringMatching(/^\/audio\/anonymt-tips-prov-\d+\.mp3$/)])
+  await expect.poll(() => playedClips(phone)).toEqual([...rost, ...rost])
   await expect(tv.locator('body')).not.toContainText(text)
   await expect(tv.locator('body')).not.toContainText('Anonym')
 
@@ -82,7 +83,6 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await phone.reload()
   await expect(ringing).toBeVisible()
   await phone.getByRole('button', { name: 'Svara' }).click()
-  await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(message).toHaveText(text)
   await phone.getByRole('button', { name: 'Lägg på' }).click()
   await expect(other.getByRole('heading', { name: 'Anonym Nisse ringer' })).toBeVisible()

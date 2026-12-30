@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { auctionManuscript } from '../server/dist/auction.js'
 import { betManuscript } from '../server/dist/betChallenges.js'
+import { callManuscript } from '../server/dist/callClips.js'
 import { charadeManuscript } from '../server/dist/charades.js'
 import { lettersManuscript } from '../server/dist/letters.js'
 import { narrationManuscript } from '../server/dist/narration.js'
@@ -25,7 +26,7 @@ import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 // Reglerna i informationsrutan (#445), samma texter som webben visar.
 const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
-const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript(), ...auctionManuscript(), ...ljudKlipp() }
+const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...tipManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript(), ...auctionManuscript(), ...callManuscript(), ...ljudKlipp() }
 // Läsljuden (#1222) klipps och filtreras för sig: telefonbandet tar bort s- och f-ljuden.
 const ljud = Object.fromEntries(Object.entries(LJUD).map(([bokstav, klipp]) => [klippId(bokstav), klipp]))
 const narrator = narrationManuscript()

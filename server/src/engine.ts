@@ -10,6 +10,7 @@ import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syn
 import { lettersActive, lettersView, play as playLetters, skipLetters, syncLetters, timeoutLetters, type Letters } from './letters.js'
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
+import { CLUE_CLIP, helloClip, SAMPLE_CLUE } from './callClips.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -150,7 +151,6 @@ const GUESS_AFTER = 6
 export const WAIT_TIME = 180000
 export const CALL_PRICE = 50
 // Provtext tills ledtrådarna från mysteriet finns (#11).
-const SAMPLE_CLUE = 'Provledtråd: jag såg fotspår i snön bakom bageriet.'
 
 export type Command =
   | { type: 'start', players: string[], tone?: Tone, mode?: 'mini' }
@@ -792,7 +792,7 @@ function callView(game: Game, player: string): GameView['call'] {
   return {
     price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
     ...unheard && !active && { queued: true as const },
-    ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE } }
+    ...active && { active: { villager: active.villager, name: '', clue: SAMPLE_CLUE, hello: helloClip(active.villager), clip: CLUE_CLIP } }
   }
 }
 

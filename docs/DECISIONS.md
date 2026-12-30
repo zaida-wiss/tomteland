@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
+Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
+
+Tolkningar (tagna enligt rekommendation, inte bekräftade): en sekunds tystnad spelas först, så att mobilen hinner till örat. Det köpta samtalet behåller avvisningen och att ledtråden kommer tre sekunder efter svaret. Ljudknappen finns i samtalet tills man lägger på. Telefoner där webbläsaren inte kan välja luren, i dag Android, spelar också direkt, i högtalaren eller hörlurarna.
+
 ## 2026-12-30 – Bokstavsgröten för barn: läsljud och bild (ägaren, [#1222](https://github.com/zaida-wiss/tomteland/issues/1222), [#1225](https://github.com/zaida-wiss/tomteland/issues/1225))
 Ägaren: ”på Bokstavsgröten ska barnen kunna trycka på en bokstav och få höra hur det låter” och ”när du har klarat av ett ord så ska det komma en liten bild på det ordet. För barnen.” Tolkningar och vilka ord som saknar bild står i [specen](specs/minispel/bokstavsgroten.md#läsljud).
 
