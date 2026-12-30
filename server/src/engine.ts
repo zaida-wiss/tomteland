@@ -200,7 +200,7 @@ export type Command =
   /** Redo efter mellansteget i Gissa tiden (#633): de delade ettorna startar omspelet tillsammans. */
   | { type: 'redo', player: string }
   /** Satsning på om utmaningen klaras (#535). `abstain` är att avstå. Insatsen är 5, 10 eller 20. */
-  | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain', amount: number }
+  | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain' | 'raise', amount: number }
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'lettersmove', player: string, from: number, to: number | null, seen?: string }

@@ -11,6 +11,9 @@ Tolkningar, ej bekräftade: den som använder den läser ”Du gör ett tjuvknep
 ## 2026-12-30 – Nya bilder på de fem fördelarna (ägaren, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). Byggt
 De fem knapparna får ägarens målade bilder: bruten rulle (Avslöja uppdrag), kikare (Tjuvkika), hänglås med nyckel (Friköp), vante som lägger ett mynt i en pung (Tjuvknep) och träpil med rosett (Peka ut). Ersätter kuvert, penningpåse, dator och vante från 2026-12-27. Namnet står kvar i text på knappen och är dess tillgängliga namn. Bilderna syns överallt där fördelen visas, även på auktionen. Samtal och uppdrag är oförändrade.
 
+## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
+Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
+
 ## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
 Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
 
