@@ -14,7 +14,7 @@ import { helloClip } from './callClips.js'
 import { clueForSale, clueToPeek, freeRef, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
-import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, drawExtra, drawPlaces, orderFor, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { beginTiming, payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
@@ -560,8 +560,8 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     })
     if (!result.ok) return
     const { mystery } = result
-    return { ...game, mode, phase: 'intro', players, mystery, order: drawOrder(),
-      places: drawPlaces(sampleCatalogue.packs[0]!.places.filter(place => place !== 'torget')), ...context?.wired && { wired: true } }
+    const places = drawPlaces(sampleCatalogue.packs[0]!.places.filter(place => place !== 'torget'))
+    return { ...game, mode, phase: 'intro', players, mystery, places, order: orderFor(places), ...context?.wired && { wired: true } }
   }
   if (command.type === 'sync') return game.wyr || game.news || game.summary || reactionActive(game) || lettersActive(game) || skatingActive(game) || parcelActive(game) || raceActive(game) || game.auction || game.drawing || choosing(game) ||
     game.minigame && !game.minigame.finished && game.minigame.correct?.length ? game : undefined
@@ -1005,14 +1005,14 @@ function arrive(game: Game, context?: RoundContext): Game {
 // Ett slumpat minispel på sista platsen (#312). Det går direkt till ”Snart minispel”.
 function extraMinigame(game: Game, active: string[]): Game | undefined {
   if (active.length < 2) return
-  const order = [...game.order ?? drawOrder()]
+  const order = [...game.order ?? orderFor(game.places ?? sampleCatalogue.packs[0]!.places.slice(1))]
   order[8] = drawExtra(game, active.length)
   // Det som hör till förra gången på platsen tas bort, så att samtal och misstankar går att göra igen utan att betalas två gånger.
   const calls = game.calls && Object.fromEntries(Object.entries(game.calls).filter(([, call]) => !call.done || call.phase !== 'round-10'))
   const missionBought = game.missionBought && Object.fromEntries(Object.entries(game.missionBought).filter(([, phase]) => phase !== 'round-10'))
   return { ...game, phase: 'round-10', order, extra: true, solved: undefined, sealed: undefined, finalClock: undefined, done: [], ready: [], overrides: undefined,
     pointing: undefined, minigame: undefined, series: undefined, timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined,
-    drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, answers: undefined, hacks: undefined, skipped: undefined, calls, missionBought,
+    race: undefined, warmed: undefined, drawing: undefined, drawingMatch: undefined, earned: undefined, used: undefined, answers: undefined, hacks: undefined, skipped: undefined, calls, missionBought,
     accusations: game.accusations?.filter(a => a.phase !== 'round-10') }
 }
 
@@ -1169,7 +1169,7 @@ function guessOpen(game: Game) {
   const number = Number(game.phase.slice(6))
   // Före start och i förberedelsen ligger förra platsens avslutade minispel kvar. Det räknas inte.
   const notStarted = !!game.ready && !game.between || (!!game.wait && !game.wait.after)
-  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || (!notStarted && (!!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.minigame)?.finished || !!game.drawingMatch?.result))))
+  return number > GUESS_AFTER || (number === GUESS_AFTER && (game.skipped === game.phase || (!notStarted && (!!(game.bet ?? game.reaction ?? game.timing ?? game.sorting ?? game.letters ?? game.race ?? game.minigame)?.finished || game.parcel?.stage === 'done' || !!game.drawingMatch?.result))))
 }
 
 function finalOpen(game: Game) {
