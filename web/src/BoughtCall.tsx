@@ -114,7 +114,7 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
   useEffect(() => {
     if (state.phase !== 'clue' || told.current) return
     told.current = true
-    voice.add([call.clip])
+    voice.add(call.clip.split('+'))
   }, [state.phase, voice, call.clip])
 
   // Nissens presentation: hälsningen och, för den som har en, allergin (#1148).
@@ -128,6 +128,6 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
     }}
     onSound={() => {
       if (sound.playing) voice.stop()
-      else voice.play(['samtal-lyft', ...hello, ...state.phase === 'clue' ? [call.clip] : []])
+      else voice.play(['samtal-lyft', ...hello, ...state.phase === 'clue' ? call.clip.split('+') : []])
     }} />
 }

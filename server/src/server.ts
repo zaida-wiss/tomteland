@@ -203,18 +203,26 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const playing = online(room)
     // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
     const child = children(room, order.type === 'start' ? order.players : playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
+    // Byborna lottas före mysteriet, så att ledtrådarna kan sålla på deras allergier (#904, #1148).
+    const villagers = order.type === 'start' && order.mode !== 'mini' ? roundProfiles(started(room.session, order.mode)) : undefined
+    const allergies = villagers && Object.fromEntries(villagers.map(v => [v.id, typeof v.allergy === 'string' ? v.allergy : undefined]))
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, allergies, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
     if (!game) return false
-    await commit(room, game, order.type === 'start', activity)
+    await commit(room, game, order.type === 'start', activity, villagers)
     return true
   }
-  async function commit(room: Room, game: Game, started: boolean, activity = true) {
-    const chosen = started ? onlyPlayers(room.session) : room.session
-    const session = started && game.mode !== 'mini' ? { ...chosen, profiles: withBodyNames(chosen.profiles) } : chosen
+  // Sessionen som spelet börjar med: bara de som har valt, och i hela spelet med kroppens namn.
+  function started(session: Session, mode: Game['mode']) {
+    const chosen = onlyPlayers(session)
+    return mode !== 'mini' ? { ...chosen, profiles: withBodyNames(chosen.profiles) } : chosen
+  }
+
+  async function commit(room: Room, game: Game, atStart: boolean, activity = true, drawn?: Session['villagers']) {
+    const session = atStart ? started(room.session, game.mode) : room.session
     // Riktiga namn raderas när spelet är slut.
     const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
     // Lobbyn har inga bybor: efter Börja om lottas de med kropparna som gäller vid nästa start (#1168).
-    const villagers = started ? roundProfiles(session) : game.phase === 'lobby' ? undefined : session.villagers
+    const villagers = atStart ? drawn ?? roundProfiles(session) : game.phase === 'lobby' ? undefined : session.villagers
     const finishedAt = game.winner || (game.solved?.length && !game.tiebreak) ? session.finishedAt ?? now() : undefined
     const updated = { ...session, villagers, ...profiles && { profiles }, game, finishedAt, expires: activity ? deadline() : session.expires, version: session.version + 1 }
     await db.save(updated)

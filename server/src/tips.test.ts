@@ -1,9 +1,10 @@
-import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { newGame, play, view, WAIT_TIME, type Game } from './engine.js'
 import { devJump } from './devJump.js'
+import { clueManuscript } from './clues.js'
+import { createMystery } from './mystery.js'
 import { sampleCatalogue } from './story-blocks.js'
-import { dealTips, tipManuscript } from './tips.js'
+import { dealTips } from './tips.js'
 
 // Testgräns (#212): spelmotorns play() och view() med styrd klocka. Bara tidpunkten för samtalen styrs i testet.
 const players = ['a', 'b', 'c']
@@ -86,7 +87,7 @@ it('ringer bara hos mottagaren, från den bestämda tiden tills hen har lagt på
 
 it('TV:n och de andra ser inget om tipsen, och tipset kostar inget', () => {
   const game = opened()
-  const texts = Object.values(tipManuscript())
+  const texts = Object.values(clueManuscript())
   for (const now of [1000, 61000, 121000, 181000]) {
     const tv = JSON.stringify(view(game, undefined, now, ['x', 'y', 'z'], players))
     expect(tv).not.toMatch(/tips|"call"|"tip"|anonym/i)
@@ -167,20 +168,6 @@ it('utvecklingshoppet samlar inte på sig samtal från platserna som hoppades ö
   expect(game.tips!.every(tip => tip.answered)).toBe(true)
 })
 
-it('provtexterna pekar inte ut något i mysteriet och har varsitt röstklipp', () => {
-  const manuscript = tipManuscript()
-  const words = sampleCatalogue.packs.flatMap(pack => [...pack.items, ...pack.places]).map(word => word.toLowerCase())
-  for (const [clip, text] of Object.entries(manuscript)) {
-    for (const word of words) expect(text.toLowerCase()).not.toContain(word)
-    expect(existsSync(new URL(`../../web/public/audio/${clip}.mp3`, import.meta.url)), clip).toBe(true)
-  }
-  // Ingen av trettio får samma text på en plats (#213).
-  const many = Array.from({ length: 30 }, (_, i) => 'p' + i)
-  const dealt = dealTips({ ...newGame(), phase: 'round-2', players: many }, WAIT_TIME).tips!
-  const shared = Object.keys(manuscript).map((_, i) => dealt.filter(tip => tip.text === i).length)
-  expect(Math.max(...shared)).toBe(1)
-})
-
 it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker varandra', () => {
   const game = opened()
   const buying = { ...game, calls: { a: { villager: 'x', phase: game.phase } } }
@@ -188,36 +175,30 @@ it('ringer inte medan ett köpt samtal pågår, så att samtalen inte täcker va
   expect(call({ ...buying, calls: { a: { ...buying.calls.a, done: true } } }, 'a', 61000)).toBeDefined()
 })
 
-// #213: olika tips till alla spelare på samma plats, även med 2, 10 och 30 mottagare.
+// Alla får samma ledtrådar, i egen ordning (ägaren 2026-12-26). Det ersätter var sin provtext per plats (#213).
 const names = (count: number) => Array.from({ length: count }, (_, i) => 'p' + i)
 const dealtFor = (count: number) => dealTips({ ...newGame(), phase: 'round-2', players: names(count) }, WAIT_TIME).tips!
-
-it.each([2, 10])('%i mottagare på samma plats får var sin provtext', count => {
-  const dealt = dealtFor(count)
-  expect(new Set(dealt.map(tip => tip.text)).size).toBe(count)
-})
-
-it('trettio mottagare på samma plats får var sin provtext, också i ord', () => {
-  const dealt = dealtFor(30)
-  expect(new Set(dealt.map(tip => tip.text)).size).toBe(30)
-  const texts = Object.values(tipManuscript())
-  expect(new Set(dealt.map(tip => texts[tip.text])).size).toBe(30)
-})
+const withMystery = (count: number): Game => {
+  const created = createMystery(sampleCatalogue, { tone: 'family', profiles: names(count).map(player => ({ player })) })
+  if (!created.ok) throw new Error(created.rule)
+  return { ...newGame(), phase: 'round-2', players: names(count), mystery: created.mystery, tips: dealtFor(count), wait: { after: true, deadline: 0 } }
+}
 
 it('varje spelare ser bara sitt eget tips, också med trettio mottagare', () => {
-  const game = { ...newGame(), phase: 'round-2' as const, players: names(30), tips: dealtFor(30), wait: { after: true, deadline: 0 } }
-  const timeOpen = WAIT_TIME + 1000
+  const game = withMystery(30)
   for (const player of names(30)) {
-    const own = game.tips!.find(tip => tip.player === player)!
-    const shown = view(game, player, timeOpen).tip
-    expect(shown?.message).toBe(Object.values(tipManuscript())[own.text])
+    const shown = view(game, player, WAIT_TIME + 1000).tip
+    expect(shown?.message.startsWith('Psst … jag har hört något. ')).toBe(true)
     expect(shown?.id).toBe('round-2')
   }
+  expect(new Set(names(30).map(player => view(game, player, WAIT_TIME + 1000).tip!.message)).size).toBeGreaterThan(1)
+  expect(view(game, undefined, WAIT_TIME + 1000).tip).toBeUndefined()
 })
 
 it('återanslutning ger samma tips och lottar inte om', () => {
-  const game = { ...newGame(), phase: 'round-2' as const, players: names(10), tips: dealtFor(10), wait: { after: true, deadline: 0 } }
+  const game = withMystery(10)
   const before = view(game, 'p3', WAIT_TIME + 1000).tip
+  expect(before).toBeDefined()
   expect(dealTips(game, WAIT_TIME)).toBe(game)
   expect(view(game, 'p3', WAIT_TIME + 1000).tip).toEqual(before)
 })

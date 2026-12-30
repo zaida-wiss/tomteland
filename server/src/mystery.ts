@@ -2,17 +2,19 @@ import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { validateMystery, type Failure } from './mystery-validation.js'
 import { randomInt } from 'node:crypto'
 import { NISSE_IDS } from './nisseTexter.js'
-import type { Catalogue, ClueTemplate, Pack, Solution, Tone } from './story-blocks.js'
+import { createCalls, createOrder, type Allergies, type Clue } from './clues.js'
+import type { Catalogue, Pack, Solution, Tone } from './story-blocks.js'
 
 export type { Tone }
 
-type Config = { tone: Tone, profiles: { player: string, hint?: string, child?: boolean }[] }
-type Clue = ClueTemplate & { value: string, recipient?: string }
+type Config = { tone: Tone, allergies?: Allergies, profiles: { player: string, hint?: string, child?: boolean }[] }
 export type Mystery = Readonly<{
   packId: string
   tone: Tone
   event: Pack['event']
-  clues: Clue[]
+  /** De nio ledtrådarna i de fria samtalen, och i vilken ordning varje spelare får dem (#904). */
+  calls: Clue[][]
+  order: Record<string, number[]>
   relations: { player: string, villager: string, role: string }[]
   plan: [
     { at: 'intro', block: string },
@@ -34,11 +36,10 @@ function distinct(ids: string[]) {
 
 function complete(pack: Pack) {
   return pack.alarm.trim() && pack.finale.trim() &&
-    [pack.villagers, pack.roles, pack.items, pack.places, pack.motives, pack.sides,
-      pack.clues.map(clue => clue.id)].every(distinct)
+    [pack.villagers, pack.roles, pack.items, pack.places, pack.motives, pack.sides].every(distinct)
 }
 
-export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
+export function createMystery(catalogue: Catalogue, { tone, profiles, allergies }: Config,
   draw: (size: number) => number = randomInt): Result {
   const players = profiles.map(p => p.player)
   if (players.length < MIN_PLAYERS || players.length > MAX_PLAYERS || !distinct(players)) return { ok: false, rule: 'participants' }
@@ -56,17 +57,14 @@ export function createMystery(catalogue: Catalogue, { tone, profiles }: Config,
   const candidates = {
     culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }
-  const clues = pack.clues.flatMap<Clue>(template => {
-    const value = template.kind === 'fact' ? solution[template.field] : pick(candidates[template.field])
-    if (template.audience === 'shared') return [{ ...template, value }]
-    return profiles.map(({ player }) => ({ ...template, value, recipient: player }))
-  })
+  const calls = createCalls(candidates, solution, draw, allergies)
+  const order = createOrder(players, draw)
   const reporter = pick(pack.villagers)
   const sharedHints = pack.hints.filter(id => profiles.filter(profile => profile.hint === id).length >= 2)
   const side = pick(sharedHints.length ? sharedHints : pack.sides)
   const mystery: Mystery = {
     tone, packId: pack.id, event: pack.event,
-    villagers: [...pack.villagers], reporter, side, solution, clues,
+    villagers: [...pack.villagers], reporter, side, solution, calls, order,
     relations: profiles.map(({ player }) => ({ player, villager: pick(pack.villagers), role: pick(pack.roles) })),
     plan: [
       { at: 'intro', block: catalogue.intro },
