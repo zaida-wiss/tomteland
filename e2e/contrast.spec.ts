@@ -36,10 +36,10 @@ test('lobbyns texter står på frostat glas och går att läsa', async ({ browse
   await joinGame(phone, url!)
   await expectPlayers(tv, 1)
   // Det längsta nissenamnet varje gång (#305), så att slumpen inte avgör om plattan prövas.
-  await pickNisse(phone, 'Kardemumma')
+  await pickNisse(phone, 'Kardemumma-Nisse')
   // Spelarens eget namn står överst och nissenamnet på raden under (#544: alla har skrivit sitt namn).
   const name = tv.locator('.roster .elf-info .nisse-line')
-  await expect(name).toHaveText('Kardemumma')
+  await expect(name).toHaveText('Kardemumma-Nisse')
   expect(await name.evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length }), 'namnet på en rad').toBe(1)
   for (const text of ['.roster .elf-info strong', '.roster .elf-info .nisse-line', '.player-bar .mini-name', '.portal h3', '.portal figcaption']) {
     expect(await contrast(tv.locator(text)), 'TV ' + text).toBeGreaterThanOrEqual(4.5)

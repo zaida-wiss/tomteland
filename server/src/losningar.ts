@@ -37,7 +37,7 @@ export const LOSNINGAR: Record<string, [culprit: string, item: string, place: st
   etiketter: ['N05', 'nyckel', 'julpostkontoret', 'Hade bråttom',
     '{vem} skulle hämta sin nyckel som hamnat under paketen på julpostkontoret, hade väldigt bråttom och rev omkull hela högen. Hen ropade förlåt till paketen, satte tillbaka namnlapparna lite hur som helst och sprang vidare.'],
   noter: ['N10', 'bjällra', 'verkstaden', 'Ville få en kompis',
-    '{vem} är lite blyg men ville ha någon att sjunga med. Hen tog noterna till verkstaden, där hen känner sig hemma, och plingade med en bjällra tills någon tittade upp. Nu övar de två tillsammans och har glömt att lämna tillbaka noterna.'],
+    '{vem} går helst ensam med sin stav men ville ha någon att sjunga med. Hen tog noterna till verkstaden, där hen känner sig hemma, och plingade med en bjällra tills någon tittade upp. Nu övar de två tillsammans och har glömt att lämna tillbaka noterna.'],
   fotavtryck: ['N29', 'strumpa', 'pepparkaksbageriet', 'Ville överraska',
     '{vem} fick en av sina galna idéer, klev med strumporna i grön glasyr och dansade runt julbordet i pepparkaksbageriet. Det skulle bli ett fint mönster som överraskade alla på julfesten.'],
   kalender: ['N16', 'pepparkaksform', 'torget', 'Ville ha samma sak',

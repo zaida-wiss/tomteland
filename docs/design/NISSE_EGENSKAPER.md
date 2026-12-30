@@ -19,7 +19,7 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N05 | Lingon | röd | bjällra | järnek | stjärnor | blont | två flätor | nej |
 | N06 | Peppar | grön | bjällra | ingen | broderi | brunt | hårknut | ja |
 | N07 | Stjärna | röd | tofs | granris | stjärnor | rött | löst | ja |
-| N08 | Frost | röd | bjällra | **fjäder** | enfärgad | brunt | löst | ja |
+| N08 | Fjäder | röd | bjällra | **fjäder** | enfärgad | brunt | löst | ja |
 | N09 | Mistel | röd | tofs | granris | stjärnor | rött | löst | ja |
 | N10 | Kotte | röd | tofs | järnek | stickat | brunt | löst | nej |
 | N11 | Glögg | röd | tofs | järnek | stickat | brunt | löst | ja |
@@ -29,11 +29,11 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N15 | Natt | röd | bjällra | granris | stjärnor | blont | löst | ja |
 | N16 | Kardemumma | röd | bjällra | rosett | snöflingor | blont | löst | nej |
 | N17 | Polka | röd | bjällra | rosett | snöflingor | blont | löst | nej |
-| N18 | Enris | röd | inget | ingen | enfärgad | inget synligt | inget hår | nej |
+| N18 | Clementin | röd | inget | ingen | enfärgad | inget synligt | inget hår | nej |
 | N19 | Ljus | ljus | inget | rosett | broderi | blont | två flätor | ja |
 | N20 | Skymning | röd | bjällra | järnek | stjärnor | blont | två flätor | nej |
 | N21 | Krydda | **brun** | bjällra | granris | snöflingor | rött | två flätor | ja |
-| N22 | Mossa | röd | tofs | järnek | stickat | blont | en fläta | ja |
+| N22 | Nypon | röd | tofs | järnek | stickat | blont | en fläta | ja |
 | N23 | Kola | grön | bjällra | ingen | broderi | blont | två flätor | ja |
 | N24 | Måne | röd | bjällra | blomma | broderi | rött | två flätor | ja |
 | N25 | Pärla | röd | bjällra | granris | broderi | blont | en fläta | nej |
@@ -54,7 +54,7 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N05 | Lingon | kjol | cape | grön | randiga | röd | uppåtböjd | ja |
 | N06 | Peppar | byxor | inget | vinröd | enfärgade | brun | uppåtböjd | nej |
 | N07 | Stjärna | kjol | cape | grön och röd | randiga | brun | uppåtböjd | ja |
-| N08 | Frost | byxor | väst | grön | randiga | brun | rund | nej |
+| N08 | Fjäder | byxor | väst | grön | randiga | brun | rund | nej |
 | N09 | Mistel | kjol | cape | grön och röd | randiga | brun | uppåtböjd | nej |
 | N10 | Kotte | byxor | cape | grön | mönstrade | brun | uppåtböjd | nej |
 | N11 | Glögg | byxor | jacka | grön | syns inte | grön | uppåtböjd | ja |
@@ -64,11 +64,11 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N15 | Natt | kjol | jacka | grön | olikfärgade | röd | uppåtböjd | ja |
 | N16 | Kardemumma | kjol | cape | grön | randiga | röd | uppåtböjd | ja |
 | N17 | Polka | kjol | cape | grön | randiga | röd | uppåtböjd | ja |
-| N18 | Enris | byxor | jacka | **gul** | randiga | brun | rund | nej |
+| N18 | Clementin | byxor | jacka | **gul** | randiga | brun | rund | nej |
 | N19 | Ljus | kjol | jacka | grön | randiga | brun | uppåtböjd | ja |
 | N20 | Skymning | kjol | cape | grön | randiga | röd | uppåtböjd | nej |
 | N21 | Krydda | kjol | cape | grön | randiga | grön | uppåtböjd | ja |
-| N22 | Mossa | kjol | inget | ljus | randiga | brun | rund | nej |
+| N22 | Nypon | kjol | inget | ljus | randiga | brun | rund | nej |
 | N23 | Kola | kjol | inget | vinröd | randiga | brun | uppåtböjd | nej |
 | N24 | Måne | kjol | cape | grön | randiga | brun | uppåtböjd | ja |
 | N25 | Pärla | kjol | inget | grön | randiga | brun | uppåtböjd | ja |
@@ -89,7 +89,7 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N05 | Lingon | nej | nej | nej | ja | ja | ja | nej | vinkar, stjärna på luvan, lykta i bältet |
 | N06 | Peppar | ja | nej | nej | ja | ja | nej | nej | säck på ryggen, kompass |
 | N07 | Stjärna | nej | ja | nej | nej | ja | ja | ja | kottar och liten bjällra på luvan |
-| N08 | Frost | ja | nej | nej | ja | ja | ja | nej | randig fjäder, lappade byxor, sträcker ut handen |
+| N08 | Fjäder | ja | nej | nej | ja | ja | ja | nej | randig fjäder, lappade byxor, sträcker ut handen |
 | N09 | Mistel | nej | nej | nej | nej | ja | ja | ja | kottar på luvan, fransig cape, korslagda remmar |
 | N10 | Kotte | nej | nej | nej | ja | ja | ja | ja | vinkar, lykta på staven och i bältet |
 | N11 | Glögg | ja | nej | ja | ja | ja | nej | nej | polisonger ner till hakan (skäggkant), tofsprydnad i bältet |
@@ -99,11 +99,11 @@ Bara det som syns i bilden är med. Ansiktet är ett hål, så glasögon, ögonf
 | N15 | Natt | ja | ja | nej | nej | ja | ja | nej | stjärnbrosch, en stor stjärna på luvan |
 | N16 | Kardemumma | nej | nej | nej | ja | ja | nej | nej | grön rosett på luvan, fransig cape |
 | N17 | Polka | nej | nej | nej | ja | ja | nej | nej | randig rosett på luvan, knäppt liv |
-| N18 | Enris | ja | nej | ja | nej | nej | nej | nej | gul jacka, inget hår, inga öron, helt annan teckningsstil |
+| N18 | Clementin | ja | nej | ja | nej | nej | nej | nej | gul jacka, inget hår, inga öron, helt annan teckningsstil |
 | N19 | Ljus | nej | nej | ja | nej | nej | nej | nej | stor mjuk mössa (inte spetsig) med bjällra vid rosetten, röda sammetsrosetter, niger |
 | N20 | Skymning | nej | nej | nej | ja | ja | nej | nej | stjärnspänne i håret, håller i flätorna |
 | N21 | Krydda | nej | nej | nej | ja | ja | ja | nej | kottar på luvan, står på ett ben |
-| N22 | Mossa | nej | nej | nej | nej | ja | nej | nej | hjärtsmycke i flätan, två tofsar på luvan, liten bjällra vid örat |
+| N22 | Nypon | nej | nej | nej | nej | ja | nej | nej | hjärtsmycke i flätan, två tofsar på luvan, liten bjällra vid örat |
 | N23 | Kola | nej | nej | nej | ja | ja | nej | nej | bjällra i bältet, står på ett ben |
 | N24 | Måne | nej | ja | nej | ja | ja | nej | nej | vita blommor på luvkanten, pälskrage |
 | N25 | Pärla | nej | nej | nej | ja | nej | nej | nej | gyllene blomma på luvan, glittrigt tyg, håller ut kjolen |
