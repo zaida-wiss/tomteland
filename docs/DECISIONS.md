@@ -3,8 +3,10 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
-## 2026-12-30 – Rolig, barnvänlig förklaring vid avslöjandet (ägaren, [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)). Inte byggt
-Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” Varje mysterium får en kort förklaring av det slaget vid avslöjandet. Den stämmer för alla lottade kombinationer, byggd av delar per föremål, plats och motiv. Fasta lösningar införs inte utan ägarens svar.
+## 2026-12-30 – Varje mysterium har en fast, rolig förklaring (ägaren, [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)). Inte byggt
+Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” Varje mysterium har en egen fast förklaring. **Vad** (föremål) och **varför** (motiv) hör därför till mysteriet, medan **vem** och **var** lottas vid varje spel. Förklaringen stämmer för alla lottade vem och var och visas vid avslöjandet. Larm och introtexter avslöjar inte vad eller varför, och ledtrådarna sållar fortfarande alla fyra. Sanningen lämnar inte servern före avslöjandet.
+
+Följden, som ägaren godtar: vad och varför står i det offentliga repot och är desamma när samma mysterium spelas igen. Det ersätter för dem att alla fyra lottas, och är ett undantag från att inga lösningar läggs i repot.
 
 ## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Inte byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.

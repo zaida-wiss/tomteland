@@ -30,6 +30,15 @@ Koden står i `server/src/clues.ts`. **Texterna är utkast som ägaren inte har 
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. 
 Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
 
+## Beslutat 2026-12-30 men inte byggt
+Koden gör ännu som ovan under ”Så byggs ledtrådarna”. Besluten står i [beslut](../DECISIONS.md).
+
+- Varje samtal, anonymt eller köpt, ger en sann ledtråd som minskar alternativen i vem, vad, var eller varför, och säger aldrig rakt ut att en nisse är skyldig eller oskyldig ([#1266](https://github.com/zaida-wiss/tomteland/issues/1266)).
+- Ledtrådarna delas ut jämnt under hela spelet, olika för olika spelare. Det behövs många samtal för att lösa allt.
+- Vem får gå att peka ut tidigare. Alla fyra ska vara svåra att få före slutet.
+- Nissarnas egenheter i nivåer (hälften, fjärdedel, åttondel, helt egen), med förtjusningar, rädslor och allergier, är huvudvägen till vem och skiljer sig mellan mysterier ([#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)).
+- Varje mysterium har en egen fast, rolig förklaring med bestämt föremål och motiv. Vem och var lottas. Förklaringen visas vid avslöjandet ([#1275](https://github.com/zaida-wiss/tomteland/issues/1275)).
+
 ## Sanna ledtrådar i första versionen (ägaren 2026-12-30)
 Varje ledtråd, rykte, larm och köpt uppgift är sann. Några får ange sin källa (vem som såg eller hörde), så att man tänker till om källkritik, men ingen får bli vilseledd. Vad ovan säger om att skilja fakta från rykten gäller en senare version, [#1267](https://github.com/zaida-wiss/tomteland/issues/1267).
 
@@ -44,9 +53,9 @@ Alla får det anonyma samtalet gratis varje varv. Fler samtal kan köpas för to
 
 Det sista samtalet kommer i detektivstugan före tionde minispelet. Det ersätter därför formuleringen att ingen entydig lösning får finnas före tionde minispelet: gränsen går vid det sista varvets samtal.
 
-Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare (ägaren 2026-12-26). Tolkning, inte bekräftad: den sista ledtråden kommer sist för alla. Annars kan spelare lägga ihop sina ledtrådar och lösa mysteriet före sista varvet.
+I dagens kod får alla samma ledtrådar i olika ordning (2026-12-26). Det är [ersatt](#beslutat-2026-12-30-men-inte-byggt): spelarna ska få olika ledtrådar.
 
-Delade ledtrådar och köpta samtal ger inte en entydig lösning tidigare (tolkning 2026-12-30, ej bekräftad, samma som [Validator](MYSTERY_VALIDATOR_SPEC.md#progression)).
+Delade ledtrådar och köpta samtal ger inte alla fyra tidigare (tolkning 2026-12-30, ej bekräftad, samma som [Validator](MYSTERY_VALIDATOR_SPEC.md#progression)).
 
 ## Spridningsgräns för köpt information (2026-12-20, ändrad 2026-12-26)
 Identisk köpt information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller inte de fria samtalen (ägaren 2026-12-26). Den gäller sammantaget över köpta samtal och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.
