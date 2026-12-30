@@ -9,6 +9,7 @@
 - Välj mysterium och se det före start, utan lottning (i stage) – [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)
 - Varje mysterium får en fast, rolig förklaring (i stage) – [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)
 - Hålet i isen och nya barnvänliga mysterier, 30 i allt, ett per nisse (i stage) – [#1265](https://github.com/zaida-wiss/tomteland/issues/1265)
+- Vuxna får ledtrådarna antecknade men sätter misstankarna själva (i stage) – [#1303](https://github.com/zaida-wiss/tomteland/issues/1303)
 - Ledtrådarna placeras ut under hela spelet, olika för olika spelare (i stage) – [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)
 - Senare version: källkritik, ledtrådar med olika trovärdighet – [#1267](https://github.com/zaida-wiss/tomteland/issues/1267)
 - Nissarnas karaktärer varierar med mysteriet (i stage) – [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)

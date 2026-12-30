@@ -31,7 +31,9 @@ export async function jump(tv: Page, place: Place, players: Player[] = []) {
     socket.emit('create')
   })
   // TV:n ska ha tagit tillbaka spelet innan testet går vidare. Annars kan nästa hopps anslutning tas över mitt i (#1247).
-  const back = tv.waitForEvent('websocket').then(ws => ws.waitForEvent('framereceived', frame => String(frame.payload).startsWith('42["game"')))
+  // Servern kopplar då ner den lånade anslutningen. TV:ns egen går inte att lyssna på: mot en server långt bort
+  // kommer spelet ofta före websocketen, med vanliga anrop.
+  const back = new Promise<void>(resolve => socket.once('disconnect', () => resolve()))
   await tv.reload()
   await back
 }
