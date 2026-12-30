@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { BoughtCallView, CallShop } from './BoughtCall'
 
 // #217: priset syns före köpet, man kan avstå, och för lågt saldo stoppar.
-const active = { villager: 'N05', name: 'Pyret', clue: 'En provledtråd.' }
+const active = { villager: 'N05', name: 'Pyret', clue: 'En provledtråd.', hello: 'samtal-hej-N05', clip: 'samtal-provledtrad' }
 const view = (phase: 'declined' | 'ringing' | 'talking' | 'clue') => renderToStaticMarkup(
   <BoughtCallView call={active} phase={phase} onAnswer={() => {}} onHangUp={() => {}} />)
 
@@ -35,6 +35,15 @@ it('avvisar, ringer upp med bild, presenterar sig och ger sedan ledtråden', () 
   expect(view('talking')).toContain('Hej, det är Pyret')
   expect(view('talking')).not.toContain(active.clue)
   expect(view('clue')).toContain(active.clue)
+})
+
+// #1224: alla samtal går att höra igen med ljudknappen, och ingen Redo-knapp står i vägen.
+it('har ljudknappen så fort man har svarat, utan Redo', () => {
+  for (const phase of ['talking', 'clue'] as const) {
+    expect(view(phase)).toContain('aria-label="Läs upp"')
+    expect(view(phase)).not.toContain('Redo')
+  }
+  for (const phase of ['declined', 'ringing'] as const) expect(view(phase)).not.toContain('aria-label="Läs upp"')
 })
 
 // Ägaren 2026-12-28: längst ner i auktionsvyn finns Samtal och Uppdrag, med det fasta priset under.

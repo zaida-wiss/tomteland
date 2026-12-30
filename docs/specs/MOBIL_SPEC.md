@@ -9,7 +9,7 @@ Reglerna gäller alla nuvarande och framtida spelmoment, från anslutning till f
 - **Medan berättaren talar (beslut 2026-12-23, #583).** På mobilen står det ”Titta på TV:n”. Spelaren kan ändå byta vy, till exempel öppna detektivboken. Ljudet spelas bara på TV:n, där texten också står. Allt som berättaren sagt sparas i detektivboken, går att bläddra bakåt i och finns kvar efter återanslutning. Ersätter raden med berättarens text i mobilen (#346).
 - **Diskret signal.** När spelarna behöver flytta uppmärksamheten till mobilen, exempelvis efter tal på TV:n, ge endast en kort vibration om den är aktiverad och stöds. Spela inget ljud.
 - **Sekretess går först.** Om bara en eller några får hemlig information ska ingen telefon ringa eller vibrera för händelsen. När alla får information samtidigt kan alla få samma signal samtidigt, även om innehållet är individuellt. Avslöja aldrig mottagare genom signalens tidpunkt, längd eller mönster. Undantag: [anonyma samtal](#anonyma-samtal-beslut-2026-12-22) får ringa hos en ensam spelare.
-- **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen.
+- **Varje hemlighet kräver ett aktivt val.** Visa bara en neutral uppmaning utan avslöjande namn, bild eller text. Varje spelare måste själv trycka på ”Jag är redo” innan innehållet visas eller läses upp. Visa aldrig privat innehåll på TV:n. Spela aldrig upp hemligheter i högtalarläge. Om privat ljud inte kan säkerställas, erbjud privat läsning efter bekräftelsen. Undantag: [samtalen](#så-hörs-ett-samtal-beslut-2026-12-30-1224), där den gröna luren är det aktiva valet (beslut 2026-12-30).
 
 ### Detektivstugan (beslut 2026-12-26, #892)
 
@@ -67,18 +67,30 @@ Pausas spelet på TV:n kan spelarna fortfarande fylla i sina anteckningar om mis
 Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis varje varv; fler samtal köps för tomtepengar (beslut 2026-12-26). De ringer i detektivstugan och ger bara små ledtrådar (anonyma tips, tidigare även kallade ”Dagens tips”). På varje plats får varje spelare ett anonymt tips, någon gång i [detektivstugan](#detektivstugan-beslut-2026-12-26-892). De behöver inte ringa samtidigt, så alla får lika många. Anonyma tips visas aldrig på TV:n. Där lär man känna nissarna bara i [rummet på platsen](#rummet-på-platsen-beslut-2026-12-26-892) och när Berättaren pratar med nissarna, utan ledtrådar.
 
 1. Telefonen ringer och vibrerar tills spelaren trycker på den gröna luren. Skärmen ser ut som ett samtal på en iPhone och visar ”Anonym Nisse ringer”. Bilden på den som ringer visar bara en typisk röd tomteluva. Den röda luren syns men fungerar inte.
-2. Spelaren sätter luren mot örat.
+2. Spelaren trycker på luren och sätter den mot örat. Rösten och texten kommer direkt ([så hörs ett samtal](#så-hörs-ett-samtal-beslut-2026-12-30-1224)).
 3. Den som ringer säger varken namn eller roll.
-4. Två sekunders paus, sedan en liten harkling eller ett annat småljud.
-5. En sekunds paus, sedan säger nissen sitt ärende (eventuell ledtråd).
 
 Tipstexterna är provtexter tills mysteriet ger riktiga tips (#11). Det finns 30, så att alla på en plats får olika (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #213).
 
 Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden väntar de tips som är kvar till nästa stuga (beslut 2026-12-28, #1117). Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 
+### Så hörs ett samtal (beslut 2026-12-30, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
+
+Gäller alla samtal, anonyma och köpta.
+
+- Man trycker på den gröna luren och hör direkt. Ingen Redo-knapp. Texten står på skärmen.
+- Först en sekunds tystnad (`samtal-lyft.mp3`), så att mobilen hinner till örat (tolkning).
+- Ljudknappen läser upp samtalet igen, hur många gånger man vill, tills man lägger på. Ett nytt tryck medan rösten hörs stoppar den.
+- Ljudet ska höras i örat. Sidan ber aldrig om mikrofonen. Vart ljudet går bestämmer webbläsaren:
+
+| Telefon | Vad som går | Status |
+|---|---|---|
+| iPhone, iOS 16.4 och senare | Sidan sätter `navigator.audioSession.type` till `play-and-record` medan rösten spelas och `auto` efteråt. Enligt en [rapport i WebKits felregister](https://bugs.webkit.org/show_bug.cgi?id=218012) (iOS 18.6) går ljudet då till luren. [Specen](https://www.w3.org/TR/audio-session/) lovar det inte | **Inte provat på enhet** |
+| Android | Går inte att välja: `setSinkId` [stöds inte](https://github.com/mdn/browser-compat-data/blob/main/api/HTMLMediaElement.json) på grund av en begränsning i Android, och Audio Session API saknas | Spelas i högtalaren eller hörlurarna |
+
 ### Köpta samtal (beslut 2026-12-22)
 
-Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden. Spelaren bedömer själv hur trovärdig den är.
+Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden, båda upplästa med nissrösten ([så hörs ett samtal](#så-hörs-ett-samtal-beslut-2026-12-30-1224)). Spelaren bedömer själv hur trovärdig den är.
 
 Ett samtal som köps i detektivstugan startar direkt vid köpet. Köps det utanför stugan väntar det dit (beslut 2026-12-28, #1117). Varje spelare får göra högst ett köp, samtal eller uppdrag, per plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #217 och #220.
 
@@ -106,7 +118,7 @@ Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla 
 
 Gå igenom reglerna innan första samtalet. Förslag på berättarreplik
 
-> Stäng av ljudlöst läge och slå gärna på vibrationer. När det ringer är det dags att svara. När mobilen bara burrar, ta en titt på den. Har du fått en hemlighet? Se till att ingen annan ser skärmen och tryck på ”Jag är redo”. Håll telefonen mot örat när du lyssnar. Använd aldrig högtalaren.
+> Stäng av ljudlöst läge och slå gärna på vibrationer. När det ringer är det dags att svara. När mobilen bara burrar, ta en titt på den. Har du fått en hemlighet? Se till att ingen annan ser skärmen och tryck på ”Jag är redo”. I ett samtal trycker du på den gröna luren och håller telefonen mot örat. Använd hörlurar om rösten hörs i högtalaren.
 
 ## TV-kontroll till en spelare (ägaren 2026-12-30, inte byggt)
 En ikon högst upp i mitten på TV:n. Spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)).

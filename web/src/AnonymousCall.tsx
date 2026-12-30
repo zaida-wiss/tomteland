@@ -1,19 +1,19 @@
-import { useEffect, useReducer, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import { ReadAloud } from './ReadAloud'
-import { ReadyCall } from './ReadyCall'
+import { CallSoundButton } from './CallSoundButton'
 import { beep, enableBell } from './sound'
-import { start, step, type CallState } from './callSequence'
+import { useCallVoice } from './useCallVoice'
+import type { CallSound } from './callVoice'
 import './anonymousCall.css'
 
 // Anonymt tips på mobilen (#323). Skärmen ser ut som ett samtal och visar aldrig vem som ringer.
-export function CallView({ state, message, clip, onAnswer, onReady, onHangup }: {
-  state: CallState
+export function CallView({ answered, message, sound, onAnswer, onSound, onHangup }: {
+  answered: boolean
   message: string
-  /** Röstklippet med samma ord som meddelandet. */
-  clip?: string
+  sound?: CallSound
   onAnswer: () => void
-  onReady: () => void
+  /** Finns när meddelandet har ett röstklipp med samma ord. */
+  onSound?: () => void
   onHangup?: () => void
 }) {
   return (
@@ -24,31 +24,29 @@ export function CallView({ state, message, clip, onAnswer, onReady, onHangup }: 
         <rect x="6" y="52" width="52" height="8" rx="4" fill="#ffffff" />
       </svg>
       <h2>Anonym Nisse ringer</h2>
-      {state.phase === 'ringing' && (
+      {!answered && (
         <div className="anonymous-call-buttons">
           <button type="button" className="call-decline" aria-label="Lägg på" disabled><Icon name="phone" /></button>
           <button type="button" className="call-answer" aria-label="Svara" onClick={onAnswer}><Icon name="phone" /></button>
         </div>
       )}
-      {state.phase === 'waiting' && (
-        <ReadyCall onReady={onReady} />
-      )}
-      {state.phase === 'message' && <>
+      {answered && <>
         <p className="anonymous-call-message">{message}</p>
-        {clip && <ReadAloud clip={clip} />}
+        {onSound && <CallSoundButton sound={sound} onClick={onSound} />}
         {onHangup && <button type="button" className="call-decline nasta" aria-label="Lägg på" onClick={onHangup}><Icon name="phone" /></button>}
       </>}
     </section>
   )
 }
 
-// Tiderna och ljuden: ringer och vibrerar tills svar, sedan paus, småljud och meddelande.
+// Ringer och vibrerar tills svar. Trycket på gröna luren startar rösten direkt (#1224): först en kort tystnad,
+// så att mobilen hinner till örat, och sedan meddelandet.
 export function AnonymousCall({ message, clip, onHangup }: { message: string, clip?: string, onHangup?: () => void }) {
-  const [state, dispatch] = useReducer(step, undefined, start)
-  const cuedOnce = useRef(false)
+  const [answered, setAnswered] = useState(false)
+  const { voice, sound } = useCallVoice()
 
   useEffect(() => {
-    if (state.phase !== 'ringing') return
+    if (answered) return
     const ring = () => {
       navigator.vibrate?.([400, 200, 400])
       beep([440], 0.4)
@@ -56,31 +54,21 @@ export function AnonymousCall({ message, clip, onHangup }: { message: string, cl
     ring()
     const timer = window.setInterval(ring, 2000)
     return () => window.clearInterval(timer)
-  }, [state.phase])
+  }, [answered])
 
-  useEffect(() => {
-    if (state.phase !== 'answered' && state.phase !== 'waiting') return
-    const timer = window.setInterval(() => dispatch({ type: 'tick', ms: 100 }), 100)
-    return () => window.clearInterval(timer)
-  }, [state.phase])
-
-  useEffect(() => {
-    if (state.cued && !cuedOnce.current) {
-      cuedOnce.current = true
-      beep([880], 0.2)
-    }
-  }, [state.cued])
+  const say = () => { if (clip) voice.play(['samtal-lyft', clip]) }
 
   return (
     <CallView
-      state={state}
+      answered={answered}
       message={message}
-      clip={clip}
+      sound={sound}
       onAnswer={() => {
         enableBell()
-        dispatch({ type: 'answer' })
+        say()
+        setAnswered(true)
       }}
-      onReady={() => dispatch({ type: 'ready' })}
+      onSound={clip ? () => { if (sound.playing) voice.stop(); else say() } : undefined}
       onHangup={onHangup}
     />
   )

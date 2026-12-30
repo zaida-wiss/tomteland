@@ -3,6 +3,7 @@ import { violations, expectPlayers, skipSummary } from './helpers.js'
 import { jump } from './hopp.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
+import { fakeCallAudio, playedClips } from './samtalsljud.js'
 
 // #217: köp i detektivläget på en liten mobil. Bara köparen får samtalet, och allt ryms utan skroll.
 test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråden', async ({ browser, page: tv }) => {
@@ -15,6 +16,7 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   const phones = []
   for (const count of [1, 2]) {
     const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
+    await fakeCallAudio(phone)
     await joinGame(phone, url!)
     await expectPlayers(tv, count)
     phones.push(phone)
@@ -39,6 +41,12 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await expect(buyer.getByText(/^Provledtråd/)).toBeVisible({ timeout: 6000 })
   await expectMobileFit(buyer)
   expect(await violations(buyer)).toEqual([])
+  // #1224: hälsningen hörs direkt och ledtråden när den kommer. Ljudknappen läser upp allt igen.
+  const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', 'samtal-provledtrad']
+    .map(clip => expect.stringMatching(new RegExp(`^/audio/${clip}\\.mp3 play-and-record$`)))
+  await expect.poll(() => playedClips(buyer)).toEqual(rost)
+  await buyer.getByRole('button', { name: 'Läs upp' }).click()
+  await expect.poll(() => playedClips(buyer)).toEqual([...rost, ...rost])
   await expect(other.getByRole('dialog')).toHaveCount(0)
   await expect(other.getByText(/Provledtråd|Jag är upptagen/)).toHaveCount(0)
   await buyer.getByRole('button', { name: 'Lägg på' }).click()
