@@ -2,6 +2,8 @@
 
 `npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts` och `tipManuscript()` i `server/src/tips.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Det gäller också Would you rather-klippen (`wyrManuscript()` i `server/src/wyrQuestions.ts`, 40 frågor och 200 svar, #168). Ändras en sådan text ska den berörda filen tas bort och skapas på nytt. Inget körs under spelet och inga nycklar behövs.
 
+Läsljuden i Bokstavsgröten (`ljud-<bokstav>.mp3`, #1222, å ä ö heter `aa`, `ae`, `oe`) står i `scripts/bokstavsljud.mjs`. De får nissrösten utan telefonfilter, som annars tar bort s- och f-ljuden. Hållbara konsonanter klipps ur en kort stavelse; klipptiderna gäller `sv_SE-nst-medium` med brus 0 och längd 1.6, så byts modell eller Piperversion ska de kontrolleras på nytt.
+
 Orden i Rita-gissa (#510) läses ur `docs/specs/minispel/RITA_GISSA_ORD.md` och får samma nissröst, som `rita-vardag-N.mp3` och `rita-jul-N.mp3`. N är ordets plats i listan, så ändras ett ord eller ordningen ska de berörda filerna tas bort och skapas på nytt.
 
 ## Engångsinställning (på din dator)

@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Bokstavsgröten för barn: läsljud och bild (ägaren, [#1222](https://github.com/zaida-wiss/tomteland/issues/1222), [#1225](https://github.com/zaida-wiss/tomteland/issues/1225))
+Ägaren: ”på Bokstavsgröten ska barnen kunna trycka på en bokstav och få höra hur det låter” och ”när du har klarat av ett ord så ska det komma en liten bild på det ordet. För barnen.” Tolkningar och vilka ord som saknar bild står i [specen](specs/minispel/bokstavsgroten.md#läsljud).
+
 ## 2026-12-30 – Poäng på tid byggt (ägaren, [#1218](https://github.com/zaida-wiss/tomteland/issues/1218))
 Ägaren: ”det gäller både charader och Pictionary. Och alla sådana som går på tid egentligen. Ju snabbare du är, desto bättre poäng får du. Skridskoåkningen också.” Ett poäng mindre varannan sekund: med två minuters speltid 80 direkt, 20 när tiden är slut och 0 om man inte klarar det. Gäller Julcharader, Rita-gissa, Sorteringskampen, Ballongtävlingen, Skridskoåkningen och Skridskoloppet, och ersätter deras pott och ordningspoängen (#1201). Se [minispelsreglerna](specs/minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218).
 
