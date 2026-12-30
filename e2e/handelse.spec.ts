@@ -164,7 +164,7 @@ test('mobilens eget resultat ryms på 320 × 568, utan listan', async ({ browser
   const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
   await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
   // Nissen väljs innan de andra går med, annars kan lotten redan ha gett bort den.
-  await pickNisse(phone, 'Kardemumma')
+  await pickNisse(phone, 'Kardemumma-Nisse')
   const spelare = await fyll(tv, ['Mjölkmustaschmannen', 'Mjölkmustaschmannen'], 1)
   await jump(tv, 'letters')
   tv.once('dialog', dialog => void dialog.accept())

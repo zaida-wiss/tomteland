@@ -5,7 +5,7 @@ import { joinGame, pickNisse } from './intro.js'
 
 // #473/#429: på en kort mobil (320×568) med fyra spelare ryms hela rundan utan att sidan skrollar,
 // och spelbok-knappen i marginalen syns hela vägen ner.
-const names = ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']
+const names = ['Kardemumma-Nisse', 'Skymning-Nisse', 'Stjärna-Nisse', 'Saffran-Nisse']
 
 // Figuren slumpas. Den högsta (N29) ska också rymmas, så den används på varje mobil.
 const tallest = nisseIds.map(id => viewBoxFor(id, 'face')).reduce((a, b) => b.height > a.height ? b : a)
