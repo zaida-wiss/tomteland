@@ -16,10 +16,26 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
   const lista = useRef<HTMLDivElement>(null)
   // Vilken knapp som ska få fokus efter nästa uppdatering, eftersom raden flyttar sig när graden ändras.
   const fokus = useRef<string | null>(null)
+  // Med 30 rader (#1217) skulle raden hoppa undan mitt i ett drag. Ordningen ligger still tills man släpper.
+  const [fryst, setFryst] = useState<number[]>()
+  const senast = useRef<string | null>(null)
+  const dra = (ordning: number[]) => {
+    if (fryst) return
+    setFryst(ordning)
+    const slapp = () => {
+      for (const typ of ['pointerup', 'pointercancel']) window.removeEventListener(typ, slapp)
+      // Raden flyttar sig nu, så fokus läggs tillbaka på knappen efteråt.
+      fokus.current = senast.current
+      senast.current = null
+      setFryst(undefined)
+    }
+    for (const typ of ['pointerup', 'pointercancel']) window.addEventListener(typ, slapp)
+  }
   const satt = (id: string, grad: Grad) => {
     const post = poster.find(p => p.id === id)
     if (!post || post.grad === grad) return
     fokus.current = `${id}:${grad}`
+    senast.current = fokus.current
     onSatt(id, grad)
   }
   useEffect(() => {
@@ -47,7 +63,7 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
     )
   }
 
-  const ordning = sortera(poster.map(p => p.namn), poster.map(p => p.grad))
+  const ordning = fryst ?? sortera(poster.map(p => p.namn), poster.map(p => p.grad))
   return (
     <div ref={lista} className="misstankar">
       {ordning.map(plats => {
@@ -65,7 +81,7 @@ export function Misstankslista({ poster, onSatt }: { poster: Post[], onSatt: (id
               : <span className="misstankar-namn">{namn}</span>}
             <LyssnaKnapp namn={namn} />
             <Falla id={id} grad={grad} namn={namn} satt={satt} />
-            <Markor id={id} grad={grad} namn={namn} satt={satt} />
+            <Markor id={id} grad={grad} namn={namn} satt={satt} dra={() => dra(ordning)} />
             {framkommet && ute === id && <Utfallt namn={namn} framkommet={framkommet} />}
           </div>
         )
@@ -95,7 +111,7 @@ function Falla({ id, grad, namn, satt }: { id: string, grad: Grad, namn: string,
 
 // Märkena: tryck på ett märke eller dra över dem. Tangentbord använder klick utan mus (detail 0).
 // Fyllda märken visar graden, så den syns också utan färg.
-function Markor({ id, grad, namn, satt }: { id: string, grad: Grad, namn: string, satt: (id: string, grad: Grad) => void }) {
+function Markor({ id, grad, namn, satt, dra }: { id: string, grad: Grad, namn: string, satt: (id: string, grad: Grad) => void, dra?: () => void }) {
   const markor = useRef<HTMLSpanElement>(null)
   const drar = useRef(false)
   const markAt = (x: number, y: number): Grad | null => {
@@ -109,6 +125,7 @@ function Markor({ id, grad, namn, satt }: { id: string, grad: Grad, namn: string
         const nytt = markAt(event.clientX, event.clientY)
         if (nytt === null) return
         drar.current = true
+        dra?.()
         satt(id, nytt)
       }}
       onPointerMove={event => {

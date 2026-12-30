@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
+import { NISSE_IDS } from './nisseTexter.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery } from './mystery.js'
 
@@ -116,7 +117,7 @@ describe('valen i gissningsvyn', () => {
     const game = reach('round-7')
     const pack = sampleCatalogue.packs.find(p => p.id === game.mystery!.packId)!
     expect(view(game, 'a').guess?.options).toEqual({
-      culprit: [1, 2, 3], item: pack.items, place: pack.places, motive: pack.motives
+      culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
     })
   })
 })
