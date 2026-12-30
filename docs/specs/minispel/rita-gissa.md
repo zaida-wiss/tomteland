@@ -1,7 +1,7 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 300 ord har bild. Finns bara i Bara minispel (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
+Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 316 ord har bild. Finns bara i Bara minispel (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
 
 ## Beslutat
 Ägaren 2026-12-27 ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)):
@@ -28,9 +28,10 @@ Sedan tidigare beslut:
 - Ordet får bytas en gång per tur, så länge ingen har gissat rätt.
 - Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp. Från 2026-12-30 visas kortens knapp bara för den som spelar som barn ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)).
 - TV:n visar ordet, bilden och vilka som gissade rätt när turen är slut.
-- Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 50 ord slumpas bara bland dem.
+- Ord: 216 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 50 ord slumpas bara bland dem.
 
 ## Så väljs alternativen (tolkning)
+- Ord som liknar varandra i form och färg men går att skilja åt står parvis i `SIMILAR` ([drawingAlike.ts](../../../server/src/drawingAlike.ts)). De vuxna får alltid med det rätta ordets par bland sina kort (ägaren 2026-12-30: ”fler ord som är lite mer lik någon annan i form och färg”, [#1291](https://github.com/zaida-wiss/tomteland/issues/1291)). Barnens lätta motiv är oförändrade.
 - Ord som går att förväxla ligger i grupper i [drawingAlike.ts](../../../server/src/drawingAlike.ts). Två ord ur samma grupp hamnar aldrig på samma hand, så ett fel svar kan aldrig vara ”helt rätt”.
 - Ordlistan är delad i tolv kategorier (djur, mat, hemmet, fordon, natur, kroppen, kläder, saker och fyra julkategorier). Nästa kort tas ur den kategori som har minst på handen.
 - Lätta motiv står i [drawingKinds.ts](../../../server/src/drawingKinds.ts). Barnens alternativ tas därifrån, och ett barn som ritar får ett ord därifrån.

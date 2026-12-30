@@ -1,11 +1,14 @@
 import { randomInt } from 'node:crypto'
 import { DRAWING_WORDS } from './drawingWords.js'
 import { PICTURED } from './drawingPictures.js'
-import { alike } from './drawingAlike.js'
+import { alike, lookalikes } from './drawingAlike.js'
 import { EASY, category } from './drawingKinds.js'
 import { timePoints } from './timePoints.js'
 
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
+
+/** Vardagsorden står först i listan, sedan julorden. */
+const EVERYDAY = 216
 
 /** Så många bilder behövs innan bara ord med bild slumpas. Färre räcker inte till en hand kort. */
 const ENOUGH_PICTURES = 50
@@ -70,17 +73,17 @@ export type Turn = {
   away?: true
 }
 
-/** Ljudklippet för ett ord (#509): samma numrering som scripts/rita-gissa-ord.mjs, 200 vardagsord och sedan julorden. */
+/** Ljudklippet för ett ord (#509): samma numrering som scripts/rita-gissa-ord.mjs, först vardagsorden och sedan julorden. */
 export function wordClip(word: string) {
   const index = DRAWING_WORDS.indexOf(word)
-  return index < 200 ? `rita-vardag-${index + 1}` : `rita-jul-${index - 199}`
+  return index < EVERYDAY ? `rita-vardag-${index + 1}` : `rita-jul-${index - EVERYDAY + 1}`
 }
 
 /** Ordets id: samma nummer som ljudklippet och bilden. */
 export const cardId = (word: string) => wordClip(word).slice('rita-'.length)
 // Listorna ändras inte medan servern går.
 const POOL = wordPool()
-const wordOf = (id: string) => DRAWING_WORDS[(id.startsWith('jul-') ? 200 : 0) + Number(id.split('-')[1]) - 1]!
+const wordOf = (id: string) => DRAWING_WORDS[(id.startsWith('jul-') ? EVERYDAY : 0) + Number(id.split('-')[1]) - 1]!
 
 type Draw = (limit: number) => number
 
@@ -118,7 +121,9 @@ function shuffle(hand: string[], draw: Draw): string[] {
 function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
   const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
   const young = shuffle(small, draw).map(cardId)
-  const grown = shuffle(fill(small, ADULT_CARDS, draw), draw).map(cardId)
+  // De vuxna får också med det som liknar det rätta i form och färg (#1291).
+  const twins = lookalikes(word).filter(other => POOL.includes(other) && !small.some(held => held === other || alike(held, other)))
+  const grown = shuffle(fill([...small, ...twins], ADULT_CARDS, draw), draw).map(cardId)
   return Object.fromEntries(guessers.map(player => [player, child.includes(player) ? young : grown]))
 }
 

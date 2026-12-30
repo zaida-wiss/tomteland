@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DRAWING_WORDS } from './drawingWords.js'
-import { ALIKE, alike } from './drawingAlike.js'
+import { ALIKE, SIMILAR, alike } from './drawingAlike.js'
 import { cardId, skipTurn, readyTurn, tickTurn, startTurn, READING_TIME } from './drawing.js'
 import { EASY, category } from './drawingKinds.js'
 
@@ -84,4 +84,35 @@ describe('förväxlingsbara bilder', () => {
     ['Lucia', 'Ängel'], ['Lucia', 'Stjärngosse'], ['Luciatåg', 'Stjärngosse'], ['Pepparkaka', 'Köttbulle'], ['Spik', 'Skruv'],
     ['Sudd', 'Tvål'], ['Kakform', 'Julgransstjärna'], ['Kakform', 'Adventsstjärna']
   ])('%s och %s ligger aldrig på samma hand', (a, b) => { expect(alike(a, b)).toBe(true) })
+})
+
+// Ägaren 2026-12-30 (#1291): vuxnas alternativ har med ord som liknar det rätta i form och färg.
+describe('lika ord', () => {
+  const byId = new Map(DRAWING_WORDS.map(w => [cardId(w), w]))
+  const draw = (limit: number) => Math.floor(Math.random() * limit)
+  const hand = (right: string, player: string) => startTurn('a', DRAWING_WORDS.filter(w => w !== right), draw, ['b', 'kid'], ['kid'])!.cards[player]!.map(id => byId.get(id)!)
+
+  it.each(SIMILAR)('%s och %s är olika ord i listan som går att skilja åt', (a, b) => {
+    expect(DRAWING_WORDS).toContain(a)
+    expect(DRAWING_WORDS).toContain(b)
+    expect(alike(a, b)).toBe(false)
+  })
+
+  it.each(SIMILAR)('en vuxen ser %s tillsammans med %s, vilket av dem som än är rätt', (a, b) => {
+    expect(hand(a, 'b')).toEqual(expect.arrayContaining([a, b]))
+    expect(hand(b, 'b')).toEqual(expect.arrayContaining([a, b]))
+  })
+
+  it('handen är fortfarande 50 kort utan förväxlingsbara, och barnens är bara lätta motiv', () => {
+    for (const [a] of SIMILAR) {
+      const grown = hand(a, 'b')
+      expect(new Set(grown).size).toBe(50)
+      expect(grown.flatMap((x, i) => grown.slice(i + 1).filter(y => alike(x, y)))).toEqual([])
+      expect(hand(a, 'kid').filter(w => w !== a && !EASY.includes(w))).toEqual([])
+    }
+  })
+
+  it('en mugg kan aldrig förväxlas med en kopp, och gummistöveln inte med en stövel', () => {
+    expect(alike('Mugg', 'Kopp') && alike('Mugg', 'Glöggmugg') && alike('Gummistövel', 'Stövlar')).toBe(true)
+  })
 })
