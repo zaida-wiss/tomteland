@@ -33,7 +33,8 @@ export function SoundButton() {
 export const endQuestion = 'Avsluta spelet?\nSpelarnas namn, bilder och anteckningar raderas och rummet stängs. Spelet går inte att fortsätta.'
 
 // TV:ns val. Få ord, tydliga symboler och bekräftelse för det som inte går att ångra.
-export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
+// `remote` är mobilen som har fått TV-kontrollen (#1213): bara det som för spelet framåt.
+export function HostBar({ game, host, end, viewer, remote }: { viewer?: boolean, remote?: boolean, game: GameView, host: (action: Parameters<ClientEvents['host']>[0], step?: HostStep) => void, end: () => void }) {
   const timing = (!!game.timing && game.timing.stage !== 'done') || (!!game.sorting && game.sorting.stage !== 'done')
   const reaction = !!game.reaction && game.reaction.stage !== 'done'
   const betting = !!game.bet && game.bet.stage !== 'done'
@@ -44,16 +45,17 @@ export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: G
   const sure = (question: string, then: () => void) => { if (confirm(question)) then() }
   // Webbläsare släpper bara fram ljud efter första tryck. Det räcker med vilket tryck som helst på TV:n.
   useEffect(() => {
+    if (remote) return
     const unlock = () => enableBell()
     document.addEventListener('pointerdown', unlock, { once: true })
     document.addEventListener('keydown', unlock, { once: true })
     return () => { document.removeEventListener('pointerdown', unlock); document.removeEventListener('keydown', unlock) }
-  }, [])
+  }, [remote])
   // En tittare (#994) väljer bara om det ska höras.
   if (viewer) return <div className="host-bar" role="group" aria-label="Ljud"><SoundButton /></div>
   return (
-    <div className="host-bar" role="group" aria-label="TV:ns val">
-      <SoundButton />
+    <div className={remote ? 'tv-kontrollen' : 'host-bar'} role="group" aria-label={remote ? 'TV-kontrollen' : 'TV:ns val'}>
+      {remote ? <span><Icon name="remote" />Du styr TV:n</span> : <SoundButton />}
       {game.phase !== 'lobby' && (game.paused
         ? <button onClick={() => host('resume')} aria-label="Fortsätt spelet" title="Fortsätt spelet"><Icon name="play" /></button>
         : !timing && !reaction && !letters && !skating && !race && !parcel && <button onClick={() => host('pause')} aria-label="Pausa spelet" title="Pausa spelet"><Icon name="pause" /></button>)}
@@ -72,7 +74,7 @@ export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: G
       {game.auction && !game.auction.resolved && !game.paused && (
         <button onClick={() => sure('Hoppa över auktionen? Buden som finns räknas.', () => host('skip'))} aria-label="Hoppa över auktionen" title="Hoppa över auktionen"><Icon name="skip" /></button>
       )}
-      {game.mode === 'mini' && game.preparation && !game.paused && (
+      {!remote && game.mode === 'mini' && game.preparation && !game.paused && (
         <button onClick={() => host('menu')} aria-label="Tillbaka till menyn" title="Tillbaka till menyn"><Icon name="back" /></button>
       )}
       {game.preparation && !game.paused && (
@@ -81,17 +83,17 @@ export function HostBar({ game, host, end, viewer }: { viewer?: boolean, game: G
       {game.final && !game.final.closed && !game.paused && game.final.clock?.stage === 'discussion' && (
         <button onClick={() => sure('Börja betänketiden nu? Då kan de förseglas.', () => host('skip', 'discussion'))} aria-label="Börja betänketiden" title="Börja betänketiden"><Icon name="skip" /></button>
       )}
-      {game.final && !game.final.closed && !game.paused && game.final.clock?.stage !== 'discussion' && (
+      {game.final && !game.final.closed && !game.paused && game.final.clock?.stage !== 'discussion' && !(remote && game.final.clock?.stage === 'thinking') && (
         <button onClick={() => sure('Avsluta slutgissningen? De som inte har förseglat får inte gissa.', () => host('skip', game.final?.clock?.stage))} aria-label="Avsluta slutgissningen" title="Avsluta slutgissningen"><Icon name="skip" /></button>
       )}
-      {game.bet?.stage === 'ready' && !game.paused && (
+      {!remote && game.bet?.stage === 'ready' && !game.paused && (
         <button onClick={() => sure('Byta till en ny utmaning?', () => host('swap'))} aria-label="Byt utmaning" title="Byt utmaning"><Icon name="swap" /></button>
       )}
       {!game.timing?.utslag && (timing || reaction || betting || letters || skating || race || parcel || (!!game.drawing?.match && !game.drawing.match.payouts) || (game.phase !== 'lobby' && game.minigame && !game.minigame.finished)) && (
         <button onClick={() => sure('Hoppa över minispelet?', () => host('skip'))} aria-label="Hoppa över minispelet" title="Hoppa över minispelet"><Icon name="skip" /></button>
       )}
-      {game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}
-      <button className="end" onClick={() => sure(endQuestion, end)} aria-label="Avsluta spelet" title="Avsluta spelet"><Icon name="stop" /></button>
+      {!remote && game.phase !== 'lobby' && <button onClick={() => sure('Börja om spelet? Poängen nollställs.', () => host('restart'))} aria-label="Börja om spelet" title="Börja om spelet"><Icon name="restart" /></button>}
+      {!remote && <button className="end" onClick={() => sure(endQuestion, end)} aria-label="Avsluta spelet" title="Avsluta spelet"><Icon name="stop" /></button>}
     </div>
   )
 }

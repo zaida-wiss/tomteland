@@ -4,7 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
-- Spelledaren kan lämna TV-kontrollen till en spelare – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
+- Spelledaren kan lämna TV-kontrollen till en spelare (i stage) – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
 - Skridsko: hopp, duck och sväng räknas fast huvud eller fötter inte syns: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
 - Undersök poseigenkänning i mobilen för skridskostyrningen (väntar på ägaren) – [#1208](https://github.com/zaida-wiss/tomteland/issues/1208)
 - Riktiga namn i spelet, eget namn störst (i stage; mysteriets vyer väntar på beslut) – [#1134](https://github.com/zaida-wiss/tomteland/issues/1134)
