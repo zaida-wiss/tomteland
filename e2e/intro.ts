@@ -43,7 +43,6 @@ async function answerCalls(phone: Page) {
     // Efter en återanslutning ringer ett obesvarat samtal om från början.
     try {
       await call.getByRole('button', { name: 'Svara' }).click({ timeout: 2000 })
-      await call.getByRole('button', { name: 'Redo', exact: true }).click({ timeout: 8000 })
       await call.getByRole('button', { name: 'Lägg på' }).click({ timeout: 8000 })
     } catch (error) {
       // TV:n kan stänga detektivstugan mitt i samtalet. Då tystnar det och väntar till nästa stuga (#1117).

@@ -34,6 +34,9 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   await expect(ring).toBeInViewport()
   expect(await violations(buyer)).toEqual([])
   await ring.dblclick()
+  // Ett anonymt tips kan ha hunnit ringa före köpet, och räknas inte.
+  const before = (await playedClips(buyer)).length
+  const spoken = async () => (await playedClips(buyer)).slice(before)
 
   await expect(buyer.getByText('Jag är upptagen, kan jag ringa upp om en stund?')).toBeVisible()
   await expectMobileFit(buyer)
@@ -44,9 +47,9 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
   // #1224: hälsningen hörs direkt och ledtråden när den kommer. Ljudknappen läser upp allt igen.
   const rost = ['samtal-lyft', 'samtal-hej-N\\d\\d', 'samtal-provledtrad']
     .map(clip => expect.stringMatching(new RegExp(`^/audio/${clip}\\.mp3 play-and-record$`)))
-  await expect.poll(() => playedClips(buyer)).toEqual(rost)
+  await expect.poll(spoken).toEqual(rost)
   await buyer.getByRole('button', { name: 'Läs upp' }).click()
-  await expect.poll(() => playedClips(buyer)).toEqual([...rost, ...rost])
+  await expect.poll(spoken).toEqual([...rost, ...rost])
   await expect(other.getByRole('dialog')).toHaveCount(0)
   await expect(other.getByText(/Provledtråd|Jag är upptagen/)).toHaveCount(0)
   await buyer.getByRole('button', { name: 'Lägg på' }).click()
