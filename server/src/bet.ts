@@ -7,6 +7,7 @@ import type { GameView } from '@tomteland/shared'
 import { betClip, ORAL_PAIRS } from './betChallenges.js'
 import { stillsam } from './charades.js'
 import type { Game, RoundContext } from './engine.js'
+import { hacking } from './hacker.js'
 
 export const REWARD = 50
 /** Sånger har ingen klocka. Efter två minuter utan Stopp är utmaningen inte klarad. */
@@ -130,7 +131,7 @@ const acted = (bet: Bet, player: string) => (bet.passed ?? []).includes(player) 
 /** De som får satsa: anslutna, inte med i laget som gör utmaningen, och inte redan satsat eller avstått. */
 function eligible(game: Game, bet: Bet, online: string[]) {
   const group = groupOf(bet, bet.queue[0]!)
-  return game.players.filter(p => !game.left.includes(p) && !group.includes(p) && online.includes(p) && !acted(bet, p))
+  return game.players.filter(p => !game.left.includes(p) && !hacking(game, p) && !group.includes(p) && online.includes(p) && !acted(bet, p))
 }
 
 // Fyller på `queue` med `count` turer: den som har haft minst, i fast ordning. Från fyra går de extra
@@ -170,7 +171,7 @@ export function betCloses(bet: Bet): number {
 /** De som tittade på: anslutna, kvar i spelet och inte med i laget som gjorde utmaningen. */
 function watchers(game: Game, bet: Bet, online: string[]) {
   const group = groupOf(bet, bet.queue[0]!)
-  return game.players.filter(p => !game.left.includes(p) && !group.includes(p) && online.includes(p))
+  return game.players.filter(p => !game.left.includes(p) && !hacking(game, p) && !group.includes(p) && online.includes(p))
 }
 
 // Betalar ut en gång: vinsten till varje i laget, och satsningarna efter utfallet.

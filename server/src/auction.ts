@@ -4,7 +4,7 @@ export type Kind = Advantage['kind']
 /** Utbudet i koden. Allt säljs bara i utvecklingsläget (#491). */
 export const AUCTION_ITEMS: Kind[] = ['reveal', 'peek', 'pass', 'hacker', 'point']
 /** Det som säljs i spelet: bara det som går att använda (#1219). */
-export const SOLD_ITEMS: Kind[] = ['point']
+export const SOLD_ITEMS: Kind[] = ['hacker', 'point']
 /** Vad varje sak är (#1074). Mobilen visar texten, TV:n berättar den, och båda spelas upp ur förinspelade klipp. */
 export const ITEMS: Record<Kind, { name: string, text: string }> = {
   reveal: { name: 'Avslöja uppdrag', text: 'Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.' },

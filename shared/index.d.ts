@@ -123,6 +123,8 @@ export interface GameView {
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
+  /** Hacker (#362): platsen för den som den egna spelaren hackar på det här minispelet. */
+  hack?: { seat: number }
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
@@ -167,6 +169,8 @@ export interface GameView {
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
     noPoint?: 'taken' | 'game'
+    /** Hacker går inte att använda: redan använd, utpekad eller för få andra. */
+    noHack?: 'done' | 'pointed' | 'few'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */

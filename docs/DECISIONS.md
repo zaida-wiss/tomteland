@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+
 ## 2026-12-30 – Läsljuden är ägarens egna inspelningar (ägaren, [#1236](https://github.com/zaida-wiss/tomteland/issues/1236))
 Ägaren: ”nu är ljuden och bilderna som de ska vara”. Ersätter datorröstens läsljud. Ljuden har ljusare nisseröst, utom de tonlösa. Tolkning, ej bekräftad: c säger först k-ljudet och sedan s-ljudet. Extraljuden ng, tj, sj och g=j används inte, eftersom spelet inte har sådana brickor.
 
