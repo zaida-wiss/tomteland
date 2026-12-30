@@ -15,6 +15,9 @@ it('rutan säger hur man kommer tillbaka, och att stanna är huvudknappen', () =
   const html = ruta()
   expect(html).toContain('skanna koden på TV:n')
   expect(html).toMatch(/<button[^>]*class="nasta"[^>]*>Stanna kvar</)
-  expect(html).toContain('Håll in för att lämna')
+  // Ägaren 2026-12-30 (#1319): en bekräftelse med röd knapp, inte håll in. Ordet och symbolen bär beskedet, inte bara färgen.
+  expect(html).toMatch(/<button[^>]*class="lamna-ja"[^>]*><svg[^]*?<span>Ja, lämna<\/span>/)
+  expect(html).not.toContain('Håll in')
+  expect(html.indexOf('Stanna kvar')).toBeLessThan(html.indexOf('Ja, lämna'))
   expect(html).not.toContain('går inte att ångra')
 })

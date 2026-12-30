@@ -80,3 +80,9 @@ it('säger allergin efter hälsningen, och ingenting för den som inte har någo
   expect(html).toContain('Jag tål inte nötter.')
   expect(view('talking')).not.toContain('tål inte')
 })
+
+it('ber om hörlurar när nissen ringer, med ljudknapp (#1230)', () => {
+  expect(view('ringing')).toContain('Ta på dig hörlurar eller sänk volymen')
+  expect(view('ringing')).toContain('aria-label="Läs upp uppmaningen"')
+  for (const phase of ['declined', 'talking', 'clue'] as const) expect(view(phase)).not.toContain('sänk volymen')
+})
