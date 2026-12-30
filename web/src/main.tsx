@@ -365,7 +365,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
-      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} nisseFramkommet={game.nisseFramkommet} alarm={game.alarm}
+      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} nisseFramkommet={game.nisseFramkommet} alarm={game.alarm} clues={game.clues} barn={child}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(

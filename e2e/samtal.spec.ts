@@ -91,6 +91,10 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   await expect(message).toHaveText(text)
   await phone.getByRole('button', { name: 'Lägg på' }).click()
   await expect(other.getByRole('heading', { name: 'Anonym Nisse ringer' })).toBeVisible()
+  // #1215: ledtråden antecknas av sig själv, utan hälsningen, som en egen punkt.
+  await phone.getByRole('button', { name: /Spelbok/ }).click()
+  await expect(phone.getByLabel('Mina anteckningar')).toHaveValue('• ' + text.replace('Psst … jag har hört något. ', ''))
+  await phone.getByRole('button', { name: /Spelbok/ }).click()
   // Stugan stängs: det obesvarade tystnar på den andra mobilen och inget ringer på auktionen.
   await skipWait(tv)
   await expect(phone.getByRole('button', { name: 'Avstå', exact: true })).toBeVisible()
