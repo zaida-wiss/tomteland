@@ -40,6 +40,16 @@ Tolkningar, ej bekräftade:
 - Vokalerna har sitt långa ljud, c, s och z låter som s, q som k, w som v och x som ks. b, d, g, h, k, p och t får ett kort ”ə” efter sig.
 - Klippen är gjorda i förväg med nissrösten, utan telefonfilter ([röstskripten](../../../scripts/README.md)). De är inte provlyssnade, och hållbara konsonanter blir korta ([#1236](https://github.com/zaida-wiss/tomteland/issues/1236)).
 
+## Munbild
+Ägaren 2026-12-30, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246): ”Är det möjligt att få en bild på hur munnen och tungan formas när man gör ljudet?” och bilderna ska vara likadana.
+
+Barnet trycker på en bokstav och ser hur munnen formas, i samma stund som läsljudet hörs. Vuxna ser ingen bild. Alla bokstäver, även vokalerna, har den vuxna munnen, med samma beskärning och storlek och bokstaven på samma plats.
+
+Tolkningar, ej bekräftade:
+- Bilden visas ovanför bokstäverna, på samma plats som bilden på ett klarat ord. Ytan har fast höjd, så att bokstäverna inte flyttar sig.
+- Den ligger kvar till nästa tryck eller nästa ord.
+- Bilderna ([web/public/mun](../../../web/public/mun)) är klippta ur ägarens tre bildark med vuxenmun och jämnade till samma format.
+
 ## Bild på ordet
 Ägaren 2026-12-30, [#1225](https://github.com/zaida-wiss/tomteland/issues/1225).
 

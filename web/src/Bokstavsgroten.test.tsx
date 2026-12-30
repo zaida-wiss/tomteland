@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { GameView } from '@tomteland/shared'
 import { BokstavsgrotenMobil, BokstavsgrotenTv } from './Bokstavsgroten'
+import { munbild } from './bokstavsstod'
 
 type Letters = NonNullable<GameView['letters']>
 const names = ['Kanel', 'Snöa', 'Gran']
@@ -105,4 +107,15 @@ it('visar en liten bild på det klarade ordet för barnet, inte för den vuxna',
   // Ett ord utan bild visas som förut.
   expect(shown(true, 'hej')).not.toContain('<img')
   expect(shown(true, 'hej')).toContain('hej')
+})
+
+// #1246: en bild av munnen för varje bokstav som kan ligga i ett ord.
+it('varje svensk bokstav har en munbild', () => {
+  expect(munbild('k')).toBe('/mun/k.webp')
+  expect(['å', 'ä', 'ö'].map(munbild)).toEqual(['/mun/aa.webp', '/mun/ae.webp', '/mun/oe.webp'])
+  for (const letter of 'abcdefghijklmnopqrstuvwxyzåäö') expect(existsSync(new URL('../public' + munbild(letter), import.meta.url)), letter).toBe(true)
+})
+
+it('ingen munbild visas förrän man har tryckt på en bokstav', () => {
+  expect(renderToStaticMarkup(<BokstavsgrotenMobil child letters={mine(['n', 'e', 'r'])} move={() => {}} skip={() => {}} />)).not.toContain('/mun/')
 })

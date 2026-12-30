@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
 Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 
+## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
+Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
+
 ## 2026-12-30 – Ingen auktion med bara Peka ut efter julcharaderna ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Tolkningar (tagna enligt rekommendation, ej bekräftade): Peka ut säljs inte när julcharaderna är spelade, och finns inget annat till salu hålls ingen auktion. Auktionen efter Would you rather hålls alltid. Ingen ersättning byggs för samtals- och uppdragsköpen i auktionssalen: detektivstugan hålls före varje sådan auktion, och köpet där är samma ett per spelare och plats. Se [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
