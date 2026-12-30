@@ -114,7 +114,8 @@ it('den som inte har valt är inte med när spelet startar, och platserna räkna
   await vi.waitFor(() => expect(slow.seen.rejected).toBe(true))
   const again = connect(slow.token)
   again.socket.emit('join', id)
-  await vi.waitFor(() => expect(again.seen.rejected).toBe(true))
+  // #1317 (beslut 2026-12-30): med QR-koden kommer hen sedan in som ny.
+  await vi.waitFor(() => expect(again.seen.game?.joining).toBe('choose'))
 })
 
 it('valet går att ändra i lobbyn men inte när spelet har startat', async () => {
@@ -172,8 +173,9 @@ it('ett barn som väljer efter att mysteriet lottats kommer inte med, och vuxen 
   slow.socket.emit('level', 'child')
   a.socket.emit('level', 'child')
   const late = connect()
+  // #1317: den nya får välja nisse, och räknas inte förrän valet är gjort.
   late.socket.emit('join', id)
-  await vi.waitFor(() => expect(late.seen.rejected).toBe(true))
+  await vi.waitFor(() => expect(late.seen.game?.joining).toBe('choose'))
   a.socket.emit('pause')
   await vi.waitFor(() => expect(a.seen.game?.paused).toBe(true))
   expect(tv.seen.roster.map(p => p.level)).toEqual(['adult', 'adult'])

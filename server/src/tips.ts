@@ -26,7 +26,8 @@ export type Tip = {
 export function dealTips(game: Game, duration: number, draw: (size: number) => number = randomInt): Game {
   if (game.tips?.some(tip => tip.phase === game.phase)) return game
   const dealt = game.players.flatMap((player): Tip[] => {
-    const text = game.tips?.filter(tip => tip.player === player).length ?? 0
+    // Den som kom in mitt i spelet börjar där de andra är (#1317), inte vid den första ledtråden.
+    const text = (game.missed?.[player] ?? 0) + (game.tips?.filter(tip => tip.player === player).length ?? 0)
     return game.left.includes(player) || text >= CALLS ? [] : [{ player, phase: game.phase, rings: draw(duration) + 1, text }]
   })
   return { ...game, tips: [...game.tips ?? [], ...dealt] }

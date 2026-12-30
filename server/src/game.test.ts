@@ -78,9 +78,10 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
     nissar: Object.entries(NISSAR).map(([id, n]) => ({ id, name: n.namn })),
     me: { done: false, started: false, left: false } })
   const late = connect()
-  const full = rejected(late)
-  late.emit('join', id).emit('level', 'adult')
-  await full
+  // #1317 (beslut 2026-12-30): den som kommer efter start får välja nisse i stället för att nekas.
+  const arriving = view(late)
+  late.emit('join', id)
+  expect((await arriving).joining).toBe('choose')
 
   // En frånkopplad nisse som inte har lämnat spelet stoppar aldrig övergången,
   // men anslutna nissar som inte är klara väntas det fortfarande på.

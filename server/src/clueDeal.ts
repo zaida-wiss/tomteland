@@ -34,7 +34,7 @@ export function clueForSale(game: Game, player: string): Ref | undefined {
   if (!bank || !order?.[player]) return
   const reached = (id: string) => Object.values(game.bought ?? {}).filter(refs => refs.includes(id)).length
   const heard = heardSentences(game, player)
-  const known = new Set([...heard.map(clue => clue.id), ...order[player].flatMap(index => calls![index]!), ...game.bought?.[player] ?? []])
+  const known = new Set([...heard.map(clue => clue.id), ...order[player].slice(game.missed?.[player] ?? 0).flatMap(index => calls![index]!), ...game.bought?.[player] ?? []])
   const out = new Set(heard.flatMap(clue => clue.out.map(value => clue.field + value)))
   const start = Math.floor(Math.max(0, game.players.indexOf(player)) * bank.length / game.players.length)
   const free = [...bank.slice(start), ...bank.slice(0, start)].filter(id => !known.has(id) && reached(id) < limit(game.players.length))
