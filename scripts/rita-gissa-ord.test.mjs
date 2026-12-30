@@ -7,16 +7,16 @@ import { ritaGissaKlipp, ritaGissaOrd } from './rita-gissa-ord.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-test('orden-listan i specen har 200 vardagsord och 100 julord', () => {
+test('orden-listan i specen har 216 vardagsord och 100 julord', () => {
   const { vardagsord, julord } = ritaGissaOrd();
-  expect(vardagsord).toHaveLength(200);
+  expect(vardagsord).toHaveLength(216);
   expect(julord).toHaveLength(100);
 });
 
 test('varje ord får ett eget klipp-id', () => {
   const klipp = ritaGissaKlipp();
-  expect(klipp).toHaveLength(300);
-  expect(new Set(klipp.map(({ id }) => id)).size).toBe(300);
+  expect(klipp).toHaveLength(316);
+  expect(new Set(klipp.map(({ id }) => id)).size).toBe(316);
 });
 
 test('inget klipp saknas i web/public/audio', () => {

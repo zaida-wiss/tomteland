@@ -56,7 +56,8 @@ def cut(sheet, number, out):
     first = (number - 1) * 16
     for index, pixels in enumerate(cells):
         word = first + index
-        if word >= 300:
+        # Ark 1–19 är de första 300 orden. Ark 20 (#1291) är vardagsorden 201–216.
+        if number < 20 and word >= 300:
             continue
         if not pixels:
             sys.exit(f'Ruta {index + 1} är tom.')
@@ -65,7 +66,8 @@ def cut(sheet, number, out):
             mask[at] = alpha[at]
         own = image.copy()
         own.putalpha(Image.frombytes('L', (width, height), bytes(mask)))
-        save(own, out / (f'vardag-{word + 1}' if word < 200 else f'jul-{word - 199}'))
+        name = f'vardag-{201 + index}' if number == 20 else f'vardag-{word + 1}' if word < 200 else f'jul-{word - 199}'
+        save(own, out / name)
     print(f'Ark {number} klippt till {out}. Lägg in id:n i server/src/drawingPictures.ts.')
 
 
