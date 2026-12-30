@@ -1265,7 +1265,7 @@ const placeAt = (game: Game) => game.phase.startsWith('round-') ? game.places?.[
 function alarmView(game: Game): GameView['alarm'] {
   const { mystery, phase } = game
   if (!mystery || phase === 'lobby' || phase === 'intro' || game.wyr || game.summary === 'wyr') return
-  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.event), event: mystery.event }
+  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event }
 }
 
 const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result', 'guessResults'] as const

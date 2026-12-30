@@ -3,6 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Hålet i isen och 20 nya barnvänliga mysterier (ägaren, [#1265](https://github.com/zaida-wiss/tomteland/issues/1265))
+Ägaren: ”Och det vill jag ha med, men jag vill ju också ha 20 liknande mysterium som är barnvänliga.” Familjeläget har nu 23 mysterier. Skyldig, föremål, plats och motiv lottas och låses vid start, som förut.
+
+Tolkningar, ej bekräftade: hålet är i en isfigur och inte i sjön, så att texten aldrig säger emot den lottade platsen; prototypens lykta och rykte om en nisse vid sjön är strukna av samma skäl. De nya mysterierna finns bara i familjeläget, räknas som stöld och visar stöldens bild. Texterna är utkast. Står i [mysteriet](specs/MYSTERY_SPEC.md#mysterierna-ägaren-2026-12-30-1265).
+
+## 2026-12-30 – Alla ledtrådar går att lita på i första versionen (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266), [#1267](https://github.com/zaida-wiss/tomteland/issues/1267))
+Ägaren: ”att man ska kunna i spelet i alla fall lita på alla ledtrådar. Det blir för komplicerat i första spelversionen annars.” och ”Ja, det kan fortfarande vara ledtrådar som gör att man tänker till kring källkritiken i alla fall.” Varje ledtråd, också i köpta samtal, är sann. Några får visa varifrån uppgiften kommer, så att man funderar på källan, men ingen blir vilseledd. Opålitliga ledtrådar och grader av trovärdighet hör till en senare version ([#1267](https://github.com/zaida-wiss/tomteland/issues/1267)). Ersätter för första versionen att uppgifter kan vara falska och att spelaren bedömer trovärdigheten.
+
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
 
