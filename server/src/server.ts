@@ -679,6 +679,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
     socket.on('point', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
       ? { type: 'point', player: memberKey, seat } : undefined))
+    socket.on('payfree', () => command(() => room?.players.get(memberKey) === socket ? { type: 'payfree', player: memberKey } : undefined))
     socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
     socket.on('raise', amount => command(() => room?.players.get(memberKey) === socket && Number.isInteger(amount)
       ? { type: 'raise', player: memberKey, amount } : undefined))

@@ -44,6 +44,8 @@ export type Charade = {
   acts?: Act[]
   // Varje gissares senaste valda kort, för utfallet på TV:n. Saknas i spel som sparades före dess.
   picks?: Record<string, string>
+  /** De som har använt Friköp på den här omgången (#557). De lottas inte igen. */
+  passed?: string[]
 }
 
 export type Act = { team: number, actor: string, prompt: string, list: CardList, players: string[] }
@@ -156,7 +158,8 @@ function inTurn(game: Game, participants: string[]): string[] {
   const offset = game.minigame ? game.players.indexOf(game.minigame.actor) + 1 : 0
   const order = [...game.players.slice(offset), ...game.players.slice(0, offset)].filter(p => participants.includes(p))
   const pointed = game.pointing?.target
-  const first = pointed ? Math.max(0, order.indexOf(pointed)) : 0
+  // Den som betalade för att slippa visar inte först, även om ingen ny valdes (#494).
+  const first = Math.max(0, pointed ? order.indexOf(pointed) : order.findIndex(p => !game.pointing?.escaped?.includes(p)))
   return [...order.slice(first), ...order.slice(0, first)]
 }
 
@@ -208,6 +211,43 @@ export function startCharades(game: Game, context: RoundContext): Game {
   }, context)
 }
 
+// Nedräkningen och läsningen (#557): så länge har ingen sett charaden visas.
+const showing = (round: Charade, now: number) => timeLeft(round, now) <= playTime
+
+// De i samma lag som kan lottas i den här omgången när `player` använder Friköp (#557). Tom: det går inte.
+export function swapCandidates(game: Game, player: string, now: number, online?: string[]): string[] {
+  const round = game.minigame
+  if (!game.series || !round || round.finished || game.paused || !isActor(round, player) || showing(round, now)) return []
+  const team = round.acts ? actOf(round, player).players : round.participants
+  return team.filter(p => p !== player && !game.left.includes(p) && !round.passed?.includes(p) && (!online || online.includes(p)))
+}
+
+// Friköp för den lottade (#557): en ny i samma lag, enligt samma regler, med egen fras. Klockan börjar om.
+export function swapActor(game: Game, player: string, context: RoundContext): Game | undefined {
+  const candidates = swapCandidates(game, player, context.now, context.online)
+  if (!candidates.length) return
+  const round = game.minigame!
+  const series = game.series!
+  const act = actOf(round, player)
+  const shown = [...series.shown]
+  shown.splice(shown.lastIndexOf(player), 1)
+  const before = { ...game, series: { ...series, shown } }
+  const team = series.teams?.[act.team]
+  const order = series.teams ? team!.length <= turnCount ? team : undefined : series.order
+  const actor = order ? rotate(before, order, candidates) : draw(before, candidates, context)
+  const fresh = prompted(game, actor, round.acts ? act.players : round.participants, context)
+  const passed = [...round.passed ?? [], player]
+  let minigame: Charade = { ...fresh, passed }
+  if (round.acts) {
+    const acts = round.acts.map(each => each.actor === player ? { ...each, actor, prompt: fresh.prompt, list: fresh.list } : each)
+    const cards = { ...round.cards, ...fresh.cards }
+    delete cards[actor]
+    const { actor: first, prompt, list } = acts[0]!
+    minigame = { ...round, actor: first, prompt, list, acts, cards, played: fresh.played, deadline: fresh.deadline, passed }
+  }
+  return { ...game, series: { ...series, shown: [...shown, actor] }, minigame }
+}
+
 // Startar nästa charad. Den som har lämnat visar ingen. Är alla spelade, eller färre än två kvar, delas pengarna ut.
 // Har för många tappat nätet pausas spelet i stället, så att charaden finns kvar när de är tillbaka.
 export function nextTurn(game: Game, context: RoundContext): Game {
@@ -247,7 +287,8 @@ function rotate(game: Game, order: string[], present: string[]): string {
 function draw(game: Game, present: string[], context: RoundContext): string {
   const shown = game.series!.shown
   const unshown = present.filter(p => !shown.includes(p))
-  const candidates = unshown.length ? unshown : present
+  const paid = shown.length ? [] : game.pointing?.escaped ?? []
+  const candidates = [unshown, present].map(list => list.filter(p => !paid.includes(p))).find(list => list.length) ?? present
   const online = candidates.filter(p => context.online.includes(p))
   const pointed = game.pointing?.target
   if (pointed && unshown.includes(pointed)) return pointed

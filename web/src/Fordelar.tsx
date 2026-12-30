@@ -39,6 +39,8 @@ export function FordelSvar({ answer: { kind, seat, found, text, clip }, names = 
 type ValProps = {
   advantage: Advantage, choices: Choice[], usable: boolean, target?: number
   pick: (seat: number) => void, back: () => void, use: (id: string, target?: number) => void, noPoint?: NoPoint, noHack?: NoHack
+  /** Friköp går bara att använda när man kan slippa (#494, #557). */
+  escape?: GameView['escape']
 }
 type NoHack = NonNullable<GameView['preparation']>['noHack']
 const NO_HACK = { done: 'Du hackar redan någon. Den här finns kvar.', pointed: 'Du är utpekad och kan inte stå över.', few: 'Minst två måste spela minispelet.' }
@@ -46,8 +48,13 @@ type NoPoint = NonNullable<GameView['preparation']>['noPoint']
 const NO_POINT = { taken: 'Någon annan har redan använt Peka ut. Din finns kvar.', game: 'Går att använda före julcharader.' }
 
 // En vald fördel: vad den gör, vem den gäller och Använd. Först Använd förbrukar den (#632).
-export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, target, pick, back, use, noPoint, noHack }: ValProps) {
-  const { name, text, picks } = KINDS[kind]
+export function FordelVal({ advantage: { id, kind }, choices: all, usable: ready, target, pick, back, use, noPoint, noHack, escape }: ValProps) {
+  const { name, text } = KINDS[kind]
+  const friend = kind === 'pass'
+  const way = friend && escape?.pass ? escape : undefined
+  const picks = friend ? !!way?.choices.length : KINDS[kind].picks
+  const choices = way ? all.filter(choice => way.choices.includes(choice.seat)) : all
+  const allowed = friend ? !!way : ready
   const chosen = picks && choices.some(choice => choice.seat === target)
   const blocked = kind === 'point' ? noPoint && NO_POINT[noPoint] : kind === 'hacker' ? noHack && NO_HACK[noHack] : undefined
   return (
@@ -56,7 +63,7 @@ export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, t
       <h3><Bild name={kind} />{name}</h3>
       <p>{text}</p>
       {picks && <ElfPicker label="Välj en spelare" choices={choices} selected={target} onPick={pick} />}
-      {!allowed && <p>Går att använda när det står Snart minispel.</p>}
+      {!allowed && <p>{friend ? 'Går att använda när du blir utpekad eller lottad att visa.' : 'Går att använda när det står Snart minispel.'}</p>}
       {blocked && <p>{blocked}</p>}
       <button type="button" className="fordelar-anvand" disabled={!allowed || !!blocked || (picks && !chosen)}
         onClick={() => use(id, picks ? target : undefined)}><Icon name="use" />Använd</button>
@@ -65,8 +72,8 @@ export function FordelVal({ advantage: { id, kind }, choices, usable: allowed, t
 }
 
 // Spelarens egna fördelar i en låda längst ner till vänster (#449).
-export function Fordelar({ advantages = [], choices = [], usable: allowed = false, noPoint, noHack, use }: {
-  advantages?: Advantage[], choices?: Choice[], usable?: boolean, noPoint?: NoPoint, noHack?: NoHack, use: (id: string, target?: number) => void
+export function Fordelar({ advantages = [], choices = [], usable: allowed = false, noPoint, noHack, escape, use }: {
+  advantages?: Advantage[], choices?: Choice[], usable?: boolean, noPoint?: NoPoint, noHack?: NoHack, escape?: GameView['escape'], use: (id: string, target?: number) => void
 }) {
   const [chosen, setChosen] = useState<string>()
   const [target, setTarget] = useState<number>()
@@ -80,7 +87,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
     // Fälls lådan in har ingenting hänt, och nästa gång börjar man om från listan.
     <Lada name="fordelar" side="left" label="Dina fördelar" empty="Inga fördelar" flik={flik} onClose={() => choose()}>
       {advantage
-        ? <FordelVal advantage={advantage} choices={choices} usable={allowed} noPoint={noPoint} noHack={noHack} target={target} pick={setTarget} back={() => { flik.current?.focus(); choose() }}
+        ? <FordelVal advantage={advantage} escape={escape} choices={choices} usable={allowed} noPoint={noPoint} noHack={noHack} target={target} pick={setTarget} back={() => { flik.current?.focus(); choose() }}
           use={(id, seat) => { flik.current?.focus(); use(id, seat) }} />
         : advantages.length > 0
           ? <ul>{advantages.map(({ id, kind }) => <li key={id}>

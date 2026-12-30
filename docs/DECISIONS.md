@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Friköp är byggt och säljs (tolkningar ej bekräftade, #494 och #557)
+Ingår i beslutet att alla fem fördelar säljs. Gäller den utpekade och den lottade visaren, och förbrukas aldrig utan verkan. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
+
 ## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
 Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
 
