@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Varje nisse hör till en plats efter sin syssla (ägaren, [#901](https://github.com/zaida-wiss/tomteland/issues/901)). Byggt
+Ägaren: ja, koppla varje nisse till en plats efter rollen, så länge det inte gör mysteriet för förutsägbart att lösa. Platsen är fast och står i nissens text. Tolkningar, ej bekräftade: tre nissar per plats; fem av 30 skyldiga hör till platsen där det hände, aldrig två vid samma plats; parningen och meningarna är förslag. Står i [nissarna](specs/NISSAR_SPEC.md#varje-nisses-plats-i-byn-ägaren-2026-12-30).
+
 ## 2026-12-30 – Ledtrådarna i spelboken går att få upplästa (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303), [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)). Byggt
 Både barn och vuxna får sina ledtrådar i spelboken, och varje ledtråd går att läsa upp. Barn kan spela upp samtalet igen efter att de har lagt på, med en ljudknapp vid ledtråden. Tolkningar, ej bekräftade: vuxna får samma knapp; ledtråden står både i listan och som egen punkt i anteckningarna. Står i [mobilen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 
