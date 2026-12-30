@@ -9,7 +9,6 @@
 - Senare version: källkritik, ledtrådar med olika trovärdighet – [#1267](https://github.com/zaida-wiss/tomteland/issues/1267)
 - Nissarnas karaktärer varierar med mysteriet – [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)
 - Egenheter per nisse i nivåer: förtjusning, rädsla, allergi och något unikt – [#1270](https://github.com/zaida-wiss/tomteland/issues/1270)
-- Tidtagningen: grön start och röd stopp för barn, klockan startar själv för vuxna – [#1262](https://github.com/zaida-wiss/tomteland/issues/1262)
 - Tidtagningen: grön Start för barn, röd Stopp, och vuxnas klocka går själv (i stage) – [#1262](https://github.com/zaida-wiss/tomteland/issues/1262)
 - Spelledaren kan lämna TV-kontrollen till en spelare (i stage) – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
 - Skridsko: hopp, duck och sväng räknas fast huvud eller fötter inte syns: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
