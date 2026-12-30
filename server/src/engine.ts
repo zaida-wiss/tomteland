@@ -301,7 +301,8 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
     if (game.drawingMatch && !game.drawingMatch.result) return
     const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
     const state = players.length >= 2 ? startMatch(players, game.drawingWords ?? [], game.left, context) : undefined
-    return state && { ...game, drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
+    return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
+      drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
   }
   // Gissaren hör till turen med hens kort, alla andra kommandon till ritarens egen tur.
   const index = game.drawing?.findIndex(turn => command.type === 'drawguess' ? !!turn.cards[command.player] : turn.drawer === command.player) ?? -1

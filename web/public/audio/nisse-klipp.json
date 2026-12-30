@@ -228,5 +228,11 @@
   "samtal-hej-N28": "Hej, det är Glitter.",
   "samtal-hej-N29": "Hej, det är Halm.",
   "samtal-hej-N30": "Hej, det är Julros.",
-  "samtal-provledtrad": "Provledtråd: jag såg fotspår i snön bakom bageriet."
+  "samtal-provledtrad": "Provledtråd: jag såg fotspår i snön bakom bageriet.",
+  "samtal-allergi-notter": "Jag tål inte nötter.",
+  "samtal-allergi-mjolk": "Jag tål inte mjölk.",
+  "samtal-allergi-palsdjur": "Jag tål inte pälsdjur, inte ens renar.",
+  "samtal-allergi-saffran": "Jag tål inte saffran.",
+  "samtal-allergi-gran": "Jag tål inte gran.",
+  "samtal-allergi-glitter": "Jag tål inte glitter."
 }

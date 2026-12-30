@@ -175,7 +175,8 @@ export interface GameView {
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
     /** `hello` och `clip` är röstklippen för hälsningen och ledtråden (#1224). */
-    active?: { villager: string, name: string, clue: string, hello: string, clip: string }
+    /** `allergy`: det nissen säger om sin allergi, och klippet för det (#1148). Saknas för den som inte har någon. */
+    active?: { villager: string, name: string, clue: string, hello: string, clip: string, allergy?: { text: string, clip: string } }
     /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
     queued?: true
   }
