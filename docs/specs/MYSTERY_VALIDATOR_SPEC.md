@@ -17,7 +17,7 @@ Exakt representation av fakta och logiska villkor, hur informationsvärde och r�
 
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
-- Ersatt 2026-12-30, se [mysteriet](MYSTERY_SPEC.md#beslutat-2026-12-30-men-inte-byggt). Tidigare: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
+- Ersatt 2026-12-30, se [mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade). Tidigare: Validator kontrollerar att ledtrådarna utan gissningsrespons inte ger entydig lösning före tionde minispelet (tidigare femte rundan). Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
 
 
 ## 2026-12-18 – Nisse kvar vid permanent utträde
