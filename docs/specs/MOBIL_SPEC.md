@@ -78,6 +78,7 @@ Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekr�
 
 Gäller alla samtal, anonyma och köpta ([#1224](https://github.com/zaida-wiss/tomteland/issues/1224)).
 
+- Medan det ringer står det ”Ta på dig hörlurar eller sänk volymen” vid gröna luren, på alla telefoner, och en ljudknapp läser upp det (`samtal-horlurar.mp3`, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Man väljer själv; svarar man utan hörlurar kan rösten höras i högtalaren.
 - Man trycker på den gröna luren och hör direkt. Ingen Redo-knapp. Texten står på skärmen.
 - Först en sekunds tystnad (`samtal-lyft.mp3`), så att mobilen hinner till örat (tolkning).
 - Ljudknappen läser upp samtalet igen, hur många gånger man vill, tills man lägger på. Ett nytt tryck medan rösten hörs stoppar den.
