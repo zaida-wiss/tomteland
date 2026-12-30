@@ -67,11 +67,18 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
     : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
   const grader = bedomning.las(alternativ.length, kategori)
   const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))
+  // Krysset försvinner med boken, så fokus går tillbaka till spelbokens symbol (#1304).
+  const stang = () => {
+    if (vaxla) vaxla(); else setEgen(false)
+    document.querySelector<HTMLButtonElement>('.spelbok-knapp')?.focus()
+  }
   return (
     <div className="spelbok">
       {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
+          {/* Överst till höger, och kvar där när sidan rullar (#1304). */}
+          <SymbolButton name="close" label="Stäng boken" className="spelbok-stang" onClick={stang} />
           {/* Listan behöver höjden (#1237): larmet står över anteckningarna och repliken, inte över misstankarna. */}
           {alarm && flik !== 'misstankar' && (
             <div className="spelbok-larm">

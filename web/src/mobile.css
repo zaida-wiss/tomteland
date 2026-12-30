@@ -78,6 +78,9 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
+  & .spelbok { --lucka: .3rem }
+  /* Tre flikar delar raden med krysset (#1304). */
+  & .spelbok-stang + .spelbok-flikar { gap: .25rem; & button { min-width: 48px; font-size: .85rem } & button[aria-label] { flex: 0 0 48px } }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
   /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
@@ -122,6 +125,7 @@ main:not(.tv):has(.gissning-val) {
     & section { padding: .25rem }
     & .game { margin: 0 }
     & .spelbok, & .misstankar { gap: .2rem }
+    & .spelbok { --lucka: .2rem }
     & .spelbok-knapp, & .spelbok-flikar button { padding: .1rem }
   }
 }
