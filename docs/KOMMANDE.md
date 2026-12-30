@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Kameravyernas Redo och Starta har samma stil som resten (i stage) – [#1302](https://github.com/zaida-wiss/tomteland/issues/1302)
 - ”Ta på dig hörlurar eller sänk volymen” när nissen ringer (i stage) – [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)
 - Alla får köra i varje minispel, med kortare spel och val av ritare som tillval (i stage); prova med många spelare på riktig TV – [#1288](https://github.com/zaida-wiss/tomteland/issues/1288)
 - Hörda ledtrådar går att få upplästa i spelboken (i stage) – [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)
