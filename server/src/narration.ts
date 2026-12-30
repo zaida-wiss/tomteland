@@ -33,6 +33,8 @@ export function narrationManuscript(): Record<string, string> {
       'Bokstavsgröten är serverad. Flytta på bokstäverna på mobilen tills det blir ett ord. Lös så många ord ni hinner på sex minuter.',
     // Medan de dolda buden läggs (#1074). Samma ord som mobilen har om varje sak.
     'berattare-auktion': `Nu är det auktion. Det här kan ni bjuda på. ${Object.values(auctionManuscript()).join(' ')}`,
+    // I spelet säljs bara Peka ut (#1219).
+    'berattare-auktion-point': `Nu är det auktion. Det här kan ni bjuda på. ${auctionManuscript()['fordel-point']}`,
     ...larm(),
     ...quipManuscript(),
     'berattare-pausat':
@@ -73,7 +75,8 @@ export function scripted(game: Game): string | undefined {
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
-  if (game.auction) return game.auction.resolved || game.auction.war ? undefined : 'berattare-auktion'
+  if (game.auction) return game.auction.resolved || game.auction.war ? undefined
+    : game.auction.items.join() === 'point' ? 'berattare-auktion-point' : 'berattare-auktion'
   // Resultatet visas utan berättare (#760).
   if (game.summary) return
   // Tyst under fönstret före minispelet (#322).
