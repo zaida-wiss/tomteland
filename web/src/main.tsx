@@ -175,7 +175,7 @@ function lage(game: GameView) {
   return { playing, drawing, skating, race, betting, letters, parcel, reaction, timing, bidding, again, klar }
 }
 
-function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
+function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?: boolean, liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
   const me = game.me
   // Spelarnas förnamn i stället för nissenamnen (#1134). Mysteriets vyer behåller nissenamnen (game.names),
   // eftersom ledtrådar och berättartexter nämner dem.
@@ -233,7 +233,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
             next={() => { if (socket.connected) socket.emit('wyrnext') }} />)}
       {game.drawing && (tv
         ? <DrawingTv drawing={game.drawing} names={namn} profiles={profiles} paused={game.paused} lives={liveStrokes} />
-        : <DrawingMobile paused={game.paused} drawing={game.drawing}
+        : <DrawingMobile paused={game.paused} drawing={game.drawing} child={child}
             ready={() => { if (socket.connected) socket.emit('drawready') }}
             send={stroke => { if (socket.connected) socket.emit('stroke', stroke) }}
             guess={card => { if (socket.connected) socket.emit('drawguess', card) }}
@@ -326,7 +326,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
                   ? { votes: game.preparation.votes, needed: game.needed, voted: game.preparation.voted, start: () => { if (socket.connected) socket.emit('override', game.phase) } } : undefined}
                 ready={game.preparation && game.me && !game.preparation.ready
                   ? () => { if (socket.connected) socket.emit('ready', game.phase) } : undefined} />))}
-          {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles}
+          {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles} child={child}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={namn} profiles={profiles} />}
           {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
@@ -347,17 +347,17 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
           {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
-          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar}
             price={game.final.price}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal
-            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} profiles={profiles} />
+            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
             : game.winner && <Vinnare winner={game.winner} names={namn} />}
           {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && game.guess && (
-            <Gissning profiles={profiles} guess={game.guess} names={game.names}
+            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}
               open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
@@ -365,7 +365,7 @@ function Game({ game, players, mySeat, profiles, liveStrokes }: { liveStrokes?: 
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
-      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet} alarm={game.alarm}
+      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} alarm={game.alarm}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(
@@ -701,7 +701,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
+              {game && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

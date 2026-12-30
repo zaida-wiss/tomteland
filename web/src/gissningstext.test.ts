@@ -13,8 +13,8 @@ describe('gissning', () => {
   })
 
   it('är komplett först när alla fyra val är gjorda', () => {
-    expect(complete({ culprit: 1, item: 'säck', place: 'ladan', motive: 'avund' })).toBe(true)
-    expect(complete({ culprit: 1, item: 'säck', place: 'ladan' })).toBe(false)
+    expect(complete({ culprit: 'N01', item: 'säck', place: 'ladan', motive: 'avund' })).toBe(true)
+    expect(complete({ culprit: 'N01', item: 'säck', place: 'ladan' })).toBe(false)
     expect(complete({})).toBe(false)
   })
 })

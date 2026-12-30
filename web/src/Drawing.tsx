@@ -144,7 +144,9 @@ export function DrawingTv({ drawing, names, profiles, paused, live, lives }: { d
 }
 
 // Mobilen: ritaren trycker på Redo, ser bilden och ordet och ritar med fingret. Andra gissar genom att trycka på en bild.
-export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendLive, undo, clear }: {
+export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendLive, undo, clear, child }: {
+  /** Den egna spelaren spelar som barn (#1194). */
+  child?: boolean,
   drawing: Drawing, ready: () => void, send: (stroke: Stroke) => void,
   guess: (card: string) => void, skip: (nr: number) => void, paused?: boolean,
   sendLive?: (stroke: Stroke) => void, undo?: (nr: number) => void, clear?: (nr: number) => void
@@ -174,7 +176,7 @@ export function DrawingMobile({ drawing, ready, send, guess, skip, paused, sendL
     if (drawing.cards) return (
       <section className="drawing drawing-gissa" aria-label="Rita-gissa">
         <p className="drawing-status">{team && <>{teamName(match!.team!)} · </>}Vad ritas?{drawing.remaining !== undefined && <Seconds remaining={drawing.remaining} paused={paused || drawing.away} />}</p>
-        <CharadeCards key={drawing.nr} cards={drawing.cards} lock={drawing.lock} guess={guess} folder="rita" label="Vad ritas?" />
+        <CharadeCards key={drawing.nr} cards={drawing.cards} lock={drawing.lock} guess={guess} folder="rita" label="Vad ritas?" child={child} />
       </section>
     )
     return <div className="drawing">{team}<p role="status">{drawing.solved && seat ? `Rätt! +${match?.won[match.correct.indexOf(seat)]} poäng.` : 'Titta på TV:n.'}</p></div>

@@ -145,7 +145,10 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
       const portrait = tv.locator('.player-bar [data-nisse]').first()
       const selectedId = await portrait.getAttribute('data-nisse')
       await phone.getByRole('button', { name: 'Misstänkt', exact: true }).click()
-      await phone.getByRole('group', { name: 'Välj misstänkt' }).locator('.valslista-rad').nth(0).click()
+      // Alla 30 nissar står i listan (#1217); välj den som den första spelaren spelar.
+      const culprits = phone.getByRole('group', { name: 'Välj misstänkt' }).locator('.valslista-rad')
+      await expect(culprits).toHaveCount(30)
+      await culprits.filter({ has: phone.locator(`[data-nisse="${selectedId}"]`) }).click()
       await expect(phone.locator('.gissning-val [data-nisse]')).toHaveAttribute('data-nisse', selectedId!)
       await expectMobileFit(phone)
       // Beslut 2026-12-24 (#684): platser är en lista som scrollas neråt, utan svep. Ett tryck väljer och stänger listan.
@@ -210,7 +213,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await skipIntro(tv)
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
-  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(4)
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 5' })).toHaveCount(30)
   await expectMobileFit(phones[0])
   // #685: även med en rad utfälld skrollar bara listan, aldrig sidan.
   await phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first().click()

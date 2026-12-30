@@ -68,9 +68,11 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   const rader = phones[0].getByRole('group')
-  await expect(rader).toHaveCount(2)
+  // Alla 30 nissar går att misstänka, också de som ingen spelar (#1217).
+  await expect(rader).toHaveCount(30)
+  await expect(rader.locator('[data-nisse]')).toHaveCount(30)
   // Alla börjar på grad 3.
-  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
+  await expect(phones[0].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(30)
   const egetPortratt = async () => {
     for (const [nisse, id] of nissar) {
       const rad = phones[0].getByRole('group', { name: nisse, exact: true })
@@ -79,7 +81,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   }
   await egetPortratt()
   // #685: utfällningen visar det alla fått veta. Den finns bara i telefonen, aldrig på TV:n.
-  const forsta = phones[0].getByRole('button', { name: /Vad som framkommit om/ }).first()
+  const forsta = phones[0].getByRole('group', { name: [...nissar.keys()][0], exact: true }).getByRole('button', { name: /Vad som framkommit om/ })
   await forsta.click()
   await expect(forsta).toHaveAttribute('aria-expanded', 'true')
   await expect(phones[0].getByRole('region', { name: /Framkommet om/ })).toHaveText(/(Hjälper till hos|Är granne med) /)
@@ -115,7 +117,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   // Den andra telefonen ser inget.
   await phones[1].getByRole('button', { name: /Spelbok/ }).click()
   await phones[1].getByRole('tab', { name: /Misstankar/ }).click()
-  await expect(phones[1].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(2)
+  await expect(phones[1].getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(30)
   for (const phone of phones) await phone.close()
 })
 
@@ -139,7 +141,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
   const rader = phones[0].getByRole('group')
-  await expect(rader).toHaveCount(2)
+  await expect(rader).toHaveCount(30)
   const [forst, sist] = await rader.evaluateAll(rows => rows.map(rad => rad.getAttribute('aria-label')!))
   const forstRad = rader.filter({ has: phones[0].getByText(forst, { exact: true }) })
   const sistRad = rader.filter({ has: phones[0].getByText(sist, { exact: true }) })
@@ -170,6 +172,8 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
   // Dra över märkena: sist går upp till grad 5 och ligger överst, så att raden under den inte flyttar sig när man drar i den.
   await sistRad.getByRole('button', { name: 'Misstankegrad 5' }).click()
   await expect(rader.first()).toHaveAttribute('aria-label', sist)
+  // Med 30 nissar skrollar listan (#1217).
+  await forstRad.scrollIntoViewIfNeeded()
   const mark = (grad: number) => forstRad.getByRole('button', { name: 'Misstankegrad ' + grad }).boundingBox()
   const tre = await mark(3)
   const ett = await mark(1)
@@ -250,7 +254,7 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
   const kategori = (namn: string) => phone.getByRole('tab', { name: namn, exact: true })
   await oppna()
   await expect(kategori('Vem')).toHaveAttribute('aria-selected', 'true')
-  await expect(rader).toHaveCount(2)
+  await expect(rader).toHaveCount(30)
   const innan = frames
   const valda: Record<string, string> = {}
   for (const namn of ['Föremål', 'Plats', 'Motiv']) {

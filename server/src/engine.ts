@@ -1,5 +1,6 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { presentation, framkommet, alarmText } from './presentation.js'
+import { NISSAR, NISSE_IDS } from './nisseTexter.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
 import { narration, narrationManuscript, scripted, larmId } from './narration.js'
@@ -1104,7 +1105,7 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  return { culprit: game.players.indexOf(culprit) + 1, item, place, motive, event: game.mystery!.event }
+  return { culprit, item, place, motive, event: game.mystery!.event }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -1121,7 +1122,7 @@ function guessView(game: Game, player: string) {
 
 // Valen är hela paketets utbud i katalogens ordning; inget pekar ut den rätta lösningen.
 function guessOptions(game: Game) {
-  return { culprit: game.players.map((_, index) => index + 1), ...choices(game.mystery!) }
+  return { culprit: [...NISSE_IDS], ...choices(game.mystery!) }
 }
 
 function choices(mystery: Mystery) {
@@ -1161,6 +1162,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   const seen: GameView = {
     ...game.mystery && game.mystery.tone !== 'traditional' && { tone: game.mystery.tone },
     ...names && { names },
+    ...game.mystery && { nissar: NISSE_IDS.map(id => ({ id, name: NISSAR[id]!.namn })) },
     ...placeAt(game) && { place: placeAt(game) },
     ...player === undefined && { story: presentation(game), ...spoken && { narration: spoken } },
     ...written && { narrationText: narrationManuscript()[written] },

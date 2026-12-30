@@ -106,7 +106,7 @@
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215)
-- Alla 30 nissar kan misstänkas och vara skyldiga – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
+- Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)
 - Auktionen påslagen i spelet, med bara Peka ut (i stage) – [#1219](https://github.com/zaida-wiss/tomteland/issues/1219)
 - Informationen om nissarna fylls på under spelet – [#1221](https://github.com/zaida-wiss/tomteland/issues/1221)

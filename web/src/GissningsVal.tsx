@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ElfPortrait } from './ElfPortrait'
 import type { ElfProfile, GameView } from '@tomteland/shared'
-import { nisseName, type Val } from './gissningstext'
+import { elfName, type Val } from './gissningstext'
 import { caption, Picture, Valslista, type Rad } from './Valslista'
 import './gissning.css'
 
@@ -14,7 +14,7 @@ type Props = {
   val: Val
   change: (val: Val) => void
   profiles: Profiles
-  names?: string[]
+  nissar?: GameView['nissar']
   label?: string
   /** Knapparna under valen. De göms medan en lista är öppen. */
   children: ReactNode
@@ -26,11 +26,11 @@ const labels: Record<Field, string> = { culprit: 'Misstänkt', item: 'Föremål'
 const order: Field[] = ['culprit', 'item', 'place', 'motive']
 
 // De fyra valen i en gissning, lika för den tidiga gissningen och finalen. Varje val är en lista som scrollas neråt.
-export function GissningsVal({ options, val, change, profiles, names, label, children }: Props) {
+export function GissningsVal({ options, val, change, profiles, nissar, label, children }: Props) {
   const [field, setField] = useState<Field>()
   if (field) {
     return <div className="gissning-val">
-      <Valslista label={'Välj ' + labels[field].toLowerCase()} rader={radsFor(field, options, profiles, names)}
+      <Valslista label={'Välj ' + labels[field].toLowerCase()} rader={radsFor(field, options, profiles, nissar)}
         valt={valueOf(field, val)} close={value => {
           if (value !== undefined) change(withValue(val, field, value))
           setField(undefined)
@@ -41,7 +41,7 @@ export function GissningsVal({ options, val, change, profiles, names, label, chi
     <div className="gissning-val" role={label ? 'group' : undefined} aria-label={label}>
       {order.map(key => {
         const value = valueOf(key, val)
-        const text = value === undefined ? labels[key] : shown(key, value, names)
+        const text = value === undefined ? labels[key] : shown(key, value, nissar)
         // Namnet måste innehålla det synliga ordet (WCAG 2.5.3).
         return <button key={key} type="button" className="valslista-start"
           aria-label={value === undefined ? labels[key] : `${labels[key]}: ${text}`} onClick={() => setField(key)}>
@@ -61,28 +61,29 @@ function valueOf(field: Field, val: Val): string | undefined {
 }
 
 function withValue(val: Val, field: Field, value: string): Val {
-  return field === 'culprit' ? { ...val, culprit: Number(value) } : { ...val, [field]: value }
+  return { ...val, [field]: value }
 }
 
-function shown(field: Field, value: string, names?: string[]) {
-  if (field === 'culprit') return nisseName(Number(value), names)
+function shown(field: Field, value: string, nissar?: GameView['nissar']) {
+  if (field === 'culprit') return elfName(value, nissar)
   if (field === 'item') return value
   return caption(value)
 }
 
 function startBild(field: Field, value: string | undefined, profiles: Profiles): ReactNode {
   if (field === 'culprit') {
-    const profile = profiles.find(p => String(p.seat) === value)
-    return profile ? <ElfPortrait {...profile} /> : '🕵️'
+    if (value === undefined) return '🕵️'
+    // En spelad nisse har spelarens foto.
+    return <ElfPortrait {...profiles.find(p => p.id === value)} id={value} />
   }
   if (field === 'item') return '🎁'
   if (value !== undefined) return <Picture value={value} />
   return field === 'place' ? '⌖' : '?'
 }
 
-function radsFor(field: Field, options: Options, profiles: Profiles, names?: string[]): Rad[] {
-  if (field === 'culprit') return options.culprit.map(seat => ({
-    value: String(seat), namn: nisseName(seat, names), bild: startBild(field, String(seat), profiles)
+function radsFor(field: Field, options: Options, profiles: Profiles, nissar?: GameView['nissar']): Rad[] {
+  if (field === 'culprit') return options.culprit.map(id => ({
+    value: id, namn: elfName(id, nissar), bild: startBild(field, id, profiles)
   }))
   if (field === 'item') return options.item.map(item => ({ value: item, namn: item, bild: '🎁' }))
   return options[field].map(value => ({ value, namn: caption(value), bild: <Picture value={value} /> }))

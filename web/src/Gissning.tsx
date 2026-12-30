@@ -8,22 +8,22 @@ import './gissning.css'
 type Props = {
   guess: NonNullable<GameView['guess']>
   profiles: Profiles
-  names?: string[]
-  send: (seat: number, item: string, place: string, motive: string) => void
+  nissar?: GameView['nissar']
+  send: (culprit: string, item: string, place: string, motive: string) => void
   /** Marginalens Gissa-symbol öppnar och stänger. */
   open: boolean
   close?: () => void
 }
 
 // Gissning på mobilen: fyra val, en huvudknapp och en bekräftelse. Valen finns kvar när den stängs.
-export function Gissning({ guess, names, profiles, send, open, close }: Props) {
+export function Gissning({ guess, nissar, profiles, send, open, close }: Props) {
   const [val, setVal] = useState<Val>({})
   const [confirming, setConfirming] = useState(false)
   if (!open || !guess.canGuess) return null
   return (
     <div className="gissning">
       {!confirming && (
-        <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} names={names}>
+        <GissningsVal options={guess.options} val={val} change={setVal} profiles={profiles} nissar={nissar}>
           <button className="gissning-huvud nasta" disabled={!complete(val)} onClick={() => setConfirming(true)}>Gissa</button>
         </GissningsVal>
       )}
