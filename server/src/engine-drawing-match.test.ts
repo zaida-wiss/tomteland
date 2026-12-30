@@ -6,12 +6,12 @@ import { cardId } from './drawing.js'
 // Testgräns: Rita-gissa (ägaren 2026-12-27) via play() och view(). Tiden kommer från context.now.
 const six = ['a', 'b', 'c', 'd', 'e', 'f']
 
-function match(players = six) {
+function match(players = six, short?: true) {
   let now = 1000
   let online = players
   const context = () => ({ now, online })
   let game: Game = play(newGame(), { type: 'start', players })!
-  game = play(game, { type: 'drawstart', player: players[0]! }, context())!
+  game = play({ ...game, ...short && { short } }, { type: 'drawstart', player: players[0]! }, context())!
   const run = (command: Parameters<typeof play>[1]) => {
     const next = play(game, command, context())
     if (next) game = next
@@ -80,11 +80,12 @@ describe('Rita-gissa: alla gissar själva', () => {
     expect(m.game.coins!.a).toBe(top)
   })
 
-  it('med sju till tio spelare ritar sex olika', () => {
-    const m = match(Array.from({ length: 9 }, (_, i) => `p${i}`))
+  // #1288: alla ritar. Sex turer bara när kortare spel väljs.
+  it.each([[undefined, 9], [true, 6]] as const)('med sju till tio spelare och kortare spel %s ritar %i olika', (short, turns) => {
+    const m = match(Array.from({ length: 9 }, (_, i) => `p${i}`), short)
     const drawers: string[] = []
-    for (let i = 0; i < 6; i++) { drawers.push(m.drawer()); m.begin(); m.wait(120000); m.wait(10000) }
-    expect(new Set(drawers).size).toBe(6)
+    for (let i = 0; i < turns; i++) { expect(m.seen().match!.turns).toBe(turns); drawers.push(m.drawer()); m.begin(); m.wait(120000); m.wait(10000) }
+    expect(new Set(drawers).size).toBe(turns)
     expect(m.seen().match!.payouts).toBeDefined()
   })
 

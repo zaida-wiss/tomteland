@@ -23,6 +23,8 @@ export interface Parcel {
   stage: 'playing' | 'boom' | 'done'
   /** Millisekunder per spelare med paketet i den här omgången. */
   held: Record<string, number>
+  /** De som har hållit paketet (#1288). Saknas i spel som sparades före. */
+  had?: string[]
   /** Poäng från avslutade omgångar. */
   totals: Record<string, number>
   /** När smällen har visats färdigt. */
@@ -34,7 +36,7 @@ export interface Parcel {
 const fuse = (now: number, draw: Draw) => now + SHORTEST + draw(LONGEST - SHORTEST + 1)
 
 export function startParcel(players: string[], now: number, draw: Draw = randomInt): Parcel {
-  return { players, round: 1, holder: players[0], since: now, bangAt: fuse(now, draw), stage: 'playing', held: {}, totals: {} }
+  return { players, round: 1, holder: players[0], since: now, bangAt: fuse(now, draw), stage: 'playing', held: {}, totals: {}, had: [players[0]!] }
 }
 
 export const parcelActive = (game: Game) => !!game.parcel && game.parcel.stage !== 'done'
@@ -54,12 +56,16 @@ function after(game: Game, parcel: Parcel, online: string[]): string {
   return order.find(p => parcel.players.includes(p) && online.includes(p)) ?? parcel.holder
 }
 
+const holds = (parcel: Parcel, player: string) => [...new Set([...parcel.had ?? [], player])]
+// De anslutna som inte har hållit paketet än (#1288).
+const never = (parcel: Parcel, online: string[]) => parcel.had ? parcel.players.filter(p => online.includes(p) && !parcel.had!.includes(p)) : []
+
 // Poäng: en per hel sekund.
 const msOf = (parcel: Parcel, player: string, now: number) => (parcel.held[player] ?? 0) +
   (parcel.stage === 'playing' && player === parcel.holder ? Math.max(0, Math.min(now, parcel.bangAt) - parcel.since) : 0)
 
 function move(parcel: Parcel, holder: string, now: number): Parcel {
-  return { ...parcel, held: { ...parcel.held, [parcel.holder]: msOf(parcel, parcel.holder, now) }, holder, since: now }
+  return { ...parcel, had: holds(parcel, holder), held: { ...parcel.held, [parcel.holder]: msOf(parcel, parcel.holder, now) }, holder, since: now }
 }
 
 export function passParcel(game: Game, player: string, context: RoundContext): Game | undefined {
@@ -90,8 +96,12 @@ export function timeoutParcel(game: Game, context: RoundContext): Game | undefin
   const parcel = game.parcel!
   if (game.paused || parcelCloses(parcel) > context.now) return
   if (parcel.stage === 'playing') return { ...game, parcel: explode(parcel, context.now) }
-  if (parcel.round === ROUNDS) return finish(game, parcel)
-  return { ...game, parcel: { ...parcel, round: parcel.round + 1, holder: after(game, parcel, context.online), since: context.now,
+  // Tre omgångar, och fler så länge någon inte har hållit paketet (#1288).
+  const waiting = never(parcel, context.online)
+  if (parcel.round >= ROUNDS && !waiting.length) return finish(game, parcel)
+  // Nästa omgång börjar efter den som smällde, hos en som inte har haft paketet om någon sådan finns.
+  const holder = waiting.length ? after(game, { ...parcel, players: waiting }, context.online) : after(game, parcel, context.online)
+  return { ...game, parcel: { ...parcel, round: parcel.round + 1, holder, had: holds(parcel, holder), since: context.now,
     bangAt: fuse(context.now, randomInt), stage: 'playing', held: {}, until: undefined } }
 }
 
@@ -124,7 +134,7 @@ export function parcelView(game: Game, parcel: Parcel, player: string | undefine
   const exploded = (p: string) => parcel.stage === 'boom' && p === parcel.holder
   return {
     round: parcel.round,
-    rounds: ROUNDS,
+    rounds: Math.max(ROUNDS, parcel.round),
     stage: parcel.stage,
     holder: game.players.indexOf(parcel.holder) + 1,
     ...player !== undefined && { mine: parcel.stage === 'playing' && player === parcel.holder },

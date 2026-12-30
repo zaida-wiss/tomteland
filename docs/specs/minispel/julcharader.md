@@ -48,7 +48,7 @@ Den som gissar rätt får poäng efter hur snabbt det gick: 80 direkt när klock
 - TV:ns resultat visar var och ens poäng, mobilen den egna.
 
 ### Antal charader och vem som visar
-Sex charader oavsett antal spelare (ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
+Minst sex charader, och fler när det behövs för att alla ska få visa (ägaren 2026-12-30, [alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288); ägaren 2026-12-27: ”Alla minispel skall vara i flera turer/omgångar. 6 omgångar.”, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Hur de fördelas är en tolkning:
 
 - Upp till 6 spelare turas om i fast ordning, flera varv.
 - Vid 2 och 3 spelare visar alla lika ofta, även den som inte gärna står i centrum (#577).

@@ -86,7 +86,7 @@ describe('fast minispel per plats', () => {
 function finish(from: Game, players: string[]) {
   let game = from
   let now = 1000
-  for (let i = 0; i < 400 && !game.summary; i++) {
+  for (let i = 0; i < 2000 && !game.summary; i++) {
     if (game.between) { game = ready(game, players, now); continue }
     now += 5000
     game = play(game, { type: 'timeout' }, at(players, now)) ?? game
@@ -136,4 +136,38 @@ it.each(['frusna sjön', 'julpostkontoret'])('gissningarna öppnas när det sjä
 
 it('platsordningen lottas fortfarande av samma blandare', () => {
   expect(drawPlaces(['a', 'b'], size => size - 1)).toEqual(['b', 'a'])
+})
+
+// Ägaren 2026-12-30 (#1285): ”de poängen man har samlat ihop under spelets gång som ska vara med i poänglistan.”
+it('julpostkontoret: poängen per sekund summeras över rundorna och står hela i resultatlistan', () => {
+  const players = crowd(3)
+  let game = ready(arrive('julpostkontoret', players), players)
+  const before = { ...game.coins }
+  let now = 1000
+  const expected: Record<string, number> = {}
+  const rounds: number[] = []
+  while (game.parcel!.stage !== 'done') {
+    rounds.push(game.parcel!.round)
+    const first = game.parcel!.holder
+    game = { ...game, parcel: { ...game.parcel!, bangAt: game.parcel!.since + 60_000 } }
+    now = game.parcel!.since + 12_000
+    game = run(game, { type: 'parcelpass', player: first }, players, now)
+    const second = game.parcel!.holder
+    now = game.parcel!.bangAt
+    game = run(game, { type: 'timeout' }, players, now)
+    // Den första höll i tolv sekunder. Den andra smällde det för och får noll för rundan.
+    expected[first] = (expected[first] ?? 0) + 12
+    expect(game.parcel!.totals[second] ?? 0).toBe(expected[second] ?? 0)
+    now = game.parcel!.until!
+    game = run(game, { type: 'timeout' }, players, now)
+    if (game.between) game = ready(game, players, now)
+  }
+  expect(rounds).toEqual([1, 2, 3])
+  game = skip(game, players)
+  const rows = view(game, undefined, now).result!.rows
+  players.forEach((player, index) => {
+    const row = rows.find(each => each.seat === index + 1)!
+    expect(row.earned, player).toBe(expected[player] ?? 0)
+    expect(row.total, player).toBe((before[player] ?? 0) + (expected[player] ?? 0))
+  })
 })

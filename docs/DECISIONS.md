@@ -1557,3 +1557,8 @@ Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny u
 ## 2026-12-28 – Snabbast rätta får mest i Julcharader och Rita-gissa (ägaren, ärende #1201)
 "I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#poäng-på-tid-ägaren-2026-12-30-1218) och [Rita-gissa](specs/minispel/rita-gissa.md).
 Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.
+
+## 2026-12-30 – Alla får köra i varje minispel (ägaren, [#1288](https://github.com/zaida-wiss/tomteland/issues/1288))
+Ägaren: ”Och minispelen, om man väljer att bara köra minispel, då ska ju alla deltagare kunna få köra minst 2 gånger var.” ”Förutom bokstavsgröten.” ”Inte heller bomben.” ”Bara se till så att alla får vara med och göra varje minispel. Även när man är många.” ”Ja, då kan det vara att lotta eller att dela in i lag.” ”Eller man kan välja, det ska inte automatiskt vara så. Vi kanske vill ha långt.” ”Eller välja vilka som ska få rita och vilka som ska få gissa till exempel.” Ersätter sex charader, sex Rita-gissa-turer och sex turer i Säker på det? oavsett antal (2026-12-27, #1011) när det inte räcker till alla. Reglerna står i [minispelen](specs/minispel/README.md#alla-får-köra-ägaren-2026-12-30-1288).
+
+Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/1285)): ”Och då är det ju de poängen man har samlat ihop under spelets gång som ska vara med i poänglistan.”

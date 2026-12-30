@@ -5,6 +5,7 @@ import type { Kind } from './auction.js'
 import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
 import { splitTeams } from './drawingMatch.js'
+import { remember, turnsFor, wanted } from './turns.js'
 import { timePoints } from './timePoints.js'
 
 export type RoundContext = {
@@ -71,6 +72,8 @@ export type Series = {
   payouts?: number[]
   // Över tio spelare: lagen, fasta under hela minispelet.
   teams?: string[][]
+  // Bara de här visar, när den som styr TV:n har valt det (#1288).
+  actors?: string[]
 }
 
 // Sex omgångar oavsett antal spelare (ägaren 2026-12-27, #1011).
@@ -195,17 +198,28 @@ function prompted(game: Game, actor: string, participants: string[], context: Ro
   }
 }
 
+// De i laget som får visa: de valda, eller alla när ingen av dem är kvar.
+function able(players: string[], actors?: string[]): string[] {
+  const chosen = players.filter(p => actors?.includes(p))
+  return chosen.length ? chosen : players
+}
+
 // Upp till sex spelare turas om i fast ordning tills sex charader är spelade. Fler lottas (julcharader.md).
 export function startCharades(game: Game, context: RoundContext): Game {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   // Poängen från en tidigare runda ska inte följa med till den här.
   if (!game.phase.startsWith('round-') || participants.length < minPresent) return { ...game, series: undefined, minigame: undefined }
   // Förra rundans minispel ligger kvar tills nu, så att inga fraser upprepas.
-  const teams = splitTeams(participants, context.draw ?? randomInt)
+  const chosen = game.actors?.filter(p => participants.includes(p))
+  const actors = chosen?.length ? chosen : undefined
+  const teams = splitTeams(participants, context.draw ?? randomInt, actors)
+  // Så många turer att alla som visar hinner (#1288).
+  const largest = Math.max(...teams.map(team => able(team, actors).length))
   return nextTurn({
     ...game,
     series: {
-      players: participants, turns: turnCount, index: 0, shown: [], points: game.players.map(() => 0),
+      players: participants, turns: turnsFor(game, largest, turnCount), index: 0, shown: [], points: game.players.map(() => 0),
+      ...actors && { actors },
       ...teams.length > 1 ? { teams } : participants.length <= turnCount && { order: inTurn(game, participants) }
     }
   }, context)
@@ -219,7 +233,7 @@ export function swapCandidates(game: Game, player: string, now: number, online?:
   const round = game.minigame
   if (!game.series || !round || round.finished || game.paused || !isActor(round, player) || showing(round, now)) return []
   const team = round.acts ? actOf(round, player).players : round.participants
-  return team.filter(p => p !== player && !game.left.includes(p) && !round.passed?.includes(p) && (!online || online.includes(p)))
+  return able(team, game.series.actors).filter(p => p !== player && !game.left.includes(p) && !round.passed?.includes(p) && (!online || online.includes(p)))
 }
 
 // Friköp för den lottade (#557): en ny i samma lag, enligt samma regler, med egen fras. Klockan börjar om.
@@ -260,7 +274,8 @@ export function nextTurn(game: Game, context: RoundContext): Game {
     const players = all.filter(p => present.includes(p))
     if (players.length < minPresent) return []
     const order = series.teams ? all.length <= turnCount ? all : undefined : series.order
-    return [{ team, players, actor: order ? rotate(game, order, players) : draw(game, players, context) }]
+    const eligible = able(players, series.actors)
+    return [{ team, players, actor: order ? rotate(game, order, eligible) : draw(game, eligible, context) }]
   })
   if (!cast.length) return endCharades(game)
   const ready = cast.every(act => context.online.includes(act.actor) && act.players.filter(p => context.online.includes(p)).length >= minPresent)
@@ -278,9 +293,11 @@ export function nextTurn(game: Game, context: RoundContext): Game {
 function rotate(game: Game, order: string[], present: string[]): string {
   const { shown } = game.series!
   const times = (player: string) => shown.filter(p => p === player).length
-  const later = (player: string) => order.length > 3 && times(player) > 0 && stillsam(game)(player) ? 1 : 0
+  // Först får alla sina säkra turer (#1288). De extra går sedan först till dem som gärna står i centrum.
+  const done = (player: string) => times(player) >= wanted(game) ? 1 : 0
+  const later = (player: string) => order.length > 3 && done(player) && stillsam(game)(player) ? 1 : 0
   return order.filter(p => present.includes(p))
-    .sort((a, b) => later(a) - later(b) || times(a) - times(b))[0]!
+    .sort((a, b) => done(a) - done(b) || later(a) - later(b) || times(a) - times(b))[0]!
 }
 
 // Lotten: den som inte visat än, helst någon ansluten som gärna står i centrum (#556). Den utpekade går före (#493).
@@ -288,7 +305,13 @@ function draw(game: Game, present: string[], context: RoundContext): string {
   const shown = game.series!.shown
   const unshown = present.filter(p => !shown.includes(p))
   const paid = shown.length ? [] : game.pointing?.escaped ?? []
-  const candidates = [unshown, present].map(list => list.filter(p => !paid.includes(p))).find(list => list.length) ?? present
+  // Den som har visat minst går först (#1288), och bland dem de som inte fick visa förra gången.
+  const times = (player: string) => shown.filter(p => p === player).length
+  const least = Math.min(...present.map(times))
+  const fewest = present.filter(p => times(p) === least)
+  const free = [fewest, present].map(list => list.filter(p => !paid.includes(p))).find(list => list.length) ?? present
+  const waiting = free.filter(p => game.waited?.includes(p))
+  const candidates = waiting.length ? waiting : free
   const online = candidates.filter(p => context.online.includes(p))
   const pointed = game.pointing?.target
   if (pointed && unshown.includes(pointed)) return pointed
@@ -324,6 +347,7 @@ export function leaveCharadeResult(game: Game, context: RoundContext): Game {
 export function endCharades(game: Game): Game {
   const series = game.series
   if (!series || series.done) return game
+  if (game.short) game = { ...game, waited: remember(game.waited, series.players, series.shown) }
   const stays = (player: string) => !game.left.includes(player)
   const top = Math.max(0, ...series.points.filter((_, seat) => stays(game.players[seat]!)))
   const payouts = game.players.map((player, seat) => !stays(player) ? 0 : series.shown.includes(player) ? top : series.points[seat]!)

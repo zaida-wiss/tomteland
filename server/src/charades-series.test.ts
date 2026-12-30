@@ -6,7 +6,7 @@ import { play } from './testPlay.js'
 const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 const ctx = (now: number, online: string[]) => ({ now, online })
 
-function started(count: number, traits?: Record<string, number[]>): { game: Game, now: number, players: string[] } {
+function started(count: number, traits?: Record<string, number[]>, short?: true): { game: Game, now: number, players: string[] } {
   const players = names.slice(0, count)
   const context = ctx(1000, players)
   let game = play(newGame(), { type: 'start', players })!
@@ -15,6 +15,7 @@ function started(count: number, traits?: Record<string, number[]>): { game: Game
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
   for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }
+  if (short) game = { ...game, short }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000, players }
 }
@@ -48,20 +49,20 @@ function turn(s: State, right: string[] = []): State {
 }
 
 describe('omgångar utan lag', () => {
-  // #1011, ägaren 2026-12-27: sex omgångar oavsett antal spelare.
-  it.each([2, 3, 4, 5, 6, 7, 9])('%i spelare spelar 6 charader', count => {
+  // #1011: sex omgångar. #1288 (ägaren 2026-12-30): fler när det behövs för att alla ska få visa, om inte kortare spel väljs.
+  it.each([[2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 7], [9, 9]])('%i spelare spelar %i charader', (count, turns) => {
     let s = started(count)
     const actors: string[] = []
-    for (let number = 1; number <= 6; number++) {
-      expect(seen(s)).toMatchObject({ turn: number, turns: 6, finished: false })
+    for (let number = 1; number <= turns; number++) {
+      expect(seen(s)).toMatchObject({ turn: number, turns, finished: false })
       actors.push(actorOf(s))
       s = turn(s)
     }
     expect(seen(s).finished).toBe(true)
     expect(view(s.game).summary).toBe('outcome')
-    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, sex olika.
+    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, alla olika.
     if (count <= 6) expect(actors).toEqual(actors.slice(0, 6).map((_, i) => actors[i % count]))
-    expect(new Set(actors).size).toBe(Math.min(count, 6))
+    expect(new Set(actors).size).toBe(count)
     expect(seen(s)).not.toHaveProperty('teams')
   })
 
@@ -81,7 +82,7 @@ describe('omgångar utan lag', () => {
 
   it.each([1, 2, 3, 4, 5, 6])('lottar den som inte gärna står i centrum först när inga andra är kvar, körning %i (#556)', () => {
     const bold = ['a', 'b', 'c', 'd', 'e', 'f']
-    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
+    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])), true)
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect([...actors].sort()).toEqual(bold)

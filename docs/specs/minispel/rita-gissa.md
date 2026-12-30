@@ -14,7 +14,7 @@ Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issu
 
 Tolkningar som ägaren inte har bekräftat, efter förebild i [Julcharader](julcharader.md):
 
-- Från två spelare. Sex omgångar, en ritare per lag och omgång. Upp till sex i laget turas om i fast ordning; fler lottas, så att ingen ritar två gånger före någon annan.
+- Från två spelare. Minst sex omgångar, och fler när det behövs för att alla ska få rita ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288)), en ritare per lag och omgång. Upp till sex i laget turas om i fast ordning; fler lottas, så att ingen ritar två gånger före någon annan.
 - Varje lag har ett eget ord, slumpas en gång när spelet börjar och gissar bara på sitt eget lags bild. Lagen är så lika stora som möjligt.
 - Rätt kort ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 direkt när klockan går, ett poäng mindre varannan sekund och 20 när tiden är slut ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218), ersätter ordningspoängen). Fel kort låser i 10 sekunder. Turen tar slut när alla anslutna gissare har rätt, eller när tiden är ute.
 - Efter sista omgången blir poängen tomtepengar. Den som har ritat får lika mycket som den som gissat bäst.
