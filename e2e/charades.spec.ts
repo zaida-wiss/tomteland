@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { goOn, skipIntro, expectPlayers, violations, redoRound } from './helpers.js'
+import { goOn, skipIntro, expectPlayers, violations, redoRound, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Alla trycker Klar på resultatet efter en charad (#974).
@@ -9,6 +9,8 @@ async function klar(phones: Page[]) {
 
 // Den som visar säger att hen är redo, och gissaren trycker på det rätta bildkortet när klockan går (#906).
 async function rightGuess(actor: Page, guesser: Page) {
+  // Rundans Redo står kvar tills servern har svarat. Skådespelarens egen kommer efter den (#1247).
+  await expect(actor.getByText('Se till att bara du ser skärmen.')).toBeVisible()
   await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await actor.getByTestId('charade-prompt').innerText()
   await guesser.getByRole('button', { name: phrase, exact: true }).click({ timeout: 20000 })
@@ -27,7 +29,7 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   await skipIntro(tv)
   // Första charaden är minispel 2. Larmet har haft sin egen skärm och står inte kvar (#946).
@@ -115,7 +117,7 @@ test('med tre spelare slutar charaden när båda gissarna har valt rätt kort', 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await rightGuess(phones[0]!, phones[2]!)
@@ -144,7 +146,7 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()

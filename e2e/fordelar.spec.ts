@@ -1,7 +1,8 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
-import { violations, expectPlayers, skipWyr } from './helpers.js'
+import { giveView } from './spelvy.js'
+import { violations, expectPlayers, skipWyr, skipIntro, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame, pickNisse } from './intro.js'
@@ -13,7 +14,7 @@ const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
 // Det längsta nissenamnet. Har man den kroppen, ska det varken delas eller knuffa ut något (#758).
-const LONGEST = 'Kardemumma'
+const LONGEST = 'Kardemumma-Nisse'
 
 async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = [], names: (string | undefined)[] = []) {
   await tv.goto('/')
@@ -33,7 +34,7 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
   return phones
 }
@@ -119,7 +120,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
 
 test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
   test.slow()
-  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Skymning'])
+  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Skymning-Nisse'])
   const clear = async (phone: Page, name: string) => {
     const button = (await phone.getByRole('button', { name, exact: true }).boundingBox())!
     const flik = (await tab(phone).boundingBox())!
@@ -149,7 +150,7 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
 
 // #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
 test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
-  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel', LONGEST])
+  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel-Nisse', LONGEST])
   const region = drawer(phone)
   const use = region.getByRole('button', { name: 'Använd', exact: true })
   const check = async (view: string) => {
@@ -187,4 +188,95 @@ test('en vald fördel visar vad den gör, och spelare väljs före Använd', asy
   await region.getByRole('button', { name: 'Tillbaka' }).click()
   await expect(region.getByRole('listitem')).toHaveCount(5)
   for (const screen of [phone, other]) await screen.close()
+})
+
+// #497: svaret från Tjuvkika ryms på den minsta mobilen och läses upp del för del.
+test('Tjuvkika: svaret syns före minispelet, ryms på mobilen och läses upp', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+  await giveView(phone, {
+    answer: { kind: 'peek', nr: 1, seat: 1, found: true, text: 'Psst … jag har hört något. Den skyldige har inte en grön luva. Det hände där man måste ha mössan på.', clip: 'ledtrad-psst+ledtrad-plats-kall' },
+    preparation: { about: 'Gör charader.', missing: [1], votes: 0, voted: false, ready: false }
+  })
+  const clips: string[] = []
+  phone.on('request', request => { if (request.url().endsWith('.mp3')) clips.push(new URL(request.url()).pathname) })
+  await joinGame(phone, url!)
+  await expectPlayers(tv, 1)
+  const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
+  await joinGame(other, url!)
+  await expectPlayers(tv, 2)
+  await helaSpelet(tv)
+  await expect(phone.getByRole('heading', { name: /^Tjuvkika:/ })).toBeVisible()
+  expect(await violations(phone), 'mobil Tjuvkika').toEqual([])
+  await expectNothingCut(phone, 'mobil Tjuvkika')
+  await expectMobileFit(phone)
+  await phone.locator('.fordel-svar').getByRole('button', { name: 'Läs upp' }).click()
+  await expect.poll(() => clips).toContain('/audio/ledtrad-plats-kall.mp3')
+  await phone.screenshot({ path: 'test-results/tjuvkika-mobil.png' })
+  // Först när svaret är stängt kommer förberedelsen tillbaka.
+  await phone.locator('.fordel-svar').getByRole('button', { name: 'Stäng' }).click()
+  await expect(phone.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const page of [phone, other]) await page.context().close()
+})
+
+// #494: den utpekade ser vad man kan göra, med priset, och det ryms på den minsta mobilen.
+test('Friköp: den utpekade kan skicka vidare, betala eller göra uppgiften', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+  await giveView(phone, {
+    pointing: { by: 2, target: 1, you: true }, escape: { pass: 'f1', price: 40, choices: [2] },
+    preparation: { about: 'Gör charader.', missing: [1], votes: 0, voted: false, ready: false }
+  })
+  await joinGame(phone, url!)
+  await expectPlayers(tv, 1)
+  const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
+  await joinGame(other, url!)
+  await expectPlayers(tv, 2)
+  await helaSpelet(tv)
+  await expect(phone.getByRole('button', { name: 'Betala 40 tomtepengar' })).toBeVisible()
+  const check = async (where: string) => {
+    expect(await violations(phone), where).toEqual([])
+    await expectNothingCut(phone, where)
+    await expectMobileFit(phone)
+  }
+  await check('mobil Friköp')
+  await phone.screenshot({ path: 'test-results/frikop-mobil.png' })
+  await phone.getByRole('button', { name: 'Skicka vidare med Friköp' }).click()
+  await expect(phone.getByRole('group', { name: 'Välj en spelare' })).toBeVisible()
+  await check('mobil Friköp, välj')
+  await phone.getByRole('button', { name: 'Tillbaka', exact: true }).click()
+  await phone.getByRole('button', { name: 'Jag gör uppgiften' }).click()
+  await expect(phone.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
+  for (const page of [phone, other]) await page.context().close()
+})
+
+// #557: den lottade visaren har knappen under sin charad, utan att något kapas på den minsta mobilen.
+test('Friköp: den som visar charaden har knappen och uppdraget ryms', async ({ browser, page: tv }) => {
+  await tv.goto('/')
+  await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+  const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+  const phones = []
+  for (const count of [1, 2]) {
+    const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })).newPage()
+    if (count === 1) await giveView(phone, { escape: { pass: 'f1', choices: [] } })
+    await joinGame(phone, url!)
+    await expectPlayers(tv, count)
+    phones.push(phone)
+  }
+  await helaSpelet(tv)
+  await skipIntro(tv)
+  for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(phones[0].getByTestId('charade-prompt')).toBeVisible()
+  const button = phones[0].getByRole('button', { name: 'Använd Friköp' })
+  await expect(button).toBeVisible()
+  expect(await violations(phones[0]), 'mobil visare').toEqual([])
+  await expectNothingCut(phones[0], 'mobil visare')
+  await expectMobileFit(phones[0])
+  await phones[0].screenshot({ path: 'test-results/frikop-charad.png' })
+  for (const phone of phones) await phone.context().close()
 })

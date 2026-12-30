@@ -2,7 +2,7 @@
 
 [Till minispelen](README.md)
 
-Byggt som eget spel i **Bara minispel** ([#1014](https://github.com/zaida-wiss/tomteland/issues/1014)). Det ingår inte i hela spelets spelordning.
+Byggt som eget spel i Bara minispel ([#1014](https://github.com/zaida-wiss/tomteland/issues/1014)). I Hela spelet spelas det på julpostkontoret (ägaren 2026-12-30, [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)): Snart minispel och Redo, Redo före varje ny omgång, sedan utfall och resultatlista som de andra spelen.
 
 ## Ägarens beskrivning (2026-12-27)
 

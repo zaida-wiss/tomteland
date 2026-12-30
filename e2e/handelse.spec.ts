@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { expectPlayers, goOn, violations } from './helpers.js'
+import { expectPlayers, goOn, violations, helaSpelet } from './helpers.js'
 import { joinGame, pickNisse } from './intro.js'
 import { cutText, expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -33,7 +33,7 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   tv.once('dialog', dialog => void dialog.accept())
@@ -164,7 +164,7 @@ test('mobilens eget resultat ryms på 320 × 568, utan listan', async ({ browser
   const phone = await (await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true })).newPage()
   await joinGame(phone, (await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href'))!)
   // Nissen väljs innan de andra går med, annars kan lotten redan ha gett bort den.
-  await pickNisse(phone, 'Kardemumma')
+  await pickNisse(phone, 'Kardemumma-Nisse')
   const spelare = await fyll(tv, ['Mjölkmustaschmannen', 'Mjölkmustaschmannen'], 1)
   await jump(tv, 'letters')
   tv.once('dialog', dialog => void dialog.accept())

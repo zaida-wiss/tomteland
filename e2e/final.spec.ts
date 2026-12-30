@@ -1,6 +1,6 @@
 import { svagText } from './glas.js'
 import { test, expect, type Page } from '@playwright/test'
-import { skipSummary, skipAuction, skipIntro, skipWait, violations, expectPlayers } from './helpers.js'
+import { skipSummary, skipAuction, skipIntro, skipWait, violations, expectPlayers, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
@@ -36,7 +36,7 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
     phones.push(phone)
   }
   const [first, second] = phones
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)

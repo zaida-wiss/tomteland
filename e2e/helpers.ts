@@ -27,6 +27,13 @@ export async function skipWyr(tv: Page) {
   if (await auction.isVisible()) await skipAuction(tv)
 }
 
+// Lämnar spelet: rutan öppnas, och knappen hålls in tills servern har bekräftat (#1306).
+export async function leaveGame(phone: Page) {
+  await phone.getByRole('button', { name: 'Lämna spelet', exact: true }).click()
+  await phone.getByRole('button', { name: 'Håll in för att lämna' }).click({ delay: 2200 })
+  await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')
+}
+
 // Går vidare från en skärm där alla annars trycker Klar.
 export async function goOn(tv: Page) {
   const button = tv.getByRole('button', { name: 'Hoppa vidare' })
@@ -83,4 +90,11 @@ export async function setupRound(tv: Page, phones: Page[]) {
   await expect(title).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(title).toHaveCount(0)
+}
+
+// Hela spelet börjar med att välja mysterium (#1277).
+export async function helaSpelet(tv: Page, title = 'Renen med bjällran') {
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await tv.getByRole('button', { name: title }).click()
+  await tv.getByRole('button', { name: 'Starta', exact: true }).click()
 }

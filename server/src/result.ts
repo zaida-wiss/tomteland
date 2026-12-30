@@ -8,7 +8,8 @@ export function addEarned(before: Game, after: Game): Game {
   if (before.menu && !after.menu) return after
   // Det som betalas ut när platsen lämnas (Misstänkt-vinsten) hör inte till nästa minispel (#1101).
   if (before.phase !== after.phase) return after
-  const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => total > (before.coins?.[player] ?? 0))
+  // Saldot som kommer tillbaka med den som hade lämnat (#1306) är inte heller intjänat.
+  const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => !before.left.includes(player) && total > (before.coins?.[player] ?? 0))
   if (!gained.length) return after
   const earned = { ...after.earned }
   for (const [player, total] of gained) earned[player] = (earned[player] ?? 0) + total - (before.coins?.[player] ?? 0)
@@ -25,7 +26,7 @@ export function resultView(game: Game): GameView['result'] {
     // Would you rather kommer före första auktionen och har inga fördelar eller köpta samtal att redovisa.
     // Läge B har varken fördelar, samtal eller uppdrag (#816).
     ...game.summary === 'scores' && game.mode !== 'mini' && {
-      advantages: (game.used ?? []).map(({ player, kind }) => ({ seat: seat(player), kind })),
+      advantages: (game.used ?? []).map(({ player, kind, gave }) => ({ seat: seat(player), kind, ...gave !== undefined && { gave } })),
       // Bara vem som köpte ett samtal på platsen (#217), aldrig av vem eller vad som sades.
       calls: game.players.flatMap(p => game.calls?.[p]?.phase === game.phase ? [seat(p)] : []),
       // Bara antalet köpta uppdrag, aldrig vem (#219): uppdragen är hemliga.

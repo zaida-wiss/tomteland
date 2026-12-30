@@ -2,7 +2,8 @@ import { MAX_PLAYERS, MIN_PLAYERS } from './limits.js'
 import { validateMystery, type Failure } from './mystery-validation.js'
 import { randomInt } from 'node:crypto'
 import { NISSE_IDS } from './nisseTexter.js'
-import { createCalls, createOrder, type Allergies, type Clue } from './clues.js'
+import { createCalls, type Allergies, type Deal } from './clues.js'
+import { drawEgenheter, storyEgenheter, type Egenheter } from './egenheter.js'
 import type { Catalogue, Pack, Solution, Tone } from './story-blocks.js'
 
 export type { Tone }
@@ -12,9 +13,15 @@ export type Mystery = Readonly<{
   packId: string
   tone: Tone
   event: Pack['event']
-  /** De nio ledtrådarna i de fria samtalen, och i vilken ordning varje spelare får dem (#904). */
-  calls: Clue[][]
-  order: Record<string, number[]>
+  /** Vilket mysterium det är (#1265). Saknas i sparade spel; då gäller sortens första. */
+  story?: string
+  /** Ledtrådarna och varje spelares nio samtal (#1266). */
+  clues: Deal['clues']
+  calls: Deal['calls']
+  order: Deal['order']
+  bank?: Deal['bank']
+  /** Vem som har vilka egenheter i det här mysteriet (#1269, #1270). */
+  egenheter?: Egenheter
   relations: { player: string, villager: string, role: string }[]
   plan: [
     { at: 'intro', block: string },
@@ -50,21 +57,19 @@ export function createMystery(catalogue: Catalogue, { tone, profiles, allergies 
   const compatible = catalogue.packs.filter(pack => pack.tone === tone && complete(pack) && !(noMurder && pack.event === 'murder'))
   if (!compatible.length) return { ok: false, rule: 'no-pack' }
   const pack = pick(compatible)
-  const solution = {
-    culprit: pick(NISSE_IDS as string[]), item: pick(pack.items),
-    place: pick(pack.places), motive: pick(pack.motives)
-  }
+  // Ett mysterium med fast lösning lottar ingenting i den (#1275).
+  const solution = pack.answer ?? { culprit: pick(NISSE_IDS as string[]), item: pick(pack.items), place: pick(pack.places), motive: pick(pack.motives) }
   const candidates = {
     culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }
-  const calls = createCalls(candidates, solution, draw, allergies)
-  const order = createOrder(players, draw)
+  const egenheter = pack.answer && pack.story ? storyEgenheter(pack.story) : drawEgenheter(NISSE_IDS, draw)
+  const { clues, calls, order, bank } = createCalls(candidates, solution, players, draw, egenheter, allergies)
   const reporter = pick(pack.villagers)
   const sharedHints = pack.hints.filter(id => profiles.filter(profile => profile.hint === id).length >= 2)
   const side = pick(sharedHints.length ? sharedHints : pack.sides)
   const mystery: Mystery = {
-    tone, packId: pack.id, event: pack.event,
-    villagers: [...pack.villagers], reporter, side, solution, calls, order,
+    tone, packId: pack.id, event: pack.event, story: pack.story,
+    villagers: [...pack.villagers], reporter, side, solution, clues, calls, order, bank, egenheter,
     relations: profiles.map(({ player }) => ({ player, villager: pick(pack.villagers), role: pick(pack.roles) })),
     plan: [
       { at: 'intro', block: catalogue.intro },

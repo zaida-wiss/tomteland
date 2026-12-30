@@ -25,3 +25,18 @@ it('visar inget larm i en stängd bok eller innan något har hänt', () => {
   expect(bok(false, alarm)).not.toContain(alarm.text)
   expect(bok(true)).not.toContain('Läs upp')
 })
+
+// Ägaren 2026-12-30 (#1303, #1229): varje ledtråd i spelboken går att få uppläst, för både barn och vuxna.
+const clues = [{ id: '1', text: 'Det var inte lyktan.', clip: 'ledtrad-psst+ledtrad-a', out: {} }, { id: '2', text: 'Den skyldige har röd luva.', clip: 'ledtrad-psst+ledtrad-b', out: {} }]
+
+it.each([false, true])('listar hörda ledtrådar med en ljudknapp var (barn: %s)', barn => {
+  const html = renderToStaticMarkup(<Spelbok rum="r" oppen clues={clues} barn={barn} />)
+  const lista = html.match(/<ul aria-label="Hörda ledtrådar"[\s\S]*?<\/ul>/)![0]
+  for (const { text } of clues) expect(lista).toContain(text)
+  expect(lista.match(/aria-label="Läs upp"/g)).toHaveLength(2)
+  expect(html).toContain('Ta på dig hörlurar eller sänk volymen.')
+})
+
+it('visar ingen ledtrådslista innan spelaren har hört något', () => {
+  expect(bok(true)).not.toContain('Hörda ledtrådar')
+})

@@ -1,3 +1,5 @@
+import { KlockKnapp } from './KlockKnapp'
+import { Countdown } from './GissaTiden'
 import { useEffect, useState } from 'react'
 import { Vantevy } from './Vantevy'
 import type { ElfProfile, GameView } from '@tomteland/shared'
@@ -89,6 +91,7 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
           {stage === 'betting' && <p>Satsa på Ja eller Nej i mobilen. Uppdraget står där. {acted?.length ?? 0} har satsat eller avstått.</p>}
           {stage === 'betting' && missing.length > 0 && <p role="status">Väntar på {missing.length > 6 ? `${missing.length} nissar` : missing.map(who).join(', ')}</p>}
           {stage === 'ready' && challenge && duration(challenge) && <p>{duration(challenge)}</p>}
+          {stage === 'ready' && bet.startsIn !== undefined && <StartsItself remaining={bet.startsIn} />}
           {stage === 'running' && bet.remaining !== undefined && <Clock remaining={bet.remaining} />}
           {stage === 'vote' && <p role="status">Klarade {team !== undefined ? 'lag ' + team : label} uppdraget? Rösta i mobilen. {bet.votesLeft === 1 ? '1 röst saknas' : `${bet.votesLeft ?? 0} röster saknas`}.</p>}
           {stage === 'result' && <Result bet={bet} />}
@@ -99,14 +102,19 @@ export function SakerPaDetTv({ bet, names, profiles = [] }: { bet: Bet, names?: 
   )
 }
 
-// Knappen går att trycka på en sekund in, så att ett dubbeltryck på Starta inte räknas. Servern gör samma sak.
+// Knappen går att trycka på en sekund in, så att ett dubbeltryck på Start inte räknas. Servern gör samma sak.
 function EndButton({ label, onClick }: { label: string, onClick: () => void }) {
   const [armed, setArmed] = useState(false)
   useEffect(() => {
     const timer = window.setTimeout(() => setArmed(true), 1000)
     return () => window.clearTimeout(timer)
   }, [])
-  return <button className="saker-knapp nasta" aria-disabled={!armed} onClick={() => { if (armed) onClick() }}>{label}</button>
+  return <KlockKnapp kind="stopp" label={label} waiting={!armed} onClick={onClick} />
+}
+
+// En vuxens klocka går igång av sig själv (#1262). Under tiden hinner man läsa uppdraget.
+function StartsItself({ remaining }: { remaining: number }) {
+  return <p>Klockan startar av sig själv om <Countdown remaining={remaining} /></p>
 }
 
 // Satsningen (#535): Ja eller Nej och en insats, eller avstå. Det som ska väljas härnäst är det enda som syns tydligt.
@@ -191,7 +199,8 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, vote }
             <p>Din tur</p>
             <ChallengeText challenge={challenge} listen />
             {stage === 'ready' && duration(challenge) && <p>{duration(challenge)}</p>}
-            {stage === 'ready' && <button className="saker-knapp nasta" onClick={begin}>Starta klockan</button>}
+            {stage === 'ready' && bet.startsIn !== undefined && <StartsItself remaining={bet.startsIn} />}
+            {stage === 'ready' && bet.start && <KlockKnapp kind="start" onClick={begin} />}
             {stage === 'running' && (challenge.hold
               ? <EndButton key="missed" label="Jag missade" onClick={missed} />
               : <EndButton key="stop" label="Stopp" onClick={stop} />)}

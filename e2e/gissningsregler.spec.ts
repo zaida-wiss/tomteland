@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipSummary, skipIntro, skipWait, violations, expectPlayers, skipAuction } from './helpers.js'
+import { skipSummary, skipIntro, skipWait, violations, expectPlayers, skipAuction, helaSpelet } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
 
@@ -18,7 +18,7 @@ test('gissningsreglerna visas i förväg och försöken påminns inför finalen'
   }
   const [first] = phones
   const rules = first.getByRole('region', { name: 'Så gissar du' })
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (let round = 2; round <= 10; round++) {
     await expect(first.getByTestId('phase')).toHaveText('Runda ' + round)

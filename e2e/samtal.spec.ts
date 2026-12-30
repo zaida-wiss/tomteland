@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers, skipIntro, skipSummary, skipWait, violations } from './helpers.js'
+import { expectPlayers, skipIntro, skipSummary, skipWait, violations, helaSpelet } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { fakeCallAudio, playedClips } from './samtalsljud.js'
 import { finishJoinSteps } from './intro.js'
@@ -22,7 +22,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     phones.push(phone)
   }
   const [phone, other] = phones
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())
@@ -94,6 +94,11 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   // #1215: ledtråden antecknas av sig själv, utan hälsningen, som en egen punkt.
   await phone.getByRole('button', { name: /Spelbok/ }).click()
   await expect(phone.getByLabel('Mina anteckningar')).toHaveValue('• ' + text.replace('Psst … jag har hört något. ', ''))
+  // #1229: efter att man har lagt på går ledtråden att spela upp igen ur spelboken.
+  const horda = phone.getByRole('list', { name: 'Hörda ledtrådar' })
+  await expect(horda.getByRole('listitem')).toHaveText([text.replace('Psst … jag har hört något. ', '')])
+  await expect(horda.getByRole('button', { name: 'Läs upp' })).toBeInViewport({ ratio: 1 })
+  expect(await violations(phone)).toEqual([])
   await phone.getByRole('button', { name: /Spelbok/ }).click()
   // Stugan stängs: det obesvarade tystnar på den andra mobilen och inget ringer på auktionen.
   await skipWait(tv)

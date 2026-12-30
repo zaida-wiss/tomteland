@@ -24,9 +24,6 @@
 /* Mobilen visar bara utmaningen och knappen. */
 main:not(.tv):has(.saker) {
   & header, & .own, & .game > h2, & .titta-pa-tv { display: none }
-  & .saker-knapp { width: min(70vw, 40dvh, 16rem); aspect-ratio: 1; padding: .5rem; border-radius: 50%; font-size: 1.8rem }
-  & .saker-knapp[aria-disabled="true"] { opacity: .6 }
-  & .saker-knapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
 }
 
 /* På en låg mobil får texten och knappen dela på höjden, så att även den längsta utmaningen ryms. */
@@ -34,8 +31,7 @@ main:not(.tv):has(.saker) {
   main:not(.tv):has(.saker) {
     & .saker { gap: .4rem }
     & .saker-text { font-size: 1.15rem }
-    & .saker-knapp { width: min(70vw, 32dvh, 16rem) }
-  }
+    }
 }
 
 /* #929: högtalaren på egen rad under frågan, inte bredvid Ja och Nej. */

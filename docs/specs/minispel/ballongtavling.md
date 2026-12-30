@@ -10,7 +10,7 @@ Inga om reglerna.
 
 ## Beslut
 - Ballongtävlingen är ett av de tio minispelen (2026-12-23).
-- Alla flyttar 5 muggar var från ett ställe till ett annat, bara med ballongen. Snabbast vinner och trycker själv på Stopp, med samma tidtagning som i [Sorteringskampen](sorteringskampen.md) (2026-12-23).
+- Alla flyttar 5 muggar var från ett ställe till ett annat, bara med ballongen. Snabbast vinner och trycker själv på Stopp, med samma tidtagning som i [Sorteringskampen](sorteringskampen.md) (2026-12-23), även [knapparna](README.md#tidtagningens-knappar-ägaren-2026-12-30-1262) (#1262).
 - Tappar man en mugg på vägen fortsätter man där den hamnade (2026-12-23).
 - Tidsgräns, resultat, poäng på tid och offline-mobil följer Sorteringskampen. Lag används inte (tolkning).
 - Spelansvarig bestämmer banan. Den ska vara likadan för alla som tävlar (2026-12-23). TV:n påminner om det före start.

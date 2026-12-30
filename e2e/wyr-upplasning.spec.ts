@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // #168: uppläsningen på telefonen. Frågan och svaren läses i den ordning rutorna visas, markeringen följer med,
@@ -43,7 +43,7 @@ test('uppläsningen läser frågan och svaren i rutornas ordning, markerar det s
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await expect(tv.getByText('fråga 1 av 8')).toBeVisible()

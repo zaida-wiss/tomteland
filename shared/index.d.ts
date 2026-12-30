@@ -94,7 +94,7 @@ export interface GameView {
   result?: {
     rows: { seat: number, earned: number, total: number }[]
     /** Vem som har använt vilken fördel på platsen (#495). Aldrig mot vem eller vad den gav för hemlighet. */
-    advantages?: { seat: number, kind: Advantage['kind'] }[]
+    advantages?: { seat: number, kind: Advantage['kind'], gave?: boolean }[]
     /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
     calls?: number[]
     /** Antalet köpta uppdrag på platsen (#219), aldrig vem. */
@@ -115,6 +115,8 @@ export interface GameView {
     about?: Partial<Record<Advantage['kind'], string>>
     /** Sant när buden har visats och vinnarna betalat. Mobilen får bara veta det, inte buden. */
     resolved: boolean
+    /** Den första auktionen: rundan har bytts, men man har inte kommit till nästa plats än. */
+    opening?: boolean
     acted: number[]
     results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
     /** Den öppna budgivningen (#492), bara på TV:n: högsta budet per sak. `remaining` är millisekunder kvar och saknas när saken är såld. */
@@ -122,13 +124,19 @@ export interface GameView {
     me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number }, war?: { high: number, leading: boolean, remaining?: number } }
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
+  /** Hur man kan slippa (#494, #557): med Friköp (fördelens id) eller genom att betala. Tom `choices`: en ny lottas. */
+  escape?: { pass?: string, price?: number, choices: number[] }
+  /** Vad en använd fördel visade (#497, #498). Bara till den som använde den. */
+  answer?: { kind: 'peek' | 'reveal', nr: number, seat: number, found: boolean, text?: string, clip?: string }
   advantages?: Advantage[]
+  /** Hacker (#362): platsen för den som den egna spelaren hackar på det här minispelet. */
+  hack?: { seat: number }
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
   /** Ledtrådarna spelaren själv har hört (#904), med vad de utesluter. Aldrig till TV:n. */
-  clues?: { id: string, text: string, out: Partial<Record<'culprit' | 'item' | 'place' | 'motive', string[]>> }[]
+  clues?: { id: string, text: string, clip: string, out: Partial<Record<'culprit' | 'item' | 'place' | 'motive', string[]>> }[]
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
   summary?: 'round' | 'outcome' | 'scores'
   /** Platserna som har tryckt Klar på en sådan skärm. */
@@ -167,6 +175,8 @@ export interface GameView {
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
     noPoint?: 'taken' | 'game'
+    /** Hacker går inte att använda: redan använd, utpekad eller för få andra. */
+    noHack?: 'done' | 'pointed' | 'few'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
@@ -195,7 +205,7 @@ export interface GameView {
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
-    me?: { stopped: boolean, late?: boolean, redo?: true }
+    me?: { stopped: boolean, late?: boolean, redo?: true, start?: true }
     /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
     redo?: { missing: number[], open: boolean }
     /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
@@ -233,7 +243,7 @@ export interface GameView {
     /** Bara TV:n medan klockan går: hur många som står i startkön bakom gruppen (#522). */
     queue?: number
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
-    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
+    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number, start?: true }
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
@@ -258,6 +268,9 @@ export interface GameView {
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
     challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
+    /** Före klockan (#1262): millisekunder tills en vuxens klocka går igång av sig själv. Ett barn har `start` och trycker själv. */
+    startsIn?: number
+    start?: true
     /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean
@@ -425,7 +438,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är nissens bild-id. */
-  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
+  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean
@@ -496,6 +509,8 @@ export interface ClientEvents {
   pass: () => void
   /** Platsen för den som Peka ut gäller (#493). */
   point: (seat: number) => void
+  /** Den utpekade betalar för att slippa (#494). */
+  payfree: () => void
   /** Ny summa i den öppna budgivningen, på den sak man bjöd dolt på (#492). */
   raise: (amount: number) => void
   portrait: (value: 'smile' | 'standard') => void
@@ -517,7 +532,7 @@ export interface ClientEvents {
   myRoom: () => void
   ring: () => void
   /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
-  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  start: (tone?: Tone, mode?: 'full' | 'mini', story?: string) => void
   /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
   pick: (minigame: string) => void
   override: (phase: Phase) => void

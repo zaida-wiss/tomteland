@@ -1,10 +1,10 @@
 # Minispel
 Ärenden för minispel: [#451](https://github.com/zaida-wiss/tomteland/issues/451) (knapp för platser), [#452](https://github.com/zaida-wiss/tomteland/issues/452) (knapp för minispel), [#454](https://github.com/zaida-wiss/tomteland/issues/454) (namnlösa minispel), [#459](https://github.com/zaida-wiss/tomteland/issues/459) (Nisserace, stretch goal). Grillningsregler: [ärendehanteringen](../../agents/issue-tracker.md#grillning-av-minispel).
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag utan pott: minispelen som går på tid ger [poäng efter tiden](#poäng-på-tid-ägaren-2026-12-30-1218), som blir tomtepengar. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel har [var sin fasta plats](../SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231) och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag utan pott: minispelen som går på tid ger [poäng efter tiden](#poäng-på-tid-ägaren-2026-12-30-1218), som blir tomtepengar. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
 Det finns inget sabotage: [tomtegröt och snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
-Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid först). Övriga slumpas.
+Tio platser, varav en är torget med Would you rather (alltid först). Varje plats har [sitt fasta minispel](../SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231) (ägaren 2026-12-30).
 
 | Minispel | Spec | Status |
 |---|---|---|
@@ -12,15 +12,15 @@ Status 2026-12-23. Tio platser, varav en är torget med Would you rather (alltid
 | [Julcharader](julcharader.md) | finns | beslutat |
 | [Sorteringskampen](sorteringskampen.md) | finns | beslutat; ingår bland de tio (ägaren, 2026-12-23) |
 | [Gissa tiden](tvaminuterskanslan.md) | finns | grundregler beslutade 2026-12-20; ingår bland de tio (ägaren, 2026-12-23) |
-| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | byggt, med bildkort (2026-12-27) |
+| [Rita-gissa](rita-gissa.md) (Pictionary) | finns | byggt, med bildkort (2026-12-27), bara i Bara minispel (#1231) |
 | [Ballongtävling](ballongtavling.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Reaktionsfoto](reaktionsfoto.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt: sex omgångar, röstning och collage (#529–#531) |
 | [Säker på det? Muntligt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), delvis byggt (#534) |
 | [Säker på det? Fysiskt](ska-vi-sla-vad.md) | finns | ett av de tio (ägaren, 2026-12-23), inte byggt |
 | [Bokstavsgröten](bokstavsgroten.md) | finns | ett av de tio (ägaren, 2026-12-23), byggt |
-| [Paketet som sprängs](paketet.md) | finns | byggt, bara i Bara minispel (#1014) |
+| [Paketet som sprängs](paketet.md) | finns | byggt (#1014), julpostkontoret i Hela spelet (#1285) |
 | [Skridskoåkning](skridskoakning.md) | finns | byggd 2026-12-27, bara i Bara minispel (#1016) |
-| [Skridskolopp](skridskolopp.md) | finns | byggt 2026-12-28, bara i Bara minispel (#1107) |
+| [Skridskolopp](skridskolopp.md) | finns | byggt 2026-12-28 (#1107), frusna sjön i Hela spelet (#1284) |
 | Nisserace på skridskor | saknas | stretch goal, inte i MVP, ingen knapp i utvecklingsvyn (beslut 2026-12-23) |
 
 
@@ -111,6 +111,21 @@ Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även f
 ## Namn (ägaren 2026-12-28, #1134)
 
 Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
+
+## Tidtagningens knappar (ägaren 2026-12-30, #1262)
+Gäller alla moment där en spelare stoppar en klocka: [Gissa tiden](tvaminuterskanslan.md), [Sorteringskampen](sorteringskampen.md), [Ballongtävlingen](ballongtavling.md) och [Säker på det?](ska-vi-sla-vad.md). Ett nytt sådant moment får samma knappar (`web/src/KlockKnapp.tsx`).
+
+- Barn har en grön knapp **Start** och sedan en röd **Stopp**.
+- Vuxna har ingen Start. Klockan går igång av sig själv och de har bara röd Stopp.
+- Färgen är aldrig ensam signal: Start har en pil, Stopp en fyrkant, och båda har texten.
+
+Tolkningar, ej bekräftade:
+
+- Barnets tid räknas från det egna trycket på Start, så att ett barn som trycker sent inte förlorar tid.
+- Trycker barnet inte går klockan igång av sig själv, så att spelet inte kan fastna: tio sekunder efter den gemensamma starten, i Säker på det? 30 sekunder efter att satsningen har stängt. Knappen blir då Stopp.
+- Den vuxnas klocka i Säker på det? går igång tio sekunder efter att satsningen har stängt, så att man hinner läsa uppdraget. TV:n och mobilen räknar ned.
+- Tidsgränsen på sex minuter räknas från den gemensamma starten.
+- ”Jag missade” stoppar också klockan och är därför röd, med sin egen text.
 
 ## Poäng på tid (ägaren 2026-12-30, #1218)
 Ägaren: ”Ju snabbare du är, desto bättre poäng får du.” Ett poäng mindre varannan sekund: med två minuters speltid 80 direkt, 20 när tiden är slut och 0 om man inte klarar det. Poängen är spelarens tomtepengar. Någon pott delas inte. Ersätter ordningspoängen 80, 70, 60 (#1201) och potten efter placering i spelen nedan.

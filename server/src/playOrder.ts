@@ -5,20 +5,33 @@ import { startMatch } from './drawingMatch.js'
 import type { Game, RoundContext } from './engine.js'
 import { startLettersGame } from './letters.js'
 import { startParcelGame } from './parcel.js'
+import { startRace } from './race.js'
 import { startReactionGame } from './reaction.js'
 import { startSorting } from './sorting.js'
 import { startTiming } from './timing.js'
 
-// Spelordningen (#476): vilket minispel som ligger på plats 2–10. Would you rather är alltid först och lottas inte.
-// Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
-export const MINIGAMES = ['julcharader', 'sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto',
-  'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
-export type Minigame = typeof MINIGAMES[number]
-/** Det som går att välja i menyn. Paketet (#1014) finns bara där, inte i spelordningen. */
-export type Picked = Exclude<Minigame, 'saker-pa-det-fysiskt'> | 'paketet'
+// Spelordningen (#1231): varje plats har sitt eget minispel. Platsernas ordning lottas, och Would you rather på torget är
+// alltid först. Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
+export const PLACE_MINIGAME = {
+  'gamla biblioteket': 'bokstavsgroten',
+  skogsstigen: 'saker-pa-det-muntligt',
+  verkstaden: 'sorteringskampen',
+  'frusna sjön': 'skridskolopp',
+  kyrkan: 'reaktionsfoto',
+  bastun: 'gissa-tiden',
+  pepparkaksbageriet: 'ballongtavling',
+  stallet: 'julcharader',
+  julpostkontoret: 'paketet'
+} as const
+/** Spelen i Hela spelet, i platslistans ordning. */
+export const MINIGAMES: readonly Minigame[] = Object.values(PLACE_MINIGAME)
+// Rita-gissa och Säker på det? Fysiskt har ingen plats. Spel som sparades före #1231 kan ha dem i ordningen.
+export type Minigame = typeof PLACE_MINIGAME[keyof typeof PLACE_MINIGAME] | 'rita-gissa' | 'saker-pa-det-fysiskt'
+/** Det som går att välja i menyn. */
+export type Picked = Exclude<Minigame, 'saker-pa-det-fysiskt'>
 
 type Start = (game: Game, context: RoundContext) => Game | undefined
-type Built = Partial<Record<Minigame | 'paketet', Start>>
+type Built = Partial<Record<Minigame, Start>>
 
 const charades: Start = (game, context) => startCharades(game, context)
 
@@ -41,10 +54,11 @@ const BUILT: Built = {
   'saker-pa-det-muntligt': startBet,
   'bokstavsgroten': startLettersGame,
   'rita-gissa': drawing,
-  paketet: startParcelGame
+  paketet: startParcelGame,
+  skridskolopp: startRace
 }
 // Säker på det? Fysiskt är inte byggt och spelas aldrig, så det behöver ingen förklaring.
-const ABOUT: Record<Picked | 'skridskor' | 'skridskolopp' | 'would-you-rather', string> = {
+const ABOUT: Record<Picked | 'skridskor' | 'would-you-rather', string> = {
   'would-you-rather': 'Would you rather. Välj på mobilen vad du helst skulle göra, och gissa vad de flesta väljer.',
   skridskolopp: 'Sträck ut ena handen och andra benet, och byt, för dubbel fart. Stå inte för länge åt ett håll. Följ stegen på mobilen.',
   skridskor: 'Åk skridskor med kroppen. Ta bort saker från golvet, och följ stegen på mobilen.',
@@ -59,10 +73,8 @@ const ABOUT: Record<Picked | 'skridskor' | 'skridskolopp' | 'would-you-rather', 
   paketet: 'Skicka paketet vidare innan det smäller. Du får en tomtepeng i sekunden medan du håller det.'
 }
 
-export function drawOrder(draw: (size: number) => number = randomInt): Minigame[] {
-  const left = [...MINIGAMES]
-  return MINIGAMES.map(() => left.splice(draw(left.length), 1)[0])
-}
+/** Minispelet på varje plats, i platsernas ordning. */
+export const orderFor = (places: string[]): Minigame[] => places.map(place => PLACE_MINIGAME[place as keyof typeof PLACE_MINIGAME])
 
 /** Platserna på plats 2–10 (#1116), i lottad ordning. Tar bara listan, aldrig lösningen. */
 export function drawPlaces(places: string[], draw: (size: number) => number = randomInt): string[] {
@@ -73,15 +85,6 @@ export function drawPlaces(places: string[], draw: (size: number) => number = ra
 /** Saknas i spel som sparades innan ordningen fanns. */
 export function minigameAt(game: Game): Minigame | undefined {
   return game.phase.startsWith('round-') ? game.order?.[Number(game.phase.slice(6)) - 2] : undefined
-}
-
-/** Sant så länge julcharader återstår efter platsen man är på. `opening`: platsens eget minispel är inte spelat än. */
-export function charadesAhead(game: Game, opening: boolean): boolean {
-  // Utan inkopplingen spelas julcharader på alla platser.
-  if (!game.wired || !game.order) return true
-  const place = game.order.indexOf('julcharader') + 2
-  const now = Number(game.phase.slice(6))
-  return opening ? place >= now : place > now
 }
 
 // Utan inkopplingen (testläget) spelas julcharader på alla platser.
@@ -103,7 +106,9 @@ export function startPicked(game: Game, id: Picked, context: RoundContext): Game
 
 export const playsCharades = (game: Game, present: number) => (game.pick ?? playedAt(game, present)) === 'julcharader'
 
-const playable = (id: Minigame, present: number) => !!BUILT[id] && !(id === 'rita-gissa' && present < 2)
+// De här kräver två: annars får platsen ett annat spel.
+const PAIRS: Minigame[] = ['rita-gissa', 'skridskolopp', 'paketet']
+const playable = (id: Minigame, present: number) => !!BUILT[id] && !(present < 2 && PAIRS.includes(id))
 
 // Julcharader spelas bara på sin egen plats (#902). En plats vars minispel inte går att spela får ett annat byggt
 // spel: det som förekommer minst, och inte samma som på platsen före eller efter. Lotten om ordningen avgör vilket,

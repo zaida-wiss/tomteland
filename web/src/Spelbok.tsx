@@ -11,7 +11,7 @@ import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import { caption, Picture } from './Valslista'
 import { misstankbaraNissar } from './nisselista'
-import { antecknaLedtradar, graUtUteslutna } from './ledtradsbok'
+import { taEmotLedtradar } from './ledtradsbok'
 import './gissning.css'
 import './spelbok.css'
 
@@ -50,14 +50,14 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
   const [kategori, setKategori] = useState<Kategori>('culprit')
   // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
   const [, ritaOm] = useState(0)
-  // Hörda ledtrådar antecknas själva (#1215). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
+  // Hörda ledtrådar antecknas själva (#1215, #1303). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
   useEffect(() => {
     if (!clues) return
-    const ny = antecknaLedtradar(localStorage, rum, clues)
-    if (ny !== undefined) setText(ny)
-    if (barn && graUtUteslutna(localStorage, rum, clues, {
+    const { text: ny, gratt } = taEmotLedtradar(localStorage, rum, clues, !!barn, {
       culprit: nissar.map(nisse => nisse.id), item: choices?.item ?? [], place: choices?.place ?? [], motive: choices?.motive ?? []
-    })) ritaOm(n => n + 1)
+    })
+    if (ny !== undefined) setText(ny)
+    if (gratt) ritaOm(n => n + 1)
   })
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
   // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
@@ -67,11 +67,18 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
     : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
   const grader = bedomning.las(alternativ.length, kategori)
   const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))
+  // Krysset försvinner med boken, så fokus går tillbaka till spelbokens symbol (#1304).
+  const stang = () => {
+    if (vaxla) vaxla(); else setEgen(false)
+    document.querySelector<HTMLButtonElement>('.spelbok-knapp')?.focus()
+  }
   return (
     <div className="spelbok">
       {iMarginalen(<SymbolButton name="book" label="Spelbok" className="spelbok-knapp" expanded={open} onClick={vaxla ?? (() => setEgen(!open))} />)}
       {open && (
         <>
+          {/* Överst till höger, och kvar där när sidan rullar (#1304). */}
+          <SymbolButton name="close" label="Stäng boken" className="spelbok-stang" onClick={stang} />
           {/* Listan behöver höjden (#1237): larmet står över anteckningarna och repliken, inte över misstankarna. */}
           {alarm && flik !== 'misstankar' && (
             <div className="spelbok-larm">
@@ -85,6 +92,15 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>
             <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')} aria-label="Berättaren" title="Berättaren">🎙️</button>
           </div>
+          {/* Hörda ledtrådar går att få upplästa igen (#1229, #1303). */}
+          {flik === 'anteckningar' && !!clues?.length && (
+            <div className="spelbok-ledtradar">
+              <small>Ta på dig hörlurar eller sänk volymen.</small>
+              <ul aria-label="Hörda ledtrådar" tabIndex={0}>
+                {clues.map(ledtrad => <li key={ledtrad.id}><p>{ledtrad.text}</p><ReadAloud clip={ledtrad.clip} shared /></li>)}
+              </ul>
+            </div>
+          )}
           {flik === 'berattaren' ? <ReplikLista replikor={logg.las()} /> : flik === 'anteckningar' ? (
             <label>
               <small>Bara i din telefon</small>

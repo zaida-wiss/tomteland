@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame } from './intro.js'
-import { skipAuction, expectPlayers, skipWyr, skipSummary } from './helpers.js'
+import { skipAuction, expectPlayers, skipWyr, skipSummary, helaSpelet } from './helpers.js'
 
 // #322: TV och mobil visar fönstret efter minispelet. Testet väntar inte på tiden utan TV:n hoppar över.
 test('Tre minuter efter minispelet syns på TV och mobil, och spelboken går att använda', async ({ browser, page: tv }) => {
@@ -15,7 +15,7 @@ test('Tre minuter efter minispelet syns på TV och mobil, och spelboken går att
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)

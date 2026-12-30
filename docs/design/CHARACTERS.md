@@ -29,7 +29,7 @@ Förslag, inte godkänt: [synliga egenskaper per bild och allergier](NISSE_EGENS
 | N05 | Lingon | Vinröd tunika | Två tofsar | Sned röd | Spetsskor |
 | N06 | Peppar | Brun snickarväst | Rufsig | Rutig brun | Kängor |
 | N07 | Stjärna | Gyllene väst | Vågig | Guld med stjärna | Spetsskor |
-| N08 | Frost | Mörkblå rock | Bakåtkammad | Blå med tofs | Vinterstövlar |
+| N08 | Fjäder | Mörkblå rock | Bakåtkammad | Blå med tofs | Vinterstövlar |
 | N09 | Mistel | Grön tunika | Lång fläta | Grön med löv | Läderskor |
 | N10 | Kotte | Brun overall | Krullig | Brunrandig | Kängor |
 | N11 | Glögg | Röd väst med guldkant | Kort lockig | Röd med guldtofs | Stövlar |
@@ -39,11 +39,11 @@ Förslag, inte godkänt: [synliga egenskaper per bild och allergier](NISSE_EGENS
 | N15 | Natt | Blå tunika med stjärnor | Kort vågig | Blå lång | Spetsskor |
 | N16 | Kardemumma | Brun rock med röd krage | Hög knut | Brun med röd tofs | Stövlar |
 | N17 | Polka | Röd och pergamentrandig tunika | Kort page | Rödrandig | Spetsskor |
-| N18 | Enris | Grön overall | Två flätor | Grön med guldband | Kängor |
+| N18 | Clementin | Grön overall | Två flätor | Grön med guldband | Kängor |
 | N19 | Ljus | Pergamentväst med guldknappar | Mjuk lugg | Pergament med guldtofs | Läderskor |
 | N20 | Skymning | Blå väst över brun skjorta | Lång vågig | Blå med brun kant | Stövlar |
 | N21 | Krydda | Röd jacka med bruna fickor | Asymmetrisk lugg | Röd med brun kant | Kängor |
-| N22 | Mossa | Grön rock med pergamentkrage | Rund lockig | Grön med pergamenttofs | Pälsstövlar |
+| N22 | Nypon | Grön rock med pergamentkrage | Rund lockig | Grön med pergamenttofs | Pälsstövlar |
 | N23 | Kola | Brun tunika med guldbälte | Två knutar | Brun med guldband | Spetsskor |
 | N24 | Måne | Blå rock med guldmåne | Sidokammad vågig | Blå med måndekor | Läderskor |
 | N25 | Pärla | Pergamenttunika med rött bälte | Kort rak | Pergament med röd kant | Spetsskor |

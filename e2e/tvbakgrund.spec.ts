@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 // #378: bakgrunden följer TV:ns bredd, och spelbrädet ligger som ett band över himlen.
 // Sista lagret är bakgrundsfärgen; bilden ligger näst sist.
@@ -42,7 +42,7 @@ test('TV: hela bakgrunden i full bredd under spelbrädet, i lobbyn och i spelet'
   })
   await expectBoardAndImage(tv, width => `${width}px ${width * 9 / 16}px`)
   const lobby = await board()
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   expect(await board(), 'samma bräde i spelet som i lobbyn').toEqual(lobby)
   await expectBoardAndImage(tv, () => '100% auto')

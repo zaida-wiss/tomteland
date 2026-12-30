@@ -21,7 +21,10 @@ export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) 
     const sound = new Audio()
     audio.current = sound
     duckWhile(sound)
-    sound.src = `/audio/${clip}.mp3`
+    // Flera delar sammanfogade med plus spelas i följd (ledtrådarna, #497).
+    const parts = clip.split('+')
+    let at = 0
+    sound.src = `/audio/${parts[at]}.mp3`
     sound.volume = 0.4
     setMissing(false)
     setPlaying(true)
@@ -31,7 +34,11 @@ export function ReadAloud({ clip, shared }: { clip: string, shared?: boolean }) 
       setPlaying(false)
       setMissing(failed)
     }
-    sound.onended = () => finish(false)
+    sound.onended = () => {
+      if (audio.current !== sound || ++at >= parts.length) return finish(false)
+      sound.src = `/audio/${parts[at]}.mp3`
+      sound.play().catch(() => finish(true))
+    }
     // Tystad av ett annat klipp (#1132).
     sound.onpause = () => { if (!sound.ended) finish(false) }
     sound.play().catch(() => finish(true))

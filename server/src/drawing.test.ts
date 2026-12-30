@@ -186,12 +186,14 @@ describe('ord och bilder', () => {
     expect([...PICTURED].sort()).toEqual(files.sort())
   })
 
-  it('slumpar bara bland ord med bild när det finns minst 40, annars bland alla', () => {
-    const many = DRAWING_WORDS.slice(0, 40).map(cardId)
-    expect(wordPool(many)).toEqual(DRAWING_WORDS.slice(0, 40))
-    expect(wordPool(many.slice(0, 39))).toHaveLength(300)
+  it('slumpar bara bland ord med bild när det finns minst 50, annars bland alla', () => {
+    const many = DRAWING_WORDS.slice(0, 50).map(cardId)
+    expect(wordPool(many)).toEqual(DRAWING_WORDS.slice(0, 50))
+    expect(wordPool(many.slice(0, 49))).toHaveLength(316)
     expect(cardId('Katt')).toBe('vardag-1')
     expect(cardId('Tomte')).toBe('jul-1')
+    // De 16 nya vardagsorden (#1291) kommer efter de gamla, och julordens nummer är oförändrade.
+    expect([cardId('Skattkista'), cardId('Apelsin'), cardId('Fjäder'), cardId('Kakburk')]).toEqual(['vardag-200', 'vardag-201', 'vardag-216', 'jul-100'])
   })
 })
 
@@ -200,16 +202,16 @@ describe('gissa på bilden', () => {
   const right = 'vardag-1'
   const wrong = () => start().cards.Pelle!.find(id => id !== right)!
 
-  // Ägaren 2026-12-28 (#1189): vuxna får 40 alternativ och barn 20 (förut 20 och 15).
-  it('varje gissare får det rätta kortet bland 40, barn bland 20, utan dubbletter', () => {
+  // Ägaren 2026-12-30 (#1290): vuxna får 50 alternativ och barn 25 (förut 40 och 20).
+  it('varje gissare får det rätta kortet bland 50, barn bland 25, utan dubbletter', () => {
     const turn = start()
-    for (const [who, count] of [['Pelle', 40], ['Lisa', 20]] as const) {
+    for (const [who, count] of [['Pelle', 50], ['Lisa', 25]] as const) {
       expect(new Set(turn.cards[who]).size).toBe(count)
       expect(turn.cards[who]).toContain(right)
     }
     expect(turn.cards[drawer]).toBeUndefined()
     const view = drawingView(turn, 'Pelle', READING_TIME)
-    expect(view.cards).toHaveLength(40)
+    expect(view.cards).toHaveLength(50)
     expect(view.cards!.find(c => c.id === right)).toMatchObject({ text: turnWord, clip: 'rita-vardag-1' })
     expect(view.word).toBeUndefined()
     expect(drawingView(turn, drawer, READING_TIME).cards).toBeUndefined()

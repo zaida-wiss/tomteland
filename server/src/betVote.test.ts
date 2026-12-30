@@ -2,7 +2,8 @@ import { expect, it } from 'vitest'
 import { startBet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { newGame, view, type Command, type Game } from './engine.js'
+import { play } from './testPlay.js'
 
 // Testgräns (#1095): efter varje utmaning röstar alla andra om den klarades, via play() och view() med styrd klocka.
 // Spelare a är på tur, b, c och d tittar.

@@ -45,3 +45,11 @@ export function graUtUteslutna(lager: Lager, rum: string, ledtradar: Ledtrad[], 
   spara()
   return true
 }
+
+/**
+ * Allt som händer när spelaren har fått ledtrådar: de antecknas alltid. Bara för barn ändras misstankegraderna (#949).
+ * Vuxna sätter dem själva (#1303).
+ */
+export function taEmotLedtradar(lager: Lager, rum: string, ledtradar: Ledtrad[], barn: boolean, listor: Record<Kategori, string[]>) {
+  return { text: antecknaLedtradar(lager, rum, ledtradar), gratt: barn && graUtUteslutna(lager, rum, ledtradar, listor) }
+}

@@ -4,6 +4,20 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Hörda ledtrådar går att få upplästa i spelboken (i stage) – [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)
+- Varje nisse hör till en plats efter sin syssla (i stage) – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
+- Spelboken stängs med ett kryss uppe till höger (i stage) – [#1304](https://github.com/zaida-wiss/tomteland/issues/1304)
+- Fast minispel per plats i Hela spelet, med Skridskoloppet och Paketet (i stage); prova loppet och paketet på riktiga mobiler och TV – [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)
+- Välj mysterium och se det före start, utan lottning (i stage) – [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)
+- Varje mysterium får en fast, rolig förklaring (i stage) – [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)
+- Hålet i isen och nya barnvänliga mysterier, 30 i allt, ett per nisse (i stage) – [#1265](https://github.com/zaida-wiss/tomteland/issues/1265)
+- Vuxna får ledtrådarna antecknade men sätter misstankarna själva (i stage) – [#1303](https://github.com/zaida-wiss/tomteland/issues/1303)
+- Ledtrådarna placeras ut under hela spelet, olika för olika spelare (i stage) – [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)
+- Senare version: källkritik, ledtrådar med olika trovärdighet – [#1267](https://github.com/zaida-wiss/tomteland/issues/1267)
+- Nissarnas karaktärer varierar med mysteriet (i stage) – [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)
+- Egenheter per nisse i nivåer: förtjusning, rädsla, allergi och något unikt (i stage) – [#1270](https://github.com/zaida-wiss/tomteland/issues/1270)
+- De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (i stage) – [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)
+- Tidtagningen: grön Start för barn, röd Stopp, och vuxnas klocka går själv (i stage) – [#1262](https://github.com/zaida-wiss/tomteland/issues/1262)
 - Spelledaren kan lämna TV-kontrollen till en spelare (i stage) – [#1213](https://github.com/zaida-wiss/tomteland/issues/1213)
 - Skridsko: hopp, duck och sväng räknas fast huvud eller fötter inte syns: prova på riktig mobil (i stage) – [#1159](https://github.com/zaida-wiss/tomteland/issues/1159)
 - Undersök poseigenkänning i mobilen för skridskostyrningen (väntar på ägaren) – [#1208](https://github.com/zaida-wiss/tomteland/issues/1208)
@@ -105,6 +119,7 @@
 - Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
+- Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (byggt) – [#1306](https://github.com/zaida-wiss/tomteland/issues/1306)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)

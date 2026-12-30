@@ -136,7 +136,7 @@ test('ritaren ser ordet på mobilen, strecken syns på TV:n och ordet syns inte 
   // Ägaren 2026-12-27: gissaren trycker på bilden. Korten får minst två tredjedelar av skärmen.
   const second = (await shown.innerText()).trim()
   const cards = guesser.locator('.kort-rutnat')
-  await expect(cards.locator('.kort')).toHaveCount(40)
+  await expect(cards.locator('.kort')).toHaveCount(50)
   // Ägaren 2026-12-28: tre bilder i bredd också på 320 px, och bara rutnätet skrollar.
   const columns = await cards.locator('.kort').evaluateAll(list => new Set(list.map(card => Math.round(card.getBoundingClientRect().x))).size)
   expect(columns).toBe(3)

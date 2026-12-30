@@ -26,7 +26,9 @@ Bara den första som använder Peka ut före ett minispel gäller. De andra kan 
 
 Undantag från [ordningen för andra fördelar](FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462): vid Peka ut trycker man på Använd först och väljer spelare sedan.
 
-Peka ut går att använda bara före julcharader. Den utpekade visar den första charaden (beslut 2026-12-26, #493, utan lag sedan #974). När julcharaderna är spelade säljs Peka ut inte längre ([spelordningen](SPELORDNING_SPEC.md#regler)).
+Peka ut går att använda bara före julcharader. Den utpekade visar den första charaden (beslut 2026-12-26, #493, utan lag sedan #974). Den säljs ändå på varje auktion, även när julcharaderna är spelade (ägaren 2026-12-30, [spelordningen](SPELORDNING_SPEC.md#regler)).
+
+Hur Friköp och betalningen går till i detalj (tolkningar, ej bekräftade) står i [Fördelar](FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
 
 ## Öppna frågor
 Inga. Grillningen är klar.

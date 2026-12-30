@@ -37,8 +37,7 @@ Barnet trycker på en bokstav och hör hur den låter: ljudet, inte bokstavens n
 
 Tolkningar, ej bekräftade:
 - Samma tryck väljer bokstaven som förut. Ingenting flyttas förrän man trycker på en ruta, så det går att lyssna på en bokstav i taget i raden. Ett drag spelar inget ljud. Även bokstäver som sitter fast går att höra.
-- Vokalerna har sitt långa ljud, c, s och z låter som s, q som k, w som v och x som ks. b, d, g, h, k, p och t får ett kort ”ə” efter sig.
-- Klippen är gjorda i förväg med nissrösten, utan telefonfilter ([röstskripten](../../../scripts/README.md)). De är inte provlyssnade, och hållbara konsonanter blir korta ([#1236](https://github.com/zaida-wiss/tomteland/issues/1236)).
+- Ljuden är ägarens egna inspelningar, bearbetade till ljusare nisseröst, godkända 2026-12-30 ([#1236](https://github.com/zaida-wiss/tomteland/issues/1236)). Ersätter datorröstens klipp. c säger båda sina ljud, först k och sedan s.
 
 ## Munbild
 Ägaren 2026-12-30, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246): ”Är det möjligt att få en bild på hur munnen och tungan formas när man gör ljudet?” och bilderna ska vara likadana.

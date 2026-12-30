@@ -2,14 +2,14 @@
 
 [Till Rita-gissa](rita-gissa.md) · [Orden](RITA_GISSA_ORD.md)
 
-19 ark med 16 bilder, för alla 300 ord i listans ordning. Börja med ark 1 som prov.
+20 ark med 16 bilder, för alla 316 ord. Ark 1–19 är de första 300 i listans ordning, ark 20 vardagsorden 201–216. Börja med ark 1 som prov.
 
 ## Så gör du
 
 1. Öppna en ny chatt i ChatGPT och bifoga `web/public/bakgrunder/by.webp` som stilreferens.
 2. Kopiera [grundprompten](#grundprompt) och klistra in listan för arket längst ned.
 3. Kontrollera att varje sak går att känna igen i liten storlek, och be annars om en ny bild.
-4. Spara som `ark-01.png` till `ark-19.png` med transparent bakgrund och skicka dem. De klipps med `python3 scripts/klipp-ark.py ark-02.png 2` (alla 19 är inlagda).
+4. Spara som `ark-01.png` till `ark-20.png` med transparent bakgrund och skicka dem. De klipps med `python3 scripts/klipp-ark.py ark-02.png 2` (alla 20 är inlagda).
 5. Kontrollera bildtjänstens villkor innan bilderna publiceras i det öppna repot.
 
 Filnamn i spelet: `web/public/rita/<id>.webp`, där id är `vardag-N` eller `jul-N` (ordets plats i listan). Läggs en bild till ska id:t också in i `server/src/drawingPictures.ts`; ett test säger till.
@@ -462,3 +462,28 @@ Panels 13-16: leave completely empty (transparent).
 ```
 
 Id: `jul-89` till `jul-100`.
+
+## Ark 20
+
+Ord som liknar andra ord (#1291). Stil och layout som ovan.
+
+```text
+Panel 1: Apelsin
+Panel 2: Zucchini
+Panel 3: Palsternacka
+Panel 4: Badring
+Panel 5: Ratt
+Panel 6: Parasoll
+Panel 7: Pensel
+Panel 8: Slev
+Panel 9: Lime
+Panel 10: Persika
+Panel 11: Mugg
+Panel 12: Plommon
+Panel 13: Gummistövel
+Panel 14: Förstoringsglas
+Panel 15: Visp
+Panel 16: Fjäder
+```
+
+Id: `vardag-201` till `vardag-216`.

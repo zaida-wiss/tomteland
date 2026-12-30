@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 
@@ -43,7 +43,7 @@ test('tittarlänken visar TV:n live utan värdknappar och utan att räknas som s
   await bild(tv, 'lobby-tv')
   await bild(viewer, 'lobby-tittare')
 
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(viewer.getByTestId('phase')).toHaveText('Introduktion')
   await expect(viewer.getByRole('button', { name: /^Ljud/ })).toHaveCount(1)
   for (const name of ['Pausa spelet', 'Hoppa över introt', 'Börja om spelet', 'Avsluta spelet']) {

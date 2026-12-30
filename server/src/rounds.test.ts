@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AUCTION_ITEMS } from './auction.js'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 import { holdRound } from './rounds.js'
-import { confirmVote } from './testPlay.js'
+import { confirmVote, play as testPlay } from './testPlay.js'
 
 // #1075: Redo inför varje runda. Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b', 'c']
@@ -121,7 +121,7 @@ describe('redo inför varje runda', () => {
     let game = start('saker-pa-det-muntligt')
     const bet = game.bet!
     for (const player of players.filter(p => p !== bet.queue[0])) game = run(game, { type: 'wager', player, pick: 'abstain', amount: 0 } as Command)
-    game = run(game, { type: 'begin', player: bet.queue[0]! } as Command)
+    game = testPlay(game, { type: 'begin', player: bet.queue[0]! }, at(0))!
     // Tiden tar slut, och de andra röstar (#1095).
     game = confirmVote(play(game, { type: 'timeout' }, at(200_000))!, 200_000, players)
     for (let now = 200_000; !game.ready && now < 2_000_000; now += 100_000) game = play(game, { type: 'timeout' }, at(now)) ?? game

@@ -1,5 +1,6 @@
 import { MAX_PLAYERS } from './limits.js'
 import { saidInCall } from './allergies.js'
+import { storyAllergies } from './egenheter.js'
 import { aboutNissar } from './heard.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
 import { NISSE_IDS } from './nisseTexter.js'
@@ -24,6 +25,7 @@ import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from '
 import { devJump, DEV_PLACES, DEV_STEPS, type DevPlace } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
+import { forgetDeparted } from './departed.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
 // Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
@@ -206,7 +208,27 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function purgePhotos() {
     for (const room of rooms.values()) if (room.photos.size && overnight(room.session)) publish(room)
   }
-  const cleanup = setInterval(() => { expire(); purge(); purgePhotos() }, 60000).unref()
+  // Vid midnatt raderas bild och riktigt namn för den som har lämnat och inte kommit tillbaka (#1306).
+  async function forgetLeft(room: Room) {
+    const { members, session } = forgetDeparted(room.session, lastMidnight(now()))
+    let changed = false
+    for (const member of members) changed = room.photos.delete(member) || changed
+    if (session !== room.session) {
+      const updated = { ...session, version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
+      changed = true
+    }
+    if (changed) publish(room)
+  }
+  function purgeLeft() {
+    for (const [id, room] of rooms) {
+      pending = pending.then(async () => {
+        if (rooms.get(id) === room) await forgetLeft(room)
+      }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
+    }
+  }
+  const cleanup = setInterval(() => { expire(); purge(); purgePhotos(); purgeLeft() }, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
   async function applyCommand(room: Room, order: Command, activity = true) {
@@ -215,7 +237,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
     const child = children(room, order.type === 'start' ? order.players : playing)
     // Byborna lottas före mysteriet, så att ledtrådarna kan sålla på deras allergier (#904, #1148).
-    const villagers = order.type === 'start' && order.mode !== 'mini' ? roundProfiles(started(room.session, order.mode)) : undefined
+    const drawn = order.type === 'start' && order.mode !== 'mini' ? roundProfiles(started(room.session, order.mode)) : undefined
+    // Ett valt mysterium har fasta allergier (ägaren 2026-12-30).
+    const fixed = order.type === 'start' && order.story ? storyAllergies(order.story) : undefined
+    const villagers = drawn && (fixed ? drawn.map(villager => ({ ...villager, allergy: fixed[villager.id] })) : drawn)
     const allergies = villagers && Object.fromEntries(villagers.map(v => [v.id, typeof v.allergy === 'string' ? v.allergy : undefined]))
     const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, allergies, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
     if (!game) return false
@@ -400,8 +425,15 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       active.players.set(memberKey, socket)
       previous?.disconnect(true)
       socket.emit('private', secret)
+      // QR-koden tar tillbaka den som har lämnat (#1306). Har midnatt passerat är namn och bild redan borta.
+      // Görs före första vyn, som annars säger att spelaren har lämnat.
+      let returned = false
+      if (active.session.game?.left.includes(memberKey)) {
+        await forgetLeft(active)
+        returned = await applyCommand(active, { type: 'rejoin', player: memberKey })
+      }
       // Den som inte har valt nivå syns inte för de andra än.
-      publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
+      if (!returned) publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
       // Ritaren är tillbaka: klockan går igen (#733).
       if (active.session.game?.drawing?.some(turn => turn.away && turn.drawer === memberKey)) await applyCommand(active, { type: 'sync' }, false)
       return true
@@ -517,10 +549,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         }
       })
     }
-    socket.on('start', (selected, mode) => command(() => {
+    socket.on('start', (selected, mode, story) => command(() => {
       const tone = selected ?? 'family'
       if (room?.tv !== socket || !['family', 'traditional', 'playful'].includes(tone)) return
-      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members), ...mode === 'mini' && { mode } }
+      return { type: 'start', tone, players: Object.keys(onlyPlayers(room.session).members), ...mode === 'mini' && { mode },
+        ...typeof story === 'string' && { story } }
     }))
     // Läge B (#816): bara TV:n väljer nästa minispel. Okända val nekas av spelmotorn.
     socket.on('pick', minigame => command(() => room?.tv === socket && typeof minigame === 'string'
@@ -679,6 +712,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
     socket.on('point', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
       ? { type: 'point', player: memberKey, seat } : undefined))
+    socket.on('payfree', () => command(() => room?.players.get(memberKey) === socket ? { type: 'payfree', player: memberKey } : undefined))
     socket.on('pass', () => command(() => room?.players.get(memberKey) === socket ? { type: 'pass', player: memberKey } : undefined))
     socket.on('raise', amount => command(() => room?.players.get(memberKey) === socket && Number.isInteger(amount)
       ? { type: 'raise', player: memberKey, amount } : undefined))

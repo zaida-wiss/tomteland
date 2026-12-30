@@ -37,7 +37,7 @@ it('efter Would you rather visas bara vad som har hänt, och berättaren läser 
   expect(phone.handelse).toBe(game.mystery!.event)
   expect(view(klar(game)).handelse).toBeUndefined()
   // Klippet som spelas är larmet för just den bybon och händelsen.
-  expect(tv.narration).toBe(`berattare-larm-${game.mystery!.reporter}-${game.mystery!.event}`)
+  expect(tv.narration).toBe(`berattare-larm-${game.mystery!.reporter}-${game.mystery!.story}`)
 })
 
 it('auktionen börjar när alla anslutna har tryckt Klar', () => {
@@ -109,7 +109,7 @@ it('varje händelsetext som kan visas har ett eget klipp, inläst från just den
   const base = news()
   for (const pack of sampleCatalogue.packs) {
     for (const reporter of pack.villagers) {
-      const game = { ...base, mystery: { ...base.mystery!, reporter, event: pack.event, plan: [base.mystery!.plan[0], base.mystery!.plan[1], { ...base.mystery!.plan[2], block: pack.alarm }, base.mystery!.plan[3], base.mystery!.plan[4]] as const } } as unknown as Game
+      const game = { ...base, mystery: { ...base.mystery!, reporter, event: pack.event, story: pack.story, plan: [base.mystery!.plan[0], base.mystery!.plan[1], { ...base.mystery!.plan[2], block: pack.alarm }, base.mystery!.plan[3], base.mystery!.plan[4]] as const } } as unknown as Game
       const tv = view(game, undefined, 1000)
       const id = tv.narration!
       const text = (tv.story as { alarm: string }).alarm

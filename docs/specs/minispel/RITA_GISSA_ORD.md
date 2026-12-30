@@ -1,13 +1,13 @@
 [Rita-gissa](rita-gissa.md)
 
 # Ord att rita
-Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Ägaren har beställt 200 vardagsord och 100 julord (beslut 2026-12-23). Orden är godkända av ägaren (2026-12-23).
+Ärende: [#468](https://github.com/zaida-wiss/tomteland/issues/468). Ägaren har beställt 200 vardagsord och 100 julord (beslut 2026-12-23). Orden är godkända av ägaren (2026-12-23). Ord 201–216 kom till 2026-12-30, för att likna andra ord i form och färg ([#1291](https://github.com/zaida-wiss/tomteland/issues/1291)).
 
 - Orden ska ett barn förstå, och de ska vara någorlunda lätta att rita.
 - Orden slumpas ur båda listorna tillsammans. Samma ord kommer bara en gång per spel.
 - Varje ord behöver ett inspelat ljudklipp för ljudknappen. Klippen görs i förväg med [samma nissröst som i alla minispel](../../design/DESIGN_SYSTEM.md) (beslut 2026-12-23). Låter ett ord konstigt byts klippet mot en egen inspelning.
 
-## Vardagsord (200)
+## Vardagsord (216)
 
 1. Katt
 2. Hund
@@ -209,6 +209,22 @@
 198. Kudde
 199. Spöke
 200. Skattkista
+201. Apelsin
+202. Zucchini
+203. Palsternacka
+204. Badring
+205. Ratt
+206. Parasoll
+207. Pensel
+208. Slev
+209. Lime
+210. Persika
+211. Mugg
+212. Plommon
+213. Gummistövel
+214. Förstoringsglas
+215. Visp
+216. Fjäder
 
 ## Julord (100)
 

@@ -3,14 +3,103 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
+Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
+
+## 2026-12-30 – Varje nisse hör till en plats efter sin syssla (ägaren, [#901](https://github.com/zaida-wiss/tomteland/issues/901)). Byggt
+Ägaren: ja, koppla varje nisse till en plats efter rollen, så länge det inte gör mysteriet för förutsägbart att lösa. Platsen är fast och står i nissens text. Tolkningar, ej bekräftade: tre nissar per plats; fem av 30 skyldiga hör till platsen där det hände, aldrig två vid samma plats; parningen och meningarna är förslag. Står i [nissarna](specs/NISSAR_SPEC.md#varje-nisses-plats-i-byn-ägaren-2026-12-30).
+
+## 2026-12-30 – Ledtrådarna i spelboken går att få upplästa (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303), [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)). Byggt
+Både barn och vuxna får sina ledtrådar i spelboken, och varje ledtråd går att läsa upp. Barn kan spela upp samtalet igen efter att de har lagt på, med en ljudknapp vid ledtråden. Tolkningar, ej bekräftade: vuxna får samma knapp; ledtråden står både i listan och som egen punkt i anteckningarna. Står i [mobilen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+## 2026-12-30 – Vuxna får ledtrådarna antecknade men sätter misstankarna själva (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303))
+Ägaren: ”på vuxenläget skall alla ledtrådar komma in automatiskt i anteckningsboken., men du måste misstänka grader själv”. Barnläget är oförändrat (#949). Det fanns redan i koden; nu vaktas det av ett test. Står i [mobilen](specs/MOBIL_SPEC.md).
+
+## 2026-12-30 – Samma stil och struktur överallt (ägaren, [#1283](https://github.com/zaida-wiss/tomteland/issues/1283)). Byggt
+Ägaren: ”spelet ska ju ha samma stil och struktur. Så att alla aktioner ser likadana. Alla detektivstugor ser likadana ut. Ehm, Start och stopp ser alltid lika ut. Och så vidare.” Reglerna står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283). Tolkningar, ej bekräftade: ”aktioner” är auktionerna; auktionens och stugans namn är rubrik även på mobilen och ersätter där rundans rubrik; tiden skrivs ”… kvar”; samma köpknappar, lurar och Klar överallt. I stugan och auktionssalen markerar rundmärket ingen aktuell plats ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
+
+## 2026-12-30 – 16 nya ord i Rita-gissa som liknar andra (ägaren, [#1291](https://github.com/zaida-wiss/tomteland/issues/1291)). Byggt
+Ägaren: ”Jag tror också att vi behöver få in några fler ord som är lite mer lik någon annan i form och färg.” och ”Innan vi lägger in dem så ska de också ha fått en bild.” Ordlistan går från 300 till 316 ord, alla med bild.
+
+Tolkningar, ej bekräftade: de vuxna får alltid med det rätta ordets par bland korten; barnens kort är oförändrade; Mugg visas aldrig med Kopp eller Glöggmugg, och Gummistövel aldrig med Skor eller Stövlar.
+
+## 2026-12-30 – Rita-gissa: 50 bildkort för vuxna, 25 för barn (ägaren, [#1290](https://github.com/zaida-wiss/tomteland/issues/1290)). Byggt
+Ägaren: ”jag tror att barnversionen ska ha 25 bilder att välja på och vuxenversionen ska ha 50 bilder att välja på.” Ersätter 40 och 20 (#1189). Barnens kort ingår fortfarande i de vuxnas. Se [Rita-gissa](specs/minispel/rita-gissa.md).
+
+## 2026-12-30 – Fast minispel per plats, med loppet och paketet i Hela spelet (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)). Byggt
+Ägaren sa ”Ja” till: torget Would you rather, biblioteket Bokstavsgröten, skogsstigen Säker på det?, verkstaden Sorteringskampen, frusna sjön Skridskoloppet, kyrkan Reaktionsfoto, bastun Gissa tiden, pepparkaksbageriet Ballongtävlingen, stallet Julcharader, julpostkontoret Paketet som sprängs. Om loppet: ”Och där ska man också kunna åka flera bredvid varandra om man är många.” Platsernas ordning får variera, torget först. Rita-gissa och hinderåkningen finns bara i Bara minispel. Ersätter den slumpade ordningen mellan minispelen (2026-12-23 och 2026-12-26, #476, #902) och att loppet och paketet bara finns i Bara minispel. Tabellen står i [Spelordning](specs/SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231).
+
+Tolkningar, ej bekräftade: frusna sjöns spel är Skridskoloppet. ”Flera bredvid varandra” är loppets befintliga heat: från sex spelare åker högst fem åt gången bredvid varandra, under sex en i taget. Loppet och paketet kräver två anslutna, annars spelas ett annat minispel.
+
+## 2026-12-30 – Detektivstugan och auktionssalen är centrala platser mellan två platser (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
+Ägaren: ”man går till detektivstugan emellan. Sen går man till auktionssalen och sen går man till den nya platsen.” och ”det behöver ju inte vara på platsen utan det är väl kanske en central egen plats innan man går till nästa plats.” Ordningen mellan två platser: klart minispel, detektivstugan, auktionssalen, nya platsen. Aldrig mitt i ett minispel. Ersätter samma dags besked att auktionen är det första man gör på en ny plats, och spelordningens tidigare skrivning att varvet börjar med auktionen. Tolkningar, ej bekräftade: före den första platsen efter torget finns bara auktionssalen (#897), och efter sista platsen bara detektivstugan.
+
+## 2026-12-30 – Avslöja uppdrag är byggt, och alla fem fördelar säljs (tolkningar ej bekräftade, #498)
+Ingår i beslutet att alla fem säljs. Avslöja uppdrag går även i detektivstugan, där uppdragen utförs. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#avslöja-uppdrag-tolkningar-2026-12-30-ej-bekräftade-498).
+
+## 2026-12-30 – Friköp är byggt och säljs (tolkningar ej bekräftade, #494 och #557)
+Ingår i beslutet att alla fem fördelar säljs. Gäller den utpekade och den lottade visaren, och förbrukas aldrig utan verkan. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
+
+## 2026-12-30 – Fasta egenheter och en stor ledtrådsbank (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269))
+Ägaren, om egenheterna: ”Ja, de ska vara fasta för varje mysterium.” Och om ledtrådarna: ”det ska vara väldigt många ledtrådar också i och med att man både kan köpa telefonsamtal men att alla också tar emot och alla ska få lite olika information i spelet. Så alla ska inte få alla ledtrådar utan bara tillräckligt många så att man mot slutet börjar förstå vad det kan vara.” Rädslor, förtjusningar, samlingar och allergier lottas därför inte per spel. Varje mysterium har en bank med sanna meningar, och köpta samtal tas ur den. Ersätter att köp tar meningar ur ens egna kommande samtal, och att inget säljs när de är slut.
+
+Tolkningar, ej bekräftade: vilken nisse som har vad i varje mysterium är framräknat ur mysteriets namn, inte handplockat. Vilka meningar som hamnar i vems samtal lottas fortfarande. Var och en kan fortfarande lösa allt med sina nio egna samtal (ägaren 2026-12-26). Siffrorna står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
+## 2026-12-30 – Välja mysterium före start (ägaren, [#1277](https://github.com/zaida-wiss/tomteland/issues/1277))
+Ägaren: ”då tycker jag man ska kunna välja mysterium när man ska spela hela.” och ”man ska kunna välja vilket spel man ska ha så att det säkert är något som ingen har spelat. Man ska kunna se innan spelet börjar vilket mysterium man spelar.” Ägarens sista besked: inget slumpval och inget förval, utan ett tryck på **Hela spelet** visar mysterierna att välja bland. Det valda visas med rubrik, bild och uppläsning för alla på TV:n och går att byta före start. Larmet kommer som förut efter Would you rather. Listan avslöjar varken vad som användes eller varför. Bilderna i spelet är platshållare tills ägaren har gjort egna. Ersätter tolkningen att lottat var förvalt. Står i [mysteriet](specs/MYSTERY_SPEC.md#välj-mysterium-ägaren-2026-12-30-1277).
+
+## 2026-12-30 – Varje mysterium har en fast, rolig förklaring (ägaren, [#1275](https://github.com/zaida-wiss/tomteland/issues/1275))
+Ägaren: ”det ska vara en rolig förklaring som till exempel det här med lyktan som gick genom isen. För att han bara skulle se något när han åkte skridskor. Det var ju jättekul. Liknande sådana barnvänliga enkla lösningar.” och ”Ja, men vi sätter det fasta nu. Och så sätter vi flera olika mysterium istället.” Ägarens sista besked: ”det är bättre kanske att köra fast helt och hållet så att det är även vem och var förbestämt från början. Så allting är förbestämt från början.” Varje mysterium har alltså fast **vem**, **vad**, **var** och **varför**, och förklaringen är skriven för den skyldiges karaktär och visas vid avslöjandet. Ersätter att bara vem lottas. Hålet i isen gäller hålet i sjöisen. Sanningen lämnar inte servern före avslöjandet.
+
+Följden, som ägaren godtar: lösningen står i det offentliga repot och är densamma när samma mysterium spelas igen. Det ersätter att den lottas, och är ett undantag från att inga lösningar läggs i repot.
+
+Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
+
+## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
+Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
+
+Vid bygget, ägaren har inte godkänt: Frost blev Fjäder-Nisse (pigg, visar vägen med sin lykta), Kotte-Nisses blyghet ersattes av att hen går turer med sin stav, Enris blev Clementin-Nisse och Mossa blev Nypon-Nisse. Fem påhittade namn i Bara minispel som krockade med kroppsnamnen byttes. Se [personligheterna](design/NISSE_PERSONLIGHET.md).
+
+## 2026-12-30 – Nissarnas egenheter i nivåer, huvudvägen till vem (ägaren, [#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)). Byggt
+Ägaren: ”Så att alla nissar har någonting som man delar med hälften. […] någonting som man delar med en fjärdedel […] ungefär en åttondel […] Och sen någonting som är helt unikt.” ”De ska både vara överdrivet förtjusta i saker men också rädda för saker.” ”det ska ju vara det som gör att man kan komma framåt i att lösa mysteriet.” Och: ”nissarnas karaktärer ska vara lite olika beroende på vilket mysterium det blir.” Varje nisse har förtjusningar och rädslor, delade och egna, barnvänliga, och några har allergier. Ledtrådar om dem sållar steg för steg bland de misstänkta och är huvudvägen till vem. Karaktärerna skiljer sig mellan mysterierna.
+
+## 2026-12-30 – Varje samtal avslöjar något, olika för olika spelare (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)). Byggt
+Ägaren: ”vi behöver också se till att ledtrådarna placeras ut under spelets gång. Och att alla spelare inte får samma ledtrådar.” ”Varje samtal måste avslöja någonting.” ”samtalet ska ju avslöja någonting som kan komma närmare i någon av de 4 kategorierna.” ”det behövs många samtal innan man har löst hela mysteriet.” Varje samtal, anonymt eller köpt, ger en sann ledtråd som minskar alternativen i vem, vad, var eller varför. Det säger aldrig rakt ut att en nisse är skyldig eller oskyldig. Ledtrådarna delas ut jämnt under hela spelet, olika för olika spelare. Ersätter att alla får samma ledtrådar (2026-12-26) och att ett köpt samtal kan bekräfta något redan uteslutet.
+Tolkningar vid bygget, ej bekräftade: vilka egenheterna är (texterna är utkast), att de lottas för varje spel och att köp tar ur egna samtal (båda ersatta, se Fasta egenheter och en stor ledtrådsbank), och att ingen ledtråd längre namnger en nisse.
+
+## 2026-12-30 – Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266))
+Ägaren: ”det går bra att kunna peka ut den skyldiga tidigare, men det ska vara svårare att få alla 4 kategorier.” Ersätter att ingen entydig lösning får finnas före tionde minispelet (2026-12-18) och före det sista varvets samtal (2026-12-26), för vem. Alla fyra tillsammans ska fortfarande vara svåra att få före slutet.
+
+## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
+Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
+
+## 2026-12-30 – Hålet i isen och 20 nya barnvänliga mysterier (ägaren, [#1265](https://github.com/zaida-wiss/tomteland/issues/1265))
+Ägaren: ”Och det vill jag ha med, men jag vill ju också ha 20 liknande mysterium som är barnvänliga.” Ägaren senare samma dag: ”Vi behöver nog ha ett för varje nisse åtminstone kanske.” Familjeläget har nu 30 mysterier, och varje nisse är skyldig i ett. Lösningen är fast sedan #1275.
+
+Tolkningar, ej bekräftade: rykte om en nisse vid sjön är struket. Hålet var först i en isfigur; sedan #1275 är det i sjöisen. De nya mysterierna finns bara i familjeläget, räknas som stöld och visar stöldens bild. Texterna är utkast. Står i [mysteriet](specs/MYSTERY_SPEC.md#mysterierna-ägaren-2026-12-30-1265).
+
+## 2026-12-30 – Alla ledtrådar går att lita på i första versionen (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266), [#1267](https://github.com/zaida-wiss/tomteland/issues/1267))
+Ägaren: ”att man ska kunna i spelet i alla fall lita på alla ledtrådar. Det blir för komplicerat i första spelversionen annars.” och ”Ja, det kan fortfarande vara ledtrådar som gör att man tänker till kring källkritiken i alla fall.” Varje ledtråd, också i köpta samtal, är sann. Några får visa varifrån uppgiften kommer, så att man funderar på källan, men ingen blir vilseledd. Opålitliga ledtrådar och grader av trovärdighet hör till en senare version ([#1267](https://github.com/zaida-wiss/tomteland/issues/1267)). Ersätter för första versionen att uppgifter kan vara falska och att spelaren bedömer trovärdigheten.
+
+## 2026-12-30 – Tidtagningen: grön Start för barn, röd Stopp, vuxnas klocka går själv (ägaren, [#1262](https://github.com/zaida-wiss/tomteland/issues/1262))
+Ägaren: ”alla de här timers som man ska stoppa. Då ska det ju vara med röd stopp. Grön ska vara starta, men på vuxenversionen ska timern bara gå igång.” och ”Det är genom hela spelet. Alla tidtagningar, samma sak.” Ersätter ”Starta klockan” för alla i Säker på det? (#1013). Står i [minispelsreglerna](specs/minispel/README.md#tidtagningens-knappar-ägaren-2026-12-30-1262).
+
+Tolkningar, ej bekräftade: väntetiderna, att tiden räknas från barnets eget tryck, att ”Jag missade” också är röd och att de två knapparna är ifyllda.
+
+## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+
+## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
+Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
+
+## 2026-12-30 – Läsljuden är ägarens egna inspelningar (ägaren, [#1236](https://github.com/zaida-wiss/tomteland/issues/1236))
+Ägaren: ”nu är ljuden och bilderna som de ska vara”. Ersätter datorröstens läsljud. Ljuden har ljusare nisseröst, utom de tonlösa. Tolkning, ej bekräftad: c säger först k-ljudet och sedan s-ljudet. Extraljuden ng, tj, sj och g=j används inte, eftersom spelet inte har sådana brickor.
+
 ## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
 Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 
 ## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
 Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
-
-## 2026-12-30 – Ingen auktion med bara Peka ut efter julcharaderna ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
-Tolkningar (tagna enligt rekommendation, ej bekräftade): Peka ut säljs inte när julcharaderna är spelade, och finns inget annat till salu hålls ingen auktion. Auktionen efter Would you rather hålls alltid. Ingen ersättning byggs för samtals- och uppdragsköpen i auktionssalen: detektivstugan hålls före varje sådan auktion, och köpet där är samma ett per spelare och plats. Se [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
 ## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
 Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
@@ -295,7 +384,7 @@ Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i
 Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
 
 ## 2026-12-27 – Lämna-knappen är kvar (ägaren, #1001)
-Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka är öppet.
+Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka avgjordes 2026-12-30 ([#1306](https://github.com/zaida-wiss/tomteland/issues/1306), längre ner).
 
 ## 2026-12-27 – Stor text i minispelen på TV:n (ägaren, #993)
 Ägaren: ”texten skall fylla ut tv-skärmen. minispelens instruktioner och resultat ska synas stort”. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-stor-text-i-minispelen-beslut-2026-12-27-ägaren-993).
@@ -1490,3 +1579,17 @@ Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny u
 ## 2026-12-28 – Snabbast rätta får mest i Julcharader och Rita-gissa (ägaren, ärende #1201)
 "I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#poäng-på-tid-ägaren-2026-12-30-1218) och [Rita-gissa](specs/minispel/rita-gissa.md).
 Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.
+
+## 2026-12-30 – Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (ägaren, #969, #1306)
+Bilder och riktiga namn raderas vid midnatt för spelare som har lämnat. Den som skannar QR-koden igen kommer tillbaka som samma spelare, allt bevaras och raderingen avbryts. Orsaken: spelare har råkat trycka på Lämna mitt i spelet, så att spelet fick spelas om.
+
+Byggt (tolkningar, ej bekräftade):
+- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Att lämna kräver att den röda knappen hålls in i två sekunder, med finger, mus eller tangentbord.
+- Saldo, fördelar, uppdrag och plats sparas på servern. Mobilen behåller sin identitet, spelboken och misstankarna. Spelet går vidare under tiden, och det som delas ut medan man är borta får man inte.
+- Även den som TV:n har tagit bort kommer tillbaka med QR-koden.
+- Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
+- Vid midnatt raderas bilden och det riktiga namnet på servern. Bilden som ligger kvar på spelarens egen mobil skickas igen om hen kommer tillbaka senare.
+
+## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
+"Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.

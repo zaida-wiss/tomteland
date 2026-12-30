@@ -129,7 +129,10 @@ export function devJump(current: Game, players: string[], place: DevPlace, now: 
     return game
   }
   // Minispelet på menyns namn startas med spelets egen start, samma som på dess plats.
-  if ((MINIGAME_PLACES as DevPlace[]).includes(place)) return startPicked(game, place as Picked, context)
+  if ((MINIGAME_PLACES as DevPlace[]).includes(place)) {
+    const started = startPicked(game, place as Picked, context)
+    return place === 'paketet' ? shortFuse(started) : started
+  }
   // Finalen: en runda i taget.
   while (game.phase !== 'final') nextRound()
   return game

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame, takePhoto, typeNisseName, finishNameStep, miniLobby, NISSENAMN } from './intro.js'
 
 // Egen bild är bara kameran (#559): Chromiums låtsaskamera ger bilden.
@@ -238,7 +238,7 @@ test('bilden syns i portalen, i kön och när spelet har börjat', async ({ brow
     await expect(portal.locator('figcaption b')).toHaveText(name, { timeout: 16000 })
     await expect(portal.locator(photo)).toBeVisible()
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   // Introt går vidare till Would you rather (#1135), och bilden följer med i spelarpanelen.
   await expect(tv.getByText(/fråga 1 av 8/i)).toBeVisible()
   await expect(tv.locator(photo).first()).toBeVisible()
