@@ -41,6 +41,7 @@ När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren
 - Räcker de byggda spelen inte till alla platser upprepas ett annat spel än julcharader, inte två gånger i rad (enligt rekommendation, delegerat av ägaren 2026-12-26).
 - Ordningen mellan `[Minispel]`-platserna slumpas vid spelstart och låses på servern, på samma sätt som mysteriet ([MYSTERY_SPEC](MYSTERY_SPEC.md)).
 - Varvets ordning är alltid densamma.
+- Peka ut säljs bara så länge julcharaderna inte är spelade ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231)). Finns inget annat till salu hålls ingen auktion. Detektivstugan hålls som vanligt, och samtal och uppdrag köps där (tolkning, ej bekräftad).
 - Före det sjätte minispelet är gissningsikonen grå, efter det gul. Läget visas med form eller text, inte bara färg.
 - Final kommer alltid sist. Efter sista platsen hålls ingen auktion (tolkning: inte heller någon detektivstuga).
 

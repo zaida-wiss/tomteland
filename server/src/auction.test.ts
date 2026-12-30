@@ -370,3 +370,35 @@ describe('samtal köpt på auktionen', () => {
     expect(shop.active).toBeUndefined()
   })
 })
+
+// #1231: Peka ut går bara att använda före julcharader, som spelas en gång. Sedan säljs den inte.
+describe('Peka ut efter julcharaderna', () => {
+  const rest = ['sorteringskampen', 'gissa-tiden', 'rita-gissa', 'ballongtavling', 'reaktionsfoto', 'saker-pa-det-muntligt', 'saker-pa-det-fysiskt', 'bokstavsgroten'] as const
+  // Julcharader på platsen `place` (2–10) i den lottade ordningen.
+  const charadesAt = (place: number): Game => ({
+    ...afterWindow(), wired: true,
+    order: [...rest.slice(0, place - 2), 'julcharader', ...rest.slice(place - 2)]
+  })
+  const sold: RoundContext['auction'] = ['point']
+
+  it('hålls så länge julcharaderna kommer senare', () => {
+    expect(openAuction(charadesAt(4), ctx(sold)).auction!.items).toEqual(['point'])
+  })
+
+  it.each([2, 3])('hålls inte när julcharaderna spelades på plats %i, och köpen i stugan finns kvar', place => {
+    const window = charadesAt(place)
+    expect(view(window, 'a', 0).call).toMatchObject({ open: true })
+    const game = openAuction(window, ctx(sold))
+    expect(game.auction).toBeUndefined()
+    expect(game.wait).toBeUndefined()
+  })
+
+  it('andra saker säljs fortfarande', () => {
+    expect(openAuction(charadesAt(2), ctx(AUCTION_ITEMS)).auction!.items).toEqual(['reveal', 'peek', 'pass', 'hacker'])
+  })
+
+  it.each([2, 5])('auktionen efter Would you rather säljer Peka ut när julcharaderna är på plats %i', place => {
+    const news: Game = { ...charadesAt(place), phase: 'round-2', wait: undefined, news: true }
+    expect(play(news, { type: 'host', action: 'skip' }, ctx(sold))!.auction).toMatchObject({ items: ['point'], opening: true })
+  })
+})
