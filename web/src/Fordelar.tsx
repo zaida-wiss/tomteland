@@ -16,7 +16,9 @@ const KINDS: Record<Advantage['kind'], { name: string, text: string, picks?: boo
   point: { name: 'Peka ut', text: 'Bestäm vem som får göra en uppgift.' }
 }
 /** Fördelar används bara i förberedelsen ”Snart minispel”, och aldrig medan spelet är pausat (#632). */
-export function usable(game: GameView) {
+export function usable(game: GameView, kind?: Advantage['kind']) {
+  // Uppdrag utförs i detektivstugan efter minispelet, så där går de också att avslöja (#498).
+  if (kind === 'reveal' && game.wait?.after && !game.paused) return true
   // Bara före minispelet, inte mellan dess rundor (#1075).
   return !game.paused && !!game.preparation && !game.preparation.round
 }
@@ -29,7 +31,8 @@ export function FordelSvar({ answer: { kind, seat, found, text, clip }, names = 
   return (
     <div className="fordel-svar" role="status">
       <h2><Bild name={kind} />{KINDS[kind].name}: {who}</h2>
-      {found ? <p>{text}</p> : <p>{`${who} har ingen ny ledtråd. Din ${KINDS[kind].name} är kvar.`}</p>}
+      <p>{kind === 'reveal' ? found ? `${who} hade ett uppdrag. Nu har det misslyckats.` : `${who} har inget aktiverat uppdrag.`
+        : found ? text : `${who} har ingen ny ledtråd. Din ${KINDS[kind].name} är kvar.`}</p>
       {found && clip && <ReadAloud clip={clip} />}
       <button type="button" className="nasta" onClick={close}>Stäng</button>
     </div>
@@ -72,8 +75,8 @@ export function FordelVal({ advantage: { id, kind }, choices: all, usable: ready
 }
 
 // Spelarens egna fördelar i en låda längst ner till vänster (#449).
-export function Fordelar({ advantages = [], choices = [], usable: allowed = false, noPoint, noHack, escape, use }: {
-  advantages?: Advantage[], choices?: Choice[], usable?: boolean, noPoint?: NoPoint, noHack?: NoHack, escape?: GameView['escape'], use: (id: string, target?: number) => void
+export function Fordelar({ advantages = [], choices = [], usable: allowed = () => false, noPoint, noHack, escape, use }: {
+  advantages?: Advantage[], choices?: Choice[], usable?: (kind: Advantage['kind']) => boolean, noPoint?: NoPoint, noHack?: NoHack, escape?: GameView['escape'], use: (id: string, target?: number) => void
 }) {
   const [chosen, setChosen] = useState<string>()
   const [target, setTarget] = useState<number>()
@@ -87,7 +90,7 @@ export function Fordelar({ advantages = [], choices = [], usable: allowed = fals
     // Fälls lådan in har ingenting hänt, och nästa gång börjar man om från listan.
     <Lada name="fordelar" side="left" label="Dina fördelar" empty="Inga fördelar" flik={flik} onClose={() => choose()}>
       {advantage
-        ? <FordelVal advantage={advantage} escape={escape} choices={choices} usable={allowed} noPoint={noPoint} noHack={noHack} target={target} pick={setTarget} back={() => { flik.current?.focus(); choose() }}
+        ? <FordelVal advantage={advantage} escape={escape} choices={choices} usable={allowed(advantage.kind)} noPoint={noPoint} noHack={noHack} target={target} pick={setTarget} back={() => { flik.current?.focus(); choose() }}
           use={(id, seat) => { flik.current?.focus(); use(id, seat) }} />
         : advantages.length > 0
           ? <ul>{advantages.map(({ id, kind }) => <li key={id}>
