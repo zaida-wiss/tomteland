@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Spelboken stängs med ett kryss uppe till höger (i stage) – [#1304](https://github.com/zaida-wiss/tomteland/issues/1304)
 - Fast minispel per plats i Hela spelet, med Skridskoloppet och Paketet (i stage); prova loppet och paketet på riktiga mobiler och TV – [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)
 - Välj mysterium och se det före start, utan lottning (i stage) – [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)
 - Varje mysterium får en fast, rolig förklaring (i stage) – [#1275](https://github.com/zaida-wiss/tomteland/issues/1275)

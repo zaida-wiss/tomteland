@@ -1579,3 +1579,6 @@ Byggt (tolkningar, ej bekräftade):
 - Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
 - Vid midnatt raderas bilden och det riktiga namnet på servern. Bilden som ligger kvar på spelarens egen mobil skickas igen om hen kommer tillbaka senare.
 
+## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
+"Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
