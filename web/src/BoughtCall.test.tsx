@@ -60,6 +60,14 @@ it('på auktionen står namn och pris var för sig, och knapparna finns kvar gr�
   expect(shop(70, false)).toContain('Du har redan köpt på den här platsen')
 })
 
+// Ägaren 2026-12-30 (#1325): efter ett samtal går det att köpa ett till, men inte ett uppdrag på samma plats.
+it('efter ett samtal är Samtal tänd och Uppdrag grå med förklaring', () => {
+  const html = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 70, open: true, mission: false }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+  expect(html.match(/disabled/g)).toHaveLength(1)
+  expect(html).toMatch(/disabled=""[^>]*aria-label="Köp ett uppdrag/)
+  expect(html).toContain('Uppdrag går inte att köpa efter ett samtal här.')
+})
+
 // Ägaren 2026-12-28 (#1117): ett köpt samtal ringer bara i detektivstugan.
 it('säger att ett väntande samtal kommer i detektivstugan', () => {
   const html = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: false, queued: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)

@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Man kan köpa fler än ett samtal (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)). Byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill.” Varje samtal ger en ny ledtråd och kostar 50. Ersätter samtalsdelen av ”ett köp per plats” (2026-12-24, #217). Tolkningar, ej bekräftade: ett samtal i taget, nästa när man har lagt på; uppdragen är oförändrade, ett per plats och inte tillsammans med samtal. Står i [mobilen](specs/MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22).
+
 ## 2026-12-30 – Mysteriets vyer visar nissenamnet och spelarens ansikte stort (ägaren, [#1184](https://github.com/zaida-wiss/tomteland/issues/1184)). Byggt
 Ägaren: mysteriets sidor visar nissenamnet, och spelarens ansikte ska visas som en stor bild. Tolkningar, ej bekräftade: vinnaren och utslaget på mobilen behåller förnamnet (#1134); med fler än tio spelare visar TV:ns lista över förseglingar bara namnen, eftersom spelarraden redan visar ansiktena. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#så-visas-spelaren-i-mysteriet-1184).
 

@@ -43,6 +43,24 @@ it('debiterar 50 en gång: dubbeltryck och ett andra köp på samma plats går i
   expect(view(bought, 'a', 2000).call).toMatchObject({ open: false, active: { villager: 'N05', clue: expect.any(String) } })
 })
 
+// Ägaren 2026-12-30 (#1325): man kan köpa fler än ett samtal, och varje samtal ger en ny ledtråd.
+it('när man har lagt på går det att köpa ett samtal till, med en ny ledtråd', () => {
+  const first = buy(detective({ a: 160 }))!
+  const clue = view(first, 'a', 2000).call!.active!.clue
+  const hungUp = play(first, { type: 'hangup', player: 'a' }, at(3000))!
+  expect(view(hungUp, 'a', 3000).call).toEqual({ price: 50, coins: 110, open: true, mission: false })
+  const second = buy(hungUp, 'a', 'N05')!
+  expect(second.coins?.a).toBe(60)
+  expect(view(second, 'a', 2000).call!.active!.clue).not.toBe(clue)
+  const third = buy(play(second, { type: 'hangup', player: 'a' }, at(3000))!, 'a', 'N06')!
+  expect(third.coins?.a).toBe(10)
+  expect(new Set(third.bought!.a).size).toBe(3)
+  // Utan råd går det inte.
+  expect(buy(play(third, { type: 'hangup', player: 'a' }, at(3000))!)).toBeUndefined()
+  // Uppdrag är oförändrat: högst ett köp på platsen, och inget efter ett samtal.
+  expect(play(hungUp, { type: 'buymission', player: 'a' }, at(3000))).toBeUndefined()
+})
+
 // #1224: även nissarnas samtal hörs. Servern säger vilka klipp som läser hälsningen och ledtråden.
 it('det köpta samtalet har ett klipp för hälsningen och ett för ledtråden', () => {
   const active = view(buy(detective())!, 'a', 2000).call!.active!
