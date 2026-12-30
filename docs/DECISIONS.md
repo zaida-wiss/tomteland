@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
 
+## 2026-12-30 – Läsljuden är ägarens egna inspelningar (ägaren, [#1236](https://github.com/zaida-wiss/tomteland/issues/1236))
+Ägaren: ”nu är ljuden och bilderna som de ska vara”. Ersätter datorröstens läsljud. Ljuden har ljusare nisseröst, utom de tonlösa. Tolkning, ej bekräftad: c säger först k-ljudet och sedan s-ljudet. Extraljuden ng, tj, sj och g=j används inte, eftersom spelet inte har sådana brickor.
+
 ## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
 Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 
