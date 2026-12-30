@@ -106,7 +106,12 @@ test('efter Would you rather läser berättaren vad som har hänt på en egen sk
   await expectNothingCut(tv, 'TV auktion')
   for (const screen of [tv, ...phones]) await onlyShows(screen, 'auktion')
 
-  // Efter ett minispel: utfallet, resultatlistan och auktionen, var för sig.
+  // Efter ett minispel: utfallet, resultatlistan och auktionen, var för sig. Bokstavsgröten mitt i spelet nås bara med
+  // utvecklingslägets hopp, så mot den driftsatta servern slutar testet här (#1247).
+  if (process.env.TEST_DEV === '1') {
+    for (const phone of phones) await phone.context().close()
+    return
+  }
   await jump(tv, 'letters')
   await expect(tv.getByRole('heading', { name: 'Bokstavsgröten' })).toBeVisible()
   tv.once('dialog', dialog => void dialog.accept())

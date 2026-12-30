@@ -30,7 +30,7 @@ for (const count of [2, 4, 10, 30]) {
     const players = await fyll(tv, Array.from({ length: count }, () => undefined))
     const views: (GameView | undefined)[] = []
     players.forEach((socket, i) => socket.on('game', game => { views[i] = game }))
-    await jump(tv, 'charades-play')
+    await jump(tv, 'charades-play', players)
     await expect(tv.getByText(/Omgång 1 av 6/)).toBeVisible()
     const teams = count > 20 ? 3 : 1
     await expect.poll(() => views.filter(view => view?.minigame?.cards).length, { timeout: 20000 }).toBe(count - teams)

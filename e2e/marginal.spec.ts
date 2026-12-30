@@ -29,7 +29,7 @@ test('Spelbok och Gissa ligger kvar i marginalen och gissningen går att öppna 
   const gissa = phone.getByRole('button', { name: /^Gissningar/ })
   const val = phone.getByRole('button', { name: 'Plats', exact: true })
 
-  await jump(tv, 'charades-play')
+  await jump(tv, 'charades-play', phones)
   await iHornet(bok)
   await iHornet(gissa)
   await expect(gissa).toHaveAccessibleName('Gissningar. Öppnas efter sjätte minispelet')
