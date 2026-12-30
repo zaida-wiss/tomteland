@@ -5,7 +5,7 @@ import './bokstavsgroten.css'
 import { Vantevy } from './Vantevy'
 import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { duckWhile } from './julmusik'
-import { ORDBILDER, spelaLjud } from './bokstavsstod'
+import { ORDBILDER, munbild, spelaLjud } from './bokstavsstod'
 
 type Letters = NonNullable<GameView['letters']>
 type Move = (from: number, to: number | null) => void
@@ -64,7 +64,7 @@ function useJustSolved(solved: string[]) {
 // Bokstäverna ligger i raden överst och placeras i rutorna, genom att dra, eller genom att trycka på en bokstav och sedan
 // på rutan. En bokstav som får lämna sin ruta glider tillbaka till sin plats i raden (#794). `groups` är antal bokstäver i
 // varje ord. Orden står för sig, så att de inte bryts mitt i.
-function Tiles({ tiles, groups, placed, hint, locked = [], move, child }: { child?: boolean, tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], move: Move }) {
+function Tiles({ tiles, groups, placed, hint, locked = [], move, listenTo }: { listenTo: (letter: string) => void, tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], move: Move }) {
   const [picked, setPicked] = useState<number>()
   const drag = useRef<{ from: number, x: number, y: number } | undefined>(undefined)
   const dragged = useRef(false)
@@ -98,7 +98,7 @@ function Tiles({ tiles, groups, placed, hint, locked = [], move, child }: { chil
   const tile = (index: number, slot?: number) => slot !== undefined && locked.includes(slot) ? (
     // Hjälpen har lagt den (#550): den går inte att flytta, och låset under visar det utan färg.
     <button type="button" className="bokstav bokstav-fast" data-tile={index} aria-disabled="true"
-      onClick={() => { if (child) spelaLjud(tiles[index]) }}>{tiles[index]}</button>
+      onClick={() => listenTo(tiles[index])}>{tiles[index]}</button>
   ) : (
     <button type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
       onPointerDown={event => {
@@ -121,7 +121,7 @@ function Tiles({ tiles, groups, placed, hint, locked = [], move, child }: { chil
         if (picked !== undefined && picked !== index && slot !== undefined) return place(picked, slot)
         // #1222: samma tryck väljer bokstaven och låter barnet höra den. Ingenting flyttas förrän man trycker på en ruta.
         setPicked(picked === index ? undefined : index)
-        if (child) spelaLjud(tiles[index])
+        listenTo(tiles[index])
       }}>{tiles[index]}</button>
   )
 
@@ -194,6 +194,8 @@ function listen() {
 export function BokstavsgrotenMobil({ letters, move, skip, child }: { letters: Letters, move: Move, skip: () => void, child?: boolean }) {
   const solved = letters.me?.solved ?? []
   const fresh = useJustSolved(solved)
+  // Munbilden hör till ordet den trycktes i. Vid nytt ord försvinner den av sig själv.
+  const [mouth, setMouth] = useState<{ letter: string, word: string }>()
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
   const { tiles, groups, placed, hint, locked } = letters.me
   // Skärmläsare får veta vilken bokstav hjälpen flyttade sist.
@@ -202,15 +204,29 @@ export function BokstavsgrotenMobil({ letters, move, skip, child }: { letters: L
   if (letters.finished) {
     return <div className="bokstavsgroten"><p role="status"><span aria-hidden="true">✓</span> {solved.length} ord. Titta på TV:n.</p></div>
   }
+  const shape = mouth && mouth.word === tiles.join('') ? mouth.letter : undefined
+  // Bara barnet hör läsljudet (#1222) och ser munnen (#1246).
+  const listenTo = (letter: string) => {
+    if (!child) return
+    spelaLjud(letter)
+    setMouth({ letter, word: tiles.join('') })
+  }
+  const word = (
+    <p role="status" className={child ? 'bokstav-ratt med-bild' : 'bokstav-ratt'}>{fresh && !shape && <>
+      <span aria-hidden="true">✓</span> {fresh}
+      {/* #1225: barnet ser vad ordet var. Ordet står intill, så bilden behöver ingen egen text. */}
+      {child && ORDBILDER[fresh] && <img key={fresh} src={`/rita/${ORDBILDER[fresh]}.webp`} alt="" />}
+    </>}</p>
+  )
   return (
     <div className="bokstavsgroten">
-      <p role="status" className={child ? 'bokstav-ratt med-bild' : 'bokstav-ratt'}>{fresh && <>
-        <span aria-hidden="true">✓</span> {fresh}
-        {/* #1225: barnet ser vad ordet var. Ordet står intill, så bilden behöver ingen egen text. */}
-        {child && ORDBILDER[fresh] && <img key={fresh} src={`/rita/${ORDBILDER[fresh]}.webp`} alt="" />}
-      </>}</p>
+      {/* Barnets yta har fast höjd, så att bokstäverna inte flyttar sig när munnen visas. */}
+      {child ? <div className="bokstav-visa">
+        {word}
+        {shape && <img className="bokstav-mun" src={munbild(shape)} alt={`Så formas munnen för ${shape.toUpperCase()}`} />}
+      </div> : word}
       <p role="status" className="bokstav-sagt">{moved !== undefined && `Bokstaven ${tiles[placed[moved]!]?.toUpperCase()} hoppade till ruta ${moved + 1}.`}</p>
-      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} locked={locked} move={move} child={child} />
+      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} locked={locked} move={move} listenTo={listenTo} />
       <div className="bokstav-val">
         <button type="button" className="symbol-button" aria-label="Lyssna" title="Lyssna" onClick={listen}><Icon name="sound" /></button>
         <SymbolButton name="skip" label="Hoppa över ordet" onClick={skip} />
