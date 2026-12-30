@@ -1,6 +1,6 @@
 # Skridskoåkning
 
-Ärende [#1016](https://github.com/zaida-wiss/tomteland/issues/1016). Byggt 2026-12-27, finns bara i **Bara minispel**. Spelordningen i Hela spelet är oförändrad.
+Ärende [#1016](https://github.com/zaida-wiss/tomteland/issues/1016). Byggt 2026-12-27, finns bara i **Bara minispel**. Den har ingen plats i Hela spelet (ägaren 2026-12-30, #1231).
 
 ## Ägarens beslut (2026-12-27)
 - ”En skridskoåkning för nissarna … man styr med kroppen. För att åka snabbt måste dina ben röra sig ut åt sidorna.”
