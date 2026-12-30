@@ -1,4 +1,4 @@
-import { auctionManuscript } from './auction.js'
+import { AUCTION_ITEMS, auctionManuscript, type Kind } from './auction.js'
 import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
@@ -66,6 +66,16 @@ export function narration(game: Game): string | undefined {
 export const silenced = (game: Game) => !!(game.summary || game.timing?.finished || game.sorting?.finished || game.reaction?.finished ||
   game.paused || game.news || game.auction || game.menu) || game.phase === 'lobby' || game.phase === 'final'
 
+// Berättaren säger bara det som säljs (#1219). Klippen fogas ihop med plus: introt med Peka ut, sedan resten.
+const auctionSpeech = (items: Kind[]) => items.length === AUCTION_ITEMS.length || !items.includes('point') ? 'berattare-auktion'
+  : ['berattare-auktion-point', ...items.filter(kind => kind !== 'point').map(kind => 'fordel-' + kind)].join('+')
+
+/** Det berättaren säger, som text. Nyckeln kan vara flera klipp sammanfogade med plus. */
+export function narrationWords(key: string) {
+  const all: Record<string, string> = { ...auctionManuscript(), ...narrationManuscript() }
+  return key.split('+').map(part => all[part]).join(' ')
+}
+
 /** Berättarens vanliga text för läget. */
 export function scripted(game: Game): string | undefined {
   if (game.phase === 'lobby') return
@@ -76,7 +86,7 @@ export function scripted(game: Game): string | undefined {
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.story ?? game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
   if (game.auction) return game.auction.resolved || game.auction.war ? undefined
-    : game.auction.items.join() === 'point' ? 'berattare-auktion-point' : 'berattare-auktion'
+    : auctionSpeech(game.auction.items)
   // Resultatet visas utan berättare (#760).
   if (game.summary) return
   // Tyst under fönstret före minispelet (#322).

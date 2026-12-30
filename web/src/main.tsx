@@ -34,7 +34,7 @@ import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
-import { Fordelar, usable } from './Fordelar'
+import { Fordelar, FordelSvar, usable } from './Fordelar'
 import { PekaUtMobil, PekaUtTv } from './PekaUt'
 import { Misstankt } from './Misstankt'
 import { Uppdrag } from './Uppdrag'
@@ -186,6 +186,9 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
   const stor = useStorText(tv && !!(game.preparation || game.wyr || game.drawing || game.timing || game.sorting || game.reaction || game.bet || game.letters || game.race?.stage === 'done' || game.parcel?.stage === 'done' || game.skating?.stage === 'done' || game.minigame || game.result))
   // Would you rather går vidare så fort alla är klara, så där kommer poängen tidigare.
   const [vy, setVy] = useState<'spelbok' | 'gissning' | 'info'>()
+  // Svaret från en fördel (#497) visas ensamt tills man stänger det. `nr` är nytt för varje användning.
+  const [seen, setSeen] = useState<number>()
+  const answer = !tv && game.answer?.nr !== seen ? game.answer : undefined
   const vaxla = (ny: 'spelbok' | 'gissning' | 'info') => setVy(vy === ny ? undefined : ny)
   // Den gröna kanten släcks när spelaren har öppnat gissningen, också efter omladdning.
   const room = currentRoom()
@@ -261,8 +264,9 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
                   const elf = profiles.find(p => p.seat === seat)
                   return { seat, name: namn?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }
                 })} />)}
+          {answer && <FordelSvar answer={answer} names={namn} close={() => setSeen(answer.nr)} />}
           {/* Den som väljer vem som pekas ut har bara det att göra. */}
-          {game.preparation && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
+          {game.preparation && !answer && !drawing && !game.pointing?.choices && <Preparation game={{ ...game, names: namn }} choose={action => {
             if (socket.connected) socket.emit(action, game.phase)
           }} />}
           {game.menu && (tv

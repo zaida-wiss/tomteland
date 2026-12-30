@@ -25,7 +25,7 @@ export function resultView(game: Game): GameView['result'] {
     // Would you rather kommer före första auktionen och har inga fördelar eller köpta samtal att redovisa.
     // Läge B har varken fördelar, samtal eller uppdrag (#816).
     ...game.summary === 'scores' && game.mode !== 'mini' && {
-      advantages: (game.used ?? []).map(({ player, kind }) => ({ seat: seat(player), kind })),
+      advantages: (game.used ?? []).map(({ player, kind, gave }) => ({ seat: seat(player), kind, ...gave !== undefined && { gave } })),
       // Bara vem som köpte ett samtal på platsen (#217), aldrig av vem eller vad som sades.
       calls: game.players.flatMap(p => game.calls?.[p]?.phase === game.phase ? [seat(p)] : []),
       // Bara antalet köpta uppdrag, aldrig vem (#219): uppdragen är hemliga.
