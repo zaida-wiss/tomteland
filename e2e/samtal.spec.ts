@@ -94,6 +94,11 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   // #1215: ledtråden antecknas av sig själv, utan hälsningen, som en egen punkt.
   await phone.getByRole('button', { name: /Spelbok/ }).click()
   await expect(phone.getByLabel('Mina anteckningar')).toHaveValue('• ' + text.replace('Psst … jag har hört något. ', ''))
+  // #1229: efter att man har lagt på går ledtråden att spela upp igen ur spelboken.
+  const horda = phone.getByRole('list', { name: 'Hörda ledtrådar' })
+  await expect(horda.getByRole('listitem')).toHaveText([text.replace('Psst … jag har hört något. ', '')])
+  await expect(horda.getByRole('button', { name: 'Läs upp' })).toBeInViewport({ ratio: 1 })
+  expect(await violations(phone)).toEqual([])
   await phone.getByRole('button', { name: /Spelbok/ }).click()
   // Stugan stängs: det obesvarade tystnar på den andra mobilen och inget ringer på auktionen.
   await skipWait(tv)
