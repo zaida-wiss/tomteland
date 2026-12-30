@@ -33,7 +33,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, alarm }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], alarm?: GameView['alarm'] }) {
+export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, nisseFramkommet, alarm }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], nisseFramkommet?: GameView['nisseFramkommet'], alarm?: GameView['alarm'] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [egen, setEgen] = useState(false)
@@ -52,7 +52,7 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
   // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
   const alternativ: { namn: string, bild?: ReactNode, framkommet?: Post['framkommet'] }[] = kategori === 'culprit'
-    ? misstankbaraNissar(nissar, profiles, framkommet).map(({ id, face, photo, namn, framkommet }) =>
+    ? misstankbaraNissar(nissar, profiles, framkommet, nisseFramkommet).map(({ id, face, photo, namn, framkommet }) =>
       ({ namn, framkommet, bild: <ElfPortrait id={id} face={face} photo={photo} view="head" /> }))
     : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
   const grader = bedomning.las(alternativ.length, kategori)
