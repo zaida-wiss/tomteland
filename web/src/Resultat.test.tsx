@@ -60,3 +60,9 @@ it('säger om fördelen gav något (#497)', () => {
   expect(html).toContain('Anna (Tjuvkika, fick en ledtråd)')
   expect(html).toContain('Bo (Tjuvkika, fick inget)')
 })
+
+it('säger vem som avslöjade ett uppdrag (#498)', () => {
+  const html = renderToStaticMarkup(<Resultat tv names={['Anna', 'Bo']} result={{ rows, advantages: [{ seat: 1, kind: 'reveal', gave: true }, { seat: 2, kind: 'reveal', gave: false }] }} />)
+  expect(html).toContain('Anna (Avslöja uppdrag, avslöjade ett uppdrag)')
+  expect(html).toContain('Bo (Avslöja uppdrag, inget uppdrag)')
+})

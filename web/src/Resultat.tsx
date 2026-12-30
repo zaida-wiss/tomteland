@@ -4,7 +4,7 @@ import { Resultattabell } from './Resultattabell'
 import './resultat.css'
 
 // Om fördelen gav något (#497, #498): [gav, gav inte].
-const OUTCOME: Partial<Record<keyof typeof NAMES, [string, string]>> = { peek: [', fick en ledtråd', ', fick inget'] }
+const OUTCOME: Partial<Record<keyof typeof NAMES, [string, string]>> = { reveal: [', avslöjade ett uppdrag', ', inget uppdrag'], peek: [', fick en ledtråd', ', fick inget'] }
 
 // Resultatet har en egen skärm efter varje minispel (#760). Listan visas bara på TV:n, mobilen har det egna (#981).
 export function Resultat({ result, names, profiles = [], tv, seat }: { tv: boolean, seat?: number, result: NonNullable<GameView['result']>, names?: string[], profiles?: Pick<ElfProfile, 'id' | 'seat' | 'face' | 'photo' | 'playerName'>[] }) {

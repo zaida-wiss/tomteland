@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Avslöja uppdrag är byggt, och alla fem fördelar säljs (tolkningar ej bekräftade, #498)
+Ingår i beslutet att alla fem säljs. Avslöja uppdrag går även i detektivstugan, där uppdragen utförs. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#avslöja-uppdrag-tolkningar-2026-12-30-ej-bekräftade-498).
+
 ## 2026-12-30 – Friköp är byggt och säljs (tolkningar ej bekräftade, #494 och #557)
 Ingår i beslutet att alla fem fördelar säljs. Gäller den utpekade och den lottade visaren, och förbrukas aldrig utan verkan. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
 

@@ -120,9 +120,10 @@ export type Game = {
   earned?: Record<string, number>
   /** Fördelar som har använts på platsen (#495). Aldrig mot vem. */
   /** `gave`: om fördelen gav något (#497, #498). */
-  used?: { player: string, kind: Kind, gave?: boolean }[]
+  /** `late`: använd efter platsens sammanställning (#498), och redovisas i nästa. */
+  used?: { player: string, kind: Kind, gave?: boolean, late?: true }[]
   /** Vad en fördel visade, bara för den som använde den. Försvinner när platsen lämnas. */
-  answers?: Record<string, { kind: 'peek' | 'reveal', target: string, ref?: Ref, nr: number }>
+  answers?: Record<string, { kind: 'peek' | 'reveal', target: string, ref?: Ref, found?: true, nr: number }>
   /** Ledtrådarna i den ordning var och en hörde dem (#497). */
   clueLog?: Record<string, Ref[]>
   /** Hacker (#362): vem som hackar vem på platsens minispel. Bara hackaren får veta det före utfallet. */
@@ -404,6 +405,7 @@ function startMission(game: Game, player: string, id: string, context: RoundCont
 
 const ACCUSE_PRICE = 50
 const ACCUSE_PRIZE = 100
+const failStarted = (owned: NonNullable<Game['missions']>[string]) => owned.map(m => m.task === undefined ? m : { ...m, failed: true as const })
 const accused = (game: Game, player: string) => game.accusations?.find(a => a.by === player && a.phase === game.phase)
 const mayAccuse = (game: Game) => !!game.wait && !game.paused && !game.winner
 
@@ -418,7 +420,7 @@ function accuse(game: Game, player: string, seat: number): Game | undefined {
   const hit = owned.some(m => m.task !== undefined && !m.failed)
   return {
     ...game, coins: { ...game.coins, [player]: coins - ACCUSE_PRICE },
-    ...hit && { missions: { ...game.missions, [target]: owned.map(m => m.task === undefined ? m : { ...m, failed: true as const }) } },
+    ...hit && { missions: { ...game.missions, [target]: failStarted(owned) } },
     accusations: [...game.accusations ?? [], { by: player, target, phase: game.phase, hit }]
   }
 }
@@ -793,22 +795,41 @@ function useAdvantage(game: Game, player: string, id: string, target?: number, c
   const busy = game.paused || game.wyr || game.between || timed(game) || matchActive(game) || (game.minigame && !game.minigame.finished)
   const owned = game.advantages?.[player] ?? []
   const used = owned.find(advantage => advantage.id === id)
-  if (busy || !game.ready || !used) return
+  // Uppdrag utförs i detektivstugan efter minispelet, så där går de också att avslöja (#498).
+  const cabin = used?.kind === 'reveal' && !!game.wait?.after && game.phase.startsWith('round-')
+  if (busy || (!game.ready && !cabin) || !used) return
   if (used.kind === 'point' && noPoint(game)) return
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
   if (used.kind === 'hacker' && noHack(game, player)) return
   const spent = { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
   const record = (gave?: boolean) => [...game.used ?? [], { player, kind: used.kind, ...gave !== undefined && { gave } }]
+  if (used.kind === 'reveal') return reveal(spent, player, game.players[target! - 1]!, record, cabin)
   if (used.kind === 'peek') return peekAt(game, spent, player, game.players[target! - 1]!, record)
   return { ...spent, ...used.kind === 'point' && { pointing: { by: player, price: used.price } },
     ...used.kind === 'hacker' && { hacks: { ...game.hacks, [player]: { target: game.players[target! - 1]!, advantage: used } } }, used: record() }
 }
 
+const nextAnswer = (game: Game, player: string) => (game.answers?.[player]?.nr ?? 0) + 1
+
+// Avslöja uppdrag (#498): ett aktiverat uppdrag misslyckas. Att få veta att inget finns är också ett svar.
+function reveal(spent: Game, player: string, target: string, record: (gave: boolean) => NonNullable<Game['used']>, late: boolean): Game {
+  const owned = spent.missions?.[target] ?? []
+  const found = owned.some(m => m.task !== undefined && !m.failed)
+  const used = record(found)
+  return { ...spent,
+    used: late ? [...used.slice(0, -1), { ...used.at(-1)!, late: true }] : used,
+    answers: { ...spent.answers, [player]: { kind: 'reveal', target, nr: nextAnswer(spent, player), ...found && { found: true as const } } },
+    ...found && { missions: { ...spent.missions, [target]: failStarted(owned) } } }
+}
+
+// Det som användes i stugan har inte visats än, och följer med till nästa plats.
+const unshown = (used: Game['used']) => used?.some(u => u.late) ? used.flatMap(({ late, ...u }) => late ? [u] : []) : undefined
+
 // Tjuvkika (#497). Finns inget nytt att se får man veta det, och fördelen är kvar: den förbrukas aldrig utan verkan.
 function peekAt(game: Game, spent: Game, player: string, target: string, record: (gave: boolean) => NonNullable<Game['used']>): Game {
   const ref = game.mystery?.calls && clueToPeek(game, player, target)
-  const answers = { ...game.answers, [player]: { kind: 'peek' as const, target, nr: (game.answers?.[player]?.nr ?? 0) + 1, ...ref !== undefined && { ref } } }
+  const answers = { ...game.answers, [player]: { kind: 'peek' as const, target, nr: nextAnswer(game, player), ...ref !== undefined && { ref } } }
   if (ref === undefined) {
     const told = game.used?.some(u => u.player === player && u.kind === 'peek' && u.gave === false)
     return { ...game, answers, ...!told && { used: record(false) } }
@@ -842,9 +863,9 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   }
 }
 
-function answerView(game: Game, player: string, { kind, target, ref, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
+function answerView(game: Game, player: string, { kind, target, ref, found, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
   const said = ref === undefined ? undefined : spokenClue(game, ref, player)
-  return { kind, nr, seat: game.players.indexOf(target) + 1, found: ref !== undefined, ...said && { text: said.message, clip: said.clip } }
+  return { kind, nr, seat: game.players.indexOf(target) + 1, found: !!found || ref !== undefined, ...said && { text: said.message, clip: said.clip } }
 }
 
 // Ett köp, samtal eller uppdrag, per spelare och plats. Det stoppar också dubbeltryck (#220).
@@ -930,7 +951,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
     return game.wired ? { ...game, ready: [], done: [] } : startFirst(game)
   }
   // Här lämnar gruppen platsen. Ett startat uppdrag skulle ha gjorts innan dess, ett ostartat ligger kvar.
-  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined, skating: undefined, race: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: undefined, answers: undefined, hacks: undefined, missions: game.missions && withoutStarted(game.missions), ...game.accusations && { coins: payAccusers(game) } }
+  const next = { ...game, phase: PHASES[PHASES.indexOf(game.phase) + 1], pointing: undefined, done: [], timing: undefined, sorting: undefined, reaction: undefined, bet: undefined, letters: undefined, parcel: undefined, skating: undefined, race: undefined, drawing: undefined, drawingMatch: undefined, auction: undefined, earned: undefined, used: unshown(game.used), answers: undefined, hacks: undefined, missions: game.missions && withoutStarted(game.missions), ...game.accusations && { coins: payAccusers(game) } }
   if (next.phase === 'final') {
     // Efter ett extra minispel diskuteras inget igen: det går direkt att köpa en gissning.
     const stage = next.extra ? 'thinking' as const : 'discussion' as const
@@ -1339,7 +1360,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     // Hur man kan slippa (#494, #557): bara för den det gäller.
     ...own && escapeView(game, player, now, online) && { escape: escapeView(game, player, now, online) },
     // Vad fördelen visade: bara för den som använde den, och bara före minispelet.
-    ...own && game.ready && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
+    ...own && (game.ready || game.wait?.after) && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player, now) },

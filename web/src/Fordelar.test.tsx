@@ -83,3 +83,18 @@ it('Friköp går att använda först när man är utpekad eller lottad', () => {
   expect(useButton(detail('pass', { escape: pick }))).toContain('disabled')
   expect(useButton(detail('pass', { escape: pick, target: 2 }))).not.toContain('disabled')
 })
+
+// #498: Avslöja uppdrag säger om det fanns ett uppdrag, och går även i detektivstugan.
+it.each([[true, 'Glimma hade ett uppdrag. Nu har det misslyckats.'], [false, 'Glimma har inget aktiverat uppdrag.']] as const)('avslöjat (%s)', (found, text) => {
+  const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'reveal', nr: 1, seat: 2, found }} names={['Anna', 'Glimma']} close={() => {}} />)
+  expect(html).toContain(text)
+  expect(html).not.toContain('Tjuvkika')
+})
+
+it('Avslöja uppdrag går att använda i detektivstugan, de andra bara i förberedelsen', () => {
+  const cabin = view({ wait: { after: true, remaining: 1000 } })
+  expect(usable(cabin, 'reveal')).toBe(true)
+  expect(usable(cabin, 'peek')).toBe(false)
+  expect(usable(view({ paused: true, wait: { after: true, remaining: 1000 } }), 'reveal')).toBe(false)
+  expect(usable(view({ wait: { after: false, remaining: 1000 } }), 'reveal')).toBe(false)
+})
