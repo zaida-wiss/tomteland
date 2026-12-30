@@ -21,7 +21,7 @@ Arbetet:
 8. Svara kort på svenska, för mobil och röst. Ställ en fråga i taget med rekommenderat svar.
 9. Spara varje önskemål och beslut innan sessionen går vidare. [Så här](#spara-det-ägaren-säger)
 10. Skriv testet före koden. Försvaga eller hoppa aldrig över ett test. [Så här](#implementera-och-granska)
-11. Lägg inga nycklar, privata uppgifter eller lösningar i det offentliga repot.
+11. Lägg inga nycklar, privata uppgifter eller lösningar i det offentliga repot. Undantag: mysterierna är förutbestämda, så vad, varför och i vissa mysterier var får stå i repot. Vem lottas vid varje spel. [Mysteriet](docs/specs/MYSTERY_SPEC.md)
 12. Varje ny gren utgår från `stage`, inte från standardgrenen `dev`, och raderas så fort den är mergad. [Leverera](#leverera)
 13. Avsluta varje uppgift så här: bekräfta först om ärendet är klart eller inte. Säg sedan vad som begärdes, vad som gjordes, vad som saknas och vilka beslut som behövs.
 
