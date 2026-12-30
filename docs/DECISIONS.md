@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Läsljuden är ägarens egna inspelningar (ägaren, [#1236](https://github.com/zaida-wiss/tomteland/issues/1236))
+Ägaren: ”nu är ljuden och bilderna som de ska vara”. Ersätter datorröstens läsljud. Ljuden har ljusare nisseröst, utom de tonlösa. Tolkning, ej bekräftad: c säger först k-ljudet och sedan s-ljudet. Extraljuden ng, tj, sj och g=j används inte, eftersom spelet inte har sådana brickor.
+
 ## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
 Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 

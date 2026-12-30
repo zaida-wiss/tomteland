@@ -27,7 +27,7 @@ import { behoverSkapas, klippfil } from './voice-klipp.mjs'
 const info = Object.fromEntries(Object.entries(JSON.parse(readFileSync('web/src/stegregler.json', 'utf8'))).map(([id, text]) => [`info-${id}`, text]))
 // Nissrösterna (mobil, telefonljud) och berättaren (TV, kvinnlig röst). Rita-gissa-orden (#510) och Would you rather-frågorna och svaren (#168) är nissröst.
 const nisse = { ...charadeManuscript(), ...lettersManuscript(), ...clueManuscript(), ...betManuscript(), ...reactionManuscript(), ...timingManuscript(), ...auctionManuscript(), ...callManuscript(), ...ljudKlipp() }
-// Läsljuden (#1222) klipps och filtreras för sig: telefonbandet tar bort s- och f-ljuden.
+// Läsljuden (#1222) är inspelade (#1236) och skapas aldrig här.
 const ljud = Object.fromEntries(Object.entries(LJUD).map(([bokstav, klipp]) => [klippId(bokstav), klipp]))
 const narrator = narrationManuscript()
 const rita = Object.fromEntries(ritaGissaKlipp().map(({ id, text }) => [id, text]))
@@ -76,14 +76,16 @@ try {
     // Namnklippen (#1108) spelas tätt före nästa mening, så tystnaden i ändarna tas bort.
     const name = id.startsWith('berattare-namn-')
     const sound = ljud[id]
-    const voice = sound ? ['-m', model, '--noise-scale', '0', '--noise-w-scale', '0', '--length-scale', '1.6'] : id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', name ? '0' : narratorPause] : ['-m', model]
-    const speak = spawnSync(piper, [...voice, '-f', wav], { input: sound ? sound.text : uttal(text), encoding: 'utf8' })
+    if (sound?.inspelad) {
+      // Inspelningen ligger inte i skriptet. Saknas filen måste den spelas in igen.
+      if (!existsSync(target)) throw new Error(`${id} är en inspelning och saknas`)
+      continue
+    }
+    const voice = id in narrator ? ['-m', narratorModel, '--length-scale', narratorLength, '--sentence-silence', name ? '0' : narratorPause] : ['-m', model]
+    const speak = spawnSync(piper, [...voice, '-f', wav], { input: uttal(text), encoding: 'utf8' })
     if (speak.status !== 0) throw new Error(`Piper misslyckades för ${id}: ${speak.stderr}`)
     // Högre tonläge och lite annat tempo ger en busig nisse. atempo återställer hastigheten efter asetrate.
-    const trim = 'silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB,areverse'
-    const filter = sound
-      ? `${sound.cut ? `atrim=${sound.cut.join(':')},asetpts=PTS-STARTPTS,atempo=0.65` : trim},afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse,asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)},volume=${volume}${sound.gain ? `,volume=${sound.gain}dB` : ''}`
-      : id in narrator
+    const filter = id in narrator
       ? `${name ? 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' : ''}highpass=f=90,loudnorm=I=-18:TP=-2,aresample=44100`
       : `asetrate=22050*${pitch},aresample=44100,atempo=${(tempo / pitch).toFixed(4)}${phone ? ',highpass=f=300,lowpass=f=3400' : ''},volume=${volume}`
     const convert = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ac', '1', target], { encoding: 'utf8' })
