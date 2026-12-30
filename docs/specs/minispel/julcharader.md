@@ -32,21 +32,19 @@ Ljudknappen på bildkorten visas bara för den som spelar som barn (ägaren 2026
 ## Omgångar och poäng (beslut 2026-12-27)
 Ägaren: ”ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng.” Ersätter lagen (#554, #771), potten och direktutdelningen (#905). Byggt i [#974](https://github.com/zaida-wiss/tomteland/issues/974).
 
-- Alla gissar för sig själva och får poäng för en rätt gissning en gång per charad. Hur många beror på [ordningen](#snabbast-får-mest-ägaren-2026-12-28).
+- Alla gissar för sig själva och får poäng för en rätt gissning en gång per charad. Hur många beror på [tiden](#poäng-på-tid-ägaren-2026-12-30-1218).
 - Poängen summeras över alla charader. Tomtepengarna delas ut när minispelet är slut.
 - Den som har visat får lika mycket som den gissare som fått mest (tolkning: det ersätter de egna gissningspoängen, det läggs inte ihop).
 - Hoppar TV:n över minispelet delas det som hittills är intjänat ut. Den som har lämnat får inget (tolkning).
 - Ingen vinnare utses och inget utslag spelas.
 
-### Snabbast får mest (ägaren 2026-12-28)
-**Ersätts 2026-12-30** ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218), inte byggt): poängen går på tiden, ett poäng mindre varannan sekund. Tolkning: 80 direkt, 20 när tiden är slut, 0 utan rätt svar. Ordningspoängen nedan gäller bara tills det är byggt.
-Ägaren: ”i pictionary och charader ska man få mer poäng om man var snabbare än de andra”, ”de som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0” ([#1201](https://github.com/zaida-wiss/tomteland/issues/1201)). Samma regel i [Rita-gissa](rita-gissa.md). Siffrorna och resten är tolkningar som ägaren inte har bekräftat:
+### Poäng på tid (ägaren 2026-12-30, #1218)
+Den som gissar rätt får poäng efter hur snabbt det gick: 80 direkt när klockan går, ett poäng mindre varannan sekund och 20 när tiden är slut. Se [poäng på tid](README.md#poäng-på-tid-ägaren-2026-12-30-1218). Ersätter ordningspoängen 80, 70, 60 (#1201).
 
-- Den som gissar rätt först får 80 poäng, sedan 10 mindre per plats och aldrig under 20: 80, 70, 60, 50, 40, 30, 20, 20 …
 - Fel kort eller inget rätt svar ger 0. Fel tryck före det rätta drar inget, men tar tid.
-- Ordningen är den servern tar emot de rätta trycken i. Ett rätt svar går inte att ändra.
-- Över tio spelare räknas ordningen inom laget, eftersom varje lag har en egen fras. Lagen tävlar inte mot varandra.
-- Den som visar får som förut lika mycket som den som gissat bäst.
+- Tiden är den servern tar emot det rätta trycket. Ett rätt svar går inte att ändra.
+- Över tio spelare gäller samma klocka i alla lag, och ordningen spelar ingen roll.
+- Den som visar får som förut lika mycket som den som gissat bäst (tolkning).
 - TV:ns resultat visar var och ens poäng, mobilen den egna.
 
 ### Antal charader och vem som visar

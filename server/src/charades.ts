@@ -5,7 +5,7 @@ import type { Kind } from './auction.js'
 import { TRAITS } from './wyr.js'
 import { cardSymbols, type CardList } from './charadeCards.js'
 import { splitTeams } from './drawingMatch.js'
-import { guessReward } from './guessReward.js'
+import { timePoints } from './timePoints.js'
 
 export type RoundContext = {
   now: number
@@ -31,6 +31,8 @@ export type Charade = {
   // De som har valt rätt kort, i den ordning de tryckte (#974).
   // Saknas i spel som sparades före dess.
   correct?: string[]
+  /** Poängen för var och en av de rätta, i samma ordning (#1218). Blir tomtepengar när minispelet är slut (#974). */
+  won?: number[]
   // Bildkorten (#906): listan frasen kommer ur och varje gissares egna kort, som id.
   list: CardList
   cards: Record<string, string[]>
@@ -141,11 +143,6 @@ function deal(list: CardList, prompt: string, guessers: string[], context: Round
     return [player, hand.map(index => cardId(list, index))]
   }))
 }
-// Poängen för var och en bland de rätta, som blir tomtepengar när minispelet är slut (#974). Ordningen räknas bland dem
-// som gissade samma ord, alltså inom laget när lagen visar samtidigt (#1201). `correct` står i den ordning trycken kom.
-const rewards = ({ correct = [], picks }: Pick<Charade, 'correct' | 'picks'>) =>
-  correct.map((player, i) => guessReward(correct.slice(0, i).filter(before => picks?.[before] === picks?.[player]).length))
-
 export function startCharade(game: Game, context: RoundContext): Charade | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
@@ -348,8 +345,9 @@ export function guessCard(game: Game, player: string, id: string, context: Round
   const picks = { ...round.picks, [player]: id }
   if (card(id).text !== actOf(round, player).prompt) return { ...game, minigame: { ...round, picks, locks: { ...round.locks, [player]: left - lockTime } } }
   const points = [...game.series?.points ?? game.players.map(() => 0)]
-  const next = { ...round, picks, correct: [...round.correct ?? [], player] }
-  points[game.players.indexOf(player)]! += rewards(next).at(-1)!
+  const reward = timePoints(playTime - left, playTime)
+  const next = { ...round, picks, correct: [...round.correct ?? [], player], won: [...round.won ?? [], reward] }
+  points[game.players.indexOf(player)]! += reward
   // Att alla nu har rätt avgörs av syncCharade, som körs efter varje kommando.
   return { ...game, minigame: next, ...game.series && { series: { ...game.series, points } } }
 }
@@ -377,7 +375,7 @@ export function charadeView(game: Game, round: Charade, player: string | undefin
   const hand = player && visible && !solved && !isActor(round, player) && round.participants.includes(player) ? round.cards[player] : undefined
   const act = actOf(round, player)
   const seat = (p: string) => game.players.indexOf(p) + 1
-  const won = rewards(round)
+  const won = round.won ?? []
   const series = game.series
   const lock = hand && round.locks?.[player!]
   return {

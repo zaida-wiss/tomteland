@@ -64,7 +64,8 @@ it('fryser tävlingens tid och låter frånvarande spelare följa som åskådare
   const card = view(resumed, 'b', 103000).minigame!.cards!.find(c => c.text === view(resumed, 'a', 103000).minigame!.prompt)!.id
   const tap = { type: 'charadeguess', phase: resumed.phase, player: 'c', card } as const
   expect(play(resumed, tap, { now: 103000, online })).toBeUndefined()
-  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 80, 0] })
+  // Klockan gick från 101 000, pausen oräknad: två sekunder ger ett poäng mindre.
+  expect(view(play(resumed, { ...tap, player: 'b' }, { now: 103000, online: ['a', 'b'] })!).minigame).toMatchObject({ finished: true, correct: [2], points: [0, 79, 0] })
 })
 
 // Flera charader i rad (charades-series.test.ts). Här sätts en enda charad upp direkt, utan omgångar och poäng.

@@ -1,12 +1,12 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { POT_PER_PLAYER, prizes } from './pot.js'
+import { timePoints } from './timePoints.js'
 
 // Sorteringskampen (#518): alla startar samtidigt och stoppar var sin tid på mobilen.
 // Reglerna står i docs/specs/minispel/sorteringskampen.md. Tiderna lämnar aldrig servern före start.
 // Ballongtävlingen (#525) har samma tidtagning, stopp och tidsgräns, och skiljs bara åt av `kind`.
-// #519: resultatlistan och potten. #521: grupper i omgångar, där de som väntar kan flyttas före start.
+// #519: resultatlistan. Poängen går på tiden (#1218). #521: grupper i omgångar, där de som väntar kan flyttas före start.
 export type Result = { player: string, round: number, place?: number, amount: number, ms?: number, missed?: true }
 export type Sorting = {
   /** Saknas i Sorteringskampen. */
@@ -159,7 +159,7 @@ export function syncSorting(game: Game, now?: number): Game {
 
 // Betalar ut de omgångar som ingen längre väntar på, och håller kvar resten.
 function settle(game: Game, sorting: Sorting, entries: Held[], later: Held[]): Game {
-  const outcome = entries.filter(entry => !entry.redo.length).flatMap(entry => outcomeOf(game, entry, sorting.kind))
+  const outcome = entries.filter(entry => !entry.redo.length).flatMap(entry => outcomeOf(game, entry))
   const held = [...entries.filter(entry => entry.redo.length), ...later]
   const coins = { ...game.coins }
   for (const { player, amount } of outcome) if (amount > 0) coins[player] = (coins[player] ?? 0) + amount
@@ -173,11 +173,10 @@ export function skipSorting(game: Game): Game {
   return settle(game, { ...sorting, finished: true }, (held ?? []).map(entry => ({ ...entry, redo: [] })), [])
 }
 
-// Potten för omgången är 50 per deltagare i den. Den delas efter placering bland dem som blev klara. Ballongtävlingen delar inte ut något.
-function outcomeOf(game: Game, { round, done }: Held, kind: Sorting['kind']): Result[] {
+// Var och en som blev klar får poäng efter sin tid (#1218), och placeras efter den.
+function outcomeOf(game: Game, { round, done }: Held): Result[] {
   const finishers = done.filter(d => !d.missed).sort((a, b) => a.ms! - b.ms!)
-  const prize = prizes(kind ? 0 : POT_PER_PLAYER * done.length, finishers.length)
-  const placed = finishers.map((d, index) => ({ player: d.player, round, place: index + 1, amount: prize[index], ms: d.ms }))
+  const placed = finishers.map((d, index) => ({ player: d.player, round, place: index + 1, amount: timePoints(d.ms!, LIMIT), ms: d.ms }))
   // Den som inte blev klar listas i platsordning, inte i slumpad startordning.
   const late = done.filter(d => d.missed).sort((a, b) => game.players.indexOf(a.player) - game.players.indexOf(b.player)).map(d => ({ player: d.player, round, amount: 0, missed: true as const }))
   return [...placed, ...late]
