@@ -71,6 +71,8 @@ for (const [namn, platser] of [
     for (const plats of platser) {
       await jump(tv, plats, phones)
       await expect(phones[0].getByTestId('phase').or(phones[0].locator('.wyr-mobile')).first()).toBeAttached()
+      // Gissarens bildkort kommer efter nedräkningen. Utan väntan mäts bara nedräkningen lokalt (#1247).
+      if (plats === 'charades-play') await expect.poll(async () => (await Promise.all(phones.map(p => p.locator('.kort').count()))).some(Boolean), { timeout: 30000 }).toBe(true)
       await granska(tv, plats + ' tv')
       // Spelets namn och TV:ns fasrubrik upprepar det som redan syns. De finns kvar för skärmläsare.
       for (const text of [tv.locator('header h1'), tv.getByTestId('phase'), phones[0].locator('header h1')]) {

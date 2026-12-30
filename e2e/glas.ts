@@ -150,7 +150,8 @@ export function skrikigaKnappar(page: Page) {
       const style = getComputedStyle(e)
       const name = e.getAttribute('aria-label') ?? e.textContent!.trim()
       const alpha = Number(style.backgroundColor.match(/[\d.]+/g)![3] ?? 1)
-      if (e.matches('.skip, [aria-pressed=true], [aria-selected=true]')) continue
+      // Tidtagningens gröna Start och röda Stopp är fyllda med avsikt (ägaren 2026-12-30, #1262).
+      if (e.matches('.skip, .klockknapp, [aria-pressed=true], [aria-selected=true]')) continue
       if (alpha > .5 || style.backgroundImage !== 'none') found.push(`${name}: inte glas`)
       if (style.borderTopColor === gron && parseFloat(style.borderTopWidth) > 0) kantade++
     }
