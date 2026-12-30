@@ -11,7 +11,7 @@ import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import { caption, Picture } from './Valslista'
 import { misstankbaraNissar } from './nisselista'
-import { antecknaLedtradar, graUtUteslutna } from './ledtradsbok'
+import { taEmotLedtradar } from './ledtradsbok'
 import './gissning.css'
 import './spelbok.css'
 
@@ -50,14 +50,14 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
   const [kategori, setKategori] = useState<Kategori>('culprit')
   // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
   const [, ritaOm] = useState(0)
-  // Hörda ledtrådar antecknas själva (#1215). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
+  // Hörda ledtrådar antecknas själva (#1215, #1303). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
   useEffect(() => {
     if (!clues) return
-    const ny = antecknaLedtradar(localStorage, rum, clues)
-    if (ny !== undefined) setText(ny)
-    if (barn && graUtUteslutna(localStorage, rum, clues, {
+    const { text: ny, gratt } = taEmotLedtradar(localStorage, rum, clues, !!barn, {
       culprit: nissar.map(nisse => nisse.id), item: choices?.item ?? [], place: choices?.place ?? [], motive: choices?.motive ?? []
-    })) ritaOm(n => n + 1)
+    })
+    if (ny !== undefined) setText(ny)
+    if (gratt) ritaOm(n => n + 1)
   })
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
   // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.

@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Vuxna får ledtrådarna antecknade men sätter misstankarna själva (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303))
+Ägaren: ”på vuxenläget skall alla ledtrådar komma in automatiskt i anteckningsboken., men du måste misstänka grader själv”. Barnläget är oförändrat (#949). Det fanns redan i koden; nu vaktas det av ett test. Står i [mobilen](specs/MOBIL_SPEC.md).
+
 ## 2026-12-30 – Samma stil och struktur överallt (ägaren, [#1283](https://github.com/zaida-wiss/tomteland/issues/1283)). Byggt
 Ägaren: ”spelet ska ju ha samma stil och struktur. Så att alla aktioner ser likadana. Alla detektivstugor ser likadana ut. Ehm, Start och stopp ser alltid lika ut. Och så vidare.” Reglerna står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283). Tolkningar, ej bekräftade: ”aktioner” är auktionerna; auktionens och stugans namn är rubrik även på mobilen och ersätter där rundans rubrik; tiden skrivs ”… kvar”; samma köpknappar, lurar och Klar överallt. I stugan och auktionssalen markerar rundmärket ingen aktuell plats ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
 
