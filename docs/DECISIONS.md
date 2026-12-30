@@ -3,14 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
+Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
+
 ## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
 Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
 
 ## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
 Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
-
-## 2026-12-30 – Ingen auktion med bara Peka ut efter julcharaderna ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
-Tolkningar (tagna enligt rekommendation, ej bekräftade): Peka ut säljs inte när julcharaderna är spelade, och finns inget annat till salu hålls ingen auktion. Auktionen efter Would you rather hålls alltid. Ingen ersättning byggs för samtals- och uppdragsköpen i auktionssalen: detektivstugan hålls före varje sådan auktion, och köpet där är samma ett per spelare och plats. Se [spelordningen](specs/SPELORDNING_SPEC.md#regler).
 
 ## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
 Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
