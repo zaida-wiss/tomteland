@@ -18,11 +18,13 @@ function preparing(heard: Record<string, number> = {}, base = start()): Game {
 }
 const use = (target: number, player = 'a'): Command => ({ type: 'use', player, advantage: 'f', target })
 const peek = (game: Game, target = 2) => play(game, use(target), context)!
-const textOf = (game: Game, ref: number) => game.mystery!.calls[ref]!.map(clue => sentence(clue.id)).join(' ')
+const textOf = (game: Game, ref: number) => game.mystery!.calls[ref]!.map(sentence).join(' ')
 const nth = (game: Game, player: string, k: number) => game.mystery!.order[player]![k]!
 // Samma ordning för alla skulle göra att b aldrig har något nytt. Sätt den så att testen går likadant varje gång.
 function ordered(game: Game): Game {
-  return { ...game, mystery: { ...game.mystery!, order: { a: [0, 1, 2, 3, 4, 5, 6, 7, 8], b: [4, 3, 2, 1, 0, 7, 6, 5, 8], c: [0, 1, 2, 3, 4, 5, 6, 7, 8] } } }
+  // Alla får a:s nio samtal (#1266: annars har var och en egna), b i annan ordning.
+  const own = game.mystery!.order.a!
+  return { ...game, mystery: { ...game.mystery!, order: { a: own, b: [4, 3, 2, 1, 0, 7, 6, 5, 8].map(i => own[i]!), c: own } } }
 }
 
 describe('Tjuvkika', () => {
@@ -44,7 +46,7 @@ describe('Tjuvkika', () => {
   it('hoppar över det man redan har', () => {
     // a har ledtråd 0, b:s nyaste är 0 och den näst nyaste 1... b har hört 4, 3, 2, 1, 0.
     const game = peek(preparing({ a: 2, b: 5 }, ordered(start())))
-    expect(view(game, 'a').answer!.text).toContain(textOf(game, 2))
+    expect(view(game, 'a').answer!.text).toContain(textOf(game, nth(game, 'a', 2)))
   })
 
   it('nyaste räknas efter när den hördes, även en tjuvkikad', () => {
@@ -52,7 +54,7 @@ describe('Tjuvkika', () => {
     let game = preparing({ b: 1 }, ordered(start()))
     game = { ...game, advantages: { a: own, b: own }, tips: [...game.tips!, ...Array.from({ length: 6 }, (_, text) => ({ player: 'c', phase: 'round-2' as const, rings: 1, text, answered: true as const }))] }
     game = play(game, use(3, 'b'), context)!
-    expect(view(peek(game), 'a').answer!.text).toContain(textOf(game, 5))
+    expect(view(peek(game), 'a').answer!.text).toContain(textOf(game, nth(game, 'a', 5)))
   })
 
   it('finns ingen ny ledtråd får man veta det, fördelen är kvar och sammanställningen säger det en gång', () => {
@@ -75,10 +77,10 @@ describe('Tjuvkika', () => {
     let game: Game = { ...all, advantages: { a: Array.from({ length: 10 }, (_, i) => ({ id: 'f' + i, kind: 'peek' as const, price: 1 })) } }
     for (let i = 0; i < 10; i++) game = play(game, { type: 'use', player: 'a', advantage: 'f' + i, target: 2 }, context) ?? game
     const got = view(game, 'a').clues!
-    expect(got.map(clue => clue.text)).not.toContain(textOf(game, 8))
+    expect(got.map(clue => clue.text)).not.toContain(textOf(game, nth(game, 'b', 8)))
     const pack = sampleCatalogue.packs.find(p => p.tone === 'family')!
     const choices = { culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives }
-    const heard = got.flatMap(clue => game.mystery!.calls[Number(clue.id)]!)
+    const heard = got.flatMap(clue => game.mystery!.calls[Number(clue.id)]!.map(id => game.mystery!.clues[id]!))
     expect(possibilities(choices, heard)).toBeGreaterThan(1)
   })
 

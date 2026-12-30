@@ -16,22 +16,31 @@ function valid(tone: 'family' | 'traditional' | 'playful' = 'family', group = pr
   return { mystery: created.mystery, choices, pack }
 }
 
-type Calls = Mystery['calls']
-const withCalls = (mystery: Mystery, calls: Calls): Mystery => ({ ...mystery, calls })
+// Meningarna i samtalet med nummer `index` i poolen.
+type Clue = Mystery['clues'][string]
+const at = (mystery: Mystery, index: number) => mystery.calls[index]!.map(id => mystery.clues[id]!)
+const put = (mystery: Mystery, index: number, clues: Clue[], ids = clues.map((clue, i) => `test-${i}-${clue.id}`)): Mystery => ({
+  ...mystery, clues: { ...mystery.clues, ...Object.fromEntries(clues.map((clue, i) => [ids[i]!, { ...clue }])) },
+  calls: mystery.calls.map((call, i) => i === index ? ids : call)
+})
 // Ändrar första meningen i ett samtal.
-const change = (mystery: Mystery, call: number, patch: Partial<Calls[number][number]>) =>
-  withCalls(mystery, mystery.calls.map((clues, index) => index === call ? [{ ...clues[0]!, ...patch }, ...clues.slice(1)] : clues))
-const add = (mystery: Mystery, call: number, clue: Calls[number][number]) =>
-  withCalls(mystery, mystery.calls.map((clues, index) => index === call ? [...clues, clue] : clues))
-// Sista samtalet gäller föremålet, det sista som löser sig.
-const itemDecoy = (mystery: Mystery) => mystery.calls[8]![0]!
+const change = (mystery: Mystery, index: number, patch: Partial<Clue>) =>
+  put(mystery, index, [{ ...at(mystery, index)[0]!, ...patch }, ...at(mystery, index).slice(1)], mystery.calls[index]!.map((id, i) => i ? id : 'ändrad'))
+const add = (mystery: Mystery, index: number, clue: Clue) => put(mystery, index, [...at(mystery, index), clue])
+// Spelare a:s samtal nummer k. Det sista gäller föremålet, det sista som löser sig.
+const nth = (mystery: Mystery, k: number) => mystery.order.a![k]!
+const itemDecoy = (mystery: Mystery) => {
+  const early = new Set(mystery.order.a!.slice(0, 8).flatMap(i => at(mystery, i)).filter(c => c.field === 'item').flatMap(c => c.out))
+  return at(mystery, nth(mystery, 8)).find(c => c.field === 'item' && c.out.some(value => !early.has(value)))!
+}
 
 it('underkänner ett mysterium där en deltagare får färre ledtrådar än de andra', () => {
   const { mystery, choices } = valid()
   const order = { ...mystery.order, b: mystery.order.b!.slice(1) }
   expect(validateMystery({ ...mystery, order }, choices)).toMatchObject({ ok: false, rule: 'unfair-distribution' })
   const late = { ...mystery.order, b: [...mystery.order.b!].reverse() }
-  expect(validateMystery({ ...mystery, order: late }, choices)).toMatchObject({ ok: false, rule: 'unfair-distribution' })
+  // Sista samtalet först ger lösningen för tidigt.
+  expect(validateMystery({ ...mystery, order: late }, choices)).toMatchObject({ ok: false, rule: 'early-solution' })
 })
 
 it('underkänner en låst lösning som inte är ett av de möjliga valen, även när fältet bara har ett val', () => {
@@ -60,23 +69,25 @@ it('underkänner en personlighetsantydning som bara en spelare har gett, men god
 
 it('underkänner motsägelse, saknad referens och oåtkomlig ledtråd med regel, runda och block-ID', () => {
   const { mystery, choices } = valid()
-  const { field, id } = mystery.calls[2]![0]!
+  const { field } = at(mystery, 2)[0]!
+  // change() ger den ändrade meningen ett eget ID.
+  const id = 'ändrad'
   expect(validateMystery(change(mystery, 2, { out: [mystery.solution[field]] }), choices))
     .toMatchObject({ ok: false, rule: 'contradiction', block: id, round: 3 })
   expect(validateMystery(change(mystery, 2, { out: ['finns inte'] }), choices))
     .toMatchObject({ ok: false, rule: 'reference', block: id, round: 3 })
   // En ledtråd som inte utesluter något säger ingenting om misstanken.
   expect(validateMystery(change(mystery, 2, { out: [] }), choices)).toMatchObject({ ok: false, rule: 'reference', block: id })
-  expect(validateMystery(withCalls(mystery, mystery.calls.slice(0, 8)), choices)).toMatchObject({ ok: false, rule: 'reference' })
+  expect(validateMystery({ ...mystery, calls: mystery.calls.slice(0, 8) }, choices)).toMatchObject({ ok: false, rule: 'reference' })
   const harmless = choices.culprit.filter(culprit => culprit !== mystery.solution.culprit).slice(0, 1)
-  const unreachable = change(mystery, 8, { field: 'culprit', out: harmless })
+  const unreachable = put(mystery, nth(mystery, 8), [{ id: 'ofarlig', field: 'culprit', out: harmless }])
   expect(validateMystery(unreachable, choices)).toMatchObject({ ok: false, rule: 'unsolvable', round: 9 })
 })
 
 it('underkänner för tidig entydighet, i vilket tidigare samtal den sista ledtråden än hamnar', () => {
   const { mystery, choices } = valid()
   for (const call of [0, 4, 7]) {
-    expect(validateMystery(add(mystery, call, itemDecoy(mystery)), choices))
+    expect(validateMystery(add(mystery, nth(mystery, call), itemDecoy(mystery)), choices))
       .toMatchObject({ ok: false, rule: 'early-solution', round: 8 })
   }
 })
@@ -84,10 +95,10 @@ it('underkänner för tidig entydighet, i vilket tidigare samtal den sista ledtr
 it('håller diagnostiken fri från lösningens värden', () => {
   const { mystery, choices } = valid()
   const failures = [
-    validateMystery(change(mystery, 2, { out: [mystery.solution[mystery.calls[2]![0]!.field]] }), choices),
-    validateMystery(add(mystery, 7, itemDecoy(mystery)), choices),
+    validateMystery(change(mystery, 2, { out: [mystery.solution[at(mystery, 2)[0]!.field]] }), choices),
+    validateMystery(add(mystery, nth(mystery, 7), itemDecoy(mystery)), choices),
     validateMystery({ ...mystery, solution: { ...mystery.solution, place: 'utanför' } }, choices),
-    validateMystery(change(mystery, 8, { out: [] }), choices)
+    validateMystery(change(mystery, nth(mystery, 8), { out: [] }), choices)
   ]
   for (const failure of failures) {
     expect(failure.ok).toBe(false)

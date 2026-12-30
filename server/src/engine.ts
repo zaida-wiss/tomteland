@@ -863,8 +863,8 @@ function pointingView(game: Game, player?: string): GameView['pointing'] {
   }
 }
 
-function answerView(game: Game, { kind, target, ref, found, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
-  const said = ref === undefined ? undefined : spokenClue(game, ref)
+function answerView(game: Game, player: string, { kind, target, ref, found, nr }: NonNullable<Game['answers']>[string]): GameView['answer'] {
+  const said = ref === undefined ? undefined : spokenClue(game, ref, player)
   return { kind, nr, seat: game.players.indexOf(target) + 1, found: !!found || ref !== undefined, ...said && { text: said.message, clip: said.clip } }
 }
 
@@ -900,6 +900,8 @@ function buyCall(game: Game, player: string, villager: string): Game | undefined
   const coins = game.coins?.[player] ?? 0
   if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
   const clue = clueForSale(game, player)
+  // Varje samtal ska avslöja något (#1266). Utan ny ledtråd säljs inget samtal.
+  if (clue === undefined && game.mystery) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     calls: { ...game.calls, [player]: { villager, phase: game.phase, ...clue !== undefined && { clue } } },
@@ -914,14 +916,15 @@ function callView(game: Game, player: string): GameView['call'] {
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
+    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined),
     ...unheard && !active && { queued: true as const },
-    ...active?.clue !== undefined && { active: bought(game, active.villager, active.clue) }
+    ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }
 }
 
-function bought(game: Game, villager: string, ref: Ref) {
-  const { message, clip } = spokenClue(game, ref)
+function bought(game: Game, player: string, villager: string, ref: Ref) {
+  // Det köpta samtalet säger den köpta meningen, som nu räknas som köpt.
+  const { message, clip } = spokenClue(game, ref, player)
   return { villager, name: '', clue: message, hello: helloClip(villager), clip }
 }
 
@@ -1357,7 +1360,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     // Hur man kan slippa (#494, #557): bara för den det gäller.
     ...own && escapeView(game, player, now, online) && { escape: escapeView(game, player, now, online) },
     // Vad fördelen visade: bara för den som använde den, och bara före minispelet.
-    ...own && (game.ready || game.wait?.after) && game.answers?.[player] && { answer: answerView(game, game.answers[player]!) },
+    ...own && (game.ready || game.wait?.after) && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player, now) },

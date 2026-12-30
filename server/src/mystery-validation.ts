@@ -9,17 +9,17 @@ export type Context = { hints: string[], profiles: { player: string, hint?: stri
 export function validateMystery(mystery: Mystery, choices: Choices, context?: Context): Failure | { ok: true } {
   const fields = Object.keys(choices) as Field[]
   if (fields.some(field => !choices[field].includes(mystery.solution[field]))) return { ok: false, rule: 'solution' }
-  const { calls, order } = mystery
-  if (calls.length !== CALLS) return { ok: false, rule: 'reference' }
+  const { clues, calls, order } = mystery
   for (const [index, call] of calls.entries()) {
     const round = index + 1
     if (!call.length) return { ok: false, rule: 'reference', round }
-    for (const { id: block, field, out } of call) {
+    for (const block of call) {
+      const clue = clues[block]
       // Varje ledtråd måste minska misstanken mot någon.
-      if (!fields.includes(field) || !out.length || out.some(value => !choices[field].includes(value))) {
+      if (!clue || !fields.includes(clue.field) || !clue.out.length || clue.out.some(value => !choices[clue.field].includes(value))) {
         return { ok: false, rule: 'reference', block, round }
       }
-      if (out.includes(mystery.solution[field])) return { ok: false, rule: 'contradiction', block, round }
+      if (clue.out.includes(mystery.solution[clue.field])) return { ok: false, rule: 'contradiction', block, round }
     }
   }
   // A personality hint is only allowed when at least two players share it.
@@ -27,14 +27,18 @@ export function validateMystery(mystery: Mystery, choices: Choices, context?: Co
     context.profiles.filter(profile => profile.hint === mystery.side).length < 2) {
     return { ok: false, rule: 'personality-unique', block: mystery.side }
   }
-  // Alla får samma ledtrådar, var och en en gång, och den sista kommer sist för alla.
+  // Var och en har nio egna samtal (#1266).
   const players = mystery.relations.map(relation => relation.player)
-  const fair = (own?: number[]) => own?.length === CALLS && own[CALLS - 1] === CALLS - 1 && new Set(own).size === CALLS
-    && own.slice(0, 5).every(index => index >= 0 && index < 5) && own.slice(5).every(index => index >= 5 && index < CALLS)
-  if (players.some(player => !fair(order[player]))) return { ok: false, rule: 'unfair-distribution' }
-  // Också om alla delar allt före sista varvet står flera lösningar kvar, och runt sjätte minispelet många.
-  if (possibilities(choices, calls.slice(0, CALLS - 1).flat()) < 2) return { ok: false, rule: 'early-solution', round: CALLS - 1 }
-  if (possibilities(choices, calls.slice(0, 5).flat()) < 10) return { ok: false, rule: 'early-solution', round: 5 }
-  if (possibilities(choices, calls.flat()) !== 1) return { ok: false, rule: 'unsolvable', round: CALLS }
+  const complete = (own?: number[]) => own?.length === CALLS && new Set(own).size === CALLS
+  if (players.some(player => !complete(order[player]))) return { ok: false, rule: 'unfair-distribution' }
+  const own = players.map(player => order[player]!)
+  if (own.some(indexes => indexes.some(index => !calls[index]))) return { ok: false, rule: 'reference' }
+  const heard = (indexes: number[]) => indexes.flatMap(index => calls[index]!.map(id => clues[id]!))
+  // Också om alla delar allt före sitt sista samtal står flera lösningar kvar, och runt sjätte minispelet många.
+  const early = (count: number) => possibilities(choices, own.flatMap(indexes => heard(indexes.slice(0, count))))
+  if (early(CALLS - 1) < 2) return { ok: false, rule: 'early-solution', round: CALLS - 1 }
+  if (early(5) < 10) return { ok: false, rule: 'early-solution', round: 5 }
+  // Var och en löser mysteriet med sina egna.
+  if (own.some(indexes => possibilities(choices, heard(indexes)) !== 1)) return { ok: false, rule: 'unsolvable', round: CALLS }
   return { ok: true }
 }

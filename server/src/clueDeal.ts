@@ -1,18 +1,21 @@
 // Vem som får vilken ledtråd, och vad en spelare redan har hört (#904).
 import type { GameView } from '@tomteland/shared'
-import { CALLS, PSST, clueClip, clueText, confirmations, type Clue } from './clues.js'
+import { CALLS, PSST, clueClip, clueText, type Clue } from './clues.js'
 import type { Game } from './engine.js'
 
-/** Ett av de nio samtalen efter sitt nummer, eller en bekräftelse efter sitt ID. */
+/** Ett fritt samtal efter sin plats i mysteriets lista, eller en köpt mening efter sitt ID. */
 export type Ref = number | string
 
-export function clues(game: Game, ref: Ref): Clue[] {
+/** Meningarna i ett samtal. Det spelaren redan har köpt sägs inte igen. */
+export function clues(game: Game, ref: Ref, player: string): Clue[] {
   const mystery = game.mystery!
-  return typeof ref === 'number' ? mystery.calls[ref]! : confirmations(mystery).filter(clue => clue.id === ref)
+  if (typeof ref === 'string') return mystery.clues[ref] ? [mystery.clues[ref]] : []
+  const bought = game.bought?.[player] ?? []
+  return (mystery.calls[ref] ?? []).filter(id => !bought.includes(id)).map(id => mystery.clues[id]!)
 }
 
-export function spoken(game: Game, ref: Ref) {
-  const own = clues(game, ref)
+export function spoken(game: Game, ref: Ref, player: string) {
+  const own = clues(game, ref, player)
   return { message: `${PSST} ${clueText(own)}`, clip: clueClip(own) }
 }
 
@@ -22,20 +25,23 @@ export const freeRef = (game: Game, player: string, k: number): Ref | undefined 
 // Identisk köpt information når högst 2, 4 eller 6 spelare (MYSTERY_SPEC, spridningsgränsen).
 const limit = (players: number) => players <= 10 ? 2 : players <= 20 ? 4 : 6
 
-/** Vad nästa köpta samtal säger: en ledtråd i förväg, aldrig den sista, annars något redan uteslutet. */
+/**
+ * Vad nästa köpta samtal säger: en mening ur ett kommande eget samtal, som då har kvar minst en egen att säga.
+ * Föremålet i det sista samtalet säljs aldrig. Finns inget nytt säljs inget samtal (ägaren 2026-12-30).
+ */
 export function clueForSale(game: Game, player: string): Ref | undefined {
   const order = game.mystery?.order?.[player]
   if (!order) return
-  const own = game.bought?.[player] ?? []
-  const free = (ref: Ref) => !own.includes(ref)
-    && Object.values(game.bought ?? {}).filter(refs => refs.includes(ref)).length < limit(game.players.length)
+  const reached = (id: string) => Object.values(game.bought ?? {}).filter(refs => refs.includes(id)).length
   const dealt = game.tips?.filter(tip => tip.player === player).length ?? 0
-  const early = order.slice(dealt, CALLS - 1).find(free)
-  if (early !== undefined) return early
-  const spare = confirmations(game.mystery!).map(clue => clue.id)
-  // Olika spelare börjar på olika ställen i listan.
-  const start = game.players.indexOf(player)
-  return spare.map((_, i) => spare[(start + i) % spare.length]!).find(free)
+  // Det man redan har fått, också via Tjuvkika, säljs inte en gång till.
+  const known = new Set(heardSentences(game, player).map(clue => clue.id))
+  for (let call = dealt; call < CALLS; call++) {
+    const left = clues(game, order[call]!, player)
+    if (left.length < 2) continue
+    const clue = left.find(c => !known.has(c.id) && !(call === CALLS - 1 && c.field === 'item') && reached(c.id) < limit(game.players.length))
+    if (clue) return clue.id
+  }
 }
 
 // Identisk köpt information, räknat bland de andra (spridningsgränsen).
@@ -47,9 +53,10 @@ export function clueToPeek(game: Game, player: string, target: string): Ref | un
   const heard = heardRefs(game, target)
   const log = (game.clueLog?.[target] ?? []).filter(ref => heard.includes(ref))
   const oldestFirst = [...heard.filter(ref => !log.includes(ref)), ...log]
-  const mine = new Set([...heardRefs(game, player), ...game.bought?.[player] ?? []].flatMap(ref => clues(game, ref).map(clue => clue.id)))
-  return oldestFirst.reverse().find(ref => ref !== CALLS - 1
-    && clues(game, ref).some(clue => !mine.has(clue.id))
+  const mine = new Set([...heardRefs(game, player), ...game.bought?.[player] ?? []].flatMap(ref => clues(game, ref, player).map(clue => clue.id)))
+  const last = game.mystery?.order?.[target]?.[CALLS - 1]
+  return oldestFirst.reverse().find(ref => ref !== last
+    && clues(game, ref, target).some(clue => !mine.has(clue.id))
     && holders(game, player, ref) < limit(game.players.length))
 }
 
@@ -62,12 +69,12 @@ function heardRefs(game: Game, player: string): Ref[] {
   return [...new Set([...free, ...bought])].filter(ref => ref !== undefined)
 }
 
-export const heardSentences = (game: Game, player: string) => heardRefs(game, player).flatMap(ref => clues(game, ref))
+export const heardSentences = (game: Game, player: string) => heardRefs(game, player).flatMap(ref => clues(game, ref, player))
 
 /** Ledtrådarna spelaren har lagt på luren efter, med vad de utesluter. Bara till spelaren själv. */
 export function heardClues(game: Game, player: string): NonNullable<GameView['clues']> {
   return heardRefs(game, player).map(ref => {
-    const own = clues(game, ref)
+    const own = clues(game, ref, player)
     const out: NonNullable<GameView['clues']>[number]['out'] = {}
     for (const clue of own) out[clue.field] = [...new Set([...out[clue.field] ?? [], ...clue.out])]
     return { id: String(ref), text: clueText(own), out }
