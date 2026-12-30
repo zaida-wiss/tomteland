@@ -1,5 +1,6 @@
 import { MAX_PLAYERS } from './limits.js'
 import { saidInCall } from './allergies.js'
+import { aboutNissar } from './heard.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
 import { NISSE_IDS } from './nisseTexter.js'
 import { localStore, type Store, type Session } from './store.js'
@@ -157,6 +158,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     for (const [member, client] of receivers) {
       const own = view(game, member, timestamp, names, playing)
       room.tips.set(member, own.tip?.id)
+      if (own.framkommet) own.nisseFramkommet = aboutNissar(game, member, room.session.villagers)
       if (own.call?.open) own.call.villagers = villagers
       if (own.call?.active) {
         const { villager } = own.call.active
