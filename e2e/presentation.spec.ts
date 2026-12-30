@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -17,7 +17,7 @@ test('Would you rather presenteras utan nedräkning och börjar när alla är re
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   for (const screen of [tv, ...phones]) {

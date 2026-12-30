@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { PekaUtMobil, PekaUtTv } from './PekaUt'
+import { PekaUtMobil, PekaUtTv, Slippa } from './PekaUt'
 import { FordelVal } from './Fordelar'
 
 // #493: TV:n visar Peka ut stort med symbol och text, och sedan namnet. Texten bär betydelsen.
@@ -28,4 +28,23 @@ it.each([['taken', 'Någon annan har redan använt Peka ut'], ['game', 'Går att
     pick={() => {}} back={() => {}} use={() => {}} />)
   expect(html).toContain(text)
   expect(html).toMatch(/class="fordelar-anvand"[^>]*disabled/)
+})
+
+// #494: summan syns innan man betalar, och man väljer själv att göra uppgiften.
+it('den utpekade ser Friköp, priset och att hen kan göra uppgiften', () => {
+  const html = renderToStaticMarkup(<Slippa escape={{ pass: 'f', price: 40, choices: [1, 3] }} choices={[]} pass={() => {}} pay={() => {}} stay={() => {}} />)
+  expect(html).toContain('Skicka vidare med Friköp')
+  expect(html).toContain('Betala 40 tomtepengar')
+  expect(html).toContain('Jag gör uppgiften')
+})
+
+it('utan Friköp och utan pengar syns bara det man har', () => {
+  const html = renderToStaticMarkup(<Slippa escape={{ price: 40, choices: [1] }} choices={[]} pass={() => {}} pay={() => {}} stay={() => {}} />)
+  expect(html).not.toContain('Friköp')
+})
+
+it('den lottade visaren får en knapp för Friköp, utan att välja någon', () => {
+  const html = renderToStaticMarkup(<Slippa escape={{ pass: 'f', choices: [] }} choices={[]} pass={() => {}} pay={() => {}} />)
+  expect(html).toContain('Använd Friköp')
+  expect(html).not.toContain('Betala')
 })

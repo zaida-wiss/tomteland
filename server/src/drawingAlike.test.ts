@@ -22,25 +22,25 @@ describe('förväxlingsbara motiv', () => {
     for (const right of DRAWING_WORDS) {
       const used = DRAWING_WORDS.filter(w => w !== right)
       const hand = startTurn('a', used, limit => Math.floor(Math.random() * limit), ['b'])!.cards.b!.map(id => word.get(id)!)
-      expect(hand).toHaveLength(40)
+      expect(hand).toHaveLength(50)
       expect(hand.flatMap((a, i) => hand.slice(i + 1).filter(b => alike(a, b)).map(b => `${a}/${b}`))).toEqual([])
     }
   })
 })
 
-// Ägaren 2026-12-27: samma bilder för de vuxna och för barnen (40 och 20 sedan 2026-12-28), så olika som möjligt och lätta motiv för barnen.
+// Ägaren 2026-12-27: samma bilder för de vuxna och för barnen (50 och 25 sedan 2026-12-30, #1290), så olika som möjligt och lätta motiv för barnen.
 describe('alternativen', () => {
   const byId = new Map(DRAWING_WORDS.map(w => [cardId(w), w]))
   const draw = (limit: number) => Math.floor(Math.random() * limit)
   const deal = (drawer = 'a') => startTurn(drawer, [], draw, ['b', 'c', 'kid1', 'kid2'], ['kid1', 'kid2', 'litenritare'])!
   const words = (ids: string[]) => ids.map(id => byId.get(id)!)
 
-  it('vuxna ser samma 40 och barn samma 20, ur de vuxnas, med det rätta i båda', () => {
+  it('vuxna ser samma 50 och barn samma 25, ur de vuxnas, med det rätta i båda', () => {
     const turn = deal()
     expect(turn.cards.b).toEqual(turn.cards.c)
     expect(turn.cards.kid1).toEqual(turn.cards.kid2)
-    expect(turn.cards.b).toHaveLength(40)
-    expect(turn.cards.kid1).toHaveLength(20)
+    expect(turn.cards.b).toHaveLength(50)
+    expect(turn.cards.kid1).toHaveLength(25)
     expect(turn.cards.kid1!.filter(id => !turn.cards.b!.includes(id))).toEqual([])
     expect(turn.cards.kid1).toContain(cardId(turn.word))
   })

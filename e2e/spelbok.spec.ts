@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 import { jump } from './hopp.js'
 import { expectMobileFit } from './mobileFit.js'
@@ -18,7 +18,7 @@ test('anteckningar sparas i telefonen mellan rundorna och skickas aldrig till se
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   // Redan i introt, medan berättaren pratar (beslut 2026-12-23, #583).
   await expect(phones[0].getByRole('button', { name: /Spelbok/ })).toBeVisible()
   await skipIntro(tv)
@@ -62,7 +62,7 @@ test('misstankar sparas i telefonen, börjar på grad 3 och skickas aldrig till 
   const nissar = new Map(await tv.locator('.roster .elf').evaluateAll(elfs => elfs.map(elf =>
     [elf.querySelector('.nisse-name')!.textContent!, elf.querySelector('[data-nisse]')!.getAttribute('data-nisse')!] as const)))
   expect(nissar.size).toBe(2)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
 
@@ -136,7 +136,7 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Runda 2')
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
@@ -199,7 +199,7 @@ test('misstankar går att ändra under paus och finns kvar när spelet fortsätt
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   // Charaden pågår: då är spelboken stängd tills någon pausar.
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
@@ -245,7 +245,7 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   const [phone] = phones
   const oppna = async () => {
     await phone.getByRole('button', { name: /Spelbok/ }).click()

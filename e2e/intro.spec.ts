@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 // Fejkad Audio: klippet "spelas" i en sekund och tar sedan slut, som när alven pratat klart.
 const fake = () => {
@@ -36,7 +36,7 @@ test('introt: texten skrivs ut medan alven pratar och Would you rather startar i
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByLabel(/Välkomna till Tomteland/)).toBeVisible()
   for (const phone of phones) {
     await expect(phone.getByText('Titta på TV:n. Alven berättar.')).toBeVisible()

@@ -38,11 +38,18 @@ function step(game: Game, now: number): { game: Game, now: number } {
   return { game: waited || play(game, { type: 'timeout' }, contextAt(later)) || game, now: later }
 }
 
-/** Platsen (1–10) för varje auktion som har hållits. Would you rather är plats 1. */
-function auctions(order: (drawn: string[]) => string[], { coins, owns }: Setup) {
+/** Spelar hela spelet. `held`: platsen (1–10) för varje auktion, Would you rather är plats 1. `trail`: momenten i den ordning de kom. */
+function playGame(order: (drawn: string[]) => string[], { coins, owns }: Setup) {
   let game = play(newGame(), { type: 'start', players }, contextAt(0))!
   game = { ...game, order: order(game.order!) as Game['order'], wired: true }
   const held: number[] = []
+  const trail: string[] = []
+  const note = () => {
+    const place = game.phase.startsWith('round-') ? Number(game.phase.slice(6)) : 1
+    const step = selling(game) ? 'auktion' : game.wait?.after ? 'stugan' : running(game) ? 'minispel' : undefined
+    const entry = step && `${step} ${game.auction?.opening && selling(game) ? 1 : place}`
+    if (entry && trail.at(-1) !== entry) trail.push(entry)
+  }
   let now = 1000
   for (let i = 0; i < 20000 && game.phase !== 'final'; i++) {
     const before = selling(game)
@@ -52,14 +59,17 @@ function auctions(order: (drawn: string[]) => string[], { coins, owns }: Setup) 
       ? { game: play(game, { type: 'host', action: 'introdone' }, contextAt(now))!, now }
       : step(game, now)
     ;({ game, now } = stepped)
+    note()
     if (selling(game)) {
       expect(running(game), 'auktion mitt i ett minispel').toBe(false)
       if (!before) held.push(game.auction!.opening ? 1 : Number(game.phase.slice(6)))
     }
   }
   expect(game.phase, 'spelet nådde finalen').toBe('final')
-  return held
+  return { held, trail }
 }
+
+const auctions = (...args: Parameters<typeof playGame>) => playGame(...args).held
 
 const rotate = (by: number) => (drawn: string[]) => [...drawn.slice(by), ...drawn.slice(0, by)]
 const once = [1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -76,5 +86,15 @@ describe('auktionssalen en gång på varje plats', () => {
 
   it('även när alla redan har fördelar', () => {
     expect(auctions(rotate(0), { coins: 100, owns: true })).toEqual(once)
+  })
+
+  // Ägaren 2026-12-30: ”man går till detektivstugan emellan. Sen går man till auktionssalen och sen går man till den nya platsen.”
+  it('mellan två platser: minispelet, detektivstugan, auktionssalen, nya platsen', () => {
+    const { trail } = playGame(rotate(0), { coins: 100, owns: false })
+    // Före plats 2 finns ingen stuga: auktionen följer direkt efter Would you rather (#897).
+    expect(trail[0]).toBe('auktion 1')
+    const places = [2, 3, 4, 5, 6, 7, 8, 9].flatMap(place => [`minispel ${place}`, `stugan ${place}`, `auktion ${place}`])
+    expect(trail.slice(1, 1 + places.length)).toEqual(places)
+    expect(trail[1 + places.length]).toBe('minispel 10')
   })
 })

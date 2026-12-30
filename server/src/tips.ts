@@ -53,7 +53,7 @@ function ringing(game: Game, player: string, now: number): Tip | undefined {
 export function tipView(game: Game, player: string, now: number): GameView['tip'] {
   const tip = ringing(game, player, now)
   const ref = tip && freeRef(game, player, tip.text)
-  return ref === undefined ? undefined : { id: tip!.phase, ...spoken(game, ref) }
+  return ref === undefined ? undefined : { id: tip!.phase, ...spoken(game, ref, player) }
 }
 
 /** Spelaren har hört tipset och lagt på. Först då är det besvarat. */

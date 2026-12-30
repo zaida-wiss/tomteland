@@ -54,6 +54,6 @@ Sex charader oavsett antal spelare (ägaren 2026-12-27: ”Alla minispel skall v
 - Vid 2 och 3 spelare visar alla lika ofta, även den som inte gärna står i centrum (#577).
 - Vid 4 och 5 spelare går de extra charaderna först till dem som inte är skyddade enligt nedan.
 - Från 7 spelare lottas sex olika.
-- Den som enligt svaren i [Would you rather](would-you-rather.md#från-svar-till-lag-och-roller) inte gärna står i centrum lottas bara om ingen annan som inte visat finns kvar (#556). Det gäller den som inte valde ”stå i centrum”-svaret (Extraversion) i någon av de åtta frågorna. Den som lottas kan slippa med [Friköp](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Då lottas en ny person (#557).
+- Den som enligt svaren i [Would you rather](would-you-rather.md#från-svar-till-lag-och-roller) inte gärna står i centrum lottas bara om ingen annan som inte visat finns kvar (#556). Det gäller den som inte valde ”stå i centrum”-svaret (Extraversion) i någon av de åtta frågorna. Den som lottas kan slippa med [Friköp](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22) innan charaden visas. Då lottas en ny person i samma lag (#557, [detaljerna](../FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557)). Det går inte att betala sig fri från lotten.
 - [Peka ut](../PEKA_UT_SPEC.md) går före lotten och skyddet: den utpekade visar den första charaden.
 - Den som lämnar visar inte och får inga poäng. Charaden hen visade avbryts.

@@ -122,6 +122,8 @@ export interface GameView {
     me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number }, war?: { high: number, leading: boolean, remaining?: number } }
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
+  /** Hur man kan slippa (#494, #557): med Friköp (fördelens id) eller genom att betala. Tom `choices`: en ny lottas. */
+  escape?: { pass?: string, price?: number, choices: number[] }
   /** Vad en använd fördel visade (#497, #498). Bara till den som använde den. */
   answer?: { kind: 'peek' | 'reveal', nr: number, seat: number, found: boolean, text?: string, clip?: string }
   advantages?: Advantage[]
@@ -434,7 +436,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är nissens bild-id. */
-  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
+  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean
@@ -505,6 +507,8 @@ export interface ClientEvents {
   pass: () => void
   /** Platsen för den som Peka ut gäller (#493). */
   point: (seat: number) => void
+  /** Den utpekade betalar för att slippa (#494). */
+  payfree: () => void
   /** Ny summa i den öppna budgivningen, på den sak man bjöd dolt på (#492). */
   raise: (amount: number) => void
   portrait: (value: 'smile' | 'standard') => void
@@ -526,7 +530,7 @@ export interface ClientEvents {
   myRoom: () => void
   ring: () => void
   /** `mode` 'mini' är bara minispel (#816), annars hela spelet. Valet låses för kvällen. */
-  start: (tone?: Tone, mode?: 'full' | 'mini') => void
+  start: (tone?: Tone, mode?: 'full' | 'mini', story?: string) => void
   /** Läge B: bara TV:n väljer nästa minispel ur menyn. */
   pick: (minigame: string) => void
   override: (phase: Phase) => void

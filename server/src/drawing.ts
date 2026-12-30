@@ -8,7 +8,7 @@ import { timePoints } from './timePoints.js'
 // Rita-gissa: regler som ren logik. Tiden kommer alltid utifrån (context.now), aldrig från en egen klocka.
 
 /** Så många bilder behövs innan bara ord med bild slumpas. Färre räcker inte till en hand kort. */
-const ENOUGH_PICTURES = 40
+const ENOUGH_PICTURES = 50
 
 /** Orden som spelet slumpar bland. */
 export function wordPool(pictured: readonly string[] = PICTURED): readonly string[] {
@@ -28,10 +28,10 @@ export const READING_TIME = 10000
 export const DRAWING_TIME = 120000
 /** Ett utslag (#511) har sammanlagt högst så lång tid på klockan, delat lika mellan dem som är med. */
 export const PLAYOFF_TIME = 60000
-// Fel kort låser så länge, som i julcharaderna. Så många kort får en vuxen och ett barn (ägaren 2026-12-28).
+// Fel kort låser så länge, som i julcharaderna. Så många kort får en vuxen och ett barn (ägaren 2026-12-30).
 const LOCK_TIME = 10000
-const ADULT_CARDS = 40
-const CHILD_CARDS = 20
+const ADULT_CARDS = 50
+const CHILD_CARDS = 25
 
 export type Stroke = { points: [number, number][], color: string, width: number }
 
@@ -87,7 +87,7 @@ type Draw = (limit: number) => number
 // Fyller handen så olika som möjligt: aldrig förväxlingsbara motiv, och nästa kort ur den kategori som har minst.
 function fill(hand: string[], count: number, draw: Draw, prefer: readonly string[] = []): string[] {
   const full = [...hand]
-  // Det som går att lägga till och antalet per kategori hålls uppdaterade, så att 40 kort delas snabbt.
+  // Det som går att lägga till och antalet per kategori hålls uppdaterade, så att 50 kort delas snabbt.
   let open = POOL.filter(word => !full.some(held => held === word || alike(held, word)))
   const held = new Map<string, number>()
   const tally = (word: string) => held.set(category(word), (held.get(category(word)) ?? 0) + 1)
@@ -114,7 +114,7 @@ function shuffle(hand: string[], draw: Draw): string[] {
   return hand.map(() => left.splice(draw(left.length), 1)[0]!)
 }
 
-// Alla vuxna gissare får samma 40 bilder och alla barn samma 20. Barnens är lätta motiv och finns bland de vuxnas.
+// Alla vuxna gissare får samma 50 bilder och alla barn samma 25. Barnens är lätta motiv och finns bland de vuxnas.
 function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
   const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
   const young = shuffle(small, draw).map(cardId)

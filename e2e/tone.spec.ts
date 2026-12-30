@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { helaSpelet } from './helpers.js'
 
 // Jargongvalet är pausat (se docs/SENARE.md). Spelet startar med barnvänlig ton utan att fråga.
 test('förstasidan har inget jargongval och spelet startar ändå', async ({ browser, page }) => {
@@ -10,7 +11,7 @@ test('förstasidan har inget jargongval och spelet startar ändå', async ({ bro
   const invite = await page.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = await Promise.all([browser.newPage(), browser.newPage()])
   await Promise.all(phones.map(phone => joinGame(phone, invite!)))
-  await page.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(page)
   await expect(page.getByTestId('phase')).toHaveText('Introduktion')
   for (const screen of [page, ...phones]) {
     await expect(screen.getByText(/^(Barnvänligt|Traditionellt|Busigt)$/)).toHaveCount(0)

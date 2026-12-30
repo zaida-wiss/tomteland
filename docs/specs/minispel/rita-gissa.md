@@ -1,14 +1,14 @@
 [Gemensamma regler](README.md)
 
 # Rita-gissa (Pictionary)
-Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 300 ord har bild.
+Status: byggt med bildkort ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)). Alla 300 ord har bild. Finns bara i Bara minispel (ägaren 2026-12-30, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
 
 ## Beslutat
 Ägaren 2026-12-27 ([#1046](https://github.com/zaida-wiss/tomteland/issues/1046)):
 
 - Varje ord har en bild ([bildprompterna](RITA_GISSA_BILDPROMPTAR.md)). De andra gissar genom att trycka på bilden.
 - Den som ritar ser först ordet med en stor bild under. När klockan går ligger ordet och bilden som miniatyr ovanför ritytan (ägaren 2026-12-28).
-- Per teckning ser alla vuxna gissare samma 40 bilder och alla barn samma 20, ur de vuxnas. Bilderna är så olika som möjligt och barnens är lätta motiv (ägaren 2026-12-28, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189)).
+- Per teckning ser alla vuxna gissare samma 50 bilder och alla barn samma 25, ur de vuxnas. Bilderna är så olika som möjligt och barnens är lätta motiv (ägaren 2026-12-28, [#1189](https://github.com/zaida-wiss/tomteland/issues/1189); antalet 50 och 25 sedan 2026-12-30, [#1290](https://github.com/zaida-wiss/tomteland/issues/1290), förut 40 och 20).
 - Bilderna står tre i bredd, också på 320 px. Bara bildrutnätet skrollar, så att frågan och tiden syns (ägaren 2026-12-28).
 - Upp till 10 spelare finns inga lag. Fler än 10 blir två lag och fler än 20 tre. Lagen ritar samtidigt, och TV:n visar alla teckningarna bredvid varandra.
 
@@ -28,7 +28,7 @@ Sedan tidigare beslut:
 - Ordet får bytas en gång per tur, så länge ingen har gissat rätt.
 - Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp. Från 2026-12-30 visas kortens knapp bara för den som spelar som barn ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)).
 - TV:n visar ordet, bilden och vilka som gissade rätt när turen är slut.
-- Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 40 ord slumpas bara bland dem.
+- Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 50 ord slumpas bara bland dem.
 
 ## Så väljs alternativen (tolkning)
 - Ord som går att förväxla ligger i grupper i [drawingAlike.ts](../../../server/src/drawingAlike.ts). Två ord ur samma grupp hamnar aldrig på samma hand, så ett fel svar kan aldrig vara ”helt rätt”.
