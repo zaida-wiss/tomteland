@@ -48,7 +48,7 @@ const mobile = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{
 const match = { turn: 2, turns: 6, drawer: 2, points: [50, 0, 100], correct: [1, 3], won: [80, 70] }
 const names = ['Ada', 'Bo', 'Cia']
 const tvHtml = (extra: object) => renderToStaticMarkup(<DrawingTv names={names} drawing={{ stage: 'waiting', strokes: [], nr: 1, match, ...extra }} />)
-const guesser = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, match, seat: 1, ...extra }} ready={none} send={none} guess={none} skip={none} />)
+const guesser = (extra: object) => renderToStaticMarkup(<DrawingMobile drawing={{ stage: 'drawing', remaining: 90000, strokes: [], nr: 1, match, seat: 1, ...extra }} child ready={none} send={none} guess={none} skip={none} />)
 
 // Ägaren 2026-12-27: orden får bilder, man gissar genom att trycka på bilden och det sker inte i lag.
 it('gissaren ser bildkort att trycka på, med bilden när den finns och annars bara ordet', () => {
@@ -160,4 +160,13 @@ it('ritaren har alla färger i en egen rad, med namn och svart förvald', () => 
     expect(row).toContain(`aria-label="${name}"`)
   }
   expect(html).toMatch(/aria-label="svart" aria-pressed="true"/)
+})
+
+// #1194: ljudknappen på gissarens bildkort finns bara för den som spelar som barn.
+it('bara barnet har ljudknapp på gissarens kort', () => {
+  const cards = [{ id: 'vardag-1', text: 'Katt', clip: 'rita-vardag-1' }]
+  const shown = (child: boolean) => renderToStaticMarkup(<DrawingMobile child={child} drawing={{ stage: 'drawing', strokes: [], nr: 1, cards }} ready={none} send={none} guess={none} skip={none} />)
+  expect(shown(true)).toContain('aria-label="Lyssna på: Katt"')
+  expect(shown(false)).toContain('aria-label="Katt"')
+  expect(shown(false)).not.toContain('Lyssna på')
 })

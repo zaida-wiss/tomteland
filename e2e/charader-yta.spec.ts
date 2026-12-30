@@ -11,7 +11,8 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     const phones: import('@playwright/test').Page[] = []
     for (let count = 1; count <= 2; count++) {
       const phone = await browser.newPage({ viewport: size })
-      await joinGame(phone, url!)
+      // Barn har ljudknappen under korten (#1194), vuxna inte.
+      await joinGame(phone, url!, undefined, 'Barn')
       await expectPlayers(tv, count)
       phones.push(phone)
     }
@@ -41,6 +42,11 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     expect(image.width).toBeGreaterThanOrEqual(size.width * .35)
     const listen = (await guesser.locator('.kort-lyssna').first().boundingBox())!
     expect(Math.min(listen.width, listen.height)).toBeGreaterThanOrEqual(48)
+    // #928: högtalaren läser upp kortet utan att gissa, så det blir inget lås.
+    const clip = guesser.waitForRequest(/\/audio\/charad-uppdrag-\d+\.mp3/)
+    await guesser.locator('.kort-lyssna').first().click()
+    await clip
+    await expect(guesser.getByText(/Fel svar/)).toHaveCount(0)
     // Sidan själv rullar inte, bara korten.
     expect(await guesser.evaluate(() => document.documentElement.scrollHeight <= document.documentElement.clientHeight
       && document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)

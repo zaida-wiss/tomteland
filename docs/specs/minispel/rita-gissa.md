@@ -26,7 +26,7 @@ Sedan tidigare beslut:
 - Pennan har tre tjocklekar och femton färger i en rad som skrollas i sidled: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt (ägaren 2026-12-28). Man kan ångra senaste strecket och börja om. Svart mellantjock penna är förvald, och varje färg har ett namn för skärmläsare.
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter.
 - Ordet får bytas en gång per tur, så länge ingen har gissat rätt.
-- Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp. Från 2026-12-30 visas kortens knapp bara för den som spelar som barn ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194), inte byggt).
+- Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp. Från 2026-12-30 visas kortens knapp bara för den som spelar som barn ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)).
 - TV:n visar ordet, bilden och vilka som gissade rätt när turen är slut.
 - Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 40 ord slumpas bara bland dem.
 
