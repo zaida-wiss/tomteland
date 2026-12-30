@@ -88,10 +88,10 @@ const wordOf = (id: string) => DRAWING_WORDS[(id.startsWith('jul-') ? EVERYDAY :
 type Draw = (limit: number) => number
 
 // Fyller handen så olika som möjligt: aldrig förväxlingsbara motiv, och nästa kort ur den kategori som har minst.
-function fill(hand: string[], count: number, draw: Draw, prefer: readonly string[] = []): string[] {
+function fill(hand: string[], count: number, draw: Draw, prefer: readonly string[] = [], saved: readonly string[] = []): string[] {
   const full = [...hand]
   // Det som går att lägga till och antalet per kategori hålls uppdaterade, så att 50 kort delas snabbt.
-  let open = POOL.filter(word => !full.some(held => held === word || alike(held, word)))
+  let open = POOL.filter(word => !full.some(held => held === word || alike(held, word)) && !saved.some(other => alike(other, word)))
   const held = new Map<string, number>()
   const tally = (word: string) => held.set(category(word), (held.get(category(word)) ?? 0) + 1)
   full.forEach(tally)
@@ -119,11 +119,12 @@ function shuffle(hand: string[], draw: Draw): string[] {
 
 // Alla vuxna gissare får samma 50 bilder och alla barn samma 25. Barnens är lätta motiv och finns bland de vuxnas.
 function deal(word: string, guessers: string[], child: string[], draw: Draw): Record<string, string[]> {
-  const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY) : [word]
+  // De vuxna får också med det som liknar det rätta i form och färg (#1291). Barnens kort får inte stå i vägen för det.
+  const twins = lookalikes(word).filter(other => POOL.includes(other))
+  const small = guessers.some(player => child.includes(player)) ? fill([word], CHILD_CARDS, draw, EASY, twins) : [word]
   const young = shuffle(small, draw).map(cardId)
-  // De vuxna får också med det som liknar det rätta i form och färg (#1291).
-  const twins = lookalikes(word).filter(other => POOL.includes(other) && !small.some(held => held === other || alike(held, other)))
-  const grown = shuffle(fill([...small, ...twins], ADULT_CARDS, draw), draw).map(cardId)
+  const missing = twins.filter(other => !small.includes(other))
+  const grown = shuffle(fill([...small, ...missing], ADULT_CARDS, draw), draw).map(cardId)
   return Object.fromEntries(guessers.map(player => [player, child.includes(player) ? young : grown]))
 }
 
