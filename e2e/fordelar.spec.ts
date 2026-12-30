@@ -2,7 +2,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test'
 import type { Advantage } from '@tomteland/shared'
 import { giveAdvantages } from './fordelar.js'
 import { giveView } from './spelvy.js'
-import { violations, expectPlayers, skipWyr, skipIntro } from './helpers.js'
+import { violations, expectPlayers, skipWyr, skipIntro, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame, pickNisse } from './intro.js'
@@ -34,7 +34,7 @@ async function start(browser: Browser, tv: Page, counts: number[], targets: numb
     phones.push(phone)
   }
   await expect(phones[0].getByRole('button', { name: 'Dina fördelar' })).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phones[0].getByTestId('phase')).toHaveText('Introduktion')
   return phones
 }
@@ -207,7 +207,7 @@ test('Tjuvkika: svaret syns före minispelet, ryms på mobilen och läses upp', 
   const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
   await joinGame(other, url!)
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phone.getByRole('heading', { name: /^Tjuvkika:/ })).toBeVisible()
   expect(await violations(phone), 'mobil Tjuvkika').toEqual([])
   await expectNothingCut(phone, 'mobil Tjuvkika')
@@ -236,7 +236,7 @@ test('Friköp: den utpekade kan skicka vidare, betala eller göra uppgiften', as
   const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
   await joinGame(other, url!)
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phone.getByRole('button', { name: 'Betala 40 tomtepengar' })).toBeVisible()
   const check = async (where: string) => {
     expect(await violations(phone), where).toEqual([])
@@ -267,7 +267,7 @@ test('Friköp: den som visar charaden har knappen och uppdraget ryms', async ({ 
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()

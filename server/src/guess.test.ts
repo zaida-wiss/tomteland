@@ -181,7 +181,9 @@ const motiven = ['Hade bråttom', 'Bus som gick fel', 'Ville få en kompis', 'Vi
 it('visar tio motiv med exakt ett rätt svar, lika för alla lösningar', () => {
   const rätta = new Set<string>()
   for (const [i] of motiven.entries()) {
-    const result = createMystery(sampleCatalogue, {
+    // Ett mysterium utan fast förklaring (#1275), så att motivet lottas.
+    const open = { ...sampleCatalogue, packs: sampleCatalogue.packs.map(pack => ({ ...pack, answer: undefined })) }
+    const result = createMystery(open, {
       tone: 'family', profiles: [{ player: 'a' }, { player: 'b' }]
     }, size => size === motiven.length ? i : 0)
     if (!result.ok) throw new Error(result.rule)

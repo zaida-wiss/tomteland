@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 // #379: under introduktionen är den egna nissen minst halva skärmens höjd.
 test('den egna nissen är minst halva skärmen under introduktionen, utan att något kapas', async ({ browser, page: tv }) => {
@@ -15,7 +15,7 @@ test('den egna nissen är minst halva skärmen under introduktionen, utan att n�
     await expectPlayers(tv, index + 1)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   for (const [index, phone] of phones.entries()) {
     await expect(phone.getByText('Titta på TV:n. Alven berättar.')).toBeVisible()
     const figure = phone.locator('.own .elf-portrait svg')

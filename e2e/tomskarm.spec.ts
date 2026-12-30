@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { violations } from './helpers.js'
+import { violations, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // #289 – docs/design/DESIGN_SYSTEM.md, Tom skärm.
@@ -19,7 +19,7 @@ test('inget enskilt klick på TV:n lämnar spelet eller hoppar över något', as
   await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(second, url)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   const skip = tv.getByRole('button', { name: 'Hoppa över introt' })
   await skip.click()
   await expect.poll(() => questions.length).toBe(2)
@@ -37,7 +37,7 @@ test('mobilens val för hela spelet är små symboler uppe till höger', async (
   await joinGame(phone, url)
   const second = await browser.newPage({ viewport: { width: 360, height: 800 } })
   await joinGame(second, url)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   for (const name of ['Pausa', 'Lämna spelet']) {
     const button = phone.getByRole('button', { name, exact: true })
     await expect(button).toBeAttached()

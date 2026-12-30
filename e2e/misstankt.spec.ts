@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { violations, expectPlayers, skipWyr, skipSummary } from './helpers.js'
+import { violations, expectPlayers, skipWyr, skipSummary, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 import { joinGame, pickNisse } from './intro.js'
@@ -19,7 +19,7 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
     else await pickNisse(phone, 'Skymning')
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   await skipWyr(tv)

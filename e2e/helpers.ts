@@ -84,3 +84,10 @@ export async function setupRound(tv: Page, phones: Page[]) {
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(title).toHaveCount(0)
 }
+
+// Hela spelet börjar med att välja mysterium (#1277).
+export async function helaSpelet(tv: Page, title = 'Renen med bjällran') {
+  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await tv.getByRole('button', { name: title }).click()
+  await tv.getByRole('button', { name: 'Starta', exact: true }).click()
+}

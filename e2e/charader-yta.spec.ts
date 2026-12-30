@@ -1,6 +1,6 @@
 // Ägaren 2026-12-27: bilderna och rullistan i julcharaderna får för liten yta på mobilen.
 import { expect, test } from '@playwright/test'
-import { expectPlayers, skipIntro } from './helpers.js'
+import { expectPlayers, skipIntro, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
@@ -16,7 +16,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
       await expectPlayers(tv, count)
       phones.push(phone)
     }
-    await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    await helaSpelet(tv)
     await skipIntro(tv)
     for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
     await expect(tv.getByText(/Omgång 1 av/)).toBeVisible()

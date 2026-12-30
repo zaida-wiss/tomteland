@@ -1,3 +1,4 @@
+import { explanation } from './story-blocks.js'
 import { describe, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
 
@@ -181,7 +182,8 @@ describe('avslöjandet (#128)', () => {
   const truth = (game: Game) => {
     const { culprit, item, place, motive } = game.mystery!.solution
     // Sorten väljer slutbilden (#1136) och följer bara med lösningen.
-    return { culprit, item, place, motive, event: game.mystery!.event }
+    // Förklaringen (#1275) följer med lösningen.
+    return { culprit, item, place, motive, event: game.mystery!.event, story: explanation(game.mystery!.story!, culprit) }
   }
 
   it('TV:n får lösningen när en vinnare är utsedd, mobilerna aldrig', () => {

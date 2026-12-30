@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { joinGame } from './intro.js'
+import { helaSpelet } from './helpers.js'
 
 // #178, startsida och webbläsarlager: bara den avslutade sessionens nycklar ska försvinna.
 async function start(tv: Page) {
@@ -38,7 +39,7 @@ test('bekräftat lämnande rensar enbart den egna telefonen', async ({ page: tv,
   const other = await browser.newPage()
   await joinGame(phone, url)
   await joinGame(other, url)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   phone.once('dialog', dialog => dialog.accept())
   await phone.getByRole('button', { name: 'Lämna spelet' }).click()
   await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')

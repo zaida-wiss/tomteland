@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers, skipWyr } from './helpers.js'
+import { skipIntro, expectPlayers, skipWyr, helaSpelet } from './helpers.js'
 import { expectMobileFit } from './mobileFit.js'
 import { finishJoinSteps, joinGame, pickNisse, miniLobby, typeNisseName } from './intro.js'
 
@@ -64,7 +64,7 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
     phones.push(phone)
   }
   const [actor, challenger, voter] = phones
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(actor.getByTestId('phase')).toHaveText('Introduktion')
   await expectMobileFit(actor)
   await skipIntro(tv)
@@ -110,7 +110,7 @@ test('gissning och final ryms på liten mobil efter en intjänad WYR-belöning',
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
   const option = await tv.getByTestId('wyr-option-0').locator('.wyr-text').innerText()
@@ -209,7 +209,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
     await expect(phone.getByText(name, { exact: true })).toBeVisible()
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   await phones[0].getByRole('button', { name: /Spelbok/ }).click()
   await phones[0].getByRole('tab', { name: /Misstankar/ }).click()
