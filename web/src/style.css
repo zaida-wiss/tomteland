@@ -236,7 +236,13 @@ video.awake {
 }
 .gather p[aria-live] { font-weight: bold; color: #fff7db }
 .gather button { min-width: 10rem }
-.wait [role="timer"] { color: #ffd36b; font-weight: bold; font-size: 2rem; font-variant-numeric: tabular-nums }
+.wait [role="timer"] { font-size: 2rem }
+.tid-kvar { color: #ffd36b; font-weight: bold; font-variant-numeric: tabular-nums }
+/* Återkommande moment (#1283): momentets namn har samma rubrik. TV:n tar den vanliga rubrikens storlek. */
+.moment h2 { margin: 0; text-align: center }
+main:not(.tv) .game .moment.moment > h2 { font-size: 1.2rem }
+/* På mobilen är momentets namn rubriken. Rundan står kvar för skärmläsare: auktionen och stugan hör inte till en plats (#1231). */
+main:not(.tv) .game:has(.moment) > h2[data-testid=phase] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .tv .wait [role="timer"] { font-size: 4rem }
 /* Detektivstugan (#1117): på TV:n sitter innehållet som en lapp på korktavlan i bilden. Plattan är bara så stor som
    texten, inte en stor ruta framför stugan, men all text står ändå på glas (#585). */

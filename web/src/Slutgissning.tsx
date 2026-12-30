@@ -1,3 +1,4 @@
+import { TidKvar } from './TidKvar'
 import { useEffect, useState } from 'react'
 import type { ClientEvents, GameView } from '@tomteland/shared'
 import { complete, elfName, nisseName, type Val } from './gissningstext'
@@ -75,13 +76,12 @@ function useFinalCountdown(remaining: number, paused: boolean) {
 
 export function FinalClock({ clock, paused = false }: { clock: NonNullable<Final['clock']>, paused?: boolean }) {
   const total = Math.ceil(useFinalCountdown(clock.remaining, paused) / 1000)
-  const time = Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
   return (
     <div className="final-clock">
       {clock.stage === 'discussion'
         ? <p>Diskussion. Vill ni fråga varandra någonting innan vi bestämmer oss?</p>
         : <p>Betänketid</p>}
-      <span role="timer">⌛ {time} kvar</span>
+      <TidKvar seconds={total} />
     </div>
   )
 }
