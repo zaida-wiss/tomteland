@@ -72,3 +72,11 @@ it('på auktionen står knapparna kvar grå medan samtalet väntar på detektivs
   expect(html).toContain('Samtalet är köpt och kommer i detektivstugan.')
   expect(html.match(/disabled/g)).toHaveLength(2)
 })
+
+// #1148: allergin berättas när nissen presenterar sig, i samma ord som läses upp.
+it('säger allergin efter hälsningen, och ingenting för den som inte har någon', () => {
+  const html = renderToStaticMarkup(<BoughtCallView call={{ ...active, allergy: { text: 'Jag tål inte nötter.', clip: 'samtal-allergi-notter' } }}
+    phase="talking" onAnswer={() => {}} onHangUp={() => {}} />)
+  expect(html).toContain('Jag tål inte nötter.')
+  expect(view('talking')).not.toContain('tål inte')
+})

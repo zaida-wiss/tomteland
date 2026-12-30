@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { ElfProfile } from '@tomteland/shared'
 import type { Game } from './engine.js'
+import { allergyRows } from './allergies.js'
 import { NISSAR } from './nisseTexter.js'
 import type { Session } from './store.js'
 
@@ -178,12 +179,13 @@ function drawVillagers(session: Session) {
   const fears = column(10)
   const favorites = column(10)
   const allergies = column()
+  const allergic = allergyRows()
   return [...players.map(p => p.id), ...ids].map((id, i) => ({
     id,
     name: players[i]?.name ?? bodyName(id)!,
     job: jobs[i], quality: qualities[i], habitRow: habits[i],
     uncommon: uncommon[i], common: common[i], dislikes: dislikes[i],
-    hobby: hobbies[i], fear: fears[i], favorite: favorites[i], allergy: allergies[i] < 10
+    hobby: hobbies[i], fear: fears[i], favorite: favorites[i], allergy: allergic[allergies[i]]
   }))
 }
 
