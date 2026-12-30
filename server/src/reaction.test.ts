@@ -86,11 +86,11 @@ describe('sex fraser', () => {
 })
 
 describe('placeringar', () => {
-  it('delar lika platser lika, och det som blir över går till den första av dem', () => {
-    expect(placements(['a', 'b', 'c'], { a: 1, b: 1 }, 150)).toEqual([
-      { player: 'a', votes: 1, place: 1, amount: 60 },
-      { player: 'b', votes: 1, place: 1, amount: 60 },
-      { player: 'c', votes: 0, place: 3, amount: 30 }
+  it('ger lika många röster lika många poäng, och fler röster fler (#1241)', () => {
+    expect(placements(['a', 'b', 'c'], { a: 1, b: 1 })).toEqual([
+      { player: 'a', votes: 1, place: 1, amount: 80 },
+      { player: 'b', votes: 1, place: 1, amount: 80 },
+      { player: 'c', votes: 0, place: 3, amount: 20 }
     ])
   })
 })

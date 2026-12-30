@@ -55,10 +55,10 @@ it('ger ett barn barnversionen', () => {
   expect(betManuscript()[seen.clip!]).toBe('Säg 5 saker man har i badrummet')
 })
 
-it('ger 50 tomtepengar för Stopp före tidens slut, en gång', () => {
+it('ger 40 tomtepengar (80 på två turer, #1242) för Stopp före tidens slut, en gång', () => {
   const game = paid(run(begun(), { type: 'stop', player: 'a' }, 2000 + 29999), 31999)
-  expect(coins(game)).toBe(50)
-  expect(tv(game, 31999)).toMatchObject({ stage: 'result', actor: 1, cleared: true, reward: 50 })
+  expect(coins(game)).toBe(40)
+  expect(tv(game, 31999)).toMatchObject({ stage: 'result', actor: 1, cleared: true, reward: 40 })
   expect(play(game, { type: 'stop', player: 'a' }, at(31999))).toBeUndefined()
 })
 
@@ -115,7 +115,7 @@ it('har Jag missade i stället för Stopp när man gör något hela tiden', () =
   const game = begun(HOLD)
   expect(play(game, { type: 'stop', player: 'a' }, at(12000))).toBeUndefined()
   expect(coins(paid(run(game, { type: 'missed', player: 'a' }, 12000), 12000))).toBe(0)
-  expect(coins(paid(run(game, { type: 'timeout' }, 62000), 62000))).toBe(50)
+  expect(coins(paid(run(game, { type: 'timeout' }, 62000), 62000))).toBe(40)
   expect(play(begun(), { type: 'missed', player: 'a' }, at(12000))).toBeUndefined()
 })
 
@@ -124,7 +124,7 @@ it('visar ingen klocka för sånger, och avslutar dem efter två minuter', () =>
   expect(tv(game, 12000)).toEqual({ stage: 'running', actor: 1, challenge: { text: ORAL_PAIRS[SONG]!.adult.text, seconds: null, hold: false, clip: `saker-${SONG + 1}-vuxen` } })
   expect(play(game, { type: 'timeout' }, at(2000 + 119999))).toBeUndefined()
   expect(tv(paid(run(game, { type: 'timeout' }, 122000), 122000))).toMatchObject({ cleared: false })
-  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 100000), 100000))).toBe(50)
+  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 100000), 100000))).toBe(40)
 })
 
 it('låter spelledaren byta par innan klockan har startat, men inte efter', () => {
@@ -149,7 +149,7 @@ it('fryser klockan under paus', () => {
   expect(tv(game, 90000).remaining).toBe(20000)
   game = run(game, { type: 'host', action: 'resume' }, 100000)
   expect(tv(game, 100000).remaining).toBe(20000)
-  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 119999), 119999))).toBe(50)
+  expect(coins(paid(run(game, { type: 'stop', player: 'a' }, 119999), 119999))).toBe(40)
 })
 
 it('kan hoppas över av spelledaren', () => {

@@ -207,8 +207,8 @@ describe('skridskoåkning', () => {
     }
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
-    // 100 att börja med i Bara minispel (#1021). Sex åk på 30 sekunder ger 50 poäng var.
-    expect(game.coins).toEqual({ a: 400, b: 100 })
+    // 100 att börja med i Bara minispel (#1021). Sex åk på 30 sekunder ger i snitt 50 poäng (#1242).
+    expect(game.coins).toEqual({ a: 150, b: 100 })
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 

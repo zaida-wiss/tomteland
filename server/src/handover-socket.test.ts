@@ -29,7 +29,7 @@ const view = (socket: Socket) => latest.get(socket)!
 const answered = { timeout: 4000 }
 const sleep = () => new Promise(resolve => setTimeout(resolve, 150))
 
-async function room() {
+async function room(mini = false) {
   server = createServer()
   server.http.listen(0, '127.0.0.1')
   await nodeOnce(server.http, 'listening')
@@ -42,10 +42,22 @@ async function room() {
     await once(phone.emit('join', id).emit('level', 'adult'), 'roster')
     phones.push(phone)
   }
-  tv.emit('start')
-  await expect.poll(() => view(tv)?.phase, answered).toBe('intro')
+  tv.emit('start', ...mini ? ['family', 'mini'] : [])
+  await expect.poll(() => mini ? view(tv)?.menu?.length : view(tv)?.phase, answered).toBeTruthy()
   return { id: String(id), tv, phones, tokens }
 }
+
+// #1288: valen före ett spel följer med kontrollen.
+it('den som har kontrollen får valet av vilka som visar, de andra inte', async () => {
+  const { tv, phones: [first, second] } = await room(true)
+  tv.emit('pick', 'julcharader')
+  await expect.poll(() => !!view(tv).preparation?.actors, answered).toBe(true)
+  tv.emit('handover', 2)
+  await expect.poll(() => view(second).preparation?.actors?.length, answered).toBe(3)
+  expect(view(first).preparation).not.toHaveProperty('actors')
+  second.emit('host', 'actor', 1)
+  await expect.poll(() => view(tv).preparation?.actors?.[0]?.on, answered).toBe(false)
+})
 
 it('TV:n lämnar kontrollen till en spelare, som får pausa, fortsätta och hoppa över', async () => {
   const { tv, phones: [first, second] } = await room()
