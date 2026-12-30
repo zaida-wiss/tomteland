@@ -33,3 +33,6 @@ export const NISSAR: Readonly<Record<string, { namn: string, text: string }>> = 
   N29: { namn: 'Halm', text: 'Halm är rolig och lite tokig, och hittar på galna idéer. Hen tycker om att överraska andra.' },
   N30: { namn: 'Julros', text: 'Julros är ansvarsfull och vill att alla ska må bra. Hen är ofta den första som ser när någon behöver hjälp.' }
 }
+
+// Alla nissar i byn, i ordningen N01–N30. Vilken som helst av dem kan vara skyldig (#1217).
+export const NISSE_IDS: readonly string[] = Object.keys(NISSAR)

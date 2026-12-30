@@ -25,8 +25,8 @@ const actors = (s: State) => tv(s).acts!.map(act => player(s, act.actor))
 const teamOf = (s: State, who: string) => mine(s, who).team!
 const clock = (s: State) => s.game.minigame!.deadline - 120000
 
-function tap(s: State, guesser: string, right = true): State {
-  const now = clock(s)
+function tap(s: State, guesser: string, right = true, after = 0): State {
+  const now = clock(s) + after
   const actor = actors(s)[teamOf(s, guesser) - 1]!
   const answer = mine(s, actor, now).prompt
   const card = mine(s, guesser, now).cards!.find(c => (c.text === answer) === right)!.id
@@ -65,7 +65,7 @@ describe('julcharader med lag', () => {
     expect(mine(s, actors(s)[0]!, clock(s)).cards).toBeUndefined()
   })
 
-  it('rätt ger 80 poäng till först i laget, och charaden tar slut när alla lag har gissat klart', () => {
+  it('rätt direkt ger 80 poäng, och charaden tar slut när alla lag har gissat klart', () => {
     let s = started(11)
     const guessers = s.players.filter(p => !actors(s).includes(p))
     const first = guessers.find(p => teamOf(s, p) === 1)!
@@ -79,17 +79,17 @@ describe('julcharader med lag', () => {
     expect(tv(s).acts!.map(act => act.answer).every(Boolean)).toBe(true)
   })
 
-  // #1201: varje lag har sin egen fras, så ordningen räknas inom laget.
-  it('räknar ordningen inom varje lag för sig', () => {
+  // #1218: poängen går på tiden, lika i alla lag.
+  it('räknar tiden för var och en, oavsett lag', () => {
     let s = started(11)
     const guessers = s.players.filter(p => !actors(s).includes(p))
     const [one, two] = guessers.filter(p => teamOf(s, p) === 1)
     const other = guessers.find(p => teamOf(s, p) === 2)!
-    s = tap(tap(tap(s, one!), other), two!)
-    expect([one!, other, two!].map(p => tv(s).points![s.players.indexOf(p)])).toEqual([80, 80, 70])
-    expect(tv(s).acts!.map(act => act.won)).toEqual([[80, 70], [80]])
+    s = tap(tap(tap(s, one!), other, true, 2000), two!, true, 20000)
+    expect([one!, other, two!].map(p => tv(s).points![s.players.indexOf(p)])).toEqual([80, 79, 70])
+    expect(tv(s).acts!.map(act => act.won)).toEqual([[80, 70], [79]])
     const seat = s.players.indexOf(other) + 1
-    expect(mine(s, two!).won![mine(s, two!).correct!.indexOf(seat)]).toBe(80)
+    expect(mine(s, two!).won![mine(s, two!).correct!.indexOf(seat)]).toBe(79)
   })
 
   // #1039: efter charaden står nissarna under det de valde, i varje lag för sig.

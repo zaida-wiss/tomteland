@@ -2,13 +2,14 @@ import { expect, it } from 'vitest'
 import { devJump } from './devJump.js'
 import { newGame, play, view, type Phase } from './engine.js'
 import { createMystery } from './mystery.js'
+import { NISSE_IDS } from './nisseTexter.js'
 import { sampleCatalogue } from './story-blocks.js'
 
 it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', () => {
   const players = ['first', 'second']
   const game = play(newGame(), { type: 'start', players })!
   expect(game.mystery?.solution).toBeDefined()
-  expect(players).toContain(game.mystery!.solution.culprit)
+  expect(NISSE_IDS).toContain(game.mystery!.solution.culprit)
   // The host and the phones may see public story beats, never the truth
   // or the unreleased clue plan. Compare each view across private changes.
   const mystery = game.mystery!
@@ -23,7 +24,7 @@ it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', ()
     }
   }
   const saved = JSON.parse(JSON.stringify(game))
-  const after = play(saved, { type: 'leave', player: mystery.solution.culprit })
+  const after = play(saved, { type: 'leave', player: players[0] })
   expect(after?.mystery).toEqual(mystery)
 })
 
@@ -42,11 +43,11 @@ it('kombinerar endast block för rätt jargong och händelse och kan variera ino
   const last = createMystery(catalogue, config, size => size - 1)
   expect(first).toMatchObject({ ok: true, mystery: {
     tone: 'playful', packId: 'example', event: 'theft', reporter: 'V1', side: 'S1',
-    solution: { item: 'I1', place: 'P1', motive: 'M1', culprit: 'a' }
+    solution: { item: 'I1', place: 'P1', motive: 'M1', culprit: 'N01' }
   } })
   expect(last).toMatchObject({ ok: true, mystery: {
     packId: 'example', reporter: 'V2', side: 'S2',
-    solution: { item: 'I2', place: 'P2', motive: 'M2', culprit: 'd' }
+    solution: { item: 'I2', place: 'P2', motive: 'M2', culprit: 'N30' }
   } })
 })
 

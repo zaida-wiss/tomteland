@@ -91,10 +91,9 @@ function collect(socket: Socket) {
 }
 
 it('en gissning från en mobil är gratis, ger antal rätt till alla', async () => {
-  const { tv, phones, game, players } = await roundSeven()
+  const { tv, phones, game } = await roundSeven()
   const seen = [tv, phones[1]].map(collect)
-  const seat = players.indexOf(game.mystery!.solution.culprit) + 1
-  phones[0].emit('guess', seat, 'fel', 'fel', 'fel')
+  phones[0].emit('guess', game.mystery!.solution.culprit, 'fel', 'fel', 'fel')
   for (const { games, rejections } of seen) {
     await expect.poll(() => games.at(-1)?.guessResults, answered).toEqual([{ seat: 1, correct: 1 }])
     expect(rejections).toEqual([])
@@ -106,10 +105,10 @@ it('avvisar ogiltig indata och gissningar från TV:n eller utan plats vid bordet
   const { tv, phones } = await roundSeven()
   const asPhone = collect(phones[0])
   const asTv = collect(tv)
-  phones[0].emit('guess', 9, 'x', 'x', 'x')
-  phones[0].emit('guess', 1, 42, 'x', 'x')
-  phones[0].emit('guess', '1', 'x', 'x', 'x')
-  tv.emit('guess', 1, 'x', 'x', 'x')
+  phones[0].emit('guess', 'N31', 'x', 'x', 'x')
+  phones[0].emit('guess', 'N01', 42, 'x', 'x')
+  phones[0].emit('guess', 1, 'x', 'x', 'x')
+  tv.emit('guess', 'N01', 'x', 'x', 'x')
   await expect.poll(() => asPhone.rejections, answered).toHaveLength(3)
   await expect.poll(() => asTv.rejections, answered).toHaveLength(1)
   // Negativt: ingen gissning ska ha registrerats. Väntan här ger de ogiltiga gissningarna tid att felaktigt slå igenom.
@@ -121,8 +120,8 @@ it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning',
   const { phones, tv } = await roundSeven()
   const phone = collect(phones[0])
   const screen = collect(tv)
-  phones[0].emit('guess', 2, 'x', 'x', 'x')
-  phones[0].emit('guess', 2, 'x', 'x', 'x')
+  phones[0].emit('guess', 'N02', 'x', 'x', 'x')
+  phones[0].emit('guess', 'N02', 'x', 'x', 'x')
   await expect.poll(() => screen.games.at(-1)?.guessResults, answered).toHaveLength(1)
   // Negativt: det andra klicket ska inte ge en gissning till. Väntan här ger det tid att felaktigt slå igenom.
   await pause(300)
@@ -132,10 +131,10 @@ it('ett dubbeltryck på Gissa kastar inte ut spelaren och ger bara en gissning',
 })
 
 it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdatering', async () => {
-  const { tv, phones, game, players } = await roundSeven()
+  const { tv, phones, game } = await roundSeven()
   const seen = [tv, ...phones].map(collect)
   const { solution } = game.mystery!
-  phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
+  phones[1].emit('guess', solution.culprit, solution.item, solution.place, solution.motive)
   for (const { games, rejections } of seen) {
     await expect.poll(() => games.at(-1), answered).toMatchObject({ phase: 'final', winner: 2 })
     expect(rejections).toEqual([])
@@ -145,10 +144,10 @@ it('en helt rätt gissning avslutar spelet för alla klienter i samma uppdaterin
 })
 
 it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når någon klient', async () => {
-  const { tv, phones, game, players } = await roundSeven('final')
+  const { tv, phones, game } = await roundSeven('final')
   const seen = [tv, ...phones].map(collect)
   const { solution } = game.mystery!
-  const right = { seat: players.indexOf(solution.culprit) + 1, item: solution.item, place: solution.place, motive: solution.motive }
+  const right = { culprit: solution.culprit, item: solution.item, place: solution.place, motive: solution.motive }
   phones[0].emit('seal', [right])
   phones[0].emit('seal', [right])
   await expect.poll(() => seen[0].games.at(-1)?.final, answered).toMatchObject({ closed: false, sealed: [1], waiting: [2, 3] })
@@ -165,7 +164,7 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
     expect(games.slice(0, -1).filter(g => g.reveal !== undefined)).toEqual([])
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
-  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.seat, item: right.item, place: right.place, motive: right.motive, event: expect.stringMatching(/^(theft|disappearance|murder|kidnapping)$/) })
+  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.culprit, item: right.item, place: right.place, motive: right.motive, event: expect.stringMatching(/^(theft|disappearance|murder|kidnapping)$/) })
   for (const phone of seen.slice(1)) expect(phone.games.at(-1)?.reveal).toBeUndefined()
 })
 
@@ -173,8 +172,8 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
   const { tv, phones } = await roundSeven('final')
   const phone = collect(phones[0])
   const screen = collect(tv)
-  const answer = { seat: 1, item: 'x', place: 'x', motive: 'x' }
-  for (const bad of ['x', [null], [{ ...answer, seat: 9 }], [{ ...answer, item: 4 }], [answer, answer, answer]]) phones[0].emit('seal', bad)
+  const answer = { culprit: 'N01', item: 'x', place: 'x', motive: 'x' }
+  for (const bad of ['x', [null], [{ ...answer, culprit: 'N31' }], [{ ...answer, item: 4 }], [answer, answer, answer]]) phones[0].emit('seal', bad)
   tv.emit('seal', [answer])
   await expect.poll(() => phone.rejections.length, answered).toBeGreaterThanOrEqual(4)
   await expect.poll(() => screen.rejections, answered).toHaveLength(1)
@@ -185,11 +184,11 @@ it('avvisar ogiltig slutgissning och försegling från TV:n', async () => {
 
 // #691: nattrensningen behöver veta när ett spel blev avslutat.
 it('ett avslutat spel sparas med tidpunkten då det blev klart', async () => {
-  const { tv, phones, game, players } = await roundSeven()
+  const { tv, phones, game } = await roundSeven()
   const screen = collect(tv)
   const { solution } = game.mystery!
   const before = Date.now()
-  phones[1].emit('guess', players.indexOf(solution.culprit) + 1, solution.item, solution.place, solution.motive)
+  phones[1].emit('guess', solution.culprit, solution.item, solution.place, solution.motive)
   await expect.poll(() => screen.games.at(-1)?.winner, answered).toBe(2)
   const store = localStore(join(directory, 'sessions.sqlite'))
   const saved = await store.find({ _id: String(tvRoom) }, new Date())

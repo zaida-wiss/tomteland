@@ -78,9 +78,16 @@ export async function svagText(page: Page) {
       const range = document.createRange()
       range.selectNodeContents(node)
       let lowest = Infinity
+      // Rader som skrollats ur en lista (30 nissar, #1217) syns inte, så bara det som ligger inom rutan mäts.
+      let top = 0, bottom = canvas.height
+      for (let e: Element | null = parent; e; e = e.parentElement) {
+        if (!/auto|scroll/.test(getComputedStyle(e).overflowY) || e === document.documentElement || e === document.body) continue
+        const ruta = e.getBoundingClientRect()
+        top = Math.max(top, ruta.top); bottom = Math.min(bottom, ruta.bottom)
+      }
       for (const box of range.getClientRects()) {
-        const x = Math.max(0, Math.ceil(box.left)), y = Math.max(0, Math.ceil(box.top + box.height * .15))
-        const w = Math.min(canvas.width, Math.floor(box.right)) - x, h = Math.min(canvas.height, Math.floor(box.bottom - box.height * .15)) - y
+        const x = Math.max(0, Math.ceil(box.left)), y = Math.max(Math.ceil(top), Math.ceil(box.top + box.height * .15))
+        const w = Math.min(canvas.width, Math.floor(box.right)) - x, h = Math.min(Math.floor(bottom), Math.floor(box.bottom - box.height * .15)) - y
         if (w < 2 || h < 2) continue
         const d = context.getImageData(x, y, w, h).data
         for (let i = 0; i < d.length; i += 4) {

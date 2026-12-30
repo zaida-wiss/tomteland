@@ -1,6 +1,6 @@
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { POT_PER_PLAYER, prizes } from './pot.js'
+import { timePoints } from './timePoints.js'
 
 // Skridskoloppet (#1107): raka vägen till mål, utan hinder. Mobilen skickar bara åt vilken sida spelaren lutar. Ett byte
 // av sida är ett skär. Servern räknar var nisserna är. Reglerna står i docs/specs/minispel/skridskolopp.md.
@@ -206,12 +206,11 @@ function endHeat(game: Game, race: Race, context: RoundContext): Game {
     const next = race.heats[round - 1]!.filter(p => !game.left.includes(p))
     return { ...game, race: { ...race, round, start: context.now + COUNTDOWN, running: undefined, checked: undefined, tip: undefined, racers: lineUp(next), runs } }
   }
-  // I mål efter tid, sedan de som var kvar på banan, sist de som åkte ut. Bara de som kom i mål får del av potten.
+  // I mål efter tid, sedan de som var kvar på banan, sist de som åkte ut. Poängen går på tiden (#1218), och bara den som kom i mål får några.
   const players = race.heats.flat().filter(p => !game.left.includes(p) && runs[p])
   const group = (run: Run) => run.ms !== undefined ? 0 : run.out ? 2 : 1
   const order = [...players].sort((a, b) => group(runs[a]!) - group(runs[b]!) || (runs[a]!.ms ?? 0) - (runs[b]!.ms ?? 0) || runs[b]!.pos - runs[a]!.pos)
-  const prize = prizes(POT_PER_PLAYER * players.length, order.filter(p => runs[p]!.ms !== undefined).length)
-  const results = order.map((player, i) => ({ player, place: i + 1, ...runs[player]!.ms !== undefined && { ms: runs[player]!.ms }, amount: prize[i] ?? 0 }))
+  const results = order.map((player, i) => ({ player, place: i + 1, ...runs[player]!.ms !== undefined && { ms: runs[player]!.ms }, amount: runs[player]!.ms === undefined ? 0 : timePoints(runs[player]!.ms!, ROUND_LIMIT) }))
   const coins = { ...game.coins }
   for (const { player, amount } of results) if (amount) coins[player] = (coins[player] ?? 0) + amount
   return { ...game, coins, race: { ...race, runs, finished: true, results } }

@@ -1,7 +1,12 @@
-export type Val = { culprit?: number, item?: string, place?: string, motive?: string }
+export type Val = { culprit?: string, item?: string, place?: string, motive?: string }
 
 export function nisseName(seat: number, names?: string[]) {
   return names?.[seat - 1] ?? `Nisse ${seat}`
+}
+
+// Den misstänkta kan vara vilken nisse som helst i byn, med eller utan spelare (#1217).
+export function elfName(id: string, nissar?: { id: string, name: string }[]) {
+  return nissar?.find(n => n.id === id)?.name ?? id
 }
 
 export function resultText(result: { seat: number, correct: number }, names?: string[]) {

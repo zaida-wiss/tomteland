@@ -1,6 +1,5 @@
 import { randomInt } from 'node:crypto'
 import { startTurn, type Turn } from './drawing.js'
-import { guessReward } from './guessReward.js'
 
 // Rita-gissa som ren logik: omgångarna, vem som ritar, lagen när man är många och vad det ger. Turen finns i drawing.ts.
 
@@ -104,7 +103,7 @@ export function matchView(match: Match, turn: Turn, players: string[], player?: 
     turn: match.round + 1, turns: ROUNDS,
     drawer: seat(turn.drawer),
     correct: turn.correct.map(seat),
-    won: turn.correct.map((_, rank) => guessReward(rank)),
+    won: turn.won ?? [],
     points: players.map(p => match.points[p] ?? 0),
     ...match.teams.length > 1 && { teams: match.teams.map(members => members.map(seat)), ...team >= 0 && { team } },
     ...match.result && { payouts: players.map(p => match.result!.payouts[p] ?? 0) }

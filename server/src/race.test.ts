@@ -119,7 +119,7 @@ describe('skridskoloppet', () => {
     expect(racer(game, 1).x).toBeLessThan(x)
   })
 
-  it('först i mål vinner, loppet fortsätter tills alla är klara och potten går till dem som kom i mål', () => {
+  it('först i mål vinner, loppet fortsätter tills alla är klara och poängen går på tiden till dem som kom i mål', () => {
     let game = go(start(3))
     const before = { ...game.coins }
     game = sway(game, { p0: 600, p1: 400 }, ROUND_LIMIT)
@@ -130,7 +130,8 @@ describe('skridskoloppet', () => {
     expect(results[2]).toMatchObject({ amount: 0 })
     expect(results[2]!.ms).toBeUndefined()
     expect(results[0]!.amount).toBeGreaterThan(results[1]!.amount)
-    expect(results[0]!.amount + results[1]!.amount).toBe(150)
+    // #1218: en minut ger 80 till 20, alltså ett poäng mindre i sekunden.
+    expect([results[0]!.amount, results[1]!.amount]).toEqual([0, 1].map(i => 80 - Math.floor(results[i]!.ms! / 1000)))
     expect(game.coins!.p1! - before!.p1!).toBe(results[0]!.amount)
     expect(game.summary).toBe('outcome')
   })
