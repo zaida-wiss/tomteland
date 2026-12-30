@@ -677,7 +677,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('drawguess', card => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
       ? { type: 'drawguess', player: memberKey, card } : undefined))
     // Säker på det? (#535): ett vad på Ja eller Nej, eller att avstå. Insatsen kontrolleras av spelet.
-    socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain'].includes(pick)
+    socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain', 'raise'].includes(pick)
       ? { type: 'wager', player: memberKey, pick, amount: Number(amount) } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'begin', 'missed', 'hangup', 'redo'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket
