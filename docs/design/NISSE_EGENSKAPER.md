@@ -192,9 +192,9 @@ Par som skiljer sig i högst två drag. En ledtråd som ska peka ut en av dem be
 | N05 Lingon och N20 Skymning | bjällra på skorna, lykta |
 | N07 Stjärna och N09 Mistel | bjällra på skorna, förkläde |
 
-## Förslag på allergier
+## Allergier (godkända av ägaren 2026-12-30)
 
-Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Förslaget är sex allergier, tre vanliga och tre ovanliga:
+Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Sex allergier, tre vanliga och tre ovanliga. Allergin berättas när nissen presenteras:
 
 | Allergi | Antal nissar | Slag |
 |---|---|---|
@@ -207,7 +207,7 @@ Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Försla
 | Ingen allergi | 20 | |
 
 - Vilken nisse som får vilken lottas vid spelstart, som i dag. Fördelningen (3, 2, 2, 1, 1, 1) är densamma varje spel.
-- Allergin syns inte i bilden. Den får komma fram i samtal eller i spelboken.
+- Allergin syns inte i bilden. Den berättas när nissen presenteras.
 - Inga reaktioner eller sjukdomsbeskrivningar, bara att nissen inte tål saken.
 - Reserver att byta in: ägg, gluten, kanel, apelsin. Kanel och Gran är också nissenamn, så en allergi mot dem kan förvirra små barn.
 
@@ -230,7 +230,7 @@ Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Försla
 
 ## Frågor till ägaren
 
-1. Godkänner du allergilistan och fördelningen? Rekommendation: ja.
+1. Allergilistan och fördelningen: godkänd 2026-12-30.
 2. N14 och N15, N02 och N11, N16 och N17, N10 och N13 är nästan likadana. Ska någon få en ny bild? Rekommendation: nej, skilj dem på namn och syssla tills vidare.
 3. Ska tabellen ersätta den gamla klädtabellen i CHARACTERS.md? Rekommendation: ja, när du har tittat på den.
 4. Ska vi skriva texter till de övriga dragen? Rekommendation: ett eget ärende, och börja med rädsla och favoritsak.
