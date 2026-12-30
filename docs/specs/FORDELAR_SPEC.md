@@ -9,7 +9,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
-- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). Alla fem säljs på varje auktion så snart de fungerar, så att man inte vet i förväg vilka som blir bra att använda (ägaren 2026-12-30, [#341](https://github.com/zaida-wiss/tomteland/issues/341)). Alla fem är byggda och säljs.
+- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Tjuvknep och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). Alla fem säljs på varje auktion så snart de fungerar, så att man inte vet i förväg vilka som blir bra att använda (ägaren 2026-12-30, [#341](https://github.com/zaida-wiss/tomteland/issues/341)). Alla fem är byggda och säljs.
 
 ## Så visas fördelarna (beslut 2026-12-23, #462)
 - Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.
@@ -36,7 +36,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 | Avslöja uppdrag | vinns på auktionen; skild från Misstänkt | [beslut 2026-12-23](../DECISIONS.md) |
 | Tjuvkika | bud. Väljer en spelare, får dennes nyaste ledtråd man inte redan har | [beslut 2026-12-22](../DECISIONS.md) |
 | Friköp | bud. Används när man blir utpekad | [beslut 2026-12-22](../DECISIONS.md) |
-| Hacker | bud (ersätter fast 100). Den valda spelaren behåller sina tomtepengar, och hackern får dubbla summan (bekräftat 2026-12-23) | [beslut 2026-12-22](../DECISIONS.md) |
+| Tjuvknep | bud (ersätter fast 100). Den valda spelaren behåller sina tomtepengar, och den som använder det får dubbla summan (bekräftat 2026-12-23) | [beslut 2026-12-22](../DECISIONS.md) |
 | Peka ut | bud (ersätter fast 50). Bara för nöje. Se [PEKA_UT_SPEC](PEKA_UT_SPEC.md) | [beslut 2026-12-22](../DECISIONS.md) |
 
 Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22)).
@@ -60,17 +60,19 @@ Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](
 - Det som används i stugan redovisas i nästa plats sammanställning, eftersom platsens egen redan har visats. På sista platsen redovisas det därför inte.
 - Att få veta att spelaren inte har något aktiverat uppdrag räknas som svar: fördelen förbrukas.
 
-## Hacker (#362)
+## Tjuvknep (#362)
+Hette Hacker ([beslut 2026-12-30](../DECISIONS.md)).
+
 Man väljer en spelare i förberedelsen, står över platsens minispel och får dubbelt så många tomtepengar som hen tjänar där. Gäller alla minispel i spelordningen, också dem med [poäng på tid](minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218). Den valda behåller sina.
 
 Tolkningar, ej bekräftade (2026-12-30):
-- Hackern deltar inte alls, och satsar eller röstar inte heller i Säker på det. Mobilen visar bara ”Du hackar … Titta på TV:n.”
+- Den som använder Tjuvknep deltar inte alls, och satsar eller röstar inte heller i Säker på det. Mobilen visar bara ”Du gör ett tjuvknep mot … Titta på TV:n.”
 - ”Tjänar” är allt som den valda får under minispelet, även vunna satsningar. Förluster dras inte av.
-- Före utfallet vet bara hackern. Sammanställningen visar vem som använde Hacker, aldrig mot vem.
-- En Hacker per spelare och minispel. Minst två andra måste spela.
-- Den utpekade kan inte hacka, och den som hackar går inte att peka ut.
+- Före utfallet vet bara den som använde det. Sammanställningen visar vem som använde Tjuvknep, aldrig mot vem.
+- Ett Tjuvknep per spelare och minispel. Minst två andra måste spela.
+- Den utpekade kan inte använda Tjuvknep, och den som har använt det går inte att peka ut.
 - Blir minispelet inte av, eller är för få andra anslutna när det startar, får man tillbaka fördelen.
-- Hackar man någon som själv hackar får man inget.
+- Använder man Tjuvknep mot någon som själv har gjort det får man inget.
 
 ## Öppna frågor
 Inga för fördelarna i allmänhet. Det som återstår för Peka ut står i [dess spec](PEKA_UT_SPEC.md).

@@ -37,9 +37,9 @@ test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna 
   await expect(rich.getByRole('dialog')).toHaveCount(0)
   await expect(rich.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
   await rich.getByRole('button', { name: 'Peka ut', exact: true }).click()
-  await rich.getByRole('button', { name: 'Hacker', exact: true }).click()
-  await expect(rich.getByRole('button', { name: 'Hacker', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await expect(rich.getByRole('form', { name: 'Hacker' })).toBeVisible()
+  await rich.getByRole('button', { name: 'Tjuvknep', exact: true }).click()
+  await expect(rich.getByRole('button', { name: 'Tjuvknep', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rich.getByRole('form', { name: 'Tjuvknep' })).toBeVisible()
   await expect(rich.getByRole('button', { name: 'Bjud' })).toBeVisible()
   // Ljudknappen kommer när TV:n har berättat klart.
   await expect(rich.getByRole('button', { name: 'Läs upp' })).toBeVisible({ timeout: 25000 })
@@ -47,7 +47,7 @@ test('auktionen syns på TV:n och mobilen, och följer tillgänglighetsreglerna 
   await rich.getByRole('button', { name: 'Läs upp' }).click()
   await sound
   // Har man inga tomtepengar finns inget bud att lägga, bara att avstå.
-  await poor.getByRole('button', { name: 'Hacker', exact: true }).click()
+  await poor.getByRole('button', { name: 'Tjuvknep', exact: true }).click()
   await expect(poor.getByRole('button', { name: 'Bjud' })).toHaveCount(0)
   await expect(poor.getByRole('button', { name: 'Avstå' })).toBeVisible()
   await expect(tv.getByRole('button', { name: 'Hoppa över auktionen' })).toBeVisible()
@@ -70,7 +70,7 @@ test('man bjuder en gång på en sak, och ett dubbeltryck ger bara ett bud', asy
   await helaSpelet(tv)
   // Auktionen ritas om när spelet lämnar lobbyn. Vänta på det, annars försvinner budet som just skickades (#769).
   await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
-  await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
+  await phone.getByRole('button', { name: 'Tjuvknep', exact: true }).click()
   await phone.getByLabel('Bud').fill('3')
   await phone.getByRole('button', { name: 'Bjud' }).dblclick()
   await expect(phone.getByRole('status').filter({ hasText: 'Ditt svar är inskickat' })).toBeVisible()
@@ -226,7 +226,7 @@ for (const [state, call, text] of [
     await helaSpelet(tv)
     const phone = pages[0]!
     await expect(phone.getByTestId('phase')).toHaveText('Introduktion')
-    await phone.getByRole('button', { name: 'Hacker', exact: true }).click()
+    await phone.getByRole('button', { name: 'Tjuvknep', exact: true }).click()
     await expect(phone.getByText(text)).toBeVisible()
     for (const name of ['samtal', 'uppdrag']) {
       const button = phone.getByRole('button', { name: new RegExp('Köp ett ' + name) })
