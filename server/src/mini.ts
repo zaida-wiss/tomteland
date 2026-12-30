@@ -34,7 +34,9 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
   // Fasen stegas, så att ett sent tryck från förra spelet inte räknas i det nya.
   const phase = `round-${(Number(game.phase.slice(6)) - 1) % 9 + 2}` as Game['phase']
   const coins = Object.fromEntries(game.players.filter(p => !game.left.includes(p)).map(p => [p, START_COINS]))
-  const next: Game = { ...game, menu: undefined, phase, coins, earned: undefined, done: [] }
+  // Den som har lämnat får samma saldo som de andra om hen kommer tillbaka (#1306).
+  const away = game.away && Object.fromEntries(Object.entries(game.away).map(([player, kept]) => [player, { ...kept, coins: START_COINS }]))
+  const next: Game = { ...game, menu: undefined, phase, coins, ...away && { away }, earned: undefined, done: [] }
   return { ...next, pick: id, ready: [] }
 }
 

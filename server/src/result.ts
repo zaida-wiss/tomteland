@@ -8,7 +8,8 @@ export function addEarned(before: Game, after: Game): Game {
   if (before.menu && !after.menu) return after
   // Det som betalas ut när platsen lämnas (Misstänkt-vinsten) hör inte till nästa minispel (#1101).
   if (before.phase !== after.phase) return after
-  const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => total > (before.coins?.[player] ?? 0))
+  // Saldot som kommer tillbaka med den som hade lämnat (#1306) är inte heller intjänat.
+  const gained = Object.entries(after.coins ?? {}).filter(([player, total]) => !before.left.includes(player) && total > (before.coins?.[player] ?? 0))
   if (!gained.length) return after
   const earned = { ...after.earned }
   for (const [player, total] of gained) earned[player] = (earned[player] ?? 0) + total - (before.coins?.[player] ?? 0)
