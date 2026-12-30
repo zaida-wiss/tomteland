@@ -75,6 +75,15 @@ export function minigameAt(game: Game): Minigame | undefined {
   return game.phase.startsWith('round-') ? game.order?.[Number(game.phase.slice(6)) - 2] : undefined
 }
 
+/** Sant så länge julcharader återstår efter platsen man är på. `opening`: platsens eget minispel är inte spelat än. */
+export function charadesAhead(game: Game, opening: boolean): boolean {
+  // Utan inkopplingen spelas julcharader på alla platser.
+  if (!game.wired || !game.order) return true
+  const place = game.order.indexOf('julcharader') + 2
+  const now = Number(game.phase.slice(6))
+  return opening ? place >= now : place > now
+}
+
 // Utan inkopplingen (testläget) spelas julcharader på alla platser.
 const built = (game: Game): Built => game.wired ? BUILT : { julcharader: charades }
 
