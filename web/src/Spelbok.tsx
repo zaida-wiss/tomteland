@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { SymbolButton } from './Icon'
 import { iMarginalen } from './marginal'
@@ -11,6 +11,7 @@ import { ElfPortrait } from './ElfPortrait'
 import { ReadAloud } from './ReadAloud'
 import { caption, Picture } from './Valslista'
 import { misstankbaraNissar } from './nisselista'
+import { antecknaLedtradar, graUtUteslutna } from './ledtradsbok'
 import './gissning.css'
 import './spelbok.css'
 
@@ -33,7 +34,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, nisseFramkommet, alarm }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], nisseFramkommet?: GameView['nisseFramkommet'], alarm?: GameView['alarm'] }) {
+export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, nisseFramkommet, alarm, clues, barn }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], nisseFramkommet?: GameView['nisseFramkommet'], alarm?: GameView['alarm'], clues?: GameView['clues'], barn?: boolean }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [egen, setEgen] = useState(false)
@@ -49,6 +50,15 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
   const [kategori, setKategori] = useState<Kategori>('culprit')
   // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
   const [, ritaOm] = useState(0)
+  // Hörda ledtrådar antecknas själva (#1215). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
+  useEffect(() => {
+    if (!clues) return
+    const ny = antecknaLedtradar(localStorage, rum, clues)
+    if (ny !== undefined) setText(ny)
+    if (barn && graUtUteslutna(localStorage, rum, clues, {
+      culprit: nissar.map(nisse => nisse.id), item: choices?.item ?? [], place: choices?.place ?? [], motive: choices?.motive ?? []
+    })) ritaOm(n => n + 1)
+  })
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
   // Föremålen har inga egna bilder än (#601). Då visas kategorins symbol.
   const alternativ: { namn: string, bild?: ReactNode, framkommet?: Post['framkommet'] }[] = kategori === 'culprit'
