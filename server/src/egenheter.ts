@@ -1,5 +1,8 @@
 // Nissarnas egenheter i nivåer (#1270): delade med hälften, en fjärdedel och en åttondel, och en helt egen.
-// Vem som har vad lottas för varje mysterium (#1269). Namn och utseende ändras inte. TEXTERNA ÄR UTKAST.
+// Vem som har vad är fast för varje mysterium (#1269, ägaren 2026-12-30). Det gäller allergierna också.
+// Namn och utseende ändras inte. TEXTERNA ÄR UTKAST.
+import { allergyRows, type Allergy } from './allergies.js'
+import { NISSE_IDS } from './nisseTexter.js'
 type Egenhet = { yes?: string, no?: string, about: string }
 type Level = { id: 'halv' | 'fjarde' | 'attondel' | 'unik', texts: Egenhet[] }
 
@@ -35,4 +38,35 @@ export function drawEgenheter(nissar: readonly string[], draw: (size: number) =>
     for (let i = 0; left.length; i++) egenheter[left.splice(draw(left.length), 1)[0]!]![level] = i % texts.length
   }
   return egenheter
+}
+
+// Samma följd av tal varje gång för samma frö (mulberry32), så att mysteriets egenheter inte ändras mellan spelen.
+function seeded(seed: string) {
+  let state = [...seed].reduce((hash, c) => Math.imul(hash ^ c.charCodeAt(0), 16777619), 2166136261)
+  return (size: number) => {
+    state = state + 0x6D2B79F5 | 0
+    let t = Math.imul(state ^ state >>> 15, state | 1)
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61)
+    return Math.floor(((t ^ t >>> 14) >>> 0) / 4294967296 * size)
+  }
+}
+
+export const storyEgenheter = (story: string) => drawEgenheter(NISSE_IDS, seeded(story))
+
+// Den skyldige får inte tåla dåligt det som förklaringen har hen nära.
+const NEAR: Record<string, [culprit: string, allergy: Allergy]> = {
+  disappearance: ['N17', 'palsdjur'], grot: ['N22', 'palsdjur'], julkulor: ['N08', 'gran'], guldpapper: ['N15', 'glitter']
+}
+
+export function storyAllergies(story: string): Record<string, Allergy | undefined> {
+  const draw = seeded('allergi-' + story)
+  const left = allergyRows()
+  const result = Object.fromEntries(NISSE_IDS.map(id => [id, left.splice(draw(left.length), 1)[0]]))
+  const [culprit, allergy] = NEAR[story] ?? []
+  if (culprit && result[culprit] === allergy) {
+    const other = NISSE_IDS.find(id => !result[id])!
+    result[other] = allergy
+    result[culprit] = undefined
+  }
+  return result
 }
