@@ -197,8 +197,8 @@ export function WyrMobile({ wyr, names = [], profiles, send, next, mySeat }: Pro
             {token('mine', mySeat, pick)}
             {pick !== undefined && token('buddy', buddy, guess)}
           </div>
-          <button className="wyr-main nasta" disabled={pick === undefined || guess === undefined}
-            onClick={() => { if (pick !== undefined && guess !== undefined) send(pick, guess) }}>Klar</button>
+          <ReadyButton text="Klar" className="wyr-main" disabled={pick === undefined || guess === undefined}
+            onClick={() => { if (pick !== undefined && guess !== undefined) send(pick, guess) }} />
         </>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { TidKvar } from './TidKvar'
 
 // Detektivstugan (#1117): i dag de tre minuterna efter minispelet. Före det finns ingen väntetid (ägaren 2026-12-27). Servern äger tiden; här räknas bara visningen ned.
 export function Wait({ wait }: { wait: NonNullable<GameView['wait']> }) {
@@ -14,9 +15,9 @@ export function Wait({ wait }: { wait: NonNullable<GameView['wait']> }) {
     return () => window.clearInterval(timer)
   }, [wait.remaining])
   return (
-    <div className="gather wait">
+    <div className="gather wait moment">
       <h2>Detektivstugan</h2>
-      <span role="timer">⌛ {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} kvar</span>
+      <TidKvar seconds={seconds} />
     </div>
   )
 }

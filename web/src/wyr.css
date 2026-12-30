@@ -89,6 +89,8 @@ main:not(.tv):has(.wyr-mobile) > .egna-saker button.info-knapp { position: fixed
 #root:has(.wyr-mobile) { overflow-x: clip }
 .wyr-mobile button:focus-visible { outline: 3px dashed #fff7db; outline-offset: 0 }
 .wyr-main { min-height: 48px; padding: .35rem; font-size: 1.2rem }
+/* Samma Klar som överallt (#1283), men låg nog för att bilderna ska få plats. */
+main:not(.tv) button.ready-call.wyr-main { justify-self: center; align-self: center; min-height: 48px; padding: .35rem 1.5rem; font-size: 1.2rem }
 @media (prefers-reduced-motion: no-preference) { .wyr-standing-elf { animation: wyr-pop .35s ease-out } }
 @keyframes wyr-pop { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
 /* TV: hela bredden, fyra rutor i rad så att allt ryms på 1080p-ytan utan att skymma alven nere till vänster. */

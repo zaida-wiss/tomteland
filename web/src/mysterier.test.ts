@@ -13,3 +13,7 @@ it('TV:ns lista har samma mysterier och rubriker som servern, var och en med bil
     expect(narrationManuscript()[`berattare-rubrik-${story}`]).toBe(title)
   }
 })
+
+it('varje mysterium har ägarens startbild', () => {
+  for (const { story } of MYSTERIER) expect(existsSync(new URL(`../public/mysterier/${story}.webp`, import.meta.url)), story).toBe(true)
+})

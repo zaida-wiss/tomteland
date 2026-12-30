@@ -4,6 +4,7 @@ import type { Advantage, GameView } from '@tomteland/shared'
 import { Bild } from './Bild'
 import { NAMES } from './Fordelar'
 import { ReadAloud } from './ReadAloud'
+import { TidKvar } from './TidKvar'
 import { Avstar } from './Symboler'
 import './auktion.css'
 
@@ -41,7 +42,7 @@ function Kvar({ remaining }: { remaining: number }) {
     const timer = window.setInterval(update, 200)
     return () => window.clearInterval(timer)
   }, [remaining])
-  return <span role="timer"><span aria-hidden="true">⌛</span> {`${seconds} sekunder`}</span>
+  return <TidKvar seconds={seconds} />
 }
 
 // Vad saken är: bild, kort text och en ljudknapp när TV:n har berättat klart (#1074).
@@ -83,7 +84,7 @@ function Hoj({ kind, about, heard, war, balance, raise }: { kind: Kind, about?: 
   const min = high + 1
   const can = !leading && remaining !== undefined && balance >= min
   return (
-    <div className="auktion auktion-mobil auktion-hoj">
+    <Mobil className="auktion-hoj">
       <div className="auktion-sak" style={{ '--luft': LUFT[kind] } as CSSProperties}><Bild name={kind} /></div>
       <Om kind={kind} about={about} heard={heard} />
       <p role="status">{`Högsta budet på ${NAMES[kind]}: ${high}`}</p>
@@ -105,6 +106,16 @@ function Hoj({ kind, about, heard, war, balance, raise }: { kind: Kind, about?: 
           {amount !== '' && <button className="nasta">Höj</button>}
         </form>
       </>}
+    </Mobil>
+  )
+}
+
+// Momentets namn står överst i alla auktionens lägen (#1283).
+function Mobil({ className = '', children }: { className?: string, children: ReactNode }) {
+  return (
+    <div className={`auktion auktion-mobil ${className} moment`}>
+      <h2>Nisseauktion</h2>
+      {children}
     </div>
   )
 }
@@ -117,12 +128,12 @@ export function AuktionMobil({ auction, heard = true, send, pass, raise }: { auc
   const me = auction.me
   if (!me) return <p role="status">Titta på TV:n.</p>
   if (me.war && me.bid) return <Hoj kind={me.bid.kind} about={auction.about?.[me.bid.kind]} heard={heard} war={me.war} balance={me.balance} raise={raise} />
-  if (me.bid) return <div className="auktion auktion-mobil"><Vantevy detalj={`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`} /></div>
-  if (me.passed) return <div className="auktion auktion-mobil"><Vantevy skickat="Du avstod" /></div>
-  if (sent) return <div className="auktion auktion-mobil"><Vantevy /></div>
+  if (me.bid) return <Mobil><Vantevy detalj={`Ditt bud: ${NAMES[me.bid.kind]}, ${me.bid.amount}`} /></Mobil>
+  if (me.passed) return <Mobil><Vantevy skickat="Du avstod" /></Mobil>
+  if (sent) return <Mobil><Vantevy /></Mobil>
   const avsta = <button type="button" onClick={() => { setSent(true); pass() }}><Avstar />Avstå</button>
   return (
-    <div className="auktion auktion-mobil">
+    <Mobil>
       <div role="group" aria-label="Välj en sak" className="auktion-val auktion-bilder" data-scen={podier(auction.items.length).length > 0 || undefined}>
         {auction.items.map((kind, index) => (
           <button key={kind} type="button" aria-pressed={choice === kind} onClick={() => setChoice(kind)} {...plats(kind, index, auction.items.length)}>
@@ -137,7 +148,7 @@ export function AuktionMobil({ auction, heard = true, send, pass, raise }: { auc
             send(choice, amount)
           }}>{avsta}</Budval>
         : <div className="auktion-lagg">{avsta}</div>}
-    </div>
+    </Mobil>
   )
 }
 
@@ -145,7 +156,7 @@ export function AuktionMobil({ auction, heard = true, send, pass, raise }: { auc
 export function AuktionTv({ auction, names }: { auction: Auction, names: string[] }) {
   const acted = auction.acted.map(seat => names[seat - 1]).filter(Boolean)
   return (
-    <section className="auktion auktion-tv" aria-labelledby="auktion-rubrik">
+    <section className="auktion auktion-tv moment" aria-labelledby="auktion-rubrik">
       <h2 id="auktion-rubrik">Nisseauktion</h2>
       <ul className="auktion-saker" aria-label="Fördelarna" data-scen={podier(auction.items.length).length > 0 || undefined}>
         {auction.items.map((kind, index) => <li key={kind} {...plats(kind, index, auction.items.length)}><Bild name={kind} /><span>{NAMES[kind]}</span></li>)}

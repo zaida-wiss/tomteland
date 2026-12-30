@@ -115,6 +115,8 @@ export interface GameView {
     about?: Partial<Record<Advantage['kind'], string>>
     /** Sant när buden har visats och vinnarna betalat. Mobilen får bara veta det, inte buden. */
     resolved: boolean
+    /** Den första auktionen: rundan har bytts, men man har inte kommit till nästa plats än. */
+    opening?: boolean
     acted: number[]
     results?: { seat: number, kind: Advantage['kind'], amount: number, won: boolean }[]
     /** Den öppna budgivningen (#492), bara på TV:n: högsta budet per sak. `remaining` är millisekunder kvar och saknas när saken är såld. */

@@ -34,6 +34,10 @@
    Rubrik, spelarrad och platsnamn göms; bara klockan, frågan och korten är kvar. */
 main:not(.tv) .charade:has(.kort-rutnat) { position: fixed; z-index: 2; inset: 3.25rem 0 3rem; display: flex; flex-direction: column; gap: .25rem; max-width: 32rem; margin-inline: auto; padding: .25rem; border-radius: 0; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter) }
 main:not(.tv) .charade:has(.kort-rutnat) > h3 { display: none }
+/* Glaset släpper igenom, så det bakom korten måste döljas, annars syns det som skuggtext i en ruta till (#1247).
+   opacity, så att en skärmläsare fortfarande når rubriken. */
+main:not(.tv):has(.charade .kort-rutnat) :is(.own, .game > h2) { opacity: 0 }
+main:not(.tv):has(.charade .kort-rutnat) .panel > .game::before { display: none }
 main:not(.tv) .charade:has(.kort-rutnat) > :is(p, [role="timer"], [role="status"]) { margin: 0; text-align: center }
 main:not(.tv) .charade .kort-rutnat { flex: 1; min-height: 0; max-height: none; align-content: start }
 main:not(.tv) .kort-bild { max-width: min(100%, 30dvh) }
