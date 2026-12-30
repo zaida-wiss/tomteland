@@ -28,10 +28,10 @@ export async function finishNisseSteps(phone: Page) {
 }
 
 /** Öppnar länken från QR-koden och går igenom stegen till lobbyn. */
-export async function joinGame(phone: Page, url: string, name?: string) {
+export async function joinGame(phone: Page, url: string, name?: string, level?: 'Vuxen' | 'Barn') {
   await answerCalls(phone)
   await phone.goto(url)
-  await finishJoinSteps(phone, name)
+  await finishJoinSteps(phone, name, level)
 }
 
 // Det anonyma tipset (#212) ringer vid en slumpad tid efter minispelet och täcker mobilen. Spelaren svarar, lyssnar och
