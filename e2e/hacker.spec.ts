@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { giveView } from './spelvy.js'
 import { joinGame } from './intro.js'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -16,7 +16,7 @@ test('den som hackar ser vem, utan Klar och Nästa, och vyn är tillgänglig uta
   await expectPlayers(tv, 1)
   await joinGame(await (await browser.newContext()).newPage(), url!)
   await expectPlayers(tv, 2)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(phone.getByText(/^Du hackar .+\. Titta på TV:n\.$/)).toBeVisible()
   await expect(phone.getByRole('button', { name: 'Klar', exact: true })).toHaveCount(0)
   await expect(phone.getByRole('button', { name: 'Nästa', exact: true })).toHaveCount(0)

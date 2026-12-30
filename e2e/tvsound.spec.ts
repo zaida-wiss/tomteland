@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Fejkad AudioContext som räknar startade pip, eftersom ljud inte kan höras i testet.
@@ -30,7 +30,7 @@ async function startCharade(browser: import('@playwright/test').Browser, tv: imp
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   return phones
@@ -59,7 +59,7 @@ test('TV:n är tyst när ljudet är avstängt', async ({ browser, page: tv }) =>
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByLabel('Nedräkning')).toBeVisible()

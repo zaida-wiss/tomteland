@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { expectPlayers, skipIntro, skipSummary, skipWait, violations } from './helpers.js'
+import { expectPlayers, skipIntro, skipSummary, skipWait, violations, helaSpelet } from './helpers.js'
 import { cutText } from './inget-kapas.js'
 import { fakeCallAudio, playedClips } from './samtalsljud.js'
 import { finishJoinSteps } from './intro.js'
@@ -22,7 +22,7 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
     phones.push(phone)
   }
   const [phone, other] = phones
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await skipIntro(tv)
   for (const each of phones) await each.getByRole('button', { name: 'Redo', exact: true }).click()
   tv.once('dialog', dialog => void dialog.accept())

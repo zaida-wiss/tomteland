@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 // #919: svarsbilderna till fråga 2C. Frågan dras slumpvis, så vyn byts mot 2C på väg till skärmarna.
 const text = 'Lampan går ut på julafton. Du...'
@@ -39,7 +39,7 @@ for (const [width, height] of [[320, 568], [360, 800]]) {
       await expectPlayers(tv, count)
       phones.push(phone)
     }
-    await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    await helaSpelet(tv)
     tv.once('dialog', dialog => void dialog.accept())
     await tv.getByRole('button', { name: 'Hoppa över introt' }).click()
 

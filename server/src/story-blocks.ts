@@ -1,4 +1,6 @@
 import type { Tone } from '@tomteland/shared'
+import { LOSNINGAR } from './losningar.js'
+import { NISSAR } from './nisseTexter.js'
 export type { Tone }
 type Event = 'murder' | 'disappearance' | 'theft' | 'kidnapping'
 
@@ -12,6 +14,8 @@ export type Pack = {
   /** Vilket mysterium det är. Flera kan ha samma sorts händelse (#1265); berättarklippen heter efter detta. */
   story: string
   title: string
+  /** Fast vad, var och varför (#1275). Utan den lottas de. */
+  answer?: Solution
   villagers: string[]
   items: string[]
   places: string[]
@@ -34,10 +38,10 @@ const reports = {
   murder: 'Ett mord har skett i Tomteland!'
 }
 
-// Familjens mysterier utöver de två första (#1265). Skyldig, föremål, plats och motiv lottas fritt i alla, så texten
-// nämner inget av dem och ingen nisse. Allt i larmet är sant. Sorten är stöld, som bara styr bilden.
+// Familjens mysterier utöver de två första (#1265). Lösningen är fast (losningar.ts), så texten
+// nämner varken föremålet, motivet eller någon nisse. Allt i larmet är sant. Sorten är stöld, som bara styr bilden.
 const childStories: [story: string, title: string, alarm: string][] = [
-  ['ishal', 'Hålet i isen', 'Det är ett runt hål i den stora isfiguren! Klockorna ringde hela kvällen, så ingen hörde något.'],
+  ['ishal', 'Hålet i isen', 'Det är ett runt hål i isen på frusna sjön! Klockorna ringde hela kvällen, så ingen hörde något.'],
   ['morotsnasa', 'Snögubbens näsa', 'Snögubben har blivit av med sin morotsnäsa!'],
   ['grot', 'Den tomma grytan', 'Den stora grytan med julgröt är alldeles tom!'],
   ['skaggkam', 'Skäggkammen', 'Tomtens stora skäggkam är borta!'],
@@ -57,7 +61,14 @@ const childStories: [story: string, title: string, alarm: string][] = [
   ['kalender', 'Julkalendern', 'Alla luckor i julkalendern är öppnade i förväg!'],
   ['snurra', 'Julsnurran', 'Den stora julsnurran har slutat snurra!'],
   ['snobollar', 'Snöbollshögen', 'Högen med sparade snöbollar har blivit en vattenpöl!'],
-  ['ballonger', 'Ballongerna', 'Alla ballonger till julfesten har tappat luften!']
+  ['ballonger', 'Ballongerna', 'Alla ballonger till julfesten har tappat luften!'],
+  ['gokur', 'Det tysta gökuret', 'Gökuret har slutat ropa!'],
+  ['julbock', 'Julbocken', 'Julbocken står inte på sin plats!'],
+  ['guldpapper', 'Guldpappret', 'Allt julpynt av guldpapper är borta!'],
+  ['spark', 'Sparktåget', 'Alla sparkar i byn är hopknutna till ett enda långt tåg!'],
+  ['brev', 'Det tjocka brevet', 'Det har dykt upp ett brev som är tjockt som en limpa!'],
+  ['kalsonger', 'Långkalsongerna', 'Tomtens röda långkalsonger är borta!'],
+  ['pip', 'Det mystiska pipet', 'Det piper någonstans och ingen vet varifrån!']
 ]
 
 const titles: Record<Event, string> = {
@@ -66,6 +77,17 @@ const titles: Record<Event, string> = {
 
 const events: Event[] = [...familyEvents, 'murder', 'kidnapping']
 const tones: Tone[] = ['family', 'traditional', 'playful']
+const answer = (story: string) => {
+  const found = LOSNINGAR[story]
+  return found && { answer: { culprit: found[0], item: found[1], place: found[2], motive: found[3] } }
+}
+
+/** Hur det gick till. Skriven för mysteriets skyldige, så ett gammalt sparat spel med en annan får ingen. Bara servern, tills någon har vunnit. */
+export function explanation(story: string, culprit: string): string | undefined {
+  const found = LOSNINGAR[story]
+  return found && found[0] === culprit ? found[4].replaceAll('{vem}', NISSAR[culprit]!.namn) : undefined
+}
+
 // Det som är gemensamt för alla mysterier: allt som kan lottas går ihop med alla.
 const shared = {
   roles: ['hjälper till hos', 'är granne med'],
@@ -83,11 +105,11 @@ export const sampleCatalogue: Catalogue = {
   intro: 'julbestyr',
   packs: [
     ...tones.flatMap(tone => (tone === 'family' ? familyEvents : events).map<Pack>(event => ({
-      ...shared, id: tone + '-' + event, tone, event, story: event, title: titles[event],
+      ...shared, ...answer(event), id: tone + '-' + event, tone, event, story: event, title: titles[event],
       alarm: reports[event], finale: 'finale-' + event + '-' + tone
     }))),
     ...childStories.map<Pack>(([story, title, alarm]) => ({
-      ...shared, id: 'family-' + story, tone: 'family', event: 'theft', story, title,
+      ...shared, ...answer(story), id: 'family-' + story, tone: 'family', event: 'theft', story, title,
       alarm, finale: 'finale-theft-family'
     }))
   ]

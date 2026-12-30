@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { test, expect } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers } from './helpers.js'
+import { expectPlayers, helaSpelet } from './helpers.js'
 
 // #1213 – spelledaren lämnar TV-kontrollen till en spelare och tar tillbaka den.
 test('ikonen högst upp i mitten lämnar TV-kontrollen till en spelare och tar tillbaka den', async ({ browser, page: tv }, info) => {
@@ -16,7 +16,7 @@ test('ikonen högst upp i mitten lämnar TV-kontrollen till en spelare och tar t
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
 
   const icon = tv.getByRole('button', { name: 'Lämna TV-kontrollen till en spelare' })
