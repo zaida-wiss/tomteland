@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import { createMystery, type Mystery } from './mystery.js'
 import { validateMystery } from './mystery-validation.js'
 import { sampleCatalogue } from './story-blocks.js'
+import { NISSE_IDS } from './nisseTexter.js'
 
 const profiles = ['a', 'b', 'c', 'd'].map(player => ({ player }))
 
@@ -10,7 +11,7 @@ function valid(tone: 'family' | 'traditional' | 'playful' = 'family', group = pr
   if (!created.ok) throw new Error(created.rule)
   const pack = sampleCatalogue.packs.find(p => p.id === created.mystery.packId)!
   const choices = {
-    culprit: group.map(p => p.player), item: pack.items, place: pack.places, motive: pack.motives
+    culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }
   return { mystery: created.mystery, choices, pack }
 }

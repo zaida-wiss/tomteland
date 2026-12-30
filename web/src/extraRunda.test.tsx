@@ -5,7 +5,7 @@ import { gissaLage } from './gissalage'
 import { Slutgissning } from './Slutgissning'
 
 // #312: köpta gissningar efter en final utan rätt svar.
-const options = { culprit: [1], item: ['a'], place: ['b'], motive: ['c'] }
+const options = { culprit: ['N01'], item: ['a'], place: ['b'], motive: ['c'] }
 const html = (me: object, price?: number) => renderToStaticMarkup(
   <Slutgissning me={me as never} price={price} profiles={[]} send={() => {}} />)
 

@@ -6,6 +6,7 @@ import { afterEach, expect, it } from 'vitest'
 import type { GameView } from '@tomteland/shared'
 import { newGame, play, view, type Game } from './engine.js'
 import { createServer } from './server.js'
+import { callManuscript } from './callClips.js'
 
 // Testgräns (#217): spelmotorns play() och view(), samt servern med TV och två mobiler över Socket.IO.
 const players = ['a', 'b', 'c']
@@ -39,6 +40,16 @@ it('debiterar 50 en gång: dubbeltryck och ett andra köp på samma plats går i
   expect(buy(bought)).toBeUndefined()
   expect(buy(bought, 'a', 'N06')).toBeUndefined()
   expect(view(bought, 'a', 2000).call).toMatchObject({ open: false, active: { villager: 'N05', clue: expect.any(String) } })
+})
+
+// #1224: även nissarnas samtal hörs. Servern säger vilka klipp som läser hälsningen och ledtråden.
+it('det köpta samtalet har ett klipp för hälsningen och ett för ledtråden', () => {
+  const active = view(buy(detective())!, 'a', 2000).call!.active!
+  const manuscript = callManuscript()
+  expect(active.hello).toBe('samtal-hej-N05')
+  expect(manuscript[active.hello]).toMatch(/^Hej, det är .+\.$/)
+  expect(manuscript[active.clip]).toBe(active.clue)
+  expect(Object.keys(manuscript)).toHaveLength(31)
 })
 
 it('bara köparen får samtalet', () => {

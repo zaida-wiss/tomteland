@@ -1,9 +1,12 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import type { ElfProfile, GameView } from '@tomteland/shared'
 import { ElfPicker } from './ElfPicker'
 import { Bild } from './Bild'
 import { ElfPortrait } from './ElfPortrait'
-import { beep } from './sound'
+import { beep, enableBell } from './sound'
+import { CallSoundButton } from './CallSoundButton'
+import { useCallVoice } from './useCallVoice'
+import type { CallSound } from './callVoice'
 import { callDelay, startBought, stepBought, type BoughtPhase } from './boughtCallSequence'
 import './bought-call.css'
 
@@ -57,11 +60,13 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
   )
 }
 
-export function BoughtCallView({ call, portrait, phase, onAnswer, onHangUp }: {
+export function BoughtCallView({ call, portrait, phase, sound, onAnswer, onSound, onHangUp }: {
   call: NonNullable<Call['active']>
   portrait?: Profile
   phase: BoughtPhase
+  sound?: CallSound
   onAnswer: () => void
+  onSound?: () => void
   onHangUp: () => void
 }) {
   return (
@@ -75,12 +80,9 @@ export function BoughtCallView({ call, portrait, phase, onAnswer, onHangUp }: {
         </div>
       )}
       {(phase === 'talking' || phase === 'clue') && <p className="anonymous-call-message">Hej, det är {call.name}.</p>}
-      {phase === 'clue' && (
-        <>
-          <p className="anonymous-call-message">{call.clue}</p>
-          <button type="button" className="nasta" onClick={onHangUp}>Lägg på</button>
-        </>
-      )}
+      {phase === 'clue' && <p className="anonymous-call-message">{call.clue}</p>}
+      {(phase === 'talking' || phase === 'clue') && <CallSoundButton sound={sound} onClick={() => onSound?.()} />}
+      {phase === 'clue' && <button type="button" className="nasta" onClick={onHangUp}>Lägg på</button>}
     </section>
   )
 }
@@ -105,6 +107,23 @@ export function BoughtCall({ call, portrait, onHangUp }: { call: NonNullable<Cal
     return () => window.clearInterval(timer)
   }, [state.phase])
 
-  return <BoughtCallView call={call} portrait={portrait} phase={state.phase} onHangUp={onHangUp}
-    onAnswer={() => dispatch({ type: 'answer' })} />
+  // Hälsningen startar i trycket på gröna luren (#1224). Ledtråden läses när texten kommer.
+  const { voice, sound } = useCallVoice()
+  const told = useRef(false)
+  useEffect(() => {
+    if (state.phase !== 'clue' || told.current) return
+    told.current = true
+    voice.add([call.clip])
+  }, [state.phase, voice, call.clip])
+
+  return <BoughtCallView call={call} portrait={portrait} phase={state.phase} sound={sound} onHangUp={onHangUp}
+    onAnswer={() => {
+      enableBell()
+      voice.play(['samtal-lyft', call.hello])
+      dispatch({ type: 'answer' })
+    }}
+    onSound={() => {
+      if (sound.playing) voice.stop()
+      else voice.play(['samtal-lyft', call.hello, ...state.phase === 'clue' ? [call.clip] : []])
+    }} />
 }

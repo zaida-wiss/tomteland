@@ -40,8 +40,11 @@ it('Rita-gissa använder den gröna Redo-knappen', () => {
   expectRedo(renderToStaticMarkup(<DrawingMobile drawing={drawing as never} ready={() => {}} send={() => {}} guess={() => {}} skip={() => {}} />))
 })
 
-it('samtalet använder den gröna Redo-knappen', () => {
-  expectRedo(renderToStaticMarkup(<CallView state={{ phase: 'waiting' } as never} message="Hej" onAnswer={() => {}} onReady={() => {}} />))
+// #1224 (ägaren 2026-12-30): samtal har ingen Redo-knapp, bara den gröna luren.
+it('ett samtal har ingen Redo-knapp', () => {
+  for (const answered of [false, true]) {
+    expect(renderToStaticMarkup(<CallView answered={answered} message="Hej" onAnswer={() => {}} />)).not.toContain('Redo')
+  }
 })
 
 it('Julcharader använder den gröna Redo-knappen', () => {

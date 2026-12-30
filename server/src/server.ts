@@ -1,5 +1,6 @@
 import { MAX_PLAYERS } from './limits.js'
 import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
+import { NISSE_IDS } from './nisseTexter.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { createServer as createHttpServer } from 'node:http'
@@ -9,7 +10,7 @@ import { closesAt } from './charades.js'
 import { strokeTurn, tickTurn } from './drawing.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { betActive, betCloses } from './bet.js'
-import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
+import { AUCTION_ITEMS, SOLD_ITEMS, nextSale, type Kind } from './auction.js'
 import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
@@ -195,7 +196,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const playing = online(room)
     // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
     const child = children(room, order.type === 'start' ? order.players : playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
@@ -525,20 +526,18 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       ? { type: 'vote', phase, player: memberKey, cleared } : undefined))
     socket.on('charadeguess', (phase, card) => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
       ? { type: 'charadeguess', phase, player: memberKey, card } : undefined))
-    // Mobilen anger nissen som platsnummer; servern översätter till spelaren. Orden i valen kontrolleras i spelmotorn.
-    socket.on('guess', (seat, item, place, motive) => command(() => {
-      const players = room?.session.game?.players ?? []
-      if (room?.players.get(memberKey) !== socket || !Number.isInteger(seat) || seat < 1 || seat > players.length
+    // Mobilen anger nissen med bild-id, vilken som helst av de 30 (#1217). Orden i valen kontrolleras i spelmotorn.
+    socket.on('guess', (culprit, item, place, motive) => command(() => {
+      if (room?.players.get(memberKey) !== socket || !NISSE_IDS.includes(culprit)
         || [item, place, motive].some(value => typeof value !== 'string')) return
-      return { type: 'guess', player: memberKey, culprit: players[seat - 1], item, place, motive }
+      return { type: 'guess', player: memberKey, culprit, item, place, motive }
     }))
     socket.on('seal', guesses => command(() => {
-      const players = room?.session.game?.players ?? []
       if (room?.players.get(memberKey) !== socket || !Array.isArray(guesses) || guesses.length > ATTEMPTS
-        || !guesses.every(g => g && Number.isInteger(g.seat) && g.seat >= 1 && g.seat <= players.length
+        || !guesses.every(g => g && NISSE_IDS.includes(g.culprit)
           && [g.item, g.place, g.motive].every(value => typeof value === 'string'))) return
       return { type: 'seal', player: memberKey,
-        guesses: guesses.map(({ seat, item, place, motive }) => ({ culprit: players[seat - 1], item, place, motive })) }
+        guesses: guesses.map(({ culprit, item, place, motive }) => ({ culprit, item, place, motive })) }
     }))
     // Mobilen startar ett köpt uppdrag (#496). Bara spelarens egna uppdrag kan startas.
     socket.on('mission', id => command(() => room?.players.get(memberKey) === socket && typeof id === 'string'
@@ -633,7 +632,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
       })
     })
-    // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
+    // Auktionen (#491): i spelet säljs bara Peka ut (#1219), i utvecklingsläget alla fördelar.
     socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
       ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
     socket.on('point', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)

@@ -74,6 +74,8 @@ it('TV startar spelet och servern styr klarmarkering, övergång, paus och åter
     narrating: true,
     // Namnet följer kroppen (beslut 2026-12-28).
     names: Array(3).fill(expect.toBeOneOf(Object.values(NISSAR).map(n => n.namn))),
+    // Alla 30 nissar går att misstänka (#1217).
+    nissar: Object.entries(NISSAR).map(([id, n]) => ({ id, name: n.namn })),
     me: { done: false, started: false, left: false } })
   const late = connect()
   const full = rejected(late)

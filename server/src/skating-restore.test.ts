@@ -46,7 +46,7 @@ it('en sparad skridskoåkning i gammalt format avslutas i stället för att kras
   const old = {
     round: 1, heats: [['a', 'b']], start: Date.now() - 20000, running: true,
     track: [6, 12, 18, 24].map(at => ({ at, kind: 'log' })),
-    skaters: { a: { pos: 3, passed: 0 }, b: { pos: 0, passed: 0 } }, totals: {}, arrived: []
+    skaters: { a: { pos: 3, passed: 0 }, b: { pos: 0, passed: 0 } }, totals: {}
   }
   await store.save({ ...session, version: session.version + 1, game: { phase: 'lobby', players: ['a', 'b'], left: [], done: [], starters: [], coins: {}, mode: 'mini', skating: old } as never })
   store.close()

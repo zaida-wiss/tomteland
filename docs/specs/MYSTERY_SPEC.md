@@ -17,6 +17,8 @@ Alla ledtrådar kommer i samtal på spelarens telefon, i [detektivstugan](MOBIL_
 Varje samtals ledtråd ska antingen stärka eller minska misstanken mot minst ett möjligt svar: en eller flera nissar, platser, föremål eller motiv (beslut 2026-12-26). Bygget: [#904](https://github.com/zaida-wiss/tomteland/issues/904).
 
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. 
+Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
+
 ## Föremålen (ägaren 2026-12-27)
 De åtta föremålen är lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Tolkning: de gäller barnläget; vuxenlägets är öppet.
 

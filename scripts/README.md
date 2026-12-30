@@ -2,12 +2,16 @@
 
 `npm run voice` skapar nissrösterna i förväg från manuset (`charadeManuscript()` i `server/src/charades.ts` och `tipManuscript()` i `server/src/tips.ts`) och sparar dem som `web/public/audio/<klipp-id>.mp3`. Det gäller också Would you rather-klippen (`wyrManuscript()` i `server/src/wyrQuestions.ts`, 40 frågor och 200 svar, #168). Ändras en sådan text ska den berörda filen tas bort och skapas på nytt. Inget körs under spelet och inga nycklar behövs.
 
+Läsljuden i Bokstavsgröten (`ljud-<bokstav>.mp3`, #1222, å ä ö heter `aa`, `ae`, `oe`) står i `scripts/bokstavsljud.mjs`. De får nissrösten utan telefonfilter, som annars tar bort s- och f-ljuden. Hållbara konsonanter klipps ur en kort stavelse; klipptiderna gäller `sv_SE-nst-medium` med brus 0 och längd 1.6, så byts modell eller Piperversion ska de kontrolleras på nytt.
+
 Orden i Rita-gissa (#510) läses ur `docs/specs/minispel/RITA_GISSA_ORD.md` och får samma nissröst, som `rita-vardag-N.mp3` och `rita-jul-N.mp3`. N är ordets plats i listan, så ändras ett ord eller ordningen ska de berörda filerna tas bort och skapas på nytt.
 
 ## Engångsinställning (på din dator)
 1. Installera Piper och ffmpeg: `pip install piper-tts`, och ffmpeg från din pakethanterare.
 2. Hämta den svenska rösten `sv_SE-nst-medium.onnx` och `sv_SE-nst-medium.onnx.json` från https://huggingface.co/rhasspy/piper-voices/tree/main/sv/sv_SE/nst/medium och lägg dem i samma mapp.
 3. Kör `npm run build` och sedan `VOICE_MODEL=/sökväg/sv_SE-nst-medium.onnx npm run voice`.
+
+De köpta samtalens klipp (`callManuscript()` i `server/src/callClips.ts`, `samtal-*`) har nissrösten. `samtal-lyft.mp3` är en sekunds tystnad och skapas inte av skriptet: `ffmpeg -f lavfi -i anullsrc=r=22050:cl=mono -t 1 -c:a libmp3lame -q:a 9 samtal-lyft.mp3`.
 
 Befintliga klipp hoppas över. Ta bort en fil för att skapa den på nytt. Charadklippen skapas också om när frasen har ändrats: `web/public/audio/charad-klipp.json` håller reda på vilken text varje klipp lästes in från, och ett test fallerar tills klippen stämmer med fraserna. Övriga nisseklipp (bokstavsgröten, tips, Säker på det?, reaktionsfotofraserna, Gissa tiden och auktionens saker, `fordel-*`) spåras på samma sätt i `nisse-klipp.json`. `PITCH` (standard 1.25) och `TEMPO` (standard 0.95) ändrar hur busig rösten låter. `VOLUME` (standard 0.5) styr hur starkt klippen är. iPhone ignorerar webbsidans volymreglage, så nivån sätts i själva filerna. Provlyssna och justera. `PHONE` (standard 1) filtrerar rösten till telefonljud, 300–3400 Hz i mono, som i ett vanligt samtal; `PHONE=0` stänger av.
 

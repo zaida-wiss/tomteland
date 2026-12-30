@@ -155,6 +155,10 @@ it('servern stänger fönstret i tid, och återanslutning visar samma återståe
   const news = next(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
+  const auction = next(tv, game => !!game.auction)
+  tv.emit('host', 'skip')
+  await auction
+  // Auktionen (#1219) hoppas också över.
   const preparing = next(tv, game => !!game.preparation)
   tv.emit('host', 'skip')
   await preparing
@@ -216,6 +220,10 @@ it('frånkopplad TV fryser väntetiden, men inte en frånkopplad mobil', async (
   const news = next(tv, game => !!game.news)
   tv.emit('host', 'skip')
   await news
+  const auction = next(tv, game => !!game.auction)
+  tv.emit('host', 'skip')
+  await auction
+  // Auktionen (#1219) hoppas också över.
   const preparing = next(tv, game => !!game.preparation)
   tv.emit('host', 'skip')
   await preparing

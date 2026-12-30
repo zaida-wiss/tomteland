@@ -16,7 +16,7 @@ Tolkningar som ägaren inte har bekräftat, efter förebild i [Julcharader](julc
 
 - Från två spelare. Sex omgångar, en ritare per lag och omgång. Upp till sex i laget turas om i fast ordning; fler lottas, så att ingen ritar två gånger före någon annan.
 - Varje lag har ett eget ord, slumpas en gång när spelet börjar och gissar bara på sitt eget lags bild. Lagen är så lika stora som möjligt.
-- Rätt kort ger 80 poäng till den första, sedan 10 mindre per plats och lägst 20, som i [Julcharader](julcharader.md#snabbast-får-mest-ägaren-2026-12-28) ([#1201](https://github.com/zaida-wiss/tomteland/issues/1201)). Ordningen räknas per teckning, alltså inom laget. Fel kort låser i 10 sekunder. Turen tar slut när alla anslutna gissare har rätt, eller när tiden är ute.
+- Rätt kort ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 direkt när klockan går, ett poäng mindre varannan sekund och 20 när tiden är slut ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218), ersätter ordningspoängen). Fel kort låser i 10 sekunder. Turen tar slut när alla anslutna gissare har rätt, eller när tiden är ute.
 - Efter sista omgången blir poängen tomtepengar. Den som har ritat får lika mycket som den som gissat bäst.
 - Nästa omgång börjar 10 sekunder efter att alla lag är klara.
 
@@ -26,7 +26,7 @@ Sedan tidigare beslut:
 - Pennan har tre tjocklekar och femton färger i en rad som skrollas i sidled: svart, rött, orange, gult, ljusgrönt, grönt, ljusblått, blått, lila, rosa, brunt, ljusbrunt, beige, grått och vitt (ägaren 2026-12-28). Man kan ångra senaste strecket och börja om. Svart mellantjock penna är förvald, och varje färg har ett namn för skärmläsare.
 - Den som ritar har 10 sekunder att läsa ordet. Därefter går klockan i 2 minuter.
 - Ordet får bytas en gång per tur, så länge ingen har gissat rätt.
-- Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp.
+- Ljudknappen läser upp ordet för den som ritar, med påminnelsen om hörlurar, och varje kort har en egen ljudknapp. Från 2026-12-30 visas kortens knapp bara för den som spelar som barn ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)).
 - TV:n visar ordet, bilden och vilka som gissade rätt när turen är slut.
 - Ord: 200 vardagsord och 100 julord ([orden](RITA_GISSA_ORD.md)). Samma ord kommer bara en gång per spel. Finns det bilder till minst 40 ord slumpas bara bland dem.
 

@@ -65,6 +65,14 @@ test('slutgissningen förseglas hemligt, och TV:n kan avsluta inlämningen', asy
   await first.getByRole('button', { name: 'Slutgissning' }).click()
   const seal = first.getByRole('button', { name: 'Försegla', exact: true })
   await expect(seal).toBeDisabled()
+  // #1217: alla 30 nissar går att peka ut, med namn.
+  await first.getByRole('button', { name: 'Misstänkt', exact: true }).click()
+  const misstankta = first.getByRole('group', { name: 'Välj misstänkt' })
+  await expect(misstankta.locator('.valslista-rad')).toHaveCount(30)
+  await expect(misstankta.locator('[data-nisse]')).toHaveCount(30)
+  await expectMobileFit(first)
+  // Listan stängs utan val.
+  await misstankta.getByRole('button', { name: 'Tillbaka' }).click()
   await fill(first)
   await expectMobileFit(first)
   for (const screen of [tv, first]) expect(await violations(screen)).toEqual([])
@@ -194,7 +202,9 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   await expect.poll(() => ready).toBe(true)
 
   show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
-    reveal: { culprit: 1, item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken', event: 'theft' } })
+    // Den skyldige kan vara en nisse som ingen spelar (#1217).
+    nissar: [{ id: 'N07', name: 'Stjärna' }],
+    reveal: { culprit: 'N07', item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken', event: 'theft' } })
   const reveal = tv.getByRole('group', { name: 'Avslöjandet' })
   const next = reveal.getByRole('button', { name: 'Nästa', exact: true })
   await expect(reveal.getByText('Kalle löste mysteriet!')).toBeVisible()
@@ -209,7 +219,7 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
 
   await next.click()
   await expect(reveal.getByRole('term')).toHaveText(['Vem', 'Vad', 'Var', 'Varför'])
-  await expect(reveal.getByRole('definition')).toContainText(['Kalle', 'Lykta', 'Tomteverkstaden', 'Var nyfiken'])
+  await expect(reveal.getByRole('definition')).toContainText(['Stjärna', 'Lykta', 'Tomteverkstaden', 'Var nyfiken'])
   expect(await violations(tv)).toEqual([])
 
   await next.click()

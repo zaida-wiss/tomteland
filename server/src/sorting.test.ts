@@ -70,7 +70,7 @@ it('klockan fortsätter för alla när en mobil tappar nätet, och den som komme
   game = run(game, { type: 'stop', player: 'a' }, 100000, ['a', 'c'])
   game = run(game, { type: 'stop', player: 'c' }, 110000, ['a', 'c'])
   expect(view(game, undefined, 110000).sorting?.stage).toBe('running')
-  expect(view(stop(game, 'b', 200000), 'b', 200000).sorting?.me).toEqual({ stopped: true, ms: 129000, amount: 30 })
+  expect(view(stop(game, 'b', 200000), 'b', 200000).sorting?.me).toEqual({ stopped: true, ms: 129000, amount: 59 })
 })
 
 it('stoppar den som är kvar efter sex minuter, och räknar den som ”Inte klar”', () => {
@@ -78,9 +78,9 @@ it('stoppar den som är kvar efter sex minuter, och räknar den som ”Inte klar
   expect(play(game, { type: 'timeout' }, at(LIMIT - 1))).toBeUndefined()
   for (const command of [{ type: 'timeout' }, { type: 'stop', player: 'c' }] as const) {
     const ended = run(game, command, LIMIT + 100)
-    expect(view(ended, undefined, LIMIT).sorting).toMatchObject({ stage: 'done', times: [{ seat: 2, stopped: true, ms: 29000, amount: 150 }, { seat: 1, missed: true, amount: 0 }, { seat: 3, missed: true, amount: 0 }] })
+    expect(view(ended, undefined, LIMIT).sorting).toMatchObject({ stage: 'done', times: [{ seat: 2, stopped: true, ms: 29000, amount: 76 }, { seat: 1, missed: true, amount: 0 }, { seat: 3, missed: true, amount: 0 }] })
     expect(view(ended, 'a').sorting?.me).toMatchObject({ stopped: false, missed: true, amount: 0 })
-    expect(view(ended, 'b').sorting?.me).toEqual({ stopped: true, ms: 29000, amount: 150 })
+    expect(view(ended, 'b').sorting?.me).toEqual({ stopped: true, ms: 29000, amount: 76 })
   }
 })
 
@@ -91,13 +91,13 @@ it('TV:n sorterar listan när någon stoppar, snabbast först, och den som inte 
     { seat: 3, stopped: true, ms: 29000 }, { seat: 1, stopped: true, ms: 69000 }, { seat: 2 }])
 })
 
-it('delar ut potten, 50 tomtepengar per deltagare, efter placering och en gång', () => {
+it('ger poäng efter tiden, ett mindre var sjätte sekund av sex minuter, och en gång (#1218)', () => {
   let game = stop(running(), 'a', 100000)
   game = stop(game, 'b', 110000)
   game = run(game, { type: 'timeout' }, LIMIT)
-  // Tre deltagare ger 150. Två klara delar hela potten, 90 och 60. Den tredje får 0.
-  expect(game.coins).toEqual({ a: 90, b: 60 })
-  expect((play(game, { type: 'timeout' }, at(LIMIT + 1000)) ?? game).coins).toEqual({ a: 90, b: 60 })
+  // 29 och 39 sekunder av 360 ger 76 och 74. Den som inte blev klar får 0.
+  expect(game.coins).toEqual({ a: 76, b: 74 })
+  expect((play(game, { type: 'timeout' }, at(LIMIT + 1000)) ?? game).coins).toEqual({ a: 76, b: 74 })
 })
 
 it('ingen blir klar: ingen får några tomtepengar', () => {
@@ -198,20 +198,19 @@ it('en i taget: fem spelare med gruppstorlek två ger tre omgångar', () => {
   expect(view(game, undefined, 110000).sorting?.times).toBeUndefined()
 })
 
-it('potten delas per omgång, och alla omgångar tillsammans delar ut hela potten en gång', () => {
+it('poängen delas ut per omgång, efter var och ens tid, en gång', () => {
   let game = run(beginWith(five), { type: 'host', action: 'sortsize', size: 2 }, 2000, five)
   const [first, second, third, fourth, fifth] = view(game, undefined, 2000).sorting!.order!
   game = run(run(game, { type: 'timeout' }, COUNTDOWN_AT, five), { type: 'timeout' }, START, five)
   game = stop(stop(game, five[first - 1], 100000), five[second - 1], 110000)
-  expect(game.coins).toEqual({ [five[first - 1]]: 60, [five[second - 1]]: 40 })
+  expect(game.coins).toEqual({ [five[first - 1]]: 76, [five[second - 1]]: 74 })
   game = run(run(game, { type: 'timeout' }, 170000, five), { type: 'timeout' }, 180000, five)
   game = stop(stop(game, five[third - 1], 190000), five[fourth - 1], 200000)
   game = run(run(game, { type: 'timeout' }, 260000, five), { type: 'timeout' }, 270000, five)
   game = stop(game, five[fifth - 1], 280000)
   expect(view(game, undefined, 280000).sorting?.stage).toBe('done')
-  // Alla fem är klara: 250 i sum, och ingen dubbelutdelning.
-  expect(Object.values(game.coins ?? {}).reduce((sum, value) => sum + value, 0)).toBe(250)
-  expect(game.coins?.[five[fifth - 1]]).toBe(50)
+  // Varje omgångs klocka räknas för sig, och ingen får poäng två gånger.
+  expect([first, second, third, fourth, fifth].map(seat => game.coins?.[five[seat - 1]!])).toEqual([76, 74, 79, 77, 79])
 })
 
 it('den som väntar kan flyttas före start, men inte när klockan går', () => {
@@ -251,10 +250,10 @@ it('potten delas ut först när omstarten är spelad, med omstarten rankad i sin
   let game = run(running(), redo(2), 80000)
   game = stop(stop(game, 'a', 100000), 'c', 110000)
   game = stop(nextStart(game, 110000), 'b', 190000)
-  // b:s nya tid är 10 sekunder och snabbast: 150 delas efter placering på tre.
+  // b:s nya tid är 10 sekunder och snabbast, och ger mest poäng.
   expect(view(game, undefined, 190000).sorting).toMatchObject({ stage: 'done', times: [
-    { seat: 2, ms: 10000, amount: 75 }, { seat: 1, ms: 29000, amount: 45 }, { seat: 3, ms: 39000, amount: 30 }] })
-  expect(game.coins).toEqual({ b: 75, a: 45, c: 30 })
+    { seat: 2, ms: 10000, amount: 79 }, { seat: 1, ms: 29000, amount: 76 }, { seat: 3, ms: 39000, amount: 74 }] })
+  expect(game.coins).toEqual({ b: 79, a: 76, c: 74 })
 })
 
 it('spelaren ställs på den plats i startkön som väljs på TV:n', () => {
@@ -290,14 +289,14 @@ it('lämnar den som skulle börja om delas potten ut till de andra', () => {
   game = stop(stop(game, 'a', 100000), 'c', 110000)
   game = run(game, { type: 'leave', player: 'b' }, 120000)
   expect(view(game, undefined, 120000).sorting?.stage).toBe('done')
-  expect(game.coins).toEqual({ a: 60, c: 40 })
+  expect(game.coins).toEqual({ a: 76, c: 74 })
 })
 
 it('hoppar TV:n över omstarten får de som blev klara ändå sina tomtepengar', () => {
   let game = run(running(), redo(2), 80000)
   game = stop(stop(game, 'a', 100000), 'c', 110000)
   game = run(game, { type: 'host', action: 'skip' }, 120000)
-  expect(game.coins).toEqual({ a: 60, c: 40 })
+  expect(game.coins).toEqual({ a: 76, c: 74 })
 })
 
 it('ballongtävlingen har ingen omstart', () => {

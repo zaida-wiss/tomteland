@@ -13,7 +13,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Komponent | Vad den visar | Uppläsning finns | Ärende som löser det som saknas |
 |---|---|---|---|
 | Wyr | Would you rather | Ja | - |
-| Charades | Julcharader, även bildkorten (#928) | Ja | - |
+| Charades | Julcharader, även bildkorten (#928, på korten bara för barn, #1194) | Ja | - |
 | Ballongtavling | Ballongtävlingen | Ja | - |
 | Sorteringskampen | Sorteringskampen | Ja | - |
 | Uppdrag | Hemliga uppdrag | Ja | - |
@@ -21,7 +21,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Auktion | Auktionssalen | Nej | #604 (ingen egen uppläsning ännu) |
 | Avslojande | Avslöjandet | Nej | #604 |
 | Bokstavsgroten | Bokstavsgröten, instruktionen (aldrig orden) | Ja | - |
-| BoughtCall | Köpta samtal | Nej | #604 |
+| BoughtCall | Köpta samtal | Ja | - |
 | CharadeResult | Julcharader: de som gissat rätt | Nej | #604 |
 | Drawing | Rita-gissa, ordet och orden i protesten | Ja | - |
 | ElfPicker | Välj nisse | Nej | #604 |

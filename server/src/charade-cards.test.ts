@@ -139,17 +139,17 @@ describe('fel och rätt tryck', () => {
     expect(seen(locked, 'b', CLOCK + 60000).lock!.ms).toBe(8000)
   })
 
-  it('rätt tryck ger 80 poäng till den första, 70 till den andra, och när alla gissat rätt avslutas omgången och svaret visas', () => {
+  it('rätt tryck ger 80 poäng direkt och 70 efter 20 sekunder, och när alla gissat rätt avslutas omgången och svaret visas', () => {
     const game = started(three)
     const answer = prompt(game)
     const card = right(game, 'c')
     const one = tap(game, 'b', right(game, 'b'), CLOCK)!
     expect(seen(one, undefined, CLOCK)).toMatchObject({ finished: false, correct: [2], points: [0, 80, 0] })
     expect(seen(one, undefined, CLOCK)).not.toHaveProperty('answer')
-    const done = tap(one, 'c', card, CLOCK + 1)!
+    const done = tap(one, 'c', card, CLOCK + 20000)!
     expect(seen(done, undefined, CLOCK)).toMatchObject({ finished: true, correct: [2, 3], answer, points: [0, 80, 70] })
     expect(done.coins).toBeUndefined()
-    expect(tap(done, 'c', card, CLOCK + 2)).toBeUndefined()
+    expect(tap(done, 'c', card, CLOCK + 20001)).toBeUndefined()
   })
 
   it('när tiden går ut utan rätt tryck visas svaret och ingen får poäng', () => {

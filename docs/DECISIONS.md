@@ -3,6 +3,31 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
+Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
+
+Tolkningar (tagna enligt rekommendation, inte bekräftade): en sekunds tystnad spelas först, så att mobilen hinner till örat. Det köpta samtalet behåller avvisningen och att ledtråden kommer tre sekunder efter svaret. Ljudknappen finns i samtalet tills man lägger på. Telefoner där webbläsaren inte kan välja luren, i dag Android, spelar också direkt, i högtalaren eller hörlurarna.
+
+## 2026-12-30 – Bokstavsgröten för barn: läsljud och bild (ägaren, [#1222](https://github.com/zaida-wiss/tomteland/issues/1222), [#1225](https://github.com/zaida-wiss/tomteland/issues/1225))
+Ägaren: ”på Bokstavsgröten ska barnen kunna trycka på en bokstav och få höra hur det låter” och ”när du har klarat av ett ord så ska det komma en liten bild på det ordet. För barnen.” Tolkningar och vilka ord som saknar bild står i [specen](specs/minispel/bokstavsgroten.md#läsljud).
+
+## 2026-12-30 – Poäng på tid byggt (ägaren, [#1218](https://github.com/zaida-wiss/tomteland/issues/1218))
+Ägaren: ”det gäller både charader och Pictionary. Och alla sådana som går på tid egentligen. Ju snabbare du är, desto bättre poäng får du. Skridskoåkningen också.” Ett poäng mindre varannan sekund: med två minuters speltid 80 direkt, 20 när tiden är slut och 0 om man inte klarar det. Gäller Julcharader, Rita-gissa, Sorteringskampen, Ballongtävlingen, Skridskoåkningen och Skridskoloppet, och ersätter deras pott och ordningspoängen (#1201). Se [minispelsreglerna](specs/minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218).
+
+Tolkningar, ej bekräftade: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden (ett poäng i sekunden på en minut, var sjätte sekund på sex minuter). I skridskoåkningen ger varje omgång poäng och de läggs ihop. Bokstavsgröten (flest ord), Gissa tiden (närmast), Paketet (längst), Reaktionsfoto (röster), Säker på det? och Would you rather räknas som att de inte går på tid och är oförändrade.
+
+## 2026-12-30 – Frågor tagna muntligt (ägaren)
+- **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen.
+- **Ljudknappen på bildkorten** ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)): den som spelar som barn har knappen under kortet, vuxna har ingen. Gäller Julcharader och Rita-gissa.
+- **Allergier** ([#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): nötter 3, mjölk 2, pälsdjur (renar) 2, saffran, gran och glitter 1 var. Allergin berättas när nissen presenteras. Varje nisse har några vanliga och några ovanliga drag, så att man kan sålla bort nissar steg för steg.
+- **Barnvyn** ([#949](https://github.com/zaida-wiss/tomteland/issues/949)): spelet gråar själv ut det som ett tips utesluter, så att barnet inte behöver förstå ledtrådens text. De mest misstänkta ligger överst.
+- **Alla 30 nissar** ([#1217](https://github.com/zaida-wiss/tomteland/issues/1217)) går att misstänka och kan vara skyldiga.
+- **Ledtrådar antecknas automatiskt** ([#1215](https://github.com/zaida-wiss/tomteland/issues/1215)) i anteckningarna.
+- **Poäng på tid** ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218)): i alla minispel på tid ger snabbare mer poäng, ett poäng mindre varannan sekund. Ersätter ordningspoängen 80, 70, 60 (#1201).
+- **Auktionen** ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)) slås på i spelet, med bara Peka ut till salu tills de andra fördelarna fungerar. Utvecklingsläget säljer alla fem. Berättaren säger då bara vad Peka ut är.
+
+Tolkningar, ej bekräftade: poängen börjar på 80 och slutar på 20 vid två minuters speltid, och 0 om man inte klarar det. Vuxna stryker själva, barnet får ändra graden efteråt och det gråade får även ett kryss. Automatiska anteckningar blir en punkt per ledtråd, utan separat logg.
+
 ## 2026-12-28 – Nissarna har fötterna på isen (ägaren, [#1207](https://github.com/zaida-wiss/tomteland/issues/1207))
 ”Nissen får gärna ha fötterna på isen även om nissen inte har några skridskor.” Gäller båda skridskobanorna, på alla avstånd. Bara i ett hopp är nissen i luften. Tolkning, ej bekräftad: en liten skugga under fötterna, och namnet står under dem också på hinderbanan.
 
@@ -1158,7 +1183,6 @@ Regeln gäller före nytt arbete, och efter två misslyckade försök lyfts äre
 
 | Beslut | Implementerat |
 |---|---|
-| Alla 30 nissar kan vara skyldiga | [Urvalet](../server/src/mystery.ts) och [gissningen](../server/src/server.ts) använder deltagarnas platser. |
 | En pott per minispel, utdelad efter hela spelet | [Julcharader](../server/src/charades.ts) delar ut efter varje charad. |
 
 ## Senaste godkännanden
@@ -1452,5 +1476,5 @@ Tolkningar, ej bekräftade: nedräkningen efter sista Redo är 8 sekunder, så a
 Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny uppställning. Den som väntar på sin tur får öva med knappen Öva, som förut.
 
 ## 2026-12-28 – Snabbast rätta får mest i Julcharader och Rita-gissa (ägaren, ärende #1201)
-"I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#snabbast-får-mest-ägaren-2026-12-28) och [Rita-gissa](specs/minispel/rita-gissa.md).
+"I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#poäng-på-tid-ägaren-2026-12-30-1218) och [Rita-gissa](specs/minispel/rita-gissa.md).
 Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.

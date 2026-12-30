@@ -16,7 +16,7 @@ Det enklaste är valt. Ändra det ägaren vill.
 
 - Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
 - En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
-- Kortast sammanlagd tid vinner. Bland lika tider går den som kom längst före. Potten är 50 tomtepengar per spelare, fördelad efter placering mellan dem som har klarat minst en rad hinder eller kommit i mål.
+- Varje omgång man kommer i mål ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 till 20 över omgångens minut. Den som kraschar eller inte hinner får 0 för omgången. Flest poäng sammanlagt vinner, vid lika den med kortast sammanlagd tid och sedan den som kom längst. Poängen är tomtepengarna, utan pott (ägaren 2026-12-30, #1218).
 - [Övning före Redo](#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje omgång.
 - Minst 2 spelare. På egen hand används provläget.
 - Tappar TV:n anslutningen pausas spelet. En spelare som tappar anslutningen väntas inte in.

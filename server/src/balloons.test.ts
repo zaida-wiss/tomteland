@@ -37,3 +37,10 @@ it('utvecklingsläget hoppar till ballongtävlingen, där förberedelsen har bö
   const game = devJump(newGame(), players, 'balloons', 1000)!
   expect(view(game, undefined, 1000).sorting).toMatchObject({ kind: 'balloons', stage: 'preparation', remaining: 60000 })
 })
+
+// #1218: Ballongtävlingen går också på tid, och följer Sorteringskampen.
+it('ger poäng efter tiden, och 0 till den som inte blev klar', () => {
+  let game = run(running(), { type: 'stop', player: 'b' }, 91000)
+  game = run(game, { type: 'timeout' }, START + 360000)
+  expect(game.coins).toEqual({ b: 77 })
+})

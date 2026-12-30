@@ -144,6 +144,8 @@ export interface GameView {
   /** Berättaren pratar just nu. Mobilerna säger ”Titta på TV:n” (#583). */
   narrating?: boolean
   names?: string[]
+  /** Alla 30 nissar i byn med bild-id och namn, i ordningen N01–N30 (#1217). Alla går att misstänka. */
+  nissar?: { id: string, name: string }[]
   /** Introt på TV:n: alla nissar med sin bybo och alla byns bybor. */
   story?: { alarm: string }
   tone?: Tone
@@ -172,7 +174,8 @@ export interface GameView {
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
-    active?: { villager: string, name: string, clue: string }
+    /** `hello` och `clip` är röstklippen för hälsningen och ledtråden (#1224). */
+    active?: { villager: string, name: string, clue: string, hello: string, clip: string }
     /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
     queued?: true
   }
@@ -396,8 +399,8 @@ export interface GameView {
   /** Finns bara när tidig gissning är öppen (efter sjätte minispelet), för den egna spelaren. Innehåller aldrig lösningen. */
   guess?: {
     canGuess: boolean, attemptsLeft: number
-    /** Nissar (platsnummer) och paketets föremål, platser och motiv att välja bland. */
-    options: { culprit: number[], item: string[], place: string[], motive: string[] }
+    /** Alla nissars bild-id (#1217) och paketets föremål, platser och motiv att välja bland. */
+    options: { culprit: string[], item: string[], place: string[], motive: string[] }
   }
   /** Finalens förseglade slutgissning. Aldrig svar eller vem som hade rätt. Platser räknas från 1. */
   final?: {
@@ -414,8 +417,8 @@ export interface GameView {
   guessResults?: { seat: number, correct: number }[]
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
-  /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är platsnumret. */
-  reveal?: { culprit: number, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
+  /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är nissens bild-id. */
+  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean
@@ -474,10 +477,10 @@ export interface ClientEvents {
   /** Gissarens tryck på ett bildkort i julcharader (#906). */
   charadeguess: (phase: Phase, card: string) => void
   vote: (phase: Phase, cleared: boolean) => void
-  /** Tidig gissning: nissens platsnummer samt föremål, plats och motiv. */
-  guess: (seat: number, item: string, place: string, motive: string) => void
+  /** Tidig gissning: nissens bild-id samt föremål, plats och motiv. */
+  guess: (culprit: string, item: string, place: string, motive: string) => void
   /** Finalens förseglade slutgissning: 0–2 gissningar. */
-  seal: (guesses: { seat: number, item: string, place: string, motive: string }[]) => void
+  seal: (guesses: { culprit: string, item: string, place: string, motive: string }[]) => void
   /** Auktionen (#491): ett dolt bud på en sak i utbudet, minst 1 och högst det man har. */
   bid: (kind: Advantage['kind'], amount: number) => void
   /** Auktionen (#491): avstå från att bjuda. */
