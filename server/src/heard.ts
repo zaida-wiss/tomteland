@@ -1,6 +1,7 @@
 import type { Framkommet } from '@tomteland/shared'
 import { ALLERGIES, allergyOf, type Allergy } from './allergies.js'
 import { heardSentences } from './clueDeal.js'
+import { LEVELS } from './egenheter.js'
 import type { Game } from './engine.js'
 import { NISSAR } from './nisseTexter.js'
 
@@ -25,6 +26,15 @@ export function aboutNissar(game: Game, player: string, villagers: { id: string,
     const allergy = allergyOf(villagers, villager.id)
     if (!allergy || !(values.has(allergy) || values.has('ingen')) || game.heard?.[player]?.includes(villager.id)) continue
     add(villager.id, { text: ALLERGIES[allergy].about, private: true })
+  }
+  // En hörd ledtråd om en egenhet (#1270) skriver upp vilka nissar som har den.
+  const egenheter = new Set(heardSentences(game, player).flatMap(clue => clue.id.match(/egen-\w+-\d+$/)?.[0] ?? []))
+  for (const egenhet of egenheter) {
+    const [, level, group] = egenhet.split('-')
+    const i = LEVELS.findIndex(l => l.id === level)
+    for (const [id, groups] of Object.entries(game.mystery?.egenheter ?? {})) {
+      if (groups[i] === Number(group)) add(id, { text: LEVELS[i]!.texts[Number(group)]!.about, private: true })
+    }
   }
   for (const found of game.found ?? []) {
     if (NISSAR[found.about] && (!found.player || found.player === player)) add(found.about, { text: found.text, ...found.player && { private: true as const } })

@@ -1,6 +1,7 @@
 // Ledtrådarna i samtalen (#904). Sanningen stannar här: en ledtråd säger bara vad den utesluter.
 // TEXTERNA ÄR UTKAST, INTE GODKÄNDA (bara tonen och föremålens namn är godkända). Se kommentaren på #904.
 import { ALLERGIES, type Allergy } from './allergies.js'
+import { LEVELS, clueId, type Egenheter } from './egenheter.js'
 import type { Solution } from './story-blocks.js'
 
 export type Field = keyof Solution
@@ -58,51 +59,22 @@ const TRAITS: Trait[] = [
   ] }
 ]
 
-// En kandidat som går bort: nissen efter sitt ID, det andra efter sitt värde i katalogen.
+// En kandidat som går bort, efter sitt värde i katalogen. Nissar sållas aldrig på namn, bara på egenheter (#1266).
+// Alla ledtrådar är sanna. Några säger varifrån uppgiften kommer, så att man funderar på källan (ägaren 2026-12-30).
 const FREE: Record<string, { id: string, text: string }> = {
-  N01: { id: 'fri-N01', text: 'Kanel gräddade bullar hemma hela kvällen. Det var inte Kanel.' },
-  N02: { id: 'fri-N02', text: 'Gran satt tyst och väntade tillsammans med en vän hela kvällen. Det var inte Gran.' },
-  N03: { id: 'fri-N03', text: 'Knäck berättade skämt, och alla som lyssnade såg hen där. Det var inte Knäck.' },
-  N04: { id: 'fri-N04', text: 'Snö undersökte hur en gammal klocka fungerar, med grannen, hela kvällen. Det var inte Snö.' },
-  N05: { id: 'fri-N05', text: 'Lingon diskuterade högljutt med grannen hela kvällen. Det var inte Lingon.' },
-  N06: { id: 'fri-N06', text: 'Peppar löste ett klurigt pussel vid köksbordet, mitt framför sin mamma. Det var inte Peppar.' },
-  N07: { id: 'fri-N07', text: 'Stjärna visade sina resebilder för hela familjen. Det var inte Stjärna.' },
-  N08: { id: 'fri-N08', text: 'Frost städade sina lådor hemma och grannen såg det. Det var inte Frost.' },
-  N09: { id: 'fri-N09', text: 'Mistel hjälpte en främling att hitta hem. Det var inte Mistel.' },
-  N10: { id: 'fri-N10', text: 'Kotte lagade en trasig stol och hamrade hela kvällen. Det var inte Kotte.' },
-  N11: { id: 'fri-N11', text: 'Glögg höll en ensam granne sällskap hela kvällen. Det var inte Glögg.' },
-  N12: { id: 'fri-N12', text: 'Björk var på en lång promenad i grannbyn med en kompis. Det var inte Björk.' },
-  N13: { id: 'fri-N13', text: 'Tistel säger att hen var hemma, och hen ljuger aldrig. Det var inte Tistel.' },
-  N14: { id: 'fri-N14', text: 'Mandel satt och ställde frågor till sin mormor hela kvällen. Det var inte Mandel.' },
-  N15: { id: 'fri-N15', text: 'Natt tittade på stjärnorna tillsammans med en vän. Det var inte Natt.' },
-  N16: { id: 'fri-N16', text: 'Kardemumma gjorde om sitt julkort tills det blev helt rätt. Det var inte Kardemumma.' },
-  N17: { id: 'fri-N17', text: 'Polka dansade för full publik hela kvällen. Det var inte Polka.' },
-  N18: { id: 'fri-N18', text: 'Enris höll sitt löfte och var barnvakt hela kvällen. Det var inte Enris.' },
-  N19: { id: 'fri-N19', text: 'Ljus hjälpte två kompisar att bli sams igen. Det var inte Ljus.' },
-  N20: { id: 'fri-N20', text: 'Skymning somnade i soffan bredvid sin syster, mitt i sina funderingar. Det var inte Skymning.' },
-  N21: { id: 'fri-N21', text: 'Krydda drog skämt vid middagsbordet hela kvällen. Det var inte Krydda.' },
-  N22: { id: 'fri-N22', text: 'Mossa satt hos ett sjukt djur och gick ingenstans. Det var inte Mossa.' },
-  N23: { id: 'fri-N23', text: 'Kola visade upp sina konster för många som tittade på. Det var inte Kola.' },
-  N24: { id: 'fri-N24', text: 'Måne nattade de små och satt kvar hos dem. Det var inte Måne.' },
-  N25: { id: 'fri-N25', text: 'Pärla pyntade sitt fönster och alla såg hen därinne. Det var inte Pärla.' },
-  N26: { id: 'fri-N26', text: 'Järnek bar tunga lådor åt en granne hela kvällen. Det var inte Järnek.' },
-  N27: { id: 'fri-N27', text: 'Saffran ville plötsligt ha en snöbollsfest och var med hela tiden. Det var inte Saffran.' },
-  N28: { id: 'fri-N28', text: 'Glitter pratade i telefon i flera timmar. Det var inte Glitter.' },
-  N29: { id: 'fri-N29', text: 'Halm byggde en tokig uppfinning hemma medan syskonen hejade. Det var inte Halm.' },
-  N30: { id: 'fri-N30', text: 'Julros satt hos en förkyld vän hela kvällen. Det var inte Julros.' },
   'torget': { id: 'fri-P01', text: 'Det var fullt med folk på torget hela kvällen. Det hände inte där.' },
   'gamla biblioteket': { id: 'fri-P02', text: 'Biblioteket var låst den kvällen. Det hände inte där.' },
-  'skogsstigen': { id: 'fri-P03', text: 'På skogsstigen låg nysnö utan ett enda spår. Det hände inte där.' },
+  'skogsstigen': { id: 'fri-P03', text: 'Jag såg det själv: nysnön på skogsstigen hade inga spår. Det hände inte där.' },
   'verkstaden': { id: 'fri-P04', text: 'I verkstaden var det städning hela kvällen. Ingen såg något. Det hände inte där.' },
   'frusna sjön': { id: 'fri-P05', text: 'Isen på sjön var avspärrad. Det hände inte där.' },
-  'kyrkan': { id: 'fri-P06', text: 'I kyrkan övade kören hela kvällen. Det hände inte där.' },
-  'bastun': { id: 'fri-P07', text: 'Bastun var kall och stängd. Det hände inte där.' },
+  'kyrkan': { id: 'fri-P06', text: 'Jag hörde dem själv: kören övade i kyrkan hela kvällen. Det hände inte där.' },
+  'bastun': { id: 'fri-P07', text: 'Städerskan har berättat att bastun var kall och stängd. Det hände inte där.' },
   'pepparkaksbageriet': { id: 'fri-P08', text: 'Bagaren stod vid ugnen hela tiden. Det hände inte i bageriet.' },
-  'stallet': { id: 'fri-P09', text: 'Renarna sov lugnt hela natten. Det hände inte i stallet.' },
+  'stallet': { id: 'fri-P09', text: 'Stallpojken har berättat att renarna sov lugnt hela natten. Det hände inte i stallet.' },
   'julpostkontoret': { id: 'fri-P10', text: 'Postmästaren räknade paket hela kvällen. Det hände inte på julpostkontoret.' },
   'lykta': { id: 'fri-F01', text: 'Lyktan hängde orörd på sin krok. Det var inte lyktan.' },
   'bjällra': { id: 'fri-F02', text: 'Bjällran har inte hörts en enda gång. Det var inte bjällran.' },
-  'nyckel': { id: 'fri-F03', text: 'Nyckeln låg kvar i tomtemors ficka. Det var inte nyckeln.' },
+  'nyckel': { id: 'fri-F03', text: 'Tomtemor har själv sagt att nyckeln låg kvar i hennes ficka. Det var inte nyckeln.' },
   'pepparkaksform': { id: 'fri-F04', text: 'Pepparkaksformen var full av intorkad deg. Det var inte formen.' },
   'rött band': { id: 'fri-F05', text: 'Bandet satt kvar på sin rulle. Det var inte bandet.' },
   'vante': { id: 'fri-F06', text: 'Vanten låg och torkade, blöt och glömd. Det var inte vanten.' },
@@ -153,6 +125,20 @@ for (const id of Object.keys(ALLERGIES) as Allergy[]) {
 TEXTS['allergi-ingen'] = NONE
 TEXTS['inte-allergi-ingen'] = SOME
 
+for (const [level, { texts }] of LEVELS.entries()) {
+  for (const [group, { yes, no }] of texts.entries()) {
+    if (yes) TEXTS[clueId(level, group)] = yes
+    if (no) TEXTS['inte-' + clueId(level, group)] = no
+  }
+}
+
+// De delade nivåerna sållar som andra drag. Den helt egna tar bort en i taget.
+const egenTraits = (egenheter: Egenheter, culprits: string[]): Trait[] => LEVELS.slice(0, -1).map((level, i) => ({
+  field: 'culprit', groups: level.texts.map(({ yes, no }, group) => ({
+    key: clueId(i, group), yes: yes!, ...no && { no }, members: culprits.filter(id => egenheter[id]![i] === group)
+  }))
+}))
+
 function allergyTrait(allergies: Allergies, culprits: string[]): Trait {
   return { field: 'culprit', groups: [...Object.keys(ALLERGIES) as Allergy[], undefined].map(allergy => {
     const key = 'allergi-' + (allergy ?? 'ingen')
@@ -181,66 +167,111 @@ function shuffle<T>(values: T[], draw: Draw) {
 }
 
 // Meningen om en egenskap som stämmer både på svaret och på lockkandidaten.
-function shared(trait: Trait, choices: string[], solution: string, decoy: string): Clue | undefined {
+function shared(trait: Trait, choices: string[], solution: string, decoy: string, draw: Draw): Clue | undefined {
   const rest = (group: Group) => choices.filter(value => !group.members.includes(value))
   const both = trait.groups.find(group => group.members.includes(solution) && group.members.includes(decoy))
   if (both) return { id: both.key, field: trait.field, out: rest(both) }
-  const neither = trait.groups.filter(group => group.no && !group.members.includes(solution) && !group.members.includes(decoy))
-    .map(group => ({ id: 'inte-' + group.key, field: trait.field, out: choices.filter(value => group.members.includes(value)) }))
-  return neither.sort((a, b) => b.out.length - a.out.length)[0]
+  const neither = trait.groups.filter(group => group.no && !group.members.includes(solution) && !group.members.includes(decoy)
+    && group.members.some(value => choices.includes(value)))
+  const group = neither[draw(neither.length || 1)]
+  return group && { id: 'inte-' + group.key, field: trait.field, out: choices.filter(value => group.members.includes(value)) }
 }
 
-// Fakta för ett fält: egenskaper och namn som tar bort allt utom svaret och en lockkandidat, och sist den.
-function narrow(field: Field, choices: string[], solution: string, draw: Draw, extra: Trait[]) {
-  const traits = [...TRAITS, ...extra].filter(trait => trait.field === field)
-  const alike = (value: string) => traits.filter(trait => trait.groups.some(g => g.members.includes(value) && g.members.includes(solution))).length
+// Lockkandidaten: den som liknar svaret mest. Samma för alla, så att delade ledtrådar aldrig löser fältet i förväg.
+function lure(field: Field, choices: string[], solution: string, traits: Trait[], draw: Draw) {
+  const own = traits.filter(trait => trait.field === field)
+  const alike = (value: string) => own.filter(trait => trait.groups.some(g => g.members.includes(value) && g.members.includes(solution))).length
   const others = choices.filter(value => value !== solution)
   const best = Math.max(...others.map(alike))
   const closest = others.filter(value => alike(value) === best)
-  const decoy = closest[draw(closest.length)]!
-  const left = new Set(others.filter(value => value !== decoy))
-  const facts: Clue[] = []
-  const add = (clue?: Clue) => {
-    if (!clue || !clue.out.some(value => left.has(value))) return
-    clue.out.forEach(value => left.delete(value))
-    facts.push(clue)
-  }
-  for (const trait of shuffle(traits, draw)) add(shared(trait, choices, solution, decoy))
-  for (const value of [...left]) add(free(field, value))
-  return { facts, last: free(field, decoy) }
+  return closest[draw(closest.length)]!
 }
+
+// En spelares meningar för ett fält: först drag, sedan en i taget tills bara svaret och lockkandidaten står kvar.
+// Ingen mening får vara överflödig, så att den säger något nytt i vilken ordning den än hörs.
+function facts(field: Field, choices: string[], solution: string, decoy: string, clues: Clue[], single: (value: string) => Clue) {
+  const left = new Set(choices.filter(value => value !== solution && value !== decoy))
+  let result: Clue[] = []
+  const add = (clue: Clue) => {
+    if (!clue.out.some(value => left.has(value))) return
+    clue.out.forEach(value => left.delete(value))
+    result.push(clue)
+  }
+  clues.forEach(add)
+  for (const value of [...left]) add(single(value))
+  for (const clue of [...result].reverse()) {
+    const others = new Set(result.filter(other => other !== clue).flatMap(other => other.out))
+    if (clue.out.every(value => others.has(value))) result = result.filter(other => other !== clue)
+  }
+  return result
+}
+
+// Meningarna om att den skyldige inte hör till en grupp: varje sållar bara bort några.
+const ruledOut = (trait: Trait, choices: string[], solution: string, decoy: string): Clue[] => trait.groups
+  .filter(group => group.no && !group.members.includes(solution) && !group.members.includes(decoy))
+  .map(group => ({ id: 'inte-' + group.key, field: trait.field, out: choices.filter(value => group.members.includes(value)) }))
 
 export const CALLS = 9
 
-/** De nio ledtrådarna: fem med det mesta, sedan en lockkandidat i taget. Den sista löser föremålet. */
-export function createCalls(choices: Choices, solution: Solution, draw: Draw, allergies?: Allergies): Clue[][] {
-  const extra = allergies ? [allergyTrait(allergies, choices.culprit)] : []
-  const fields = Object.fromEntries((Object.keys(choices) as Field[])
-    .map(field => [field, narrow(field, choices[field], solution[field], draw, extra)])) as Record<Field, ReturnType<typeof narrow>>
-  const facts = shuffle(Object.values(fields).flatMap(field => field.facts), draw)
-  // Ett litet utbud kan ge färre fakta än samtal. Då bekräftar resten något redan uteslutet.
-  const spare = confirmations({ calls: [facts] })
-  while (facts.length < 5 && spare.length) facts.push(spare.shift()!)
-  const calls: Clue[][] = Array.from({ length: 5 }, () => [])
-  // Längsta meningen först, alltid till det kortaste samtalet, så att inget samtal blir en vägg av text på en liten mobil.
-  const length = (call: Clue[]) => clueText(call).length
-  for (const fact of [...facts].sort((a, b) => length([b]) - length([a]))) {
-    [...calls].sort((a, b) => length(a) - length(b))[0]!.push(fact)
+export type Deal = {
+  /** Varje mening som kan sägas i spelet, efter sitt ID. */
+  clues: Record<string, Clue>
+  /** Alla samtal som delas ut, som mening-ID:n. Lika samtal står en gång. */
+  calls: string[][]
+  /** Varje spelares nio samtal i ordning, som platser i `calls`. */
+  order: Record<string, number[]>
+}
+
+/**
+ * Nio egna samtal till var och en (#1266): meningarna fördelas jämnt, lockkandidaterna i vem, var och varför
+ * går bort i samtal 6–8 och föremålets i samtal 9.
+ */
+export function createCalls(choices: Choices, solution: Solution, players: string[], draw: Draw,
+  egenheter: Egenheter, allergies?: Allergies): Deal {
+  const [half, ...shares] = egenTraits(egenheter, choices.culprit) as [Trait, ...Trait[]]
+  // Utöver egenheterna: det som syns på nissen och allergin.
+  const other = [...TRAITS.filter(trait => trait.field === 'culprit'),
+    ...allergies ? [allergyTrait(allergies, choices.culprit)] : []]
+  const traits = [...TRAITS, half, ...shares, ...allergies ? [allergyTrait(allergies, choices.culprit)] : []]
+  const fields = Object.keys(choices) as Field[]
+  const decoys = Object.fromEntries(fields.map(field =>
+    [field, lure(field, choices[field], solution[field], traits, draw)])) as Record<Field, string>
+  const single = (field: Field) => (value: string): Clue => {
+    if (field !== 'culprit') return free(field, value)
+    const level = LEVELS.length - 1
+    return { id: 'inte-' + clueId(level, egenheter[value]![level]!), field, out: [value] }
   }
-  const late = shuffle([fields.culprit.last, fields.motive.last, fields.place.last], draw)
-  return [...calls, ...late.map(clue => [clue]), [fields.item.last]]
-}
-
-/** Samma ledtrådar i egen ordning för var och en. Den sista kommer sist för alla. */
-export function createOrder(players: string[], draw: Draw): Record<string, number[]> {
-  return Object.fromEntries(players.map(player =>
-    [player, [...shuffle([0, 1, 2, 3, 4], draw), ...shuffle([5, 6, 7], draw), 8]]))
-}
-
-/** Sådant egenskaperna redan har uteslutit, som ett köpt samtal kan bekräfta när inget nytt finns att sälja. */
-export function confirmations({ calls }: { calls: Clue[][] }): Clue[] {
-  const facts = calls.flat()
-  const named = new Set(facts.filter(clue => clue.id.startsWith('fri-')).flatMap(clue => clue.out))
-  const out = new Set(facts.filter(clue => clue.field === 'culprit').flatMap(clue => clue.out))
-  return [...out].filter(value => !named.has(value)).map(value => free('culprit', value))
+  const deal: Deal = { clues: {}, calls: [], order: {} }
+  const seen = new Map<string, number>()
+  const save = (call: Clue[]) => {
+    const ids = call.map(clue => clue.id)
+    for (const clue of call) deal.clues[clue.id] = clue
+    const key = ids.join('+')
+    if (!seen.has(key)) seen.set(key, deal.calls.push(ids) - 1)
+    return seen.get(key)!
+  }
+  // Vem sållas på egenheterna: hälften på en gång, sedan några i taget. Vad, var och varför får ett drag var.
+  const sifting = (field: Field): Clue[] => {
+    const solved = solution[field], decoy = decoys[field]
+    const pick = (trait: Trait) => shared(trait, choices[field], solved, decoy, draw)
+    if (field !== 'culprit') return shuffle(traits.filter(t => t.field === field), draw).map(pick).filter(c => !!c).slice(0, 1)
+    const first = pick(half)
+    // Bara drag som tar bort några få, så att ingen mening löser för mycket på en gång.
+    const [visible] = shuffle(other.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)).filter(c => c.out.length <= 8), draw)
+    const some = shuffle(shares.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)), draw).slice(0, 3)
+    return [...first ? [first] : [], ...some, ...visible ? [visible] : []]
+  }
+  // Längsta meningen först, alltid till samtalet med minst att säga, så att inget blir en vägg av text.
+  const length = (call: Clue[]) => clueText(call).length
+  for (const player of players) {
+    const own = fields.flatMap(field => facts(field, choices[field], solution[field], decoys[field], sifting(field), single(field)))
+    const late = shuffle((['culprit', 'motive', 'place'] as Field[]).map(field => single(field)(decoys[field])), draw)
+    const calls: Clue[][] = [[], [], [], [], [], ...late.map(clue => [clue]), [single('item')(decoys.item)]]
+    for (const fact of shuffle(own, draw).sort((a, b) => length([b]) - length([a]))) {
+      [...calls].sort((a, b) => a.length - b.length || length(a) - length(b))[0]!.push(fact)
+    }
+    const places = [...shuffle(calls.slice(0, 5), draw), ...shuffle(calls.slice(5, 8), draw), calls[8]!]
+    deal.order[player] = places.map(save)
+  }
+  return deal
 }

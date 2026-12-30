@@ -2,7 +2,7 @@
 [Till spelreglerna](../../GAME_SPEC.md)
 
 ## Mysterium
-Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; ledtrådar bara i privata samtal på mobilen. Efter sjätte minispelet ska en tidig gissning vara en chansning på cirka 10 %. Vem får gå att lösa tidigare, men alla fyra tillsammans ska vara [svåra före slutet](#beslutat-2026-12-30-men-inte-byggt). Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
+Slumpa ett kompatibelt scenario ur scenariobanken för valt spelläge; välj kompatibel skyldig, motiv, föremål och plats vid start och lås sanningen. Förskrivna kombinerbara berättelseblock, ledtrådar och sidoberättelser. Mystery Creator och Validator specificeras separat. Verifierbara fakta skiljs från rykten. Nödvändig information får inte permanent förloras genom tävlingsresultat. Rättvist antal individuella observationsmöjligheter; ledtrådar bara i privata samtal på mobilen. Efter sjätte minispelet ska en tidig gissning vara en chansning på cirka 10 %. Vem får gå att lösa tidigare, men alla fyra tillsammans ska vara [svåra före slutet](#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade). Återanvänd presentationsmallar i MVP; ingen permanent mysterihistorik. Finalen förklarar sambanden.
 
 ## Aldrig mord med barn
 Ägaren 2026-12-28, [#1133](https://github.com/zaida-wiss/tomteland/issues/1133). Hårt krav: ”Mord får absolut inte vara mysteriet om det finns barn med och spelar.” Gäller oavsett vald ton. Övriga händelser i tonen får lottas.
@@ -19,11 +19,12 @@ Varje samtals ledtråd ska antingen stärka eller minska misstanken mot minst et
 ### Så byggs ledtrådarna (tolkningar 2026-12-30, ej bekräftade)
 Koden står i `server/src/clues.ts`. **Texterna är utkast som ägaren inte har godkänt** (bara tonen och föremålens namn är godkända).
 
-- Nio samtal, ett per plats. Samtal 1–5 innehåller det mesta, 6–8 friar var sin sista misstänkt (skyldig, motiv, plats) och samtal 9 det sista föremålet. Alla får samma, i egen ordning för 1–5 och 6–8. Samtal 9 är sist för alla.
-- Den skyldige sållas på drag som syns i bilderna: hår, luvans färg och om luvan har bjällra eller tofs ([tabellen](../design/NISSE_EGENSKAPER.md)), och sedan på namn. Sysslorna används inte, eftersom spelet inte visar dem.
-- Den skyldige sållas också på allergin, som lottas före mysteriet. Vem som inte tål vad får man veta av nissen; när man har hört en sådan ledtråd står de nissarnas allergi dessutom i spelboken, så att de egna samtalen räcker.
-- Ett samtal har en eller flera meningar och börjar ”Psst … jag har hört något.”
-- Köpta samtal ger en ledtråd i förväg, aldrig den sista. Finns inget nytt bekräftar de något som redan är uteslutet. Delade eller köpta ledtrådar ger därför aldrig en entydig lösning före sista varvet.
+- Var och en får nio **egna** samtal, ett per plats ([#1266](https://github.com/zaida-wiss/tomteland/issues/1266)). Meningarna fördelas jämnt över samtalen. De tre sista misstänkta i vem, var och varför går bort i samtal 6–8 och det sista föremålet i samtal 9. De går bort för alla på samma ställe, så att delade ledtrådar aldrig ger alla fyra före sista samtalet. Vem får däremot gå att lösa tidigare.
+- Varje mening utesluter något som ingen annan av ens egna meningar utesluter. Därför säger varje eget samtal något nytt.
+- Den skyldige sållas på egenheter ([#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)): en delad med 15, några som inte stämmer bland de delade med 7–8 och 3–4, och sedan en helt egen i taget. Dessutom ett drag som syns ([tabellen](../design/NISSE_EGENSKAPER.md)) eller allergin. Ingen mening namnger en nisse. Vem som har vad lottas för varje spel, och när man har hört en egenhet står det i spelboken vilka som har den. Egenheterna står i `server/src/egenheter.ts`.
+- Allergin lottas före mysteriet. Vem som inte tål vad får man veta av nissen, eller när man har hört en sådan ledtråd.
+- Ett samtal har en eller flera meningar och börjar ”Psst … jag har hört något.” Några säger varifrån uppgiften kommer. Alla är sanna.
+- Ett köpt samtal ger en mening ur ett eget kommande samtal, som har kvar minst en. Föremålet i sista samtalet säljs aldrig. Finns inget nytt säljs inget samtal.
 - En ledtråd som inte hunnit höras när spelet går till finalen ringer där, före gissningen.
 - De åtta föremålen och de tio motiven gäller alla toner.
 
@@ -31,13 +32,10 @@ Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla av
 Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
 
 ## Beslutat 2026-12-30 men inte byggt
-Koden gör ännu som ovan under ”Så byggs ledtrådarna”. Besluten står i [beslut](../DECISIONS.md).
+Koden lottar ännu vad, var och varför. Besluten står i [beslut](../DECISIONS.md).
 
-- Varje samtal, anonymt eller köpt, ger en sann ledtråd som minskar alternativen i vem, vad, var eller varför, och säger aldrig rakt ut att en nisse är skyldig eller oskyldig ([#1266](https://github.com/zaida-wiss/tomteland/issues/1266)).
-- Ledtrådarna delas ut jämnt under hela spelet, olika för olika spelare. Det behövs många samtal för att lösa allt.
-- Vem får gå att peka ut tidigare. Alla fyra ska vara svåra att få före slutet.
-- Nissarnas egenheter i nivåer (hälften, fjärdedel, åttondel, helt egen), med förtjusningar, rädslor och allergier, är huvudvägen till vem och skiljer sig mellan mysterier ([#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)).
-- Varje mysterium har en egen fast, rolig förklaring med bestämt föremål och motiv. Vem och var lottas. Förklaringen visas vid avslöjandet ([#1275](https://github.com/zaida-wiss/tomteland/issues/1275)).
+- I varje mysterium är vad, var och varför förutbestämda, med en rolig förklaring som visas vid avslöjandet. Bara vem lottas ([#1275](https://github.com/zaida-wiss/tomteland/issues/1275)).
+- Mysteriet väljs före start och får en egen bild ([#1277](https://github.com/zaida-wiss/tomteland/issues/1277)).
 
 ## Sanna ledtrådar i första versionen (ägaren 2026-12-30)
 Varje ledtråd, rykte, larm och köpt uppgift är sann. Några får ange sin källa (vem som såg eller hörde), så att man tänker till om källkritik, men ingen får bli vilseledd. Vad ovan säger om att skilja fakta från rykten gäller en senare version, [#1267](https://github.com/zaida-wiss/tomteland/issues/1267).
@@ -53,7 +51,7 @@ Alla får det anonyma samtalet gratis varje varv. Fler samtal kan köpas för to
 
 Det sista samtalet kommer i detektivstugan före tionde minispelet. Det ersätter därför formuleringen att ingen entydig lösning får finnas före tionde minispelet: gränsen går vid det sista varvets samtal.
 
-I dagens kod får alla samma ledtrådar i olika ordning (2026-12-26). Det är [ersatt](#beslutat-2026-12-30-men-inte-byggt): spelarna ska få olika ledtrådar.
+Spelarna får olika ledtrådar (ägaren 2026-12-30). Det ersätter att alla får samma i olika ordning (2026-12-26).
 
 Delade ledtrådar och köpta samtal ger inte alla fyra tidigare (tolkning 2026-12-30, ej bekräftad, samma som [Validator](MYSTERY_VALIDATOR_SPEC.md#progression)).
 
