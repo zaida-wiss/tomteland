@@ -1,6 +1,6 @@
 # Minispel
 Ärenden för minispel: [#451](https://github.com/zaida-wiss/tomteland/issues/451) (knapp för platser), [#452](https://github.com/zaida-wiss/tomteland/issues/452) (knapp för minispel), [#454](https://github.com/zaida-wiss/tomteland/issues/454) (namnlösa minispel), [#459](https://github.com/zaida-wiss/tomteland/issues/459) (Nisserace, stretch goal). Grillningsregler: [ärendehanteringen](../../agents/issue-tracker.md#grillning-av-minispel).
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel har [var sin fasta plats](../SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231) och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag utan pott: minispelen som går på tid ger [poäng efter tiden](#poäng-på-tid-ägaren-2026-12-30-1218), som blir tomtepengar. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel har [var sin fasta plats](../SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231) och ger [ungefär lika många poäng](#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242), som blir tomtepengar. Ingen pott delas. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
 Det finns inget sabotage: [tomtegröt och snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
@@ -141,7 +141,40 @@ Tolkningar, ej bekräftade:
 
 Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden. Tiden räknas i hela steg, och paus räknas inte.
 
-Oförändrade, eftersom de inte tävlar om att vara snabbast (tolkning, ej bekräftad): [Bokstavsgröten](bokstavsgroten.md), [Gissa tiden](tvaminuterskanslan.md), [Paketet](paketet.md), [Reaktionsfoto](reaktionsfoto.md), [Säker på det?](ska-vi-sla-vad.md) och [Would you rather](would-you-rather.md).
+## Lika många poäng i alla spel (ägaren 2026-12-30, #1241, #1242)
+Ägaren: alla minispel ger poäng, ”ju mer rätt eller ju mer snabb” man är desto mer, och ”försök att justera så att det blir rättvist och alla spel ger ungefär lika många poäng”. Ersätter potten på 50 tomtepengar per spelare och beloppen i Would you rather och Säker på det?. Ett helt minispel ger högst 80 poäng och oftast 40–60. Poängen är tomtepengarna. Reglerna ligger i [timePoints.ts](../../../server/src/timePoints.ts) och vaktas av `server/src/balans.test.ts`.
+
+| Minispel | Så räknas det |
+|---|---|
+| Julcharader, Rita-gissa | Poäng efter tiden, snittet av de charader eller teckningar man kunde gissa. Den som har visat eller ritat får lika mycket som bästa gissaren |
+| Sorteringskampen, Ballongtävlingen, Skridskoloppet | Poäng efter tiden |
+| Skridskoåkningen | Poäng efter tiden, snittet av de omgångar man åkte |
+| Gissa tiden | Efter hur nära två minuter: 80 på sekunden, 20 vid en minuts fel eller mer. Sent stopp ger 0. Omspelet avgör bara vem som vinner |
+| Bokstavsgröten | 4 poäng per löst ord eller mening, 5 för barn, högst 80 |
+| Reaktionsfoto | Har man varit med på bild: 20, och upp till 60 till efter rösterna mot den som fick flest |
+| Säker på det? | 80 delat på antalet turer man har, per klarad utmaning. Satsningarna är oförändrade |
+| Paketet | Den som samlat flest sekunder får 80, de andra i förhållande till det |
+| Would you rather | Per fråga: 3 för att svara, 5 för rätt gissning, 2 för att bli rätt gissad |
+
+Tolkningar, ej bekräftade: alla siffrorna i tabellen. Paketet räknar fortfarande en poäng i sekunden under spelet, och sekunderna avgör vem som vinner, men i resultatlistan står de omräknade, annars får en stor grupp bara några få poäng var (ersätter att sekunderna står oförändrade i listan, #1285). Spelas ett spel två varv i Bara minispel läggs båda varven ihop.
+
+## Alla får köra (ägaren 2026-12-30, #1288)
+Alla som är med får göra spelets moment (visa, rita, hålla, åka, sortera eller stoppa sin tid) i varje minispel, även när man är många. I Bara minispel får var och en göra det minst två gånger. Bokstavsgröten och Paketet är undantagna från två gånger.
+
+| Spel | När man är många | Bara minispel, två gånger |
+|---|---|---|
+| Julcharader, Rita-gissa | Så många turer att största laget hinner, minst sex | Dubbelt så många turer |
+| Säker på det? | Sex lag, en tur var (lagen gör utmaningen tillsammans) | Två turer var, minst sex |
+| Gissa tiden, Sorteringskampen, Ballongtävlingen, Skridskoloppet | Alla är med | Spelet en gång till, poängen läggs ihop |
+| Skridskoåkningen | Sex omgångar, alla åker | Spelet en gång till från 12 spelare |
+| Paketet | Fler omgångar än tre bara om någon ansluten aldrig har hållit paketet | Undantaget |
+| Would you rather, Reaktionsfoto, Bokstavsgröten | Alla samtidigt | Egna omgångar, inget ändrat |
+
+Förvalt får alla köra, hur lång tid det än tar. Före spelet kan den som styr TV:n (eller har [TV-kontrollen](../MOBIL_SPEC.md)) välja, båda valen frivilliga och diskreta på ”Snart minispel”:
+- **Kortare spel:** bara när det blir fler än sex turer eller två varv. Sex turer, eller ett varv. De som inte fick visa eller rita går först nästa gång.
+- **Välj vilka som ritar eller visar** (Julcharader och Rita-gissa): alla är valda från början. De som väljs bort gissar bara.
+
+Tolkningar, ej bekräftade: poängen och tomtepengarna i Bara minispel behålls mellan de två varven, och resultatlistan visas efter varje varv. Lagindelningen över tio spelare i Julcharader och Rita-gissa och lagen i Säker på det? från sju spelare är kvar som förut, fast ägaren säger att lag inte ska väljas automatiskt. Det är en öppen fråga. Valet av ritare gäller tills man går tillbaka till menyn.
 
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):
@@ -171,7 +204,7 @@ Gäller alla minispel, även framtida: allt som listar spelares resultat på TV:
 
 ## Gemensamma tidsgränser och avslutning (beslut 2026-12-20)
 Tidsbaserade minispel ska normalt ha en maximal speltid, definierad per minispel. Undantag kräver ett uttryckligt beslut. Sorteringskampens maximala speltid är sex minuter (360 sekunder) per omgång, utöver förberedelse och nedräkning (beslut 2026-12-24); ej slutfört uppdrag vid tidsgränsen ger 0 tomtepengar.
-Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Mobilen visar bara det egna (#981). Spelpanelen uppdateras med den totala potten efter utdelningen. Befintliga regler för pott, fördelning och tomtepengar gäller oförändrade; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
+Efter varje avslutat minispel visas på TV:n vilka deltagare som får belöning och hur många tomtepengar var och en får. Mobilen visar bara det egna (#981). Spelpanelen uppdateras med den totala potten efter utdelningen. Reglerna för [poäng](#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) och tomtepengar gäller; inget separat poängsystem införs. Utdelning får inte dupliceras vid omladdning eller återanslutning (acceptanskrav).
 Öppet: exakt presentation och animation, manuell eller automatisk övergång, samt hantering och placering av deltagare som når tidsgränsen utan att slutföra uppgiften.
 
 ## Julmusik (beslut 2026-12-28, #1109)

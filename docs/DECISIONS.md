@@ -3,6 +3,14 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
+Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
+
+## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
+Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
+
+Tolkningar, ej bekräftade: texten visas vid alla samtal, anonyma och köpta, och går att få uppläst med en ljudknapp bredvid. Den försvinner när man har svarat. Står i [mobilen](specs/MOBIL_SPEC.md#så-hörs-ett-samtal-beslut-2026-12-30).
+
 ## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
 Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
 
@@ -1580,11 +1588,19 @@ Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny u
 "I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#poäng-på-tid-ägaren-2026-12-30-1218) och [Rita-gissa](specs/minispel/rita-gissa.md).
 Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.
 
+## 2026-12-30 – Alla får köra i varje minispel (ägaren, [#1288](https://github.com/zaida-wiss/tomteland/issues/1288))
+Ägaren: ”Och minispelen, om man väljer att bara köra minispel, då ska ju alla deltagare kunna få köra minst 2 gånger var.” ”Förutom bokstavsgröten.” ”Inte heller bomben.” ”Bara se till så att alla får vara med och göra varje minispel. Även när man är många.” ”Ja, då kan det vara att lotta eller att dela in i lag.” ”Eller man kan välja, det ska inte automatiskt vara så. Vi kanske vill ha långt.” ”Eller välja vilka som ska få rita och vilka som ska få gissa till exempel.” Ersätter sex charader, sex Rita-gissa-turer och sex turer i Säker på det? oavsett antal (2026-12-27, #1011) när det inte räcker till alla. Reglerna står i [minispelen](specs/minispel/README.md#alla-får-köra-ägaren-2026-12-30-1288).
+
+Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/1285)): ”Och då är det ju de poängen man har samlat ihop under spelets gång som ska vara med i poänglistan.”
+
+## 2026-12-30 – Alla minispel ger ungefär lika många poäng (ägaren, [#1241](https://github.com/zaida-wiss/tomteland/issues/1241), [#1242](https://github.com/zaida-wiss/tomteland/issues/1242))
+Ägaren: alla minispel ska ge poäng, ”ju mer rätt eller ju mer snabb eller så, desto mer poäng ska du få” och ”försök att justera så att det blir rättvist och alla spel ger ungefär lika många poäng”. Ersätter potten på 50 per spelare (2026-12-19), Would you rathers 50 och 10 (#578), 50 för en klarad utmaning i Säker på det?, och summan av omgångarna i Julcharader, Rita-gissa, skridskoåkningen och Paketet. Ett minispel ger högst 80 och oftast 40–60. Reglerna och tolkningarna står i [minispelen](specs/minispel/README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242).
+
 ## 2026-12-30 – Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (ägaren, #969, #1306)
 Bilder och riktiga namn raderas vid midnatt för spelare som har lämnat. Den som skannar QR-koden igen kommer tillbaka som samma spelare, allt bevaras och raderingen avbryts. Orsaken: spelare har råkat trycka på Lämna mitt i spelet, så att spelet fick spelas om.
 
 Byggt (tolkningar, ej bekräftade):
-- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Att lämna kräver att den röda knappen hålls in i två sekunder, med finger, mus eller tangentbord.
+- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Bekräftelsen ändrades samma dag, se #1319 längre ner.
 - Saldo, fördelar, uppdrag och plats sparas på servern. Mobilen behåller sin identitet, spelboken och misstankarna. Spelet går vidare under tiden, och det som delas ut medan man är borta får man inte.
 - Även den som TV:n har tagit bort kommer tillbaka med QR-koden.
 - Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
@@ -1593,6 +1609,14 @@ Byggt (tolkningar, ej bekräftade):
 ## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
+
+## 2026-12-30 – Skridskobanan slingrar sig, med pilar före varje sväng (ägaren, ärende #1052)
+Banan ses snett bakifrån, en gemensam slingrande isbana där alla nissar syns, med stora pilar före varje sväng. Gäller hinderbanan på TV:n. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+Tolkningar, ej bekräftade: svängarna är bara utseende och ändrar inga regler. Med mindre rörelse är banan rak och utan skyltar. Loppet är fortsatt rakt.
+
+## 2026-12-30 – Lämna bekräftas med en röd knapp (ägaren, #1319)
+Man ska inte hålla in i två sekunder. Det ska vara en bekräftelse med en röd knapp för att lämna spelet. Ersätter håll-in från #1306.
+Tolkning, ej bekräftad: knappen heter ”Ja, lämna” och har en symbol, ligger under ”Stanna kvar” mitt på skärmen och aldrig där Lämna-symbolen satt.
 
 ## 2026-12-30 – Ny spelare kommer in mitt i spelet (ägaren, #1317)
 ”Man måste också kunna komma in som ny tomtenisse mitt i spelet.” Den nya får inte ledtrådarna som delades ut före, utan börjar skaffa nya från där spelet är. Står i [nissarna](specs/NISSAR_SPEC.md#ny-nisse-mitt-i-spelet-ägaren-2026-12-30-1317). Ersätter att ingen ny kan gå med efter start. Kravet att alla är redo (#996) gäller bara starten.

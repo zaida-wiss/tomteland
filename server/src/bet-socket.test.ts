@@ -114,8 +114,9 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   else { first.emit('stop'); first.emit('stop') }
   // #1095: den andra, som inte gjorde utmaningen, röstar.
   second.emit('vote', (await voting).phase, true)
-  expect((await result).bet).toMatchObject({ cleared: true, reward: 50 })
-  expect(await coins).toBe(50)
+  expect((await result).bet).toMatchObject({ cleared: true, reward: 26 })
+  // Två spelare: tre turer var, och 80 delat på tre (#1242).
+  expect(await coins).toBe(26)
 
   // Efter resultatet går turen vidare av sig själv.
   // #1075: nästa omgång väntar på Redo från alla.
@@ -129,9 +130,14 @@ it('kör en utmaning med barnversion, en enda utbetalning, återanslutning och p
   const next = seen(second, bet => bet.stage === 'betting')
   for (const phone of [first, second]) phone.emit('ready', phase)
   expect((await next).bet).toMatchObject({ actor: 2, mine: true })
-  // Den som är barn tittar nu och avstår, så att klockan kan starta för den andra.
+  // Den som är barn tittar nu och satsar, så att klockan kan starta för den andra.
   const cleared = seen(second, bet => bet.stage === 'ready')
-  first.emit('wager', 'abstain', 0)
+  first.emit('wager', 'yes', 5)
   await cleared
+  // #1326: insatsen höjs över anslutningen, tills klockan startar.
+  now += 2000
+  const raised = seen(first, bet => bet.me?.stake?.amount === 15)
+  first.emit('wager', 'raise', 10)
+  expect((await raised).bet!.me).toMatchObject({ balance: 26, raise: [5, 10] })
   expect(rejected).toBe(false)
 })

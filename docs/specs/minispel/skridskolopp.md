@@ -2,6 +2,8 @@
 
 Ärende [#1107](https://github.com/zaida-wiss/tomteland/issues/1107), berättarens kommentarer [#1108](https://github.com/zaida-wiss/tomteland/issues/1108). Byggt 2026-12-28. Spelas på frusna sjön i Hela spelet (ägaren 2026-12-30, [#1284](https://github.com/zaida-wiss/tomteland/issues/1284)) och går att välja i Bara minispel. Först Snart minispel och Redo, sedan den gemensamma uppställningen och heaten, utfall och resultatlista. Ett eget spel: [skridskoåkningen](skridskoakning.md) med hinder är oförändrad.
 
+I Bara minispel spelas det en gång till så att alla får köra två gånger ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288), ägaren 2026-12-30).
+
 ## Ägarens beslut (2026-12-28)
 - En skridskotävling rakt fram, utan hinder. Farten beror på hur ofta man gungar i sidled framför kameran.
 - ”Om man stannar för länge åt ett håll så åker man åt det hållet.” Vid kanten: ”ja, snödrivan, och då åker man ut”. Klockan stoppas för den spelaren.

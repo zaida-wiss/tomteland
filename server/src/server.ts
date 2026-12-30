@@ -159,8 +159,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const timestamp = now()
     // Namnen är öppna för alla i spelet. De matchar platsnumren i spelet.
     const names = Object.entries(room.session.profiles ?? {}).filter(([member]) => isPlayer(room.session, member)).sort(([, a], [, b]) => a.seat - b.seat).map(([, profile]) => profile.name)
+    // TV:ns val före ett spel (#1288) följer med TV-kontrollen.
+    let choices: { short?: boolean, actors?: { seat: number, on: boolean }[] } = {}
     if (screens.length) {
       const shown = view(game, undefined, timestamp, names, playing)
+      const { short, actors } = shown.preparation ?? {}
+      choices = { ...short !== undefined && { short }, ...actors && { actors } }
       const held = holder(room)
       const remote = held ? room.session.profiles?.[held]?.seat : undefined
       // Bara TV:n behöver veta vem som har kontrollen, inte tittarna.
@@ -183,7 +187,10 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         own.call.active.name = villagers?.find(v => v.id === villager)?.name ?? ''
         own.call.active.allergy = saidInCall(room.session.villagers, villager)
       }
-      if (member === holder(room)) own.remote = room.session.profiles?.[member]?.seat
+      if (member === holder(room)) {
+        own.remote = room.session.profiles?.[member]?.seat
+        if (own.preparation) Object.assign(own.preparation, choices)
+      }
       client.emit('game', own)
     }
   }
@@ -588,7 +595,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     // TV-kontrollen (#1213): spelaren får bara det som för spelet framåt, och bara medan TV:n är kvar.
     // Betänketiden i finalen går inte att korta: då avgörs spelet.
     const remoteMay = (action: string, step: unknown) => !!room?.tv && room.players.get(memberKey) === socket && holder(room) === memberKey &&
-      (['pause', 'resume', 'introdone'].includes(action) || (action === 'skip' && step !== 'thinking'))
+      (['pause', 'resume', 'introdone', 'short', 'actor'].includes(action) || (action === 'skip' && step !== 'thinking'))
     socket.on('handover', seat => enqueue(async () => {
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket) return
       const { session } = room
@@ -598,7 +605,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       publish(room)
     }))
     socket.on('host', (action, target, to) => command(() => {
-      if (!(room?.tv === socket ? ['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'sortredo', 'menu'].includes(action) : remoteMay(action, target))) return room?.players.get(memberKey) === socket && room.lent?.has(memberKey) ? 'ignore' : undefined
+      if (!(room?.tv === socket ? ['pause', 'resume', 'restart', 'skip', 'remove', 'introdone', 'stop', 'swap', 'sortsize', 'sortmove', 'sortredo', 'menu', 'short', 'actor'].includes(action) : remoteMay(action, target))) return room?.players.get(memberKey) === socket && room.lent?.has(memberKey) ? 'ignore' : undefined
       if (action === 'skip') return { type: 'host', action, ...(target === 'discussion' || target === 'thinking' || target === 'preparation') && { step: target } }
       // Sorteringskampen (#521): gruppstorlek, och en väntande deltagare till en ny plats.
       if (action === 'sortsize') return typeof target === 'number' && Number.isInteger(target) ? { type: 'host', action, size: target } : undefined
@@ -684,7 +691,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     socket.on('drawguess', card => command(() => room?.players.get(memberKey) === socket && typeof card === 'string'
       ? { type: 'drawguess', player: memberKey, card } : undefined))
     // Säker på det? (#535): ett vad på Ja eller Nej, eller att avstå. Insatsen kontrolleras av spelet.
-    socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain'].includes(pick)
+    socket.on('wager', (pick, amount) => command(() => room?.players.get(memberKey) === socket && ['yes', 'no', 'abstain', 'raise'].includes(pick)
       ? { type: 'wager', player: memberKey, pick, amount: Number(amount) } : undefined))
     for (const type of ['done', 'next', 'pause', 'resume', 'leave', 'wyrnext', 'stop', 'begin', 'missed', 'hangup', 'redo'] as const) {
       socket.on(type, () => command(() => room?.players.get(memberKey) === socket

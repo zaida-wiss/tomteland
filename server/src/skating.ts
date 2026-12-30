@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { timePoints } from './timePoints.js'
+import { average, timePoints } from './timePoints.js'
 
 // Skridskoåkningen (#1016): serverns regler. Mobilen tolkar kameran och skickar bara rörelser. Servern räknar var
 // nisserna är. Reglerna står i docs/specs/minispel/SKRIDSKOAKNING.md.
@@ -265,8 +265,10 @@ function endRound(game: Game, skating: Skating, context: RoundContext): Game {
     return { ...game, skating: { ...skating, round, start: context.now + COUNTDOWN, running: undefined, track: drawTrack(context.draw ?? randomInt), skaters: lineUp(next), totals, reach, points, crashed, checked: undefined } }
   }
   // Flest poäng vinner. Vid lika går kortast sammanlagd tid före, sedan längst sträcka.
-  const order = [...players].sort((a, b) => (points[b] ?? 0) - (points[a] ?? 0) || totals[a]! - totals[b]! || reach[b]! - reach[a]!)
-  const results = order.map((player, index) => ({ player, place: index + 1, ms: totals[player]!, amount: points[player] ?? 0 }))
+  // Snittet av de omgångar man åkte, så att antalet heat inte ger fler poäng (#1242).
+  const score = (p: string) => average(points[p] ?? 0, skating.heats.filter(heat => heat.includes(p)).length)
+  const order = [...players].sort((a, b) => score(b) - score(a) || totals[a]! - totals[b]! || reach[b]! - reach[a]!)
+  const results = order.map((player, index) => ({ player, place: index + 1, ms: totals[player]!, amount: score(player) }))
   const coins = { ...game.coins }
   for (const { player, amount } of results) if (amount) coins[player] = (coins[player] ?? 0) + amount
   return { ...game, coins, skating: { ...skating, totals, reach, points, finished: true, results } }

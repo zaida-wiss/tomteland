@@ -141,6 +141,18 @@ function Wager({ balance, send }: { balance: number, send: (pick: Choice | 'abst
   )
 }
 
+// Lägg på mer på samma svar (#1326). Bara de mynt man har råd med visas.
+function Raise({ choices, send }: { choices: number[], send: (amount: number) => void }) {
+  return (
+    <>
+      <p>Lägg på mer</p>
+      <div role="group" aria-label="Lägg på mer" className="saker-val-rad">
+        {choices.map(value => <button key={value} className="saker-val saker-mynt" onClick={() => send(value)}>+{value}</button>)}
+      </div>
+    </>
+  )
+}
+
 // Den egna satsningen efter utfallet, med text och tecken.
 function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
   return <p role="status"><Tumme upp={stake.pick === 'yes'} /> <Mynt /> Du satsade {stake.amount} på {pickText(stake.pick)}: {won ? `rätt, +${stake.amount} tomtepengar` : `fel, −${stake.amount} tomtepengar`}</p>
@@ -148,13 +160,13 @@ function OwnStake({ stake, won }: { stake: Stake, won?: boolean }) {
 
 // Mobilen: den egna utmaningen och en enda knapp. De andra tittar på TV:n, eller satsar på Ja eller Nej.
 export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, vote }: {
-  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Choice | 'abstain', amount: number) => void
+  bet: Bet, names?: string[], begin: () => void, stop: () => void, missed: () => void, wager?: (pick: Choice | 'abstain' | 'raise', amount: number) => void
   vote?: (cleared: boolean) => void
 }) {
   const { challenge, stage, actor, mine, me, team } = bet
   const who = actor && (names?.[actor - 1] ?? 'Nisse ' + actor)
   const teamLine = team !== undefined && <p>Du är i lag {team}.</p>
-  if (stage === 'betting' && !mine) {
+  if (!mine && (stage === 'betting' || (stage === 'ready' && me?.stake))) {
     return (
       <div className="saker">
         {teamLine}
@@ -163,6 +175,7 @@ export function SakerPaDetMobil({ bet, names, begin, stop, missed, wager, vote }
           <Wager balance={me.balance} send={wager} />
         </>}
         {me?.stake && <Vantevy detalj={`Du har satsat ${me.stake.amount} tomtepengar`} />}
+        {me?.raise && wager && <Raise choices={me.raise} send={amount => wager('raise', amount)} />}
         {me?.passed && <Vantevy skickat="Du avstod" />}
         {!me?.may && !me?.stake && !me?.passed && <p role="status">Titta på TV:n. {who && `${who} är på tur.`}</p>}
       </div>

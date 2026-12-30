@@ -18,7 +18,7 @@ const av = (k: number, count: number) => (k % count + count) % count
 const round = (value: number) => Math.round(value * 100) / 100
 
 /** `camera`: hur många tag kameran har åkt. */
-export function Omgivning({ camera, mitt, horisont, nara, bredd }: Vy & { camera: number }) {
+export function Omgivning({ camera, mitt, horisont, nara, bredd, bend = () => 0 }: Vy & { camera: number, bend?: (u: number) => number }) {
   // `x` i halva isbredder från mitten, `hojd` över isen i samma mått.
   const at = (u: number, x: number, hojd = 0, anchor = '-50%, -100%'): CSSProperties => {
     const size = 3 / (3 + u), half = (nara - horisont) * bredd * size
@@ -28,8 +28,8 @@ export function Omgivning({ camera, mitt, horisont, nara, bredd }: Vy & { camera
   return (
     <div className="skridsko-omgivning" aria-hidden="true">
       {/* Skär-spår i isen och snö i luften. */}
-      {platser(camera, .7).map(({ k, u }) => <span key={'spar' + k} data-sak={'spar-' + k} className="kant-spar" style={at(u, (av(k * 3, 4) - 1.5) * .36 + .08, 0, '-50%, -50%')} />)}
-      {platser(camera, .5, .2).map(({ k, u }) => <span key={'sno' + k} data-sak={'sno-' + k} className="kant-flinga" style={at(u, (av(k * 7, 16) - 7.5) * .22, .12 + av(k * 5, 8) * .05)} />)}
+      {platser(camera, .7).map(({ k, u }) => <span key={'spar' + k} data-sak={'spar-' + k} className="kant-spar" style={at(u, bend(u) + (av(k * 3, 4) - 1.5) * .36 + .08, 0, '-50%, -50%')} />)}
+      {platser(camera, .5, .2).map(({ k, u }) => <span key={'sno' + k} data-sak={'sno-' + k} className="kant-flinga" style={at(u, bend(u) + (av(k * 7, 16) - 7.5) * .22, .12 + av(k * 5, 8) * .05)} />)}
       {platser(camera, 2).flatMap(({ k, u }) => (['v', 'h'] as const).map(side => {
         // Höger sida ligger ett tag efter vänster, så att sakerna inte passerar parvis.
         const [kind, out] = SIDOR[av(k + (side === 'h' ? 1 : 0), 3)]!
