@@ -1,16 +1,17 @@
 // Utvecklingsvyns platshållare (#843): ett minispel per plats, i spelets ordning. Importeras bara av utvecklingsvyn.
 import texter from './stegregler.json'
 
+// Listan står i platsernas ordning (#1231).
 const NAMN = {
-  julcharader: 'Julcharader',
-  sorteringskampen: 'Sorteringskampen',
-  'gissa-tiden': 'Gissa tiden',
-  'rita-gissa': 'Rita-gissa',
-  ballongtavling: 'Ballongtävlingen',
-  reaktionsfoto: 'Reaktionsfoto',
+  bokstavsgroten: 'Bokstavsgröten',
   'saker-pa-det-muntligt': 'Säker på det? Muntligt',
-  'saker-pa-det-fysiskt': 'Säker på det? Fysiskt',
-  bokstavsgroten: 'Bokstavsgröten'
+  sorteringskampen: 'Sorteringskampen',
+  skridskolopp: 'Skridskolopp',
+  reaktionsfoto: 'Reaktionsfoto',
+  'gissa-tiden': 'Gissa tiden',
+  ballongtavling: 'Ballongtävlingen',
+  julcharader: 'Julcharader',
+  paketet: 'Paketet som sprängs'
 }
 type Id = keyof typeof NAMN
 

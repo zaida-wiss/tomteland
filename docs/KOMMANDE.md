@@ -4,6 +4,7 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Fast minispel per plats i Hela spelet, med Skridskoloppet och Paketet (i stage); prova loppet och paketet på riktiga mobiler och TV – [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)
 - Välj mysterium och se det före start – [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)
 - Hålet i isen och 20 nya barnvänliga mysterier (i stage) – [#1265](https://github.com/zaida-wiss/tomteland/issues/1265)
 - Ledtrådarna placeras ut under hela spelet, olika för olika spelare (i stage) – [#1266](https://github.com/zaida-wiss/tomteland/issues/1266)

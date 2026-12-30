@@ -11,11 +11,12 @@ import { describe, expect, it } from 'vitest'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
 import { newGame, play, view, type Command, type Game, type RoundContext } from './engine.js'
-import { drawOrder, MINIGAMES, startMinigame, type Minigame } from './playOrder.js'
+import { drawPlaces, MINIGAMES, startMinigame, type Minigame } from './playOrder.js'
 
 // Inkopplingarna (#723–#727, #729, #730): varje färdigt minispel startar på sin lottade plats,
 // går att ta sig förbi och spelet går vidare. Testgräns: play() och view().
 const players = ['a', 'b', 'c', 'd']
+const drawOrder = (draw?: (size: number) => number) => drawPlaces([...MINIGAMES], draw) as Minigame[]
 const context = (wired = true): RoundContext => ({ now: 1000, online: players, wired })
 const run = (game: Game, command: Command, at = context()) => {
   const next = play(game, command, at)
@@ -35,7 +36,9 @@ function preparing(id: Minigame, who = players, wired = true) {
   game = run(game, { type: 'host', action: 'skip' }, at)
   return run(game, { type: 'host', action: 'skip' }, at)
 }
-const ready = (game: Game, who = players) => who.reduce((g, player) => run(g, { type: 'ready', phase: g.phase, player }, { now: 1000, online: who }), game)
+const allReady = (game: Game, who: string[]) => who.reduce((g, player) => run(g, { type: 'ready', phase: g.phase, player }, { now: 1000, online: who }), game)
+// Före loppet ställer alla in mobilen och trycker Redo en gång till (#1159).
+const ready = (game: Game, who = players) => { const next = allReady(game, who); return next.between ? allReady(next, who) : next }
 const skip = (game: Game) => run(game, { type: 'host', action: 'skip' })
 
 const BUILT: [Minigame, (game: Game) => unknown, RegExp][] = [
@@ -45,14 +48,18 @@ const BUILT: [Minigame, (game: Game) => unknown, RegExp][] = [
   ['reaktionsfoto', game => game.reaction, /bild/],
   ['saker-pa-det-muntligt', game => game.bet, /Säker på det/],
   ['bokstavsgroten', game => game.letters, /bokstäver/i],
-  ['rita-gissa', game => game.drawing, /ritar/i]
+  ['rita-gissa', game => game.drawing, /ritar/i],
+  ['skridskolopp', game => game.race, /andra benet/],
+  ['paketet', game => game.parcel, /paketet/i]
 ]
 
 describe.each(BUILT)('%s i spelordningen', (id, state, about) => {
   it('förklaras i förberedelsen utan att namnge kommande minispel', () => {
     const shown = view(preparing(id), undefined, 1000).preparation!
     expect(shown.about).toMatch(about)
-    expect(JSON.stringify(view(preparing(id), 'a', 1000))).not.toContain(id)
+    // Paketets förklaring säger själv ”paketet”. Allt annat i vyn får inte namnge spelet.
+    const mine = view(preparing(id), 'a', 1000)
+    expect(JSON.stringify({ ...mine, preparation: { ...mine.preparation, about: '' } })).not.toContain(id)
   })
 
   it('startar på sin plats när alla är redo', () => {
@@ -78,7 +85,8 @@ describe.each(BUILT)('%s i spelordningen', (id, state, about) => {
 })
 
 // Julcharader bara en gång per spel (#902). Testgräns: startMinigame() på varje plats och view().
-const PLAYED: [Minigame, (game: Game) => unknown, RegExp][] = [['julcharader', game => game.minigame, /julfras/], ...BUILT]
+// Rita-gissa har ingen plats i Hela spelet (#1231).
+const PLAYED: [Minigame, (game: Game) => unknown, RegExp][] = [['julcharader', game => game.minigame, /julfras/], ...BUILT.filter(([id]) => id !== 'rita-gissa')]
 const crowd = (count: number) => Array.from({ length: count }, (_, i) => 's' + i)
 /** Vad som spelas på plats 2–10, och förklaringen som visas före. Spelet går genom JSON, som vid en omstart. */
 function evening(who: string[], order = drawOrder()) {

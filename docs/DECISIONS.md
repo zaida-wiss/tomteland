@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Fast minispel per plats, med loppet och paketet i Hela spelet (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)). Byggt
+Ägaren sa ”Ja” till: torget Would you rather, biblioteket Bokstavsgröten, skogsstigen Säker på det?, verkstaden Sorteringskampen, frusna sjön Skridskoloppet, kyrkan Reaktionsfoto, bastun Gissa tiden, pepparkaksbageriet Ballongtävlingen, stallet Julcharader, julpostkontoret Paketet som sprängs. Om loppet: ”Och där ska man också kunna åka flera bredvid varandra om man är många.” Platsernas ordning får variera, torget först. Rita-gissa och hinderåkningen finns bara i Bara minispel. Ersätter den slumpade ordningen mellan minispelen (2026-12-23 och 2026-12-26, #476, #902) och att loppet och paketet bara finns i Bara minispel. Tabellen står i [Spelordning](specs/SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231).
+
+Tolkningar, ej bekräftade: frusna sjöns spel är Skridskoloppet. ”Flera bredvid varandra” är loppets befintliga heat: från sex spelare åker högst fem åt gången bredvid varandra, under sex en i taget. Loppet och paketet kräver två anslutna, annars spelas ett annat minispel.
+
 ## 2026-12-30 – Detektivstugan och auktionssalen är centrala platser mellan två platser (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”man går till detektivstugan emellan. Sen går man till auktionssalen och sen går man till den nya platsen.” och ”det behöver ju inte vara på platsen utan det är väl kanske en central egen plats innan man går till nästa plats.” Ordningen mellan två platser: klart minispel, detektivstugan, auktionssalen, nya platsen. Aldrig mitt i ett minispel. Ersätter samma dags besked att auktionen är det första man gör på en ny plats, och spelordningens tidigare skrivning att varvet börjar med auktionen. Tolkningar, ej bekräftade: före den första platsen efter torget finns bara auktionssalen (#897), och efter sista platsen bara detektivstugan.
 

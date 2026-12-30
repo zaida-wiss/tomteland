@@ -7,15 +7,16 @@ import { join } from 'node:path'
 import { io, type Socket } from 'socket.io-client'
 import { afterEach, expect, it } from 'vitest'
 import { newGame, play, view, type Command, type Game } from './engine.js'
-import { drawOrder, minigameAt, startMinigame } from './playOrder.js'
+import { drawPlaces, MINIGAMES, minigameAt, orderFor, PLACE_MINIGAME, startMinigame, type Minigame } from './playOrder.js'
 import { createServer } from './server.js'
 import { localStore } from './store.js'
 import { startTiming } from './timing.js'
 
 // Testgräns (#476): play() och view(), platsernas uppslag, och servern över Socket.IO med sparad session.
 // Would you rather är alltid först och ligger därför utanför lottningen.
-const NINE = ['ballongtavling', 'bokstavsgroten', 'gissa-tiden', 'julcharader', 'reaktionsfoto', 'rita-gissa',
-  'saker-pa-det-fysiskt', 'saker-pa-det-muntligt', 'sorteringskampen']
+const NINE = ['ballongtavling', 'bokstavsgroten', 'gissa-tiden', 'julcharader', 'paketet', 'reaktionsfoto',
+  'saker-pa-det-muntligt', 'skridskolopp', 'sorteringskampen']
+const shuffled = () => drawPlaces([...MINIGAMES]) as Minigame[]
 const players = ['a', 'b', 'c']
 const context = { now: 1000, online: players }
 const run = (game: Game, command: Command) => {
@@ -40,14 +41,15 @@ function playThrough(game: Game, each: (game: Game) => void) {
   return game
 }
 
-it('lottar varje minispel utom Would you rather exakt en gång vid start', () => {
+it('har varje minispel utom Would you rather exakt en gång, på sin plats, från start', () => {
   expect(newGame().order).toBeUndefined()
   for (let i = 0; i < 20; i++) expect([...start().order!].sort()).toEqual(NINE)
 })
 
-it('blandar ordningen, så att lotten avgör vilket minispel som ligger på en plats', () => {
-  expect(drawOrder(() => 0)).not.toEqual(drawOrder(size => size - 1))
-  const first = new Set(Array.from({ length: 300 }, () => drawOrder()[0]))
+it('lottar platserna, så att minispelens ordning varierar mellan kvällarna', () => {
+  const places = Object.keys(PLACE_MINIGAME)
+  expect(orderFor(drawPlaces(places, () => 0))).not.toEqual(orderFor(drawPlaces(places, size => size - 1)))
+  const first = new Set(Array.from({ length: 300 }, () => start().order![0]))
   expect([...first].sort()).toEqual(NINE)
 })
 
@@ -65,7 +67,7 @@ it('behåller ordningen från introduktionen genom alla platser till finalen', (
 })
 
 it('byter en placeholder mot ett riktigt minispel utan att ändra ordningen', () => {
-  const order = drawOrder()
+  const order = shuffled()
   const place = order.indexOf('gissa-tiden')
   const at = (index: number): Game => ({ ...start(), order, phase: `round-${index + 2}` as Game['phase'] })
   const built = { 'gissa-tiden': startTiming }
