@@ -47,14 +47,14 @@ describe('Bokstavsgröten i spelet', () => {
     expect(view(game, undefined, now).letters!.scores[0]).toEqual({ seat: 1, solved: 1 })
   })
 
-  it('flest lösta vinner, den utan lösta ord får inget och potten delas ut en enda gång', () => {
+  it('flest lösta vinner, den utan lösta ord får inget, 4 poäng per löst ord en enda gång (#1241)', () => {
     let game = solve(solve(started(), 'b'), 'b')
     game = timeout(solve(game, 'a'))
-    expect(coins(game)).toEqual([60, 90, 0])
+    expect(coins(game)).toEqual([4, 8, 0])
     expect(view(game, undefined, now).letters).toMatchObject({ finished: true, scores: [
-      { seat: 2, solved: 2, place: 1, amount: 90 }, { seat: 1, solved: 1, place: 2, amount: 60 }, { seat: 3, solved: 0, place: 3, amount: 0 }] })
-    expect(play(game, { type: 'timeout' }, { now: now + 2 * LETTERS_TIME, online: players })?.coins).not.toEqual({ a: 120, b: 180 })
-    expect(coins(run(game, { type: 'done', player: 'a' }))).toEqual([60, 90, 0])
+      { seat: 2, solved: 2, place: 1, amount: 8 }, { seat: 1, solved: 1, place: 2, amount: 4 }, { seat: 3, solved: 0, place: 3, amount: 0 }] })
+    expect(play(game, { type: 'timeout' }, { now: now + 2 * LETTERS_TIME, online: players })?.coins).not.toEqual({ a: 8, b: 16 })
+    expect(coins(run(game, { type: 'done', player: 'a' }))).toEqual([4, 8, 0])
   })
 
   it('löser ingen något delas inget ut', () => {

@@ -1,6 +1,8 @@
 # Sorteringskampen
 Status: godkända spelregler 2026-12-20; byggt (#518–#522). Instruktionsklippet saknas ännu. Bygget: [#517](https://github.com/zaida-wiss/tomteland/issues/517). Ingår bland de tio minispelen (ägaren, 2026-12-23). Idén ”flytta innehåll mellan två skålar” (#458) är samma spel och är sammanslagen hit.
 
+I Bara minispel spelas det en gång till så att alla får köra två gånger ([alla får köra](README.md#alla-får-köra-ägaren-2026-12-30-1288), ägaren 2026-12-30).
+
 ## Syfte och material
 En fysisk precisionsutmaning. Per samtidig deltagare: två skålar med en matsked föremål i vardera, två olika färger eller typer av sorterbara bollar. Matskedsmått kan delas vid förberedelse. Anpassa materiallistan efter antal samtidiga deltagare. Använd åldersanpassade föremål.
 

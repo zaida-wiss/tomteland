@@ -6,7 +6,7 @@ import { play } from './testPlay.js'
 const names = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 const ctx = (now: number, online: string[]) => ({ now, online })
 
-function started(count: number, traits?: Record<string, number[]>): { game: Game, now: number, players: string[] } {
+function started(count: number, traits?: Record<string, number[]>, short?: true): { game: Game, now: number, players: string[] } {
   const players = names.slice(0, count)
   const context = ctx(1000, players)
   let game = play(newGame(), { type: 'start', players })!
@@ -15,6 +15,7 @@ function started(count: number, traits?: Record<string, number[]>): { game: Game
   // Förbi resultatlistan (#760) och skärmen med vad som har hänt (#946).
   for (let step = 0; step < 3; step++) game = play(game, { type: 'host', action: 'skip' }, context)!
   if (traits) game = { ...game, traits }
+  if (short) game = { ...game, short }
   for (const player of players) game = play(game, { type: 'ready', phase: game.phase, player }, context)!
   return { game, now: 1000, players }
 }
@@ -48,20 +49,20 @@ function turn(s: State, right: string[] = []): State {
 }
 
 describe('omgångar utan lag', () => {
-  // #1011, ägaren 2026-12-27: sex omgångar oavsett antal spelare.
-  it.each([2, 3, 4, 5, 6, 7, 9])('%i spelare spelar 6 charader', count => {
+  // #1011: sex omgångar. #1288 (ägaren 2026-12-30): fler när det behövs för att alla ska få visa, om inte kortare spel väljs.
+  it.each([[2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 7], [9, 9]])('%i spelare spelar %i charader', (count, turns) => {
     let s = started(count)
     const actors: string[] = []
-    for (let number = 1; number <= 6; number++) {
-      expect(seen(s)).toMatchObject({ turn: number, turns: 6, finished: false })
+    for (let number = 1; number <= turns; number++) {
+      expect(seen(s)).toMatchObject({ turn: number, turns, finished: false })
       actors.push(actorOf(s))
       s = turn(s)
     }
     expect(seen(s).finished).toBe(true)
     expect(view(s.game).summary).toBe('outcome')
-    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, sex olika.
+    // Upp till sex spelare: flera varv i fast ordning. Fler lottas, alla olika.
     if (count <= 6) expect(actors).toEqual(actors.slice(0, 6).map((_, i) => actors[i % count]))
-    expect(new Set(actors).size).toBe(Math.min(count, 6))
+    expect(new Set(actors).size).toBe(count)
     expect(seen(s)).not.toHaveProperty('teams')
   })
 
@@ -81,7 +82,7 @@ describe('omgångar utan lag', () => {
 
   it.each([1, 2, 3, 4, 5, 6])('lottar den som inte gärna står i centrum först när inga andra är kvar, körning %i (#556)', () => {
     const bold = ['a', 'b', 'c', 'd', 'e', 'f']
-    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])))
+    let s = started(9, Object.fromEntries(names.map(p => [p, bold.includes(p) ? [0, 0, 1, 0, 0] : [0, 0, 0, 0, 0]])), true)
     const actors: string[] = []
     while (!seen(s).finished) { actors.push(actorOf(s)); s = turn(s) }
     expect([...actors].sort()).toEqual(bold)
@@ -215,11 +216,12 @@ describe('poäng och tomtepengar', () => {
     s = turn(s, ['a'])
     s = turn(s, ['a'])
     s = turn(turn(turn(s, ['c']), []), [])
-    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Alla har visat, så alla får 160.
-    expect(seen(s).payouts).toEqual([160, 160, 160])
-    expect(s.game.coins).toEqual({ a: 160, b: 160, c: 160 })
+    // Gissat rätt, alltid ensam och därmed först: a 160, b 80, c 80. Var och en kunde gissa fyra gånger, så snittet är
+    // 40, 20 och 20 (#1242). Alla har visat, så alla får 40.
+    expect(seen(s).payouts).toEqual([40, 40, 40])
+    expect(s.game.coins).toEqual({ a: 40, b: 40, c: 40 })
     const list = play(s.game, { type: 'host', action: 'skip' }, ctx(s.now, s.players))!
-    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[160, 160], [160, 160], [160, 160]])
+    expect(view(list).result!.rows.map(row => [row.earned, row.total])).toEqual([[40, 40], [40, 40], [40, 40]])
   })
 
   it('den som inte har visat får sina egna poäng', () => {
@@ -231,7 +233,8 @@ describe('poäng och tomtepengar', () => {
       actors.push(actor)
       s = turn(s, actor === best ? [] : [best])
     }
-    const top = seen(s).points![s.players.indexOf(best)]
+    // Snittet av de charader man kunde gissa (#1242).
+    const top = Math.round(seen(s).points![s.players.indexOf(best)]! / actors.filter(actor => actor !== best).length)
     expect(top).toBeGreaterThan(0)
     for (const [index, player] of s.players.entries()) {
       expect(seen(s).payouts![index]).toBe(actors.includes(player) || player === best ? top : 0)
@@ -265,7 +268,8 @@ describe('poäng och tomtepengar', () => {
     s = { ...s, game: play(s.game, { type: 'leave', player: 'c' }, ctx(s.now, ['a', 'b']))!, players: s.players }
     while (!seen(s).finished) s = turn(s)
     expect(s.game.coins?.c).toBeUndefined()
-    expect(s.game.coins).toEqual({ a: 80, b: 80 })
+    // En rätt gissning på tre möjliga: 80 delat på tre (#1242).
+    expect(s.game.coins).toEqual({ a: 27, b: 27 })
   })
 })
 

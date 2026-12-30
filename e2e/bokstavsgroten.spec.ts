@@ -128,7 +128,8 @@ test('man flyttar bokstäver till ett ord, TV:n räknar, och lösta ord finns kv
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
   const result = tv.getByRole('table').locator('tbody tr')
-  await expect(result.first()).toContainText('+100')
+  // Fyra poäng per löst ord för en vuxen (#1241).
+  await expect(result.first()).toContainText('+4')
   await expect(first.locator('[data-tile]')).toHaveCount(0)
   await expectNothingCut(tv, 'TV resultat')
   await expectMobileFit(first)

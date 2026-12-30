@@ -87,12 +87,12 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
     }
   }
   await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
-  // Båda har visat och får därför lika mycket som den bästa gissaren. Tre gissningar ger högst 240.
+  // Båda har visat och får därför lika mycket som den bästa gissaren: snittet av tre gissningar, högst 80 (#1242).
   const paid = phones[0].getByText(/Du fick \d+ tomtepengar i julcharaderna\./)
   await expect(paid).toBeVisible()
   const top = Number((await paid.textContent())!.match(/\d+/)![0])
-  expect(top).toBeGreaterThan(180)
-  expect(top).toBeLessThanOrEqual(240)
+  expect(top).toBeGreaterThan(60)
+  expect(top).toBeLessThanOrEqual(80)
   for (const phone of phones) await expect(phone.getByText(`Du fick ${top} tomtepengar i julcharaderna.`)).toBeVisible()
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
@@ -151,7 +151,7 @@ test('med 30 spelare på 320 × 568 går det sista bildkortet att skrolla till, 
   await expect(tv.getByText(/slår larm/)).toHaveCount(0)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   // Den som visar lottas, så mobilen letas upp när förberedelsen är över.
-  await expect(tv.getByText(/Omgång 1 av 6/)).toBeVisible()
+  await expect(tv.getByText(/Omgång 1 av 10/)).toBeVisible()
   let actor = phones[0]
   await expect.poll(async () => {
     for (const phone of phones) {
