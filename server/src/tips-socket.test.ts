@@ -61,6 +61,9 @@ it('bara mottagarens mobil ringer, en gång per plats, även efter återanslutni
   tv.socket.emit('host', 'skip')
   await until(() => !!last(tv)?.news)
   tv.socket.emit('host', 'skip')
+  // Auktionen (#1219) hoppas också över.
+  await until(() => !!last(tv)?.auction)
+  tv.socket.emit('host', 'skip')
   await until(() => phones.every(phone => !!last(phone)?.preparation))
   for (const phone of phones) phone.socket.emit('ready', 'round-2')
   await until(() => last(tv)?.minigame?.finished === false)

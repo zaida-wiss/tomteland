@@ -9,7 +9,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
-- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23).
+- Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Hacker och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). I dag säljs därför bara Peka ut (ägaren 2026-12-30, [#1219](https://github.com/zaida-wiss/tomteland/issues/1219)); utvecklingsläget säljer alla fem.
 
 ## Så visas fördelarna (beslut 2026-12-23, #462)
 - Bara ägaren ser sina köpta fördelar, på sin egen mobil. TV:n och andra spelares mobiler visar dem inte.

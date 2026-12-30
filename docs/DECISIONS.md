@@ -19,7 +19,7 @@ Tolkningar, ej bekräftade: vid annan speltid än två minuter sprids samma 80 t
 - **Alla 30 nissar** ([#1217](https://github.com/zaida-wiss/tomteland/issues/1217)) går att misstänka och kan vara skyldiga.
 - **Ledtrådar antecknas automatiskt** ([#1215](https://github.com/zaida-wiss/tomteland/issues/1215)) i anteckningarna.
 - **Poäng på tid** ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218)): i alla minispel på tid ger snabbare mer poäng, ett poäng mindre varannan sekund. Ersätter ordningspoängen 80, 70, 60 (#1201).
-- **Auktionen** ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)) slås på i spelet, med bara Peka ut till salu tills de andra fördelarna fungerar.
+- **Auktionen** ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)) slås på i spelet, med bara Peka ut till salu tills de andra fördelarna fungerar. Utvecklingsläget säljer alla fem. Berättaren säger då bara vad Peka ut är.
 
 Tolkningar, ej bekräftade: poängen börjar på 80 och slutar på 20 vid två minuters speltid, och 0 om man inte klarar det. Vuxna stryker själva, barnet får ändra graden efteråt och det gråade får även ett kryss. Automatiska anteckningar blir en punkt per ledtråd, utan separat logg.
 

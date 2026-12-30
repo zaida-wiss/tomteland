@@ -10,7 +10,7 @@ import { closesAt } from './charades.js'
 import { strokeTurn, tickTurn } from './drawing.js'
 import { ATTEMPTS, connectedVotes, newGame, play, view, type Command, type Game } from './engine.js'
 import { betActive, betCloses } from './bet.js'
-import { AUCTION_ITEMS, nextSale, type Kind } from './auction.js'
+import { AUCTION_ITEMS, SOLD_ITEMS, nextSale, type Kind } from './auction.js'
 import { tipView } from './tips.js'
 import { timingCloses } from './timing.js'
 import { sortingCloses } from './sorting.js'
@@ -196,7 +196,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     const playing = online(room)
     // Vid start räknas alla barn, även den vars mobil är borta: mysteriet låses här (#1133).
     const child = children(room, order.type === 'start' ? order.players : playing)
-    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : [] })
+    const game = play(session.game ?? newGame(), order, { now: now(), online: playing, child, wired: minigames && room.tv?.handshake.auth.baraCharader !== true, auction: devTools ? AUCTION_ITEMS : SOLD_ITEMS })
     if (!game) return false
     await commit(room, game, order.type === 'start', activity)
     return true
@@ -632,7 +632,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         acknowledge(photos.map(({ player, photo }) => ({ seat: game.players.indexOf(player) + 1, photo })))
       })
     })
-    // Auktionen (#491): fördelarna säljs bara i utvecklingsläget tills de går att använda.
+    // Auktionen (#491): i spelet säljs bara Peka ut (#1219), i utvecklingsläget alla fördelar.
     socket.on('bid', (kind, amount) => command(() => room?.players.get(memberKey) === socket && typeof kind === 'string' && Number.isInteger(amount)
       ? { type: 'bid', player: memberKey, kind: kind as Kind, amount } : undefined))
     socket.on('point', seat => command(() => room?.players.get(memberKey) === socket && Number.isInteger(seat)
