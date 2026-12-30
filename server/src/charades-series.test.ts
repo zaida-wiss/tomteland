@@ -26,8 +26,8 @@ const guessersOf = (s: State) => s.players.filter(p => p !== actorOf(s) && !s.ga
 const seats = (s: State, players: string[]) => players.map(p => s.players.indexOf(p) + 1)
 
 // Gissaren trycker på det rätta kortet när klockan går.
-function tap(s: State, guesser: string, online = s.players): State {
-  const now = Math.max(s.now, s.game.minigame!.deadline - 120000)
+function tap(s: State, guesser: string, online = s.players, after = 0): State {
+  const now = Math.max(s.now, s.game.minigame!.deadline - 120000 + after)
   const answer = view(s.game, actorOf(s), now).minigame!.prompt
   const card = view(s.game, guesser, now).minigame!.cards!.find(c => c.text === answer)!.id
   return { ...s, now, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: guesser, card }, ctx(now, online))! }
@@ -185,24 +185,24 @@ describe('poäng och tomtepengar', () => {
     const [a, b] = guessersOf(s)
     s = tap(s, a)
     expect(seen(s).points![s.players.indexOf(a)]).toBe(80)
-    s = klar(timeout(tap(s, b)))
+    s = klar(timeout(tap(s, b, s.players, 20000)))
     const again = guessersOf(s).includes(a) ? a : b
     s = tap(s, again)
-    // a var först förra charaden (80) och b tvåa (70). Nu är den som trycker ensam först.
+    // a tryckte direkt förra charaden (80) och b efter 20 sekunder (70). Nu trycker en av dem direkt.
     expect(seen(s).points![s.players.indexOf(again)]).toBe(again === a ? 160 : 150)
     expect(seen(s, again).balance).toBe(0)
     expect(s.game.coins).toBeUndefined()
     expect(seen(s)).not.toHaveProperty('payouts')
   })
 
-  // #1201: ordningen bland de rätta räknas på servern. Fel och inget svar ger 0.
-  it('ger fallande poäng i den ordning de tryckte rätt, och 0 för fel eller inget svar', () => {
+  // #1218: tiden räknas på servern. Fel och inget svar ger 0.
+  it('ger ett poäng mindre varannan sekund, och 0 för fel eller inget svar', () => {
     let s = started(5)
     const [first, second, wrong, silent] = guessersOf(s)
     const hand = view(s.game, wrong, s.now + 13000).minigame!.cards!
     const miss = hand.find(c => c.text !== view(s.game, actorOf(s), s.now + 13000).minigame!.prompt)!.id
     s = { ...s, game: play(s.game, { type: 'charadeguess', phase: s.game.phase, player: wrong, card: miss }, ctx(s.now + 13000, s.players))! }
-    s = tap(tap(s, second), first)
+    s = tap(tap(s, second), first, s.players, 20000)
     const points = (p: string) => seen(s).points![s.players.indexOf(p)]
     expect([second, first, wrong, silent].map(points)).toEqual([80, 70, 0, 0])
     expect(seen(s)).toMatchObject({ correct: [second, first].map(p => s.players.indexOf(p) + 1), won: [80, 70] })

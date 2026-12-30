@@ -347,17 +347,17 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
           {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
-          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} names={game.names}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar}
             price={game.final.price}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal
-            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} profiles={profiles} />
+            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
             : game.winner && <Vinnare winner={game.winner} names={namn} />}
           {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} />}
           {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
           {me && game.guess && (
-            <Gissning profiles={profiles} guess={game.guess} names={game.names}
+            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}
               open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
@@ -365,7 +365,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
       )}
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
-      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} names={game.names} profiles={profiles} choices={game.choices} framkommet={game.framkommet} alarm={game.alarm}
+      {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} alarm={game.alarm}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(

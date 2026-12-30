@@ -1,6 +1,6 @@
 # Minispel
 Ärenden för minispel: [#451](https://github.com/zaida-wiss/tomteland/issues/451) (knapp för platser), [#452](https://github.com/zaida-wiss/tomteland/issues/452) (knapp för minispel), [#454](https://github.com/zaida-wiss/tomteland/issues/454) (namnlösa minispel), [#459](https://github.com/zaida-wiss/tomteland/issues/459) (Nisserace, stretch goal). Grillningsregler: [ärendehanteringen](../../agents/issue-tracker.md#grillning-av-minispel).
-Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag utan pott: [Rita-gissa](rita-gissa.md) och [julcharader](julcharader.md#omgångar-och-poäng-beslut-2026-12-27) ger poäng för rätt gissning, [mest till den snabbaste](julcharader.md#snabbast-får-mest-ägaren-2026-12-28) (ägaren 2026-12-28), som blir tomtepengar efter minispelet. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
+Källa: GAME_SPEC.md och docs/DECISIONS.md. Tio olika minispel spelas på var sin plats. [Would you rather](would-you-rather.md) har egna regler för startplats, spelprofil och belöning per träff. Övriga minispel slumpas till platserna och delar ut en pott på 50 tomtepengar per spelare efter hela minispelet. Undantag utan pott: minispelen som går på tid ger [poäng efter tiden](#poäng-på-tid-ägaren-2026-12-30-1218), som blir tomtepengar. Rörelsestyrt Nisserace på skridskor är en stretch goal, inte i MVP (beslut 2026-12-23). Dess spec skrivs senare (beslut enligt rekommendation, delegerat av ägaren 2026-12-26, #459). Jargong styr urval och svårighet. Rena nöjesmoment tillåts. Diskreta observationsledtrådar får förekomma, inte som vinstpris; nödvändig information får inte permanent förloras. Vinnare belönas med tomtepengar. Före föremålsbud ges antydan om nästa tävling, inte full instruktion.
 Det finns inget sabotage: [tomtegröt och snöstorm utgår](../MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Varje minispel definierar regler, deltagare, tidsgräns, resultat, belöning, återinträde och tillåtna effekter (föreslaget kontrakt).
 
 ## Spelen
@@ -111,6 +111,22 @@ Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även f
 ## Namn (ägaren 2026-12-28, #1134)
 
 Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
+
+## Poäng på tid (ägaren 2026-12-30, #1218)
+Ägaren: ”Ju snabbare du är, desto bättre poäng får du.” Ett poäng mindre varannan sekund: med två minuters speltid 80 direkt, 20 när tiden är slut och 0 om man inte klarar det. Poängen är spelarens tomtepengar. Någon pott delas inte. Ersätter ordningspoängen 80, 70, 60 (#1201) och potten efter placering i spelen nedan.
+
+| Minispel | Tiden mäts | Speltid | Ett poäng mindre |
+|---|---|---|---|
+| [Julcharader](julcharader.md) | från att klockan går till rätt kort, per charad | 2 min | varannan sekund |
+| [Rita-gissa](rita-gissa.md) | från att klockan går till rätt kort, per teckning | 2 min | varannan sekund |
+| [Sorteringskampen](sorteringskampen.md) | till Stopp | 6 min | var sjätte sekund |
+| [Ballongtävlingen](ballongtavling.md) | till Stopp | 6 min | var sjätte sekund |
+| [Skridskoåkningen](skridskoakning.md) | till mål, per omgång | 1 min | varje sekund |
+| [Skridskoloppet](skridskolopp.md) | till mål | 1 min | varje sekund |
+
+Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden. Tiden räknas i hela steg, och paus räknas inte.
+
+Oförändrade, eftersom de inte tävlar om att vara snabbast (tolkning, ej bekräftad): [Bokstavsgröten](bokstavsgroten.md), [Gissa tiden](tvaminuterskanslan.md), [Paketet](paketet.md), [Reaktionsfoto](reaktionsfoto.md), [Säker på det?](ska-vi-sla-vad.md) och [Would you rather](would-you-rather.md).
 
 ## Resultat och poäng (beslut 2026-12-24)
 Ändrat 2026-12-27 (#760):
