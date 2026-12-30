@@ -796,6 +796,8 @@ function buyCall(game: Game, player: string, villager: string): Game | undefined
   const coins = game.coins?.[player] ?? 0
   if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
   const clue = clueForSale(game, player)
+  // Varje samtal ska avslöja något (#1266). Utan ny ledtråd säljs inget samtal.
+  if (clue === undefined && game.mystery) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     calls: { ...game.calls, [player]: { villager, phase: game.phase, ...clue !== undefined && { clue } } },
@@ -810,14 +812,15 @@ function callView(game: Game, player: string): GameView['call'] {
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player),
+    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined),
     ...unheard && !active && { queued: true as const },
-    ...active?.clue !== undefined && { active: bought(game, active.villager, active.clue) }
+    ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }
 }
 
-function bought(game: Game, villager: string, ref: Ref) {
-  const { message, clip } = spokenClue(game, ref)
+function bought(game: Game, player: string, villager: string, ref: Ref) {
+  // Det köpta samtalet säger den köpta meningen, som nu räknas som köpt.
+  const { message, clip } = spokenClue(game, ref, player)
   return { villager, name: '', clue: message, hello: helloClip(villager), clip }
 }
 

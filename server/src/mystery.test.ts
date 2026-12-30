@@ -14,7 +14,7 @@ it('låser en privat lösning vid spelstart som varken TV eller mobiler ser', ()
   // or the unreleased clue plan. Compare each view across private changes.
   const mystery = game.mystery!
   const changed = {
-    ...mystery, calls: [], order: {},
+    ...mystery, calls: [], clues: {}, order: {},
     solution: { culprit: 'alternative', item: 'other', place: 'somewhere', motive: 'secret' }
   }
   const phases: Phase[] = ['intro', 'round-2', 'round-3', 'round-4', 'round-5', 'round-6', 'round-7', 'round-8', 'round-9', 'round-10']
