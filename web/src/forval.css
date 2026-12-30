@@ -1,12 +1,14 @@
 /* Valen före ett spel (#1288): diskret, så att Redo är det enda som drar blicken. */
 .forval { position: relative; }
+/* På TV:n nere till höger: raden uppe till höger har inte plats bredvid trettio spelare. */
+.tv .host-bar .forval { position: fixed; right: 1rem; bottom: 1rem; }
 .forval summary { display: grid; place-items: center; width: max(3rem, 48px); height: max(3rem, 48px); cursor: pointer; list-style: none; border-radius: 50%; }
 .forval summary::-webkit-details-marker { display: none; }
 .forval summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .forval summary svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .forval > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; max-height: 60vh; overflow-y: auto; padding: .8rem; border-radius: 1rem; background: #102a43; color: #fff7db; }
 .forval > div p { flex-basis: 100%; margin: 0; text-align: center; }
-.tv .forval > div { position: absolute; top: 100%; right: 0; width: min(28rem, 60vw); }
+.tv .forval > div { position: absolute; bottom: 100%; right: 0; width: min(28rem, 60vw); }
 .tv .host-bar .forval > div button { display: block; width: auto; height: auto; min-height: 48px; padding: .3rem .8rem; border: 2px solid currentColor; border-radius: 1rem; color: inherit; }
 /* På mobilen (TV-kontrollen) ligger listan på en egen rad. */
 main:not(.tv) .forval[open] { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; }
