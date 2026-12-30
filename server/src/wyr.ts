@@ -1,4 +1,5 @@
 import { randomInt } from 'node:crypto'
+import { WYR_POINTS } from './timePoints.js'
 import { QUESTIONS, legacyQuestions } from './wyrQuestions.js'
 
 // "Would you rather": första minispelet. Alla placerar sig själva hemligt och gissar var en slumpad, unik nissekompis
@@ -147,13 +148,14 @@ export function next(wyr: Wyr, players = Object.keys(wyr.buddies)): Wyr | 'klar'
   return startQuestion(players, wyr.questionIds, wyr.index + 1, wyr.scores, had)
 }
 
-/** En spelare kan både gissa rätt och bli rätt gissad. Gissa rätt ger 50, bli rätt gissad ger 10 (#578). */
+/** Svara ger lite, gissa rätt mest, och bli rätt gissad något (#1241). Åtta frågor ger högst 80. */
 export function rewards(wyr: Wyr): Record<string, number> {
   const amounts: Record<string, number> = {}
   if (wyr.stage === 'reveal') {
+    for (const player in wyr.picks) amounts[player] = WYR_POINTS.answer
     for (const { guesser, buddy } of hits(wyr)) {
-      amounts[guesser] = (amounts[guesser] ?? 0) + 50
-      amounts[buddy] = (amounts[buddy] ?? 0) + 10
+      amounts[guesser] = (amounts[guesser] ?? 0) + WYR_POINTS.hit
+      amounts[buddy] = (amounts[buddy] ?? 0) + WYR_POINTS.guessed
     }
   }
   return amounts

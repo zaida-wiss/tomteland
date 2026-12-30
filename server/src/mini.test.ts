@@ -88,6 +88,13 @@ describe.each(Object.keys(RUNNING) as (keyof typeof RUNNING)[])('%s', id => {
     expect(game.wait).toBeUndefined()
     expect(game.auction).toBeUndefined()
     expect(game.tips).toBeUndefined()
+    // #1288 (ägaren 2026-12-30): de turbaserade spelas ett varv till, så att alla får köra två gånger.
+    if (['gissa-tiden', 'sorteringskampen', 'ballongtavling', 'skridskolopp'].includes(id)) {
+      expect(view(game, undefined, 1000, undefined, players).preparation).toMatchObject({ round: 2, rounds: 2 })
+      expect(game.menu).toBeUndefined()
+      game = klar(klar(host(ready(game), 'skip')))
+      expect(view(game).preparation).toBeUndefined()
+    }
     for (const player of [undefined, 'a']) {
       const seen = view(game, player, 1000, undefined, players)
       expect(seen.menu).toBeDefined()

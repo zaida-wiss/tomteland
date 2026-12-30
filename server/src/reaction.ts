@@ -1,10 +1,10 @@
-// Reaktionsfoto (#529, #530): sex fraser med ett foto per spelare, en röstning efter visningen och en pott efter allt.
+// Reaktionsfoto (#529, #530): sex fraser med ett foto per spelare, en röstning efter visningen och poäng efter rösterna när allt är klart.
 // Reglerna står i docs/specs/minispel/reaktionsfoto.md. Fotona ligger i en Vault i serverns minne, aldrig i Game.
 // Game får bara Reaction, som vet vilka som har skickat och vilka röster som getts. Tiden kommer från anroparen (context.now).
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { POT_PER_PLAYER, prizes } from './pot.js'
+import { votePoints } from './timePoints.js'
 import { PHRASES, reactionClip, reactionType } from './reactionPhrases.js'
 
 export const COUNTDOWN = 10000
@@ -40,7 +40,7 @@ export type Reaction = {
   votes: Record<string, string>
   /** Röster per spelare i de fraser som är klara. */
   scores: Record<string, number>
-  /** Alla som har haft en bild i någon fras. Bara de delar på potten. */
+  /** Alla som har haft en bild i någon fras. Bara de får poäng. */
   pictured: string[]
   /** Placeringar och tomtepengar, när spelet är slut. */
   results?: Placement[]
@@ -133,7 +133,7 @@ function closeVoting(game: Game, now: number): Game {
   return nextPhrase({ ...game, reaction: { ...reaction, scores } }, now)
 }
 
-/** Nästa fras, eller efter den sista: potten delas en gång. */
+/** Nästa fras, eller efter den sista: poängen delas ut en gång. */
 function nextPhrase(game: Game, now: number): Game {
   const reaction = game.reaction!
   const pictured = reaction.players.filter(p => reaction.pictured.includes(p) || reaction.submitted.includes(p))
@@ -141,23 +141,18 @@ function nextPhrase(game: Game, now: number): Game {
   if (phrase !== undefined) {
     return { ...game, reaction: { ...startReaction(reaction.players, phrase, now, queue), scores: reaction.scores, pictured } }
   }
-  const results = placements(pictured, reaction.scores, POT_PER_PLAYER * reaction.players.length)
+  const results = placements(pictured, reaction.scores)
   const coins = { ...game.coins }
   for (const { player, amount } of results) if (amount > 0) coins[player] = (coins[player] ?? 0) + amount
   return { ...game, coins, reaction: { ...reaction, pictured, finished: true, results } }
 }
 
-/** Placeringar efter röster. Lika röster delar sina platsers tomtepengar, och det som blir över går till den första av dem. */
-export function placements(players: string[], scores: Record<string, number>, pot: number): Placement[] {
+/** Placeringar efter röster, för dem som har haft en bild. Fler röster ger fler poäng (#1241). */
+export function placements(players: string[], scores: Record<string, number>): Placement[] {
   const votes = (player: string) => scores[player] ?? 0
   const ranked = [...players].sort((a, b) => votes(b) - votes(a))
-  const prize = prizes(pot, ranked.length)
-  return ranked.map(player => {
-    const from = ranked.findIndex(other => votes(other) === votes(player))
-    const tied = ranked.filter(other => votes(other) === votes(player)).length
-    const sum = prize.slice(from, from + tied).reduce((total, value) => total + value, 0)
-    return { player, votes: votes(player), place: from + 1, amount: Math.floor(sum / tied) + (ranked[from] === player ? sum % tied : 0) }
-  })
+  return ranked.map(player => ({ player, votes: votes(player), place: ranked.findIndex(other => votes(other) === votes(player)) + 1,
+    amount: votePoints(votes(player), votes(ranked[0]!)) }))
 }
 
 /** En röst per person och fras, på någon annan som har en bild. */

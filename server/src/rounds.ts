@@ -1,7 +1,6 @@
 // Redo inför varje runda (#1075): efter en runda väntar nästa tills alla har tryckt Redo. Rundan är då redan
 // uppsatt, men ingen klocka går: tiderna flyttas fram med väntan när den släpps.
 import type { Game, RoundContext } from './engine.js'
-import { ROUNDS as BET_ROUNDS } from './bet.js'
 import { ROUNDS as PARCEL_ROUNDS } from './parcel.js'
 import { ROUNDS as SKATING_ROUNDS } from './skating.js'
 import { sortingView } from './sorting.js'
@@ -18,11 +17,11 @@ function roundOf(game: Game): { key: string, round: number, rounds: number } | u
   const { series, minigame, bet, sorting, parcel, skating, race, drawingMatch: match } = game
   if (skating) return skating.finished ? undefined : step('skating', skating.round, SKATING_ROUNDS)
   if (race) return race.finished ? undefined : step('race', race.round, race.heats.length)
-  if (parcel) return parcel.stage === 'done' ? undefined : step('parcel', parcel.round, PARCEL_ROUNDS)
-  if (bet) return bet.finished ? undefined : step('bet', BET_ROUNDS - bet.queue.length + 1, BET_ROUNDS)
+  if (parcel) return parcel.stage === 'done' ? undefined : step('parcel', parcel.round, Math.max(PARCEL_ROUNDS, parcel.round))
+  if (bet) return bet.finished ? undefined : step('bet', (bet.shown?.length ?? 0) + 1, (bet.shown?.length ?? 0) + bet.queue.length)
   if (sorting) return sorting.finished ? undefined
     : step('sorting', sorting.round, sortingView(game, sorting, undefined, 0).rounds ?? sorting.round)
-  if (match) return match.result ? undefined : step('drawing', match.round + 1, DRAWING_ROUNDS)
+  if (match) return match.result ? undefined : step('drawing', match.round + 1, match.rounds ?? DRAWING_ROUNDS)
   if (series && !series.done && minigame) return step('charades', series.index + 1, series.turns)
 }
 

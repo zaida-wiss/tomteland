@@ -58,6 +58,9 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
       expect(Math.abs(box.x + box.width / 2 - 160), where).toBeLessThanOrEqual(1)
     }
   }
+  // #1230: uppmaningen står vid svara-knappen och går att få uppläst.
+  await expect(phone.getByText('Ta på dig hörlurar eller sänk volymen')).toBeInViewport({ ratio: 1 })
+  await expect(phone.getByRole('button', { name: 'Läs upp uppmaningen' })).toBeInViewport({ ratio: 1 })
   await fits('ringer')
   await mitt('ringer')
 
