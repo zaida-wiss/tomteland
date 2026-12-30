@@ -76,7 +76,9 @@ main:not(.tv) .panel > .game:has(.auktion-mobil)::before { display: none }
 /* Liten mobil: podierna, budet och köpen ska rymmas utan att nå flikarna. Raden om TV:n finns kvar för skärmläsare. */
 @media (orientation: portrait) and (max-height: 640px) {
   main:not(.tv) .game:has(.auktion-mobil) > p[role=status] { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-  .auktion-mobil .auktion-om p { font-size: .85rem; line-height: 1.15 }
+  .auktion-mobil .auktion-om p { font-size: .85rem; line-height: 1.15; padding-inline: .25rem }
+  /* #1321: kortare rader, så att texten inte bryts en gång till med ett bredare typsnitt. */
+  main:not(.tv) .game:has(.auktion-mobil) > .call-shop > p { font-size: .72rem; line-height: 1.15; padding-inline: .3rem }
   .auktion-mobil, .auktion-budval { gap: .2rem }
   main:not(.tv) .game:has(.auktion-mobil) { gap: .2rem }
   main:not(.tv) .game .auktion-mobil.moment > h2 { font-size: 1rem; line-height: 1 }
