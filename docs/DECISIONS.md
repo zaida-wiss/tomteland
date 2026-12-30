@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
+Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
 ## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
 Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
 

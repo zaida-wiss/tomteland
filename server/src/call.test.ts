@@ -7,6 +7,7 @@ import type { GameView } from '@tomteland/shared'
 import { newGame, play, view, type Game } from './engine.js'
 import { createServer } from './server.js'
 import { callManuscript } from './callClips.js'
+import { clueManuscript } from './clues.js'
 
 // Testgräns (#217): spelmotorns play() och view(), samt servern med TV och två mobiler över Socket.IO.
 const players = ['a', 'b', 'c']
@@ -48,9 +49,10 @@ it('det köpta samtalet har ett klipp för hälsningen och ett för ledtråden',
   const manuscript = callManuscript()
   expect(active.hello).toBe('samtal-hej-N05')
   expect(manuscript[active.hello]).toMatch(/^Hej, det är .+\.$/)
-  expect(manuscript[active.clip]).toBe(active.clue)
-  // 30 hälsningar, en ledtråd och de sex allergierna (#1148).
-  expect(Object.keys(manuscript)).toHaveLength(37)
+  const sentences = clueManuscript()
+  expect(active.clip.split('+').map(clip => sentences[clip]).join(' ')).toBe(active.clue)
+  // 30 hälsningar och de sex allergierna (#1148).
+  expect(Object.keys(manuscript)).toHaveLength(36)
 })
 
 it('bara köparen får samtalet', () => {

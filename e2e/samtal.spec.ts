@@ -67,15 +67,20 @@ test('det anonyma tipset ringer på mobilen, överlever en omladdning och syns a
   const message = phone.locator('.anonymous-call-message')
   const text = await message.innerText()
   await fits('meddelandet')
+  // #904: vilken ledtråd det blir lottas, så prova också den längsta (clues.test.ts: 220 tecken och hälsningen).
+  await message.evaluate(line => { line.textContent = 'Psst … jag har hört något. ' + 'Det var inte Skymning. '.repeat(10).slice(0, 220) })
+  await fits('längsta meddelandet')
+  await message.evaluate((line, original) => { line.textContent = original }, text)
   await mitt('meddelandet')
   const rost = [
     '/audio/samtal-lyft.mp3 play-and-record',
-    expect.stringMatching(/^\/audio\/anonymt-tips-prov-\d+\.mp3 play-and-record$/)
+    '/audio/ledtrad-psst.mp3 play-and-record'
   ]
-  await expect.poll(() => playedClips(phone)).toEqual(rost)
+  // Sedan ledtrådens meningar, en i taget.
+  await expect.poll(async () => (await playedClips(phone)).slice(0, 2)).toEqual(rost)
   // Ljudknappen läser upp det igen.
   await phone.getByRole('button', { name: 'Läs upp' }).click()
-  await expect.poll(() => playedClips(phone)).toEqual([...rost, ...rost])
+  await expect.poll(async () => (await playedClips(phone)).filter(clip => clip.includes('ledtrad-psst')).length).toBe(2)
   await expect(tv.locator('body')).not.toContainText(text)
   await expect(tv.locator('body')).not.toContainText('Anonym')
 
