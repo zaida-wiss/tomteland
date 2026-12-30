@@ -29,7 +29,7 @@ Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor 
 
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
-Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)).
+Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)). På fliken Misstankar visas det inte, så att listan får två tredjedelar av mobilskärmen (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)).
 
 ## Slutbilden (beslut 2026-12-28, #1136)
 

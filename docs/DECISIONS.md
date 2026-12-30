@@ -25,6 +25,7 @@ Tolkningar, ej bekräftade: vid annan speltid än två minuter sprids samma 80 t
 - **Allergier** ([#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): nötter 3, mjölk 2, pälsdjur (renar) 2, saffran, gran och glitter 1 var. Allergin berättas när nissen presenteras. Varje nisse har några vanliga och några ovanliga drag, så att man kan sålla bort nissar steg för steg.
 - **Allergin i samtalet** (tolkning, ej bekräftad, [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): i ett köpt samtal säger nissen allergin efter hälsningen (”Jag tål inte nötter.”). Den utan allergi säger ingenting.
 - **Spelboken fylls på** (tolkning, ej bekräftad, [#1221](https://github.com/zaida-wiss/tomteland/issues/1221)): efter samtalet står nissens personlighetstext och allergi, eller ”Har ingen allergi.”, under nissen i misstankelistan, bara för den spelaren.
+- **Misstankelistans höjd** (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)): på fliken Misstankar göms larmet och raden ”Bara i din telefon” på mobilen. Larmet står kvar överst på de andra flikarna.
 - **Barnvyn** ([#949](https://github.com/zaida-wiss/tomteland/issues/949)): spelet gråar själv ut det som ett tips utesluter, så att barnet inte behöver förstå ledtrådens text. De mest misstänkta ligger överst.
 - **Alla 30 nissar** ([#1217](https://github.com/zaida-wiss/tomteland/issues/1217)) går att misstänka och kan vara skyldiga.
 - **Ledtrådar antecknas automatiskt** ([#1215](https://github.com/zaida-wiss/tomteland/issues/1215)) i anteckningarna.
