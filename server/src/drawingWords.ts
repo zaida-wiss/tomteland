@@ -1,4 +1,4 @@
-// Ord för Rita-gissa: 200 vardagsord och 100 julord (docs/specs/minispel/RITA_GISSA_ORD.md, godkända 2026-12-23).
+// Ord för Rita-gissa: 216 vardagsord och 100 julord (docs/specs/minispel/RITA_GISSA_ORD.md, godkända 2026-12-23, 201–216 2026-12-30).
 export const DRAWING_WORDS: readonly string[] = [
   'Katt',
   'Hund',
@@ -200,6 +200,23 @@ export const DRAWING_WORDS: readonly string[] = [
   'Kudde',
   'Spöke',
   'Skattkista',
+  // Ord som liknar andra (#1291), vardagsord 201–216.
+  'Apelsin',
+  'Zucchini',
+  'Palsternacka',
+  'Badring',
+  'Ratt',
+  'Parasoll',
+  'Pensel',
+  'Slev',
+  'Lime',
+  'Persika',
+  'Mugg',
+  'Plommon',
+  'Gummistövel',
+  'Förstoringsglas',
+  'Visp',
+  'Fjäder',
   'Tomte',
   'Tomteluva',
   'Tomtesäck',

@@ -12,7 +12,7 @@ export const ALIKE: readonly (readonly string[])[] = [
   ['Pepparkaka', 'Pepparkaksgubbe', 'Pepparkakshjärta', 'Pepparkakshus'],
   ['Lucia', 'Luciakrona', 'Luciatåg'],
   ['Stjärngosse', 'Stjärngossestrut'],
-  ['Glögg', 'Glöggmugg', 'Kopp', 'Tekanna'],
+  ['Glögg', 'Glöggmugg', 'Kopp', 'Mugg', 'Tekanna'],
   ['Glas', 'Glögg'],
   ['Brasa', 'Eldstad', 'Vedträ'],
   ['Lampa', 'Lykta', 'Snölykta'],
@@ -42,7 +42,7 @@ export const ALIKE: readonly (readonly string[])[] = [
   ['Häst', 'Åsna'],
   ['Björn', 'Isbjörn'],
   ['Fisk', 'Haj', 'Val'],
-  ['Skor', 'Stövlar'],
+  ['Skor', 'Stövlar', 'Gummistövel'],
   ['Klänning', 'Kjol'],
   ['Tröja', 'Täckjacka'],
   ['Båt', 'Segelbåt', 'Ubåt'],
@@ -64,3 +64,13 @@ const TWINS = new Map<string, Set<string>>()
 for (const group of ALIKE) for (const word of group) TWINS.set(word, new Set([...TWINS.get(word) ?? [], ...group]))
 
 export const alike = (a: string, b: string) => a !== b && !!TWINS.get(a)?.has(b)
+
+// Ord som liknar varandra i form och färg men går att skilja åt (ägaren 2026-12-30, #1291). De vuxna ser dem ihop.
+export const SIMILAR: readonly (readonly [string, string])[] = [
+  ['Apelsin', 'Boll'], ['Zucchini', 'Gurka'], ['Palsternacka', 'Morot'], ['Badring', 'Munk'], ['Ratt', 'Badring'],
+  ['Parasoll', 'Paraply'], ['Pensel', 'Tandborste'], ['Slev', 'Sked'], ['Lime', 'Citron'], ['Persika', 'Äpple'],
+  ['Mugg', 'Hink'], ['Plommon', 'Ägg'], ['Gummistövel', 'Strumpa'], ['Förstoringsglas', 'Spegel'], ['Visp', 'Ballong'],
+  ['Fjäder', 'Löv']
+]
+
+export const lookalikes = (word: string) => SIMILAR.flatMap(([a, b]) => a === word ? [b] : b === word ? [a] : [])

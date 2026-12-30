@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – 16 nya ord i Rita-gissa som liknar andra (ägaren, [#1291](https://github.com/zaida-wiss/tomteland/issues/1291)). Byggt
+Ägaren: ”Jag tror också att vi behöver få in några fler ord som är lite mer lik någon annan i form och färg.” och ”Innan vi lägger in dem så ska de också ha fått en bild.” Ordlistan går från 300 till 316 ord, alla med bild.
+
+Tolkningar, ej bekräftade: de vuxna får alltid med det rätta ordets par bland korten; barnens kort är oförändrade; Mugg visas aldrig med Kopp eller Glöggmugg, och Gummistövel aldrig med Skor eller Stövlar.
+
 ## 2026-12-30 – Rita-gissa: 50 bildkort för vuxna, 25 för barn (ägaren, [#1290](https://github.com/zaida-wiss/tomteland/issues/1290)). Byggt
 Ägaren: ”jag tror att barnversionen ska ha 25 bilder att välja på och vuxenversionen ska ha 50 bilder att välja på.” Ersätter 40 och 20 (#1189). Barnens kort ingår fortfarande i de vuxnas. Se [Rita-gissa](specs/minispel/rita-gissa.md).
 

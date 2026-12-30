@@ -189,9 +189,11 @@ describe('ord och bilder', () => {
   it('slumpar bara bland ord med bild när det finns minst 50, annars bland alla', () => {
     const many = DRAWING_WORDS.slice(0, 50).map(cardId)
     expect(wordPool(many)).toEqual(DRAWING_WORDS.slice(0, 50))
-    expect(wordPool(many.slice(0, 49))).toHaveLength(300)
+    expect(wordPool(many.slice(0, 49))).toHaveLength(316)
     expect(cardId('Katt')).toBe('vardag-1')
     expect(cardId('Tomte')).toBe('jul-1')
+    // De 16 nya vardagsorden (#1291) kommer efter de gamla, och julordens nummer är oförändrade.
+    expect([cardId('Skattkista'), cardId('Apelsin'), cardId('Fjäder'), cardId('Kakburk')]).toEqual(['vardag-200', 'vardag-201', 'vardag-216', 'jul-100'])
   })
 })
 
