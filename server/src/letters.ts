@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
 import type { Game, RoundContext } from './engine.js'
-import { POT_PER_PLAYER, prizes } from './pot.js'
+import { wordPoints } from './timePoints.js'
 
 // Bokstavsgröten: serverns regler. Alla får samma ord, kortast först, och egna blandade bokstäver.
 // Rätt ordning avgörs här, och tiden kommer från `now`. Ordet lämnar aldrig servern medan spelet pågår.
@@ -369,20 +369,12 @@ export function startLettersGame(game: Game, context: RoundContext): Game | unde
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, minigame: undefined, letters: startLetters(participants, context.now, randomInt, ADULT_WORDS, context.child ?? [], sentences) }
 }
 
-// Placeringar och tomtepengar. Den som inte löste något har inte klarat uppdraget och får inget.
+// Placeringar och poäng. Ju fler lösta, desto fler poäng (#1241). Den som inte löste något får inget.
 function results(game: Letters): Result[] {
   const rows = ranking(game)
-  const solvers = rows.filter(row => row.solved > 0)
-  const prize = prizes(POT_PER_PLAYER * rows.length, solvers.length)
   const same = (a: typeof rows[number], b: typeof rows[number]) => a.solved === b.solved && a.finishedAt === b.finishedAt
-  return rows.map(row => {
-    const from = rows.findIndex(other => same(row, other))
-    const tied = rows.filter(other => same(row, other)).length
-    const sum = prize.slice(from, from + tied).reduce((total, value) => total + value, 0)
-    // Delad placering delar lika. Det som blir över går till den första av dem.
-    const amount = row.solved ? Math.floor(sum / tied) + (rows[from] === row ? sum % tied : 0) : 0
-    return { player: row.player, solved: row.solved, place: from + 1, amount }
-  })
+  return rows.map(row => ({ player: row.player, solved: row.solved, place: rows.findIndex(other => same(row, other)) + 1,
+    amount: wordPoints(row.solved, !!game.players[row.player]!.child) }))
 }
 
 function finish(game: Game, letters: Letters): Game {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { Icon } from './Icon'
 import { Vantevy } from './Vantevy'
 import type { GameView } from '@tomteland/shared'
 import { useCameraZoom } from './cameraZoom'
@@ -286,7 +287,7 @@ export function ReaktionMobil({ reaction, names, send, vote }: { reaction: React
             zoom.fill(Math.max(shape, 1 / shape))
             setRolling(true)
           }} />
-      ) : !sending && <button className="nasta" onClick={startCamera}>📷 Starta kameran</button>}
+      ) : !sending && <button className="nasta" onClick={startCamera}><Icon name="camera" />Starta kameran</button>}
       <Bildrad photos={photos} chosen={selected} onPick={pick} />
       {(camera || photos.length > 0) && (
         <div className="reaktion-val">

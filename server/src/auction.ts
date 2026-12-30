@@ -10,7 +10,7 @@ export const ITEMS: Record<Kind, { name: string, text: string }> = {
   reveal: { name: 'Avslöja uppdrag', text: 'Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.' },
   peek: { name: 'Tjuvkika', text: 'Välj en spelare och få hens nyaste ledtråd.' },
   pass: { name: 'Friköp', text: 'Skicka uppgiften vidare när du blir utpekad.' },
-  hacker: { name: 'Hacker', text: 'Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.' },
+  hacker: { name: 'Tjuvknep', text: 'Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.' },
   point: { name: 'Peka ut', text: 'Bestäm vem som får göra en uppgift.' }
 }
 /** Nissrösten i mobilen: ett klipp per sak. */

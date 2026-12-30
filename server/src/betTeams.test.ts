@@ -50,12 +50,12 @@ it('ger inga lag vid sex spelare eller färre, och då är allt som förut', () 
   expect(bet.queue).toEqual(six)
 })
 
-it('ger alla i laget som klarar utmaningen 50 tomtepengar var, och ingen annan', () => {
+it('ger alla i laget som klarar utmaningen 80 tomtepengar var (lagets enda tur, #1242), och ingen annan', () => {
   let game = readyTeams()
   game = run(game, { type: 'begin', player: 'a' }, seven, [], 2000)
   game = run(game, { type: 'stop', player: 'a' }, seven, [], 3000)
   game = confirmVote(game, 3000, seven)
-  expect(['a', 'b'].map(p => coins(game, p))).toEqual([50, 50])
+  expect(['a', 'b'].map(p => coins(game, p))).toEqual([80, 80])
   expect(['c', 'd', 'e', 'f', 'g'].map(p => coins(game, p))).toEqual([0, 0, 0, 0, 0])
 })
 

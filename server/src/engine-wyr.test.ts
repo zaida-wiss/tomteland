@@ -133,18 +133,18 @@ describe('Would you rather i spelmotorn', () => {
   })
 })
 
-it('betalar gissaren 50 och den rätt gissade 10 när en av tre träffar', () => {
+it('ger alla som svarar 3, gissaren 5 till och den rätt gissade 2 till när en av tre träffar (#1241)', () => {
   let game = toWyr()
   const buddy = game.wyr!.buddies.a
   for (const player of online) {
     game = play(game, { type: 'wyr', player, pick: 0, guess: player === 'a' ? 0 : 1 }, context)!
   }
-  expect(game.coins).toEqual({ a: 50, [buddy]: 10 })
+  expect(game.coins).toEqual(Object.assign({ a: 3, b: 3, c: 3 }, { a: 8, [buddy!]: 5 }))
 })
 
 it('summerar två träffar per fråga, behåller saldot vid miss och betalar inte igen vid synk eller nytt svar', () => {
   let game = toWyr()
-  for (const [guess, balance] of [[0, 60], [1, 60], [0, 120]]) {
+  for (const [guess, balance] of [[0, 10], [1, 13], [0, 23]]) {
     game = answerAll(game, 0, guess)
     expect(play(game, { type: 'wyr', player: 'a', pick: 0, guess }, context)).toBeUndefined()
     game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
@@ -161,7 +161,7 @@ it('betalar när frånkoppling avslöjar frågan, bara en gång även vid återa
   game = play(game, { type: 'sync' }, { ...context, online: ['a', 'b'] })!
   // Vem som är gissare slumpas, så här kontrolleras beloppen oavsett par. Regeln per person testas i wyr.test.ts.
   const amounts = Object.values(game.coins!).sort((x, y) => x - y)
-  expect(amounts).toEqual([10, 50])
+  expect(amounts).toEqual([5, 8])
   expect(play(game, { type: 'sync' }, context)!.coins).toEqual(game.coins)
 })
 
@@ -170,7 +170,7 @@ it('startar inte en ny fråga där den sista spelaren får gissa på sig själv'
   for (const player of ['a', 'b']) game = play(game, { type: 'leave', player }, context)!
   game = play(game, { type: 'wyrnext', player: 'c' }, context)!
   expect(game.wyr).toBeUndefined()
-  expect(game.coins).toEqual({ c: 60 })
+  expect(game.coins).toEqual({ c: 10 })
 })
 
 it('visar ingen belöningsskylt för någon som lämnat innan avslöjandet', () => {

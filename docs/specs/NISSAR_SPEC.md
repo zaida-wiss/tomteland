@@ -50,6 +50,10 @@ Samtliga 30 nissar och deras offentliga grundrelationer är synliga i detektivbo
 
 I koden (#899): stegen sparas på telefonen, så att en omladdning inte börjar om. Valet barn eller vuxen skickas till servern sist, och först då räknas man som spelare och syns i portalen. Fram till dess håller servern ens nisse, så att ingen annan kan få den.
 
+### Ny nisse mitt i spelet (ägaren 2026-12-30, #1317)
+
+Den som skannar QR-koden under ett pågående spel går igenom samma steg som i lobbyn och är med från nästa steg, aldrig mitt i ett minispel, en fråga eller en auktion. Under tiden står det ”Du är med från nästa steg” och mobilen får inget annat ur spelet. Den nya får inga ledtrådar som delades ut före, utan skaffar nya från där spelet är, och kan vinna. Ingen kommer in när mysteriet är löst.
+
 ## Nissenamnet följer kroppen (beslut 2026-12-28, #1151)
 
 Nisse N01–N30 har ett fast namn ([listan](../design/NISSE_PERSONLIGHET.md)), för spelare och bybor. Byter man kropp i lobbyn byts namnet med. Efter start går kroppen inte att byta.

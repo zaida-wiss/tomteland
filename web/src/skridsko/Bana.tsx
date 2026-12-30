@@ -1,8 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Omgivning } from './Omgivning'
+import { Isbana, Sno } from './Isbana'
+import { kurva, SVANGAR } from './kurva'
 
-// Skridskobanan på TV:n (#1052): sedd snett bakifrån. Fartkänslan kommer från det som rör sig med klungan (#1190): zoomen
+// Skridskobanan på TV:n (#1052): en gemensam slingrande isbana, sedd snett bakifrån. Fartkänslan kommer från det som rör sig med klungan (#1190): zoomen
 // mot kyrkan, hinder och pilar från horisonten, saker längs kanten, spår i isen och snö.
 type Skating = NonNullable<GameView['skating']>
 type Kind = Skating['track'][number]['kind']
@@ -14,7 +16,21 @@ export const bild = (name: string) => `/skridsko/${name}.webp`
 const MITT = 50.5, HORISONT = 42.3, NARA = 96
 /** Ett spårs bredd som andel av halva isen. Fyra spår, 0 längst till vänster. */
 const SPAR = .36
-const spar = (lane: number, half: number) => MITT + (lane - 1.5) * SPAR * half
+const spar = (lane: number, half: number, bend: number) => MITT + (bend + (lane - 1.5) * SPAR) * half
+const VY = { mitt: MITT, horisont: HORISONT, nara: NARA, bredd: 49.5 / (77 - HORISONT) }
+/** Svängpilen står på ytterkanten, så här långt från banans mitt i halva isbredder. */
+const SKYLT = 1.08
+/** Så långt fram syns en svängpil, så att det aldrig blir fler än två. */
+const SKYLT_SYNS = 8
+
+// Med mindre rörelse är banan rak: då flyttar sig bara hindren.
+const MINDRE = '(prefers-reduced-motion: reduce)'
+const lyssna = (changed: () => void) => {
+  const query = globalThis.matchMedia?.(MINDRE)
+  query?.addEventListener('change', changed)
+  return () => query?.removeEventListener('change', changed)
+}
+const mindreRorelse = () => !!globalThis.matchMedia?.(MINDRE).matches
 /** `ahead`: tag framför kameran. Längre bort blir allt mindre och närmare horisonten. */
 function place(ahead: number) {
   const size = 3 / (3 + ahead)
@@ -49,12 +65,16 @@ function useElapsed(skating: Skating) {
 
 export function Bana({ skating, racer }: { skating: Skating, racer: (seat: number) => { name: string, portrait: ReactNode } }) {
   const elapsed = useElapsed(skating)
+  const rak = useSyncExternalStore(lyssna, mindreRorelse, mindreRorelse)
   const racers = skating.racers.map(r => ({ ...r, here: r.ms !== undefined || r.out ? r.pos : Math.min(r.stop, r.pos + elapsed / skating.glide) }))
   const skaters = racers.filter(r => r.ms === undefined && !r.out)
   const followed = skaters.length ? skaters : racers
   // Kameran följer mitten av klungan, så att världen kommer närmare.
   const camera = followed.reduce((sum, r) => sum + r.here, 0) / (followed.length || 1) - 1
   const { zoom, halfway, arrived } = journey((camera + 1) / skating.length)
+  // Banans sidoläge `u` tag framför kameran.
+  // Långt fram rätas den ut, så att den leder lugnt mot kyrkan i stället för att bli hackig.
+  const bend = (u: number) => rak ? 0 : kurva(camera + u) * between(14 - u, 0, 6)
   const things = [
     ...skating.track.flatMap(({ at: spot, lane, kind, side }) => [
       { key: `${spot}-${lane}`, lane, kind: kind as Kind | undefined, u: spot + .4 - camera, image: HINDER[kind][0], alt: HINDER[kind][1], wide: SPAR * .9 },
@@ -63,33 +83,39 @@ export function Bana({ skating, racer }: { skating: Skating, racer: (seat: numbe
     ]),
     { key: 'mal', lane: 1.5, kind: undefined, u: skating.length + .6 - camera, image: 'mal', alt: 'Mål', wide: 1.8 }
   ]
-  // Spåren går förbi nederkanten, så att de når dit också när lagret dras ihop i helskärm (#1140).
-  const nere = 130
   return (
     <div className="skridsko-scen">
-      <div className="skridsko-bana" data-moving={skating.stage === 'racing' && skaters.length > 0}>
+      <div className="skridsko-bana" data-moving={skating.stage === 'racing' && skaters.length > 0} style={{ '--halvvags': halfway, '--framme': arrived } as CSSProperties}>
         {[1, halfway, arrived].map((shown, i) => (
           <img key={i} className="skridsko-vy" src={`/bakgrunder/skridskobanan${VYER[i]}.webp`} alt="" style={{ '--zoom': zoom[i], '--syns': shown } as CSSProperties} />
         ))}
+        <Sno {...VY} />
         <div className="skridsko-spel">
-        {/* Spåren i isen, i perspektiv. */}
-        <svg className="skridsko-spar-is" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map(k => <line key={k} x1={MITT} y1={HORISONT} x2={MITT + (k - 2) * SPAR * (nere - HORISONT) / (77 - HORISONT) * 49.5} y2={nere} />)}
-        </svg>
-        <Omgivning camera={camera} mitt={MITT} horisont={HORISONT} nara={NARA} bredd={49.5 / (77 - HORISONT)} />
+        <Isbana {...VY} bend={bend} spar={SPAR} />
+        <Omgivning camera={camera} bend={bend} {...VY} />
+        {!rak && SVANGAR.map(({ from, hall }) => {
+          // Pilen står ett tag före svängen.
+          const u = from - 1 - camera
+          // Nära kameran blir den för stor och hamnar utanför, så då är den borta.
+          if (u <= .9 || u >= SKYLT_SYNS) return null
+          const { size, y, half } = place(u)
+          const namn = hall === 'right' ? 'hoger' : 'vanster'
+          return <img key={from} data-svang={hall} className="skridsko-svang" src={`/skridsko/svang-${namn}.svg`} alt={`Sväng åt ${hall === 'right' ? 'höger' : 'vänster'}`} style={at(MITT + (bend(u) + (hall === 'right' ? -SKYLT : SKYLT)) * half, y, .42 * half, size)} />
+        })}
         {things.filter(t => t.u > -.6 && t.u < 14).map(({ key, lane, kind, u, image, alt, wide }) => {
           const { size, y, half } = place(u)
-          return <img key={key} data-lane={kind && lane} data-kind={kind} className={'skridsko-hinder skridsko-' + image} src={bild(image)} alt={alt} style={at(spar(lane, half), y, wide * half, size)} />
+          return <img key={key} data-lane={kind && lane} data-kind={kind} className={'skridsko-hinder skridsko-' + image} src={bild(image)} alt={alt} style={at(spar(lane, half, bend(u)), y, wide * half, size)} />
         })}
         <ul className="skridsko-banor" aria-label="Banan">
           {racers.map(({ seat, pos, here, lane, act, ms, out }) => {
-            const { size, y, half: is } = place(Math.min(12, Math.max(0, here - camera)))
+            const fram = Math.min(12, Math.max(0, here - camera))
+            const { size, y, half: is } = place(fram)
             // Längst ner är isen bredare än bilden. Nissar och namn hålls inom den.
             const half = Math.min(is, 55)
             // Två i samma spår delar på bredden, så att ingen ligger ovanpå någon annan.
             const sharing = racers.filter(r => r.lane === lane)
             const width = SPAR * half / sharing.length, share = sharing.findIndex(r => r.seat === seat)
-            const x = spar(lane, half) + (share - (sharing.length - 1) / 2) * width
+            const x = spar(lane, half, bend(fram)) + (share - (sharing.length - 1) / 2) * width
             const { name, portrait } = racer(seat)
             return (
               <li key={seat} data-seat={seat} data-pos={pos} data-lane={lane} data-share={share || undefined} data-act={out ? undefined : act?.move} data-out={out?.kind} style={at(x, y, width * .95, out ? 1.5 : 2 + size)}>

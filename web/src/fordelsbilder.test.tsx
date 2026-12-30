@@ -42,3 +42,13 @@ it('köp av samtal och uppdrag visar telefonen och anteckningstavlan', () => {
 it('ett ostartat uppdrag i lådan visas med anteckningstavlan', () => {
   expect(renderToStaticMarkup(<Uppdrag missions={[{ id: 'm1' }]} start={() => {}} />)).toContain(bild('mission'))
 })
+
+// Beslut 2026-12-30: ägarens nya bilder. Luften under föremålet följer bildfilen, så att det vilar på podiet.
+it('på TV:ns podier står de nya bilderna med rätt luft under sig', () => {
+  const luft = { reveal: .043, peek: .094, pass: .036, hacker: .026, point: .026 }
+  const html = renderToStaticMarkup(<AuktionTv auction={{ items: kinds, resolved: false, acted: [], me: { balance: 7, passed: false } }} names={['Kim']} />)
+  for (const kind of kinds) {
+    const styled = html.match(new RegExp(`--luft:([\\d.]+)[^<]*<img class="fordel-bild" src="/fordelar/${kind}\\.webp"`))
+    expect(Number(styled?.[1]), kind).toBeCloseTo(luft[kind], 2)
+  }
+})

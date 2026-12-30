@@ -149,7 +149,7 @@ describe('sex fraser och potten', () => {
     return open
   }
 
-  it('spelar sex olika fraser med sex olika väntade reaktioner och delar potten en gång', () => {
+  it('spelar sex olika fraser med sex olika väntade reaktioner och ger poäng efter rösterna en gång (#1241)', () => {
     let game = started()
     const seen: string[] = []
     for (let nr = 1; nr <= 6; nr++) {
@@ -159,17 +159,17 @@ describe('sex fraser och potten', () => {
       game = round(game)
     }
     expect(new Set(seen).size).toBe(6)
-    expect(game.coins).toEqual({ a: 75, b: 45, c: 30 })
+    expect(game.coins).toEqual({ a: 80, b: 50, c: 20 })
     expect(game.summary).toBe('outcome')
     expect(view(game, undefined, NOW).reaction).toMatchObject({ stage: 'done', results: [
-      { seat: 1, votes: 12, place: 1, amount: 75 }, { seat: 2, votes: 6, place: 2, amount: 45 }, { seat: 3, votes: 0, place: 3, amount: 30 }
+      { seat: 1, votes: 12, place: 1, amount: 80 }, { seat: 2, votes: 6, place: 2, amount: 50 }, { seat: 3, votes: 0, place: 3, amount: 20 }
     ] })
   })
 
   it('ger inget till den som aldrig var med på bild', () => {
     let game = started()
     for (let nr = 1; nr <= 6; nr++) game = shut(showing(game, ['a']))
-    expect(game.coins).toEqual({ a: 150 })
+    expect(game.coins).toEqual({ a: 20 })
   })
 
   it('delar inte ut något när TV:n hoppar över', () => {

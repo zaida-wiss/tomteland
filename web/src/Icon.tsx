@@ -1,5 +1,9 @@
 // Ritade symboler. CSS-klassen icon ger linjestilen, TV:ns värdrad har sin egen.
 const icons = {
+  // Starta kameran (#1302).
+  camera: 'M3 8h4l2-3h6l2 3h4v11H3Zm6 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+  // Valen före ett spel (#1288): två figurer.
+  people: 'M9 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6ZM3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6m2 3c2 1 3 3 3 5',
   // TV-kontrollen (#1213): en fjärrkontroll.
   remote: 'M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm4 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM10 14h.5m3 0h.5m-4 4h.5m3 0h.5',
   sound: 'M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12',

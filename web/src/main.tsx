@@ -337,7 +337,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
             </div>
           )}
           {game.final && !game.final.closed && tv && game.final.clock && <FinalClock clock={game.final.clock} paused={game.paused} />}
-          {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} />}
+          {game.final && !game.final.closed && tv && <Slutgissningar final={game.final} names={game.names} profiles={profiles} />}
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
           {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
@@ -347,9 +347,9 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal
             ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
-            : game.winner && <Vinnare winner={game.winner} names={namn} />}
-          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} />}
-          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} />}
+            : game.winner && <Vinnare winner={game.winner} names={namn} profiles={profiles} />}
+          {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} profiles={tv ? profiles : undefined} />}
+          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} profiles={profiles} />}
           {me && game.guess && (
             <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}
               open={vy === 'gissning'} close={() => setVy(undefined)}
@@ -440,7 +440,7 @@ function App() {
     const rum = currentRoom()
     if (!tv && game?.skamt && rum) berattarlogg(localStorage, roomKey(rum)).lagg(game.skamt.text)
   }, [game?.skamt?.text])
-  const playing = !!game && game.phase !== 'lobby' && !game.me?.left
+  const playing = !!game && game.phase !== 'lobby' && !game.me?.left && !game.joining
 
   const [sleepy, setSleepy] = useState(false)
   const [myRoom, setMyRoom] = useState<string>()
@@ -697,7 +697,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
+              {game && !game.joining && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

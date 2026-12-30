@@ -171,6 +171,10 @@ export interface GameView {
     rounds?: number
     /** Skridskobanornas gemensamma uppställning (#1159): platserna som är klara. */
     klara?: number[]
+    /** Kortare spel går att välja (#1288), och om det är valt. Bara för den som styr TV:n. */
+    short?: boolean
+    /** Vilka som får rita eller visa (#1288): alla tills någon väljs bort. */
+    actors?: { seat: number, on: boolean }[]
     /** Vad det kommande minispelet går ut på. */
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
@@ -185,8 +189,10 @@ export interface GameView {
   call?: {
     price: number
     coins: number
-    /** Man kan köpa nu: ett fönster är öppet och man har inte redan köpt på platsen. */
+    /** Man kan köpa ett samtal nu: ett fönster är öppet och det finns en ny ledtråd att få (#1325). */
     open: boolean
+    /** `false` när ett samtal går att köpa men inte ett uppdrag, efter ett samtal på platsen. */
+    mission?: false
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
@@ -286,7 +292,7 @@ export interface GameView {
     /** Efter utfallet, på TV:n: alla satsningar. Utan avstådda. */
     wagers?: { seat: number, pick: 'yes' | 'no', amount: number, won: boolean }[]
     /** Bara för deltagaren själv: saldo, den egna satsningen och om den vanns. */
-    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, passed?: true, won?: boolean, vote?: true, voted?: true }
+    me?: { balance: number, may: boolean, stake?: { pick: 'yes' | 'no', amount: number }, /** Det man kan lägga på innan klockan startar (#1326). */ raise?: number[], passed?: true, won?: boolean, vote?: true, voted?: true }
     /** Från sju spelare (#537): vilket lag som gör utmaningen på TV:n, och vilket lag man själv är med i. Platser räknas från 1. */
     team?: number
     /** Från sju spelare (#537), bara på TV:n: lagen med sina platser. */
@@ -450,6 +456,8 @@ export interface GameView {
   starters: number
   needed: number
   me?: { done: boolean, started: boolean, left: boolean }
+  /** Ny mitt i spelet (#1317): väljer nisse, eller väntar på nästa steg. Vyn har då inget annat ur spelet. */
+  joining?: 'choose' | 'queued'
 }
 
 export type Level = 'adult' | 'child'
@@ -576,7 +584,7 @@ export interface ClientEvents {
   /** Gissa tiden (#633): de delade ettorna trycker Redo när mellansteget är slut, och omspelet startar när alla har gjort det. */
   redo: () => void
   /** Säker på det? (#535): satsa på Ja eller Nej med 5, 10 eller 20 tomtepengar, eller avstå (`abstain`). */
-  wager: (pick: 'yes' | 'no' | 'abstain', amount: number) => void
+  wager: (pick: 'yes' | 'no' | 'abstain' | 'raise', amount: number) => void
   /** Uppdrag: starta ett eget köpt uppdrag (#496). */
   mission: (id: string) => void
   buyMission: () => void
@@ -593,7 +601,7 @@ export interface ClientEvents {
   resume: () => void
   leave: () => void
   /** `target`: platsnumret för 'remove', eller steget TV:n visade för 'skip' i finalen (#620). Utan rätt steg gör skippet ingenting där. */
-  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'menu', target?: number | HostStep, to?: number) => void
+  host: (action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'menu' | 'short' | 'actor', target?: number | HostStep, to?: number) => void
   /** TV:n: berättarens klipp är slut. */
   narrated: (clip: string) => void
   end: () => void

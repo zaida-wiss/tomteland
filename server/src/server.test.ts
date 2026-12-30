@@ -132,8 +132,10 @@ it('spelnummer och länk leder till samma rum, även vid återanslutning efter s
   expect(await started).toMatchObject({ phase: 'intro', tone: 'family' })
   const stranger = client()
   stranger.auth = { token: 'c'.repeat(36) }
+  // #1317 (beslut 2026-12-30): en ny kommer in också efter start, med en egen hemlighet.
+  const arrived = next(stranger, 'private')
   stranger.emit('joinCode', number)
-  await next(stranger, 'rejected')
+  expect(await arrived).not.toBe(original)
   phone.close()
   const back = client()
   back.auth = phone.auth

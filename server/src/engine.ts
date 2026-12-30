@@ -17,6 +17,8 @@ import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, time
 import { aboutMinigame, drawExtra, drawPlaces, orderFor, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { beginTiming, payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
+import { drawingOptions, remember } from './turns.js'
+import { setupView, toggleActor, toggleShort } from './setup.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
 import { beginSorting, moveWaiting, redoSorting, setSortingSize, skipSorting, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { castVote, reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
@@ -25,8 +27,9 @@ import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, m
 import type { Advantage, FinalStep, GameView, HostStep, Mission, Phase } from '@tomteland/shared'
 import { randomInt, randomUUID } from 'node:crypto'
 import { MISSIONS } from './missions.js'
-import { MENU, pickMinigame, startMini, toMenu, type MiniId } from './mini.js'
+import { MENU, pickMinigame, startMini, toMenu, playAgain, type MiniId } from './mini.js'
 import { addEarned, resultView } from './result.js'
+import { admit, open } from './latecomer.js'
 import { hacking, noHack, payHacks, refundHacks, startWithoutHackers } from './hacker.js'
 import { ITEMS, hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
 
@@ -35,6 +38,13 @@ export type { Phase, RoundContext }
 export type Game = {
   /** Läget som valdes efter portalen (#816): hela spelet eller bara minispel. Låst för kvällen. */
   mode?: 'full' | 'mini'
+  /** Valen före ett spel (#1288): kortare spel, och vilka som ritar eller visar. */
+  short?: true
+  actors?: string[]
+  /** De som inte fick köra i ett kortare spel. De går först nästa gång. */
+  waited?: string[]
+  /** Läge B: andra varvet av samma spel, så att alla får köra två gånger. */
+  second?: true
   /** Läge B: menyn visas och TV:n väljer nästa spel. */
   menu?: true
   /** Läge B: det valda spelet. */
@@ -57,6 +67,11 @@ export type Game = {
   phase: Phase
   players: string[]
   left: string[]
+  /** Nya spelare som väntar på nästa steg (#1317), hur många som har kommit in efter start, och hur många
+   *  stugors samtal var och en av dem missade. */
+  queued?: string[]
+  joined?: number
+  missed?: Record<string, number>
   /** Det som den som har lämnat får tillbaka med QR-koden (#1306). `at` styr raderingen vid midnatt. */
   away?: Record<string, { at: number, phase: Phase } & Kept>
   done: string[]
@@ -191,7 +206,7 @@ export type Command =
   /** Redo efter mellansteget i Gissa tiden (#633): de delade ettorna startar omspelet tillsammans. */
   | { type: 'redo', player: string }
   /** Satsning på om utmaningen klaras (#535). `abstain` är att avstå. Insatsen är 5, 10 eller 20. */
-  | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain', amount: number }
+  | { type: 'wager', player: string, pick: 'yes' | 'no' | 'abstain' | 'raise', amount: number }
   | { type: 'drawstart' | 'drawready', player: string }
   | { type: 'stroke', player: string, stroke: Stroke }
   | { type: 'lettersmove', player: string, from: number, to: number | null, seen?: string }
@@ -222,7 +237,9 @@ export type Command =
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   /** Servern, när den som har lämnat skannar QR-koden igen (#1306). Ingen klient kan skicka det. */
   | { type: 'rejoin', player: string }
-  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo', seat?: number, step?: HostStep, size?: number, to?: number }
+  /** Servern, när en ny spelare har valt nisse mitt i spelet (#1317). Ingen klient kan skicka det. */
+  | { type: 'join', player: string }
+  | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo' | 'short' | 'actor', seat?: number, step?: HostStep, size?: number, to?: number }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
 
@@ -258,7 +275,9 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   const held = applied && holdRound(game, syncUtslag(payHacks(game, addEarned(game, applied)), context), context)
   // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
   const played = held && context ? comment(game, held, context, scripted(held)) : held
-  return played?.told && played.told !== scripted(played) ? { ...played, told: undefined } : played
+  // Sist: den som väntar släpps in först när det är klart att inget pågår (#1317).
+  const admitted = played && admit(played)
+  return admitted?.told && admitted.told !== scripted(admitted) ? { ...admitted, told: undefined } : admitted
 }
 
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -321,7 +340,7 @@ function drawing(game: Game, command: DrawingCommand, context?: RoundContext): G
   if (command.type === 'drawstart') {
     if (game.drawingMatch && !game.drawingMatch.result) return
     const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
-    const state = players.length >= 2 ? startMatch(players, game.drawingWords ?? [], game.left, context) : undefined
+    const state = players.length >= 2 ? startMatch(players, game.drawingWords ?? [], game.left, context, drawingOptions(game)) : undefined
     return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
       drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
   }
@@ -390,6 +409,7 @@ function syncMatch(game: Game, context: RoundContext): Game {
 
 // Spelet är slut: poängen blir tomtepengar.
 function payDrawing(game: Game, match: Match): Game {
+  if (game.short) game = { ...game, waited: remember(game.waited, match.teams.flat(), match.drawn) }
   const coins = { ...game.coins }
   for (const [player, amount] of Object.entries(match.result!.payouts)) if (amount) coins[player] = (coins[player] ?? 0) + amount
   return { ...game, drawingMatch: match, ...Object.keys(coins).length && { coins } }
@@ -548,7 +568,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (game.between) {
     if (command.type === 'timeout' || command.type === 'drop') return
     if (command.type === 'sync') return game
-    if (!['ready', 'override', 'leave', 'rejoin', 'pause', 'resume', 'host'].includes(command.type)) return
+    if (!['ready', 'override', 'leave', 'rejoin', 'join', 'pause', 'resume', 'host'].includes(command.type)) return
   }
   // Berättarens tips (#1115) är ett eget kommando, så att det aldrig tar spelens tidsgränser.
   if (command.type === 'nudge') return context && nudgeDue(game, context.now) ? nudged(game, context, scripted(game)) : undefined
@@ -602,6 +622,12 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return moved && (timeoutSkating(moved, context) ?? moved)
   }
   if (command.type === 'rejoin') return returnPlayer(game, command.player)
+  if (command.type === 'join') {
+    const { player } = command
+    const known = game.players.includes(player) || !!game.queued?.includes(player)
+    return !open(game) || known || game.players.length + (game.queued?.length ?? 0) >= MAX_PLAYERS ? undefined
+      : { ...game, queued: [...game.queued ?? [], player] }
+  }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))
@@ -885,17 +911,21 @@ function spendable(game: Game, player: string) {
   return (game.coins?.[player] ?? 0) - (bid?.amount ?? 0)
 }
 
+// Samtal går att köpa flera gånger på samma plats (#1325), men inte efter ett köpt uppdrag.
 function canBuy(game: Game, player: string) {
   return shopOpen(game) && !game.paused && !game.winner && !game.left.includes(player)
-    && game.calls?.[player]?.phase !== game.phase && game.missionBought?.[player] !== game.phase
+    && game.missionBought?.[player] !== game.phase
     // Ett samtal som väntar på stugan får inte skrivas över av ett nytt köp (#1117).
     && !(game.calls?.[player] && !game.calls[player]!.done)
 }
 
+// Uppdraget är högst ett köp per plats, och säljs inte efter ett samtal på platsen.
+const canBuyMission = (game: Game, player: string) => canBuy(game, player) && game.calls?.[player]?.phase !== game.phase
+
 // Ett uppdrag kostar lika mycket som ett samtal. Raden i listan väljs först när man startar det (#496).
 function buyMission(game: Game, player: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
-  if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
+  if (!game.players.includes(player) || !canBuyMission(game, player) || spendable(game, player) < CALL_PRICE) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     missions: { ...game.missions, [player]: [...game.missions?.[player] ?? [], { id: randomUUID() }] },
@@ -922,8 +952,9 @@ function callView(game: Game, player: string): GameView['call'] {
   const unheard = call && !call.done ? call : undefined
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
+  const open = canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined)
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined),
+    price: CALL_PRICE, coins: spendable(game, player), open, ...open && !canBuyMission(game, player) && { mission: false as const },
     ...unheard && !active && { queued: true as const },
     ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }
@@ -994,7 +1025,7 @@ function leaveStep(game: Game, context?: RoundContext): Game {
   }
   const next = { ...game, done: [] }
   if (game.summary === 'outcome') return { ...next, summary: 'scores' }
-  if (game.mode === 'mini') return toMenu(next)
+  if (game.mode === 'mini') return playAgain(next) ?? toMenu(next)
   if (game.summary === 'wyr') return { ...next, summary: undefined, earned: undefined, news: true }
   // Efter listan börjar de tre minuterna efter minispelet (#322), och tipsen delas ut.
   return context ? { ...dealTips(next, WAIT_TIME), summary: undefined, wait: { after: true, deadline: context.now + WAIT_TIME } } : { ...next, summary: undefined }
@@ -1064,6 +1095,9 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (command.action === 'pick') return context && pickMinigame(game, command.minigame, context)
   // Fel val går att ångra tills spelet har börjat.
   if (command.action === 'menu') return game.pick && game.ready && !game.paused ? toMenu(game) : undefined
+  // Valen före ett spel (#1288): kortare spel, och vilka som ritar eller visar.
+  if (command.action === 'short') return context && toggleShort(game, context)
+  if (command.action === 'actor') return context && command.seat !== undefined ? toggleActor(game, command.seat, context) : undefined
   // Alven har pratat klart: alla går vidare utan att trycka Klar.
   if (command.action === 'introdone') return game.phase === 'intro' && !game.ready && !game.paused && !game.wyr && !game.summary ? advance(game, context) : undefined
   if (command.action === 'pause') return game.paused || timed(game) ? undefined : { ...game, paused: true, starters: [] }
@@ -1349,6 +1383,9 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ...own && game.advantages?.[player]?.some(a => a.kind === 'point') && noPoint(game, online) && { noPoint: noPoint(game, online) },
       ...own && game.advantages?.[player]?.some(a => a.kind === 'hacker') && noHack(game, player) && { noHack: noHack(game, player) },
       about: aboutMinigame(game, present?.length ?? remaining),
+      ...game.second && !game.between && { round: 2, rounds: 2 },
+      // Bara TV:n, och den som har lånat TV-kontrollen, får valen.
+      ...player === undefined && setupView(game, present ?? game.players),
       missing: awaited(game).flatMap(p => game.ready!.includes(p) ? [] : [game.players.indexOf(p) + 1]).sort((a, b) => a - b),
       votes: game.overrides?.length ?? 0,
       voted: own && !!game.overrides?.includes(player),

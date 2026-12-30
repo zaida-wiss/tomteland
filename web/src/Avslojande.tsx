@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { GameView } from '@tomteland/shared'
+import { Ansikte } from './Ansikte'
 import { ElfPortrait } from './ElfPortrait'
 import { Vinnare } from './Gissning'
 import type { Profiles } from './GissningsVal'
@@ -18,17 +19,17 @@ export function Avslojande({ winner, reveal, profiles, names, nissar }: Props) {
   return (
     <div className="avslojande" role="group" aria-label="Avslöjandet" data-step={step}>
       <div aria-live="polite">
-        {step === 0 && <Vinnare winner={winner} names={names} />}
+        {step === 0 && <Vinnare winner={winner} names={names} profiles={profiles} />}
         {step === 1 && <dl className="losning">
-          <div><dt>Vem</dt><dd><ElfPortrait {...culprit} id={reveal.culprit} />{elfName(reveal.culprit, nissar)}</dd></div>
+          <div><dt>Vem</dt><dd className="losning-vem"><ElfPortrait {...culprit} id={reveal.culprit} view="head" />{elfName(reveal.culprit, nissar)}</dd></div>
           <div><dt>Vad</dt><dd><span className="losning-bild" aria-hidden="true">🎁</span>{caption(reveal.item)}</dd></div>
           <div><dt>Var</dt><dd><span className="losning-bild" aria-hidden="true"><Picture value={reveal.place} /></span>{caption(reveal.place)}</dd></div>
           <div><dt>Varför</dt><dd><span className="losning-bild" aria-hidden="true"><Picture value={reveal.motive} /></span>{caption(reveal.motive)}</dd></div>
         </dl>}
         {/* Mysteriets förklaring (#1275). Mord och kidnappning har ingen än. */}
         {step === 2 && <><h3>Så hänger det ihop</h3><p className="forklaring">{reveal.story ?? 'Den berättelsen är inte skriven än.'}</p></>}
-        {step === LAST && <ul className="nissar" aria-label="Alla nissar">
-          {profiles.map(profile => <li key={profile.seat}><ElfPortrait {...profile} /><span>{nisseName(profile.seat, names)}</span></li>)}
+        {step === LAST && <ul className="nissar ansiktslista" aria-label="Alla nissar">
+          {profiles.map(profile => <li key={profile.seat}><Ansikte seat={profile.seat} profiles={profiles} /><span className="nisse-namn">{nisseName(profile.seat, names)}</span></li>)}
         </ul>}
       </div>
       {step < LAST && <button type="button" className="nasta" onClick={() => setStep(step + 1)}>Nästa</button>}
