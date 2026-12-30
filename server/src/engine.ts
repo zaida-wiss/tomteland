@@ -911,17 +911,21 @@ function spendable(game: Game, player: string) {
   return (game.coins?.[player] ?? 0) - (bid?.amount ?? 0)
 }
 
+// Samtal går att köpa flera gånger på samma plats (#1325), men inte efter ett köpt uppdrag.
 function canBuy(game: Game, player: string) {
   return shopOpen(game) && !game.paused && !game.winner && !game.left.includes(player)
-    && game.calls?.[player]?.phase !== game.phase && game.missionBought?.[player] !== game.phase
+    && game.missionBought?.[player] !== game.phase
     // Ett samtal som väntar på stugan får inte skrivas över av ett nytt köp (#1117).
     && !(game.calls?.[player] && !game.calls[player]!.done)
 }
 
+// Uppdraget är högst ett köp per plats, och säljs inte efter ett samtal på platsen.
+const canBuyMission = (game: Game, player: string) => canBuy(game, player) && game.calls?.[player]?.phase !== game.phase
+
 // Ett uppdrag kostar lika mycket som ett samtal. Raden i listan väljs först när man startar det (#496).
 function buyMission(game: Game, player: string): Game | undefined {
   const coins = game.coins?.[player] ?? 0
-  if (!game.players.includes(player) || !canBuy(game, player) || spendable(game, player) < CALL_PRICE) return
+  if (!game.players.includes(player) || !canBuyMission(game, player) || spendable(game, player) < CALL_PRICE) return
   return {
     ...game, coins: { ...game.coins, [player]: coins - CALL_PRICE },
     missions: { ...game.missions, [player]: [...game.missions?.[player] ?? [], { id: randomUUID() }] },
@@ -948,8 +952,9 @@ function callView(game: Game, player: string): GameView['call'] {
   const unheard = call && !call.done ? call : undefined
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
+  const open = canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined)
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open: canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined),
+    price: CALL_PRICE, coins: spendable(game, player), open, ...open && !canBuyMission(game, player) && { mission: false as const },
     ...unheard && !active && { queued: true as const },
     ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }

@@ -15,7 +15,7 @@ type Call = NonNullable<GameView['call']>
 type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 
 // Knapparna i fönstret kring minispelet: ett samtal, med listan över alla bybor (#217), eller ett uppdrag (#219).
-// Priset syns före köpet, och det blir bara ett av dem per plats.
+// Priset syns före köpet. Samtal går att köpa flera gånger (#1325), uppdrag bara en gång per plats.
 // Namn med det fasta priset under, likadant i auktionen och detektivstugan (#1283). På auktionen (`auktion`) blir de gråa
 // med förklaring i stället för att försvinna.
 export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void, auktion?: boolean }) {
@@ -34,13 +34,14 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
       {([['call', 'Samtal', () => setOpen(true)], ['mission', 'Uppdrag', buyMission]] as const).map(([bild, name, click]) => {
         const label = `Köp ett ${name.toLowerCase()} · ${call.price} tomtepengar`
         return (
-          <button key={bild} type="button" disabled={off} onClick={click} aria-label={label}>
+          <button key={bild} type="button" disabled={off || (bild === 'mission' && call.mission === false)} onClick={click} aria-label={label}>
             <Bild name={bild} /><span><span>{name}</span><span>{`${call.price} tomtepengar`}</span></span>
           </button>
         )
       })}
       {/* Saldot står redan högst upp vid symbolen. Här står bara varför knapparna är gråa. */}
       {off && <p className={call.queued ? 'call-queued' : undefined}>{call.queued ? queued : call.open ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
+      {!off && call.mission === false && <p>Uppdrag går inte att köpa efter ett samtal här.</p>}
       {open && !off && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">
           <h2>Vem vill du ringa?</h2>

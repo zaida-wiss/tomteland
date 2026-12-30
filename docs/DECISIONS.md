@@ -6,6 +6,9 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – TV:ns QR-kod står till vänster och är större (ägaren, [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)). Byggt
 Ägaren: QR-koden till vänster och texten till höger, och koden gärna lite större, så att man ser texten och kan skanna ordentligt. Gäller lobbyskylten och miniatyren under spelet. Ersätter texten till vänster om koden (#1003, #1004) och lobbyrutans stående form. Tolkningar, ej bekräftade: koden blir ungefär en fjärdedel större, lobbyrutan och brädan blir bredare och nissekön flyttar lite åt höger. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
+## 2026-12-30 – Man kan köpa fler än ett samtal (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)). Byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill.” Varje samtal ger en ny ledtråd och kostar 50. Ersätter samtalsdelen av ”ett köp per plats” (2026-12-24, #217). Tolkningar, ej bekräftade: ett samtal i taget, nästa när man har lagt på; uppdragen är oförändrade, ett per plats och inte tillsammans med samtal. Står i [mobilen](specs/MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22).
+
 ## 2026-12-30 – Mysteriets vyer visar nissenamnet och spelarens ansikte stort (ägaren, [#1184](https://github.com/zaida-wiss/tomteland/issues/1184)). Byggt
 Ägaren: mysteriets sidor visar nissenamnet, och spelarens ansikte ska visas som en stor bild. Tolkningar, ej bekräftade: vinnaren och utslaget på mobilen behåller förnamnet (#1134); med fler än tio spelare visar TV:ns lista över förseglingar bara namnen, eftersom spelarraden redan visar ansiktena. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#så-visas-spelaren-i-mysteriet-1184).
 
