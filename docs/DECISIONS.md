@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
+Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
+
 ## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
 Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
 

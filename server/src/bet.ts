@@ -98,6 +98,8 @@ export type Bet = {
   finished: boolean
   /** Satsningarna på den här utmaningen. Syns bara för spelaren själv tills den är avgjord. Saknas i spel som startats före detta. */
   wagers?: Wager[]
+  /** När var och en senast lade pengar, så att ett dubbeltryck inte höjer (#1326). */
+  stakedAt?: Record<string, number>
   /** De som har avstått på den här utmaningen. */
   passed?: string[]
   /** Var och en, eller varje lag, ska ha två turer (#1288). */
@@ -246,12 +248,29 @@ export function betTap(game: Game, player: string, tap: 'begin' | 'stop' | 'miss
 }
 
 /** Satsningen på Ja eller Nej: ett vad per spelare, på en insats som spelaren har råd med. Avstå är också ett val. */
-export function placeWager(game: Game, player: string, pick: 'yes' | 'no' | 'abstain', amount: number, context: RoundContext): Game | undefined {
+export function placeWager(game: Game, player: string, pick: 'yes' | 'no' | 'abstain' | 'raise', amount: number, context: RoundContext): Game | undefined {
   const { bet } = game
+  if (pick === 'raise') return raiseWager(game, player, amount, context.now)
   if (!bet || bet.finished || bet.stage !== 'betting' || game.paused || !eligible(game, bet, context.online).includes(player)) return
   if (pick === 'abstain') return { ...game, bet: { ...bet, passed: [...(bet.passed ?? []), player] } }
   if ((pick !== 'yes' && pick !== 'no') || !STAKES.includes(amount) || amount > (game.coins?.[player] ?? 0)) return
-  return { ...game, bet: { ...bet, wagers: [...(bet.wagers ?? []), { player, pick, amount }] } }
+  return { ...game, bet: { ...bet, wagers: [...(bet.wagers ?? []), { player, pick, amount }], stakedAt: { ...bet.stakedAt, [player]: context.now } } }
+}
+
+/** Det som går att lägga på: bara den som har satsat, tills klockan startar, och aldrig mer än man har (#1326). */
+function raises(game: Game, bet: Bet, player: string): number[] {
+  const wager = (bet.wagers ?? []).find(w => w.player === player)
+  if (!wager || (bet.stage !== 'betting' && bet.stage !== 'ready') || game.left.includes(player)) return []
+  return STAKES.filter(more => wager.amount + more <= (game.coins?.[player] ?? 0))
+}
+
+/** Lägger på mer på samma svar. Ett tryck tätt efter det förra är ett dubbeltryck. */
+function raiseWager(game: Game, player: string, more: number, now: number): Game | undefined {
+  const bet = game.bet
+  if (!bet || bet.finished || game.paused || !raises(game, bet, player).includes(more)) return
+  const wager = bet.wagers!.find(w => w.player === player)!
+  if (now - (bet.stakedAt?.[player] ?? -DOUBLE_TAP) < DOUBLE_TAP) return
+  return { ...game, bet: { ...bet, wagers: bet.wagers!.map(w => w === wager ? { ...w, amount: w.amount + more } : w), stakedAt: { ...bet.stakedAt, [player]: now } } }
 }
 
 /** Stänger satsningen när alla anslutna som får satsa har gjort det. Ingen klocka stänger den (#1013). */
@@ -318,6 +337,7 @@ export function betView(game: Game, bet: Bet, player: string | undefined, now: n
   const seat = (p: string) => game.players.indexOf(p) + 1
   const decided = bet.stage === 'result'
   const wager = player === undefined ? undefined : (bet.wagers ?? []).find(w => w.player === player)
+  const more = player === undefined ? [] : raises(game, bet, player)
   const team = bet.groups?.findIndex(group => group.includes(player ?? actor))
   return {
     stage: bet.stage,
@@ -336,10 +356,11 @@ export function betView(game: Game, bet: Bet, player: string | undefined, now: n
     ...decided && { cleared: !!attempt!.cleared, reward: attempt!.reward ?? 0 },
     ...decided && player === undefined && { wagers: (bet.wagers ?? []).map(w => ({ seat: seat(w.player), pick: w.pick, amount: w.amount, won: attempt!.cleared === (w.pick === 'yes') })) },
     ...player !== undefined && { mine },
-    ...player !== undefined && (bet.stage === 'betting' || bet.stage === 'vote' || decided) && { me: {
+    ...player !== undefined && (bet.stage === 'betting' || bet.stage === 'vote' || decided || (bet.stage === 'ready' && wager)) && { me: {
       balance: game.coins?.[player] ?? 0,
       may: bet.stage === 'betting' && !game.left.includes(player) && !groupOf(bet, actor).includes(player) && !acted(bet, player),
       ...wager && { stake: { pick: wager.pick, amount: wager.amount } },
+      ...more.length > 0 && { raise: more },
       ...(bet.passed ?? []).includes(player) && { passed: true },
       ...decided && wager && { won: attempt!.cleared === (wager.pick === 'yes') },
       ...bet.stage === 'vote' && watchers(game, bet, [player]).length > 0 && (player in bet.votes! ? { voted: true as const } : { vote: true as const })
