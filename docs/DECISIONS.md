@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Fler samtal och högre insats (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325), [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Inte byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill. Och i Ska vi slå vad ska man också kunna välja att lägga på fler pengar.”
+
 ## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
 Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
 
