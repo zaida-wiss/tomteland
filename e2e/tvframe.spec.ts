@@ -1,5 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { fyll } from './manga.js'
 import { jump } from './hopp.js'
 import { joinGame } from './intro.js'
@@ -30,7 +30,7 @@ test('TV:ns ram med rundmärke, knappar och berättare sitter på samma ställe 
   expect(lobby.badge!.y).toBeLessThan(100)
   expect(lobby.bar!.x + lobby.bar!.width).toBeGreaterThan(1280 - 200)
   expect(lobby.bar!.y).toBeLessThan(100)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(lobbyBadge).toHaveText('Introduktion')
   const intro = await place()
   expect(intro.badge!.x).toBe(lobby.badge!.x)
@@ -72,7 +72,7 @@ test('TV:ns anslutningsskylt flyttar upp till vänster i miniatyr när spelet st
     phones.push(phone)
   }
   await expect(tv.locator('.invite')).toBeVisible()
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   const mini = tv.locator('.invite-mini')
   await expect(mini).toBeVisible()
   await expect(tv.locator('.invite')).toHaveCount(0)
@@ -102,7 +102,7 @@ for (const antal of [2, 30]) {
     await expect(tv.locator('.player-bar > li')).toHaveCount(antal)
     // Startknappen går bara att trycka på med 2–4 spelare. Med fler hoppar vi till spelet, som trettio-testet.
     if (antal > 4) await jump(tv, 'charades-start')
-    else await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    else await helaSpelet(tv)
     const skylt = (await tv.locator('.invite-mini').boundingBox())!
     // Skylten ryms i marginalen, på spelbrädet, utan att gå in på spelytan (ägaren 2026-12-24, #441).
     const brada = (await tv.locator('.player-bar').boundingBox())!
@@ -130,7 +130,7 @@ test('anslutningsskylten ryms på spelbrädet, med texten till vänster om koden
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   const mini = tv.locator('.invite-mini')
   await driftnamn(mini)
   for (const [width, height] of [[960, 540], [1280, 720], [1920, 1080], [1920, 1200], [1920, 700]] as const) {
@@ -195,7 +195,7 @@ test('anslutningsskyltens kod i hörnet går att skanna och texten är 12 px', a
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   const mini = tv.locator('.invite-mini')
   await expect(mini).toBeVisible()
   expect((await mini.locator('> svg').boundingBox())!.height).toBeGreaterThanOrEqual(87.5)

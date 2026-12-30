@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { joinGame, NISSENAMN } from './intro.js'
+import { helaSpelet } from './helpers.js'
 
 // #15 – public presentation on the TV, private profile controls on the phone.
 test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn', async ({ browser, page: tv }) => {
@@ -36,7 +37,7 @@ test('TV visar deltagarnas nissar och mobilerna väljer varsin profil i lobbyn',
   const hint = (await phones[0].getByText('Titta på TV:n', { exact: true }).boundingBox())!
   expect(hint.y + hint.height).toBeGreaterThan(800 - 40)
   await expect(phones[0].getByText(/Vänta på|Se till att/)).toHaveCount(0)
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   await expect(tv.getByTestId('phase')).toHaveText('Introduktion')
   await phones[1].close()
   await expect(tv.getByRole('list', { name: 'Spelare' }).getByRole('img', { name: 'Frånkopplad' })).toBeVisible()

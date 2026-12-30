@@ -70,7 +70,7 @@ Samtalen får ringa hos enskilda spelare. Alla får det anonyma samtalet gratis 
 2. Spelaren trycker på luren och sätter den mot örat. Rösten och texten kommer direkt ([så hörs ett samtal](#så-hörs-ett-samtal-beslut-2026-12-30)).
 3. Den som ringer säger varken namn eller roll.
 
-Samtalet säger spelarens egen [ledtråd ur mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade) (#904). Alla får samma ledtrådar, i egen ordning, vilket ersätter var sin provtext per plats (#213).
+Samtalet säger spelarens egen [ledtråd ur mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade) (#904). Var och en får egna ledtrådar (#1266), vilket ersätter var sin provtext per plats (#213).
 
 Tolkning ([#212](https://github.com/zaida-wiss/tomteland/issues/212), inte bekräftad av ägaren): hoppar TV:n över väntetiden väntar de tips som är kvar till nästa stuga (beslut 2026-12-28, #1117). Ett samtal är besvarat först när spelaren har hört tipset och lagt på med den röda luren; till dess ringer det om efter en återanslutning. Det ringer aldrig under paus, under auktionen eller medan ett minispel förbereds eller pågår, utan efteråt.
 

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { giveView } from './spelvy.js'
 import { joinGame } from './intro.js'
-import { violations, expectPlayers } from './helpers.js'
+import { violations, expectPlayers, helaSpelet } from './helpers.js'
 import { expectNothingCut } from './inget-kapas.js'
 import { expectMobileFit } from './mobileFit.js'
 
@@ -22,7 +22,7 @@ for (const [name, fields, phoneText] of [
     const other = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage()
     await joinGame(other, url!)
     await expectPlayers(tv, 2)
-    await tv.getByRole('button', { name: 'Hela spelet' }).click()
+    await helaSpelet(tv)
     await expect(tv.getByRole('heading', { name: 'Peka ut' })).toBeVisible()
     await expect(tv.getByText(/gör uppgiften/)).toBeVisible()
     await expect(phone.getByRole('heading', { name: phoneText })).toBeVisible()

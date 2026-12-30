@@ -164,7 +164,7 @@ it('förseglade slutgissningar bedöms när alla lämnat, och inget svar når n�
     expect(games.slice(0, -1).filter(g => g.reveal !== undefined)).toEqual([])
     expect(games.slice(0, -1).filter(g => g.winner !== undefined)).toEqual([])
   }
-  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.culprit, item: right.item, place: right.place, motive: right.motive, event: expect.stringMatching(/^(theft|disappearance|murder|kidnapping)$/) })
+  expect(seen[0].games.at(-1)?.reveal).toEqual({ culprit: right.culprit, item: right.item, place: right.place, motive: right.motive, event: expect.stringMatching(/^(theft|disappearance|murder|kidnapping)$/), story: expect.any(String) })
   for (const phone of seen.slice(1)) expect(phone.games.at(-1)?.reveal).toBeUndefined()
 })
 

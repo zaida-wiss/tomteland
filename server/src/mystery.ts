@@ -56,10 +56,8 @@ export function createMystery(catalogue: Catalogue, { tone, profiles, allergies 
   const compatible = catalogue.packs.filter(pack => pack.tone === tone && complete(pack) && !(noMurder && pack.event === 'murder'))
   if (!compatible.length) return { ok: false, rule: 'no-pack' }
   const pack = pick(compatible)
-  const solution = {
-    culprit: pick(NISSE_IDS as string[]), item: pick(pack.items),
-    place: pick(pack.places), motive: pick(pack.motives)
-  }
+  // Ett mysterium med fast lösning lottar ingenting i den (#1275).
+  const solution = pack.answer ?? { culprit: pick(NISSE_IDS as string[]), item: pick(pack.items), place: pick(pack.places), motive: pick(pack.motives) }
   const candidates = {
     culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives
   }

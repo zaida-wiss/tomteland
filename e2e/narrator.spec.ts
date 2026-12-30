@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
 import { joinGame } from './intro.js'
 
 // Fejkad Audio som skriver ner vilka klipp som spelas och låtsas spela dem, eftersom ljud inte kan höras i testet.
@@ -30,7 +30,7 @@ async function start(browser: import('@playwright/test').Browser, tv: import('@p
     await expectPlayers(tv, count)
     phones.push(phone)
   }
-  await tv.getByRole('button', { name: 'Hela spelet' }).click()
+  await helaSpelet(tv)
   return phones
 }
 
