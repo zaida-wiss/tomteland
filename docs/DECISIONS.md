@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Samma stil och struktur överallt (ägaren, [#1283](https://github.com/zaida-wiss/tomteland/issues/1283)). Byggt
+Ägaren: ”spelet ska ju ha samma stil och struktur. Så att alla aktioner ser likadana. Alla detektivstugor ser likadana ut. Ehm, Start och stopp ser alltid lika ut. Och så vidare.” Reglerna står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283). Tolkningar, ej bekräftade: ”aktioner” är auktionerna; auktionens och stugans namn är rubrik även på mobilen och ersätter där rundans rubrik; tiden skrivs ”… kvar”; samma köpknappar, lurar och Klar överallt. I stugan och auktionssalen markerar rundmärket ingen aktuell plats ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231)).
+
 ## 2026-12-30 – 16 nya ord i Rita-gissa som liknar andra (ägaren, [#1291](https://github.com/zaida-wiss/tomteland/issues/1291)). Byggt
 Ägaren: ”Jag tror också att vi behöver få in några fler ord som är lite mer lik någon annan i form och färg.” och ”Innan vi lägger in dem så ska de också ha fått en bild.” Ordlistan går från 300 till 316 ord, alla med bild.
 

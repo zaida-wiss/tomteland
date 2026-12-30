@@ -6,6 +6,7 @@ import { ElfPortrait } from './ElfPortrait'
 import { beep, enableBell } from './sound'
 import { CallSoundButton } from './CallSoundButton'
 import { useCallVoice } from './useCallVoice'
+import { LaggPa, Lurar } from './Lurar'
 import type { CallSound } from './callVoice'
 import { callDelay, startBought, stepBought, type BoughtPhase } from './boughtCallSequence'
 import './bought-call.css'
@@ -15,7 +16,8 @@ type Profile = Pick<ElfProfile, 'id' | 'face' | 'photo'>
 
 // Knapparna i fönstret kring minispelet: ett samtal, med listan över alla bybor (#217), eller ett uppdrag (#219).
 // Priset syns före köpet, och det blir bara ett av dem per plats.
-// På auktionen (`auktion`) står de längst ner med namn och fast pris under, och blir gråa med förklaring i stället för att försvinna.
+// Namn med det fasta priset under, likadant i auktionen och detektivstugan (#1283). På auktionen (`auktion`) blir de gråa
+// med förklaring i stället för att försvinna.
 export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: Call, profiles: Profile[], buy: (villager: string) => void, buyMission: () => void, auktion?: boolean }) {
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number>()
@@ -28,12 +30,12 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
   const villagers = call.villagers ?? []
   const chosen = picked === undefined ? undefined : villagers[picked]
   return (
-    <div className={auktion ? 'call-shop call-shop-auktion' : 'call-shop'}>
+    <div className="call-shop">
       {([['call', 'Samtal', () => setOpen(true)], ['mission', 'Uppdrag', buyMission]] as const).map(([bild, name, click]) => {
         const label = `Köp ett ${name.toLowerCase()} · ${call.price} tomtepengar`
         return (
-          <button key={bild} type="button" disabled={off} onClick={click} aria-label={auktion ? label : undefined}>
-            <Bild name={bild} />{auktion ? <span><span>{name}</span><span>{`${call.price} tomtepengar`}</span></span> : ` ${label}`}
+          <button key={bild} type="button" disabled={off} onClick={click} aria-label={label}>
+            <Bild name={bild} /><span><span>{name}</span><span>{`${call.price} tomtepengar`}</span></span>
           </button>
         )
       })}
@@ -74,16 +76,12 @@ export function BoughtCallView({ call, portrait, phase, sound, onAnswer, onSound
       <div className="call-bild"><ElfPortrait id={call.villager} face={portrait?.face} photo={portrait?.photo} /></div>
       <h2>{phase === 'ringing' ? `${call.name} ringer` : call.name}</h2>
       {phase === 'declined' && <p className="anonymous-call-message">Jag är upptagen, kan jag ringa upp om en stund?</p>}
-      {phase === 'ringing' && (
-        <div className="anonymous-call-buttons">
-          <button type="button" className="call-answer" aria-label="Svara" onClick={onAnswer}>📞</button>
-        </div>
-      )}
+      {phase === 'ringing' && <Lurar onAnswer={onAnswer} />}
       {(phase === 'talking' || phase === 'clue') && <p className="anonymous-call-message">Hej, det är {call.name}.</p>}
       {(phase === 'talking' || phase === 'clue') && call.allergy && <p className="anonymous-call-message">{call.allergy.text}</p>}
       {phase === 'clue' && <p className="anonymous-call-message">{call.clue}</p>}
       {(phase === 'talking' || phase === 'clue') && <CallSoundButton sound={sound} onClick={() => onSound?.()} />}
-      {phase === 'clue' && <button type="button" className="nasta" onClick={onHangUp}>Lägg på</button>}
+      {phase === 'clue' && <LaggPa onClick={onHangUp} />}
     </section>
   )
 }
