@@ -5,6 +5,7 @@
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
 - Kameravyernas Redo och Starta har samma stil som resten (i stage) – [#1302](https://github.com/zaida-wiss/tomteland/issues/1302)
+- Man kan lägga på mer pengar i Säker på det? (i stage) – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
 - ”Ta på dig hörlurar eller sänk volymen” när nissen ringer (i stage) – [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)
 - Alla får köra i varje minispel, med kortare spel och val av ritare som tillval (i stage); prova med många spelare på riktig TV – [#1288](https://github.com/zaida-wiss/tomteland/issues/1288)
 - Hörda ledtrådar går att få upplästa i spelboken (i stage) – [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)
@@ -46,7 +47,7 @@
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
-- Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
+- Skridskobanan i vacker tomtelandsmiljö: slingrande gemensam isbana, stora pilar före varje sväng, fartkänsla och heat (byggd; prova på riktig TV) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Skridskobanorna: bakgrunden rör sig med framfarten (i stage) – [#1190](https://github.com/zaida-wiss/tomteland/issues/1190)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Skridskoloppet: prova på riktig mobil att man kommer framåt nära kameran, med tre gröna steg (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)

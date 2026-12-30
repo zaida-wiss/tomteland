@@ -237,6 +237,9 @@ for (const [state, call, text] of [
     expect(await violations(phone), state).toEqual([])
     await expectNothingCut(phone, state)
     await expectMobileFit(phone)
+    // #1321: bredare typsnitt (som på byggservern) ger fler rader, och det ska rymmas ändå.
+    await phone.addStyleTag({ content: 'main { letter-spacing: .05em }' })
+    await expectMobileFit(phone)
     for (const page of pages) await page.context().close()
   })
 }

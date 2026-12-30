@@ -24,4 +24,5 @@ html:has(main.tv[data-minispel="lopp"] .lopp-framme) #root#root { background-ima
 .tv[data-minispel] .skridsko-spel { transform: scale(.72); transform-origin: 50.5% 42.3%; }
 .tv[data-minispel] .skridsko-spel :is(.skridsko-namn, strong) { font-size: 3.6vh; }
 .tv[data-minispel] .skridsko-spel .skridsko-banor .skridsko-namn { max-width: 21cqw; }
-.tv[data-minispel] .skridsko-spel .skridsko-spar-is { overflow: visible; }
+/* Isen dras ihop mot horisonten. Toningen mot kyrkan räknas om, så att den hamnar på samma ställe i bilden. */
+.tv[data-minispel] .skridsko-spel .skridsko-spar-is { --fjarran: calc(42.3cqh + var(--halvvags, 0) * 10cqh + var(--framme, 0) * 12.5cqh); }

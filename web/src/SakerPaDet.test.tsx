@@ -186,3 +186,20 @@ it('raderna med satsningar har tumme och mynt, på TV:n och i mobilen', () => {
   const own = renderToStaticMarkup(<SakerPaDetMobil bet={{ stage: 'result', actor: 1, cleared: true, reward: 50, me: { balance: 60, may: false, stake: { pick: 'yes', amount: 10 }, won: true } }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} />)
   expect(own).toMatch(/data-symbol="tumme-upp"[\s\S]*data-symbol="mynt"[\s\S]*Du satsade 10 på Ja/)
 })
+
+// #1326: den som har satsat kan lägga på mer, bara med de mynt man har råd med.
+const raising = (bet: Partial<Bet>) => renderToStaticMarkup(
+  <SakerPaDetMobil bet={{ stage: 'betting', actor: 1, mine: false, ...bet }} names={names} begin={() => {}} stop={() => {}} missed={() => {}} wager={() => {}} />)
+it('mobilen erbjuder att lägga på mer pengar efter satsningen', () => {
+  for (const stage of ['betting', 'ready'] as const) {
+    const html = raising({ stage, mine: false, challenge: undefined, me: { balance: 30, may: false, stake: { pick: 'yes', amount: 10 }, raise: [5, 10] } })
+    expect(html).toContain('Du har satsat 10 tomtepengar')
+    expect(html).toContain('aria-label="Lägg på mer"')
+    expect(html).toMatch(/>\+5<.*>\+10</s)
+    expect(html).not.toContain('>+20<')
+  }
+})
+
+it('visar ingen höjning när det inte går', () => {
+  expect(raising({ stage: 'betting', mine: false, me: { balance: 10, may: false, stake: { pick: 'yes', amount: 10 } } })).not.toContain('Lägg på mer')
+})
