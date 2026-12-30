@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna i spelboken går att få upplästa (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303), [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)). Byggt
+Både barn och vuxna får sina ledtrådar i spelboken, och varje ledtråd går att läsa upp. Barn kan spela upp samtalet igen efter att de har lagt på, med en ljudknapp vid ledtråden. Tolkningar, ej bekräftade: vuxna får samma knapp; ledtråden står både i listan och som egen punkt i anteckningarna. Står i [mobilen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
 ## 2026-12-30 – Vuxna får ledtrådarna antecknade men sätter misstankarna själva (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303))
 Ägaren: ”på vuxenläget skall alla ledtrådar komma in automatiskt i anteckningsboken., men du måste misstänka grader själv”. Barnläget är oförändrat (#949). Det fanns redan i koden; nu vaktas det av ett test. Står i [mobilen](specs/MOBIL_SPEC.md).
 

@@ -8,8 +8,8 @@ function lager(): Lager {
   const data = new Map<string, string>()
   return { getItem: k => data.get(k) ?? null, setItem: (k, v) => void data.set(k, v), removeItem: k => void data.delete(k) }
 }
-const forsta = { id: '0', text: 'Den skyldige har blont hår.', out: { culprit: ['N02'] } }
-const andra = { id: 'fri-N03', text: 'Det var inte Knäck.', out: { culprit: ['N03'], place: ['torget'] } }
+const forsta = { id: '0', text: 'Den skyldige har blont hår.', clip: 'ledtrad-x', out: { culprit: ['N02'] } }
+const andra = { id: 'fri-N03', text: 'Det var inte Knäck.', clip: 'ledtrad-x', out: { culprit: ['N03'], place: ['torget'] } }
 const listor = { culprit: ['N01', 'N02', 'N03'], item: ['lykta'], place: ['torget', 'bastun'], motive: ['Blev arg'] }
 
 it('varje hörd ledtråd blir en egen punkt under det spelaren själv har skrivit, en gång', () => {
