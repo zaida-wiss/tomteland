@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Rita-gissa: 50 bildkort för vuxna, 25 för barn (ägaren, [#1290](https://github.com/zaida-wiss/tomteland/issues/1290)). Byggt
+Ägaren: ”jag tror att barnversionen ska ha 25 bilder att välja på och vuxenversionen ska ha 50 bilder att välja på.” Ersätter 40 och 20 (#1189). Barnens kort ingår fortfarande i de vuxnas. Se [Rita-gissa](specs/minispel/rita-gissa.md).
+
 ## 2026-12-30 – Fast minispel per plats, med loppet och paketet i Hela spelet (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)). Byggt
 Ägaren sa ”Ja” till: torget Would you rather, biblioteket Bokstavsgröten, skogsstigen Säker på det?, verkstaden Sorteringskampen, frusna sjön Skridskoloppet, kyrkan Reaktionsfoto, bastun Gissa tiden, pepparkaksbageriet Ballongtävlingen, stallet Julcharader, julpostkontoret Paketet som sprängs. Om loppet: ”Och där ska man också kunna åka flera bredvid varandra om man är många.” Platsernas ordning får variera, torget först. Rita-gissa och hinderåkningen finns bara i Bara minispel. Ersätter den slumpade ordningen mellan minispelen (2026-12-23 och 2026-12-26, #476, #902) och att loppet och paketet bara finns i Bara minispel. Tabellen står i [Spelordning](specs/SPELORDNING_SPEC.md#fast-minispel-per-plats-ägaren-2026-12-30-1231).
 
