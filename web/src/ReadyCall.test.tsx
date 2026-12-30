@@ -32,7 +32,7 @@ it('Snart minispel använder den gröna Redo-knappen', () => {
 
 it('mellansteget i Gissa tiden använder den gröna Redo-knappen', () => {
   const timing = { stage: 'ready', me: { stopped: false, redo: true }, stopped: [] }
-  expectRedo(renderToStaticMarkup(<GissaTidenMobil timing={timing as never} stop={() => {}} redo={() => {}} />))
+  expectRedo(renderToStaticMarkup(<GissaTidenMobil timing={timing as never} begin={() => {}} stop={() => {}} redo={() => {}} />))
 })
 
 it('Rita-gissa använder den gröna Redo-knappen', () => {

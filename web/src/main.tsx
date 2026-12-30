@@ -18,6 +18,7 @@ import { LoppMobil, LoppProva, LoppTv } from './lopp/Lopp'
 import { Narrator, NarrationCaption, SLUTORD, TittaPaTv } from './Narrator'
 import { Skamtrad } from './Skamtrad'
 import { ParcelMobile, ParcelTv } from './Parcel'
+import { Hackar } from './Hackar'
 import { berattarlogg } from './berattarlogg'
 import { AnonymousCall } from './AnonymousCall'
 import { BoughtCall, CallShop } from './BoughtCall'
@@ -223,7 +224,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
         host={(action, step) => { if (socket.connected) socket.emit('host', action, step) }} />}
       <h2 data-testid="phase">{mini ? 'Minispel' : game.extra && game.phase !== 'final' ? 'Extra minispel' : PHASES[game.phase]}</h2>
       {/* Den som visar charaden och den som väljer bildkort behöver sin mobil, och under paus ska man trycka på Starta. Där står inget. */}
-      {me && !tv && game.narrating && !game.paused && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
+      {me && !tv && game.narrating && !game.paused && !game.hack && !skating && !race && !letters && !parcel && game.phase !== 'intro' && !game.bet?.mine && !(game.minigame && !game.minigame.finished && (game.minigame.actor === mySeat || game.minigame.cards)) && <TittaPaTv />}
       {game.story && !game.paused && !playing && !game.drawing && (
         <div className="story">
           <strong>{game.story.alarm}</strong>
@@ -267,6 +268,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {game.menu && (tv
             ? <MenyTv games={game.menu} pick={viewer ? undefined : id => { if (socket.connected) socket.emit('pick', id) }} />
             : <MenyMobil />)}
+          {game.hack && !game.summary && <Hackar name={namn?.[game.hack.seat - 1] ?? 'Nisse ' + game.hack.seat} />}
           {game.wait && !drawing && <Wait wait={game.wait} />}
           {game.auction && (tv
             ? <AuktionTv auction={game.auction} names={namn ?? []} />
@@ -283,13 +285,13 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {me && !playing && !steg && game.phase === 'round-5' && game.wait && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={namn} profiles={profiles} />
-            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
+            : <GissaTidenMobil timing={game.timing} begin={() => { if (socket.connected) socket.emit('begin') }} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
             ? <SorteringskampenTv sorting={game.sorting} names={namn} profiles={profiles}
                 stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (namn?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
                 arrange={viewer ? undefined : { size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }}
                 redo={viewer ? undefined : (seat, to) => { if (socket.connected) socket.emit('host', 'sortredo', seat, to) }} />
-            : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+            : <SorteringskampenMobil sorting={game.sorting} begin={() => { if (socket.connected) socket.emit('begin') }} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={namn} profiles={profiles}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />
@@ -333,7 +335,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {game.minigame && <Charades key={`${game.phase}-${game.minigame.turn ?? 0}`} round={game.minigame} tv={tv} names={game.names} profiles={profiles} child={child}
             guess={card => { if (socket.connected) socket.emit('charadeguess', game.phase, card) }} />}
               {game.result && <Resultat tv={tv} seat={mySeat} result={game.result} names={namn} profiles={profiles} />}
-          {!playing && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
+          {!playing && !(game.hack && !game.summary) && !game.menu && !game.preparation && !game.wait && !drawing && !bidding && me && (game.phase !== 'final' || again) && game.phase !== 'intro' && (
             // Efter Klar hänvisar mobilen till TV:n, där det syns vilka som är klara (#1020).
             me.done && (steg || !everyone) ? (
               // Utfallet och resultatet hänvisar redan till TV:n; där räcker en bock.
@@ -394,7 +396,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
       {/* Det som rör hela spelet: små symboler uppe till höger (#289). */}
       {me && iMarginalen(
         <div className="game-tools">
-          {!game.paused && !game.wyr && !timing && !reaction && !letters && !skating && !race && !parcel && (
+          {!game.paused && !game.wyr && !(game.hack && !game.preparation) && !timing && !reaction && !letters && !skating && !race && !parcel && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
           <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
@@ -719,7 +721,7 @@ function App() {
       {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
       {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
         onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={usable(game)} noPoint={game.preparation?.noPoint} noHack={game.preparation?.noHack}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
           return { seat, name: visningsnamn(game.names, peers)?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }

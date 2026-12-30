@@ -2,8 +2,8 @@ import { expect, it } from 'vitest'
 import { startBet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
-import { confirmVote } from './testPlay.js'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { confirmVote, play } from './testPlay.js'
+import { newGame, view, type Command, type Game } from './engine.js'
 
 // Testgräns (#535): satsning på Ja eller Nej innan klockan startar, via play() och view() med styrd klocka.
 // Spelare a är på tur, b och c tittar. Ingen är barn, så utmaningen är vuxenversionen.

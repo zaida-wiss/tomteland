@@ -123,6 +123,8 @@ export interface GameView {
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
   advantages?: Advantage[]
+  /** Hacker (#362): platsen för den som den egna spelaren hackar på det här minispelet. */
+  hack?: { seat: number }
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
@@ -167,6 +169,8 @@ export interface GameView {
     about: string
     /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
     noPoint?: 'taken' | 'game'
+    /** Hacker går inte att använda: redan använd, utpekad eller för få andra. */
+    noHack?: 'done' | 'pointed' | 'few'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
   /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
@@ -195,7 +199,7 @@ export interface GameView {
     /** I den ordning de stoppade. */
     stopped: number[]
     /** Bara för deltagare. `late`: stoppades automatiskt efter sex minuter. */
-    me?: { stopped: boolean, late?: boolean, redo?: true }
+    me?: { stopped: boolean, late?: boolean, redo?: true, start?: true }
     /** Bara medan omspelet väntar på Redo: vilka av de delade ettorna som ännu inte har tryckt. `open` är när Redo går att trycka. */
     redo?: { missing: number[], open: boolean }
     /** Omspelet för de delade ettorna (#633). Bara medan det pågår. */
@@ -233,7 +237,7 @@ export interface GameView {
     /** Bara TV:n medan klockan går: hur många som står i startkön bakom gruppen (#522). */
     queue?: number
     /** Bara deltagare. `ms` är tid sedan start, när klockan går eller när man stoppade. */
-    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number }
+    me?: { stopped: boolean, ms?: number, missed?: true, amount?: number, start?: true }
   }
   /** Reaktionsfoto (#529). Vem som har skickat ett foto står aldrig här, utom för en själv. */
   reaction?: {
@@ -258,6 +262,9 @@ export interface GameView {
     actor?: number
     /** I en enda version, vuxen eller barn. `seconds` är null för sånger. `hold`: klarad när tiden är slut. */
     challenge?: { text: string, seconds: number | null, hold: boolean, clip?: string }
+    /** Före klockan (#1262): millisekunder tills en vuxens klocka går igång av sig själv. Ett barn har `start` och trycker själv. */
+    startsIn?: number
+    start?: true
     /** Millisekunder kvar. Saknas för sånger. Under satsningen: kvar tills den stänger. */
     remaining?: number
     cleared?: boolean

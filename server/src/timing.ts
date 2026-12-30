@@ -1,4 +1,5 @@
 import type { GameView } from '@tomteland/shared'
+import { ownStart, pressStart, startsItself, startWaiting, waitsForStart } from './childStart.js'
 import type { Game, RoundContext } from './engine.js'
 
 // Gissa tiden (#513): alla startar tillsammans och trycker på Stopp när de tror att två minuter har gått.
@@ -9,6 +10,9 @@ export type Timing = {
   /** När klockan börjar gå, efter nedräkningen. */
   start: number
   running: boolean
+  /** Barnen och när de själva startade sin klocka (#1262). */
+  children?: string[]
+  starts?: Record<string, number>
   /** I den ordning de stoppade. `late` är den som stoppades automatiskt. */
   stops: { player: string, at: number, late?: true }[]
   finished: boolean
@@ -35,8 +39,8 @@ const INTERMISSION = 2 * SHOW
 const rules = (timing: Timing) => timing.utslag ? { target: TARGET / 4, limit: 60000 } : { target: TARGET, limit: LIMIT }
 
 /** Nytt utslag i finalen. Det väntar på Redo från alla som ska spela. */
-export function startUtslag(game: Game, participants: string[], now: number): Game {
-  const timing: Timing = { participants, start: now, running: false, stops: [], finished: false, ends: now - INTERMISSION, redo: [], replay: { pot: 0, previous: [] }, utslag: true }
+export function startUtslag(game: Game, participants: string[], now: number, children?: string[]): Game {
+  const timing: Timing = { participants, children, start: now, running: false, stops: [], finished: false, ends: now - INTERMISSION, redo: [], replay: { pot: 0, previous: [] }, utslag: true }
   return { ...game, timing }
 }
 
@@ -45,18 +49,18 @@ export const timingActive = (game: Game) => !!game.timing && !game.timing.finish
 export function startTiming(game: Game, context: RoundContext): Game | undefined {
   const participants = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (!game.phase.startsWith('round-') || participants.length < 2) return
-  const timing = { participants, start: context.now + COUNTDOWN, running: false, stops: [], finished: false }
+  const timing = { participants, children: participants.filter(p => context.child?.includes(p)), start: context.now + COUNTDOWN, running: false, stops: [], finished: false }
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, timing }
 }
 
 /** När servern själv ska agera: då klockan startar och vid tidsgränsen. */
 export function timingCloses(timing: Timing): number {
-  return timing.finished || timing.redo ? Infinity : timing.running ? timing.start + rules(timing).limit : timing.start
+  return timing.finished || timing.redo ? Infinity : timing.running ? Math.min(startsItself(timing), timing.start + rules(timing).limit) : timing.start
 }
 
 // Omspelet startar när alla berörda har tryckt Redo, med en nedräkning från då.
 function startReplay(timing: Timing, now: number): Timing {
-  return { ...timing, redo: undefined, start: now + COUNTDOWN }
+  return { ...timing, redo: undefined, starts: undefined, start: now + COUNTDOWN }
 }
 
 const everyoneRedo = (timing: Timing) => !!timing.redo && timing.participants.every(p => timing.redo!.includes(p))
@@ -72,16 +76,24 @@ export function redoTiming(game: Game, player: string, context: RoundContext): G
 
 export function stopTiming(game: Game, player: string, context: RoundContext): Game | undefined {
   const { timing } = game
-  if (!timing || timing.finished || timing.redo || context.now < timing.start || !timing.participants.includes(player)
+  if (!timing || timing.finished || timing.redo || context.now < ownStart(timing, player) || !timing.participants.includes(player)
     || timing.stops.some(stop => stop.player === player)) return
   if (context.now >= timing.start + rules(timing).limit) return expire(game, timing)
   return { ...game, timing: { ...timing, running: true, stops: [...timing.stops, { player, at: context.now }] } }
 }
 
+/** Barnet startar sin egen klocka (#1262). */
+export function beginTiming(game: Game, player: string, context: RoundContext): Game | undefined {
+  const { timing } = game
+  if (!timing || timing.finished || timing.redo) return
+  const next = pressStart(timing, player, context.now)
+  return next && { ...game, timing: { ...next, running: true } }
+}
+
 export function timeoutTiming(game: Game, context: RoundContext): Game | undefined {
   const timing = game.timing!
   if (timingCloses(timing) > context.now) return
-  return context.now >= timing.start + rules(timing).limit ? expire(game, timing) : { ...game, timing: { ...timing, running: true } }
+  return context.now >= timing.start + rules(timing).limit ? expire(game, timing) : { ...game, timing: { ...startWaiting(timing, context.now), running: true } }
 }
 
 // Gränsen är passerad: de som är kvar stoppas och hamnar sist.
@@ -109,7 +121,9 @@ function prizes(pot: number, count: number): number[] {
   return values
 }
 
-const distance = (timing: Timing, stop: { at: number }) => Math.abs(stop.at - timing.start - rules(timing).target)
+// Tiden räknas från spelarens egen start. För den som aldrig stoppade visas hela tidsgränsen.
+const elapsed = (timing: Timing, stop: { player: string, at: number, late?: true }) => stop.at - (stop.late ? timing.start : ownStart(timing, stop.player))
+const distance = (timing: Timing, stop: { player: string, at: number }) => Math.abs(elapsed(timing, stop) - rules(timing).target)
 
 // Närmast två minuter först. Lika avstånd delar plats och andelarna lika. Den som stoppades sent får 0 och hamnar sist.
 function results(timing: Timing, pot: number): Result[] {
@@ -130,7 +144,7 @@ function results(timing: Timing, pot: number): Result[] {
   let last = inTime.length
   return timing.stops.map(stop => {
     const won = placed.get(stop.player) ?? { place: ++last, amount: 0 }
-    return { player: stop.player, time: stop.at - timing.start, ...won, ...stop.late && { late: true as const } }
+    return { player: stop.player, time: elapsed(timing, stop), ...won, ...stop.late && { late: true as const } }
   })
 }
 
@@ -142,7 +156,7 @@ export function finishTiming(timing: Timing, now: number): Timing {
     // Mellansteget visas med utfallet först. Sedan väntar omspelet på Redo från de delade ettorna. Starttiden sätts när alla har tryckt.
     const pot = outcome.filter(row => tied.includes(row.player)).reduce((total, row) => total + row.amount, 0)
     const previous = [...timing.replay?.previous ?? [], ...outcome.filter(row => !tied.includes(row.player))]
-    return { participants: tied, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [], ...timing.utslag && { utslag: true } }
+    return { participants: tied, children: timing.children, start: now + INTERMISSION, running: false, stops: [], finished: false, ends: now, results: outcome, replay: { pot, previous }, redo: [], ...timing.utslag && { utslag: true } }
   }
   return { ...timing, finished: true, ends: now, results: timing.replay ? [...outcome, ...timing.replay.previous] : outcome }
 }
@@ -200,7 +214,7 @@ export function timingView(game: Game, timing: Timing, player: string | undefine
     ...timing.results && (timing.finished || !timing.running) && { reveal: reveal(game, timing, now) },
     ...timing.replay && !timing.finished && { replay: true as const },
     ...timing.utslag && { utslag: true as const },
-    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
+    ...player !== undefined && timing.participants.includes(player) && { me: { stopped: !!mine, ...!mine && !timing.redo && waitsForStart(timing, player, now) && { start: true as const }, ...mine?.late && { late: true }, ...open && !timing.redo?.includes(player) && { redo: true as const } } }
   }
 }
 

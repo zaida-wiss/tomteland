@@ -1,0 +1,13 @@
+/* #1262: den enda stora knappen i en tidtagning. Grön Start, röd Stopp, alltid med symbol och text. */
+main:not(.tv) button.klockknapp { display: grid; place-content: center; justify-items: center; gap: .25rem; width: min(80vw, 55dvh, 20rem); aspect-ratio: 1; padding: .5rem; border-radius: 50%; font-size: 2.2rem; line-height: 1.2; color: #fff }
+.klockknapp svg { width: 4.5rem; height: 4.5rem; fill: currentColor }
+main:not(.tv) button.klockknapp.klockknapp-start { background: #1b6e3c; border: 6px solid var(--fokus) }
+main:not(.tv) button.klockknapp.klockknapp-stopp { background: #8b1e20; border: 6px solid #ff6b5e }
+main:not(.tv) button.klockknapp[aria-disabled="true"] { opacity: .6 }
+main:not(.tv) button.klockknapp:focus-visible { outline: 4px solid #fff7db; outline-offset: 4px }
+/* Säker på det? har utmaningen ovanför, så knappen är mindre där. */
+main:not(.tv) .saker button.klockknapp { width: min(70vw, 40dvh, 16rem); font-size: 1.8rem }
+.saker button.klockknapp svg { width: 3rem; height: 3rem }
+@media (max-height: 42rem) {
+  main:not(.tv) .saker button.klockknapp { width: min(70vw, 32dvh, 16rem) }
+}
