@@ -90,6 +90,20 @@ describe('samtalsrösten', () => {
     expect(s.session.type).toBe('auto')
   })
 
+  // Ett avbrutet play() avvisas i webbläsaren. Det är inget fel när samma klipp redan har börjat om.
+  test('ett avbrutet klipp räknas inte som fel när rösten börjar om', async () => {
+    const s = setup()
+    const rejects: (() => void)[] = []
+    const play = s.audio.play
+    s.audio.play = () => { void play(); return new Promise<void>((_, reject) => rejects.push(() => reject(new Error('avbruten')))) }
+    s.voice.play(['samtal-lyft'])
+    s.voice.play(['samtal-lyft'])
+    rejects[0]!()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(s.states.at(-1)).toEqual({ playing: true, failed: false })
+  })
+
   test('fungerar utan samtalsläge, som på Android', () => {
     const s = setup()
     const voice = createCallVoice({ create: () => s.audio, session: () => undefined, onChange: () => {} })

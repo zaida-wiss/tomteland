@@ -22,6 +22,7 @@ export function createCallVoice(options: {
   let audio: Voice | undefined
   let queue: string[] = []
   let playing = false
+  let turn = 0
 
   function end(failed: boolean) {
     queue = []
@@ -49,7 +50,9 @@ export function createCallVoice(options: {
     sound.src = `/audio/${clip}.mp3`
     playing = true
     options.onChange({ playing, failed: false })
-    sound.play().catch(() => { if (playing && sound.src.endsWith(`/audio/${clip}.mp3`)) end(true) })
+    const mine = ++turn
+    // Ett avbrutet play() avvisas också, och räknas bara om inget nytt har börjat.
+    sound.play().catch(() => { if (playing && mine === turn) end(true) })
   }
   function stop() {
     if (!playing) return
