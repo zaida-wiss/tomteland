@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Friköp är byggt och säljs (tolkningar ej bekräftade, #494 och #557)
+Ingår i beslutet att alla fem fördelar säljs. Gäller den utpekade och den lottade visaren, och förbrukas aldrig utan verkan. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#friköp-tolkningar-2026-12-30-ej-bekräftade-494-och-557).
+
 ## 2026-12-30 – Välja mysterium före start (ägaren, [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)). Inte byggt
 Ägaren: ”då tycker jag man ska kunna välja mysterium när man ska spela hela.” och ”man ska kunna välja vilket spel man ska ha så att det säkert är något som ingen har spelat. Man ska kunna se innan spelet börjar vilket mysterium man spelar.” Rubrik och bild för det valda mysteriet syns på TV:n före start, även när det lottats, och går att byta innan start. Listan avslöjar varken vad eller varför. Tolkning: lottat är förvalt.
 

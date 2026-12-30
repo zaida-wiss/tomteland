@@ -267,8 +267,14 @@ describe('använd en fördel', () => {
     expect(use(2)?.advantages?.a).toEqual([])
   })
 
-  // Vid Peka ut väljer man efter Använd (#493), och Friköp gäller en själv.
-  it.each(['pass', 'point'] as const)('%s används utan att någon spelare är vald', kind => {
+  // Friköp förbrukas aldrig utan verkan: den går inte att använda utan att vara utpekad eller lottad (#494).
+  it('pass förbrukas inte när man inte kan slippa något', () => {
+    const game = { ...preparing(), advantages: { a: [{ id: 'f', kind: 'pass' as const, price: 10 }] } }
+    for (const target of [undefined, 2]) expect(play(game, { type: 'use', player: 'a', advantage: 'f', target }, context())).toBeUndefined()
+  })
+
+  // Vid Peka ut väljer man efter Använd (#493).
+  it.each(['point'] as const)('%s används utan att någon spelare är vald', kind => {
     const game = { ...preparing(), advantages: { a: [{ id: 'f', kind, price: 10 }] } }
     expect(play(game, { type: 'use', player: 'a', advantage: 'f', target: 2 }, context())).toBeUndefined()
     expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context())?.advantages?.a).toEqual([])
