@@ -12,7 +12,7 @@ Stilla natt används som presentationsmusik när tävlingen presenteras. Inspeln
 ## Spelflöde
 - Spelet spelas en gång, inte i sex omgångar (ägaren 2026-12-28, [#1011](https://github.com/zaida-wiss/tomteland/issues/1011)). Omspelet för delade ettor nedan är kvar.
 - Alla deltar samtidigt. TV:n räknar ned från tio sekunder. Deltagarna vänder mobilen med baksidan uppåt vid start.
-- Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp.
+- Gemensam tidtagning startar efter nedräkningen. När deltagaren uppskattar att två minuter har gått vänder deltagaren mobilen och trycker Stopp. Vuxnas tid går från den gemensamma starten. Barn trycker grön Start och får tiden räknad därifrån, se [tidtagningens knappar](README.md#tidtagningens-knappar-ägaren-2026-12-30-1262) (ägaren 2026-12-30, #1262).
 - TV:n visar namn i stoppordning utan tider. Inga löpande tider eller klockor visas för deltagarna under momentet.
 - Den som inte har stoppat 6 minuter efter start stoppas automatiskt och får veta på sin mobil: ”Oj, gränsen är passerad! Det här med tidsuppfattning kanske inte är din starkaste sida.” Spelaren hamnar sist och får inga tomtepengar (beslut 2026-12-23, texten beslut 2026-12-25).
 - Tappar en mobil nätet fortsätter klockan för alla, och den som kommer tillbaka kan fortfarande trycka på Stopp (beslut 2026-12-23). Det är ett undantag från att nätavbrott pausar minispel. Tolkning: stoppet räknas när servern får det.

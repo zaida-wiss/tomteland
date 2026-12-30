@@ -15,10 +15,10 @@ import { clueForSale, heardClues, spoken as spokenClue, type Ref } from './clueD
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
-import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
+import { beginTiming, payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
-import { moveWaiting, redoSorting, setSortingSize, skipSorting, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
+import { beginSorting, moveWaiting, redoSorting, setSortingSize, skipSorting, sortingActive, sortingView, stopSorting, syncSorting, timeoutSorting, type Sorting } from './sorting.js'
 import { castVote, reactionActive, reactionView, syncReaction, timeoutReaction, type Reaction } from './reaction.js'
 import { tipView, dealTips, hangUp, type Tip } from './tips.js'
 import { currentQuestion, questionCount, answer, everyoneReady, hits, rewards, markReady, next as nextQuestion, settleWyr, startWyr, type Wyr } from './wyr.js'
@@ -624,6 +624,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (command.type === 'stop' || command.type === 'begin' || command.type === 'missed') {
     if (!context) return
     if (betActive(game)) return betTap(game, player, command.type, context)
+    if (command.type === 'begin') return beginTiming(game, player, context) ?? beginSorting(game, player, context)
     return command.type === 'stop' ? stopTiming(game, player, context) ?? stopSorting(game, player, context) : undefined
   }
   if (command.type === 'drawstart' || command.type === 'drawready' || command.type === 'stroke' || command.type === 'drawskip' || command.type === 'drawundo' || command.type === 'drawclear' || command.type === 'drawguess') return drawing(game, command, context)
@@ -949,7 +950,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (command.action === 'sortsize') return context && command.size !== undefined ? setSortingSize(game, command.size, context) : undefined
   if (command.action === 'sortmove') return context && command.seat !== undefined && command.to !== undefined ? moveWaiting(game, command.seat, command.to, context) : undefined
   if (command.action === 'sortredo') return context && command.seat !== undefined && command.to !== undefined ? redoSorting(game, command.seat, command.to, context) : undefined
-  if (command.action === 'swap') return game.paused ? undefined : swapPair(game)
+  if (command.action === 'swap') return game.paused || !context ? undefined : swapPair(game, context.now)
   if (command.action === 'skip') {
     if (command.step === 'preparation') return skipPreparation(game, context)
     // Ett utslag i finalen går inte att hoppa över: då fick spelet ingen vinnare.
@@ -1104,7 +1105,7 @@ function syncUtslag(game: Game, context?: RoundContext): Game {
   const alone = [best, tied, timing?.participants ?? []].find(list => list.length === 1)
   if (alone) return { ...game, winner: alone[0], tiebreak: undefined, timing: undefined }
   if (!tied.length || (timing && !timing.finished)) return game
-  return startUtslag(game, tied, context.now)
+  return startUtslag(game, tied, context.now, context.child)
 }
 
 // Offentligt före bedömningen: vem som har förseglat och vem som väntas in. Aldrig något svar.

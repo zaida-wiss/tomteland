@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Tidtagningen: grön Start för barn, röd Stopp, vuxnas klocka går själv (ägaren, [#1262](https://github.com/zaida-wiss/tomteland/issues/1262))
+Ägaren: ”alla de här timers som man ska stoppa. Då ska det ju vara med röd stopp. Grön ska vara starta, men på vuxenversionen ska timern bara gå igång.” och ”Det är genom hela spelet. Alla tidtagningar, samma sak.” Ersätter ”Starta klockan” för alla i Säker på det? (#1013). Står i [minispelsreglerna](specs/minispel/README.md#tidtagningens-knappar-ägaren-2026-12-30-1262).
+
+Tolkningar, ej bekräftade: väntetiderna, att tiden räknas från barnets eget tryck, att ”Jag missade” också är röd och att de två knapparna är ifyllda.
+
 ## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
 Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
 

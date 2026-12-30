@@ -45,6 +45,6 @@ it('efter förberedelsen syns inga instruktioner, och mobilen har bara Stopp', (
   const running: Sorting = { kind: 'balloons', stage: 'running', clock: 0, times: [{ seat: 1 }] }
   expect(tv(running)).toContain('<h2>Ballongtävlingen</h2>')
   expect(tv(running)).not.toContain('muggar')
-  const mobile = renderToStaticMarkup(<SorteringskampenMobil sorting={{ kind: 'balloons', stage: 'running', me: { stopped: false, ms: 0 } }} stop={() => {}} />)
+  const mobile = renderToStaticMarkup(<SorteringskampenMobil sorting={{ kind: 'balloons', stage: 'running', me: { stopped: false, ms: 0 } }} begin={() => {}} stop={() => {}} />)
   expect(mobile.match(/<button/g)).toHaveLength(1)
 })

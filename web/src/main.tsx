@@ -285,13 +285,13 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {me && !playing && !steg && game.phase === 'round-5' && game.wait && <GissningsRegler />}
           {game.timing && (tv
             ? <GissaTidenTv timing={game.timing} names={namn} profiles={profiles} />
-            : <GissaTidenMobil timing={game.timing} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
+            : <GissaTidenMobil timing={game.timing} begin={() => { if (socket.connected) socket.emit('begin') }} stop={() => { if (socket.connected) socket.emit('stop') }} redo={() => { if (socket.connected) socket.emit('redo') }} />)}
           {game.sorting && (tv
             ? <SorteringskampenTv sorting={game.sorting} names={namn} profiles={profiles}
                 stop={viewer ? undefined : seat => { if (confirm('Stoppa tiden för ' + (namn?.[seat - 1] ?? 'Nisse ' + seat) + '?') && socket.connected) socket.emit('host', 'stop', seat) }}
                 arrange={viewer ? undefined : { size: count => { if (socket.connected) socket.emit('host', 'sortsize', count) }, move: (seat, to) => { if (socket.connected) socket.emit('host', 'sortmove', seat, to) } }}
                 redo={viewer ? undefined : (seat, to) => { if (socket.connected) socket.emit('host', 'sortredo', seat, to) }} />
-            : <SorteringskampenMobil sorting={game.sorting} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
+            : <SorteringskampenMobil sorting={game.sorting} begin={() => { if (socket.connected) socket.emit('begin') }} stop={() => { if (socket.connected) socket.emit('stop') }} />)}
           {game.reaction && (tv || reaction) && (tv
             ? <ReaktionTv reaction={game.reaction} names={namn} profiles={profiles}
                 fetchPhotos={() => socket.connected ? socket.timeout(3000).emitWithAck('reactionPhotos') : Promise.resolve([])} />

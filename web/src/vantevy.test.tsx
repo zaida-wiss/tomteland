@@ -20,12 +20,12 @@ const vantar = (html: string, skickat: string) => {
 
 it('Gissa tiden: den som har stoppat väntar, tills spelet är klart', () => {
   const timing = { stage: 'running' as const, stopped: [1], me: { stopped: true } }
-  vantar(renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={none} redo={none} />), 'Du har stoppat')
-  expect(renderToStaticMarkup(<GissaTidenMobil timing={{ ...timing, stage: 'done' }} stop={none} redo={none} />)).not.toContain('class="vantevy"')
+  vantar(renderToStaticMarkup(<GissaTidenMobil timing={timing} begin={none} stop={none} redo={none} />), 'Du har stoppat')
+  expect(renderToStaticMarkup(<GissaTidenMobil timing={{ ...timing, stage: 'done' }} begin={none} stop={none} redo={none} />)).not.toContain('class="vantevy"')
 })
 
 it('Sorteringskampen: den egna tiden bekräftas och man väntar', () => {
-  vantar(renderToStaticMarkup(<SorteringskampenMobil sorting={{ stage: 'running', me: { stopped: true, ms: 41000 } }} stop={none} />), 'Du har stoppat på 0:41,0')
+  vantar(renderToStaticMarkup(<SorteringskampenMobil sorting={{ stage: 'running', me: { stopped: true, ms: 41000 } }} begin={none} stop={none} />), 'Du har stoppat på 0:41,0')
 })
 
 it('Bokstavsgröten: den som är klar väntar på de andra', () => {

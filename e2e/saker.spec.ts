@@ -39,14 +39,12 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   await expectNothingCut(tv, 'TV satsning')
   await expectNothingCut(second, 'mobil satsning')
   await second.getByRole('button', { name: 'Avstå', exact: true }).click()
-  const start = first.getByRole('button', { name: 'Starta klockan', exact: true })
-  await expect(start).toBeVisible()
+  // #1262: en vuxens klocka går igång av sig själv, utan Start.
+  await expect(first.getByText('Klockan startar av sig själv')).toBeVisible()
   await expect(second.getByText('Titta på TV:n.')).toBeVisible()
-  await expect(second.getByRole('button', { name: /Stopp|Starta klockan|Jag missade/ })).toHaveCount(0)
+  await expect(second.getByRole('button', { name: /Stopp|Start|Jag missade/ })).toHaveCount(0)
   const challenge = tv.locator('.saker-text')
   await expect(first.locator('.saker-text')).toHaveText(await challenge.innerText())
-  await expect(tv.getByRole('timer')).toHaveCount(0)
-
   // Spelledaren byter utmaning innan klockan har startat.
   const before = await challenge.innerText()
   tv.once('dialog', dialog => dialog.accept())
@@ -58,9 +56,9 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   await expectNothingCut(tv, 'TV före klockan')
   await expectNothingCut(first, 'mobil före klockan')
 
-  await start.click()
-  await expect(tv.getByRole('button', { name: 'Byt utmaning' })).toHaveCount(0)
   const end = first.getByRole('button', { name: /^(Stopp|Jag missade)$/ })
+  await expect(end).toBeVisible({ timeout: 15000 })
+  await expect(tv.getByRole('button', { name: 'Byt utmaning' })).toHaveCount(0)
   await expect(end).toHaveAttribute('aria-disabled', 'false')
   // #1013: uppläsningen finns kvar för den på tur medan klockan går.
   await expect(first.getByRole('button', { name: 'Läs upp', exact: true })).toBeVisible()
@@ -94,7 +92,7 @@ test('den på tur startar klockan och stoppar, och turen går vidare', async ({ 
   // Nästa i tur: den första avstår och den andra startar.
   await expect(first.getByRole('group', { name: 'Ja eller Nej' })).toBeVisible({ timeout: 10000 })
   await first.getByRole('button', { name: 'Avstå', exact: true }).click()
-  await expect(second.getByRole('button', { name: 'Starta klockan', exact: true })).toBeVisible({ timeout: 10000 })
+  await expect(second.getByText('Klockan startar av sig själv')).toBeVisible({ timeout: 10000 })
   await expect(first.getByText('Titta på TV:n.')).toBeVisible()
 
   // Efter minispelet ligger inget från det kvar på mobilerna.
@@ -161,11 +159,9 @@ test('alla utmaningar ryms på en liten mobil, i satsningen, före klockan och m
   await expect(second.getByRole('group', { name: 'Ja eller Nej' })).toBeVisible()
   await expectAllTextsFit(second, false)
   await second.getByRole('button', { name: 'Avstå', exact: true }).click()
-  const start = first.getByRole('button', { name: 'Starta klockan', exact: true })
-  await expect(start).toBeVisible()
-  await expectAllTextsFit(first, true)
-  await start.click()
-  await expect(first.getByRole('button', { name: /^(Stopp|Jag missade)$/ })).toBeVisible()
+  await expect(first.getByText('Klockan startar av sig själv')).toBeVisible()
+  await expectAllTextsFit(first, false)
+  await expect(first.getByRole('button', { name: /^(Stopp|Jag missade)$/ })).toBeVisible({ timeout: 15000 })
   await expectAllTextsFit(first, false)
   // #1095: även omröstningen ryms med alla texter.
   await expect(first.getByRole('button', { name: /^(Stopp|Jag missade)$/ })).toHaveAttribute('aria-disabled', 'false')
