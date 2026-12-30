@@ -1597,7 +1597,7 @@ Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/128
 Bilder och riktiga namn raderas vid midnatt för spelare som har lämnat. Den som skannar QR-koden igen kommer tillbaka som samma spelare, allt bevaras och raderingen avbryts. Orsaken: spelare har råkat trycka på Lämna mitt i spelet, så att spelet fick spelas om.
 
 Byggt (tolkningar, ej bekräftade):
-- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Att lämna kräver att den röda knappen hålls in i två sekunder, med finger, mus eller tangentbord.
+- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Bekräftelsen ändrades samma dag, se #1319 längre ner.
 - Saldo, fördelar, uppdrag och plats sparas på servern. Mobilen behåller sin identitet, spelboken och misstankarna. Spelet går vidare under tiden, och det som delas ut medan man är borta får man inte.
 - Även den som TV:n har tagit bort kommer tillbaka med QR-koden.
 - Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
@@ -1606,3 +1606,8 @@ Byggt (tolkningar, ej bekräftade):
 ## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
+
+## 2026-12-30 – Lämna bekräftas med en röd knapp (ägaren, #1319)
+Man ska inte hålla in i två sekunder. Det ska vara en bekräftelse med en röd knapp för att lämna spelet. Ersätter håll-in från #1306.
+Tolkning, ej bekräftad: knappen heter ”Ja, lämna” och har en symbol, ligger under ”Stanna kvar” mitt på skärmen och aldrig där Lämna-symbolen satt.
+

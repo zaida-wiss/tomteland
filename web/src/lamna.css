@@ -1,11 +1,6 @@
-/* Lämna spelet (#1306): att stanna är huvudknappen, att lämna kräver att man håller in. */
+/* Lämna spelet (#1306, #1319): att stanna är huvudknappen, och att lämna är en röd knapp med ord och symbol. */
 .lamna-ruta { box-sizing: border-box; width: min(100vw - 1rem, 22rem); max-height: 100dvh; padding: 1rem; border: 2px solid #fff7db; border-radius: .8rem; background: var(--glas); backdrop-filter: var(--glas-filter); -webkit-backdrop-filter: var(--glas-filter); color: #fff7db; text-align: center }
 .lamna-ruta[open] { display: flex; flex-direction: column; align-items: center; gap: 1.5rem }
 .lamna-ruta::backdrop { background: rgb(0 0 0 / .55) }
 .lamna-ruta :is(h2, p) { margin: 0 }
-.lamna-ruta button.lamna-hall { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border: 3px solid #ff8a80; background-color: #2a1216; background-image: linear-gradient(#8f2323, #8f2323); background-repeat: no-repeat; background-size: 0 100%; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
-/* Knappen fylls medan man håller. Tiden är densamma som i Lamna.tsx. */
-.lamna-ruta button.lamna-hall[data-holding] { background-size: 100% 100%; transition: background-size 2s linear }
-@media (prefers-reduced-motion: reduce) {
-  .lamna-ruta button.lamna-hall[data-holding] { transition: none }
-}
+.lamna-ruta button.lamna-ja { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border: 2px solid #ffb4ab; background: #b3261e; color: #fff }
