@@ -194,7 +194,7 @@ Par som skiljer sig i högst två drag. En ledtråd som ska peka ut en av dem be
 
 ## Allergier (godkända av ägaren 2026-12-30)
 
-Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Sex allergier, tre vanliga och tre ovanliga. Allergin berättas när nissen presenteras:
+Spelet lottar vid start vilka 10 av 30 nissar som har en allergi och vilken (`server/src/allergies.ts`). Sex allergier, tre vanliga och tre ovanliga. Allergin berättas när nissen presenteras:
 
 | Allergi | Antal nissar | Slag |
 |---|---|---|
@@ -208,6 +208,7 @@ Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Sex all
 
 - Vilken nisse som får vilken lottas vid spelstart, som i dag. Fördelningen (3, 2, 2, 1, 1, 1) är densamma varje spel.
 - Allergin syns inte i bilden. Den berättas när nissen presenteras.
+- I dag presenterar sig en nisse bara i ett köpt samtal: efter hälsningen säger nissen till exempel ”Jag tål inte nötter.” Den utan allergi säger ingenting (tolkning, ej bekräftad). [Rummet](../specs/MOBIL_SPEC.md#rummet-på-platsen-beslut-2026-12-26-892) ska säga den på samma sätt när det byggs (#795).
 - Inga reaktioner eller sjukdomsbeskrivningar, bara att nissen inte tål saken.
 - Reserver att byta in: ägg, gluten, kanel, apelsin. Kanel och Gran är också nissenamn, så en allergi mot dem kan förvirra små barn.
 
@@ -226,7 +227,7 @@ Spelet lottar redan att 10 av 30 nissar har en allergi, men inte vilken. Sex all
 | `hobby` | fritidsintresse | 5 | saknas |
 | `fear` | rädsla | 10 | saknas |
 | `favorite` | favoritsak | 10 | saknas |
-| `allergy` | har allergi eller inte | ja för 10 | vilken allergi saknas (förslaget ovan) |
+| `allergy` | vilken allergi nissen har | 6, för 10 nissar | listan ovan |
 
 ## Frågor till ägaren
 

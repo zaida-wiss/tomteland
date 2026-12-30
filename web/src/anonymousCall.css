@@ -9,7 +9,8 @@ main:not(.tv) > .anonymous-call {
 /* Fördelarnas flik är gömd under samtalet, så dess marginal behövs inte. */
 main:not(.tv):has(> .anonymous-call):has(.fordelar) { padding-bottom: 0 }
 .anonymous-call-avatar { flex: none; width: clamp(64px, 25dvh, 160px); height: auto }
-.anonymous-call-message { padding-inline: .75rem; font-size: 1.4rem }
+/* En ledtråd kan vara ett par hundra tecken (#904). På en låg skärm krymper texten så att allt ryms. */
+.anonymous-call-message { padding-inline: .75rem; font-size: clamp(1rem, 3dvh, 1.4rem) }
 /* Den som inte läser behöver hitta uppläsningen direkt. */
 main:not(.tv) .anonymous-call .read-aloud button { width: 64px; height: 64px; margin: 0 auto; & .icon { width: 2.2rem; height: 2.2rem } }
 .anonymous-call-buttons { display: flex; justify-content: space-evenly; width: 100% }

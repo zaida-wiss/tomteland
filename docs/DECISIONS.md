@@ -3,6 +3,15 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna byggs med utkastets texter (tolkningar, ej bekräftade, #904)
+Byggt enligt rekommendation efter ägarens ”ta rekommenderade beslut”. Texterna är utkast, inte godkända. Skyldig sållas på synliga drag och namn, inte sysslor. Köpta samtal och delade ledtrådar ger aldrig en entydig lösning före sista varvet. Står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
+## 2026-12-30 – Bokstavsgröten för barn: munbild (ägaren, [#1246](https://github.com/zaida-wiss/tomteland/issues/1246))
+Barnet ser hur munnen formas när det trycker på en bokstav. Bilderna ska vara likadana: den vuxna munnen för alla bokstäver, även vokalerna. Ersätter barnansiktet för vokalerna. Tolkningarna står i [specen](specs/minispel/bokstavsgroten.md#munbild).
+
+## 2026-12-30 – Ingen auktion med bara Peka ut efter julcharaderna ([#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
+Tolkningar (tagna enligt rekommendation, ej bekräftade): Peka ut säljs inte när julcharaderna är spelade, och finns inget annat till salu hålls ingen auktion. Auktionen efter Would you rather hålls alltid. Ingen ersättning byggs för samtals- och uppdragsköpen i auktionssalen: detektivstugan hålls före varje sådan auktion, och köpet där är samma ett per spelare och plats. Se [spelordningen](specs/SPELORDNING_SPEC.md#regler).
+
 ## 2026-12-30 – Alla samtal hörs direkt efter gröna luren, utan Redo (ägaren, [#1224](https://github.com/zaida-wiss/tomteland/issues/1224))
 Ägaren: ”både anonyma samtal och när någon ringer. Det ska komma direkt i örat. I nuläget spelas det upp med högtalaren”, man ska inte ”trycka på någon redo-knapp”, texten ska stå på skärmen och barn ska kunna ”få det uppläst igen genom att trycka på ljudknappen. Efter samtalet. Det gäller alla samtal.” Ersätter för samtalen ”Jag är redo” före innehållet, pausen på två sekunder med småljud och sekunden därefter (#323), och gränsen på två lyssningar.
 
@@ -17,9 +26,12 @@ Tolkningar (tagna enligt rekommendation, inte bekräftade): en sekunds tystnad s
 Tolkningar, ej bekräftade: vid annan speltid än två minuter sprids samma 80 till 20 över hela tiden (ett poäng i sekunden på en minut, var sjätte sekund på sex minuter). I skridskoåkningen ger varje omgång poäng och de läggs ihop. Bokstavsgröten (flest ord), Gissa tiden (närmast), Paketet (längst), Reaktionsfoto (röster), Säker på det? och Would you rather räknas som att de inte går på tid och är oförändrade.
 
 ## 2026-12-30 – Frågor tagna muntligt (ägaren)
-- **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen.
+- **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen. Vad spelaren får styra med mera står i [sessionsspecen](specs/SESSION_SPEC.md#tv-kontrollen-beslut-2026-12-30-1213) som tolkningar, ej bekräftade.
 - **Ljudknappen på bildkorten** ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)): den som spelar som barn har knappen under kortet, vuxna har ingen. Gäller Julcharader och Rita-gissa.
 - **Allergier** ([#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): nötter 3, mjölk 2, pälsdjur (renar) 2, saffran, gran och glitter 1 var. Allergin berättas när nissen presenteras. Varje nisse har några vanliga och några ovanliga drag, så att man kan sålla bort nissar steg för steg.
+- **Allergin i samtalet** (tolkning, ej bekräftad, [#1148](https://github.com/zaida-wiss/tomteland/issues/1148)): i ett köpt samtal säger nissen allergin efter hälsningen (”Jag tål inte nötter.”). Den utan allergi säger ingenting.
+- **Spelboken fylls på** (tolkning, ej bekräftad, [#1221](https://github.com/zaida-wiss/tomteland/issues/1221)): efter samtalet står nissens personlighetstext och allergi, eller ”Har ingen allergi.”, under nissen i misstankelistan, bara för den spelaren.
+- **Misstankelistans höjd** (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)): på fliken Misstankar göms larmet och raden ”Bara i din telefon” på mobilen. Larmet står kvar överst på de andra flikarna.
 - **Barnvyn** ([#949](https://github.com/zaida-wiss/tomteland/issues/949)): spelet gråar själv ut det som ett tips utesluter, så att barnet inte behöver förstå ledtrådens text. De mest misstänkta ligger överst.
 - **Alla 30 nissar** ([#1217](https://github.com/zaida-wiss/tomteland/issues/1217)) går att misstänka och kan vara skyldiga.
 - **Ledtrådar antecknas automatiskt** ([#1215](https://github.com/zaida-wiss/tomteland/issues/1215)) i anteckningarna.

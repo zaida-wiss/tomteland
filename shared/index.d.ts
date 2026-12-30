@@ -86,6 +86,8 @@ export type DrawingTurnView = {
 }
 
 export interface GameView {
+  /** TV-kontrollen (#1213): platsen för den som har fått styra. TV:n ser den alltid, en mobil bara när det är hens egen. */
+  remote?: number
   /** Den aktuella rundans plats (#1116), samma för alla. Aldrig kommande platser eller lösningens. */
   place?: string
   /** Resultat och poäng när en runda eller ett minispel är slut (#760). Samma på TV och mobil. */
@@ -100,6 +102,8 @@ export interface GameView {
   }
   /** Det som framkommit hittills, per nissens platsnummer (#685). Bara i spelarens egen vy, aldrig i TV:ns. */
   framkommet?: Record<number, Framkommet[]>
+  /** Samma sak per nisse (N01–N30), också för nissar utan spelare (#1221). Fylls i av servern, bara i den egna vyn. */
+  nisseFramkommet?: Record<string, Framkommet[]>
   /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
   alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
@@ -123,6 +127,8 @@ export interface GameView {
   targets?: number[]
   /** Anonymt tips som ringer just nu (#212). Bara i den egna vyn, aldrig i TV:ns eller någon annans. Säger inte vem som ringer. */
   tip?: { id: string, message: string, clip: string }
+  /** Ledtrådarna spelaren själv har hört (#904), med vad de utesluter. Aldrig till TV:n. */
+  clues?: { id: string, text: string, out: Partial<Record<'culprit' | 'item' | 'place' | 'motive', string[]>> }[]
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. */
   summary?: 'round' | 'outcome' | 'scores'
   /** Platserna som har tryckt Klar på en sådan skärm. */
@@ -175,7 +181,8 @@ export interface GameView {
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
     /** `hello` och `clip` är röstklippen för hälsningen och ledtråden (#1224). */
-    active?: { villager: string, name: string, clue: string, hello: string, clip: string }
+    /** `allergy`: det nissen säger om sin allergi, och klippet för det (#1148). Saknas för den som inte har någon. */
+    active?: { villager: string, name: string, clue: string, hello: string, clip: string, allergy?: { text: string, clip: string } }
     /** Köpt samtal som väntar och ringer i detektivstugan (#1117). */
     queued?: true
   }
@@ -473,6 +480,8 @@ export interface ServerEvents {
 }
 
 export interface ClientEvents {
+  /** TV:n lämnar kontrollen till en spelares mobil, eller tar tillbaka den med `null` (#1213). */
+  handover: (seat: number | null) => void
   visibility: (hidden: boolean, acknowledge?: () => void) => void
   /** Gissarens tryck på ett bildkort i julcharader (#906). */
   charadeguess: (phase: Phase, card: string) => void

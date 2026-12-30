@@ -16,6 +16,17 @@ Alla ledtrådar kommer i samtal på spelarens telefon, i [detektivstugan](MOBIL_
 
 Varje samtals ledtråd ska antingen stärka eller minska misstanken mot minst ett möjligt svar: en eller flera nissar, platser, föremål eller motiv (beslut 2026-12-26). Bygget: [#904](https://github.com/zaida-wiss/tomteland/issues/904).
 
+### Så byggs ledtrådarna (tolkningar 2026-12-30, ej bekräftade)
+Koden står i `server/src/clues.ts`. **Texterna är utkast som ägaren inte har godkänt** (bara tonen och föremålens namn är godkända).
+
+- Nio samtal, ett per plats. Samtal 1–5 innehåller det mesta, 6–8 friar var sin sista misstänkt (skyldig, motiv, plats) och samtal 9 det sista föremålet. Alla får samma, i egen ordning för 1–5 och 6–8. Samtal 9 är sist för alla.
+- Den skyldige sållas på drag som syns i bilderna: hår, luvans färg och om luvan har bjällra eller tofs ([tabellen](../design/NISSE_EGENSKAPER.md)), och sedan på namn. Sysslorna används inte, eftersom spelet inte visar dem.
+- Den skyldige sållas också på allergin, som lottas före mysteriet. Vem som inte tål vad får man veta av nissen; när man har hört en sådan ledtråd står de nissarnas allergi dessutom i spelboken, så att de egna samtalen räcker.
+- Ett samtal har en eller flera meningar och börjar ”Psst … jag har hört något.”
+- Köpta samtal ger en ledtråd i förväg, aldrig den sista. Finns inget nytt bekräftar de något som redan är uteslutet. Delade eller köpta ledtrådar ger därför aldrig en entydig lösning före sista varvet.
+- En ledtråd som inte hunnit höras när spelet går till finalen ringer där, före gissningen.
+- De åtta föremålen och de tio motiven gäller alla toner.
+
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. 
 Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
 
@@ -29,7 +40,7 @@ Det sista samtalet kommer i detektivstugan före tionde minispelet. Det ersätte
 
 Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare (ägaren 2026-12-26). Tolkning, inte bekräftad: den sista ledtråden kommer sist för alla. Annars kan spelare lägga ihop sina ledtrådar och lösa mysteriet före sista varvet.
 
-Öppet: får delade ledtrådar eller köpta samtal ge en entydig lösning tidigare? Den äldre regeln i [Validator](MYSTERY_VALIDATOR_SPEC.md#progression) säger nej.
+Delade ledtrådar och köpta samtal ger inte en entydig lösning tidigare (tolkning 2026-12-30, ej bekräftad, samma som [Validator](MYSTERY_VALIDATOR_SPEC.md#progression)).
 
 ## Spridningsgräns för köpt information (2026-12-20, ändrad 2026-12-26)
 Identisk köpt information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller inte de fria samtalen (ägaren 2026-12-26). Den gäller sammantaget över köpta samtal och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.

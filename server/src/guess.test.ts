@@ -98,7 +98,9 @@ describe('gissningsvyn', () => {
     expect(view(game, 'a').guessResults).toEqual(expected)
     expect(view(game, 'b').guessResults).toEqual(expected)
     // Valen i `guess` och `choices` (beslut 2026-12-23, #576) listar hela utbudet med flit; allt annat får inte innehålla lösningen.
-    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined, choices: undefined })
+    // Larmet är samma text vad lösningen än är, och ledtrådarna nämner det de utesluter (testas i clues.test.ts). Sedan de
+    // godkända föremålen (#904) kan båda innehålla samma ord som lösningen, till exempel ”bjällra”.
+    const withoutOptions = (v: ReturnType<typeof view>) => ({ ...v, guess: undefined, choices: undefined, alarm: undefined, clues: undefined })
     const everything = JSON.stringify([view(game), view(game, 'a'), view(game, 'b')].map(withoutOptions))
     for (const secret of [solution.item, solution.place, solution.motive]) expect(everything).not.toContain(secret)
     expect(everything).not.toContain('"solution"')
@@ -155,7 +157,7 @@ describe('vinnaren i vyn', () => {
       // TV:ns avslöjande (#128) är enda stället lösningen får finnas, och först nu när vinnaren är utsedd.
       // `choices` listar hela utbudet med flit (beslut 2026-12-23, #576) och är lika före och efter vinsten.
       expect(v.choices).toEqual(v.me && view(base, 'a').choices)
-      const shown = { ...v, reveal: undefined, choices: undefined }
+      const shown = { ...v, reveal: undefined, choices: undefined, alarm: undefined, clues: undefined }
       for (const secret of [solution.item, solution.place, solution.motive]) expect(JSON.stringify(shown)).not.toContain(secret)
     }
     for (const v of [view(game, 'a'), view(game, 'b')]) expect(v.reveal).toBeUndefined()
