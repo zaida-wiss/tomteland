@@ -440,7 +440,7 @@ function App() {
     const rum = currentRoom()
     if (!tv && game?.skamt && rum) berattarlogg(localStorage, roomKey(rum)).lagg(game.skamt.text)
   }, [game?.skamt?.text])
-  const playing = !!game && game.phase !== 'lobby' && !game.me?.left
+  const playing = !!game && game.phase !== 'lobby' && !game.me?.left && !game.joining
 
   const [sleepy, setSleepy] = useState(false)
   const [myRoom, setMyRoom] = useState<string>()
@@ -697,7 +697,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
+              {game && !game.joining && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}

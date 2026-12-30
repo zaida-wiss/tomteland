@@ -1593,3 +1593,14 @@ Byggt (tolkningar, ej bekräftade):
 ## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
+
+## 2026-12-30 – Ny spelare kommer in mitt i spelet (ägaren, #1317)
+”Man måste också kunna komma in som ny tomtenisse mitt i spelet.” Den nya får inte ledtrådarna som delades ut före, utan börjar skaffa nya från där spelet är. Står i [nissarna](specs/NISSAR_SPEC.md#ny-nisse-mitt-i-spelet-ägaren-2026-12-30-1317). Ersätter att ingen ny kan gå med efter start. Kravet att alla är redo (#996) gäller bara starten.
+
+Tolkningar, ej bekräftade:
+- ”Nästa steg” är första gången inget minispel, ingen fråga och ingen auktion pågår.
+- Den nya får samma samtalsordning som en av de första spelarna, från den plats i ordningen där de andra nu är. Lösningen ändras inte.
+- Saldot börjar på noll i Hela spelet och på samma som alla andra i Bara minispel.
+- Ett barn kan inte komma in i ett spel med mord.
+- TV:n visar den nya först när hen är med.
+

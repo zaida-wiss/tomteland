@@ -450,6 +450,8 @@ export interface GameView {
   starters: number
   needed: number
   me?: { done: boolean, started: boolean, left: boolean }
+  /** Ny mitt i spelet (#1317): väljer nisse, eller väntar på nästa steg. Vyn har då inget annat ur spelet. */
+  joining?: 'choose' | 'queued'
 }
 
 export type Level = 'adult' | 'child'

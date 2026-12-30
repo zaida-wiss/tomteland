@@ -27,6 +27,7 @@ import { randomInt, randomUUID } from 'node:crypto'
 import { MISSIONS } from './missions.js'
 import { MENU, pickMinigame, startMini, toMenu, type MiniId } from './mini.js'
 import { addEarned, resultView } from './result.js'
+import { admit, open } from './latecomer.js'
 import { hacking, noHack, payHacks, refundHacks, startWithoutHackers } from './hacker.js'
 import { ITEMS, hasActed, openAuction, openWar, passAuction, placeBid, raiseBid, soldOut, winningBids, type Auction, type Kind } from './auction.js'
 
@@ -57,6 +58,11 @@ export type Game = {
   phase: Phase
   players: string[]
   left: string[]
+  /** Nya spelare som väntar på nästa steg (#1317), hur många som har kommit in efter start, och hur många
+   *  stugors samtal var och en av dem missade. */
+  queued?: string[]
+  joined?: number
+  missed?: Record<string, number>
   /** Det som den som har lämnat får tillbaka med QR-koden (#1306). `at` styr raderingen vid midnatt. */
   away?: Record<string, { at: number, phase: Phase } & Kept>
   done: string[]
@@ -222,6 +228,8 @@ export type Command =
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
   /** Servern, när den som har lämnat skannar QR-koden igen (#1306). Ingen klient kan skicka det. */
   | { type: 'rejoin', player: string }
+  /** Servern, när en ny spelare har valt nisse mitt i spelet (#1317). Ingen klient kan skicka det. */
+  | { type: 'join', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo', seat?: number, step?: HostStep, size?: number, to?: number }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
@@ -258,7 +266,9 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
   const held = applied && holdRound(game, syncUtslag(payHacks(game, addEarned(game, applied)), context), context)
   // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
   const played = held && context ? comment(game, held, context, scripted(held)) : held
-  return played?.told && played.told !== scripted(played) ? { ...played, told: undefined } : played
+  // Sist: den som väntar släpps in först när det är klart att inget pågår (#1317).
+  const admitted = played && admit(played)
+  return admitted?.told && admitted.told !== scripted(admitted) ? { ...admitted, told: undefined } : admitted
 }
 
 function playOn(game: Game, command: Exclude<Command, { type: 'narrated' }>, context?: RoundContext): Game | undefined {
@@ -548,7 +558,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (game.between) {
     if (command.type === 'timeout' || command.type === 'drop') return
     if (command.type === 'sync') return game
-    if (!['ready', 'override', 'leave', 'rejoin', 'pause', 'resume', 'host'].includes(command.type)) return
+    if (!['ready', 'override', 'leave', 'rejoin', 'join', 'pause', 'resume', 'host'].includes(command.type)) return
   }
   // Berättarens tips (#1115) är ett eget kommando, så att det aldrig tar spelens tidsgränser.
   if (command.type === 'nudge') return context && nudgeDue(game, context.now) ? nudged(game, context, scripted(game)) : undefined
@@ -602,6 +612,12 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     return moved && (timeoutSkating(moved, context) ?? moved)
   }
   if (command.type === 'rejoin') return returnPlayer(game, command.player)
+  if (command.type === 'join') {
+    const { player } = command
+    const known = game.players.includes(player) || !!game.queued?.includes(player)
+    return !open(game) || known || game.players.length + (game.queued?.length ?? 0) >= MAX_PLAYERS ? undefined
+      : { ...game, queued: [...game.queued ?? [], player] }
+  }
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))

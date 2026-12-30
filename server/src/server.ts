@@ -2,7 +2,7 @@ import { MAX_PLAYERS } from './limits.js'
 import { saidInCall } from './allergies.js'
 import { storyAllergies } from './egenheter.js'
 import { aboutNissar } from './heard.js'
-import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames } from './profiles.js'
+import { roundProfiles, assignProfiles, cleanName, roster, sillyName, isPlayer, onlyPlayers, withoutLevels, withoutPlayerNames, nextOutfit, stepName, stepOutfit, nearOutfits, newBody, isOthersName, withBodyNames, isArriving, seated } from './profiles.js'
 import { NISSE_IDS } from './nisseTexter.js'
 import { localStore, type Store, type Session } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
@@ -168,6 +168,12 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }
     const villagers = room.session.villagers?.map(({ id, name }) => ({ id, name }))
     for (const [member, client] of receivers) {
+      // Den som inte är med än får inget ur spelet, bara att hen kan välja eller väntar (#1317).
+      if (isArriving(room.session, member)) {
+        client.emit('game', { phase: game.phase, paused: false, players: 0, present: 0, done: 0, starters: 0, needed: 0, guessOpen: false,
+          joining: game.queued?.includes(member) ? 'queued' : 'choose' })
+        continue
+      }
       const own = view(game, member, timestamp, names, playing)
       room.tips.set(member, own.tip?.id)
       if (own.framkommet) own.nisseFramkommet = aboutNissar(game, member, room.session.villagers)
@@ -255,8 +261,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   async function commit(room: Room, game: Game, atStart: boolean, activity = true, drawn?: Session['villagers']) {
     const session = atStart ? started(room.session, game.mode) : room.session
-    // Riktiga namn raderas när spelet är slut.
-    const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(session.profiles) : session.profiles, game)
+    // Riktiga namn raderas när spelet är slut. Den som har kommit in får sin plats sist (#1317).
+    const places = seated(session, game)
+    const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(places) : places, game)
     // Lobbyn har inga bybor: efter Börja om lottas de med kropparna som gäller vid nästa start (#1168).
     const villagers = atStart ? drawn ?? roundProfiles(session) : game.phase === 'lobby' ? undefined : session.villagers
     const finishedAt = game.winner || (game.solved?.length && !game.tiebreak) ? session.finishedAt ?? now() : undefined
@@ -410,8 +417,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       let secret = session.members[memberKey]
       const active = target ?? restoreRoom(session)
       if (!secret) {
-        const started = session.game && session.game.phase !== 'lobby'
-        if (!target?.tv || started || Object.keys(session.members).length >= MAX_PLAYERS) return false
+        // En ny kan komma in också mitt i spelet, tills mysteriet är löst (#1317).
+        const over = !!session.game?.winner || !!session.game?.solved?.length
+        if (!target?.tv || over || Object.keys(session.members).length >= MAX_PLAYERS) return false
         secret = randomUUID()
         const updated = { ...session, members: { ...session.members, [memberKey]: secret }, version: session.version + 1 }
         updated.profiles = assignProfiles(updated)
@@ -477,7 +485,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         if (!room || rooms.get(room.session._id) !== room || room.players.get(memberKey) !== socket) return
         const session = room.session
         const profile = session.profiles?.[memberKey]
-        if (!profile || !allowed(session.game)) {
+        // Den som inte är med än väljer nisse och namn som i lobbyn (#1317).
+        if (!profile || !(allowed(session.game) || isArriving(session, memberKey))) {
           if (typeof acknowledge === 'function') acknowledge(false)
           return
         }
@@ -489,6 +498,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
         const updated = { ...session, profiles, expires: deadline(), version: session.version + 1 }
         await db.save(updated)
         room.session = updated
+        // Vuxen eller barn väljs sist: då är den som kom mitt i spelet klar att släppas in (#1317).
+        if ('level' in next && isArriving(updated, memberKey) && !updated.game!.queued?.includes(memberKey)
+          && await applyCommand(room, { type: 'join', player: memberKey })) return
         publish(room)
       })
     }
@@ -506,6 +518,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }))
     socket.on('level', (value, acknowledge) => void changeProfile(profile => {
       if (value !== 'adult' && value !== 'child') return false
+      // Ett mord spelas aldrig med barn (#1133), inte heller med ett som kommer in efter start.
+      if (value === 'child' && room!.session.game?.mystery?.event === 'murder') return false
       return value === profile.level ? undefined : { level: value }
     }, acknowledge))
     // Tärningen för figuren: ny dräkt och kropp, aldrig samma bild som någon annan.
@@ -726,8 +740,11 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       if (!room || rooms.get(room.session._id) !== room || room.tv !== socket || !(DEV_PLACES as string[]).includes(place)) return
       if (step !== undefined && !DEV_STEPS.includes(step)) return
       const game = devJump(room.session.game ?? newGame(), online(room), place as DevPlace, now(), children(room, online(room)), step)
+      if (!game) return
+      // Som vid en riktig start är alla som har valt med, även den vars mobil är borta.
+      const away = game.phase === 'lobby' ? [] : Object.keys(onlyPlayers(room.session).members).filter(member => !game.players.includes(member))
       // Lobbyn är ingen spelstart: mobiler utan vald nivå blir kvar.
-      if (game) await commit(room, game, place !== 'lobby')
+      await commit(room, away.length ? { ...game, players: [...game.players, ...away] } : game, place !== 'lobby')
     }))
 
     let hidden = false
