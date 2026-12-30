@@ -15,6 +15,10 @@
 .valslista-bild { display: block; width: 48px; height: 48px; font-size: 1.5rem; line-height: 48px; text-align: center }
 .valslista-bild > * { display: block; width: 48px; height: 48px; object-fit: cover; border-radius: .5rem }
 .valslista-markering { font-weight: 700 }
+/* Den misstänktes ansikte stort (#1184), i listan och på knappen när man har valt. */
+.gissning-val :is(.valslista-rad, .valslista-start):has([data-nisse]) { grid-template-columns: 6rem 1fr 1rem }
+.gissning-val .valslista-bild:has([data-nisse]), .gissning-val .valslista-bild > svg[data-nisse] { width: 6rem; height: 6rem }
+.lika-ansikten { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem }
 .valslista-post { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: .25rem }
 .valslista-lyssna { display: grid; place-items: center; min-width: 48px; min-height: 48px; color: inherit; background: var(--glas); border: 1px solid var(--glas-kant); border-radius: .75rem }
 .forseglad { font-size: 1.25rem; font-weight: 700; color: #fff7db }

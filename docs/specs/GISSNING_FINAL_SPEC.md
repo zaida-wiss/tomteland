@@ -7,6 +7,10 @@ Högst två försök per spelare fram till och med finalen (se [ingen löste mys
 ## Val av misstänkt
 I varje gissning väljer spelaren en nisse som hen tror är skyldig. Alla 30 nissar kan väljas, även de som ingen spelar. Spelboken innehåller alla 30 nissar. Avslöjandet visar alltså inte en TV-lista med 30 nissar (ägaren, 2026-12-30, #1238).
 
+## Så visas spelaren i mysteriet (#1184)
+Mysteriets vyer visar nissenamnet, och spelarens ansikte som en stor bild (ägaren 2026-12-30). Det gäller valet av misstänkt, avslöjandet, utslaget, antalet rätt och förseglingarna. Med fler än tio spelare står bara namnen i förseglingslistan på TV:n (tolkning, ej bekräftad).
+
+## Så avgörs det i koden
 Så avgörs finalen i koden (#126): vinnaren utses vid den gemensamma bedömningen, bland de rätta med mest tomtepengar då. Vid lika högsta saldo visar TV:n och mobilerna vilka som ligger lika, och ett utslag avgör. Det är byggt som Gissa tiden med 30 sekunder som mål och 60 sekunder som gräns, se [beslutet](../DECISIONS.md) ([#852](https://github.com/zaida-wiss/tomteland/issues/852)). Fortsättningen när ingen har rätt: [se nedan](#ingen-löste-mysteriet-i-finalen) (#312).
 
 Avslöjandet i koden ([#128](https://github.com/zaida-wiss/tomteland/issues/128)): lösningen lämnar servern först när en vinnare är utsedd, och bara till TV:n. TV:n visar ett steg i taget i beslutad ordning (vinnaren, lösningen och sambanden). Sambanden är en platshållare tills berättelsepaketet finns ([#11](https://github.com/zaida-wiss/tomteland/issues/11)). Spelaren väljer själv en nisse som misstänkt i sin gissning; TV:n visar inte en 30-nissars lista.
