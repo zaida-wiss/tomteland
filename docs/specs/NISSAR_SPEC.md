@@ -25,6 +25,8 @@ Vid varje nytt spel tilldelas samtliga 30 nissar, även nissar utan spelare, ett
 Förtydligande – slumpade nissenummer: endast backend. Numren visas inte på TV, mobil eller i detektivboken och skickas inte i klientdata. Acceptans: kontrollera att slumpade nissenummer inte exponeras i klienternas API-svar eller realtidsmeddelanden. Detta ersätter tidigare förslag om visning i detektivboken.
 
 ## Fast syssla per nisse (ägaren 2026-12-27)
+Beslutat 2026-12-30 men inte byggt: namnen får formen Glitter-Nisse, och namn, utseende och karaktär ska höra ihop ([#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Varje nisse får egenheter i nivåer som skiljer sig mellan mysterier ([#1270](https://github.com/zaida-wiss/tomteland/issues/1270)).
+
 Nissenamnet är den synliga identiteten i spelet och ska vara unikt bland samtliga 30 nissar. Varje nisse har en fast syssla (byroll) som passar personligheten, en ur listan med 30 i [#269](https://github.com/zaida-wiss/tomteland/issues/269), utan dubbletter. Sysslan följer nissens permanenta karaktärs-ID och är densamma i alla spel och vid återanslutning, även för nissar utan spelare. Bara mysteriet lottas på nytt. Vem som har vilken syssla står i [personligheterna](../design/NISSE_PERSONLIGHET.md) och är ett förslag. Permanent karaktärs-ID identifierar grafik och utseende; namn används för synlig identifiering i samtal, ledtrådar, alibin, detektivbok och gissningsvy. Acceptans: 30 nissar har 30 olika sysslor, lika i två olika spel. Öppet: var i byn sysslan visas, namnval för nissar utan spelare samt uppläsning av egenskrivna namn.
 
 ## Storyspecifika platskopplingar för byroller och föremål

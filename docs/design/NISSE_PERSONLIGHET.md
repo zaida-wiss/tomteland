@@ -2,6 +2,8 @@
 
 Status: godkänt utkast 2026-12-23 (ägaren, #646). Texterna visas i spelboken per nisse när den är intervjuad eller i ett privat samtal (se [beslut](../DECISIONS.md) och [Mobil](../specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23)). Personligheten är inte personlig. Skyldighet och ledtrådar ingår inte här.
 
+**Beslutat 2026-12-30 men inte byggt** ([#1273](https://github.com/zaida-wiss/tomteland/issues/1273)): namnen får formen X-Nisse (Glitter-Nisse), och namn, utseende och karaktär ska höra ihop. Ett namn som inte passar får bytas, och texterna ändras bara så mycket utseendet kräver. Ägaren godkänner en tabell. Tabellen nedan gäller tills koden ändras.
+
 Varje nisse har en fast syssla (ägaren 2026-12-27, se [nissar](../specs/NISSAR_SPEC.md#fast-syssla-per-nisse-ägaren-2026-12-27)). Regeln och listan med 30 sysslor är godkända. **Vilken nisse som har vilken syssla är ett förslag som ägaren inte har sett.**
 
 | ID | Namn | Syssla (förslag) | Personlighet |
