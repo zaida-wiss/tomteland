@@ -73,6 +73,8 @@ it('den som pekar ut en borttagen nisse får vyn igen, och får veta att nissen 
   tv.emit('host', 'skip')
   tv.emit('host', 'skip')
   tv.emit('host', 'skip')
+  // Auktionen (#1219) hoppas också över.
+  tv.emit('host', 'skip')
   await seen(phones[0], game => !!game.preparation)
   // Anklagelser går i fönstret efter minispelet: alla är redo och minispelet hoppas över.
   for (const phone of phones) phone.emit('ready', 'round-2')

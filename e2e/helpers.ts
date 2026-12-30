@@ -13,7 +13,7 @@ export async function skipIntro(tv: Page) {
   await skipWyr(tv)
 }
 
-// Efter Would you rather öppnar Nisseauktionen i utvecklingsläget (#897). Den driftsatta servern säljer inget.
+// Efter Would you rather öppnar Nisseauktionen (#897). I spelet säljs bara Peka ut (#1219).
 export async function skipWyr(tv: Page) {
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
@@ -50,7 +50,7 @@ export async function skipWait(tv: Page) {
   await button.click()
 }
 
-// Efter de tre minuterna efter ett minispel, utom det sista, öppnar Nisseauktionen i utvecklingsläget (#491).
+// Efter de tre minuterna efter ett minispel, utom det sista, öppnar Nisseauktionen (#491).
 export async function skipAuction(tv: Page) {
   const button = tv.getByRole('button', { name: 'Hoppa över auktionen' })
   await button.waitFor()
