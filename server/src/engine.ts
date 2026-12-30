@@ -14,7 +14,7 @@ import { helloClip } from './callClips.js'
 import { clueForSale, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
-import { aboutMinigame, charadesAhead, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
+import { aboutMinigame, drawExtra, drawOrder, drawPlaces, playsCharades, startMinigame, type Minigame } from './playOrder.js'
 import { payTiming, redoTiming, startUtslag, stopTiming, syncTiming, timeoutTiming, timingActive, timingView, type Timing } from './timing.js'
 import { clearTurn, drawingView, guessDrawing, leaveTurn, pauseTurn, readyTurn, resumeTurn, skipTurn, strokeTurn, tickTurn, undoTurn, type Stroke, type Turn } from './drawing.js'
 import { advanceMatch, BETWEEN_TIME, endMatch, matchView, replaceDrawer, startMatch, type Match } from './drawingMatch.js'
@@ -524,7 +524,7 @@ function endWait(game: Game, context?: RoundContext): Game {
   const active = game.players.filter(p => !game.left.includes(p))
   // Auktionen hålls efter varje minispel utom det sista (#491).
   if (game.wait!.after) {
-    const auction = auctionOpens(game) ? openAuction(forSale(game, context?.auction ?? [])) : undefined
+    const auction = auctionOpens(game) ? openAuction(context?.auction ?? []) : undefined
     return { ...game, wait: undefined, ...auction && { auction } }
   }
   return active.length >= 2 ? { ...game, wait: undefined, ready: [] } : { ...game, wait: undefined, minigame: undefined, series: undefined }
@@ -858,7 +858,7 @@ function advance(game: Game, context?: RoundContext, afterWyr = false): Game {
 function leaveNews(game: Game, context?: RoundContext): Game {
   const next = { ...game, news: undefined, done: [] }
   const active = game.players.filter(p => !game.left.includes(p))
-  const opening = active.length >= 2 ? openAuction(forSale(game, context?.auction ?? [], true)) : undefined
+  const opening = active.length >= 2 ? openAuction(context?.auction ?? []) : undefined
   return opening ? { ...next, auction: { ...opening, opening: true } } : arrive(next, context)
 }
 
@@ -1008,12 +1008,6 @@ function settle(game: Game): Game {
 // Auktion efter alla minispel utom det sista, som följs av finalen.
 function auctionOpens(game: Game) {
   return game.phase.startsWith('round-') && Number(game.phase.slice(6)) < 10
-}
-
-// Peka ut går bara att använda före julcharaderna (#493). När de är spelade säljs den inte (#1231).
-// Auktionen efter Would you rather hålls före plats 2, de andra efter platsens eget minispel.
-function forSale(game: Game, items: Kind[], opening = false): Kind[] {
-  return charadesAhead(game, opening) ? items : items.filter(kind => kind !== 'point')
 }
 
 // Mobilen ser sitt eget lags tur. TV:n får dessutom alla teckningarna när lagen ritar samtidigt.
