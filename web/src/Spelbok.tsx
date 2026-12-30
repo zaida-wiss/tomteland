@@ -92,6 +92,15 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>
             <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')} aria-label="Berättaren" title="Berättaren">🎙️</button>
           </div>
+          {/* Hörda ledtrådar går att få upplästa igen (#1229, #1303). */}
+          {flik === 'anteckningar' && !!clues?.length && (
+            <div className="spelbok-ledtradar">
+              <small>Ta på dig hörlurar eller sänk volymen.</small>
+              <ul aria-label="Hörda ledtrådar" tabIndex={0}>
+                {clues.map(ledtrad => <li key={ledtrad.id}><p>{ledtrad.text}</p><ReadAloud clip={ledtrad.clip} shared /></li>)}
+              </ul>
+            </div>
+          )}
           {flik === 'berattaren' ? <ReplikLista replikor={logg.las()} /> : flik === 'anteckningar' ? (
             <label>
               <small>Bara i din telefon</small>
