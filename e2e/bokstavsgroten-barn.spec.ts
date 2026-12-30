@@ -37,6 +37,19 @@ test('ett barn får korta ord och hjälp, och den vuxna får ingen', async ({ br
     await child!.screenshot({ path: `${shots}/mobil-barn.png` })
   }
 
+  // #1222: barnet hör läsljudet vid ett tryck, och bokstaven blir vald utan att flyttas. Den vuxna hör inget.
+  const heard: Page[] = []
+  for (const phone of phones) phone.on('request', request => { if (/\/audio\/ljud-\w+\.mp3/.test(request.url())) heard.push(phone) })
+  for (const phone of phones) {
+    const letter = tiles(phone).first().getByRole('button')
+    await letter.tap()
+    await expect(letter).toHaveAttribute('aria-pressed', 'true')
+    await letter.tap()
+    await expect(letter).toHaveAttribute('aria-pressed', 'false')
+  }
+  await expect.poll(() => heard.includes(child!)).toBe(true)
+  expect(heard).not.toContain(adult)
+
   // Efter 20 sekunder sitter en bokstav fast hos barnet, inte hos den vuxna.
   await expect(child!.getByRole('img', { name: 'Sitter fast' })).toHaveCount(1, { timeout: 25000 })
   await expect(child!.getByRole('status').filter({ hasText: /hoppade till ruta 1/ })).toBeAttached()

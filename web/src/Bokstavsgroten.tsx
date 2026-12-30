@@ -5,6 +5,7 @@ import './bokstavsgroten.css'
 import { Vantevy } from './Vantevy'
 import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { duckWhile } from './julmusik'
+import { ORDBILDER, spelaLjud } from './bokstavsstod'
 
 type Letters = NonNullable<GameView['letters']>
 type Move = (from: number, to: number | null) => void
@@ -63,7 +64,7 @@ function useJustSolved(solved: string[]) {
 // Bokstäverna ligger i raden överst och placeras i rutorna, genom att dra, eller genom att trycka på en bokstav och sedan
 // på rutan. En bokstav som får lämna sin ruta glider tillbaka till sin plats i raden (#794). `groups` är antal bokstäver i
 // varje ord. Orden står för sig, så att de inte bryts mitt i.
-function Tiles({ tiles, groups, placed, hint, locked = [], move }: { tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], move: Move }) {
+function Tiles({ tiles, groups, placed, hint, locked = [], move, child }: { child?: boolean, tiles: string[], groups: number[], placed: (number | null)[], hint?: number, locked?: number[], move: Move }) {
   const [picked, setPicked] = useState<number>()
   const drag = useRef<{ from: number, x: number, y: number } | undefined>(undefined)
   const dragged = useRef(false)
@@ -96,7 +97,8 @@ function Tiles({ tiles, groups, placed, hint, locked = [], move }: { tiles: stri
 
   const tile = (index: number, slot?: number) => slot !== undefined && locked.includes(slot) ? (
     // Hjälpen har lagt den (#550): den går inte att flytta, och låset under visar det utan färg.
-    <button type="button" className="bokstav bokstav-fast" data-tile={index} aria-disabled="true">{tiles[index]}</button>
+    <button type="button" className="bokstav bokstav-fast" data-tile={index} aria-disabled="true"
+      onClick={() => { if (child) spelaLjud(tiles[index]) }}>{tiles[index]}</button>
   ) : (
     <button type="button" className="bokstav" data-tile={index} aria-pressed={picked === index}
       onPointerDown={event => {
@@ -116,8 +118,10 @@ function Tiles({ tiles, groups, placed, hint, locked = [], move }: { tiles: stri
       onClick={() => {
         // Ett drag ger också ett klick. Det räknas inte en gång till.
         if (dragged.current) { dragged.current = false; return }
-        if (picked !== undefined && picked !== index && slot !== undefined) place(picked, slot)
-        else setPicked(picked === index ? undefined : index)
+        if (picked !== undefined && picked !== index && slot !== undefined) return place(picked, slot)
+        // #1222: samma tryck väljer bokstaven och låter barnet höra den. Ingenting flyttas förrän man trycker på en ruta.
+        setPicked(picked === index ? undefined : index)
+        if (child) spelaLjud(tiles[index])
       }}>{tiles[index]}</button>
   )
 
@@ -187,7 +191,7 @@ function listen() {
 }
 
 // Mobilen: bara bokstäverna och rutorna, och två diskreta symboler. Ingen instruktion i text.
-export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters, move: Move, skip: () => void }) {
+export function BokstavsgrotenMobil({ letters, move, skip, child }: { letters: Letters, move: Move, skip: () => void, child?: boolean }) {
   const solved = letters.me?.solved ?? []
   const fresh = useJustSolved(solved)
   if (!letters.me) return <div className="bokstavsgroten"><p role="status">Titta på TV:n.</p></div>
@@ -200,9 +204,13 @@ export function BokstavsgrotenMobil({ letters, move, skip }: { letters: Letters,
   }
   return (
     <div className="bokstavsgroten">
-      <p role="status" className="bokstav-ratt">{fresh && <><span aria-hidden="true">✓</span> {fresh}</>}</p>
+      <p role="status" className={child ? 'bokstav-ratt med-bild' : 'bokstav-ratt'}>{fresh && <>
+        <span aria-hidden="true">✓</span> {fresh}
+        {/* #1225: barnet ser vad ordet var. Ordet står intill, så bilden behöver ingen egen text. */}
+        {child && ORDBILDER[fresh] && <img key={fresh} src={`/rita/${ORDBILDER[fresh]}.webp`} alt="" />}
+      </>}</p>
       <p role="status" className="bokstav-sagt">{moved !== undefined && `Bokstaven ${tiles[placed[moved]!]?.toUpperCase()} hoppade till ruta ${moved + 1}.`}</p>
-      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} locked={locked} move={move} />
+      <Tiles tiles={tiles} groups={groups} placed={placed} hint={hint} locked={locked} move={move} child={child} />
       <div className="bokstav-val">
         <button type="button" className="symbol-button" aria-label="Lyssna" title="Lyssna" onClick={listen}><Icon name="sound" /></button>
         <SymbolButton name="skip" label="Hoppa över ordet" onClick={skip} />

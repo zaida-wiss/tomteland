@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Bokstavsgröten för barn: läsljud och bild (ägaren, [#1222](https://github.com/zaida-wiss/tomteland/issues/1222), [#1225](https://github.com/zaida-wiss/tomteland/issues/1225))
+Ägaren: ”på Bokstavsgröten ska barnen kunna trycka på en bokstav och få höra hur det låter” och ”när du har klarat av ett ord så ska det komma en liten bild på det ordet. För barnen.” Tolkningar och vilka ord som saknar bild står i [specen](specs/minispel/bokstavsgroten.md#läsljud).
+
 ## 2026-12-30 – Frågor tagna muntligt (ägaren)
 - **TV-kontrollen** ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)): en ikon högst upp i mitten på TV:n, spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen.
 - **Ljudknappen på bildkorten** ([#1194](https://github.com/zaida-wiss/tomteland/issues/1194)): den som spelar som barn har knappen under kortet, vuxna har ingen. Gäller Julcharader och Rita-gissa.
