@@ -1,8 +1,11 @@
-// Barnets stöd i Bokstavsgröten: läsljudet för en bokstav (#1222) och en liten bild på ett klarat ord (#1225).
+// Barnets stöd i Bokstavsgröten: läsljudet (#1222) och munbilden (#1246) för en bokstav, och en liten bild på ett klarat ord (#1225).
 import { duckWhile } from './julmusik'
 
 const FILNAMN: Record<string, string> = { å: 'aa', ä: 'ae', ö: 'oe' }
-export const ljudId = (bokstav: string) => `ljud-${FILNAMN[bokstav] ?? bokstav}`
+const filnamn = (bokstav: string) => FILNAMN[bokstav] ?? bokstav
+export const ljudId = (bokstav: string) => `ljud-${filnamn(bokstav)}`
+/** Hur munnen formas (#1246): en bild per bokstav i web/public/mun. */
+export const munbild = (bokstav: string) => `/mun/${filnamn(bokstav)}.webp`
 
 let spelar: HTMLAudioElement | undefined
 

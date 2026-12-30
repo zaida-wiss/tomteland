@@ -9,6 +9,10 @@
 .bokstav-ratt { min-height: 1.5em; font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; text-align: center }
 .bokstav-ratt.med-bild { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 4rem }
 .bokstav-ratt img { width: 4rem; height: 4rem; object-fit: contain }
+/* #1246: ordet och munbilden delar samma ruta, som har fast höjd. */
+.bokstav-visa { display: grid; grid-template: 100% / 100%; place-items: center; width: 100%; height: clamp(6rem, 22dvh, 10rem) }
+.bokstav-visa > * { grid-area: 1 / 1 }
+.bokstav-mun { height: 100%; min-height: 0; aspect-ratio: 1; object-fit: contain }
 .bokstav-rad { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; max-width: 100% }
 /* Ett ord står samlat, och två ord bryts mellan sig. Bokstäverna krymper på smala skärmar, så att en mening på 320 px inte kapas. */
 .bokstav-ord { display: flex; flex-wrap: nowrap; justify-content: center; gap: .25rem; max-width: 100% }
