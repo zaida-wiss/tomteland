@@ -9,6 +9,8 @@ async function klar(phones: Page[]) {
 
 // Den som visar säger att hen är redo, och gissaren trycker på det rätta bildkortet när klockan går (#906).
 async function rightGuess(actor: Page, guesser: Page) {
+  // Rundans Redo står kvar tills servern har svarat. Skådespelarens egen kommer efter den (#1247).
+  await expect(actor.getByText('Se till att bara du ser skärmen.')).toBeVisible()
   await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   const phrase = await actor.getByTestId('charade-prompt').innerText()
   await guesser.getByRole('button', { name: phrase, exact: true }).click({ timeout: 20000 })

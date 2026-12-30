@@ -83,6 +83,8 @@ test('Spel, omröstning och privata flikar ryms utan skroll', async ({ browser, 
   await expect(notes).toHaveValue('• Bagaren luktade pepparkaka')
   await book.click()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  // Rundans Redo står kvar tills servern har svarat. Skådespelarens egen kommer efter den (#1247).
+  await expect(actor.getByText('Se till att bara du ser skärmen.')).toBeVisible()
   await actor.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(actor.getByTestId('charade-prompt')).toBeVisible()
   await expectMobileFit(actor)
