@@ -69,6 +69,8 @@ main:not(.tv):has(.photo-editor:not(.join-step)) {
   & .photo-editor { gap: .3rem; margin: 0 }
 }
 
+/* Misstankelistan går ända ner till flikarna, utan luft under (#1237). */
+#root:has(> main:not(.tv) .spelbok .misstankar) { padding-bottom: 0 }
 /* Spelboken är en egen vy. Knappen stänger den och återgår till rundan. Den börjar överst, så att flikarna ligger still när innehållet byts. */
 #root:has(> main:not(.tv) .spelbok-knapp[aria-expanded=true]) { align-content: start; align-items: start }
 main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
@@ -79,9 +81,10 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & .spelbok textarea { height: min(38dvh, 12rem) }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
   /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
-  & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem))) }
-  /* Larmet tar plats över listan; utan avdraget hamnar sista raden bakom flikarna nertill (#1217). */
-  & .spelbok-larm ~ .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 15.5rem) - 4rem)) }
+  & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 8rem))) }
+  /* Förklaringsraden viker för listan (#1237, #1039). */
+  & .spelbok > small { display: none }
+  & section:has(.spelbok .misstankar):has(.misstankar), & .game:has(.misstankar) { margin: 0; padding-block: 0 }
 }
 main:not(.tv):has(.charade) {
   & .charade { padding: .3rem; gap: .3rem }
@@ -115,7 +118,7 @@ main:not(.tv):has(.gissning-val) {
 /* Fyra spelare med två rader namn får plats även på en kort mobil. */
 @media (max-height: 640px) {
   main:not(.tv):has(.misstankar) {
-    --ovan-listan: 13.25rem;
+    --ovan-listan: 6.75rem;
     & section { padding: .25rem }
     & .game { margin: 0 }
     & .spelbok, & .misstankar { gap: .2rem }

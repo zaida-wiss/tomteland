@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipIntro, expectPlayers } from './helpers.js'
 import { joinGame } from './intro.js'
+import { jump } from './hopp.js'
 import { expectMobileFit } from './mobileFit.js'
 
 // Spelboken mellan rundorna: privata anteckningar som bara finns i spelarens telefon.
@@ -294,3 +295,36 @@ test('misstankar har fyra kategorier som sparas var för sig och ryms på liten 
   }
   for (const screen of phones) await screen.close()
 })
+
+// #1237 och #1039: listan som rullar får minst två tredjedelar av höjden, också när larmet har gått.
+for (const [width, height] of [[360, 740], [320, 568]] as const) {
+  test(`misstankelistan får två tredjedelar av ${width}x${height} när larmet har gått`, async ({ browser, page: tv }) => {
+    test.skip(process.env.TEST_DEV === '1', 'Hoppet finns bara i utvecklingsläget.')
+    await tv.goto('/')
+    await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
+    const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
+    const phones: Page[] = []
+    for (const count of [1, 2]) {
+      const phone = await (await browser.newContext({ viewport: { width, height }, isMobile: true })).newPage()
+      await joinGame(phone, url!)
+      await expectPlayers(tv, count)
+      phones.push(phone)
+    }
+    await jump(tv, 'call')
+    const [phone] = phones
+    await phone.getByRole('button', { name: /Spelbok/ }).click()
+    // Larmet står kvar överst när boken öppnas (#1126).
+    await expect(phone.locator('.spelbok-larm')).toBeVisible()
+    await phone.getByRole('tab', { name: /Misstankar/ }).click()
+    const lista = phone.locator('.misstankar')
+    await expect(phone.getByRole('group')).toHaveCount(30)
+    expect((await lista.boundingBox())!.height).toBeGreaterThanOrEqual(height * 2 / 3)
+    expect(await phone.evaluate(() => document.documentElement.scrollHeight)).toBe(height)
+    // Sista raden går att skrolla fram ovanför flikarna nertill.
+    await lista.evaluate(e => e.scrollTo(0, e.scrollHeight))
+    const sista = (await phone.getByRole('group').last().boundingBox())!
+    const flik = await phone.locator('.lada-flik').count() ? (await phone.locator('.lada-flik').first().boundingBox())!.y : height
+    expect(sista.y + sista.height).toBeLessThanOrEqual(flik + 0.5)
+    for (const screen of phones) await screen.close()
+  })
+}
