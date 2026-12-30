@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Detektivstugan och auktionssalen är centrala platser mellan två platser (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
+Ägaren: ”man går till detektivstugan emellan. Sen går man till auktionssalen och sen går man till den nya platsen.” och ”det behöver ju inte vara på platsen utan det är väl kanske en central egen plats innan man går till nästa plats.” Ordningen mellan två platser: klart minispel, detektivstugan, auktionssalen, nya platsen. Aldrig mitt i ett minispel. Ersätter samma dags besked att auktionen är det första man gör på en ny plats, och spelordningens tidigare skrivning att varvet börjar med auktionen. Tolkningar, ej bekräftade: före den första platsen efter torget finns bara auktionssalen (#897), och efter sista platsen bara detektivstugan.
+
 ## 2026-12-30 – Avslöja uppdrag är byggt, och alla fem fördelar säljs (tolkningar ej bekräftade, #498)
 Ingår i beslutet att alla fem säljs. Avslöja uppdrag går även i detektivstugan, där uppdragen utförs. Tolkningarna står i [Fördelar](specs/FORDELAR_SPEC.md#avslöja-uppdrag-tolkningar-2026-12-30-ej-bekräftade-498).
 
