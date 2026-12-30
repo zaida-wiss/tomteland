@@ -54,6 +54,10 @@ test('köparen ser priset, väljer en bybo, avvisas, rings upp och får ledtråd
     lines[lines.length - 1]!.append(' Skymning somnade i soffan bredvid sin syster, mitt i sina funderingar. Det var inte Skymning.'.repeat(3).slice(0, 225 - lines[lines.length - 1]!.textContent!.length))
   })
   await expectMobileFit(buyer)
+  // #1321: bredare typsnitt (som på byggservern) ger fler rader. Det ska rymmas ändå, i en enda spalt.
+  const wider = await buyer.addStyleTag({ content: '.call-sheet { letter-spacing: .05em }' })
+  await expectMobileFit(buyer)
+  await wider.evaluate(style => (style as HTMLStyleElement).remove())
   await buyer.evaluate(texts => {
     document.querySelector('.anonymous-call-message.extra')!.remove()
     document.querySelectorAll('.anonymous-call-message').forEach((line, i) => { line.textContent = texts[i]! })
