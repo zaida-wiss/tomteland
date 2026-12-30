@@ -27,6 +27,8 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Det går att trycka först när klockan går, alltså efter läsningen (tolkning).
 - TV:n visar under charaden vilka som har gissat rätt, med ansikte och namn i den ordning de tryckte. Efteråt visar TV:n ett kort per val, rätt svar först, med bild, text och nissarna som valde det under, tills alla har tryckt Klar. Upp till tre på samma val visas som hela nissar med namn, de rätta med sina poäng och ingen totalsumma (ägaren 2026-12-28, #1103); fler än tre visas bara som ansikten (ägaren 2026-12-27, #1047). Mobilen visar bara det egna resultatet och ”Titta på TV:n” (#981). TV:n kan gå vidare. Sedan börjar nästa charad. Efter den sista kommer [resultatlistan](README.md#resultat-och-poäng-beslut-2026-12-24).
 
+Ljudknappen på bildkorten visas bara för den som spelar som barn (ägaren 2026-12-30, [#1194](https://github.com/zaida-wiss/tomteland/issues/1194), inte byggt).
+
 ## Omgångar och poäng (beslut 2026-12-27)
 Ägaren: ”ja, laget får 50 en gång per charad, och resultatlistan räknar ihop alla charaderomgångerna, pengarna delas ut efteråt. Här behöver det inte längre vara charader i lag, eftersom man nu får gissa via en knapp. Den som visar charadern skall få lika mycket som den som fått högst poäng.” Ersätter lagen (#554, #771), potten och direktutdelningen (#905). Byggt i [#974](https://github.com/zaida-wiss/tomteland/issues/974).
 
@@ -37,6 +39,7 @@ Ersätter att man gissar högt och att den som visar markerar vem som var först
 - Ingen vinnare utses och inget utslag spelas.
 
 ### Snabbast får mest (ägaren 2026-12-28)
+**Ersätts 2026-12-30** ([#1218](https://github.com/zaida-wiss/tomteland/issues/1218), inte byggt): poängen går på tiden, ett poäng mindre varannan sekund. Tolkning: 80 direkt, 20 när tiden är slut, 0 utan rätt svar. Ordningspoängen nedan gäller bara tills det är byggt.
 Ägaren: ”i pictionary och charader ska man få mer poäng om man var snabbare än de andra”, ”de som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0” ([#1201](https://github.com/zaida-wiss/tomteland/issues/1201)). Samma regel i [Rita-gissa](rita-gissa.md). Siffrorna och resten är tolkningar som ägaren inte har bekräftat:
 
 - Den som gissar rätt först får 80 poäng, sedan 10 mindre per plats och aldrig under 20: 80, 70, 60, 50, 40, 30, 20, 20 …

@@ -108,6 +108,9 @@ Gå igenom reglerna innan första samtalet. Förslag på berättarreplik
 
 > Stäng av ljudlöst läge och slå gärna på vibrationer. När det ringer är det dags att svara. När mobilen bara burrar, ta en titt på den. Har du fått en hemlighet? Se till att ingen annan ser skärmen och tryck på ”Jag är redo”. Håll telefonen mot örat när du lyssnar. Använd aldrig högtalaren.
 
+## TV-kontroll till en spelare (ägaren 2026-12-30, inte byggt)
+En ikon högst upp i mitten på TV:n. Spelledaren väljer en spelare, den spelarens mobil styr skärmen och spelledaren kan ta tillbaka kontrollen ([#1213](https://github.com/zaida-wiss/tomteland/issues/1213)).
+
 ## Fast mobilvy i hela spelet
 
 Från anslutning till final ska mobilvyn ligga still i alla nuvarande och framtida lägen, inklusive berättarläge, spelläge, gissningsläge och röstningsläge. Hela den aktuella vyn ska rymmas på skärmen. Spelaren ska kunna se all nödvändig information och nå alla val och kontroller utan att skrolla i sidled eller höjdled. Det gäller även inne i paneler. Undantaget är långa listor och rutnät (gissningen, misstankarna, spelboken), som får skrollas neråt (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #174. När innehållet blir omfattande delas det upp i flikar. I spelboken växlar spelaren exempelvis mellan Anteckningar, Misstänkta och Relationer. Bevara inmatning vid flikbyte.
@@ -119,6 +122,8 @@ Verifiera på små och stora mobilskärmar med långa svar, synliga webbläsarf�
 
 ## Spelboken (beslut 2026-12-23)
 Spelboken öppnas med en diskret symbol uppe till vänster i marginalen. Den är skild från detektivboken ([#330](https://github.com/zaida-wiss/tomteland/issues/330)) och visar alla 30 nissar med bild, namn och roll från start. Rollen är synlig för alla spelare direkt, även för nissar utan spelare. Texten om nissen kommer från [personligheterna](../design/NISSE_PERSONLIGHET.md) och är ordagrant det nissen säger i rummet på platsen. Den är låst från start och låses upp för alla spelare när nissen har presenterat sig i rummet eller intervjuats av berättaren, och för den enskilda spelaren i ett privat telefonsamtal med nissen. Ledtrådar från privata samtal är personliga och gäller bara den spelare som tar emot samtalet. Varje nisse går att fälla ut: då står helkroppsnissen bredvid den långa texten. Infälld syns bara ansiktet, som i poängställningen ([#893](https://github.com/zaida-wiss/tomteland/issues/893)). Se [beslut](../DECISIONS.md) och [#589](https://github.com/zaida-wiss/tomteland/issues/589).
+
+Mottagna ledtrådar antecknas automatiskt ([#1215](https://github.com/zaida-wiss/tomteland/issues/1215)). I barnvyn gråar spelet självt ut det som ett tips utesluter ([#949](https://github.com/zaida-wiss/tomteland/issues/949)). Alla 30 nissar går att misstänka ([#1217](https://github.com/zaida-wiss/tomteland/issues/1217)). Ägaren 2026-12-30, inte byggt.
 
 ## Utfällning av misstänkta (beslut 2026-12-24)
 Varje nisse i misstankelistan kan fällas ut, även den som inte längre är misstänkt, och visar det som framkommit om nissen ([beslut](../DECISIONS.md), [#685](https://github.com/zaida-wiss/tomteland/issues/685)). En rad i taget är utfälld. Det alla fått veta står för alla, det bara en spelare fått veta står bara för den spelaren, märkt ”Bara du vet”. TV:n får ingenting av det. I dag har bara släktskapet från introt framkommit; mottagna ledtrådar tillkommer med [#215](https://github.com/zaida-wiss/tomteland/issues/215).
