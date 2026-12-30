@@ -378,7 +378,7 @@ Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i
 Ägaren: ”skärmlåset måste vara på redan från när man skannar QR koden fram till att spelet börjar, skärmen ska inte kunna släckas. Adressen verkar sedan ändras till tv läge istället för join, så det går inte att klicka sig tillbaka”. För mobilen ersätter det att skärmen hålls tänd först när spelet har startat (#31). Val (inte ägarens ord): startsidan på en mobil med ett rum visar ”Tillbaka till spelet” och frågar innan enheten blir TV, och mobilens slutvy har ingen knapp till startsidan.
 
 ## 2026-12-27 – Lämna-knappen är kvar (ägaren, #1001)
-Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka är öppet.
+Ägaren: ”låt lämna vara kvar.” Förslaget att ta bort Lämna från mobilen är avslaget. Hur den som hoppat ur av misstag kommer tillbaka avgjordes 2026-12-30 ([#1306](https://github.com/zaida-wiss/tomteland/issues/1306), längre ner).
 
 ## 2026-12-27 – Stor text i minispelen på TV:n (ägaren, #993)
 Ägaren: ”texten skall fylla ut tv-skärmen. minispelens instruktioner och resultat ska synas stort”. Se [designsystemet](design/DESIGN_SYSTEM.md#tv-stor-text-i-minispelen-beslut-2026-12-27-ägaren-993).
@@ -1581,6 +1581,16 @@ Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/128
 
 ## 2026-12-30 – Alla minispel ger ungefär lika många poäng (ägaren, [#1241](https://github.com/zaida-wiss/tomteland/issues/1241), [#1242](https://github.com/zaida-wiss/tomteland/issues/1242))
 Ägaren: alla minispel ska ge poäng, ”ju mer rätt eller ju mer snabb eller så, desto mer poäng ska du få” och ”försök att justera så att det blir rättvist och alla spel ger ungefär lika många poäng”. Ersätter potten på 50 per spelare (2026-12-19), Would you rathers 50 och 10 (#578), 50 för en klarad utmaning i Säker på det?, och summan av omgångarna i Julcharader, Rita-gissa, skridskoåkningen och Paketet. Ett minispel ger högst 80 och oftast 40–60. Reglerna och tolkningarna står i [minispelen](specs/minispel/README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242).
+
+## 2026-12-30 – Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (ägaren, #969, #1306)
+Bilder och riktiga namn raderas vid midnatt för spelare som har lämnat. Den som skannar QR-koden igen kommer tillbaka som samma spelare, allt bevaras och raderingen avbryts. Orsaken: spelare har råkat trycka på Lämna mitt i spelet, så att spelet fick spelas om.
+
+Byggt (tolkningar, ej bekräftade):
+- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Att lämna kräver att den röda knappen hålls in i två sekunder, med finger, mus eller tangentbord.
+- Saldo, fördelar, uppdrag och plats sparas på servern. Mobilen behåller sin identitet, spelboken och misstankarna. Spelet går vidare under tiden, och det som delas ut medan man är borta får man inte.
+- Även den som TV:n har tagit bort kommer tillbaka med QR-koden.
+- Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
+- Vid midnatt raderas bilden och det riktiga namnet på servern. Bilden som ligger kvar på spelarens egen mobil skickas igen om hen kommer tillbaka senare.
 
 ## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).

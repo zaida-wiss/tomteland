@@ -1,6 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { joinGame } from './intro.js'
-import { expectPlayers, helaSpelet } from './helpers.js'
+import { expectPlayers, helaSpelet, leaveGame } from './helpers.js'
 
 // Testgräns: webbläsarens publika gränssnitt för skärmlås (navigator.wakeLock)
 // och det spelarna ser. Webbläsarens skärmlås ersätts av en fejk som räknar
@@ -87,9 +87,7 @@ test('mobilen släpper skärmlåset när spelaren har lämnat spelet', async ({ 
   await helaSpelet(tv)
   for (const phone of phones) await expect.poll(() => heldLocks(phone)).toBe(1)
 
-  phones[1].once('dialog', dialog => dialog.accept())
-  await phones[1].getByRole('button', { name: 'Lämna spelet' }).click()
-  await expect(phones[1].getByRole('status')).toContainText('Du har lämnat spelet')
+  await leaveGame(phones[1])
   await expect.poll(() => heldLocks(phones[1])).toBe(0)
   expect(await heldLocks(phones[0])).toBe(1)
   expect(await heldLocks(tv)).toBe(1)
@@ -126,9 +124,7 @@ test('reservvideon stannar när spelaren har lämnat spelet', async ({ browser, 
   await helaSpelet(tv)
   await expect.poll(() => fallbackVideo(phones[1])).toBe(1)
 
-  phones[1].once('dialog', dialog => dialog.accept())
-  await phones[1].getByRole('button', { name: 'Lämna spelet' }).click()
-  await expect(phones[1].getByRole('status')).toContainText('Du har lämnat spelet')
+  await leaveGame(phones[1])
   await expect.poll(() => fallbackVideo(phones[1])).toBe(0)
   expect(await fallbackVideo(phones[0])).toBe(1)
   for (const phone of phones) await phone.close()

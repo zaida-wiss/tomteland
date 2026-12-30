@@ -53,7 +53,9 @@ export function pickMinigame(game: Game, id: MiniId, context: RoundContext): Gam
   if (game.mode !== 'mini' || !game.menu || game.paused || !chosen || present.length < chosen.players) return
   const phase = nextPhase(game)
   const coins = Object.fromEntries(game.players.filter(p => !game.left.includes(p)).map(p => [p, START_COINS]))
-  const next: Game = { ...game, menu: undefined, phase, coins, earned: undefined, done: [] }
+  // Den som har lämnat får samma saldo som de andra om hen kommer tillbaka (#1306).
+  const away = game.away && Object.fromEntries(Object.entries(game.away).map(([player, kept]) => [player, { ...kept, coins: START_COINS }]))
+  const next: Game = { ...game, menu: undefined, phase, coins, ...away && { away }, earned: undefined, done: [] }
   return { ...next, pick: id, ready: [] }
 }
 

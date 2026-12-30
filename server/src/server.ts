@@ -25,6 +25,7 @@ import { MOVES, restoreSkating, skatingActive, skatingCloses, type Move } from '
 import { devJump, DEV_PLACES, DEV_STEPS, type DevPlace } from './devJump.js'
 import type { MiniId } from './mini.js'
 import { lastMidnight } from './midnight.js'
+import { forgetDeparted } from './departed.js'
 import { acceptPhoto, fetchPhotos, newVault, pruneVault, reactionCloses, type Vault } from './reaction.js'
 
 // Ett ej avslutat spel sparas så här länge (beslut 2026-12-24).
@@ -214,7 +215,27 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
   function purgePhotos() {
     for (const room of rooms.values()) if (room.photos.size && overnight(room.session)) publish(room)
   }
-  const cleanup = setInterval(() => { expire(); purge(); purgePhotos() }, 60000).unref()
+  // Vid midnatt raderas bild och riktigt namn för den som har lämnat och inte kommit tillbaka (#1306).
+  async function forgetLeft(room: Room) {
+    const { members, session } = forgetDeparted(room.session, lastMidnight(now()))
+    let changed = false
+    for (const member of members) changed = room.photos.delete(member) || changed
+    if (session !== room.session) {
+      const updated = { ...session, version: session.version + 1 }
+      await db.save(updated)
+      room.session = updated
+      changed = true
+    }
+    if (changed) publish(room)
+  }
+  function purgeLeft() {
+    for (const [id, room] of rooms) {
+      pending = pending.then(async () => {
+        if (rooms.get(id) === room) await forgetLeft(room)
+      }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
+    }
+  }
+  const cleanup = setInterval(() => { expire(); purge(); purgePhotos(); purgeLeft() }, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
   async function applyCommand(room: Room, order: Command, activity = true) {
@@ -411,8 +432,15 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       active.players.set(memberKey, socket)
       previous?.disconnect(true)
       socket.emit('private', secret)
+      // QR-koden tar tillbaka den som har lämnat (#1306). Har midnatt passerat är namn och bild redan borta.
+      // Görs före första vyn, som annars säger att spelaren har lämnat.
+      let returned = false
+      if (active.session.game?.left.includes(memberKey)) {
+        await forgetLeft(active)
+        returned = await applyCommand(active, { type: 'rejoin', player: memberKey })
+      }
       // Den som inte har valt nivå syns inte för de andra än.
-      publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
+      if (!returned) publish(active, isPlayer(active.session, memberKey) ? undefined : socket)
       // Ritaren är tillbaka: klockan går igen (#733).
       if (active.session.game?.drawing?.some(turn => turn.away && turn.drawer === memberKey)) await applyCommand(active, { type: 'sync' }, false)
       return true
