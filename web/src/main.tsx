@@ -1,6 +1,7 @@
 import { useStorText } from './useStorText'
 import { HostBar, HostControls, SoundButton } from './HostControls'
 import { TvKontroll } from './TvKontroll'
+import { Lamna } from './Lamna'
 import { MenyMobil, MenyTv } from './Meny'
 import { Icon } from './Icon'
 import { Preparation } from './Preparation'
@@ -386,9 +387,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {!game.paused && !game.wyr && !(game.hack && !game.preparation) && !timing && !reaction && !letters && !skating && !race && !parcel && (
             <button onClick={() => send('pause')} aria-label="Pausa" title="Pausa"><Icon name="pause" /></button>
           )}
-          <button className="leave" aria-label="Lämna spelet" title="Lämna spelet" onClick={() => {
-            if (confirm('Vill du lämna spelet för gott? Det går inte att ångra.')) send('leave')
-          }}><Icon name="leave" /></button>
+          <Lamna leave={() => send('leave')} />
         </div>
       )}
     </div>
@@ -469,7 +468,8 @@ function App() {
       if (closed) return
       closed = true
       window.clearTimeout(timeout)
-      if (!viewer) forget(sessionKey(host, currentRoom()))
+      // Den som har lämnat behåller identitet och anteckningar, så att QR-koden tar tillbaka hen (#1306).
+      if (!viewer && reason !== 'left') forget(sessionKey(host, currentRoom()))
       socket.disconnect()
       setEnded(reason)
       setState(undefined)
@@ -638,7 +638,7 @@ function App() {
             {tv && <Narrator clip="berattare-slut" alv={alvFor(hostId ?? undefined)} fallbackMs={SLUTORD.length * 65} onProgress={setNarrationProgress} />}
             {tv && <small className="rosten">Berättarens röst: Alma av Daniel Nylander, CC BY 4.0</small>}
             {tv ? <button className="nasta" onClick={() => location.assign('/')}>Nytt spel</button>
-              : <p>Skanna koden på TV:n för att spela igen.</p>}
+              : <p>Skanna koden på TV:n för att {ended === 'left' ? 'komma tillbaka' : 'spela igen'}.</p>}
           </div>
         ) : replaced ? (
           <p role="status">En annan flik har tagit över. Ladda om för att återansluta här.</p>
