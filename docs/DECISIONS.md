@@ -1610,7 +1610,10 @@ Byggt (tolkningar, ej bekräftade):
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
 
+## 2026-12-30 – Skridskobanan slingrar sig, med pilar före varje sväng (ägaren, ärende #1052)
+Banan ses snett bakifrån, en gemensam slingrande isbana där alla nissar syns, med stora pilar före varje sväng. Gäller hinderbanan på TV:n. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+Tolkningar, ej bekräftade: svängarna är bara utseende och ändrar inga regler. Med mindre rörelse är banan rak och utan skyltar. Loppet är fortsatt rakt.
+
 ## 2026-12-30 – Lämna bekräftas med en röd knapp (ägaren, #1319)
 Man ska inte hålla in i två sekunder. Det ska vara en bekräftelse med en röd knapp för att lämna spelet. Ersätter håll-in från #1306.
 Tolkning, ej bekräftad: knappen heter ”Ja, lämna” och har en symbol, ligger under ”Stanna kvar” mitt på skärmen och aldrig där Lämna-symbolen satt.
-

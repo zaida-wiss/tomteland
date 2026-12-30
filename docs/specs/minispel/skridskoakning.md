@@ -28,13 +28,15 @@ Det enklaste är valt. Ändra det ägaren vill.
 ## Banan på TV:n (ägaren 2026-12-28, #1052)
 Ägaren: ”det vore fantastiskt om det gick att göra en bana i vacker tomtelandsmiljö, med pilar på vart man ska svänga”, och det måste kännas att man rör sig.
 
-- Banan ses snett bakifrån på ägarens bakgrundsbilder. Alla i heatet åker på samma is.
+- Ägaren 2026-12-30: banan ses snett bakifrån, en gemensam slingrande isbana där alla nissar syns, med stora pilar före varje sväng.
+- Isen ritas i kod ovanpå ägarens bakgrundsbilder: snö över den raka isen och en isbana som slingrar sig, med snövallar och fyra spår. Alla i heatet åker på samma is, och nissar, hinder och spår i snön följer svängarna. Långt fram rätas banan ut mot kyrkan.
+- Före varje sväng står en stor skylt med en pil vid banans ytterkant (`web/public/skridsko/svang-hoger.svg` och `svang-vanster.svg`, går att byta mot egna bilder). Formen visar hållet, inte färgen. Högst två syns åt gången. De röda pilarna platt på isen betyder som förut ”byt spår”.
 - Alla tre bakgrundsbilderna är med (ägarens beslut), så att man känner att man kommer i mål: start med kyrkan långt bort, halvvägs och framme vid kyrkan. Ägaren: ”mjuka övergångar mellan spelbilderna”. Varje bild zoomas sakta mot flyktpunkten och går över i nästa med en lång korstoning efter hur långt heatet har kommit, utan hopp eller klipp. Bilderna hämtas innan de behövs, så att inget blinkar. Resultatlistan tonas in över bilden framme. Med mindre rörelse tonar bilderna utan zoom.
 - Klädlina med julstrumpor, isvak, granbåge, snödriva, pilar och mål är ägarens bilder. De kommer från horisonten och växer i perspektiv.
 - Fartkänslan: se [bakgrunden rör sig](#bakgrunden-rör-sig-ägaren-2026-12-28-1190). Nissen gungar medan någon åker.
-- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men inget annat rör sig.
+- Med mindre rörelse (`prefers-reduced-motion`) flyttar sig hindren men inget annat rör sig. Banan är då rak och utan svängskyltar.
 
-Tolkningar, inte bekräftade: kameran följer mitten av klungan.
+Tolkningar, inte bekräftade: kameran följer mitten av klungan. Svängarna är bara utseende: nissen följer dem av sig själv, och spår och regler är desamma. Loppet åker rakt fram och har ingen slinga.
 
 ## Bakgrunden rör sig (ägaren 2026-12-28, #1190)
 Ägaren: ”ja, bygg rörelsen i bakgrunden på båda banorna”. Gäller även [loppet](skridskolopp.md). Bakgrundsbilden byts inte vartannat skär, utan rör sig för varje skär:
