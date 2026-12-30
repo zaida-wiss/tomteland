@@ -65,7 +65,8 @@ describe('spår och krascher', () => {
     const x = hinder.map(m => Number(m[3]))
     expect([...x].sort((a, b) => a - b)).toEqual(x)
     // Fyra spår målade i isen, och tipspilen i snödrivans spår.
-    expect((html.match(/<line /g) ?? []).length).toBe(5)
+    // Linjerna slingrar sig med banan (#1052), så de är inte längre raka streck.
+    expect((html.match(/data-spar=/g) ?? []).length).toBe(5)
     expect(html).toContain('alt="Tips: byt spår åt vänster"')
   })
 

@@ -46,7 +46,7 @@
 - Skridskoåkningen (byggd i `stage`): prova rörelseigenkänningen på en riktig mobil och justera – [#1016](https://github.com/zaida-wiss/tomteland/issues/1016)
 - Skridskokameran visar tydligt hur man ska stå, hur mycket man ska synas och hur utzoomad man ska vara – [#1057](https://github.com/zaida-wiss/tomteland/issues/1057)
 - Skridskoåkningen: den som väntar på sin tur kan öva på sin mobil – [#1071](https://github.com/zaida-wiss/tomteland/issues/1071)
-- Skridskobanan i vacker tomtelandsmiljö, med pilar som visar vart man ska svänga, fartkänsla och heat (byggd, väntar på merge) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
+- Skridskobanan i vacker tomtelandsmiljö: slingrande gemensam isbana, stora pilar före varje sväng, fartkänsla och heat (byggd; prova på riktig TV) – [#1052](https://github.com/zaida-wiss/tomteland/issues/1052)
 - Skridskobanorna: bakgrunden rör sig med framfarten (i stage) – [#1190](https://github.com/zaida-wiss/tomteland/issues/1190)
 - Skridskolopp rakt fram, farten följer hur man gungar i sidled: prova på riktig mobil och TV – [#1107](https://github.com/zaida-wiss/tomteland/issues/1107)
 - Skridskoloppet: prova på riktig mobil att man kommer framåt nära kameran, med tre gröna steg (i stage) – [#1143](https://github.com/zaida-wiss/tomteland/issues/1143)
