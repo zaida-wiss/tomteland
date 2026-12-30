@@ -16,7 +16,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 430, height: 932 }
     await expectMobileFit(phone)
     await finishJoinSteps(phone)
     await expectMobileFit(phone)
-    await pickNisse(phone, 'Kardemumma')
+    await pickNisse(phone, 'Kardemumma-Nisse')
     await expectMobileFit(phone)
     // Andra plattformar ritar texten några pixlar högre (Linux i CI: 11). Det måste finnas utrymme för det.
     const taller = await phone.addStyleTag({ content: '.own .nisse-line { padding-bottom: 12px }' })
@@ -204,7 +204,7 @@ test('Misstankar rymmer fyra långa nissenamn på 320 × 568', async ({ browser,
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
   const url = await tv.getByRole('link', { name: 'Gå med' }).getAttribute('href')
   const phones = []
-  for (const name of ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']) {
+  for (const name of ['Kardemumma-Nisse', 'Skymning-Nisse', 'Stjärna-Nisse', 'Saffran-Nisse']) {
     const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true })
     await joinGame(phone, url!)
     await pickNisse(phone, name)

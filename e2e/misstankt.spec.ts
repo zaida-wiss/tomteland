@@ -15,8 +15,8 @@ test('Misstänkt visar de andra spelarna, och utan tomtepengar går det inte att
     await joinGame(phone, url!, name)
     await expectPlayers(tv, count)
     // Det längsta nissenamnet på den andra, så att provet inte beror på lotten (#965).
-    if (count === 2) await pickNisse(phone, 'Kardemumma')
-    else await pickNisse(phone, 'Skymning')
+    if (count === 2) await pickNisse(phone, 'Kardemumma-Nisse')
+    else await pickNisse(phone, 'Skymning-Nisse')
     phones.push(phone)
   }
   await helaSpelet(tv)
