@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
+Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
+
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
 

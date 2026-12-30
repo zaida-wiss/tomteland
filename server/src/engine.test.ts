@@ -219,7 +219,9 @@ describe('använd en fördel', () => {
   const own = [{ id: 'f1', kind: 'peek' as const, price: 40 }, { id: 'f2', kind: 'hacker' as const, price: 100 }]
   const context = (online = ['a', 'b', 'c']) => ({ now: 1000, online })
   // Förberedelsen ”Snart minispel”, där spelarna har fått veta vad minispelet går ut på och ska trycka redo.
-  const preparing = () => ({ ...started(), phase: 'round-2' as const, ready: [], advantages: { a: own } })
+  // b och c har hört ett fritt samtal, så att Tjuvkika (#497) har något att visa.
+  const preparing = () => ({ ...started(), phase: 'round-2' as const, ready: [], advantages: { a: own },
+    tips: ['b', 'c'].map(player => ({ player, phase: 'round-2' as const, rings: 1, text: 0, answered: true as const })) })
 
   it('används en gång och försvinner ur spelarens fördelar, medan de andra ligger kvar', () => {
     const game = play(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())!

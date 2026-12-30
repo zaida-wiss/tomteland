@@ -94,7 +94,7 @@ export interface GameView {
   result?: {
     rows: { seat: number, earned: number, total: number }[]
     /** Vem som har använt vilken fördel på platsen (#495). Aldrig mot vem eller vad den gav för hemlighet. */
-    advantages?: { seat: number, kind: Advantage['kind'] }[]
+    advantages?: { seat: number, kind: Advantage['kind'], gave?: boolean }[]
     /** Platser för dem som har köpt nissesamtal på platsen. Aldrig vem de ringde eller ledtråden. */
     calls?: number[]
     /** Antalet köpta uppdrag på platsen (#219), aldrig vem. */
@@ -122,6 +122,8 @@ export interface GameView {
     me?: { balance: number, passed: boolean, bid?: { kind: Advantage['kind'], amount: number }, war?: { high: number, leading: boolean, remaining?: number } }
   }
   /** Spelarens egna fördelar. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. Saknas när spelaren inte har någon. */
+  /** Vad en använd fördel visade (#497, #498). Bara till den som använde den. */
+  answer?: { kind: 'peek' | 'reveal', nr: number, seat: number, found: boolean, text?: string, clip?: string }
   advantages?: Advantage[]
   /** Platser för de andra som är kvar, att välja bland när en fördel används (#632). Följer med `advantages`. */
   targets?: number[]

@@ -20,7 +20,8 @@ const arrived = () => [1, 2, 3].reduce(game => run(game, { type: 'host', action:
 
 function preparing(start = arrived()) {
   const game = start
-  return { ...game, advantages: { a: [{ id: 'f1', kind: 'peek' as const, price: 7 }] } }
+  return { ...game, advantages: { a: [{ id: 'f1', kind: 'peek' as const, price: 7 }] },
+    tips: [{ player: 'c', phase: 'round-2' as const, rings: 1, text: 0, answered: true as const }] }
 }
 
 function finished(game: Game) {
@@ -49,7 +50,7 @@ describe('platsens resultat', () => {
   it('säger vem som använde vilken fördel, aldrig mot vem', () => {
     const used = run(preparing(), { type: 'use', player: 'a', advantage: 'f1', target: 3 })
     expect(view(used).result).toBeUndefined()
-    expect(view(finished(used)).result?.advantages).toEqual([{ seat: 1, kind: 'peek' }])
+    expect(view(finished(used)).result?.advantages).toEqual([{ seat: 1, kind: 'peek', gave: true }])
   })
 
   it('säger vem som köpte nissesamtal, aldrig vem hen ringde', () => {
