@@ -110,7 +110,7 @@ it.each(['family', 'traditional', 'playful'] as const)('lottar aldrig mord när 
     const result = createMystery(sampleCatalogue, { tone, profiles: group }, size => index % size)
     if (result.ok) events.add(result.mystery.event)
   }
-  const allowed = sampleCatalogue.packs.filter(pack => pack.tone === tone && pack.event !== 'murder').map(pack => pack.event)
+  const allowed = [...new Set(sampleCatalogue.packs.filter(pack => pack.tone === tone && pack.event !== 'murder').map(pack => pack.event))]
   expect([...events].sort()).toEqual(allowed.sort())
 })
 

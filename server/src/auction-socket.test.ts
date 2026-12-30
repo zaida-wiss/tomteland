@@ -7,7 +7,7 @@ import type { GameView } from '@tomteland/shared'
 import { AUCTION_ITEMS, ITEMS, SOLD_ITEMS } from './auction.js'
 import { createServer } from './server.js'
 
-// #1219: auktionen hålls även utan utvecklingsläget, med bara Peka ut till salu. Testgräns: servern över socket.
+// #1219: auktionen hålls även utan utvecklingsläget, med det som går att använda till salu (#362, #497). Testgräns: servern över socket.
 const clients: Socket[] = []
 let server: ReturnType<typeof createServer>
 

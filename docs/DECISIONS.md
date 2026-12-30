@@ -6,6 +6,22 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – Alla fem fördelar säljs på varje auktion, byggs en i taget (ägaren, [#341](https://github.com/zaida-wiss/tomteland/issues/341))
 Ägaren: ”vi måste fixa klart fördelarna, för de ska ju alltid finnas med i auktionen. Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Varje fördel börjar säljas när den fungerar. Ersätter ”bara Peka ut” ([#1219](https://github.com/zaida-wiss/tomteland/issues/1219)). Tjuvkika ([#497](https://github.com/zaida-wiss/tomteland/issues/497)) säljs nu; tolkningarna (ej bekräftade) står i [Fördelar](specs/FORDELAR_SPEC.md#tjuvkika-tolkningar-2026-12-30-ej-bekräftade-497).
 
+## 2026-12-30 – Hålet i isen och 20 nya barnvänliga mysterier (ägaren, [#1265](https://github.com/zaida-wiss/tomteland/issues/1265))
+Ägaren: ”Och det vill jag ha med, men jag vill ju också ha 20 liknande mysterium som är barnvänliga.” Familjeläget har nu 23 mysterier. Skyldig, föremål, plats och motiv lottas och låses vid start, som förut.
+
+Tolkningar, ej bekräftade: hålet är i en isfigur och inte i sjön, så att texten aldrig säger emot den lottade platsen; prototypens lykta och rykte om en nisse vid sjön är strukna av samma skäl. De nya mysterierna finns bara i familjeläget, räknas som stöld och visar stöldens bild. Texterna är utkast. Står i [mysteriet](specs/MYSTERY_SPEC.md#mysterierna-ägaren-2026-12-30-1265).
+
+## 2026-12-30 – Alla ledtrådar går att lita på i första versionen (ägaren, [#1266](https://github.com/zaida-wiss/tomteland/issues/1266), [#1267](https://github.com/zaida-wiss/tomteland/issues/1267))
+Ägaren: ”att man ska kunna i spelet i alla fall lita på alla ledtrådar. Det blir för komplicerat i första spelversionen annars.” och ”Ja, det kan fortfarande vara ledtrådar som gör att man tänker till kring källkritiken i alla fall.” Varje ledtråd, också i köpta samtal, är sann. Några får visa varifrån uppgiften kommer, så att man funderar på källan, men ingen blir vilseledd. Opålitliga ledtrådar och grader av trovärdighet hör till en senare version ([#1267](https://github.com/zaida-wiss/tomteland/issues/1267)). Ersätter för första versionen att uppgifter kan vara falska och att spelaren bedömer trovärdigheten.
+
+## 2026-12-30 – Tidtagningen: grön Start för barn, röd Stopp, vuxnas klocka går själv (ägaren, [#1262](https://github.com/zaida-wiss/tomteland/issues/1262))
+Ägaren: ”alla de här timers som man ska stoppa. Då ska det ju vara med röd stopp. Grön ska vara starta, men på vuxenversionen ska timern bara gå igång.” och ”Det är genom hela spelet. Alla tidtagningar, samma sak.” Ersätter ”Starta klockan” för alla i Säker på det? (#1013). Står i [minispelsreglerna](specs/minispel/README.md#tidtagningens-knappar-ägaren-2026-12-30-1262).
+
+Tolkningar, ej bekräftade: väntetiderna, att tiden räknas från barnets eget tryck, att ”Jag missade” också är röd och att de två knapparna är ifyllda.
+
+## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
 

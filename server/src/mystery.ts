@@ -12,6 +12,8 @@ export type Mystery = Readonly<{
   packId: string
   tone: Tone
   event: Pack['event']
+  /** Vilket mysterium det är (#1265). Saknas i sparade spel; då gäller sortens första. */
+  story?: string
   /** De nio ledtrådarna i de fria samtalen, och i vilken ordning varje spelare får dem (#904). */
   calls: Clue[][]
   order: Record<string, number[]>
@@ -63,7 +65,7 @@ export function createMystery(catalogue: Catalogue, { tone, profiles, allergies 
   const sharedHints = pack.hints.filter(id => profiles.filter(profile => profile.hint === id).length >= 2)
   const side = pick(sharedHints.length ? sharedHints : pack.sides)
   const mystery: Mystery = {
-    tone, packId: pack.id, event: pack.event,
+    tone, packId: pack.id, event: pack.event, story: pack.story,
     villagers: [...pack.villagers], reporter, side, solution, calls, order,
     relations: profiles.map(({ player }) => ({ player, villager: pick(pack.villagers), role: pick(pack.roles) })),
     plan: [

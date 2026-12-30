@@ -90,7 +90,7 @@ Gäller alla samtal, anonyma och köpta ([#1224](https://github.com/zaida-wiss/t
 
 ### Köpta samtal (beslut 2026-12-22)
 
-Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden, båda upplästa med nissrösten ([så hörs ett samtal](#så-hörs-ett-samtal-beslut-2026-12-30)). Spelaren bedömer själv hur trovärdig den är.
+Att ringa en nisse kostar 50 tomtepengar: man köper samtalet av den [bybo](../../GLOSSARY.md) man väljer. Bara det anonyma tipset är gratis. När man ringer en nisse avvisar nissen samtalet med texten ”Jag är upptagen, kan jag ringa upp om en stund?”, lägger på och ringer sedan upp efter en slumpmässig väntan på 1–10 sekunder. Bybon ringer upp med bild. När spelaren svarar presenterar sig bybon, och tre sekunder senare kommer ledtråden, båda upplästa med nissrösten ([så hörs ett samtal](#så-hörs-ett-samtal-beslut-2026-12-30)). Ledtråden är sann; [i första versionen går alla att lita på](MYSTERY_SPEC.md#sanna-ledtrådar-i-första-versionen-ägaren-2026-12-30).
 
 Ett samtal som köps i detektivstugan startar direkt vid köpet. Köps det utanför stugan väntar det dit (beslut 2026-12-28, #1117). Varje spelare får göra högst ett köp, samtal eller uppdrag, per plats (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #217 och #220.
 

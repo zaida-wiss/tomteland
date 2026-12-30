@@ -30,6 +30,12 @@ Koden står i `server/src/clues.ts`. **Texterna är utkast som ägaren inte har 
 Ersätter ledtrådar på TV (även i minispel) och kravet 2026-12-18 att alla avgörande ledtrådar ska kunna upptäckas i gemensamma spelmoment. 
 Allergin berättas när nissen presenteras, så att den går att använda i ledtrådar. Alla 30 nissar kan vara skyldiga (ägaren 2026-12-30).
 
+## Sanna ledtrådar i första versionen (ägaren 2026-12-30)
+Varje ledtråd, rykte, larm och köpt uppgift är sann. Några får ange sin källa (vem som såg eller hörde), så att man tänker till om källkritik, men ingen får bli vilseledd. Vad ovan säger om att skilja fakta från rykten gäller en senare version, [#1267](https://github.com/zaida-wiss/tomteland/issues/1267).
+
+## Mysterierna (ägaren 2026-12-30, #1265)
+Familjeläget har 23 mysterier: de två första och 21 till, däribland Hålet i isen. De står i `server/src/story-blocks.ts`. Ett mysterium är bara vad som har hänt: skyldig, föremål, plats och motiv lottas fritt. Därför nämner texten inget föremål, ingen plats, inget motiv och ingen nisse. Varje mysterium har ett eget inläst larm för var och en av de tre byborna. De nya räknas som stöld och visar den bilden. Tolkningar, ej bekräftade.
+
 ## Föremålen (ägaren 2026-12-27)
 De åtta föremålen är lykta, bjällra, nyckel, pepparkaksform, rött band, vante, filt och strumpa. Tolkning: de gäller barnläget; vuxenlägets är öppet.
 

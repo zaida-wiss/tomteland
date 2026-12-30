@@ -6,7 +6,7 @@ import { SorteringskampenMobil, SorteringskampenTv } from './Sorteringskampen'
 
 type Sorting = NonNullable<GameView['sorting']>
 const names = ['Kanel', 'Snöa', 'Gran']
-const mobile = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenMobil sorting={sorting} stop={() => {}} />)
+const mobile = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenMobil sorting={sorting} begin={() => {}} stop={() => {}} />)
 const tv = (sorting: Sorting) => renderToStaticMarkup(<SorteringskampenTv sorting={sorting} names={names} />)
 
 it('TV:n visar instruktionerna under förberedelsen och ber alla att göra sig redo', () => {
@@ -39,7 +39,7 @@ it('TV:n visar den pågående klockan för alla som ännu inte har stoppat', () 
 it('mobilen har en enda Stopp-knapp medan den egna tiden går', () => {
   const html = mobile({ stage: 'running', times: undefined, me: { stopped: false, ms: 5200 } })
   expect(html.match(/<button/g)).toHaveLength(1)
-  expect(html).toContain('>Stopp</button>')
+  expect(html).toContain('</svg>Stopp</button>')
   expect(html).toContain('0:05,2')
 })
 

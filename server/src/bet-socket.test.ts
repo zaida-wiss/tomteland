@@ -55,7 +55,8 @@ it('pausar när den som är på tur tappar anslutningen medan klockan går', asy
   second.emit('wager', 'abstain', 0)
   await ready
   const running = seen(tv, bet => bet.stage === 'running')
-  first.emit('begin')
+  // En vuxens klocka går igång av sig själv (#1262).
+  now += 10000
   await running
   const paused = seen(tv, (_, game) => game.paused)
   first.close()

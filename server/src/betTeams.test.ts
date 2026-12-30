@@ -2,8 +2,8 @@ import { expect, it } from 'vitest'
 import { startBet, type Bet } from './bet.js'
 import { ORAL_PAIRS } from './betChallenges.js'
 import { devJump } from './devJump.js'
-import { confirmVote } from './testPlay.js'
-import { newGame, play, view, type Command, type Game } from './engine.js'
+import { confirmVote, play } from './testPlay.js'
+import { newGame, view, type Command, type Game } from './engine.js'
 
 // Testgräns (#537): utmaningar i lag från sju spelare, via play() och view() med styrd klocka.
 const seven = ['a', 'b', 'c', 'd', 'e', 'f', 'g']

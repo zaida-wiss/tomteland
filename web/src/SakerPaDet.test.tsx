@@ -22,12 +22,12 @@ it('en sång har ingen klocka och ingen tid', () => {
   expect(tv({ challenge: song })).not.toMatch(/sekund|minut/)
 })
 
-it('mobilen har en enda knapp: Starta klockan, sedan Stopp eller Jag missade', () => {
-  for (const [bet, name] of [[{}, 'Starta klockan'], [{ stage: 'running' }, 'Stopp'], [{ stage: 'running', challenge: { ...challenge, hold: true } }, 'Jag missade']] as const) {
+it('mobilen har en enda knapp: Start för barnet, sedan Stopp eller Jag missade', () => {
+  for (const [bet, name] of [[{ start: true }, 'Start'], [{ stage: 'running' }, 'Stopp'], [{ stage: 'running', challenge: { ...challenge, hold: true } }, 'Jag missade']] as const) {
     const html = mine(bet)
     // Ljudsymbolen (#929) räknas inte: den är diskret och finns inte medan klockan går.
     expect(html.match(/<button(?![^>]*aria-label="Läs upp")/g)).toHaveLength(1)
-    expect(html).toContain('>' + name + '</button>')
+    expect(html).toContain('</svg>' + name + '</button>')
     expect(html).toContain('Säg 5 djur')
   }
 })

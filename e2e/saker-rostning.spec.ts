@@ -23,11 +23,10 @@ test('efter Stopp röstar de andra, och majoriteten avgör', async ({ browser, p
   const [actor, first, second] = phones as [Page, Page, Page]
   await jump(tv, 'bet')
   for (const phone of [first, second]) await phone.getByRole('button', { name: 'Avstå', exact: true }).click()
-  const start = actor.getByRole('button', { name: 'Starta klockan', exact: true })
-  await expect(start).toBeVisible()
-  await start.click()
+  // #1262: en vuxens klocka går igång av sig själv.
+  await expect(actor.getByText('Klockan startar av sig själv')).toBeVisible()
   const stop = actor.getByRole('button', { name: /^(Stopp|Jag missade)$/ })
-  await expect(stop).toHaveAttribute('aria-disabled', 'false')
+  await expect(stop).toHaveAttribute('aria-disabled', 'false', { timeout: 15000 })
   await stop.click()
 
   const no = first.getByRole('button', { name: 'Inte klarad', exact: true })

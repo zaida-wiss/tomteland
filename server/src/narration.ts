@@ -5,10 +5,10 @@ import { alarmText } from './presentation.js'
 import { quipManuscript, spot } from './quips.js'
 import { sampleCatalogue } from './story-blocks.js'
 
-// Vad som har hänt (#946): ett klipp per bybo som kan slå larm och händelse, med samma text som på skärmen.
-export const larmId = (reporter: string, event: string) => `berattare-larm-${reporter}-${event}`
+// Vad som har hänt (#946): ett klipp per bybo som kan slå larm och mysterium, med samma text som på skärmen.
+export const larmId = (reporter: string, story: string) => `berattare-larm-${reporter}-${story}`
 const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
-  pack.villagers.map(reporter => [larmId(reporter, pack.event), alarmText(reporter, pack.alarm)])))
+  pack.villagers.map(reporter => [larmId(reporter, pack.story), alarmText(reporter, pack.alarm)])))
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
 // Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
@@ -83,7 +83,7 @@ export function scripted(game: Game): string | undefined {
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
   // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
   if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
-  if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.event)
+  if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.story ?? game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
   if (game.auction) return game.auction.resolved || game.auction.war ? undefined
     : auctionSpeech(game.auction.items)

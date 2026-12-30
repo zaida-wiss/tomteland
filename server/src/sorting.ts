@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { GameView } from '@tomteland/shared'
+import { ownStart, pressStart, startsItself, startWaiting, waitsForStart } from './childStart.js'
 import type { Game, RoundContext } from './engine.js'
 import { timePoints } from './timePoints.js'
 
@@ -25,6 +26,9 @@ export type Sorting = {
   /** Sätts när servern har sagt till att förberedelsen är slut. */
   counting?: true
   running: boolean
+  /** Barnen och när de själva startade sin klocka (#1262). */
+  children?: string[]
+  starts?: Record<string, number>
   /** I den ordning de stoppade. `missed` är den som inte blev klar inom tidsgränsen. */
   stops: { player: string, at: number, missed?: true }[]
   finished: boolean
@@ -58,28 +62,36 @@ export function startSorting(game: Game, context: RoundContext, kind?: Sorting['
     [waiting[i], waiting[j]] = [waiting[j], waiting[i]]
   }
   const countdown = context.now + PREPARATION
-  const sorting: Sorting = arrange({ ...kind && { kind }, waiting, size: online.length, round: 1, participants: waiting, countdown, start: countdown + COUNTDOWN, running: false, stops: [], finished: false, results: [] })
+  const sorting: Sorting = arrange({ ...kind && { kind }, waiting, children: waiting.filter(p => context.child?.includes(p)), size: online.length, round: 1, participants: waiting, countdown, start: countdown + COUNTDOWN, running: false, stops: [], finished: false, results: [] })
   return { ...game, ready: undefined, overrides: undefined, wait: undefined, sorting }
 }
 
 /** När servern själv ska agera: då nedräkningen börjar, då klockan startar och vid tidsgränsen. */
 export function sortingCloses(sorting: Sorting): number {
-  return sorting.finished ? Infinity : sorting.running ? sorting.start + LIMIT : sorting.counting ? sorting.start : sorting.countdown
+  return sorting.finished ? Infinity : sorting.running ? Math.min(startsItself(sorting), sorting.start + LIMIT) : sorting.counting ? sorting.start : sorting.countdown
 }
 
 export function stopSorting(game: Game, player: string, context: RoundContext): Game | undefined {
   const { sorting } = game
-  if (!sorting || sorting.finished || context.now < sorting.start || !sorting.participants.includes(player)
+  if (!sorting || sorting.finished || context.now < ownStart(sorting, player) || !sorting.participants.includes(player)
     || sorting.stops.some(stop => stop.player === player)) return
   if (context.now >= sorting.start + LIMIT) return expire(game, sorting)
   return { ...game, sorting: { ...sorting, running: true, stops: [...sorting.stops, { player, at: context.now }] } }
+}
+
+/** Barnet startar sin egen klocka (#1262). */
+export function beginSorting(game: Game, player: string, context: RoundContext): Game | undefined {
+  const { sorting } = game
+  if (!sorting || sorting.finished) return
+  const next = pressStart(sorting, player, context.now)
+  return next && { ...game, sorting: { ...next, running: true } }
 }
 
 export function timeoutSorting(game: Game, context: RoundContext): Game | undefined {
   const sorting = game.sorting!
   if (sortingCloses(sorting) > context.now) return
   if (context.now >= sorting.start + LIMIT) return expire(game, sorting)
-  return { ...game, sorting: { ...sorting, ...context.now < sorting.start ? { counting: true as const } : { running: true } } }
+  return { ...game, sorting: context.now < sorting.start ? { ...sorting, counting: true } : { ...startWaiting(sorting, context.now), running: true } }
 }
 
 // Tidsgränsen är nådd: de som är kvar räknas som ”Inte klar”.
@@ -122,7 +134,7 @@ export function redoSorting(game: Game, seat: number, to: number, context: Round
   const next = held.some(entry => entry.redo.includes(player)) ? held
     : held.some(entry => entry.round === sorting.round) ? held.map(entry => entry.round === sorting.round ? { ...entry, redo: [...entry.redo, player] } : entry)
     : [...held, { round: sorting.round, done: [], redo: [player] }]
-  return { ...game, sorting: { ...sorting, running: true, waiting: [...participants, ...queue], participants, stops: sorting.stops.filter(stop => stop.player !== player), held: next } }
+  return { ...game, sorting: { ...sorting, running: true, waiting: [...participants, ...queue], participants, stops: sorting.stops.filter(stop => stop.player !== player), starts: Object.fromEntries(Object.entries(sorting.starts ?? {}).filter(([name]) => name !== player)), held: next } }
 }
 
 /** Tar bort den som har lämnat. När en omgång är klar betalas dess pott ut en gång och nästa omgång börjar, eller spelet slutar. Frånkopplade väntas in. */
@@ -149,11 +161,11 @@ export function syncSorting(game: Game, now?: number): Game {
   for (const stop of stops) {
     const entry = entries.find(e => e.redo.includes(stop.player)) ?? current
     entry.redo = entry.redo.filter(p => p !== stop.player)
-    entry.done.push({ player: stop.player, ...stop.missed ? { missed: true as const } : { ms: stop.at - sorting.start } })
+    entry.done.push({ player: stop.player, ...stop.missed ? { missed: true as const } : { ms: stop.at - ownStart(sorting, stop.player) } })
   }
   if (!rest.length) return settle(game, { ...next, waiting: [], participants, stops, finished: true }, entries, [])
   const countdown = (now ?? sorting.start) + PREPARATION
-  const following = arrange({ ...next, waiting: rest, round: sorting.round + 1, countdown, start: countdown + COUNTDOWN, running: false, counting: undefined, stops: [] })
+  const following = arrange({ ...next, waiting: rest, round: sorting.round + 1, countdown, start: countdown + COUNTDOWN, running: false, counting: undefined, starts: undefined, stops: [] })
   return settle(game, following, entries, [])
 }
 
@@ -184,7 +196,7 @@ function outcomeOf(game: Game, { round, done }: Held): Result[] {
 
 export function sortingView(game: Game, sorting: Sorting, player: string | undefined, now: number): NonNullable<GameView['sorting']> {
   const stage = sorting.finished ? 'done' : sorting.running ? 'running' : now < sorting.countdown ? 'preparation' : 'countdown'
-  const elapsed = (at: number) => at - sorting.start
+  const elapsed = (name: string, at: number) => at - ownStart(sorting, name)
   const seatOf = (name: string) => game.players.indexOf(name) + 1
   const queue = sorting.waiting.filter(p => !sorting.participants.includes(p)).length
   const rounds = sorting.finished ? sorting.round : sorting.round + Math.ceil(queue / sorting.size)
@@ -197,13 +209,13 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
   if (player === undefined) {
     // TV:n: startordningen före start, sedan klockan och gruppens tider. Efter att alla är klara visas allas resultat.
     if (stage === 'preparation' || stage === 'countdown') view.order = sorting.waiting.map(seatOf)
-    if (stage === 'running') view.clock = elapsed(now)
+    if (stage === 'running') view.clock = now - sorting.start
     if (stage === 'running' && queue > 0) view.queue = queue
     if (stage === 'done') {
       view.times = sorting.results.map(result => ({ seat: seatOf(result.player), ...rounds > 1 && { round: result.round }, ...result.missed ? { missed: true as const } : { stopped: true as const, ms: result.ms }, amount: result.amount }))
     } else if (stage === 'running') {
       const stopped = sorting.stops.filter(stop => !stop.missed && sorting.participants.includes(stop.player))
-      const ordered = [...stopped].sort((a, b) => a.at - b.at).map(stop => ({ seat: seatOf(stop.player), stopped: true as const, ms: elapsed(stop.at) }))
+      const ordered = stopped.map(stop => ({ seat: seatOf(stop.player), stopped: true as const, ms: elapsed(stop.player, stop.at) })).sort((a, b) => a.ms - b.ms)
       const pending = sorting.participants.filter(p => !stopped.some(stop => stop.player === p)).map(seatOf).sort((a, b) => a - b).map(seat => ({ seat }))
       view.times = [...ordered, ...pending]
     }
@@ -223,8 +235,9 @@ export function sortingView(game: Game, sorting: Sorting, player: string | undef
   if (!sorting.participants.includes(player)) return view
   const mine = sorting.stops.find(stop => stop.player === player)
   view.me = mine?.missed ? { stopped: false, missed: true }
-    : mine ? { stopped: true, ms: elapsed(mine.at) }
-    : stage === 'running' ? { stopped: false, ms: elapsed(now) }
+    : mine ? { stopped: true, ms: elapsed(player, mine.at) }
+    : stage !== 'done' && waitsForStart(sorting, player, now) ? { stopped: false, start: true }
+    : stage === 'running' ? { stopped: false, ms: elapsed(player, now) }
     : { stopped: false }
   return view
 }

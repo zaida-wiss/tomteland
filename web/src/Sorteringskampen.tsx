@@ -1,3 +1,4 @@
+import { KlockKnapp } from './KlockKnapp'
 import { useEffect, useState, type PointerEvent } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Countdown } from './GissaTiden'
@@ -152,9 +153,9 @@ export function SorteringskampenTv({ sorting, names, profiles, stop, arrange, re
 }
 
 // Mobilen: den egna tiden och en enda stor knapp. Ingen annans tid visas här.
-export function SorteringskampenMobil({ sorting, stop }: { sorting: Sorting, stop: () => void }) {
+export function SorteringskampenMobil({ sorting, begin, stop }: { sorting: Sorting, begin: () => void, stop: () => void }) {
   const { me, stage } = sorting
-  const live = stage === 'running' && !!me && !me.stopped && !me.missed
+  const live = stage === 'running' && !!me && !me.stopped && !me.missed && !me.start
   const clock = useClock(me?.ms ?? 0, live)
   // Valet av hur man tävlar syns på alla mobiler före start (#521).
   const mode = sorting.kind || (stage !== 'preparation' && stage !== 'countdown') ? null
@@ -172,9 +173,9 @@ export function SorteringskampenMobil({ sorting, stop }: { sorting: Sorting, sto
   return (
     <div className="gissatiden sorteringskampen">
       {mode}
-      {stage === 'running' && <p className="gissatiden-text">{clockText(clock)}</p>}
+      {stage === 'running' && !me.start && <p className="gissatiden-text">{clockText(clock)}</p>}
       {stage === 'done' ? <p role="status">Titta på TV:n.</p>
-        : <button className="gissatiden-stopp nasta" disabled={stage !== 'running'} onClick={stop}>Stopp</button>}
+        : <KlockKnapp key={me.start ? 'start' : 'stopp'} kind={me.start ? 'start' : 'stopp'} disabled={stage !== 'running'} onClick={me.start ? begin : stop} />}
     </div>
   )
 }
