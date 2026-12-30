@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { skipIntro, expectPlayers, helaSpelet } from './helpers.js'
+import { skipIntro, expectPlayers, helaSpelet, leaveGame } from './helpers.js'
 import { joinGame } from './intro.js'
 
 test('två mobiler spelar från introduktion till minispel 2, pausar och startar igen', async ({ browser, page: tv }) => {
@@ -29,9 +29,7 @@ test('två mobiler spelar från introduktion till minispel 2, pausar och startar
   await phones[1].getByRole('button', { name: 'Starta' }).click()
   for (const screen of [tv, ...phones]) await expect(screen.getByText('Pausat')).toBeHidden()
 
-  phones[1].once('dialog', dialog => dialog.accept())
-  await phones[1].getByRole('button', { name: 'Lämna spelet' }).click()
-  await expect(phones[1].getByRole('status')).toContainText('Du har lämnat spelet')
+  await leaveGame(phones[1])
   await phones[0].getByRole('button', { name: 'Klar' }).click()
   await phones[0].getByRole('button', { name: 'Nästa' }).click()
   await expect(tv.getByTestId('phase')).toHaveText('Runda 3')

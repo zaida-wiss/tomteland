@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs'
 import { MongoClient } from 'mongodb'
 import type { ElfProfile } from '@tomteland/shared'
 import type { Game } from './engine.js'
+import { forgetDeparted } from './departed.js'
 
 export type Session = {
   _id: string
@@ -26,7 +27,8 @@ export interface Store {
   save(session: Session): Promise<void>
   countFailures(device: string, now: Date): Promise<number>
   recordFailure(device: string, expires: Date): Promise<void>
-  // Nattrensningen: utgångna spel, och spel avslutade före `finishedBefore` som inte har ett öppet rum.
+  // Nattrensningen: utgångna spel, spel avslutade före `finishedBefore` som inte har ett öppet rum,
+  // och riktiga namn på dem som lämnade före dess. Öppna rum sköter servern själv.
   purge(now: Date, finishedBefore: number, open: string[]): Promise<void>
   close(): void
 }
@@ -77,6 +79,13 @@ export function localStore(path: string): Store {
       db.prepare('DELETE FROM failures WHERE expires <= ?').run(now.getTime())
       db.prepare(`DELETE FROM sessions WHERE json_extract(data, '$.finishedAt') < ?
         AND id NOT IN (SELECT value FROM json_each(?))`).run(finishedBefore, JSON.stringify(open))
+      const rows = db.prepare(`SELECT id, data FROM sessions WHERE json_extract(data, '$.game.away') IS NOT NULL
+        AND id NOT IN (SELECT value FROM json_each(?))`).all(JSON.stringify(open))
+      for (const row of rows) {
+        const stored = JSON.parse(String(row.data)) as Session
+        const { session } = forgetDeparted(stored, finishedBefore)
+        if (session !== stored) db.prepare('UPDATE sessions SET data=? WHERE id=?').run(JSON.stringify(session), String(row.id))
+      }
     },
     close: () => db.close()
   }
@@ -117,6 +126,10 @@ export async function mongoStore(uri: string): Promise<Store> {
       await sessions.deleteMany({ $or: [
         { expires: { $lte: now } }, { finishedAt: { $lt: finishedBefore }, _id: { $nin: open } }
       ] })
+      for await (const stored of sessions.find({ 'game.away': { $exists: true }, _id: { $nin: open } })) {
+        const { session } = forgetDeparted(stored, finishedBefore)
+        if (session !== stored) await sessions.replaceOne({ _id: stored._id, version: stored.version }, session)
+      }
     },
     close: () => { void client.close() }
   }

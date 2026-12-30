@@ -6,6 +6,7 @@
 
 - ”Ta på dig hörlurar eller sänk volymen” när nissen ringer (i stage) – [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)
 - Hörda ledtrådar går att få upplästa i spelboken (i stage) – [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)
+- Varje nisse hör till en plats efter sin syssla (i stage) – [#901](https://github.com/zaida-wiss/tomteland/issues/901)
 - Spelboken stängs med ett kryss uppe till höger (i stage) – [#1304](https://github.com/zaida-wiss/tomteland/issues/1304)
 - Fast minispel per plats i Hela spelet, med Skridskoloppet och Paketet (i stage); prova loppet och paketet på riktiga mobiler och TV – [#1231](https://github.com/zaida-wiss/tomteland/issues/1231), [#1284](https://github.com/zaida-wiss/tomteland/issues/1284), [#1285](https://github.com/zaida-wiss/tomteland/issues/1285)
 - Välj mysterium och se det före start, utan lottning (i stage) – [#1277](https://github.com/zaida-wiss/tomteland/issues/1277)
@@ -119,6 +120,7 @@
 - Minispelets bakgrund fyller hela TV-skärmen, med alven i vänstra hörnet – [#1140](https://github.com/zaida-wiss/tomteland/issues/1140)
 - Skridskobanorna: nissarna står med fötterna på isen – [#1207](https://github.com/zaida-wiss/tomteland/issues/1207)
 - Ljudknappen på bildkorten visas bara för den som spelar som barn – [#1194](https://github.com/zaida-wiss/tomteland/issues/1194)
+- Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (byggt) – [#1306](https://github.com/zaida-wiss/tomteland/issues/1306)
 - Ledtrådar från samtal antecknas automatiskt – [#1215](https://github.com/zaida-wiss/tomteland/issues/1215) (byggt)
 - Alla 30 nissar kan misstänkas och vara skyldiga (byggt, i stage) – [#1217](https://github.com/zaida-wiss/tomteland/issues/1217)
 - Poäng på tid i alla minispel på tid – [#1218](https://github.com/zaida-wiss/tomteland/issues/1218)

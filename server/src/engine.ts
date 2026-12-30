@@ -57,6 +57,8 @@ export type Game = {
   phase: Phase
   players: string[]
   left: string[]
+  /** Det som den som har lämnat får tillbaka med QR-koden (#1306). `at` styr raderingen vid midnatt. */
+  away?: Record<string, { at: number, phase: Phase } & Kept>
   done: string[]
   paused: boolean
   starters: string[]
@@ -218,6 +220,8 @@ export type Command =
   /** Spelaren har hört det anonyma tipset och lägger på. */
   | { type: 'tipheard', player: string, id: string }
   | { type: 'done' | 'next' | 'pause' | 'resume' | 'leave', player: string }
+  /** Servern, när den som har lämnat skannar QR-koden igen (#1306). Ingen klient kan skicka det. */
+  | { type: 'rejoin', player: string }
   | { type: 'host', action: 'pause' | 'resume' | 'restart' | 'skip' | 'remove' | 'introdone' | 'stop' | 'swap' | 'sortsize' | 'sortmove' | 'sortredo', seat?: number, step?: HostStep, size?: number, to?: number }
   /** TV:n: berättarens klipp är slut. */
   | { type: 'narrated', clip: string }
@@ -544,7 +548,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (game.between) {
     if (command.type === 'timeout' || command.type === 'drop') return
     if (command.type === 'sync') return game
-    if (!['ready', 'override', 'leave', 'pause', 'resume', 'host'].includes(command.type)) return
+    if (!['ready', 'override', 'leave', 'rejoin', 'pause', 'resume', 'host'].includes(command.type)) return
   }
   // Berättarens tips (#1115) är ett eget kommando, så att det aldrig tar spelens tidsgränser.
   if (command.type === 'nudge') return context && nudgeDue(game, context.now) ? nudged(game, context, scripted(game)) : undefined
@@ -597,10 +601,11 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
     const moved = context && moveSkaters(game, command.moves)
     return moved && (timeoutSkating(moved, context) ?? moved)
   }
+  if (command.type === 'rejoin') return returnPlayer(game, command.player)
   const { player } = command
   if (game.phase === 'lobby' || !game.players.includes(player) || game.left.includes(player)) return
   const active = game.players.filter(p => !game.left.includes(p))
-  if (command.type === 'leave') return removePlayer(game, player)
+  if (command.type === 'leave') return removePlayer(game, player, context?.now)
   // Utan mysterium finns ingen nästa plats.
   if (command.type === 'next' && game.mode === 'mini') return
   if (command.type === 'pause') {
@@ -1018,7 +1023,28 @@ function extraMinigame(game: Game, active: string[]): Game | undefined {
     accusations: game.accusations?.filter(a => a.phase !== 'round-10') }
 }
 
-function removePlayer(game: Game, player: string): Game {
+// Det som tas bort när någon lämnar, och som läggs tillbaka när hen kommer tillbaka.
+type Kept = { coins?: number, advantages?: Advantage[], missions?: NonNullable<Game['missions']>[string], hack?: NonNullable<Game['hacks']>[string] }
+
+function returnPlayer(game: Game, player: string): Game | undefined {
+  if (!game.left.includes(player)) return
+  const { [player]: stash, ...away } = game.away ?? {}
+  const back: Game = { ...game, left: game.left.filter(p => p !== player), away }
+  if (!stash) return back
+  const { phase, coins, advantages, missions, hack } = stash
+  const moved = phase !== game.phase
+  return {
+    ...back,
+    ...coins !== undefined && { coins: { ...game.coins, [player]: coins } },
+    ...advantages && { advantages: { ...game.advantages, [player]: advantages } },
+    // Platsen har lämnats: ett startat uppdrag hann inte utföras, och en hackning gäller bara sin plats.
+    ...missions && { missions: { ...game.missions, ...moved ? withoutStarted({ [player]: missions }) : { [player]: missions } } },
+    ...hack && !moved && { hacks: { ...game.hacks, [player]: hack } }
+  }
+}
+
+function removePlayer(game: Game, player: string, now = 0): Game {
+  const kept = { at: now, phase: game.phase, coins: game.coins?.[player], advantages: game.advantages?.[player], missions: game.missions?.[player], hack: game.hacks?.[player] }
   const without = (list: string[]) => list.filter(p => p !== player)
   const coins = { ...game.coins }
   delete coins[player]
@@ -1029,7 +1055,7 @@ function removePlayer(game: Game, player: string): Game {
   const missions = game.missions && { ...game.missions }
   delete missions?.[player]
   // En tur som inte har börjat tas över av en annan (syncMatch).
-  return settle({ ...game, coins, ...advantages && { advantages }, ...hacks && { hacks }, ...missions && { missions }, ...game.drawing && { drawing: game.drawing.map(turn => turn.stage === 'waiting' ? turn : leaveTurn(turn, player)) }, left: [...game.left, player], done: without(game.done), starters: without(game.starters) })
+  return settle({ ...game, coins, ...advantages && { advantages }, ...hacks && { hacks }, ...missions && { missions }, ...game.drawing && { drawing: game.drawing.map(turn => turn.stage === 'waiting' ? turn : leaveTurn(turn, player)) }, left: [...game.left, player], away: { ...game.away, [player]: kept }, done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -1048,7 +1074,7 @@ function hostAction(game: Game, command: Extract<Command, { type: 'host' }>, con
   if (command.action === 'remove') {
     const { seat } = command
     const player = Number.isInteger(seat) ? game.players[seat! - 1] : undefined
-    return player && !game.left.includes(player) ? removePlayer(game, player) : undefined
+    return player && !game.left.includes(player) ? removePlayer(game, player, context?.now) : undefined
   }
   // Mobilen är offline eller urladdad: TV:n stoppar tiden för just den nissen (#518).
   if (command.action === 'stop') {
