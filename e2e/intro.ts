@@ -59,7 +59,7 @@ export async function takePhoto(phone: Page) {
 }
 
 // Nissarnas fasta namn: namnet följer kroppen (beslut 2026-12-28).
-export const NISSENAMN = 'Kanel|Gran|Knäck|Snö|Lingon|Peppar|Stjärna|Frost|Mistel|Kotte|Glögg|Björk|Tistel|Mandel|Natt|Kardemumma|Polka|Enris|Ljus|Skymning|Krydda|Mossa|Kola|Måne|Pärla|Järnek|Saffran|Glitter|Halm|Julros'
+export const NISSENAMN = 'Kanel-Nisse|Gran-Nisse|Knäck-Nisse|Snö-Nisse|Lingon-Nisse|Peppar-Nisse|Stjärna-Nisse|Fjäder-Nisse|Mistel-Nisse|Kotte-Nisse|Glögg-Nisse|Björk-Nisse|Tistel-Nisse|Mandel-Nisse|Natt-Nisse|Kardemumma-Nisse|Polka-Nisse|Clementin-Nisse|Ljus-Nisse|Skymning-Nisse|Krydda-Nisse|Nypon-Nisse|Kola-Nisse|Måne-Nisse|Pärla-Nisse|Järnek-Nisse|Saffran-Nisse|Glitter-Nisse|Halm-Nisse|Julros-Nisse'
 
 /** Bläddrar i lobbyn till kroppen med det namnet, så att ett prov inte beror på lotten. */
 export async function pickNisse(phone: Page, name: string) {

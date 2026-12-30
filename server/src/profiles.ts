@@ -28,8 +28,8 @@ export function withBodyNames(profiles: Session['profiles']): Session['profiles'
 // Påhittade, tokiga nissenamn att slumpa eller bläddra bland i Bara minispel.
 export const NISSE_NAMES = [
   'Kaos-Nisse', 'Bus-Nisse', 'Pyjamas-Nisse', 'Pepparkaks-Nisse', 'Gröt-Nisse', 'Lussekatts-Nisse',
-  'Snöbolls-Nisse', 'Kanel-Nisse', 'Glitter-Nisse', 'Skorstens-Nisse', 'Julskinks-Nisse', 'Pulka-Nisse',
-  'Knäck-Nisse', 'Glögg-Nisse', 'Tomtebloss-Nisse', 'Granbarrs-Nisse', 'Ljus-Nisse', 'Mjölkmustasch-Nisse',
+  'Snöbolls-Nisse', 'Kanelbulle-Nisse', 'Glitterbombs-Nisse', 'Skorstens-Nisse', 'Julskinks-Nisse', 'Pulka-Nisse',
+  'Knäckfinger-Nisse', 'Glöggmuggs-Nisse', 'Tomtebloss-Nisse', 'Granbarrs-Nisse', 'Ljusstumps-Nisse', 'Mjölkmustasch-Nisse',
   'Släd-Nisse', 'Fnatt-Nisse', 'Risgryns-Nisse', 'Prutt-Nisse', 'Fniss-Nisse', 'Rabalder-Nisse',
   'Hoppsan-Nisse', 'Plums-Nisse', 'Bråk-Nisse', 'Socker-Nisse', 'Tjosan-Nisse', 'Snurr-Nisse'
 ]

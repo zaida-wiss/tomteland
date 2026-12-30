@@ -46,8 +46,10 @@ Följden, som ägaren godtar: lösningen står i det offentliga repot och är de
 
 Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
 
-## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Inte byggt
+## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
+
+Vid bygget, ägaren har inte godkänt: Frost blev Fjäder-Nisse (pigg, visar vägen med sin lykta), Kotte-Nisses blyghet ersattes av att hen går turer med sin stav, Enris blev Clementin-Nisse och Mossa blev Nypon-Nisse. Fem påhittade namn i Bara minispel som krockade med kroppsnamnen byttes. Se [personligheterna](design/NISSE_PERSONLIGHET.md).
 
 ## 2026-12-30 – Nissarnas egenheter i nivåer, huvudvägen till vem (ägaren, [#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)). Byggt
 Ägaren: ”Så att alla nissar har någonting som man delar med hälften. […] någonting som man delar med en fjärdedel […] ungefär en åttondel […] Och sen någonting som är helt unikt.” ”De ska både vara överdrivet förtjusta i saker men också rädda för saker.” ”det ska ju vara det som gör att man kan komma framåt i att lösa mysteriet.” Och: ”nissarnas karaktärer ska vara lite olika beroende på vilket mysterium det blir.” Varje nisse har förtjusningar och rädslor, delade och egna, barnvänliga, och några har allergier. Ledtrådar om dem sållar steg för steg bland de misstänkta och är huvudvägen till vem. Karaktärerna skiljer sig mellan mysterierna.
