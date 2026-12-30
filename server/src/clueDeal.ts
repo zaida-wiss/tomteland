@@ -74,6 +74,6 @@ export function heardClues(game: Game, player: string): NonNullable<GameView['cl
     const own = clues(game, ref, player)
     const out: NonNullable<GameView['clues']>[number]['out'] = {}
     for (const clue of own) out[clue.field] = [...new Set([...out[clue.field] ?? [], ...clue.out])]
-    return { id: String(ref), text: clueText(own), out }
+    return { id: String(ref), text: clueText(own), clip: clueClip(own), out }
   })
 }

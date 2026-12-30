@@ -4,7 +4,7 @@ import { joinGame, pickNisse } from './intro.js'
 
 // Beslut 2026-12-23 (grillning av #429): på korta mobiler (under 600 px höjd) krymper marginalen i rubriken
 // och i rutan "Snart minispel", så att runda 2 med fyra spelare ryms på 320×568 utan att något kapas.
-const names = ['Kardemumma', 'Skymning', 'Stjärna', 'Saffran']
+const names = ['Kardemumma-Nisse', 'Skymning-Nisse', 'Stjärna-Nisse', 'Saffran-Nisse']
 
 async function join(browser: Browser, tv: Page) {
   await tv.goto('/')

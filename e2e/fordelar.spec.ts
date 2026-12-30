@@ -14,7 +14,7 @@ const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
 // Det längsta nissenamnet. Har man den kroppen, ska det varken delas eller knuffa ut något (#758).
-const LONGEST = 'Kardemumma'
+const LONGEST = 'Kardemumma-Nisse'
 
 async function start(browser: Browser, tv: Page, counts: number[], targets: number[] = [], names: (string | undefined)[] = []) {
   await tv.goto('/')
@@ -120,7 +120,7 @@ test('lådan går att svepa, trycka på och nå med tangentbord, och nio fördel
 
 test('fliken täcker inget under Would you rather och charaden på 320 × 568', async ({ browser, page: tv }) => {
   test.slow()
-  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Skymning'])
+  const phones = await start(browser, tv, [0, 0], [], [LONGEST, 'Skymning-Nisse'])
   const clear = async (phone: Page, name: string) => {
     const button = (await phone.getByRole('button', { name, exact: true }).boundingBox())!
     const flik = (await tab(phone).boundingBox())!
@@ -150,7 +150,7 @@ test('fliken täcker inget under Would you rather och charaden på 320 × 568', 
 
 // #632: man trycker på fördelen, väljer spelare när det krävs och bekräftar med Använd.
 test('en vald fördel visar vad den gör, och spelare väljs före Använd', async ({ browser, page: tv }) => {
-  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel', LONGEST])
+  const [phone, other] = await start(browser, tv, [5, 0], [2], ['Kanel-Nisse', LONGEST])
   const region = drawer(phone)
   const use = region.getByRole('button', { name: 'Använd', exact: true })
   const check = async (view: string) => {

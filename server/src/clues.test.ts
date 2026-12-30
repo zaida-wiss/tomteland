@@ -258,6 +258,8 @@ it('det anonyma samtalet ger spelarens egen ledtråd ur mysteriet, och den spara
   const [first] = heard(game, 'p0')
   expect(first!.text).toBe(own.map(clue => sentence(clue.id)).join(' '))
   for (const clue of own) expect(first!.out[clue.field]).toEqual(expect.arrayContaining(clue.out))
+  // #1229: ledtråden går att spela upp igen efter att man har lagt på, med samma klipp som i samtalet.
+  expect(first!.clip).toBe(call.clip)
   // Bara mottagaren får ledtråden, aldrig TV:n.
   expect(heard(game, 'p1')).toEqual([])
   expect(view(game, 'p1', later)).not.toHaveProperty('clues')

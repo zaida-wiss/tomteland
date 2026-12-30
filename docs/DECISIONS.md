@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Ledtrådarna i spelboken går att få upplästa (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303), [#1229](https://github.com/zaida-wiss/tomteland/issues/1229)). Byggt
+Både barn och vuxna får sina ledtrådar i spelboken, och varje ledtråd går att läsa upp. Barn kan spela upp samtalet igen efter att de har lagt på, med en ljudknapp vid ledtråden. Tolkningar, ej bekräftade: vuxna får samma knapp; ledtråden står både i listan och som egen punkt i anteckningarna. Står i [mobilen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
 ## 2026-12-30 – Vuxna får ledtrådarna antecknade men sätter misstankarna själva (ägaren, [#1303](https://github.com/zaida-wiss/tomteland/issues/1303))
 Ägaren: ”på vuxenläget skall alla ledtrådar komma in automatiskt i anteckningsboken., men du måste misstänka grader själv”. Barnläget är oförändrat (#949). Det fanns redan i koden; nu vaktas det av ett test. Står i [mobilen](specs/MOBIL_SPEC.md).
 
@@ -46,8 +49,10 @@ Följden, som ägaren godtar: lösningen står i det offentliga repot och är de
 
 Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
 
-## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Inte byggt
+## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
+
+Vid bygget, ägaren har inte godkänt: Frost blev Fjäder-Nisse (pigg, visar vägen med sin lykta), Kotte-Nisses blyghet ersattes av att hen går turer med sin stav, Enris blev Clementin-Nisse och Mossa blev Nypon-Nisse. Fem påhittade namn i Bara minispel som krockade med kroppsnamnen byttes. Se [personligheterna](design/NISSE_PERSONLIGHET.md).
 
 ## 2026-12-30 – Nissarnas egenheter i nivåer, huvudvägen till vem (ägaren, [#1270](https://github.com/zaida-wiss/tomteland/issues/1270), [#1269](https://github.com/zaida-wiss/tomteland/issues/1269)). Byggt
 Ägaren: ”Så att alla nissar har någonting som man delar med hälften. […] någonting som man delar med en fjärdedel […] ungefär en åttondel […] Och sen någonting som är helt unikt.” ”De ska både vara överdrivet förtjusta i saker men också rädda för saker.” ”det ska ju vara det som gör att man kan komma framåt i att lösa mysteriet.” Och: ”nissarnas karaktärer ska vara lite olika beroende på vilket mysterium det blir.” Varje nisse har förtjusningar och rädslor, delade och egna, barnvänliga, och några har allergier. Ledtrådar om dem sållar steg för steg bland de misstänkta och är huvudvägen till vem. Karaktärerna skiljer sig mellan mysterierna.
@@ -1576,3 +1581,7 @@ Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/128
 
 ## 2026-12-30 – Alla minispel ger ungefär lika många poäng (ägaren, [#1241](https://github.com/zaida-wiss/tomteland/issues/1241), [#1242](https://github.com/zaida-wiss/tomteland/issues/1242))
 Ägaren: alla minispel ska ge poäng, ”ju mer rätt eller ju mer snabb eller så, desto mer poäng ska du få” och ”försök att justera så att det blir rättvist och alla spel ger ungefär lika många poäng”. Ersätter potten på 50 per spelare (2026-12-19), Would you rathers 50 och 10 (#578), 50 för en klarad utmaning i Säker på det?, och summan av omgångarna i Julcharader, Rita-gissa, skridskoåkningen och Paketet. Ett minispel ger högst 80 och oftast 40–60. Reglerna och tolkningarna står i [minispelen](specs/minispel/README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242).
+
+## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
+"Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
