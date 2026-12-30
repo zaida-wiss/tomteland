@@ -5,7 +5,7 @@ import { GissaTidenMobil, GissaTidenTv } from './GissaTiden'
 
 type Timing = NonNullable<GameView['timing']>
 const names = ['Kanel', 'Snöa', 'Gran']
-const mobile = (timing: Timing) => renderToStaticMarkup(<GissaTidenMobil timing={timing} stop={() => {}} redo={() => {}} />)
+const mobile = (timing: Timing) => renderToStaticMarkup(<GissaTidenMobil timing={timing} begin={() => {}} stop={() => {}} redo={() => {}} />)
 const tv = (timing: Timing) => renderToStaticMarkup(<GissaTidenTv timing={timing} names={names} />)
 
 it('TV:n räknar ner och ber alla vända mobilen', () => {

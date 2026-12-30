@@ -112,6 +112,21 @@ Som före spelet (tolkning, ej bekräftad): alla kvarvarande väntas in, även f
 
 Minispelen visar spelarens förnamn, inte nissenamnet. Visas båda står det egna namnet störst. Utan skrivet namn visas nissenamnet. Två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. Se [beslutet](../../DECISIONS.md) för undantagen i mysteriet.
 
+## Tidtagningens knappar (ägaren 2026-12-30, #1262)
+Gäller alla moment där en spelare stoppar en klocka: [Gissa tiden](tvaminuterskanslan.md), [Sorteringskampen](sorteringskampen.md), [Ballongtävlingen](ballongtavling.md) och [Säker på det?](ska-vi-sla-vad.md). Ett nytt sådant moment får samma knappar (`web/src/KlockKnapp.tsx`).
+
+- Barn har en grön knapp **Start** och sedan en röd **Stopp**.
+- Vuxna har ingen Start. Klockan går igång av sig själv och de har bara röd Stopp.
+- Färgen är aldrig ensam signal: Start har en pil, Stopp en fyrkant, och båda har texten.
+
+Tolkningar, ej bekräftade:
+
+- Barnets tid räknas från det egna trycket på Start, så att ett barn som trycker sent inte förlorar tid.
+- Trycker barnet inte går klockan igång av sig själv, så att spelet inte kan fastna: tio sekunder efter den gemensamma starten, i Säker på det? 30 sekunder efter att satsningen har stängt. Knappen blir då Stopp.
+- Den vuxnas klocka i Säker på det? går igång tio sekunder efter att satsningen har stängt, så att man hinner läsa uppdraget. TV:n och mobilen räknar ned.
+- Tidsgränsen på sex minuter räknas från den gemensamma starten.
+- ”Jag missade” stoppar också klockan och är därför röd, med sin egen text.
+
 ## Poäng på tid (ägaren 2026-12-30, #1218)
 Ägaren: ”Ju snabbare du är, desto bättre poäng får du.” Ett poäng mindre varannan sekund: med två minuters speltid 80 direkt, 20 när tiden är slut och 0 om man inte klarar det. Poängen är spelarens tomtepengar. Någon pott delas inte. Ersätter ordningspoängen 80, 70, 60 (#1201) och potten efter placering i spelen nedan.
 

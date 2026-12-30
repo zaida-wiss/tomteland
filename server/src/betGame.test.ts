@@ -41,8 +41,8 @@ it('har samma muntliga utmaningar och tider som specen', () => {
 it('ger den första på tur ett par i sin version, på TV:n och den egna mobilen', () => {
   const game = withPair(start(), HALF_MINUTE)
   const challenge = { text: 'Säg 6 sminkprodukter', seconds: 30, hold: false, clip: 'saker-1-vuxen' }
-  expect(tv(game)).toEqual({ stage: 'ready', actor: 1, challenge })
-  expect(view(game, 'a').bet).toEqual({ stage: 'ready', actor: 1, challenge, mine: true })
+  expect(tv(game)).toEqual({ stage: 'ready', actor: 1, challenge, startsIn: 10000 })
+  expect(view(game, 'a', 1000).bet).toEqual({ stage: 'ready', actor: 1, challenge, startsIn: 10000, mine: true })
   expect(view(game, 'b').bet).toEqual({ stage: 'ready', actor: 1, mine: false })
 })
 

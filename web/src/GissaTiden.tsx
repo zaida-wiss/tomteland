@@ -5,6 +5,7 @@ import { Resultattabell, type Resultatprofiler } from './Resultattabell'
 import { Vantevy } from './Vantevy'
 import { ReadyCall } from './ReadyCall'
 import { ReadAloud } from './ReadAloud'
+import { KlockKnapp } from './KlockKnapp'
 
 type Timing = NonNullable<GameView['timing']>
 
@@ -117,8 +118,8 @@ export function GissaTidenTv({ timing, names, profiles }: { timing: Timing, name
   )
 }
 
-// Mobilen: en enda stor knapp. Inget här får avslöja hur lång tid som har gått.
-export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: () => void, redo: () => void }) {
+// Mobilen: en enda stor knapp, för barn först Start (#1262). Inget här får avslöja hur lång tid som har gått.
+export function GissaTidenMobil({ timing, begin, stop, redo }: { timing: Timing, begin: () => void, stop: () => void, redo: () => void }) {
   const { me, stage } = timing
   return (
     <div className="gissatiden">
@@ -127,7 +128,7 @@ export function GissaTidenMobil({ timing, stop, redo }: { timing: Timing, stop: 
         : me.stopped ? (stage === 'done' ? <p role="status"><span aria-hidden="true">✓</span> Du har stoppat. Titta på TV:n.</p> : <Vantevy detalj="Du har stoppat" />)
         : stage === 'ready' ? (me.redo ? <ReadyCall onReady={redo} /> : <p role="status">Titta på TV:n.</p>)
         : stage === 'done' ? <p role="status">Titta på TV:n.</p>
-        : <button className="gissatiden-stopp nasta" disabled={stage === 'countdown'} onClick={stop}>Stopp</button>}
+        : <KlockKnapp key={me.start ? 'start' : 'stopp'} kind={me.start ? 'start' : 'stopp'} disabled={stage === 'countdown'} onClick={me.start ? begin : stop} />}
     </div>
   )
 }

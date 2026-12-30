@@ -65,6 +65,10 @@ export function settle(attempt: Attempt, event: Event): Attempt | undefined {
 
 /** Hur länge resultatet visas innan turen går vidare. */
 const RESULT_TIME = 6000
+/** Så länge läser en vuxen sitt uppdrag innan klockan går igång av sig själv (#1262). */
+const ADULT_WAIT = 10000
+/** Ett barn startar själv. Trycker ingen går klockan igång efter en stund, så att spelet inte fastnar. */
+const CHILD_WAIT = 30000
 /** Ett tryck så här tätt efter starten är ett dubbeltryck på Starta, inte Stopp. */
 const DOUBLE_TAP = 1000
 
@@ -84,7 +88,7 @@ export type Bet = {
   /** Rösterna efter utmaningen: sant betyder klarad. Hur någon röstade visas aldrig. */
   votes?: Record<string, boolean>
   attempt?: Attempt
-  /** Till när resultatet visas. Satsningen har ingen tidsgräns (#1013). */
+  /** Till när klockan går igång av sig själv, eller till när resultatet visas. Satsningen har ingen tidsgräns (#1013). */
   until?: number
   /** Satt under paus. */
   frozenAt?: number
@@ -164,7 +168,7 @@ export function betCloses(bet: Bet): number {
   if (bet.finished) return Infinity
   if (bet.stage === 'running') return bet.attempt!.startedAt + limit(bet.attempt!)
   // Under omröstningen går ingen klocka.
-  return bet.stage === 'result' ? bet.until! : Infinity
+  return bet.stage === 'result' || bet.stage === 'ready' ? bet.until ?? Infinity : Infinity
 }
 
 /** De som tittade på: anslutna, kvar i spelet och inte med i laget som gjorde utmaningen. */
@@ -209,14 +213,19 @@ export function betVote(game: Game, player: string, cleared: boolean, context: R
   return tally({ ...game, bet: { ...bet, votes: { ...bet.votes, [player]: cleared } } }, context)
 }
 
-/** Mobilens tryck: Starta klockan, Stopp eller Jag missade. Bara den som är på tur. */
+const wait = (bet: Bet) => version(bet) === 'child' ? CHILD_WAIT : ADULT_WAIT
+
+function run(game: Game, bet: Bet, now: number): Game {
+  const { seconds, hold } = ORAL_PAIRS[bet.pair]![version(bet)]
+  return { ...game, bet: { ...bet, stage: 'running', until: undefined, attempt: { version: version(bet), seconds, hold, startedAt: now } } }
+}
+
+/** Mobilens tryck: Start (bara barn), Stopp eller Jag missade. Bara den som är på tur. */
 export function betTap(game: Game, player: string, tap: 'begin' | 'stop' | 'missed', context: RoundContext): Game | undefined {
   const { bet } = game
   if (!bet || bet.finished || game.paused || bet.queue[0] !== player) return
   if (tap === 'begin') {
-    if (bet.stage !== 'ready') return
-    const { seconds, hold } = ORAL_PAIRS[bet.pair]![version(bet)]
-    return { ...game, bet: { ...bet, stage: 'running', attempt: { version: version(bet), seconds, hold, startedAt: context.now } } }
+    return bet.stage === 'ready' && version(bet) === 'child' ? run(game, bet, context.now) : undefined
   }
   const attempt = bet.attempt
   if (bet.stage !== 'running' || !attempt || context.now - attempt.startedAt < DOUBLE_TAP) return
@@ -241,12 +250,13 @@ export function syncWagers(game: Game, context?: RoundContext): Game {
   if (bet.stage === 'vote') return tally(game, context)
   if (bet.stage !== 'betting') return game
   if (eligible(game, bet, context.online).length) return game
-  return { ...game, bet: { ...bet, stage: 'ready', until: undefined } }
+  return { ...game, bet: { ...bet, stage: 'ready', until: context.now + wait(bet) } }
 }
 
 export function timeoutBet(game: Game, context: RoundContext): Game | undefined {
   const bet = game.bet!
   if (game.paused || betCloses(bet) > context.now) return
+  if (bet.stage === 'ready') return run(game, bet, context.now)
   if (bet.stage === 'running') return decide(game, { type: 'timeout', now: context.now }, context.online)
   // Den som inte är ansluten väntar till sist, så att ingen blir stående på en tur.
   const rest = bet.queue.slice(1)
@@ -255,11 +265,11 @@ export function timeoutBet(game: Game, context: RoundContext): Game | undefined 
 }
 
 /** Spelledaren byter till ett nytt par innan klockan har startat. */
-export function swapPair(game: Game): Game | undefined {
+export function swapPair(game: Game, now: number): Game | undefined {
   const { bet } = game
   if (!bet || bet.finished || bet.stage !== 'ready') return
   const pair = draw(bet.used)
-  return pair === undefined ? undefined : { ...game, bet: { ...bet, pair, used: [...bet.used, pair] } }
+  return pair === undefined ? undefined : { ...game, bet: { ...bet, pair, used: [...bet.used, pair], until: now + wait(bet) } }
 }
 
 /** Tar bort den som har lämnat och fryser tiden under paus. I lag tar nästa i laget över. */
@@ -302,6 +312,10 @@ export function betView(game: Game, bet: Bet, player: string | undefined, now: n
     actor: seat(actor),
     ...(bet.stage === 'betting' ? player !== undefined && !groupOf(bet, actor).includes(player)
       : player === undefined || mine || bet.stage === 'vote') && { challenge: { text, seconds, hold, clip: betClip(bet.pair, version(bet)) } },
+    // En vuxen och TV:n ser nedräkningen till den egna starten. Ett barn har Start i stället (#1262).
+    ...bet.stage === 'ready' && bet.until !== undefined && version(bet) === 'adult' && (player === undefined || mine)
+      && { startsIn: Math.max(0, bet.until - (bet.frozenAt ?? now)) },
+    ...bet.stage === 'ready' && version(bet) === 'child' && mine && { start: true as const },
     ...bet.stage === 'running' && seconds !== null && { remaining: Math.max(0, attempt!.startedAt + seconds * 1000 - (bet.frozenAt ?? now)) },
     // Hur många av dem som tittade och inte har röstat än, bara på TV:n.
     ...bet.stage === 'vote' && player === undefined && { votesLeft: watchers(game, bet, online ?? game.players).filter(p => !(p in bet.votes!)).length },
