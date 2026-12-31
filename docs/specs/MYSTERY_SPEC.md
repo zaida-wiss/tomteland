@@ -43,6 +43,7 @@ Allt är förbestämt: varje mysterium har en fast **vem**, **vad**, **var** och
 - **Platsen** är dit spåren leder: där saken, föremålet eller den skyldige hamnade. Den nämns aldrig i larmet.
 - **Föremålet** är det som faktiskt användes, inte något som bara fanns i närheten.
 - **Orsaken** står rakt ut i förklaringen, och varje steg följer av det förra.
+- Något går fel på ett sätt som kan hända på riktigt, och slutet har en överraskning. Hålet i isen är förebilden.
 - Förklaringen säger inte emot larmet, mysteriets bild, nissens karaktär eller någon ledtråd.
 
 ## Sanna ledtrådar i första versionen (ägaren 2026-12-30)
