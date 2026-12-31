@@ -58,5 +58,11 @@ Delade ledtrådar och köpta samtal ger inte alla fyra tidigare (tolkning 2026-1
 
 Tjuvkika ger en annan spelares ledtråd men aldrig den sista (samtal 9). Utan den finns alltid minst två möjliga föremål, hur många ledtrådar man än har samlat. Den räknas som köpt information i spridningsgränsen nedan (tolkning 2026-12-30, ej bekräftad, [#497](https://github.com/zaida-wiss/tomteland/issues/497)).
 
+## Aldrig samma ledtråd två gånger (ägaren 2026-12-31, #1364)
+En spelare får aldrig höra eller se samma mening två gånger som ny ledtråd, varken i fria samtal, köpta samtal eller med Tjuvkika. Att själv spela upp den igen går bra. Tjuvkika ger bara det nya. Finns inget nytt står och läses ”Här fanns det inga nya ledtrådar att hämta tyvärr.”, och fördelen är kvar. Ett samtal utan nytt att ge säljs inte. Ett eget samtal där allt redan är hört säger en annan ny, sann mening (tolkning, ej bekräftad).
+
+## Små och många ledtrådar (ägaren 2026-12-31, #1328, inte byggt)
+En kort ledtråd per samtal eller meddelande, och många små ledtrådar. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Öppet: kanske cirka 80 ledtrådar behövs för att lösa, och om de räknas för hela gruppen eller för varje spelare. I dag har ett samtal två till fem meningar.
+
 ## Spridningsgräns för köpt information (2026-12-20, ändrad 2026-12-26)
 Identisk köpt information får tilldelas högst två unika spelare vid 2–10 deltagare, fyra vid 11–20 och sex vid 21–30. Gränsen gäller inte de fria samtalen (ägaren 2026-12-26). Den gäller sammantaget över köpta samtal och köpta informationsfördelar, inklusive Alibikollen (verifierat giltigt alibi för en nisse). Samma sakuppgift räknas gemensamt även om formulering eller kanal skiljer sig. Upprepad visning eller uppläsning för samma mottagare ökar inte antalet unika mottagare. Muntlig informationsdelning mellan spelare omfattas inte. Acceptans: kontrollera gränserna vid 2, 10, 11, 20, 21 och 30 deltagare samt samma sakuppgift över flera privata kanaler. Öppet: hur deltagarantalet fastställs vid permanent utträde och hur Alibikollens nisse väljs.

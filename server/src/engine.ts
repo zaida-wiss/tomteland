@@ -11,7 +11,7 @@ import { lettersActive, lettersView, play as playLetters, skipLetters, syncLette
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
 import { helloClip } from './callClips.js'
-import { clueForSale, clueToPeek, freeRef, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
+import { clueForSale, clueToPeek, freeRef, heardClues, spoken as spokenClue, withSpares, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, drawExtra, drawPlaces, orderFor, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -121,6 +121,8 @@ export type Game = {
   heard?: Record<string, string[]>
   /** Ledtrådarna ur köpta samtal (#904). */
   bought?: Record<string, Ref[]>
+  /** Vad ett eget samtal säger när Tjuvkika redan har gett allt i det (#1364), per spelare och samtal. */
+  spare?: Record<string, Record<number, string>>
   /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
   missionBought?: Record<string, Phase>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
@@ -868,7 +870,7 @@ function peekAt(game: Game, spent: Game, player: string, target: string, record:
     return { ...game, answers, ...!told && { used: record(false) } }
   }
   const bought = { ...game.bought, [player]: [...game.bought?.[player] ?? [], ref] }
-  return logged({ ...spent, answers, bought, used: record(true) }, player, ref)
+  return withSpares(logged({ ...spent, answers, bought, used: record(true) }, player, ref), player)
 }
 
 // Bara den första gäller före ett minispel, och bara en julcharad har någon att peka ut.
@@ -952,9 +954,11 @@ function callView(game: Game, player: string): GameView['call'] {
   const unheard = call && !call.done ? call : undefined
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
-  const open = canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined)
+  const buyable = canBuy(game, player)
+  const open = buyable && (!game.mystery || clueForSale(game, player) !== undefined)
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open, ...open && !canBuyMission(game, player) && { mission: false as const },
+    price: CALL_PRICE, coins: spendable(game, player), open, ...buyable && !open && { none: true as const },
+    ...buyable && !canBuyMission(game, player) && { mission: false as const },
     ...unheard && !active && { queued: true as const },
     ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }

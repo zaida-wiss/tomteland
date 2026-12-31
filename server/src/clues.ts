@@ -93,6 +93,8 @@ const FREE: Record<string, { id: string, text: string }> = {
 }
 
 export const PSST = 'Psst … jag har hört något.'
+// Tjuvkika utan något nytt (ägaren 2026-12-31, #1364). Samma text står på mobilen.
+const NO_NEW = 'Här fanns det inga nya ledtrådar att hämta tyvärr.'
 const TEXTS: Record<string, string> = Object.fromEntries([
   ...TRAITS.flatMap(trait => trait.groups.flatMap(group =>
     [[group.key, group.yes], ...group.no ? [['inte-' + group.key, group.no]] : []])),
@@ -106,7 +108,7 @@ export const clueClip = (clues: Clue[]) => ['psst', ...clues.map(clue => clue.id
 
 /** Manus för de förinspelade nissrösterna (scripts/voice.mjs). */
 export function clueManuscript(): Record<string, string> {
-  return Object.fromEntries([['ledtrad-psst', PSST], ...Object.entries(TEXTS).map(([id, text]) => ['ledtrad-' + id, text])])
+  return Object.fromEntries([['ledtrad-psst', PSST], ['ledtrad-inga-nya', NO_NEW], ...Object.entries(TEXTS).map(([id, text]) => ['ledtrad-' + id, text])])
 }
 
 const free = (field: Field, value: string): Clue => ({ id: FREE[value]?.id ?? 'fri-' + value, field, out: [value] })

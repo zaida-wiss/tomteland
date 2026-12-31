@@ -25,6 +25,9 @@ export function usable(game: GameView, kind?: Advantage['kind']) {
 
 export const NAMES = Object.fromEntries(Object.entries(KINDS).map(([kind, { name }]) => [kind, name])) as Record<Advantage['kind'], string>
 
+// Samma text som klippet `ledtrad-inga-nya` (#1364).
+const NO_NEW = 'Här fanns det inga nya ledtrådar att hämta tyvärr.'
+
 // Vad den använda fördelen visade (#497, #498). Bara på den egna mobilen.
 export function FordelSvar({ answer: { kind, seat, found, text, clip }, names = [], close }: { answer: NonNullable<GameView['answer']>, names?: string[], close: () => void }) {
   const who = names[seat - 1] ?? 'Nisse ' + seat
@@ -32,8 +35,9 @@ export function FordelSvar({ answer: { kind, seat, found, text, clip }, names = 
     <div className="fordel-svar" role="status">
       <h2><Bild name={kind} />{KINDS[kind].name}: {who}</h2>
       <p>{kind === 'reveal' ? found ? `${who} hade ett uppdrag. Nu har det misslyckats.` : `${who} har inget aktiverat uppdrag.`
-        : found ? text : `${who} har ingen ny ledtråd. Din ${KINDS[kind].name} är kvar.`}</p>
+        : found ? text : `${NO_NEW} Din ${KINDS[kind].name} är kvar.`}</p>
       {found && clip && <ReadAloud clip={clip} />}
+      {kind === 'peek' && !found && <ReadAloud clip="ledtrad-inga-nya" />}
       <button type="button" className="nasta" onClick={close}>Stäng</button>
     </div>
   )

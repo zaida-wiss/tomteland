@@ -193,6 +193,8 @@ export interface GameView {
     open: boolean
     /** `false` när ett samtal går att köpa men inte ett uppdrag, efter ett samtal på platsen. */
     mission?: false
+    /** Köp är öppna, men det finns ingen ny ledtråd att sälja (#1349). Uppdrag går ändå att köpa. */
+    none?: true
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
