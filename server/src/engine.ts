@@ -3,7 +3,7 @@ import { presentation, framkommet, alarmText } from './presentation.js'
 import { NISSAR, NISSE_IDS } from './nisseTexter.js'
 import { explanation, sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { narration, narrationManuscript, narrationWords, scripted, larmId } from './narration.js'
+import { narration, narrationManuscript, narrationWords, scripted, larmId, losningId } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
 import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, swapActor, swapCandidates, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
@@ -1343,8 +1343,9 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  const told = explanation(game.mystery!.story ?? game.mystery!.event, culprit)
-  return { culprit, item, place, motive, event: game.mystery!.event, ...told && { story: told } }
+  const name = game.mystery!.story ?? game.mystery!.event
+  const told = explanation(name, culprit)
+  return { culprit, item, place, motive, event: game.mystery!.event, ...told && { story: told, clip: losningId(name) } }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -1499,7 +1500,7 @@ const placeAt = (game: Game) => game.phase.startsWith('round-') ? game.places?.[
 function alarmView(game: Game): GameView['alarm'] {
   const { mystery, phase } = game
   if (!mystery || phase === 'lobby' || phase === 'intro' || game.wyr || game.summary === 'wyr') return
-  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event }
+  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event, ...mystery.story && { story: mystery.story } }
 }
 
 const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result'] as const

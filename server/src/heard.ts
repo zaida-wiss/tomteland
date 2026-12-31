@@ -1,6 +1,7 @@
 import type { Framkommet } from '@tomteland/shared'
 import { ALLERGIES, allergyOf, type Allergy } from './allergies.js'
 import { heardSentences } from './clueDeal.js'
+import { visibleTrait } from './clues.js'
 import { LEVELS } from './egenheter.js'
 import type { Game } from './engine.js'
 import { NISSAR } from './nisseTexter.js'
@@ -35,6 +36,10 @@ export function aboutNissar(game: Game, player: string, villagers: { id: string,
     for (const [id, groups] of Object.entries(game.mystery?.egenheter ?? {})) {
       if (groups[i] === Number(group)) add(id, { text: LEVELS[i]!.texts[Number(group)]!.about, private: true })
     }
+  }
+  // Detsamma för hår och luva (#1391). Ledtråden kan höras både som ja och nej.
+  for (const trait of new Set(heardSentences(game, player).flatMap(clue => visibleTrait(clue.id) ?? []))) {
+    for (const id of trait.members) add(id, { text: trait.about!, private: true })
   }
   for (const found of game.found ?? []) {
     if (NISSAR[found.about] && (!found.player || found.player === player)) add(found.about, { text: found.text, ...found.player && { private: true as const } })

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { antecknaLedtradar, graUtUteslutna, taEmotLedtradar } from './ledtradsbok'
+import { graUtUteslutna, taEmotLedtradar } from './ledtradsbok'
 import { misstankar, START } from './misstankar'
 import { spelbok, type Lager } from './spelbokslager'
 
@@ -12,20 +12,14 @@ const forsta = { id: '0', text: 'Den skyldige har blont hår.', clip: 'ledtrad-x
 const andra = { id: 'fri-N03', text: 'Det var inte Knäck.', clip: 'ledtrad-x', out: { culprit: ['N03'], place: ['torget'] } }
 const listor = { culprit: ['N01', 'N02', 'N03'], item: ['lykta'], place: ['torget', 'bastun'], motive: ['Blev arg'] }
 
-it('varje hörd ledtråd blir en egen punkt under det spelaren själv har skrivit, en gång', () => {
+// Ägaren 2026-12-31 (#1393): ledtrådarna står bara i listan med ljudknappar. Anteckningsfältet är spelarens eget.
+it.each([false, true])('en hörd ledtråd rör aldrig spelarens egna anteckningar (barn: %s)', barn => {
   const l = lager()
+  taEmotLedtradar(l, 'r', [forsta], barn, listor)
+  expect(spelbok(l, 'r').las()).toBe('')
   spelbok(l, 'r').skriv('• Fråga Kim')
-  expect(antecknaLedtradar(l, 'r', [forsta])).toBe('• Fråga Kim\n• Den skyldige har blont hår.')
-  expect(antecknaLedtradar(l, 'r', [forsta])).toBeUndefined()
-  expect(antecknaLedtradar(l, 'r', [forsta, andra])).toBe('• Fråga Kim\n• Den skyldige har blont hår.\n• Det var inte Knäck.')
-})
-
-it('en raderad punkt kommer inte tillbaka, men samma nummer i ett nytt spel antecknas', () => {
-  const l = lager()
-  antecknaLedtradar(l, 'r', [forsta])
-  spelbok(l, 'r').skriv('')
-  expect(antecknaLedtradar(l, 'r', [forsta])).toBeUndefined()
-  expect(antecknaLedtradar(l, 'r', [{ ...forsta, text: 'Den skyldige har rött hår.' }])).toBe('• Den skyldige har rött hår.')
+  taEmotLedtradar(l, 'r', [forsta, andra], barn, listor)
+  expect(spelbok(l, 'r').las()).toBe('• Fråga Kim')
 })
 
 it('det uteslutna gråas, och barnets egen ändring efteråt står kvar', () => {
@@ -45,19 +39,18 @@ it('väntar med en ledtråd tills listorna finns', () => {
   expect(graUtUteslutna(l, 'r', [andra], listor)).toBe(true)
 })
 
-// #1303 (ägaren 2026-12-30): i vuxenläget antecknas allt av sig själv, men misstankegraderna sätter man själv.
-it('i vuxenläget hamnar ledtråden i boken och misstankegraderna är oförändrade', () => {
+// #1303 (ägaren 2026-12-30): i vuxenläget sätter man misstankegraderna själv.
+it('i vuxenläget är misstankegraderna oförändrade', () => {
   const l = lager()
   const bok = misstankar(l, 'r')
   bok.satt(0, 5, 'culprit')
-  expect(taEmotLedtradar(l, 'r', [forsta, andra], false, listor)).toEqual({ text: '• Den skyldige har blont hår.\n• Det var inte Knäck.', gratt: false })
-  expect(spelbok(l, 'r').las()).toContain('Det var inte Knäck.')
+  expect(taEmotLedtradar(l, 'r', [forsta, andra], false, listor)).toBe(false)
   expect(bok.las(3, 'culprit')).toEqual([5, START, START])
   expect(bok.las(2, 'place')).toEqual([START, START])
 })
 
-it('för barn antecknas ledtråden och det uteslutna gråas', () => {
+it('för barn gråas det uteslutna', () => {
   const l = lager()
-  expect(taEmotLedtradar(l, 'r', [andra], true, listor)).toEqual({ text: '• Det var inte Knäck.', gratt: true })
+  expect(taEmotLedtradar(l, 'r', [andra], true, listor)).toBe(true)
   expect(misstankar(l, 'r').las(2, 'place')).toEqual([0, START])
 })

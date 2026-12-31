@@ -3,6 +3,26 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Misstankevyn enligt ägarens skiss (ägaren, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)). Byggt
+Ägaren: ”Vi ska uppdatera ui och ux såhär”, med [skissen](design/referens/detektivbok-mobil-misstankar.webp). Boken heter ”Detektivbok” i vyn, och varje misstänkt är ett kort med bild, namn, ljudknapp, kryss och fem punkter på en linje. En guldkula visar graden och går att dra. Ersätter fyllda och tomma märken (#575). Krysset finns på skissen och är kvar; det ersätter att krysset skulle bort (2026-12-25). För listan gäller skissen före ”utan reglage” (2026-12-20). Står i [designsystemet](design/DESIGN_SYSTEM.md#fingerstyrning-utan-reglage-beslut-2026-12-20-ägaren).
+
+Tolkningar, ej bekräftade: Anteckningar, Berättaren och stängkrysset saknas på skissen men är kvar överst; Föremål, Plats och Motiv ser likadana ut med egna frågor; rubrikerna och kategorierna rullar med listan så att den får höjden (#1237); korten är ett undantag från ”ingen ruta i en ruta” (#585); på skärmar smalare än 360 px ligger linjen under bilden; typsnittet är telefonens egen serif (Georgia eller Noto Serif).
+
+Ägaren samma dag: ”Det ser bra ut och alla ska ha bilden i anteckningar och texten om vad som har hänt i det aktuella mysteriet.” Överst i Anteckningar visas mysteriets egen bild, inte en allmän bild per händelse, och texten, för barn och vuxna. På låga mobiler står bilden bredvid texten i stället för att gömmas (ersätter #1126 i den delen).
+
+Ägaren samma dag, om korten (bekräftat): de ska vara lite genomskinliga ”så man ser skillnad på rubriker och det du kan justera”. Korten har därför en svag ljusare fyllning.
+
+Ägaren samma dag: ”låt det dröja två sekunder när man ändrar misstankenivå innan korten sorteras om. Gärna med en effekt”. Väntan börjar om vid varje ändring. Sedan glider korten till sin plats och det ändrade lyser svagt i guld (förslag, ej bekräftat; ingen blinkning, och ingen rörelse för den som valt minskad rörelse).
+
+## 2026-12-31 – Ledtrådarna står bara i listan (ägaren, [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)). Byggt
+Hörda ledtrådar skrivs inte längre in i anteckningarna, som är spelarens egna. Ersätter att de antecknas av sig själva (#1215, #1303). Att barnvyn gråar det uteslutna gäller som förut. Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+## 2026-12-31 – En ledtråd får inte vara missvisande (ägaren, [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)). Byggt
+Ägaren: ”Kolla även så att det är rimligt och inte missvisande på något sätt när man får en ledtråd”. Ägaren samma dag: ”En del mysterier känns otydliga och ologiska. Gå igenom igen.” Alla 30 förklaringar är genomgångna och omskrivna. Två platser är bytta, eftersom larmet redan avslöjade den ena: Hålet i isen leder till verkstaden och Julsången till frusna sjön. Skridskorna och lyktan som går genom isen är kvar, eftersom ägaren tyckte om dem (#1275). Ägaren frågade sedan om alla är lika kluriga, roliga och realistiska som Hålet i isen. 18 förklaringar fick en ny vändning på slutet, och ägaren har godkänt dem (”Ja kör in det”). Reglerna står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
+## 2026-12-31 – Berättaren läser upp vad som hände (ägaren, [#1390](https://github.com/zaida-wiss/tomteland/issues/1390))
+Ägaren sa ja till förslaget: i avslöjandets steg ”Så hänger det ihop” läser berättaren upp mysteriets förklaring automatiskt på TV:n, med en röst som är inspelad i förväg. Texten står kvar på skärmen. Ägaren godkänner texterna innan ändringen mergas. Ersätter tolkningen att förklaringen inte läses upp (2026-12-30, #1275). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275). Byggt, texterna är godkända och inspelade.
+
 ## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
 Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
 
@@ -105,7 +125,7 @@ Tolkningar, ej bekräftade: vilken nisse som har vad i varje mysterium är framr
 
 Följden, som ägaren godtar: lösningen står i det offentliga repot och är densamma när samma mysterium spelas igen. Det ersätter att den lottas, och är ett undantag från att inga lösningar läggs i repot.
 
-Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
+Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Att förklaringen inte läses upp är ersatt 2026-12-31 ([#1390](https://github.com/zaida-wiss/tomteland/issues/1390)). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
 
 ## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.

@@ -18,11 +18,16 @@ import './spelbok.css'
 
 type Profil = { seat: number, id: string, face?: 'smile', photo?: string }
 
-const KATEGORIER: { id: Kategori, symbol: string, namn: string }[] = [
-  { id: 'culprit', symbol: '👤', namn: 'Vem' },
-  { id: 'item', symbol: '🎁', namn: 'Föremål' },
-  { id: 'place', symbol: '📍', namn: 'Plats' },
-  { id: 'motive', symbol: '💭', namn: 'Motiv' }
+// Ägarens skiss 2026-12-31 (#1394): fyllda symboler, en fråga och en rubrik per kategori.
+const KATEGORIER: { id: Kategori, symbol: string, namn: string, fraga: string, rubrik: string }[] = [
+  { id: 'culprit', namn: 'Vem', fraga: 'Vem är skyldig?', rubrik: 'Misstänkta',
+    symbol: 'M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM3 22c0-5 4-8 9-8s9 3 9 8Z' },
+  { id: 'item', namn: 'Föremål', fraga: 'Vad användes?', rubrik: 'Föremål',
+    symbol: 'M2 7h9v5H2Zm11 0h9v5h-9ZM3.5 13.5H11V22H3.5Zm9.5 0h7.5V22H13ZM12 6C7 6 5 4.5 6 2.8S10 2 12 6Zm0 0c5 0 7-1.5 6-3.2S14 2 12 6Z' },
+  { id: 'place', namn: 'Plats', fraga: 'Vart leder spåren?', rubrik: 'Platser',
+    symbol: 'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 4.5a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4Z' },
+  { id: 'motive', namn: 'Motiv', fraga: 'Varför hände det?', rubrik: 'Motiv',
+    symbol: 'M8 4a5 5 0 0 1 8 0 5 5 0 0 1 4 8 4 4 0 0 1-6 4 5 5 0 0 1-7-.5A4.5 4.5 0 0 1 4 8a4.5 4.5 0 0 1 4-4ZM6 17a2 2 0 1 0 .1 0ZM3 21a1.2 1.2 0 1 0 .1 0Z' }
 ]
 
 // Berättarens repliker i ordning. Man kan bläddra bakåt i listan (#346).
@@ -51,13 +56,12 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
   const [kategori, setKategori] = useState<Kategori>('culprit')
   // Graderna läses ur telefonen vid varje ritning. Räknaren ritar om efter en ändring.
   const [, ritaOm] = useState(0)
-  // Hörda ledtrådar antecknas själva (#1215, #1303). För barn gråas också det de utesluter (#949), så att texten inte behöver förstås.
+  // För barn gråas det som hörda ledtrådar utesluter (#949), så att texten inte behöver förstås.
   useEffect(() => {
     if (!clues) return
-    const { text: ny, gratt } = taEmotLedtradar(localStorage, rum, clues, !!barn, {
+    const gratt = taEmotLedtradar(localStorage, rum, clues, !!barn, {
       culprit: nissar.map(nisse => nisse.id), item: choices?.item ?? [], place: choices?.place ?? [], motive: choices?.motive ?? []
     })
-    if (ny !== undefined) setText(ny)
     if (gratt) ritaOm(n => n + 1)
   })
   const satt = (id: string, grad: Grad) => { bedomning.satt(Number(id), grad, kategori); ritaOm(n => n + 1) }
@@ -66,6 +70,7 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
     ? misstankbaraNissar(nissar, profiles, framkommet, nisseFramkommet).map(({ id, face, photo, namn, framkommet }) =>
       ({ namn, framkommet, bild: <ElfPortrait id={id} face={face} photo={photo} view="head" /> }))
     : (choices?.[kategori] ?? []).map(varde => ({ namn: caption(varde), bild: kategori === 'item' ? <span aria-hidden="true">🎁</span> : <Picture value={varde} /> }))
+  const vald = KATEGORIER.find(({ id }) => id === kategori)!
   const grader = bedomning.las(alternativ.length, kategori)
   const poster: Post[] = alternativ.map((val, plats) => ({ id: String(plats), ...val, grad: grader[plats] }))
   // Krysset försvinner med boken, så fokus går tillbaka till spelbokens symbol (#1304).
@@ -83,7 +88,7 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
           {/* Listan behöver höjden (#1237): larmet står över anteckningarna och repliken, inte över misstankarna. */}
           {alarm && flik !== 'misstankar' && (
             <div className="spelbok-larm">
-              <img src={`/handelser/${alarm.event}.webp`} alt="" />
+              <img src={alarm.story ? `/mysterier/${alarm.story}.webp` : `/handelser/${alarm.event}.webp`} alt="" />
               <p>{alarm.text}</p>
               <ReadAloud key={alarm.clip} clip={alarm.clip} shared />
             </div>
@@ -99,7 +104,7 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
               {gissningar.map(resultat => <li key={resultat.seat}>🔎 {resultText(resultat, spelarnamn)}</li>)}
             </ul>
           )}
-          {/* Hörda ledtrådar går att få upplästa igen (#1229, #1303). */}
+          {/* Hörda ledtrådar står bara här, aldrig i de egna anteckningarna (#1393), och går att få upplästa igen (#1229, #1303). */}
           {flik === 'anteckningar' && !!clues?.length && (
             <div className="spelbok-ledtradar">
               <small>Ta på dig hörlurar eller sänk volymen.</small>
@@ -111,7 +116,7 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
           {flik === 'berattaren' ? <ReplikLista replikor={logg.las()} /> : flik === 'anteckningar' ? (
             <label>
               <small>Bara i din telefon</small>
-              <textarea aria-label="Mina anteckningar" value={text} rows={6} placeholder="Skriv ledtrådar här"
+              <textarea aria-label="Mina anteckningar" value={text} rows={6} placeholder="Skriv dina egna tankar här"
                 onChange={event => {
                   const falt = event.target
                   const raderar = (event.nativeEvent as InputEvent).inputType?.startsWith('delete') ?? false
@@ -122,17 +127,25 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
                 }} />
             </label>
           ) : (
-            <>
+            <div className="misstankar">
+              {/* Rubrikerna och kategorierna rullar med listan, så att den får höjden (#1237). */}
+              <div className="detektivbok">
+                <img src="/detektivbok/bok.webp" alt="" />
+                <div><h2>Detektivbok</h2><p>{vald.fraga}</p></div>
+              </div>
               <div role="tablist" aria-label="Kategori" className="spelbok-flikar misstankar-kategorier">
                 {KATEGORIER.map(({ id, symbol, namn }) => (
                   <button key={id} role="tab" aria-selected={kategori === id} onClick={() => setKategori(id)}>
-                    <span aria-hidden="true">{symbol}</span>{namn}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={symbol} /></svg>{namn}
                   </button>
                 ))}
               </div>
-              <small>Bara i din telefon. ✖ = inte misstänkt</small>
+              <h3 className="misstankar-rubrik">{vald.rubrik}</h3>
+              <p className="misstankar-hjalp">Dra för att ändra din misstanke.</p>
+              <div className="misstankar-skala"><span>Oskyldig</span><i aria-hidden="true" /><span>Misstänkt</span></div>
               <Misstankslista key={kategori} poster={poster} onSatt={satt} />
-            </>
+              <small>Bara i din telefon. Krysset betyder inte misstänkt.</small>
+            </div>
           )}
         </>
       )}

@@ -3,12 +3,19 @@ import type { Game } from './engine.js'
 import { playsCharades } from './playOrder.js'
 import { alarmText } from './presentation.js'
 import { quipManuscript, spot } from './quips.js'
-import { sampleCatalogue } from './story-blocks.js'
+import { explanation, sampleCatalogue } from './story-blocks.js'
 
 // Vad som har hänt (#946): ett klipp per bybo som kan slå larm och mysterium, med samma text som på skärmen.
 export const larmId = (reporter: string, story: string) => `berattare-larm-${reporter}-${story}`
 const larm = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack =>
   pack.villagers.map(reporter => [larmId(reporter, pack.story), alarmText(reporter, pack.alarm)])))
+
+// Hur det gick till (#1390), med samma text som avslöjandet visar.
+export const losningId = (story: string) => `berattare-losning-${story}`
+const losningar = () => Object.fromEntries(sampleCatalogue.packs.flatMap(pack => {
+  const told = pack.answer && explanation(pack.story, pack.answer.culprit)
+  return told ? [[losningId(pack.story), told]] : []
+}))
 
 // Berättarrösten på TV:n. Bara det som är likadant i varje spel kan vara förinspelat.
 // Namn, relationer och larmtexter ingår därför inte. Poäng och ställning räknas aldrig upp.
@@ -36,6 +43,7 @@ export function narrationManuscript(): Record<string, string> {
     // I spelet säljs bara Peka ut (#1219).
     'berattare-auktion-point': `Nu är det auktion. Det här kan ni bjuda på. ${auctionManuscript()['fordel-point']}`,
     ...larm(),
+    ...losningar(),
     // Rubriken läses upp när mysteriet väljs (#1277).
     ...Object.fromEntries(sampleCatalogue.packs.map(pack => [`berattare-rubrik-${pack.story}`, pack.title])),
     ...quipManuscript(),

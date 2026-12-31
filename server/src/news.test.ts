@@ -126,7 +126,7 @@ it('varje mobil har larmet med klipp från att det visats och spelet ut, aldrig 
   const game = news()
   const alarm = view(game, undefined, 1000).narrationText!
   // Händelsens sort väljer bilden i boken (#1122).
-  const expected = { text: alarm, clip: narration(game)!, event: game.mystery!.event }
+  const expected = { text: alarm, clip: narration(game)!, event: game.mystery!.event, story: game.mystery!.story }
   expect(view(game, 'a', 1000).alarm).toEqual(expected)
   for (const phase of ['round-2', 'round-7', 'final'] as const) {
     expect(view({ ...game, news: undefined, phase }, 'b', 1000).alarm).toEqual(expected)
