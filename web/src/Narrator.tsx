@@ -58,9 +58,23 @@ export function NarrationCaption({ text, progress = 1 }: { text: string, progres
     <Transcript text={text} progress={progress} /></div>
 }
 
-// I mobilen medan berättaren pratar. Spelaren kan ändå byta vy (#583).
+// I mobilen medan berättaren pratar. Spelaren kan ändå byta vy (#583). Står meningen redan på skärmen, till exempel
+// efter Klar eller i resultatet, göms raden, så att den bara sägs en gång (#1379).
 export function TittaPaTv() {
-  return <p role="status" className="titta-pa-tv">Titta på TV:n</p>
+  const rad = useRef<HTMLParagraphElement>(null)
+  const [sagt, setSagt] = useState(false)
+  useLayoutEffect(() => {
+    const egen = rad.current!
+    const yta = egen.closest('main') ?? document.body
+    // Av två sådana här rader får den första stå kvar.
+    const kolla = () => setSagt([...yta.querySelectorAll('p')].some(p => p !== egen && p.textContent?.includes('Titta på TV:n') &&
+      (!p.matches('.titta-pa-tv') || !!(egen.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_PRECEDING))))
+    kolla()
+    const observer = new MutationObserver(kolla)
+    observer.observe(yta, { childList: true, subtree: true, characterData: true })
+    return () => observer.disconnect()
+  }, [])
+  return <p ref={rad} role="status" className="titta-pa-tv" hidden={sagt}>Titta på TV:n</p>
 }
 
 // Spelar berättarens klipp när TV:n byter vy. Följer TV:ns ljudknapp och startar av sig själv.
