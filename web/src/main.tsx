@@ -32,7 +32,7 @@ import { gissaLage } from './gissalage'
 import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
-import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
+import { Gissning, Lika, NyaGissningar, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
@@ -201,6 +201,8 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
   // Utfallet, resultatlistan och vad som har hänt är en skärm i taget: alla trycker Klar (#760, #946).
   const steg = !!game.summary || !!game.news
   const mini = game.mode === 'mini'
+  // Misstankebokens rum. Bara minispel har ingen bok (#816).
+  const bokRum = !tv && !mini && currentRoom() ? roomKey(currentRoom()!) : undefined
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <Plats.Provider value={mini ? undefined : placeNames[sceneAt(game.phase, !!game.auction, false, game.place)]}>
@@ -341,7 +343,7 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
           {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
-          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar} rum={bokRum}
             price={game.final.price}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
@@ -349,24 +351,29 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
             ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
             : game.winner && <Vinnare winner={game.winner} names={namn} profiles={profiles} />}
           {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} profiles={tv ? profiles : undefined} />}
-          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} profiles={profiles} />}
           {me && game.guess && (
-            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}
+            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar} rum={bokRum}
               open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
         </>
       )}
+      <NyaGissningar results={game.guessResults} names={game.names} profiles={profiles} phase={game.phase} hidden={game.paused} closable={!tv} />
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
       {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} nisseFramkommet={game.nisseFramkommet} alarm={game.alarm} clues={game.clues} barn={child}
+        gissningar={game.winner ? undefined : game.guessResults} namn={game.names}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(
         <div className="egna-saker">
           {!mini && <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
             // I finalen finns slutgissningen redan på skärmen.
-            if (game.final) return document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()
+            if (game.final) {
+              // Ligger spelboken framme stängs den, så att slutgissningen syns (#1365).
+              setVy(undefined)
+              return void requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus())
+            }
             if (seddNyckel) localStorage.setItem(seddNyckel, '1')
             setOppnad(true)
             vaxla('gissning')

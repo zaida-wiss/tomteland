@@ -3,6 +3,13 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Gissningen hämtas ur misstankeboken, och spelboken går alltid att öppna (ägaren, [#1365](https://github.com/zaida-wiss/tomteland/issues/1365)–[#1368](https://github.com/zaida-wiss/tomteland/issues/1368))
+Ägaren: ”de alternativen du har i din misstankebok kommer finnas [...] sorterade efter högst misstänklighetsgrad. Och är de avmarkerade så ska de inte ens dyka upp”. ”Du måste kunna komma åt din spelbok när som helst. Men redo-knappar kommer ändå över spelboken”. ”Det får gärna stå loggat i spelboken. Vilka som har gjort gissningar och hur många rätt de var. Fram tills att mysteriet är löst och vi har en vinnare.”
+
+Första gissningens resultat låg kvar i alla vyer. Nu visas det en kort stund och står sedan i spelboken. Spelboken går att öppna även under slutgissningen och medan man ritar; det ersätter att spelbokens symbol göms under Rita-gissa (2026-12-24). Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#gissningen-ur-misstankeboken-ägaren-2026-12-31) och [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+Tolkningar, ej bekräftade: är allt i en kategori bortkryssat visas hela kategorin; alla ser allas resultat men aldrig vad någon gissade; loggen gäller de gissningar som ger antal rätt, inte finalens förseglade; resultatet står i 15 sekunder och kan stängas på mobilen; även Klar och Nästa ligger ovanpå boken.
+
 ## 2026-12-30 – Fler samtal och högre insats (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325), [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Inte byggt
 Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill. Och i Ska vi slå vad ska man också kunna välja att lägga på fler pengar.”
 

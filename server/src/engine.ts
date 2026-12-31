@@ -1448,7 +1448,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   // Menyn och förberedelsen visar inget av förra spelet.
   if (game.menu || (game.pick && game.ready && !game.between)) for (const key of MINIGAME_VIEWS) delete seen[key]
   // Den som hackar står över (#362) och ser inget av minispelet förrän det är slut.
-  if (seen.hack && !game.summary) for (const key of MINIGAME_VIEWS) if (key !== 'result' && key !== 'guessResults') delete seen[key]
+  if (seen.hack && !game.summary) for (const key of MINIGAME_VIEWS) if (key !== 'result') delete seen[key]
   // Inför nästa runda visas bara Redo. Skridskokamerorna står kvar, så att man kan ställa upp sig.
   if (game.between) for (const key of MINIGAME_VIEWS) if (key !== 'skating' && key !== 'race') delete seen[key]
   return seen
@@ -1463,4 +1463,4 @@ function alarmView(game: Game): GameView['alarm'] {
   return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event }
 }
 
-const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result', 'guessResults'] as const
+const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result'] as const

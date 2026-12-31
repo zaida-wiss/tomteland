@@ -269,3 +269,13 @@ describe('gissning medan något pågår (#441)', () => {
     expect(play({ ...reach('round-6'), minigame }, guess)).toBeUndefined()
   })
 })
+
+// #1367: spelbokens logg får inte försvinna mellan två rundor eller för den som står över.
+describe('loggen över gissningar', () => {
+  it('finns kvar i vyn mellan två rundor', () => {
+    const reached = reach('round-7')
+    const game = run({ ...reached, mystery: reached.mystery }, { type: 'guess', player: 'a', culprit: 'a', item: 'x', place: 'x', motive: 'x' })
+    const between = { ...game, between: { round: 2, rounds: 3 } } as unknown as Game
+    expect(view(between, 'b').guessResults).toEqual([{ seat: 1, correct: 0 }])
+  })
+})

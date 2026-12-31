@@ -12,6 +12,7 @@ import { ReadAloud } from './ReadAloud'
 import { caption, Picture } from './Valslista'
 import { misstankbaraNissar } from './nisselista'
 import { taEmotLedtradar } from './ledtradsbok'
+import { resultText } from './gissningstext'
 import './gissning.css'
 import './spelbok.css'
 
@@ -34,7 +35,7 @@ export function ReplikLista({ replikor }: { replikor: string[] }) {
 }
 
 // Spelbok mellan rundorna: anteckningar och misstankar. Allt ligger bara i den här telefonen.
-export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, nisseFramkommet, alarm, clues, barn }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], nisseFramkommet?: GameView['nisseFramkommet'], alarm?: GameView['alarm'], clues?: GameView['clues'], barn?: boolean }) {
+export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla, framkommet, nisseFramkommet, alarm, clues, barn, gissningar, namn: spelarnamn }: { rum: string, nissar?: GameView['nissar'], profiles?: Profil[], choices?: GameView['choices'], oppen?: boolean, vaxla?: () => void, framkommet?: GameView['framkommet'], nisseFramkommet?: GameView['nisseFramkommet'], alarm?: GameView['alarm'], clues?: GameView['clues'], barn?: boolean, gissningar?: GameView['guessResults'], namn?: string[] }) {
   const bok = spelbok(localStorage, rum)
   const bedomning = misstankar(localStorage, rum)
   const [egen, setEgen] = useState(false)
@@ -92,6 +93,12 @@ export function Spelbok({ rum, nissar = [], profiles = [], choices, oppen, vaxla
             <button role="tab" aria-selected={flik === 'misstankar'} onClick={() => setFlik('misstankar')}>🕵️ Misstankar</button>
             <button role="tab" aria-selected={flik === 'berattaren'} onClick={() => setFlik('berattaren')} aria-label="Berättaren" title="Berättaren">🎙️</button>
           </div>
+          {/* Vilka som har gissat och hur många rätt, aldrig vilka (#1367). */}
+          {flik === 'anteckningar' && !!gissningar?.length && (
+            <ul aria-label="Gissningar hittills" className="spelbok-gissningar" tabIndex={0}>
+              {gissningar.map(resultat => <li key={resultat.seat}>🔎 {resultText(resultat, spelarnamn)}</li>)}
+            </ul>
+          )}
           {/* Hörda ledtrådar går att få upplästa igen (#1229, #1303). */}
           {flik === 'anteckningar' && !!clues?.length && (
             <div className="spelbok-ledtradar">

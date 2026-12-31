@@ -7,6 +7,11 @@ Högst två försök per spelare fram till och med finalen (se [ingen löste mys
 ## Val av misstänkt
 I varje gissning väljer spelaren en nisse som hen tror är skyldig. Alla 30 nissar kan väljas, även de som ingen spelar. Spelboken innehåller alla 30 nissar. Avslöjandet visar alltså inte en TV-lista med 30 nissar (ägaren, 2026-12-30, #1238).
 
+## Gissningen ur misstankeboken (ägaren, 2026-12-31)
+Vem, vad, var och varför i båda gissningarna är en kopia ur spelarens misstankebok ([#1366](https://github.com/zaida-wiss/tomteland/issues/1366)): högst misstankegrad först, och det bortkryssade (grad 0) visas inte. Ett val som kryssas bort i efterhand gäller inte längre. Är allt i en kategori bortkryssat visas hela kategorin (tolkning, ej bekräftad). Spelboken går att öppna och fylla i även under slutgissningen ([#1365](https://github.com/zaida-wiss/tomteland/issues/1365)).
+
+Resultatet av en felgissning (antal rätt) visas i 15 sekunder, kan stängas på mobilen och står sedan i spelboken för alla tills det finns en vinnare ([#1367](https://github.com/zaida-wiss/tomteland/issues/1367)).
+
 ## Så visas spelaren i mysteriet (#1184)
 Mysteriets vyer visar nissenamnet, och spelarens ansikte som en stor bild (ägaren 2026-12-30). Det gäller valet av misstänkt, avslöjandet, utslaget, antalet rätt och förseglingarna. Med fler än tio spelare står bara namnen i förseglingslistan på TV:n (tolkning, ej bekräftad).
 

@@ -45,3 +45,7 @@ main:not(.tv) .egna-saker .gissningar-knapp.gissningar-oppen { color: #ffd36b }
 .gissning:has(.valslista) > .gissning-knapp { display: none }
 /* Påminnelsen i stugan står i stugans platta, inte i en egen ruta (#1283). */
 main:not(.tv) .game > section.gissningsregler { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none }
+
+/* Ett nytt resultat (#1367): står en stund och går sedan undan. */
+.gissning-nytt { display: flex; gap: .5rem; align-items: center; justify-content: center; width: 100% }
+.gissning-nytt .symbol-button { flex: none; width: 48px; min-height: 48px }

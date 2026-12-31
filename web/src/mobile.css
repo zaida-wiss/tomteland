@@ -76,7 +76,16 @@ main:not(.tv):has(.photo-editor:not(.join-step)) {
 main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   /* Symbolerna i marginalen ligger kvar överst, så vyn börjar under dem (#441). */
   padding-top: 52px;
-  & header, & .panel > :not(.game), & .game > :not(.spelbok) { display: none }
+  & header, & .panel > :not(.game), & .game > :not(.spelbok, :has(button.ready-call)) { display: none }
+  /* Redo och Klar ligger ovanpå den öppna boken, längst ned (#1368). Allt annat i samma block göms. */
+  & .game > :has(button.ready-call):not(.spelbok, .ready-row, .actions), & .game > :not(.spelbok) :has(button.ready-call):not(.ready-row, .actions) { display: contents }
+  & .game > :has(button.ready-call):not(.spelbok, .ready-row, .actions) :not(:has(button.ready-call), .ready-row, .ready-row *, .actions > .nasta, button.ready-call, button.ready-call *) { display: none }
+  & .game :is(.ready-row, .actions):has(button.ready-call), & .game button.ready-call:not(.ready-row *, .actions *) { position: fixed; z-index: 4; bottom: 2.75rem; left: 50%; translate: -50%; width: max-content; margin: 0 }
+  & .game .ready-row { flex-wrap: nowrap; & .read-aloud { flex: none; width: auto } & .read-aloud button { min-width: 64px; width: 64px; padding: 0 } }
+  & .game button.ready-call, & .game .ready-row .read-aloud button { background: var(--bakgrund-over, #14203a) }
+  /* Sista raden går att rulla upp ovanför knappen. */
+  & .game:has(button.ready-call) .misstankar { padding-bottom: 6rem }
+  & .game:has(button.ready-call) .spelbok textarea { height: min(28dvh, 12rem) }
   & .spelbok, & .misstankar { gap: .3rem; min-width: 0 }
   & .spelbok { --lucka: .3rem }
   /* Tre flikar delar raden med krysset (#1304). */
@@ -99,7 +108,8 @@ main:not(.tv):has(.charade) {
     & .charade strong { font-size: 1.15rem }
   }
 }
-main:not(.tv):has(.gissning-val) {
+/* Ligger spelboken framme får den skärmen, också mitt i en gissning (#1365). */
+main:not(.tv):has(.gissning-val):not(:has(.spelbok-knapp[aria-expanded=true])) {
   padding-top: 52px;
   & header, & .panel > :not(.game), & .game > :not(.gissning) { display: none }
   & .gissning-val label { grid-template-columns: 2rem minmax(0, 1fr) }
