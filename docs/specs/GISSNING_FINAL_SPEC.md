@@ -23,7 +23,14 @@ Avslöjandet i koden ([#128](https://github.com/zaida-wiss/tomteland/issues/128)
 Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats. Hoppa över gäller bara det steg TV:n visade när man tryckte (beslut 2026-12-24, #620): ett skip för ett annat steg än det aktuella gör ingenting.
 
 ## Regler i förväg och påminnelse (ärende #129)
-Före första möjliga gissningen, det vill säga under plats sex tills gissningen öppnas, visar mobilen ”Så gissar du”: gissningen är gratis och öppnas efter sjätte minispelet, en tidig felgissning ger antal rätt, en tidig gissning kan ge försprång och i finalen ges inget svar. Under finalens diskussion påminner mobilen om hur många försök som är kvar.
+Före första möjliga gissningen, det vill säga under plats sex tills gissningen öppnas, visar mobilen ”Så gissar du”: gissningen är gratis, öppnas efter sjätte minispelet och går bara att göra en gång före finalen, en tidig felgissning ger antal rätt, en tidig gissning kan ge försprång och i finalen ges inget svar. Under finalens diskussion påminner mobilen om hur många försök som är kvar.
+
+## Ett tidigt försök, sagt tydligt (#1373)
+Rekommenderade val som ägaren lät stå (2026-12-31):
+
+- Det blir kvar vid ett tidigt försök och en förseglad slutgissning. Bekräftelsen före det tidiga försöket säger att det bara går att göra en gång.
+- Efter det tidiga försöket säger Gissa-symbolen ”Nästa försök i finalen”.
+- Antal rätt loggas inte för finalens förseglade gissningar.
 
 ## Ingen löste mysteriet i finalen
 Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning för 100 tomtepengar. Köpet är låst tills finalen har avgjorts utan lösning. De nya gissningarna lämnas i hemlighet och rättas samtidigt. Har flera rätt vinner den med mest tomtepengar; vid lika saldo gäller utslagsminispelet. Högst en köpt gissning per spelare efter varje extra minispel, utan gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
