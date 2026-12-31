@@ -19,7 +19,7 @@ Varje vykomponent i `web/src` har letats efter användning av `ReadAloud`, `WyrR
 | Uppdrag | Hemliga uppdrag | Ja | - |
 | AnonymousCall | Anonyma samtal | Ja | - |
 | Auktion | Auktionssalen | Nej | #604 (ingen egen uppläsning ännu) |
-| Avslojande | Avslöjandet | Nej | #604 |
+| Avslojande | Avslöjandet | Nej | #1390 (förklaringen), #604 (resten) |
 | Bokstavsgroten | Bokstavsgröten, instruktionen (aldrig orden) | Ja | - |
 | BoughtCall | Köpta samtal | Ja | - |
 | CharadeResult | Julcharader: de som gissat rätt | Nej | #604 |

@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Berättaren läser upp vad som hände (ägaren, [#1390](https://github.com/zaida-wiss/tomteland/issues/1390))
+Ägaren sa ja till förslaget: i avslöjandets steg ”Så hänger det ihop” läser berättaren upp mysteriets förklaring automatiskt på TV:n, med en röst som är inspelad i förväg. Texten står kvar på skärmen. Ägaren godkänner texterna före inspelningen. Ersätter tolkningen att förklaringen inte läses upp (2026-12-30, #1275). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275). Inte byggt.
+
 ## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
 Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
 
@@ -105,7 +108,7 @@ Tolkningar, ej bekräftade: vilken nisse som har vad i varje mysterium är framr
 
 Följden, som ägaren godtar: lösningen står i det offentliga repot och är densamma när samma mysterium spelas igen. Det ersätter att den lottas, och är ett undantag från att inga lösningar läggs i repot.
 
-Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
+Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Att förklaringen inte läses upp är ersatt 2026-12-31 ([#1390](https://github.com/zaida-wiss/tomteland/issues/1390)). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
 
 ## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
