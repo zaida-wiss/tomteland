@@ -90,4 +90,10 @@
   .spelbok-larm img { grid-column: auto; height: 3rem }
   .spelbok-ledtradar ul { max-height: 17vh }
 }
-@media (max-height: 420px) { .spelbok-ledtradar ul { max-height: 48px } }
+@media (max-height: 420px) {
+  .spelbok-larm { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .35rem }
+  .spelbok-larm img { height: 2.5rem }
+  .spelbok-ledtradar ul { max-height: 48px }
+  /* Medan man skriver med tangentbordet framme viker listan undan, så att skrivfältet syns. */
+  .spelbok:has(textarea:focus) .spelbok-ledtradar { display: none }
+}

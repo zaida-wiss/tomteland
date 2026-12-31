@@ -92,7 +92,7 @@ main:not(.tv):has(.spelbok-knapp[aria-expanded=true]) {
   & .spelbok-stang + .spelbok-flikar { gap: .25rem; & button { min-width: 48px; font-size: .85rem } & button[aria-label] { flex: 0 0 48px } }
   & .spelbok textarea { height: min(38dvh, 12rem) }
   /* Med tangentbordet framme ryms mysteriets bild och text ändå (#1394). */
-  @media (max-height: 420px) { &, & .game:has(button.ready-call) { & .spelbok textarea { height: 22dvh } } }
+  @media (max-height: 420px) { &, & .game:has(button.ready-call) { & .spelbok textarea { height: 18dvh; padding-block: .4rem } } }
   & .spelbok-flikar button { padding: .2rem; font-size: .9rem }
   /* Bara listan skrollar när raderna inte ryms, aldrig sidan. */
   & .misstankar { max-height: max(6rem, calc(100dvh - 52px - var(--flik, 0px) - var(--ovan-listan, 8rem))) }
