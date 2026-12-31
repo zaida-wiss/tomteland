@@ -76,6 +76,11 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
+  // Under frågan finns bara frågans egen Klar, ingen extra Klar eller Nästa (#1356).
+  for (const phone of phones) {
+    await expect(phone.locator('.wyr-main')).toBeVisible()
+    await expect(phone.getByRole('button', { name: /^(Klar|Nästa)$/ })).toHaveCount(1)
+  }
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()

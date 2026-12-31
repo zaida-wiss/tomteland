@@ -55,7 +55,8 @@ test('loppet mot kyrkan: skären för framåt, en åker i snödrivan och först 
 
   await expect(tv.getByRole('list', { name: 'Banan' }).getByRole('listitem')).toHaveCount(5)
   await expect(tv.getByRole('heading', { name: 'Skridskolopp' })).toBeVisible()
-  expect(await tv.locator('img').evaluateAll(all => all.filter(i => !(i as HTMLImageElement).naturalWidth).length)).toBe(0)
+  // Mot utlagd dev hämtas bilderna över nätet, så de får tid att komma fram (#1247).
+  await expect.poll(() => tv.locator('img').evaluateAll(all => all.filter(i => !(i as HTMLImageElement).naturalWidth).length)).toBe(0)
   await expectNothingCut(tv, 'lopp nedräkning')
   await expectNothingCut(phones[0]!, 'lopp mobil')
   expect(await violations(tv)).toEqual([])

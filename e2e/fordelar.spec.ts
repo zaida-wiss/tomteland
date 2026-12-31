@@ -270,6 +270,8 @@ test('Friköp: den som visar charaden har knappen och uppdraget ryms', async ({ 
   await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  // Rundans Redo står kvar tills servern har svarat. Skådespelarens egen kommer efter den (#1247).
+  await expect(phones[0].getByText('Se till att bara du ser skärmen.')).toBeVisible()
   await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0].getByTestId('charade-prompt')).toBeVisible()
   const button = phones[0].getByRole('button', { name: 'Använd Friköp' })
