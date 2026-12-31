@@ -8,7 +8,7 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 - Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på valfri plats när man vill, se [när fördelar får användas](#när-fördelar-får-användas) ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
-- Gränsen för hur många som får samma information gäller köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
+- Det finns ingen gräns för hur många som får samma ledtråd ([mysteriespecen](MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328)).
 - Ett exemplar av varje fördel per auktion (Avslöja uppdrag, Tjuvkika, Friköp, Tjuvknep och Peka ut). Alla säljs på bud ([beslut 2026-12-23](../DECISIONS.md)). En fördel säljs först när den går att använda i spelet (bekräftat 2026-12-23). Alla fem säljs på varje auktion så snart de fungerar, så att man inte vet i förväg vilka som blir bra att använda (ägaren 2026-12-30, [#341](https://github.com/zaida-wiss/tomteland/issues/341)). Alla fem är byggda och säljs.
 
 ## Så visas fördelarna (beslut 2026-12-23, #462)
@@ -50,7 +50,7 @@ Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](
 - Man får bara de meningar man inte redan har hört eller köpt, aldrig hela samtalet om en del är känt ([mysteriet](MYSTERY_SPEC.md#aldrig-samma-ledtråd-två-gånger-ägaren-2026-12-31-1364)). De hamnar i spelboken med de andra.
 - Svaret visas på den egna mobilen före minispelet, med ljudknapp.
 - Finns inget nytt står det ”Här fanns det inga nya ledtrådar att hämta tyvärr.”, med ljudknapp (ägaren 2026-12-31). Det står också i sammanställningen, och fördelen är kvar. En köpt fördel förbrukas aldrig utan verkan.
-- Lösbarheten: Tjuvkika ger aldrig den sista ledtråden och räknas som köpt information ([mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26)).
+- Lösbarheten: Tjuvkika ger aldrig den sista ledtråden ([mysteriet](MYSTERY_SPEC.md#lösbarhet-ägaren-2026-12-31-1328)).
 
 ## Friköp (tolkningar 2026-12-30, ej bekräftade, #494 och #557)
 - Friköp går att använda när man kan slippa: som utpekad i förberedelsen, eller som visare under nedräkningen och läsningen, innan charaden visas. 

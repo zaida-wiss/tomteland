@@ -12,7 +12,7 @@ import { newGame, play, view, WAIT_TIME, type Game } from './engine.js'
 import { createMystery } from './mystery.js'
 import { sampleCatalogue } from './story-blocks.js'
 import { clueManuscript, clueText, possibilities, sentence, type Clue } from './clues.js'
-import { clueForSale } from './clueDeal.js'
+import { clueForSale, heardSentences } from './clueDeal.js'
 import { LEVELS, storyAllergies } from './egenheter.js'
 import { NISSAR } from './nisseTexter.js'
 import { NISSE_IDS } from './nisseTexter.js'
@@ -50,29 +50,48 @@ type Mystery = ReturnType<typeof make>
 const own = (mystery: Mystery, player: string): Clue[][] =>
   mystery.order[player]!.map(index => mystery.calls[index]!.map(id => mystery.clues[id]!))
 
-// Ägaren 2026-12-30 (#1266): olika ledtrådar för olika spelare, utplacerade under hela spelet, alla sanna.
-it.each([2, 10, 11, 21, 30])('%i spelare får nio egna samtal med jämnt utspridda, sanna ledtrådar', count => {
+// Ägaren 2026-12-31 (#1328): en kort ledtråd per samtal. De fria behöver inte räcka, resten köps.
+it.each([2, 10, 11, 21, 30])('%i spelare får nio egna samtal med en sann ledtråd var, som inte ensamma löser mysteriet', count => {
   for (let run = 0; run < 20; run++) {
     const mystery = make(count)
     for (const player of names(count)) {
       const calls = own(mystery, player)
       expect(new Set(mystery.order[player]).size).toBe(9)
-      const sizes = calls.map(call => call.length)
-      expect(Math.min(...sizes)).toBeGreaterThan(0)
-      expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1)
-      // Alla fyra går att få först med det sista samtalet.
-      for (let heard = 0; heard <= 8; heard++) expect(possibilities(choices, calls.slice(0, heard).flat())).toBeGreaterThan(1)
+      expect(calls.map(call => call.length)).toEqual(Array(9).fill(1))
       expect(possibilities(choices, calls.slice(0, 5).flat())).toBeGreaterThanOrEqual(10)
-      expect(possibilities(choices, calls.flat())).toBe(1)
+      expect(possibilities(choices, calls.flat())).toBeGreaterThan(1)
       for (const clue of calls.flat()) {
         expect(clue.out.length, clue.id).toBeGreaterThan(0)
         expect(clue.out).not.toContain(mystery.solution[clue.field])
         expect(choices[clue.field]).toEqual(expect.arrayContaining(clue.out))
       }
     }
-    // Delar alla med sig av allt före det sista samtalet står ändå flera lösningar kvar.
-    const shared = names(count).flatMap(player => own(mystery, player).slice(0, 8).flat())
+    // Delar alla med sig av alla sina fria samtal står ändå flera lösningar kvar.
+    const shared = names(count).flatMap(player => own(mystery, player).flat())
     expect(possibilities(choices, shared)).toBeGreaterThan(1)
+  }
+})
+
+// Ägaren 2026-12-31 (#1328): ”Alla ledtrådar som behövs ska gå att köpa.” Testgräns: play() och clueForSale().
+it.each(['före', 'efter'])('en ensam spelare löser alla fyra genom att köpa samtal %s de fria, i varje mysterium', when => {
+  for (const story of sampleCatalogue.packs) {
+    const created = createMystery({ ...sampleCatalogue, packs: [story] }, { tone: story.tone, profiles: names(2).map(player => ({ player })) })
+    if (!created.ok) throw new Error(created.rule)
+    const mystery = created.mystery
+    const values = { culprit: [...NISSE_IDS], item: story.items, place: story.places, motive: story.motives }
+    const free = Array.from({ length: 9 }, (_, text) => ({ player: 'p0', phase: 'round-2' as const, rings: 1, text, answered: true as const }))
+    let game: Game = { ...newGame(), players: names(2), mystery, phase: 'round-3', tips: when === 'efter' ? free : [],
+      coins: { p0: 5000 }, wait: { after: true, deadline: 100_000 } }
+    let bought = 0
+    while (clueForSale(game, 'p0') !== undefined) {
+      game = play(game, { type: 'call', player: 'p0', villager: 'N05' }, at(1000, game.players))!
+      game = play(game, { type: 'hangup', player: 'p0' }, at(1000, game.players))!
+      expect(++bought, story.story).toBeLessThanOrEqual(60)
+    }
+    game = { ...game, tips: free }
+    const told = heardSentences(game, 'p0')
+    expect(possibilities(values, told), story.story).toBe(1)
+    expect(new Set(told.map(clue => clue.id)).size, story.story).toBe(told.length)
   }
 })
 
@@ -179,25 +198,20 @@ it('varje mysterium har en stor bank av sanna meningar, och ingen spelare får m
   }
 })
 
-it.each([2, 30])('%i spelare: köpta samtal ger alltid något annat, inom spridningsgränsen, utan att lösa allt i förväg', count => {
-  for (let run = 0; run < 10; run++) {
-    const mystery = make(count)
-    let game = { ...newGame(), players: names(count), mystery } as Game
-    for (let turn = 0; turn < 12; turn++) for (const player of names(count).slice(0, 10)) {
-      const ref = clueForSale(game, player)
-      expect(ref, `${player} köp ${turn + 1}`).toBeDefined()
+// Ägaren 2026-12-31 (#1328): ingen gräns för hur många som köper samma ledtråd, men aldrig samma två gånger.
+it.each([2, 30])('%i spelare kan alla köpa sig till lösningen, och samma ledtråd säljs till hur många som helst', count => {
+  const mystery = make(count)
+  let game = { ...newGame(), players: names(count), mystery } as Game
+  for (const player of names(count)) {
+    for (let ref = clueForSale(game, player); ref !== undefined; ref = clueForSale(game, player)) {
       expect([...told(mystery, player), ...game.bought?.[player] ?? []]).not.toContain(ref)
-      game = { ...game, bought: { ...game.bought, [player]: [...game.bought?.[player] ?? [], ref!] } }
+      game = { ...game, bought: { ...game.bought, [player]: [...game.bought?.[player] ?? [], ref] } }
     }
-    for (const id of new Set(Object.values(game.bought!).flat())) {
-      expect(Object.values(game.bought!).filter(refs => refs.includes(id)).length).toBeLessThanOrEqual(count <= 10 ? 2 : 6)
-    }
-    // Allt köpt och allt före sista samtalet, delat mellan alla, lämnar ändå flera lösningar.
-    const bought = Object.values(game.bought!).flat().map(ref => mystery.clues[ref as string]!)
-    const first = (calls: number) => names(count).flatMap(player => own(mystery, player).slice(0, calls).flat())
-    expect(possibilities(choices, [...bought, ...first(8)])).toBeGreaterThan(1)
-    expect(possibilities(choices, [...bought, ...first(5)])).toBeGreaterThanOrEqual(10)
+    const bought = game.bought![player]!.map(ref => mystery.clues[ref as string]!)
+    expect(possibilities(choices, [...bought, ...own(mystery, player).flat()]), player).toBe(1)
   }
+  const holders = (id: string) => Object.values(game.bought!).filter(refs => refs.includes(id)).length
+  expect(Math.max(...mystery.bank!.map(holders))).toBeGreaterThan(count <= 10 ? 1 : 6)
 })
 
 it('inget samtal blir för långt för en liten mobil', () => {
@@ -267,14 +281,11 @@ it('det anonyma samtalet ger spelarens egen ledtråd ur mysteriet, och den spara
   for (const clue of own) expect(JSON.stringify(view(game, undefined, later))).not.toContain(sentence(clue.id))
 })
 
-it('ett köpt samtal ger en ny ledtråd i förväg och når högst två av tio', () => {
+it('ett köpt samtal ger en ny ledtråd i förväg', () => {
   let game: Game = { ...window(10), coins: Object.fromEntries(names(10).map(player => [player, 100])) }
   for (const player of game.players) game = play(game, { type: 'call', player, villager: 'N05' }, at(later, game.players))!
   const sold = game.players.map(player => game.calls![player]!.clue!)
-  for (const ref of sold) {
-    expect(typeof ref).toBe('string')
-    expect(sold.filter(other => other === ref).length).toBeLessThanOrEqual(2)
-  }
+  for (const ref of sold) expect(typeof ref).toBe('string')
   const active = view(game, 'p0', later).call!.active!
   expect(active.clip.startsWith('ledtrad-psst+ledtrad-')).toBe(true)
   expect(active.clue).not.toContain('Provledtråd')
@@ -315,15 +326,14 @@ const allergic = (lottery = allergies()) => {
   return created.mystery
 }
 
-it('allergiledtrådarna stämmer med den skyldiges allergi, och lösningen är fortfarande entydig först till sist', () => {
+it('allergiledtrådarna stämmer med den skyldiges allergi, och de fria samtalen löser inte mysteriet', () => {
   const lottery = allergies()
   let used = 0
   for (let run = 0; run < 200; run++) {
     const mystery = allergic(lottery)
     const { solution } = mystery
     const calls = own(mystery as Mystery, 'a')
-    expect(possibilities(choices, calls.slice(0, 8).flat())).toBeGreaterThan(1)
-    expect(possibilities(choices, calls.flat())).toBe(1)
+    expect(possibilities(choices, calls.flat())).toBeGreaterThan(1)
     for (const clue of Object.values(mystery.clues).filter(clue => clue.id.includes('allergi'))) {
       used++
       expect(clue.out).not.toContain(solution.culprit)

@@ -30,9 +30,6 @@ export function spoken(game: Game, ref: Ref, player: string) {
 // Spelarens fria samtal nummer k (0–8), i hens egen ordning.
 export const freeRef = (game: Game, player: string, k: number): Ref | undefined => game.mystery?.order?.[player]?.[k]
 
-// Identisk köpt information når högst 2, 4 eller 6 spelare (MYSTERY_SPEC, spridningsgränsen).
-const limit = (players: number) => players <= 10 ? 2 : players <= 20 ? 4 : 6
-
 // Allt spelaren har hört eller är lovad utanför sina egna kommande samtal.
 const known = (game: Game, player: string) => new Set([
   ...heardSentences(game, player).map(clue => clue.id),
@@ -44,7 +41,7 @@ const known = (game: Game, player: string) => new Set([
  * Bankens meningar som är nya för spelaren och inte kommer i hens egna samtal, från spelarens eget ställe i banken.
  * `news` är den första som också sållar bort något nytt.
  */
-function unheard(game: Game, player: string, allowed: (id: string) => boolean = () => true) {
+function unheard(game: Game, player: string) {
   const { bank, order, calls, clues: all } = game.mystery ?? {}
   if (!bank || !order?.[player]) return { free: [] as string[] }
   const taken = known(game, player)
@@ -52,20 +49,16 @@ function unheard(game: Game, player: string, allowed: (id: string) => boolean = 
   for (const index of order[player].slice(game.missed?.[player] ?? 0)) for (const id of calls![index]!) taken.add(id)
   const out = new Set(heardSentences(game, player).flatMap(clue => clue.out.map(value => clue.field + value)))
   const start = Math.floor(Math.max(0, game.players.indexOf(player)) * bank.length / game.players.length)
-  const free = [...bank.slice(start), ...bank.slice(0, start)].filter(id => !taken.has(id) && allowed(id))
+  const free = [...bank.slice(start), ...bank.slice(0, start)].filter(id => !taken.has(id))
   return { free, news: free.find(id => all![id]!.out.some(value => !out.has(all![id]!.field + value))) }
 }
 
-// Identisk köpt information, räknat bland de andra (spridningsgränsen).
-const holders = (game: Game, player: string, id: string) => Object.entries(game.bought ?? {})
-  .filter(([other, refs]) => other !== player && refs.some(ref => ids(game, ref).includes(id))).length
-
 /**
  * Vad nästa köpta samtal säger: en ny mening ur mysteriets bank som sållar bort något nytt (#1266). Finns ingen
- * säljs inget samtal (#1364).
+ * säljs inget samtal (#1364). Hur många andra som har köpt samma mening spelar ingen roll (#1328).
  */
 export function clueForSale(game: Game, player: string): Ref | undefined {
-  return unheard(game, player, id => holders(game, player, id) < limit(game.players.length)).news
+  return unheard(game, player).news
 }
 
 /**
@@ -95,7 +88,7 @@ export function clueToPeek(game: Game, player: string, target: string): Ref | un
   for (const ref of oldestFirst.reverse()) {
     if (ref === last) continue
     const fresh = clues(game, ref, target).map(clue => clue.id)
-      .filter(id => !mine.has(id) && holders(game, player, id) < limit(game.players.length)).join('+')
+      .filter(id => !mine.has(id)).join('+')
     // Ett helt nytt samtal behåller sitt nummer, om det inte är samma som ett av de egna.
     if (fresh) return fresh === ids(game, ref).join('+') && !game.mystery!.order?.[player]?.includes(ref as number) ? ref : fresh
   }

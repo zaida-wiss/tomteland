@@ -215,9 +215,8 @@ const ruledOut = (trait: Trait, choices: string[], solution: string, decoy: stri
 
 export const CALLS = 9
 
-// Alla sanna meningar utom dem om lockkandidaterna, som bara samtal 6–9 sållar bort: annars gick allt att köpa sig
-// till i förväg. Ingen mening sållar bort mer än hälften av nissarna.
-function bankOf(choices: Choices, solution: Solution, decoys: Record<Field, string>, traits: Trait[],
+// Alla sanna meningar, så att allt som behövs går att köpa (#1328). Ingen mening sållar bort mer än hälften av nissarna.
+function bankOf(choices: Choices, solution: Solution, traits: Trait[],
   single: (field: Field) => (value: string) => Clue): Clue[] {
   const grouped = traits.flatMap(({ field, groups }) => groups.flatMap((group): Clue[] => {
     if (group.members.includes(solution[field])) {
@@ -227,7 +226,7 @@ function bankOf(choices: Choices, solution: Solution, decoys: Record<Field, stri
   }))
   const singles = (Object.keys(choices) as Field[]).flatMap(field =>
     choices[field].filter(value => value !== solution[field]).map(single(field)))
-  const all = [...grouped, ...singles].filter(({ field, out }) => out.length && !out.includes(decoys[field])
+  const all = [...grouped, ...singles].filter(({ field, out }) => out.length
     && (field !== 'culprit' || out.length <= Math.ceil(choices.culprit.length / 2)))
   return [...new Map(all.map(clue => [clue.id, clue])).values()]
 }
@@ -235,7 +234,7 @@ function bankOf(choices: Choices, solution: Solution, decoys: Record<Field, stri
 export type Deal = {
   /** Varje mening som kan sägas i spelet, efter sitt ID. */
   clues: Record<string, Clue>
-  /** Alla samtal som delas ut, som mening-ID:n. Lika samtal står en gång. */
+  /** Alla samtal som delas ut, som mening-ID:n: en mening var (#1328). Lika samtal står en gång. Sparade spel kan ha flera. */
   calls: string[][]
   /** Varje spelares nio samtal i ordning, som platser i `calls`. */
   order: Record<string, number[]>
@@ -244,8 +243,8 @@ export type Deal = {
 }
 
 /**
- * Nio egna samtal till var och en (#1266): meningarna fördelas jämnt, lockkandidaterna i vem, var och varför
- * går bort i samtal 6–8 och föremålets i samtal 9.
+ * Nio egna samtal till var och en (#1266), med en kort mening i varje (#1328). De fria räcker inte: de sållar
+ * aldrig bort lockkandidaterna, inte ens när alla delar med sig. Resten går att köpa ur banken.
  */
 export function createCalls(choices: Choices, solution: Solution, players: string[], draw: Draw,
   egenheter: Egenheter, allergies?: Allergies): Deal {
@@ -264,12 +263,10 @@ export function createCalls(choices: Choices, solution: Solution, players: strin
   }
   const deal: Deal = { clues: {}, calls: [], order: {} }
   const seen = new Map<string, number>()
-  const save = (call: Clue[]) => {
-    const ids = call.map(clue => clue.id)
-    for (const clue of call) deal.clues[clue.id] = clue
-    const key = ids.join('+')
-    if (!seen.has(key)) seen.set(key, deal.calls.push(ids) - 1)
-    return seen.get(key)!
+  const save = (clue: Clue) => {
+    deal.clues[clue.id] = clue
+    if (!seen.has(clue.id)) seen.set(clue.id, deal.calls.push([clue.id]) - 1)
+    return seen.get(clue.id)!
   }
   // Vem sållas på egenheterna: hälften på en gång, sedan några i taget. Vad, var och varför får ett drag var.
   const sifting = (field: Field): Clue[] => {
@@ -282,19 +279,20 @@ export function createCalls(choices: Choices, solution: Solution, players: strin
     const some = shuffle(shares.flatMap(trait => ruledOut(trait, choices.culprit, solved, decoy)), draw).slice(0, 3)
     return [...first ? [first] : [], ...some, ...visible ? [visible] : []]
   }
-  // Längsta meningen först, alltid till samtalet med minst att säga, så att inget blir en vägg av text.
-  const length = (call: Clue[]) => clueText(call).length
+  const forSale = bankOf(choices, solution, traits, single)
+  // Bara i små provkataloger räcker en spelares meningar inte till nio: då fylls det på, aldrig om lockkandidaterna.
+  const spares = forSale.filter(clue => !clue.out.includes(decoys[clue.field]))
   for (const player of players) {
     const own = fields.flatMap(field => facts(field, choices[field], solution[field], decoys[field], sifting(field), single(field)))
-    const late = shuffle((['culprit', 'motive', 'place'] as Field[]).map(field => single(field)(decoys[field])), draw)
-    const calls: Clue[][] = [[], [], [], [], [], ...late.map(clue => [clue]), [single('item')(decoys.item)]]
-    for (const fact of shuffle(own, draw).sort((a, b) => length([b]) - length([a]))) {
-      [...calls].sort((a, b) => a.length - b.length || length(a) - length(b))[0]!.push(fact)
-    }
-    const places = [...shuffle(calls.slice(0, 5), draw), ...shuffle(calls.slice(5, 8), draw), calls[8]!]
-    deal.order[player] = places.map(save)
+    // De fria är de som sållar mest, lottade bland lika, i egen ordning. Ingen av dem säger samma sak som en annan.
+    // Vid lika går den skyldiges egenheter före, så att de är huvudvägen dit.
+    const rank = (a: Clue, b: Clue) => b.out.length - a.out.length || Number(b.field === 'culprit') - Number(a.field === 'culprit')
+    const strongest = shuffle(own, draw).sort(rank).slice(0, CALLS)
+    const taken = new Set(strongest.map(clue => clue.id))
+    strongest.push(...spares.filter(clue => !taken.has(clue.id)).slice(0, CALLS - strongest.length))
+    deal.order[player] = shuffle(strongest, draw).map(save)
   }
-  deal.bank = shuffle(bankOf(choices, solution, decoys, traits, single), draw).map(clue => {
+  deal.bank = shuffle(forSale, draw).map(clue => {
     deal.clues[clue.id] = clue
     return clue.id
   })

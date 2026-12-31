@@ -9,10 +9,12 @@ export type Context = { hints: string[], profiles: { player: string, hint?: stri
 export function validateMystery(mystery: Mystery, choices: Choices, context?: Context): Failure | { ok: true } {
   const fields = Object.keys(choices) as Field[]
   if (fields.some(field => !choices[field].includes(mystery.solution[field]))) return { ok: false, rule: 'solution' }
-  const { clues, calls, order } = mystery
+  const { clues, calls, order, bank = [] } = mystery
   for (const [index, call] of calls.entries()) {
     const round = index + 1
     if (!call.length) return { ok: false, rule: 'reference', round }
+    // En kort ledtråd per samtal (#1328).
+    if (call.length > 1) return { ok: false, rule: 'long-call', round }
     for (const block of call) {
       const clue = clues[block]
       // Varje ledtråd måste minska misstanken mot någon.
@@ -27,6 +29,7 @@ export function validateMystery(mystery: Mystery, choices: Choices, context?: Co
     context.profiles.filter(profile => profile.hint === mystery.side).length < 2) {
     return { ok: false, rule: 'personality-unique', block: mystery.side }
   }
+  if (bank.some(id => !clues[id] || clues[id]!.out.includes(mystery.solution[clues[id]!.field]))) return { ok: false, rule: 'reference' }
   // Var och en har nio egna samtal (#1266).
   const players = mystery.relations.map(relation => relation.player)
   const complete = (own?: number[]) => own?.length === CALLS && new Set(own).size === CALLS
@@ -34,11 +37,12 @@ export function validateMystery(mystery: Mystery, choices: Choices, context?: Co
   const own = players.map(player => order[player]!)
   if (own.some(indexes => indexes.some(index => !calls[index]))) return { ok: false, rule: 'reference' }
   const heard = (indexes: number[]) => indexes.flatMap(index => calls[index]!.map(id => clues[id]!))
-  // Också om alla delar allt före sitt sista samtal står flera lösningar kvar, och runt sjätte minispelet många.
+  // Också om alla delar alla sina fria samtal står flera lösningar kvar, och runt sjätte minispelet många.
   const early = (count: number) => possibilities(choices, own.flatMap(indexes => heard(indexes.slice(0, count))))
-  if (early(CALLS - 1) < 2) return { ok: false, rule: 'early-solution', round: CALLS - 1 }
+  if (early(CALLS) < 2) return { ok: false, rule: 'early-solution', round: CALLS }
   if (early(5) < 10) return { ok: false, rule: 'early-solution', round: 5 }
-  // Var och en löser mysteriet med sina egna.
-  if (own.some(indexes => possibilities(choices, heard(indexes)) !== 1)) return { ok: false, rule: 'unsolvable', round: CALLS }
+  // Var och en kan lösa mysteriet själv: sina egna samtal och det som går att köpa (#1328).
+  const forSale = bank.map(id => clues[id]!)
+  if (own.some(indexes => possibilities(choices, [...heard(indexes), ...forSale]) !== 1)) return { ok: false, rule: 'unsolvable', round: CALLS }
   return { ok: true }
 }

@@ -484,7 +484,7 @@ Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i
 De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
 
 ## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
-Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
 
 ## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
 Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
@@ -493,7 +493,7 @@ Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivs
 Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Varje samtals ledtråd ska antingen stärka eller minska misstanken mot en eller flera nissar, och likaså platser, föremål och motiv. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
 
 ## 2026-12-26 – De fria samtalen räcker efter sista varvet (ägaren, röst, #904)
-Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-ägaren-2026-12-31-1328).
 
 ## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
 Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27) och [Rita-gissa](specs/minispel/rita-gissa.md).
@@ -1672,16 +1672,16 @@ Tolkningar, ej bekräftade:
 - Har Tjuvkika gett allt i ett eget kommande samtal säger det en annan ny, sann mening.
 - Spridningsgränsen räknas nu per mening. Därför kan en ledtråd som den valda har ändå hållas inne, och då visas samma text.
 
-## 2026-12-31 – En kort ledtråd per samtal (ägaren, #1328, inte byggt)
-”I nuläget kommer det flera ledtrådar på ett och samma meddelande eller samtal. Så ska det inte heller vara, utan dela upp dem i små och många ledtrådar.” Det blir en kort ledtråd per samtal eller meddelande. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
+## 2026-12-31 – En kort ledtråd per samtal (ägaren, #1328). Byggt
+”I nuläget kommer det flera ledtrådar på ett och samma meddelande eller samtal. Så ska det inte heller vara, utan dela upp dem i små och många ledtrådar.” Det blir en kort ledtråd per samtal eller meddelande. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
 
 Öppet: kanske behövs cirka 80 ledtrådar för att lösa (”kanske”), och om de räknas för hela gruppen eller för varje spelare.
 
-## 2026-12-31 – Ett gratis samtal per plats, resten köps (ägaren, #1328, inte byggt)
-”Ett anonymt samtal på varje plats (gratis) och sedan får man köpa så många samtal man hinner i detektivstugan.” Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
+## 2026-12-31 – Ett gratis samtal per plats, resten köps (ägaren, #1328). Byggt
+”Ett anonymt samtal på varje plats (gratis) och sedan får man köpa så många samtal man hinner i detektivstugan.” Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
 
-## 2026-12-31 – Det får krävas köp för att lösa själv (ägaren, #1328, inte byggt)
+## 2026-12-31 – Det får krävas köp för att lösa själv (ägaren, #1328). Byggt
 De gratis samtalen behöver inte räcka. Den som köper tillräckligt många ska kunna lösa helt själv, så alla ledtrådar som behövs ska gå att köpa. Ersätter kravet 2026-12-26 att de fria samtalen räcker.
 
-## 2026-12-31 – Ingen gräns för hur många som köper samma ledtråd (ägaren, #1328, inte byggt)
+## 2026-12-31 – Ingen gräns för hur många som köper samma ledtråd (ägaren, #1328). Byggt
 Spridningsgränsen (2, 4 eller 6 mottagare) tas bort. Man får köpa allt man har råd med, men aldrig samma ledtråd två gånger.
