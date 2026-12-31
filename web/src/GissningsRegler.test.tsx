@@ -6,7 +6,7 @@ import { Slutgissning } from './Slutgissning'
 // Ärende #129: spelarna får veta gissningsreglerna i förväg och påminns inför finalen.
 it('reglerna säger att gissningen är gratis, när den öppnas och vad man får veta', () => {
   const html = renderToStaticMarkup(<GissningsRegler />)
-  for (const text of ['gratis', 'sjätte minispelet', 'hur många som var rätt', 'försprång', 'I finalen får du inget svar'])
+  for (const text of ['gratis', 'sjätte minispelet', 'hur många som var rätt', 'försprång', 'bara en gång', 'I finalen får du inget svar'])
     expect(html).toContain(text)
 })
 
