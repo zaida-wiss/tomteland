@@ -1679,3 +1679,6 @@ Tolkningar, ej bekräftade:
 
 ## 2026-12-31 – Ett gratis samtal per plats, resten köps (ägaren, #1328, inte byggt)
 ”Ett anonymt samtal på varje plats (gratis) och sedan får man köpa så många samtal man hinner i detektivstugan.” Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
+
+## 2026-12-31 – Det får krävas köp för att lösa själv (ägaren, #1328, inte byggt)
+De gratis samtalen behöver inte räcka. Den som köper tillräckligt många ska kunna lösa helt själv, så alla ledtrådar som behövs ska gå att köpa. Ersätter kravet 2026-12-26 att de fria samtalen räcker.
