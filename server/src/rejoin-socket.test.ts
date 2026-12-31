@@ -62,7 +62,8 @@ const at = (socket: Socket) => seen.get(socket)!
 const elf = (tv: Socket, seat: number) => at(tv).roster.find(p => p.seat === seat)
 
 async function game() {
-  const tv = connect(randomUUID())
+  const owner = randomUUID()
+  const tv = connect(owner)
   const [id] = await once(tv.emit('create'), 'room') as [string]
   const tokens = [randomUUID(), randomUUID()]
   const phones: Socket[] = []
@@ -77,7 +78,7 @@ async function game() {
   await expect.poll(() => at(tv).roster.map(p => p.playerName), answered).toEqual(['Kim', 'Alex'])
   tv.emit('start')
   await expect.poll(() => at(tv).game?.phase, answered).toBe('intro')
-  return { tv, id, tokens, phones }
+  return { tv, id, tokens, phones, owner }
 }
 
 async function leave(tv: Socket, phone: Socket) {
@@ -151,4 +152,50 @@ it('nattrensningen tar namnet även ur ett spel utan öppet rum', async () => {
   const kept = await store.find({ _id: 'stängt' }, new Date(ELEVEN + HOUR))
   expect(kept?.profiles?.b?.playerName).toBeUndefined()
   expect(kept?.profiles?.a?.playerName).toBe('Kim')
+})
+
+// #1382: namnen raderas först när spelet verkligen är slut. Vinnaren och avslöjandet visar förnamnet (#1134),
+// och löser ingen mysteriet fortsätter spelet. Ett avslutat spels namn raderas senast vid midnatt, som bilderna.
+async function finalGuesses(correct: boolean) {
+  const { tv, id, tokens, phones, owner } = await game()
+  for (const socket of [tv, ...phones]) socket.close()
+  await server.io.close()
+  const session = saved!
+  const players = Object.keys(session.members)
+  const final = { ...session.game!, phase: 'final' as const, done: [], ready: undefined, wait: undefined, finalClock: { stage: 'thinking' as const, deadline: ELEVEN + 600000 } }
+  await store.save({ ...session, game: final, version: session.version + 1 })
+  server = createServer({ ...store, close: () => {} }, () => now)
+  server.http.listen(0, '127.0.0.1')
+  await nodeOnce(server.http, 'listening')
+  const screen = connect(owner)
+  await once(screen.emit('create'), 'room')
+  const back = [await comeBack(id, tokens[0]!), await comeBack(id, tokens[1]!)]
+  await expect.poll(() => elf(screen, 2)?.status, answered).toBe('online')
+  const { solution } = final.mystery!
+  const guess = correct ? solution : { ...solution, item: 'fel' }
+  back[0]!.emit('seal', [guess])
+  back[1]!.emit('seal', [{ ...solution, item: 'fel' }])
+  await expect.poll(() => at(screen).game?.final?.closed ?? !!at(screen).game?.winner, answered).toBe(true)
+  return { tv: screen, players }
+}
+
+it('namnen finns kvar när ingen löste finalen och spelet fortsätter', async () => {
+  const { tv } = await finalGuesses(false)
+  expect(at(tv).roster.map(p => p.playerName)).toEqual(['Kim', 'Alex'])
+  expect(Object.values(saved!.profiles!).map(p => p.playerName)).toEqual(['Kim', 'Alex'])
+})
+
+it('namnen finns kvar för vinnaren och avslöjandet, och raderas senast vid midnatt', async () => {
+  const { tv } = await finalGuesses(true)
+  await expect.poll(() => at(tv).game?.winner, answered).toBe(1)
+  expect(at(tv).roster.map(p => p.playerName)).toEqual(['Kim', 'Alex'])
+  now = ELEVEN + HOUR - 1000
+  await vi.advanceTimersByTimeAsync(60000)
+  expect(Object.values(saved!.profiles!).map(p => p.playerName)).toEqual(['Kim', 'Alex'])
+
+  now = ELEVEN + HOUR + 1000
+  await vi.advanceTimersByTimeAsync(60000)
+  await expect.poll(() => at(tv).roster.map(p => p.playerName), answered).toEqual([undefined, undefined])
+  expect(JSON.stringify(saved)).not.toContain('Kim')
+  expect(JSON.stringify(saved)).not.toContain('Alex')
 })
