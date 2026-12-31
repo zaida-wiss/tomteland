@@ -140,6 +140,33 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const) {
   })
 }
 
+// #1390: berättaren läser upp hur det gick till av sig själv, en gång, och tystnar vid Nästa.
+test('förklaringen läses upp när den visas och tystnar när man går vidare', async ({ browser, page: tv }) => {
+  await tv.addInitScript(() => {
+    const ljud: string[] = []
+    const Riktig = window.Audio
+    Object.assign(window, { ljud, Audio: function (src?: string) {
+      const sound = new Riktig()
+      sound.play = () => { ljud.push('spelar ' + src); return Promise.resolve() }
+      sound.pause = () => { ljud.push('tystnar ' + src) }
+      return sound
+    } })
+  })
+  const klipp = () => tv.evaluate(() => (window as unknown as { ljud: string[] }).ljud.filter(rad => rad.includes('berattare-losning')))
+  const { context, showTv } = await setup(browser, tv)
+  await showTv({ ...bedomd, narration: 'berattare-slut', reveal: { ...reveal, clip: 'berattare-losning-ishal' } })
+  const next = tv.getByRole('group', { name: 'Avslöjandet' }).getByRole('button', { name: 'Nästa', exact: true })
+  await next.click()
+  expect(await klipp()).toEqual([])
+  await next.click()
+  await expect(tv.getByText(reveal.story)).toBeVisible()
+  await expect.poll(klipp).toEqual(['spelar /audio/berattare-losning-ishal.mp3'])
+  await next.click()
+  await expect.poll(async () => (await klipp()).at(-1)).toBe('tystnar /audio/berattare-losning-ishal.mp3')
+  expect((await klipp()).filter(rad => rad.startsWith('spelar'))).toHaveLength(1)
+  await context.close()
+})
+
 test('mobilen väljer misstänkt med stora ansikten', async ({ browser, page: tv }) => {
   const { context, phone, showPhone } = await setup(browser, tv)
   const options = { culprit: [...NISSE_IDS], item: ['lykta'], place: ['verkstaden'], motive: ['Var nyfiken'] }
@@ -150,11 +177,13 @@ test('mobilen väljer misstänkt med stora ansikten', async ({ browser, page: tv
   const rows = phone.getByRole('group', { name: 'Välj misstänkt' }).locator('.valslista-rad')
   await expect(rows).toHaveCount(30)
   expect((await rows.first().locator('svg[data-nisse]').boundingBox())!.height).toBeGreaterThanOrEqual(96)
-  await expect(rows.locator('.valslista-namn')).toHaveText(nissar.map(n => n.name))
+  // Listan är en kopia ur misstankeboken (ägaren 2026-12-31, #1366): med samma grad i bokstavsordning.
+  const ordning = [...nissar].sort((a, b) => a.name.localeCompare(b.name, 'sv'))
+  await expect(rows.locator('.valslista-namn')).toHaveText(ordning.map(n => n.name))
   await expectMobileFit(phone)
   expect(await violations(phone)).toEqual([])
   await rows.first().click()
-  const chosen = phone.getByRole('button', { name: `Misstänkt: ${nissar[0]!.name}` })
+  const chosen = phone.getByRole('button', { name: `Misstänkt: ${ordning[0]!.name}` })
   expect((await chosen.locator('svg[data-nisse]').boundingBox())!.height).toBeGreaterThanOrEqual(96)
   await expectMobileFit(phone)
   await context.close()

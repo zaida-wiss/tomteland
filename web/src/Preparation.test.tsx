@@ -33,7 +33,8 @@ it('säger att alla ställer in samtidigt och visar vilka som är klara', () => 
   expect(shown).not.toContain('Omgång 1')
 })
 
-it('fördelar går inte att använda mellan rundorna', () => {
+// Ägaren 2026-12-31 (#1369) ersätter att fördelar inte används mellan rundorna.
+it('fördelar går att använda även mellan rundorna', () => {
   expect(usable(game({}))).toBe(true)
-  expect(usable(game({ round: 2, rounds: 6 }))).toBe(false)
+  expect(usable(game({ round: 2, rounds: 6 }))).toBe(true)
 })

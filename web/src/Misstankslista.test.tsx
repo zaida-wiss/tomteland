@@ -25,11 +25,18 @@ it('en nedfälld rad är markerad och utgråad men namnet och märkena finns kva
   expect(html).toContain('aria-label="Misstankegrad 5"')
 })
 
-it('varje rad har fem märken, och graden syns som antal fyllda märken, inte bara som färg', () => {
-  const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 3 }]} onSatt={() => {}} />)
-  expect(html.match(/aria-label="Misstankegrad \d"/g)).toHaveLength(5)
-  expect(html.replace(/<[^>]+>/g, '').match(/●/g)).toHaveLength(3)
-  expect(html.replace(/<[^>]+>/g, '').match(/○/g)).toHaveLength(2)
+// Ägarens skiss 2026-12-31 (#1394): fem punkter på en linje, och en större kula där graden är. Ersätter fyllda märken.
+it('varje rad har fem märken, och graden syns som en kula på sin plats, inte bara som färg', () => {
+  for (const grad of [1, 2, 3, 4, 5]) {
+    const html = renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad }]} onSatt={() => {}} />)
+    const marken = [...html.matchAll(/aria-label="Misstankegrad \d" aria-pressed="(true|false)"[^>]*><span class="misstankar-(kula|punkt)"/g)]
+    expect(marken.map(m => m[2])).toEqual([1, 2, 3, 4, 5].map(n => n === grad ? 'kula' : 'punkt'))
+    expect(marken.map(m => m[1])).toEqual([1, 2, 3, 4, 5].map(n => String(n === grad)))
+  }
+  expect(renderToStaticMarkup(<Misstankslista poster={[{ id: 'a', namn: 'Bo', grad: 0 }]} onSatt={() => {}} />)).not.toContain('misstankar-kula')
+  const css = readFileSync(new URL('./spelbok.css', import.meta.url), 'utf8')
+  const storlek = (del: string) => Number(css.match(new RegExp(`\\.misstankar-${del} \\{ width: ([\\d.]+)rem`))![1])
+  expect(storlek('kula')).toBeGreaterThanOrEqual(2 * storlek('punkt'))
 })
 
 it('en nedfällning är en symbol med tillgängligt namn, och den är nedtryckt vid grad 0', () => {

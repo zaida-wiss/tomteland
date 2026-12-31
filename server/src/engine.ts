@@ -3,7 +3,7 @@ import { presentation, framkommet, alarmText } from './presentation.js'
 import { NISSAR, NISSE_IDS } from './nisseTexter.js'
 import { explanation, sampleCatalogue } from './story-blocks.js'
 import { createMystery, type Mystery, type Tone } from './mystery.js'
-import { narration, narrationManuscript, narrationWords, scripted, larmId } from './narration.js'
+import { narration, narrationManuscript, narrationWords, scripted, larmId, losningId } from './narration.js'
 import { awaited, holdRound, releaseRound, stillWaiting, type Between } from './rounds.js'
 import { syncCharade, guessCard, timeout, advanceSeries, leaveCharadeResult, endCharades, charadeView, isActor, swapActor, swapCandidates, type Charade, type Series, type RoundContext } from './charades.js'
 import { betActive, betTap, betVote, betView, placeWager, swapPair, syncBet, syncWagers, timeoutBet, type Bet } from './bet.js'
@@ -11,7 +11,7 @@ import { lettersActive, lettersView, play as playLetters, skipLetters, syncLette
 import { parcelActive, parcelView, passParcel, skipParcel, syncParcel, timeoutParcel, type Parcel } from './parcel.js'
 import { leanRacers, raceActive, raceView, skipRace, syncRace, timeoutRace, type Race, type Side, type Trouble } from './race.js'
 import { helloClip } from './callClips.js'
-import { clueForSale, clueToPeek, freeRef, heardClues, spoken as spokenClue, type Ref } from './clueDeal.js'
+import { clueForSale, clueToPeek, freeRef, heardClues, spoken as spokenClue, withSpares, type Ref } from './clueDeal.js'
 import { comment, nameClip, nudgeDue, nudged, type Nudge, type Quip } from './quips.js'
 import { moveSkaters, skatingActive, skatingView, skipSkating, syncSkating, timeoutSkating, type Move, type Skating } from './skating.js'
 import { aboutMinigame, drawExtra, drawPlaces, orderFor, playsCharades, startMinigame, type Minigame } from './playOrder.js'
@@ -121,6 +121,8 @@ export type Game = {
   heard?: Record<string, string[]>
   /** Ledtrådarna ur köpta samtal (#904). */
   bought?: Record<string, Ref[]>
+  /** Vad ett eget samtal säger när Tjuvkika redan har gett allt i det (#1364), per spelare och samtal. */
+  spare?: Record<string, Record<number, string>>
   /** Platsen där spelaren senast köpte ett uppdrag (#219). Tillsammans med `calls`: högst ett köp per plats. */
   missionBought?: Record<string, Phase>
   /** Köpta fördelar per spelare (#341). Bara ägaren får se sina. */
@@ -145,6 +147,9 @@ export type Game = {
   clueLog?: Record<string, Ref[]>
   /** Hacker (#362): vem som hackar vem på platsens minispel. Bara hackaren får veta det före utfallet. */
   hacks?: Record<string, { target: string, advantage: Advantage }>
+  /** Tjuvknep och Peka ut som använts utanför förberedelsen och väntar på nästa tillfälle (#1369). */
+  nextHacks?: Record<string, { target: string, advantage: Advantage }>
+  nextPoint?: { by: string, advantage: Advantage }
   /** Efter ett minispel, en skärm i taget (#760): först utfallet, sedan resultatlistan. `wyr` är listan efter Would you rather. */
   summary?: 'round' | 'outcome' | 'scores' | 'wyr'
   /** Väntan på Redo inför nästa runda (#1075). `ready` och `overrides` gäller då den. */
@@ -272,7 +277,7 @@ export function play(game: Game, command: Command, context?: RoundContext): Game
     return said !== game.told ? { ...game, told: said } : undefined
   }
   const applied = playOn(game, command, context)
-  const held = applied && holdRound(game, syncUtslag(payHacks(game, addEarned(game, applied)), context), context)
+  const held = applied && holdRound(game, syncUtslag(payHacks(game, addEarned(game, startQueued(game, applied, context))), context), context)
   // Skämten och tipsen (#1108, #1115) räknas sist, när det är klart vad som har hänt.
   const played = held && context ? comment(game, held, context, scripted(held)) : held
   // Sist: den som väntar släpps in först när det är klart att inget pågår (#1317).
@@ -568,7 +573,7 @@ function apply(game: Game, command: Exclude<Command, { type: 'narrated' }>, cont
   if (game.between) {
     if (command.type === 'timeout' || command.type === 'drop') return
     if (command.type === 'sync') return game
-    if (!['ready', 'override', 'leave', 'rejoin', 'join', 'pause', 'resume', 'host'].includes(command.type)) return
+    if (!['ready', 'override', 'leave', 'rejoin', 'join', 'pause', 'resume', 'host', 'use'].includes(command.type)) return
   }
   // Berättarens tips (#1115) är ett eget kommando, så att det aldrig tar spelens tidsgränser.
   if (command.type === 'nudge') return context && nudgeDue(game, context.now) ? nudged(game, context, scripted(game)) : undefined
@@ -822,36 +827,58 @@ const CHOOSES_PLAYER: Advantage['kind'][] = ['reveal', 'peek', 'hacker']
 // Platserna (från 1) för de andra spelarna som är kvar.
 const targets = (game: Game, player: string) => game.players.flatMap((p, index) => p !== player && !game.left.includes(p) ? [index + 1] : [])
 
-// Fördelar används bara i förberedelsen ”Snart minispel”, när spelarna vet vad minispelet går ut på, och inte under paus (#632).
+/** Förberedelsen ”Snart minispel” inför ett minispel, inte mellan dess rundor. */
+const preparingNow = (game: Game) => !!game.ready && !game.between
+// Efter sista platsens minispel finns inget nästa tillfälle för Tjuvknep och Peka ut.
+const noMoreMinigames = (game: Game) => game.phase === 'final' || (game.phase === 'round-10' && !game.ready && !(game.wait && !game.wait.after))
+
+// Fördelar går att använda när som helst, utom under paus (#1369). Tjuvknep och Peka ut utanför
+// förberedelsen väntar på nästa tillfälle.
 function useAdvantage(game: Game, player: string, id: string, target?: number, context?: RoundContext): Game | undefined {
   if (game.advantages?.[player]?.some(a => a.id === id && a.kind === 'pass')) return usePass(game, player, id, target, context)
-  const busy = game.paused || game.wyr || game.between || timed(game) || matchActive(game) || (game.minigame && !game.minigame.finished)
   const owned = game.advantages?.[player] ?? []
   const used = owned.find(advantage => advantage.id === id)
-  // Uppdrag utförs i detektivstugan efter minispelet, så där går de också att avslöja (#498).
-  const cabin = used?.kind === 'reveal' && !!game.wait?.after && game.phase.startsWith('round-')
-  if (busy || (!game.ready && !cabin) || !used) return
-  if (used.kind === 'point' && noPoint(game)) return
+  if (!used || game.paused || game.winner || game.phase === 'lobby') return
+  const now = preparingNow(game)
+  if ((used.kind === 'hacker' || used.kind === 'point') && !now && noMoreMinigames(game)) return
   // Kräver fördelen en spelare väljs hen före Använd. Vid Peka ut väljer man efter (#493).
   if (CHOOSES_PLAYER.includes(used.kind) ? target === undefined || !targets(game, player).includes(target) : target !== undefined) return
-  if (used.kind === 'hacker' && noHack(game, player)) return
   const spent = { ...game, advantages: { ...game.advantages, [player]: owned.filter(advantage => advantage.id !== id) } }
-  const record = (gave?: boolean) => [...game.used ?? [], { player, kind: used.kind, ...gave !== undefined && { gave } }]
-  if (used.kind === 'reveal') return reveal(spent, player, game.players[target! - 1]!, record, cabin)
+  // Efter minispelet har platsens sammanställning redan visats: redovisningen följer med till nästa.
+  const late = !game.ready && (!!game.wait?.after || !!game.auction || game.summary === 'scores')
+  const record = (gave?: boolean) => [...game.used ?? [], { player, kind: used.kind, ...gave !== undefined && { gave }, ...late && { late: true as const } }]
+  if (used.kind === 'reveal') return reveal(spent, player, game.players[target! - 1]!, record)
   if (used.kind === 'peek') return peekAt(game, spent, player, game.players[target! - 1]!, record)
-  return { ...spent, ...used.kind === 'point' && { pointing: { by: player, price: used.price } },
-    ...used.kind === 'hacker' && { hacks: { ...game.hacks, [player]: { target: game.players[target! - 1]!, advantage: used } } }, used: record() }
+  if (used.kind === 'hacker') {
+    const hack = { target: game.players[target! - 1]!, advantage: used }
+    if (now ? noHack(game, player) : game.nextHacks?.[player]) return
+    return { ...spent, ...now ? { hacks: { ...game.hacks, [player]: hack } } : { nextHacks: { ...game.nextHacks, [player]: hack } }, used: record() }
+  }
+  if (used.kind !== 'point' || (now ? noPoint(game) : game.nextPoint)) return
+  const here = now && charadesNext(game)
+  return { ...spent, ...here ? { pointing: { by: player, price: used.price } } : { nextPoint: { by: player, advantage: used } }, used: record() }
+}
+
+// Det som har väntat börjar gälla när nästa förberedelse öppnar.
+function startQueued(before: Game, after: Game, context?: RoundContext): Game {
+  if (preparingNow(before) || !preparingNow(after) || (!after.nextHacks && !after.nextPoint)) return after
+  const point = after.nextPoint
+  const pointing = point && !after.pointing && !after.left.includes(point.by) && charadesNext(after, context?.online)
+  return {
+    ...after,
+    ...after.nextHacks && { hacks: { ...after.hacks, ...after.nextHacks }, nextHacks: undefined },
+    ...pointing && { pointing: { by: point.by, price: point.advantage.price }, nextPoint: undefined }
+  }
 }
 
 const nextAnswer = (game: Game, player: string) => (game.answers?.[player]?.nr ?? 0) + 1
 
 // Avslöja uppdrag (#498): ett aktiverat uppdrag misslyckas. Att få veta att inget finns är också ett svar.
-function reveal(spent: Game, player: string, target: string, record: (gave: boolean) => NonNullable<Game['used']>, late: boolean): Game {
+function reveal(spent: Game, player: string, target: string, record: (gave: boolean) => NonNullable<Game['used']>): Game {
   const owned = spent.missions?.[target] ?? []
   const found = owned.some(m => m.task !== undefined && !m.failed)
-  const used = record(found)
   return { ...spent,
-    used: late ? [...used.slice(0, -1), { ...used.at(-1)!, late: true }] : used,
+    used: record(found),
     answers: { ...spent.answers, [player]: { kind: 'reveal', target, nr: nextAnswer(spent, player), ...found && { found: true as const } } },
     ...found && { missions: { ...spent.missions, [target]: failStarted(owned) } } }
 }
@@ -868,14 +895,23 @@ function peekAt(game: Game, spent: Game, player: string, target: string, record:
     return { ...game, answers, ...!told && { used: record(false) } }
   }
   const bought = { ...game.bought, [player]: [...game.bought?.[player] ?? [], ref] }
-  return logged({ ...spent, answers, bought, used: record(true) }, player, ref)
+  return withSpares(logged({ ...spent, answers, bought, used: record(true) }, player, ref), player)
 }
 
-// Bara den första gäller före ett minispel, och bara en julcharad har någon att peka ut.
-function noPoint(game: Game, online?: string[]): 'taken' | 'game' | undefined {
-  if (game.pointing) return 'taken'
-  const present = game.players.filter(p => !game.left.includes(p) && (!online || online.includes(p))).length
-  return playsCharades(game, present) ? undefined : 'game'
+// Bara den första gäller före ett minispel.
+const noPoint = (game: Game): 'taken' | undefined => game.pointing ? 'taken' : undefined
+// Bara en julcharad har någon att peka ut.
+function charadesNext(game: Game, online?: string[]) {
+  return playsCharades(game, game.players.filter(p => !game.left.includes(p) && (!online || online.includes(p))).length)
+}
+
+// Varför Tjuvknep och Peka ut inte kan vänta på nästa tillfälle.
+function laterView(game: Game, player: string): GameView['later'] {
+  if (preparingNow(game) || !game.advantages?.[player]?.some(a => a.kind === 'hacker' || a.kind === 'point')) return
+  const last = noMoreMinigames(game) ? 'last' as const : undefined
+  const noHack = game.nextHacks?.[player] ? 'done' as const : last
+  const noPoint = game.nextPoint ? 'taken' as const : last
+  return noHack || noPoint ? { ...noHack && { noHack }, ...noPoint && { noPoint } } : undefined
 }
 
 // Peka ut så som den syns: under förberedelsen och under den utpekades omgång.
@@ -952,9 +988,11 @@ function callView(game: Game, player: string): GameView['call'] {
   const unheard = call && !call.done ? call : undefined
   const active = game.wait?.after ? unheard : undefined
   if (game.left.includes(player) || game.winner || (!shopOpen(game) && !unheard)) return
-  const open = canBuy(game, player) && (!game.mystery || clueForSale(game, player) !== undefined)
+  const buyable = canBuy(game, player)
+  const open = buyable && (!game.mystery || clueForSale(game, player) !== undefined)
   return {
-    price: CALL_PRICE, coins: spendable(game, player), open, ...open && !canBuyMission(game, player) && { mission: false as const },
+    price: CALL_PRICE, coins: spendable(game, player), open, ...buyable && !open && { none: true as const },
+    ...buyable && !canBuyMission(game, player) && { mission: false as const },
     ...unheard && !active && { queued: true as const },
     ...active?.clue !== undefined && { active: bought(game, player, active.villager, active.clue) }
   }
@@ -1075,7 +1113,11 @@ function returnPlayer(game: Game, player: string): Game | undefined {
 }
 
 function removePlayer(game: Game, player: string, now = 0): Game {
-  const kept = { at: now, phase: game.phase, coins: game.coins?.[player], advantages: game.advantages?.[player], missions: game.missions?.[player], hack: game.hacks?.[player] }
+  const waiting = [game.nextHacks?.[player]?.advantage, game.nextPoint?.by === player ? game.nextPoint.advantage : undefined].flatMap(a => a ? [a] : [])
+  const nextHacks = game.nextHacks && { ...game.nextHacks }
+  delete nextHacks?.[player]
+  const owned = waiting.length ? [...game.advantages?.[player] ?? [], ...waiting] : game.advantages?.[player]
+  const kept = { at: now, phase: game.phase, coins: game.coins?.[player], advantages: owned, missions: game.missions?.[player], hack: game.hacks?.[player] }
   const without = (list: string[]) => list.filter(p => p !== player)
   const coins = { ...game.coins }
   delete coins[player]
@@ -1086,7 +1128,7 @@ function removePlayer(game: Game, player: string, now = 0): Game {
   const missions = game.missions && { ...game.missions }
   delete missions?.[player]
   // En tur som inte har börjat tas över av en annan (syncMatch).
-  return settle({ ...game, coins, ...advantages && { advantages }, ...hacks && { hacks }, ...missions && { missions }, ...game.drawing && { drawing: game.drawing.map(turn => turn.stage === 'waiting' ? turn : leaveTurn(turn, player)) }, left: [...game.left, player], away: { ...game.away, [player]: kept }, done: without(game.done), starters: without(game.starters) })
+  return settle({ ...game, coins, ...advantages && { advantages }, ...hacks && { hacks }, ...nextHacks && { nextHacks }, ...game.nextPoint?.by === player && { nextPoint: undefined }, ...missions && { missions }, ...game.drawing && { drawing: game.drawing.map(turn => turn.stage === 'waiting' ? turn : leaveTurn(turn, player)) }, left: [...game.left, player], away: { ...game.away, [player]: kept }, done: without(game.done), starters: without(game.starters) })
 }
 
 // TV:ns val gäller hela spelet och kräver ingen omröstning bland spelarna.
@@ -1301,8 +1343,9 @@ function finalView(game: Game, player: string | undefined, now: number): NonNull
 
 function revealView(game: Game): NonNullable<GameView['reveal']> {
   const { culprit, item, place, motive } = game.mystery!.solution
-  const told = explanation(game.mystery!.story ?? game.mystery!.event, culprit)
-  return { culprit, item, place, motive, event: game.mystery!.event, ...told && { story: told } }
+  const name = game.mystery!.story ?? game.mystery!.event
+  const told = explanation(name, culprit)
+  return { culprit, item, place, motive, event: game.mystery!.event, ...told && { story: told, clip: losningId(name) } }
 }
 
 // Offentligt: bara plats vid bordet och antal rätt. En helt rätt gissning röjs inte här (#123).
@@ -1380,7 +1423,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
       ...game.between && { round: game.between.round, rounds: game.between.rounds },
       // I skridskobanornas gemensamma uppställning (#1159) visar TV:n vilka som är klara.
       ...game.between && (game.skating || game.race) && { klara: awaited(game).flatMap(p => game.ready!.includes(p) ? [game.players.indexOf(p) + 1] : []).sort((a, b) => a - b) },
-      ...own && game.advantages?.[player]?.some(a => a.kind === 'point') && noPoint(game, online) && { noPoint: noPoint(game, online) },
+      ...own && game.advantages?.[player]?.some(a => a.kind === 'point') && noPoint(game) && { noPoint: noPoint(game) },
       ...own && game.advantages?.[player]?.some(a => a.kind === 'hacker') && noHack(game, player) && { noHack: noHack(game, player) },
       about: aboutMinigame(game, present?.length ?? remaining),
       ...game.second && !game.between && { round: 2, rounds: 2 },
@@ -1414,6 +1457,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     // Sanningen lämnar servern först när en vinnare är utsedd, och bara till TV:n (#128).
     ...player === undefined && game.winner && { reveal: revealView(game) },
     ...guessResults(game) && { guessResults: guessResults(game) },
+    ...own && laterView(game, player) && { later: laterView(game, player) },
     ...own && game.mystery && { choices: choices(game.mystery) },
     ...own && alarmView(game) && { alarm: alarmView(game) },
     guessOpen: guessOpen(game),
@@ -1427,7 +1471,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
     // Hur man kan slippa (#494, #557): bara för den det gäller.
     ...own && escapeView(game, player, now, online) && { escape: escapeView(game, player, now, online) },
     // Vad fördelen visade: bara för den som använde den, och bara före minispelet.
-    ...own && (game.ready || game.wait?.after) && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
+    ...own && game.answers?.[player] && { answer: answerView(game, player, game.answers[player]!) },
     ...own && game.missions?.[player] && { missions: game.missions[player].map(missionView) },
     ...own && game.mystery && game.phase !== 'lobby' && game.phase !== 'intro' && { framkommet: framkommet(game, player) },
     ...game.auction && { auction: auctionView(game, game.auction, player, now) },
@@ -1444,7 +1488,7 @@ export function view(game: Game, player?: string, now = Date.now(), names?: stri
   // Menyn och förberedelsen visar inget av förra spelet.
   if (game.menu || (game.pick && game.ready && !game.between)) for (const key of MINIGAME_VIEWS) delete seen[key]
   // Den som hackar står över (#362) och ser inget av minispelet förrän det är slut.
-  if (seen.hack && !game.summary) for (const key of MINIGAME_VIEWS) if (key !== 'result' && key !== 'guessResults') delete seen[key]
+  if (seen.hack && !game.summary) for (const key of MINIGAME_VIEWS) if (key !== 'result') delete seen[key]
   // Inför nästa runda visas bara Redo. Skridskokamerorna står kvar, så att man kan ställa upp sig.
   if (game.between) for (const key of MINIGAME_VIEWS) if (key !== 'skating' && key !== 'race') delete seen[key]
   return seen
@@ -1456,7 +1500,7 @@ const placeAt = (game: Game) => game.phase.startsWith('round-') ? game.places?.[
 function alarmView(game: Game): GameView['alarm'] {
   const { mystery, phase } = game
   if (!mystery || phase === 'lobby' || phase === 'intro' || game.wyr || game.summary === 'wyr') return
-  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event }
+  return { text: alarmText(mystery.reporter, mystery.plan[2].block), clip: larmId(mystery.reporter, mystery.story ?? mystery.event), event: mystery.event, ...mystery.story && { story: mystery.story } }
 }
 
-const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result', 'guessResults'] as const
+const MINIGAME_VIEWS = ['pointing', 'minigame', 'timing', 'sorting', 'reaction', 'bet', 'letters', 'skating', 'race', 'parcel', 'drawing', 'result'] as const

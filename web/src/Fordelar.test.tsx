@@ -46,18 +46,19 @@ it('point: Använd går direkt', () => {
   expect(useButton(detail('point'))).not.toContain('disabled')
 })
 
-// #632: fördelar används bara i förberedelsen före ett minispel, och aldrig när spelet är pausat.
-it('användning är tillåten i förberedelsen Snart minispel', () => {
-  expect(usable(view({ preparation: { about: 'x', missing: [], votes: 0, voted: false, ready: false } }))).toBe(true)
+// Ägaren 2026-12-31 (#1369): fördelar går att använda när som helst, utom under paus.
+it.each([
+  { preparation: { about: 'x', missing: [], votes: 0, voted: false, ready: false } }, { minigame: {} as GameView['minigame'] },
+  { wait: { after: true, remaining: 1000 } }, { wyr: {} as GameView['wyr'] }, { wait: { after: false, remaining: 1000 } }, {}
+])('användning är tillåten (%#)', extra => {
+  expect(usable(view(extra))).toBe(true)
+  expect(usable(view({ ...extra, paused: true }))).toBe(false)
 })
 
-it('användning är inte tillåten under minispel, efter minispel, under Would you rather eller när spelet är pausat', () => {
-  expect(usable(view({ minigame: {} as GameView['minigame'] }))).toBe(false)
-  expect(usable(view({ wait: { after: true, remaining: 1000 } }))).toBe(false)
-  expect(usable(view({ wyr: {} as GameView['wyr'] }))).toBe(false)
-  expect(usable(view({ wait: { after: false, remaining: 1000 } }))).toBe(false)
-  expect(usable(view({ preparation: { about: 'x', missing: [], votes: 0, voted: false, ready: false }, paused: true }))).toBe(false)
-  expect(usable(view({}))).toBe(false)
+it('Tjuvknep och Peka ut säger att de gäller nästa tillfälle', () => {
+  const later = (kind: Advantage['kind']) => renderToStaticMarkup(<FordelVal advantage={advantage(kind)} choices={choices} usable next pick={() => {}} back={() => {}} use={() => {}} />)
+  expect(later('hacker')).toContain('Gäller nästa minispel.')
+  expect(later('point')).toContain('Gäller nästa julcharad.')
 })
 
 // #497: bara den som tjuvkikade får se svaret, med text och uppläsning.
@@ -70,8 +71,9 @@ it('Tjuvkika visar vems ledtråd det är, texten och en ljudknapp', () => {
 
 it('fanns inget nytt får man veta att fördelen är kvar', () => {
   const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'peek', nr: 1, seat: 2, found: false }} names={['Anna', 'Glimma']} close={() => {}} />)
-  expect(html).toContain('Glimma har ingen ny ledtråd. Din Tjuvkika är kvar.')
-  expect(html).not.toContain('Läs upp')
+  // Ägaren 2026-12-31 (#1364): texten visas och går att få uppläst.
+  expect(html).toContain('Här fanns det inga nya ledtrådar att hämta tyvärr. Din Tjuvkika är kvar.')
+  expect(html).toContain('aria-label="Läs upp"')
 })
 
 // #494: Friköp förbrukas aldrig utan verkan, så Använd går bara när man kan slippa.
@@ -84,17 +86,9 @@ it('Friköp går att använda först när man är utpekad eller lottad', () => {
   expect(useButton(detail('pass', { escape: pick, target: 2 }))).not.toContain('disabled')
 })
 
-// #498: Avslöja uppdrag säger om det fanns ett uppdrag, och går även i detektivstugan.
+// #498: Avslöja uppdrag säger om det fanns ett uppdrag.
 it.each([[true, 'Glimma hade ett uppdrag. Nu har det misslyckats.'], [false, 'Glimma har inget aktiverat uppdrag.']] as const)('avslöjat (%s)', (found, text) => {
   const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'reveal', nr: 1, seat: 2, found }} names={['Anna', 'Glimma']} close={() => {}} />)
   expect(html).toContain(text)
   expect(html).not.toContain('Tjuvkika')
-})
-
-it('Avslöja uppdrag går att använda i detektivstugan, de andra bara i förberedelsen', () => {
-  const cabin = view({ wait: { after: true, remaining: 1000 } })
-  expect(usable(cabin, 'reveal')).toBe(true)
-  expect(usable(cabin, 'peek')).toBe(false)
-  expect(usable(view({ paused: true, wait: { after: true, remaining: 1000 } }), 'reveal')).toBe(false)
-  expect(usable(view({ wait: { after: false, remaining: 1000 } }), 'reveal')).toBe(false)
 })

@@ -21,7 +21,7 @@ it.each([
   [{}, undefined],
   [{ ...open, paused: true }, 'Stängd under pausen'],
   [{ winner: 1 }, 'Spelet är avgjort'],
-  [{ guessOpen: true, guess: { canGuess: false } }, 'Inga försök kvar']
+  [{ guessOpen: true, guess: { canGuess: false } }, 'Nästa försök i finalen']
 ])('en stängd gissning har ingen grön kant', (extra, explanation) => {
   expect(gissaLage(game(extra), false)).toEqual({ open: false, ...explanation && { explanation } })
 })

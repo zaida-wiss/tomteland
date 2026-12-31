@@ -21,6 +21,14 @@ it('visar larmet överst, före flikarna, med en ljudknapp', () => {
   expect(html.indexOf(alarm.text)).toBeLessThan(html.indexOf('role="tablist"'))
 })
 
+// Ägaren 2026-12-31: ”alla ska ha bilden i anteckningar och texten om vad som har hänt i det aktuella mysteriet” (#1394).
+it.each([false, true])('visar mysteriets egen bild i anteckningarna (barn: %s)', barn => {
+  const html = renderToStaticMarkup(<Spelbok rum="r" oppen barn={barn} alarm={{ ...alarm, story: 'grot' }} />)
+  expect(html).toContain('src="/mysterier/grot.webp"')
+  expect(html).not.toContain('/handelser/')
+  expect(html).toContain(alarm.text)
+})
+
 it('visar inget larm i en stängd bok eller innan något har hänt', () => {
   expect(bok(false, alarm)).not.toContain(alarm.text)
   expect(bok(true)).not.toContain('Läs upp')

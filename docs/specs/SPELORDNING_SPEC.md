@@ -53,11 +53,11 @@ Skärmen visar händelsens bild i helskärm, utan ruta, med texten gul och stor 
 
 Under auktionen visar TV och mobil bara auktionen: ingen händelsetext, inga ledtrådar, inget minispelsresultat, och berättaren är tyst.
 
-Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en ljudknapp för samma klipp (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126)). På fliken Misstankar visas det inte, så att listan får två tredjedelar av mobilskärmen (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)).
+Larmet går sedan att läsa igen överst i spelboken under hela spelet, med mysteriets egen bild och en ljudknapp för samma klipp, för alla och på alla mobiler (beslut 2026-12-28, [#1126](https://github.com/zaida-wiss/tomteland/issues/1126), och 2026-12-31, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)). På fliken Misstankar visas det inte, så att listan får två tredjedelar av mobilskärmen (tolkning, ej bekräftad, [#1237](https://github.com/zaida-wiss/tomteland/issues/1237)).
 
 ## Slutbilden (beslut 2026-12-28, #1136)
 
-När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren längst ner, sedan visas [avslöjandet](MYSTERY_SPEC.md) på glas över bilden. Bilden väljs av händelsens sort, som servern skickar först tillsammans med lösningen.
+När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren längst ner, sedan visas [avslöjandet](MYSTERY_SPEC.md) på glas över bilden. Bilden väljs av händelsens sort, som servern skickar först tillsammans med lösningen. Berättarens slutord kommer först när avslöjandets sista steg syns, så att textrutan aldrig täcker Nästa (rekommenderat i [#1383](https://github.com/zaida-wiss/tomteland/issues/1383), ej bekräftat).
 
 ## Regler
 

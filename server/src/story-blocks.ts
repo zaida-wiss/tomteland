@@ -41,7 +41,7 @@ const reports = {
 // Familjens mysterier utöver de två första (#1265). Lösningen är fast (losningar.ts), så texten
 // nämner varken föremålet, motivet eller någon nisse. Allt i larmet är sant. Sorten är stöld, som bara styr bilden.
 const childStories: [story: string, title: string, alarm: string][] = [
-  ['ishal', 'Hålet i isen', 'Det är ett runt hål i isen på frusna sjön! Klockorna ringde hela kvällen, så ingen hörde något.'],
+  ['ishal', 'Hålet i isen', 'Det har blivit ett stort runt hål i isen, och ingen vet hur!'],
   ['morotsnasa', 'Snögubbens näsa', 'Snögubben har blivit av med sin morotsnäsa!'],
   ['grot', 'Den tomma grytan', 'Den stora grytan med julgröt är alldeles tom!'],
   ['skaggkam', 'Skäggkammen', 'Tomtens stora skäggkam är borta!'],
@@ -52,7 +52,7 @@ const childStories: [story: string, title: string, alarm: string][] = [
   ['mustasch', 'Mustaschen', 'Någon har målat en stor mustasch på tavlan med tomten!'],
   ['julkulor', 'Julkulorna', 'Alla julkulor har flyttats och ligger i en enda stor hög!'],
   ['sagobok', 'Sagans sista sida', 'Sista sidan i julsagoboken är borta!'],
-  ['skumtomtar', 'Skumtomtarna', 'Skumtomtarna på fatet har försvunnit!'],
+  ['skumtomtar', 'Skumtomtarna', 'Alla skumtomtar har försvunnit från fatet!'],
   ['kalke', 'Den röda kälken', 'Den röda kälken står inte där den brukar!'],
   ['trahast', 'Trähästen', 'Den lilla leksakshästen av trä är borta!'],
   ['etiketter', 'Namnlapparna', 'Alla namnlappar på julklapparna har bytt plats!'],

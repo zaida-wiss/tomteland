@@ -23,7 +23,8 @@ export function utanGlas(page: Page) {
       let hidden = false
       for (let e: Element | null = parent; e; e = e.parentElement) hidden ||= getComputedStyle(e).clipPath === 'inset(50%)' || e.matches('.wyr-sr')
       if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > innerHeight || hidden) continue
-      let plate: Element | null = parent
+      // De misstänktas kort har en egen svag, genomskinlig fyllning (ägaren 2026-12-31, #1394). Kontrasten mäts i svagText.
+      let plate: Element | null = parent.closest('.misstankar-rad')?.parentElement ?? parent
       let colour = ''
       while (plate && plate.tagName !== 'BODY' && plate.id !== 'root' && !colour) {
         for (const pseudo of [null, '::before']) {
@@ -102,7 +103,8 @@ export async function svagText(page: Page) {
   }, png)
 }
 
-/** Rutor inuti en annan ruta (#585). Knappar, fält och bilder är undantagna: de går att använda eller är motiv. */
+/** Rutor inuti en annan ruta (#585). Knappar, fält och bilder är undantagna: de går att använda eller är motiv.
+ *  De misstänktas kort är egna rutor enligt ägarens skiss och beslut (2026-12-31, #1394). */
 export function rutaIRuta(page: Page) {
   return page.evaluate(() => {
     const ruta = (e: Element, pseudo?: string) => {
@@ -112,7 +114,7 @@ export function rutaIRuta(page: Page) {
     }
     const found: string[] = []
     for (const e of document.querySelectorAll('main *')) {
-      if (!e.textContent!.trim() || e.closest('button, a, input, select, textarea, label.button, svg, .player-bar, .own .elf-portrait, .overgang')) continue
+      if (!e.textContent!.trim() || e.closest('button, a, input, select, textarea, label.button, svg, .player-bar, .own .elf-portrait, .overgang') || e.matches('.misstankar-rad')) continue
       if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.getBoundingClientRect().width < 2 || !ruta(e)) continue
       for (let p = e.parentElement; p && p.id !== 'root'; p = p.parentElement) {
         if (ruta(p) || ruta(p, '::before')) { found.push(`${e.className || e.tagName}: ${e.textContent!.trim().slice(0, 30)}`); break }

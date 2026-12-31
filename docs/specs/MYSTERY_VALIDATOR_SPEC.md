@@ -5,8 +5,8 @@ Kontrollera att ett genererat mysterium är sammanhängande, rättvist och lösb
 ## Kontroller
 Alla referenser och kompatibilitetsvillkor måste vara giltiga. Exakt en låst lösning ska överensstämma med verifierbara fakta. I första versionen är [alla ledtrådar sanna](MYSTERY_SPEC.md#sanna-ledtrådar-i-första-versionen-ägaren-2026-12-30); chansningar får inte behandlas som säkra fakta. Berättelse, relationer och ledtrådar måste vara förenliga med lösningen. Nödvändig information får inte permanent förloras genom tävlingsresultat. Personlighetsantydningar får inte identifiera en unik spelare genom ett ensamt svar.
 ## Progression
-Kontrollera möjliga lösningar efter varje minispel, inklusive all delbar ledtrådsinformation och möjliga köpta samtal, men utan gissningsrespons. Före det sista varvets samtal måste flera kombinationer av alla fyra vara möjliga (vem får gå att lösa tidigare, ägaren 2026-12-30); efter sjätte ska en tidig gissning vara en chansning på cirka 10 %. Efter det sista varvets samtal ska verifierbara, tillgängliga fakta räcka till exakt en lösning. Tidig korrekt chansgissning är tillåten. Individuella observationsmöjligheter ska fördelas rättvist. Kontrollera alternativa utfall och tillgängliga motsvarigheter till ljudledtrådar.
-Så mäts det (#904, tolkning ej bekräftad): varje mening utesluter kandidater. Antalet lösningar är produkten av det som står kvar per fält. Efter fem samtal ska minst tio vara möjliga. Regelnamnen är `reference`, `contradiction`, `unfair-distribution`, `early-solution` och `unsolvable`.
+Kontrollera möjliga lösningar efter varje minispel, inklusive all delbar ledtrådsinformation från de fria samtalen, men utan gissningsrespons. Delar alla med sig av alla sina fria samtal måste flera kombinationer av alla fyra ändå vara möjliga. Köpta samtal får lösa mysteriet tidigare (ägaren 2026-12-31, #1328). Var och en ska kunna lösa det själv med sina fria samtal och det som går att köpa. Varje samtal har en mening. Tidig korrekt chansgissning är tillåten. Individuella observationsmöjligheter ska fördelas rättvist. Kontrollera alternativa utfall och tillgängliga motsvarigheter till ljudledtrådar.
+Så mäts det (#904, tolkning ej bekräftad): varje mening utesluter kandidater. Antalet lösningar är produkten av det som står kvar per fält. Efter fem samtal ska minst tio vara möjliga. Regelnamnen är `reference`, `long-call`, `contradiction`, `unfair-distribution`, `early-solution` och `unsolvable`.
 
 ## Gränssnitt
 Indata: genererat mysterium, katalog, sessionskonfiguration och ledtrådsplan. Utdata: godkänd/underkänd samt diagnostik med berörd regel, runda och innehålls-ID. Diagnostik får inte exponera lösningen för spelare.
@@ -25,7 +25,7 @@ När en spelare frivilligt lämnar försvinner spelarens privata ledtrådar, ant
 
 
 ## Lösbarhet med privata ledtrådar (ägaren 2026-12-26)
-Varje spelares fria samtal ger tillsammans exakt en lösning efter det sista varvets samtal, och flera före det. Regeln står i [mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+Varje spelares fria samtal och det som går att köpa ger tillsammans exakt en lösning. De fria ensamma ger flera. Regeln står i [mysteriet](MYSTERY_SPEC.md#lösbarhet-ägaren-2026-12-31-1328).
 
 ## Testgränser för #10
 - Publikt gränssnitt: `validateMystery(mystery, choices, context?)` i `server/src/mystery-validation.ts`. Det tar ett genererat mysterium, de möjliga valen per fält och valfritt `context` med personlighetsantydningar och spelarprofiler. Det ger `{ ok: true }` eller `{ ok: false, rule, round?, block? }`. `createMystery` får aldrig lämna ut ett mysterium som Validator underkänner. Testerna täcker spelregler, inte transport.

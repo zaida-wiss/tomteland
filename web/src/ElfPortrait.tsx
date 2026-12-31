@@ -1,6 +1,13 @@
 import { useId } from 'react'
 import { childBands, holeFor, portraitBands, imageHeight, imageUrl, imageWidth, photoFrame, viewBoxFor, type View } from './elfHole'
 
+// Pannluggen har samma färg som håret på bilden, annars motsäger den ledtrådarna om hår (#1391). N18 och N26 har inget hår.
+const LUGG: Record<string, string> = Object.fromEntries([
+  ['#c9a05c', 'N01 N03 N05 N12 N14 N15 N16 N17 N19 N20 N22 N23 N25 N29'],
+  ['#a4491f', 'N04 N07 N09 N21 N24 N28 N30'],
+  ['#713e27', 'N02 N06 N08 N10 N11 N13 N27']
+].flatMap(([farg, ids]) => ids!.split(' ').map(id => [id, farg])))
+
 // Nissen är en färdig bild med ett hål. Fotot (eller ett illustrerat ansikte) ritas under bilden och syns genom hålet.
 // view 'full' visar hela nissen, 'face' zoomar från axlarna upp till luvspetsen.
 // `child` ritar ett barns nisse mindre när hela figuren syns (#590).
@@ -39,13 +46,13 @@ export function ElfPortrait({ id, face, photo, view = 'face', crop, child }: { i
             : `M${cx - rx * .25} ${cy + ry * .4}Q${cx} ${cy + ry * .58} ${cx + rx * .25} ${cy + ry * .4}`}
             fill={face ? '#832035' : 'none'} stroke="#6c2c26" strokeWidth={rx * .05} strokeLinecap="round"/>
           <g data-features="" transform={`translate(${cx} ${cy}) scale(${rx / 100} ${ry / 100})`}>
-            <path fill="#713e27" d={[
+            {LUGG[id] && <path fill={LUGG[id]} d={[
               'M-95 -100H95V-58Q30 -80 -55 -42L-43 -60L-95 -34Z',
               'M-95 -100H95V-30Q55 -40 0 -76Q-35 -43 -95 -36Z',
               'M-95 -100H95V-45Q62 -21 38 -54Q0 -17 -31 -52Q-58 -24 -95 -45Z',
               'M-95 -100H95V-33L45 -56L54 -35Q-5 -81 -95 -49Z',
               'M-95 -100H95V-60L60 -39L40 -54L20 -37L0 -53L-20 -37L-40 -54L-60 -39L-95 -60Z'
-            ][fringe]}/>
+            ][fringe]}/>}
             {glasses > 0 && <path fill="none" stroke="#432939" strokeWidth="5" d="M-11 -10Q0 -16 11 -10"/>}
             {[-1, 1].map(side => <path key={side} transform={`scale(${side} 1)`} fill="none" stroke="#432939" strokeWidth="5" strokeLinecap="round"
               d={glasses === 1 ? 'M11 -10a25 25 0 1 0 50 0a25 25 0 1 0 -50 0M61 -10L90 -18'

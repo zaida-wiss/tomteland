@@ -32,7 +32,7 @@ import { gissaLage } from './gissalage'
 import { GissningsRegler } from './GissningsRegler'
 import { WyrMobile, WyrTv } from './Wyr'
 import { DrawingMobile, DrawingTv } from './Drawing'
-import { Gissning, GissningsResultat, Lika, Vinnare } from './Gissning'
+import { Gissning, Lika, NyaGissningar, Vinnare } from './Gissning'
 import { Avslojande } from './Avslojande'
 import { FinalClock, Slutgissning, Slutgissningar } from './Slutgissning'
 import { keepPhoto, savedPhoto, device, remember, forget, roomKey, sessionKey, sweep, savedSession, hasRoom } from './session'
@@ -150,7 +150,7 @@ function lage(game: GameView) {
   return { playing, drawing, skating, race, betting, letters, parcel, reaction, timing, bidding, again, klar }
 }
 
-function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?: boolean, liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
+function Game({ game, players, mySeat, child, profiles, liveStrokes, visat }: { visat?: (hela: boolean, clip?: string) => void, child?: boolean, liveStrokes?: Record<number, NonNullable<GameView['drawing']>['strokes'][number]>, game: GameView, players: number, mySeat?: number, profiles: Pick<ElfProfile, 'seat' | 'id' | 'face' | 'photo' | 'playerName'>[] }) {
   const me = game.me
   // Spelarnas förnamn i stället för nissenamnen (#1134). Mysteriets vyer behåller nissenamnen (game.names),
   // eftersom ledtrådar och berättartexter nämner dem.
@@ -201,6 +201,8 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
   // Utfallet, resultatlistan och vad som har hänt är en skärm i taget: alla trycker Klar (#760, #946).
   const steg = !!game.summary || !!game.news
   const mini = game.mode === 'mini'
+  // Misstankebokens rum. Bara minispel har ingen bok (#816).
+  const bokRum = !tv && !mini && currentRoom() ? roomKey(currentRoom()!) : undefined
   return (
     // #834: alla minispel ligger i samma ram, som fyller ytan mellan navbarna.
     <Plats.Provider value={mini ? undefined : placeNames[sceneAt(game.phase, !!game.auction, false, game.place)]}>
@@ -341,32 +343,37 @@ function Game({ game, players, mySeat, child, profiles, liveStrokes }: { child?:
           {game.final?.closed && <p role="status">Gissningarna är bedömda</p>}
           {again && <p role="status">Ingen löste mysteriet. Nu spelar vi ett minispel till.</p>}
           {game.final?.price && !game.final.closed && tv && <p role="status">En ny gissning kostar {game.final.price} tomtepengar.</p>}
-          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar}
+          {game.final?.me && !game.final.closed && <Slutgissning profiles={profiles} me={game.final.me} nissar={game.nissar} rum={bokRum}
             price={game.final.price}
             discussion={game.final.clock?.stage === 'discussion'}
             send={guesses => { if (socket.connected) socket.emit('seal', guesses) }} />}
           {tv && game.winner && game.reveal
-            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} />
+            ? <Avslojande winner={game.winner} reveal={game.reveal} names={game.names} nissar={game.nissar} profiles={profiles} visat={visat} />
             : game.winner && <Vinnare winner={game.winner} names={namn} profiles={profiles} />}
           {game.final?.tiebreak && <Lika tied={game.final.tiebreak} names={namn} profiles={tv ? profiles : undefined} />}
-          {game.guessResults && <GissningsResultat results={game.guessResults} names={game.names} profiles={profiles} />}
           {me && game.guess && (
-            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar}
+            <Gissning profiles={profiles} guess={game.guess} nissar={game.nissar} rum={bokRum}
               open={vy === 'gissning'} close={() => setVy(undefined)}
               send={(seat, item, place, motive) => { if (socket.connected) socket.emit('guess', seat, item, place, motive) }} />
           )}
         </>
       )}
+      <NyaGissningar results={game.guessResults} names={game.names} profiles={profiles} phase={game.phase} hidden={game.paused} closable={!tv} />
       {/* Marginalen är densamma hela spelet, även under minispel och paus (#441). */}
       {/* Bara minispel har inget mysterium att anteckna eller gissa i (#816). */}
       {me && !mini && currentRoom() && <Spelbok rum={roomKey(currentRoom()!)} nissar={game.nissar} profiles={profiles} choices={game.choices} framkommet={game.framkommet} nisseFramkommet={game.nisseFramkommet} alarm={game.alarm} clues={game.clues} barn={child}
+        gissningar={game.winner ? undefined : game.guessResults} namn={game.names}
         oppen={vy === 'spelbok'} vaxla={() => vaxla('spelbok')} />}
       {/* Spelarens egna saker ligger uppe till vänster (ägaren 2026-12-24, #441). */}
       {me && iMarginalen(
         <div className="egna-saker">
           {!mini && <GissningarKnapp {...gissaLage(game, sedd)} expanded={vy === 'gissning'} onOpen={() => {
             // I finalen finns slutgissningen redan på skärmen.
-            if (game.final) return document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus()
+            if (game.final) {
+              // Ligger spelboken framme stängs den, så att slutgissningen syns (#1365).
+              setVy(undefined)
+              return void requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.gissning-knapp')?.focus())
+            }
             if (seddNyckel) localStorage.setItem(seddNyckel, '1')
             setOppnad(true)
             vaxla('gissning')
@@ -430,6 +437,11 @@ function App() {
   const [narrationProgress, setNarrationProgress] = useState(0)
   // Skämtet som hoppades över, för att något annat talade.
   const [skipped, setSkipped] = useState<string>()
+  // Slutorden kommer först när avslöjandet har visats, så att de inte heller täcker Nästa (#1383).
+  const [avslojat, setAvslojat] = useState(false)
+  // Förklaringen läses upp medan den visas (#1390).
+  const [losning, setLosning] = useState<string>()
+  const visat = useCallback((hela: boolean, clip?: string) => { setAvslojat(hela); setLosning(clip) }, [])
   const [near, setNear] = useState<[string, string]>()
   // Mobilerna sparar varje replik i detektivboken. TV:n skriver ut den och har ingen egen logg.
   useEffect(() => {
@@ -597,6 +609,7 @@ function App() {
 
   // Vem som är klar syns bara här, i spelbrädet, aldrig som ett antal (#1122).
   const klarPlatser = game && (game.news || game.summary || (!game.paused && lage(game).klar)) ? game.doneSeats ?? [] : undefined
+  const vantarSlut = !!game?.winner && game.narration === 'berattare-slut' && !avslojat
   return (
     <main className={tv ? 'tv' : undefined} data-playing={playing} data-minispel={tv ? minispelvy(game) : undefined}>
       {tv && !ended && state && <Rundmarke game={game} fas={game && PHASES[game.phase]} />}
@@ -610,19 +623,20 @@ function App() {
         players={profiles.filter(p => p.status !== 'left').map(p => ({ seat: p.seat, name: p.playerName ? p.playerName + ' · ' + p.name : p.name }))}
         hand={seat => { if (socket.connected) socket.emit('handover', seat) }} />}
       {tv && !viewer && !ended && state && game && <Julmusik />}
-      {tv && !ended && state && game && <Narrator clip={game.phase === 'lobby' ? undefined : game.narration} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
-        fallbackMs={((game.skamt?.text ?? game.narrationText)?.length ?? 80) * 65}
+      {tv && !ended && state && game && <Narrator clip={losning ?? (game.phase === 'lobby' || vantarSlut ? undefined : game.narration)} alv={viewer ? viewerAlv : alvFor(hostId ?? undefined)}
+        fallbackMs={(((losning && game.reveal?.story) ?? game.skamt?.text ?? game.narrationText)?.length ?? 80) * 65}
         aside={!!game.skamt} onSkip={() => setSkipped(game.narration)}
         // Skämtet rör inte den vanliga textrutan.
-        onProgress={game.skamt ? undefined : setNarrationProgress}
+        onProgress={game.skamt || losning ? undefined : setNarrationProgress}
         onEnd={() => {
+          if (losning) return
           if (game.narration && socket.connected) socket.emit('narrated', game.narration)
           // Alven har pratat klart: alla går vidare utan att trycka Klar.
           if (game.phase === 'intro' && game.narration === 'berattare-intro' && socket.connected) socket.emit('host', 'introdone')
         }} />}
       {tv && (ended ? <NarrationCaption text={SLUTORD} progress={narrationProgress} />
         // På skärmen med vad som har hänt står texten redan stort (#946).
-        : state && game?.narrationText && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
+        : state && game?.narrationText && !vantarSlut && !(game.news && !game.paused) && <NarrationCaption key={game.narrationText} text={game.narrationText} progress={narrationProgress} />)}
       {tv && !ended && state && game && <Skamtrad text={game.skamt?.text} who={narrationWho(game, profiles)} hidden={!!skipped && skipped === game.narration} />}
       {home && entering && !ended && <img className="home-alv" src="/alvar/berattare.webp" alt="Berättaren, en alv" />}
       {home && entering && !ended && <div className="home-tools"><SoundButton /></div>}
@@ -697,7 +711,7 @@ function App() {
                 </>
               )}
               </>}
-              {game && !game.joining && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} />}
+              {game && !game.joining && <Game game={game} mySeat={profiles[0]?.seat} child={profiles[0]?.level === 'child'} players={state.players} profiles={withPhoto(tv ? profiles : peers)} liveStrokes={liveStrokes} visat={visat} />}
               {sleepy && (playing || inRoom) && (
                 <p className="hint">Skärmen kan släckas på den här enheten. Stäng av automatiskt skärmlås i inställningarna medan ni spelar.</p>
               )}
@@ -708,7 +722,8 @@ function App() {
       {/* Anonymt tips (#212): ringer över hela mobilen tills spelaren har hört det och lagt på. */}
       {!tv && playing && game.tip && <AnonymousCall key={game.tip.id} message={game.tip.message} clip={game.tip.clip}
         onHangup={() => { if (game.tip && socket.connected) socket.emit('tipheard', game.tip.id) }} />}
-      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={kind => usable(game, kind)} noPoint={game.preparation?.noPoint} noHack={game.preparation?.noHack} escape={game.escape}
+      {!tv && playing && game.me && <Fordelar advantages={game.advantages} usable={() => usable(game)} noPoint={game.preparation?.noPoint ?? game.later?.noPoint} noHack={game.preparation?.noHack ?? game.later?.noHack}
+        next={!game.preparation || !!game.preparation.round} escape={game.escape}
         choices={(game.targets ?? []).map(seat => {
           const elf = withPhoto(peers).find(p => p.seat === seat)
           return { seat, name: visningsnamn(game.names, peers)?.[seat - 1] ?? 'Nisse ' + seat, id: elf?.id, face: elf?.face, photo: elf?.photo }

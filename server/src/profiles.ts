@@ -133,7 +133,7 @@ export function cleanName(raw: unknown): string | undefined {
   return name || undefined
 }
 
-/** Tar bort de riktiga namnen (nissenamn och nissar behålls). Anropas när spelet är slut. */
+/** Tar bort de riktiga namnen (nissenamn och nissar behålls). Ett avslutat spels namn raderas senast vid midnatt. */
 export function withoutPlayerNames(profiles: Session['profiles']): Session['profiles'] {
   if (!profiles) return profiles
   return Object.fromEntries(Object.entries(profiles).map(([member, profile]) => {

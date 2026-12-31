@@ -7,6 +7,11 @@ Högst två försök per spelare fram till och med finalen (se [ingen löste mys
 ## Val av misstänkt
 I varje gissning väljer spelaren en nisse som hen tror är skyldig. Alla 30 nissar kan väljas, även de som ingen spelar. Spelboken innehåller alla 30 nissar. Avslöjandet visar alltså inte en TV-lista med 30 nissar (ägaren, 2026-12-30, #1238).
 
+## Gissningen ur misstankeboken (ägaren, 2026-12-31)
+Vem, vad, var och varför i båda gissningarna är en kopia ur spelarens misstankebok ([#1366](https://github.com/zaida-wiss/tomteland/issues/1366)): högst misstankegrad först, och det bortkryssade (grad 0) visas inte. Ett val som kryssas bort i efterhand gäller inte längre. Är allt i en kategori bortkryssat visas hela kategorin (tolkning, ej bekräftad). Spelboken går att öppna och fylla i även under slutgissningen ([#1365](https://github.com/zaida-wiss/tomteland/issues/1365)).
+
+Resultatet av en felgissning (antal rätt) visas i 15 sekunder, kan stängas på mobilen och står sedan i spelboken för alla tills det finns en vinnare ([#1367](https://github.com/zaida-wiss/tomteland/issues/1367)).
+
 ## Så visas spelaren i mysteriet (#1184)
 Mysteriets vyer visar nissenamnet, och spelarens ansikte som en stor bild (ägaren 2026-12-30). Det gäller valet av misstänkt, avslöjandet, utslaget, antalet rätt och förseglingarna. Med fler än tio spelare står bara namnen i förseglingslistan på TV:n (tolkning, ej bekräftad).
 
@@ -18,7 +23,14 @@ Avslöjandet i koden ([#128](https://github.com/zaida-wiss/tomteland/issues/128)
 Uteblivet svar (beslut 2026-12-22): en frånkopplad spelare väntas in, så att en låst skärm inte kostar någon gissningen. TV:n kan avsluta inlämningen (hoppa över), och då bedöms det som har förseglats. Hoppa över gäller bara det steg TV:n visade när man tryckte (beslut 2026-12-24, #620): ett skip för ett annat steg än det aktuella gör ingenting.
 
 ## Regler i förväg och påminnelse (ärende #129)
-Före första möjliga gissningen, det vill säga under plats sex tills gissningen öppnas, visar mobilen ”Så gissar du”: gissningen är gratis och öppnas efter sjätte minispelet, en tidig felgissning ger antal rätt, en tidig gissning kan ge försprång och i finalen ges inget svar. Under finalens diskussion påminner mobilen om hur många försök som är kvar.
+Före första möjliga gissningen, det vill säga under plats sex tills gissningen öppnas, visar mobilen ”Så gissar du”: gissningen är gratis, öppnas efter sjätte minispelet och går bara att göra en gång före finalen, en tidig felgissning ger antal rätt, en tidig gissning kan ge försprång och i finalen ges inget svar. Under finalens diskussion påminner mobilen om hur många försök som är kvar.
+
+## Ett tidigt försök, sagt tydligt (#1373)
+Rekommenderade val som ägaren lät stå (2026-12-31):
+
+- Det blir kvar vid ett tidigt försök och en förseglad slutgissning. Bekräftelsen före det tidiga försöket säger att det bara går att göra en gång.
+- Efter det tidiga försöket säger Gissa-symbolen ”Nästa försök i finalen”.
+- Antal rätt loggas inte för finalens förseglade gissningar.
 
 ## Ingen löste mysteriet i finalen
 Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att köpa en ny gissning för 100 tomtepengar. Köpet är låst tills finalen har avgjorts utan lösning. De nya gissningarna lämnas i hemlighet och rättas samtidigt. Har flera rätt vinner den med mest tomtepengar; vid lika saldo gäller utslagsminispelet. Högst en köpt gissning per spelare efter varje extra minispel, utan gräns för totalt antal. Spelet fortsätter tills någon löser mysteriet.
@@ -26,7 +38,7 @@ Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att k�
 Byggt (#312, beslut enligt rekommendation, delegerat av ägaren 2026-12-26): efter bedömningen trycker alla Klar och Nästa. Ett slumpat minispel går direkt till Snart minispel, utan väntetid före. Sedan går det fem minuters betänketid utan diskussion. Gissningen betalas när den lämnas, att avstå är gratis, och den som inte har råd väntas inte in. Under de extra minispelen finns ingen fri gissning.
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
-- Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren 2026-12-30, se [mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade)); det ersätter att ingen entydig lösning får finnas före tionde minispelet. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
+- Vem får lösas tidigare, alla fyra är svåra före slutet utan köpta samtal (ägaren 2026-12-30 och 2026-12-31, se [mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade)); det ersätter att ingen entydig lösning får finnas före tionde minispelet. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
 
 ## 2026-12-18 – Utslagsminispel
 Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mellan de kvarvarande förstaplacerade spelarna. Upprepa tills en ensam vinnare återstår.

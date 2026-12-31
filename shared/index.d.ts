@@ -105,7 +105,7 @@ export interface GameView {
   /** Samma sak per nisse (N01–N30), också för nissar utan spelare (#1221). Fylls i av servern, bara i den egna vyn. */
   nisseFramkommet?: Record<string, Framkommet[]>
   /** Vad som har hänt, för spelboken: texten och det förinspelade klippet (#1126). */
-  alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping' }
+  alarm?: { text: string, clip: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string }
   /** Spelarens egna uppdrag. Finns bara i den egna vyn, aldrig i TV:ns eller någon annans. */
   missions?: Mission[]
   /** Auktionen efter ett minispel (#491). `acted` är platser som har bjudit eller avstått, aldrig vad. `results` bara på TV:n, efter avslutad auktion. `me` bara för den egna spelaren. */
@@ -177,12 +177,14 @@ export interface GameView {
     actors?: { seat: number, on: boolean }[]
     /** Vad det kommande minispelet går ut på. */
     about: string
-    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
-    noPoint?: 'taken' | 'game'
+    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före. */
+    noPoint?: 'taken'
     /** Hacker går inte att använda: redan använd, utpekad eller för få andra. */
     noHack?: 'done' | 'pointed' | 'few'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Utanför förberedelsen (#1369): varför Tjuvknep eller Peka ut inte kan vänta på nästa tillfälle. Bara för ägaren. */
+  later?: { noPoint?: 'taken' | 'last', noHack?: 'done' | 'last' }
   /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
   pointing?: { by: number, target?: number, cancelled?: boolean, you?: boolean, choices?: number[] }
   /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */
@@ -193,6 +195,8 @@ export interface GameView {
     open: boolean
     /** `false` när ett samtal går att köpa men inte ett uppdrag, efter ett samtal på platsen. */
     mission?: false
+    /** Köp är öppna, men det finns ingen ny ledtråd att sälja (#1349). Uppdrag går ändå att köpa. */
+    none?: true
     /** Alla 30 bybor att välja bland. Fylls i av servern. */
     villagers?: { id: string, name: string }[]
     /** Det egna samtalet som pågår. */
@@ -444,7 +448,7 @@ export interface GameView {
   /** Platsnumret för vinnaren: en helt rätt tidig gissning, eller finalens bedömning. */
   winner?: number
   /** Lösningen (#128): bara i TV:ns vy, och först när en vinnare är utsedd. `culprit` är nissens bild-id. */
-  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string }
+  reveal?: { culprit: string, item: string, place: string, motive: string, event: 'murder' | 'disappearance' | 'theft' | 'kidnapping', story?: string, clip?: string }
   phase: Phase
   /** Ingen löste mysteriet i finalen: extra minispel och köpta gissningar pågår (#312). */
   extra?: boolean

@@ -145,6 +145,7 @@ Allt som går att styra med fingrar på skärmen styrs med gester direkt på sk�
 - **Fotot i starten:** spelaren flyttar, zoomar och vrider bilden med fingrarna så att ansiktet passar i nissens hål. Inga reglage.
 - Stora träffytor, mjuk respons och tydlig återkoppling (nissen lyfts, hålet lyser när bilden sitter rätt).
 - **För den som inte kan dra** går samma sak med tryck eller tangentbord (WCAG 2.2, 2.5.7 Dragging Movements), via diskreta symboler enligt [Tom skärm](#tom-skärm-beslut-2026-12-22-ägaren). Misstankeskalan kan till exempel stegas med tryck.
+- **Undantag, misstankarna (ägaren 2026-12-31, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)):** graden är en guldkula på en linje med fem punkter, enligt [skissen](referens/detektivbok-mobil-misstankar.webp). Kulan dras, eller så trycker man på en punkt. Den är mer än dubbelt så stor som punkterna, så graden syns utan färg.
 - Exakta gester per vy är öppet.
 
 ## Symboler (förslag)

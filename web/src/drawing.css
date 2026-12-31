@@ -199,9 +199,9 @@ main .drawing-head .drawing-main { padding-inline: .3rem }
   justify-self: center;
 }
 
-/* Medan ritaren ritar döljs det egna kortet, rundans rubrik och lådorna längst ned och symbolerna uppe till vänster, så att verktygen får plats
-   på 320×568 (beslut 2026-12-24). Paus och Lämna ligger kvar i marginalen. */
-main:not(.tv):has(.drawing-mobile[data-stage="drawing"] .drawing-tools) :is(.roster.own, [data-testid="phase"], .lada, .spelbok-knapp, .egna-saker) {
+/* Medan ritaren ritar döljs det egna kortet, rundans rubrik, lådorna längst ned och gissningens symboler, så att verktygen får plats
+   på 320×568 (beslut 2026-12-24). Spelboken, Paus och Lämna ligger kvar i marginalen (#1368). */
+main:not(.tv):has(.drawing-mobile[data-stage="drawing"] .drawing-tools) :is(.roster.own, [data-testid="phase"], .lada, .egna-saker) {
   display: none;
 }
 
@@ -235,7 +235,7 @@ main:not(.tv) .drawing-mobile .read-aloud button {
 /* Tre bilder i bredd, också på 320 px (ägaren 2026-12-28). Bara rutnätet skrollar. */
 .drawing-gissa .kort-rutnat { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem }
 .drawing-gissa .kort-rutnat .kort { padding: .25rem; font-size: .8rem }
-main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada, .spelbok-knapp, .egna-saker) { display: none }
+main:not(.tv):has(.drawing-gissa) :is(.roster.own, [data-testid="phase"], .lada, .egna-saker) { display: none }
 main:not(.tv) .drawing-gissa { padding-top: 2.5rem }
 /* Ritaren ser bilden stort medan hen läser, och liten medan hen ritar. */
 .drawing-head .kort-bild { width: 3rem; flex: none }

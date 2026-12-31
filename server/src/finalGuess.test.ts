@@ -183,7 +183,7 @@ describe('avslöjandet (#128)', () => {
     const { culprit, item, place, motive } = game.mystery!.solution
     // Sorten väljer slutbilden (#1136) och följer bara med lösningen.
     // Förklaringen (#1275) följer med lösningen.
-    return { culprit, item, place, motive, event: game.mystery!.event, story: explanation(game.mystery!.story!, culprit) }
+    return { culprit, item, place, motive, event: game.mystery!.event, story: explanation(game.mystery!.story!, culprit), clip: 'berattare-losning-' + game.mystery!.story }
   }
 
   it('TV:n får lösningen när en vinnare är utsedd, mobilerna aldrig', () => {

@@ -4,6 +4,10 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
+- Misstankevyn enligt ägarens skiss (i stage) – [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)
+- Ledtrådarna står bara i listan, inte i anteckningarna (byggt) – [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)
+- Ledtrådar som inte är missvisande (i stage) – [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)
+- Berättaren läser upp vad som hände i avslöjandet (i stage) – [#1390](https://github.com/zaida-wiss/tomteland/issues/1390)
 - Man kan köpa fler än ett samtal, med en ny ledtråd varje gång (i stage) – [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)
 - Kameravyernas Redo och Starta har samma stil som resten (i stage) – [#1302](https://github.com/zaida-wiss/tomteland/issues/1302)
 - Man kan lägga på mer pengar i Säker på det? (i stage) – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
@@ -139,3 +143,12 @@
 - Samtalen hörs i örat direkt efter gröna knappen, med text – [#1224](https://github.com/zaida-wiss/tomteland/issues/1224)
 - Bokstavsgröten: en liten bild på ordet när barnet har klarat det – [#1225](https://github.com/zaida-wiss/tomteland/issues/1225)
 - Bokstavsgröten: bild på hur munnen formas när barnet trycker på en bokstav (byggt) – [#1246](https://github.com/zaida-wiss/tomteland/issues/1246)
+- Slutgissningen hänger sig inte när spelboken öppnas (byggt) – [#1365](https://github.com/zaida-wiss/tomteland/issues/1365)
+- Gissningens alternativ hämtas ur misstankeboken, mest misstänkt först (byggt) – [#1366](https://github.com/zaida-wiss/tomteland/issues/1366)
+- Gissningens resultat försvinner från skärmen och loggas i spelboken (byggt) – [#1367](https://github.com/zaida-wiss/tomteland/issues/1367)
+- Redo och Klar ligger ovanpå den öppna spelboken (byggt) – [#1368](https://github.com/zaida-wiss/tomteland/issues/1368)
+- Fördelar går att använda när som helst (byggt) – [#1369](https://github.com/zaida-wiss/tomteland/issues/1369)
+- Ingen ledtråd två gånger: Tjuvkika ger bara det nya (byggt) – [#1364](https://github.com/zaida-wiss/tomteland/issues/1364)
+- Man ska kunna köpa fler än ett samtal – [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)
+- Ska vi slå vad: man ska kunna lägga på mer pengar – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
+- En kort ledtråd per samtal, ett gratis per plats och resten köps utan spridningsgräns; går att lösa helt själv (i stage) – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)

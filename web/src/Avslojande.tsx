@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { GameView } from '@tomteland/shared'
 import { Ansikte } from './Ansikte'
 import { ElfPortrait } from './ElfPortrait'
@@ -10,11 +10,16 @@ import './avslojande.css'
 
 const LAST = 3
 
-type Props = { winner: number, reveal: NonNullable<GameView['reveal']>, profiles: Profiles, names?: string[], nissar?: GameView['nissar'] }
+type Props = { winner: number, reveal: NonNullable<GameView['reveal']>, profiles: Profiles, names?: string[], nissar?: GameView['nissar'], visat?: (hela: boolean, clip?: string) => void }
 
 // TV:ns avslöjande (#128) i beslutad ordning: vinnaren, lösningen, sambanden och sist alla profiler.
-export function Avslojande({ winner, reveal, profiles, names, nissar }: Props) {
+export function Avslojande({ winner, reveal, profiles, names, nissar, visat }: Props) {
   const [step, setStep] = useState(0)
+  // Berättaren läser upp hur det gick till (#1390) och väntar med slutorden tills sista steget syns (#1383).
+  useEffect(() => {
+    visat?.(step === LAST, step === 2 ? reveal.clip : undefined)
+    return () => visat?.(false)
+  }, [step, visat, reveal.clip])
   const culprit = profiles.find(p => p.id === reveal.culprit)
   return (
     <div className="avslojande" role="group" aria-label="Avslöjandet" data-step={step}>

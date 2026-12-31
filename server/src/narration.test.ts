@@ -70,6 +70,8 @@ it('säger inte att sagan är slut förrän gissningarna är bedömda eller en v
   expect(narration({ ...final, solved: [] })).toBeUndefined()
   expect(narration({ ...final, solved: ['a'] })).toBe('berattare-slut')
   expect(narration({ ...final, winner: 'a' })).toBe('berattare-slut')
+  // #1383: med ett utslag kvar är ingen vinnare utsedd, så sagan är inte slut.
+  expect(narration({ ...final, solved: ['a', 'b'], tiebreak: ['a', 'b'] })).toBeUndefined()
 })
 
 // #1135: byborna presenteras inte längre, så berättaren lovar inte det.

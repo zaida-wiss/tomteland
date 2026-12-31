@@ -34,15 +34,16 @@ describe('Avslöja uppdrag', () => {
     }
   })
 
-  it('kräver en annan spelare, och går inte under paus eller i väntan före minispelet', () => {
+  // Ägaren 2026-12-31 (#1369): även i väntan före minispelet, och de andra fördelarna även i stugan.
+  it('kräver en annan spelare och går inte under paus, men i väntan före minispelet', () => {
     for (const target of [undefined, 1, 4]) expect(play(preparing(), { ...use, target }, context)).toBeUndefined()
     expect(play(cabin({ paused: true }), use, context)).toBeUndefined()
-    expect(play(cabin({ wait: { after: false, deadline: 100000 } }), use, context)).toBeUndefined()
+    expect(play(cabin({ wait: { after: false, deadline: 100000 } }), use, context)).toBeDefined()
   })
 
-  it('andra fördelar går fortfarande inte att använda i detektivstugan', () => {
+  it('Peka ut i detektivstugan väntar på nästa julcharad', () => {
     const game = cabin({ advantages: { a: [{ id: 'f', kind: 'point', price: 1 }] } })
-    expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context)).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f' }, context)?.nextPoint?.by).toBe('a')
   })
 
   it('sammanställningen visar vem som avslöjade ett uppdrag', () => {

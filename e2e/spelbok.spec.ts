@@ -150,6 +150,15 @@ test('nedfälld nisse hamnar sist, och en grad gör fotot vanligt igen även eft
 
   // Fälls ner: raden är grå och sist, och märkena står kvar.
   await forstRad.getByRole('button', { name: 'Fri från misstanke' }).click()
+  // Graden syns direkt, men kortet ligger kvar i två sekunder, så att man hinner se vad man gjorde (ägaren 2026-12-31, #1394).
+  await expect(forstRad).toHaveAttribute('data-fri', 'true')
+  await phones[0].waitForTimeout(1200)
+  expect(await rader.first().getAttribute('aria-label')).toBe(forst)
+  // En ny ändring börjar om väntan.
+  await forstRad.getByRole('button', { name: 'Misstankegrad 1' }).click()
+  await phones[0].waitForTimeout(1200)
+  expect(await rader.first().getAttribute('aria-label')).toBe(forst)
+  await forstRad.getByRole('button', { name: 'Fri från misstanke' }).click()
   await expect(rader.last()).toHaveAttribute('aria-label', forst)
   await expect(rader.last()).toHaveAttribute('data-fri', 'true')
   await expect(forstRad.getByRole('button', { name: 'Misstankegrad 3', pressed: true })).toHaveCount(0)
@@ -314,7 +323,16 @@ for (const [width, height] of [[360, 740], [320, 568]] as const) {
     const [phone] = phones
     await phone.getByRole('button', { name: /Spelbok/ }).click()
     // Larmet står kvar överst när boken öppnas (#1126).
-    await expect(phone.locator('.spelbok-larm')).toBeVisible()
+    // Alla ser bilden av det aktuella mysteriet och texten, på varje mobil (ägaren 2026-12-31, #1394).
+    for (const mobil of phones) {
+      if (mobil !== phone) await mobil.getByRole('button', { name: /Spelbok/ }).click()
+      await expect(mobil.locator('.spelbok-larm p')).toBeInViewport({ ratio: 1 })
+      const bild = mobil.locator('.spelbok-larm img')
+      await expect(bild).toHaveAttribute('src', /^\/mysterier\//)
+      await expect(bild).toBeInViewport({ ratio: 1 })
+      expect(await bild.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0)
+      await expectMobileFit(mobil)
+    }
     await phone.getByRole('tab', { name: /Misstankar/ }).click()
     const lista = phone.locator('.misstankar')
     await expect(phone.getByRole('group')).toHaveCount(30)

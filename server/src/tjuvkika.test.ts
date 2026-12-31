@@ -80,20 +80,23 @@ describe('Tjuvkika', () => {
     expect(got.map(clue => clue.text)).not.toContain(textOf(game, nth(game, 'b', 8)))
     const pack = sampleCatalogue.packs.find(p => p.tone === 'family')!
     const choices = { culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives }
-    const heard = got.flatMap(clue => game.mystery!.calls[Number(clue.id)]!.map(id => game.mystery!.clues[id]!))
+    // Är en del av ett samtal redan känd ger Tjuvkika bara resten, under meningarnas ID:n (#1364).
+    const heard = got.flatMap(clue => (game.mystery!.calls[Number(clue.id)] ?? clue.id.split('+')).map(id => game.mystery!.clues[id]!))
     expect(possibilities(choices, heard)).toBeGreaterThan(1)
   })
 
-  it('högst två får samma köpta information vid tre spelare', () => {
+  it('ger ledtråden också när alla andra redan har köpt den (ingen spridningsgräns, #1328)', () => {
     let game = preparing({ c: 1 }, ordered(start()))
     game = { ...game, bought: { b: [nth(game, 'c', 0)], c: [nth(game, 'c', 0)] } }
     game = peek(game, 3)
-    expect(view(game, 'a').answer!.found).toBe(false)
+    expect(view(game, 'a').answer!.found).toBe(true)
   })
 
   it('svaret försvinner när man lämnar platsen', () => {
     let game = peek(preparing({ b: 1 }))
-    game = { ...game, ready: undefined }
+    // Svaret visas när som helst (#1369), så platsen lämnas på riktigt: alla trycker Klar och Nästa.
+    game = { ...game, ready: undefined, done: [...game.players] }
+    game = play(game, { type: 'next', player: 'a' })!
     expect(view(game, 'a').answer).toBeUndefined()
   })
 })

@@ -3,6 +3,50 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Misstankevyn enligt ägarens skiss (ägaren, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)). Byggt
+Ägaren: ”Vi ska uppdatera ui och ux såhär”, med [skissen](design/referens/detektivbok-mobil-misstankar.webp). Boken heter ”Detektivbok” i vyn, och varje misstänkt är ett kort med bild, namn, ljudknapp, kryss och fem punkter på en linje. En guldkula visar graden och går att dra. Ersätter fyllda och tomma märken (#575). Krysset finns på skissen och är kvar; det ersätter att krysset skulle bort (2026-12-25). För listan gäller skissen före ”utan reglage” (2026-12-20). Står i [designsystemet](design/DESIGN_SYSTEM.md#fingerstyrning-utan-reglage-beslut-2026-12-20-ägaren).
+
+Tolkningar, ej bekräftade: Anteckningar, Berättaren och stängkrysset saknas på skissen men är kvar överst; Föremål, Plats och Motiv ser likadana ut med egna frågor; rubrikerna och kategorierna rullar med listan så att den får höjden (#1237); korten är ett undantag från ”ingen ruta i en ruta” (#585); på skärmar smalare än 360 px ligger linjen under bilden; typsnittet är telefonens egen serif (Georgia eller Noto Serif).
+
+Ägaren samma dag: ”Det ser bra ut och alla ska ha bilden i anteckningar och texten om vad som har hänt i det aktuella mysteriet.” Överst i Anteckningar visas mysteriets egen bild, inte en allmän bild per händelse, och texten, för barn och vuxna. På låga mobiler står bilden bredvid texten i stället för att gömmas (ersätter #1126 i den delen).
+
+Ägaren samma dag, om korten (bekräftat): de ska vara lite genomskinliga ”så man ser skillnad på rubriker och det du kan justera”. Korten har därför en svag ljusare fyllning.
+
+Ägaren samma dag: ”låt det dröja två sekunder när man ändrar misstankenivå innan korten sorteras om. Gärna med en effekt”. Väntan börjar om vid varje ändring. Sedan glider korten till sin plats och det ändrade lyser svagt i guld (förslag, ej bekräftat; ingen blinkning, och ingen rörelse för den som valt minskad rörelse).
+
+## 2026-12-31 – Ledtrådarna står bara i listan (ägaren, [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)). Byggt
+Hörda ledtrådar skrivs inte längre in i anteckningarna, som är spelarens egna. Ersätter att de antecknas av sig själva (#1215, #1303). Att barnvyn gråar det uteslutna gäller som förut. Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+## 2026-12-31 – En ledtråd får inte vara missvisande (ägaren, [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)). Byggt
+Ägaren: ”Kolla även så att det är rimligt och inte missvisande på något sätt när man får en ledtråd”. Ägaren samma dag: ”En del mysterier känns otydliga och ologiska. Gå igenom igen.” Alla 30 förklaringar är genomgångna och omskrivna. Två platser är bytta, eftersom larmet redan avslöjade den ena: Hålet i isen leder till verkstaden och Julsången till frusna sjön. Skridskorna och lyktan som går genom isen är kvar, eftersom ägaren tyckte om dem (#1275). Ägaren frågade sedan om alla är lika kluriga, roliga och realistiska som Hålet i isen. 18 förklaringar fick en ny vändning på slutet, och ägaren har godkänt dem (”Ja kör in det”). Reglerna står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
+## 2026-12-31 – Berättaren läser upp vad som hände (ägaren, [#1390](https://github.com/zaida-wiss/tomteland/issues/1390))
+Ägaren sa ja till förslaget: i avslöjandets steg ”Så hänger det ihop” läser berättaren upp mysteriets förklaring automatiskt på TV:n, med en röst som är inspelad i förväg. Texten står kvar på skärmen. Ägaren godkänner texterna innan ändringen mergas. Ersätter tolkningen att förklaringen inte läses upp (2026-12-30, #1275). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275). Byggt, texterna är godkända och inspelade.
+
+## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
+Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
+
+## 2026-12-31 – Riktiga namn står kvar tills Avsluta, senast midnatt (#1382)
+Fel från provspel: namnen raderades när finalen började. Vinnaren ska visa förnamnet (#1134) och löser ingen mysteriet fortsätter spelet. Tolkning, ej bekräftad: ett avslutat spels namn raderas vid samma tillfällen som bilderna. Står i [sessionen](specs/SESSION_SPEC.md#spelarens-riktiga-namn). Ersätter radering så fort spelet är slut (#247).
+
+## 2026-12-31 – Ett tidigt försök sägs tydligt, finalen loggas inte (rekommenderade val som ägaren lät stå, [#1373](https://github.com/zaida-wiss/tomteland/issues/1373)). Byggt
+Ett tidigt försök och en förseglad slutgissning behålls. Bekräftelsen säger före det tidiga försöket att det bara går en gång, och efteråt säger Gissa-symbolen ”Nästa försök i finalen” i stället för ”Inga försök kvar”. Antal rätt loggas inte för finalens förseglade gissningar; det bekräftar tolkningen under #1365–#1368. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ett-tidigt-försök-sagt-tydligt-1373).
+
+## 2026-12-31 – Fördelar går att använda när som helst (ägaren, [#1369](https://github.com/zaida-wiss/tomteland/issues/1369)). Byggt
+Ägaren: ”det är samma sak med tjuvkikaren. Du måste kunna använda dina fördelar även alltså när som helst.” Ersätter att fördelar bara används i förberedelsen och inte under minispel (2026-12-23, #462, och #632). Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
+
+Tolkningar, ej bekräftade: inte under paus; Tjuvknep utanför förberedelsen gäller nästa minispel; Peka ut utanför förberedelsen, eller före ett minispel utan charad, gäller nästa julcharad; ett av varje kan vänta; efter sista minispelet går de två inte att använda; Friköp har som förut verkan först när man är utpekad eller lottad att visa; medan man ritar är fördelslådan fortfarande dold.
+
+## 2026-12-31 – Gissningen hämtas ur misstankeboken, och spelboken går alltid att öppna (ägaren, [#1365](https://github.com/zaida-wiss/tomteland/issues/1365)–[#1368](https://github.com/zaida-wiss/tomteland/issues/1368))
+Ägaren: ”de alternativen du har i din misstankebok kommer finnas [...] sorterade efter högst misstänklighetsgrad. Och är de avmarkerade så ska de inte ens dyka upp”. ”Du måste kunna komma åt din spelbok när som helst. Men redo-knappar kommer ändå över spelboken”. ”Det får gärna stå loggat i spelboken. Vilka som har gjort gissningar och hur många rätt de var. Fram tills att mysteriet är löst och vi har en vinnare.”
+
+Första gissningens resultat låg kvar i alla vyer. Nu visas det en kort stund och står sedan i spelboken. Spelboken går att öppna även under slutgissningen och medan man ritar; det ersätter att spelbokens symbol göms under Rita-gissa (2026-12-24). Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#gissningen-ur-misstankeboken-ägaren-2026-12-31) och [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+Tolkningar, ej bekräftade: är allt i en kategori bortkryssat visas hela kategorin; alla ser allas resultat men aldrig vad någon gissade; loggen gäller de gissningar som ger antal rätt, inte finalens förseglade; resultatet står i 15 sekunder och kan stängas på mobilen; även Klar och Nästa ligger ovanpå boken.
+
+## 2026-12-30 – Fler samtal och högre insats (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325), [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Inte byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill. Och i Ska vi slå vad ska man också kunna välja att lägga på fler pengar.”
+
 ## 2026-12-30 – TV:ns QR-kod står till vänster och är större (ägaren, [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)). Byggt
 Ägaren: QR-koden till vänster och texten till höger, och koden gärna lite större, så att man ser texten och kan skanna ordentligt. Gäller lobbyskylten och miniatyren under spelet. Ersätter texten till vänster om koden (#1003, #1004) och lobbyrutans stående form. Tolkningar, ej bekräftade: koden blir ungefär en fjärdedel större, lobbyrutan och brädan blir bredare och nissekön flyttar lite åt höger. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
@@ -81,7 +125,7 @@ Tolkningar, ej bekräftade: vilken nisse som har vad i varje mysterium är framr
 
 Följden, som ägaren godtar: lösningen står i det offentliga repot och är densamma när samma mysterium spelas igen. Det ersätter att den lottas, och är ett undantag från att inga lösningar läggs i repot.
 
-Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Förklaringen står som text och läses inte upp. Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
+Tolkningar, ej bekräftade: förklaringarnas texter är utkast. Att förklaringen inte läses upp är ersatt 2026-12-31 ([#1390](https://github.com/zaida-wiss/tomteland/issues/1390)). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275).
 
 ## 2026-12-30 – De 30 heter Glitter-Nisse och så vidare, med karaktär efter utseendet (ägaren, [#1273](https://github.com/zaida-wiss/tomteland/issues/1273)). Byggt
 Ägaren: ”Ja, och sätt och personligheter efter karaktärerna och utseendet.” och ”Så att namn stämmer överens med utseende och karaktär.” Namnen får formen X-Nisse i stora spelet och i mysterierna. Namn, utseende och karaktär ska höra ihop: ett namn som inte passar får bytas, unikt och med samma ID. Ägaren godkänner en tabell. De godkända texterna (#898) ändras tillsammans med koden, bara så mycket utseendet kräver. Ersätter nissenamnen utan ”-Nisse”.
@@ -469,7 +513,7 @@ Rösten ska läsa ”kön” med hårt k. Uttal som talmotorn får fel rättas i
 De anonyma tipsen har 30 provtexter med varsitt röstklipp, så att ingen av upp till 30 spelare får samma tips som någon annan på en plats. Texterna skiljer sig i sak och säger inget om lösningen. De riktiga tipsen kommer med mysteriet (#11). Ersätter att texterna delas när spelarna är fler än tio. Står i [mobilspecen](specs/MOBIL_SPEC.md#anonyma-samtal-beslut-2026-12-22).
 
 ## 2026-12-26 – Samma ledtrådar i olika ordning, spridningsgränsen gäller bara köpt information (ägaren, röst, #904)
-Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#spridningsgräns-för-köpt-information-2026-12-20-ändrad-2026-12-26).
+Alla spelare får samma ledtrådar i de fria samtalen, men i olika ordning per spelare. Spridningsgränsen (identisk privat information till högst 2, 4 eller 6 spelare) gäller inte längre de fria samtalen, bara köpt information. Ersätter den delen av gränsen 2026-12-20, också i posten ”Ledtrådar bara i privata samtal”. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
 
 ## 2026-12-26 – Spelets flöde: varvet, detektivstugan och rummet på platsen (ägaren, #892)
 Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivstugan, ny plats, fördelar och uppdrag på platsen, minispel, resultat. Detektivstugan varar högst 5 minuter eller tills alla tryckt Klar. På den nya platsen presenterar sig 5 nissar i bild, utan textskärm, med sin anknytning till platsen och ordagrant spelbokens text; alla 30 har presenterat sig senast runda 6. Före lobbyn: foto, namn, barn eller vuxen, välj nisse och placera ansiktet, få ett nissenamn, gå med. Ersätter 3 minuter efter minispelet och 3 minuters detektivläge (2026-12-22), även efter sista platsen, introts textpresentation av byborna (#795) och att nissen tilldelas före lobbyn. Står i [spelordningen](specs/SPELORDNING_SPEC.md#sekvens).
@@ -478,7 +522,7 @@ Efter portalen spelas Would you rather. Sedan är varje varv: auktion, detektivs
 Alla ledtrådar kommer i samtal på telefonen, i detektivstugan, en egen per spelare och samtal. Inga ledtrådar visas gemensamt på TV:n. De gemensamma presentationerna ger bara personlighet, karaktär och vad nissen gör. Varje samtals ledtråd ska antingen stärka eller minska misstanken mot en eller flera nissar, och likaså platser, föremål och motiv. Ersätter ledtrådar på TV och kravet 2026-12-18 på att avgörande information kan upptäckas gemensamt. Spridningsgränsen och ingen unik lösning före tionde minispelet gäller. Står i [mysteriet](specs/MYSTERY_SPEC.md#presentationer-och-ledtrådar-ägaren-2026-12-26).
 
 ## 2026-12-26 – De fria samtalen räcker efter sista varvet (ägaren, röst, #904)
-Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26).
+Alla får det anonyma samtalet gratis varje varv, och fler kan köpas. En spelares egna fria samtal räcker för att lösa mysteriet, men först efter det sista varvets samtal. Ersätter ”ingen unik lösning före tionde minispelet” (sista samtalet kommer före tionde minispelet) och stänger frågan om lösbarheten utan gemensamma ledtrådar. Står i [mysteriet](specs/MYSTERY_SPEC.md#lösbarhet-ägaren-2026-12-31-1328).
 
 ## 2026-12-26 – 50 poäng direkt för rätt gissning (ägaren, #905)
 Vid varje rätt gissning får hela laget, även den som visade, 50 tomtepengar direkt. Vid 2 och 3 spelare får den som visade och den som gissade rätt 50 var. Ersätter den gemensamma potten i julcharader, även fördelningen efter placering (#577). Gäller även Rita-gissa (tolkning av ”samma sak med Pictionary”), vars lagpott ersätts. Står i [julcharader](specs/minispel/julcharader.md#omgångar-och-poäng-beslut-2026-12-27) och [Rita-gissa](specs/minispel/rita-gissa.md).
@@ -672,7 +716,7 @@ Mobilspecen gäller för nisseljudet: vid ett köpt samtal presenterar sig bybon
 Ett köpt uppdrag kan startas både under paus och medan ett minispel pågår. Fördelar går fortfarande inte att använda under minispel. Står i [mobilspecen](specs/MOBIL_SPEC.md).
 
 ## 2026-12-24 – Fördelar används i Snart minispel, och förklaringstexterna godkänns (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #632)
-Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
 
 ## 2026-12-24 – Julcharader i lag: turordning, ensam i laget och förlorad andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #554)
 Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel. Står i [julcharader](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar).
@@ -1004,7 +1048,7 @@ Så fort någon har använt Peka ut visas det stort på TV:n med en symbol. När
 Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Fördelar används före minispelet, inte under det (ägaren, grillsession #462)
-Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
 
 ## 2026-12-23 – En fördel används först när man bekräftar (ägaren, grillsession #462)
 Man trycker på fördelen, ser kort vad den gör, väljer en spelare om det behövs och trycker på Använd. Då slösar ingen bort den av misstag. Se [Fördelar](specs/FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462).
@@ -1648,3 +1692,25 @@ Tolkningar, ej bekräftade:
 - Ett barn kan inte komma in i ett spel med mord.
 - TV:n visar den nya först när hen är med.
 
+## 2026-12-31 – Aldrig samma ledtråd två gånger (ägaren, #1364)
+”Idag upplever jag att man får samma ledtrådar flera gånger och så ska det ju inte vara. Det blir tråkigt.” Även Tjuvkika ska ge nya ledtrådar. ”Om det finns en ny ledtråd ska du få den. Om det inte finns en ny ledtråd, för att du har alla redan, då ska du få det. Här fanns det inga nya ledtrådar att hämta tyvärr.” Att själv spela upp en ledtråd igen går bra. Står i [mysteriet](specs/MYSTERY_SPEC.md#aldrig-samma-ledtråd-två-gånger-ägaren-2026-12-31-1364).
+
+Tolkningar, ej bekräftade:
+- Tjuvkika ger de meningar man inte har ur den valda spelarens nyaste ledtråd som har något sådant. Har den valda inget nytt visas texten, även om en annan spelare har det, och då kan man välja om.
+- Ett köpt samtal säljs bara om det sållar bort något nytt. Annars är Samtal grå med ”Nissarna har inget nytt att berätta.”, och Uppdrag går att köpa (#1349).
+- Har Tjuvkika gett allt i ett eget kommande samtal säger det en annan ny, sann mening.
+- Spridningsgränsen räknas nu per mening. Därför kan en ledtråd som den valda har ändå hållas inne, och då visas samma text.
+
+## 2026-12-31 – En kort ledtråd per samtal (ägaren, #1328). Byggt
+”I nuläget kommer det flera ledtrådar på ett och samma meddelande eller samtal. Så ska det inte heller vara, utan dela upp dem i små och många ledtrådar.” Det blir en kort ledtråd per samtal eller meddelande. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
+
+Öppet: kanske behövs cirka 80 ledtrådar för att lösa (”kanske”), och om de räknas för hela gruppen eller för varje spelare.
+
+## 2026-12-31 – Ett gratis samtal per plats, resten köps (ägaren, #1328). Byggt
+”Ett anonymt samtal på varje plats (gratis) och sedan får man köpa så många samtal man hinner i detektivstugan.” Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328).
+
+## 2026-12-31 – Det får krävas köp för att lösa själv (ägaren, #1328). Byggt
+De gratis samtalen behöver inte räcka. Den som köper tillräckligt många ska kunna lösa helt själv, så alla ledtrådar som behövs ska gå att köpa. Ersätter kravet 2026-12-26 att de fria samtalen räcker.
+
+## 2026-12-31 – Ingen gräns för hur många som köper samma ledtråd (ägaren, #1328). Byggt
+Spridningsgränsen (2, 4 eller 6 mottagare) tas bort. Man får köpa allt man har råd med, men aldrig samma ledtråd två gånger.
