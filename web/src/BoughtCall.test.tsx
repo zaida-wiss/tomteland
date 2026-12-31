@@ -68,6 +68,17 @@ it('efter ett samtal är Samtal tänd och Uppdrag grå med förklaring', () => {
   expect(html).toContain('Uppdrag går inte att köpa efter ett samtal här.')
 })
 
+// Ägaren 2026-12-31 (#1349, #1364): utan nytt att ge säljs inget samtal, och texten säger varför.
+it('utan ny ledtråd är Samtal grå med rätt förklaring och Uppdrag tänd', () => {
+  for (const auktion of [false, true]) {
+    const html = renderToStaticMarkup(<CallShop auktion={auktion} call={{ price: 50, coins: 70, open: false, none: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)
+    expect(html.match(/disabled/g)).toHaveLength(1)
+    expect(html).toMatch(/disabled=""[^>]*aria-label="Köp ett samtal/)
+    expect(html).toContain('Nissarna har inget nytt att berätta.')
+    expect(html).not.toContain('redan köpt')
+  }
+})
+
 // Ägaren 2026-12-28 (#1117): ett köpt samtal ringer bara i detektivstugan.
 it('säger att ett väntande samtal kommer i detektivstugan', () => {
   const html = renderToStaticMarkup(<CallShop call={{ price: 50, coins: 20, open: false, queued: true }} profiles={[]} buy={() => {}} buyMission={() => {}} />)

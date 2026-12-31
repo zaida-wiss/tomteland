@@ -139,3 +139,5 @@
 - Samtalen hörs i örat direkt efter gröna knappen, med text – [#1224](https://github.com/zaida-wiss/tomteland/issues/1224)
 - Bokstavsgröten: en liten bild på ordet när barnet har klarat det – [#1225](https://github.com/zaida-wiss/tomteland/issues/1225)
 - Bokstavsgröten: bild på hur munnen formas när barnet trycker på en bokstav (byggt) – [#1246](https://github.com/zaida-wiss/tomteland/issues/1246)
+- Ingen ledtråd två gånger: Tjuvkika ger bara det nya (byggt) – [#1364](https://github.com/zaida-wiss/tomteland/issues/1364)
+- En kort ledtråd per samtal eller meddelande, många små ledtrådar; går att lösa helt själv (grillas, inte byggt) – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)

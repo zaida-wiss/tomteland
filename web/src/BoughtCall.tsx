@@ -24,9 +24,11 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
   // Ett samtal köpt utanför detektivstugan ringer först där (#1117). På auktionen står knapparna kvar, grå.
   const queued = 'Samtalet är köpt och kommer i detektivstugan.'
   if (call.queued && !auktion) return <p className="call-queued">{queued}</p>
-  if (!call.open && !auktion) return null
+  // Utan ny ledtråd (#1349) går bara Uppdrag att köpa.
+  const buyable = call.open || !!call.none
+  if (!buyable && !auktion) return null
   const poor = call.coins < call.price
-  const off = poor || !call.open
+  const off = poor || !buyable
   const villagers = call.villagers ?? []
   const chosen = picked === undefined ? undefined : villagers[picked]
   return (
@@ -34,15 +36,16 @@ export function CallShop({ call, profiles, buy, buyMission, auktion }: { call: C
       {([['call', 'Samtal', () => setOpen(true)], ['mission', 'Uppdrag', buyMission]] as const).map(([bild, name, click]) => {
         const label = `Köp ett ${name.toLowerCase()} · ${call.price} tomtepengar`
         return (
-          <button key={bild} type="button" disabled={off || (bild === 'mission' && call.mission === false)} onClick={click} aria-label={label}>
+          <button key={bild} type="button" disabled={off || (bild === 'mission' ? call.mission === false : call.none)} onClick={click} aria-label={label}>
             <Bild name={bild} /><span><span>{name}</span><span>{`${call.price} tomtepengar`}</span></span>
           </button>
         )
       })}
       {/* Saldot står redan högst upp vid symbolen. Här står bara varför knapparna är gråa. */}
-      {off && <p className={call.queued ? 'call-queued' : undefined}>{call.queued ? queued : call.open ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
+      {off && <p className={call.queued ? 'call-queued' : undefined}>{call.queued ? queued : buyable ? 'Du har inte råd.' : 'Du har redan köpt på den här platsen.'}</p>}
+      {!off && call.none && <p>Nissarna har inget nytt att berätta.</p>}
       {!off && call.mission === false && <p>Uppdrag går inte att köpa efter ett samtal här.</p>}
-      {open && !off && (
+      {open && !off && !call.none && (
         <div className="call-sheet" role="dialog" aria-label="Välj vem du vill ringa">
           <h2>Vem vill du ringa?</h2>
           <p>{call.price} tomtepengar.</p>
