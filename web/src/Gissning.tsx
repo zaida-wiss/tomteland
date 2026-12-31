@@ -36,7 +36,7 @@ export function Gissning({ guess, nissar, profiles, send, open, close, rum }: Pr
       )}
       {confirming && (
         <div className="gissning-val" role="group" aria-label="Bekräfta gissning">
-          <p>Skicka gissningen? Du har {guess.attemptsLeft} försök kvar.</p>
+          <p>Skicka gissningen? Du kan bara göra det tidiga försöket en gång. Nästa försök kommer i finalen.</p>
           <div className="gissning-rad">
             <button className="gissning-huvud nasta" aria-label="Skicka gissningen" onClick={() => {
               send(val.culprit!, val.item!, val.place!, val.motive!)

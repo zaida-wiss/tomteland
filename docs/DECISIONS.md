@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Ett tidigt försök sägs tydligt, finalen loggas inte (rekommenderade val som ägaren lät stå, [#1373](https://github.com/zaida-wiss/tomteland/issues/1373)). Byggt
+Ett tidigt försök och en förseglad slutgissning behålls. Bekräftelsen säger före det tidiga försöket att det bara går en gång, och efteråt säger Gissa-symbolen ”Nästa försök i finalen” i stället för ”Inga försök kvar”. Antal rätt loggas inte för finalens förseglade gissningar; det bekräftar tolkningen under #1365–#1368. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ett-tidigt-försök-sagt-tydligt-1373).
+
 ## 2026-12-31 – Fördelar går att använda när som helst (ägaren, [#1369](https://github.com/zaida-wiss/tomteland/issues/1369)). Byggt
 Ägaren: ”det är samma sak med tjuvkikaren. Du måste kunna använda dina fördelar även alltså när som helst.” Ersätter att fördelar bara används i förberedelsen och inte under minispel (2026-12-23, #462, och #632). Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
 
