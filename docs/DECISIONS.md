@@ -1676,3 +1676,12 @@ Tolkningar, ej bekräftade:
 ”I nuläget kommer det flera ledtrådar på ett och samma meddelande eller samtal. Så ska det inte heller vara, utan dela upp dem i små och många ledtrådar.” Det blir en kort ledtråd per samtal eller meddelande. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
 
 Öppet: kanske behövs cirka 80 ledtrådar för att lösa (”kanske”), och om de räknas för hela gruppen eller för varje spelare.
+
+## 2026-12-31 – Ett gratis samtal per plats, resten köps (ägaren, #1328, inte byggt)
+”Ett anonymt samtal på varje plats (gratis) och sedan får man köpa så många samtal man hinner i detektivstugan.” Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
+
+## 2026-12-31 – Det får krävas köp för att lösa själv (ägaren, #1328, inte byggt)
+De gratis samtalen behöver inte räcka. Den som köper tillräckligt många ska kunna lösa helt själv, så alla ledtrådar som behövs ska gå att köpa. Ersätter kravet 2026-12-26 att de fria samtalen räcker.
+
+## 2026-12-31 – Ingen gräns för hur många som köper samma ledtråd (ägaren, #1328, inte byggt)
+Spridningsgränsen (2, 4 eller 6 mottagare) tas bort. Man får köpa allt man har råd med, men aldrig samma ledtråd två gånger.
