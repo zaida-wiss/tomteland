@@ -59,6 +59,8 @@ test('julmusiken hörs i varje minispel i menyn', async ({ browser, page: tv }) 
   expect(total).toBeGreaterThan(5)
   for (let index = 0; index < total; index++) {
     await games.nth(index).click()
+    // Menyn står kvar tills servern har svarat. Utan väntan räknas den gamla menyn som att man är tillbaka (#1247).
+    await expect(games).toHaveCount(0)
     await playsOn(tv)
     // Tillbaka finns före starten. Annars hoppar man vidare tills menyn visas igen.
     const onward = tv.getByRole('button', { name: /^(Tillbaka till menyn|Hoppa vidare|Hoppa över)/ })
