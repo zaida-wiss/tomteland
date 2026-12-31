@@ -43,9 +43,9 @@ Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](
 
 ## Tjuvkika (tolkningar 2026-12-30, ej bekräftade, #497)
 - ”Nyaste” är den ledtråd den valda spelaren senast har hört, i fria samtal, köpta samtal eller med Tjuvkika.
-- Man får bara en ledtråd som säger något man inte redan har hört eller köpt. Ledtråden hamnar i spelboken med de andra.
+- Man får bara de meningar man inte redan har hört eller köpt, aldrig hela samtalet om en del är känt ([mysteriet](MYSTERY_SPEC.md#aldrig-samma-ledtråd-två-gånger-ägaren-2026-12-31-1364)). De hamnar i spelboken med de andra.
 - Svaret visas på den egna mobilen före minispelet, med ljudknapp.
-- Finns inget nytt får man veta det direkt och i sammanställningen, och fördelen är kvar. En köpt fördel förbrukas aldrig utan verkan.
+- Finns inget nytt står det ”Här fanns det inga nya ledtrådar att hämta tyvärr.”, med ljudknapp (ägaren 2026-12-31). Det står också i sammanställningen, och fördelen är kvar. En köpt fördel förbrukas aldrig utan verkan.
 - Lösbarheten: Tjuvkika ger aldrig den sista ledtråden och räknas som köpt information ([mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26)).
 
 ## Friköp (tolkningar 2026-12-30, ej bekräftade, #494 och #557)

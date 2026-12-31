@@ -80,7 +80,8 @@ describe('Tjuvkika', () => {
     expect(got.map(clue => clue.text)).not.toContain(textOf(game, nth(game, 'b', 8)))
     const pack = sampleCatalogue.packs.find(p => p.tone === 'family')!
     const choices = { culprit: [...NISSE_IDS], item: pack.items, place: pack.places, motive: pack.motives }
-    const heard = got.flatMap(clue => game.mystery!.calls[Number(clue.id)]!.map(id => game.mystery!.clues[id]!))
+    // Är en del av ett samtal redan känd ger Tjuvkika bara resten, under meningarnas ID:n (#1364).
+    const heard = got.flatMap(clue => (game.mystery!.calls[Number(clue.id)] ?? clue.id.split('+')).map(id => game.mystery!.clues[id]!))
     expect(possibilities(choices, heard)).toBeGreaterThan(1)
   })
 

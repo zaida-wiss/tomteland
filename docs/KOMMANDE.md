@@ -139,6 +139,7 @@
 - Samtalen hörs i örat direkt efter gröna knappen, med text – [#1224](https://github.com/zaida-wiss/tomteland/issues/1224)
 - Bokstavsgröten: en liten bild på ordet när barnet har klarat det – [#1225](https://github.com/zaida-wiss/tomteland/issues/1225)
 - Bokstavsgröten: bild på hur munnen formas när barnet trycker på en bokstav (byggt) – [#1246](https://github.com/zaida-wiss/tomteland/issues/1246)
+- Ingen ledtråd två gånger: Tjuvkika ger bara det nya (byggt) – [#1364](https://github.com/zaida-wiss/tomteland/issues/1364)
 - Man ska kunna köpa fler än ett samtal – [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)
 - Ska vi slå vad: man ska kunna lägga på mer pengar – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
-- Grilla: 30 ledtrådar per mysterium, olika för alla, ca 20 behövs – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)
+- En kort ledtråd per samtal eller meddelande, många små ledtrådar; går att lösa helt själv (grillas, inte byggt) – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)

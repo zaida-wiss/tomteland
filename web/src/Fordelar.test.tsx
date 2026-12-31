@@ -70,8 +70,9 @@ it('Tjuvkika visar vems ledtråd det är, texten och en ljudknapp', () => {
 
 it('fanns inget nytt får man veta att fördelen är kvar', () => {
   const html = renderToStaticMarkup(<FordelSvar answer={{ kind: 'peek', nr: 1, seat: 2, found: false }} names={['Anna', 'Glimma']} close={() => {}} />)
-  expect(html).toContain('Glimma har ingen ny ledtråd. Din Tjuvkika är kvar.')
-  expect(html).not.toContain('Läs upp')
+  // Ägaren 2026-12-31 (#1364): texten visas och går att få uppläst.
+  expect(html).toContain('Här fanns det inga nya ledtrådar att hämta tyvärr. Din Tjuvkika är kvar.')
+  expect(html).toContain('aria-label="Läs upp"')
 })
 
 // #494: Friköp förbrukas aldrig utan verkan, så Använd går bara när man kan slippa.

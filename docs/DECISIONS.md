@@ -1651,3 +1651,16 @@ Tolkningar, ej bekräftade:
 - Ett barn kan inte komma in i ett spel med mord.
 - TV:n visar den nya först när hen är med.
 
+## 2026-12-31 – Aldrig samma ledtråd två gånger (ägaren, #1364)
+”Idag upplever jag att man får samma ledtrådar flera gånger och så ska det ju inte vara. Det blir tråkigt.” Även Tjuvkika ska ge nya ledtrådar. ”Om det finns en ny ledtråd ska du få den. Om det inte finns en ny ledtråd, för att du har alla redan, då ska du få det. Här fanns det inga nya ledtrådar att hämta tyvärr.” Att själv spela upp en ledtråd igen går bra. Står i [mysteriet](specs/MYSTERY_SPEC.md#aldrig-samma-ledtråd-två-gånger-ägaren-2026-12-31-1364).
+
+Tolkningar, ej bekräftade:
+- Tjuvkika ger de meningar man inte har ur den valda spelarens nyaste ledtråd som har något sådant. Har den valda inget nytt visas texten, även om en annan spelare har det, och då kan man välja om.
+- Ett köpt samtal säljs bara om det sållar bort något nytt. Annars är Samtal grå med ”Nissarna har inget nytt att berätta.”, och Uppdrag går att köpa (#1349).
+- Har Tjuvkika gett allt i ett eget kommande samtal säger det en annan ny, sann mening.
+- Spridningsgränsen räknas nu per mening. Därför kan en ledtråd som den valda har ändå hållas inne, och då visas samma text.
+
+## 2026-12-31 – En kort ledtråd per samtal (ägaren, #1328, inte byggt)
+”I nuläget kommer det flera ledtrådar på ett och samma meddelande eller samtal. Så ska det inte heller vara, utan dela upp dem i små och många ledtrådar.” Det blir en kort ledtråd per samtal eller meddelande. Det ska gå att lösa mysteriet helt själv, och att dela ledtrådar med andra är alltid frivilligt. Står i [mysteriet](specs/MYSTERY_SPEC.md#små-och-många-ledtrådar-ägaren-2026-12-31-1328-inte-byggt).
+
+Öppet: kanske behövs cirka 80 ledtrådar för att lösa (”kanske”), och om de räknas för hela gruppen eller för varje spelare.
