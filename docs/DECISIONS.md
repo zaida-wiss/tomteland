@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-30 – Fler samtal och högre insats (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325), [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Inte byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill. Och i Ska vi slå vad ska man också kunna välja att lägga på fler pengar.”
+
 ## 2026-12-30 – TV:ns QR-kod står till vänster och är större (ägaren, [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)). Byggt
 Ägaren: QR-koden till vänster och texten till höger, och koden gärna lite större, så att man ser texten och kan skanna ordentligt. Gäller lobbyskylten och miniatyren under spelet. Ersätter texten till vänster om koden (#1003, #1004) och lobbyrutans stående form. Tolkningar, ej bekräftade: koden blir ungefär en fjärdedel större, lobbyrutan och brädan blir bredare och nissekön flyttar lite åt höger. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
