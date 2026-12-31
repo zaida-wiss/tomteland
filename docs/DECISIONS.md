@@ -3,8 +3,25 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Misstankevyn enligt ägarens skiss (ägaren, [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)). Byggt, väntar på godkända skärmbilder
+Ägaren: ”Vi ska uppdatera ui och ux såhär”, med [skissen](design/referens/detektivbok-mobil-misstankar.webp). Boken heter ”Detektivbok” i vyn, och varje misstänkt är ett kort med bild, namn, ljudknapp, kryss och fem punkter på en linje. En guldkula visar graden och går att dra. Ersätter fyllda och tomma märken (#575). Krysset finns på skissen och är kvar; det ersätter att krysset skulle bort (2026-12-25). För listan gäller skissen före ”utan reglage” (2026-12-20). Står i [designsystemet](design/DESIGN_SYSTEM.md#fingerstyrning-utan-reglage-beslut-2026-12-20-ägaren).
+
+Tolkningar, ej bekräftade: Anteckningar, Berättaren och stängkrysset saknas på skissen men är kvar överst; Föremål, Plats och Motiv ser likadana ut med egna frågor; rubrikerna och kategorierna rullar med listan så att den får höjden (#1237); korten är ett undantag från ”ingen ruta i en ruta” (#585); på skärmar smalare än 360 px ligger linjen under bilden; typsnittet är telefonens egen serif (Georgia eller Noto Serif).
+
+Ägaren samma dag: ”Det ser bra ut och alla ska ha bilden i anteckningar och texten om vad som har hänt i det aktuella mysteriet.” Överst i Anteckningar visas mysteriets egen bild, inte en allmän bild per händelse, och texten, för barn och vuxna. På låga mobiler står bilden bredvid texten i stället för att gömmas (ersätter #1126 i den delen).
+
+Ägaren samma dag, om korten (bekräftat): de ska vara lite genomskinliga ”så man ser skillnad på rubriker och det du kan justera”. Korten har därför en svag ljusare fyllning.
+
+Ägaren samma dag: ”låt det dröja två sekunder när man ändrar misstankenivå innan korten sorteras om. Gärna med en effekt”. Väntan börjar om vid varje ändring. Sedan glider korten till sin plats och det ändrade lyser svagt i guld (förslag, ej bekräftat; ingen blinkning, och ingen rörelse för den som valt minskad rörelse).
+
+## 2026-12-31 – Ledtrådarna står bara i listan (ägaren, [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)). Byggt
+Hörda ledtrådar skrivs inte längre in i anteckningarna, som är spelarens egna. Ersätter att de antecknas av sig själva (#1215, #1303). Att barnvyn gråar det uteslutna gäller som förut. Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+## 2026-12-31 – En ledtråd får inte vara missvisande (ägaren, [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)). Byggt, texterna är utkast
+Ägaren: ”Kolla även så att det är rimligt och inte missvisande på något sätt när man får en ledtråd”. Reglerna står i [mysteriet](specs/MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade).
+
 ## 2026-12-31 – Berättaren läser upp vad som hände (ägaren, [#1390](https://github.com/zaida-wiss/tomteland/issues/1390))
-Ägaren sa ja till förslaget: i avslöjandets steg ”Så hänger det ihop” läser berättaren upp mysteriets förklaring automatiskt på TV:n, med en röst som är inspelad i förväg. Texten står kvar på skärmen. Ägaren godkänner texterna före inspelningen. Ersätter tolkningen att förklaringen inte läses upp (2026-12-30, #1275). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275). Inte byggt.
+Ägaren sa ja till förslaget: i avslöjandets steg ”Så hänger det ihop” läser berättaren upp mysteriets förklaring automatiskt på TV:n, med en röst som är inspelad i förväg. Texten står kvar på skärmen. Ägaren godkänner texterna innan ändringen mergas. Ersätter tolkningen att förklaringen inte läses upp (2026-12-30, #1275). Står i [mysteriet](specs/MYSTERY_SPEC.md#fast-lösning-ägaren-2026-12-30-1275). Byggt, texterna är utkast och inspelade som förslag.
 
 ## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
 Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).

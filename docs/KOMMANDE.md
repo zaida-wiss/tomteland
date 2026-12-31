@@ -4,7 +4,10 @@
 
 Ägarens önskemål som ännu inte är byggda. En rad och ett ärende per sak; detaljer och status står i ärendet. Ta bort raden när saken finns i `dev`.
 
-- Berättaren läser upp vad som hände i avslöjandet (väntar på att ägaren godkänner texterna) – [#1390](https://github.com/zaida-wiss/tomteland/issues/1390)
+- Misstankevyn enligt ägarens skiss (byggt, väntar på godkända skärmbilder) – [#1394](https://github.com/zaida-wiss/tomteland/issues/1394)
+- Ledtrådarna står bara i listan, inte i anteckningarna (byggt) – [#1393](https://github.com/zaida-wiss/tomteland/issues/1393)
+- Ledtrådar som inte är missvisande (byggt, väntar på att ägaren godkänner texterna) – [#1391](https://github.com/zaida-wiss/tomteland/issues/1391)
+- Berättaren läser upp vad som hände i avslöjandet (byggt, väntar på att ägaren godkänner texterna) – [#1390](https://github.com/zaida-wiss/tomteland/issues/1390)
 - Man kan köpa fler än ett samtal, med en ny ledtråd varje gång (i stage) – [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)
 - Kameravyernas Redo och Starta har samma stil som resten (i stage) – [#1302](https://github.com/zaida-wiss/tomteland/issues/1302)
 - Man kan lägga på mer pengar i Säker på det? (i stage) – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)

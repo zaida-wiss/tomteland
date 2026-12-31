@@ -10,96 +10,105 @@ export type Clue = { id: string, field: Field, out: string[] }
 export type Choices = Record<Field, string[]>
 
 // En egenskap delar kandidaterna i grupper. Varje grupp har meningen som säger att svaret finns i den, och vid
-// behov den som säger att det inte gör det.
-type Group = { key: string, yes: string, no?: string, members: string[] }
+// behov den som säger att det inte gör det. Går gruppen att tolka olika räknar meningen upp vad som är kvar (#1391).
+// `about` skrivs upp i spelboken hos dem som har draget, när man har hört det: hårfärgen är svår att se på bilden.
+type Group = { key: string, yes: string, no?: string, about?: string, members: string[] }
 type Trait = { field: Field, groups: Group[] }
 const ids = (list: string) => list.split(' ')
 
 const TRAITS: Trait[] = [
   { field: 'culprit', groups: [
-    { key: 'har-blont', yes: 'Den skyldige har blont hår.', no: 'Den skyldige har inte blont hår.', members: ids('N01 N03 N05 N12 N14 N15 N16 N17 N19 N20 N22 N23 N25 N29') },
-    { key: 'har-rott', yes: 'Den skyldige har rött hår.', no: 'Den skyldige har inte rött hår.', members: ids('N04 N07 N09 N21 N24 N28 N30') },
-    { key: 'har-brunt', yes: 'Den skyldige har brunt hår.', no: 'Den skyldige har inte brunt hår.', members: ids('N02 N06 N08 N10 N11 N13 N27') },
-    { key: 'har-inget', yes: 'Den skyldige har inget hår som syns.', no: 'Den skyldiges hår syns.', members: ids('N18 N26') }
+    { key: 'har-blont', yes: 'Den skyldige har blont hår.', no: 'Den skyldige har inte blont hår.', about: 'Har blont hår.', members: ids('N01 N03 N05 N12 N14 N15 N16 N17 N19 N20 N22 N23 N25 N29') },
+    { key: 'har-rott', yes: 'Den skyldige har rött hår.', no: 'Den skyldige har inte rött hår.', about: 'Har rött hår.', members: ids('N04 N07 N09 N21 N24 N28 N30') },
+    { key: 'har-brunt', yes: 'Den skyldige har brunt hår.', no: 'Den skyldige har inte brunt hår.', about: 'Har brunt hår.', members: ids('N02 N06 N08 N10 N11 N13 N27') },
+    { key: 'har-inget', yes: 'Den skyldige har inget hår som syns.', no: 'Den skyldiges hår syns.', about: 'Har inget hår som syns.', members: ids('N18 N26') }
   ] },
   { field: 'culprit', groups: [
-    { key: 'luva-rod', yes: 'Den skyldige har en röd luva.', no: 'Den skyldige har inte en röd luva.', members: ids('N01 N02 N04 N05 N07 N08 N09 N10 N11 N12 N13 N14 N15 N16 N17 N18 N20 N22 N24 N25 N26 N28 N29') },
-    { key: 'luva-gron', yes: 'Den skyldige har en grön luva.', no: 'Den skyldige har inte en grön luva.', members: ids('N03 N06 N23 N27') },
-    { key: 'luva-ljus', yes: 'Den skyldige har en ljus luva.', no: 'Den skyldige har inte en ljus luva.', members: ids('N19 N30') },
-    { key: 'luva-brun', yes: 'Den skyldige har en brun luva.', no: 'Den skyldige har inte en brun luva.', members: ids('N21') }
+    { key: 'luva-rod', yes: 'Den skyldige har en röd luva.', no: 'Den skyldige har inte en röd luva.', about: 'Har en röd luva.', members: ids('N01 N02 N04 N05 N07 N08 N09 N10 N11 N12 N13 N14 N15 N16 N17 N18 N20 N22 N24 N25 N26 N28 N29') },
+    { key: 'luva-gron', yes: 'Den skyldige har en grön luva.', no: 'Den skyldige har inte en grön luva.', about: 'Har en grön luva.', members: ids('N03 N06 N23 N27') },
+    { key: 'luva-ljus', yes: 'Den skyldige har en ljus luva.', no: 'Den skyldige har inte en ljus luva.', about: 'Har en ljus luva.', members: ids('N19 N30') },
+    { key: 'luva-brun', yes: 'Den skyldige har en brun luva.', no: 'Den skyldige har inte en brun luva.', about: 'Har en brun luva.', members: ids('N21') }
   ] },
   { field: 'culprit', groups: [
-    { key: 'topp-bjallra', yes: 'Det hänger en bjällra på den skyldiges luva.', no: 'Det hänger ingen bjällra på den skyldiges luva.', members: ids('N01 N04 N05 N06 N08 N14 N15 N16 N17 N20 N21 N23 N24 N25 N28') },
-    { key: 'topp-tofs', yes: 'Den skyldiges luva har en tofs.', no: 'Den skyldiges luva har ingen tofs.', members: ids('N02 N03 N07 N09 N10 N11 N12 N13 N22 N30') },
-    { key: 'topp-inget', yes: 'Den skyldiges luva har varken bjällra eller tofs.', no: 'Den skyldiges luva har en bjällra eller en tofs.', members: ids('N18 N19 N26 N27 N29') }
+    { key: 'topp-bjallra', yes: 'Den skyldiges luva har en bjällra i toppen.', no: 'Den skyldiges luva har ingen bjällra i toppen.', about: 'Har en bjällra i luvans topp.', members: ids('N01 N04 N05 N06 N08 N14 N15 N16 N17 N20 N21 N23 N24 N25 N28') },
+    { key: 'topp-tofs', yes: 'Den skyldiges luva har en tofs i toppen.', no: 'Den skyldiges luva har ingen tofs i toppen.', about: 'Har en tofs i luvans topp.', members: ids('N02 N03 N07 N09 N10 N11 N12 N13 N22 N30') },
+    { key: 'topp-inget', yes: 'Den skyldiges luva har varken bjällra eller tofs i toppen.', no: 'Den skyldiges luva har en bjällra eller en tofs i toppen.', about: 'Har varken bjällra eller tofs i luvans topp.', members: ids('N18 N19 N26 N27 N29') }
   ] },
   { field: 'place', groups: [
-    { key: 'plats-varm', yes: 'Det hände där det är varmt och skönt.', members: ['gamla biblioteket', 'verkstaden', 'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret'] },
-    { key: 'plats-kall', yes: 'Det hände där man måste ha mössan på.', members: ['torget', 'skogsstigen', 'frusna sjön', 'kyrkan'] }
+    { key: 'plats-inne', yes: 'Spåren leder till en plats inomhus.', members: ['gamla biblioteket', 'verkstaden', 'kyrkan', 'bastun', 'pepparkaksbageriet', 'stallet', 'julpostkontoret'] },
+    { key: 'plats-ute', yes: 'Spåren leder till en plats utomhus.', members: ['torget', 'skogsstigen', 'frusna sjön'] }
   ] },
   { field: 'place', groups: [
-    { key: 'plats-liv', yes: 'Det hände där det brukar vara liv och rörelse.', members: ['torget', 'verkstaden', 'kyrkan', 'pepparkaksbageriet', 'julpostkontoret'] },
-    { key: 'plats-lugn', yes: 'Det hände där det brukar vara lugnt.', members: ['gamla biblioteket', 'skogsstigen', 'frusna sjön', 'bastun', 'stallet'] }
+    { key: 'plats-liv', yes: 'Spåren leder dit det brukar vara liv och rörelse: torget, verkstaden, kyrkan, bageriet eller julpostkontoret.', members: ['torget', 'verkstaden', 'kyrkan', 'pepparkaksbageriet', 'julpostkontoret'] },
+    { key: 'plats-lugn', yes: 'Spåren leder dit det brukar vara lugnt: biblioteket, skogsstigen, frusna sjön, bastun eller stallet.', members: ['gamla biblioteket', 'skogsstigen', 'frusna sjön', 'bastun', 'stallet'] }
   ] },
   { field: 'item', groups: [
     { key: 'sak-mjuk', yes: 'Saken som användes är mjuk.', members: ['rött band', 'vante', 'filt', 'strumpa'] },
     { key: 'sak-hard', yes: 'Saken som användes är hård.', members: ['lykta', 'bjällra', 'nyckel', 'pepparkaksform'] }
   ] },
   { field: 'item', groups: [
-    { key: 'sak-inuti', yes: 'Man kan stoppa något inuti saken.', members: ['lykta', 'pepparkaksform', 'vante', 'strumpa'] },
-    { key: 'sak-utan', yes: 'Man kan inte stoppa något inuti saken.', members: ['bjällra', 'nyckel', 'rött band', 'filt'] }
+    { key: 'sak-inuti', yes: 'Saken som användes är lyktan, formen, vanten eller strumpan.', members: ['lykta', 'pepparkaksform', 'vante', 'strumpa'] },
+    { key: 'sak-utan', yes: 'Saken som användes är bjällran, nyckeln, bandet eller filten.', members: ['bjällra', 'nyckel', 'rött band', 'filt'] }
   ] },
   { field: 'motive', groups: [
-    { key: 'motiv-planerat', yes: 'Det var något någon hade tänkt ut i förväg.', members: ['Bus som gick fel', 'Ville få en kompis', 'Ville ha samma sak', 'Ville hjälpa till', 'Ville överraska'] },
-    { key: 'motiv-plotsligt', yes: 'Det hände plötsligt, utan någon plan.', members: ['Hade bråttom', 'Var nyfiken', 'Blev rädd', 'Blev arg', 'Förstod fel'] }
+    { key: 'motiv-planerat', yes: 'Den skyldige busade eller ville något: få en kompis, ha samma sak, hjälpa till eller överraska.', members: ['Bus som gick fel', 'Ville få en kompis', 'Ville ha samma sak', 'Ville hjälpa till', 'Ville överraska'] },
+    { key: 'motiv-plotsligt', yes: 'Den skyldige hade bråttom, var nyfiken, blev rädd, blev arg eller förstod fel.', members: ['Hade bråttom', 'Var nyfiken', 'Blev rädd', 'Blev arg', 'Förstod fel'] }
   ] },
   { field: 'motive', groups: [
-    { key: 'motiv-kansla', yes: 'En stark känsla låg bakom.', members: ['Ville få en kompis', 'Ville ha samma sak', 'Var nyfiken', 'Blev rädd', 'Blev arg'] },
-    { key: 'motiv-ingen-kansla', yes: 'Det var ingen stark känsla bakom.', members: ['Hade bråttom', 'Bus som gick fel', 'Ville hjälpa till', 'Ville överraska', 'Förstod fel'] }
+    { key: 'motiv-kansla', yes: 'Den skyldige ville få en kompis, ville ha samma sak, var nyfiken, blev rädd eller blev arg.', members: ['Ville få en kompis', 'Ville ha samma sak', 'Var nyfiken', 'Blev rädd', 'Blev arg'] },
+    { key: 'motiv-ingen-kansla', yes: 'Den skyldige hade bråttom, busade, ville hjälpa till, ville överraska eller förstod fel.', members: ['Hade bråttom', 'Bus som gick fel', 'Ville hjälpa till', 'Ville överraska', 'Förstod fel'] }
   ] }
 ]
 
 // En kandidat som går bort, efter sitt värde i katalogen. Nissar sållas aldrig på namn, bara på egenheter (#1266).
 // Alla ledtrådar är sanna. Några säger varifrån uppgiften kommer, så att man funderar på källan (ägaren 2026-12-30).
 const FREE: Record<string, { id: string, text: string }> = {
-  'torget': { id: 'fri-P01', text: 'Det var fullt med folk på torget hela kvällen. Det hände inte där.' },
-  'gamla biblioteket': { id: 'fri-P02', text: 'Biblioteket var låst den kvällen. Det hände inte där.' },
-  'skogsstigen': { id: 'fri-P03', text: 'Jag såg det själv: nysnön på skogsstigen hade inga spår. Det hände inte där.' },
-  'verkstaden': { id: 'fri-P04', text: 'I verkstaden var det städning hela kvällen. Ingen såg något. Det hände inte där.' },
-  'frusna sjön': { id: 'fri-P05', text: 'Isen på sjön var avspärrad. Det hände inte där.' },
-  'kyrkan': { id: 'fri-P06', text: 'Jag hörde dem själv: kören övade i kyrkan hela kvällen. Det hände inte där.' },
-  'bastun': { id: 'fri-P07', text: 'Städerskan har berättat att bastun var kall och stängd. Det hände inte där.' },
-  'pepparkaksbageriet': { id: 'fri-P08', text: 'Bagaren stod vid ugnen hela tiden. Det hände inte i bageriet.' },
-  'stallet': { id: 'fri-P09', text: 'Stallpojken har berättat att renarna sov lugnt hela natten. Det hände inte i stallet.' },
-  'julpostkontoret': { id: 'fri-P10', text: 'Postmästaren räknade paket hela kvällen. Det hände inte på julpostkontoret.' },
+  'torget': { id: 'fri-P01', text: 'Det var fullt med folk på torget hela kvällen. Spåren leder inte dit.' },
+  'gamla biblioteket': { id: 'fri-P02', text: 'Biblioteket var låst den kvällen. Spåren leder inte dit.' },
+  'skogsstigen': { id: 'fri-P03', text: 'Jag såg det själv: nysnön på skogsstigen var orörd. Spåren leder inte dit.' },
+  'verkstaden': { id: 'fri-P04', text: 'I verkstaden var det städning hela kvällen. Spåren leder inte dit.' },
+  'frusna sjön': { id: 'fri-P05', text: 'Isen på sjön var avspärrad. Spåren leder inte dit.' },
+  'kyrkan': { id: 'fri-P06', text: 'Klockringaren har berättat att kören övade i kyrkan. Spåren leder inte dit.' },
+  'bastun': { id: 'fri-P07', text: 'Städerskan har berättat att bastun var kall och stängd. Spåren leder inte dit.' },
+  'pepparkaksbageriet': { id: 'fri-P08', text: 'Bagaren stod vid ugnen hela tiden. Spåren leder inte till bageriet.' },
+  'stallet': { id: 'fri-P09', text: 'Stallpojken har berättat att han letat i varje bås. Spåren leder inte till stallet.' },
+  'julpostkontoret': { id: 'fri-P10', text: 'Postmästaren räknade paket hela kvällen. Spåren leder inte till julpostkontoret.' },
   'lykta': { id: 'fri-F01', text: 'Lyktan hängde orörd på sin krok. Det var inte lyktan.' },
-  'bjällra': { id: 'fri-F02', text: 'Bjällran har inte hörts en enda gång. Det var inte bjällran.' },
+  'bjällra': { id: 'fri-F02', text: 'Bjällran ligger kvar i sin ask. Det var inte bjällran.' },
   'nyckel': { id: 'fri-F03', text: 'Tomtemor har själv sagt att nyckeln låg kvar i hennes ficka. Det var inte nyckeln.' },
   'pepparkaksform': { id: 'fri-F04', text: 'Pepparkaksformen var full av intorkad deg. Det var inte formen.' },
   'rött band': { id: 'fri-F05', text: 'Bandet satt kvar på sin rulle. Det var inte bandet.' },
   'vante': { id: 'fri-F06', text: 'Vanten låg och torkade, blöt och glömd. Det var inte vanten.' },
   'filt': { id: 'fri-F07', text: 'Filten låg på en sovande katt hela kvällen. Det var inte filten.' },
   'strumpa': { id: 'fri-F08', text: 'Strumpan hängde kvar vid spisen. Det var inte strumpan.' },
-  'Hade bråttom': { id: 'fri-M01', text: 'Ingen hade bråttom den kvällen. Det var inte därför.' },
-  'Bus som gick fel': { id: 'fri-M02', text: 'Det var inget bus. Det var någonting annat.' },
-  'Ville få en kompis': { id: 'fri-M03', text: 'Den skyldige har redan många vänner. Det handlade inte om att få en kompis.' },
-  'Ville ha samma sak': { id: 'fri-M04', text: 'Den skyldige har en likadan sak själv. Det var inte för att vilja ha samma.' },
-  'Ville hjälpa till': { id: 'fri-M05', text: 'Ingen hade bett om hjälp. Det var inte för att hjälpa.' },
-  'Var nyfiken': { id: 'fri-M06', text: 'Den skyldige visste redan hur det såg ut. Det var inte nyfikenhet.' },
-  'Ville överraska': { id: 'fri-M07', text: 'Det fanns ingen att överraska. Det var inte därför.' },
-  'Blev rädd': { id: 'fri-M08', text: 'Den skyldige var inte rädd. Det var inte därför.' },
-  'Blev arg': { id: 'fri-M09', text: 'Den skyldige nynnade och var glad. Det var inte ilska.' },
-  'Förstod fel': { id: 'fri-M10', text: 'Den skyldige förstod precis. Det var inget missförstånd.' }
+  'Hade bråttom': { id: 'fri-M01', text: 'Klockan spelade ingen roll. Det var inte för att någon hade bråttom.' },
+  'Bus som gick fel': { id: 'fri-M02', text: 'Ingen hörde något fniss. Det var inte menat som ett bus.' },
+  'Ville få en kompis': { id: 'fri-M03', text: 'Det handlade inte om att få en ny kompis.' },
+  'Ville ha samma sak': { id: 'fri-M04', text: 'Det handlade inte om att vilja ha en likadan sak.' },
+  'Ville hjälpa till': { id: 'fri-M05', text: 'Det var inte mest för att hjälpa till.' },
+  'Var nyfiken': { id: 'fri-M06', text: 'Det var inte för att någon var nyfiken.' },
+  'Ville överraska': { id: 'fri-M07', text: 'Ingen ropade överraskning. Det var inte mest för att överraska.' },
+  'Blev rädd': { id: 'fri-M08', text: 'Ingen hörde något skrik. Det var inte för att någon blev rädd.' },
+  'Blev arg': { id: 'fri-M09', text: 'Ingen hörde några arga ord. Det var inte för att någon blev arg.' },
+  'Förstod fel': { id: 'fri-M10', text: 'Det var inte bara ett missförstånd.' }
 }
 
 export const PSST = 'Psst … jag har hört något.'
 // Tjuvkika utan något nytt (ägaren 2026-12-31, #1364). Samma text står på mobilen.
 const NO_NEW = 'Här fanns det inga nya ledtrådar att hämta tyvärr.'
 const TEXTS: Record<string, string> = Object.fromEntries([
+  // Bara i spel som sparades före #1391.
+  ['plats-varm', 'Det hände där det är varmt och skönt.'], ['plats-kall', 'Det hände där man måste ha mössan på.'],
   ...TRAITS.flatMap(trait => trait.groups.flatMap(group =>
     [[group.key, group.yes], ...group.no ? [['inte-' + group.key, group.no]] : []])),
   ...Object.values(FREE).map(free => [free.id, free.text])
 ])
+
+/** Det som skrivs upp om nissarna när man har hört en ledtråd om hår eller luva: vilka som har draget. */
+export function visibleTrait(clueId: string) {
+  const key = clueId.replace(/^inte-/, '')
+  return TRAITS.flatMap(trait => trait.groups).find(group => group.key === key && group.about)
+}
 
 export const sentence = (id: string) => TEXTS[id] ?? 'Det var inte ' + id.replace(/^fri-/, '') + '.'
 export const clueText = (clues: Clue[]) => clues.map(clue => sentence(clue.id)).join(' ')

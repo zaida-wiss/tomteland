@@ -33,7 +33,7 @@ export const LOSNINGAR: Record<string, [culprit: string, item: string, place: st
   kalke: ['N07', 'rött band', 'skogsstigen', 'Förstod fel',
     '{vem} drömmer om att resa långt bort och trodde att kälken var en julklapp till sig själv. Hen knöt ett rött band om den och drog ut den på skogsstigen för att öva på resan. På lappen stod det någon annans namn.'],
   trahast: ['N13', 'filt', 'stallet', 'Blev rädd',
-    '{vem} låter lite stickig men har ett varmt hjärta. När åskan mullrade blev hen orolig för trähästen, bar den till stallet, där hästar ska sova, och bäddade ner den under en filt. Där sover den fortfarande.'],
+    '{vem} låter lite stickig men har ett varmt hjärta. När stormen ven blev hen rädd att trähästen frös, bar den till stallet, där hästar ska sova, och bäddade ner den under en filt. Där sover den fortfarande.'],
   etiketter: ['N05', 'nyckel', 'julpostkontoret', 'Hade bråttom',
     '{vem} skulle hämta sin nyckel som hamnat under paketen på julpostkontoret, hade väldigt bråttom och rev omkull hela högen. Hen ropade förlåt till paketen, satte tillbaka namnlapparna lite hur som helst och sprang vidare.'],
   noter: ['N10', 'bjällra', 'verkstaden', 'Ville få en kompis',

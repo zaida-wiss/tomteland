@@ -1,7 +1,7 @@
 // Vad en hörd ledtråd gör med telefonens egen bok (#1215, #949). Allt stannar i telefonen.
 import type { GameView } from '@tomteland/shared'
 import { misstankar, type Kategori } from './misstankar'
-import { punkta, spelbok, type Lager } from './spelbokslager'
+import type { Lager } from './spelbokslager'
 
 type Ledtrad = NonNullable<GameView['clues']>[number]
 
@@ -15,17 +15,6 @@ function nya(lager: Lager, nyckel: string, ledtradar: Ledtrad[]) {
   const namn = (ledtrad: Ledtrad) => `${ledtrad.id}:${ledtrad.text}`
   const kvar = ledtradar.filter(ledtrad => !klara.includes(namn(ledtrad)))
   return { kvar, spara: () => { try { lager.setItem(nyckel, JSON.stringify([...klara, ...kvar.map(namn)])) } catch { /* Se ovan. */ } } }
-}
-
-/** Lägger nya ledtrådar som egna punkter i anteckningarna. Ger den nya texten, om något kom till. */
-export function antecknaLedtradar(lager: Lager, rum: string, ledtradar: Ledtrad[]): string | undefined {
-  const { kvar, spara } = nya(lager, 'tomteland:noterade:' + rum, ledtradar)
-  if (!kvar.length) return
-  const bok = spelbok(lager, rum)
-  const text = punkta([bok.las(), ...kvar.map(ledtrad => ledtrad.text)].filter(Boolean).join('\n'))
-  bok.skriv(text)
-  spara()
-  return text
 }
 
 /**
@@ -47,9 +36,9 @@ export function graUtUteslutna(lager: Lager, rum: string, ledtradar: Ledtrad[], 
 }
 
 /**
- * Allt som händer när spelaren har fått ledtrådar: de antecknas alltid. Bara för barn ändras misstankegraderna (#949).
- * Vuxna sätter dem själva (#1303).
+ * Det som händer när spelaren har fått ledtrådar. Bara för barn ändras misstankegraderna (#949). Vuxna sätter dem
+ * själva (#1303). Anteckningarna rörs aldrig (#1393). Ger true om något ändrades.
  */
 export function taEmotLedtradar(lager: Lager, rum: string, ledtradar: Ledtrad[], barn: boolean, listor: Record<Kategori, string[]>) {
-  return { text: antecknaLedtradar(lager, rum, ledtradar), gratt: barn && graUtUteslutna(lager, rum, ledtradar, listor) }
+  return barn && graUtUteslutna(lager, rum, ledtradar, listor)
 }
