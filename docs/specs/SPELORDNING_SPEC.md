@@ -57,7 +57,7 @@ Larmet går sedan att läsa igen överst i spelboken under hela spelet, med en l
 
 ## Slutbilden (beslut 2026-12-28, #1136)
 
-När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren längst ner, sedan visas [avslöjandet](MYSTERY_SPEC.md) på glas över bilden. Bilden väljs av händelsens sort, som servern skickar först tillsammans med lösningen.
+När mysteriet är löst fyller händelsens slutbild TV:n. Först står vinnaren längst ner, sedan visas [avslöjandet](MYSTERY_SPEC.md) på glas över bilden. Bilden väljs av händelsens sort, som servern skickar först tillsammans med lösningen. Berättarens slutord kommer först när avslöjandets sista steg syns, så att textrutan aldrig täcker Nästa (rekommenderat i [#1383](https://github.com/zaida-wiss/tomteland/issues/1383), ej bekräftat).
 
 ## Regler
 

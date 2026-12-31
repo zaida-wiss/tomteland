@@ -201,7 +201,13 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   await expectPlayers(tv, 1)
   await expect.poll(() => ready).toBe(true)
 
+  // #1383: servern säger slutorden så fort vinnaren är utsedd. TV:n väntar med dem tills avslöjandet är visat.
+  const slutord = 'Och så är sagan slut. Tack för att ni spelade. Ni var, ska jag säga, rätt underhållande. Ses nästa jul.'
+  const ruta = tv.locator('.narration-caption')
+  let spelat = 0
+  tv.on('request', request => { if (request.url().endsWith('/audio/berattare-slut.mp3')) spelat++ })
   show({ phase: 'final', names: ['Kalle'], winner: 1, final: { closed: true, sealed: [1], waiting: [] },
+    narration: 'berattare-slut', narrationText: slutord,
     // Den skyldige kan vara en nisse som ingen spelar (#1217).
     nissar: [{ id: 'N07', name: 'Stjärna' }],
     reveal: { culprit: 'N07', item: 'lykta', place: 'verkstaden', motive: 'Var nyfiken', event: 'theft' } })
@@ -217,6 +223,7 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
   expect(await svagText(tv), 'TV slutbild, kontrast').toEqual([])
   expect(await violations(tv)).toEqual([])
 
+  await expect(ruta).toHaveCount(0)
   await next.click()
   await expect(reveal.getByRole('term')).toHaveText(['Vem', 'Vad', 'Var', 'Varför'])
   await expect(reveal.getByRole('definition')).toContainText(['Stjärna', 'Lykta', 'Tomteverkstaden', 'Var nyfiken'])
@@ -224,11 +231,15 @@ test('TV:n avslöjar i ordning: vinnaren, lösningen, sambanden och alla nissar'
 
   await next.click()
   await expect(reveal.getByRole('heading', { name: 'Så hänger det ihop' })).toBeVisible()
+  await expect(ruta).toHaveCount(0)
+  expect(spelat, 'klippet väntar').toBe(0)
   expect(await violations(tv)).toEqual([])
 
   await next.click()
   await expect(reveal.getByRole('list', { name: 'Alla nissar' }).getByRole('listitem')).toHaveText(['Kalle'])
   await expect(next).toHaveCount(0)
+  await expect(ruta.locator('.transcript')).toHaveAttribute('aria-label', slutord)
+  await expect.poll(() => spelat).toBeGreaterThan(0)
   expect(await violations(tv)).toEqual([])
   await context.close()
 })

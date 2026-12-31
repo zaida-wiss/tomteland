@@ -3,6 +3,9 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
+Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
+
 ## 2026-12-31 – Riktiga namn står kvar tills Avsluta, senast midnatt (#1382)
 Fel från provspel: namnen raderades när finalen började. Vinnaren ska visa förnamnet (#1134) och löser ingen mysteriet fortsätter spelet. Tolkning, ej bekräftad: ett avslutat spels namn raderas vid samma tillfällen som bilderna. Står i [sessionen](specs/SESSION_SPEC.md#spelarens-riktiga-namn). Ersätter radering så fort spelet är slut (#247).
 

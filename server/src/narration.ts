@@ -84,7 +84,7 @@ export function scripted(game: Game): string | undefined {
   if (game.paused) return 'berattare-pausat'
   // Finalen börjar med diskussion och betänketid. Sagan är slut först när spelet är avgjort (#718).
   // Löste ingen mysteriet fortsätter spelet (#312), så sagan är inte slut då.
-  if (game.phase === 'final') return game.winner || game.solved?.length ? 'berattare-slut' : undefined
+  if (game.phase === 'final') return game.winner || (game.solved?.length && !game.tiebreak) ? 'berattare-slut' : undefined
   if (game.news && game.mystery) return larmId(game.mystery.reporter, game.mystery.story ?? game.mystery.event)
   // Under auktionen säger berättaren bara vad föremålen är (#946, #1074), och tystnar när budgivningen öppnar.
   if (game.auction) return game.auction.resolved || game.auction.war ? undefined
