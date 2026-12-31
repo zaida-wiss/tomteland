@@ -38,7 +38,7 @@ Beslut 2026-12-22. Spelet fortsätter med slumpade minispel, och det går att k�
 Byggt (#312, beslut enligt rekommendation, delegerat av ägaren 2026-12-26): efter bedömningen trycker alla Klar och Nästa. Ett slumpat minispel går direkt till Snart minispel, utan väntetid före. Sedan går det fem minuters betänketid utan diskussion. Gissningen betalas när den lämnas, att avstå är gratis, och den som inte har råd väntas inte in. Under de extra minispelen finns ingen fri gissning.
 
 ## 2026-12-18 – Gissningsrespons och ledtrådsprogression
-- Vem får lösas tidigare, alla fyra är svåra före slutet (ägaren 2026-12-30, se [mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade)); det ersätter att ingen entydig lösning får finnas före tionde minispelet. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
+- Vem får lösas tidigare, alla fyra är svåra före slutet utan köpta samtal (ägaren 2026-12-30 och 2026-12-31, se [mysteriet](MYSTERY_SPEC.md#så-byggs-ledtrådarna-tolkningar-2026-12-30-ej-bekräftade)); det ersätter att ingen entydig lösning får finnas före tionde minispelet. Gissningsrespons får taktiskt möjliggöra tidigare lösning. Efter sjätte minispelet (tidigare tredje rundan) får spelare gissa skyldig, föremål, plats och motiv; vid fel offentliggörs endast antalet rätt, aldrig vilka kategorier eller kombinationen.
 
 ## 2026-12-18 – Utslagsminispel
 Vid delad förstaplats i utslagsminispelet spelas ett nytt utslagsminispel mellan de kvarvarande förstaplacerade spelarna. Upprepa tills en ensam vinnare återstår.

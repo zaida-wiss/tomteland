@@ -147,4 +147,4 @@
 - Ingen ledtråd två gånger: Tjuvkika ger bara det nya (byggt) – [#1364](https://github.com/zaida-wiss/tomteland/issues/1364)
 - Man ska kunna köpa fler än ett samtal – [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)
 - Ska vi slå vad: man ska kunna lägga på mer pengar – [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)
-- En kort ledtråd per samtal, ett gratis per plats och resten köps utan spridningsgräns; går att lösa helt själv (grillat, inte byggt) – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)
+- En kort ledtråd per samtal, ett gratis per plats och resten köps utan spridningsgräns; går att lösa helt själv (i stage) – [#1328](https://github.com/zaida-wiss/tomteland/issues/1328)

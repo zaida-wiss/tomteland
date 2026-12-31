@@ -29,9 +29,10 @@ const expectNoRepeats = (game: Game, player = 'a') => {
 
 describe('inga upprepade ledtrådar', () => {
   it('Tjuvkika ger bara meningarna man inte redan har', () => {
-    const base = shared(start())
-    const call = base.mystery!.calls[base.mystery!.order.b![0]!]!
-    expect(call.length).toBeGreaterThan(1)
+    // Ett samtal med två meningar, som i ett sparat spel från före #1328.
+    const deal = shared(start()).mystery!
+    const call = deal.bank!.slice(0, 2)
+    const base: Game = { ...shared(start()), mystery: { ...deal, calls: [...deal.calls, call], order: { ...deal.order, b: [deal.calls.length, ...deal.order.b!.slice(1)] } } }
     const game = peek({ ...preparing(base, { b: 1 }), bought: { a: [call[0]!] } }, 2)
     const answer = view(game, 'a').answer!
     expect(answer.text).not.toContain(sentence(call[0]!))
@@ -83,7 +84,9 @@ describe('inga upprepade ledtrådar', () => {
   })
 
   it('utan något nytt säljs inget samtal, men uppdraget går att köpa', () => {
-    const game: Game = { ...start(), phase: 'round-3', tips: tips({ a: 9 }), coins: { a: 200 }, wait: { after: true, deadline: 100_000 } }
+    const base = start()
+    // Allt som går att köpa är redan köpt (#1328: de fria samtalen räcker inte).
+    const game: Game = { ...base, phase: 'round-3', tips: tips({ a: 9 }), coins: { a: 200 }, bought: { a: base.mystery!.bank! }, wait: { after: true, deadline: 100_000 } }
     expect(clueForSale(game, 'a')).toBeUndefined()
     expect(view(game, 'a', 1000).call).toEqual({ price: 50, coins: 200, open: false, none: true })
     expect(play(game, { type: 'call', player: 'a', villager: 'N05' }, context)).toBeUndefined()

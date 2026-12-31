@@ -85,11 +85,11 @@ describe('Tjuvkika', () => {
     expect(possibilities(choices, heard)).toBeGreaterThan(1)
   })
 
-  it('högst två får samma köpta information vid tre spelare', () => {
+  it('ger ledtråden också när alla andra redan har köpt den (ingen spridningsgräns, #1328)', () => {
     let game = preparing({ c: 1 }, ordered(start()))
     game = { ...game, bought: { b: [nth(game, 'c', 0)], c: [nth(game, 'c', 0)] } }
     game = peek(game, 3)
-    expect(view(game, 'a').answer!.found).toBe(false)
+    expect(view(game, 'a').answer!.found).toBe(true)
   })
 
   it('svaret försvinner när man lämnar platsen', () => {
