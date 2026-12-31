@@ -94,7 +94,9 @@ describe('Tjuvkika', () => {
 
   it('svaret försvinner när man lämnar platsen', () => {
     let game = peek(preparing({ b: 1 }))
-    game = { ...game, ready: undefined }
+    // Svaret visas när som helst (#1369), så platsen lämnas på riktigt: alla trycker Klar och Nästa.
+    game = { ...game, ready: undefined, done: [...game.players] }
+    game = play(game, { type: 'next', player: 'a' })!
     expect(view(game, 'a').answer).toBeUndefined()
   })
 })

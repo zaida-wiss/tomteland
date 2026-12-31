@@ -3,6 +3,11 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Fördelar går att använda när som helst (ägaren, [#1369](https://github.com/zaida-wiss/tomteland/issues/1369)). Byggt
+Ägaren: ”det är samma sak med tjuvkikaren. Du måste kunna använda dina fördelar även alltså när som helst.” Ersätter att fördelar bara används i förberedelsen och inte under minispel (2026-12-23, #462, och #632). Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
+
+Tolkningar, ej bekräftade: inte under paus; Tjuvknep utanför förberedelsen gäller nästa minispel; Peka ut utanför förberedelsen, eller före ett minispel utan charad, gäller nästa julcharad; ett av varje kan vänta; efter sista minispelet går de två inte att använda; Friköp har som förut verkan först när man är utpekad eller lottad att visa; medan man ritar är fördelslådan fortfarande dold.
+
 ## 2026-12-31 – Gissningen hämtas ur misstankeboken, och spelboken går alltid att öppna (ägaren, [#1365](https://github.com/zaida-wiss/tomteland/issues/1365)–[#1368](https://github.com/zaida-wiss/tomteland/issues/1368))
 Ägaren: ”de alternativen du har i din misstankebok kommer finnas [...] sorterade efter högst misstänklighetsgrad. Och är de avmarkerade så ska de inte ens dyka upp”. ”Du måste kunna komma åt din spelbok när som helst. Men redo-knappar kommer ändå över spelboken”. ”Det får gärna stå loggat i spelboken. Vilka som har gjort gissningar och hur många rätt de var. Fram tills att mysteriet är löst och vi har en vinnare.”
 
@@ -682,7 +687,7 @@ Mobilspecen gäller för nisseljudet: vid ett köpt samtal presenterar sig bybon
 Ett köpt uppdrag kan startas både under paus och medan ett minispel pågår. Fördelar går fortfarande inte att använda under minispel. Står i [mobilspecen](specs/MOBIL_SPEC.md).
 
 ## 2026-12-24 – Fördelar används i Snart minispel, och förklaringstexterna godkänns (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #632)
-Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Förklaringstexterna i #703 godkänns som de är byggda. En fördel används i förberedelsen ”Snart minispel” och inte medan spelet är pausat. Står i [fördelarna](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
 
 ## 2026-12-24 – Julcharader i lag: turordning, ensam i laget och förlorad andel (beslut enligt rekommendation, delegerat av ägaren 2026-12-24, ärende #554)
 Lagen spelar i ordningen 1, 2, 3, 1, 2, 3. Ett lag med en enda kvar hoppar över sina omgångar. Den som lämnar i vinnarlaget förlorar sin andel. Står i [julcharader](specs/minispel/julcharader.md#antal-charader-och-vem-som-visar).
@@ -1014,7 +1019,7 @@ Så fort någon har använt Peka ut visas det stort på TV:n med en symbol. När
 Den som tar uppdrag hittar dem i en likadan panel som fördelarna. Där samlas uppdragen som ska utföras innan man lämnar platsen. Handtagen sitter på olika ställen i marginalen längst ner på mobilen, och uppdragens handtag har en liten ikon bredvid pilen. Ett köpt uppdrag ligger som en symbol tills man trycker igång det och läser meddelandet, som även kan läsas upp. Ett aktiverat uppdrag måste utföras innan man lämnar platsen, annars är det förlorat. Se [mobilspecen](specs/MOBIL_SPEC.md#detektivstugan-beslut-2026-12-26-892).
 
 ## 2026-12-23 – Fördelar används före minispelet, inte under det (ägaren, grillsession #462)
-Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Minispelen ska störas så lite som möjligt. Spelarna får först veta vad nästa minispel går ut på och kan sedan använda fördelar, men inte medan minispelet pågår. Sammanställningen på varje plats visar alltid vilka fördelar som har använts och hur utfallet blev, innan man går vidare till nästa plats. Ersätter att fördelar kan användas när som helst (2026-12-22). Se [Fördelar](specs/FORDELAR_SPEC.md#när-fördelar-får-användas).
 
 ## 2026-12-23 – En fördel används först när man bekräftar (ägaren, grillsession #462)
 Man trycker på fördelen, ser kort vad den gör, väljer en spelare om det behövs och trycker på Använd. Då slösar ingen bort den av misstag. Se [Fördelar](specs/FORDELAR_SPEC.md#så-används-en-fördel-beslut-2026-12-23-462).

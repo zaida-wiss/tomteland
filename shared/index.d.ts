@@ -177,12 +177,14 @@ export interface GameView {
     actors?: { seat: number, on: boolean }[]
     /** Vad det kommande minispelet går ut på. */
     about: string
-    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före, eller minispelet har ingen charad. */
-    noPoint?: 'taken' | 'game'
+    /** Varför den egna Peka ut inte går att använda nu (#493): någon annan hann före. */
+    noPoint?: 'taken'
     /** Hacker går inte att använda: redan använd, utpekad eller för få andra. */
     noHack?: 'done' | 'pointed' | 'few'
     missing: number[], ready: boolean, votes: number, voted: boolean }
   minigame?: MinigameView
+  /** Utanför förberedelsen (#1369): varför Tjuvknep eller Peka ut inte kan vänta på nästa tillfälle. Bara för ägaren. */
+  later?: { noPoint?: 'taken' | 'last', noHack?: 'done' | 'last' }
   /** Peka ut (#493). `choices` bara för den som väljer, `you` bara för den utpekade. */
   pointing?: { by: number, target?: number, cancelled?: boolean, you?: boolean, choices?: number[] }
   /** Köpta samtal (#217). Bara i den egna vyn: i fönstren kring minispelet och så länge ett samtal pågår. */

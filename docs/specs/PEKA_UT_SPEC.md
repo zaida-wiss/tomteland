@@ -6,12 +6,12 @@ Status: beslutat att den finns kvar (2026-12-23, grillsession #462). Den hantera
 - Peka ut säljs på bud på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), i ett exemplar per auktion, som de andra fördelarna ([beslut 2026-12-23](../DECISIONS.md)).
 - Den bestämmer vem som får göra något som kräver socialt mod, till exempel charader. Det är bara för nöjes skull, och spelarna vet inte nödvändigtvis det från början.
 - Den utpekade kan passa vidare om hen har [Friköp](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22).
-- Hanteras som andra fördelar: den kan sparas hela spelet, används en gång på valfri plats, men inte medan ett minispel pågår, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- Hanteras som andra fördelar: den kan sparas hela spelet, används en gång, när som helst, och man får alltid veta om den gav något ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
 - Visas för ägaren som alla andra fördelar, i [panelen på mobilen](FORDELAR_SPEC.md#så-visas-fördelarna-beslut-2026-12-23-462) (beslut 2026-12-23).
 - Se även [Nisseauktionen i mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22) och [Would you rather](minispel/would-you-rather.md), som har en regel om att Peka ut kan köpas.
 
 ## Så syns Peka ut (beslut 2026-12-23, #462)
-Det sker innan minispelet börjar, som för [alla fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462).
+Valet av vem som får uppgiften sker innan minispelet börjar. Om när den får användas, se [alla fördelar](FORDELAR_SPEC.md#när-fördelar-får-användas).
 
 1. Så fort någon har använt Peka ut visas det stort på TV:n, med symbol och texten ”Peka ut”.
 2. Sedan väljer den som använde fördelen vem som ska göra uppgiften. Då visas även det namnet på TV:n, och den utpekades mobil visar meddelandet ”Du har blivit utpekad”.

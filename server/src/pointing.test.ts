@@ -52,10 +52,12 @@ describe('Peka ut före minispelet', () => {
     expect(view(game, 'b').advantages).toEqual(own)
   })
 
-  it('går inte att använda före ett minispel utan charad', () => {
+  // Ägaren 2026-12-31 (#1369): utan charad väntar den på nästa julcharad i stället för att avvisas.
+  it('väntar på nästa julcharad före ett minispel utan charad', () => {
     const game: Game = { ...preparing(), wired: true, order: ['gissa-tiden'] }
-    expect(play(game, use(), context())).toBeUndefined()
-    expect(view(game, 'a', 0, undefined, all).preparation?.noPoint).toBe('game')
+    const used = play(game, use(), context())!
+    expect(used.nextPoint?.by).toBe('a')
+    expect(view(used, 'a', 0, undefined, all).pointing).toBeUndefined()
   })
 
   it.each(['tappar anslutningen', 'lämnar'])('den som väljer %s: fördelen är förbrukad och minispelet startar i vanlig ordning', how => {

@@ -100,7 +100,7 @@ Ett samtal som köps i detektivstugan startar direkt vid köpet. Köps det utanf
 Fördelarna samlas i [Fördelar](FORDELAR_SPEC.md). Reglerna nedan gäller alla fördelar.
 
 - [Samtal](#köpta-samtal-beslut-2026-12-22) och uppdrag köps till sina bestämda priser. Uppdrag behöver inte användas direkt, utan aktiveras på en plats när man vill. Ett köpt samtal ringer direkt (se [köpta samtal](#köpta-samtal-beslut-2026-12-22)).
-- Alla fördelar kan sparas och aktiveras när man vill, på valfri plats, men [inte medan ett minispel pågår](FORDELAR_SPEC.md#när-fördelar-får-användas-beslut-2026-12-23-462). En köpt fördel kan sparas hela spelet men används bara en gång. Sedan får man köpa en ny (beslut 2026-12-23, #462).
+- Alla fördelar kan sparas och aktiveras när man vill, [när som helst](FORDELAR_SPEC.md#när-fördelar-får-användas) (ägaren 2026-12-31). En köpt fördel kan sparas hela spelet men används bara en gång. Sedan får man köpa en ny (beslut 2026-12-23, #462).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Man bjuder på Avslöja uppdrag, på Tjuvkika (en ny ledtråd), på Friköp, på Tjuvknep och på Peka ut. Med Tjuvkika väljer man en spelare och får dennes nyaste ledtråd som man inte redan har själv. [Gränsen för hur många som får samma information](MYSTERY_SPEC.md) gäller köpta fördelar.
 - Varje [varv](SPELORDNING_SPEC.md#sekvens) börjar med auktionen, även direkt efter Would you rather: resultat, auktion, detektivstugan, ny plats (beslut 2026-12-26, #892). Före den första auktionen visas [vad som har hänt](SPELORDNING_SPEC.md#vad-som-har-hänt-beslut-2026-12-27-946), och auktionsskärmen visar bara auktionen (#946). Efter den sista platsen hålls ingen auktion.

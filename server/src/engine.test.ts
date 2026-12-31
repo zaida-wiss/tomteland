@@ -229,10 +229,10 @@ describe('använd en fördel', () => {
     expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
-  // I tre minuters fönster före dess vet ingen ännu vad minispelet går ut på (FORDELAR_SPEC).
-  it('avvisar användning i väntetiden före förberedelsen', () => {
-    const waiting = { ...started(), phase: 'round-2' as const, wait: { after: false, deadline: 300000 }, advantages: { a: own } }
-    expect(play(waiting, { type: 'use', player: 'a', advantage: 'f2', target: 3 }, context())).toBeUndefined()
+  // Ägaren 2026-12-31 (#1369): Tjuvknep i väntetiden före förberedelsen väntar på minispelet.
+  it('Tjuvknep i väntetiden före förberedelsen väntar på minispelet', () => {
+    const waiting = { ...preparing(), ready: undefined, wait: { after: false, deadline: 300000 } }
+    expect(play(waiting, { type: 'use', player: 'a', advantage: 'f2', target: 3 }, context())?.nextHacks?.a?.target).toBe('c')
   })
 
   it('avvisar en fördel som spelaren inte äger, och en spelare som inte är med', () => {
@@ -241,18 +241,20 @@ describe('använd en fördel', () => {
     expect(play(preparing(), { type: 'use', player: 'x', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
-  it('avvisar användning medan ett minispel pågår', () => {
+  // Ägaren 2026-12-31 (#1369) ersätter att fördelar inte används medan ett minispel pågår.
+  it('går att använda medan ett minispel pågår', () => {
     let game = play(preparing(), { type: 'ready', phase: 'round-2', player: 'a' }, context())!
     game = play(game, { type: 'ready', phase: 'round-2', player: 'b' }, context())!
     game = play(game, { type: 'ready', phase: 'round-2', player: 'c' }, context())!
     expect(game.minigame?.finished).toBe(false)
-    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+    expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeDefined()
   })
 
-  it('avvisar användning efter minispelet, på introt och i pausat läge', () => {
-    const afterMinigame = { ...started(), phase: 'round-2' as const, wait: { after: true, deadline: 300000 }, advantages: { a: own } }
-    expect(play(afterMinigame, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
-    expect(play({ ...started(), advantages: { a: own } }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
+  // Ägaren 2026-12-31 (#1369) ersätter att fördelar bara används i förberedelsen.
+  it('går att använda efter minispelet och på introt, men inte i pausat läge', () => {
+    const afterMinigame = { ...preparing(), ready: undefined, wait: { after: true, deadline: 300000 } }
+    const onIntro = { ...preparing(), phase: 'intro' as const, ready: undefined }
+    for (const game of [afterMinigame, onIntro]) expect(play(game, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeDefined()
     expect(play({ ...preparing(), paused: true }, { type: 'use', player: 'a', advantage: 'f1', target: 2 }, context())).toBeUndefined()
   })
 
