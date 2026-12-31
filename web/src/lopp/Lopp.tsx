@@ -120,7 +120,7 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
   const left = useCountdown(race.remaining)
   return (
     <div className="skridsko lopp">
-      <h2>Skridskolopp</h2>
+      {(race.results || race.stage === 'done') && <h2>Skridskolopp</h2>}
       {race.results ? (
         <div className="skridsko-framme lopp-framme">
           <Resultattabell names={names} profiles={profiles} rows={race.results.map(({ seat, place, ms, amount }) => ({ seat, place, points: amount, detail: ms === undefined ? 'Nådde inte målet' : seconds(ms), clock: ms !== undefined }))} />
@@ -128,14 +128,18 @@ export function LoppTv({ race, names, profiles }: { race: Race, names?: string[]
       ) : race.stage === 'done' ? <p>Klart!</p> : (
         <>
           <Nedrakning left={lastFive(race.stage, left)} />
-          <p className="skridsko-lage">
-            {race.rounds > 1 && <span>Heat {race.round} av {race.rounds} · </span>}
-            {race.stage === 'countdown'
-              ? <strong>{race.round === 1 ? 'Ställ upp mobilerna. ' + GOLVET + ' ' : ''}Start om <span role="timer">{left}</span></strong>
-              : <span><span role="timer">{left}</span> s kvar</span>}
-          </p>
-          {/* Bara före start: under loppet får banan hela skärmen. */}
-          {race.stage === 'countdown' && <p className="skridsko-forklaring"><span>✋🦵 Ena handen och andra benet utåt, byt: dubbel fart</span><span>❄ Stå inte länge åt ett håll</span></p>}
+          {/* All text på samma platta (#585). Före start ligger den under nissarna (#1380). */}
+          <div className="lopp-rubrik" data-stage={race.stage}>
+            <h2>Skridskolopp</h2>
+            <p className="skridsko-lage">
+              {race.rounds > 1 && <span>Heat {race.round} av {race.rounds} · </span>}
+              {race.stage === 'countdown'
+                ? <strong>{race.round === 1 ? 'Ställ upp mobilerna. ' + GOLVET + ' ' : ''}Start om <span role="timer">{left}</span></strong>
+                : <span><span role="timer">{left}</span> s kvar</span>}
+            </p>
+            {/* Bara före start: under loppet får banan hela skärmen. */}
+            {race.stage === 'countdown' && <p className="skridsko-forklaring"><span>✋🦵 Ena handen och andra benet utåt, byt: dubbel fart</span><span>❄ Stå inte länge åt ett håll</span></p>}
+          </div>
           <Bana race={race} names={names} profiles={profiles} />
         </>
       )}
