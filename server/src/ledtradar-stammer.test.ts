@@ -107,3 +107,16 @@ it('varje förklaring har ett berättarklipp med samma text, och bara TV:n får 
     expect(JSON.stringify(view({ ...game, solved: ['a'], winner: 'a' }, 'a'))).not.toContain('berattare-losning')
   }
 })
+
+// Ägaren 2026-12-31 (#1391): mysterierna ska vara tydliga och logiska. Larmet får inte redan ge svaret,
+// och förklaringen ska visa både vad som användes och vart spåren ledde.
+it('larmet avslöjar inte svaret, och förklaringen nämner föremålet och platsen', () => {
+  const stam: Record<string, string> = { lykta: 'lykta', 'bjällra': 'bjällr', nyckel: 'nyckel', pepparkaksform: 'pepparkaksform', 'rött band': 'rött band', vante: 'vante', filt: 'filt', strumpa: 'strump' }
+  for (const { story, alarm, answer } of stories) {
+    if (story !== 'disappearance') expect(alarm.toLowerCase(), story).not.toContain(stam[answer!.item!]!)
+    expect(alarm, story).not.toContain(answer!.place!)
+    const told = explanation(story!, answer!.culprit!)!
+    expect(told, story).toMatch(new RegExp(stam[answer!.item!]!))
+    expect(told, story).toContain(answer!.place!.replace('torget', 'torg'))
+  }
+})

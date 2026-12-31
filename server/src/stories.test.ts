@@ -26,8 +26,8 @@ it('nämner inget som kan lottas, inget läskigt och inga rykten', () => {
   for (const pack of added) {
     const text = `${pack.title} ${pack.alarm}`
     expect(text, pack.story).not.toMatch(/lykt|lanter|bjällr|nyck|pepparkaksform|band|rosett|vant|filt|strump/i)
-    // Hålet i isen säger var det hände (ägaren 2026-12-30): där är platsen given.
-    if (pack.story !== 'ishal') expect(text, pack.story).not.toMatch(/torget|bibliotek|skog|stig|verkstad|sjö|kyrk|bastu|bageri|stall|julpost|mjöl|\bren(ar|en)/i)
+    // Gäller även Hålet i isen: platsen är dit spåren leder, alltså verkstaden (#1391).
+    expect(text, pack.story).not.toMatch(/torget|bibliotek|skog|stig|verkstad|sjö|kyrk|bastu|bageri|stall|julpost|mjöl|\bren(ar|en)/i)
     expect(text, pack.story).not.toMatch(/bråttom|\bbus|kompis|hjälp|nyfik|överrask|rädd|\barg|missförst|bagaren|postbudet|snickaren/i)
     expect(text, pack.story).not.toMatch(/mord|\bdöd|blod|kniv|vapen|skrik|spöke|monster|farlig|brinn/i)
     expect(text, pack.story).not.toMatch(/rykte|sägs|lär ha|kanske|tror/i)
