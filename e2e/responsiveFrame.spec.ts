@@ -23,12 +23,14 @@ test('TV-lobbyn håller inbjudan och spelstart åtskilda på TV och dator', asyn
     // Beslut 2026-12-22: allt följer lobbybilden, som visas hel. Inbjudan ligger på träskylten och alven står till vänster.
     const invite = await inPicture(page.locator('.invite'))
     expect(invite.left).toBeGreaterThanOrEqual(155)
-    expect(invite.right).toBeLessThanOrEqual(308)
+    expect(invite.right).toBeLessThanOrEqual(425)
     expect(invite.top).toBeGreaterThanOrEqual(405)
     expect(invite.bottom).toBeLessThanOrEqual(610)
     const elf = await inPicture(page.getByRole('img', { name: 'Berättaren, en alv' }))
     expect(elf.left).toBeGreaterThanOrEqual(-1)
     expect(elf.right).toBeLessThanOrEqual(invite.left)
+    // Kön står till höger om den bredare skylten (#1318).
+    await expect.poll(async () => Math.min(...await Promise.all((await page.locator('.tv .elf:not(.in-portal) .elf-portrait').all()).map(async nisse => (await inPicture(nisse)).left)))).toBeGreaterThanOrEqual(invite.right)
     // Innehållet flyttas ner när spelarlistans höjd har mätts om, en bildruta efter storleksbytet.
     await expect.poll(async () => {
       const list = (await page.getByRole('list', { name: 'Spelare' }).boundingBox())!

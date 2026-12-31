@@ -35,9 +35,17 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 /* Fötterna står på punkten på isen (#1207), och namnet under dem. En liten skugga håller nissen kvar där, också i hoppet. */
 .skridsko-banor .skridsko-namn { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) }
 .skridsko-banor li:not([data-out])::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 55%; aspect-ratio: 5; border-radius: 50%; background: radial-gradient(closest-side, #0d203eb3, #0d203e00); transform: translate(-50%, 50%) }
+/* Den slingrande banan (#1052): snö över bildens raka is, och isen med vallar och spår ovanpå. Längre bort tonas den ut
+   före det som står framför, mer ju närmare kyrkan man har kommit. */
+.skridsko-sno, .skridsko-spar-is { position: absolute; left: -25%; top: 0; width: 150%; height: 135% }
+.skridsko-sno, .skridsko-spar-is { --fjarran: calc(42.3cqh + var(--halvvags, 0) * 7cqh + var(--framme, 0) * 9cqh); mask-image: linear-gradient(transparent var(--fjarran), #000 calc(var(--fjarran) + 5cqh)) }
+.skridsko-sno polygon { fill: #e6effd; fill-opacity: .85 }
+.skridsko-spar-is .is { fill: url(#skridsko-is) }
+.skridsko-spar-is .vall { fill: #fff; stroke: #1c3f73; stroke-width: 2; vector-effect: non-scaling-stroke }
 /* Spåren i isen: vit linje med mörk skugga, så att de syns mot isen. */
-.skridsko-spar-is { position: absolute; inset: 0; width: 100%; height: 100% }
-.skridsko-spar-is line { stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px #0d203e) }
+.skridsko-spar-is polyline { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px #0d203e) }
+/* Svängpilen står vid sidan av banan. */
+.skridsko-svang { position: absolute; transform: translate(-50%, -100%); transition: left .3s linear, top .3s linear, width .3s linear }
 /* Kraschen (#1077), som en stillbild: i vaken syns bara överdelen, i drivan sitter huvudet först, annars ligger nissen. */
 .skridsko-fall img { position: absolute; left: 50%; bottom: 0; width: 70%; height: auto; transform: translate(-50%, 30%) }
 .skridsko-fall span { position: absolute; right: 10%; top: 20%; font-size: 4vh }
@@ -80,7 +88,7 @@ main.tv[data-playing=true]:has(.skridsko):not(:has(> .narration-caption)) { padd
 @keyframes skridsko-gung { from { transform: translate(-4%, 0) rotate(-4deg) } to { transform: translate(4%, 0) rotate(4deg) } }
 /* Mindre rörelse: hindren flyttar sig ändå, men ingen zoom och inget passerar förbi. */
 @media (prefers-reduced-motion: reduce) {
-  .skridsko-hinder, .skridsko-banor li { transition: none }
+  .skridsko-hinder, .skridsko-banor li, .skridsko-svang { transition: none }
   .skridsko-vy { transform: none; transition: opacity 1.5s linear }
   .skridsko-bana[data-moving=true] li .skridsko-nisse > * { animation: none !important }
   .skridsko-omgivning { display: none }

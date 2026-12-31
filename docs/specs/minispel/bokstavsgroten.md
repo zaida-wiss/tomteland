@@ -2,6 +2,8 @@
 Status: ett av de tio minispelen (ägaren, 2026-12-23). Reglerna är beslutade i [#543](https://github.com/zaida-wiss/tomteland/issues/543), byggt för vuxna och barn (#547, #548, #549), med hjälpen (#550). Bygget: [#546](https://github.com/zaida-wiss/tomteland/issues/546).
 Gemensamma regler: [minispelsreglerna](README.md).
 
+Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242) (ägaren 2026-12-30). Äldre uppgifter här om pott, belopp eller summan av omgångarna är ersatta.
+
 ## Idé
 Bokstäverna i ett jul- eller vinterord ligger huller om buller. Man flyttar dem till rätt plats tills ordet blir rätt.
 

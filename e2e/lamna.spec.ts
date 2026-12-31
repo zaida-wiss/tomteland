@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { joinGame } from './intro.js'
 import { helaSpelet, leaveGame, violations } from './helpers.js'
 
-// #1306: att lämna får inte gå av misstag, och den som har lämnat kommer tillbaka med QR-koden.
+// #1306 och #1319: att lämna får inte gå av misstag, och den som har lämnat kommer tillbaka med QR-koden.
 async function game(tv: Page, phones: Page[]) {
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -15,43 +15,46 @@ async function game(tv: Page, phones: Page[]) {
 const phonePage = async (browser: import('@playwright/test').Browser) =>
   (await browser.newContext({ viewport: { width: 360, height: 800 }, hasTouch: true })).newPage()
 
-test('vare sig klick överallt eller dubbeltryck lämnar spelet', async ({ browser, page: tv }) => {
+test('ett dubbeltryck på symbolen lämnar inte spelet', async ({ browser, page: tv }) => {
   const phones = [await phonePage(browser), await phonePage(browser)]
   await game(tv, phones)
   const phone = phones[0]!
   // Ett inbyggt ja/nej-fönster går att trycka igenom av misstag: här får inget sådant finnas.
   phone.on('dialog', dialog => void dialog.accept())
   const symbol = phone.getByRole('button', { name: 'Lämna spelet', exact: true })
-  await symbol.dblclick()
-  const hold = phone.getByRole('button', { name: 'Håll in för att lämna' })
-  await expect(hold).toBeVisible()
-  expect(await violations(phone)).toEqual([])
-  await hold.click()
-  await hold.dblclick()
-  await hold.click({ clickCount: 10, delay: 50 })
-  await hold.press('Enter')
-  await hold.press('Space')
-  // Ett tryck som släpps före två sekunder gör ingenting, inte heller flera i rad.
-  for (let i = 0; i < 3; i++) await hold.click({ delay: 900 })
-  await phone.waitForTimeout(2500)
-  await expect(hold).toBeVisible()
-  await phone.getByRole('button', { name: 'Stanna kvar' }).click()
-  await expect(phone.getByRole('dialog')).toHaveCount(0)
-  await expect(symbol).toBeVisible()
+  const at = (await symbol.boundingBox())!
+  const yes = phone.getByRole('button', { name: 'Ja, lämna' })
+  for (const size of [{ width: 360, height: 800 }, { width: 320, height: 568 }]) {
+    await phone.setViewportSize(size)
+    await symbol.dblclick()
+    await expect(yes).toBeVisible()
+    // Den röda knappen ligger aldrig där symbolen satt, så samma ställe går att trycka på hur många gånger som helst.
+    const red = (await yes.boundingBox())!
+    const corner = (await symbol.boundingBox())!
+    expect(red.y).toBeGreaterThan(corner.y + corner.height)
+    for (let i = 0; i < 4; i++) await phone.mouse.click(corner.x + corner.width / 2, corner.y + corner.height / 2)
+    await expect(yes).toBeVisible()
+    expect(await violations(phone)).toEqual([])
+    await phone.getByRole('button', { name: 'Stanna kvar' }).click()
+    await expect(phone.getByRole('dialog')).toHaveCount(0)
+  }
+  expect(at.width).toBeGreaterThanOrEqual(24)
   await expect(phone.getByRole('status').filter({ hasText: 'Du har lämnat spelet' })).toHaveCount(0)
   for (const each of phones) await each.context().close()
 })
 
-test('med tangentbordet lämnar man genom att hålla in', async ({ browser, page: tv }) => {
+test('med tangentbordet är det Stanna kvar som väljs om man trycker Enter två gånger', async ({ browser, page: tv }) => {
   const phones = [await phonePage(browser), await phonePage(browser)]
   await game(tv, phones)
   const phone = phones[1]!
-  await phone.getByRole('button', { name: 'Lämna spelet', exact: true }).press('Enter')
+  const symbol = phone.getByRole('button', { name: 'Lämna spelet', exact: true })
+  await symbol.press('Enter')
   await expect(phone.getByRole('button', { name: 'Stanna kvar' })).toBeFocused()
-  await phone.getByRole('button', { name: 'Håll in för att lämna' }).focus()
-  await phone.keyboard.down('Enter')
+  await phone.keyboard.press('Enter')
+  await expect(phone.getByRole('dialog')).toHaveCount(0)
+  await symbol.press('Enter')
+  await phone.getByRole('button', { name: 'Ja, lämna' }).press('Enter')
   await expect(phone.getByRole('status')).toContainText('Du har lämnat spelet')
-  await phone.keyboard.up('Enter')
   for (const each of phones) await each.context().close()
 })
 

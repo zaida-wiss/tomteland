@@ -10,7 +10,7 @@ import { QUESTIONS } from '../server/src/wyrQuestions.js'
 
 // #449: spelarens egna fördelar ligger i en låda som dras ut nere på mobilen.
 const kinds: Advantage['kind'][] = ['reveal', 'peek', 'pass', 'hacker', 'point']
-const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Hacker', 'Peka ut']
+const names = ['Avslöja uppdrag', 'Tjuvkika', 'Friköp', 'Tjuvknep', 'Peka ut']
 const some = (count: number): Advantage[] => Array.from({ length: count }, (_, i) => ({ id: 'f' + i, kind: kinds[i % kinds.length], price: 10 }))
 
 // Det längsta nissenamnet. Har man den kroppen, ska det varken delas eller knuffa ut något (#758).
@@ -270,6 +270,8 @@ test('Friköp: den som visar charaden har knappen och uppdraget ryms', async ({ 
   await helaSpelet(tv)
   await skipIntro(tv)
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+  // Rundans Redo står kvar tills servern har svarat. Skådespelarens egen kommer efter den (#1247).
+  await expect(phones[0].getByText('Se till att bara du ser skärmen.')).toBeVisible()
   await phones[0].getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(phones[0].getByTestId('charade-prompt')).toBeVisible()
   const button = phones[0].getByRole('button', { name: 'Använd Friköp' })

@@ -94,10 +94,13 @@ it('efter tre omgångar delas poängen ut som tomtepengar och resultatlistan kom
   // Varje omgång: den första höll i tio sekunder, den andra smällde.
   expect(rows.reduce((sum, row) => sum + row.total, 0)).toBe(ROUNDS * 10)
   // Varje minispel i Bara minispel börjar med 100 var (#1021).
-  expect(Object.values(game.coins!).reduce((sum, value) => sum + value, 0)).toBe(players.length * 100 + ROUNDS * 10)
+  // Flest sekunder ger 80, de andra i förhållande till det (#1242).
+  const best = Math.max(...rows.map(row => row.total))
+  const earned = rows.map(row => Math.round(80 * row.total / best))
+  expect(Object.values(game.coins!).reduce((sum, value) => sum + value, 0)).toBe(players.length * 100 + earned.reduce((sum, value) => sum + value, 0))
   expect(game.summary).toBe('outcome')
   for (const player of players) game = run(game, { type: 'done', player }, now)
-  expect(view(game, undefined, now, undefined, players).result?.rows.map(row => row.earned)).toEqual(rows.map(row => row.total))
+  expect(view(game, undefined, now, undefined, players).result?.rows.map(row => row.earned)).toEqual(earned)
   for (const player of players) game = run(game, { type: 'done', player }, now)
   expect(game.menu).toBe(true)
   expect(game.parcel).toBeUndefined()
@@ -149,6 +152,6 @@ describe('avbrott', () => {
     game = timeout(game, 60_000 + BOOM_TIME)
     game = run(game, { type: 'host', action: 'skip' }, 90_000)
     expect(game.parcel!.stage).toBe('done')
-    expect(game.coins).toEqual({ a: 110, b: 100, c: 100 })
+    expect(game.coins).toEqual({ a: 180, b: 100, c: 100 })
   })
 })

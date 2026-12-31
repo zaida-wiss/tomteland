@@ -20,7 +20,7 @@ const PODIER = [
   { x: 1201, y: 477, bredd: 123, fot: 583, sak: 100 }
 ]
 // Genomskinlig luft under föremålet i varje bildfil, så att det vilar på ringen.
-const LUFT: Record<Kind, number> = { reveal: .036, peek: .094, pass: .026, hacker: .12, point: .17 }
+const LUFT: Record<Kind, number> = { reveal: .043, peek: .094, pass: .036, hacker: .026, point: .026 }
 const FYLLS = [[], [3], [2, 3], [2, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4, 5]]
 /** Vilka podier som får en sak, från vänster. Mitten fylls först. Fler saker än podier ger en vanlig rad. */
 export const podier = (antal: number) => FYLLS[antal] ?? []

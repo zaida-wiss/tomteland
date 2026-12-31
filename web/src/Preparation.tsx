@@ -1,5 +1,5 @@
 import type { GameView } from '@tomteland/shared'
-import { ReadyCall } from './ReadyCall'
+import { ReadyCall, StartaAnda } from './ReadyCall'
 
 export function Preparation({ game, choose }: { game: GameView, choose: (action: 'ready' | 'override') => void }) {
   const waiting = game.preparation!
@@ -16,7 +16,7 @@ export function Preparation({ game, choose }: { game: GameView, choose: (action:
       <p aria-live="polite">Väntar på {list(waiting.missing)}</p>
       {game.me && (!waiting.ready
         ? <ReadyCall onReady={() => choose('ready')} />
-        : <button disabled={waiting.voted} onClick={() => choose('override')}>Starta ändå</button>)}
+        : <StartaAnda disabled={waiting.voted} onClick={() => choose('override')} />)}
       <small>{waiting.votes} av {game.needed} röster för att starta ändå</small>
     </div>
   )

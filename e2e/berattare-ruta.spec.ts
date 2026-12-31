@@ -44,7 +44,8 @@ test('berättarens ruta täcker inget i spelet och har kontrast 4,5:1', async ({
     const covered = await ruta.evaluate(box => {
       const a = box.getBoundingClientRect()
       return [...document.querySelectorAll('main *')].filter(e => {
-        if (box.contains(e) || e.closest('.narrator, .overgang') || !(e.matches('button, img, svg') || !e.children.length && e.textContent!.trim())) return false
+        // Det som ligger i en hopfälld ruta syns inte, fast det har mått (#1345).
+        if (box.contains(e) || !e.checkVisibility() || e.closest('.narrator, .overgang') || !(e.matches('button, img, svg') || !e.children.length && e.textContent!.trim())) return false
         const r = e.getBoundingClientRect()
         return r.width > 1 && r.height > 1 && r.bottom > a.top + 1 && r.top < a.bottom - 1 && r.right > a.left && r.left < a.right
       }).map(e => e.tagName + ' ' + e.textContent!.slice(0, 40))

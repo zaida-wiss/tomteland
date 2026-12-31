@@ -26,6 +26,8 @@ const tile = (tv: Page, name: string) => tv.locator('.meny').getByRole('button',
 
 const GAMES = ['Julcharader', 'Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Reaktionsfoto', 'Säker på det?', 'Bokstavsgröten', 'Rita-gissa', 'Paketet som sprängs', 'Skridskoåkning', 'Skridskolopp']
 
+const TWICE = ['Gissa tiden', 'Sorteringskampen', 'Ballongtävlingen', 'Skridskolopp']
+
 test('varje minispel går att starta från menyn och slutar med resultatlistan och menyn', async ({ browser, page: tv }) => {
   test.setTimeout(150000)
   const phones = await lobby(browser, tv, 4)
@@ -56,6 +58,14 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
       tv.once('dialog', dialog => void dialog.accept())
       await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
       await skipSummary(tv)
+      // #1288: de turbaserade spelas ett varv till, så att alla får köra två gånger.
+      if (TWICE.includes(name)) {
+        await expect(tv.getByRole('heading', { name: 'Omgång 2 av 2' })).toBeVisible()
+        for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
+        tv.once('dialog', dialog => void dialog.accept())
+        await tv.getByRole('button', { name: 'Hoppa över minispelet' }).click()
+        await skipSummary(tv)
+      }
       await expect(tv.locator('.meny button')).toHaveCount(12)
       await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toHaveCount(0)
     })
@@ -66,6 +76,11 @@ test('varje minispel går att starta från menyn och slutar med resultatlistan o
   await expect(tv.getByRole('heading', { name: 'Snart minispel' })).toBeVisible()
   for (const phone of phones) await phone.getByRole('button', { name: 'Redo', exact: true }).click()
   await expect(tv.getByTestId('wyr-option-0')).toBeVisible()
+  // Under frågan finns bara frågans egen Klar, ingen extra Klar eller Nästa (#1356).
+  for (const phone of phones) {
+    await expect(phone.locator('.wyr-main')).toBeVisible()
+    await expect(phone.getByRole('button', { name: /^(Klar|Nästa)$/ })).toHaveCount(1)
+  }
   tv.once('dialog', dialog => void dialog.accept())
   await tv.getByRole('button', { name: 'Hoppa över Would you rather' }).click()
   await expect(tv.getByRole('region', { name: 'Resultat och poäng' })).toBeVisible()

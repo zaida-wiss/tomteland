@@ -137,7 +137,7 @@
   "fordel-reveal": "Avslöja uppdrag: Välj en spelare och få veta om hen har ett uppdrag. Då misslyckas det.",
   "fordel-peek": "Tjuvkika: Välj en spelare och få hens nyaste ledtråd.",
   "fordel-pass": "Friköp: Skicka uppgiften vidare när du blir utpekad.",
-  "fordel-hacker": "Hacker: Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.",
+  "fordel-hacker": "Tjuvknep: Välj en spelare, stå över minispelet och få dubbelt så mycket som hen tjänar.",
   "fordel-point": "Peka ut: Bestäm vem som får göra en uppgift.",
   "ljud-a": "inspelad av ägaren 2026-12-30",
   "ljud-b": "inspelad av ägaren 2026-12-30",
@@ -336,5 +336,6 @@
   "ledtrad-inte-egen-unik-26": "Den skyldige samlar inte på glaskulor.",
   "ledtrad-inte-egen-unik-27": "Den skyldige samlar inte på snurror.",
   "ledtrad-inte-egen-unik-28": "Den skyldige samlar inte på pinnar.",
-  "ledtrad-inte-egen-unik-29": "Den skyldige samlar inte på pappersbåtar."
+  "ledtrad-inte-egen-unik-29": "Den skyldige samlar inte på pappersbåtar.",
+  "samtal-horlurar": "Ta på dig hörlurar eller sänk volymen."
 }

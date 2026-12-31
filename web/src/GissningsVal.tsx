@@ -74,7 +74,7 @@ function startBild(field: Field, value: string | undefined, profiles: Profiles):
   if (field === 'culprit') {
     if (value === undefined) return '🕵️'
     // En spelad nisse har spelarens foto.
-    return <ElfPortrait {...profiles.find(p => p.id === value)} id={value} />
+    return <ElfPortrait {...profiles.find(p => p.id === value)} id={value} view="head" />
   }
   if (field === 'item') return '🎁'
   if (value !== undefined) return <Picture value={value} />

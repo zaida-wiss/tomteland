@@ -9,6 +9,7 @@ import { startRace } from './race.js'
 import { startReactionGame } from './reaction.js'
 import { startSorting } from './sorting.js'
 import { startTiming } from './timing.js'
+import { drawingOptions } from './turns.js'
 
 // Spelordningen (#1231): varje plats har sitt eget minispel. Platsernas ordning lottas, och Would you rather på torget är
 // alltid först. Reglerna står i docs/specs/SPELORDNING_SPEC.md. Ordningen är hemlig och lämnar aldrig servern.
@@ -39,7 +40,7 @@ const charades: Start = (game, context) => startCharades(game, context)
 const drawing: Start = (game, context) => {
   const players = game.players.filter(p => !game.left.includes(p) && context.online.includes(p))
   if (players.length < 2) return
-  const state = startMatch(players, game.drawingWords ?? [], game.left, context)
+  const state = startMatch(players, game.drawingWords ?? [], game.left, context, drawingOptions(game))
   return state && { ...game, ready: undefined, overrides: undefined, wait: undefined,
     drawing: state.turns, drawingMatch: state.match, drawingWords: state.used }
 }

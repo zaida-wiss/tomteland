@@ -6,6 +6,34 @@ Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda
 ## 2026-12-30 – Fler samtal och högre insats (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325), [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Inte byggt
 Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill. Och i Ska vi slå vad ska man också kunna välja att lägga på fler pengar.”
 
+## 2026-12-30 – TV:ns QR-kod står till vänster och är större (ägaren, [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)). Byggt
+Ägaren: QR-koden till vänster och texten till höger, och koden gärna lite större, så att man ser texten och kan skanna ordentligt. Gäller lobbyskylten och miniatyren under spelet. Ersätter texten till vänster om koden (#1003, #1004) och lobbyrutans stående form. Tolkningar, ej bekräftade: koden blir ungefär en fjärdedel större, lobbyrutan och brädan blir bredare och nissekön flyttar lite åt höger. Står i [designsystemet](design/DESIGN_SYSTEM.md).
+
+## 2026-12-30 – Man kan köpa fler än ett samtal (ägaren, [#1325](https://github.com/zaida-wiss/tomteland/issues/1325)). Byggt
+Ägaren: ”Man måste ju också kunna köpa fler än ett samtal om man vill.” Varje samtal ger en ny ledtråd och kostar 50. Ersätter samtalsdelen av ”ett köp per plats” (2026-12-24, #217). Tolkningar, ej bekräftade: ett samtal i taget, nästa när man har lagt på; uppdragen är oförändrade, ett per plats och inte tillsammans med samtal. Står i [mobilen](specs/MOBIL_SPEC.md#köpta-samtal-beslut-2026-12-22).
+
+## 2026-12-30 – Mysteriets vyer visar nissenamnet och spelarens ansikte stort (ägaren, [#1184](https://github.com/zaida-wiss/tomteland/issues/1184)). Byggt
+Ägaren: mysteriets sidor visar nissenamnet, och spelarens ansikte ska visas som en stor bild. Tolkningar, ej bekräftade: vinnaren och utslaget på mobilen behåller förnamnet (#1134); med fler än tio spelare visar TV:ns lista över förseglingar bara namnen, eftersom spelarraden redan visar ansiktena. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#så-visas-spelaren-i-mysteriet-1184).
+
+## 2026-12-30 – Hacker heter Tjuvknep (ägaren, [#1313](https://github.com/zaida-wiss/tomteland/issues/1313))
+Ägaren: ”Tjuv. Tjuvknep. Ja, det blir bra. Ändra till det istället.” Fördelen Hacker heter Tjuvknep överallt där spelaren ser eller hör den. Regeln är oförändrad (#362), och interna namn i koden heter fortfarande `hacker`. Äldre beslut som säger Hacker gäller Tjuvknep.
+
+Tolkningar, ej bekräftade: den som använder den läser ”Du gör ett tjuvknep mot …”, och vid ett andra försök ”Du använder redan ett tjuvknep.”
+
+## 2026-12-30 – Nya bilder på de fem fördelarna (ägaren, [#797](https://github.com/zaida-wiss/tomteland/issues/797)). Byggt
+De fem knapparna får ägarens målade bilder: bruten rulle (Avslöja uppdrag), kikare (Tjuvkika), hänglås med nyckel (Friköp), vante som lägger ett mynt i en pung (Tjuvknep) och träpil med rosett (Peka ut). Ersätter kuvert, penningpåse, dator och vante från 2026-12-27. Namnet står kvar i text på knappen och är dess tillgängliga namn. Bilderna syns överallt där fördelen visas, även på auktionen. Samtal och uppdrag är oförändrade.
+
+## 2026-12-30 – Kameravyernas Redo och Starta har samma stil som resten ([#1302](https://github.com/zaida-wiss/tomteland/issues/1302)). Byggt
+Följer ägarens besked om samma stil överallt (#1283). Tolkningar, ej bekräftade: skridskokamerans Redo är den gröna knappen med bock, utan egen ljudknapp; ”Starta ändå” är samma glasknapp som inför ett minispel; ”Starta kameran” får en ritad kamera i stället för emoji. Står i [designsystemet](design/DESIGN_SYSTEM.md#samma-moment-samma-utseende-ägaren-2026-12-30-1283).
+
+## 2026-12-30 – Man kan lägga på mer pengar i Säker på det? (ägaren, [#1326](https://github.com/zaida-wiss/tomteland/issues/1326)). Byggt
+Ägaren: ”I Ska vi slå vad ska man också kunna välja att lägga på fler pengar.” Den som har satsat kan lägga på mer på samma svar tills klockan startar. Tolkningar står i [spelets spec](specs/minispel/ska-vi-sla-vad.md#beslut).
+
+## 2026-12-30 – Uppmaningen om hörlurar när nissen ringer (ägaren, [#1230](https://github.com/zaida-wiss/tomteland/issues/1230)). Byggt
+Ägaren: när samtalet kommer, vid svara-knappen, ska det stå ”Ta på dig hörlurar eller sänk volymen”, på både iPhone och Android. Sedan väljer man själv. Svarar man ändå utan hörlurar spelas ljudet i högtalaren. Ersätter samma dags ”Koppla in dina hörlurar”, och bekräftar att rösten startar direkt även på Android.
+
+Tolkningar, ej bekräftade: texten visas vid alla samtal, anonyma och köpta, och går att få uppläst med en ljudknapp bredvid. Den försvinner när man har svarat. Står i [mobilen](specs/MOBIL_SPEC.md#så-hörs-ett-samtal-beslut-2026-12-30).
+
 ## 2026-12-30 – Spelboken visar alla 30 nissar; avslöjandet väljer en skyldig (#1238)
 Spelboken ska innehålla alla 30 nissar. I avslöjandet väljer spelaren en nisse som hen tror är skyldig. Avslöjandet ska alltså inte visa en 30-nissars lista. Ersätter den tidigare tolkningen i #1238 om att avslöjandets sista TV-lista skulle visa alla 30. Se [gissning och final](specs/GISSNING_FINAL_SPEC.md#val-av-misstänkt).
 
@@ -90,7 +118,7 @@ Tolkningar, ej bekräftade: rykte om en nisse vid sjön är struket. Hålet var 
 Tolkningar, ej bekräftade: väntetiderna, att tiden räknas från barnets eget tryck, att ”Jag missade” också är röd och att de två knapparna är ifyllda.
 
 ## 2026-12-30 – Hacker är byggd och säljs (tolkningar ej bekräftade, ärende #362)
-Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#hacker-362).
+Alla fem fördelarna ska byggas klart och säljas på varje auktion (ägaren 2026-12-30). Hacker säljs nu. Hur den fungerar i detalj, ej bekräftat: [Fördelar](specs/FORDELAR_SPEC.md#tjuvknep-362).
 
 ## 2026-12-30 – Auktionssalen en gång på varje plats, med alla fördelar (ägaren, [#1231](https://github.com/zaida-wiss/tomteland/issues/1231))
 Ägaren: ”Det är ju viktigt att man alltid kommer till auktionssalen och i spelet en gång på varje plats.” och ”Du ska ju inte heller veta vilka fördelar som kan vara bra att använda när.” Auktionen hålls efter Would you rather och efter varje plats minispel till och med plats 9. Efter sista platsen hålls ingen (oförändrat). Alla fördelar som går att använda säljs varje gång, även Peka ut efter julcharaderna. Ersätter ”Ingen auktion med bara Peka ut efter julcharaderna”.
@@ -151,7 +179,7 @@ Tolkningar, ej bekräftade: barnens 20 finns fortfarande bland de vuxnas 40. Bar
 ## 2026-12-28 – Riktiga namn i spelet, eget namn störst (ägaren, [#1134](https://github.com/zaida-wiss/tomteland/issues/1134))
 Ägaren: ”Och i spelet så skall man se riktiga namn, inte nissenamnet. Störst är alltid ens eget namn, genom alla spel. Är det bara ett namn som skall visas så är det förnamnet”. Minispelen, fördelarna, auktionen och vinnaren visar förnamnet. Visas båda namnen står det egna störst och nissenamnet mindre. Den som inte har skrivit något namn visas med nissenamnet.
 
-Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag som väntar på ägaren:** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
+Tolkningar, ej bekräftade: två med samma förnamn får nissenamnet efter en punkt, ”Kim · Bus-Nisse”. **Undantag, beslutat 2026-12-30 ([#1184](https://github.com/zaida-wiss/tomteland/issues/1184)):** mysteriets vyer (spelboken, misstankarna, gissningarna, slutgissningen, avslöjandet, presentationen av rollerna) och alla texter och röster från servern använder nissenamnet, eftersom ledtrådar och inspelade klipp nämner det. Namnen räknas fram vid visningen och sparas inte någon ny stans.
 
 ## 2026-12-28 – Nissebilderna ska passa namnet (ägaren, [#1154](https://github.com/zaida-wiss/tomteland/issues/1154))
 Ägaren: ”men välj en passande nisse för varje namn. Så de som ser tjejiga ut får tjejiga namn”. Bilderna har flyttat, inte texterna: namn, ID, personlighet, syssla och ljud är oförändrade. Alla nissar går att välja för alla, och texterna säger ”hen”.
@@ -1583,11 +1611,19 @@ Tolkningar, ej bekräftade: spelas samma bana igen i samma spel görs ingen ny u
 "I pictionary och charader ska man få mer poäng om man var snabbare än de andra." "De som kommer sist ska få mindre, och de som inte klarade alls att gissa rätt får 0." Ersätter 50 poäng till alla rätta. Står i [julcharader](specs/minispel/julcharader.md#poäng-på-tid-ägaren-2026-12-30-1218) och [Rita-gissa](specs/minispel/rita-gissa.md).
 Tolkningar, ej bekräftade: skalan 80, 70, 60, 50, 40, 30, sedan 20. Ordningen är den servern tar emot trycken i, och räknas per lag över tio spelare. Den som visar eller ritar får fortfarande lika mycket som den som gissat bäst.
 
+## 2026-12-30 – Alla får köra i varje minispel (ägaren, [#1288](https://github.com/zaida-wiss/tomteland/issues/1288))
+Ägaren: ”Och minispelen, om man väljer att bara köra minispel, då ska ju alla deltagare kunna få köra minst 2 gånger var.” ”Förutom bokstavsgröten.” ”Inte heller bomben.” ”Bara se till så att alla får vara med och göra varje minispel. Även när man är många.” ”Ja, då kan det vara att lotta eller att dela in i lag.” ”Eller man kan välja, det ska inte automatiskt vara så. Vi kanske vill ha långt.” ”Eller välja vilka som ska få rita och vilka som ska få gissa till exempel.” Ersätter sex charader, sex Rita-gissa-turer och sex turer i Säker på det? oavsett antal (2026-12-27, #1011) när det inte räcker till alla. Reglerna står i [minispelen](specs/minispel/README.md#alla-får-köra-ägaren-2026-12-30-1288).
+
+Samma dag om Paketet ([#1285](https://github.com/zaida-wiss/tomteland/issues/1285)): ”Och då är det ju de poängen man har samlat ihop under spelets gång som ska vara med i poänglistan.”
+
+## 2026-12-30 – Alla minispel ger ungefär lika många poäng (ägaren, [#1241](https://github.com/zaida-wiss/tomteland/issues/1241), [#1242](https://github.com/zaida-wiss/tomteland/issues/1242))
+Ägaren: alla minispel ska ge poäng, ”ju mer rätt eller ju mer snabb eller så, desto mer poäng ska du få” och ”försök att justera så att det blir rättvist och alla spel ger ungefär lika många poäng”. Ersätter potten på 50 per spelare (2026-12-19), Would you rathers 50 och 10 (#578), 50 för en klarad utmaning i Säker på det?, och summan av omgångarna i Julcharader, Rita-gissa, skridskoåkningen och Paketet. Ett minispel ger högst 80 och oftast 40–60. Reglerna och tolkningarna står i [minispelen](specs/minispel/README.md#lika-många-poäng-i-alla-spel-ägaren-2026-12-30-1241-1242).
+
 ## 2026-12-30 – Lämna går inte av misstag, och QR-koden tar tillbaka spelaren (ägaren, #969, #1306)
 Bilder och riktiga namn raderas vid midnatt för spelare som har lämnat. Den som skannar QR-koden igen kommer tillbaka som samma spelare, allt bevaras och raderingen avbryts. Orsaken: spelare har råkat trycka på Lämna mitt i spelet, så att spelet fick spelas om.
 
 Byggt (tolkningar, ej bekräftade):
-- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Att lämna kräver att den röda knappen hålls in i två sekunder, med finger, mus eller tangentbord.
+- Lämna öppnar en ruta. ”Stanna kvar” är huvudknappen. Bekräftelsen ändrades samma dag, se #1319 längre ner.
 - Saldo, fördelar, uppdrag och plats sparas på servern. Mobilen behåller sin identitet, spelboken och misstankarna. Spelet går vidare under tiden, och det som delas ut medan man är borta får man inte.
 - Även den som TV:n har tagit bort kommer tillbaka med QR-koden.
 - Ett uppdrag som redan var igångsatt går förlorat om platsen har lämnats under tiden. I Bara minispel får man samma saldo som de andra om ett nytt minispel har valts.
@@ -1596,3 +1632,22 @@ Byggt (tolkningar, ej bekräftade):
 ## 2026-12-30 – Spelboken stängs med ett kryss (ägaren, ärende #1304)
 "Spelboken måste gå att stänga på kryss uppe i höger hörn." "Både för barn och vuxna." Står i [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
 Tolkning, ej bekräftad: hörnet är bokens, under marginalens symboler, så att Pausa och Lämna ligger kvar. Symbolen uppe till vänster stänger som förut.
+
+## 2026-12-30 – Skridskobanan slingrar sig, med pilar före varje sväng (ägaren, ärende #1052)
+Banan ses snett bakifrån, en gemensam slingrande isbana där alla nissar syns, med stora pilar före varje sväng. Gäller hinderbanan på TV:n. Står i [skridskoåkningen](specs/minispel/skridskoakning.md#banan-på-tvn-ägaren-2026-12-28-1052).
+Tolkningar, ej bekräftade: svängarna är bara utseende och ändrar inga regler. Med mindre rörelse är banan rak och utan skyltar. Loppet är fortsatt rakt.
+
+## 2026-12-30 – Lämna bekräftas med en röd knapp (ägaren, #1319)
+Man ska inte hålla in i två sekunder. Det ska vara en bekräftelse med en röd knapp för att lämna spelet. Ersätter håll-in från #1306.
+Tolkning, ej bekräftad: knappen heter ”Ja, lämna” och har en symbol, ligger under ”Stanna kvar” mitt på skärmen och aldrig där Lämna-symbolen satt.
+
+## 2026-12-30 – Ny spelare kommer in mitt i spelet (ägaren, #1317)
+”Man måste också kunna komma in som ny tomtenisse mitt i spelet.” Den nya får inte ledtrådarna som delades ut före, utan börjar skaffa nya från där spelet är. Står i [nissarna](specs/NISSAR_SPEC.md#ny-nisse-mitt-i-spelet-ägaren-2026-12-30-1317). Ersätter att ingen ny kan gå med efter start. Kravet att alla är redo (#996) gäller bara starten.
+
+Tolkningar, ej bekräftade:
+- ”Nästa steg” är första gången inget minispel, ingen fråga och ingen auktion pågår.
+- Den nya får samma samtalsordning som en av de första spelarna, från den plats i ordningen där de andra nu är. Lösningen ändras inte.
+- Saldot börjar på noll i Hela spelet och på samma som alla andra i Bara minispel.
+- Ett barn kan inte komma in i ett spel med mord.
+- TV:n visar den nya först när hen är med.
+

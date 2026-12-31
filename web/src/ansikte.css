@@ -1,0 +1,21 @@
+/* Spelarens ansikte i mysteriets vyer (#1184): stort, med nissenamnet under. */
+.mysterie-ansikte { display: block; width: min(7rem, 100%); margin-inline: auto }
+.mysterie-ansikte > svg { display: block; width: 100%; height: auto; border-radius: .75rem }
+.ansiktslista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem }
+.ansiktslista li { display: grid; justify-items: center; align-content: start; min-width: 0 }
+.ansiktslista .nisse-namn { display: block; max-width: 100%; line-height: 1.15; overflow-wrap: break-word; text-align: center }
+/* TV:n: tio i bredd inom säker yta, så att 30 spelare ryms. */
+.tv :is(.panel, .game, .avslojande, .avslojande > div):has(.ansiktslista) { grid-template-columns: minmax(0, 1fr); min-width: 0 }
+.tv .ansiktslista { width: 90vw; max-width: 90vw; margin-inline: calc(50% - 45vw) }
+.tv .ansiktslista li { width: 8.6vw }
+.tv .ansiktslista .mysterie-ansikte { width: min(100%, 18vh) }
+.tv .ansiktslista:has(> li:nth-child(-n+10):last-child) li { width: 14vw }
+.tv .ansiktslista .nisse-namn { font-size: max(16px, 2.6vh) }
+/* Många spelare ger flera rader: åtta i bredd inom panelen, fritt från berättaren och rundmärket. */
+.tv .ansiktslista:has(> li:nth-child(11)) { width: 100%; max-width: 100%; margin-inline: 0; gap: 0 }
+.tv .ansiktslista:has(> li:nth-child(11)) li { width: 12.5% }
+.tv .ansiktslista:has(> li:nth-child(11)) .mysterie-ansikte { width: min(100%, 9vh) }
+.tv .ansiktslista:has(> li:nth-child(11)) .nisse-namn { font-size: max(15px, 2.2vh) }
+.tv .vinnare-ruta .mysterie-ansikte { width: min(24vh, 100%) }
+/* Ansiktet lyfter raden ovanför vinnaren upp i bildens ljusare del, så den får en mörk platta. */
+html[data-scene^=lost] main.tv .game:has(.avslojande[data-step="0"]) > p[role=status] { justify-self: center; padding: .1rem .7rem; border-radius: 1rem; background: rgb(12 24 48 / .85) }

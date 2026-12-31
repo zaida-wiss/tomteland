@@ -13,6 +13,9 @@ main:not(.tv):has(> .anonymous-call):has(.fordelar) { padding-bottom: 0 }
 .anonymous-call-message { padding-inline: .75rem; font-size: clamp(1rem, 3dvh, 1.4rem) }
 /* Den som inte läser behöver hitta uppläsningen direkt. */
 main:not(.tv) .anonymous-call .read-aloud button { width: 64px; height: 64px; margin: 0 auto; & .icon { width: 2.2rem; height: 2.2rem } }
+/* #1230: uppmaningen vid svara-knappen. */
+.call-horlurar { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-inline: .75rem; text-align: center; font-size: clamp(1rem, 3dvh, 1.4rem); & p { margin: 0 } }
+@media (max-height: 400px) { .call-horlurar { flex-direction: row; & .read-aloud button { flex: none } } }
 .anonymous-call-buttons { display: flex; justify-content: space-evenly; width: 100% }
 main:not(.tv) :is(.call-answer, .call-decline) {
   display: grid; place-items: center; width: 80px; height: 80px; padding: 0; border-radius: 50%;
