@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Slutorden efter avslöjandet (#1383, rekommenderat val, ej bekräftat)
+Berättaren säger att sagan är slut först när avslöjandets sista steg syns, och inte medan ett utslag återstår. Står i [spelordningen](specs/SPELORDNING_SPEC.md).
+
+## 2026-12-31 – Riktiga namn står kvar tills Avsluta, senast midnatt (#1382)
+Fel från provspel: namnen raderades när finalen började. Vinnaren ska visa förnamnet (#1134) och löser ingen mysteriet fortsätter spelet. Tolkning, ej bekräftad: ett avslutat spels namn raderas vid samma tillfällen som bilderna. Står i [sessionen](specs/SESSION_SPEC.md#spelarens-riktiga-namn). Ersätter radering så fort spelet är slut (#247).
+
 ## 2026-12-31 – Ett tidigt försök sägs tydligt, finalen loggas inte (rekommenderade val som ägaren lät stå, [#1373](https://github.com/zaida-wiss/tomteland/issues/1373)). Byggt
 Ett tidigt försök och en förseglad slutgissning behålls. Bekräftelsen säger före det tidiga försöket att det bara går en gång, och efteråt säger Gissa-symbolen ”Nästa försök i finalen” i stället för ”Inga försök kvar”. Antal rätt loggas inte för finalens förseglade gissningar; det bekräftar tolkningen under #1365–#1368. Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#ett-tidigt-försök-sagt-tydligt-1373).
 

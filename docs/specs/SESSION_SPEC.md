@@ -35,6 +35,9 @@ Alla andra bilder på spelare tas bort så fort de inte längre behövs, redan u
 
 Bildrensning (beslut 2026-12-24): när man har tryckt Avsluta raderas bilderna från minnet direkt. Trycker ingen Avsluta raderas ett avslutat spels bilder senast vid midnatt. Telefonens egen kopia tas bort vid Avsluta, eller när sidan öppnas efter att rummets 14 dagar gått ut. Har man gått ur spelet eller pausat utan att avsluta, sparas bilderna i 14 dagar. Varje natt vid midnatt tas utgångna data bort: avslutade spel, och sparade spel som legat orörda i över 14 dagar, inklusive deras bilder (beslut 2026-12-24).
 
+## Spelarens riktiga namn
+Det riktiga namnet står kvar så länge spelet pågår, också när ingen löste finalen, och för vinnaren och avslöjandet ([#1382](https://github.com/zaida-wiss/tomteland/issues/1382)). Det raderas vid Avsluta. Trycker ingen Avsluta raderas ett avslutat spels namn senast vid midnatt, som bilderna. Tolkning, ej bekräftad.
+
 ## 2026-12-18 – Spelnummer (ersätter "ingen manuell kod i MVP")
 TV:n visar ett spelnummer som är unikt bland pågående spel, och mobilen kan gå med genom att ange det, utöver QR-kod och länk. Samtidiga spel får aldrig blandas. Numret har minst 6 tecken och slumpas så att det inte går att gissa. Högst 5 felaktiga försök per enhet och minut. Numret ger bara nya platser tills TV:n startat spelet; därefter kan endast de som redan är med återansluta. Se docs/DECISIONS.md.
 

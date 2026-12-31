@@ -218,8 +218,20 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
     }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
   }
   purge()
-  function purgePhotos() {
-    for (const room of rooms.values()) if (room.photos.size && overnight(room.session)) publish(room)
+  // Ett avslutat spel i ett öppet rum: bilder och riktiga namn raderas vid midnatt, om ingen har tryckt Avsluta.
+  function purgeFinished() {
+    for (const [id, room] of rooms) {
+      pending = pending.then(async () => {
+        if (rooms.get(id) !== room || !overnight(room.session)) return
+        const named = Object.values(room.session.profiles ?? {}).some(profile => profile.playerName)
+        if (named) {
+          const updated = { ...room.session, profiles: withoutPlayerNames(room.session.profiles), version: room.session.version + 1 }
+          await db.save(updated)
+          room.session = updated
+        }
+        if (named || room.photos.size) publish(room)
+      }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
+    }
   }
   // Vid midnatt raderas bild och riktigt namn för den som har lämnat och inte kommit tillbaka (#1306).
   async function forgetLeft(room: Room) {
@@ -241,7 +253,7 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       }).catch(() => { /* Ett nytt försök görs nästa minut. */ })
     }
   }
-  const cleanup = setInterval(() => { expire(); purge(); purgePhotos(); purgeLeft() }, 60000).unref()
+  const cleanup = setInterval(() => { expire(); purge(); purgeFinished(); purgeLeft() }, 60000).unref()
   http.once('close', () => clearInterval(cleanup))
 
   async function applyCommand(room: Room, order: Command, activity = true) {
@@ -268,9 +280,9 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
 
   async function commit(room: Room, game: Game, atStart: boolean, activity = true, drawn?: Session['villagers']) {
     const session = atStart ? started(room.session, game.mode) : room.session
-    // Riktiga namn raderas när spelet är slut. Den som har kommit in får sin plats sist (#1317).
+    // Den som har kommit in får sin plats sist (#1317). Riktiga namn står kvar för vinnaren och avslöjandet (#1382).
     const places = seated(session, game)
-    const profiles = withoutLevels(game.phase === 'final' ? withoutPlayerNames(places) : places, game)
+    const profiles = withoutLevels(overnight(session) ? withoutPlayerNames(places) : places, game)
     // Lobbyn har inga bybor: efter Börja om lottas de med kropparna som gäller vid nästa start (#1168).
     const villagers = atStart ? drawn ?? roundProfiles(session) : game.phase === 'lobby' ? undefined : session.villagers
     const finishedAt = game.winner || (game.solved?.length && !game.tiebreak) ? session.finishedAt ?? now() : undefined
@@ -520,6 +532,8 @@ export function createServer(source: string | Store = ':memory:', now = Date.now
       return name === profile.name ? undefined : { name }
     }, acknowledge, nameable))
     socket.on('playerName', value => void changeProfile(profile => {
+      // Ett avslutat spels namn är raderade efter midnatt och skrivs inte in igen.
+      if (overnight(room!.session)) return undefined
       const playerName = cleanName(value)
       return playerName === profile.playerName ? undefined : { playerName }
     }))
