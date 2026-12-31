@@ -3,6 +3,13 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2026-12-31 – Gissningen hämtas ur misstankeboken, och spelboken går alltid att öppna (ägaren, [#1365](https://github.com/zaida-wiss/tomteland/issues/1365)–[#1368](https://github.com/zaida-wiss/tomteland/issues/1368))
+Ägaren: ”de alternativen du har i din misstankebok kommer finnas [...] sorterade efter högst misstänklighetsgrad. Och är de avmarkerade så ska de inte ens dyka upp”. ”Du måste kunna komma åt din spelbok när som helst. Men redo-knappar kommer ändå över spelboken”. ”Det får gärna stå loggat i spelboken. Vilka som har gjort gissningar och hur många rätt de var. Fram tills att mysteriet är löst och vi har en vinnare.”
+
+Första gissningens resultat låg kvar i alla vyer. Nu visas det en kort stund och står sedan i spelboken. Spelboken går att öppna även under slutgissningen och medan man ritar; det ersätter att spelbokens symbol göms under Rita-gissa (2026-12-24). Står i [gissning och final](specs/GISSNING_FINAL_SPEC.md#gissningen-ur-misstankeboken-ägaren-2026-12-31) och [mobilspecen](specs/MOBIL_SPEC.md#spelboken-beslut-2026-12-23).
+
+Tolkningar, ej bekräftade: är allt i en kategori bortkryssat visas hela kategorin; alla ser allas resultat men aldrig vad någon gissade; loggen gäller de gissningar som ger antal rätt, inte finalens förseglade; resultatet står i 15 sekunder och kan stängas på mobilen; även Klar och Nästa ligger ovanpå boken.
+
 ## 2026-12-30 – TV:ns QR-kod står till vänster och är större (ägaren, [#1318](https://github.com/zaida-wiss/tomteland/issues/1318)). Byggt
 Ägaren: QR-koden till vänster och texten till höger, och koden gärna lite större, så att man ser texten och kan skanna ordentligt. Gäller lobbyskylten och miniatyren under spelet. Ersätter texten till vänster om koden (#1003, #1004) och lobbyrutans stående form. Tolkningar, ej bekräftade: koden blir ungefär en fjärdedel större, lobbyrutan och brädan blir bredare och nissekön flyttar lite åt höger. Står i [designsystemet](design/DESIGN_SYSTEM.md).
 
