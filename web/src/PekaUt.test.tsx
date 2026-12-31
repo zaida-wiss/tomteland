@@ -23,7 +23,7 @@ it('den som använde fördelen väljer, den utpekade får veta det, och de andra
   expect(mobile({ by: 1, target: 2 })).toBe('')
 })
 
-it.each([['taken', 'Någon annan har redan använt Peka ut'], ['game', 'Går att använda före julcharader']] as const)('lådan säger varför Peka ut inte går att använda (%s)', (noPoint, text) => {
+it.each([['taken', 'Någon annan har redan använt Peka ut'], ['last', 'Det finns inget minispel kvar']] as const)('lådan säger varför Peka ut inte går att använda (%s)', (noPoint, text) => {
   const html = renderToStaticMarkup(<FordelVal advantage={{ id: 'f', kind: 'point', price: 1 }} choices={choices} usable noPoint={noPoint}
     pick={() => {}} back={() => {}} use={() => {}} />)
   expect(html).toContain(text)

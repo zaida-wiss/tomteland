@@ -5,7 +5,7 @@ Fördelar och köp visas med bilder i stället för symboler, se [designsystemet
 Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och användning är grillade i #462.
 
 ## Beslutat för alla fördelar
-- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på valfri plats när man vill, utom [medan ett minispel pågår](#när-fördelar-får-användas-beslut-2026-12-23-462) ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
+- Fördelarna köps på [Nisseauktionen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22). Man behöver inte använda dem direkt. Man aktiverar dem på valfri plats när man vill, se [när fördelar får användas](#när-fördelar-får-användas) ([mobilspecen](MOBIL_SPEC.md#nisseauktionen-beslut-2026-12-22), beslut 2026-12-22).
 - En köpt fördel kan sparas hela spelet men används bara en gång. Sedan försvinner den ur panelen. Vill man ha den igen får man köpa en ny ([beslut 2026-12-23](../DECISIONS.md)).
 - Man får alltid veta om den som aktiverade en fördel fick ut något av det.
 - Gränsen för hur många som får samma information gäller köpta fördelar ([mysteriespecen](MYSTERY_SPEC.md)).
@@ -24,9 +24,13 @@ Status: samlad spec av beslutade regler (2026-12-23). Reglerna för visning och 
 2. Man väljer en spelare, om fördelen kräver det. Vid [Peka ut](PEKA_UT_SPEC.md#så-syns-peka-ut-beslut-2026-12-23-462) väljer man spelare efter att man har tryckt på Använd.
 3. Fördelen används först när man trycker på Använd. Fäller man in panelen innan dess händer ingenting, och fördelen är kvar.
 
-## När fördelar får användas (beslut 2026-12-23, #462)
-- Minispelen ska störas så lite som möjligt. Fördelar går inte att använda medan ett minispel pågår.
-- Spelarna får först veta vad nästa minispel går ut på. Sedan kan de använda fördelar, innan minispelet börjar. Tolkning: det sker i förberedelsen ”Snart minispel”, innan alla är redo ([minispelsreglerna](minispel/README.md)). Inte medan spelet är pausat, och inte i väntetiden före (beslut enligt rekommendation, delegerat av ägaren 2026-12-24), #632.
+## När fördelar får användas
+Ägaren 2026-12-31 ([#1369](https://github.com/zaida-wiss/tomteland/issues/1369), ersätter beslutet 2026-12-23 om bara före minispelet):
+- Fördelarna går att använda när som helst. Tolkning, ej bekräftad: inte medan spelet är pausat.
+- Tjuvkika och Avslöja uppdrag har verkan direkt. Det som används efter platsens sammanställning redovisas i nästa.
+- Tjuvknep utanför förberedelsen gäller nästa minispel. Peka ut utanför förberedelsen, eller före ett minispel utan charad, gäller nästa julcharad. Ett av varje kan vänta. Efter sista minispelet går de inte att använda (tolkningar, ej bekräftade).
+- Friköp har verkan när man är utpekad eller lottad att visa.
+- Medan man ritar är fördelslådan dold, för att verktygen ska få plats.
 - Varje plats avslutas med en [sammanställning på TV och mobil](minispel/README.md#resultat-och-poäng-beslut-2026-12-24), innan man går vidare till nästa plats. Där står alltid vilka fördelar som har använts, av vem, och hur utfallet blev. Inget minispel kan ta bort den. Vad Tjuvkika visade berättas aldrig för de andra.
 - Det finns ingen fördel för att stå över ett minispel.
 
@@ -49,21 +53,21 @@ Samtal (fast 50) är inte en fördel men köps på samma auktion ([mobilspecen](
 - Lösbarheten: Tjuvkika ger aldrig den sista ledtråden och räknas som köpt information ([mysteriet](MYSTERY_SPEC.md#lösbarhet-med-de-fria-samtalen-ägaren-2026-12-26)).
 
 ## Friköp (tolkningar 2026-12-30, ej bekräftade, #494 och #557)
-- Friköp går att använda när man kan slippa: som utpekad i förberedelsen, eller som visare under nedräkningen och läsningen, innan charaden visas. Det sista är undantaget från att fördelar inte används under ett minispel.
+- Friköp går att använda när man kan slippa: som utpekad i förberedelsen, eller som visare under nedräkningen och läsningen, innan charaden visas. 
 - Annars är Använd avstängd och fördelen kvar. Den förbrukas aldrig utan att någon annan tar över.
 - Den utpekade väljer själv vem som får uppgiften. Den lottade väljer inte: en ny lottas i samma lag, och klockan börjar om.
 - Den som har skickat vidare eller betalat kan inte få tillbaka uppgiften av den som pekar. Vanliga turer senare i minispelet gäller ändå.
 - Har den utpekade Friköp eller råd får hen ta ställning och sedan trycka Redo, även om hen redan var redo.
 
 ## Avslöja uppdrag (tolkningar 2026-12-30, ej bekräftade, #498)
-- Den går också att använda i detektivstugan efter minispelet, inte bara i förberedelsen. Det är där uppdragen utförs; ett startat uppdrag försvinner när platsen lämnas.
+- Uppdragen utförs i detektivstugan efter minispelet; ett startat uppdrag försvinner när platsen lämnas.
 - Det som används i stugan redovisas i nästa plats sammanställning, eftersom platsens egen redan har visats. På sista platsen redovisas det därför inte.
 - Att få veta att spelaren inte har något aktiverat uppdrag räknas som svar: fördelen förbrukas.
 
 ## Tjuvknep (#362)
 Hette Hacker ([beslut 2026-12-30](../DECISIONS.md)).
 
-Man väljer en spelare i förberedelsen, står över platsens minispel och får dubbelt så många tomtepengar som hen tjänar där. Gäller alla minispel i spelordningen, också dem med [poäng på tid](minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218). Den valda behåller sina.
+Man väljer en spelare, står över nästa minispel och får dubbelt så många tomtepengar som hen tjänar där. Gäller alla minispel i spelordningen, också dem med [poäng på tid](minispel/README.md#poäng-på-tid-ägaren-2026-12-30-1218). Den valda behåller sina.
 
 Tolkningar, ej bekräftade (2026-12-30):
 - Den som använder Tjuvknep deltar inte alls, och satsar eller röstar inte heller i Säker på det. Mobilen visar bara ”Du gör ett tjuvknep mot … Titta på TV:n.”
