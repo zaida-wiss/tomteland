@@ -17,7 +17,7 @@ async function rightGuess(actor: Page, guesser: Page) {
   return phrase
 }
 
-test('Julcharader för två: tre charader var, poäng efter tiden och lika mycket till båda efteråt, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
+test('Julcharader för två: tre charader var, poäng efter tiden och hälften till den som visar, utan att visa uppdraget för gissaren eller TV:n', async ({ browser, page: tv }) => {
   test.setTimeout(210000)
   await tv.goto('/')
   await tv.getByRole('button', { name: 'Starta spel', exact: true }).click()
@@ -76,7 +76,8 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
   await klar(phones)
   await redoRound(tv, phones, 2, 6)
   await expect(tv.getByText('Omgång 2 av 6')).toBeVisible()
-  await expect(phones[0].getByTestId('own-points')).toHaveText('Du har 0 poäng')
+  // Den som visade får hälften av gissarens poäng (#1397).
+  await expect(phones[0].getByTestId('own-points')).toHaveText(`Du har ${Math.round(first / 2)} poäng`)
   await expect(phones[1].getByTestId('own-points')).toHaveText(`Du har ${first} poäng`)
   for (const turn of [2, 3, 4, 5, 6]) {
     await expect(tv.getByText(`Omgång ${turn} av 6`)).toBeVisible({ timeout: 15000 })

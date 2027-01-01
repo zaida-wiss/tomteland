@@ -12,6 +12,7 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-mitt { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 4px dashed #fff; filter: drop-shadow(0 0 2px #000) }
 /* Rutan (#1401): sidorna och underkanten är gröna och heldragna, överkanten gul och streckad. Text och symbol säger samma sak. */
 .akar-ruta { position: absolute; z-index: 1; outline: 2px solid #fff; outline-offset: 5px; background: rgb(255 255 255 / .12); transition: left .3s, width .3s, top .3s, height .3s }
+@media (prefers-reduced-motion: reduce) { .akar-ruta { transition: none } }
 .akar-streck { position: absolute; width: 8px; height: 50%; background: #2fd463; box-shadow: 0 0 0 2px #06192d }
 .akar-streck[data-side=left] { left: -4px }
 .akar-streck[data-side=right] { right: -4px }
