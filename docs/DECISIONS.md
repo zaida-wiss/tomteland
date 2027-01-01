@@ -4,7 +4,7 @@ Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte b
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
 ## 2027-01-01 – Skridskoåkningen med hinder: högst två samtidigt (ägaren, [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)). Byggt
-Ägaren: ”Det andra skridskospelet med hinder får vara max 2 spelare samtidigt”. Ersätter heat om två till fem (#1052). Antalet heat är en tolkning och står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
+Ägaren: ”Det andra skridskospelet med hinder får vara max 2 spelare samtidigt”. Ersätter heat om två till fem (#1052). Ägaren samma dag: ”Minst 2 åk, fler när man är många”. Ersätter sex omgångar för hinderbanan (#1011, #1052). Tolkningarna står i [skridskoåkningen](specs/minispel/skridskoakning.md#heat-ägaren-2026-12-28-1052).
 
 ## 2027-01-01 – Skridskoloppet: 2,5 minuter och tomtepengar efter skären (ägaren, [#1396](https://github.com/zaida-wiss/tomteland/issues/1396)). Byggt
 Ägaren: ”det ska vara olika tempon, men jag tycker man kan få 2,5 minuter per spelare att komma i mål även om det går att komma in mycket tidigare. Dessutom behöver man få tomtepengar efter antalet skärningar man gjort”. Ersätter tidsgränsen 60 sekunder och att den som inte når mål får 0 (#1218), bara för loppet. Att hand och ben tillsammans ger dubbel fart är kvar. Ägaren sa ja till förslaget: 1 per skär och 2 per diagonalt, högst 40, och den som når mål får 40 till 0 till efter tiden. Står i [loppet](specs/minispel/skridskolopp.md#tid-och-tomtepengar-ägaren-2027-01-01-1396).

@@ -14,8 +14,9 @@ export const LANES = 4
 /** Var heatets nissar börjar. Den femte delar spår med den första. */
 const START = [1, 2, 0, 3]
 
-/** Minst så många heat. Är man fler än sex blir det fler, eftersom högst två åker samtidigt (#1398). */
-export const ROUNDS = 6
+/** Så många gånger åker var och en per varv: två, eller en när man är många (#1288, #1398). */
+export const rides = (players: number) => players < 12 ? 2 : 1
+/** Så många åker samtidigt, högst (ägaren 2027-01-01, #1398). */
 const HEAT = 2
 /** Banan mäts i tag. */
 export const TRACK = 30
@@ -118,11 +119,10 @@ export function restoreSkating(game: Game, draw: Draw = randomInt): Game {
   return { ...game, skating: { ...skating, finished: true, track: drawTrack(draw), skaters: lineUp(Object.keys(skating.skaters)), reach: skating.reach ?? {} } }
 }
 
-// Högst två åker samtidigt (ägaren 2027-01-01, #1398). Minst sex heat, och alla åker lika många gånger, så få som går.
-// Går det inte jämnt ut åker den sista ensam.
+// Högst två åker samtidigt (ägaren 2027-01-01, #1398). Minst två heat, fler när man är många, och alla åker lika
+// många gånger. Går det inte jämnt ut åker den sista ensam.
 function schedule(players: string[]): string[][] {
-  const times = Math.ceil(HEAT * ROUNDS / players.length)
-  const queue = Array.from({ length: times }, () => players).flat()
+  const queue = Array.from({ length: rides(players.length) }, () => players).flat()
   return Array.from({ length: Math.ceil(queue.length / HEAT) }, () => queue.splice(0, HEAT))
 }
 

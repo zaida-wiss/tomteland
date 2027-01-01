@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame, view, type Command, type Game } from './engine.js'
 import { play } from './testPlay.js'
-import { clears, COUNTDOWN, EARLY, FIRST_COUNTDOWN, GLIDE, GRACE, WARN, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, ROUNDS, skatingCloses, TRACK, type Obstacle } from './skating.js'
+import { clears, COUNTDOWN, EARLY, FIRST_COUNTDOWN, GLIDE, GRACE, WARN, LANES, LINGER, PUSH_GAP, ROUND_LIMIT, skatingCloses, TRACK, type Obstacle } from './skating.js'
 
 // Skridskoåkningen (#1016, #1077). Testgräns: spelmotorns play() och view() med styrd klocka.
 const players = ['a', 'b']
@@ -62,7 +62,7 @@ function race(game: Game, how: Record<string, { rows?: number, pace?: number }>)
 describe('skridskoåkning', () => {
   it('börjar med en nedräkning, och nissarna står i egna spår', () => {
     const tv = view(start(), undefined, now).skating!
-    expect(tv).toMatchObject({ stage: 'countdown', round: 1, rounds: ROUNDS, length: TRACK, remaining: FIRST_COUNTDOWN, glide: GLIDE })
+    expect(tv).toMatchObject({ stage: 'countdown', round: 1, rounds: 2, length: TRACK, remaining: FIRST_COUNTDOWN, glide: GLIDE })
     expect(tv.racers.map(r => [r.seat, r.pos])).toEqual([[1, 0], [2, 0]])
     expect(new Set(tv.racers.map(r => r.lane)).size).toBe(2)
   })
@@ -199,22 +199,23 @@ describe('skridskoåkning', () => {
   })
 
   // #1218: poäng efter tiden i varje omgång. En minut ger 80 till 20, och den som kraschar får 0.
-  it('sex omgångar, sedan vinner den med flest poäng på tid', () => {
+  // Ägaren 2027-01-01: ”Minst 2 åk, fler när man är många”. Ersätter sex omgångar (#1052).
+  it('två spelare åker två omgångar, sedan vinner den med flest poäng på tid', () => {
     let game = start()
-    for (let round = 1; round <= ROUNDS; round++) {
+    for (let round = 1; round <= 2; round++) {
       expect(game.skating!.round).toBe(round)
       game = race(go(game), { a: {}, b: { rows: 1 } })
     }
     expect(game.skating!.finished).toBe(true)
     expect(game.summary).toBe('outcome')
-    // 100 att börja med i Bara minispel (#1021). Sex åk på 30 sekunder ger i snitt 50 poäng (#1242).
+    // 100 att börja med i Bara minispel (#1021). Två åk på 30 sekunder ger i snitt 50 poäng (#1242).
     expect(game.coins).toEqual({ a: 150, b: 100 })
     expect(view(game, undefined, now).skating!.results!.map(r => [r.seat, r.place])).toEqual([[1, 1], [2, 2]])
   })
 
   it('bland dem som kraschat går den som kom längst före', () => {
     let game = start()
-    for (let round = 1; round <= ROUNDS; round++) game = race(go(game), { a: { rows: 0 }, b: { rows: 1 } })
+    for (let round = 1; round <= 2; round++) game = race(go(game), { a: { rows: 0 }, b: { rows: 1 } })
     expect(view(game, undefined, now).skating!.results!.map(r => r.seat)).toEqual([2, 1])
   })
 
@@ -254,8 +255,8 @@ describe('skridskoåkning', () => {
   })
 })
 
-// Ägaren 2027-01-01 (#1398): högst två åker samtidigt. Ersätter heat om två till fem (#1052). Minst 6 omgångar, och alla får
-// åka lika många gånger. Går det inte jämnt ut åker en ensam i sista heatet.
+// Ägaren 2027-01-01 (#1398): högst två åker samtidigt. Ersätter heat om två till fem (#1052). Minst 2 omgångar, fler när man är
+// många, och alla får åka lika många gånger. Går det inte jämnt ut åker en ensam i sista heatet.
 describe('heat', () => {
   const many = (count: number) => Array.from({ length: count }, (_, i) => 'p' + (i + 1))
   const all = (who: string[]) => ({ now, online: who, draw: () => 0 })
@@ -276,7 +277,8 @@ describe('heat', () => {
 
   it.each(Array.from({ length: 29 }, (_, i) => i + 2))('%i spelare: högst två i taget och alla åker lika många gånger', count => {
     const { raced, game } = race(count)
-    expect(raced.length).toBeGreaterThanOrEqual(ROUNDS)
+    // Två åk var under tolv spelare, annars ett per varv (#1288).
+    expect(raced).toHaveLength(count < 12 ? count : Math.ceil(count / 2))
     expect(raced.slice(0, -1).every(heat => heat.length === 2)).toBe(true)
     expect([1, 2]).toContain(raced.at(-1)!.length)
     for (const heat of raced) {
@@ -285,8 +287,7 @@ describe('heat', () => {
     const times = many(count).map((_, i) => raced.filter(heat => heat.includes(i + 1)).length)
     expect(new Set(times).size).toBe(1)
     expect(times[0]).toBeGreaterThanOrEqual(1)
-    // Två åk var under tolv spelare, annars ett per varv (#1288). Är man få blir det fler, så att det blir sex omgångar.
-    expect(times[0]).toBe(Math.ceil(12 / count))
+    expect(times[0]).toBe(count < 12 ? 2 : 1)
     // Lika många åk, så att de sammanlagda tiderna går att jämföra. Alla får ett resultat.
     expect(view(game, undefined, now).skating!.results!.map(r => r.ms)).toEqual(Array(count).fill(ROUND_LIMIT * times[0]!))
   })

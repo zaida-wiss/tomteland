@@ -18,7 +18,7 @@ Poängen följer [lika många poäng i alla spel](README.md#lika-många-poäng-i
 ## Val som ägaren inte har tagit ställning till
 Det enklaste är valt. Ändra det ägaren vill.
 
-- Sex omgångar (enligt [6 omgångar](../../DECISIONS.md)). Vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
+- Antalet omgångar och vilka som åker i varje omgång står under [heat](#heat-ägaren-2026-12-28-1052). En bana är 30 tag lång. Spår, hinder och krascher står under [fyra spår](#fyra-spår-och-krascher-ägaren-2026-12-28-1077).
 - En omgång slutar när alla anslutna är i mål eller ute (efter en krasch ligger den kvar 3 sekunder så att fallet syns), senast efter 60 sekunder. Den som inte är i mål får 60 sekunder.
 - Varje omgång man kommer i mål ger [poäng efter tiden](README.md#poäng-på-tid-ägaren-2026-12-30-1218): 80 till 20 över omgångens minut. Den som kraschar eller inte hinner får 0 för omgången. Flest poäng sammanlagt vinner, vid lika den med kortast sammanlagd tid och sedan den som kom längst. Poängen är tomtepengarna, utan pott (ägaren 2026-12-30, #1218).
 - [Övning före Redo](#testet-före-första-ronden-ägaren-2026-12-28-1159), och sedan 8 sekunders nedräkning före varje omgång.
@@ -66,14 +66,14 @@ Tolkningar, ej bekräftade: på hinderbanan följer rörelsen samma kamera som h
 Tolkningar, inte bekräftade: en isvak går bara att hoppa över (eller åka runt genom att byta spår i tid). Tidsgränsen 60 sekunder ges den som kraschat, och sträckan avgör sedan ordningen. Mobilen visar också vad som står i ens spår just nu.
 
 ## Heat (ägaren 2026-12-28, #1052)
-Ägaren: skridskoåkningen ska ha 6 omgångar, och alla spelare måste få åka.
+Ägaren: alla spelare måste få åka.
 
 - Högst två åker samtidigt (ägaren 2027-01-01, [#1398](https://github.com/zaida-wiss/tomteland/issues/1398)). Ersätter heat om två till fem.
-- En omgång är ett heat. Det blir minst sex, och fler när det behövs.
+- En omgång är ett heat. Det blir minst två, och fler när man är många (ägaren 2027-01-01: ”Minst 2 åk, fler när man är många”). Ersätter sex omgångar.
 - Alla åker lika många gånger, så att de sammanlagda tiderna går att jämföra.
 - Den som väntar ser på mobilen vilken omgång den åker i, och kan [öva](#öva-medan-man-väntar-ägaren-2026-12-28-1071). Den som har åkt klart tittar på TV:n.
 
-Tolkning, inte bekräftad: så få åk per spelare som går. Sex åk för 2 spelare, fyra för 3, tre för 4–5, två för 6–11 och ett för 12–30. Går det inte jämnt ut åker den sista ensam. Med 30 spelare blir det 15 heat.
+Tolkning, inte bekräftad: var och en åker två gånger, så 2 spelare ger två heat och 11 ger elva. Från 12 spelare åker man en gång per varv, och i Bara minispel körs två varv. Går det inte jämnt ut åker den sista ensam.
 
 ## Öva medan man väntar (ägaren 2026-12-28, #1071)
 Ägaren: ”spelare som väntar på sin tur ska kunna öva sig att testa skridskoåkningen, precis så som jag testat inför sepelet”.
