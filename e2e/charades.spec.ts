@@ -87,20 +87,22 @@ test('Julcharader för två: tre charader var, poäng efter tiden och lika mycke
     }
   }
   await expect(tv.getByText('Julcharaderna är slut.')).toBeVisible({ timeout: 15000 })
-  // Båda har visat och får därför lika mycket som den bästa gissaren: snittet av tre gissningar, högst 80 (#1242).
+  // Båda gissar direkt tre gånger och visar tre gånger: nästan lika mycket, högst 80 (#1242, #1397).
   const paid = phones[0].getByText(/Du fick \d+ tomtepengar i julcharaderna\./)
   await expect(paid).toBeVisible()
   const top = Number((await paid.textContent())!.match(/\d+/)![0])
   expect(top).toBeGreaterThan(60)
   expect(top).toBeLessThanOrEqual(80)
-  for (const phone of phones) await expect(phone.getByText(`Du fick ${top} tomtepengar i julcharaderna.`)).toBeVisible()
+  const other = Number((await phones[1].getByText(/Du fick \d+ tomtepengar i julcharaderna\./).textContent())!.match(/\d+/)![0])
+  expect(other).toBeGreaterThan(60)
+  expect(other).toBeLessThanOrEqual(80)
   expect(await violations(tv), 'TV slutresultat').toEqual([])
   expect(await violations(phones[0]), 'mobil slutresultat').toEqual([])
   // Poäng och använda fördelar har en egen skärm efter utfallet (#760).
   await goOn(tv)
-  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: `+${top}`, exact: true })).toHaveCount(2)
-  for (const phone of phones) {
-    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText(`Du fick +${top}`)
+  await expect(tv.getByRole('region', { name: 'Resultat och poäng' }).getByRole('cell', { name: `+${top}`, exact: true })).toHaveCount(top === other ? 2 : 1)
+  for (const [i, phone] of phones.entries()) {
+    await expect(phone.getByRole('region', { name: 'Resultat och poäng' })).toContainText(`Du fick +${[top, other][i]}`)
     await expect(phone.getByRole('region', { name: 'Resultat och poäng' }).getByRole('listitem')).toHaveCount(0)
   }
   for (const phone of phones) await phone.close()

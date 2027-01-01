@@ -146,7 +146,7 @@ Tolkning, ej bekräftad: vid annan speltid än två minuter sprids samma 80 till
 
 | Minispel | Så räknas det |
 |---|---|
-| Julcharader, Rita-gissa | Poäng efter tiden, snittet av de charader eller teckningar man kunde gissa. Den som har visat eller ritat får lika mycket som bästa gissaren |
+| Julcharader, Rita-gissa | Poäng efter tiden för varje gissning, och hälften av bästa gissningen när man visar eller ritar. Allt läggs ihop och delas på det man hade chansen till: gissningar räknas hela, egna visningar halva |
 | Sorteringskampen, Ballongtävlingen | Poäng efter tiden |
 | Skridskoloppet | 1 per skär, 2 per diagonalt, högst 40. Den som når mål får 40 till 0 till efter tiden |
 | Skridskoåkningen | Poäng efter tiden, snittet av de omgångar man åkte |

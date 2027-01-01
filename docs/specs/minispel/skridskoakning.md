@@ -90,16 +90,25 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 | --- | --- |
 | Ena handen och andra benet utåt, sedan tvärtom | Ta fart, dubbelt |
 | En hand eller fot utåt | Ta fart |
-| Ett litet hopp över det gröna heldragna strecket vid golvet | Hoppa |
-| Ner förbi det gula streckade strecket | Ducka |
+| Hoppa så att fötterna far upp i [rutan](#rutan-ägaren-2027-01-01-1401) | Hoppa |
+| Huka så att huvudet kommer ner i rutan | Ducka |
 | Arm och ben åt samma sida (0,4 sekunder) | Byt spår dit, utan fart |
 
 - Stegen: mitten, armbågarna ut, hoppa, ducka, vänster, höger.
-- Hopp- och ducklinjen syns hela tiden i kamerabilden, vågräta över hela bredden med HOPPA och DUCKA och pil, också med bara överkroppen (ägaren 2026-12-28: ”Vi ska ha en linje att hoppa över också”). Den lyser när man passerar, och förstärks när hindret närmar sig.
-- Hopplinjen ligger nära golvet, strax ovanför fötterna, efter var fötterna har synts; syns de inte ligger den vid bildens nederkant (ägaren 2026-12-28: ”den ska vara nära marken”). Ett litet hopp räcker. Klarat hopp eller duck lämnar en bock på linjen.
+- Rutans underkant (HOPPA) och överkant (DUCKA) syns hela tiden, med pil, också med bara överkroppen. Kanten lyser när rörelsen räknas, och förstärks när hindret närmar sig.
+- Ett litet hopp räcker, fötterna behöver inte nå ända upp till rutan. Klarat hopp eller duck lämnar en bock på kanten.
 - Hopp och duck mäts på hur överkroppen flyttar sig i höjdled, mot läget när man sist stod stilla. En nick räcker inte.
 - Medan arm och ben hålls åt samma sida visas en mätare. En sväng per gång man går in.
 - Syns inte benen räcker armen och tyngden åt samma sida i 0,9 sekunder.
+
+## Rutan (ägaren 2027-01-01, #1401)
+Ägaren: ”en fyrkant i mitten av skärmen där man hoppar upp med fötterna och duckar. In i fyrkanten, och att händer och fötter går ut till sidan för att ta sig framåt. Samma mönster som tidigare, bara en annan form”. Gäller kameran i båda skridskospelen. Ersätter linjerna över hela bredden och hopplinjen vid golvet (#1159).
+
+- Rutan går från spelarens knän till bröstet och följer spelarens mått. Syns inte fötterna räknas kroppslängden ut från armarna.
+- Händer och fötter ut utanför sidorna ger fart. Sidorna ligger där mätningen räknar. I loppet finns ingen HOPPA och DUCKA.
+- Mittlinjen syns bara tills man har ställt sig och mätt armarna.
+- Rörelserna mäts precis som förut. Ett hopp eller en duck räknas alltså innan fötterna eller huvudet är helt inne i rutan (tolkning, så att det inte blir svårare).
+- Måtten tas i armbågssteget. Går man närmare efteråt ändras inte rutan.
 
 ## Testet före första ronden (ägaren 2026-12-28, #1159)
 Ägaren: ”vi ska även få grönt på att hoppa över den. Dessa tester ska göras som obligatorisk start inför första ronden”, ”innan man får trycka redo”. Gäller även loppet.
@@ -127,7 +136,7 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 Ägaren: ”höger sida svarar inte lika bra”. Gäller även loppet.
 
 - Känsligheten följer ljuset bakom spelaren, så att en arm eller ett ben syns också mot en mörk vägg.
-- I armbågssteget mäts båda armarnas ände, och strecken läggs lika långt ut från kroppen, också för den som inte står exakt i mitten.
+- I armbågssteget mäts båda armarnas ände, och rutans sidor läggs lika långt ut från kroppen, också för den som inte står exakt i mitten.
 - Är bakgrunden mycket mörkare på ena sidan säger mobilen vilken, och ber spelaren tända en lampa där.
 
 ## Gott om tid (ägaren 2026-12-28, #1159)
@@ -138,11 +147,11 @@ Samma kamera, steg och kod som i [loppet](skridskolopp.md#kameran-ägaren-2026-1
 ## Bara det som syns (ägaren 2026-12-28, #1159)
 Ägaren: ”om knäna kommer upp i hopp istället” och ”om huvudet kommer under det gula strecket i duckning, även om vissa kroppsdelar inte syns i bild hela tiden”. Gäller även loppet där det är samma kod.
 
-- Hopp är att det som syns flyttas tydligt uppåt, duck att det flyttas nedåt förbi det gula strecket. Varken huvud eller fötter behöver synas.
+- Hopp är att det som syns flyttas tydligt uppåt, duck att det flyttas nedåt. Varken huvud eller fötter behöver synas.
 - Man får samtidigt ha flyttat sig i sidled, och behöver inte ha stått still först: under skären jämförs med en halv sekund tidigare.
 - En nick och att gå närmare eller längre bort räknas inte.
 - Syns inga ben (senaste 2,5 sekunderna) räcker armen för att svänga.
-- En räknad rörelse visas med tjockt grönt streck och bock.
+- En räknad rörelse visas med tjock grön kant och bock.
 
 ## Tillgänglighet och säkerhet
 - Man styr med kroppen. Den diskreta ♿-symbolen ger knappar för alla rörelser efter en bekräftelse, för den som inte kan röra sig eller när kameran inte fungerar. Valet sparas i mobilen och går inte att ändra under ett åk (ägaren 2026-12-28, #1143).

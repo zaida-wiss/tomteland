@@ -10,26 +10,29 @@ body:has(> .akar-full:not([hidden])) > #root { visibility: hidden }
 .akar-full p.skridsko-kamerastatus { font-size: 1.3rem }
 /* Mittlinjen: här ställer man sig. */
 .akar-mitt { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 4px dashed #fff; filter: drop-shadow(0 0 2px #000) }
-/* Sidostrecken och hoppstrecket är gröna och heldragna, duckstrecket gult och streckat. Text och symbol säger samma sak. */
-.akar-streck { position: absolute; width: 8px; margin-left: -4px; background: #2fd463; box-shadow: 0 0 0 2px #06192d }
-.akar-streck b { position: absolute; top: 45%; left: 50%; transform: translateX(-50%); padding: 0 .15rem; border-radius: .4rem; background: #06192d; font-size: 1rem; white-space: nowrap }
-.akar-streck[data-lit] { width: 16px; margin-left: -8px; background: #fff }
-.akar-hopp, .akar-duck { position: absolute; left: 0; right: 0; z-index: 1; border-top: 8px solid #2fd463; outline: 0; filter: drop-shadow(0 -2px 0 #fff) drop-shadow(0 0 3px #000); font-size: 1rem; font-weight: bold; line-height: 1.2; text-align: left }
-/* Hopplinjen ligger nära golvet: etiketten står ovanför strecket. */
-.akar-hopp { border-top: 0; border-bottom: 8px solid #2fd463; transform: translateY(-100%) }
-.akar-duck { border-top: 8px dashed #ffd21f; filter: drop-shadow(0 0 3px #000); text-align: right }
-/* Etiketten i strecket egen färg, så att den inte förväxlas med sidostrecken. */
-.akar-hopp b { border-radius: .4rem .4rem 0 0 }
-.akar-duck b { border-radius: 0 0 .4rem .4rem }
+/* Rutan (#1401): sidorna och underkanten är gröna och heldragna, överkanten gul och streckad. Text och symbol säger samma sak. */
+.akar-ruta { position: absolute; z-index: 1; outline: 2px solid #fff; outline-offset: 5px; background: rgb(255 255 255 / .12); transition: left .3s, width .3s, top .3s, height .3s }
+.akar-streck { position: absolute; width: 8px; height: 50%; background: #2fd463; box-shadow: 0 0 0 2px #06192d }
+.akar-streck[data-side=left] { left: -4px }
+.akar-streck[data-side=right] { right: -4px }
+.akar-streck[data-del=arm] { top: 0 }
+.akar-streck[data-del=ben] { bottom: 0 }
+.akar-streck b { position: absolute; top: 35%; left: 50%; transform: translateX(-50%); padding: 0 .15rem; border-radius: .4rem; background: #06192d; font-size: 1rem; white-space: nowrap }
+.akar-streck[data-lit] { width: 16px; margin: 0 -4px; background: #fff }
+.akar-hopp, .akar-duck { position: absolute; left: 0; right: 0; z-index: 1; filter: drop-shadow(0 0 3px #000); font-size: 1rem; font-weight: bold; line-height: 1.2 }
+/* Texten står utanför rutan: det är därifrån man rör sig in. */
+.akar-hopp { top: calc(100% - 8px); border-bottom: 0; border-top: 8px solid #2fd463 }
+.akar-duck { bottom: calc(100% - 8px); border-bottom: 8px dashed #ffd21f }
+.akar-hopp b { border-radius: 0 0 .4rem .4rem }
+.akar-duck b { border-radius: .4rem .4rem 0 0 }
 .akar-hopp b, .akar-duck b { display: inline-block; padding: 0 .4rem; background: #2fd463; color: #06192d; white-space: nowrap }
 .akar-duck b { background: #ffd21f }
-.akar-hopp[data-next] { border-bottom-width: 14px; font-size: 1.4rem }
-.akar-duck[data-next] { border-top-width: 14px; font-size: 1.4rem }
+.akar-hopp[data-next] { border-top-width: 14px; font-size: 1.4rem }
+.akar-duck[data-next] { border-bottom-width: 14px; font-size: 1.4rem }
 /* Räknad rörelse: tjockt, heldraget, grönt och med bock. */
-.akar-hopp[data-lit] { border-bottom-width: 16px }
-.akar-duck[data-lit] { border-top: 16px solid #2fd463 }
+.akar-hopp[data-lit] { border-top-width: 16px }
+.akar-duck[data-lit] { border-bottom: 16px solid #2fd463 }
 .akar-duck[data-lit] b { background: #2fd463 }
-.akar-du { position: absolute; left: 50%; transform: translate(-50%, -50%); padding: 0 .3rem; border-radius: 1rem; background: #06192d; font-size: .9rem; white-space: nowrap }
 .akar-laddar { position: absolute; bottom: 30%; padding: .2rem .4rem; border-radius: .5rem; background: #06192d; font-size: 1.4rem }
 .akar-laddar[data-side=left] { left: .3rem }
 .akar-laddar[data-side=right] { right: .3rem }

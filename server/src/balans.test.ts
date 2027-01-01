@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_POINTS, average, accuracyPoints, challengeReward, parcelPoints, racePoints, timePoints, votePoints, wordPoints, WYR_POINTS } from './timePoints.js'
+import { MAX_POINTS, average, accuracyPoints, challengeReward, parcelPoints, racePoints, sharedPoints, timePoints, votePoints, wordPoints, WYR_POINTS } from './timePoints.js'
 
 // Ägaren 2026-12-30 (#1241, #1242): alla minispel ger poäng efter hur rätt eller snabb man är, och ungefär lika många.
 // Testgräns: poängreglerna i timePoints.ts. Att spelen använder dem testas i spelens egna tester.
@@ -8,9 +8,9 @@ const wyr = (answers: number, hits: number, guessed: number) => answers * WYR_PO
 
 // Bästa och typiska resultat för en spelare i ett helt minispel.
 const GAMES: Record<string, { best: number, typical: number }> = {
-  // Snittet av varje charad eller teckning man kunde gissa: rätt efter 40 sekunder, tre av fyra gånger.
-  julcharader: { best: average(8 * timePoints(0, 120000), 8), typical: average(6 * timePoints(40000, 120000), 8) },
-  'rita-gissa': { best: average(5 * timePoints(0, 120000), 5), typical: average(4 * timePoints(30000, 120000), 5) },
+  // Det man gissat, och hälften av bästa gissningen när man visar eller ritar (#1397): rätt efter 40 sekunder, tre av fyra gånger.
+  julcharader: { best: sharedPoints(8 * 80 + 40, 8, 1), typical: sharedPoints(6 * timePoints(40000, 120000) + 35, 8, 1) },
+  'rita-gissa': { best: sharedPoints(5 * 80 + 40, 5, 1), typical: sharedPoints(4 * timePoints(30000, 120000) + 35, 5, 1) },
   sorteringskampen: { best: timePoints(0, 360000), typical: timePoints(150000, 360000) },
   ballongtavling: { best: timePoints(0, 360000), typical: timePoints(120000, 360000) },
   // Skären ger upp till 40 och tiden upp till 40 (#1396). Snabbast möjliga är 20 diagonala skär på ungefär 10 sekunder.

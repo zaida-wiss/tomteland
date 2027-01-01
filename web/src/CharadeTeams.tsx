@@ -20,7 +20,7 @@ export function CharadeTeams({ round, nisse, namn = nisse, profiles }: Props) {
           </section>
         ))}
       </div>
-      {round.payouts && <p><strong>Julcharaderna är slut.</strong> Den som har visat får lika mycket som den som gissat bäst.</p>}
+      {round.payouts && <p><strong>Julcharaderna är slut.</strong> Den som visar får hälften av bästa gissningen.</p>}
     </>
   )
 }

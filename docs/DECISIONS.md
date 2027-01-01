@@ -3,6 +3,12 @@
 Senaste uttryckliga godkännande gäller. Förslag och öppna frågor är inte beslut.
 Lägg nya beslut överst här med datum och vad de ersätter. Uppdatera berörda specifikationer.
 
+## 2027-01-01 – Rättvisa poäng i Rita-gissa och Julcharader (ägaren, [#1397](https://github.com/zaida-wiss/tomteland/issues/1397)). Byggt
+Ägaren: ”alla minispel summerar deltagarnas poäng från alla rundor. Samt att det är en rättvis spridning på poängen”. Gissaren får poäng efter tiden. Den som ritar eller visar får hälften av bästa gissarens poäng i den rundan. Alla rundor läggs ihop och räknas om till högst 80. Ersätter att alla som har ritat eller visat får lika mycket som bästa gissaren (#974), som sedan #1288 gav alla samma summa. Hälften och högst 80 var förslaget som ägaren fick, och byggdes efter ”Kör klart allt” utan eget svar på just den frågan. Spel med två varv räknar redan ihop båda. Står i [Rita-gissa](specs/minispel/rita-gissa.md) och [Julcharader](specs/minispel/julcharader.md).
+
+## 2027-01-01 – En ruta från knän till bröst på skridskokameran (ägaren, [#1401](https://github.com/zaida-wiss/tomteland/issues/1401)). Byggt
+Ägaren: ”en fyrkant i mitten av skärmen där man hoppar upp med fötterna och duckar. In i fyrkanten, och att händer och fötter går ut till sidan”, ”Rutan ska anpassa sig i storlek med spelaren. Rutan skall gå från knäna upp till brösten”. Rörelserna mäts som förut. Ersätter linjerna över hela bredden (#1159). Detaljer i [skridskoåkningen](specs/minispel/skridskoakning.md#rutan-ägaren-2027-01-01-1401).
+
 ## 2027-01-01 – Man reser sig efter tre sekunder i skridskospelen (ägaren, [#1399](https://github.com/zaida-wiss/tomteland/issues/1399)). Byggt
 Ägaren: ”Det är ingen som klarat något skridskospel än” och ”Ja man ska få resa sig efter 3 sekunder”. Den som kraschar eller åker i snödrivan ligger ner i tre sekunder och åker sedan vidare från samma plats. Klockan går hela tiden. Ersätter att man åker ut vid en krasch (#1077) och i snödrivan (#1107), och att beskedet på mobilen står kvar (#1159). Står i [skridskoåkningen](specs/minispel/skridskoakning.md) och [loppet](specs/minispel/skridskolopp.md).
 

@@ -131,6 +131,17 @@ it('Would you rather väljs från menyn och slutar med resultatlistan och menyn'
   expect(view(game).auction).toBeUndefined()
 })
 
+// Ägaren 2027-01-01 (#1397): ”alla minispel summerar deltagarnas poäng från alla rundor”.
+it.each(['gissa-tiden', 'sorteringskampen', 'ballongtavling', 'skridskolopp'] as const)('%s: resultatlistan efter andra varvet är summan av båda', id => {
+  let game = host(ready(pick(start(), id)), 'skip')
+  // Första varvet gav a 30.
+  game = { ...game, coins: { ...game.coins, a: 130 }, earned: { a: 30 } }
+  while (!view(game, undefined, 1000, undefined, players).preparation) game = klar(game)
+  game = host(ready(game), 'skip')
+  while (view(game).summary !== 'scores') game = klar(game)
+  expect(view(game).result!.rows[0]).toMatchObject({ seat: 1, earned: 30, total: 130 })
+})
+
 it('TV:n kan gå tillbaka till menyn från förberedelsen', () => {
   const game = host(pick(start(), 'gissa-tiden'), 'menu')
   expect(view(game).menu).toBeDefined()
